@@ -1390,6 +1390,28 @@ window.COURSE_CURRICULUM = {
           "st-inference",
           "st-testing"
         ]
+      },
+      {
+        "id": "st-theory-unit",
+        "title": {
+          "en": "Random Variables and Limit Theorems",
+          "es": "Variables aleatorias y teoremas límite"
+        },
+        "modules": [
+          "st-random-variables",
+          "st-limit-theorems"
+        ]
+      },
+      {
+        "id": "st-modelling-unit",
+        "title": {
+          "en": "Modelling, Bayesian Inference and Design",
+          "es": "Modelación, inferencia bayesiana y diseño"
+        },
+        "modules": [
+          "st-regression",
+          "st-bayesian-design"
+        ]
       }
     ],
     "compilers": [
@@ -74082,12 +74104,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: enumerate the sample space of three fair coin flips with `itertools.product` and compute P(at least two heads) and P(first is heads | at least two heads) exactly.",
           "Core: write `p_collision(n, m)` and find the smallest number of keys for which a collision in a table of 1,000 buckets is more likely than not. Check it with a seeded simulation.",
           "Core: a fraud detector flags 2% of legitimate payments and 90% of fraudulent ones, and 0.5% of payments are fraud. Compute the precision of a flag with Bayes and with natural frequencies for 1,000,000 payments.",
+          "Core: requests are routed to three regions with shares 50%, 30% and 20% and error rates 1%, 2% and 6%. Compute the overall error rate with the law of total probability, then use Bayes' theorem to find which region an error most likely came from, and confirm both with a seeded simulation of 100,000 requests.",
           "Stretch: write the distribution of the number of runs for a retry policy of at most 5 attempts with failure probability `p`, and plot expected CI minutes against `p` as a text chart."
         ],
         "es": [
           "Calentamiento: enumera el espacio muestral de tres lanzamientos de moneda con `itertools.product` y calcula exactamente P(al menos dos caras) y P(la primera es cara | al menos dos caras).",
           "Núcleo: escribe `p_collision(n, m)` y encuentra el menor número de claves para el que una colisión en una tabla de 1,000 cubetas es más probable que no. Compruébalo con una simulación con semilla.",
           "Núcleo: un detector de fraude marca el 2% de los pagos legítimos y el 90% de los fraudulentos, y el 0.5% de los pagos son fraude. Calcula la precisión de una alerta con Bayes y con frecuencias naturales para 1,000,000 de pagos.",
+          "Núcleo: las peticiones se reparten entre tres regiones con proporciones de 50%, 30% y 20% y tasas de error de 1%, 2% y 6%. Calcula la tasa de error global con la ley de la probabilidad total, luego usa el teorema de Bayes para encontrar de qué región viene más probablemente un error, y confirma ambas cosas con una simulación con semilla de 100,000 peticiones.",
           "Extensión: escribe la distribución del número de ejecuciones para una política de hasta 5 intentos con probabilidad de fallo `p`, y grafica en texto los minutos esperados de CI contra `p`."
         ]
       },
@@ -74095,12 +74119,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does the probability of at least one collision grow so quickly with the number of keys, and how does the complement rule make it easy to compute?",
           "A test is 99% sensitive with a 5% false-positive rate. Why can a positive result still mean the condition is unlikely?",
-          "Two servers have the same mean latency. What extra number would you ask for before choosing one, and why?"
+          "Two servers have the same mean latency. What extra number would you ask for before choosing one, and why?",
+          "Why does `P(A or B) = P(A) + P(B)` overcount in general, and in which situation is it exactly right?"
         ],
         "es": [
           "¿Por qué la probabilidad de al menos una colisión crece tan rápido con el número de claves, y cómo la regla del complemento facilita calcularla?",
           "Una prueba tiene 99% de sensibilidad y 5% de falsos positivos. ¿Por qué un resultado positivo todavía puede significar que la condición es poco probable?",
-          "Dos servidores tienen la misma latencia media. ¿Qué número adicional pedirías antes de elegir uno y por qué?"
+          "Dos servidores tienen la misma latencia media. ¿Qué número adicional pedirías antes de elegir uno y por qué?",
+          "¿Por qué `P(A o B) = P(A) + P(B)` cuenta de más en general, y en qué situación es exactamente correcta?"
         ]
       },
       "definitions": [
@@ -74335,6 +74361,56 @@ window.COURSE_CURRICULUM = {
             "en": "`E[X^2] = 91/6 ≈ 15.17` and `(E[X])^2 = 12.25`. Their difference is the variance, `35/12`, which is positive for any variable that is not constant.",
             "es": "`E[X^2] = 91/6 ≈ 15.17` y `(E[X])^2 = 12.25`. Su diferencia es la varianza, `35/12`, que es positiva para cualquier variable que no sea constante."
           }
+        },
+        {
+          "question": {
+            "en": "70% of requests go to region A (error rate 1%) and 30% to region B (error rate 5%). What is the overall error rate?",
+            "es": "El 70% de las peticiones va a la región A (tasa de error 1%) y el 30% a la región B (tasa de error 5%). ¿Cuál es la tasa de error global?"
+          },
+          "options": {
+            "en": [
+              "3%",
+              "2.2%",
+              "6%",
+              "1.5%"
+            ],
+            "es": [
+              "3%",
+              "2.2%",
+              "6%",
+              "1.5%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Law of total probability: `P(E) = P(E | A) P(A) + P(E | B) P(B) = 0.01 × 0.7 + 0.05 × 0.3 = 0.022`. Averaging the two rates (3%) ignores that A carries most of the traffic.",
+            "es": "Ley de la probabilidad total: `P(E) = P(E | A) P(A) + P(E | B) P(B) = 0.01 × 0.7 + 0.05 × 0.3 = 0.022`. Promediar las dos tasas (3%) ignora que A lleva la mayor parte del tráfico."
+          }
+        },
+        {
+          "question": {
+            "en": "`P(A) = 0.3`, `P(B) = 0.4` and `P(A and B) = 0.1`. What is `P(A or B)`?",
+            "es": "`P(A) = 0.3`, `P(B) = 0.4` y `P(A y B) = 0.1`. ¿Cuánto vale `P(A o B)`?"
+          },
+          "options": {
+            "en": [
+              "0.12",
+              "0.7",
+              "0.6",
+              "0.58"
+            ],
+            "es": [
+              "0.12",
+              "0.7",
+              "0.6",
+              "0.58"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inclusion–exclusion: `P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.3 + 0.4 - 0.1 = 0.6`. Adding without subtracting counts the overlap twice; 0.12 is `P(A) P(B)`, which would be the intersection only under independence.",
+            "es": "Inclusión–exclusión: `P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.3 + 0.4 - 0.1 = 0.6`. Sumar sin restar cuenta dos veces la intersección; 0.12 es `P(A) P(B)`, que sería la intersección solo bajo independencia."
+          }
         }
       ]
     },
@@ -74410,12 +74486,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `binom_pmf(k, n, p)` and check that the probabilities for `k = 0..n` add up to 1 for a few values of `n` and `p`.",
           "Core: a service receives on average 3.5 errors per minute. Using a Poisson model, compute the probability of a minute with 8 or more errors and choose an alert threshold that fires in fewer than 1% of normal minutes.",
           "Core: with `NormalDist(200, 30)`, find the latency budget that 99.9% of requests meet, then compare it with the 99.9th percentile of 10,000 seeded exponential latencies with the same mean. What does the gap tell you?",
+          "Core: print a table comparing Binomial(1000, 0.002) with Poisson(2) for k = 0..6, then repeat with Binomial(20, 0.1). When is the Poisson approximation good enough for alerting thresholds, and when is it not?",
           "Stretch: repeat the CLT simulation with a distribution where 1% of requests take 5 seconds. How large must `n` be before the histogram of means looks symmetric?"
         ],
         "es": [
           "Calentamiento: escribe `binom_pmf(k, n, p)` y comprueba que las probabilidades para `k = 0..n` suman 1 para varios valores de `n` y `p`.",
           "Núcleo: un servicio recibe en promedio 3.5 errores por minuto. Con un modelo de Poisson, calcula la probabilidad de un minuto con 8 o más errores y elige un umbral de alerta que se dispare en menos del 1% de los minutos normales.",
           "Núcleo: con `NormalDist(200, 30)`, encuentra el presupuesto de latencia que cumple el 99.9% de las peticiones y compáralo con el percentil 99.9 de 10,000 latencias exponenciales con semilla y la misma media. ¿Qué te dice la diferencia?",
+          "Núcleo: imprime una tabla que compare la Binomial(1000, 0.002) con la Poisson(2) para k = 0..6 y repítela con la Binomial(20, 0.1). ¿Cuándo es suficiente la aproximación de Poisson para umbrales de alerta y cuándo no?",
           "Extensión: repite la simulación del teorema central del límite con una distribución en la que el 1% de las peticiones tarda 5 segundos. ¿Qué tan grande debe ser `n` para que el histograma de las medias se vea simétrico?"
         ]
       },
@@ -74423,12 +74501,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is the Poisson distribution a reasonable model for requests per second, and when would it underestimate the risk of overload?",
           "A compare-and-swap has failed four times in a row. Is it more likely to succeed on the next attempt? Explain with the geometric distribution.",
-          "Raw latencies are skewed, yet we use the normal distribution for confidence intervals of the mean latency. Why is that justified?"
+          "Raw latencies are skewed, yet we use the normal distribution for confidence intervals of the mean latency. Why is that justified?",
+          "Why is the exponential distribution called memoryless, and why does that make it a poor model for the lifetime of a disk drive?"
         ],
         "es": [
           "¿Por qué la distribución de Poisson es un modelo razonable para las peticiones por segundo, y cuándo subestimaría el riesgo de saturación?",
           "Un compare-and-swap ha fallado cuatro veces seguidas. ¿Es más probable que tenga éxito en el siguiente intento? Explícalo con la distribución geométrica.",
-          "Las latencias crudas son asimétricas y aun así usamos la distribución normal para los intervalos de confianza de la latencia media. ¿Por qué está justificado?"
+          "Las latencias crudas son asimétricas y aun así usamos la distribución normal para los intervalos de confianza de la latencia media. ¿Por qué está justificado?",
+          "¿Por qué se dice que la distribución exponencial no tiene memoria, y por qué eso la vuelve un mal modelo para la vida útil de un disco duro?"
         ]
       },
       "definitions": [
@@ -74504,6 +74584,13 @@ window.COURSE_CURRICULUM = {
             "es": "Seeing Theory (Universidad Brown): Distribuciones de probabilidad (en inglés)"
           },
           "url": "https://seeing-theory.brown.edu/probability-distributions/index.html"
+        },
+        {
+          "label": {
+            "en": "MIT 18.05 Introduction to Probability and Statistics: readings",
+            "es": "MIT 18.05 Introducción a la probabilidad y la estadística: lecturas (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
         }
       ],
       "quiz": [
@@ -74656,6 +74743,56 @@ window.COURSE_CURRICULUM = {
             "en": "By the central limit theorem the mean is approximately normal, and its SD is `sigma / sqrt(n) = 100 / 5 = 20` ms. Dividing by `n` instead of `sqrt(n)` would give the wrong 4 ms.",
             "es": "Por el teorema central del límite la media es aproximadamente normal, y su desviación es `sigma / sqrt(n) = 100 / 5 = 20` ms. Dividir entre `n` en lugar de `sqrt(n)` daría los 4 ms incorrectos."
           }
+        },
+        {
+          "question": {
+            "en": "Gaps between requests are exponential with mean 2 s. You have already waited 3 s without a request. What is the expected ADDITIONAL wait?",
+            "es": "Los intervalos entre peticiones son exponenciales con media 2 s. Ya esperaste 3 s sin ninguna petición. ¿Cuál es la espera ADICIONAL esperada?"
+          },
+          "options": {
+            "en": [
+              "Less than 2 s, because a request is overdue",
+              "2 s",
+              "5 s",
+              "Less than 1 s"
+            ],
+            "es": [
+              "Menos de 2 s, porque ya toca una petición",
+              "2 s",
+              "5 s",
+              "Menos de 1 s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The exponential distribution is memoryless: `P(T > s + t | T > s) = P(T > t)`, so the remaining wait has the same distribution as a fresh one, with mean 2 s. 'Overdue' thinking is the gambler's fallacy for continuous time.",
+            "es": "La distribución exponencial no tiene memoria: `P(T > s + t | T > s) = P(T > t)`, así que la espera restante tiene la misma distribución que una nueva, con media 2 s. Pensar que 'ya toca' es la falacia del jugador en tiempo continuo."
+          }
+        },
+        {
+          "question": {
+            "en": "1,000 independent requests each fail with probability 0.002. Which is the best quick approximation of P(no failures)?",
+            "es": "1,000 peticiones independientes fallan cada una con probabilidad 0.002. ¿Cuál es la mejor aproximación rápida de P(ninguna falla)?"
+          },
+          "options": {
+            "en": [
+              "0.002^1000 ≈ 0",
+              "1 - 1000 × 0.002 = -1",
+              "e^-2 ≈ 0.135",
+              "0.5"
+            ],
+            "es": [
+              "0.002^1000 ≈ 0",
+              "1 - 1000 × 0.002 = -1",
+              "e^-2 ≈ 0.135",
+              "0.5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Many trials with a small probability make Binomial(n, p) close to Poisson(np) = Poisson(2), and `P(0) = e^{-2} ≈ 0.1353` (exact: `0.998^1000 ≈ 0.1351`). Subtracting `np` from 1 is the union-bound mistake and can even go negative.",
+            "es": "Muchos ensayos con probabilidad pequeña vuelven a la Binomial(n, p) cercana a una Poisson(np) = Poisson(2), y `P(0) = e^{-2} ≈ 0.1353` (exacto: `0.998^1000 ≈ 0.1351`). Restar `np` de 1 es el error de la cota de la unión y puede dar incluso un número negativo."
+          }
         }
       ]
     },
@@ -74731,12 +74868,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `mean_ci(xs, conf)` that returns a rounded `(low, high)` tuple using `NormalDist().inv_cdf` and test it on a seeded sample.",
           "Core: repeat the coverage experiment for sample sizes 10, 40 and 200. How does the share of intervals that cover the true mean change, and why?",
           "Core: time a small function of your choice 50 times with seeded synthetic data, then report its median with a 95% bootstrap interval. Does the interval change much with a different seed?",
+          "Core: write `wilson_ci(k, n)` and print it next to the Wald interval for 0/50, 3/50, 25/50 and 49/50. Then simulate 2,000 seeded studies with a true rate of 2% and n = 50 and compare the coverage of both intervals.",
           "Stretch: an ML team wants to tell apart two models whose accuracy differs by 1 point. Estimate how many test examples they need, and propose a cheaper alternative such as evaluating both models on the same examples."
         ],
         "es": [
           "Calentamiento: escribe `mean_ci(xs, conf)` que devuelva una tupla `(bajo, alto)` redondeada usando `NormalDist().inv_cdf` y pruébala con una muestra con semilla.",
           "Núcleo: repite el experimento de cobertura con tamaños de muestra 10, 40 y 200. ¿Cómo cambia la proporción de intervalos que cubren la media verdadera y por qué?",
           "Núcleo: mide 50 veces una función pequeña de tu elección con datos sintéticos con semilla y reporta su mediana con un intervalo bootstrap del 95%. ¿Cambia mucho el intervalo con otra semilla?",
+          "Núcleo: escribe `wilson_ci(k, n)` e imprímelo junto al intervalo de Wald para 0/50, 3/50, 25/50 y 49/50. Luego simula 2,000 estudios con semilla con una tasa verdadera de 2% y n = 50 y compara la cobertura de ambos intervalos.",
           "Extensión: un equipo de aprendizaje automático quiere distinguir dos modelos cuya exactitud difiere en 1 punto. Estima cuántos ejemplos de prueba necesitan y propone una alternativa más barata, como evaluar ambos modelos sobre los mismos ejemplos."
         ]
       },
@@ -74744,12 +74883,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does collecting 5,000 responses from an in-app survey not give a better estimate of average usage than 200 responses from a random sample?",
           "A benchmark reports \"mean 260 ms, SD 36 ms, n = 64\". How precisely do you know the mean, and what interval would you report?",
-          "Explain in your own words what a 95% confidence interval promises and what it does not."
+          "Explain in your own words what a 95% confidence interval promises and what it does not.",
+          "Why does the textbook interval `p̂ ± 1.96 sqrt(p̂(1-p̂)/n)` fail for rare events such as 0 failures in 50 runs, and what can you report instead?"
         ],
         "es": [
           "¿Por qué reunir 5,000 respuestas de una encuesta dentro de la app no da una mejor estimación del uso promedio que 200 respuestas de una muestra aleatoria?",
           "Un benchmark reporta \"media 260 ms, desviación 36 ms, n = 64\". ¿Con qué precisión conoces la media y qué intervalo reportarías?",
-          "Explica con tus palabras qué promete un intervalo de confianza del 95% y qué no promete."
+          "Explica con tus palabras qué promete un intervalo de confianza del 95% y qué no promete.",
+          "¿Por qué el intervalo de libro `p̂ ± 1.96 sqrt(p̂(1-p̂)/n)` falla con eventos raros como 0 fallas en 50 ejecuciones, y qué puedes reportar en su lugar?"
         ]
       },
       "definitions": [
@@ -74984,6 +75125,56 @@ window.COURSE_CURRICULUM = {
             "en": "The margin is proportional to `1 / sqrt(n)`, so halving it needs `sqrt(n)` to double, which means `n` must be four times larger.",
             "es": "El margen es proporcional a `1 / sqrt(n)`, así que reducirlo a la mitad requiere duplicar `sqrt(n)`, es decir, que `n` sea cuatro veces mayor."
           }
+        },
+        {
+          "question": {
+            "en": "A test passed 50 of 50 runs, so the failure rate estimate is 0 and the usual `p̂ ± 1.96 sqrt(p̂(1-p̂)/n)` interval is [0, 0]. What is a sensible 95% upper bound for the failure rate?",
+            "es": "Una prueba pasó 50 de 50 ejecuciones, así que la tasa de falla estimada es 0 y el intervalo usual `p̂ ± 1.96 sqrt(p̂(1-p̂)/n)` es [0, 0]. ¿Cuál es una cota superior razonable del 95% para la tasa de falla?"
+          },
+          "options": {
+            "en": [
+              "0%, since no run failed",
+              "About 3/50 = 6% (the rule of three), or the Wilson upper bound of about 7%",
+              "1.96/50, about 4%",
+              "50%, since nothing is known"
+            ],
+            "es": [
+              "0%, porque ninguna ejecución falló",
+              "Cerca de 3/50 = 6% (la regla del tres), o la cota superior de Wilson, cerca de 7%",
+              "1.96/50, cerca de 4%",
+              "50%, porque no se sabe nada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The Wald interval collapses when `p̂` is 0 or 1 because its estimated SE is 0. The rule of three (`3/n`) and the Wilson interval (about [0, 0.071] here) remain honest: 50 clean runs are still compatible with a failure rate of a few percent.",
+            "es": "El intervalo de Wald colapsa cuando `p̂` es 0 o 1 porque su EE estimado es 0. La regla del tres (`3/n`) y el intervalo de Wilson (cerca de [0, 0.071] aquí) siguen siendo honestos: 50 ejecuciones limpias todavía son compatibles con una tasa de falla de algunos puntos porcentuales."
+          }
+        },
+        {
+          "question": {
+            "en": "Mobile users are 70% of the population but only 40% of your survey sample. How should you estimate the average session length of all users?",
+            "es": "Los usuarios móviles son el 70% de la población pero solo el 40% de tu muestra de encuesta. ¿Cómo deberías estimar la duración media de sesión de todos los usuarios?"
+          },
+          "options": {
+            "en": [
+              "Drop desktop users until the shares match",
+              "Use the plain sample mean, since the sample is large",
+              "Average each group separately and weight the group means by 0.7 and 0.3",
+              "Weight the group means by 0.4 and 0.6"
+            ],
+            "es": [
+              "Quitar usuarios de escritorio hasta que las proporciones coincidan",
+              "Usar la media muestral simple, porque la muestra es grande",
+              "Promediar cada grupo por separado y ponderar las medias por 0.7 y 0.3",
+              "Ponderar las medias de los grupos por 0.4 y 0.6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Post-stratification: within each stratum the sample can still be representative, so estimate each stratum's mean and combine them with the POPULATION shares. The plain mean over-weights desktop users; dropping data throws information away.",
+            "es": "Posestratificación: dentro de cada estrato la muestra puede seguir siendo representativa, así que estima la media de cada estrato y combínalas con las proporciones de la POBLACIÓN. La media simple le da demasiado peso a los usuarios de escritorio; quitar datos desperdicia información."
+          }
         }
       ]
     },
@@ -75059,12 +75250,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `binom_p_value(k, n)` for a fair coin, two-sided, and check that 60 of 100 gives about 0.057 and 61 of 100 drops below 0.05.",
           "Core: time two versions of a small function 8 times each with seeded synthetic noise and run an exact permutation test on the medians instead of the means. Does the conclusion change?",
           "Core: write `ab_report(ca, na, cb, nb)` that prints the rates, z, the p-value, the lift with a 95% interval and a ship/no-ship decision, and run it on the four experiments in this module.",
+          "Core: write `sign_test(diffs)` for paired differences and run it next to a permutation test on the paired differences (randomly flip each sign) for two versions of a function timed 12 times each with seeded noise. When do the two tests disagree, and why?",
           "Stretch: simulate an A/B test with a real lift from 10% to 11% and estimate the power for n = 1,000, 5,000 and 15,000 per arm. Compare with the sample size formula from the main program."
         ],
         "es": [
           "Calentamiento: escribe `binom_p_value(k, n)` para una moneda justa, bilateral, y comprueba que 60 de 100 da cerca de 0.057 y que 61 de 100 baja de 0.05.",
           "Núcleo: mide dos versiones de una función pequeña 8 veces cada una con ruido sintético con semilla y corre una prueba de permutación exacta con las medianas en lugar de las medias. ¿Cambia la conclusión?",
           "Núcleo: escribe `ab_report(ca, na, cb, nb)` que imprima las tasas, z, el valor p, el aumento con un intervalo del 95% y una decisión de lanzar o no, y córrela con los cuatro experimentos de este módulo.",
+          "Núcleo: escribe `sign_test(diffs)` para diferencias emparejadas y córrela junto a una prueba de permutación sobre las diferencias emparejadas (invirtiendo al azar cada signo) para dos versiones de una función medidas 12 veces cada una con ruido con semilla. ¿Cuándo discrepan ambas pruebas y por qué?",
           "Extensión: simula una prueba A/B con un aumento real de 10% a 11% y estima la potencia con n = 1,000, 5,000 y 15,000 por grupo. Compárala con la fórmula de tamaño de muestra del programa principal."
         ]
       },
@@ -75072,12 +75265,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A teammate says \"p = 0.03, so there is a 97% chance the new version is better\". What is wrong with that sentence, and what does p = 0.03 actually say?",
           "Why does checking an A/B test every day and stopping at the first p < 0.05 produce more false positives than 5%?",
-          "Logs show that users who turned on notifications retain 30% better. Why is that not enough to turn notifications on for everyone, and what experiment would settle it?"
+          "Logs show that users who turned on notifications retain 30% better. Why is that not enough to turn notifications on for everyone, and what experiment would settle it?",
+          "A teammate switches to a one-sided test after seeing that B looks better, and the p-value halves from 0.08 to 0.04. Why is that not legitimate, and when is a one-sided test appropriate?"
         ],
         "es": [
           "Un compañero dice \"p = 0.03, así que hay un 97% de probabilidad de que la versión nueva sea mejor\". ¿Qué está mal en esa frase y qué dice realmente p = 0.03?",
           "¿Por qué revisar una prueba A/B todos los días y detenerse en el primer p < 0.05 produce más del 5% de falsos positivos?",
-          "Los registros muestran que los usuarios que activaron las notificaciones se quedan un 30% más. ¿Por qué eso no basta para activarlas a todos y qué experimento lo resolvería?"
+          "Los registros muestran que los usuarios que activaron las notificaciones se quedan un 30% más. ¿Por qué eso no basta para activarlas a todos y qué experimento lo resolvería?",
+          "Un compañero cambia a una prueba unilateral después de ver que B se ve mejor, y el valor p baja a la mitad, de 0.08 a 0.04. ¿Por qué eso no es legítimo, y cuándo es apropiada una prueba unilateral?"
         ]
       },
       "definitions": [
@@ -75311,6 +75506,1577 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Only random assignment balances confounders such as being a power user. Any analysis of the same observational logs keeps the confounding.",
             "es": "Solo la asignación aleatoria equilibra factores de confusión como ser usuario intensivo. Cualquier análisis de los mismos registros observacionales conserva la confusión."
+          }
+        },
+        {
+          "question": {
+            "en": "The new build is faster in 8 of 10 paired benchmark runs and slower in 2. What is the two-sided sign-test p-value?",
+            "es": "La compilación nueva es más rápida en 8 de 10 ejecuciones emparejadas del benchmark y más lenta en 2. ¿Cuál es el valor p bilateral de la prueba de signos?"
+          },
+          "options": {
+            "en": [
+              "About 0.055",
+              "About 0.109",
+              "About 0.044",
+              "About 0.8"
+            ],
+            "es": [
+              "Cerca de 0.055",
+              "Cerca de 0.109",
+              "Cerca de 0.044",
+              "Cerca de 0.8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under H0 each sign is a fair coin: `P(X ≥ 8) = (45 + 10 + 1)/1024 ≈ 0.0547`, doubled for two sides gives about 0.109. The sign test uses only directions, so it is robust to outliers but less powerful than a paired t-test.",
+            "es": "Bajo H0 cada signo es una moneda justa: `P(X ≥ 8) = (45 + 10 + 1)/1024 ≈ 0.0547`, y duplicado para dos colas da cerca de 0.109. La prueba de signos solo usa las direcciones, así que es robusta a valores atípicos pero tiene menos potencia que una prueba t emparejada."
+          }
+        },
+        {
+          "question": {
+            "en": "When should you prefer Fisher's exact test over the two-proportion z-test?",
+            "es": "¿Cuándo conviene preferir la prueba exacta de Fisher sobre la prueba z de dos proporciones?"
+          },
+          "options": {
+            "en": [
+              "When the two groups have different sizes",
+              "Whenever the samples are larger than 1,000",
+              "When counts are small, for example expected counts below 5 in some cell",
+              "Never; they always give the same answer"
+            ],
+            "es": [
+              "Cuando los dos grupos tienen tamaños distintos",
+              "Siempre que las muestras tengan más de 1,000 elementos",
+              "Cuando los conteos son pequeños, por ejemplo con conteos esperados menores que 5 en alguna celda",
+              "Nunca; siempre dan la misma respuesta"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The z-test relies on the normal approximation, which breaks down with few successes or failures. Fisher's test computes the exact hypergeometric probability of the table given its margins, so it is valid for any counts (it is just slower for huge tables).",
+            "es": "La prueba z depende de la aproximación normal, que falla con pocos éxitos o fracasos. La prueba de Fisher calcula la probabilidad hipergeométrica exacta de la tabla dados sus márgenes, así que es válida con cualquier conteo (solo es más lenta con tablas enormes)."
+          }
+        }
+      ]
+    },
+    "st-random-variables": {
+      "minutes": 125,
+      "prerequisites": [
+        "st-testing"
+      ],
+      "whyItMatters": {
+        "en": "Real systems never produce one random number at a time. Latency and payload size move together, the number of failures depends on the number of requests, CPU and memory load on two servers rise and fall with the same traffic. The first half of the course treated one random variable at a time; a university probability course then studies several at once, because that is where most real mistakes happen: adding variances of correlated quantities, reading independence into a zero correlation, or averaging over the wrong thing. Joint distributions, covariance, conditional expectation, moment generating functions and transformations are also the toolkit behind everything that follows: the proofs of the limit theorems, the sampling distributions used in tests, regression (which is conditional expectation made linear) and the simulators you write to check any of it.",
+        "es": "Los sistemas reales nunca producen un solo número aleatorio a la vez. La latencia y el tamaño de la respuesta se mueven juntos, la cantidad de fallas depende de la cantidad de peticiones, y la carga de CPU y de memoria de dos servidores sube y baja con el mismo tráfico. La primera mitad del curso trató una variable aleatoria a la vez; un curso universitario de probabilidad estudia luego varias a la vez, porque ahí ocurren la mayoría de los errores reales: sumar varianzas de cantidades correlacionadas, leer independencia en una correlación cero o promediar sobre lo que no es. Las distribuciones conjuntas, la covarianza, la esperanza condicional, las funciones generadoras de momentos y las transformaciones son además las herramientas detrás de todo lo que sigue: las demostraciones de los teoremas límite, las distribuciones muestrales de las pruebas, la regresión (que es la esperanza condicional vuelta lineal) y los simuladores que escribes para comprobar todo eso."
+      },
+      "objectives": {
+        "en": [
+          "Build a joint pmf from data or from a two-stage model, read marginals and conditional distributions from it, and test independence cell by cell.",
+          "Compute covariance and correlation exactly, use `Var(X + Y) = Var X + Var Y + 2 Cov(X, Y)`, and explain why zero correlation does not imply independence.",
+          "Apply the tower rule `E[E[Y | X]] = E[Y]` and the law of total variance to random sums and two-level models, and recognise `E[Y | X]` as the best predictor of `Y` from `X`.",
+          "Use moment generating functions to get means and variances, to identify the distribution of a sum of independent variables, and to derive a Chernoff tail bound.",
+          "Find the distribution of `g(X)` for discrete and continuous `X`, use the change-of-variables formula, and generate samples by inverse-transform sampling."
+        ],
+        "es": [
+          "Construir una pmf conjunta a partir de datos o de un modelo en dos etapas, leer de ella marginales y distribuciones condicionales, y probar la independencia celda por celda.",
+          "Calcular covarianza y correlación de forma exacta, usar `Var(X + Y) = Var X + Var Y + 2 Cov(X, Y)` y explicar por qué una correlación cero no implica independencia.",
+          "Aplicar la regla de la torre `E[E[Y | X]] = E[Y]` y la ley de la varianza total a sumas aleatorias y modelos de dos niveles, y reconocer `E[Y | X]` como el mejor predictor de `Y` a partir de `X`.",
+          "Usar funciones generadoras de momentos para obtener medias y varianzas, identificar la distribución de una suma de variables independientes y deducir una cota de cola de Chernoff.",
+          "Encontrar la distribución de `g(X)` para `X` discreta y continua, usar la fórmula del cambio de variable y generar muestras por muestreo de transformada inversa."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Expected value, variance, the binomial, Poisson, exponential and normal distributions (Probability Foundations and Distributions modules of this course)",
+          "Python dictionaries, `fractions.Fraction`, `math.fsum` and seeded `random.Random`"
+        ],
+        "es": [
+          "Valor esperado, varianza y las distribuciones binomial, de Poisson, exponencial y normal (módulos Fundamentos de probabilidad y Distribuciones de este curso)",
+          "Diccionarios de Python, `fractions.Fraction`, `math.fsum` y `random.Random` con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A joint pmf `P(X = x, Y = y)` contains everything; marginals are row and column sums, conditionals are rows divided by their sum. Independence means EVERY cell equals the product of its marginals.",
+          "`Cov(X, Y) = E[XY] - E[X]E[Y]` and `Corr = Cov / (SD_X SD_Y)` in [-1, 1]. Variances add only for uncorrelated variables; otherwise add `2 Cov`. Correlation only measures LINEAR association.",
+          "`E[Y | X]` is a random variable (a function of `X`). The tower rule gives `E[Y] = E[E[Y | X]]`, and `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])` splits variance into within-group and between-group parts.",
+          "The MGF `M(t) = E[e^{tX}]` gives moments by differentiation at 0, turns sums of independent variables into products, and gives Chernoff bounds `P(X ≥ a) ≤ min_t M(t) e^{-ta}`.",
+          "For monotone `g`, `f_Y(y) = f_X(g⁻¹(y)) |d g⁻¹(y)/dy|`; via CDFs, `F_Y(y) = P(g(X) ≤ y)` works always. If `U` is uniform, `F⁻¹(U)` has CDF `F`: the basis of simulation."
+        ],
+        "es": [
+          "Una pmf conjunta `P(X = x, Y = y)` contiene todo; las marginales son sumas de filas y columnas, y las condicionales son filas divididas entre su suma. Independencia significa que CADA celda es igual al producto de sus marginales.",
+          "`Cov(X, Y) = E[XY] - E[X]E[Y]` y `Corr = Cov / (DE_X DE_Y)` en [-1, 1]. Las varianzas solo se suman para variables no correlacionadas; si no, hay que sumar `2 Cov`. La correlación solo mide asociación LINEAL.",
+          "`E[Y | X]` es una variable aleatoria (una función de `X`). La regla de la torre da `E[Y] = E[E[Y | X]]`, y `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])` divide la varianza en una parte dentro de los grupos y otra entre grupos.",
+          "La FGM `M(t) = E[e^{tX}]` da los momentos derivando en 0, convierte sumas de variables independientes en productos y da cotas de Chernoff `P(X ≥ a) ≤ min_t M(t) e^{-ta}`.",
+          "Para `g` monótona, `f_Y(y) = f_X(g⁻¹(y)) |d g⁻¹(y)/dy|`; con funciones de distribución, `F_Y(y) = P(g(X) ≤ y)` funciona siempre. Si `U` es uniforme, `F⁻¹(U)` tiene distribución `F`: la base de la simulación."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding variances of quantities that move together, such as the load of two servers behind the same traffic. With correlation 0.9 the SD of the total is about 40% larger than the independent formula says.",
+          "Concluding independence from a correlation of 0. `Y = X²` with `X` symmetric has zero correlation and is completely determined by `X`.",
+          "Writing `E[g(X)] = g(E[X])`. It holds for linear `g` only; for `1/X`, `X²` or `log X` the two differ (Jensen's inequality), which is why the mean of a ratio is not the ratio of means.",
+          "Forgetting the Jacobian when transforming a density: substituting `g⁻¹(y)` into `f_X` without the factor `|d g⁻¹/dy|` gives something that does not even integrate to 1."
+        ],
+        "es": [
+          "Sumar varianzas de cantidades que se mueven juntas, como la carga de dos servidores detrás del mismo tráfico. Con correlación 0.9, la DE del total es cerca de un 40% mayor que lo que dice la fórmula para independientes.",
+          "Concluir independencia a partir de una correlación 0. `Y = X²` con `X` simétrica tiene correlación cero y está completamente determinada por `X`.",
+          "Escribir `E[g(X)] = g(E[X])`. Solo vale para `g` lineal; para `1/X`, `X²` o `log X` ambas cosas difieren (desigualdad de Jensen), y por eso la media de un cociente no es el cociente de las medias.",
+          "Olvidar el jacobiano al transformar una densidad: sustituir `g⁻¹(y)` en `f_X` sin el factor `|d g⁻¹/dy|` da algo que ni siquiera integra 1."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for two fair dice, build the joint pmf of `S = sum` and `D = |difference|` with `Fraction`, print both marginals and find one cell that proves `S` and `D` are dependent.",
+          "Core: in the main program, change the request distribution to `{1: 1/4, 5: 1/2, 9: 1/4}` (same mean, larger variance). Predict with the law of total variance how `Var(X)` changes, then confirm exactly and by simulation.",
+          "Core: two services' latencies have SD 40 and 30 ms and correlation ρ. Write a function for the SD of their sum and of their difference, and find the ρ at which the difference is LESS variable than either service alone.",
+          "Core: derive the MGF of a geometric number of attempts `P(N = k) = (1-p)^(k-1) p` and use numerical derivatives at 0 to check `E[N] = 1/p` and `Var(N) = (1-p)/p²` for `p = 0.2`.",
+          "Stretch: generate Pareto latencies with `x_m / U^(1/α)` by inverse transform for `α = 1.5` and `α = 3`. Compare sample means of 10,000 draws across five seeds and explain from `E[X]` and `Var(X)` why one is far less stable."
+        ],
+        "es": [
+          "Calentamiento: para dos dados justos, construye con `Fraction` la pmf conjunta de `S = suma` y `D = |diferencia|`, imprime ambas marginales y encuentra una celda que demuestre que `S` y `D` son dependientes.",
+          "Núcleo: en el programa principal, cambia la distribución de peticiones a `{1: 1/4, 5: 1/2, 9: 1/4}` (misma media, mayor varianza). Predice con la ley de la varianza total cómo cambia `Var(X)` y luego confírmalo de forma exacta y con simulación.",
+          "Núcleo: las latencias de dos servicios tienen DE de 40 y 30 ms y correlación ρ. Escribe una función para la DE de su suma y de su diferencia, y encuentra el ρ a partir del cual la diferencia es MENOS variable que cualquiera de los dos servicios por separado.",
+          "Núcleo: deduce la FGM de un número geométrico de intentos `P(N = k) = (1-p)^(k-1) p` y usa derivadas numéricas en 0 para comprobar `E[N] = 1/p` y `Var(N) = (1-p)/p²` con `p = 0.2`.",
+          "Extensión: genera latencias de Pareto con `x_m / U^(1/α)` por transformada inversa para `α = 1.5` y `α = 3`. Compara las medias muestrales de 10,000 valores con cinco semillas y explica a partir de `E[X]` y `Var(X)` por qué una es mucho menos estable."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two servers sit behind the same load balancer. Why is the SD of their combined CPU load not `sqrt(SD₁² + SD₂²)`, and which way is it off?",
+          "Give a pair of random variables with correlation 0 that are not independent, and say what correlation fails to see.",
+          "A batch has a random number `N` of jobs, each taking time with mean μ and variance σ². Where do the two terms of `Var(total) = E[N]σ² + Var(N)μ²` come from?",
+          "Why does the MGF make it easy to find the distribution of a sum of independent variables, when the pmf or density of the sum requires a convolution?"
+        ],
+        "es": [
+          "Dos servidores están detrás del mismo balanceador de carga. ¿Por qué la DE de su carga de CPU combinada no es `sqrt(DE₁² + DE₂²)`, y hacia qué lado se equivoca?",
+          "Da un par de variables aleatorias con correlación 0 que no sean independientes, y di qué es lo que la correlación no ve.",
+          "Un lote tiene un número aleatorio `N` de trabajos, cada uno con tiempo de media μ y varianza σ². ¿De dónde salen los dos términos de `Var(total) = E[N]σ² + Var(N)μ²`?",
+          "¿Por qué la FGM facilita encontrar la distribución de una suma de variables independientes, cuando la pmf o la densidad de la suma requiere una convolución?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Joint and Marginal Distributions",
+            "es": "Distribuciones conjuntas y marginales"
+          },
+          "definition": {
+            "en": "The joint distribution of `X` and `Y` gives the probability of every pair of values, `P(X = x, Y = y)` (or a joint density). The marginal distribution of `X` sums (or integrates) the joint over `y`; the conditional distribution `P(Y = y | X = x)` divides the row for `x` by its marginal. `X` and `Y` are independent when the joint equals the product of the marginals everywhere.",
+            "es": "La distribución conjunta de `X` e `Y` da la probabilidad de cada par de valores, `P(X = x, Y = y)` (o una densidad conjunta). La distribución marginal de `X` suma (o integra) la conjunta sobre `y`; la distribución condicional `P(Y = y | X = x)` divide la fila de `x` entre su marginal. `X` e `Y` son independientes cuando la conjunta es igual al producto de las marginales en todas partes."
+          }
+        },
+        {
+          "term": {
+            "en": "Covariance and Correlation",
+            "es": "Covarianza y correlación"
+          },
+          "definition": {
+            "en": "`Cov(X, Y) = E[(X - μ_X)(Y - μ_Y)] = E[XY] - E[X]E[Y]` measures how two variables move together; `Corr(X, Y) = Cov / (σ_X σ_Y)` rescales it to [-1, 1], with ±1 only for exact linear relations. Covariance makes the variance of a sum `Var X + Var Y + 2 Cov(X, Y)`. Independent variables have covariance 0, but not conversely.",
+            "es": "`Cov(X, Y) = E[(X - μ_X)(Y - μ_Y)] = E[XY] - E[X]E[Y]` mide cómo se mueven juntas dos variables; `Corr(X, Y) = Cov / (σ_X σ_Y)` la reescala a [-1, 1], con ±1 solo para relaciones lineales exactas. Por la covarianza, la varianza de una suma es `Var X + Var Y + 2 Cov(X, Y)`. Las variables independientes tienen covarianza 0, pero no al revés."
+          }
+        },
+        {
+          "term": {
+            "en": "Conditional Expectation",
+            "es": "Esperanza condicional"
+          },
+          "definition": {
+            "en": "`E[Y | X = x]` is the mean of the conditional distribution of `Y` given `X = x`; as a function of `X` it is a random variable `E[Y | X]`. It satisfies the tower rule `E[E[Y | X]] = E[Y]` and the law of total variance `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])`, and it is the function of `X` with the smallest mean squared error for predicting `Y`.",
+            "es": "`E[Y | X = x]` es la media de la distribución condicional de `Y` dado `X = x`; como función de `X` es una variable aleatoria `E[Y | X]`. Cumple la regla de la torre `E[E[Y | X]] = E[Y]` y la ley de la varianza total `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])`, y es la función de `X` con el menor error cuadrático medio para predecir `Y`."
+          }
+        },
+        {
+          "term": {
+            "en": "Moment Generating Functions",
+            "es": "Funciones generadoras de momentos"
+          },
+          "definition": {
+            "en": "The moment generating function of `X` is `M_X(t) = E[e^{tX}]`, defined for `t` near 0. Its derivatives at 0 are the moments: `M'(0) = E[X]`, `M''(0) = E[X²]`. For independent `X` and `Y`, `M_{X+Y}(t) = M_X(t) M_Y(t)`, and an MGF that exists near 0 determines the distribution uniquely. Markov's inequality applied to `e^{tX}` gives Chernoff bounds.",
+            "es": "La función generadora de momentos de `X` es `M_X(t) = E[e^{tX}]`, definida para `t` cerca de 0. Sus derivadas en 0 son los momentos: `M'(0) = E[X]`, `M''(0) = E[X²]`. Para `X` e `Y` independientes, `M_{X+Y}(t) = M_X(t) M_Y(t)`, y una FGM que existe cerca de 0 determina la distribución de forma única. La desigualdad de Markov aplicada a `e^{tX}` da las cotas de Chernoff."
+          }
+        },
+        {
+          "term": {
+            "en": "Transformations of Random Variables",
+            "es": "Transformaciones de variables aleatorias"
+          },
+          "definition": {
+            "en": "If `Y = g(X)`, the distribution of `Y` follows from `X`: for discrete `X` add the probabilities of all `x` with `g(x) = y`; in general use `F_Y(y) = P(g(X) ≤ y)`, and for monotone differentiable `g` the density is `f_Y(y) = f_X(g⁻¹(y)) |d g⁻¹(y)/dy|`. Sums of independent variables have the convolution of the densities. Inverse-transform sampling uses `X = F⁻¹(U)` with `U` uniform.",
+            "es": "Si `Y = g(X)`, la distribución de `Y` se deduce de la de `X`: para `X` discreta suma las probabilidades de todos los `x` con `g(x) = y`; en general usa `F_Y(y) = P(g(X) ≤ y)`, y para `g` monótona y derivable la densidad es `f_Y(y) = f_X(g⁻¹(y)) |d g⁻¹(y)/dy|`. Las sumas de variables independientes tienen como densidad la convolución de las densidades. El muestreo por transformada inversa usa `X = F⁻¹(U)` con `U` uniforme."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Grinstead and Snell, Introduction to Probability (free PDF, Dartmouth)",
+            "es": "Grinstead y Snell, Introduction to Probability (PDF gratuito, Dartmouth, en inglés)"
+          },
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+        },
+        {
+          "label": {
+            "en": "MIT 18.05 Introduction to Probability and Statistics: readings on joint distributions and covariance",
+            "es": "MIT 18.05 Introducción a la probabilidad y la estadística: lecturas sobre distribuciones conjuntas y covarianza (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        },
+        {
+          "label": {
+            "en": "Seeing Theory: Probability Distributions (interactive)",
+            "es": "Seeing Theory: distribuciones de probabilidad (interactivo, en inglés)"
+          },
+          "url": "https://seeing-theory.brown.edu/probability-distributions/index.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: random, including how its distributions are generated",
+            "es": "Documentación de Python: random, incluido cómo se generan sus distribuciones (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/random.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "`X` and `Y` each take three values. Their joint table has `P(X=1, Y=1) = 0.2`, `P(X=1) = 0.5` and `P(Y=1) = 0.4`. What can you conclude?",
+            "es": "`X` e `Y` toman tres valores cada una. Su tabla conjunta tiene `P(X=1, Y=1) = 0.2`, `P(X=1) = 0.5` y `P(Y=1) = 0.4`. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "This cell is consistent with independence, but you must check every cell",
+              "X and Y are independent",
+              "X and Y are dependent",
+              "The table is invalid"
+            ],
+            "es": [
+              "Esta celda es compatible con la independencia, pero hay que revisar todas las celdas",
+              "X e Y son independientes",
+              "X e Y son dependientes",
+              "La tabla no es válida"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`0.5 × 0.4 = 0.2`, so this cell matches the product of the marginals. Independence requires that EVERY cell does; one matching cell proves nothing about the other eight. Dependence, on the other hand, needs only ONE cell that fails.",
+            "es": "`0.5 × 0.4 = 0.2`, así que esta celda coincide con el producto de las marginales. La independencia exige que lo haga CADA celda; una celda que coincide no dice nada de las otras ocho. La dependencia, en cambio, solo necesita UNA celda que falle."
+          }
+        },
+        {
+          "question": {
+            "en": "Two servers each have load SD 30 and their loads have correlation 0.5. What is the SD of the total load?",
+            "es": "Dos servidores tienen cada uno una carga con DE 30, y sus cargas tienen correlación 0.5. ¿Cuál es la DE de la carga total?"
+          },
+          "options": {
+            "en": [
+              "60",
+              "About 42",
+              "About 52",
+              "30"
+            ],
+            "es": [
+              "60",
+              "Cerca de 42",
+              "Cerca de 52",
+              "30"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`Var = 30² + 30² + 2 × 0.5 × 30 × 30 = 2700`, and `sqrt(2700) ≈ 52`. Ignoring the covariance gives 42 (the independent case); 60 would need correlation 1.",
+            "es": "`Var = 30² + 30² + 2 × 0.5 × 30 × 30 = 2700`, y `sqrt(2700) ≈ 52`. Ignorar la covarianza da 42 (el caso independiente); 60 requeriría correlación 1."
+          }
+        },
+        {
+          "question": {
+            "en": "`X` is uniform on {-1, 0, 1} and `Y = X²`. Which statement is true?",
+            "es": "`X` es uniforme en {-1, 0, 1} e `Y = X²`. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "Cov(X, Y) is negative",
+              "Cov(X, Y) = 0, so X and Y are independent",
+              "Corr(X, Y) = 1 because Y is a function of X",
+              "Cov(X, Y) = 0 but X and Y are dependent"
+            ],
+            "es": [
+              "Cov(X, Y) es negativa",
+              "Cov(X, Y) = 0, así que X e Y son independientes",
+              "Corr(X, Y) = 1 porque Y es función de X",
+              "Cov(X, Y) = 0, pero X e Y son dependientes"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`E[XY] = E[X³] = 0` and `E[X] = 0`, so the covariance is 0. Yet knowing `X` tells you `Y` exactly. Correlation measures only the linear part of a relationship; correlation ±1 needs an exact LINEAR function.",
+            "es": "`E[XY] = E[X³] = 0` y `E[X] = 0`, así que la covarianza es 0. Sin embargo, conocer `X` te dice `Y` exactamente. La correlación solo mide la parte lineal de una relación; una correlación ±1 requiere una función LINEAL exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "A batch has `N` jobs with `E[N] = 4`; each job takes 3 s on average, independently of `N`. What is the expected batch time?",
+            "es": "Un lote tiene `N` trabajos con `E[N] = 4`; cada trabajo tarda 3 s en promedio, de forma independiente de `N`. ¿Cuál es el tiempo esperado del lote?"
+          },
+          "options": {
+            "en": [
+              "7 s",
+              "12 s",
+              "3 s",
+              "It cannot be computed without the distribution of N"
+            ],
+            "es": [
+              "7 s",
+              "12 s",
+              "3 s",
+              "No se puede calcular sin la distribución de N"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "By the tower rule, `E[S] = E[E[S | N]] = E[3N] = 3 E[N] = 12`. Only the mean of `N` is needed for the mean; the VARIANCE of the total would also need `Var(N)`.",
+            "es": "Por la regla de la torre, `E[S] = E[E[S | N]] = E[3N] = 3 E[N] = 12`. Para la media solo hace falta la media de `N`; la VARIANZA del total también necesitaría `Var(N)`."
+          }
+        },
+        {
+          "question": {
+            "en": "In the law of total variance `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])`, what does the second term measure?",
+            "es": "En la ley de la varianza total `Var(Y) = E[Var(Y | X)] + Var(E[Y | X])`, ¿qué mide el segundo término?"
+          },
+          "options": {
+            "en": [
+              "The covariance of X and Y",
+              "The average spread inside each group",
+              "How much the group means differ from each other (between-group variation)",
+              "The variance of X"
+            ],
+            "es": [
+              "La covarianza de X e Y",
+              "La dispersión promedio dentro de cada grupo",
+              "Cuánto difieren entre sí las medias de los grupos (variación entre grupos)",
+              "La varianza de X"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`E[Y | X]` is the group mean for each value of `X`, so its variance is the between-group part. `E[Var(Y | X)]` is the average within-group spread. This split reappears as SSB and SSW in ANOVA and as explained and residual variance in regression.",
+            "es": "`E[Y | X]` es la media del grupo para cada valor de `X`, así que su varianza es la parte entre grupos. `E[Var(Y | X)]` es la dispersión promedio dentro de los grupos. Esta división reaparece como SSB y SSW en el ANOVA y como varianza explicada y residual en la regresión."
+          }
+        },
+        {
+          "question": {
+            "en": "`X ~ Poisson(2)` and `Y ~ Poisson(3)` are independent. Using MGFs, what is the distribution of `X + Y`?",
+            "es": "`X ~ Poisson(2)` e `Y ~ Poisson(3)` son independientes. Usando FGM, ¿cuál es la distribución de `X + Y`?"
+          },
+          "options": {
+            "en": [
+              "Poisson(5)",
+              "Poisson(6)",
+              "Binomial(5, 0.5)",
+              "Normal(5, 5)"
+            ],
+            "es": [
+              "Poisson(5)",
+              "Poisson(6)",
+              "Binomial(5, 0.5)",
+              "Normal(5, 5)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`M_X(t) M_Y(t) = e^{2(e^t - 1)} e^{3(e^t - 1)} = e^{5(e^t - 1)}`, the MGF of Poisson(5), and an MGF determines the distribution. Multiplying the rates (6) is a common slip.",
+            "es": "`M_X(t) M_Y(t) = e^{2(e^t - 1)} e^{3(e^t - 1)} = e^{5(e^t - 1)}`, la FGM de una Poisson(5), y una FGM determina la distribución. Multiplicar las tasas (6) es un error común."
+          }
+        },
+        {
+          "question": {
+            "en": "`U` is uniform on (0, 1). Which transformation produces an exponential variable with mean 50?",
+            "es": "`U` es uniforme en (0, 1). ¿Qué transformación produce una variable exponencial con media 50?"
+          },
+          "options": {
+            "en": [
+              "`exp(50 * U)`",
+              "`50 * U`",
+              "`-log(U) / 50`",
+              "`-50 * log(1 - U)`"
+            ],
+            "es": [
+              "`exp(50 * U)`",
+              "`50 * U`",
+              "`-log(U) / 50`",
+              "`-50 * log(1 - U)`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The exponential CDF is `F(x) = 1 - e^{-x/50}`; solving `F(x) = u` gives `x = -50 log(1 - u)`. `-log(U)/50` is exponential with mean 1/50, not 50, and `50U` is uniform.",
+            "es": "La función de distribución exponencial es `F(x) = 1 - e^{-x/50}`; despejar `F(x) = u` da `x = -50 log(1 - u)`. `-log(U)/50` es exponencial con media 1/50, no 50, y `50U` es uniforme."
+          }
+        },
+        {
+          "question": {
+            "en": "`U` is uniform on (0, 1) and `Y = U²`. What is `P(Y ≤ 0.25)`?",
+            "es": "`U` es uniforme en (0, 1) e `Y = U²`. ¿Cuánto vale `P(Y ≤ 0.25)`?"
+          },
+          "options": {
+            "en": [
+              "0.25",
+              "0.5",
+              "0.0625",
+              "0.75"
+            ],
+            "es": [
+              "0.25",
+              "0.5",
+              "0.0625",
+              "0.75"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`P(U² ≤ 0.25) = P(U ≤ 0.5) = 0.5`. Squaring pushes values toward 0, so `Y` piles up near 0 with density `1/(2 sqrt(y))`. Working with the CDF avoids any Jacobian mistakes.",
+            "es": "`P(U² ≤ 0.25) = P(U ≤ 0.5) = 0.5`. Elevar al cuadrado empuja los valores hacia 0, así que `Y` se acumula cerca de 0 con densidad `1/(2 sqrt(y))`. Trabajar con la función de distribución evita errores con el jacobiano."
+          }
+        }
+      ]
+    },
+    "st-limit-theorems": {
+      "minutes": 130,
+      "prerequisites": [
+        "st-random-variables"
+      ],
+      "whyItMatters": {
+        "en": "Every estimate you report rests on a limit theorem. When you say a benchmark mean is accurate to ±2 ms, or that 1,068 runs are enough to measure a failure rate, or that a t-interval has 95% coverage, you are using the law of large numbers, the central limit theorem or a sampling distribution, usually without checking that its assumptions hold. The Distributions module showed both theorems by simulation; this module asks the questions a university course asks next. How fast does the average settle, with a guarantee rather than an approximation? When is n large enough for the normal approximation, and what goes wrong with skewed data? How do you get a standard error for a ratio or a log-odds? Why do small samples need t instead of z, and where do chi-square tests come from? And when does the bootstrap quietly give wrong answers?",
+        "es": "Cada estimación que reportas descansa sobre un teorema límite. Cuando dices que la media de un benchmark es precisa a ±2 ms, que 1,068 ejecuciones bastan para medir una tasa de fallas o que un intervalo t tiene 95% de cobertura, estás usando la ley de los grandes números, el teorema central del límite o una distribución muestral, normalmente sin comprobar que se cumplan sus supuestos. El módulo Distribuciones mostró ambos teoremas con simulaciones; este módulo hace las preguntas que un curso universitario hace después. ¿Qué tan rápido se estabiliza el promedio, con una garantía y no con una aproximación? ¿Cuándo es n lo bastante grande para la aproximación normal y qué falla con datos asimétricos? ¿Cómo obtienes el error estándar de un cociente o de un logaritmo de momios? ¿Por qué las muestras pequeñas necesitan t en lugar de z y de dónde salen las pruebas chi cuadrado? ¿Y cuándo el bootstrap da respuestas equivocadas sin avisar?"
+      },
+      "objectives": {
+        "en": [
+          "State and apply the Markov, Chebyshev and Hoeffding inequalities, use them to prove the weak law of large numbers, and compute guaranteed sample sizes.",
+          "Judge when the normal approximation is adequate: apply the continuity correction to counts, see how skewness slows convergence, and read the Berry–Esseen bound.",
+          "Use the delta method to get standard errors and confidence intervals for functions of estimates such as `1/mean`, log-odds and ratios, and recognise when it fails.",
+          "Explain where the chi-square, t and F distributions come from, compute their tail probabilities, use t critical values for small samples and run a chi-square goodness-of-fit test.",
+          "Estimate bootstrap standard errors and bias, compare percentile and basic intervals, recognise statistics for which the bootstrap fails, and run a permutation test for correlation with a valid p-value."
+        ],
+        "es": [
+          "Enunciar y aplicar las desigualdades de Markov, Chebyshev y Hoeffding, usarlas para demostrar la ley débil de los grandes números y calcular tamaños de muestra garantizados.",
+          "Juzgar cuándo basta la aproximación normal: aplicar la corrección por continuidad a conteos, ver cómo la asimetría frena la convergencia y leer la cota de Berry–Esseen.",
+          "Usar el método delta para obtener errores estándar e intervalos de confianza de funciones de estimaciones como `1/media`, el logaritmo de los momios y cocientes, y reconocer cuándo falla.",
+          "Explicar de dónde salen las distribuciones chi cuadrado, t y F, calcular sus probabilidades de cola, usar valores críticos t con muestras pequeñas y hacer una prueba chi cuadrado de bondad de ajuste.",
+          "Estimar el error estándar y el sesgo con bootstrap, comparar los intervalos percentil y básico, reconocer estadísticos para los que el bootstrap falla y hacer una prueba de permutación para la correlación con un valor p válido."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The law of large numbers, the CLT, standard errors and confidence intervals (Distributions and Estimation modules), and MGFs (Joint Distributions and Moments module)",
+          "Python functions, `math.lgamma`, `math.fsum`, `statistics.NormalDist` and seeded `random.Random`"
+        ],
+        "es": [
+          "La ley de los grandes números, el TCL, los errores estándar y los intervalos de confianza (módulos Distribuciones y Estimación), y las FGM (módulo Distribuciones conjuntas y momentos)",
+          "Funciones de Python, `math.lgamma`, `math.fsum`, `statistics.NormalDist` y `random.Random` con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Markov `P(X ≥ a) ≤ E[X]/a` needs only a mean; Chebyshev `P(|X - μ| ≥ kσ) ≤ 1/k²` needs a variance; Hoeffding `P(|X̄ - μ| ≥ ε) ≤ 2e^{-2nε²}` needs bounded data and decays exponentially. All three hold for EVERY n, unlike the CLT.",
+          "The CLT is a statement about the limit. For counts, use the continuity correction; for skewed data, the tails converge slowly (Berry–Esseen error is of order `1/sqrt(n)` times the skewness), so 'n = 30' is not a law.",
+          "Delta method: `SE(g(θ̂)) ≈ |g'(θ)| SE(θ̂)`. It turns one standard error into another (throughput from latency, log-odds from a rate) and fails when `g'(θ) = 0` or the estimate is far from normal.",
+          "With normal data, `(n-1)s²/σ² ~ χ²_{n-1}`, `(X̄ - μ)/(s/sqrt(n)) ~ t_{n-1}` and a ratio of two scaled variances is F. Using z instead of t with n = 5 gives 88% coverage for a '95%' interval.",
+          "The bootstrap estimates the sampling distribution by resampling the data; it works for smooth statistics like means and medians, fails for extremes like the maximum, and needs enough data. A permutation p-value is `(1 + #extreme) / (1 + B)`."
+        ],
+        "es": [
+          "Markov `P(X ≥ a) ≤ E[X]/a` solo necesita una media; Chebyshev `P(|X - μ| ≥ kσ) ≤ 1/k²` necesita una varianza; Hoeffding `P(|X̄ - μ| ≥ ε) ≤ 2e^{-2nε²}` necesita datos acotados y decae exponencialmente. Las tres valen para TODO n, a diferencia del TCL.",
+          "El TCL es una afirmación sobre el límite. Para conteos usa la corrección por continuidad; con datos asimétricos las colas convergen lento (el error de Berry–Esseen es del orden de `1/sqrt(n)` por la asimetría), así que 'n = 30' no es una ley.",
+          "Método delta: `EE(g(θ̂)) ≈ |g'(θ)| EE(θ̂)`. Convierte un error estándar en otro (el rendimiento a partir de la latencia, el logaritmo de los momios a partir de una tasa) y falla cuando `g'(θ) = 0` o la estimación está lejos de ser normal.",
+          "Con datos normales, `(n-1)s²/σ² ~ χ²_{n-1}`, `(X̄ - μ)/(s/sqrt(n)) ~ t_{n-1}` y un cociente de dos varianzas escaladas es F. Usar z en lugar de t con n = 5 da 88% de cobertura para un intervalo 'del 95%'.",
+          "El bootstrap estima la distribución muestral remuestreando los datos; funciona para estadísticos suaves como medias y medianas, falla para extremos como el máximo y necesita suficientes datos. Un valor p de permutación es `(1 + #extremos) / (1 + B)`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating 'n ≥ 30' as a guarantee that the normal approximation is fine. With heavily skewed latencies the tail areas of a nominal 5% test can still be off by 20% or more at n = 30.",
+          "Using `z = 1.96` with a handful of measurements. With n = 5 the correct t value is 2.776, and the z-interval misses the true mean about one time in eight instead of one in twenty.",
+          "Applying the first-order delta method where the derivative is 0 or the function is very curved over the uncertainty range; the SE it reports can be wildly optimistic.",
+          "Reporting a permutation or bootstrap p-value of exactly 0. With B resamples the smallest honest p-value is `1/(B + 1)`; anything smaller is not supported by the computation."
+        ],
+        "es": [
+          "Tomar 'n ≥ 30' como garantía de que la aproximación normal está bien. Con latencias muy asimétricas, las áreas de cola de una prueba nominal del 5% pueden seguir desviadas un 20% o más con n = 30.",
+          "Usar `z = 1.96` con un puñado de mediciones. Con n = 5 el valor t correcto es 2.776, y el intervalo z no atrapa la media verdadera más o menos una de cada ocho veces en lugar de una de cada veinte.",
+          "Aplicar el método delta de primer orden donde la derivada es 0 o la función es muy curva en el rango de incertidumbre; el EE que reporta puede ser exageradamente optimista.",
+          "Reportar un valor p de permutación o de bootstrap exactamente igual a 0. Con B remuestreos, el valor p honesto más pequeño es `1/(B + 1)`; algo menor no está respaldado por el cálculo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a die roll (mean 3.5, variance 35/12), compute the Markov bound for `P(X ≥ 6)` and the Chebyshev bound for `P(|X - 3.5| ≥ 2.5)`, and compare each with the exact probability.",
+          "Core: extend the main program to report the Hoeffding and CLT sample sizes for tolerances of 1, 2 and 5 points, and explain why the ratio between them does not depend on the tolerance.",
+          "Core: with the Erlang CDF from the CLT example, find the smallest n for which both tails of a nominal 5% one-sided test for exponential means are within 0.045 to 0.055.",
+          "Core: use the delta method to build a 95% CI for the ratio of two independent mean latencies (`SE² ≈ (SE_a/m_b)² + (m_a SE_b/m_b²)²`) and check its coverage with a seeded simulation of 2,000 studies.",
+          "Stretch: run a chi-square goodness-of-fit test of 600 seeded `rng.randrange(6)` die rolls against the uniform distribution 1,000 times with different seeds, and check that the p-values are roughly uniform (about 5% below 0.05)."
+        ],
+        "es": [
+          "Calentamiento: para un dado (media 3.5, varianza 35/12), calcula la cota de Markov para `P(X ≥ 6)` y la de Chebyshev para `P(|X - 3.5| ≥ 2.5)`, y compara cada una con la probabilidad exacta.",
+          "Núcleo: extiende el programa principal para que reporte los tamaños de muestra de Hoeffding y del TCL con tolerancias de 1, 2 y 5 puntos, y explica por qué la razón entre ambos no depende de la tolerancia.",
+          "Núcleo: con la función de distribución de Erlang del ejemplo del TCL, encuentra el n más pequeño para el que ambas colas de una prueba unilateral nominal del 5% para medias de exponenciales queden entre 0.045 y 0.055.",
+          "Núcleo: usa el método delta para construir un IC del 95% para el cociente de dos latencias medias independientes (`EE² ≈ (EE_a/m_b)² + (m_a EE_b/m_b²)²`) y comprueba su cobertura con una simulación con semilla de 2,000 estudios.",
+          "Extensión: haz 1,000 veces, con semillas distintas, una prueba chi cuadrado de bondad de ajuste de 600 tiradas de dado con `rng.randrange(6)` contra la distribución uniforme, y comprueba que los valores p son más o menos uniformes (cerca de 5% por debajo de 0.05)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Chebyshev says 5,556 runs are enough to estimate a rate within ±3 points 95% of the time, the CLT says 1,068. Are both right? When would you trust which?",
+          "Why do confidence intervals built from 5 measurements need a t critical value instead of 1.96, and what happens to the difference as n grows?",
+          "You estimated mean latency 50 ms with SE 3 ms. What is the approximate SE of the throughput `1000/latency` in requests per second, and which method gives it?",
+          "Why does the bootstrap work for the median of 200 latencies but fail for their maximum?"
+        ],
+        "es": [
+          "Chebyshev dice que 5,556 ejecuciones bastan para estimar una tasa con ±3 puntos el 95% de las veces, y el TCL dice que 1,068. ¿Ambos tienen razón? ¿Cuándo confiarías en cada uno?",
+          "¿Por qué los intervalos de confianza construidos con 5 mediciones necesitan un valor crítico t en lugar de 1.96, y qué pasa con la diferencia cuando n crece?",
+          "Estimaste una latencia media de 50 ms con EE de 3 ms. ¿Cuál es el EE aproximado del rendimiento `1000/latencia` en peticiones por segundo, y qué método lo da?",
+          "¿Por qué el bootstrap funciona para la mediana de 200 latencias pero falla para su máximo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Concentration Inequalities",
+            "es": "Desigualdades de concentración"
+          },
+          "definition": {
+            "en": "Bounds on how far a random variable can stray from its mean that hold for every sample size. Markov: `P(X ≥ a) ≤ E[X]/a` for `X ≥ 0`. Chebyshev: `P(|X - μ| ≥ kσ) ≤ 1/k²`. Hoeffding: for n independent values in [0, 1], `P(|X̄ - μ| ≥ ε) ≤ 2 exp(-2nε²)`. Chebyshev applied to `X̄` proves the weak law of large numbers.",
+            "es": "Cotas sobre cuánto puede alejarse una variable aleatoria de su media que valen para cualquier tamaño de muestra. Markov: `P(X ≥ a) ≤ E[X]/a` para `X ≥ 0`. Chebyshev: `P(|X - μ| ≥ kσ) ≤ 1/k²`. Hoeffding: para n valores independientes en [0, 1], `P(|X̄ - μ| ≥ ε) ≤ 2 exp(-2nε²)`. Chebyshev aplicada a `X̄` demuestra la ley débil de los grandes números."
+          }
+        },
+        {
+          "term": {
+            "en": "The CLT in Depth",
+            "es": "El TCL a fondo"
+          },
+          "definition": {
+            "en": "The central limit theorem says `(X̄ - μ)/(σ/sqrt(n))` converges in distribution to Normal(0, 1) for independent, identically distributed values with finite variance. In practice the quality of the approximation depends on n and on skewness; the Berry–Esseen theorem bounds the CDF error by `C ρ/(σ³ sqrt(n))` with `ρ = E|X - μ|³` and `C < 0.48`. For integer counts, the continuity correction adds or subtracts 0.5.",
+            "es": "El teorema central del límite dice que `(X̄ - μ)/(σ/sqrt(n))` converge en distribución a una Normal(0, 1) para valores independientes e idénticamente distribuidos con varianza finita. En la práctica, la calidad de la aproximación depende de n y de la asimetría; el teorema de Berry–Esseen acota el error en la función de distribución por `C ρ/(σ³ sqrt(n))` con `ρ = E|X - μ|³` y `C < 0.48`. Para conteos enteros, la corrección por continuidad suma o resta 0.5."
+          }
+        },
+        {
+          "term": {
+            "en": "The Delta Method",
+            "es": "El método delta"
+          },
+          "definition": {
+            "en": "If an estimate `θ̂` is approximately Normal(θ, SE²) and `g` is differentiable with `g'(θ) ≠ 0`, then `g(θ̂)` is approximately Normal(g(θ), (g'(θ) SE)²). It is a first-order Taylor expansion of `g` around `θ`, and it gives standard errors for transformed estimates such as reciprocals, logarithms, log-odds and ratios.",
+            "es": "Si una estimación `θ̂` es aproximadamente Normal(θ, EE²) y `g` es derivable con `g'(θ) ≠ 0`, entonces `g(θ̂)` es aproximadamente Normal(g(θ), (g'(θ) EE)²). Es una expansión de Taylor de primer orden de `g` alrededor de `θ`, y da errores estándar para estimaciones transformadas como recíprocos, logaritmos, logaritmos de momios y cocientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Chi-Square, t and F Distributions",
+            "es": "Distribuciones chi cuadrado, t y F"
+          },
+          "definition": {
+            "en": "A chi-square variable with k degrees of freedom is a sum of k squared independent standard normals; for normal data `(n-1)s²/σ² ~ χ²_{n-1}`. Student's t with k df is `Z / sqrt(χ²_k/k)`, the distribution of a mean standardised by an estimated SD. F with (d1, d2) df is a ratio of two independent scaled chi-squares, used to compare variances and in ANOVA and regression.",
+            "es": "Una variable chi cuadrado con k grados de libertad es una suma de k normales estándar independientes al cuadrado; para datos normales `(n-1)s²/σ² ~ χ²_{n-1}`. La t de Student con k gl es `Z / sqrt(χ²_k/k)`, la distribución de una media estandarizada con una DE estimada. La F con (d1, d2) gl es un cociente de dos chi cuadrado independientes escaladas, que se usa para comparar varianzas y en ANOVA y regresión."
+          }
+        },
+        {
+          "term": {
+            "en": "Resampling in Depth",
+            "es": "Remuestreo a fondo"
+          },
+          "definition": {
+            "en": "The bootstrap approximates the sampling distribution of a statistic by recomputing it on resamples drawn with replacement from the data, giving standard errors, bias estimates and percentile or basic intervals. Permutation tests compute a null distribution by shuffling labels; with B shuffles the p-value is `(1 + #extreme)/(1 + B)`. The bootstrap fails for statistics that depend on extremes, such as the maximum.",
+            "es": "El bootstrap aproxima la distribución muestral de un estadístico recalculándolo en remuestras con reemplazo de los datos, y da errores estándar, estimaciones del sesgo e intervalos percentil o básicos. Las pruebas de permutación calculan una distribución nula barajando etiquetas; con B permutaciones, el valor p es `(1 + #extremos)/(1 + B)`. El bootstrap falla con estadísticos que dependen de los extremos, como el máximo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT 18.05 Introduction to Probability and Statistics: readings (CLT, t, chi-square, bootstrap)",
+            "es": "MIT 18.05 Introducción a la probabilidad y la estadística: lecturas (TCL, t, chi cuadrado, bootstrap) (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        },
+        {
+          "label": {
+            "en": "NIST/SEMATECH e-Handbook of Statistical Methods",
+            "es": "Manual electrónico de métodos estadísticos NIST/SEMATECH (en inglés)"
+          },
+          "url": "https://www.itl.nist.gov/div898/handbook/"
+        },
+        {
+          "label": {
+            "en": "StatLect: digital textbook on probability and mathematical statistics",
+            "es": "StatLect: libro digital de probabilidad y estadística matemática (en inglés)"
+          },
+          "url": "https://www.statlect.com/"
+        },
+        {
+          "label": {
+            "en": "OpenIntro Statistics (free textbook)",
+            "es": "OpenIntro Statistics (libro gratuito, en inglés)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Response times have mean 200 ms and nothing else is known about them. What does Markov's inequality say about `P(X ≥ 1000 ms)`?",
+            "es": "Los tiempos de respuesta tienen media 200 ms y no se sabe nada más de ellos. ¿Qué dice la desigualdad de Markov sobre `P(X ≥ 1000 ms)`?"
+          },
+          "options": {
+            "en": [
+              "It is at most 0.2",
+              "It is exactly 0.2",
+              "It is at most 0.05",
+              "Nothing, without the variance"
+            ],
+            "es": [
+              "Es a lo sumo 0.2",
+              "Es exactamente 0.2",
+              "Es a lo sumo 0.05",
+              "Nada, sin la varianza"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Markov needs only non-negativity and the mean: `P(X ≥ a) ≤ E[X]/a = 200/1000 = 0.2`. It is an upper bound, usually loose (for exponential times the truth is about 0.007), but it holds for every distribution.",
+            "es": "Markov solo necesita que la variable no sea negativa y la media: `P(X ≥ a) ≤ E[X]/a = 200/1000 = 0.2`. Es una cota superior, normalmente holgada (para tiempos exponenciales el valor verdadero es cerca de 0.007), pero vale para cualquier distribución."
+          }
+        },
+        {
+          "question": {
+            "en": "For ANY distribution with finite variance, at most what fraction of values lies 3 or more SDs from the mean?",
+            "es": "Para CUALQUIER distribución con varianza finita, ¿a lo sumo qué fracción de los valores está a 3 o más DE de la media?"
+          },
+          "options": {
+            "en": [
+              "1/3",
+              "0.3%",
+              "5%",
+              "1/9, about 11%"
+            ],
+            "es": [
+              "1/3",
+              "0.3%",
+              "5%",
+              "1/9, cerca de 11%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Chebyshev: `P(|X - μ| ≥ kσ) ≤ 1/k² = 1/9`. The famous 0.3% is for the normal distribution only; a heavy-tailed or bimodal distribution can put far more mass out there.",
+            "es": "Chebyshev: `P(|X - μ| ≥ kσ) ≤ 1/k² = 1/9`. El famoso 0.3% es solo para la distribución normal; una distribución de cola pesada o bimodal puede poner mucha más masa allá."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Hoeffding's inequality give much smaller sample sizes than Chebyshev for estimating a failure rate?",
+            "es": "¿Por qué la desigualdad de Hoeffding da tamaños de muestra mucho menores que Chebyshev para estimar una tasa de fallas?"
+          },
+          "options": {
+            "en": [
+              "It assumes the data are normal",
+              "It uses boundedness of 0/1 data and its bound decays exponentially in n, not like 1/n",
+              "It is an approximation, not a bound",
+              "It only applies to large n"
+            ],
+            "es": [
+              "Supone que los datos son normales",
+              "Usa que los datos 0/1 están acotados y su cota decae exponencialmente en n, no como 1/n",
+              "Es una aproximación, no una cota",
+              "Solo se aplica con n grande"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hoeffding's `2e^{-2nε²}` uses the fact that each value lies in [0, 1], which is much more information than a variance, and the bound falls exponentially, so the needed n grows like `log(1/δ)` instead of `1/δ`. It is still a rigorous bound for every n.",
+            "es": "El `2e^{-2nε²}` de Hoeffding usa que cada valor está en [0, 1], lo cual es mucha más información que una varianza, y la cota cae exponencialmente, así que el n necesario crece como `log(1/δ)` en lugar de `1/δ`. Sigue siendo una cota rigurosa para todo n."
+          }
+        },
+        {
+          "question": {
+            "en": "You approximate `P(X ≤ 8)` for `X ~ Binomial(40, 0.2)` with a normal. What value do you standardise with the continuity correction?",
+            "es": "Aproximas `P(X ≤ 8)` para `X ~ Binomial(40, 0.2)` con una normal. ¿Qué valor estandarizas con la corrección por continuidad?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "8.5",
+              "7.5",
+              "9"
+            ],
+            "es": [
+              "8",
+              "8.5",
+              "7.5",
+              "9"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The count 8 stands for the interval [7.5, 8.5] on the continuous scale, so `P(X ≤ 8)` becomes `P(Y ≤ 8.5)`. Without the correction the approximation gives 0.500 instead of the exact 0.593; with it, 0.578.",
+            "es": "El conteo 8 representa el intervalo [7.5, 8.5] en la escala continua, así que `P(X ≤ 8)` se vuelve `P(Y ≤ 8.5)`. Sin la corrección la aproximación da 0.500 en lugar del valor exacto 0.593; con ella, 0.578."
+          }
+        },
+        {
+          "question": {
+            "en": "A conversion rate is estimated as 0.12 from 1,500 users. What is the delta-method SE of the log-odds `log(p/(1-p))`?",
+            "es": "Una tasa de conversión se estima en 0.12 con 1,500 usuarios. ¿Cuál es el EE del logaritmo de los momios `log(p/(1-p))` según el método delta?"
+          },
+          "options": {
+            "en": [
+              "About 0.12",
+              "About 0.008",
+              "About 0.080",
+              "About 0.80"
+            ],
+            "es": [
+              "Cerca de 0.12",
+              "Cerca de 0.008",
+              "Cerca de 0.080",
+              "Cerca de 0.80"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`g'(p) = 1/(p(1-p))` and `SE(p̂) = sqrt(p(1-p)/n)`, so `SE = 1/sqrt(n p (1-p)) = 1/sqrt(1500 × 0.12 × 0.88) ≈ 0.0795`. 0.008 is the SE of `p̂` itself.",
+            "es": "`g'(p) = 1/(p(1-p))` y `EE(p̂) = sqrt(p(1-p)/n)`, así que `EE = 1/sqrt(n p (1-p)) = 1/sqrt(1500 × 0.12 × 0.88) ≈ 0.0795`. 0.008 es el EE del propio `p̂`."
+          }
+        },
+        {
+          "question": {
+            "en": "You have 5 measurements from a normal population and build `mean ± 1.96 s/sqrt(5)`. About how often does this interval cover the true mean?",
+            "es": "Tienes 5 mediciones de una población normal y construyes `media ± 1.96 s/sqrt(5)`. ¿Más o menos con qué frecuencia este intervalo atrapa la media verdadera?"
+          },
+          "options": {
+            "en": [
+              "About 88% of the time",
+              "95% of the time",
+              "About 99% of the time",
+              "About 50% of the time"
+            ],
+            "es": [
+              "Cerca del 88% de las veces",
+              "El 95% de las veces",
+              "Cerca del 99% de las veces",
+              "Cerca del 50% de las veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Standardising by the estimated `s` gives a t distribution with 4 df, whose 97.5% point is 2.776, not 1.96. Using 1.96 makes the interval too narrow: coverage is about 88%. As n grows, t approaches z.",
+            "es": "Estandarizar con la `s` estimada da una distribución t con 4 gl, cuyo punto del 97.5% es 2.776, no 1.96. Usar 1.96 hace el intervalo demasiado angosto: la cobertura es de cerca del 88%. Cuando n crece, t se acerca a z."
+          }
+        },
+        {
+          "question": {
+            "en": "A chi-square goodness-of-fit test of 8 hash buckets against the uniform distribution has how many degrees of freedom?",
+            "es": "Una prueba chi cuadrado de bondad de ajuste de 8 cubetas de hash contra la distribución uniforme tiene ¿cuántos grados de libertad?"
+          },
+          "options": {
+            "en": [
+              "It depends on the number of keys",
+              "8",
+              "1",
+              "7"
+            ],
+            "es": [
+              "Depende del número de llaves",
+              "8",
+              "1",
+              "7"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With k categories and fully specified expected proportions, df = k - 1 = 7: the counts must add up to the total, so only 7 are free. Estimating parameters from the data would remove one more df per parameter.",
+            "es": "Con k categorías y proporciones esperadas totalmente especificadas, gl = k - 1 = 7: los conteos deben sumar el total, así que solo 7 son libres. Estimar parámetros con los datos quitaría un gl más por cada parámetro."
+          }
+        },
+        {
+          "question": {
+            "en": "A permutation test with B = 4,000 shuffles finds no shuffle as extreme as the observed statistic. Which p-value should you report?",
+            "es": "Una prueba de permutación con B = 4,000 permutaciones no encuentra ninguna tan extrema como el estadístico observado. ¿Qué valor p debes reportar?"
+          },
+          "options": {
+            "en": [
+              "1/4001, about 0.00025",
+              "0",
+              "1/4000 exactly, 0.00025, and call it exact",
+              "0.05"
+            ],
+            "es": [
+              "1/4001, cerca de 0.00025",
+              "0",
+              "1/4000 exacto, 0.00025, y llamarlo exacto",
+              "0.05"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The observed labelling is one of the possible labellings, so the honest Monte Carlo p-value is `(1 + 0)/(1 + 4000)`. A p-value of 0 claims more than 4,000 shuffles can show, and it breaks multiple-testing corrections.",
+            "es": "El etiquetado observado es uno de los etiquetados posibles, así que el valor p honesto por Monte Carlo es `(1 + 0)/(1 + 4000)`. Un valor p de 0 afirma más de lo que 4,000 permutaciones pueden mostrar, y rompe las correcciones por comparaciones múltiples."
+          }
+        }
+      ]
+    },
+    "st-regression": {
+      "minutes": 130,
+      "prerequisites": [
+        "st-limit-theorems",
+        "la-systems"
+      ],
+      "whyItMatters": {
+        "en": "Most questions engineers ask of data are regression questions: how much slower does a page get per extra KB, how much of the cloud bill is storage once usage is held fixed, which cache configuration really lowers latency, how quickly does the risk of a rollback grow with the size of a deploy. The Machine Learning course fits such models to predict; a statistics course fits them to explain and to decide, which needs more: standard errors and tests for each coefficient, honest intervals for a single new case, checks that the model's assumptions hold, and an understanding of when a coefficient means what you think it means. This module builds all of it from scratch on top of the sampling distributions of the previous module and the elimination you wrote in Linear Algebra, so every number a statistics package prints has a line of code behind it.",
+        "es": "La mayoría de las preguntas que los ingenieros le hacen a los datos son preguntas de regresión: cuánto más lenta se vuelve una página por cada KB extra, cuánto de la factura de la nube es almacenamiento una vez que el uso queda fijo, qué configuración de caché baja de verdad la latencia, qué tan rápido crece el riesgo de revertir un despliegue con su tamaño. El curso de Aprendizaje automático ajusta estos modelos para predecir; un curso de estadística los ajusta para explicar y decidir, lo que exige más: errores estándar y pruebas para cada coeficiente, intervalos honestos para un caso nuevo, comprobar que se cumplan los supuestos del modelo y entender cuándo un coeficiente significa lo que crees. Este módulo construye todo eso desde cero sobre las distribuciones muestrales del módulo anterior y la eliminación que escribiste en Álgebra lineal, para que cada número que imprime un paquete estadístico tenga una línea de código detrás."
+      },
+      "objectives": {
+        "en": [
+          "Fit a least-squares line, interpret R², and test and build confidence intervals for the slope and intercept with the t distribution.",
+          "Distinguish a confidence interval for the mean response from a prediction interval for one new observation, and recognise extrapolation.",
+          "Fit multiple regression through the normal equations, interpret coefficients 'holding the others fixed', use dummy variables, and explain omitted-variable bias and collinearity.",
+          "Diagnose a fit with residual patterns, leverage, standardised residuals and Cook's distance, and decide what to do about influential points, curvature and non-constant variance.",
+          "Run a one-way ANOVA with its F test and Bonferroni post-hoc comparisons, and fit a logistic regression by Newton's method, reporting odds ratios with Wald and likelihood-ratio tests."
+        ],
+        "es": [
+          "Ajustar una recta por mínimos cuadrados, interpretar R², y hacer pruebas e intervalos de confianza para la pendiente y la ordenada con la distribución t.",
+          "Distinguir un intervalo de confianza para la respuesta media de un intervalo de predicción para una observación nueva, y reconocer la extrapolación.",
+          "Ajustar una regresión múltiple con las ecuaciones normales, interpretar los coeficientes 'manteniendo fijos los demás', usar variables indicadoras y explicar el sesgo por variable omitida y la colinealidad.",
+          "Diagnosticar un ajuste con patrones de residuos, apalancamiento, residuos estandarizados y distancia de Cook, y decidir qué hacer con puntos influyentes, curvatura y varianza no constante.",
+          "Hacer un ANOVA de un factor con su prueba F y comparaciones posteriores de Bonferroni, y ajustar una regresión logística con el método de Newton, reportando razones de momios con pruebas de Wald y de razón de verosimilitudes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The t, chi-square and F distributions (Limit Theorems module), covariance and conditional expectation (Joint Distributions module)",
+          "Gaussian elimination and matrix products (Systems of Equations module of Linear Algebra for CS), Python lists and functions"
+        ],
+        "es": [
+          "Las distribuciones t, chi cuadrado y F (módulo Teoremas límite), la covarianza y la esperanza condicional (módulo Distribuciones conjuntas)",
+          "Eliminación gaussiana y productos de matrices (módulo Sistemas de ecuaciones de Álgebra lineal para computación), listas y funciones de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Least squares gives `b1 = Sxy/Sxx` and `b0 = ȳ - b1 x̄`; with residual SD `s`, `SE(b1) = s/sqrt(Sxx)` and `(b1 - β1)/SE ~ t_{n-2}`. R² is the share of variance explained, and equals r² in simple regression.",
+          "A CI for the mean response at `x0` shrinks with n; a prediction interval for one new case adds the irreducible scatter (`1 +` under the square root) and never shrinks below about `±2s`. Both widen away from `x̄`.",
+          "In multiple regression `b = (XᵀX)⁻¹Xᵀy`; each slope is a partial effect with the other predictors held fixed. Leaving out a correlated predictor biases the others; exactly collinear columns make `XᵀX` singular.",
+          "Check residuals, not just R²: patterns mean a wrong model, fans mean non-constant variance, and a point with high leverage and a large residual (Cook's D near or above 1) can move the whole fit.",
+          "ANOVA splits SST into between-group SSB and within-group SSW; `F = (SSB/(k-1))/(SSW/(N-k))` tests 'all means equal'. Logistic regression models log-odds linearly; `e^{b1}` is the odds ratio per unit of x."
+        ],
+        "es": [
+          "Mínimos cuadrados da `b1 = Sxy/Sxx` y `b0 = ȳ - b1 x̄`; con DE residual `s`, `EE(b1) = s/sqrt(Sxx)` y `(b1 - β1)/EE ~ t_{n-2}`. R² es la fracción de la varianza explicada, y es igual a r² en la regresión simple.",
+          "Un IC para la respuesta media en `x0` se achica con n; un intervalo de predicción para un caso nuevo agrega la dispersión irreducible (el `1 +` bajo la raíz) y nunca baja de unos `±2s`. Ambos se ensanchan lejos de `x̄`.",
+          "En regresión múltiple `b = (XᵀX)⁻¹Xᵀy`; cada pendiente es un efecto parcial con los demás predictores fijos. Omitir un predictor correlacionado sesga a los demás; columnas exactamente colineales vuelven singular a `XᵀX`.",
+          "Revisa los residuos, no solo el R²: los patrones indican un modelo equivocado, los abanicos indican varianza no constante, y un punto con alto apalancamiento y un residuo grande (D de Cook cerca de 1 o más) puede mover todo el ajuste.",
+          "El ANOVA divide SST en SSB entre grupos y SSW dentro de los grupos; `F = (SSB/(k-1))/(SSW/(N-k))` prueba 'todas las medias son iguales'. La regresión logística modela linealmente el logaritmo de los momios; `e^{b1}` es la razón de momios por unidad de x."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading a regression coefficient as a causal effect. Without randomisation, a slope describes how y differs between cases with different x, confounders included.",
+          "Reporting a confidence interval for the mean when someone asks how long THEIR next build will take. A single case needs the much wider prediction interval.",
+          "Judging a model by R² alone. A straight line through clearly curved data can have R² = 0.95, and a perfectly adequate model of noisy data can have R² = 0.3.",
+          "Running many pairwise t-tests instead of an ANOVA followed by corrected comparisons; with 5 groups there are 10 pairs and the chance of a false 'significant' pair grows accordingly."
+        ],
+        "es": [
+          "Leer un coeficiente de regresión como un efecto causal. Sin aleatorización, una pendiente describe cómo difiere y entre casos con distinto x, confusores incluidos.",
+          "Reportar un intervalo de confianza para la media cuando alguien pregunta cuánto tardará SU próxima compilación. Un solo caso necesita el intervalo de predicción, mucho más ancho.",
+          "Juzgar un modelo solo por su R². Una recta trazada por datos claramente curvos puede tener R² = 0.95, y un modelo perfectamente adecuado de datos ruidosos puede tener R² = 0.3.",
+          "Hacer muchas pruebas t por pares en lugar de un ANOVA seguido de comparaciones corregidas; con 5 grupos hay 10 pares y la probabilidad de un par 'significativo' falso crece en consecuencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, fit the least-squares line through (1, 2), (2, 3), (3, 5), (4, 6) and compute R². Then check your numbers with the first example's formulas.",
+          "Core: in the main program, drop the `tests` predictor and refit. Compare R², the residual SD and the `files` coefficient, and explain the change with omitted-variable bias.",
+          "Core: in the diagnostics example, add a second high-leverage user at 55 tabs with 2,400 MB (in line with the others). Recompute leverage and Cook's distance and explain why a point can have high leverage without being influential.",
+          "Core: run the ANOVA example with a fourth configuration whose 6 latencies you invent, then decide which pairs differ using Bonferroni with 6 comparisons. How does the threshold change?",
+          "Stretch: add a second predictor (`tests_failed_last_week`) to the logistic regression with invented data, extend Newton's method to a 3×3 system using the elimination from the multiple-regression example, and report both odds ratios with 95% CIs."
+        ],
+        "es": [
+          "Calentamiento: a mano, ajusta la recta de mínimos cuadrados que pasa por (1, 2), (2, 3), (3, 5), (4, 6) y calcula R². Luego comprueba tus números con las fórmulas del primer ejemplo.",
+          "Núcleo: en el programa principal, quita el predictor `tests` y vuelve a ajustar. Compara R², la DE residual y el coeficiente de `files`, y explica el cambio con el sesgo por variable omitida.",
+          "Núcleo: en el ejemplo de diagnóstico, agrega un segundo usuario con alto apalancamiento: 55 pestañas con 2,400 MB (en línea con los demás). Recalcula el apalancamiento y la distancia de Cook y explica por qué un punto puede tener alto apalancamiento sin ser influyente.",
+          "Núcleo: corre el ejemplo de ANOVA con una cuarta configuración cuyas 6 latencias inventes, y decide qué pares difieren usando Bonferroni con 6 comparaciones. ¿Cómo cambia el umbral?",
+          "Extensión: agrega un segundo predictor (`tests_failed_last_week`) a la regresión logística con datos inventados, extiende el método de Newton a un sistema de 3×3 usando la eliminación del ejemplo de regresión múltiple y reporta ambas razones de momios con IC del 95%."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A build-time model predicts 20.1 minutes for a new build. Why is the 95% interval for that build (16.9 to 23.2) so much wider than the interval for the mean build time with those inputs (19.2 to 20.9)?",
+          "Your model of the cloud bill gives vCPU a slope of 42.75 without storage and 35.97 with it. Which number answers 'how much does one more thousand vCPU-hours cost?', and why do they differ?",
+          "A data point has leverage 0.89 and a standardised residual of -3.2. What does each number say, and what would you do about the point?",
+          "A logistic regression gives `b1 = 0.8755` per 100 changed lines. Explain what `e^{0.8755} = 2.40` means to a release manager, and why it is not 'the probability of rollback increases by 2.4'."
+        ],
+        "es": [
+          "Un modelo de tiempo de compilación predice 20.1 minutos para una compilación nueva. ¿Por qué el intervalo del 95% para esa compilación (16.9 a 23.2) es mucho más ancho que el intervalo para el tiempo medio de compilación con esas entradas (19.2 a 20.9)?",
+          "Tu modelo de la factura de la nube da a vCPU una pendiente de 42.75 sin almacenamiento y de 35.97 con él. ¿Qué número responde '¿cuánto cuestan mil horas de vCPU más?', y por qué difieren?",
+          "Un dato tiene apalancamiento 0.89 y un residuo estandarizado de -3.2. ¿Qué dice cada número y qué harías con ese punto?",
+          "Una regresión logística da `b1 = 0.8755` por cada 100 líneas cambiadas. Explica a una responsable de lanzamientos qué significa `e^{0.8755} = 2.40`, y por qué no es 'la probabilidad de revertir aumenta 2.4'."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Least Squares and Coefficient Inference",
+            "es": "Mínimos cuadrados e inferencia sobre coeficientes"
+          },
+          "definition": {
+            "en": "Least squares chooses the line `ŷ = b0 + b1 x` that minimises the sum of squared residuals: `b1 = Sxy/Sxx`, `b0 = ȳ - b1 x̄`. Under the model `y = β0 + β1 x + ε` with independent normal errors of SD σ, `(b1 - β1)/SE(b1)` follows a t distribution with n - 2 df, where `SE(b1) = s/sqrt(Sxx)` and `s² = SSE/(n - 2)`; this gives tests and confidence intervals for the slope.",
+            "es": "Mínimos cuadrados elige la recta `ŷ = b0 + b1 x` que minimiza la suma de los residuos al cuadrado: `b1 = Sxy/Sxx`, `b0 = ȳ - b1 x̄`. Bajo el modelo `y = β0 + β1 x + ε` con errores normales independientes de DE σ, `(b1 - β1)/EE(b1)` sigue una distribución t con n - 2 gl, donde `EE(b1) = s/sqrt(Sxx)` y `s² = SSE/(n - 2)`; esto da pruebas e intervalos de confianza para la pendiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Multiple Regression",
+            "es": "Regresión múltiple"
+          },
+          "definition": {
+            "en": "A linear model with several predictors, `y = β0 + β1 x1 + ... + βk xk + ε`, fitted by solving the normal equations `XᵀX b = Xᵀy`. Each coefficient is the expected change in y per unit of its predictor with the others held fixed. Categorical predictors enter as 0/1 dummy variables relative to a baseline. Correlated predictors make coefficients unstable, and omitting one biases the others.",
+            "es": "Un modelo lineal con varios predictores, `y = β0 + β1 x1 + ... + βk xk + ε`, ajustado resolviendo las ecuaciones normales `XᵀX b = Xᵀy`. Cada coeficiente es el cambio esperado en y por unidad de su predictor manteniendo fijos los demás. Los predictores categóricos entran como variables indicadoras 0/1 respecto de una categoría base. Los predictores correlacionados vuelven inestables los coeficientes, y omitir uno sesga a los demás."
+          }
+        },
+        {
+          "term": {
+            "en": "Residual Diagnostics",
+            "es": "Diagnóstico de residuos"
+          },
+          "definition": {
+            "en": "Checks of a fitted model through its residuals `e_i = y_i - ŷ_i`: patterns against x or ŷ reveal curvature, growing spread reveals non-constant variance, and outliers show up as large standardised residuals `e_i/(s sqrt(1 - h_ii))`. The leverage `h_ii` measures how unusual a point's x is, and Cook's distance combines leverage and residual into a measure of how much the fit changes without the point.",
+            "es": "Comprobaciones de un modelo ajustado a través de sus residuos `e_i = y_i - ŷ_i`: los patrones frente a x o ŷ revelan curvatura, la dispersión creciente revela varianza no constante, y los valores atípicos aparecen como residuos estandarizados grandes `e_i/(s sqrt(1 - h_ii))`. El apalancamiento `h_ii` mide qué tan inusual es el x de un punto, y la distancia de Cook combina apalancamiento y residuo en una medida de cuánto cambia el ajuste sin ese punto."
+          }
+        },
+        {
+          "term": {
+            "en": "One-Way ANOVA",
+            "es": "ANOVA de un factor"
+          },
+          "definition": {
+            "en": "Analysis of variance compares the means of k groups by splitting the total sum of squares into a between-group part SSB and a within-group part SSW. Under the null hypothesis that all group means are equal (with normal errors of equal variance), `F = (SSB/(k-1)) / (SSW/(N-k))` follows an F distribution with (k - 1, N - k) df. It is equivalent to regression on k - 1 dummy variables.",
+            "es": "El análisis de varianza compara las medias de k grupos dividiendo la suma total de cuadrados en una parte entre grupos SSB y una parte dentro de los grupos SSW. Bajo la hipótesis nula de que todas las medias son iguales (con errores normales de igual varianza), `F = (SSB/(k-1)) / (SSW/(N-k))` sigue una distribución F con (k - 1, N - k) gl. Es equivalente a una regresión con k - 1 variables indicadoras."
+          }
+        },
+        {
+          "term": {
+            "en": "Logistic Regression",
+            "es": "Regresión logística"
+          },
+          "definition": {
+            "en": "A model for a 0/1 outcome in which the log-odds are linear in the predictors: `log(p/(1-p)) = β0 + β1 x`, so `p = 1/(1 + e^{-(β0 + β1 x)})`. It is fitted by maximum likelihood, usually with Newton's method (iteratively reweighted least squares). `e^{β1}` is the odds ratio for a one-unit increase in x; Wald tests use `b/SE` and likelihood-ratio tests compare deviances.",
+            "es": "Un modelo para un resultado 0/1 en el que el logaritmo de los momios es lineal en los predictores: `log(p/(1-p)) = β0 + β1 x`, así que `p = 1/(1 + e^{-(β0 + β1 x)})`. Se ajusta por máxima verosimilitud, normalmente con el método de Newton (mínimos cuadrados reponderados iterativamente). `e^{β1}` es la razón de momios cuando x aumenta una unidad; las pruebas de Wald usan `b/EE` y las de razón de verosimilitudes comparan devianzas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Introduction to Modern Statistics (OpenIntro): regression, multiple and logistic regression chapters",
+            "es": "Introduction to Modern Statistics (OpenIntro): capítulos de regresión, regresión múltiple y logística (en inglés)"
+          },
+          "url": "https://openintro-ims.netlify.app/"
+        },
+        {
+          "label": {
+            "en": "Gelman, Hill and Vehtari, Regression and Other Stories (free PDF)",
+            "es": "Gelman, Hill y Vehtari, Regression and Other Stories (PDF gratuito, en inglés)"
+          },
+          "url": "https://users.aalto.fi/~ave/ROS.pdf"
+        },
+        {
+          "label": {
+            "en": "NIST/SEMATECH e-Handbook: Process Modeling",
+            "es": "Manual electrónico NIST/SEMATECH: modelación de procesos (en inglés)"
+          },
+          "url": "https://www.itl.nist.gov/div898/handbook/pmd/pmd.htm"
+        },
+        {
+          "label": {
+            "en": "MIT 18.650 Statistics for Applications (lecture videos and slides)",
+            "es": "MIT 18.650 Estadística para aplicaciones (videos y diapositivas de clase, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A simple regression on 12 points has slope 0.85 with SE 0.026. Which critical value gives the 95% CI for the slope?",
+            "es": "Una regresión simple con 12 puntos tiene pendiente 0.85 con EE 0.026. ¿Qué valor crítico da el IC del 95% para la pendiente?"
+          },
+          "options": {
+            "en": [
+              "The t value with 10 df, about 2.23",
+              "1.96 from the normal",
+              "The t value with 11 df, about 2.20",
+              "The t value with 12 df, about 2.18"
+            ],
+            "es": [
+              "El valor t con 10 gl, cerca de 2.23",
+              "1.96 de la normal",
+              "El valor t con 11 gl, cerca de 2.20",
+              "El valor t con 12 gl, cerca de 2.18"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Two parameters (intercept and slope) are estimated, so the residual SD has n - 2 = 10 degrees of freedom and the slope's t statistic follows t₁₀. With few points the difference from 1.96 matters.",
+            "es": "Se estiman dos parámetros (ordenada y pendiente), así que la DE residual tiene n - 2 = 10 grados de libertad y el estadístico t de la pendiente sigue una t₁₀. Con pocos puntos la diferencia con 1.96 importa."
+          }
+        },
+        {
+          "question": {
+            "en": "At the same x0, how does a 95% prediction interval for one new observation compare with a 95% CI for the mean response?",
+            "es": "En el mismo x0, ¿cómo se compara un intervalo de predicción del 95% para una observación nueva con un IC del 95% para la respuesta media?"
+          },
+          "options": {
+            "en": [
+              "It is wider only when x0 is outside the data",
+              "It is narrower, because it is about one case",
+              "They are identical",
+              "It is wider, because it adds the scatter of a single case around the line"
+            ],
+            "es": [
+              "Es más ancho solo cuando x0 está fuera de los datos",
+              "Es más angosto, porque se trata de un solo caso",
+              "Son idénticos",
+              "Es más ancho, porque agrega la dispersión de un solo caso alrededor de la recta"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The prediction SE is `s sqrt(1 + 1/n + (x0 - x̄)²/Sxx)`, the mean-response SE the same without the `1`. More data shrinks the mean-response CI toward 0 width, but a single new case keeps its own noise σ.",
+            "es": "El EE de predicción es `s sqrt(1 + 1/n + (x0 - x̄)²/Sxx)`, y el de la respuesta media es igual pero sin el `1`. Con más datos el IC de la respuesta media se achica hacia ancho 0, pero un caso nuevo conserva su propio ruido σ."
+          }
+        },
+        {
+          "question": {
+            "en": "In `bill = 194.8 + 35.97 vCPU + 23.48 TB + 73.62 US`, what does 23.48 mean?",
+            "es": "En `factura = 194.8 + 35.97 vCPU + 23.48 TB + 73.62 US`, ¿qué significa 23.48?"
+          },
+          "options": {
+            "en": [
+              "The expected extra dollars per extra TB for teams with the same vCPU usage and region",
+              "The dollars per TB averaged over all teams, ignoring vCPU",
+              "The correlation between storage and the bill",
+              "The bill of a team with 1 TB and nothing else"
+            ],
+            "es": [
+              "Los dólares extra esperados por cada TB adicional, para equipos con el mismo uso de vCPU y la misma región",
+              "Los dólares por TB promediados sobre todos los equipos, ignorando vCPU",
+              "La correlación entre almacenamiento y factura",
+              "La factura de un equipo con 1 TB y nada más"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A multiple-regression slope is a partial effect: the change in the prediction when that predictor moves by 1 and the others are held fixed. A simple regression of the bill on TB alone would give a different, confounded number.",
+            "es": "Una pendiente de regresión múltiple es un efecto parcial: el cambio en la predicción cuando ese predictor aumenta 1 y los demás quedan fijos. Una regresión simple de la factura solo sobre TB daría otro número, contaminado por confusión."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a model include `is_mobile` but not both `is_mobile` and `is_desktop` (when every user is exactly one of the two) alongside an intercept?",
+            "es": "¿Por qué un modelo puede incluir `is_mobile` pero no `is_mobile` e `is_desktop` a la vez (cuando cada usuario es exactamente uno de los dos) junto con una ordenada al origen?"
+          },
+          "options": {
+            "en": [
+              "It would double the sample size",
+              "Dummies cannot be used with an intercept",
+              "The two dummies add up to the intercept column, so XᵀX is singular",
+              "Desktop users must be removed from the data"
+            ],
+            "es": [
+              "Duplicaría el tamaño de la muestra",
+              "Las indicadoras no se pueden usar con una ordenada al origen",
+              "Las dos indicadoras suman la columna de la ordenada, así que XᵀX es singular",
+              "Hay que quitar a los usuarios de escritorio de los datos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`is_mobile + is_desktop = 1` for every row, exactly the intercept column: perfect collinearity, so infinitely many coefficient vectors fit equally well. With k categories you use k - 1 dummies and the left-out category becomes the baseline.",
+            "es": "`is_mobile + is_desktop = 1` en cada fila, exactamente la columna de la ordenada: colinealidad perfecta, así que infinitos vectores de coeficientes ajustan igual de bien. Con k categorías se usan k - 1 indicadoras y la categoría que queda fuera es la base."
+          }
+        },
+        {
+          "question": {
+            "en": "A point has leverage 0.89, far above the others, and Cook's distance 38. What does that mean?",
+            "es": "Un punto tiene apalancamiento 0.89, muy por encima de los demás, y distancia de Cook 38. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The model's R² is too low",
+              "It must be a data-entry error and should be deleted",
+              "It has a large residual but no influence",
+              "Its x is extreme AND the fit changes a lot without it; investigate it and report both fits"
+            ],
+            "es": [
+              "El R² del modelo es demasiado bajo",
+              "Debe ser un error de captura y hay que borrarlo",
+              "Tiene un residuo grande pero ninguna influencia",
+              "Su x es extremo Y el ajuste cambia mucho sin él; investígalo y reporta ambos ajustes"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Leverage says the point's x is far from the rest; Cook's D says removing it moves the fitted coefficients a lot. Influence is not proof of error: check the data, and if it is real, the model may simply not apply out there.",
+            "es": "El apalancamiento dice que el x del punto está lejos del resto; la D de Cook dice que quitarlo mueve mucho los coeficientes ajustados. La influencia no prueba un error: revisa los datos y, si es real, puede que el modelo simplemente no aplique en esa zona."
+          }
+        },
+        {
+          "question": {
+            "en": "A straight line fitted to clearly curved data has R² = 0.95. Which diagnostic reveals the problem?",
+            "es": "Una recta ajustada a datos claramente curvos tiene R² = 0.95. ¿Qué diagnóstico revela el problema?"
+          },
+          "options": {
+            "en": [
+              "R² itself, because it is below 0.99",
+              "A systematic pattern in the residuals, such as + + + - - - - - - + + +",
+              "The p-value of the slope",
+              "The number of data points"
+            ],
+            "es": [
+              "El propio R², porque es menor que 0.99",
+              "Un patrón sistemático en los residuos, como + + + - - - - - - + + +",
+              "El valor p de la pendiente",
+              "El número de datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Runs of positive then negative then positive residuals mean the line is above the curve in the middle and below it at the ends. R² and the slope's p-value can both look excellent for a wrong model.",
+            "es": "Rachas de residuos positivos, luego negativos y luego positivos significan que la recta queda por encima de la curva en el centro y por debajo en los extremos. El R² y el valor p de la pendiente pueden verse excelentes para un modelo equivocado."
+          }
+        },
+        {
+          "question": {
+            "en": "A one-way ANOVA of 3 groups with 6 observations each gives F = 22.15. How many degrees of freedom does the F test have?",
+            "es": "Un ANOVA de un factor con 3 grupos de 6 observaciones cada uno da F = 22.15. ¿Cuántos grados de libertad tiene la prueba F?"
+          },
+          "options": {
+            "en": [
+              "(2, 17)",
+              "(3, 18)",
+              "(2, 15)",
+              "(3, 15)"
+            ],
+            "es": [
+              "(2, 17)",
+              "(3, 18)",
+              "(2, 15)",
+              "(3, 15)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Between groups: k - 1 = 2. Within groups: N - k = 18 - 3 = 15, because each group's mean uses up one degree of freedom. Together they add up to N - 1 = 17, the df of the total.",
+            "es": "Entre grupos: k - 1 = 2. Dentro de los grupos: N - k = 18 - 3 = 15, porque la media de cada grupo consume un grado de libertad. Juntos suman N - 1 = 17, los gl del total."
+          }
+        },
+        {
+          "question": {
+            "en": "A logistic regression has slope `b1 = 0.8755` per 100 lines. What happens to the ODDS of a rollback when a deploy grows by 100 lines?",
+            "es": "Una regresión logística tiene pendiente `b1 = 0.8755` por cada 100 líneas. ¿Qué pasa con los MOMIOS de revertir cuando un despliegue crece 100 líneas?"
+          },
+          "options": {
+            "en": [
+              "They are multiplied by e^0.8755 ≈ 2.40",
+              "They increase by 0.8755",
+              "The probability increases by 87.55 points",
+              "They are multiplied by 0.8755"
+            ],
+            "es": [
+              "Se multiplican por e^0.8755 ≈ 2.40",
+              "Aumentan 0.8755",
+              "La probabilidad aumenta 87.55 puntos",
+              "Se multiplican por 0.8755"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The model is linear in the log-odds, so +1 unit of x adds `b1` to the log-odds and multiplies the odds by `e^{b1}`. The change in PROBABILITY depends on where you start: from 4% to 9% at small deploys, much more in the middle of the curve.",
+            "es": "El modelo es lineal en el logaritmo de los momios, así que +1 unidad de x suma `b1` al logaritmo de los momios y multiplica los momios por `e^{b1}`. El cambio en la PROBABILIDAD depende del punto de partida: de 4% a 9% en despliegues pequeños, mucho más en el centro de la curva."
+          }
+        }
+      ]
+    },
+    "st-bayesian-design": {
+      "minutes": 130,
+      "prerequisites": [
+        "st-regression"
+      ],
+      "whyItMatters": {
+        "en": "Everything so far has been frequentist: parameters are fixed, data are random, and probabilities describe what would happen over repeated samples. Product teams, ML engineers and scientists increasingly also want the Bayesian answer to the question they actually ask: given what we saw, how likely is it that B is better, and how much do we lose if we are wrong? A complete statistics education needs both views and the ability to translate between them: MAP estimates are regularised MLEs, conjugate priors are pseudo-counts, and credible and confidence intervals often agree numerically while meaning different things. Just as important is the design side: an analysis cannot rescue an experiment that was too small, badly randomised or tested twenty metrics without correction. This module covers both and ends with a capstone that takes one experiment from sample-size calculation to a written decision.",
+        "es": "Todo hasta ahora ha sido frecuentista: los parámetros son fijos, los datos son aleatorios y las probabilidades describen lo que pasaría en muestras repetidas. Los equipos de producto, los ingenieros de aprendizaje automático y los científicos quieren cada vez más también la respuesta bayesiana a la pregunta que de verdad hacen: con lo que vimos, ¿qué tan probable es que B sea mejor, y cuánto perdemos si nos equivocamos? Una formación estadística completa necesita ambas visiones y la capacidad de traducir entre ellas: las estimaciones MAP son MLE regularizadas, las distribuciones a priori conjugadas son pseudoconteos, y los intervalos de credibilidad y de confianza a menudo coinciden numéricamente aunque significan cosas distintas. Igual de importante es el lado del diseño: ningún análisis puede rescatar un experimento demasiado pequeño, mal aleatorizado o que probó veinte métricas sin corrección. Este módulo cubre ambos y termina con un proyecto final que lleva un experimento desde el cálculo del tamaño de muestra hasta una decisión por escrito."
+      },
+      "objectives": {
+        "en": [
+          "Update Beta and Gamma priors with binomial and Poisson data, read posterior means, credible intervals and posterior predictive probabilities, and explain the prior as pseudo-counts.",
+          "Compute MLE and MAP estimates in closed form and numerically, relate MAP with a normal prior to shrinkage and regularisation, and explain why MAP depends on the parameterisation.",
+          "Run a Bayesian A/B test: exact P(B > A), credible intervals, Monte Carlo checks and expected loss, and explain how the prior and the sample size affect the conclusion.",
+          "Design an experiment: compute the sample size for a target power, check power and false-positive rate by simulation, use pairing or blocking to reduce variance, and verify randomisation balance.",
+          "Control errors across many tests with Bonferroni, Holm and Benjamini–Hochberg, explain FWER versus FDR, and apply all of it in an end-to-end experiment report."
+        ],
+        "es": [
+          "Actualizar distribuciones a priori Beta y Gamma con datos binomiales y de Poisson, leer medias a posteriori, intervalos de credibilidad y probabilidades predictivas a posteriori, y explicar la distribución a priori como pseudoconteos.",
+          "Calcular estimaciones MLE y MAP en forma cerrada y numérica, relacionar el MAP con una distribución a priori normal con la contracción y la regularización, y explicar por qué el MAP depende de la parametrización.",
+          "Hacer una prueba A/B bayesiana: P(B > A) exacta, intervalos de credibilidad, comprobaciones por Monte Carlo y pérdida esperada, y explicar cómo afectan la distribución a priori y el tamaño de muestra a la conclusión.",
+          "Diseñar un experimento: calcular el tamaño de muestra para una potencia objetivo, comprobar por simulación la potencia y la tasa de falsos positivos, usar emparejamiento o bloques para reducir la varianza y verificar el equilibrio de la aleatorización.",
+          "Controlar los errores entre muchas pruebas con Bonferroni, Holm y Benjamini–Hochberg, explicar FWER frente a FDR y aplicarlo todo en el informe completo de un experimento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Bayes' theorem, the binomial and Poisson distributions, A/B tests, p-values and power (earlier modules of this course), and maximum likelihood from the Logistic Regression topic",
+          "Python functions and closures, `math.lgamma`, `bisect`, `statistics.NormalDist` and seeded `random.Random`"
+        ],
+        "es": [
+          "El teorema de Bayes, las distribuciones binomial y de Poisson, las pruebas A/B, los valores p y la potencia (módulos anteriores de este curso), y la máxima verosimilitud del tema de Regresión logística",
+          "Funciones y clausuras de Python, `math.lgamma`, `bisect`, `statistics.NormalDist` y `random.Random` con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Beta(a, b) prior + k successes in n trials = Beta(a + k, b + n - k) posterior; Gamma(α, β) + counts = Gamma(α + Σx, β + n). The prior acts like `a + b` (or β) earlier observations, and the posterior mean is a weighted average of prior mean and data.",
+          "MLE maximises the likelihood; MAP maximises likelihood × prior. A flat prior gives MAP = MLE; a normal prior on a mean shrinks it toward the prior mean like ridge regression. Posterior means and credible intervals use the whole posterior, not just its peak.",
+          "Bayesian A/B testing reports `P(B > A | data)` and the expected loss of each choice; with flat priors and lots of data the numbers sit close to the frequentist ones, but they answer a different question and are not immune to peeking.",
+          "Design decides power: n per arm scales with `1/effect²`, so halving the detectable effect needs 4× the users. Simulate power before running, pair or block to remove known variation, and check that randomisation balanced the covariates.",
+          "Bonferroni and Holm control the family-wise error rate P(any false discovery); Benjamini–Hochberg controls the expected share of false discoveries (FDR) and keeps much more power when many effects are real."
+        ],
+        "es": [
+          "A priori Beta(a, b) + k éxitos en n ensayos = a posteriori Beta(a + k, b + n - k); Gamma(α, β) + conteos = Gamma(α + Σx, β + n). La distribución a priori actúa como `a + b` (o β) observaciones previas, y la media a posteriori es un promedio ponderado de la media a priori y los datos.",
+          "La MLE maximiza la verosimilitud; el MAP maximiza verosimilitud × a priori. Una a priori plana da MAP = MLE; una a priori normal sobre una media la contrae hacia la media a priori como la regresión ridge. Las medias a posteriori y los intervalos de credibilidad usan toda la distribución a posteriori, no solo su pico.",
+          "La prueba A/B bayesiana reporta `P(B > A | datos)` y la pérdida esperada de cada opción; con a priori planas y muchos datos los números quedan cerca de los frecuentistas, pero responden otra pregunta y no son inmunes a espiar los resultados.",
+          "El diseño decide la potencia: n por grupo escala como `1/efecto²`, así que reducir a la mitad el efecto detectable requiere 4× usuarios. Simula la potencia antes de correr, empareja o usa bloques para quitar la variación conocida, y comprueba que la aleatorización equilibró las covariables.",
+          "Bonferroni y Holm controlan la tasa de error por familia P(algún falso descubrimiento); Benjamini–Hochberg controla la proporción esperada de falsos descubrimientos (FDR) y conserva mucha más potencia cuando hay muchos efectos reales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing the prior after seeing the data, or using a strong prior without saying so. Report the prior, and show how the conclusion changes under a flat or sceptical alternative.",
+          "Reading `P(B > A) = 0.95` as 'B is 5% better' or as a guarantee. It is a probability about the sign of the difference; the size of the lift and the expected loss matter for the decision.",
+          "Starting an experiment without a sample-size calculation and stopping when the result looks good. Underpowered experiments that 'win' systematically exaggerate the effect (the winner's curse).",
+          "Testing many metrics or segments and reporting the ones with p < 0.05 without a correction. Segment 'wins' after a flat overall result are usually noise."
+        ],
+        "es": [
+          "Elegir la distribución a priori después de ver los datos, o usar una a priori fuerte sin decirlo. Reporta la a priori y muestra cómo cambia la conclusión con una alternativa plana o escéptica.",
+          "Leer `P(B > A) = 0.95` como 'B es 5% mejor' o como una garantía. Es una probabilidad sobre el signo de la diferencia; el tamaño de la mejora y la pérdida esperada importan para la decisión.",
+          "Empezar un experimento sin calcular el tamaño de muestra y detenerlo cuando el resultado se ve bien. Los experimentos con poca potencia que 'ganan' exageran sistemáticamente el efecto (la maldición del ganador).",
+          "Probar muchas métricas o segmentos y reportar los que tienen p < 0.05 sin corrección. Las 'victorias' en segmentos después de un resultado global plano suelen ser ruido."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: starting from Beta(1, 1), update by hand with 7 successes in 10 trials, then with 12 in 30. Give the posterior mean and compare it with the MLE after each step.",
+          "Core: in the conjugate-priors example, replace the prior with Beta(20, 180) (same mean, ten times stronger) and with Beta(0.5, 0.5). How do the posterior mean and the 95% interval change after the three batches?",
+          "Core: in the Bayesian A/B example, simulate peeking: add users to both arms in batches of 100 from IDENTICAL true rates and stop the first time `P(B > A)` exceeds 0.95. Over 200 seeded runs, how often do you stop and wrongly ship B?",
+          "Core: use the power simulation to find the sample size for 90% power to detect 10% vs 12%, and compare it with the formula. Then estimate the false-positive rate at that n.",
+          "Stretch (capstone): re-run the main program with your own scenario (baseline, minimum effect, six segments with a real effect in only one) and write a one-paragraph decision memo that reports the design, the frequentist and Bayesian results, the segment analysis and the decision."
+        ],
+        "es": [
+          "Calentamiento: partiendo de Beta(1, 1), actualiza a mano con 7 éxitos en 10 ensayos y luego con 12 en 30. Da la media a posteriori y compárala con la MLE después de cada paso.",
+          "Núcleo: en el ejemplo de distribuciones a priori conjugadas, reemplaza la a priori por Beta(20, 180) (misma media, diez veces más fuerte) y por Beta(0.5, 0.5). ¿Cómo cambian la media a posteriori y el intervalo del 95% después de los tres lotes?",
+          "Núcleo: en el ejemplo de A/B bayesiano, simula el espiar resultados: agrega usuarios a ambos grupos en lotes de 100 con tasas verdaderas IDÉNTICAS y detente la primera vez que `P(B > A)` pase de 0.95. En 200 ejecuciones con semilla, ¿con qué frecuencia te detienes y lanzas B por error?",
+          "Núcleo: usa la simulación de potencia para encontrar el tamaño de muestra con 90% de potencia para detectar 10% frente a 12%, y compáralo con la fórmula. Luego estima la tasa de falsos positivos con ese n.",
+          "Extensión (proyecto final): vuelve a correr el programa principal con tu propio escenario (tasa base, efecto mínimo, seis segmentos con un efecto real solo en uno) y escribe un memorando de decisión de un párrafo que reporte el diseño, los resultados frecuentista y bayesiano, el análisis por segmentos y la decisión."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a Beta(2, 18) prior behave like 20 earlier observations with 2 successes, and what happens to its influence as data accumulate?",
+          "Three test runs all pass. Why is the MLE of the pass rate (1.0) a bad estimate, and what do MAP with a Beta(2, 2) prior and the posterior mean give instead?",
+          "A Bayesian A/B test gives `P(B > A) = 0.95` and an expected loss of 0.0003 for shipping B. How would you explain these two numbers to a product manager, and which one drives the decision?",
+          "Twenty segments are tested and 3 have p < 0.05. Under Benjamini–Hochberg at q = 0.05 none is a discovery. Why can a p-value of 0.03 fail to be significant, and what does BH control that 'p < 0.05' does not?"
+        ],
+        "es": [
+          "¿Por qué una a priori Beta(2, 18) se comporta como 20 observaciones previas con 2 éxitos, y qué pasa con su influencia a medida que se acumulan datos?",
+          "Tres ejecuciones de prueba pasan todas. ¿Por qué la MLE de la tasa de éxito (1.0) es una mala estimación, y qué dan en cambio el MAP con una a priori Beta(2, 2) y la media a posteriori?",
+          "Una prueba A/B bayesiana da `P(B > A) = 0.95` y una pérdida esperada de 0.0003 por lanzar B. ¿Cómo le explicarías estos dos números a una gerente de producto, y cuál guía la decisión?",
+          "Se prueban veinte segmentos y 3 tienen p < 0.05. Con Benjamini–Hochberg a q = 0.05 ninguno es un descubrimiento. ¿Por qué un valor p de 0.03 puede no ser significativo, y qué controla BH que 'p < 0.05' no controla?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Conjugate Priors",
+            "es": "Distribuciones a priori conjugadas"
+          },
+          "definition": {
+            "en": "A prior is conjugate to a likelihood when the posterior belongs to the same family, so updating is just arithmetic on parameters. A Beta(a, b) prior for a success probability with k successes in n trials gives Beta(a + k, b + n - k); a Gamma(α, β) prior for a Poisson rate with counts summing to S over n periods gives Gamma(α + S, β + n). The prior parameters act as pseudo-counts.",
+            "es": "Una distribución a priori es conjugada de una verosimilitud cuando la distribución a posteriori pertenece a la misma familia, así que actualizar es solo aritmética con los parámetros. Una a priori Beta(a, b) para una probabilidad de éxito con k éxitos en n ensayos da Beta(a + k, b + n - k); una a priori Gamma(α, β) para una tasa de Poisson con conteos que suman S en n periodos da Gamma(α + S, β + n). Los parámetros de la a priori actúan como pseudoconteos."
+          }
+        },
+        {
+          "term": {
+            "en": "MLE versus MAP",
+            "es": "MLE frente a MAP"
+          },
+          "definition": {
+            "en": "The maximum likelihood estimate (MLE) is the parameter value that maximises `P(data | θ)`. The maximum a posteriori estimate (MAP) maximises the posterior `P(θ | data) ∝ P(data | θ) P(θ)`, i.e. the log-likelihood plus the log-prior, which acts as a regulariser. With a flat prior they coincide; unlike the MLE, the MAP changes if the parameter is re-expressed (for example as log-odds).",
+            "es": "El estimador de máxima verosimilitud (MLE) es el valor del parámetro que maximiza `P(datos | θ)`. El estimador de máximo a posteriori (MAP) maximiza la distribución a posteriori `P(θ | datos) ∝ P(datos | θ) P(θ)`, es decir, la log-verosimilitud más el logaritmo de la a priori, que actúa como regularizador. Con una a priori plana coinciden; a diferencia de la MLE, el MAP cambia si el parámetro se reexpresa (por ejemplo como logaritmo de los momios)."
+          }
+        },
+        {
+          "term": {
+            "en": "Bayesian A/B Testing",
+            "es": "Pruebas A/B bayesianas"
+          },
+          "definition": {
+            "en": "Comparing two variants by their posterior distributions: with Beta posteriors for each conversion rate, report `P(p_B > p_A | data)`, credible intervals for each rate and for the lift, and the expected loss `E[max(p_A - p_B, 0)]` of choosing B. Decisions use a threshold on the probability or the loss, chosen before the experiment.",
+            "es": "Comparar dos variantes por sus distribuciones a posteriori: con distribuciones a posteriori Beta para cada tasa de conversión, se reporta `P(p_B > p_A | datos)`, intervalos de credibilidad para cada tasa y para la mejora, y la pérdida esperada `E[max(p_A - p_B, 0)]` de elegir B. Las decisiones usan un umbral sobre la probabilidad o la pérdida, elegido antes del experimento."
+          }
+        },
+        {
+          "term": {
+            "en": "Experimental Design and Power",
+            "es": "Diseño de experimentos y potencia"
+          },
+          "definition": {
+            "en": "Planning an experiment so it can answer its question: randomise units to treatments, fix the primary metric, the minimum effect worth detecting, alpha and the desired power, and compute the sample size in advance. Power is the probability of detecting a real effect of that size; it can be computed by formula or by simulation. Pairing and blocking compare like with like and remove known sources of variance.",
+            "es": "Planificar un experimento para que pueda responder su pregunta: asignar aleatoriamente las unidades a los tratamientos, fijar la métrica principal, el efecto mínimo que vale la pena detectar, alfa y la potencia deseada, y calcular de antemano el tamaño de muestra. La potencia es la probabilidad de detectar un efecto real de ese tamaño; se puede calcular con una fórmula o por simulación. El emparejamiento y los bloques comparan lo comparable y eliminan fuentes conocidas de varianza."
+          }
+        },
+        {
+          "term": {
+            "en": "False Discovery Rate",
+            "es": "Tasa de falsos descubrimientos"
+          },
+          "definition": {
+            "en": "Among the hypotheses declared significant, the false discovery rate is the expected proportion that are actually null. The Benjamini–Hochberg procedure sorts the m p-values, finds the largest rank i with `p_(i) ≤ i q / m`, and rejects the i smallest; it controls the FDR at q for independent tests. It is less strict than family-wise methods such as Bonferroni (`p ≤ α/m`) and Holm.",
+            "es": "Entre las hipótesis declaradas significativas, la tasa de falsos descubrimientos es la proporción esperada que en realidad son nulas. El procedimiento de Benjamini–Hochberg ordena los m valores p, encuentra el rango i más grande con `p_(i) ≤ i q / m` y rechaza los i más pequeños; controla la FDR en q para pruebas independientes. Es menos estricto que los métodos por familia como Bonferroni (`p ≤ α/m`) y Holm."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Probabilistic Programming and Bayesian Methods for Hackers (free online book)",
+            "es": "Probabilistic Programming and Bayesian Methods for Hackers (libro gratuito en línea, en inglés)"
+          },
+          "url": "https://camdavidsonpilon.github.io/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers/"
+        },
+        {
+          "label": {
+            "en": "Evan Miller: Formulas for Bayesian A/B Testing",
+            "es": "Evan Miller: fórmulas para pruebas A/B bayesianas (en inglés)"
+          },
+          "url": "https://www.evanmiller.org/bayesian-ab-testing.html"
+        },
+        {
+          "label": {
+            "en": "Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments (companion site)",
+            "es": "Kohavi, Tang y Xu: Trustworthy Online Controlled Experiments (sitio complementario, en inglés)"
+          },
+          "url": "https://experimentguide.com/"
+        },
+        {
+          "label": {
+            "en": "MIT 18.05 Introduction to Probability and Statistics: Bayesian updating readings",
+            "es": "MIT 18.05 Introducción a la probabilidad y la estadística: lecturas de actualización bayesiana (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A Beta(2, 18) prior for a click rate sees 9 clicks in 50 views. What is the posterior?",
+            "es": "Una a priori Beta(2, 18) para una tasa de clics observa 9 clics en 50 vistas. ¿Cuál es la distribución a posteriori?"
+          },
+          "options": {
+            "en": [
+              "Beta(9, 41)",
+              "Beta(11, 59)",
+              "Beta(11, 68)",
+              "Beta(2.18, 18.82)"
+            ],
+            "es": [
+              "Beta(9, 41)",
+              "Beta(11, 59)",
+              "Beta(11, 68)",
+              "Beta(2.18, 18.82)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Add successes to `a` and failures to `b`: `Beta(2 + 9, 18 + 50 - 9) = Beta(11, 59)`, with mean 11/70 ≈ 0.157. Beta(9, 41) ignores the prior; adding all 50 views to `b` double-counts the clicks.",
+            "es": "Suma los éxitos a `a` y los fracasos a `b`: `Beta(2 + 9, 18 + 50 - 9) = Beta(11, 59)`, con media 11/70 ≈ 0.157. Beta(9, 41) ignora la a priori; sumar las 50 vistas a `b` cuenta dos veces los clics."
+          }
+        },
+        {
+          "question": {
+            "en": "With a Beta(a, b) prior and k successes in n trials, what is the MAP estimate of the success probability (for a, b > 1)?",
+            "es": "Con una a priori Beta(a, b) y k éxitos en n ensayos, ¿cuál es la estimación MAP de la probabilidad de éxito (para a, b > 1)?"
+          },
+          "options": {
+            "en": [
+              "k / n",
+              "(k + a) / (n + a + b)",
+              "(k + a - 1) / (n + a + b - 2)",
+              "a / (a + b)"
+            ],
+            "es": [
+              "k / n",
+              "(k + a) / (n + a + b)",
+              "(k + a - 1) / (n + a + b - 2)",
+              "a / (a + b)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The MAP is the mode of the Beta(a + k, b + n - k) posterior, `(α - 1)/(α + β - 2)`. `(k + a)/(n + a + b)` is the posterior MEAN, `k/n` the MLE and `a/(a + b)` the prior mean.",
+            "es": "El MAP es la moda de la a posteriori Beta(a + k, b + n - k), `(α - 1)/(α + β - 2)`. `(k + a)/(n + a + b)` es la MEDIA a posteriori, `k/n` es la MLE y `a/(a + b)` es la media a priori."
+          }
+        },
+        {
+          "question": {
+            "en": "Estimating a mean with a Normal(μ0, τ²) prior and known noise σ, what happens to the MAP estimate as n grows?",
+            "es": "Al estimar una media con una a priori Normal(μ0, τ²) y ruido conocido σ, ¿qué pasa con la estimación MAP cuando n crece?"
+          },
+          "options": {
+            "en": [
+              "It moves from the prior mean toward the sample mean",
+              "It stays at the prior mean",
+              "It moves away from both",
+              "It equals the sample mean for every n"
+            ],
+            "es": [
+              "Se mueve desde la media a priori hacia la media muestral",
+              "Se queda en la media a priori",
+              "Se aleja de ambas",
+              "Es igual a la media muestral para todo n"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The MAP is a precision-weighted average with weight `(n/σ²)/(n/σ² + 1/τ²)` on the data. As n grows that weight approaches 1, so the prior's pull (shrinkage, like a ridge penalty) fades.",
+            "es": "El MAP es un promedio ponderado por precisiones con peso `(n/σ²)/(n/σ² + 1/τ²)` sobre los datos. Cuando n crece ese peso se acerca a 1, así que el jalón de la a priori (la contracción, como una penalización ridge) se desvanece."
+          }
+        },
+        {
+          "question": {
+            "en": "A Bayesian A/B test reports P(B > A | data) = 0.95. Which interpretation is correct?",
+            "es": "Una prueba A/B bayesiana reporta P(B > A | datos) = 0.95. ¿Qué interpretación es correcta?"
+          },
+          "options": {
+            "en": [
+              "B will win in 95% of future experiments",
+              "B converts 95% better than A",
+              "If A and B were equal, data like these would occur 5% of the time",
+              "Given the prior and the data, there is a 95% probability that B's true rate is higher"
+            ],
+            "es": [
+              "B ganará en el 95% de los experimentos futuros",
+              "B convierte 95% mejor que A",
+              "Si A y B fueran iguales, datos como estos ocurrirían el 5% de las veces",
+              "Dados la a priori y los datos, hay una probabilidad de 95% de que la tasa verdadera de B sea mayor"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It is a posterior probability about the parameters, conditional on the prior. It says nothing about how much better B is, and the third option describes a p-value, which is a statement about data under H0.",
+            "es": "Es una probabilidad a posteriori sobre los parámetros, condicionada a la a priori. No dice cuánto mejor es B, y la tercera opción describe un valor p, que es una afirmación sobre los datos bajo H0."
+          }
+        },
+        {
+          "question": {
+            "en": "Detecting a lift from 10% to 12% needs about 3,841 users per arm. About how many are needed to detect 10% to 11% with the same alpha and power?",
+            "es": "Detectar una mejora de 10% a 12% requiere cerca de 3,841 usuarios por grupo. ¿Cuántos se necesitan más o menos para detectar 10% a 11% con el mismo alfa y la misma potencia?"
+          },
+          "options": {
+            "en": [
+              "About 7,700 (2×)",
+              "About 14,750 (roughly 4×)",
+              "About 3,841 (the same)",
+              "About 1,900 (half)"
+            ],
+            "es": [
+              "Cerca de 7,700 (2×)",
+              "Cerca de 14,750 (más o menos 4×)",
+              "Cerca de 3,841 (los mismos)",
+              "Cerca de 1,900 (la mitad)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Sample size scales with `1/effect²`: halving the effect quadruples n (the variance terms change slightly, giving 14,751). This is why tiny lifts need enormous experiments.",
+            "es": "El tamaño de muestra escala como `1/efecto²`: reducir el efecto a la mitad cuadruplica n (los términos de varianza cambian un poco y dan 14,751). Por eso las mejoras diminutas necesitan experimentos enormes."
+          }
+        },
+        {
+          "question": {
+            "en": "40 services are timed under an old and a new memory allocator. Why is a paired analysis (difference per service) more powerful than comparing two groups?",
+            "es": "Se miden 40 servicios con un asignador de memoria viejo y uno nuevo. ¿Por qué un análisis emparejado (diferencia por servicio) tiene más potencia que comparar dos grupos?"
+          },
+          "options": {
+            "en": [
+              "It doubles the sample size",
+              "It removes the large between-service variation, which cancels in each difference",
+              "It makes the data normal",
+              "It removes the need for randomisation"
+            ],
+            "es": [
+              "Duplica el tamaño de muestra",
+              "Elimina la gran variación entre servicios, que se cancela en cada diferencia",
+              "Vuelve normales los datos",
+              "Elimina la necesidad de aleatorizar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each service's baseline speed appears in both measurements and cancels in `old - new`, so the SE uses only the within-service noise. In the example the SE drops from 8.6 to 1.25 ms and t rises from 0.8 to 5.5.",
+            "es": "La velocidad base de cada servicio aparece en ambas mediciones y se cancela en `viejo - nuevo`, así que el EE solo usa el ruido dentro de cada servicio. En el ejemplo el EE baja de 8.6 a 1.25 ms y t sube de 0.8 a 5.5."
+          }
+        },
+        {
+          "question": {
+            "en": "Ten p-values sorted: 0.001, 0.008, 0.012, 0.03, 0.2, ... Which hypotheses does Benjamini–Hochberg reject at q = 0.05?",
+            "es": "Diez valores p ordenados: 0.001, 0.008, 0.012, 0.03, 0.2, ... ¿Qué hipótesis rechaza Benjamini–Hochberg con q = 0.05?"
+          },
+          "options": {
+            "en": [
+              "The four below 0.05",
+              "Only the smallest",
+              "The three smallest",
+              "None"
+            ],
+            "es": [
+              "Las cuatro por debajo de 0.05",
+              "Solo la más pequeña",
+              "Las tres más pequeñas",
+              "Ninguna"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Compare `p_(i)` with `i × 0.05/10`: 0.001 ≤ 0.005, 0.008 ≤ 0.010, 0.012 ≤ 0.015, but 0.03 > 0.020 and nothing larger passes. The largest passing rank is 3, so the three smallest are rejected. Bonferroni (0.005) would reject only the first.",
+            "es": "Compara `p_(i)` con `i × 0.05/10`: 0.001 ≤ 0.005, 0.008 ≤ 0.010, 0.012 ≤ 0.015, pero 0.03 > 0.020 y ninguno mayor pasa. El rango más grande que pasa es 3, así que se rechazan las tres más pequeñas. Bonferroni (0.005) solo rechazaría la primera."
+          }
+        },
+        {
+          "question": {
+            "en": "What does controlling the false discovery rate at 5% guarantee?",
+            "es": "¿Qué garantiza controlar la tasa de falsos descubrimientos al 5%?"
+          },
+          "options": {
+            "en": [
+              "On average, at most 5% of the reported discoveries are false",
+              "The probability of any false discovery is at most 5%",
+              "Each reported discovery has a 95% chance of being real, individually",
+              "At most 5% of all tests are rejected"
+            ],
+            "es": [
+              "En promedio, a lo sumo el 5% de los descubrimientos reportados son falsos",
+              "La probabilidad de algún falso descubrimiento es a lo sumo 5%",
+              "Cada descubrimiento reportado tiene, individualmente, 95% de probabilidad de ser real",
+              "Se rechaza a lo sumo el 5% de todas las pruebas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "FDR is an average proportion over repeated studies. The second option is the family-wise error rate that Bonferroni and Holm control; in the simulation BH's FWER is 13% while its FDR stays at 4%.",
+            "es": "La FDR es una proporción promedio a lo largo de estudios repetidos. La segunda opción es la tasa de error por familia que controlan Bonferroni y Holm; en la simulación la FWER de BH es 13% mientras su FDR se queda en 4%."
           }
         }
       ]

@@ -9089,10 +9089,10 @@
      "channel": "Emma Ding"
     },
     "A/B Testing Two Proportions": {
-     "id": "0oc49DyA3hU",
+     "id": "7iTWX8bfBv0",
      "type": "video",
-     "title": "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!",
-     "channel": "StatQuest with Josh Starmer"
+     "title": "Hypothesis test for difference in proportions | AP Statistics | Khan Academy",
+     "channel": "Khan Academy"
     },
     "Errors, Power and Multiple Testing": {
      "id": "HDCOUXE3HMM",
@@ -9105,6 +9105,166 @@
      "type": "video",
      "title": "Correlation Doesn't Equal Causation: Crash Course Statistics #8",
      "channel": "CrashCourse"
+    }
+   }
+  },
+  "st-random-variables": {
+   "series": {
+    "id": "PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo",
+    "type": "playlist",
+    "title": "Statistics 110: Probability",
+    "channel": "Harvard University"
+   },
+   "topics": {
+    "Joint and Marginal Distributions": {
+     "id": "J70dP_AECzQ",
+     "type": "video",
+     "title": "Lecture 19: Joint, Conditional, and Marginal Distributions | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Covariance and Correlation": {
+     "id": "IujCYxtpszU",
+     "type": "video",
+     "title": "Lecture 21: Covariance and Correlation | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Conditional Expectation": {
+     "id": "gjBvCiRt8QA",
+     "type": "video",
+     "title": "Lecture 27: Conditional Expectation given an R.V. | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Moment Generating Functions": {
+     "id": "N8O6zd6vTZ8",
+     "type": "video",
+     "title": "Lecture 17: Moment Generating Functions | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Transformations of Random Variables": {
+     "id": "yXwPUAIvFyg",
+     "type": "video",
+     "title": "Lecture 22: Transformations and Convolutions | Statistics 110",
+     "channel": "Harvard University"
+    }
+   }
+  },
+  "st-limit-theorems": {
+   "series": {
+    "id": "PLUl4u3cNGP61MdtwGTqZA0MreSaDybji8",
+    "type": "playlist",
+    "title": "6.041 Probabilistic Systems Analysis and Applied Probability",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Concentration Inequalities": {
+     "id": "3eiio3Tw7UQ",
+     "type": "video",
+     "title": "19. Weak Law of Large Numbers",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The CLT in Depth": {
+     "id": "Tx7zzD4aeiA",
+     "type": "video",
+     "title": "20. Central Limit Theorem",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Delta Method": {
+     "id": "9ZrXGY9fl7w",
+     "type": "video",
+     "title": "Delta Method (univariate)",
+     "channel": "statisticsmatt"
+    },
+    "Chi-Square, t and F Distributions": {
+     "id": "MF-XSJOsGqw",
+     "type": "video",
+     "title": "Lecture 30: Chi-Square, Student-t, Multivariate Normal | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Resampling in Depth": {
+     "id": "N4ZQQqyIf6k",
+     "type": "video",
+     "title": "Using Bootstrapping to Calculate p-values!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "st-regression": {
+   "series": {
+    "id": "PLUl4u3cNGP60uVBMaoNERc6knT_MgPKS0",
+    "type": "playlist",
+    "title": "MIT 18.650 Statistics for Applications, Fall 2016",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Least Squares and Coefficient Inference": {
+     "id": "Pzglbt9_xCI",
+     "type": "video",
+     "title": "Introduction to inference about slope in linear regression | AP Statistics | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Multiple Regression": {
+     "id": "zITIFTsivN8",
+     "type": "video",
+     "title": "Multiple Regression, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Residual Diagnostics": {
+     "id": "xc_X9GFVuVU",
+     "type": "video",
+     "title": "Leverage and Influential Points in Simple Linear Regression",
+     "channel": "jbstatistics"
+    },
+    "One-Way ANOVA": {
+     "id": "oOuu8IBd-yo",
+     "type": "video",
+     "title": "ANOVA: Crash Course Statistics #33",
+     "channel": "CrashCourse"
+    },
+    "Logistic Regression": {
+     "id": "yIYKR4sgzI8",
+     "type": "video",
+     "title": "StatQuest: Logistic Regression",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "st-bayesian-design": {
+   "series": {
+    "id": "PLUl4u3cNGP60uVBMaoNERc6knT_MgPKS0",
+    "type": "playlist",
+    "title": "MIT 18.650 Statistics for Applications, Fall 2016",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Conjugate Priors": {
+     "id": "UZjlBQbV1KU",
+     "type": "video",
+     "title": "Lecture 23: Beta distribution | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "MLE versus MAP": {
+     "id": "9Ahdh_8xAEI",
+     "type": "video",
+     "title": "What are Maximum Likelihood (ML) and Maximum a posteriori (MAP)? (\"Best explanation on YouTube\")",
+     "channel": "Iain Explains Signals, Systems, and Digital Comms"
+    },
+    "Bayesian A/B Testing": {
+     "id": "nRLI_KbvZTQ",
+     "type": "video",
+     "title": "Easy as ABC: A Quick Introduction to Bayesian A/B Testing in Python (Will Barker)",
+     "channel": "PyCon Canada"
+    },
+    "Experimental Design and Power": {
+     "id": "VX_M3tIyiYk",
+     "type": "video",
+     "title": "Power Analysis, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "False Discovery Rate": {
+     "id": "K8LQSvtjcEo",
+     "type": "video",
+     "title": "False Discovery Rates, FDR, clearly explained",
+     "channel": "StatQuest with Josh Starmer"
     }
    }
   },

@@ -405,9 +405,9 @@ const ROUTE_PAGES = [
         route: '/statistics',
         filename: 'statistics.html',
         title: 'Statistics for CS | CS Course Atlas',
-        description: 'Learn statistics for computer science with runnable Python simulations: probability, conditional probability and Bayes theorem, expected value and variance, binomial, geometric, Poisson and normal distributions, the law of large numbers and central limit theorem, standard error, confidence intervals, the bootstrap, sample size, p-values, permutation tests, A/B testing, power, multiple testing and correlation vs causation.',
+        description: 'Learn probability and statistics for computer science with runnable Python: Bayes theorem, distributions, the CLT, confidence intervals, the bootstrap, p-values and A/B testing, then joint distributions, covariance and MGFs, Chebyshev and Hoeffding bounds, t, chi-square and F tests, regression, ANOVA and logistic regression, Bayesian inference, power analysis and false discovery rate control.',
         heading: 'Statistics for CS',
-        lead: 'Probability and experiments for programmers, from hash collisions to A/B tests.',
+        lead: 'Probability and statistics for programmers, from hash collisions to regression and Bayesian A/B tests.',
         moduleCategory: 'statistics'
     },
     {

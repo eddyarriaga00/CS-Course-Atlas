@@ -281,6 +281,10 @@
   "st-distributions",
   "st-inference",
   "st-testing",
+  "st-random-variables",
+  "st-limit-theorems",
+  "st-regression",
+  "st-bayesian-design",
   "cmp-lexing",
   "cmp-parsing",
   "cmp-semantics",
@@ -601,6 +605,10 @@
   "st-distributions": "statistics",
   "st-inference": "statistics",
   "st-testing": "statistics",
+  "st-random-variables": "statistics",
+  "st-limit-theorems": "statistics",
+  "st-regression": "statistics",
+  "st-bayesian-design": "statistics",
   "cmp-lexing": "compilers",
   "cmp-parsing": "compilers",
   "cmp-semantics": "compilers",
@@ -4492,6 +4500,74 @@
    "es": {
     "title": "Pruebas de hipótesis y experimentos",
     "description": "Decide si una diferencia es real: hipótesis nula y alternativa y lo que un valor p significa y lo que no, pruebas de permutación para tiempos de benchmark, pruebas A/B de dos tasas de conversión con la prueba z de dos proporciones, errores de tipo I y II, potencia, comparaciones múltiples y espiar resultados antes de tiempo, e inferencia en regresión con la diferencia entre correlación y causalidad, todo con fórmulas exactas y simulaciones con semilla en Python."
+   }
+  },
+  {
+   "id": "st-random-variables",
+   "title": "Joint Distributions and Moments",
+   "description": "Several random quantities at once: joint, marginal and conditional distributions, covariance and correlation with the variance of sums, conditional expectation with the tower rule and the law of total variance, moment generating functions for moments, sums and Chernoff bounds, and transformations of random variables from the change-of-variables formula to inverse-transform sampling, all with exact fractions and seeded simulations in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Joint and Marginal Distributions",
+    "Covariance and Correlation",
+    "Conditional Expectation",
+    "Moment Generating Functions",
+    "Transformations of Random Variables"
+   ],
+   "es": {
+    "title": "Distribuciones conjuntas y momentos",
+    "description": "Varias cantidades aleatorias a la vez: distribuciones conjuntas, marginales y condicionales, covarianza y correlación con la varianza de sumas, esperanza condicional con la regla de la torre y la ley de la varianza total, funciones generadoras de momentos para momentos, sumas y cotas de Chernoff, y transformaciones de variables aleatorias, desde la fórmula del cambio de variable hasta el muestreo por transformada inversa, todo con fracciones exactas y simulaciones con semilla en Python."
+   }
+  },
+  {
+   "id": "st-limit-theorems",
+   "title": "Limit Theorems and Sampling Distributions",
+   "description": "Why averages can be trusted and how much: Markov, Chebyshev and Hoeffding bounds with the weak law of large numbers, the central limit theorem in depth with continuity corrections, skewness and the Berry–Esseen rate, the delta method for functions of estimates, the chi-square, t and F distributions with goodness-of-fit tests, and the bootstrap and permutation methods with their failure cases, all checked exactly or by seeded simulation in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Concentration Inequalities",
+    "The CLT in Depth",
+    "The Delta Method",
+    "Chi-Square, t and F Distributions",
+    "Resampling in Depth"
+   ],
+   "es": {
+    "title": "Teoremas límite y distribuciones muestrales",
+    "description": "Por qué se puede confiar en los promedios y cuánto: las cotas de Markov, Chebyshev y Hoeffding con la ley débil de los grandes números, el teorema central del límite a fondo con corrección por continuidad, asimetría y la velocidad de Berry–Esseen, el método delta para funciones de estimaciones, las distribuciones chi cuadrado, t y F con pruebas de bondad de ajuste, y los métodos bootstrap y de permutación con sus casos de falla, todo comprobado de forma exacta o con simulaciones con semilla en Python."
+   }
+  },
+  {
+   "id": "st-regression",
+   "title": "Regression and ANOVA",
+   "description": "Statistical modelling the way a university course teaches it: least squares with t-tests, confidence and prediction intervals for the slope and the mean response, multiple regression with dummy variables, omitted-variable bias and collinearity, residual diagnostics with leverage and Cook's distance, one-way ANOVA with its F test and post-hoc comparisons, and logistic regression fitted by Newton's method with odds ratios and Wald and likelihood-ratio tests, all from scratch in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Least Squares and Coefficient Inference",
+    "Multiple Regression",
+    "Residual Diagnostics",
+    "One-Way ANOVA",
+    "Logistic Regression"
+   ],
+   "es": {
+    "title": "Regresión y ANOVA",
+    "description": "Modelación estadística como la enseña un curso universitario: mínimos cuadrados con pruebas t, intervalos de confianza y de predicción para la pendiente y la respuesta media, regresión múltiple con variables indicadoras, sesgo por variable omitida y colinealidad, diagnóstico de residuos con apalancamiento y distancia de Cook, ANOVA de un factor con su prueba F y comparaciones posteriores, y regresión logística ajustada con el método de Newton, con razones de momios y pruebas de Wald y de razón de verosimilitudes, todo desde cero en Python."
+   }
+  },
+  {
+   "id": "st-bayesian-design",
+   "title": "Bayesian Inference and Experimental Design",
+   "description": "The other half of a modern statistics course and a capstone: conjugate priors (Beta-Binomial and Gamma-Poisson) with credible intervals and posterior predictions, maximum likelihood versus maximum a posteriori estimation and shrinkage, Bayesian A/B testing with exact P(B > A) and expected loss, experimental design with power analysis, simulation, pairing and randomisation checks, and false discovery rate control, ending in an end-to-end experiment analysed both ways in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Conjugate Priors",
+    "MLE versus MAP",
+    "Bayesian A/B Testing",
+    "Experimental Design and Power",
+    "False Discovery Rate"
+   ],
+   "es": {
+    "title": "Inferencia bayesiana y diseño de experimentos",
+    "description": "La otra mitad de un curso moderno de estadística y un proyecto final: distribuciones a priori conjugadas (Beta-Binomial y Gamma-Poisson) con intervalos de credibilidad y predicciones a posteriori, estimación de máxima verosimilitud frente a máximo a posteriori y contracción, pruebas A/B bayesianas con P(B > A) exacta y pérdida esperada, diseño de experimentos con análisis de potencia, simulación, emparejamiento y comprobación de la aleatorización, y control de la tasa de falsos descubrimientos, para terminar con un experimento completo analizado de ambas formas en Python."
    }
   },
   {

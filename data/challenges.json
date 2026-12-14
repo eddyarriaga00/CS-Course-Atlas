@@ -37111,6 +37111,68 @@
      "1.0"
     ]
    ]
+  },
+  {
+   "id": "st-total-probability",
+   "title": {
+    "en": "Total probability and where errors come from",
+    "es": "Probabilidad total y de dónde vienen los errores"
+   },
+   "prompt": {
+    "en": "Traffic is split across sources with shares `priors` (adding up to 1) and error rates `rates`. Write `error_sources(priors, rates)` that returns `(total, posteriors)`: the overall error rate and the list `P(source | error)`, all rounded to 4 decimals.",
+    "es": "El tráfico se reparte entre fuentes con proporciones `priors` (que suman 1) y tasas de error `rates`. Escribe `error_sources(priors, rates)` que devuelva `(total, posteriors)`: la tasa de error global y la lista `P(fuente | error)`, todo redondeado a 4 decimales."
+   },
+   "starter": "def error_sources(priors, rates):\n    total = sum(rates) / len(rates)     # TODO: weight by traffic share\n    return (round(total, 4), [round(r / sum(rates), 4) for r in rates])\n",
+   "solution": "def error_sources(priors, rates):\n    joint = [p * r for p, r in zip(priors, rates)]\n    total = sum(joint)\n    return (round(total, 4), [round(j / total, 4) for j in joint])\n",
+   "hint": {
+    "en": "Each source contributes `share × rate` to the errors; their sum is the total, and each contribution divided by the total is Bayes' posterior.",
+    "es": "Cada fuente aporta `proporción × tasa` a los errores; su suma es el total, y cada aporte dividido entre el total es la probabilidad a posteriori de Bayes."
+   },
+   "tests": [
+    [
+     "error_sources([0.7, 0.3], [0.01, 0.05])",
+     "(0.022, [0.3182, 0.6818])"
+    ],
+    [
+     "error_sources([0.5, 0.3, 0.2], [0.01, 0.02, 0.06])",
+     "(0.023, [0.2174, 0.2609, 0.5217])"
+    ],
+    [
+     "error_sources([0.5, 0.5], [0.1, 0.1])",
+     "(0.1, [0.5, 0.5])"
+    ]
+   ]
+  },
+  {
+   "id": "st-inclusion-exclusion",
+   "title": {
+    "en": "Inclusion–exclusion for three events",
+    "es": "Inclusión–exclusión para tres eventos"
+   },
+   "prompt": {
+    "en": "Write `p_union3(pa, pb, pc, pab, pac, pbc, pabc)` that returns `P(A or B or C)` from the single, pairwise and triple intersection probabilities, rounded to 4 decimals.",
+    "es": "Escribe `p_union3(pa, pb, pc, pab, pac, pbc, pabc)` que devuelva `P(A o B o C)` a partir de las probabilidades individuales, de las intersecciones por pares y de la intersección triple, redondeado a 4 decimales."
+   },
+   "starter": "def p_union3(pa, pb, pc, pab, pac, pbc, pabc):\n    # TODO: subtract the pairs, add back the triple\n    return round(pa + pb + pc - pab - pac - pbc, 4)\n",
+   "solution": "def p_union3(pa, pb, pc, pab, pac, pbc, pabc):\n    return round(pa + pb + pc - pab - pac - pbc + pabc, 4)\n",
+   "hint": {
+    "en": "Add the singles, subtract the three pairwise overlaps, then add the triple overlap back, because subtracting the pairs removed it three times after the singles counted it three times.",
+    "es": "Suma los individuales, resta las tres intersecciones por pares y vuelve a sumar la intersección triple, porque al restar los pares se quitó tres veces después de que los individuales la contaran tres veces."
+   },
+   "tests": [
+    [
+     "p_union3(0.1, 0.1, 0.1, 0.01, 0.01, 0.01, 0.001)",
+     "0.271"
+    ],
+    [
+     "p_union3(0.5, 0.5, 0.5, 0.25, 0.25, 0.25, 0.125)",
+     "0.875"
+    ],
+    [
+     "p_union3(0.2, 0.3, 0.1, 0.0, 0.0, 0.0, 0.0)",
+     "0.6"
+    ]
+   ]
   }
  ],
  "st-distributions": [
@@ -37261,6 +37323,76 @@
      "0.0"
     ]
    ]
+  },
+  {
+   "id": "st-geometric-within",
+   "title": {
+    "en": "Success within k attempts",
+    "es": "Éxito dentro de k intentos"
+   },
+   "prompt": {
+    "en": "Each attempt succeeds independently with probability `p`. Write `p_within(k, p)` that returns the probability of at least one success in `k` attempts, rounded to 4 decimals, and `attempts_for(target, p)` that returns the smallest `k` with `p_within(k, p) >= target` (use the unrounded value).",
+    "es": "Cada intento tiene éxito de forma independiente con probabilidad `p`. Escribe `p_within(k, p)` que devuelva la probabilidad de al menos un éxito en `k` intentos, redondeada a 4 decimales, y `attempts_for(target, p)` que devuelva el menor `k` con `p_within(k, p) >= target` (usa el valor sin redondear)."
+   },
+   "starter": "def p_within(k, p):\n    return round(k * p, 4)       # TODO: complement rule\n\ndef attempts_for(target, p):\n    k = 1\n    while k * p < target:\n        k += 1\n    return k\n",
+   "solution": "def p_within(k, p):\n    return round(1 - (1 - p) ** k, 4)\n\ndef attempts_for(target, p):\n    k = 1\n    while 1 - (1 - p) ** k < target:\n        k += 1\n    return k\n",
+   "hint": {
+    "en": "All `k` attempts fail with probability `(1 - p)^k`, so at least one succeeds with `1 - (1 - p)^k`. `k × p` is only an upper bound and can exceed 1.",
+    "es": "Los `k` intentos fallan todos con probabilidad `(1 - p)^k`, así que al menos uno tiene éxito con `1 - (1 - p)^k`. `k × p` es solo una cota superior y puede pasar de 1."
+   },
+   "tests": [
+    [
+     "p_within(4, 0.25)",
+     "0.6836"
+    ],
+    [
+     "p_within(10, 0.5)",
+     "0.999"
+    ],
+    [
+     "attempts_for(0.99, 0.25)",
+     "17"
+    ],
+    [
+     "attempts_for(0.5, 0.1)",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "st-exponential-percentile",
+   "title": {
+    "en": "Percentiles of exponential latency",
+    "es": "Percentiles de una latencia exponencial"
+   },
+   "prompt": {
+    "en": "Latency is exponential with mean `mean`. Write `exp_percentile(mean, q)` that returns the latency below which a fraction `q` of requests fall (solve `1 - e^{-x/mean} = q`), rounded to 2 decimals.",
+    "es": "La latencia es exponencial con media `mean`. Escribe `exp_percentile(mean, q)` que devuelva la latencia por debajo de la cual queda una fracción `q` de las peticiones (resuelve `1 - e^{-x/mean} = q`), redondeada a 2 decimales."
+   },
+   "starter": "import math\n\ndef exp_percentile(mean, q):\n    # TODO: invert the CDF\n    return round(mean * q, 2)\n",
+   "solution": "import math\n\ndef exp_percentile(mean, q):\n    return round(-mean * math.log(1 - q), 2)\n",
+   "hint": {
+    "en": "Take logarithms: `e^{-x/mean} = 1 - q`, so `x = -mean × ln(1 - q)`. The median is `mean × ln 2`, below the mean, and p99 is about 4.6 times the mean.",
+    "es": "Toma logaritmos: `e^{-x/mean} = 1 - q`, así que `x = -mean × ln(1 - q)`. La mediana es `mean × ln 2`, menor que la media, y el p99 es cerca de 4.6 veces la media."
+   },
+   "tests": [
+    [
+     "exp_percentile(100, 0.5)",
+     "69.31"
+    ],
+    [
+     "exp_percentile(100, 0.99)",
+     "460.52"
+    ],
+    [
+     "exp_percentile(250, 0.9)",
+     "575.65"
+    ],
+    [
+     "exp_percentile(1, 0.999)",
+     "6.91"
+    ]
+   ]
   }
  ],
  "st-inference": [
@@ -37393,6 +37525,72 @@
     [
      "percentile_ci([float(x % 40) for x in range(40)])",
      "(1.0, 38.0)"
+    ]
+   ]
+  },
+  {
+   "id": "st-wilson-ci",
+   "title": {
+    "en": "Wilson interval for a proportion",
+    "es": "Intervalo de Wilson para una proporción"
+   },
+   "prompt": {
+    "en": "Write `wilson_ci(k, n, z=1.96)` that returns the Wilson score interval `(low, high)` rounded to 4 decimals: centre `(p + z²/(2n)) / (1 + z²/n)` and half-width `z sqrt(p(1-p)/n + z²/(4n²)) / (1 + z²/n)`, with `p = k/n`.",
+    "es": "Escribe `wilson_ci(k, n, z=1.96)` que devuelva el intervalo de Wilson `(low, high)` redondeado a 4 decimales: centro `(p + z²/(2n)) / (1 + z²/n)` y semiancho `z sqrt(p(1-p)/n + z²/(4n²)) / (1 + z²/n)`, con `p = k/n`."
+   },
+   "starter": "import math\n\ndef wilson_ci(k, n, z=1.96):\n    p = k / n\n    half = z * math.sqrt(p * (1 - p) / n)     # TODO: this is the Wald interval\n    return (round(p - half, 4), round(p + half, 4))\n",
+   "solution": "import math\n\ndef wilson_ci(k, n, z=1.96):\n    p = k / n\n    d = 1 + z * z / n\n    centre = (p + z * z / (2 * n)) / d\n    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d\n    return (round(centre - half, 4), round(centre + half, 4))\n",
+   "hint": {
+    "en": "Compute the denominator `1 + z²/n` once. The centre is pulled toward 1/2 and the half-width never reaches 0, which is exactly what fixes the 0-of-n case.",
+    "es": "Calcula una sola vez el denominador `1 + z²/n`. El centro se desplaza hacia 1/2 y el semiancho nunca llega a 0, que es justo lo que arregla el caso de 0 de n."
+   },
+   "tests": [
+    [
+     "wilson_ci(0, 50)",
+     "(0.0, 0.0714)"
+    ],
+    [
+     "wilson_ci(25, 50)",
+     "(0.3664, 0.6336)"
+    ],
+    [
+     "wilson_ci(3, 50)",
+     "(0.0206, 0.1622)"
+    ],
+    [
+     "wilson_ci(50, 50)",
+     "(0.9286, 1.0)"
+    ]
+   ]
+  },
+  {
+   "id": "st-stratified-mean",
+   "title": {
+    "en": "Post-stratified mean",
+    "es": "Media posestratificada"
+   },
+   "prompt": {
+    "en": "`samples` maps each stratum name to a list of measurements and `shares` maps it to its share of the POPULATION (adding up to 1). Write `stratified_mean(samples, shares)` that returns `Σ share × mean(stratum)` rounded to 3 decimals.",
+    "es": "`samples` asocia a cada nombre de estrato una lista de mediciones y `shares` le asocia su proporción en la POBLACIÓN (que suman 1). Escribe `stratified_mean(samples, shares)` que devuelva `Σ proporción × media(estrato)` redondeado a 3 decimales."
+   },
+   "starter": "def stratified_mean(samples, shares):\n    # TODO: weight each stratum by its population share\n    values = [v for xs in samples.values() for v in xs]\n    return round(sum(values) / len(values), 3)\n",
+   "solution": "def stratified_mean(samples, shares):\n    return round(sum(shares[s] * sum(xs) / len(xs) for s, xs in samples.items()), 3)\n",
+   "hint": {
+    "en": "Average each stratum on its own, then combine those averages with the population shares, not with the sample sizes.",
+    "es": "Promedia cada estrato por separado y luego combina esos promedios con las proporciones de la población, no con los tamaños de muestra."
+   },
+   "tests": [
+    [
+     "stratified_mean({'mobile': [4, 6, 5, 5], 'desktop': [12, 14, 13, 11, 15, 13]}, {'mobile': 0.7, 'desktop': 0.3})",
+     "7.4"
+    ],
+    [
+     "stratified_mean({'a': [1, 1], 'b': [3]}, {'a': 0.5, 'b': 0.5})",
+     "2.0"
+    ],
+    [
+     "stratified_mean({'x': [10, 20, 30]}, {'x': 1.0})",
+     "20.0"
     ]
    ]
   }
@@ -37535,6 +37733,892 @@
     [
      "significant({'x': 0.03, 'y': 0.04, 'z': 0.5})",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "st-sign-test",
+   "title": {
+    "en": "The sign test for paired data",
+    "es": "La prueba de signos para datos emparejados"
+   },
+   "prompt": {
+    "en": "Write `sign_test(diffs)` that returns the exact two-sided sign-test p-value for a list of paired differences, rounded to 4 decimals. Ignore zero differences; with `n` nonzero differences and `k` positive ones, the p-value is `min(1, 2 × P(X ≥ max(k, n - k)))` for `X ~ Binomial(n, 0.5)`.",
+    "es": "Escribe `sign_test(diffs)` que devuelva el valor p bilateral exacto de la prueba de signos para una lista de diferencias emparejadas, redondeado a 4 decimales. Ignora las diferencias cero; con `n` diferencias no nulas y `k` positivas, el valor p es `min(1, 2 × P(X ≥ max(k, n - k)))` para `X ~ Binomial(n, 0.5)`."
+   },
+   "starter": "from math import comb\n\ndef sign_test(diffs):\n    n = len(diffs)             # TODO: drop zero differences\n    k = sum(1 for d in diffs if d > 0)\n    tail = sum(comb(n, j) for j in range(k, n + 1)) / 2 ** n\n    return round(tail, 4)\n",
+   "solution": "from math import comb\n\ndef sign_test(diffs):\n    signs = [d for d in diffs if d != 0]\n    n = len(signs)\n    k = sum(1 for d in signs if d > 0)\n    m = max(k, n - k)\n    tail = sum(comb(n, j) for j in range(m, n + 1)) / 2 ** n\n    return round(min(1.0, 2 * tail), 4)\n",
+   "hint": {
+    "en": "Remove zeros first, count the positive signs, take the larger of the two counts and double the upper binomial tail from there, capping the result at 1.",
+    "es": "Quita primero los ceros, cuenta los signos positivos, toma el mayor de los dos conteos y duplica la cola superior binomial desde ahí, limitando el resultado a 1."
+   },
+   "tests": [
+    [
+     "sign_test([3, 5, -1, 2, 4, 6, 1, -2, 3, 2])",
+     "0.1094"
+    ],
+    [
+     "sign_test([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])",
+     "0.002"
+    ],
+    [
+     "sign_test([1, -1, 0, 2, -2])",
+     "1.0"
+    ],
+    [
+     "sign_test([-1, -2, -3, -4, -5, 0, 0, 1])",
+     "0.2188"
+    ]
+   ]
+  },
+  {
+   "id": "st-fisher-exact",
+   "title": {
+    "en": "Fisher's exact test (one-sided)",
+    "es": "Prueba exacta de Fisher (unilateral)"
+   },
+   "prompt": {
+    "en": "A 2×2 table has successes and failures `[[a, b], [c, d]]` for groups 1 (row 1) and 2 (row 2). Write `fisher_greater(a, b, c, d)` that returns the one-sided p-value `P(X ≥ a)`, where X is hypergeometric: the number of successes in group 1 when the `a + c` successes are spread at random over the `a + b + c + d` units, `a + b` of them in group 1. Round to 4 decimals.",
+    "es": "Una tabla de 2×2 tiene éxitos y fracasos `[[a, b], [c, d]]` para el grupo 1 (fila 1) y el grupo 2 (fila 2). Escribe `fisher_greater(a, b, c, d)` que devuelva el valor p unilateral `P(X ≥ a)`, donde X es hipergeométrica: el número de éxitos del grupo 1 cuando los `a + c` éxitos se reparten al azar entre las `a + b + c + d` unidades, `a + b` de ellas en el grupo 1. Redondea a 4 decimales."
+   },
+   "starter": "from math import comb\n\ndef fisher_greater(a, b, c, d):\n    n1, s, N = a + b, a + c, a + b + c + d\n    # TODO: add P(X = x) for every x from a up to the largest possible value\n    return round(comb(s, a) * comb(N - s, n1 - a) / comb(N, n1), 4)\n",
+   "solution": "from math import comb\n\ndef fisher_greater(a, b, c, d):\n    n1, s, N = a + b, a + c, a + b + c + d\n    total = comb(N, n1)\n    top = min(n1, s)\n    return round(sum(comb(s, x) * comb(N - s, n1 - x) for x in range(a, top + 1)) / total, 4)\n",
+   "hint": {
+    "en": "`P(X = x) = C(s, x) C(N - s, n1 - x) / C(N, n1)`: choose which successes and which failures land in group 1. Sum it from `a` up to `min(n1, s)`.",
+    "es": "`P(X = x) = C(s, x) C(N - s, n1 - x) / C(N, n1)`: elige qué éxitos y qué fracasos caen en el grupo 1. Súmala desde `a` hasta `min(n1, s)`."
+   },
+   "tests": [
+    [
+     "fisher_greater(8, 2, 3, 7)",
+     "0.0349"
+    ],
+    [
+     "fisher_greater(5, 0, 0, 5)",
+     "0.004"
+    ],
+    [
+     "fisher_greater(2, 3, 2, 3)",
+     "0.7381"
+    ],
+    [
+     "fisher_greater(3, 1, 1, 3)",
+     "0.2429"
+    ]
+   ]
+  }
+ ],
+ "st-random-variables": [
+  {
+   "id": "st-marginals",
+   "title": {
+    "en": "Marginals from a joint pmf",
+    "es": "Marginales a partir de una pmf conjunta"
+   },
+   "prompt": {
+    "en": "A joint pmf is a dict `{(x, y): probability}` with `Fraction` values. Write `marginals(joint)` that returns a tuple `(px, py)` of two dicts: `px[x] = P(X = x)` and `py[y] = P(Y = y)`.",
+    "es": "Una pmf conjunta es un diccionario `{(x, y): probabilidad}` con valores `Fraction`. Escribe `marginals(joint)` que devuelva una tupla `(px, py)` de dos diccionarios: `px[x] = P(X = x)` y `py[y] = P(Y = y)`."
+   },
+   "starter": "from fractions import Fraction\n\ndef marginals(joint):\n    # TODO: add up the joint probabilities over the other variable\n    px, py = {}, {}\n    return px, py\n",
+   "solution": "from fractions import Fraction\n\ndef marginals(joint):\n    px, py = {}, {}\n    for (x, y), p in joint.items():\n        px[x] = px.get(x, 0) + p\n        py[y] = py.get(y, 0) + p\n    return px, py\n",
+   "hint": {
+    "en": "Loop over `joint.items()` once and accumulate `p` into `px[x]` and into `py[y]` with `dict.get(key, 0)`.",
+    "es": "Recorre `joint.items()` una vez y acumula `p` en `px[x]` y en `py[y]` con `dict.get(clave, 0)`."
+   },
+   "tests": [
+    [
+     "marginals({(0, 0): Fraction(1, 4), (0, 1): Fraction(1, 4), (1, 0): Fraction(1, 2)})",
+     "({0: Fraction(1, 2), 1: Fraction(1, 2)}, {0: Fraction(3, 4), 1: Fraction(1, 4)})"
+    ],
+    [
+     "marginals({('a', 1): Fraction(1, 3), ('b', 1): Fraction(1, 3), ('b', 2): Fraction(1, 3)})",
+     "({'a': Fraction(1, 3), 'b': Fraction(2, 3)}, {1: Fraction(2, 3), 2: Fraction(1, 3)})"
+    ],
+    [
+     "marginals({(5, 5): Fraction(1)})",
+     "({5: Fraction(1)}, {5: Fraction(1)})"
+    ]
+   ]
+  },
+  {
+   "id": "st-independent-joint",
+   "title": {
+    "en": "Independent or not?",
+    "es": "¿Independientes o no?"
+   },
+   "prompt": {
+    "en": "Write `is_independent(joint)` for a joint pmf `{(x, y): Fraction}` that returns `True` exactly when `P(x, y) = P(x) P(y)` for EVERY pair of values `x` and `y` (pairs missing from the dict have probability 0).",
+    "es": "Escribe `is_independent(joint)` para una pmf conjunta `{(x, y): Fraction}` que devuelva `True` exactamente cuando `P(x, y) = P(x) P(y)` para CADA par de valores `x` e `y` (los pares que no están en el diccionario tienen probabilidad 0)."
+   },
+   "starter": "from fractions import Fraction\n\ndef is_independent(joint):\n    # TODO: compare every cell with the product of its marginals\n    first = next(iter(joint))\n    return True\n",
+   "solution": "from fractions import Fraction\n\ndef is_independent(joint):\n    px, py = {}, {}\n    for (x, y), p in joint.items():\n        px[x] = px.get(x, 0) + p\n        py[y] = py.get(y, 0) + p\n    return all(joint.get((x, y), 0) == px[x] * py[y] for x in px for y in py)\n",
+   "hint": {
+    "en": "Compute both marginals first, then loop over every combination of an `x` from `px` and a `y` from `py`, including combinations that are absent from `joint` (probability 0).",
+    "es": "Calcula primero ambas marginales y luego recorre cada combinación de un `x` de `px` y un `y` de `py`, incluidas las combinaciones que no aparecen en `joint` (probabilidad 0)."
+   },
+   "tests": [
+    [
+     "is_independent({(0, 0): Fraction(1, 4), (0, 1): Fraction(1, 4), (1, 0): Fraction(1, 4), (1, 1): Fraction(1, 4)})",
+     "True"
+    ],
+    [
+     "is_independent({(0, 0): Fraction(1, 2), (1, 1): Fraction(1, 2)})",
+     "False"
+    ],
+    [
+     "is_independent({(0, 0): Fraction(1, 6), (0, 1): Fraction(1, 3), (1, 0): Fraction(1, 6), (1, 1): Fraction(1, 3)})",
+     "True"
+    ],
+    [
+     "is_independent({(0, 0): Fraction(1, 5), (0, 1): Fraction(3, 10), (1, 0): Fraction(3, 10), (1, 1): Fraction(1, 5)})",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "st-cov-corr",
+   "title": {
+    "en": "Covariance and correlation",
+    "es": "Covarianza y correlación"
+   },
+   "prompt": {
+    "en": "Write `cov_corr(joint)` for a joint pmf `{(x, y): probability}` with numeric values that returns `(cov, corr)`, both rounded to 4 decimals, where `cov = E[XY] - E[X]E[Y]` and `corr = cov / (SD_X SD_Y)`.",
+    "es": "Escribe `cov_corr(joint)` para una pmf conjunta `{(x, y): probabilidad}` con valores numéricos que devuelva `(cov, corr)`, ambos redondeados a 4 decimales, donde `cov = E[XY] - E[X]E[Y]` y `corr = cov / (DE_X DE_Y)`."
+   },
+   "starter": "import math\n\ndef cov_corr(joint):\n    # TODO: E[X], E[Y], E[XY], Var X, Var Y\n    return (0.0, 0.0)\n",
+   "solution": "import math\n\ndef cov_corr(joint):\n    E = lambda f: math.fsum(f(x, y) * p for (x, y), p in joint.items())\n    ex, ey = E(lambda x, y: x), E(lambda x, y: y)\n    cov = E(lambda x, y: x * y) - ex * ey\n    vx = E(lambda x, y: x * x) - ex * ex\n    vy = E(lambda x, y: y * y) - ey * ey\n    return (round(cov, 4), round(cov / math.sqrt(vx * vy), 4))\n",
+   "hint": {
+    "en": "A small helper `E(f)` that sums `f(x, y) * p` over the table gives all five moments. Divide the covariance by `sqrt(Var X * Var Y)`.",
+    "es": "Un pequeño ayudante `E(f)` que sume `f(x, y) * p` sobre la tabla da los cinco momentos. Divide la covarianza entre `sqrt(Var X * Var Y)`."
+   },
+   "tests": [
+    [
+     "cov_corr({(0, 0): 0.5, (1, 1): 0.5})",
+     "(0.25, 1.0)"
+    ],
+    [
+     "cov_corr({(0, 1): 0.5, (1, 0): 0.5})",
+     "(-0.25, -1.0)"
+    ],
+    [
+     "cov_corr({(0, 0): 0.25, (0, 1): 0.25, (1, 0): 0.25, (1, 1): 0.25})",
+     "(0.0, 0.0)"
+    ],
+    [
+     "cov_corr({(1, 2): 0.2, (2, 2): 0.3, (2, 4): 0.3, (3, 5): 0.2})",
+     "(0.6, 0.7596)"
+    ]
+   ]
+  },
+  {
+   "id": "st-cond-expectation",
+   "title": {
+    "en": "E[Y | X] from a table",
+    "es": "E[Y | X] a partir de una tabla"
+   },
+   "prompt": {
+    "en": "Write `cond_expectation(joint)` for a joint pmf `{(x, y): Fraction}` that returns a dict mapping each `x` to `E[Y | X = x]` as an exact `Fraction`.",
+    "es": "Escribe `cond_expectation(joint)` para una pmf conjunta `{(x, y): Fraction}` que devuelva un diccionario que asocie a cada `x` el valor `E[Y | X = x]` como `Fraction` exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef cond_expectation(joint):\n    # TODO: for each x, sum y * P(x, y) and divide by P(X = x)\n    return {x: Fraction(0) for (x, _) in joint}\n",
+   "solution": "from fractions import Fraction\n\ndef cond_expectation(joint):\n    px, sy = {}, {}\n    for (x, y), p in joint.items():\n        px[x] = px.get(x, 0) + p\n        sy[x] = sy.get(x, 0) + y * p\n    return {x: Fraction(sy[x]) / px[x] for x in px}\n",
+   "hint": {
+    "en": "Accumulate two sums per `x`: the marginal `P(X = x)` and `Σ y P(x, y)`. Their ratio is the conditional mean.",
+    "es": "Acumula dos sumas por cada `x`: la marginal `P(X = x)` y `Σ y P(x, y)`. Su cociente es la media condicional."
+   },
+   "tests": [
+    [
+     "cond_expectation({(0, 0): Fraction(1, 5), (0, 1): Fraction(1, 10), (1, 0): Fraction(1, 10), (1, 1): Fraction(1, 5), (1, 2): Fraction(1, 10), (2, 1): Fraction(1, 10), (2, 2): Fraction(1, 10), (2, 3): Fraction(1, 10)})",
+     "{0: Fraction(1, 3), 1: Fraction(1), 2: Fraction(2)}"
+    ],
+    [
+     "cond_expectation({('a', 10): Fraction(1, 2), ('a', 20): Fraction(1, 4), ('b', 5): Fraction(1, 4)})",
+     "{'a': Fraction(40, 3), 'b': Fraction(5)}"
+    ],
+    [
+     "cond_expectation({(1, 7): Fraction(1)})",
+     "{1: Fraction(7)}"
+    ]
+   ]
+  },
+  {
+   "id": "st-random-sum",
+   "title": {
+    "en": "Mean and variance of a random sum",
+    "es": "Media y varianza de una suma aleatoria"
+   },
+   "prompt": {
+    "en": "A batch has `N` jobs with pmf `n_pmf` (a dict `{n: probability}`), and each job independently takes a time with mean `mu` and variance `var`. Write `random_sum_moments(n_pmf, mu, var)` that returns `(mean, variance)` of the total time, each rounded to 4 decimals, using the tower rule and the law of total variance.",
+    "es": "Un lote tiene `N` trabajos con pmf `n_pmf` (un diccionario `{n: probabilidad}`), y cada trabajo tarda, de forma independiente, un tiempo con media `mu` y varianza `var`. Escribe `random_sum_moments(n_pmf, mu, var)` que devuelva `(media, varianza)` del tiempo total, cada una redondeada a 4 decimales, usando la regla de la torre y la ley de la varianza total."
+   },
+   "starter": "def random_sum_moments(n_pmf, mu, var):\n    en = sum(n * p for n, p in n_pmf.items())\n    # TODO: the variance needs two terms\n    return (round(en * mu, 4), round(en * var, 4))\n",
+   "solution": "import math\n\ndef random_sum_moments(n_pmf, mu, var):\n    en = math.fsum(n * p for n, p in n_pmf.items())\n    vn = math.fsum((n - en) ** 2 * p for n, p in n_pmf.items())\n    return (round(en * mu, 4), round(en * var + vn * mu * mu, 4))\n",
+   "hint": {
+    "en": "`E[S] = E[N] μ` and `Var(S) = E[N] σ² + Var(N) μ²`: the first term is the average within-batch spread, the second the spread of the batch means `N μ`.",
+    "es": "`E[S] = E[N] μ` y `Var(S) = E[N] σ² + Var(N) μ²`: el primer término es la dispersión promedio dentro del lote, el segundo la dispersión de las medias de los lotes `N μ`."
+   },
+   "tests": [
+    [
+     "random_sum_moments({1: 1/6, 2: 1/6, 3: 1/6, 4: 1/6, 5: 1/6, 6: 1/6}, 2, 4)",
+     "(7.0, 25.6667)"
+    ],
+    [
+     "random_sum_moments({3: 1.0}, 5, 2)",
+     "(15.0, 6.0)"
+    ],
+    [
+     "random_sum_moments({0: 0.5, 10: 0.5}, 1, 0)",
+     "(5.0, 25.0)"
+    ],
+    [
+     "random_sum_moments({2: 0.25, 4: 0.75}, 3, 1)",
+     "(10.5, 10.25)"
+    ]
+   ]
+  },
+  {
+   "id": "st-transform-pmf",
+   "title": {
+    "en": "Distribution of g(X)",
+    "es": "Distribución de g(X)"
+   },
+   "prompt": {
+    "en": "Write `transform_pmf(pmf, g)` that takes a pmf `{x: probability}` and a function `g` and returns the pmf of `Y = g(X)` as a dict `{y: probability}`, adding the probabilities of all `x` that map to the same `y`.",
+    "es": "Escribe `transform_pmf(pmf, g)` que reciba una pmf `{x: probabilidad}` y una función `g` y devuelva la pmf de `Y = g(X)` como diccionario `{y: probabilidad}`, sumando las probabilidades de todos los `x` que van al mismo `y`."
+   },
+   "starter": "from fractions import Fraction\n\ndef transform_pmf(pmf, g):\n    # TODO: values that collide must add up\n    return {g(x): p for x, p in pmf.items()}\n",
+   "solution": "from fractions import Fraction\n\ndef transform_pmf(pmf, g):\n    out = {}\n    for x, p in pmf.items():\n        y = g(x)\n        out[y] = out.get(y, 0) + p\n    return out\n",
+   "hint": {
+    "en": "A dict comprehension overwrites earlier entries when two `x` give the same `y`. Accumulate with `out[y] = out.get(y, 0) + p` instead.",
+    "es": "Una comprensión de diccionario sobrescribe entradas anteriores cuando dos `x` dan el mismo `y`. En su lugar, acumula con `out[y] = out.get(y, 0) + p`."
+   },
+   "tests": [
+    [
+     "transform_pmf({x: Fraction(1, 5) for x in range(-2, 3)}, lambda x: x * x)",
+     "{4: Fraction(2, 5), 1: Fraction(2, 5), 0: Fraction(1, 5)}"
+    ],
+    [
+     "transform_pmf({1: Fraction(1, 2), 2: Fraction(1, 2)}, lambda x: 3 * x + 1)",
+     "{4: Fraction(1, 2), 7: Fraction(1, 2)}"
+    ],
+    [
+     "transform_pmf({d: Fraction(1, 6) for d in range(1, 7)}, lambda d: d % 2)",
+     "{1: Fraction(1, 2), 0: Fraction(1, 2)}"
+    ]
+   ]
+  }
+ ],
+ "st-limit-theorems": [
+  {
+   "id": "st-guaranteed-n",
+   "title": {
+    "en": "Guaranteed sample sizes",
+    "es": "Tamaños de muestra garantizados"
+   },
+   "prompt": {
+    "en": "For estimating a rate from 0/1 outcomes within `eps` with miss probability at most `delta`, write `chebyshev_n(eps, delta)` returning `ceil(1 / (4 * eps**2 * delta))` and `hoeffding_n(eps, delta)` returning `ceil(log(2 / delta) / (2 * eps**2))`.",
+    "es": "Para estimar una tasa a partir de resultados 0/1 con error menor que `eps` y probabilidad de fallar a lo sumo `delta`, escribe `chebyshev_n(eps, delta)` que devuelva `ceil(1 / (4 * eps**2 * delta))` y `hoeffding_n(eps, delta)` que devuelva `ceil(log(2 / delta) / (2 * eps**2))`."
+   },
+   "starter": "import math\n\ndef chebyshev_n(eps, delta):\n    # TODO: worst-case variance p(1-p) <= 1/4\n    return math.ceil(1 / (eps**2 * delta))\n\ndef hoeffding_n(eps, delta):\n    return math.ceil(math.log(1 / delta) / eps**2)\n",
+   "solution": "import math\n\ndef chebyshev_n(eps, delta):\n    return math.ceil(1 / (4 * eps**2 * delta))\n\ndef hoeffding_n(eps, delta):\n    return math.ceil(math.log(2 / delta) / (2 * eps**2))\n",
+   "hint": {
+    "en": "Chebyshev: set `p(1-p)/(n eps²) ≤ delta` with `p(1-p) ≤ 1/4`. Hoeffding: set `2 exp(-2 n eps²) ≤ delta` and solve for n.",
+    "es": "Chebyshev: impón `p(1-p)/(n eps²) ≤ delta` con `p(1-p) ≤ 1/4`. Hoeffding: impón `2 exp(-2 n eps²) ≤ delta` y despeja n."
+   },
+   "tests": [
+    [
+     "chebyshev_n(0.03, 0.05)",
+     "5556"
+    ],
+    [
+     "hoeffding_n(0.03, 0.05)",
+     "2050"
+    ],
+    [
+     "chebyshev_n(0.1, 0.1)",
+     "250"
+    ],
+    [
+     "hoeffding_n(0.1, 0.1)",
+     "150"
+    ],
+    [
+     "hoeffding_n(0.01, 0.01)",
+     "26492"
+    ]
+   ]
+  },
+  {
+   "id": "st-continuity-correction",
+   "title": {
+    "en": "Normal approximation with continuity correction",
+    "es": "Aproximación normal con corrección por continuidad"
+   },
+   "prompt": {
+    "en": "Write `approx_binom_cdf(k, n, p)` that approximates `P(X ≤ k)` for `X ~ Binomial(n, p)` with `statistics.NormalDist`, using the continuity correction (evaluate at `k + 0.5`), rounded to 4 decimals.",
+    "es": "Escribe `approx_binom_cdf(k, n, p)` que aproxime `P(X ≤ k)` para `X ~ Binomial(n, p)` con `statistics.NormalDist`, usando la corrección por continuidad (evalúa en `k + 0.5`), redondeado a 4 decimales."
+   },
+   "starter": "import math\nfrom statistics import NormalDist\n\ndef approx_binom_cdf(k, n, p):\n    mu, sd = n * p, math.sqrt(n * p * (1 - p))\n    # TODO: continuity correction\n    return round(NormalDist(mu, sd).cdf(k), 4)\n",
+   "solution": "import math\nfrom statistics import NormalDist\n\ndef approx_binom_cdf(k, n, p):\n    mu, sd = n * p, math.sqrt(n * p * (1 - p))\n    return round(NormalDist(mu, sd).cdf(k + 0.5), 4)\n",
+   "hint": {
+    "en": "The integer count `k` corresponds to the interval [k - 0.5, k + 0.5], so `P(X ≤ k)` becomes the normal CDF at `k + 0.5`.",
+    "es": "El conteo entero `k` corresponde al intervalo [k - 0.5, k + 0.5], así que `P(X ≤ k)` se vuelve la función de distribución normal en `k + 0.5`."
+   },
+   "tests": [
+    [
+     "approx_binom_cdf(8, 40, 0.2)",
+     "0.5783"
+    ],
+    [
+     "approx_binom_cdf(4, 40, 0.2)",
+     "0.0833"
+    ],
+    [
+     "approx_binom_cdf(50, 100, 0.5)",
+     "0.5398"
+    ],
+    [
+     "approx_binom_cdf(55, 100, 0.5)",
+     "0.8643"
+    ]
+   ]
+  },
+  {
+   "id": "st-delta-log-odds",
+   "title": {
+    "en": "Delta-method SE of the log-odds",
+    "es": "EE del logaritmo de los momios por el método delta"
+   },
+   "prompt": {
+    "en": "Given `k` successes in `n` trials (0 < k < n), write `log_odds_ci(k, n)` that returns `(estimate, se)` where `estimate = log(p / (1 - p))` with `p = k / n` and `se = 1 / sqrt(n * p * (1 - p))`, both rounded to 4 decimals.",
+    "es": "Dados `k` éxitos en `n` ensayos (0 < k < n), escribe `log_odds_ci(k, n)` que devuelva `(estimación, ee)` donde `estimación = log(p / (1 - p))` con `p = k / n` y `ee = 1 / sqrt(n * p * (1 - p))`, ambos redondeados a 4 decimales."
+   },
+   "starter": "import math\n\ndef log_odds_ci(k, n):\n    p = k / n\n    # TODO: delta method, g'(p) = 1 / (p (1 - p))\n    return (round(math.log(p / (1 - p)), 4), round(math.sqrt(p * (1 - p) / n), 4))\n",
+   "solution": "import math\n\ndef log_odds_ci(k, n):\n    p = k / n\n    return (round(math.log(p / (1 - p)), 4), round(1 / math.sqrt(n * p * (1 - p)), 4))\n",
+   "hint": {
+    "en": "Multiply `SE(p) = sqrt(p(1-p)/n)` by `|g'(p)| = 1/(p(1-p))`; it simplifies to `1/sqrt(n p (1 - p))`.",
+    "es": "Multiplica `EE(p) = sqrt(p(1-p)/n)` por `|g'(p)| = 1/(p(1-p))`; se simplifica a `1/sqrt(n p (1 - p))`."
+   },
+   "tests": [
+    [
+     "log_odds_ci(180, 1500)",
+     "(-1.9924, 0.0795)"
+    ],
+    [
+     "log_odds_ci(50, 100)",
+     "(0.0, 0.2)"
+    ],
+    [
+     "log_odds_ci(9, 10)",
+     "(2.1972, 1.0541)"
+    ]
+   ]
+  },
+  {
+   "id": "st-chi2-gof",
+   "title": {
+    "en": "Chi-square goodness-of-fit statistic",
+    "es": "Estadístico chi cuadrado de bondad de ajuste"
+   },
+   "prompt": {
+    "en": "Write `chi2_gof(observed, probs)` that returns `(statistic, df)`: the statistic is `Σ (O - E)² / E` with expected counts `E = total * prob`, rounded to 4 decimals, and `df = len(observed) - 1`.",
+    "es": "Escribe `chi2_gof(observed, probs)` que devuelva `(estadístico, gl)`: el estadístico es `Σ (O - E)² / E` con conteos esperados `E = total * prob`, redondeado a 4 decimales, y `gl = len(observed) - 1`."
+   },
+   "starter": "def chi2_gof(observed, probs):\n    total = sum(observed)\n    # TODO: divide by the EXPECTED count\n    stat = sum((o - total * p) ** 2 / o for o, p in zip(observed, probs))\n    return (round(stat, 4), len(observed))\n",
+   "solution": "import math\n\ndef chi2_gof(observed, probs):\n    total = sum(observed)\n    stat = math.fsum((o - total * p) ** 2 / (total * p) for o, p in zip(observed, probs))\n    return (round(stat, 4), len(observed) - 1)\n",
+   "hint": {
+    "en": "Compute `E = total * p` for each category, divide each squared difference by `E` (not by `O`), and remember the counts must add up to the total, which removes one degree of freedom.",
+    "es": "Calcula `E = total * p` para cada categoría, divide cada diferencia al cuadrado entre `E` (no entre `O`), y recuerda que los conteos deben sumar el total, lo que quita un grado de libertad."
+   },
+   "tests": [
+    [
+     "chi2_gof([131, 118, 127, 102, 141, 125, 121, 135], [1 / 8] * 8)",
+     "(7.92, 7)"
+    ],
+    [
+     "chi2_gof([50, 50], [0.5, 0.5])",
+     "(0.0, 1)"
+    ],
+    [
+     "chi2_gof([30, 50, 20], [0.25, 0.5, 0.25])",
+     "(2.0, 2)"
+    ],
+    [
+     "chi2_gof([10, 20, 70], [0.2, 0.3, 0.5])",
+     "(16.3333, 2)"
+    ]
+   ]
+  },
+  {
+   "id": "st-welch-t",
+   "title": {
+    "en": "Welch's t statistic",
+    "es": "Estadístico t de Welch"
+   },
+   "prompt": {
+    "en": "Write `welch_t(a, b)` for two lists of measurements that returns `(t, df)` rounded to 3 decimals: `t = (mean_a - mean_b) / sqrt(va/na + vb/nb)` with sample variances (divide by n - 1), and the Welch–Satterthwaite `df = (va/na + vb/nb)² / ((va/na)²/(na-1) + (vb/nb)²/(nb-1))`.",
+    "es": "Escribe `welch_t(a, b)` para dos listas de mediciones que devuelva `(t, gl)` redondeados a 3 decimales: `t = (media_a - media_b) / sqrt(va/na + vb/nb)` con varianzas muestrales (divide entre n - 1), y los `gl = (va/na + vb/nb)² / ((va/na)²/(na-1) + (vb/nb)²/(nb-1))` de Welch–Satterthwaite."
+   },
+   "starter": "import math\n\ndef welch_t(a, b):\n    ma, mb = sum(a) / len(a), sum(b) / len(b)\n    # TODO: sample variances and the Welch df\n    return (round(ma - mb, 3), len(a) + len(b) - 2)\n",
+   "solution": "import math\n\ndef welch_t(a, b):\n    na, nb = len(a), len(b)\n    ma, mb = math.fsum(a) / na, math.fsum(b) / nb\n    va = math.fsum((x - ma) ** 2 for x in a) / (na - 1)\n    vb = math.fsum((x - mb) ** 2 for x in b) / (nb - 1)\n    se2 = va / na + vb / nb\n    df = se2 ** 2 / ((va / na) ** 2 / (na - 1) + (vb / nb) ** 2 / (nb - 1))\n    return (round((ma - mb) / math.sqrt(se2), 3), round(df, 3))\n",
+   "hint": {
+    "en": "Compute each group's mean and sample variance, then `se2 = va/na + vb/nb`. The t statistic is the difference of means over `sqrt(se2)`; plug the two terms of `se2` into the df formula.",
+    "es": "Calcula la media y la varianza muestral de cada grupo y luego `se2 = va/na + vb/nb`. El estadístico t es la diferencia de medias entre `sqrt(se2)`; sustituye los dos términos de `se2` en la fórmula de los gl."
+   },
+   "tests": [
+    [
+     "welch_t([48, 52, 55, 47, 51, 53], [41, 44, 39, 45, 42, 40])",
+     "(5.883, 9.352)"
+    ],
+    [
+     "welch_t([1, 2, 3], [1, 2, 3])",
+     "(0.0, 4.0)"
+    ],
+    [
+     "welch_t([10, 12, 14, 16], [5, 6, 7])",
+     "(4.95, 4.075)"
+    ]
+   ]
+  },
+  {
+   "id": "st-perm-p-value",
+   "title": {
+    "en": "An honest permutation p-value",
+    "es": "Un valor p de permutación honesto"
+   },
+   "prompt": {
+    "en": "Write `perm_p_value(observed, null_stats)` that returns the two-sided Monte Carlo p-value `(1 + count) / (1 + B)` rounded to 5 decimals, where `B = len(null_stats)` and `count` is the number of null statistics with `abs(s) >= abs(observed)`.",
+    "es": "Escribe `perm_p_value(observed, null_stats)` que devuelva el valor p bilateral por Monte Carlo `(1 + conteo) / (1 + B)` redondeado a 5 decimales, donde `B = len(null_stats)` y `conteo` es la cantidad de estadísticos nulos con `abs(s) >= abs(observed)`."
+   },
+   "starter": "def perm_p_value(observed, null_stats):\n    count = sum(1 for s in null_stats if s > observed)\n    return round(count / len(null_stats), 5)\n",
+   "solution": "def perm_p_value(observed, null_stats):\n    count = sum(1 for s in null_stats if abs(s) >= abs(observed))\n    return round((1 + count) / (1 + len(null_stats)), 5)\n",
+   "hint": {
+    "en": "Two-sided means comparing absolute values, ties count as extreme (`>=`), and the observed labelling adds 1 to both the count and the number of permutations.",
+    "es": "Bilateral significa comparar valores absolutos, los empates cuentan como extremos (`>=`) y el etiquetado observado suma 1 tanto al conteo como al número de permutaciones."
+   },
+   "tests": [
+    [
+     "perm_p_value(0.85, [0.1, -0.2, 0.3, -0.05])",
+     "0.2"
+    ],
+    [
+     "perm_p_value(2.0, [-2.5, 1.0, 2.0, -0.5, 0.0])",
+     "0.5"
+    ],
+    [
+     "perm_p_value(-1.0, [0.5, -1.5, 1.2, 0.9])",
+     "0.6"
+    ],
+    [
+     "perm_p_value(3.0, [0.0] * 999)",
+     "0.001"
+    ]
+   ]
+  }
+ ],
+ "st-regression": [
+  {
+   "id": "st-fit-line",
+   "title": {
+    "en": "Least-squares line and R²",
+    "es": "Recta de mínimos cuadrados y R²"
+   },
+   "prompt": {
+    "en": "Write `fit_line(xs, ys)` that returns `(b0, b1, r2)` for the least-squares line `y = b0 + b1 x`, each rounded to 4 decimals, where `r2 = 1 - SSE/SST`.",
+    "es": "Escribe `fit_line(xs, ys)` que devuelva `(b0, b1, r2)` para la recta de mínimos cuadrados `y = b0 + b1 x`, cada uno redondeado a 4 decimales, donde `r2 = 1 - SSE/SST`."
+   },
+   "starter": "import math\n\ndef fit_line(xs, ys):\n    n = len(xs)\n    xbar, ybar = sum(xs) / n, sum(ys) / n\n    # TODO: b1 = Sxy / Sxx, b0 = ybar - b1 * xbar, r2 = 1 - SSE / SST\n    return (round(ybar, 4), 0.0, 0.0)\n",
+   "solution": "import math\n\ndef fit_line(xs, ys):\n    n = len(xs)\n    xbar, ybar = math.fsum(xs) / n, math.fsum(ys) / n\n    sxx = math.fsum((x - xbar) ** 2 for x in xs)\n    sxy = math.fsum((x - xbar) * (y - ybar) for x, y in zip(xs, ys))\n    b1 = sxy / sxx\n    b0 = ybar - b1 * xbar\n    sse = math.fsum((y - b0 - b1 * x) ** 2 for x, y in zip(xs, ys))\n    sst = math.fsum((y - ybar) ** 2 for y in ys)\n    return (round(b0, 4), round(b1, 4), round(1 - sse / sst, 4))\n",
+   "hint": {
+    "en": "Center both variables: `Sxx = Σ(x - x̄)²`, `Sxy = Σ(x - x̄)(y - ȳ)`. Then `SSE` sums the squared residuals and `SST` the squared deviations of y from its mean.",
+    "es": "Centra ambas variables: `Sxx = Σ(x - x̄)²`, `Sxy = Σ(x - x̄)(y - ȳ)`. Luego `SSE` suma los residuos al cuadrado y `SST` las desviaciones al cuadrado de y respecto de su media."
+   },
+   "tests": [
+    [
+     "fit_line([1, 2, 3, 4], [2, 3, 5, 6])",
+     "(0.5, 1.4, 0.98)"
+    ],
+    [
+     "fit_line([0, 1, 2], [1, 3, 5])",
+     "(1.0, 2.0, 1.0)"
+    ],
+    [
+     "fit_line([1, 2, 3, 4, 5], [5, 3, 4, 1, 2])",
+     "(5.4, -0.8, 0.64)"
+    ]
+   ]
+  },
+  {
+   "id": "st-slope-se",
+   "title": {
+    "en": "Standard error and t of the slope",
+    "es": "Error estándar y t de la pendiente"
+   },
+   "prompt": {
+    "en": "Write `slope_inference(xs, ys)` that returns `(se, t)` for the slope of a simple regression, rounded to 4 decimals: `se = s / sqrt(Sxx)` with `s = sqrt(SSE / (n - 2))`, and `t = b1 / se`.",
+    "es": "Escribe `slope_inference(xs, ys)` que devuelva `(ee, t)` para la pendiente de una regresión simple, redondeados a 4 decimales: `ee = s / sqrt(Sxx)` con `s = sqrt(SSE / (n - 2))`, y `t = b1 / ee`."
+   },
+   "starter": "import math\n\ndef slope_inference(xs, ys):\n    n = len(xs)\n    xbar, ybar = sum(xs) / n, sum(ys) / n\n    sxx = sum((x - xbar) ** 2 for x in xs)\n    b1 = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) / sxx\n    b0 = ybar - b1 * xbar\n    sse = sum((y - b0 - b1 * x) ** 2 for x, y in zip(xs, ys))\n    s = math.sqrt(sse / n)    # TODO: degrees of freedom\n    se = s / math.sqrt(sxx)\n    return (round(se, 4), round(b1 / se, 4))\n",
+   "solution": "import math\n\ndef slope_inference(xs, ys):\n    n = len(xs)\n    xbar, ybar = math.fsum(xs) / n, math.fsum(ys) / n\n    sxx = math.fsum((x - xbar) ** 2 for x in xs)\n    b1 = math.fsum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) / sxx\n    b0 = ybar - b1 * xbar\n    sse = math.fsum((y - b0 - b1 * x) ** 2 for x, y in zip(xs, ys))\n    s = math.sqrt(sse / (n - 2))\n    se = s / math.sqrt(sxx)\n    return (round(se, 4), round(b1 / se, 4))\n",
+   "hint": {
+    "en": "The residual variance divides SSE by n - 2, because the intercept and the slope were both estimated from the same data.",
+    "es": "La varianza residual divide SSE entre n - 2, porque la ordenada y la pendiente se estimaron con los mismos datos."
+   },
+   "tests": [
+    [
+     "slope_inference([1, 2, 3, 4], [2, 3, 5, 6])",
+     "(0.1414, 9.8995)"
+    ],
+    [
+     "slope_inference([1, 2, 3, 4, 5], [5, 3, 4, 1, 2])",
+     "(0.3464, -2.3094)"
+    ],
+    [
+     "slope_inference([0, 1, 2, 3, 4, 5], [1, 2, 2, 4, 4, 6])",
+     "(0.135, 6.9829)"
+    ]
+   ]
+  },
+  {
+   "id": "st-ols-normal-equations",
+   "title": {
+    "en": "Multiple regression by the normal equations",
+    "es": "Regresión múltiple con las ecuaciones normales"
+   },
+   "prompt": {
+    "en": "Write `ols(X, y)` where `X` is a list of rows (each row already includes a leading 1 for the intercept) and `y` a list of responses. Solve `XᵀX b = Xᵀy` and return the coefficients rounded to 4 decimals.",
+    "es": "Escribe `ols(X, y)` donde `X` es una lista de filas (cada fila ya incluye un 1 inicial para la ordenada) e `y` una lista de respuestas. Resuelve `XᵀX b = Xᵀy` y devuelve los coeficientes redondeados a 4 decimales."
+   },
+   "starter": "def ols(X, y):\n    k = len(X[0])\n    # TODO: build X^T X and X^T y, then solve with elimination\n    return [0.0] * k\n",
+   "solution": "import math\n\ndef ols(X, y):\n    k = len(X[0])\n    A = [[math.fsum(r[i] * r[j] for r in X) for j in range(k)] + [math.fsum(r[i] * v for r, v in zip(X, y))] for i in range(k)]\n    for c in range(k):\n        p = max(range(c, k), key=lambda r: abs(A[r][c]))\n        A[c], A[p] = A[p], A[c]\n        A[c] = [v / A[c][c] for v in A[c]]\n        for r in range(k):\n            if r != c:\n                A[r] = [a - A[r][c] * b for a, b in zip(A[r], A[c])]\n    return [round(row[k], 4) + 0.0 for row in A]\n",
+   "hint": {
+    "en": "Entry (i, j) of `XᵀX` is `Σ_rows r[i] r[j]` and entry i of `Xᵀy` is `Σ_rows r[i] y`. Put them in an augmented matrix and run Gauss–Jordan with partial pivoting.",
+    "es": "La entrada (i, j) de `XᵀX` es `Σ_filas r[i] r[j]` y la entrada i de `Xᵀy` es `Σ_filas r[i] y`. Ponlas en una matriz aumentada y aplica Gauss–Jordan con pivoteo parcial."
+   },
+   "tests": [
+    [
+     "ols([[1, 0], [1, 1], [1, 2]], [1, 3, 5])",
+     "[1.0, 2.0]"
+    ],
+    [
+     "ols([[1, 1, 0], [1, 2, 1], [1, 3, 0], [1, 4, 1], [1, 5, 0]], [3, 7, 7, 11, 11])",
+     "[1.0, 2.0, 2.0]"
+    ],
+    [
+     "ols([[1, 1], [1, 2], [1, 3], [1, 4]], [2, 3, 5, 6])",
+     "[0.5, 1.4]"
+    ]
+   ]
+  },
+  {
+   "id": "st-leverage",
+   "title": {
+    "en": "Leverage in simple regression",
+    "es": "Apalancamiento en regresión simple"
+   },
+   "prompt": {
+    "en": "Write `leverages(xs)` that returns the list of leverages of a simple regression with intercept, `h_i = 1/n + (x_i - x̄)² / Sxx`, each rounded to 4 decimals.",
+    "es": "Escribe `leverages(xs)` que devuelva la lista de apalancamientos de una regresión simple con ordenada, `h_i = 1/n + (x_i - x̄)² / Sxx`, cada uno redondeado a 4 decimales."
+   },
+   "starter": "def leverages(xs):\n    n = len(xs)\n    # TODO: points far from the mean have more leverage\n    return [round(1 / n, 4) for _ in xs]\n",
+   "solution": "import math\n\ndef leverages(xs):\n    n = len(xs)\n    xbar = math.fsum(xs) / n\n    sxx = math.fsum((x - xbar) ** 2 for x in xs)\n    return [round(1 / n + (x - xbar) ** 2 / sxx, 4) for x in xs]\n",
+   "hint": {
+    "en": "Compute the mean and `Sxx` once, then add `(x - x̄)²/Sxx` to `1/n` for each point. The leverages always add up to 2, the number of parameters.",
+    "es": "Calcula la media y `Sxx` una sola vez, y luego suma `(x - x̄)²/Sxx` a `1/n` para cada punto. Los apalancamientos siempre suman 2, el número de parámetros."
+   },
+   "tests": [
+    [
+     "leverages([1, 2, 3, 4, 5])",
+     "[0.6, 0.3, 0.2, 0.3, 0.6]"
+    ],
+    [
+     "leverages([0, 0, 0, 10])",
+     "[0.3333, 0.3333, 0.3333, 1.0]"
+    ],
+    [
+     "leverages([3, 5, 6, 8, 10, 60])[-1]",
+     "0.99"
+    ]
+   ]
+  },
+  {
+   "id": "st-anova-f",
+   "title": {
+    "en": "The one-way ANOVA F statistic",
+    "es": "El estadístico F del ANOVA de un factor"
+   },
+   "prompt": {
+    "en": "Write `anova_f(groups)` where `groups` is a list of lists of measurements. Return `(F, df_between, df_within)` with `F = (SSB/(k-1)) / (SSW/(N-k))` rounded to 4 decimals.",
+    "es": "Escribe `anova_f(groups)` donde `groups` es una lista de listas de mediciones. Devuelve `(F, gl_entre, gl_dentro)` con `F = (SSB/(k-1)) / (SSW/(N-k))` redondeado a 4 decimales."
+   },
+   "starter": "def anova_f(groups):\n    k = len(groups)\n    N = sum(len(g) for g in groups)\n    # TODO: between-group and within-group sums of squares\n    return (0.0, k, N)\n",
+   "solution": "import math\n\ndef anova_f(groups):\n    k = len(groups)\n    N = sum(len(g) for g in groups)\n    grand = math.fsum(v for g in groups for v in g) / N\n    means = [math.fsum(g) / len(g) for g in groups]\n    ssb = math.fsum(len(g) * (m - grand) ** 2 for g, m in zip(groups, means))\n    ssw = math.fsum((v - m) ** 2 for g, m in zip(groups, means) for v in g)\n    return (round((ssb / (k - 1)) / (ssw / (N - k)), 4), k - 1, N - k)\n",
+   "hint": {
+    "en": "SSB weights each group mean's squared distance from the grand mean by the group size; SSW sums squared distances of each value from its own group mean.",
+    "es": "SSB pondera la distancia al cuadrado de cada media de grupo a la media global por el tamaño del grupo; SSW suma las distancias al cuadrado de cada valor a la media de su propio grupo."
+   },
+   "tests": [
+    [
+     "anova_f([[48, 52, 55, 47, 51, 53], [41, 44, 39, 45, 42, 40], [43, 46, 42, 47, 44, 45]])",
+     "(22.1494, 2, 15)"
+    ],
+    [
+     "anova_f([[1, 2, 3], [1, 2, 3]])",
+     "(0.0, 1, 4)"
+    ],
+    [
+     "anova_f([[1, 2, 3], [4, 5, 6], [7, 8, 9, 10]])",
+     "(28.5833, 2, 7)"
+    ]
+   ]
+  },
+  {
+   "id": "st-logistic-newton",
+   "title": {
+    "en": "Logistic regression by Newton's method",
+    "es": "Regresión logística con el método de Newton"
+   },
+   "prompt": {
+    "en": "Write `logistic_fit(xs, ys, steps=25)` that fits `P(y = 1) = 1 / (1 + exp(-(b0 + b1 x)))` by Newton–Raphson starting from `b0 = b1 = 0`, and returns `(b0, b1)` rounded to 3 decimals. Each step solves the 2×2 system `H δ = g` with gradient `g = (Σ(y - p), Σ(y - p) x)` and `H = [[Σw, Σw x], [Σw x, Σw x²]]`, `w = p(1 - p)`.",
+    "es": "Escribe `logistic_fit(xs, ys, steps=25)` que ajuste `P(y = 1) = 1 / (1 + exp(-(b0 + b1 x)))` con Newton–Raphson empezando en `b0 = b1 = 0`, y devuelva `(b0, b1)` redondeados a 3 decimales. Cada paso resuelve el sistema de 2×2 `H δ = g` con gradiente `g = (Σ(y - p), Σ(y - p) x)` y `H = [[Σw, Σw x], [Σw x, Σw x²]]`, `w = p(1 - p)`."
+   },
+   "starter": "import math\n\ndef logistic_fit(xs, ys, steps=25):\n    b0 = b1 = 0.0\n    for _ in range(steps):\n        p = [1 / (1 + math.exp(-(b0 + b1 * x))) for x in xs]\n        # TODO: gradient, Hessian and the Newton update\n    return (round(b0, 3), round(b1, 3))\n",
+   "solution": "import math\n\ndef logistic_fit(xs, ys, steps=25):\n    b0 = b1 = 0.0\n    for _ in range(steps):\n        p = [1 / (1 + math.exp(-(b0 + b1 * x))) for x in xs]\n        g0 = math.fsum(y - q for y, q in zip(ys, p))\n        g1 = math.fsum((y - q) * x for x, y, q in zip(xs, ys, p))\n        w = [q * (1 - q) for q in p]\n        h00 = math.fsum(w)\n        h01 = math.fsum(wi * x for wi, x in zip(w, xs))\n        h11 = math.fsum(wi * x * x for wi, x in zip(w, xs))\n        det = h00 * h11 - h01 * h01\n        b0 += (h11 * g0 - h01 * g1) / det\n        b1 += (h00 * g1 - h01 * g0) / det\n    return (round(b0, 3), round(b1, 3))\n",
+   "hint": {
+    "en": "Solve the 2×2 system with Cramer's rule: `δ0 = (h11 g0 - h01 g1)/det`, `δ1 = (h00 g1 - h01 g0)/det`, with `det = h00 h11 - h01²`, and add `δ` to the coefficients.",
+    "es": "Resuelve el sistema de 2×2 con la regla de Cramer: `δ0 = (h11 g0 - h01 g1)/det`, `δ1 = (h00 g1 - h01 g0)/det`, con `det = h00 h11 - h01²`, y suma `δ` a los coeficientes."
+   },
+   "tests": [
+    [
+     "logistic_fit([3.9, 5.4, 0.3, 2.3, 5.6, 4.6, 1.3, 1.5, 0.7, 0.8, 2.8, 6.8, 0.7, 4.2, 7.9, 1.1, 1.3, 5.0, 5.6, 1.5, 3.3, 4.8, 3.2, 5.9, 7.8, 3.0, 5.6, 1.1, 3.0, 6.5], [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1])",
+     "(-4.062, 0.875)"
+    ],
+    [
+     "logistic_fit([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1])",
+     "(-4.249, 1.214)"
+    ],
+    [
+     "logistic_fit([0, 0, 1, 1], [0, 1, 0, 1])",
+     "(0.0, 0.0)"
+    ]
+   ]
+  }
+ ],
+ "st-bayesian-design": [
+  {
+   "id": "st-beta-update",
+   "title": {
+    "en": "Beta-Binomial update",
+    "es": "Actualización Beta-Binomial"
+   },
+   "prompt": {
+    "en": "Write `beta_update(a, b, successes, trials)` that returns the posterior `(a2, b2, mean)` for a Beta(a, b) prior after `successes` in `trials`, with the posterior mean rounded to 4 decimals.",
+    "es": "Escribe `beta_update(a, b, successes, trials)` que devuelva la a posteriori `(a2, b2, media)` para una a priori Beta(a, b) después de `successes` éxitos en `trials` ensayos, con la media a posteriori redondeada a 4 decimales."
+   },
+   "starter": "def beta_update(a, b, successes, trials):\n    # TODO: failures go to b\n    a2, b2 = a + successes, b + trials\n    return (a2, b2, round(a2 / (a2 + b2), 4))\n",
+   "solution": "def beta_update(a, b, successes, trials):\n    a2, b2 = a + successes, b + trials - successes\n    return (a2, b2, round(a2 / (a2 + b2), 4))\n",
+   "hint": {
+    "en": "Successes are added to `a`, failures (`trials - successes`) to `b`; the mean of Beta(a2, b2) is `a2/(a2 + b2)`.",
+    "es": "Los éxitos se suman a `a` y los fracasos (`trials - successes`) a `b`; la media de una Beta(a2, b2) es `a2/(a2 + b2)`."
+   },
+   "tests": [
+    [
+     "beta_update(2, 18, 17, 100)",
+     "(19, 101, 0.1583)"
+    ],
+    [
+     "beta_update(1, 1, 0, 10)",
+     "(1, 11, 0.0833)"
+    ],
+    [
+     "beta_update(1, 1, 3, 3)",
+     "(4, 1, 0.8)"
+    ],
+    [
+     "beta_update(5, 5, 50, 100)",
+     "(55, 55, 0.5)"
+    ]
+   ]
+  },
+  {
+   "id": "st-mle-map",
+   "title": {
+    "en": "MLE, MAP and posterior mean",
+    "es": "MLE, MAP y media a posteriori"
+   },
+   "prompt": {
+    "en": "Write `estimates(k, n, a, b)` for `k` successes in `n` trials and a Beta(a, b) prior with a, b > 1. Return `(mle, map_, post_mean)`, each rounded to 4 decimals.",
+    "es": "Escribe `estimates(k, n, a, b)` para `k` éxitos en `n` ensayos y una a priori Beta(a, b) con a, b > 1. Devuelve `(mle, map_, media_post)`, cada uno redondeado a 4 decimales."
+   },
+   "starter": "def estimates(k, n, a, b):\n    mle = k / n\n    # TODO: the MAP is the MODE of the posterior, not its mean\n    post_mean = (k + a) / (n + a + b)\n    return (round(mle, 4), round(post_mean, 4), round(post_mean, 4))\n",
+   "solution": "def estimates(k, n, a, b):\n    mle = k / n\n    map_ = (k + a - 1) / (n + a + b - 2)\n    post_mean = (k + a) / (n + a + b)\n    return (round(mle, 4), round(map_, 4), round(post_mean, 4))\n",
+   "hint": {
+    "en": "The posterior is Beta(k + a, n - k + b). Its mode is `(α - 1)/(α + β - 2)` and its mean `α/(α + β)`.",
+    "es": "La a posteriori es Beta(k + a, n - k + b). Su moda es `(α - 1)/(α + β - 2)` y su media `α/(α + β)`."
+   },
+   "tests": [
+    [
+     "estimates(3, 3, 2, 2)",
+     "(1.0, 0.8, 0.7143)"
+    ],
+    [
+     "estimates(3, 3, 5, 5)",
+     "(1.0, 0.6364, 0.6154)"
+    ],
+    [
+     "estimates(30, 100, 2, 2)",
+     "(0.3, 0.3039, 0.3077)"
+    ],
+    [
+     "estimates(0, 10, 2, 8)",
+     "(0.0, 0.0556, 0.1)"
+    ]
+   ]
+  },
+  {
+   "id": "st-gamma-poisson",
+   "title": {
+    "en": "Gamma-Poisson update",
+    "es": "Actualización Gamma-Poisson"
+   },
+   "prompt": {
+    "en": "Errors per hour follow a Poisson distribution with unknown rate λ, with prior Gamma(shape, rate). Write `gamma_update(shape, rate, counts)` that returns `(shape2, rate2, mean, sd)` after observing the hourly `counts`, where mean = shape2/rate2 and sd = sqrt(shape2)/rate2, both rounded to 4 decimals.",
+    "es": "Los errores por hora siguen una distribución de Poisson con tasa desconocida λ, con a priori Gamma(forma, tasa). Escribe `gamma_update(shape, rate, counts)` que devuelva `(forma2, tasa2, media, de)` después de observar los conteos por hora `counts`, donde media = forma2/tasa2 y de = sqrt(forma2)/tasa2, ambas redondeadas a 4 decimales."
+   },
+   "starter": "import math\n\ndef gamma_update(shape, rate, counts):\n    # TODO: the rate grows with the number of HOURS observed\n    shape2, rate2 = shape + sum(counts), rate + sum(counts)\n    return (shape2, rate2, round(shape2 / rate2, 4), round(math.sqrt(shape2) / rate2, 4))\n",
+   "solution": "import math\n\ndef gamma_update(shape, rate, counts):\n    shape2, rate2 = shape + sum(counts), rate + len(counts)\n    return (shape2, rate2, round(shape2 / rate2, 4), round(math.sqrt(shape2) / rate2, 4))\n",
+   "hint": {
+    "en": "The shape adds the total number of events and the rate adds the number of periods observed (here hours).",
+    "es": "La forma suma el número total de eventos y la tasa suma el número de periodos observados (aquí horas)."
+   },
+   "tests": [
+    [
+     "gamma_update(4, 2, [1, 3, 2, 4, 2, 3, 5, 2])",
+     "(26, 10, 2.6, 0.5099)"
+    ],
+    [
+     "gamma_update(1, 1, [])",
+     "(1, 1, 1.0, 1.0)"
+    ],
+    [
+     "gamma_update(2, 1, [0, 0, 0])",
+     "(2, 4, 0.5, 0.3536)"
+    ]
+   ]
+  },
+  {
+   "id": "st-n-per-arm",
+   "title": {
+    "en": "Users per arm for a two-proportion test",
+    "es": "Usuarios por grupo para una prueba de dos proporciones"
+   },
+   "prompt": {
+    "en": "Write `n_per_arm(p1, p2, alpha=0.05, power=0.8)` that returns the smallest whole number of users per arm, `ceil((za * sqrt(2 pbar (1 - pbar)) + zb * sqrt(p1 (1 - p1) + p2 (1 - p2)))² / (p2 - p1)²)`, with `pbar = (p1 + p2)/2`, `za = z(1 - alpha/2)` and `zb = z(power)` from `statistics.NormalDist().inv_cdf`.",
+    "es": "Escribe `n_per_arm(p1, p2, alpha=0.05, power=0.8)` que devuelva el menor número entero de usuarios por grupo, `ceil((za * sqrt(2 pbar (1 - pbar)) + zb * sqrt(p1 (1 - p1) + p2 (1 - p2)))² / (p2 - p1)²)`, con `pbar = (p1 + p2)/2`, `za = z(1 - alpha/2)` y `zb = z(power)` de `statistics.NormalDist().inv_cdf`."
+   },
+   "starter": "import math\nfrom statistics import NormalDist\n\ndef n_per_arm(p1, p2, alpha=0.05, power=0.8):\n    za = NormalDist().inv_cdf(1 - alpha)      # TODO: two-sided\n    zb = NormalDist().inv_cdf(power)\n    pbar = (p1 + p2) / 2\n    top = za * math.sqrt(2 * pbar * (1 - pbar)) + zb * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))\n    return math.ceil(top ** 2 / (p2 - p1) ** 2)\n",
+   "solution": "import math\nfrom statistics import NormalDist\n\ndef n_per_arm(p1, p2, alpha=0.05, power=0.8):\n    za = NormalDist().inv_cdf(1 - alpha / 2)\n    zb = NormalDist().inv_cdf(power)\n    pbar = (p1 + p2) / 2\n    top = za * math.sqrt(2 * pbar * (1 - pbar)) + zb * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))\n    return math.ceil(top ** 2 / (p2 - p1) ** 2)\n",
+   "hint": {
+    "en": "A two-sided test at alpha splits it between both tails, so `za = inv_cdf(1 - alpha/2)` (1.96 for 0.05). `zb = inv_cdf(power)` is 0.84 for 80% power.",
+    "es": "Una prueba bilateral con alfa lo reparte entre ambas colas, así que `za = inv_cdf(1 - alpha/2)` (1.96 para 0.05). `zb = inv_cdf(power)` es 0.84 para 80% de potencia."
+   },
+   "tests": [
+    [
+     "n_per_arm(0.10, 0.12)",
+     "3841"
+    ],
+    [
+     "n_per_arm(0.10, 0.11)",
+     "14751"
+    ],
+    [
+     "n_per_arm(0.10, 0.14)",
+     "1035"
+    ],
+    [
+     "n_per_arm(0.5, 0.6, 0.05, 0.9)",
+     "519"
+    ]
+   ]
+  },
+  {
+   "id": "st-benjamini-hochberg",
+   "title": {
+    "en": "Benjamini–Hochberg discoveries",
+    "es": "Descubrimientos de Benjamini–Hochberg"
+   },
+   "prompt": {
+    "en": "Write `bh(pvals, q=0.05)` that returns the sorted list of indices (into `pvals`) rejected by the Benjamini–Hochberg procedure: sort the p-values, find the LARGEST rank i (1-based) with `p_(i) <= i * q / m`, and reject the i smallest.",
+    "es": "Escribe `bh(pvals, q=0.05)` que devuelva la lista ordenada de índices (de `pvals`) rechazados por el procedimiento de Benjamini–Hochberg: ordena los valores p, encuentra el rango MÁS GRANDE i (desde 1) con `p_(i) <= i * q / m` y rechaza los i más pequeños."
+   },
+   "starter": "def bh(pvals, q=0.05):\n    m = len(pvals)\n    order = sorted(range(m), key=lambda i: pvals[i])\n    out = []\n    for rank, i in enumerate(order, 1):\n        if pvals[i] > rank * q / m:\n            break          # TODO: BH uses the LARGEST passing rank\n        out.append(i)\n    return sorted(out)\n",
+   "solution": "def bh(pvals, q=0.05):\n    m = len(pvals)\n    order = sorted(range(m), key=lambda i: pvals[i])\n    k = 0\n    for rank, i in enumerate(order, 1):\n        if pvals[i] <= rank * q / m:\n            k = rank\n    return sorted(order[:k])\n",
+   "hint": {
+    "en": "Do not stop at the first failure: scan all ranks, remember the largest one that passes, and reject everything up to it, even p-values that failed their own threshold.",
+    "es": "No te detengas en la primera falla: recorre todos los rangos, recuerda el más grande que pasa y rechaza todo hasta él, incluso los valores p que fallaron su propio umbral."
+   },
+   "tests": [
+    [
+     "bh([0.03, 0.001, 0.2, 0.012, 0.008, 0.5, 0.6, 0.7, 0.8, 0.9])",
+     "[1, 3, 4]"
+    ],
+    [
+     "bh([0.04, 0.03, 0.02, 0.01])",
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "bh([0.011, 0.02, 0.5, 0.9])",
+     "[0, 1]"
+    ],
+    [
+     "bh([0.3, 0.4, 0.5])",
+     "[]"
+    ],
+    [
+     "bh([0.035, 0.01, 0.9, 0.03])",
+     "[0, 1, 3]"
+    ]
+   ]
+  },
+  {
+   "id": "st-holm",
+   "title": {
+    "en": "Holm step-down procedure",
+    "es": "Procedimiento escalonado de Holm"
+   },
+   "prompt": {
+    "en": "Write `holm(pvals, alpha=0.05)` that returns the sorted list of indices rejected by Holm's method: go through the p-values from smallest to largest, comparing the j-th smallest (j = 0, 1, ...) with `alpha / (m - j)`, reject while they pass and stop at the first failure.",
+    "es": "Escribe `holm(pvals, alpha=0.05)` que devuelva la lista ordenada de índices rechazados por el método de Holm: recorre los valores p del más pequeño al más grande, comparando el j-ésimo más pequeño (j = 0, 1, ...) con `alpha / (m - j)`, rechaza mientras pasen y detente en la primera falla."
+   },
+   "starter": "def holm(pvals, alpha=0.05):\n    m = len(pvals)\n    # TODO: thresholds grow from alpha/m to alpha\n    return sorted(i for i, p in enumerate(pvals) if p <= alpha / m)\n",
+   "solution": "def holm(pvals, alpha=0.05):\n    m = len(pvals)\n    order = sorted(range(m), key=lambda i: pvals[i])\n    out = []\n    for j, i in enumerate(order):\n        if pvals[i] > alpha / (m - j):\n            break\n        out.append(i)\n    return sorted(out)\n",
+   "hint": {
+    "en": "The smallest p-value faces the Bonferroni threshold `alpha/m`, the next `alpha/(m - 1)`, and so on up to `alpha`. Unlike BH, Holm stops at the first failure.",
+    "es": "El valor p más pequeño enfrenta el umbral de Bonferroni `alpha/m`, el siguiente `alpha/(m - 1)`, y así hasta `alpha`. A diferencia de BH, Holm se detiene en la primera falla."
+   },
+   "tests": [
+    [
+     "holm([0.01, 0.04, 0.03, 0.005])",
+     "[0, 3]"
+    ],
+    [
+     "holm([0.001, 0.013, 0.02, 0.04])",
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "holm([0.02, 0.03])",
+     "[0, 1]"
+    ],
+    [
+     "holm([0.012, 0.024, 0.2])",
+     "[0, 1]"
+    ],
+    [
+     "holm([0.3, 0.01, 0.02])",
+     "[1, 2]"
+    ],
+    [
+     "holm([0.3, 0.01, 0.04])",
+     "[1]"
     ]
    ]
   }
