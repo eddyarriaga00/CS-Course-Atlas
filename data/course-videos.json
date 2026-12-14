@@ -11636,6 +11636,166 @@
     }
    }
   },
+  "sp-allocators": {
+   "series": {
+    "id": "PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",
+    "type": "playlist",
+    "title": "MIT 6.172 Performance Engineering of Software Systems, Fall 2018",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Heap Layout, Headers and sbrk": {
+     "id": "sZ8GJ1TiMdk",
+     "type": "video",
+     "title": "Writing My Own Malloc in C",
+     "channel": "Tsoding Daily"
+    },
+    "Free Lists and Placement Policies": {
+     "id": "rhLk2lf6QXA",
+     "type": "video",
+     "title": "Memory Allocation, Video 4: Explicit free list",
+     "channel": "Luis Ceze"
+    },
+    "Splitting, Coalescing and Boundary Tags": {
+     "id": "74s0m4YoHgM",
+     "type": "video",
+     "title": "Memory Allocation, Video 3: Implementation",
+     "channel": "Luis Ceze"
+    },
+    "Size Classes, Pools and Arenas": {
+     "id": "hI9aN8ZG4vg",
+     "type": "video",
+     "title": "Memory Arenas, Explained Simply",
+     "channel": "Nic Barker"
+    },
+    "Fragmentation and Allocator Evaluation": {
+     "id": "nmMUUuXhk2A",
+     "type": "video",
+     "title": "11. Storage Allocation",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "sp-signals-ipc": {
+   "series": {
+    "id": "PLfqABt5AS4FkW5mOn2Tn9ZZLLDwA3kZUY",
+    "type": "playlist",
+    "title": "Unix Processes in C",
+    "channel": "CodeVault"
+   },
+   "topics": {
+    "Signal Dispositions and sigaction": {
+     "id": "jF-1eFhyz1U",
+     "type": "video",
+     "title": "Handling signals",
+     "channel": "CodeVault"
+    },
+    "Async-Signal Safety and the Self-Pipe Trick": {
+     "id": "RU0ULe2f6hI",
+     "type": "video",
+     "title": "Signal handling in Linux",
+     "channel": "Chris Kanich"
+    },
+    "Pipes, PIPE_BUF and Message Framing": {
+     "id": "Mqb2dVRe0uo",
+     "type": "video",
+     "title": "Communicating between processes (using pipes) in C",
+     "channel": "CodeVault"
+    },
+    "Shared Memory and Message Queues": {
+     "id": "rPV6b8BUwxM",
+     "type": "video",
+     "title": "Simple Shared Memory in C (mmap)",
+     "channel": "Jacob Sorber"
+    },
+    "select, poll and epoll": {
+     "id": "Y6pFtgRdUts",
+     "type": "video",
+     "title": "How one thread listens to many sockets with select in C.",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "sp-threads-sync": {
+   "series": {
+    "id": "PLfqABt5AS4FmuQf70psXrsMLEDQXNkLq2",
+    "type": "playlist",
+    "title": "Unix Threads in C",
+    "channel": "CodeVault"
+   },
+   "topics": {
+    "Creating and Joining Threads": {
+     "id": "It0OFCbbTJE",
+     "type": "video",
+     "title": "How to pass arguments to and get results from threads. (pthread_create, pthread_join)",
+     "channel": "Jacob Sorber"
+    },
+    "Mutexes, Lock Ordering and Deadlock": {
+     "id": "LjWug2tvSBU",
+     "type": "video",
+     "title": "Deadlocks in C",
+     "channel": "CodeVault"
+    },
+    "Condition Variables": {
+     "id": "0sVGnxg6Z3k",
+     "type": "video",
+     "title": "Condition variables in C",
+     "channel": "CodeVault"
+    },
+    "C11 Atomics and Memory Ordering": {
+     "id": "ZQFzMfHIxng",
+     "type": "video",
+     "title": "CppCon 2017: Fedor Pikus “C++ atomics, from basic to advanced.  What do they really do?”",
+     "channel": "CppCon"
+    },
+    "Lock-Free Stacks and the ABA Problem": {
+     "id": "UByRLHL5Hd0",
+     "type": "video",
+     "title": "EDAN26 F09 / 3: Lock-free stack: pop with ABA-problem (level 5)",
+     "channel": "Jonas Skeppstedt"
+    }
+   }
+  },
+  "sp-debugging-performance": {
+   "series": {
+    "id": "PLhy9gU5W1fvUND_5mdpbNVHC1WCIaABbP",
+    "type": "playlist",
+    "title": "CS 361 Systems Programming",
+    "channel": "Chris Kanich"
+   },
+   "topics": {
+    "Debugging Workflows: gdb, Valgrind and Sanitizers": {
+     "id": "8JEEYwdrexc",
+     "type": "video",
+     "title": "Using Valgrind and GDB together to fix a segfault and memory leak",
+     "channel": "Mike Shah"
+    },
+    "Profiling and Flame Graphs": {
+     "id": "VMpTU15rIZY",
+     "type": "video",
+     "title": "Visualizing Performance - The Developers’ Guide to Flame Graphs • Brendan Gregg • YOW! 2022",
+     "channel": "GOTO Conferences"
+    },
+    "Cache-Friendly Code": {
+     "id": "WDIkqP4JbkE",
+     "type": "video",
+     "title": "code::dive conference 2014 - Scott Meyers: Cpu Caches and Why You Care",
+     "channel": "NOKIA Technology Center Wrocław"
+    },
+    "Linkers, Symbols and Static Libraries": {
+     "id": "6XVUIeAaROU",
+     "type": "video",
+     "title": "How do linkers resolve symbols? Systems Programming CS Lecture",
+     "channel": "Chris Kanich"
+    },
+    "ELF, Dynamic Linking and Loading": {
+     "id": "Ss2e6JauS0Y",
+     "type": "video",
+     "title": "PIC GOT PLT OMG: how does the procedure linkage table work in linux?",
+     "channel": "Chris Kanich"
+    }
+   }
+  },
   "hci-foundations": {
    "topics": {
     "What HCI Is and Why Usability Matters": {

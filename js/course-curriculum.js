@@ -1758,6 +1758,28 @@ window.COURSE_CURRICULUM = {
           "sp-io",
           "sp-processes"
         ]
+      },
+      {
+        "id": "sp-runtime-ipc",
+        "title": {
+          "en": "Allocators and Inter-Process Communication",
+          "es": "Asignadores y comunicación entre procesos"
+        },
+        "modules": [
+          "sp-allocators",
+          "sp-signals-ipc"
+        ]
+      },
+      {
+        "id": "sp-concurrency-tools",
+        "title": {
+          "en": "Concurrency, Performance and Linking",
+          "es": "Concurrencia, rendimiento y enlazado"
+        },
+        "modules": [
+          "sp-threads-sync",
+          "sp-debugging-performance"
+        ]
       }
     ],
     "hci": [
@@ -98711,25 +98733,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run `gcc -E` on a small file with `#include <stdio.h>` and count how many lines the preprocessor produced.",
           "Split the logger example into `log.h`, `log.c` and `main.c`, build each object with `-c`, and link them. Then remove `static` from `counts` and define another `counts` in `main.c` to see the linker error.",
           "Write a Makefile for the three files with `CFLAGS`, a pattern rule and a `clean` target. Touch `log.h` and confirm both objects rebuild.",
-          "Challenge: write a buggy program with an off-by-one heap write and a leak. Find the first with `-fsanitize=address` and the second with `valgrind --leak-check=full`, and note the line each tool reports."
+          "Challenge: write a buggy program with an off-by-one heap write and a leak. Find the first with `-fsanitize=address` and the second with `valgrind --leak-check=full`, and note the line each tool reports.",
+          "Build the same program twice, with `-O0 -g` and with `-O2 -DNDEBUG`, and compare the two binaries with `size` and `objdump -d | wc -l`. Then add an `assert` with a side effect, such as `assert(++n > 0)`, and explain why the two builds now behave differently."
         ],
         "es": [
           "Calentamiento: ejecuta `gcc -E` sobre un archivo pequeño con `#include <stdio.h>` y cuenta cuántas líneas produjo el preprocesador.",
           "Divide el ejemplo del registro en `log.h`, `log.c` y `main.c`, compila cada objeto con `-c` y enlázalos. Luego quita `static` de `counts` y define otro `counts` en `main.c` para ver el error del enlazador.",
           "Escribe un Makefile para los tres archivos con `CFLAGS`, una regla de patrón y un objetivo `clean`. Toca `log.h` y confirma que ambos objetos se reconstruyen.",
-          "Reto: escribe un programa con un error de uno de más al escribir en el heap y una fuga. Encuentra el primero con `-fsanitize=address` y el segundo con `valgrind --leak-check=full`, y anota la línea que reporta cada herramienta."
+          "Reto: escribe un programa con un error de uno de más al escribir en el heap y una fuga. Encuentra el primero con `-fsanitize=address` y el segundo con `valgrind --leak-check=full`, y anota la línea que reporta cada herramienta.",
+          "Compila el mismo programa dos veces, con `-O0 -g` y con `-O2 -DNDEBUG`, y compara los dos binarios con `size` y `objdump -d | wc -l`. Luego agrega un `assert` con un efecto secundario, como `assert(++n > 0)`, y explica por qué las dos compilaciones ahora se comportan distinto."
         ]
       },
       "selfCheck": {
         "en": [
           "You get \"undefined reference to `parse_header`\" but the code compiles. Which stage failed, and what are two likely causes?",
           "Why should a header declare `extern int verbose;` instead of `int verbose = 0;`?",
-          "Why is `assert(fread(buf, 1, n, f) == n);` a bug?"
+          "Why is `assert(fread(buf, 1, n, f) == n);` a bug?",
+          "Your Makefile lists `main.o: main.c` but not `util.h`, which `main.c` includes. What goes wrong after you edit `util.h`, and how do `-MMD -MP` fix it for good?"
         ],
         "es": [
           "Obtienes \"undefined reference to `parse_header`\" aunque el código compila. ¿Qué etapa falló y cuáles son dos causas probables?",
           "¿Por qué un encabezado debe declarar `extern int verbose;` en lugar de `int verbose = 0;`?",
-          "¿Por qué `assert(fread(buf, 1, n, f) == n);` es un error?"
+          "¿Por qué `assert(fread(buf, 1, n, f) == n);` es un error?",
+          "Tu Makefile tiene `main.o: main.c` pero no `util.h`, que `main.c` incluye. ¿Qué sale mal después de editar `util.h`, y cómo lo resuelven para siempre `-MMD -MP`?"
         ]
       },
       "definitions": [
@@ -98964,6 +98990,56 @@ window.COURSE_CURRICULUM = {
             "en": "Asserts document internal invariants and are removed in release builds. Missing files and bad input happen in correct programs, so they need real error handling.",
             "es": "Las aserciones documentan invariantes internas y se eliminan en producción. Los archivos faltantes y la entrada inválida ocurren en programas correctos, así que necesitan manejo de errores real."
           }
+        },
+        {
+          "question": {
+            "en": "A program is compiled with `-DNDEBUG`. What happens to `assert(load_config() == 0);`?",
+            "es": "Un programa se compila con `-DNDEBUG`. ¿Qué le pasa a `assert(load_config() == 0);`?"
+          },
+          "options": {
+            "en": [
+              "It still calls load_config but ignores the result",
+              "The whole expression disappears, so load_config is never called",
+              "It becomes a compile error",
+              "It prints a warning at run time"
+            ],
+            "es": [
+              "Sigue llamando a load_config pero ignora el resultado",
+              "Toda la expresión desaparece, así que load_config nunca se llama",
+              "Se vuelve un error de compilación",
+              "Imprime una advertencia en tiempo de ejecución"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With NDEBUG defined, assert expands to `((void)0)`. Never put work that must happen inside an assert.",
+            "es": "Con NDEBUG definido, assert se expande a `((void)0)`. Nunca pongas dentro de un assert trabajo que tenga que ocurrir."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `gcc -c util.c` produce?",
+            "es": "¿Qué produce `gcc -c util.c`?"
+          },
+          "options": {
+            "en": [
+              "An executable named a.out",
+              "Preprocessed source",
+              "An object file util.o that still has unresolved references",
+              "An assembly file util.s"
+            ],
+            "es": [
+              "Un ejecutable llamado a.out",
+              "Código fuente preprocesado",
+              "Un archivo objeto util.o que todavía tiene referencias sin resolver",
+              "Un archivo en ensamblador util.s"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "-c stops after assembling. -E stops after preprocessing and -S after compiling to assembly; without these flags gcc also links.",
+            "es": "-c se detiene después de ensamblar. -E se detiene después de preprocesar y -S después de compilar a ensamblador; sin esas opciones gcc también enlaza."
+          }
         }
       ]
     },
@@ -99037,25 +99113,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: on Linux, run a program that sleeps and look at `/proc/<pid>/maps`. Find the text, heap and stack regions.",
           "Add `arena_mark` and `arena_release_to(mark)` to the arena so a function can free just what it allocated (a \"scratch\" arena).",
           "Take a struct with fields `char, int, char, int, char` and reorder it to the smallest size. Check with `offsetof` and `sizeof`.",
-          "Challenge: design a 12-byte binary header for an image format (magic, version, width, height, flags) in big-endian, write an encoder and a decoder, and reject headers with a wrong magic or unknown flag bits."
+          "Challenge: design a 12-byte binary header for an image format (magic, version, width, height, flags) in big-endian, write an encoder and a decoder, and reject headers with a wrong magic or unknown flag bits.",
+          "Write `void *align_up_ptr(void *p, size_t a)` using `uintptr_t` and check it for a = 1, 8 and 64. Then pack a date into 16 bits the way FAT does (7 bits year since 1980, 4 bits month, 5 bits day) and write `unpack_date` with shifts and masks."
         ],
         "es": [
           "Calentamiento: en Linux, ejecuta un programa que duerma y mira `/proc/<pid>/maps`. Encuentra las regiones de texto, heap y pila.",
           "Agrega `arena_mark` y `arena_release_to(mark)` a la arena para que una función pueda liberar solo lo que asignó (una arena \"temporal\").",
           "Toma un struct con campos `char, int, char, int, char` y reordénalo para que ocupe lo menos posible. Compruébalo con `offsetof` y `sizeof`.",
-          "Reto: diseña un encabezado binario de 12 bytes para un formato de imagen (número mágico, versión, ancho, alto, banderas) en big-endian, escribe un codificador y un decodificador, y rechaza encabezados con número mágico incorrecto o con bits de bandera desconocidos."
+          "Reto: diseña un encabezado binario de 12 bytes para un formato de imagen (número mágico, versión, ancho, alto, banderas) en big-endian, escribe un codificador y un decodificador, y rechaza encabezados con número mágico incorrecto o con bits de bandera desconocidos.",
+          "Escribe `void *align_up_ptr(void *p, size_t a)` usando `uintptr_t` y pruébala con a = 1, 8 y 64. Luego empaqueta una fecha en 16 bits como lo hace FAT (7 bits para el año desde 1980, 4 bits para el mes, 5 bits para el día) y escribe `unpack_date` con desplazamientos y máscaras."
         ]
       },
       "selfCheck": {
         "en": [
           "Why is `char *name(void) { char buf[16]; strcpy(buf, \"ana\"); return buf; }` broken, and what are two ways to fix it?",
           "With `struct S { char a; int b; char c; };` on a platform where `_Alignof(int)` is 4, what are the offsets and the size, and why?",
-          "Why does `fwrite(&x, sizeof x, 1, f)` for a `uint32_t x` produce a file that another computer may read differently?"
+          "Why does `fwrite(&x, sizeof x, 1, f)` for a `uint32_t x` produce a file that another computer may read differently?",
+          "Why does `(x + a - 1) & ~(a - 1)` round x up to a multiple of a only when a is a power of two?"
         ],
         "es": [
           "¿Por qué `char *name(void) { char buf[16]; strcpy(buf, \"ana\"); return buf; }` está mal, y cuáles son dos formas de arreglarlo?",
           "Con `struct S { char a; int b; char c; };` en una plataforma donde `_Alignof(int)` es 4, ¿cuáles son los desplazamientos y el tamaño, y por qué?",
-          "¿Por qué `fwrite(&x, sizeof x, 1, f)` para un `uint32_t x` produce un archivo que otra computadora podría leer distinto?"
+          "¿Por qué `fwrite(&x, sizeof x, 1, f)` para un `uint32_t x` produce un archivo que otra computadora podría leer distinto?",
+          "¿Por qué `(x + a - 1) & ~(a - 1)` redondea x hacia arriba a un múltiplo de a solo cuando a es una potencia de dos?"
         ]
       },
       "definitions": [
@@ -99290,6 +99370,56 @@ window.COURSE_CURRICULUM = {
             "en": "The original order is 16 bytes (padding after each char) and so is `char, int, char, int`. Grouping the ints first leaves the two chars together with only 2 bytes of tail padding: 12.",
             "es": "El orden original ocupa 16 bytes (relleno después de cada char), igual que `char, int, char, int`. Agrupar primero los int deja los dos char juntos con solo 2 bytes de relleno al final: 12."
           }
+        },
+        {
+          "question": {
+            "en": "What does `(37 + 15) & ~15u` evaluate to?",
+            "es": "¿Cuánto vale `(37 + 15) & ~15u`?"
+          },
+          "options": {
+            "en": [
+              "32",
+              "37",
+              "52",
+              "48"
+            ],
+            "es": [
+              "32",
+              "37",
+              "52",
+              "48"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "52 is 0b110100; clearing the low four bits gives 48, the next multiple of 16 at or above 37.",
+            "es": "52 es 0b110100; apagar los cuatro bits bajos da 48, el siguiente múltiplo de 16 mayor o igual que 37."
+          }
+        },
+        {
+          "question": {
+            "en": "Which call returns memory aligned to 64 bytes, for example for a cache-line-sized buffer?",
+            "es": "¿Qué llamada devuelve memoria alineada a 64 bytes, por ejemplo para un búfer del tamaño de una línea de caché?"
+          },
+          "options": {
+            "en": [
+              "aligned_alloc(64, 256)",
+              "malloc(64 * 256)",
+              "calloc(64, 256)",
+              "realloc(NULL, 64)"
+            ],
+            "es": [
+              "aligned_alloc(64, 256)",
+              "malloc(64 * 256)",
+              "calloc(64, 256)",
+              "realloc(NULL, 64)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "C11 aligned_alloc(alignment, size) takes the alignment first, and the size should be a multiple of it. malloc only guarantees alignment for fundamental types (usually 16 bytes).",
+            "es": "aligned_alloc(alignment, size) de C11 recibe primero la alineación, y el tamaño debe ser múltiplo de ella. malloc solo garantiza la alineación de los tipos fundamentales (normalmente 16 bytes)."
+          }
         }
       ]
     },
@@ -99363,25 +99493,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: on Linux, run `ls -l /proc/self/fd` and identify descriptors 0, 1 and 2. Then run `ls -l /proc/self/fd < /etc/hostname`.",
           "Write `cat` with `open`, `read` and `write` only, looping until `read` returns 0 and handling short writes.",
           "Run a program that does `printf(\"a\"); fork(); printf(\"b\\n\");` once on a terminal and once piped to `cat`. Explain the different outputs.",
-          "Challenge: write `int write_all(int fd, const void *buf, size_t n)` that retries on short writes and on `EINTR`, and a `copy_file` that uses it with a `goto cleanup` error path."
+          "Challenge: write `int write_all(int fd, const void *buf, size_t n)` that retries on short writes and on `EINTR`, and a `copy_file` that uses it with a `goto cleanup` error path.",
+          "Redirect a program's standard output to a file from inside the program: `open` the file, `dup2` it onto descriptor 1, `close` the original, and confirm with `ls -l /proc/self/fd` (Linux) that descriptor 1 now points to the file. Remember to `fflush(stdout)` before switching."
         ],
         "es": [
           "Calentamiento: en Linux, ejecuta `ls -l /proc/self/fd` e identifica los descriptores 0, 1 y 2. Luego ejecuta `ls -l /proc/self/fd < /etc/hostname`.",
           "Escribe `cat` usando solo `open`, `read` y `write`, repitiendo hasta que `read` devuelva 0 y manejando las escrituras cortas.",
           "Ejecuta un programa que haga `printf(\"a\"); fork(); printf(\"b\\n\");` una vez en la terminal y otra conectado con una tubería a `cat`. Explica por qué las salidas son distintas.",
-          "Reto: escribe `int write_all(int fd, const void *buf, size_t n)` que reintente ante escrituras cortas y ante `EINTR`, y un `copy_file` que la use con una ruta de error `goto cleanup`."
+          "Reto: escribe `int write_all(int fd, const void *buf, size_t n)` que reintente ante escrituras cortas y ante `EINTR`, y un `copy_file` que la use con una ruta de error `goto cleanup`.",
+          "Redirige la salida estándar de un programa a un archivo desde dentro del propio programa: abre el archivo con `open`, ponlo sobre el descriptor 1 con `dup2`, cierra el original con `close` y confirma con `ls -l /proc/self/fd` (Linux) que el descriptor 1 ahora apunta al archivo. Recuerda hacer `fflush(stdout)` antes de cambiarlo."
         ]
       },
       "selfCheck": {
         "en": [
           "A program closes descriptor 1 and then calls `open(\"out.txt\", O_WRONLY | O_CREAT, 0644)`. Where does a later `printf` go, and why?",
           "Why can `printf(\"loading...\")` followed by a crash print nothing, and how do you make sure the message is seen?",
-          "How do you tell whether `strtol(s, &end, 10)` returned 0 because the input was \"0\" or because it contained no number?"
+          "How do you tell whether `strtol(s, &end, 10)` returned 0 because the input was \"0\" or because it contained no number?",
+          "Why can `write(fd, buf, 1000)` return 600 without any error, and what must the caller do?"
         ],
         "es": [
           "Un programa cierra el descriptor 1 y luego llama a `open(\"out.txt\", O_WRONLY | O_CREAT, 0644)`. ¿A dónde va un `printf` posterior, y por qué?",
           "¿Por qué `printf(\"loading...\")` seguido de una caída puede no imprimir nada, y cómo te aseguras de que el mensaje se vea?",
-          "¿Cómo distingues si `strtol(s, &end, 10)` devolvió 0 porque la entrada era \"0\" o porque no contenía ningún número?"
+          "¿Cómo distingues si `strtol(s, &end, 10)` devolvió 0 porque la entrada era \"0\" o porque no contenía ningún número?",
+          "¿Por qué `write(fd, buf, 1000)` puede devolver 600 sin ningún error, y qué debe hacer quien llama?"
         ]
       },
       "definitions": [
@@ -99616,6 +99750,56 @@ window.COURSE_CURRICULUM = {
             "en": "`read` copies every byte from the kernel's cache into your buffer. A mapping exposes the cached pages themselves, and page faults load them on demand.",
             "es": "`read` copia cada byte de la caché del kernel a tu búfer. Un mapeo expone las propias páginas en caché, y los fallos de página las cargan cuando se necesitan."
           }
+        },
+        {
+          "question": {
+            "en": "After `int fd = open(\"out.txt\", O_WRONLY | O_CREAT, 0644); dup2(fd, 1); close(fd);`, where does `printf(\"hi\\n\")` go?",
+            "es": "Después de `int fd = open(\"out.txt\", O_WRONLY | O_CREAT, 0644); dup2(fd, 1); close(fd);`, ¿a dónde va `printf(\"hi\\n\")`?"
+          },
+          "options": {
+            "en": [
+              "To the terminal, because fd was closed",
+              "Nowhere: descriptor 1 is closed",
+              "To out.txt, because descriptor 1 now refers to that open file",
+              "To standard error"
+            ],
+            "es": [
+              "A la terminal, porque fd se cerró",
+              "A ninguna parte: el descriptor 1 está cerrado",
+              "A out.txt, porque el descriptor 1 ahora apunta a ese archivo abierto",
+              "A la salida de error estándar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "dup2 makes descriptor 1 a second reference to the same open file; closing fd removes only the first reference. This is how shells implement `> out.txt`.",
+            "es": "dup2 convierte al descriptor 1 en una segunda referencia al mismo archivo abierto; cerrar fd quita solo la primera referencia. Así implementan los shells `> out.txt`."
+          }
+        },
+        {
+          "question": {
+            "en": "What should a careful program do when `read` returns -1 with errno EINTR?",
+            "es": "¿Qué debe hacer un programa cuidadoso cuando `read` devuelve -1 con errno EINTR?"
+          },
+          "options": {
+            "en": [
+              "Retry the read",
+              "Treat it as end of file",
+              "Exit with an error message",
+              "Close the descriptor"
+            ],
+            "es": [
+              "Reintentar la lectura",
+              "Tratarlo como fin de archivo",
+              "Salir con un mensaje de error",
+              "Cerrar el descriptor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "EINTR means a signal handler ran before any data was transferred. Nothing is wrong with the descriptor, so the call is simply repeated (or SA_RESTART is used).",
+            "es": "EINTR significa que se ejecutó un manejador de señales antes de transferir datos. El descriptor no tiene ningún problema, así que simplemente se repite la llamada (o se usa SA_RESTART)."
+          }
         }
       ]
     },
@@ -99689,25 +99873,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: on Linux, write a program that forks three children which each exit with a different status, and print each status with `WEXITSTATUS`.",
           "Implement `ls | wc -l` with `pipe`, two `fork`s, `dup2` and `execlp`. Then remove one `close(fds[1])` and observe the hang.",
           "Write a program that counts SIGINTs with a `sigaction` handler and exits cleanly on the third one, printing from the main loop only.",
-          "Challenge: turn the echo outline into a real server with `poll()` that handles several clients at once, and test it with two `nc localhost 7000` sessions."
+          "Challenge: turn the echo outline into a real server with `poll()` that handles several clients at once, and test it with two `nc localhost 7000` sessions.",
+          "Write a program that forks five children which exit with statuses 0 to 4 at different moments (use `sleep`), and a parent that reaps them with `waitpid(-1, &status, 0)` in a loop, printing the pid and `WEXITSTATUS` in the order they finish. Then kill one child with `kill(pid, SIGTERM)` and report it with `WIFSIGNALED` and `WTERMSIG`."
         ],
         "es": [
           "Calentamiento: en Linux, escribe un programa que cree tres hijos con fork, cada uno terminando con un estado distinto, e imprime cada estado con `WEXITSTATUS`.",
           "Implementa `ls | wc -l` con `pipe`, dos `fork`, `dup2` y `execlp`. Luego quita un `close(fds[1])` y observa cómo se queda colgado.",
           "Escribe un programa que cuente los SIGINT con un manejador de `sigaction` y termine limpiamente con el tercero, imprimiendo solo desde el ciclo principal.",
-          "Reto: convierte el esbozo del servidor de eco en un servidor real con `poll()` que atienda a varios clientes a la vez, y pruébalo con dos sesiones de `nc localhost 7000`."
+          "Reto: convierte el esbozo del servidor de eco en un servidor real con `poll()` que atienda a varios clientes a la vez, y pruébalo con dos sesiones de `nc localhost 7000`.",
+          "Escribe un programa que cree con fork cinco hijos que terminen con los estados 0 a 4 en momentos distintos (usa `sleep`), y un padre que los recoja con `waitpid(-1, &status, 0)` en un ciclo, imprimiendo el pid y `WEXITSTATUS` en el orden en que terminan. Luego mata a un hijo con `kill(pid, SIGTERM)` y repórtalo con `WIFSIGNALED` y `WTERMSIG`."
         ]
       },
       "selfCheck": {
         "en": [
           "How many lines does `fork(); fork(); printf(\"hi\\n\");` print, and why?",
           "Why does `wc -l` in a hand-written pipeline hang if the parent never closes its copy of the pipe's write end?",
-          "Why is it unsafe to call `printf` in a signal handler, and what should the handler do instead?"
+          "Why is it unsafe to call `printf` in a signal handler, and what should the handler do instead?",
+          "What is the difference between an orphan and a zombie process, and which one wastes resources until someone acts?"
         ],
         "es": [
           "¿Cuántas líneas imprime `fork(); fork(); printf(\"hi\\n\");`, y por qué?",
           "¿Por qué `wc -l` se queda colgado en una tubería escrita a mano si el padre nunca cierra su copia del extremo de escritura?",
-          "¿Por qué no es seguro llamar a `printf` dentro de un manejador de señales, y qué debería hacer el manejador en su lugar?"
+          "¿Por qué no es seguro llamar a `printf` dentro de un manejador de señales, y qué debería hacer el manejador en su lugar?",
+          "¿Cuál es la diferencia entre un proceso huérfano y uno zombi, y cuál desperdicia recursos hasta que alguien actúa?"
         ]
       },
       "definitions": [
@@ -99941,6 +100129,1578 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "As with pipes and files, 0 means end of stream. Errors return -1, and \"no data yet\" on a non-blocking socket is -1 with `EAGAIN`.",
             "es": "Como con las tuberías y los archivos, 0 significa fin del flujo. Los errores devuelven -1, y \"todavía no hay datos\" en un socket no bloqueante es -1 con `EAGAIN`."
+          }
+        },
+        {
+          "question": {
+            "en": "A child was killed by SIGKILL. Which macro is true for the status returned by waitpid?",
+            "es": "Un hijo fue terminado por SIGKILL. ¿Qué macro es verdadera para el estado que devuelve waitpid?"
+          },
+          "options": {
+            "en": [
+              "WIFEXITED(status)",
+              "WIFSTOPPED(status)",
+              "WIFCONTINUED(status)",
+              "WIFSIGNALED(status)"
+            ],
+            "es": [
+              "WIFEXITED(status)",
+              "WIFSTOPPED(status)",
+              "WIFCONTINUED(status)",
+              "WIFSIGNALED(status)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "WIFSIGNALED is true when a signal terminated the child, and WTERMSIG gives which one. WEXITSTATUS is meaningful only when WIFEXITED is true.",
+            "es": "WIFSIGNALED es verdadera cuando una señal terminó al hijo, y WTERMSIG indica cuál. WEXITSTATUS solo tiene sentido cuando WIFEXITED es verdadera."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do servers often call `waitpid(-1, &st, WNOHANG)` in a loop?",
+            "es": "¿Por qué los servidores suelen llamar a `waitpid(-1, &st, WNOHANG)` en un ciclo?"
+          },
+          "options": {
+            "en": [
+              "To reap every child that has finished without blocking when none has",
+              "To wait until all children finish",
+              "To kill zombie processes",
+              "To make the children run faster"
+            ],
+            "es": [
+              "Para recoger a todos los hijos que ya terminaron sin bloquearse cuando ninguno ha terminado",
+              "Para esperar a que todos los hijos terminen",
+              "Para matar a los procesos zombi",
+              "Para que los hijos corran más rápido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "WNOHANG returns 0 immediately if no child has exited. Looping handles several exits reported by a single (coalesced) SIGCHLD.",
+            "es": "WNOHANG devuelve 0 de inmediato si ningún hijo ha terminado. El ciclo maneja varias terminaciones avisadas por un solo SIGCHLD (fusionado)."
+          }
+        }
+      ]
+    },
+    "sp-allocators": {
+      "minutes": 130,
+      "prerequisites": [
+        "sp-processes",
+        "c-dynamic-memory"
+      ],
+      "whyItMatters": {
+        "en": "Every C program that calls `malloc` depends on an allocator, and its design decides how much memory the program uses, how fast it runs under load and which bugs become exploitable. Heap overflows corrupt the headers and free-list pointers you will build here, which is why understanding them is the basis of both memory debugging and heap exploitation. Writing an allocator is also the classic systems assignment (the CS:APP malloc lab) because it forces you to manage raw bytes, alignment and invariants without help. Games, databases, browsers and kernels all ship custom allocators, pools and arenas, and knowing when to use them is a practical performance skill.",
+        "es": "Todo programa en C que llama a `malloc` depende de un asignador, y su diseño decide cuánta memoria usa el programa, qué tan rápido corre bajo carga y qué errores se vuelven explotables. Los desbordamientos del heap corrompen los encabezados y punteros de listas libres que construirás aquí, por eso entenderlos es la base tanto de la depuración de memoria como de la explotación del heap. Escribir un asignador también es la tarea clásica de sistemas (el malloc lab de CS:APP) porque obliga a manejar bytes crudos, alineación e invariantes sin ayuda. Juegos, bases de datos, navegadores y kernels incluyen asignadores propios, pools y arenas, y saber cuándo usarlos es una habilidad práctica de rendimiento."
+      },
+      "objectives": {
+        "en": [
+          "Lay out heap blocks with headers, footers and alignment, and compute block sizes from request sizes.",
+          "Implement implicit and explicit free lists and compare first, next, best and worst fit on the same trace.",
+          "Implement splitting and constant-time coalescing with boundary tags, covering all four neighbour cases.",
+          "Choose between segregated size classes, pools and arenas for a given allocation pattern.",
+          "Measure internal and external fragmentation and peak utilization, and check heap invariants automatically."
+        ],
+        "es": [
+          "Organizar bloques del heap con encabezados, pies y alineación, y calcular tamaños de bloque a partir de los tamaños pedidos.",
+          "Implementar listas libres implícitas y explícitas y comparar primer, siguiente, mejor y peor ajuste con la misma traza.",
+          "Implementar la división de bloques y la fusión en tiempo constante con etiquetas de frontera, cubriendo los cuatro casos de vecinos.",
+          "Elegir entre clases de tamaño segregadas, pools y arenas para un patrón de reservas dado.",
+          "Medir la fragmentación interna y externa y la utilización pico, y revisar automáticamente los invariantes del heap."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pointers, malloc/free and ownership (C Programming)",
+          "Bit manipulation, alignment and the process address space (module 2)"
+        ],
+        "es": [
+          "Punteros, malloc/free y propiedad de la memoria (Programación en C)",
+          "Manipulación de bits, alineación y el espacio de direcciones del proceso (módulo 2)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A header before each payload stores the block size, and the low bits that alignment leaves at zero store flags such as \"allocated\".",
+          "Placement policy (first, next, best fit) trades search time against fragmentation; no policy wins on every trace.",
+          "Boundary tags make coalescing O(1); split only when the remainder can hold a minimum block.",
+          "Size classes, pools and arenas remove searching: pick them by how objects are sized and how long they live.",
+          "Grade allocators on real traces by peak utilization and throughput, and run a heap checker while developing."
+        ],
+        "es": [
+          "Un encabezado antes de cada carga útil guarda el tamaño del bloque, y los bits bajos que la alineación deja en cero guardan banderas como \"ocupado\".",
+          "La política de colocación (primer, siguiente, mejor ajuste) intercambia tiempo de búsqueda por fragmentación; ninguna gana en todas las trazas.",
+          "Las etiquetas de frontera hacen la fusión O(1); divide solo cuando el resto puede contener un bloque mínimo.",
+          "Las clases de tamaño, los pools y las arenas eliminan la búsqueda: elígelos según el tamaño de los objetos y cuánto viven.",
+          "Califica los asignadores con trazas reales por utilización pico y rendimiento, y ejecuta un verificador del heap mientras desarrollas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Returning payloads that are not aligned to 8 (or 16 on x86-64), which crashes or slows down code that stores doubles or SIMD values.",
+          "Updating a block's header but not its footer after splitting or merging, so later coalescing reads stale sizes.",
+          "Splitting off remainders smaller than the minimum block, which overwrite the next header when they are reused.",
+          "Keeping pointers into an arena after a reset or into a block after realloc moved it."
+        ],
+        "es": [
+          "Devolver cargas útiles que no están alineadas a 8 (o a 16 en x86-64), lo que hace fallar o vuelve lento el código que guarda double o valores SIMD.",
+          "Actualizar el encabezado de un bloque pero no su pie después de dividir o fusionar, de modo que las fusiones posteriores leen tamaños viejos.",
+          "Separar restos más pequeños que el bloque mínimo, que sobrescriben el encabezado siguiente cuando se reutilizan.",
+          "Conservar punteros a una arena después de reiniciarla, o a un bloque después de que realloc lo movió."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute the block size for requests of 1, 7, 8, 9, 24 and 100 bytes with an 8-byte header/footer and 16-byte alignment, then check your table with a tiny C function.",
+          "Add a `mm_checkheap()` to the main program's allocator that also verifies every payload is 8-byte aligned and every free-list `prev` link matches its `next` link; call it after every operation of a trace.",
+          "Change the main allocator from first fit to best fit, replay the same trace and compare heap size and peak utilization.",
+          "Implement a fixed-size pool for 48-byte objects with an intrusive free list (the next index stored inside free slots) instead of a bitmap, and compare the two designs.",
+          "Challenge: replace the single explicit list with 8 segregated lists by size class, keeping boundary-tag coalescing, and measure how many blocks each malloc examines on a trace of 1,000 random (seeded) requests."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano el tamaño de bloque para peticiones de 1, 7, 8, 9, 24 y 100 bytes con encabezado y pie de 8 bytes y alineación de 16, y comprueba tu tabla con una pequeña función en C.",
+          "Agrega al asignador del programa principal un `mm_checkheap()` que también verifique que cada carga útil está alineada a 8 bytes y que cada enlace `prev` de la lista libre coincide con su enlace `next`; llámalo después de cada operación de una traza.",
+          "Cambia el asignador principal de primer ajuste a mejor ajuste, repite la misma traza y compara el tamaño del heap y la utilización pico.",
+          "Implementa un pool de tamaño fijo para objetos de 48 bytes con una lista libre intrusiva (el índice siguiente guardado dentro de las ranuras libres) en lugar de un mapa de bits, y compara los dos diseños.",
+          "Reto: reemplaza la lista explícita única por 8 listas segregadas por clase de tamaño, conservando la fusión con etiquetas de frontera, y mide cuántos bloques examina cada malloc en una traza de 1,000 peticiones aleatorias (con semilla)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How can `free(p)` know the size of the block without being told, and why can the same word also store an \"allocated\" flag?",
+          "Why does coalescing with the previous block need a footer, and what does a footer-less allocator have to do instead?",
+          "Give one allocation pattern where an arena is clearly better than malloc/free, and one where it is a bad fit.",
+          "A heap has 300 free bytes but `malloc(100)` still has to grow the heap. What kind of fragmentation is this, and which allocator features reduce it?"
+        ],
+        "es": [
+          "¿Cómo puede `free(p)` saber el tamaño del bloque sin que se lo digan, y por qué la misma palabra puede guardar también una bandera de \"ocupado\"?",
+          "¿Por qué fusionar con el bloque anterior necesita un pie, y qué tiene que hacer en su lugar un asignador sin pies?",
+          "Da un patrón de reservas donde una arena es claramente mejor que malloc/free, y otro donde encaja mal.",
+          "Un heap tiene 300 bytes libres, pero `malloc(100)` aun así tiene que hacer crecer el heap. ¿Qué tipo de fragmentación es esta y qué características del asignador la reducen?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Heap Layout, Headers and sbrk",
+            "es": "Organización del heap, encabezados y sbrk"
+          },
+          "definition": {
+            "en": "The heap is a contiguous region that grows when the allocator moves the program break with `brk`/`sbrk` (or maps large blocks with `mmap`). Each block starts with a header holding its size; because sizes are multiples of the alignment, the low bits of the header hold flags such as \"allocated\".",
+            "es": "El heap es una región contigua que crece cuando el asignador mueve el program break con `brk`/`sbrk` (o mapea bloques grandes con `mmap`). Cada bloque empieza con un encabezado que guarda su tamaño; como los tamaños son múltiplos de la alineación, los bits bajos del encabezado guardan banderas como \"ocupado\"."
+          }
+        },
+        {
+          "term": {
+            "en": "Free Lists and Placement Policies",
+            "es": "Listas libres y políticas de colocación"
+          },
+          "definition": {
+            "en": "A free list links the free blocks, either implicitly (by walking all blocks through their sizes) or explicitly (next/prev pointers stored inside free blocks). The placement policy picks a block: first fit, next fit (resume where the last search ended), best fit (smallest that fits) or worst fit.",
+            "es": "Una lista libre enlaza los bloques libres, de forma implícita (recorriendo todos los bloques por sus tamaños) o explícita (punteros next/prev guardados dentro de los bloques libres). La política de colocación elige un bloque: primer ajuste, siguiente ajuste (continúa donde terminó la búsqueda anterior), mejor ajuste (el más pequeño que alcanza) o peor ajuste."
+          }
+        },
+        {
+          "term": {
+            "en": "Splitting, Coalescing and Boundary Tags",
+            "es": "División, fusión y etiquetas de frontera"
+          },
+          "definition": {
+            "en": "Splitting returns the unused tail of a chosen block to the free list when it can hold a minimum block. Coalescing merges a freed block with free neighbours; boundary tags (a footer copying the header) let the allocator find the previous block in O(1), giving four cases depending on which neighbours are free.",
+            "es": "Dividir devuelve a la lista libre la cola sin usar del bloque elegido cuando cabe un bloque mínimo. Fusionar une un bloque liberado con sus vecinos libres; las etiquetas de frontera (un pie que copia el encabezado) permiten encontrar el bloque anterior en O(1), lo que da cuatro casos según qué vecinos están libres."
+          }
+        },
+        {
+          "term": {
+            "en": "Size Classes, Pools and Arenas",
+            "es": "Clases de tamaño, pools y arenas"
+          },
+          "definition": {
+            "en": "Segregated free lists keep one list per size class so allocation pops a block in O(1). A pool (slab) manages many objects of a single size, often with a bitmap or intrusive list. An arena allocates by bumping an offset and frees everything at once with a reset or a saved mark.",
+            "es": "Las listas libres segregadas mantienen una lista por clase de tamaño para que reservar saque un bloque en O(1). Un pool (slab) administra muchos objetos de un solo tamaño, a menudo con un mapa de bits o una lista intrusiva. Una arena reserva avanzando un desplazamiento y libera todo de una vez con un reinicio o una marca guardada."
+          }
+        },
+        {
+          "term": {
+            "en": "Fragmentation and Allocator Evaluation",
+            "es": "Fragmentación y evaluación de asignadores"
+          },
+          "definition": {
+            "en": "Internal fragmentation is waste inside allocated blocks (headers, padding, rounding); external fragmentation is free memory split into holes too small to use. Allocators are evaluated on request traces by throughput and peak utilization, the maximum live payload divided by the heap size.",
+            "es": "La fragmentación interna es el desperdicio dentro de los bloques ocupados (encabezados, relleno, redondeo); la externa es memoria libre partida en huecos demasiado pequeños para usarse. Los asignadores se evalúan con trazas de peticiones por rendimiento y utilización pico, el máximo de datos vivos dividido entre el tamaño del heap."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Free-Space Management (chapter PDF)",
+            "es": "OSTEP: Administración del espacio libre (capítulo en PDF, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"
+        },
+        {
+          "label": {
+            "en": "glibc wiki: Malloc Internals",
+            "es": "Wiki de glibc: funcionamiento interno de malloc (en inglés)"
+          },
+          "url": "https://sourceware.org/glibc/wiki/MallocInternals"
+        },
+        {
+          "label": {
+            "en": "Linux man page: brk(2) and sbrk",
+            "es": "Página man de Linux: brk(2) y sbrk (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/brk.2.html"
+        },
+        {
+          "label": {
+            "en": "CS:APP student labs (includes the malloc lab)",
+            "es": "Laboratorios de CS:APP (incluye el malloc lab, en inglés)"
+          },
+          "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With a 4-byte header and 8-byte alignment, what block size does `malloc(13)` use?",
+            "es": "Con un encabezado de 4 bytes y alineación de 8, ¿qué tamaño de bloque usa `malloc(13)`?"
+          },
+          "options": {
+            "en": [
+              "13",
+              "16",
+              "24",
+              "32"
+            ],
+            "es": [
+              "13",
+              "16",
+              "24",
+              "32"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "13 + 4 = 17 bytes, rounded up to the next multiple of 8, is 24. The 7 unused bytes are internal fragmentation.",
+            "es": "13 + 4 = 17 bytes, redondeado al siguiente múltiplo de 8, da 24. Los 7 bytes sin usar son fragmentación interna."
+          }
+        },
+        {
+          "question": {
+            "en": "A header word contains `0x31`. With sizes that are multiples of 8, what does it say?",
+            "es": "Una palabra de encabezado contiene `0x31`. Con tamaños múltiplos de 8, ¿qué indica?"
+          },
+          "options": {
+            "en": [
+              "A free block of 49 bytes",
+              "An allocated block of 48 bytes",
+              "An allocated block of 49 bytes",
+              "A free block of 48 bytes"
+            ],
+            "es": [
+              "Un bloque libre de 49 bytes",
+              "Un bloque ocupado de 48 bytes",
+              "Un bloque ocupado de 49 bytes",
+              "Un bloque libre de 48 bytes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`0x31` is 49 = 48 | 1. Masking with `~7` gives the size 48, and bit 0 set means allocated.",
+            "es": "`0x31` es 49 = 48 | 1. Enmascarar con `~7` da el tamaño 48, y el bit 0 encendido significa ocupado."
+          }
+        },
+        {
+          "question": {
+            "en": "Which placement policy chooses the smallest free block that is large enough?",
+            "es": "¿Qué política de colocación elige el bloque libre más pequeño que alcanza?"
+          },
+          "options": {
+            "en": [
+              "First fit",
+              "Next fit",
+              "Worst fit",
+              "Best fit"
+            ],
+            "es": [
+              "Primer ajuste",
+              "Siguiente ajuste",
+              "Peor ajuste",
+              "Mejor ajuste"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Best fit minimises the leftover of each placement. It needs a full scan or a sorted structure, and it can leave many tiny slivers.",
+            "es": "El mejor ajuste minimiza el sobrante de cada colocación. Necesita recorrer todo o una estructura ordenada, y puede dejar muchas astillas diminutas."
+          }
+        },
+        {
+          "question": {
+            "en": "What do boundary tags (footers) make cheap?",
+            "es": "¿Qué abaratan las etiquetas de frontera (pies de bloque)?"
+          },
+          "options": {
+            "en": [
+              "Finding the previous block when coalescing",
+              "Finding the next block",
+              "Aligning payloads",
+              "Growing the heap with sbrk"
+            ],
+            "es": [
+              "Encontrar el bloque anterior al fusionar",
+              "Encontrar el bloque siguiente",
+              "Alinear las cargas útiles",
+              "Hacer crecer el heap con sbrk"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The next block is always reachable by adding the size. The footer puts the previous block's size right before the current header, so the predecessor is one read away.",
+            "es": "El bloque siguiente siempre se alcanza sumando el tamaño. El pie pone el tamaño del bloque anterior justo antes del encabezado actual, así que el predecesor está a una lectura."
+          }
+        },
+        {
+          "question": {
+            "en": "A block of 64 free bytes serves a request that needs 56. The minimum block is 16 bytes. What happens?",
+            "es": "Un bloque libre de 64 bytes atiende una petición que necesita 56. El bloque mínimo es de 16 bytes. ¿Qué ocurre?"
+          },
+          "options": {
+            "en": [
+              "It is split into 56 and 8",
+              "The request fails",
+              "The whole 64-byte block is used, wasting 8 bytes",
+              "The allocator moves the next block"
+            ],
+            "es": [
+              "Se divide en 56 y 8",
+              "La petición falla",
+              "Se usa el bloque completo de 64 bytes y se desperdician 8",
+              "El asignador mueve el bloque siguiente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "An 8-byte remainder cannot hold a header and footer, so splitting would corrupt the heap. The extra 8 bytes become internal fragmentation.",
+            "es": "Un resto de 8 bytes no puede contener un encabezado y un pie, así que dividir corrompería el heap. Los 8 bytes extra se vuelven fragmentación interna."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can an arena free memory faster than malloc/free?",
+            "es": "¿Por qué una arena puede liberar memoria más rápido que malloc/free?"
+          },
+          "options": {
+            "en": [
+              "It uses a faster system call",
+              "It frees all of its objects at once by resetting one offset",
+              "It coalesces in O(1)",
+              "It never aligns memory"
+            ],
+            "es": [
+              "Usa una llamada al sistema más rápida",
+              "Libera todos sus objetos de una vez reiniciando un desplazamiento",
+              "Fusiona en O(1)",
+              "Nunca alinea la memoria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An arena gives up individual frees. Releasing everything (or everything since a mark) is one assignment, independent of the number of objects.",
+            "es": "Una arena renuncia a liberar objeto por objeto. Liberar todo (o todo desde una marca) es una asignación, sin importar cuántos objetos haya."
+          }
+        },
+        {
+          "question": {
+            "en": "The heap has 300 free bytes in five holes of 60 bytes. `malloc(100)` cannot be served from them. This is:",
+            "es": "El heap tiene 300 bytes libres en cinco huecos de 60 bytes. `malloc(100)` no puede atenderse con ellos. Esto es:"
+          },
+          "options": {
+            "en": [
+              "Internal fragmentation",
+              "A memory leak",
+              "A double free",
+              "External fragmentation"
+            ],
+            "es": [
+              "Fragmentación interna",
+              "Una fuga de memoria",
+              "Una liberación doble",
+              "Fragmentación externa"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "External fragmentation: enough free memory exists in total, but no single hole is large enough. Coalescing and good placement reduce it.",
+            "es": "Fragmentación externa: hay suficiente memoria libre en total, pero ningún hueco individual alcanza. La fusión y una buena colocación la reducen."
+          }
+        },
+        {
+          "question": {
+            "en": "On Linux, how does glibc's malloc usually obtain memory for a single 1 MiB request?",
+            "es": "En Linux, ¿cómo obtiene normalmente el malloc de glibc la memoria para una sola petición de 1 MiB?"
+          },
+          "options": {
+            "en": [
+              "With a separate mmap, because it is above the mmap threshold",
+              "By moving the program break with sbrk",
+              "From the stack",
+              "From the per-thread tcache"
+            ],
+            "es": [
+              "Con un mmap aparte, porque supera el umbral de mmap",
+              "Moviendo el program break con sbrk",
+              "Desde la pila",
+              "Desde la tcache del hilo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Requests above M_MMAP_THRESHOLD (128 KiB by default, adjusted dynamically) get their own mapping, which is returned to the kernel with munmap on free.",
+            "es": "Las peticiones por encima de M_MMAP_THRESHOLD (128 KiB por omisión, ajustado dinámicamente) reciben su propio mapeo, que se devuelve al kernel con munmap al liberar."
+          }
+        }
+      ]
+    },
+    "sp-signals-ipc": {
+      "minutes": 125,
+      "prerequisites": [
+        "sp-allocators"
+      ],
+      "whyItMatters": {
+        "en": "Real systems are rarely one process. Shells, web servers, databases, container runtimes and supervisors such as systemd are built from processes that signal each other, stream data through pipes, share memory and multiplex thousands of descriptors in one event loop. These mechanisms have sharp edges that only show under load or at the worst moment: handlers that deadlock inside malloc, signals that merge, pipes that never reach EOF, partial reads that split messages, and edge-triggered sockets that strand data. This module teaches the rules that keep such programs correct, so that \"it worked on my machine\" also holds on a busy production server.",
+        "es": "Los sistemas reales casi nunca son un solo proceso. Shells, servidores web, bases de datos, entornos de contenedores y supervisores como systemd están hechos de procesos que se envían señales, transmiten datos por tuberías, comparten memoria y multiplexan miles de descriptores en un solo ciclo de eventos. Estos mecanismos tienen aristas filosas que solo aparecen bajo carga o en el peor momento: manejadores que se bloquean dentro de malloc, señales que se fusionan, tuberías que nunca llegan a EOF, lecturas parciales que parten mensajes y sockets por flanco que dejan datos varados. Este módulo enseña las reglas que mantienen correctos a esos programas, para que \"en mi máquina funcionaba\" también se cumpla en un servidor de producción ocupado."
+      },
+      "objectives": {
+        "en": [
+          "Install handlers with sigaction, predict default actions, and handle EINTR, SA_RESTART and signal coalescing correctly.",
+          "Write async-signal-safe handlers and connect signals to an event loop with a flag or the self-pipe trick.",
+          "Use pipes correctly: PIPE_BUF atomicity, length-prefixed framing, closing unused ends and handling SIGPIPE/EPIPE.",
+          "Design IPC with shared memory and message queues, including synchronisation, naming and cleanup.",
+          "Build event loops with poll or epoll and explain level- versus edge-triggered readiness and non-blocking I/O."
+        ],
+        "es": [
+          "Instalar manejadores con sigaction, predecir las acciones por omisión y manejar correctamente EINTR, SA_RESTART y la fusión de señales.",
+          "Escribir manejadores seguros ante señales asíncronas y conectar señales con un ciclo de eventos mediante una bandera o el truco del self-pipe.",
+          "Usar bien las tuberías: atomicidad de PIPE_BUF, delimitación con prefijo de longitud, cerrar los extremos sin usar y manejar SIGPIPE/EPIPE.",
+          "Diseñar IPC con memoria compartida y colas de mensajes, incluyendo sincronización, nombres y limpieza.",
+          "Construir ciclos de eventos con poll o epoll y explicar la disponibilidad por nivel frente a la disponibilidad por flanco y la E/S no bloqueante."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "fork, exec, wait, pipes and basic signals (module 4)",
+          "File descriptors, errno and buffering (module 3)"
+        ],
+        "es": [
+          "fork, exec, wait, tuberías y señales básicas (módulo 4)",
+          "Descriptores de archivo, errno y búferes (módulo 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Use sigaction, know which signals terminate by default, and expect EINTR from slow calls unless SA_RESTART is set.",
+          "Standard signals coalesce: reap children in a loop and never count events by counting signals.",
+          "Handlers may only call async-signal-safe functions; set a flag or write to a self-pipe and do the real work in the main loop.",
+          "Pipes and sockets are byte streams: frame your messages, keep atomic writes under PIPE_BUF and close every unused write end.",
+          "Event loops scale with epoll or kqueue and non-blocking descriptors; edge-triggered mode requires reading until EAGAIN."
+        ],
+        "es": [
+          "Usa sigaction, conoce qué señales terminan el proceso por omisión y espera EINTR en las llamadas lentas a menos que pongas SA_RESTART.",
+          "Las señales estándar se fusionan: recoge a los hijos en un ciclo y nunca cuentes eventos contando señales.",
+          "Los manejadores solo pueden llamar funciones seguras ante señales asíncronas; pon una bandera o escribe en un self-pipe y haz el trabajo real en el ciclo principal.",
+          "Las tuberías y los sockets son flujos de bytes: delimita tus mensajes, mantén las escrituras atómicas por debajo de PIPE_BUF y cierra cada extremo de escritura sin usar.",
+          "Los ciclos de eventos escalan con epoll o kqueue y descriptores no bloqueantes; el modo por flanco exige leer hasta EAGAIN."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Calling printf, malloc or exit inside a signal handler, or forgetting to save and restore errno there.",
+          "Reaping one child per SIGCHLD, which leaves zombies when several children exit together.",
+          "Keeping a copy of a pipe's write end open in the parent, so the reader never sees EOF.",
+          "Using edge-triggered epoll with blocking sockets, or reading only once per wakeup."
+        ],
+        "es": [
+          "Llamar a printf, malloc o exit dentro de un manejador de señales, u olvidar guardar y restaurar errno ahí.",
+          "Recoger un solo hijo por cada SIGCHLD, lo que deja zombis cuando varios hijos terminan juntos.",
+          "Dejar abierta en el padre una copia del extremo de escritura de una tubería, de modo que el lector nunca ve EOF.",
+          "Usar epoll por flanco con sockets bloqueantes, o leer una sola vez por despertar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `kill -l` and `man 7 signal` on Linux and write down the default action of SIGHUP, SIGQUIT, SIGALRM, SIGUSR1 and SIGTSTP.",
+          "Write a program that installs a SIGINT handler with sigaction that only sets a `volatile sig_atomic_t` flag, and a loop that counts to a billion but stops cleanly (printing how far it got) when you press Ctrl-C.",
+          "Write `parent | child` with pipe, fork and dup2 where the child runs `sort`; first forget to close the parent's write end and observe the hang, then fix it.",
+          "Implement a length-prefixed message protocol over a pipe with a 4-byte big-endian length and test it by having the writer send messages in random-sized pieces.",
+          "Challenge: turn the main program into a real supervisor on Linux: fork three workers, connect them with non-blocking pipes, use poll plus the self-pipe trick for SIGCHLD and SIGTERM, restart a worker that crashes, and shut down cleanly."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `kill -l` y `man 7 signal` en Linux y anota la acción por omisión de SIGHUP, SIGQUIT, SIGALRM, SIGUSR1 y SIGTSTP.",
+          "Escribe un programa que instale con sigaction un manejador de SIGINT que solo ponga una bandera `volatile sig_atomic_t`, y un ciclo que cuente hasta mil millones pero se detenga limpiamente (imprimiendo hasta dónde llegó) cuando presiones Ctrl-C.",
+          "Escribe `padre | hijo` con pipe, fork y dup2, donde el hijo ejecuta `sort`; primero olvida cerrar el extremo de escritura del padre y observa cómo se cuelga, luego corrígelo.",
+          "Implementa un protocolo de mensajes con prefijo de longitud sobre una tubería, con una longitud big-endian de 4 bytes, y pruébalo haciendo que el escritor envíe los mensajes en pedazos de tamaño aleatorio.",
+          "Reto: convierte el programa principal en un supervisor real en Linux: crea tres trabajadores con fork, conéctalos con tuberías no bloqueantes, usa poll con el truco del self-pipe para SIGCHLD y SIGTERM, reinicia al trabajador que falle y apaga todo limpiamente."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Three children exit at almost the same moment, but the SIGCHLD handler ran only once. Why, and how should the program reap them?",
+          "Why is calling printf from a signal handler dangerous even though it usually works?",
+          "A reader process never gets EOF from a pipe even though the child that wrote to it has exited. What is the most likely cause?",
+          "With edge-triggered epoll, a handler reads 4 KiB per wakeup from a socket that received 10 KiB. What happens to the rest, and what is the fix?"
+        ],
+        "es": [
+          "Tres hijos terminan casi al mismo tiempo, pero el manejador de SIGCHLD se ejecutó una sola vez. ¿Por qué, y cómo debería el programa recogerlos?",
+          "¿Por qué es peligroso llamar a printf desde un manejador de señales aunque normalmente funcione?",
+          "Un proceso lector nunca recibe EOF de una tubería aunque el hijo que escribía en ella ya terminó. ¿Cuál es la causa más probable?",
+          "Con epoll por flanco, un manejador lee 4 KiB por despertar de un socket que recibió 10 KiB. ¿Qué pasa con el resto y cómo se corrige?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Signal Dispositions and sigaction",
+            "es": "Disposiciones de señales y sigaction"
+          },
+          "definition": {
+            "en": "Each signal has a disposition: its default action (terminate, core dump, ignore, stop or continue), SIG_IGN, or a handler installed with sigaction. sigaction also sets the mask applied during the handler and flags such as SA_RESTART, which restarts slow system calls instead of failing them with EINTR.",
+            "es": "Cada señal tiene una disposición: su acción por omisión (terminar, volcado de memoria, ignorar, detener o continuar), SIG_IGN, o un manejador instalado con sigaction. sigaction también define la máscara que se aplica durante el manejador y banderas como SA_RESTART, que reinicia las llamadas lentas en lugar de hacerlas fallar con EINTR."
+          }
+        },
+        {
+          "term": {
+            "en": "Async-Signal Safety and the Self-Pipe Trick",
+            "es": "Seguridad ante señales asíncronas y el truco del self-pipe"
+          },
+          "definition": {
+            "en": "A function is async-signal-safe if it may be called from a signal handler that interrupted any code; POSIX lists them (write, read, _exit, kill...). Safe handlers set a volatile sig_atomic_t flag or write a byte to a pipe watched by the event loop (the self-pipe trick), and save and restore errno.",
+            "es": "Una función es segura ante señales asíncronas si puede llamarse desde un manejador que interrumpió cualquier código; POSIX las enumera (write, read, _exit, kill...). Los manejadores seguros ponen una bandera volatile sig_atomic_t o escriben un byte en una tubería que vigila el ciclo de eventos (el truco del self-pipe), y guardan y restauran errno."
+          }
+        },
+        {
+          "term": {
+            "en": "Pipes, PIPE_BUF and Message Framing",
+            "es": "Tuberías, PIPE_BUF y delimitación de mensajes"
+          },
+          "definition": {
+            "en": "A pipe is a kernel buffer with a read end and a write end. Writes of at most PIPE_BUF bytes are atomic; read returns 0 only when every write end is closed; writing with no reader raises SIGPIPE or fails with EPIPE. Because a pipe is a byte stream, messages need framing such as a length prefix.",
+            "es": "Una tubería es un búfer del kernel con un extremo de lectura y uno de escritura. Las escrituras de a lo más PIPE_BUF bytes son atómicas; read devuelve 0 solo cuando todos los extremos de escritura están cerrados; escribir sin lector provoca SIGPIPE o falla con EPIPE. Como una tubería es un flujo de bytes, los mensajes necesitan delimitación, por ejemplo un prefijo de longitud."
+          }
+        },
+        {
+          "term": {
+            "en": "Shared Memory and Message Queues",
+            "es": "Memoria compartida y colas de mensajes"
+          },
+          "definition": {
+            "en": "POSIX shared memory (shm_open, ftruncate, mmap with MAP_SHARED) maps the same pages into several processes, with no copying and no built-in synchronisation. POSIX message queues (mq_open, mq_send, mq_receive) keep message boundaries and deliver higher priorities first. Both have names that persist until unlinked.",
+            "es": "La memoria compartida POSIX (shm_open, ftruncate, mmap con MAP_SHARED) mapea las mismas páginas en varios procesos, sin copias y sin sincronización integrada. Las colas de mensajes POSIX (mq_open, mq_send, mq_receive) conservan los límites de los mensajes y entregan primero las prioridades más altas. Ambas tienen nombres que persisten hasta hacerles unlink."
+          }
+        },
+        {
+          "term": {
+            "en": "select, poll and epoll",
+            "es": "select, poll y epoll"
+          },
+          "definition": {
+            "en": "System calls that wait until one of many descriptors is ready. select and poll take the whole interest set on every call and scan it; epoll keeps it in the kernel and returns only ready descriptors. Level-triggered readiness repeats while data remains; edge-triggered reports only changes and requires non-blocking reads until EAGAIN.",
+            "es": "Llamadas al sistema que esperan a que alguno de muchos descriptores esté listo. select y poll reciben todo el conjunto de interés en cada llamada y lo recorren; epoll lo guarda en el kernel y devuelve solo los descriptores listos. La disponibilidad por nivel se repite mientras queden datos; la de flanco reporta solo los cambios y exige lecturas no bloqueantes hasta EAGAIN."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Linux man page: signal-safety(7)",
+            "es": "Página man de Linux: signal-safety(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/signal-safety.7.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: pipe(7)",
+            "es": "Página man de Linux: pipe(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/pipe.7.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: mq_overview(7)",
+            "es": "Página man de Linux: mq_overview(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/mq_overview.7.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: epoll(7)",
+            "es": "Página man de Linux: epoll(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/epoll.7.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the default action of SIGPIPE?",
+            "es": "¿Cuál es la acción por omisión de SIGPIPE?"
+          },
+          "options": {
+            "en": [
+              "Ignore",
+              "Terminate the process",
+              "Stop the process",
+              "Restart the write"
+            ],
+            "es": [
+              "Ignorarla",
+              "Terminar el proceso",
+              "Detener el proceso",
+              "Reiniciar la escritura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Writing to a pipe or socket with no reader kills the writer by default. Servers set SIGPIPE to SIG_IGN (or use MSG_NOSIGNAL) and handle EPIPE.",
+            "es": "Escribir en una tubería o socket sin lector mata al escritor por omisión. Los servidores ponen SIGPIPE en SIG_IGN (o usan MSG_NOSIGNAL) y manejan EPIPE."
+          }
+        },
+        {
+          "question": {
+            "en": "Which two signals can never be caught, blocked or ignored?",
+            "es": "¿Qué dos señales nunca se pueden capturar, bloquear ni ignorar?"
+          },
+          "options": {
+            "en": [
+              "SIGINT and SIGTERM",
+              "SIGSEGV and SIGBUS",
+              "SIGKILL and SIGSTOP",
+              "SIGCHLD and SIGCONT"
+            ],
+            "es": [
+              "SIGINT y SIGTERM",
+              "SIGSEGV y SIGBUS",
+              "SIGKILL y SIGSTOP",
+              "SIGCHLD y SIGCONT"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "They give the administrator a guaranteed way to kill or stop any process. That is also why a graceful shutdown should be requested with SIGTERM first.",
+            "es": "Le dan al administrador una forma garantizada de matar o detener cualquier proceso. Por eso también un apagado ordenado debe pedirse primero con SIGTERM."
+          }
+        },
+        {
+          "question": {
+            "en": "A blocking read() is interrupted by a caught signal whose handler was installed without SA_RESTART. What does read return?",
+            "es": "Un read() bloqueante es interrumpido por una señal capturada cuyo manejador se instaló sin SA_RESTART. ¿Qué devuelve read?"
+          },
+          "options": {
+            "en": [
+              "0, meaning end of file",
+              "The number of the signal",
+              "It never returns",
+              "-1 with errno set to EINTR"
+            ],
+            "es": [
+              "0, que significa fin de archivo",
+              "El número de la señal",
+              "Nunca regresa",
+              "-1 con errno igual a EINTR"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The call fails with EINTR and the program should retry it. With SA_RESTART, the kernel restarts most such calls automatically.",
+            "es": "La llamada falla con EINTR y el programa debe reintentarla. Con SA_RESTART, el kernel reinicia automáticamente la mayoría de esas llamadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these functions is async-signal-safe?",
+            "es": "¿Cuál de estas funciones es segura ante señales asíncronas?"
+          },
+          "options": {
+            "en": [
+              "write",
+              "printf",
+              "malloc",
+              "exit"
+            ],
+            "es": [
+              "write",
+              "printf",
+              "malloc",
+              "exit"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "write is a thin system call with no user-space locks. printf and malloc take internal locks, and exit runs atexit handlers and flushes stdio; inside a handler use _exit.",
+            "es": "write es una llamada al sistema delgada sin candados en espacio de usuario. printf y malloc toman candados internos, y exit ejecuta los manejadores de atexit y vacía stdio; dentro de un manejador usa _exit."
+          }
+        },
+        {
+          "question": {
+            "en": "Two processes write 100-byte log lines to the same pipe with one write() each. Can their lines interleave?",
+            "es": "Dos procesos escriben líneas de registro de 100 bytes en la misma tubería con un write() cada una. ¿Pueden intercalarse sus líneas?"
+          },
+          "options": {
+            "en": [
+              "Yes, any write can be split",
+              "No: writes of at most PIPE_BUF bytes are atomic",
+              "Only if the pipe is full",
+              "Only on macOS"
+            ],
+            "es": [
+              "Sí, cualquier escritura puede partirse",
+              "No: las escrituras de a lo más PIPE_BUF bytes son atómicas",
+              "Solo si la tubería está llena",
+              "Solo en macOS"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PIPE_BUF is at least 512 bytes by POSIX and 4096 on Linux. Larger writes may be split and mixed with other writers' data.",
+            "es": "PIPE_BUF mide al menos 512 bytes según POSIX y 4096 en Linux. Las escrituras más grandes pueden partirse y mezclarse con datos de otros escritores."
+          }
+        },
+        {
+          "question": {
+            "en": "Messages with priorities 1, 9, 1 and 5 are sent to a POSIX message queue in that order. In what order are their priorities received?",
+            "es": "Se envían a una cola de mensajes POSIX mensajes con prioridades 1, 9, 1 y 5, en ese orden. ¿En qué orden se reciben sus prioridades?"
+          },
+          "options": {
+            "en": [
+              "1, 9, 1, 5",
+              "1, 1, 5, 9",
+              "9, 5, 1, 1",
+              "5, 9, 1, 1"
+            ],
+            "es": [
+              "1, 9, 1, 5",
+              "1, 1, 5, 9",
+              "9, 5, 1, 1",
+              "5, 9, 1, 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "mq_receive returns the oldest message of the highest priority. The two priority-1 messages come out in the order they were sent.",
+            "es": "mq_receive devuelve el mensaje más antiguo de la prioridad más alta. Los dos mensajes de prioridad 1 salen en el orden en que se enviaron."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does epoll scale better than poll for 10,000 mostly idle connections?",
+            "es": "¿Por qué epoll escala mejor que poll con 10,000 conexiones casi todas inactivas?"
+          },
+          "options": {
+            "en": [
+              "epoll uses threads internally",
+              "epoll compresses the descriptor list",
+              "poll cannot watch sockets",
+              "epoll keeps the interest list in the kernel and returns only ready descriptors"
+            ],
+            "es": [
+              "epoll usa hilos internamente",
+              "epoll comprime la lista de descriptores",
+              "poll no puede vigilar sockets",
+              "epoll guarda la lista de interés en el kernel y devuelve solo los descriptores listos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "poll copies and scans all 10,000 entries on every call; epoll_wait does work proportional to the number of ready descriptors.",
+            "es": "poll copia y recorre las 10,000 entradas en cada llamada; epoll_wait hace un trabajo proporcional al número de descriptores listos."
+          }
+        },
+        {
+          "question": {
+            "en": "With EPOLLET, what must the handler do after a socket becomes readable?",
+            "es": "Con EPOLLET, ¿qué debe hacer el manejador cuando un socket se vuelve legible?"
+          },
+          "options": {
+            "en": [
+              "Read until read() returns -1 with EAGAIN",
+              "Read exactly once",
+              "Call epoll_ctl to re-add the socket",
+              "Switch the socket to blocking mode"
+            ],
+            "es": [
+              "Leer hasta que read() devuelva -1 con EAGAIN",
+              "Leer exactamente una vez",
+              "Llamar a epoll_ctl para volver a agregar el socket",
+              "Cambiar el socket a modo bloqueante"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Edge-triggered mode notifies only on the change to readable. Data left unread produces no new event, so drain the non-blocking socket completely.",
+            "es": "El modo por flanco solo avisa del cambio a legible. Los datos que quedan sin leer no producen un evento nuevo, así que vacía por completo el socket no bloqueante."
+          }
+        }
+      ]
+    },
+    "sp-threads-sync": {
+      "minutes": 130,
+      "prerequisites": [
+        "sp-signals-ipc",
+        "os-synchronization"
+      ],
+      "whyItMatters": {
+        "en": "Every modern CPU has many cores, and servers, databases, game engines and language runtimes use them through threads. Concurrency bugs are the most expensive kind: they depend on timing, vanish under the debugger, and surface in production as corrupted data or a frozen service. The Operating Systems course explained locks, semaphores and deadlock in principle; this module is the C reality: the pthreads API and its error codes, condition variable discipline, the C11 memory model that decides what one core can see of another's writes, and the lock-free techniques (and traps) found in high-performance code. Each concept is replayed deterministically so you can see every interleaving that a real machine might produce.",
+        "es": "Todo CPU moderno tiene muchos núcleos, y los servidores, las bases de datos, los motores de juegos y los entornos de ejecución de los lenguajes los usan mediante hilos. Los errores de concurrencia son los más caros: dependen del tiempo, desaparecen bajo el depurador y aparecen en producción como datos corruptos o un servicio congelado. El curso de Sistemas operativos explicó en principio los candados, los semáforos y el interbloqueo; este módulo es la realidad en C: la API de pthreads y sus códigos de error, la disciplina de las variables de condición, el modelo de memoria de C11 que decide qué puede ver un núcleo de las escrituras de otro, y las técnicas sin candados (y sus trampas) del código de alto rendimiento. Cada concepto se repite de forma determinista para que veas todas las intercalaciones que una máquina real podría producir."
+      },
+      "objectives": {
+        "en": [
+          "Create, join and detach threads, passing arguments and results without lifetime bugs.",
+          "Protect shared data with mutexes, prevent deadlock with a lock order, and interpret mutex error codes.",
+          "Use condition variables correctly with a predicate in a while loop, choosing between signal and broadcast.",
+          "Use C11 atomics and explain the outcomes allowed by sequential consistency, relaxed, and release/acquire ordering.",
+          "Explain how a lock-free stack works, demonstrate the ABA problem and apply a fix."
+        ],
+        "es": [
+          "Crear, esperar y separar hilos, pasando argumentos y resultados sin errores de tiempo de vida.",
+          "Proteger datos compartidos con mutex, prevenir el interbloqueo con un orden de candados e interpretar los códigos de error de los mutex.",
+          "Usar correctamente las variables de condición con un predicado en un ciclo while, eligiendo entre signal y broadcast.",
+          "Usar los atómicos de C11 y explicar los resultados que permiten la consistencia secuencial y los órdenes relaxed y release/acquire.",
+          "Explicar cómo funciona una pila sin candados, demostrar el problema ABA y aplicar una solución."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Race conditions, mutexes and deadlock in principle (Operating Systems)",
+          "Pointers, structs and void * callbacks (C Programming)"
+        ],
+        "es": [
+          "Condiciones de carrera, mutex e interbloqueo en principio (Sistemas operativos)",
+          "Punteros, structs y callbacks con void * (Programación en C)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Give each thread its own argument object that lives until join; collect results through join instead of shared globals.",
+          "Every access to shared mutable data holds the same mutex; acquire multiple locks in one global order.",
+          "Always wait on a condition variable in a while loop around a predicate checked under the mutex.",
+          "Atomics give indivisible updates; memory orders decide visibility. Publish data with a release store and read it with an acquire load.",
+          "Lock-free code must handle ABA and safe memory reclamation; measure before assuming it beats a mutex."
+        ],
+        "es": [
+          "Dale a cada hilo su propio objeto de argumentos que viva hasta el join; recoge los resultados con join en lugar de variables globales compartidas.",
+          "Todo acceso a datos compartidos modificables usa el mismo mutex; toma varios candados en un único orden global.",
+          "Espera siempre en una variable de condición dentro de un ciclo while alrededor de un predicado revisado con el mutex tomado.",
+          "Los atómicos dan actualizaciones indivisibles; los órdenes de memoria deciden la visibilidad. Publica datos con una escritura release y léelos con una lectura acquire.",
+          "El código sin candados debe manejar ABA y la liberación segura de memoria; mide antes de suponer que le gana a un mutex."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Passing the address of a loop variable or a soon-to-die local to pthread_create.",
+          "Locking two mutexes in different orders in different code paths.",
+          "Using if instead of while around pthread_cond_wait, or signalling without holding the mutex while changing the predicate.",
+          "Using volatile or relaxed atomics to publish data to another thread."
+        ],
+        "es": [
+          "Pasar a pthread_create la dirección de la variable de un ciclo o de una variable local que está por morir.",
+          "Bloquear dos mutex en órdenes distintos en distintas partes del código.",
+          "Usar if en lugar de while alrededor de pthread_cond_wait, o enviar la señal sin tener el mutex mientras se cambia el predicado.",
+          "Usar volatile o atómicos relaxed para publicar datos a otro hilo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on Linux, write a program where 4 threads each increment a shared counter 1,000,000 times without a lock; run it five times, then fix it once with a mutex and once with `atomic_fetch_add`.",
+          "Compile the unlocked counter with `-fsanitize=thread` and read ThreadSanitizer's data race report: which two accesses and which threads does it name?",
+          "Write a bounded blocking queue with one mutex and two condition variables (`not_empty`, `not_full`) and test it with 3 producers and 3 consumers moving 100,000 items, checking that the sum of items is preserved.",
+          "Write a spinlock with `atomic_flag_test_and_set_explicit` (acquire) and `atomic_flag_clear_explicit` (release), and compare it with a mutex when the critical section is tiny versus when it sleeps for a millisecond.",
+          "Challenge: turn the main program into a real pthread thread pool with `pool_create(n)`, `pool_submit(fn, arg)` and `pool_shutdown()` that drains the queue, broadcasts and joins every worker; run it under ThreadSanitizer."
+        ],
+        "es": [
+          "Calentamiento: en Linux, escribe un programa donde 4 hilos incrementan cada uno un contador compartido 1,000,000 de veces sin candado; ejecútalo cinco veces y luego corrígelo una vez con un mutex y otra con `atomic_fetch_add`.",
+          "Compila el contador sin candado con `-fsanitize=thread` y lee el reporte de condición de carrera de ThreadSanitizer: ¿qué dos accesos y qué hilos menciona?",
+          "Escribe una cola bloqueante acotada con un mutex y dos variables de condición (`not_empty`, `not_full`) y pruébala con 3 productores y 3 consumidores que muevan 100,000 elementos, comprobando que la suma de los elementos se conserva.",
+          "Escribe un spinlock con `atomic_flag_test_and_set_explicit` (acquire) y `atomic_flag_clear_explicit` (release), y compáralo con un mutex cuando la sección crítica es diminuta y cuando duerme un milisegundo.",
+          "Reto: convierte el programa principal en un pool de hilos real con pthreads, con `pool_create(n)`, `pool_submit(fn, arg)` y `pool_shutdown()` que vacíe la cola, haga broadcast y espere a cada trabajador; ejecútalo con ThreadSanitizer."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why do all threads created with `pthread_create(&t[i], NULL, f, &i)` in a loop sometimes see the same value of i, and what is the fix?",
+          "Thread A locks m1 then m2, thread B locks m2 then m1. Explain how they can deadlock and two ways to prevent it.",
+          "Why must `pthread_cond_wait` be called inside a while loop even when only one consumer exists?",
+          "In the message-passing pattern (data = 42; flag = 1 / if (flag) use data), what goes wrong with relaxed ordering and what do release and acquire guarantee?"
+        ],
+        "es": [
+          "¿Por qué todos los hilos creados en un ciclo con `pthread_create(&t[i], NULL, f, &i)` a veces ven el mismo valor de i, y cuál es la solución?",
+          "El hilo A bloquea m1 y luego m2, y el hilo B bloquea m2 y luego m1. Explica cómo pueden interbloquearse y dos formas de evitarlo.",
+          "¿Por qué hay que llamar a `pthread_cond_wait` dentro de un ciclo while aunque exista un solo consumidor?",
+          "En el patrón de paso de mensajes (data = 42; flag = 1 / if (flag) usar data), ¿qué sale mal con el orden relaxed y qué garantizan release y acquire?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Creating and Joining Threads",
+            "es": "Crear y esperar hilos"
+          },
+          "definition": {
+            "en": "pthread_create starts a function with one void * argument on a new thread; pthread_join waits for it and receives its void * result; pthread_detach lets it clean up by itself. The argument must stay valid until the thread has used it, so each thread usually gets its own struct.",
+            "es": "pthread_create inicia una función con un argumento void * en un hilo nuevo; pthread_join lo espera y recibe su resultado void *; pthread_detach le permite liberarse por sí mismo. El argumento debe seguir siendo válido hasta que el hilo lo use, por eso normalmente cada hilo recibe su propia struct."
+          }
+        },
+        {
+          "term": {
+            "en": "Mutexes, Lock Ordering and Deadlock",
+            "es": "Mutex, orden de candados e interbloqueo"
+          },
+          "definition": {
+            "en": "A mutex gives one thread at a time access to shared data. Deadlock happens when threads hold locks while waiting for each other in a cycle; a global lock order prevents it. Error-checking mutexes report misuse such as relocking (EDEADLK) or unlocking another thread's mutex (EPERM).",
+            "es": "Un mutex da acceso a datos compartidos a un hilo a la vez. El interbloqueo ocurre cuando los hilos retienen candados mientras se esperan unos a otros en un ciclo; un orden global de candados lo evita. Los mutex con revisión de errores reportan el mal uso, como volver a bloquear (EDEADLK) o desbloquear el mutex de otro hilo (EPERM)."
+          }
+        },
+        {
+          "term": {
+            "en": "Condition Variables",
+            "es": "Variables de condición"
+          },
+          "definition": {
+            "en": "A synchronisation object that lets threads sleep until a predicate on shared data may have changed. pthread_cond_wait atomically releases the mutex and sleeps, then re-acquires it; callers re-check the predicate in a while loop because of stolen and spurious wakeups. Signals are not remembered.",
+            "es": "Un objeto de sincronización que permite a los hilos dormir hasta que un predicado sobre datos compartidos pueda haber cambiado. pthread_cond_wait libera el mutex y duerme de forma atómica, y luego lo vuelve a tomar; quien llama revisa otra vez el predicado en un ciclo while por los despertares robados y espurios. Las señales no se recuerdan."
+          }
+        },
+        {
+          "term": {
+            "en": "C11 Atomics and Memory Ordering",
+            "es": "Atómicos de C11 y orden de memoria"
+          },
+          "definition": {
+            "en": "Types and operations from <stdatomic.h> that are indivisible (fetch_add, exchange, compare_exchange) and carry a memory order: relaxed (atomicity only), acquire/release (publishing data between threads) or seq_cst (a single global order). Litmus tests show which outcomes each model allows.",
+            "es": "Tipos y operaciones de <stdatomic.h> que son indivisibles (fetch_add, exchange, compare_exchange) y llevan un orden de memoria: relaxed (solo atomicidad), acquire/release (publicar datos entre hilos) o seq_cst (un único orden global). Las pruebas litmus muestran qué resultados permite cada modelo."
+          }
+        },
+        {
+          "term": {
+            "en": "Lock-Free Stacks and the ABA Problem",
+            "es": "Pilas sin candados y el problema ABA"
+          },
+          "definition": {
+            "en": "A lock-free stack updates its top with compare-and-swap in a retry loop, so no thread ever blocks others. ABA occurs when the top changes from A to something else and back to A between a thread's read and its CAS, making a stale CAS succeed; version tags, hazard pointers or epoch-based reclamation prevent it.",
+            "es": "Una pila sin candados actualiza su cima con compare-and-swap en un ciclo de reintento, así que ningún hilo bloquea a los demás. ABA ocurre cuando la cima cambia de A a otra cosa y de vuelta a A entre la lectura de un hilo y su CAS, haciendo que un CAS con datos viejos tenga éxito; las etiquetas de versión, los hazard pointers o la recuperación por épocas lo evitan."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Linux man page: pthreads(7)",
+            "es": "Página man de Linux: pthreads(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Condition Variables (chapter PDF)",
+            "es": "OSTEP: Variables de condición (capítulo en PDF, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+        },
+        {
+          "label": {
+            "en": "cppreference: memory_order (C)",
+            "es": "cppreference: memory_order (C)"
+          },
+          "url": "https://en.cppreference.com/w/c/atomic/memory_order"
+        },
+        {
+          "label": {
+            "en": "Preshing on Programming: Acquire and Release Semantics",
+            "es": "Preshing on Programming: semántica de acquire y release (en inglés)"
+          },
+          "url": "https://preshing.com/20120913/acquire-and-release-semantics/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How does a pthread function such as pthread_mutex_lock report an error?",
+            "es": "¿Cómo reporta un error una función de pthread como pthread_mutex_lock?"
+          },
+          "options": {
+            "en": [
+              "It returns -1 and sets errno",
+              "It returns the error number directly (0 on success)",
+              "It raises SIGSEGV",
+              "It prints a message to stderr"
+            ],
+            "es": [
+              "Devuelve -1 y modifica errno",
+              "Devuelve directamente el número de error (0 si tiene éxito)",
+              "Provoca SIGSEGV",
+              "Imprime un mensaje en stderr"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unlike most system calls, pthread functions return the error code, for example EBUSY or EDEADLK, and leave errno alone.",
+            "es": "A diferencia de la mayoría de las llamadas al sistema, las funciones de pthread devuelven el código de error, por ejemplo EBUSY o EDEADLK, y no tocan errno."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the safest way to pass a different index to each of 8 threads?",
+            "es": "¿Cuál es la forma más segura de pasarle un índice distinto a cada uno de 8 hilos?"
+          },
+          "options": {
+            "en": [
+              "Pass &i from the creating loop",
+              "Store the index in a global variable before each create",
+              "Pass a pointer to args[i], an array that lives until all threads are joined",
+              "Call sleep after each create"
+            ],
+            "es": [
+              "Pasar &i desde el ciclo que los crea",
+              "Guardar el índice en una variable global antes de cada create",
+              "Pasar un puntero a args[i], un arreglo que vive hasta hacer join de todos los hilos",
+              "Llamar a sleep después de cada create"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each thread gets its own stable object. Sleeping only makes the race rarer, and a global or &i is shared by all threads.",
+            "es": "Cada hilo recibe su propio objeto estable. Dormir solo hace más rara la carrera, y una global o &i las comparten todos los hilos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Coffman condition does a global lock order eliminate?",
+            "es": "¿Qué condición de Coffman elimina un orden global de candados?"
+          },
+          "options": {
+            "en": [
+              "Mutual exclusion",
+              "Hold and wait",
+              "No preemption",
+              "Circular wait"
+            ],
+            "es": [
+              "Exclusión mutua",
+              "Retener y esperar",
+              "Sin expropiación",
+              "Espera circular"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If every thread acquires locks in increasing order, no cycle of threads each waiting for the next can form.",
+            "es": "Si todos los hilos toman los candados en orden creciente, no puede formarse un ciclo de hilos en el que cada uno espera al siguiente."
+          }
+        },
+        {
+          "question": {
+            "en": "What does pthread_cond_wait(&cv, &m) do?",
+            "es": "¿Qué hace pthread_cond_wait(&cv, &m)?"
+          },
+          "options": {
+            "en": [
+              "Atomically unlocks m and sleeps; re-locks m before returning",
+              "Sleeps while keeping m locked",
+              "Unlocks m and returns immediately",
+              "Locks m and returns when cv is true"
+            ],
+            "es": [
+              "Desbloquea m y duerme de forma atómica; vuelve a bloquear m antes de regresar",
+              "Duerme manteniendo m bloqueado",
+              "Desbloquea m y regresa de inmediato",
+              "Bloquea m y regresa cuando cv es verdadera"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Releasing the mutex atomically with going to sleep is what prevents a lost wakeup between checking the predicate and waiting.",
+            "es": "Liberar el mutex de forma atómica junto con dormir es lo que evita un despertar perdido entre revisar el predicado y esperar."
+          }
+        },
+        {
+          "question": {
+            "en": "After `atomic_int v = 7; int e = 5; atomic_compare_exchange_strong(&v, &e, 9);` what are v and e?",
+            "es": "Después de `atomic_int v = 7; int e = 5; atomic_compare_exchange_strong(&v, &e, 9);` ¿cuánto valen v y e?"
+          },
+          "options": {
+            "en": [
+              "v = 9, e = 5",
+              "v = 7, e = 5",
+              "v = 7, e = 7",
+              "v = 9, e = 7"
+            ],
+            "es": [
+              "v = 9, e = 5",
+              "v = 7, e = 5",
+              "v = 7, e = 7",
+              "v = 9, e = 7"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "v (7) differs from e (5), so the exchange fails, v is unchanged and the current value 7 is written into e, ready for a retry.",
+            "es": "v (7) es distinto de e (5), así que el intercambio falla, v no cambia y el valor actual 7 se escribe en e, listo para reintentar."
+          }
+        },
+        {
+          "question": {
+            "en": "In the store-buffering test (x = 1; r1 = y || y = 1; r2 = x), which outcome is possible on x86 but not under sequential consistency?",
+            "es": "En la prueba de store buffering (x = 1; r1 = y || y = 1; r2 = x), ¿qué resultado es posible en x86 pero no con consistencia secuencial?"
+          },
+          "options": {
+            "en": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 1",
+              "r1 = 1, r2 = 0",
+              "r1 = 0, r2 = 0"
+            ],
+            "es": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 1",
+              "r1 = 1, r2 = 0",
+              "r1 = 0, r2 = 0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each store waits in its core's store buffer while the following load reads memory, so both loads can see 0. A seq_cst fence between them forbids it.",
+            "es": "Cada escritura espera en el búfer de escritura de su núcleo mientras la lectura siguiente lee la memoria, así que ambas lecturas pueden ver 0. Una barrera seq_cst entre ellas lo impide."
+          }
+        },
+        {
+          "question": {
+            "en": "Which memory order is appropriate for a statistics counter that is only read after all threads are joined?",
+            "es": "¿Qué orden de memoria es adecuado para un contador de estadísticas que solo se lee después de hacer join de todos los hilos?"
+          },
+          "options": {
+            "en": [
+              "memory_order_relaxed",
+              "memory_order_acquire",
+              "memory_order_release",
+              "A mutex is required"
+            ],
+            "es": [
+              "memory_order_relaxed",
+              "memory_order_acquire",
+              "memory_order_release",
+              "Se necesita un mutex"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The counter only needs atomic increments; join already provides the ordering needed to read the final value.",
+            "es": "El contador solo necesita incrementos atómicos; el join ya da el orden necesario para leer el valor final."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the ABA problem?",
+            "es": "¿Qué es el problema ABA?"
+          },
+          "options": {
+            "en": [
+              "Two threads acquire locks A and B in opposite orders",
+              "A CAS succeeds because a value changed from A to B and back to A, hiding the change",
+              "A thread reads a value before it is initialised",
+              "Atomic operations are slower than locks"
+            ],
+            "es": [
+              "Dos hilos toman los candados A y B en órdenes opuestos",
+              "Un CAS tiene éxito porque un valor cambió de A a B y de vuelta a A, ocultando el cambio",
+              "Un hilo lee un valor antes de que se inicialice",
+              "Las operaciones atómicas son más lentas que los candados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "CAS compares values, not histories. Version tags make each change visible, and safe reclamation stops a freed node from being reused while still referenced.",
+            "es": "CAS compara valores, no historias. Las etiquetas de versión hacen visible cada cambio, y la liberación segura evita que un nodo liberado se reutilice mientras alguien aún lo referencia."
+          }
+        }
+      ]
+    },
+    "sp-debugging-performance": {
+      "minutes": 135,
+      "prerequisites": [
+        "sp-threads-sync"
+      ],
+      "whyItMatters": {
+        "en": "Writing C that compiles is the easy part. Professional systems work is mostly finding out why a program crashes, why it is slow and why it will not link or load on another machine. These questions have systematic answers: watchpoints, sanitizers and bisection instead of guessing; profiles and cache-miss counts instead of intuition; and an understanding of symbols, archives, relocations, ELF and the dynamic linker instead of shuffling flags until the error goes away. The module ends with a capstone that combines the whole course in the skeleton of a real network server, the kind of program where all of these skills are needed at once.",
+        "es": "Escribir C que compile es la parte fácil. El trabajo profesional de sistemas consiste sobre todo en averiguar por qué un programa falla, por qué es lento y por qué no enlaza o no carga en otra máquina. Esas preguntas tienen respuestas sistemáticas: puntos de vigilancia, sanitizadores y bisección en lugar de adivinar; perfiles y conteos de fallos de caché en lugar de intuición; y entender los símbolos, los archivos de biblioteca, las reubicaciones, ELF y el enlazador dinámico en lugar de mover opciones hasta que el error desaparezca. El módulo termina con un proyecto final que combina todo el curso en el esqueleto de un servidor de red real, el tipo de programa donde se necesitan todas estas habilidades a la vez."
+      },
+      "objectives": {
+        "en": [
+          "Locate memory and logic bugs with gdb breakpoints, watchpoints and backtraces, sanitizer and Valgrind reports, and git bisect.",
+          "Profile a program with a sampling profiler, read self and total time, and use flame graphs to choose what to optimise.",
+          "Predict and measure cache behaviour of loops and data layouts, and restructure code to reduce misses.",
+          "Explain symbol resolution, archive scanning order, strong and weak symbols and relocations, and fix common link errors.",
+          "Read ELF headers and explain PIE, PLT/GOT lazy binding, symbol interposition with LD_PRELOAD and RELRO."
+        ],
+        "es": [
+          "Localizar errores de memoria y de lógica con puntos de interrupción, puntos de vigilancia y backtraces de gdb, reportes de los sanitizadores y de Valgrind, y git bisect.",
+          "Perfilar un programa con un perfilador por muestreo, leer el tiempo propio y el total, y usar flame graphs para elegir qué optimizar.",
+          "Predecir y medir el comportamiento de caché de ciclos y distribuciones de datos, y reestructurar el código para reducir fallos.",
+          "Explicar la resolución de símbolos, el orden de recorrido de los archivos de biblioteca, los símbolos fuertes y débiles y las reubicaciones, y corregir errores de enlace comunes.",
+          "Leer encabezados ELF y explicar PIE, el enlace perezoso con PLT/GOT, la interposición de símbolos con LD_PRELOAD y RELRO."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The compilation pipeline, make and sanitizers (module 1)",
+          "Event loops, non-blocking I/O and threads (modules 6 and 7)"
+        ],
+        "es": [
+          "El proceso de compilación, make y los sanitizadores (módulo 1)",
+          "Ciclos de eventos, E/S no bloqueante e hilos (módulos 6 y 7)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Reproduce first, then let tools find the cause: sanitizers for memory errors, watchpoints for \"who changed this\", bisect for regressions.",
+          "Profile optimised builds; optimise the functions with high self time and use total time to find the responsible callers.",
+          "Touch memory in the order it is laid out and keep hot data contiguous; cache misses often matter more than instruction counts.",
+          "Libraries must come after the objects that need them; each symbol needs exactly one strong definition.",
+          "Dynamic linking resolves symbols at load or first call through the PLT and GOT; LD_PRELOAD and RELRO change who wins and what can be patched."
+        ],
+        "es": [
+          "Primero reproduce, luego deja que las herramientas encuentren la causa: sanitizadores para los errores de memoria, puntos de vigilancia para \"¿quién cambió esto?\" y bisect para las regresiones.",
+          "Perfila compilaciones optimizadas; optimiza las funciones con mucho tiempo propio y usa el tiempo total para encontrar a las llamadoras responsables.",
+          "Toca la memoria en el orden en que está distribuida y mantén contiguos los datos más usados; los fallos de caché muchas veces importan más que el número de instrucciones.",
+          "Las bibliotecas deben ir después de los objetos que las necesitan; cada símbolo necesita exactamente una definición fuerte.",
+          "El enlace dinámico resuelve los símbolos al cargar o en la primera llamada a través de la PLT y la GOT; LD_PRELOAD y RELRO cambian quién gana y qué se puede parchar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Debugging by adding printf calls one at a time instead of using a watchpoint, a sanitizer or bisection.",
+          "Profiling a -O0 build, or optimising a function with low self time because it \"looks slow\".",
+          "Traversing 2D arrays column by column, or storing rarely used fields between hot ones.",
+          "Putting -l libraries before the object files on the link line, or defining the same global in two files."
+        ],
+        "es": [
+          "Depurar agregando llamadas a printf una por una en lugar de usar un punto de vigilancia, un sanitizador o la bisección.",
+          "Perfilar una compilación -O0, u optimizar una función con poco tiempo propio porque \"se ve lenta\".",
+          "Recorrer arreglos 2D columna por columna, o guardar campos poco usados entre los más usados.",
+          "Poner las bibliotecas -l antes de los archivos objeto en la línea de enlace, o definir la misma global en dos archivos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a program with an off-by-one write into a neighbouring variable, find it with `watch` in gdb, then catch it with `-fsanitize=address` and compare the two outputs.",
+          "Profile one of your own programs with `perf record -g` and `perf report` (or `gprof` with `-pg`), produce a flame graph, and write one sentence about what the widest box means.",
+          "Time and count misses (with `perf stat` or cachegrind) for summing a 4096 x 4096 matrix by rows and by columns, then for a matrix multiply in ijk and ikj order.",
+          "Build a static library with `ar rcs libmini.a a.o b.o`, link it in the wrong order to reproduce \"undefined reference\", fix it, and inspect the result with `nm` and `objdump -d`.",
+          "Capstone: turn the main program into a real HTTP/1.1 server on Linux with non-blocking sockets and epoll that serves files from a directory, rejects paths containing `..`, handles keep-alive and pipelining, and stays clean under ASan while you hammer it with `curl` in a loop."
+        ],
+        "es": [
+          "Calentamiento: escribe un programa con una escritura de uno de más sobre una variable vecina, encuéntrala con `watch` en gdb, luego atrápala con `-fsanitize=address` y compara las dos salidas.",
+          "Perfila uno de tus propios programas con `perf record -g` y `perf report` (o `gprof` con `-pg`), genera un flame graph y escribe una oración sobre qué significa la caja más ancha.",
+          "Mide el tiempo y cuenta los fallos (con `perf stat` o cachegrind) al sumar una matriz de 4096 x 4096 por filas y por columnas, y luego en una multiplicación de matrices en orden ijk e ikj.",
+          "Construye una biblioteca estática con `ar rcs libmini.a a.o b.o`, enlázala en el orden equivocado para reproducir \"undefined reference\", corrígelo e inspecciona el resultado con `nm` y `objdump -d`.",
+          "Proyecto final: convierte el programa principal en un servidor HTTP/1.1 real en Linux con sockets no bloqueantes y epoll que sirva archivos de un directorio, rechace rutas que contengan `..`, maneje keep-alive y peticiones encadenadas, y se mantenga limpio con ASan mientras lo bombardeas con `curl` en un ciclo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A global counter is sometimes overwritten with garbage and you do not know by which code. Which gdb feature finds the culprit directly, and why is it cheap?",
+          "In a profile, `parse` has 3% self time and 50% total time. What does that tell you, and where should you look to speed it up?",
+          "Why does summing a large 2D array column by column run much slower than row by row, even though both do the same number of additions?",
+          "`gcc -lm main.o` fails with \"undefined reference to pow\" but `gcc main.o -lm` works. Explain why."
+        ],
+        "es": [
+          "Un contador global a veces se sobrescribe con basura y no sabes qué código lo hace. ¿Qué función de gdb encuentra directamente al culpable, y por qué es barata?",
+          "En un perfil, `parse` tiene 3% de tiempo propio y 50% de tiempo total. ¿Qué te dice eso, y dónde deberías buscar para acelerarla?",
+          "¿Por qué sumar un arreglo 2D grande columna por columna es mucho más lento que fila por fila, aunque ambos hacen el mismo número de sumas?",
+          "`gcc -lm main.o` falla con \"undefined reference to pow\", pero `gcc main.o -lm` funciona. Explica por qué."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Debugging Workflows: gdb, Valgrind and Sanitizers",
+            "es": "Flujos de depuración: gdb, Valgrind y sanitizadores"
+          },
+          "definition": {
+            "en": "Systematic ways to find bugs: gdb breakpoints, watchpoints (stop when a location changes) and backtraces; AddressSanitizer, UBSan and ThreadSanitizer, which instrument the program at compile time; Valgrind, which runs it on a simulated CPU; and git bisect, a binary search over history for the first bad commit.",
+            "es": "Formas sistemáticas de encontrar errores: puntos de interrupción, puntos de vigilancia (detenerse cuando cambia una ubicación) y backtraces de gdb; AddressSanitizer, UBSan y ThreadSanitizer, que instrumentan el programa al compilar; Valgrind, que lo ejecuta en un CPU simulado; y git bisect, una búsqueda binaria en el historial del primer commit malo."
+          }
+        },
+        {
+          "term": {
+            "en": "Profiling and Flame Graphs",
+            "es": "Perfilado y flame graphs"
+          },
+          "definition": {
+            "en": "Measuring where a program spends time. Sampling profilers such as perf record the call stack at regular intervals; self time counts samples in the function itself, total time includes its callees. A flame graph draws the folded stacks with each box as wide as its share of samples.",
+            "es": "Medir en qué gasta el tiempo un programa. Los perfiladores por muestreo como perf registran la pila de llamadas a intervalos regulares; el tiempo propio cuenta las muestras en la función misma y el total incluye a las funciones que llama. Un flame graph dibuja las pilas plegadas con cada caja tan ancha como su parte de las muestras."
+          }
+        },
+        {
+          "term": {
+            "en": "Cache-Friendly Code",
+            "es": "Código amigable con la caché"
+          },
+          "definition": {
+            "en": "Code whose memory accesses follow the layout of its data so each 64-byte cache line is fully used before eviction: row-major traversal of C arrays, small strides, struct-of-arrays layouts for field-wise loops, tiling, and keeping hot fields together.",
+            "es": "Código cuyos accesos a memoria siguen la distribución de sus datos para que cada línea de caché de 64 bytes se use por completo antes de ser desalojada: recorrer los arreglos de C por filas, saltos pequeños, distribuciones de struct de arreglos para ciclos por campo, división en bloques y mantener juntos los campos más usados."
+          }
+        },
+        {
+          "term": {
+            "en": "Linkers, Symbols and Static Libraries",
+            "es": "Enlazadores, símbolos y bibliotecas estáticas"
+          },
+          "definition": {
+            "en": "The linker combines object files by resolving each undefined symbol to exactly one strong definition (weak symbols are overridable defaults) and then relocating references to final addresses. Static libraries (.a archives) contribute only the members that define currently undefined symbols, so their position on the command line matters.",
+            "es": "El enlazador combina archivos objeto resolviendo cada símbolo sin definir a exactamente una definición fuerte (los símbolos débiles son valores por omisión que se pueden reemplazar) y luego reubicando las referencias a sus direcciones finales. Las bibliotecas estáticas (archivos .a) aportan solo los miembros que definen símbolos sin definir en ese momento, así que su posición en la línea de comando importa."
+          }
+        },
+        {
+          "term": {
+            "en": "ELF, Dynamic Linking and Loading",
+            "es": "ELF, enlace dinámico y carga"
+          },
+          "definition": {
+            "en": "ELF is the file format of Linux executables and libraries: a header, program headers (segments to load) and section headers. The dynamic linker maps shared libraries at load time and resolves calls through the PLT and GOT, lazily or immediately (-z now); LD_PRELOAD libraries are searched first and can interpose symbols.",
+            "es": "ELF es el formato de archivo de los ejecutables y las bibliotecas de Linux: un encabezado, encabezados de programa (segmentos que se cargan) y encabezados de sección. El enlazador dinámico mapea las bibliotecas compartidas al cargar y resuelve las llamadas a través de la PLT y la GOT, de forma perezosa o inmediata (-z now); las bibliotecas de LD_PRELOAD se buscan primero y pueden interceptar símbolos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Debugging with GDB (official documentation)",
+            "es": "Debugging with GDB (documentación oficial, en inglés)"
+          },
+          "url": "https://sourceware.org/gdb/documentation/"
+        },
+        {
+          "label": {
+            "en": "Brendan Gregg: Flame Graphs",
+            "es": "Brendan Gregg: Flame Graphs (en inglés)"
+          },
+          "url": "https://www.brendangregg.com/flamegraphs.html"
+        },
+        {
+          "label": {
+            "en": "Ulrich Drepper: What Every Programmer Should Know About Memory (PDF)",
+            "es": "Ulrich Drepper: lo que todo programador debería saber sobre la memoria (PDF, en inglés)"
+          },
+          "url": "https://www.akkadia.org/drepper/cpumemory.pdf"
+        },
+        {
+          "label": {
+            "en": "Linux man page: elf(5)",
+            "es": "Página man de Linux: elf(5) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man5/elf.5.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which gdb command stops the program at the instruction that modifies `total`?",
+            "es": "¿Qué comando de gdb detiene el programa en la instrucción que modifica `total`?"
+          },
+          "options": {
+            "en": [
+              "break total",
+              "watch total",
+              "print total",
+              "display total"
+            ],
+            "es": [
+              "break total",
+              "watch total",
+              "print total",
+              "display total"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "watch sets a (usually hardware) watchpoint. break stops at code locations, and print and display only show values.",
+            "es": "watch pone un punto de vigilancia (normalmente por hardware). break se detiene en ubicaciones de código, y print y display solo muestran valores."
+          }
+        },
+        {
+          "question": {
+            "en": "How many test runs does git bisect need at most to search 1,000 commits?",
+            "es": "¿Cuántas ejecuciones de prueba necesita como máximo git bisect para buscar entre 1,000 commits?"
+          },
+          "options": {
+            "en": [
+              "About 10",
+              "About 100",
+              "About 500",
+              "1,000"
+            ],
+            "es": [
+              "Unas 10",
+              "Unas 100",
+              "Unas 500",
+              "1,000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each test halves the range, and 2^10 = 1024, so about 10 runs suffice.",
+            "es": "Cada prueba parte el rango a la mitad, y 2^10 = 1024, así que bastan unas 10 ejecuciones."
+          }
+        },
+        {
+          "question": {
+            "en": "A function has 2% self time and 60% total time. What is the best conclusion?",
+            "es": "Una función tiene 2% de tiempo propio y 60% de tiempo total. ¿Cuál es la mejor conclusión?"
+          },
+          "options": {
+            "en": [
+              "It is the main hot spot and should be rewritten",
+              "The profiler is broken",
+              "Most of its time is spent in the functions it calls",
+              "It is called only once"
+            ],
+            "es": [
+              "Es el principal punto caliente y debe reescribirse",
+              "El perfilador está descompuesto",
+              "Casi todo su tiempo se gasta en las funciones que llama",
+              "Se llama una sola vez"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Total time includes callees. Optimise the callees with high self time, or reduce how often this function calls them.",
+            "es": "El tiempo total incluye a las funciones llamadas. Optimiza las que tienen mucho tiempo propio, o reduce cuántas veces esta función las llama."
+          }
+        },
+        {
+          "question": {
+            "en": "With 64-byte cache lines, how many lines does a sequential scan of 1,024 ints (4 bytes each) touch?",
+            "es": "Con líneas de caché de 64 bytes, ¿cuántas líneas toca un recorrido secuencial de 1,024 enteros (4 bytes cada uno)?"
+          },
+          "options": {
+            "en": [
+              "1024",
+              "256",
+              "16",
+              "64"
+            ],
+            "es": [
+              "1024",
+              "256",
+              "16",
+              "64"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "1,024 x 4 = 4,096 bytes, and 4,096 / 64 = 64 lines: one miss per 16 ints.",
+            "es": "1,024 x 4 = 4,096 bytes, y 4,096 / 64 = 64 líneas: un fallo cada 16 enteros."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a struct-of-arrays layout be faster for a loop that reads one field of every element?",
+            "es": "¿Por qué una distribución de struct de arreglos puede ser más rápida para un ciclo que lee un campo de cada elemento?"
+          },
+          "options": {
+            "en": [
+              "It uses fewer instructions",
+              "The field's values are contiguous, so every byte of each loaded cache line is used",
+              "It avoids alignment padding entirely",
+              "The compiler can skip the loop"
+            ],
+            "es": [
+              "Usa menos instrucciones",
+              "Los valores del campo quedan contiguos, así que se usa cada byte de cada línea de caché cargada",
+              "Elimina por completo el relleno de alineación",
+              "El compilador puede omitir el ciclo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In an array of structs, each line also brings in the fields the loop ignores. Separate arrays load only the data that is used, and they vectorise well too.",
+            "es": "En un arreglo de structs, cada línea también trae los campos que el ciclo ignora. Los arreglos separados cargan solo los datos que se usan, y además se vectorizan bien."
+          }
+        },
+        {
+          "question": {
+            "en": "What does \"undefined reference to `log_msg`\" from the linker mean?",
+            "es": "¿Qué significa \"undefined reference to `log_msg`\" del enlazador?"
+          },
+          "options": {
+            "en": [
+              "No linked object or pulled-in library member defines log_msg",
+              "The header declaring log_msg is missing",
+              "log_msg is defined twice",
+              "log_msg has the wrong type"
+            ],
+            "es": [
+              "Ningún objeto enlazado ni miembro de biblioteca incorporado define log_msg",
+              "Falta la cabecera que declara log_msg",
+              "log_msg está definida dos veces",
+              "log_msg tiene el tipo equivocado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A missing header is a compiler error or warning. At link time the definition is missing: add the object or library, or move the -l after the objects that need it.",
+            "es": "Una cabecera faltante es un error o advertencia del compilador. Al enlazar falta la definición: agrega el objeto o la biblioteca, o mueve el -l después de los objetos que lo necesitan."
+          }
+        },
+        {
+          "question": {
+            "en": "What does an ELF header with type DYN and a small entry point such as 0x1060 usually indicate?",
+            "es": "¿Qué indica normalmente un encabezado ELF con tipo DYN y un punto de entrada pequeño como 0x1060?"
+          },
+          "options": {
+            "en": [
+              "A core dump",
+              "A relocatable object file (.o)",
+              "A position-independent executable or a shared library",
+              "A 32-bit program"
+            ],
+            "es": [
+              "Un volcado de memoria",
+              "Un archivo objeto reubicable (.o)",
+              "Un ejecutable independiente de la posición o una biblioteca compartida",
+              "Un programa de 32 bits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "PIE executables are ET_DYN like shared libraries and are loaded at a random base, so their entry point is an offset from that base. Object files are ET_REL and core dumps ET_CORE.",
+            "es": "Los ejecutables PIE son ET_DYN como las bibliotecas compartidas y se cargan en una base aleatoria, así que su punto de entrada es un desplazamiento desde esa base. Los archivos objeto son ET_REL y los volcados de memoria ET_CORE."
+          }
+        },
+        {
+          "question": {
+            "en": "With lazy binding, what happens on the FIRST call to `puts` through the PLT?",
+            "es": "Con enlace perezoso, ¿qué ocurre en la PRIMERA llamada a `puts` a través de la PLT?"
+          },
+          "options": {
+            "en": [
+              "The kernel loads libc.so.6 from disk",
+              "The program crashes unless LD_BIND_NOW is set",
+              "puts is copied into the executable",
+              "The dynamic linker's resolver looks up puts, writes its address into the GOT and jumps to it"
+            ],
+            "es": [
+              "El kernel carga libc.so.6 desde el disco",
+              "El programa falla a menos que se defina LD_BIND_NOW",
+              "puts se copia dentro del ejecutable",
+              "El resolvedor del enlazador dinámico busca puts, escribe su dirección en la GOT y salta a ella"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Later calls jump straight through the patched GOT entry. Libraries are mapped at load time; only the symbol lookup is deferred.",
+            "es": "Las llamadas siguientes saltan directo a través de la entrada ya parchada de la GOT. Las bibliotecas se mapean al cargar; solo la búsqueda del símbolo se pospone."
           }
         }
       ]

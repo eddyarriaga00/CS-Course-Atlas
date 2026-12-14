@@ -345,6 +345,10 @@
   "sp-memory",
   "sp-io",
   "sp-processes",
+  "sp-allocators",
+  "sp-signals-ipc",
+  "sp-threads-sync",
+  "sp-debugging-performance",
   "hci-foundations",
   "hci-design",
   "hci-accessibility",
@@ -837,7 +841,11 @@
   "ip-strings-intervals": "interview-prep",
   "ip-dynamic-programming": "interview-prep",
   "ip-system-design": "interview-prep",
-  "ip-behavioral-offers": "interview-prep"
+  "ip-behavioral-offers": "interview-prep",
+  "sp-allocators": "systems-programming",
+  "sp-signals-ipc": "systems-programming",
+  "sp-threads-sync": "systems-programming",
+  "sp-debugging-performance": "systems-programming"
  },
  "modules": [
   {
@@ -5644,6 +5652,74 @@
    "es": {
     "title": "Procesos, hilos y señales",
     "description": "Las llamadas POSIX detrás de los shells y los servidores, cada una mostrada en C real y modelada con un programa determinista: fork, exec y wait con zombis, tuberías y redirección con dup2, señales, manejadores y seguridad ante señales asíncronas, pthreads con mutex y todas las intercalaciones de una condición de carrera, y sockets con un servidor de eco y un ciclo de eventos."
+   }
+  },
+  {
+   "id": "sp-allocators",
+   "title": "Writing a Memory Allocator",
+   "description": "How malloc and free really work, built step by step in portable C: block headers, alignment and the program break, implicit and explicit free lists with first, next and best fit, splitting and boundary-tag coalescing, segregated size classes, pools and arenas, and how allocators are graded on fragmentation and utilization. The main program is a complete malloc, free and realloc with a heap checker.",
+   "difficulty": "advanced",
+   "topics": [
+    "Heap Layout, Headers and sbrk",
+    "Free Lists and Placement Policies",
+    "Splitting, Coalescing and Boundary Tags",
+    "Size Classes, Pools and Arenas",
+    "Fragmentation and Allocator Evaluation"
+   ],
+   "es": {
+    "title": "Escribir un asignador de memoria",
+    "description": "Cómo funcionan de verdad malloc y free, construidos paso a paso en C portable: encabezados de bloque, alineación y el program break, listas libres implícitas y explícitas con primer, siguiente y mejor ajuste, división de bloques y fusión con etiquetas de frontera, clases de tamaño segregadas, pools y arenas, y cómo se califican los asignadores por fragmentación y utilización. El programa principal es un malloc, free y realloc completo con un verificador del heap."
+   }
+  },
+  {
+   "id": "sp-signals-ipc",
+   "title": "Signals, IPC and Event Loops",
+   "description": "How Unix processes notify and talk to each other, with the real POSIX calls beside deterministic models: signal dispositions, sigaction flags, EINTR and SA_RESTART, coalescing and real-time queues, async-signal safety and the self-pipe trick, pipe atomicity and message framing, shared memory rings and priority message queues, and select, poll and epoll with level- and edge-triggered readiness. The main program is a supervisor that watches workers from one poll loop.",
+   "difficulty": "advanced",
+   "topics": [
+    "Signal Dispositions and sigaction",
+    "Async-Signal Safety and the Self-Pipe Trick",
+    "Pipes, PIPE_BUF and Message Framing",
+    "Shared Memory and Message Queues",
+    "select, poll and epoll"
+   ],
+   "es": {
+    "title": "Señales, IPC y ciclos de eventos",
+    "description": "Cómo los procesos de Unix se avisan y se comunican entre sí, con las llamadas POSIX reales junto a modelos deterministas: disposiciones de señales, banderas de sigaction, EINTR y SA_RESTART, señales que se fusionan y colas de tiempo real, seguridad ante señales asíncronas y el truco del self-pipe, atomicidad de las tuberías y delimitación de mensajes, anillos en memoria compartida y colas de mensajes con prioridad, y select, poll y epoll con disponibilidad por nivel y por flanco. El programa principal es un supervisor que vigila a sus trabajadores desde un solo ciclo de poll."
+   }
+  },
+  {
+   "id": "sp-threads-sync",
+   "title": "Threads and Synchronization in C",
+   "description": "The pthreads API and C11 atomics as systems programmers use them, with every interleaving replayed deterministically: creating and joining threads and passing arguments safely, mutex types, lock ordering and deadlock, condition variables with while loops, stolen and lost wakeups, atomic read-modify-write operations and memory ordering litmus tests, and a lock-free stack with the ABA problem. The main program is a thread pool with a bounded queue and clean shutdown.",
+   "difficulty": "advanced",
+   "topics": [
+    "Creating and Joining Threads",
+    "Mutexes, Lock Ordering and Deadlock",
+    "Condition Variables",
+    "C11 Atomics and Memory Ordering",
+    "Lock-Free Stacks and the ABA Problem"
+   ],
+   "es": {
+    "title": "Hilos y sincronización en C",
+    "description": "La API de pthreads y los atómicos de C11 como los usan los programadores de sistemas, con cada intercalación repetida de forma determinista: crear y esperar hilos y pasarles argumentos sin peligro, tipos de mutex, orden de candados e interbloqueo, variables de condición con ciclos while, despertares robados y perdidos, operaciones atómicas de lectura-modificación-escritura y pruebas de orden de memoria, y una pila sin candados con el problema ABA. El programa principal es un pool de hilos con una cola acotada y un apagado limpio."
+   }
+  },
+  {
+   "id": "sp-debugging-performance",
+   "title": "Debugging, Performance and Linking",
+   "description": "The professional workflow around C programs: gdb watchpoints, Valgrind and sanitizer reports and git bisect, sampling profilers, flat profiles and flame graphs, cache-friendly loops and data layouts measured with a cache simulator, how the linker resolves symbols and libraries and patches relocations, and ELF headers, PLT/GOT lazy binding and LD_PRELOAD. The capstone is the structure of a tiny HTTP/1.1 server with an event loop, careful parsing and a per-request arena.",
+   "difficulty": "advanced",
+   "topics": [
+    "Debugging Workflows: gdb, Valgrind and Sanitizers",
+    "Profiling and Flame Graphs",
+    "Cache-Friendly Code",
+    "Linkers, Symbols and Static Libraries",
+    "ELF, Dynamic Linking and Loading"
+   ],
+   "es": {
+    "title": "Depuración, rendimiento y enlazado",
+    "description": "El flujo de trabajo profesional alrededor de los programas en C: puntos de vigilancia en gdb, reportes de Valgrind y de los sanitizadores y git bisect, perfiladores por muestreo, perfiles planos y flame graphs, ciclos y distribuciones de datos amigables con la caché medidos con un simulador de caché, cómo el enlazador resuelve símbolos y bibliotecas y aplica las reubicaciones, y encabezados ELF, enlace perezoso con PLT/GOT y LD_PRELOAD. El proyecto final es la estructura de un pequeño servidor HTTP/1.1 con un ciclo de eventos, análisis cuidadoso y una arena por petición."
    }
   },
   {

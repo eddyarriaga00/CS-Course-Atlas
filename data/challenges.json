@@ -50895,6 +50895,46 @@
     "en": "`#if LEVEL > 1` is evaluated when it is reached, while LEVEL is still 2, so `LOG` prints. Afterwards LEVEL is redefined as 0. `VERBOSE` is never defined.",
     "es": "`#if LEVEL > 1` se evalúa cuando se llega a él, mientras LEVEL todavía vale 2, así que `LOG` imprime. Después LEVEL se redefine como 0. `VERBOSE` nunca se define."
    }
+  },
+  {
+   "id": "sp-ndebug-assert",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "assert in a release build",
+    "es": "assert en una compilación final"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#define NDEBUG            /* as in a release build: gcc -DNDEBUG */\n#include <assert.h>\n#include <stdio.h>\n\nstatic int calls;\n\nstatic int check(int x) {\n    calls++;\n    return x > 0;\n}\n\nint main(void) {\n    int n = 5;\n    assert(check(n));          /* disappears completely */\n    assert(n++ > 0);           /* so does the increment */\n    if (!check(n)) printf(\"bad input\\n\");\n    printf(\"n = %d, check called %d time(s)\\n\", n, calls);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "n = 5, check called 1 time(s)\n",
+   "hint": {
+    "en": "With NDEBUG defined before `<assert.h>`, both asserts vanish, including the call to `check` and the `n++`. Only the `if` calls `check`.",
+    "es": "Con NDEBUG definido antes de `<assert.h>`, los dos assert desaparecen, incluida la llamada a `check` y el `n++`. Solo el `if` llama a `check`."
+   }
+  },
+  {
+   "id": "sp-make-rebuild",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "What make rebuilds",
+    "es": "Lo que make reconstruye"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* make: rebuild a target if it is missing (time 0) or older than a dependency. */\ntypedef struct { const char *name; int time; int deps[2]; int ndeps; } Node;\n\nstatic Node g[] = {\n    {\"app\", 50, {1, 2}, 2},     /* 0: app <- main.o util.o */\n    {\"main.o\", 40, {3, 5}, 2},  /* 1: main.o <- main.c util.h */\n    {\"util.o\", 0, {4, 5}, 2},   /* 2: util.o is missing */\n    {\"main.c\", 30, {0}, 0},\n    {\"util.c\", 20, {0}, 0},\n    {\"util.h\", 45, {0}, 0},\n};\nstatic int clock_now = 100;\n\nstatic int build(int i) {             /* returns the target's (new) time */\n    int newest = 0;\n    for (int d = 0; d < g[i].ndeps; d++) {\n        int t = build(g[i].deps[d]);\n        if (t > newest) newest = t;\n    }\n    if (g[i].ndeps > 0 && (g[i].time == 0 || g[i].time < newest)) {\n        g[i].time = ++clock_now;\n        printf(\"rebuild %s\\n\", g[i].name);\n    }\n    return g[i].time;\n}\n\nint main(void) {\n    build(0);\n    printf(\"second run:\\n\");\n    build(0);\n    printf(\"done\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "rebuild main.o\nrebuild util.o\nrebuild app\nsecond run:\ndone\n",
+   "hint": {
+    "en": "Dependencies are built first. main.o (40) is older than util.h (45), util.o is missing, and app then becomes older than the freshly built objects. On the second run every target is newer than its dependencies.",
+    "es": "Las dependencias se construyen primero. main.o (40) es más viejo que util.h (45), util.o no existe, y luego app queda más viejo que los objetos recién construidos. En la segunda ejecución cada objetivo es más nuevo que sus dependencias."
+   }
   }
  ],
  "sp-memory": [
@@ -50976,6 +51016,46 @@
    "hint": {
     "en": "Each allocation starts at `used` rounded up to its alignment, then `used` becomes start + size. Track `used`: 1, then 8, then 10, then 11, then 24.",
     "es": "Cada asignación empieza en `used` redondeado a su alineación, y luego `used` pasa a ser inicio + tamaño. Sigue `used`: 1, luego 8, luego 10, luego 11, luego 24."
+   }
+  },
+  {
+   "id": "sp-align-up",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Rounding up to an alignment",
+    "es": "Redondear hacia arriba a una alineación"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic unsigned align_up(unsigned x, unsigned a) { return (x + a - 1) & ~(a - 1); }\n\nint main(void) {\n    printf(\"%u %u %u\\n\", align_up(0, 8), align_up(1, 8), align_up(8, 8));\n    printf(\"%u %u\\n\", align_up(13, 4), align_up(13, 16));\n    printf(\"%u\\n\", align_up(100, 64) - 100);\n    printf(\"%d\\n\", align_up(24, 8) == 24);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0 8 8\n16 16\n28\n1\n",
+   "hint": {
+    "en": "Values that are already multiples stay the same (0 and 8). 13 rounds to 16 for both alignments. 100 rounded to 64 is 128, so 28 bytes of padding.",
+    "es": "Los valores que ya son múltiplos no cambian (0 y 8). 13 se redondea a 16 con ambas alineaciones. 100 redondeado a 64 es 128, así que hay 28 bytes de relleno."
+   }
+  },
+  {
+   "id": "sp-dos-date",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A date in 16 bits",
+    "es": "Una fecha en 16 bits"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* FAT file systems store a date in 16 bits: year-1980 (7 bits), month (4), day (5). */\nstatic unsigned pack(unsigned y, unsigned m, unsigned d) { return ((y - 1980) << 9) | (m << 5) | d; }\n\nint main(void) {\n    unsigned v = pack(2024, 3, 15);\n    printf(\"0x%04x\\n\", v);\n    printf(\"%u-%u-%u\\n\", (v >> 9) + 1980, (v >> 5) & 0xF, v & 0x1F);\n    v = (v & ~(0xFu << 5)) | (12u << 5);   /* change the month to 12 */\n    printf(\"%u-%u-%u\\n\", (v >> 9) + 1980, (v >> 5) & 0xF, v & 0x1F);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x586f\n2024-3-15\n2024-12-15\n",
+   "hint": {
+    "en": "(44 << 9) | (3 << 5) | 15 = 22528 + 96 + 15 = 22639 = 0x586f. Changing the month clears bits 5 to 8 and inserts 12 without touching the year or day.",
+    "es": "(44 << 9) | (3 << 5) | 15 = 22528 + 96 + 15 = 22639 = 0x586f. Cambiar el mes apaga los bits 5 a 8 e inserta 12 sin tocar el año ni el día."
    }
   }
  ],
@@ -51059,6 +51139,46 @@
     "en": "0, 1 and 2 are taken, so the first three opens get 3, 4 and 5. Then 4 and 0 are closed, and each new open takes the lowest free number.",
     "es": "0, 1 y 2 están ocupados, así que las primeras tres aperturas reciben 3, 4 y 5. Luego se cierran el 4 y el 0, y cada nueva apertura toma el número libre más bajo."
    }
+  },
+  {
+   "id": "sp-short-writes",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Looping over short writes",
+    "es": "Repetir ante escrituras cortas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\n/* A fake write() that accepts at most 4 bytes per call, like a busy pipe or socket. */\nstatic int calls;\nstatic long fake_write(const char *buf, long n) {\n    (void)buf;\n    calls++;\n    return n < 4 ? n : 4;\n}\n\nstatic long write_all(const char *buf, long n) {\n    long done = 0;\n    while (done < n) {\n        long w = fake_write(buf + done, n - done);\n        if (w < 0) return -1;\n        done += w;\n    }\n    return done;\n}\n\nint main(void) {\n    const char *msg = \"hello, world\";\n    long once = fake_write(msg, (long)strlen(msg));\n    printf(\"one write: %ld of %zu bytes\\n\", once, strlen(msg));\n    calls = 0;\n    long total = write_all(msg, (long)strlen(msg));\n    printf(\"write_all: %ld bytes in %d calls\\n\", total, calls);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "one write: 4 of 12 bytes\nwrite_all: 12 bytes in 3 calls\n",
+   "hint": {
+    "en": "The fake write accepts at most 4 bytes. \"hello, world\" has 12 bytes, so a single call writes 4 and write_all needs 4 + 4 + 4. The counter is reset before write_all.",
+    "es": "El write falso acepta a lo más 4 bytes. \"hello, world\" tiene 12 bytes, así que una sola llamada escribe 4 y write_all necesita 4 + 4 + 4. El contador se reinicia antes de write_all."
+   }
+  },
+  {
+   "id": "sp-dup2-table",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "dup2 and the lowest free descriptor",
+    "es": "dup2 y el descriptor libre más bajo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* fd table: each slot names an open file, or is empty. */\nstatic const char *fd[8] = {\"tty\", \"tty\", \"tty\"};\n\nstatic int open_file(const char *name) { for (int i = 0; i < 8; i++) if (!fd[i]) { fd[i] = name; return i; } return -1; }\nstatic void close_fd(int i) { fd[i] = 0; }\nstatic int dup2_fd(int oldfd, int newfd) { fd[newfd] = fd[oldfd]; return newfd; }\n\nint main(void) {\n    int a = open_file(\"out.txt\");\n    dup2_fd(a, 1);                 /* stdout now goes to out.txt */\n    close_fd(a);\n    int b = open_file(\"log.txt\");\n    printf(\"a=%d b=%d\\n\", a, b);\n    for (int i = 0; i < 4; i++) printf(\"%d:%s\\n\", i, fd[i] ? fd[i] : \"-\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "a=3 b=3\n0:tty\n1:out.txt\n2:tty\n3:log.txt\n",
+   "hint": {
+    "en": "open returns the lowest free slot: 3. dup2 copies slot 3 into slot 1, close frees 3 again, so the next open also gets 3.",
+    "es": "open devuelve la ranura libre más baja: 3. dup2 copia la ranura 3 en la 1, close vuelve a liberar la 3, así que el siguiente open también recibe 3."
+   }
   }
  ],
  "sp-processes": [
@@ -51140,6 +51260,534 @@
    "hint": {
     "en": "In each round every existing process forks once, and pids are handed out in order. Round 1: 100 forks 101. Round 2: 100 forks 102, then 101 forks 103.",
     "es": "En cada ronda cada proceso existente hace fork una vez, y los pid se reparten en orden. Ronda 1: 100 crea a 101. Ronda 2: 100 crea a 102 y luego 101 crea a 103."
+   }
+  },
+  {
+   "id": "sp-wait-status",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Decoding wait statuses",
+    "es": "Decodificar estados de wait"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Linux encodes a wait status as (exit code << 8) for a normal exit,\n   or the signal number in the low 7 bits for a killed child. */\n#define EXITED(s)   (((s) & 0x7f) == 0)\n#define EXITCODE(s) (((s) >> 8) & 0xff)\n#define TERMSIG(s)  ((s) & 0x7f)\n\nstatic void report(int pid, int status) {\n    if (EXITED(status)) printf(\"%d exited with %d\\n\", pid, EXITCODE(status));\n    else printf(\"%d killed by signal %d\\n\", pid, TERMSIG(status));\n}\n\nint main(void) {\n    report(101, 0);\n    report(102, 3 << 8);\n    report(103, 9);            /* SIGKILL is signal 9 on every Linux architecture */\n    report(104, 256 * 256 - 256);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "101 exited with 0\n102 exited with 3\n103 killed by signal 9\n104 exited with 255\n",
+   "hint": {
+    "en": "A normal exit has 0 in the low 7 bits and the code in bits 8 to 15. 9 has non-zero low bits, so it is a signal. 256 * 256 - 256 = 65280 = 0xff00: exit code 255.",
+    "es": "Una salida normal tiene 0 en los 7 bits bajos y el código en los bits 8 a 15. 9 tiene bits bajos distintos de cero, así que es una señal. 256 * 256 - 256 = 65280 = 0xff00: código de salida 255."
+   }
+  },
+  {
+   "id": "sp-pipe-eof",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "When does the reader see EOF?",
+    "es": "¿Cuándo ve EOF el lector?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* A pipe's reader sees EOF only when every copy of the write end is closed. */\nint main(void) {\n    int write_ends = 1;            /* pipe() */\n    write_ends++;                  /* fork(): the child gets a copy */\n    int bytes = 6;                 /* the child writes 6 bytes */\n    write_ends--;                  /* the child exits: its copy closes */\n    int reads = 0;\n    while (1) {\n        reads++;\n        if (bytes > 0) { int n = bytes < 4 ? bytes : 4; bytes -= n; printf(\"read %d\\n\", n); continue; }\n        if (write_ends > 0) {\n            printf(\"read blocks: %d write end open\\n\", write_ends);\n            write_ends--;          /* the parent finally closes its own copy */\n            continue;\n        }\n        printf(\"read 0: EOF\\n\");\n        break;\n    }\n    printf(\"%d reads\\n\", reads);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "read 4\nread 2\nread blocks: 1 write end open\nread 0: EOF\n4 reads\n",
+   "hint": {
+    "en": "After fork there are two write ends; the child's closes when it exits, leaving the parent's. The 6 bytes come out as 4 and 2, then the read blocks until the parent closes its copy, then read returns 0.",
+    "es": "Después del fork hay dos extremos de escritura; el del hijo se cierra cuando termina, y queda el del padre. Los 6 bytes salen como 4 y 2, luego la lectura se bloquea hasta que el padre cierra su copia, y entonces read devuelve 0."
+   }
+  }
+ ],
+ "sp-allocators": [
+  {
+   "id": "sp-alloc-block-size",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "From request to block size",
+    "es": "De la petición al tamaño de bloque"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* 8 bytes of header + footer, 8-byte alignment, 16-byte minimum block */\nstatic unsigned block_size(unsigned n) {\n    unsigned a = (n + 8 + 7) & ~7u;\n    return a < 16 ? 16 : a;\n}\n\nint main(void) {\n    unsigned reqs[] = {1, 8, 9, 16, 17, 100};\n    unsigned total_req = 0, total_block = 0;\n    for (int i = 0; i < 6; i++) {\n        printf(\"%u -> %u\\n\", reqs[i], block_size(reqs[i]));\n        total_req += reqs[i];\n        total_block += block_size(reqs[i]);\n    }\n    printf(\"overhead %u bytes\\n\", total_block - total_req);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 -> 16\n8 -> 16\n9 -> 24\n16 -> 24\n17 -> 32\n100 -> 112\noverhead 73 bytes\n",
+   "hint": {
+    "en": "Add 8 for the header and footer, round up to a multiple of 8, and never go below 16. Overhead is the sum of the block sizes minus the sum of the requests.",
+    "es": "Suma 8 por el encabezado y el pie, redondea a un múltiplo de 8 y nunca bajes de 16. La sobrecarga es la suma de los tamaños de bloque menos la suma de las peticiones."
+   }
+  },
+  {
+   "id": "sp-alloc-header-bits",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Flags in the header",
+    "es": "Banderas en el encabezado"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define ALLOC 0x1u        /* this block is allocated */\n#define PREV_ALLOC 0x2u   /* the block before it is allocated */\n\nint main(void) {\n    unsigned h = 48 | ALLOC | PREV_ALLOC;\n    printf(\"0x%x\\n\", h);\n    printf(\"size %u alloc %u prev %u\\n\", h & ~7u, h & ALLOC, (h & PREV_ALLOC) >> 1);\n    h &= ~ALLOC;                       /* free(p) */\n    printf(\"0x%x\\n\", h);\n    h = (h & 7u) | (h & ~7u) * 2;      /* merged with an equal-sized neighbour */\n    printf(\"size %u alloc %u\\n\", h & ~7u, h & ALLOC);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x33\nsize 48 alloc 1 prev 1\n0x32\nsize 96 alloc 0\n",
+   "hint": {
+    "en": "48 | 1 | 2 = 51 = 0x33. Clearing bit 0 gives 0x32. The last line doubles only the size part and keeps the low three bits.",
+    "es": "48 | 1 | 2 = 51 = 0x33. Apagar el bit 0 da 0x32. La última línea duplica solo la parte del tamaño y conserva los tres bits bajos."
+   }
+  },
+  {
+   "id": "sp-alloc-fit-policy",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which hole does each policy pick?",
+    "es": "¿Qué hueco elige cada política?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int holes[] = {30, 80, 50, 120, 46};\n    int req = 45, first = -1, best = -1, worst = -1;\n    for (int i = 0; i < 5; i++) {\n        if (holes[i] < req) continue;\n        if (first < 0) first = i;\n        if (best < 0 || holes[i] < holes[best]) best = i;\n        if (worst < 0 || holes[i] > holes[worst]) worst = i;\n    }\n    printf(\"first %d leaves %d\\n\", first, holes[first] - req);\n    printf(\"best %d leaves %d\\n\", best, holes[best] - req);\n    printf(\"worst %d leaves %d\\n\", worst, holes[worst] - req);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "first 1 leaves 35\nbest 4 leaves 1\nworst 3 leaves 75\n",
+   "hint": {
+    "en": "Skip holes smaller than 45. First fit stops at index 1 (80). Best fit wants the smallest hole that still fits: 46 at index 4. Worst fit wants the largest: 120.",
+    "es": "Ignora los huecos menores que 45. El primer ajuste se detiene en el índice 1 (80). El mejor ajuste quiere el hueco más pequeño que alcance: 46 en el índice 4. El peor ajuste quiere el más grande: 120."
+   }
+  },
+  {
+   "id": "sp-alloc-coalesce",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Four coalescing cases",
+    "es": "Cuatro casos de fusión"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* size of the free block after freeing a 32-byte block between prev and next */\nstatic int after_free(int prev_size, int prev_free, int next_size, int next_free) {\n    int size = 32;\n    if (prev_free) size += prev_size;\n    if (next_free) size += next_size;\n    return size;\n}\n\nint main(void) {\n    printf(\"%d\\n\", after_free(16, 0, 24, 0));\n    printf(\"%d\\n\", after_free(16, 0, 24, 1));\n    printf(\"%d\\n\", after_free(16, 1, 24, 0));\n    printf(\"%d\\n\", after_free(16, 1, 24, 1));\n    int cases = 0;\n    for (int p = 0; p <= 1; p++)\n        for (int n = 0; n <= 1; n++)\n            cases += after_free(8, p, 8, n) > 32;\n    printf(\"%d of 4 cases merge\\n\", cases);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "32\n56\n48\n72\n3 of 4 cases merge\n",
+   "hint": {
+    "en": "Start from 32 and add each neighbour that is free. In the loop, only the case with both neighbours allocated stays at 32.",
+    "es": "Empieza en 32 y suma cada vecino libre. En el ciclo, solo el caso con ambos vecinos ocupados se queda en 32."
+   }
+  },
+  {
+   "id": "sp-alloc-size-class",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Power-of-two size classes",
+    "es": "Clases de tamaño de potencias de dos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* power-of-two size classes: 16, 32, 64, 128, ... */\nstatic unsigned class_size(unsigned n) {\n    unsigned s = 16;\n    while (s < n) s *= 2;\n    return s;\n}\n\nint main(void) {\n    unsigned reqs[] = {5, 16, 17, 33, 100, 129};\n    unsigned wasted = 0;\n    for (int i = 0; i < 6; i++) {\n        unsigned c = class_size(reqs[i]);\n        printf(i ? \" %u:%u\" : \"%u:%u\", reqs[i], c);\n        wasted += c - reqs[i];\n    }\n    printf(\"\\nwasted %u\\n\", wasted);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "5:16 16:16 17:32 33:64 100:128 129:256\nwasted 212\n",
+   "hint": {
+    "en": "Each request rounds up to 16, 32, 64, 128 or 256. Wasted bytes add up the differences: 11 + 0 + 15 + 31 + 28 + 127.",
+    "es": "Cada petición se redondea a 16, 32, 64, 128 o 256. Los bytes desperdiciados suman las diferencias: 11 + 0 + 15 + 31 + 28 + 127."
+   }
+  },
+  {
+   "id": "sp-alloc-arena-mark",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "An arena with a mark",
+    "es": "Una arena con una marca"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic size_t used;\n\nstatic size_t arena_alloc(size_t n, size_t align) {\n    size_t start = (used + align - 1) & ~(align - 1);\n    used = start + n;\n    return start;\n}\n\nint main(void) {\n    printf(\"%zu\\n\", arena_alloc(3, 1));\n    printf(\"%zu\\n\", arena_alloc(8, 8));\n    printf(\"%zu\\n\", arena_alloc(2, 4));\n    size_t mark = used;\n    printf(\"%zu\\n\", arena_alloc(10, 1));\n    used = mark;\n    printf(\"%zu\\n\", arena_alloc(4, 4));\n    printf(\"used %zu\\n\", used);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0\n8\n16\n18\n20\nused 24\n",
+   "hint": {
+    "en": "Each allocation first rounds `used` up to the alignment. After 3 bytes, an 8-aligned request starts at 8. Restoring the mark undoes the 10-byte allocation, so the next one starts again from 18 rounded to 4.",
+    "es": "Cada reserva primero redondea `used` a la alineación. Después de 3 bytes, una petición alineada a 8 empieza en 8. Restaurar la marca deshace la reserva de 10 bytes, así que la siguiente empieza otra vez desde 18 redondeado a 4."
+   }
+  }
+ ],
+ "sp-signals-ipc": [
+  {
+   "id": "sp-sig-coalesce",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Pending bits and queued signals",
+    "es": "Bits pendientes y señales encoladas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* While blocked, a standard signal is one pending bit; real-time signals queue. */\nint main(void) {\n    unsigned pending = 0;\n    int rt_queued = 0, delivered = 0;\n    const char *arrivals = \"UUCUTRR\";   /* U=SIGUSR1 C=SIGCHLD T=SIGTERM R=SIGRTMIN */\n    for (const char *p = arrivals; *p; p++) {\n        if (*p == 'U') pending |= 1u;\n        if (*p == 'C') pending |= 2u;\n        if (*p == 'T') pending |= 4u;\n        if (*p == 'R') rt_queued++;\n    }\n    for (unsigned bit = 1; bit <= 4; bit <<= 1)\n        if (pending & bit) delivered++;\n    printf(\"pending mask %u\\n\", pending);\n    printf(\"standard deliveries %d\\n\", delivered);\n    printf(\"rt deliveries %d\\n\", rt_queued);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "pending mask 7\nstandard deliveries 3\nrt deliveries 2\n",
+   "hint": {
+    "en": "Each standard signal sets one bit no matter how many times it arrives: U sets 1, C sets 2, T sets 4. Real-time signals are counted one by one.",
+    "es": "Cada señal estándar enciende un bit sin importar cuántas veces llegue: U enciende 1, C enciende 2 y T enciende 4. Las señales de tiempo real se cuentan una por una."
+   }
+  },
+  {
+   "id": "sp-sig-dispositions",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which signal ends the process?",
+    "es": "¿Qué señal termina el proceso?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\n/* The process has a handler for SIGINT and ignores SIGPIPE. */\nstatic int deliver(const char *sig) {\n    if (strcmp(sig, \"SIGINT\") == 0) { printf(\"%s: handled\\n\", sig); return 1; }\n    if (strcmp(sig, \"SIGPIPE\") == 0) { printf(\"%s: ignored\\n\", sig); return 1; }\n    if (strcmp(sig, \"SIGCHLD\") == 0) { printf(\"%s: ignored by default\\n\", sig); return 1; }\n    printf(\"%s: process terminated\\n\", sig);\n    return 0;\n}\n\nint main(void) {\n    const char *sent[] = {\"SIGPIPE\", \"SIGINT\", \"SIGCHLD\", \"SIGTERM\", \"SIGINT\"};\n    int alive = 1;\n    for (int i = 0; i < 5 && alive; i++) alive = deliver(sent[i]);\n    printf(\"alive %d\\n\", alive);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "SIGPIPE: ignored\nSIGINT: handled\nSIGCHLD: ignored by default\nSIGTERM: process terminated\nalive 0\n",
+   "hint": {
+    "en": "The loop stops as soon as `deliver` returns 0. SIGTERM has no handler here, so its default action applies, and the last SIGINT is never delivered.",
+    "es": "El ciclo se detiene en cuanto `deliver` devuelve 0. SIGTERM no tiene manejador aquí, así que aplica su acción por omisión, y el último SIGINT nunca se entrega."
+   }
+  },
+  {
+   "id": "sp-frame-decoder",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Frames split across reads",
+    "es": "Mensajes partidos entre lecturas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Length-prefixed frames arrive in arbitrary pieces. */\nint main(void) {\n    const char *pieces[] = {\"\\002h\", \"i\\003\", \"abc\\001\", \"!\"};\n    char frame[8];\n    int need = 0, have = 0, frames = 0;\n    for (int p = 0; p < 4; p++) {\n        for (const char *c = pieces[p]; *c; c++) {\n            if (need == 0) { need = *c; have = 0; continue; }\n            frame[have++] = *c;\n            if (have == need) { printf(\"read %d: %.*s\\n\", p + 1, have, frame); frames++; need = 0; }\n        }\n    }\n    printf(\"%d frames from 4 reads\\n\", frames);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "read 2: hi\nread 3: abc\nread 4: !\n3 frames from 4 reads\n",
+   "hint": {
+    "en": "A frame is printed during the read that delivers its LAST byte. \"hi\" finishes in read 2, \"abc\" in read 3 and \"!\" in read 4.",
+    "es": "Un mensaje se imprime durante la lectura que entrega su ÚLTIMO byte. \"hi\" termina en la lectura 2, \"abc\" en la 3 y \"!\" en la 4."
+   }
+  },
+  {
+   "id": "sp-pipe-reads",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Reading a pipe to EOF",
+    "es": "Leer una tubería hasta EOF"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* A pipe holds 10 bytes; the reader asks for 4 bytes each time. */\nstatic int pending = 10, writers = 2;\n\nstatic int pipe_read(int max) {\n    if (pending == 0) return writers > 0 ? -1 : 0;   /* -1: would block */\n    int n = pending < max ? pending : max;\n    pending -= n;\n    return n;\n}\n\nint main(void) {\n    for (int i = 0; i < 4; i++) printf(\"%d\\n\", pipe_read(4));\n    writers--;\n    printf(\"%d\\n\", pipe_read(4));\n    writers--;\n    printf(\"%d\\n\", pipe_read(4));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "4\n4\n2\n-1\n-1\n0\n",
+   "hint": {
+    "en": "10 bytes come out as 4, 4 and 2. With writers still open an empty pipe would block (-1 here); only when the last writer closes does read return 0.",
+    "es": "10 bytes salen como 4, 4 y 2. Con escritores todavía abiertos, una tubería vacía se bloquearía (-1 aquí); solo cuando cierra el último escritor read devuelve 0."
+   }
+  },
+  {
+   "id": "sp-mq-priority",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Message queue order",
+    "es": "Orden de la cola de mensajes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* mq_receive returns the highest priority first, oldest first within a priority. */\nint main(void) {\n    const char *text[] = {\"a\", \"b\", \"c\", \"d\", \"e\"};\n    unsigned prio[] = {2, 7, 2, 7, 0};\n    int taken[5] = {0};\n    for (int round = 0; round < 5; round++) {\n        int best = -1;\n        for (int i = 0; i < 5; i++)\n            if (!taken[i] && (best < 0 || prio[i] > prio[best])) best = i;\n        taken[best] = 1;\n        printf(\"%s\", text[best]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "bdace\n",
+   "hint": {
+    "en": "The loop picks the highest priority and, because it uses `>`, the earliest message among equal priorities: b and d (7), then a and c (2), then e (0).",
+    "es": "El ciclo elige la prioridad más alta y, como usa `>`, el mensaje más antiguo entre prioridades iguales: b y d (7), luego a y c (2), luego e (0)."
+   }
+  },
+  {
+   "id": "sp-edge-level",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Level versus edge wakeups",
+    "es": "Despertares por nivel y por flanco"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* 9 bytes arrive at once; each wakeup reads at most 2 bytes. */\nstatic int wakeups(int edge) {\n    int pending = 9, armed = 1, count = 0;\n    for (int t = 0; t < 10; t++) {\n        int ready = edge ? armed : pending > 0;\n        if (!ready) continue;\n        armed = 0;\n        count++;\n        pending -= pending < 2 ? pending : 2;\n    }\n    printf(\"left %d, \", pending);\n    return count;\n}\n\nint main(void) {\n    printf(\"level: %d wakeups\\n\", wakeups(0));\n    printf(\"edge: %d wakeups\\n\", wakeups(1));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "left 0, level: 5 wakeups\nleft 7, edge: 1 wakeups\n",
+   "hint": {
+    "en": "`wakeups()` is called (and prints \"left ...\") before the outer printf prints its own text. Level mode wakes while bytes remain (9 bytes, 2 per wakeup); edge mode wakes once.",
+    "es": "`wakeups()` se llama (e imprime \"left ...\") antes de que el printf exterior imprima su propio texto. El modo por nivel despierta mientras queden bytes (9 bytes, 2 por despertar); el modo por flanco despierta una vez."
+   }
+  }
+ ],
+ "sp-threads-sync": [
+  {
+   "id": "sp-thread-loop-arg",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A shared loop variable",
+    "es": "Una variable de ciclo compartida"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Threads that only start running after the creating loop has finished. */\ntypedef struct { int *shared; int copy; } Arg;\n\nint main(void) {\n    Arg args[3];\n    int i;\n    for (i = 0; i < 3; i++) {\n        args[i].shared = &i;      /* like pthread_create(..., &i) */\n        args[i].copy = i;         /* like passing a per-thread struct */\n    }\n    for (int t = 0; t < 3; t++)   /* now the \"threads\" run */\n        printf(\"thread %d: shared %d, copy %d\\n\", t, *args[t].shared, args[t].copy);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "thread 0: shared 3, copy 0\nthread 1: shared 3, copy 1\nthread 2: shared 3, copy 2\n",
+   "hint": {
+    "en": "All three `shared` pointers hold the address of the same `i`, which is 3 when the loop ends. `copy` was saved while the loop was running.",
+    "es": "Los tres punteros `shared` guardan la dirección de la misma `i`, que vale 3 cuando termina el ciclo. `copy` se guardó mientras el ciclo corría."
+   }
+  },
+  {
+   "id": "sp-thread-partial-sums",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Splitting work with a remainder",
+    "es": "Repartir trabajo con residuo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Split 10 items among 3 threads; the last thread takes the remainder. */\nint main(void) {\n    int data[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n    int n = 10, threads = 3, chunk = n / threads;\n    long total = 0;\n    for (int t = 0; t < threads; t++) {\n        int from = t * chunk;\n        int to = t == threads - 1 ? n : from + chunk;\n        long sum = 0;\n        for (int k = from; k < to; k++) sum += data[k];\n        printf(\"thread %d: [%d, %d) = %ld\\n\", t, from, to, sum);\n        total += sum;\n    }\n    printf(\"total %ld\\n\", total);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "thread 0: [0, 3) = 6\nthread 1: [3, 6) = 15\nthread 2: [6, 10) = 34\ntotal 55\n",
+   "hint": {
+    "en": "10 / 3 = 3 items per thread; the last thread runs to n, so it gets 4 items (7 + 8 + 9 + 10).",
+    "es": "10 / 3 = 3 elementos por hilo; el último hilo llega hasta n, así que recibe 4 elementos (7 + 8 + 9 + 10)."
+   }
+  },
+  {
+   "id": "sp-thread-mutex-errors",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Error-checking mutex results",
+    "es": "Resultados de un mutex con revisión de errores"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* An error-checking mutex: errors are printed by name. */\nstatic int owner = -1;\n\nstatic const char *lock(int t) { if (owner == t) return \"EDEADLK\"; if (owner != -1) return \"blocks\"; owner = t; return \"ok\"; }\nstatic const char *trylock(int t) { if (owner != -1) return \"EBUSY\"; owner = t; return \"ok\"; }\nstatic const char *unlock(int t) { if (owner != t) return \"EPERM\"; owner = -1; return \"ok\"; }\n\nint main(void) {\n    printf(\"%s\\n\", trylock(1));\n    printf(\"%s\\n\", lock(2));\n    printf(\"%s\\n\", lock(1));\n    printf(\"%s\\n\", unlock(2));\n    printf(\"%s\\n\", unlock(1));\n    printf(\"%s\\n\", unlock(1));\n    printf(\"%s\\n\", lock(2));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "ok\nblocks\nEDEADLK\nEPERM\nok\nEPERM\nok\n",
+   "hint": {
+    "en": "Track `owner` line by line. Locking a mutex you own is EDEADLK, unlocking one you do not own is EPERM, and a lock held by someone else blocks.",
+    "es": "Sigue `owner` línea por línea. Bloquear un mutex que ya es tuyo da EDEADLK, desbloquear uno que no es tuyo da EPERM, y un candado de otro hilo bloquea."
+   }
+  },
+  {
+   "id": "sp-thread-cas-expected",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "compare_exchange and expected",
+    "es": "compare_exchange y expected"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdatomic.h>\n#include <stdio.h>\n\nint main(void) {\n    atomic_int v = 10;\n    int expected = 10;\n    int ok = atomic_compare_exchange_strong(&v, &expected, 20);\n    printf(\"%d %d %d\\n\", ok, atomic_load(&v), expected);\n    ok = atomic_compare_exchange_strong(&v, &expected, 30);\n    printf(\"%d %d %d\\n\", ok, atomic_load(&v), expected);\n    ok = atomic_compare_exchange_strong(&v, &expected, 30);\n    printf(\"%d %d %d\\n\", ok, atomic_load(&v), expected);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 20 10\n0 20 20\n1 30 20\n",
+   "hint": {
+    "en": "On success the value changes and `expected` is untouched; on failure the value stays and `expected` receives the current value, so the third call succeeds.",
+    "es": "Si tiene éxito, el valor cambia y `expected` no se toca; si falla, el valor se queda y `expected` recibe el valor actual, así que la tercera llamada tiene éxito."
+   }
+  },
+  {
+   "id": "sp-thread-fetch-ops",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "fetch_ returns the old value",
+    "es": "fetch_ devuelve el valor anterior"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdatomic.h>\n#include <stdio.h>\n\nint main(void) {\n    atomic_int n = 5;\n    atomic_uint flags = 1;\n    printf(\"%d\\n\", atomic_fetch_add(&n, 3));\n    printf(\"%d\\n\", atomic_fetch_sub(&n, 1));\n    printf(\"%d\\n\", atomic_exchange(&n, 100));\n    printf(\"%u\\n\", atomic_fetch_or(&flags, 6u));\n    printf(\"%u\\n\", atomic_fetch_and(&flags, 3u));\n    printf(\"%d %u\\n\", atomic_load(&n), atomic_load(&flags));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "5\n8\n7\n1\n7\n100 3\n",
+   "hint": {
+    "en": "Every atomic_fetch_* and atomic_exchange returns the value BEFORE the operation. n: 5, 8, 7, then 100. flags: 1, then 1|6 = 7, then 7&3 = 3.",
+    "es": "Cada atomic_fetch_* y atomic_exchange devuelve el valor ANTES de la operación. n: 5, 8, 7 y luego 100. flags: 1, luego 1|6 = 7 y luego 7&3 = 3."
+   }
+  },
+  {
+   "id": "sp-thread-tagged-pointer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Index plus version tag",
+    "es": "Índice más etiqueta de versión"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* top = (version << 8) | node index */\nstatic unsigned make(unsigned index, unsigned version) { return (version << 8) | index; }\n\nint main(void) {\n    unsigned top = make(1, 0);\n    unsigned seen = top;                 /* thread 1 reads top */\n    top = make(2, 1);                    /* thread 2: pop */\n    top = make(3, 2);                    /* pop again */\n    top = make(1, 3);                    /* push node 1 back */\n    printf(\"index seen %u, now %u\\n\", seen & 0xFF, top & 0xFF);\n    printf(\"plain CAS %s\\n\", (seen & 0xFF) == (top & 0xFF) ? \"succeeds\" : \"fails\");\n    printf(\"tagged CAS %s\\n\", seen == top ? \"succeeds\" : \"fails\");\n    printf(\"top = %u\\n\", top);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "index seen 1, now 1\nplain CAS succeeds\ntagged CAS fails\ntop = 769\n",
+   "hint": {
+    "en": "The index is back to 1, so comparing only the low 8 bits succeeds. The full value (3 << 8) | 1 = 769 differs from the 1 thread 1 saw.",
+    "es": "El índice volvió a 1, así que comparar solo los 8 bits bajos tiene éxito. El valor completo (3 << 8) | 1 = 769 es distinto del 1 que vio el hilo 1."
+   }
+  }
+ ],
+ "sp-debugging-performance": [
+  {
+   "id": "sp-perf-bisect",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Bisecting 32 commits",
+    "es": "Bisección sobre 32 commits"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic int is_bad(int commit) { return commit >= 23; }\n\nint main(void) {\n    int good = 0, bad = 32, runs = 0;\n    while (bad - good > 1) {\n        int mid = (good + bad) / 2;\n        runs++;\n        printf(\"test %d: %s\\n\", mid, is_bad(mid) ? \"bad\" : \"good\");\n        if (is_bad(mid)) bad = mid; else good = mid;\n    }\n    printf(\"first bad %d after %d runs\\n\", bad, runs);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "test 16: good\ntest 24: bad\ntest 20: good\ntest 22: good\ntest 23: bad\nfirst bad 23 after 5 runs\n",
+   "hint": {
+    "en": "Each step tests mid = (good + bad) / 2 and keeps the half that still contains the change from good to bad. Start with 16, then 24, then 20.",
+    "es": "Cada paso prueba mid = (good + bad) / 2 y se queda con la mitad que todavía contiene el cambio de bueno a malo. Empieza con 16, luego 24 y luego 20."
+   }
+  },
+  {
+   "id": "sp-perf-cache-lines",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Cache lines touched",
+    "es": "Líneas de caché tocadas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* How many distinct 64-byte cache lines does each loop touch? */\nstatic int lines_touched(int count, int stride_bytes) {\n    int last = -1, lines = 0;\n    for (int k = 0; k < count; k++) {\n        int line = k * stride_bytes / 64;\n        if (line != last) { lines++; last = line; }\n    }\n    return lines;\n}\n\nint main(void) {\n    printf(\"%d\\n\", lines_touched(64, 4));     /* 64 ints in a row */\n    printf(\"%d\\n\", lines_touched(64, 8));     /* 64 doubles */\n    printf(\"%d\\n\", lines_touched(64, 32));    /* one field of a 32-byte struct */\n    printf(\"%d\\n\", lines_touched(64, 128));   /* every other line */\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "4\n8\n32\n64\n",
+   "hint": {
+    "en": "Total bytes spanned divided by 64, but never more lines than accesses: 64 x 4 = 256 bytes is 4 lines; with a 128-byte stride every access is its own line.",
+    "es": "Los bytes recorridos entre 64, pero nunca más líneas que accesos: 64 x 4 = 256 bytes son 4 líneas; con un salto de 128 bytes cada acceso es su propia línea."
+   }
+  },
+  {
+   "id": "sp-perf-conflict-misses",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Conflict misses",
+    "es": "Fallos por conflicto"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* A direct-mapped cache with 4 lines of 64 bytes: line number % 4 picks the slot. */\nstatic long slot[4] = {-1, -1, -1, -1};\nstatic int misses;\n\nstatic void load(long addr) {\n    long line = addr / 64;\n    int s = (int)(line % 4);\n    if (slot[s] != line) { misses++; slot[s] = line; }\n}\n\nint main(void) {\n    for (int i = 0; i < 4; i++) { load(i * 4); load(256 + i * 4); }   /* a[i] and b[i], 256 bytes apart */\n    printf(\"a and b 256 bytes apart: %d misses\\n\", misses);\n    misses = 0;\n    for (int s = 0; s < 4; s++) slot[s] = -1;\n    for (int i = 0; i < 4; i++) { load(i * 4); load(320 + i * 4); }   /* padded by one line */\n    printf(\"b moved 64 bytes further: %d misses\\n\", misses);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "a and b 256 bytes apart: 8 misses\nb moved 64 bytes further: 2 misses\n",
+   "hint": {
+    "en": "Address 0 and address 256 are lines 0 and 4, which both map to slot 0, so a[i] and b[i] keep evicting each other. At 320, b uses line 5 (slot 1) and both lines stay.",
+    "es": "Las direcciones 0 y 256 son las líneas 0 y 4, que caen ambas en la ranura 0, así que a[i] y b[i] se desalojan mutuamente. En 320, b usa la línea 5 (ranura 1) y las dos líneas se quedan."
+   }
+  },
+  {
+   "id": "sp-perf-link-order",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Library order on the link line",
+    "es": "El orden de las bibliotecas al enlazar"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\n/* libm.a has one member, pow.o, which defines pow. main.o needs pow. */\nstatic int link_ok(const char *order) {\n    int need_pow = 0, have_pow = 0;\n    char copy[64];\n    strcpy(copy, order);\n    for (char *tok = strtok(copy, \" \"); tok; tok = strtok(NULL, \" \")) {\n        if (strcmp(tok, \"main.o\") == 0 && !have_pow) need_pow = 1;\n        if (strcmp(tok, \"-lm\") == 0 && need_pow) { have_pow = 1; need_pow = 0; }\n    }\n    return !need_pow;\n}\n\nint main(void) {\n    printf(\"%d\\n\", link_ok(\"main.o -lm\"));\n    printf(\"%d\\n\", link_ok(\"-lm main.o\"));\n    printf(\"%d\\n\", link_ok(\"-lm main.o -lm\"));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1\n0\n1\n",
+   "hint": {
+    "en": "An archive only helps symbols that are already undefined when it is scanned. In the third line the second -lm comes after main.o.",
+    "es": "Un archivo de biblioteca solo ayuda a los símbolos que ya están sin definir cuando se recorre. En la tercera línea, el segundo -lm va después de main.o."
+   }
+  },
+  {
+   "id": "sp-perf-elf-fields",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Reading ELF header fields",
+    "es": "Leer campos del encabezado ELF"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic unsigned le16(const unsigned char *p) { return (unsigned)p[0] | (unsigned)p[1] << 8; }\n\nint main(void) {\n    const unsigned char h[] = {0x7f, 'E', 'L', 'F', 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0x28, 0};\n    printf(\"%s\\n\", h[4] == 2 ? \"ELF64\" : \"ELF32\");\n    printf(\"%s\\n\", h[5] == 1 ? \"little endian\" : \"big endian\");\n    printf(\"type %u\\n\", le16(h + 16));\n    printf(\"machine 0x%x\\n\", le16(h + 18));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "ELF32\nlittle endian\ntype 2\nmachine 0x28\n",
+   "hint": {
+    "en": "Byte 4 is the class (1 = 32-bit), byte 5 the data encoding (1 = little-endian). Type and machine are 16-bit little-endian values at offsets 16 and 18.",
+    "es": "El byte 4 es la clase (1 = 32 bits) y el byte 5 la codificación de datos (1 = little-endian). El tipo y la máquina son valores de 16 bits little-endian en los desplazamientos 16 y 18."
+   }
+  },
+  {
+   "id": "sp-perf-got-resolver",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "How often the resolver runs",
+    "es": "Cuántas veces se ejecuta el resolvedor"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* calls: 0 = puts, 1 = malloc, 2 = free */\nstatic int resolver_runs(const int *calls, int n, int bind_now) {\n    int bound[3] = {0, 0, 0}, runs = 0;\n    if (bind_now) { runs = 3; bound[0] = bound[1] = bound[2] = 1; }   /* all at load time */\n    for (int i = 0; i < n; i++)\n        if (!bound[calls[i]]) { runs++; bound[calls[i]] = 1; }\n    return runs;\n}\n\nint main(void) {\n    int a[] = {0, 0, 0, 0};\n    int b[] = {1, 0, 1, 2, 0};\n    printf(\"%d\\n\", resolver_runs(a, 4, 0));\n    printf(\"%d\\n\", resolver_runs(b, 5, 0));\n    printf(\"%d\\n\", resolver_runs(a, 4, 1));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1\n3\n3\n",
+   "hint": {
+    "en": "Lazy binding resolves each distinct function once, on its first call. With bind_now all three are resolved at load time, however many calls follow.",
+    "es": "El enlace perezoso resuelve cada función distinta una vez, en su primera llamada. Con bind_now las tres se resuelven al cargar, sin importar cuántas llamadas sigan."
    }
   }
  ],

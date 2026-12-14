@@ -477,7 +477,7 @@ const ROUTE_PAGES = [
         route: '/systems-programming',
         filename: 'systems-programming.html',
         title: 'Systems Programming | CS Course Atlas',
-        description: 'Learn systems programming in C17 on Unix: the preprocessor, compiler and linker, static and extern linkage, Makefiles, gdb, AddressSanitizer and Valgrind, the process address space, arena and free-list allocators, struct padding, bit manipulation, endianness and binary formats, file descriptors, stdio buffering, errno, text and binary files, mmap, fork, exec and wait, pipes and dup2, signals, pthreads and mutexes, and sockets with an echo server.',
+        description: 'Learn systems programming in C17 on Unix: the compiler and linker, Makefiles, gdb, sanitizers and Valgrind, memory layout, padding, bits and endianness, file descriptors, buffering, errno and mmap, fork, exec, pipes and signals, writing malloc with free lists, coalescing and arenas, sigaction, shared memory, message queues and epoll, pthreads, condition variables, C11 atomics and lock-free stacks, profiling, cache-friendly code, linkers, ELF and dynamic linking, and a tiny HTTP server.',
         heading: 'Systems Programming',
         lead: 'Write C programs that work with the operating system: builds, memory, files, processes and sockets.',
         moduleCategory: 'systems-programming'
