@@ -1344,6 +1344,28 @@ window.COURSE_CURRICULUM = {
           "la-systems",
           "la-applications"
         ]
+      },
+      {
+        "id": "la-structure",
+        "title": {
+          "en": "Subspaces, Determinants and Eigenvalues",
+          "es": "Subespacios, determinantes y valores propios"
+        },
+        "modules": [
+          "la-vector-spaces",
+          "la-determinants-eigen"
+        ]
+      },
+      {
+        "id": "la-decompositions",
+        "title": {
+          "en": "Orthogonality and Matrix Decompositions",
+          "es": "Ortogonalidad y descomposiciones de matrices"
+        },
+        "modules": [
+          "la-orthogonality",
+          "la-svd-decompositions"
+        ]
       }
     ],
     "statistics": [
@@ -71041,12 +71063,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, add `[2, -1]` and `[1, 3]`, scale the result by 3, and sketch all three arrows. Then check with the `add` and `scale` functions.",
           "Core: write `angle(u, v)` that returns degrees and use it to find which of `[1, 0]`, `[1, 1]`, `[0, 1]`, `[-1, 1]` is closest in direction to `[3, 2]`.",
           "Core: write `in_span(u, v, t)` for 2D vectors that returns the weights `(a, b)` as `Fraction`s, or `None` when `t` cannot be reached, handling the case where `u` and `v` are parallel.",
+          "Core: write `cross(u, v)` and use it to find a normal vector of the plane through the points `(1, 0, 0)`, `(0, 2, 0)` and `(0, 0, 3)`, and the area of that triangle (half the length of the cross product). Check that the normal is perpendicular to two edges with `dot`.",
           "Stretch: build word-count vectors for three short sentences of your own and rank them by cosine similarity to a query sentence. Which words dominate the result?"
         ],
         "es": [
           "Calentamiento: a mano, suma `[2, -1]` y `[1, 3]`, escala el resultado por 3 y dibuja las tres flechas. Luego compruébalo con las funciones `add` y `scale`.",
           "Núcleo: escribe `angle(u, v)` que devuelva grados y úsala para encontrar cuál de `[1, 0]`, `[1, 1]`, `[0, 1]`, `[-1, 1]` tiene la dirección más parecida a `[3, 2]`.",
           "Núcleo: escribe `in_span(u, v, t)` para vectores 2D que devuelva los pesos `(a, b)` como `Fraction`, o `None` cuando `t` no se puede alcanzar, considerando el caso en que `u` y `v` son paralelos.",
+          "Núcleo: escribe `cross(u, v)` y úsala para encontrar un vector normal al plano que pasa por los puntos `(1, 0, 0)`, `(0, 2, 0)` y `(0, 0, 3)`, y el área de ese triángulo (la mitad de la longitud del producto cruz). Comprueba con `dot` que la normal es perpendicular a dos lados.",
           "Extensión: construye vectores de conteo de palabras para tres oraciones cortas tuyas y ordénalas por similitud coseno con una oración de consulta. ¿Qué palabras dominan el resultado?"
         ]
       },
@@ -71054,12 +71078,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Two vectors have a dot product of 0. What does that tell you geometrically, and why does it not depend on their lengths?",
           "Why does cosine similarity normalise vectors before comparing them, and what would go wrong for a search engine if it did not?",
-          "Can three vectors in 2D be linearly independent? Explain using the idea of span."
+          "Can three vectors in 2D be linearly independent? Explain using the idea of span.",
+          "Why is `u × v` perpendicular to both `u` and `v`, and what does its length measure?"
         ],
         "es": [
           "Dos vectores tienen producto punto 0. ¿Qué te dice eso geométricamente y por qué no depende de sus longitudes?",
           "¿Por qué la similitud coseno normaliza los vectores antes de compararlos y qué saldría mal en un buscador si no lo hiciera?",
-          "¿Pueden tres vectores en 2D ser linealmente independientes? Explícalo con la idea de espacio generado."
+          "¿Pueden tres vectores en 2D ser linealmente independientes? Explícalo con la idea de espacio generado.",
+          "¿Por qué `u × v` es perpendicular a `u` y a `v`, y qué mide su longitud?"
         ]
       },
       "definitions": [
@@ -71287,6 +71313,56 @@ window.COURSE_CURRICULUM = {
             "en": "A basis of 3D needs exactly three independent vectors. Two vectors cannot span 3D, `[1, 1, 0]` lies in the plane of the first two, and four vectors in 3D are always dependent. `[1, 0, 0], [1, 1, 0], [1, 1, 1]` each add a new direction.",
             "es": "Una base de 3D necesita exactamente tres vectores independientes. Dos vectores no generan 3D, `[1, 1, 0]` está en el plano de los dos primeros, y cuatro vectores en 3D siempre son dependientes. `[1, 0, 0], [1, 1, 0], [1, 1, 1]` aportan cada uno una dirección nueva."
           }
+        },
+        {
+          "question": {
+            "en": "What is the cross product `[1, 0, 0] × [0, 1, 0]`?",
+            "es": "¿Cuál es el producto cruz `[1, 0, 0] × [0, 1, 0]`?"
+          },
+          "options": {
+            "en": [
+              "`[0, 0, -1]`",
+              "`[0, 0, 1]`",
+              "`0`",
+              "`[1, 1, 0]`"
+            ],
+            "es": [
+              "`[0, 0, -1]`",
+              "`[0, 0, 1]`",
+              "`0`",
+              "`[1, 1, 0]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`u × v = [u₂v₃ - u₃v₂, u₃v₁ - u₁v₃, u₁v₂ - u₂v₁] = [0, 0, 1]`: a vector perpendicular to both, following the right-hand rule (x then y gives z). Swapping the order gives `[0, 0, -1]`, and the dot product, not the cross product, is a number.",
+            "es": "`u × v = [u₂v₃ - u₃v₂, u₃v₁ - u₁v₃, u₁v₂ - u₂v₁] = [0, 0, 1]`: un vector perpendicular a ambos, según la regla de la mano derecha (x y luego y da z). Cambiar el orden da `[0, 0, -1]`, y el que da un número es el producto punto, no el producto cruz."
+          }
+        },
+        {
+          "question": {
+            "en": "Three vectors in R^3 satisfy `u · (v × w) = 0`. What does that tell you?",
+            "es": "Tres vectores de R^3 cumplen `u · (v × w) = 0`. ¿Qué te dice eso?"
+          },
+          "options": {
+            "en": [
+              "They all have length 1",
+              "They are mutually perpendicular",
+              "They lie in one plane through the origin, so they are linearly dependent",
+              "They span all of R^3"
+            ],
+            "es": [
+              "Todos tienen longitud 1",
+              "Son perpendiculares entre sí",
+              "Están en un mismo plano que pasa por el origen, así que son linealmente dependientes",
+              "Generan todo R^3"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The triple product is the signed volume of the box the three vectors span (it equals the determinant of the matrix with them as rows). Volume 0 means the box is flat: one vector is a combination of the other two.",
+            "es": "El producto triple es el volumen con signo de la caja que generan los tres vectores (es igual al determinante de la matriz que los tiene como filas). Volumen 0 significa que la caja es plana: un vector es combinación de los otros dos."
+          }
         }
       ]
     },
@@ -71362,12 +71438,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: without code, write the matrix that reflects points across the line y = x by asking where `[1, 0]` and `[0, 1]` go. Check it on the point `[3, 1]`.",
           "Core: write `rotation(deg)` and verify that `rotation(30) @ rotation(60)` equals `rotation(90)` up to rounding. What does that say about composing rotations?",
           "Core: write `transform_shape(M, points)` and draw a triangle before and after a shear and a mirror on a text grid. Compute each determinant and compare with the areas you see.",
+          "Core: with `Fraction`s, check `(AB)ᵀ = BᵀAᵀ` and `(AB)⁻¹ = B⁻¹A⁻¹` on three pairs of 3×3 integer matrices you choose, and show with one example that `A⁻¹B⁻¹` is usually different.",
           "Stretch: extend `inverse2` to a 3×3 `inverse3` using cofactors and the determinant, with `Fraction`s, and check `A @ inverse3(A) == I` for a few matrices."
         ],
         "es": [
           "Calentamiento: sin código, escribe la matriz que refleja puntos respecto de la recta y = x preguntándote a dónde van `[1, 0]` y `[0, 1]`. Pruébala con el punto `[3, 1]`.",
           "Núcleo: escribe `rotation(deg)` y comprueba que `rotation(30) @ rotation(60)` es igual a `rotation(90)` salvo redondeo. ¿Qué dice eso de componer rotaciones?",
           "Núcleo: escribe `transform_shape(M, points)` y dibuja un triángulo antes y después de un sesgo y un reflejo en una cuadrícula de texto. Calcula cada determinante y compáralo con las áreas que ves.",
+          "Núcleo: con `Fraction`, comprueba `(AB)ᵀ = BᵀAᵀ` y `(AB)⁻¹ = B⁻¹A⁻¹` con tres pares de matrices enteras de 3×3 que elijas, y muestra con un ejemplo que `A⁻¹B⁻¹` suele ser distinta.",
           "Extensión: extiende `inverse2` a una `inverse3` de 3×3 usando cofactores y el determinante, con `Fraction`, y comprueba `A @ inverse3(A) == I` para algunas matrices."
         ]
       },
@@ -71375,12 +71453,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is `rotate @ scale` generally different from `scale @ rotate`? Describe what happens to a square in each case for a 90-degree rotation and a horizontal stretch.",
           "A transformation has determinant -2. What happens to the area and the orientation of a shape?",
-          "Explain, without formulas, why a matrix with determinant 0 cannot have an inverse."
+          "Explain, without formulas, why a matrix with determinant 0 cannot have an inverse.",
+          "Why does the inverse of a product reverse the order, `(AB)⁻¹ = B⁻¹A⁻¹`?"
         ],
         "es": [
           "¿Por qué `rotate @ scale` en general es distinto de `scale @ rotate`? Describe qué le pasa a un cuadrado en cada caso con una rotación de 90 grados y un estiramiento horizontal.",
           "Una transformación tiene determinante -2. ¿Qué les pasa al área y a la orientación de una figura?",
-          "Explica, sin fórmulas, por qué una matriz con determinante 0 no puede tener inversa."
+          "Explica, sin fórmulas, por qué una matriz con determinante 0 no puede tener inversa.",
+          "¿Por qué la inversa de un producto invierte el orden, `(AB)⁻¹ = B⁻¹A⁻¹`?"
         ]
       },
       "definitions": [
@@ -71608,6 +71688,56 @@ window.COURSE_CURRICULUM = {
             "en": "The matrix stretches x by 2 and y by 4, so undoing it shrinks x by 2 and y by 4. With the formula: swap the diagonal to `[[4, 0], [0, 2]]` and divide by the determinant 8.",
             "es": "La matriz estira x por 2 e y por 4, así que deshacerla encoge x a la mitad e y a la cuarta parte. Con la fórmula: intercambia la diagonal a `[[4, 0], [0, 2]]` y divide entre el determinante 8."
           }
+        },
+        {
+          "question": {
+            "en": "For matrices of compatible shapes, what is `(AB)ᵀ`?",
+            "es": "Para matrices de formas compatibles, ¿cuánto es `(AB)ᵀ`?"
+          },
+          "options": {
+            "en": [
+              "`AᵀBᵀ`",
+              "`BᵀAᵀ`",
+              "`AB`",
+              "`BA`"
+            ],
+            "es": [
+              "`AᵀBᵀ`",
+              "`BᵀAᵀ`",
+              "`AB`",
+              "`BA`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Entry (i, j) of `(AB)ᵀ` is row j of `A` times column i of `B`, which is row i of `Bᵀ` times column j of `Aᵀ`. The order reverses; `AᵀBᵀ` usually does not even have the right shape.",
+            "es": "La entrada (i, j) de `(AB)ᵀ` es la fila j de `A` por la columna i de `B`, que es la fila i de `Bᵀ` por la columna j de `Aᵀ`. El orden se invierte; `AᵀBᵀ` normalmente ni siquiera tiene la forma correcta."
+          }
+        },
+        {
+          "question": {
+            "en": "`A` and `B` are invertible. What is `(AB)⁻¹`?",
+            "es": "`A` y `B` son invertibles. ¿Cuánto es `(AB)⁻¹`?"
+          },
+          "options": {
+            "en": [
+              "`(BA)⁻¹`",
+              "`A⁻¹B⁻¹`",
+              "`B⁻¹A⁻¹`",
+              "`A⁻¹ + B⁻¹`"
+            ],
+            "es": [
+              "`(BA)⁻¹`",
+              "`A⁻¹B⁻¹`",
+              "`B⁻¹A⁻¹`",
+              "`A⁻¹ + B⁻¹`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I`. To undo 'first B, then A' you undo A first and B last, like taking off shoes before socks.",
+            "es": "`(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I`. Para deshacer 'primero B, luego A' deshaces primero A y al final B, como quitarte los zapatos antes que los calcetines."
+          }
         }
       ]
     },
@@ -71681,12 +71811,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write the system `x + 2y = 5`, `3x - y = 1` as `A` and `b`, solve it by hand with elimination, and check your answer with `matvec`.",
           "Core: write `rref(aug)` from memory with `Fraction`s and use it to classify five systems you invent: two with one solution, one with none and two with infinitely many.",
           "Core: extend the least-squares example to fit a parabola `y = a*x² + b*x + c` by adding an `x²` column to `A`. Solve the 3×3 normal equations with your `rref`.",
+          "Core: solve `1e-20 x + y = 1`, `x + y = 2` in floats with elimination that takes the first nonzero pivot, then again with partial pivoting (swap to the largest pivot), and explain why only one of the answers is close to `x = y = 1`.",
           "Stretch: implement LU decomposition (store the multipliers from elimination) and solve the same `A` with ten different right-hand sides, counting operations against ten separate eliminations."
         ],
         "es": [
           "Calentamiento: escribe el sistema `x + 2y = 5`, `3x - y = 1` como `A` y `b`, resuélvelo a mano por eliminación y comprueba tu respuesta con `matvec`.",
           "Núcleo: escribe `rref(aug)` de memoria con `Fraction` y úsala para clasificar cinco sistemas que inventes: dos con una solución, uno sin solución y dos con infinitas.",
           "Núcleo: extiende el ejemplo de mínimos cuadrados para ajustar una parábola `y = a*x² + b*x + c` agregando una columna `x²` a `A`. Resuelve las ecuaciones normales de 3×3 con tu `rref`.",
+          "Núcleo: resuelve `1e-20 x + y = 1`, `x + y = 2` en flotantes con una eliminación que toma el primer pivote no nulo, y luego otra vez con pivoteo parcial (intercambiando hacia el pivote más grande), y explica por qué solo una de las respuestas se acerca a `x = y = 1`.",
           "Extensión: implementa la descomposición LU (guarda los multiplicadores de la eliminación) y resuelve la misma `A` con diez lados derechos distintos, contando operaciones frente a diez eliminaciones separadas."
         ]
       },
@@ -71694,12 +71826,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "During elimination you reach the row `[0 0 0 | 4]`. What does it mean, and what does it say about the planes the equations describe?",
           "A system has 3 unknowns and its coefficient matrix has rank 2, with no contradictory row. How many solutions are there, and why?",
-          "Why do least-squares problems solve `AᵀA x = Aᵀb` instead of `Ax = b`?"
+          "Why do least-squares problems solve `AᵀA x = Aᵀb` instead of `Ax = b`?",
+          "Why does a homogeneous system with more unknowns than equations always have a nonzero solution?"
         ],
         "es": [
           "Durante la eliminación llegas a la fila `[0 0 0 | 4]`. ¿Qué significa y qué dice sobre los planos que describen las ecuaciones?",
           "Un sistema tiene 3 incógnitas y su matriz de coeficientes tiene rango 2, sin filas contradictorias. ¿Cuántas soluciones hay y por qué?",
-          "¿Por qué los problemas de mínimos cuadrados resuelven `AᵀA x = Aᵀb` en lugar de `Ax = b`?"
+          "¿Por qué los problemas de mínimos cuadrados resuelven `AᵀA x = Aᵀb` en lugar de `Ax = b`?",
+          "¿Por qué un sistema homogéneo con más incógnitas que ecuaciones siempre tiene una solución no nula?"
         ]
       },
       "definitions": [
@@ -71927,6 +72061,56 @@ window.COURSE_CURRICULUM = {
             "en": "Full rank means 4 independent columns that span all of 4D space, so every `b` is reachable in exactly one way. Such a matrix is invertible and has a non-zero determinant.",
             "es": "Rango completo significa 4 columnas independientes que generan todo el espacio 4D, así que cada `b` se alcanza de exactamente una forma. Una matriz así es invertible y tiene determinante distinto de cero."
           }
+        },
+        {
+          "question": {
+            "en": "A homogeneous system `Ax = 0` has 3 equations and 5 unknowns. What can you say for sure?",
+            "es": "Un sistema homogéneo `Ax = 0` tiene 3 ecuaciones y 5 incógnitas. ¿Qué puedes asegurar?"
+          },
+          "options": {
+            "en": [
+              "It has exactly one solution",
+              "It has infinitely many solutions",
+              "It has no solution",
+              "It depends on whether the equations are independent"
+            ],
+            "es": [
+              "Tiene exactamente una solución",
+              "Tiene infinitas soluciones",
+              "No tiene solución",
+              "Depende de si las ecuaciones son independientes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`x = 0` always works, and with at most 3 pivots for 5 unknowns at least 2 variables are free, so there are infinitely many solutions whatever the coefficients are.",
+            "es": "`x = 0` siempre funciona, y con a lo sumo 3 pivotes para 5 incógnitas al menos 2 variables quedan libres, así que hay infinitas soluciones sean cuales sean los coeficientes."
+          }
+        },
+        {
+          "question": {
+            "en": "In floating-point elimination, what does partial pivoting choose as the pivot of a column?",
+            "es": "En la eliminación con punto flotante, ¿qué elige el pivoteo parcial como pivote de una columna?"
+          },
+          "options": {
+            "en": [
+              "The smallest nonzero entry, to keep numbers small",
+              "The first nonzero entry",
+              "The entry with the largest absolute value at or below the diagonal",
+              "Any entry equal to 1"
+            ],
+            "es": [
+              "La entrada no nula más pequeña, para mantener números pequeños",
+              "La primera entrada distinta de cero",
+              "La entrada con mayor valor absoluto en la diagonal o debajo de ella",
+              "Cualquier entrada igual a 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A large pivot keeps every multiplier at most 1 in size, so rounding errors are not amplified. Taking the first nonzero entry is fine with exact fractions but can be disastrous with floats when that entry is tiny.",
+            "es": "Un pivote grande mantiene cada multiplicador de tamaño a lo sumo 1, así que los errores de redondeo no se amplifican. Tomar la primera entrada no nula está bien con fracciones exactas, pero puede ser desastroso con flotantes cuando esa entrada es diminuta."
+          }
         }
       ]
     },
@@ -72002,12 +72186,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, find the eigenvalues and eigenvectors of `[[3, 1], [0, 2]]` and check `Av = λv` for each with `matvec`.",
           "Core: write `power_iteration(A, v, tol)` that stops when the vector changes by less than `tol`, and returns the eigenvector, the Rayleigh estimate and the number of steps. Compare steps for two matrices with different eigenvalue ratios.",
           "Core: draw a small web of 6–8 pages of your own, compute PageRank, then add a link from your top page to your lowest page. How much does the low page rise, and why?",
+          "Core: run power iteration on `[[2, 1], [1, 3]]` for 10 steps with exact fractions, scaling by the largest entry, and print the Rayleigh quotient each step. Compare how fast it approaches `(5 + √5)/2` with how fast the vector itself settles.",
           "Stretch: extend the PCA example to 3D data (height, arm span, weight), find the top two principal directions (use deflation: subtract `λ v vᵀ` and run power iteration again) and report the variance each keeps."
         ],
         "es": [
           "Calentamiento: a mano, encuentra los valores y vectores propios de `[[3, 1], [0, 2]]` y comprueba `Av = λv` para cada uno con `matvec`.",
           "Núcleo: escribe `power_iteration(A, v, tol)` que se detenga cuando el vector cambie menos que `tol` y devuelva el vector propio, la estimación de Rayleigh y el número de pasos. Compara los pasos para dos matrices con razones de valores propios distintas.",
           "Núcleo: dibuja una pequeña web de 6 a 8 páginas propias, calcula el PageRank y luego agrega un enlace desde tu página principal a la de menor rango. ¿Cuánto sube la página baja y por qué?",
+          "Núcleo: ejecuta la iteración de potencias sobre `[[2, 1], [1, 3]]` durante 10 pasos con fracciones exactas, escalando por la entrada más grande, e imprime el cociente de Rayleigh en cada paso. Compara qué tan rápido se acerca a `(5 + √5)/2` con qué tan rápido se estabiliza el vector.",
           "Extensión: extiende el ejemplo de PCA a datos 3D (estatura, envergadura, peso), encuentra las dos direcciones principales (usa deflación: resta `λ v vᵀ` y vuelve a aplicar la iteración de potencias) e informa la varianza que conserva cada una."
         ]
       },
@@ -72015,12 +72201,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does power iteration converge to the eigenvector with the largest eigenvalue, and why does it converge slowly when the two largest eigenvalues are close?",
           "In PageRank, why is a single link from a highly ranked page often worth more than several links from obscure pages?",
-          "PCA on a 2D dataset gives eigenvalues 9.8 and 0.2 for the covariance matrix. What does that tell you, and what do you lose by keeping only the first component?"
+          "PCA on a 2D dataset gives eigenvalues 9.8 and 0.2 for the covariance matrix. What does that tell you, and what do you lose by keeping only the first component?",
+          "If `Av = λv` and `A` is invertible, what are the eigenvalues and eigenvectors of `A²`, `A⁻¹` and `A + 3I`?"
         ],
         "es": [
           "¿Por qué la iteración de potencias converge al vector propio con el mayor valor propio, y por qué converge lento cuando los dos valores propios más grandes son parecidos?",
           "En PageRank, ¿por qué un solo enlace desde una página con rango alto suele valer más que varios enlaces desde páginas poco conocidas?",
-          "PCA sobre un conjunto de datos 2D da valores propios 9.8 y 0.2 para la matriz de covarianza. ¿Qué te dice eso y qué pierdes al conservar solo la primera componente?"
+          "PCA sobre un conjunto de datos 2D da valores propios 9.8 y 0.2 para la matriz de covarianza. ¿Qué te dice eso y qué pierdes al conservar solo la primera componente?",
+          "Si `Av = λv` y `A` es invertible, ¿cuáles son los valores y vectores propios de `A²`, `A⁻¹` y `A + 3I`?"
         ]
       },
       "definitions": [
@@ -72247,6 +72435,1576 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "It is the top eigenvector of the covariance matrix, the direction along which projected data spreads out most. The mean was already subtracted when centring.",
             "es": "Es el vector propio principal de la matriz de covarianza, la dirección en la que los datos proyectados se dispersan más. La media ya se restó al centrar."
+          }
+        },
+        {
+          "question": {
+            "en": "`A` has eigenvalues 3 and -1 with eigenvectors `v₁` and `v₂`. What are the eigenvalues of `A² + 2I`?",
+            "es": "`A` tiene valores propios 3 y -1 con vectores propios `v₁` y `v₂`. ¿Cuáles son los valores propios de `A² + 2I`?"
+          },
+          "options": {
+            "en": [
+              "8 and 0",
+              "11 and 3, with the same eigenvectors",
+              "9 and 1",
+              "11 and 1, with new eigenvectors"
+            ],
+            "es": [
+              "8 y 0",
+              "11 y 3, con los mismos vectores propios",
+              "9 y 1",
+              "11 y 1, con vectores propios nuevos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`(A² + 2I)v = λ²v + 2v = (λ² + 2)v`, so the eigenvectors stay and the eigenvalues become `3² + 2 = 11` and `(-1)² + 2 = 3`. Any polynomial in `A` acts on eigenvalues the same way.",
+            "es": "`(A² + 2I)v = λ²v + 2v = (λ² + 2)v`, así que los vectores propios se mantienen y los valores propios pasan a ser `3² + 2 = 11` y `(-1)² + 2 = 3`. Cualquier polinomio en `A` actúa igual sobre los valores propios."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the Rayleigh quotient `vᵀAv / vᵀv` return when `v` is an eigenvector of `A`?",
+            "es": "¿Qué devuelve el cociente de Rayleigh `vᵀAv / vᵀv` cuando `v` es un vector propio de `A`?"
+          },
+          "options": {
+            "en": [
+              "The trace of `A`",
+              "The length of `v`",
+              "Its eigenvalue λ",
+              "1, always"
+            ],
+            "es": [
+              "La traza de `A`",
+              "La longitud de `v`",
+              "Su valor propio λ",
+              "1, siempre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`vᵀAv = vᵀ(λv) = λ vᵀv`, so the quotient is exactly λ. For a vector that is only close to an eigenvector it gives an even closer estimate of λ, which is why power iteration reports it.",
+            "es": "`vᵀAv = vᵀ(λv) = λ vᵀv`, así que el cociente es exactamente λ. Para un vector que solo está cerca de un vector propio da una estimación de λ todavía más cercana, y por eso la iteración de potencias la informa."
+          }
+        }
+      ]
+    },
+    "la-vector-spaces": {
+      "minutes": 130,
+      "prerequisites": [
+        "la-applications"
+      ],
+      "whyItMatters": {
+        "en": "The first half of the course treated vectors as lists of numbers and matrices as machines that move them. A university course then asks the structural questions that make the rest of linear algebra work: which outputs can a matrix produce at all, which inputs does it destroy, how many numbers you really need to describe a set of vectors, and why the answers always add up. Those questions decide whether a system has a solution, how many degrees of freedom a model has, whether features in a dataset are redundant, how many independent loops a circuit or a road network contains, and how to balance a chemical reaction. The language of vector spaces, subspaces, bases and dimension is also how every later topic (orthogonality, eigenvalues, the SVD) is stated, so it pays to make it concrete now.",
+        "es": "La primera mitad del curso trató los vectores como listas de números y las matrices como máquinas que los mueven. Un curso universitario hace luego las preguntas estructurales que hacen funcionar el resto del álgebra lineal: qué salidas puede producir una matriz, qué entradas destruye, cuántos números necesitas de verdad para describir un conjunto de vectores, y por qué las respuestas siempre cuadran. Esas preguntas deciden si un sistema tiene solución, cuántos grados de libertad tiene un modelo, si las variables de un conjunto de datos son redundantes, cuántos ciclos independientes tiene un circuito o una red de calles, y cómo balancear una reacción química. El lenguaje de espacios vectoriales, subespacios, bases y dimensión es además la forma en que se enuncian todos los temas siguientes (ortogonalidad, valores propios, SVD), así que conviene volverlo concreto ahora."
+      },
+      "objectives": {
+        "en": [
+          "Decide whether a set is a subspace with the three-part test (contains 0, closed under addition and under scaling), and treat polynomials and matrices as vectors.",
+          "Compute bases for the column space and the null space of a matrix from its reduced row echelon form, and write the complete solution of `Ax = b` as a particular solution plus the null space.",
+          "Extract a basis from a list of vectors, express the redundant ones as combinations, find coordinates in a basis and extend a basis to the whole space.",
+          "Find bases and dimensions of all four fundamental subspaces and verify that the row space is orthogonal to the null space and the column space to the left null space.",
+          "State and apply the rank–nullity theorem, including to graph incidence matrices (connected pieces and independent loops) and to balancing chemical equations."
+        ],
+        "es": [
+          "Decidir si un conjunto es un subespacio con la prueba de tres partes (contiene el 0, es cerrado bajo la suma y bajo el escalado), y tratar polinomios y matrices como vectores.",
+          "Calcular bases del espacio columna y del espacio nulo de una matriz a partir de su forma escalonada reducida, y escribir la solución completa de `Ax = b` como una solución particular más el espacio nulo.",
+          "Extraer una base de una lista de vectores, expresar los redundantes como combinaciones, encontrar coordenadas en una base y extender una base a todo el espacio.",
+          "Encontrar bases y dimensiones de los cuatro subespacios fundamentales y verificar que el espacio fila es ortogonal al espacio nulo y el espacio columna al espacio nulo izquierdo.",
+          "Enunciar y aplicar el teorema del rango y la nulidad, incluso a matrices de incidencia de grafos (piezas conexas y ciclos independientes) y al balanceo de ecuaciones químicas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Span, linear independence, Gaussian elimination, reduced row echelon form and rank (Vectors, Systems of Equations modules of this course)",
+          "Python lists, list comprehensions and `fractions.Fraction`"
+        ],
+        "es": [
+          "Espacio generado, independencia lineal, eliminación gaussiana, forma escalonada reducida y rango (módulos Vectores y Sistemas de ecuaciones de este curso)",
+          "Listas de Python, listas por comprensión y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A subspace is a set of vectors that contains 0 and is closed under addition and scaling. Lines and planes through the origin are subspaces; shifted planes, quadrants and unions of lines are not.",
+          "`rref(A)` answers everything at once: pivot columns of the ORIGINAL `A` are a basis of `C(A)`, and each free column gives one special solution, together a basis of `N(A)`.",
+          "A basis is an independent spanning set; every basis of a space has the same size, its dimension. Coordinates in a basis are unique.",
+          "For an m×n matrix of rank r: `dim C(A) = dim C(Aᵀ) = r`, `dim N(A) = n - r`, `dim N(Aᵀ) = m - r`. The row space is perpendicular to the null space, and the column space to the left null space.",
+          "Rank–nullity, `rank + nullity = n`, means every input direction is either kept (a pivot) or destroyed (a free variable). For a graph's incidence matrix it gives Euler's formula."
+        ],
+        "es": [
+          "Un subespacio es un conjunto de vectores que contiene el 0 y es cerrado bajo la suma y el escalado. Las rectas y los planos que pasan por el origen son subespacios; los planos desplazados, los cuadrantes y las uniones de rectas no lo son.",
+          "`rref(A)` responde todo a la vez: las columnas pivote de la `A` ORIGINAL son una base de `C(A)`, y cada columna libre da una solución especial; juntas forman una base de `N(A)`.",
+          "Una base es un conjunto independiente que genera el espacio; todas las bases de un espacio tienen el mismo tamaño, su dimensión. Las coordenadas en una base son únicas.",
+          "Para una matriz m×n de rango r: `dim C(A) = dim C(Aᵀ) = r`, `dim N(A) = n - r`, `dim N(Aᵀ) = m - r`. El espacio fila es perpendicular al espacio nulo, y el espacio columna al espacio nulo izquierdo.",
+          "El teorema del rango y la nulidad, `rango + nulidad = n`, significa que cada dirección de entrada se conserva (un pivote) o se destruye (una variable libre). Para la matriz de incidencia de un grafo da la fórmula de Euler."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Taking the pivot columns of `R` instead of `A` as the column-space basis. Row operations change the column space; they only preserve which columns are independent.",
+          "Calling a plane like `x + y + z = 1` a subspace. Without the zero vector it fails the test immediately, however flat it looks.",
+          "Confusing the dimension of a space with the number of entries in its vectors: a plane in R^4 has dimension 2 even though its vectors have 4 coordinates.",
+          "Checking a subspace claim on a few hand-picked vectors and declaring victory. A test on examples can only disprove closure; to prove it, argue with arbitrary `u`, `v` and `c`."
+        ],
+        "es": [
+          "Tomar las columnas pivote de `R` en lugar de las de `A` como base del espacio columna. Las operaciones de fila cambian el espacio columna; solo conservan qué columnas son independientes.",
+          "Llamar subespacio a un plano como `x + y + z = 1`. Sin el vector cero falla la prueba de inmediato, por plano que se vea.",
+          "Confundir la dimensión de un espacio con el número de entradas de sus vectores: un plano en R^4 tiene dimensión 2 aunque sus vectores tengan 4 coordenadas.",
+          "Comprobar que algo es subespacio con unos pocos vectores elegidos a mano y darlo por hecho. Una prueba con ejemplos solo puede refutar la cerradura; para demostrarla, razona con `u`, `v` y `c` arbitrarios."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, decide which of these are subspaces of R^3 and give a counterexample for each one that is not: the plane `2x - y + z = 0`, the plane `z = 1`, the set where `x * y = 0`, and the line through `(1, 1, 1)` and the origin.",
+          "Core: reduce `A = [[1, 3, 0, 2], [0, 0, 1, 4], [1, 3, 1, 6]]` by hand, list its pivot and free columns, write the special solutions and check `A x = 0` with the `null_space` function from the examples.",
+          "Core: for the matrix in the four-subspaces example, find one vector in each of the four subspaces that is not in the basis printed by the program, and verify the two orthogonality relations for your vectors.",
+          "Core: balance `Fe2O3 + C -> Fe + CO2` and `C6H12O6 + O2 -> CO2 + H2O` with the main program, then explain from the rank why each has exactly one balanced form up to scaling.",
+          "Stretch: build the incidence matrix of a 3×3 grid of streets (9 intersections, 12 street segments), predict the number of independent loops from rank–nullity, and check it against the count of small squares in the grid."
+        ],
+        "es": [
+          "Calentamiento: a mano, decide cuáles de estos son subespacios de R^3 y da un contraejemplo para cada uno que no lo sea: el plano `2x - y + z = 0`, el plano `z = 1`, el conjunto donde `x * y = 0` y la recta que pasa por `(1, 1, 1)` y el origen.",
+          "Núcleo: reduce a mano `A = [[1, 3, 0, 2], [0, 0, 1, 4], [1, 3, 1, 6]]`, enumera sus columnas pivote y libres, escribe las soluciones especiales y comprueba `A x = 0` con la función `null_space` de los ejemplos.",
+          "Núcleo: para la matriz del ejemplo de los cuatro subespacios, encuentra un vector de cada uno de los cuatro subespacios que no esté en la base impresa por el programa, y verifica las dos relaciones de ortogonalidad con tus vectores.",
+          "Núcleo: balancea `Fe2O3 + C -> Fe + CO2` y `C6H12O6 + O2 -> CO2 + H2O` con el programa principal, y luego explica a partir del rango por qué cada una tiene exactamente una forma balanceada, salvo escalado.",
+          "Extensión: construye la matriz de incidencia de una cuadrícula de calles de 3×3 (9 intersecciones, 12 tramos), predice el número de ciclos independientes con el teorema del rango y la nulidad, y compáralo con la cantidad de cuadritos de la cuadrícula."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the set of solutions of `Ax = 0` always a subspace, while the set of solutions of `Ax = b` with `b ≠ 0` never is?",
+          "A 5×7 matrix has rank 3. What are the dimensions of its four fundamental subspaces, and in which spaces (R^5 or R^7) do they live?",
+          "Row operations do not change the null space or the row space of a matrix. Why do they change its column space, and how do you still read a column-space basis from `rref(A)`?",
+          "Two different bases of the same plane in R^3 are found by two students. What must they have in common, and what can differ?"
+        ],
+        "es": [
+          "¿Por qué el conjunto de soluciones de `Ax = 0` siempre es un subespacio, mientras que el conjunto de soluciones de `Ax = b` con `b ≠ 0` nunca lo es?",
+          "Una matriz de 5×7 tiene rango 3. ¿Cuáles son las dimensiones de sus cuatro subespacios fundamentales y en qué espacios (R^5 o R^7) viven?",
+          "Las operaciones de fila no cambian el espacio nulo ni el espacio fila de una matriz. ¿Por qué sí cambian su espacio columna, y cómo lees aun así una base del espacio columna a partir de `rref(A)`?",
+          "Dos estudiantes encuentran dos bases distintas del mismo plano en R^3. ¿Qué deben tener en común y qué puede ser distinto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Vector Spaces and Subspaces",
+            "es": "Espacios vectoriales y subespacios"
+          },
+          "definition": {
+            "en": "A vector space is a set with addition and scalar multiplication that obey the usual rules (R^n, polynomials of degree at most d, m×n matrices, functions). A subspace is a subset that contains the zero vector and is closed under addition and scalar multiplication; it is then a vector space in its own right. Lines and planes through the origin are the subspaces of R^3.",
+            "es": "Un espacio vectorial es un conjunto con suma y multiplicación por escalares que cumplen las reglas usuales (R^n, los polinomios de grado a lo sumo d, las matrices de m×n, las funciones). Un subespacio es un subconjunto que contiene el vector cero y es cerrado bajo la suma y la multiplicación por escalares; entonces es un espacio vectorial por sí mismo. Las rectas y los planos que pasan por el origen son los subespacios de R^3."
+          }
+        },
+        {
+          "term": {
+            "en": "Column Space and Null Space",
+            "es": "Espacio columna y espacio nulo"
+          },
+          "definition": {
+            "en": "The column space `C(A)` is the set of all combinations `Ax` of the columns of `A`: exactly the right-hand sides `b` for which `Ax = b` is solvable. The null space `N(A)` is the set of all `x` with `Ax = 0`. Pivot columns of `A` form a basis of `C(A)`; the special solutions (one per free variable) form a basis of `N(A)`.",
+            "es": "El espacio columna `C(A)` es el conjunto de todas las combinaciones `Ax` de las columnas de `A`: exactamente los lados derechos `b` para los que `Ax = b` tiene solución. El espacio nulo `N(A)` es el conjunto de todos los `x` con `Ax = 0`. Las columnas pivote de `A` forman una base de `C(A)`; las soluciones especiales (una por variable libre) forman una base de `N(A)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Basis and Dimension",
+            "es": "Base y dimensión"
+          },
+          "definition": {
+            "en": "A basis of a space is a list of linearly independent vectors that spans it, so every vector has exactly one set of coordinates in it. All bases of the same space have the same number of vectors, called its dimension: 3 for R^3, 2 for a plane through the origin, 3 for polynomials of degree at most 2.",
+            "es": "Una base de un espacio es una lista de vectores linealmente independientes que lo genera, así que cada vector tiene exactamente un conjunto de coordenadas en ella. Todas las bases del mismo espacio tienen la misma cantidad de vectores, llamada su dimensión: 3 para R^3, 2 para un plano que pasa por el origen, 3 para los polinomios de grado a lo sumo 2."
+          }
+        },
+        {
+          "term": {
+            "en": "The Four Fundamental Subspaces",
+            "es": "Los cuatro subespacios fundamentales"
+          },
+          "definition": {
+            "en": "For an m×n matrix `A` of rank r: the column space `C(A)` and the left null space `N(Aᵀ)` live in R^m with dimensions r and m - r; the row space `C(Aᵀ)` and the null space `N(A)` live in R^n with dimensions r and n - r. Each pair is an orthogonal complement: `N(A)` is perpendicular to every row, `N(Aᵀ)` to every column.",
+            "es": "Para una matriz `A` de m×n y rango r: el espacio columna `C(A)` y el espacio nulo izquierdo `N(Aᵀ)` viven en R^m con dimensiones r y m - r; el espacio fila `C(Aᵀ)` y el espacio nulo `N(A)` viven en R^n con dimensiones r y n - r. Cada par es un complemento ortogonal: `N(A)` es perpendicular a cada fila y `N(Aᵀ)` a cada columna."
+          }
+        },
+        {
+          "term": {
+            "en": "The Rank–Nullity Theorem",
+            "es": "El teorema del rango y la nulidad"
+          },
+          "definition": {
+            "en": "For any matrix with n columns, `rank(A) + dim N(A) = n`: every column is either a pivot column or a free column. For a linear map it says the dimension of the input space splits into the dimension of the image plus the dimension of the kernel. Applied to a graph's incidence matrix it counts connected components and independent loops.",
+            "es": "Para cualquier matriz con n columnas, `rango(A) + dim N(A) = n`: cada columna es una columna pivote o una columna libre. Para una aplicación lineal dice que la dimensión del espacio de entrada se reparte en la dimensión de la imagen más la dimensión del núcleo. Aplicado a la matriz de incidencia de un grafo cuenta las componentes conexas y los ciclos independientes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Interactive Linear Algebra (Margalit and Rabinoff): Subspaces",
+            "es": "Interactive Linear Algebra (Margalit y Rabinoff): Subespacios (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/subspaces.html"
+        },
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Basis and Dimension (with the rank theorem)",
+            "es": "Interactive Linear Algebra: Base y dimensión (con el teorema del rango) (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/dimension.html"
+        },
+        {
+          "label": {
+            "en": "Gilbert Strang, The Four Fundamental Subspaces: 4 Lines (MIT)",
+            "es": "Gilbert Strang, Los cuatro subespacios fundamentales: 4 líneas (MIT, en inglés)"
+          },
+          "url": "https://web.mit.edu/18.06/www/Essays/newpaper_ver3.pdf"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.06 Linear Algebra (Gilbert Strang)",
+            "es": "MIT OpenCourseWare 18.06 Álgebra lineal (Gilbert Strang, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these sets is a subspace of R^3?",
+            "es": "¿Cuál de estos conjuntos es un subespacio de R^3?"
+          },
+          "options": {
+            "en": [
+              "All vectors with `x - 2y + 3z = 0`",
+              "All vectors with `x - 2y + 3z = 1`",
+              "All vectors with `x ≥ 0`",
+              "All vectors on the x-axis or on the y-axis"
+            ],
+            "es": [
+              "Todos los vectores con `x - 2y + 3z = 0`",
+              "Todos los vectores con `x - 2y + 3z = 1`",
+              "Todos los vectores con `x ≥ 0`",
+              "Todos los vectores del eje x o del eje y"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A homogeneous equation describes a plane through the origin, which contains 0 and is closed under + and scaling. The shifted plane misses 0, the half-space fails scaling by -1, and the union of two axes fails addition: `(1,0,0) + (0,1,0)` is on neither axis.",
+            "es": "Una ecuación homogénea describe un plano que pasa por el origen, que contiene el 0 y es cerrado bajo la suma y el escalado. El plano desplazado no contiene el 0, el semiespacio falla al escalar por -1 y la unión de dos ejes falla la suma: `(1,0,0) + (0,1,0)` no está en ningún eje."
+          }
+        },
+        {
+          "question": {
+            "en": "`rref(A)` has pivots in columns 1 and 3. Which vectors form a basis of the column space of `A`?",
+            "es": "`rref(A)` tiene pivotes en las columnas 1 y 3. ¿Qué vectores forman una base del espacio columna de `A`?"
+          },
+          "options": {
+            "en": [
+              "The nonzero rows of `rref(A)`",
+              "Columns 1 and 3 of `rref(A)`",
+              "Columns 1 and 3 of the original `A`",
+              "Columns 2 and 4 of `A`, the free ones"
+            ],
+            "es": [
+              "Las filas no nulas de `rref(A)`",
+              "Las columnas 1 y 3 de `rref(A)`",
+              "Las columnas 1 y 3 de la `A` original",
+              "Las columnas 2 y 4 de `A`, las libres"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Row operations keep the dependencies between columns but change the columns themselves, so the pivot positions tell you WHICH columns to take, and you take them from `A`. The nonzero rows of `rref(A)` are a basis of the row space, not the column space.",
+            "es": "Las operaciones de fila conservan las dependencias entre columnas pero cambian las columnas mismas, así que las posiciones de los pivotes te dicen QUÉ columnas tomar, y las tomas de `A`. Las filas no nulas de `rref(A)` son una base del espacio fila, no del espacio columna."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4×6 matrix has rank 4. What is the dimension of its null space?",
+            "es": "Una matriz de 4×6 tiene rango 4. ¿Cuál es la dimensión de su espacio nulo?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "0",
+              "4",
+              "2"
+            ],
+            "es": [
+              "6",
+              "0",
+              "4",
+              "2"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Rank–nullity: `dim N(A) = n - r = 6 - 4 = 2`. There are 6 columns, 4 are pivot columns and 2 are free, and each free column gives one special solution.",
+            "es": "Rango y nulidad: `dim N(A) = n - r = 6 - 4 = 2`. Hay 6 columnas, 4 son columnas pivote y 2 son libres, y cada columna libre da una solución especial."
+          }
+        },
+        {
+          "question": {
+            "en": "For the same 4×6 matrix of rank 4, what is the dimension of the left null space `N(Aᵀ)`?",
+            "es": "Para la misma matriz de 4×6 de rango 4, ¿cuál es la dimensión del espacio nulo izquierdo `N(Aᵀ)`?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "0",
+              "4",
+              "6"
+            ],
+            "es": [
+              "2",
+              "0",
+              "4",
+              "6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`dim N(Aᵀ) = m - r = 4 - 4 = 0`. The rows are independent, so no combination of them cancels, and the column space is all of R^4: every `b` is reachable.",
+            "es": "`dim N(Aᵀ) = m - r = 4 - 4 = 0`. Las filas son independientes, así que ninguna combinación de ellas se anula, y el espacio columna es todo R^4: se alcanza cualquier `b`."
+          }
+        },
+        {
+          "question": {
+            "en": "`Ax = b` has a particular solution `x_p`. What is the complete set of solutions?",
+            "es": "`Ax = b` tiene una solución particular `x_p`. ¿Cuál es el conjunto completo de soluciones?"
+          },
+          "options": {
+            "en": [
+              "Only `x_p`, because solutions are unique",
+              "`x_p` plus any vector in `C(A)`",
+              "`x_p` plus any vector in `N(A)`",
+              "Any multiple of `x_p`"
+            ],
+            "es": [
+              "Solo `x_p`, porque las soluciones son únicas",
+              "`x_p` más cualquier vector de `C(A)`",
+              "`x_p` más cualquier vector de `N(A)`",
+              "Cualquier múltiplo de `x_p`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "If `Ax_p = b` and `An = 0`, then `A(x_p + n) = b`; conversely the difference of two solutions is in the null space. Multiples of `x_p` give `c·b`, which is a different right-hand side unless `c = 1`.",
+            "es": "Si `Ax_p = b` y `An = 0`, entonces `A(x_p + n) = b`; y al revés, la diferencia de dos soluciones está en el espacio nulo. Los múltiplos de `x_p` dan `c·b`, que es otro lado derecho salvo que `c = 1`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of subspaces of R^n is always orthogonal?",
+            "es": "¿Qué par de subespacios de R^n es siempre ortogonal?"
+          },
+          "options": {
+            "en": [
+              "The row space and the null space of `A`",
+              "The column space and the null space of `A`",
+              "The row space and the column space of `A`",
+              "The null space of `A` and the null space of `Aᵀ`"
+            ],
+            "es": [
+              "El espacio fila y el espacio nulo de `A`",
+              "El espacio columna y el espacio nulo de `A`",
+              "El espacio fila y el espacio columna de `A`",
+              "El espacio nulo de `A` y el espacio nulo de `Aᵀ`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`Ax = 0` says literally that every row of `A` has dot product 0 with `x`, so `x` is perpendicular to every combination of rows. The column space lives in R^m and the null space in R^n, so they are not even in the same space unless m = n.",
+            "es": "`Ax = 0` dice literalmente que cada fila de `A` tiene producto punto 0 con `x`, así que `x` es perpendicular a toda combinación de filas. El espacio columna vive en R^m y el espacio nulo en R^n, así que ni siquiera están en el mismo espacio salvo que m = n."
+          }
+        },
+        {
+          "question": {
+            "en": "The polynomials `1 + x`, `1 - x` and `x²` are written as coefficient vectors. What is the dimension of their span inside the polynomials of degree at most 2?",
+            "es": "Los polinomios `1 + x`, `1 - x` y `x²` se escriben como vectores de coeficientes. ¿Cuál es la dimensión de su espacio generado dentro de los polinomios de grado a lo sumo 2?"
+          },
+          "options": {
+            "en": [
+              "It cannot be computed because polynomials are not columns",
+              "2: `x²` is not a vector",
+              "1: they all have degree ≤ 2",
+              "3: they are a basis of all polynomials of degree ≤ 2"
+            ],
+            "es": [
+              "No se puede calcular porque los polinomios no son columnas",
+              "2: `x²` no es un vector",
+              "1: todos tienen grado ≤ 2",
+              "3: son una base de todos los polinomios de grado ≤ 2"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "As vectors they are `[1, 1, 0]`, `[1, -1, 0]` and `[0, 0, 1]`, which are independent (the matrix has determinant -2). Three independent vectors in a space of dimension 3 form a basis.",
+            "es": "Como vectores son `[1, 1, 0]`, `[1, -1, 0]` y `[0, 0, 1]`, que son independientes (la matriz tiene determinante -2). Tres vectores independientes en un espacio de dimensión 3 forman una base."
+          }
+        },
+        {
+          "question": {
+            "en": "A connected network has 6 nodes and 9 edges. How many independent loops does it have?",
+            "es": "Una red conexa tiene 6 nodos y 9 aristas. ¿Cuántos ciclos independientes tiene?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "4",
+              "9",
+              "15"
+            ],
+            "es": [
+              "3",
+              "4",
+              "9",
+              "15"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The incidence matrix is 9×6 with rank `6 - 1 = 5` (one connected piece). Loops are the left null space: `m - r = 9 - 5 = 4`. Euler's formula agrees: nodes - edges + loops = 6 - 9 + 4 = 1 piece.",
+            "es": "La matriz de incidencia es de 9×6 con rango `6 - 1 = 5` (una pieza conexa). Los ciclos son el espacio nulo izquierdo: `m - r = 9 - 5 = 4`. La fórmula de Euler coincide: nodos - aristas + ciclos = 6 - 9 + 4 = 1 pieza."
+          }
+        }
+      ]
+    },
+    "la-determinants-eigen": {
+      "minutes": 130,
+      "prerequisites": [
+        "la-vector-spaces"
+      ],
+      "whyItMatters": {
+        "en": "Earlier modules met determinants and eigenvalues on 2×2 matrices, where a formula does everything. Real problems are bigger: a Markov model of customers with ten states, a vibrating structure with hundreds of degrees of freedom, a recurrence that must be evaluated a million steps ahead. This module gives you the tools that scale and the theory behind them. Determinants are computed by elimination, not by cofactor formulas that explode as n!; eigenvalues come from the characteristic polynomial, and the eigenvectors either form a basis (and then `A = PDP⁻¹` makes powers, exponentials and long-run behaviour trivial) or they do not, which you can detect by comparing two multiplicities. Markov chains, PageRank, population models, Fibonacci-like recurrences and stability analysis of dynamical systems all rest on exactly these ideas.",
+        "es": "Los módulos anteriores vieron determinantes y valores propios en matrices de 2×2, donde una fórmula lo hace todo. Los problemas reales son más grandes: un modelo de Markov de clientes con diez estados, una estructura que vibra con cientos de grados de libertad, una recurrencia que hay que evaluar un millón de pasos adelante. Este módulo te da las herramientas que escalan y la teoría detrás de ellas. Los determinantes se calculan por eliminación, no con fórmulas de cofactores que explotan como n!; los valores propios salen del polinomio característico, y los vectores propios forman una base (y entonces `A = PDP⁻¹` vuelve triviales las potencias, las exponenciales y el comportamiento a largo plazo) o no la forman, cosa que detectas comparando dos multiplicidades. Las cadenas de Markov, PageRank, los modelos de población, las recurrencias tipo Fibonacci y el análisis de estabilidad de sistemas dinámicos se apoyan exactamente en estas ideas."
+      },
+      "objectives": {
+        "en": [
+          "Compute determinants of any size by elimination, tracking row swaps, and use the properties (row operations, `det(AB)`, `det(Aᵀ)`, `det(cA)`, triangular matrices) to reason without computing.",
+          "Expand a determinant by cofactors, build the adjugate inverse and solve small systems with Cramer's rule, and explain why these formulas are never used for large n.",
+          "Compute the characteristic polynomial of 3×3 and larger matrices exactly, find rational eigenvalues with multiplicity, and connect trace and determinant to the eigenvalues.",
+          "Find eigenspaces as null spaces of `A - λI`, compare algebraic and geometric multiplicity, and diagonalise a matrix as `A = PDP⁻¹` when it has enough eigenvectors.",
+          "Compute matrix powers by repeated squaring and through `PDᵏP⁻¹`, and analyse Markov chains: exact steady states and the rate of convergence set by the second eigenvalue."
+        ],
+        "es": [
+          "Calcular determinantes de cualquier tamaño por eliminación, llevando la cuenta de los intercambios de filas, y usar las propiedades (operaciones de fila, `det(AB)`, `det(Aᵀ)`, `det(cA)`, matrices triangulares) para razonar sin calcular.",
+          "Expandir un determinante por cofactores, construir la inversa con la adjunta y resolver sistemas pequeños con la regla de Cramer, y explicar por qué estas fórmulas nunca se usan para n grande.",
+          "Calcular exactamente el polinomio característico de matrices de 3×3 y mayores, encontrar valores propios racionales con su multiplicidad y relacionar la traza y el determinante con los valores propios.",
+          "Encontrar espacios propios como espacios nulos de `A - λI`, comparar la multiplicidad algebraica con la geométrica y diagonalizar una matriz como `A = PDP⁻¹` cuando tiene suficientes vectores propios.",
+          "Calcular potencias de matrices por cuadrados repetidos y mediante `PDᵏP⁻¹`, y analizar cadenas de Markov: estados estacionarios exactos y la velocidad de convergencia que fija el segundo valor propio."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "2×2 determinants and inverses, eigenvalues of 2×2 matrices and power iteration (Matrices, Eigenvectors and Applications modules)",
+          "Null spaces and bases from the Vector Spaces module, and Python recursion and `fractions.Fraction`"
+        ],
+        "es": [
+          "Determinantes e inversas de 2×2, valores propios de matrices de 2×2 e iteración de potencias (módulos Matrices y Vectores propios y aplicaciones)",
+          "Espacios nulos y bases del módulo Espacios vectoriales, y recursión en Python y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`det` is the signed volume scale factor. Swaps flip its sign, scaling a row scales it, adding a multiple of another row leaves it alone; so det = ±(product of pivots), computed in about n³/3 steps.",
+          "Cofactor expansion and Cramer's rule are exact formulas for theory and for 2×2 or 3×3 by hand, but they cost about n! operations; elimination is the algorithm.",
+          "The eigenvalues are the roots of `det(λI - A)`. Their sum is the trace and their product the determinant, and every matrix satisfies its own characteristic polynomial (Cayley–Hamilton).",
+          "`A` is diagonalisable exactly when, for every eigenvalue, the eigenspace dimension (geometric multiplicity) equals the root multiplicity (algebraic). Distinct eigenvalues always suffice; shears never do.",
+          "`Aᵏ = PDᵏP⁻¹`: each eigen-direction grows like λᵏ. In a Markov chain the eigenvalue 1 gives the steady state and the second-largest |λ| sets how fast every start forgets where it began."
+        ],
+        "es": [
+          "`det` es el factor de escala de volumen con signo. Los intercambios cambian su signo, escalar una fila lo escala, sumar un múltiplo de otra fila no lo cambia; así que det = ±(producto de los pivotes), calculado en unos n³/3 pasos.",
+          "La expansión por cofactores y la regla de Cramer son fórmulas exactas para la teoría y para 2×2 o 3×3 a mano, pero cuestan unas n! operaciones; la eliminación es el algoritmo.",
+          "Los valores propios son las raíces de `det(λI - A)`. Su suma es la traza y su producto el determinante, y toda matriz cumple su propio polinomio característico (Cayley–Hamilton).",
+          "`A` es diagonalizable exactamente cuando, para cada valor propio, la dimensión del espacio propio (multiplicidad geométrica) es igual a la multiplicidad como raíz (algebraica). Los valores propios distintos siempre alcanzan; las cizallas nunca.",
+          "`Aᵏ = PDᵏP⁻¹`: cada dirección propia crece como λᵏ. En una cadena de Markov el valor propio 1 da el estado estacionario y el segundo |λ| más grande fija qué tan rápido cualquier inicio olvida de dónde partió."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting to flip the sign of the determinant on each row swap, or scaling a pivot row to 1 during elimination and not multiplying the scale back in.",
+          "Computing determinants of 10×10 or larger matrices by cofactor expansion: 10! is more than 3.6 million terms, and 20! is out of reach for any computer.",
+          "Assuming a repeated eigenvalue means the matrix is not diagonalisable (the identity has λ = 1 repeated and is already diagonal), or that every matrix is diagonalisable (a shear is not).",
+          "Reading the steady state of a Markov chain from a ROW-stochastic matrix with column-vector code (or vice versa). Decide whether columns or rows sum to 1 and multiply on the matching side."
+        ],
+        "es": [
+          "Olvidar cambiar el signo del determinante en cada intercambio de filas, o escalar una fila pivote a 1 durante la eliminación y no volver a multiplicar por esa escala.",
+          "Calcular determinantes de matrices de 10×10 o más por expansión de cofactores: 10! son más de 3,6 millones de términos, y 20! está fuera del alcance de cualquier computadora.",
+          "Suponer que un valor propio repetido significa que la matriz no es diagonalizable (la identidad tiene λ = 1 repetido y ya es diagonal), o que toda matriz es diagonalizable (una cizalla no lo es).",
+          "Leer el estado estacionario de una cadena de Markov a partir de una matriz estocástica por FILAS con código para vectores columna (o al revés). Decide si suman 1 las columnas o las filas y multiplica por el lado correspondiente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute `det([[2, 1, 3], [0, 4, 1], [2, 5, 6]])` twice, once by cofactors along the first column and once by elimination, and check both with `det` from the examples.",
+          "Core: use the properties only (no full computation) to find `det(2A)`, `det(A⁻¹)`, `det(Aᵀ A)` and `det(A³)` for a 4×4 matrix with `det(A) = -3`. Then confirm with a random integer matrix scaled so its determinant is -3.",
+          "Core: compute the characteristic polynomial of `[[1, 2, 0], [2, 1, 0], [0, 0, 3]]` with `char_poly`, find its eigenvalues and eigenvectors, and diagonalise it. Which eigenvalue is repeated, and is the matrix still diagonalisable?",
+          "Core: modify the bike-share example so one station is an 'absorbing' repair shop (bikes that go there never leave). What happens to the steady state, and what does the eigenvalue 1 now mean?",
+          "Stretch: solve the recurrence `a(k+1) = a(k) + 6 a(k-1)` with `a(0) = 1`, `a(1) = 8` in closed form by diagonalising its 2×2 matrix, and check your formula against 30 iterations with integers."
+        ],
+        "es": [
+          "Calentamiento: a mano, calcula `det([[2, 1, 3], [0, 4, 1], [2, 5, 6]])` dos veces, una por cofactores a lo largo de la primera columna y otra por eliminación, y comprueba ambas con `det` de los ejemplos.",
+          "Núcleo: usa solo las propiedades (sin calcular todo) para encontrar `det(2A)`, `det(A⁻¹)`, `det(Aᵀ A)` y `det(A³)` para una matriz de 4×4 con `det(A) = -3`. Luego confírmalo con una matriz entera cualquiera escalada para que su determinante sea -3.",
+          "Núcleo: calcula el polinomio característico de `[[1, 2, 0], [2, 1, 0], [0, 0, 3]]` con `char_poly`, encuentra sus valores y vectores propios y diagonalízala. ¿Qué valor propio se repite y sigue siendo diagonalizable la matriz?",
+          "Núcleo: modifica el ejemplo de bicicletas compartidas para que una estación sea un taller 'absorbente' (las bicicletas que llegan ahí nunca salen). ¿Qué pasa con el estado estacionario y qué significa ahora el valor propio 1?",
+          "Extensión: resuelve la recurrencia `a(k+1) = a(k) + 6 a(k-1)` con `a(0) = 1`, `a(1) = 8` en forma cerrada diagonalizando su matriz de 2×2, y comprueba tu fórmula contra 30 iteraciones con enteros."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "During elimination on a 4×4 matrix you swap rows twice and get pivots 2, -1, 3 and 1/2. What is the determinant, and why does adding multiples of rows not appear in your calculation?",
+          "Why does Cramer's rule need n + 1 determinants, and why does that make it worse than elimination even if each determinant is computed by elimination?",
+          "A 3×3 matrix has eigenvalues 2, 2 and 7. What can you say about its trace and determinant, and what extra information do you need to decide whether it is diagonalisable?",
+          "In a Markov chain with eigenvalues 1, 0.9 and 0.2, roughly how many steps does it take for the distance to the steady state to shrink by a factor of 10, and which eigenvalue decides that?"
+        ],
+        "es": [
+          "Durante la eliminación de una matriz de 4×4 intercambias filas dos veces y obtienes los pivotes 2, -1, 3 y 1/2. ¿Cuál es el determinante, y por qué sumar múltiplos de filas no aparece en tu cálculo?",
+          "¿Por qué la regla de Cramer necesita n + 1 determinantes, y por qué eso la hace peor que la eliminación aunque cada determinante se calcule por eliminación?",
+          "Una matriz de 3×3 tiene valores propios 2, 2 y 7. ¿Qué puedes decir de su traza y su determinante, y qué información extra necesitas para decidir si es diagonalizable?",
+          "En una cadena de Markov con valores propios 1, 0,9 y 0,2, ¿cuántos pasos hacen falta, más o menos, para que la distancia al estado estacionario se reduzca 10 veces, y qué valor propio lo decide?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Properties of Determinants",
+            "es": "Propiedades de los determinantes"
+          },
+          "definition": {
+            "en": "The determinant is the unique function of square matrices that is 1 on the identity, flips sign when two rows are swapped and is linear in each row. Consequences: adding a multiple of one row to another leaves it unchanged, `det(AB) = det(A)det(B)`, `det(Aᵀ) = det(A)`, a triangular matrix has det = product of its diagonal, and `det(A) = 0` exactly when `A` is singular.",
+            "es": "El determinante es la única función de matrices cuadradas que vale 1 en la identidad, cambia de signo al intercambiar dos filas y es lineal en cada fila. Consecuencias: sumar a una fila un múltiplo de otra no lo cambia, `det(AB) = det(A)det(B)`, `det(Aᵀ) = det(A)`, una matriz triangular tiene det = producto de su diagonal, y `det(A) = 0` exactamente cuando `A` es singular."
+          }
+        },
+        {
+          "term": {
+            "en": "Cofactor Expansion and Cramer's Rule",
+            "es": "Expansión por cofactores y regla de Cramer"
+          },
+          "definition": {
+            "en": "Cofactor (Laplace) expansion writes `det(A) = Σⱼ a₁ⱼ C₁ⱼ` with cofactors `Cᵢⱼ = (-1)^(i+j) det(minor)`. The transposed cofactor matrix is the adjugate, and `A⁻¹ = adj(A)/det(A)`. Cramer's rule solves `Ax = b` with `xᵢ = det(Aᵢ)/det(A)`, where `Aᵢ` has column i replaced by `b`. Both are exact but cost about n! operations.",
+            "es": "La expansión por cofactores (de Laplace) escribe `det(A) = Σⱼ a₁ⱼ C₁ⱼ` con cofactores `Cᵢⱼ = (-1)^(i+j) det(menor)`. La matriz de cofactores transpuesta es la adjunta, y `A⁻¹ = adj(A)/det(A)`. La regla de Cramer resuelve `Ax = b` con `xᵢ = det(Aᵢ)/det(A)`, donde `Aᵢ` tiene la columna i reemplazada por `b`. Ambas son exactas pero cuestan unas n! operaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "The Characteristic Polynomial",
+            "es": "El polinomio característico"
+          },
+          "definition": {
+            "en": "For an n×n matrix, `p(λ) = det(λI - A)` is a polynomial of degree n whose roots are the eigenvalues, counted with algebraic multiplicity. Its coefficient of `λⁿ⁻¹` is minus the trace and its constant term is `(-1)ⁿ det(A)`. By the Cayley–Hamilton theorem, `p(A) = 0`.",
+            "es": "Para una matriz de n×n, `p(λ) = det(λI - A)` es un polinomio de grado n cuyas raíces son los valores propios, contados con su multiplicidad algebraica. Su coeficiente de `λⁿ⁻¹` es menos la traza y su término constante es `(-1)ⁿ det(A)`. Por el teorema de Cayley–Hamilton, `p(A) = 0`."
+          }
+        },
+        {
+          "term": {
+            "en": "Diagonalisation",
+            "es": "Diagonalización"
+          },
+          "definition": {
+            "en": "A matrix is diagonalisable when it has n linearly independent eigenvectors. Putting them as columns of `P` and the eigenvalues on the diagonal of `D` gives `A = PDP⁻¹`. This happens exactly when every eigenvalue's geometric multiplicity (dimension of `N(A - λI)`) equals its algebraic multiplicity; n distinct eigenvalues are enough.",
+            "es": "Una matriz es diagonalizable cuando tiene n vectores propios linealmente independientes. Ponerlos como columnas de `P` y los valores propios en la diagonal de `D` da `A = PDP⁻¹`. Esto ocurre exactamente cuando la multiplicidad geométrica de cada valor propio (dimensión de `N(A - λI)`) es igual a su multiplicidad algebraica; n valores propios distintos son suficientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Matrix Powers and Markov Chains",
+            "es": "Potencias de matrices y cadenas de Markov"
+          },
+          "definition": {
+            "en": "Powers `Aᵏ` describe k steps of a linear process. They can be computed with about log₂ k products by repeated squaring, or as `PDᵏP⁻¹`, which shows each eigen-direction scaling by λᵏ. A Markov matrix has nonnegative entries and columns summing to 1; it has eigenvalue 1, its eigenvector scaled to sum 1 is the steady state, and the second-largest |λ| sets the speed of convergence.",
+            "es": "Las potencias `Aᵏ` describen k pasos de un proceso lineal. Se pueden calcular con unos log₂ k productos por cuadrados repetidos, o como `PDᵏP⁻¹`, que muestra cada dirección propia escalándose por λᵏ. Una matriz de Markov tiene entradas no negativas y columnas que suman 1; tiene el valor propio 1, su vector propio escalado para sumar 1 es el estado estacionario, y el segundo |λ| más grande fija la velocidad de convergencia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Determinants, Definition and Properties",
+            "es": "Interactive Linear Algebra: Determinantes, definición y propiedades (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/determinants-definitions-properties.html"
+        },
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: The Characteristic Polynomial",
+            "es": "Interactive Linear Algebra: El polinomio característico (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/characteristic-polynomial.html"
+        },
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Diagonalization",
+            "es": "Interactive Linear Algebra: Diagonalización (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/diagonalization.html"
+        },
+        {
+          "label": {
+            "en": "Jim Hefferon, Linear Algebra (free textbook), chapters on determinants and similarity",
+            "es": "Jim Hefferon, Linear Algebra (libro gratuito), capítulos de determinantes y semejanza (en inglés)"
+          },
+          "url": "https://hefferon.net/linearalgebra/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Elimination on a 3×3 matrix needs one row swap and gives pivots 2, 3 and -1. What is the determinant?",
+            "es": "La eliminación en una matriz de 3×3 necesita un intercambio de filas y da los pivotes 2, 3 y -1. ¿Cuál es el determinante?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "-6",
+              "4",
+              "0, because a pivot is negative"
+            ],
+            "es": [
+              "6",
+              "-6",
+              "4",
+              "0, porque un pivote es negativo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The product of the pivots is `2 · 3 · (-1) = -6`, and one swap flips the sign: `det = +6`. Negative pivots are fine; only a missing pivot (a zero) makes the matrix singular.",
+            "es": "El producto de los pivotes es `2 · 3 · (-1) = -6`, y un intercambio cambia el signo: `det = +6`. Los pivotes negativos están bien; solo un pivote que falta (un cero) vuelve singular la matriz."
+          }
+        },
+        {
+          "question": {
+            "en": "`A` is 4×4 with `det(A) = 2`. What is `det(3A)`?",
+            "es": "`A` es de 4×4 con `det(A) = 2`. ¿Cuánto vale `det(3A)`?"
+          },
+          "options": {
+            "en": [
+              "18",
+              "6",
+              "24",
+              "162"
+            ],
+            "es": [
+              "18",
+              "6",
+              "24",
+              "162"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Multiplying the matrix by 3 multiplies each of the 4 rows by 3, and each row contributes a factor: `det(3A) = 3⁴ · 2 = 162`.",
+            "es": "Multiplicar la matriz por 3 multiplica cada una de las 4 filas por 3, y cada fila aporta un factor: `det(3A) = 3⁴ · 2 = 162`."
+          }
+        },
+        {
+          "question": {
+            "en": "Roughly how many terms does cofactor expansion produce for a 12×12 determinant?",
+            "es": "¿Aproximadamente cuántos términos produce la expansión por cofactores para un determinante de 12×12?"
+          },
+          "options": {
+            "en": [
+              "About 576 (12²)",
+              "About 479 million (12!)",
+              "About 1728 (12³)",
+              "About 576 thousand"
+            ],
+            "es": [
+              "Unos 576 (12²)",
+              "Unos 479 millones (12!)",
+              "Unos 1728 (12³)",
+              "Unos 576 mil"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Expanding along a row gives n determinants of size n - 1, recursively, so the work grows like n!. Elimination needs about n³/3 ≈ 576 multiplications for n = 12.",
+            "es": "Expandir a lo largo de una fila da n determinantes de tamaño n - 1, de forma recursiva, así que el trabajo crece como n!. La eliminación necesita unas n³/3 ≈ 576 multiplicaciones para n = 12."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3×3 matrix has trace 6 and eigenvalues 1 and 2 are known. What is the third eigenvalue, and what is the determinant?",
+            "es": "Una matriz de 3×3 tiene traza 6 y se conocen los valores propios 1 y 2. ¿Cuál es el tercer valor propio y cuál es el determinante?"
+          },
+          "options": {
+            "en": [
+              "3 and 3",
+              "3 and 6",
+              "6 and 12",
+              "It cannot be known without the matrix"
+            ],
+            "es": [
+              "3 y 3",
+              "3 y 6",
+              "6 y 12",
+              "No se puede saber sin la matriz"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The eigenvalues add up to the trace: `1 + 2 + λ = 6` gives `λ = 3`. The determinant is their product, `1 · 2 · 3 = 6`.",
+            "es": "Los valores propios suman la traza: `1 + 2 + λ = 6` da `λ = 3`. El determinante es su producto, `1 · 2 · 3 = 6`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which matrix is NOT diagonalisable?",
+            "es": "¿Qué matriz NO es diagonalizable?"
+          },
+          "options": {
+            "en": [
+              "`[[5, 1], [0, 3]]`",
+              "`[[5, 0], [0, 5]]`",
+              "`[[5, 1], [0, 5]]`",
+              "`[[1, 2], [2, 1]]`"
+            ],
+            "es": [
+              "`[[5, 1], [0, 3]]`",
+              "`[[5, 0], [0, 5]]`",
+              "`[[5, 1], [0, 5]]`",
+              "`[[1, 2], [2, 1]]`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`[[5, 1], [0, 5]]` has λ = 5 twice but `A - 5I = [[0, 1], [0, 0]]` has a one-dimensional null space: only one eigenvector direction. `5I` is already diagonal, `[[5, 1], [0, 3]]` has distinct eigenvalues and the symmetric matrix is always diagonalisable.",
+            "es": "`[[5, 1], [0, 5]]` tiene λ = 5 dos veces pero `A - 5I = [[0, 1], [0, 0]]` tiene un espacio nulo de dimensión uno: una sola dirección propia. `5I` ya es diagonal, `[[5, 1], [0, 3]]` tiene valores propios distintos y la matriz simétrica siempre es diagonalizable."
+          }
+        },
+        {
+          "question": {
+            "en": "`A = PDP⁻¹` with `D = diag(2, 0.5)`. What happens to `A¹⁰⁰ x` for a typical `x`?",
+            "es": "`A = PDP⁻¹` con `D = diag(2, 0,5)`. ¿Qué le pasa a `A¹⁰⁰ x` para un `x` típico?"
+          },
+          "options": {
+            "en": [
+              "It grows like 2¹⁰⁰ along the first eigenvector; the other component vanishes",
+              "It shrinks to zero",
+              "It stays the same size",
+              "It oscillates between the two eigenvectors"
+            ],
+            "es": [
+              "Crece como 2¹⁰⁰ a lo largo del primer vector propio; la otra componente desaparece",
+              "Se reduce a cero",
+              "Se queda del mismo tamaño",
+              "Oscila entre los dos vectores propios"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Write `x = c₁v₁ + c₂v₂`; then `A¹⁰⁰x = c₁2¹⁰⁰v₁ + c₂0.5¹⁰⁰v₂`. Unless `c₁ = 0`, the first term dominates completely, which is also why power iteration works.",
+            "es": "Escribe `x = c₁v₁ + c₂v₂`; entonces `A¹⁰⁰x = c₁2¹⁰⁰v₁ + c₂0,5¹⁰⁰v₂`. Salvo que `c₁ = 0`, el primer término domina por completo, y por eso también funciona la iteración de potencias."
+          }
+        },
+        {
+          "question": {
+            "en": "How many matrix products does repeated squaring need to compute `A¹⁰²⁴`?",
+            "es": "¿Cuántos productos de matrices necesita el método de cuadrados repetidos para calcular `A¹⁰²⁴`?"
+          },
+          "options": {
+            "en": [
+              "512",
+              "1023",
+              "About 32",
+              "About 10"
+            ],
+            "es": [
+              "512",
+              "1023",
+              "Unos 32",
+              "Unos 10"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`1024 = 2¹⁰`, so squaring ten times gives `A², A⁴, ..., A¹⁰²⁴`. In general about `2·log₂ k` products are enough, instead of `k - 1`.",
+            "es": "`1024 = 2¹⁰`, así que elevar al cuadrado diez veces da `A², A⁴, ..., A¹⁰²⁴`. En general bastan unos `2·log₂ k` productos, en lugar de `k - 1`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does every Markov matrix (nonnegative entries, columns summing to 1) have the eigenvalue 1?",
+            "es": "¿Por qué toda matriz de Markov (entradas no negativas, columnas que suman 1) tiene el valor propio 1?"
+          },
+          "options": {
+            "en": [
+              "Because `[1, 1, ..., 1]` times the matrix gives `[1, 1, ..., 1]`, so 1 is an eigenvalue of `Mᵀ`, and `M` and `Mᵀ` share eigenvalues",
+              "Because its diagonal entries are all 1",
+              "Because its determinant is always 1",
+              "Because it is symmetric"
+            ],
+            "es": [
+              "Porque `[1, 1, ..., 1]` por la matriz da `[1, 1, ..., 1]`, así que 1 es valor propio de `Mᵀ`, y `M` y `Mᵀ` comparten valores propios",
+              "Porque todas sus entradas diagonales son 1",
+              "Porque su determinante siempre es 1",
+              "Porque es simétrica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Columns summing to 1 means the all-ones row vector is a left eigenvector with eigenvalue 1. A matrix and its transpose have the same characteristic polynomial, so 1 is also an eigenvalue of `M`; its eigenvector is the steady state.",
+            "es": "Que las columnas sumen 1 significa que el vector fila de unos es un vector propio izquierdo con valor propio 1. Una matriz y su transpuesta tienen el mismo polinomio característico, así que 1 también es valor propio de `M`; su vector propio es el estado estacionario."
+          }
+        }
+      ]
+    },
+    "la-orthogonality": {
+      "minutes": 125,
+      "prerequisites": [
+        "la-determinants-eigen"
+      ],
+      "whyItMatters": {
+        "en": "Perpendicular directions are the most convenient coordinates there are: coordinates in an orthonormal basis are just dot products, lengths are preserved, and errors are never amplified. That is why orthogonality is everywhere in computing. Least squares (linear regression, sensor calibration, GPS) is a projection onto a column space; signal processing writes signals in orthogonal bases such as Fourier and wavelets; graphics and robotics keep rotation matrices orthogonal; and numerical libraries solve regression with QR factorisations because the normal equations silently throw away half the digits. This module builds the projection picture exactly with fractions and then shows, with real floating-point output, which algorithms survive contact with rounding.",
+        "es": "Las direcciones perpendiculares son las coordenadas más cómodas que existen: las coordenadas en una base ortonormal son solo productos punto, las longitudes se conservan y los errores nunca se amplifican. Por eso la ortogonalidad está en todas partes en computación. Los mínimos cuadrados (regresión lineal, calibración de sensores, GPS) son una proyección sobre un espacio columna; el procesamiento de señales escribe las señales en bases ortogonales como Fourier y wavelets; los gráficos y la robótica mantienen ortogonales las matrices de rotación; y las bibliotecas numéricas resuelven la regresión con factorizaciones QR porque las ecuaciones normales tiran en silencio la mitad de los dígitos. Este módulo construye la imagen de la proyección de forma exacta con fracciones y luego muestra, con salidas reales de punto flotante, qué algoritmos sobreviven al redondeo."
+      },
+      "objectives": {
+        "en": [
+          "Use inner products other than the dot product (weighted, and integrals of polynomials), check Cauchy–Schwarz, and compute the orthogonal complement of a subspace as a null space.",
+          "Build the projection matrix `P = A(AᵀA)⁻¹Aᵀ`, verify `P² = P` and `Pᵀ = P`, and split any vector into a projection plus a perpendicular error.",
+          "Run Gram–Schmidt exactly and in floating point, and explain why the modified version keeps orthogonality on nearly dependent vectors when the classical one loses it.",
+          "Factor `A = QR`, use `QᵀQ = I`, recognise orthogonal matrices (rotations, permutations, reflections) and build a Householder reflection.",
+          "Solve least-squares problems exactly and with QR, check that the residual is orthogonal to the columns, and explain why the normal equations lose accuracy on ill-conditioned data."
+        ],
+        "es": [
+          "Usar productos internos distintos del producto punto (ponderados, e integrales de polinomios), comprobar Cauchy–Schwarz y calcular el complemento ortogonal de un subespacio como un espacio nulo.",
+          "Construir la matriz de proyección `P = A(AᵀA)⁻¹Aᵀ`, verificar `P² = P` y `Pᵀ = P`, y separar cualquier vector en una proyección más un error perpendicular.",
+          "Ejecutar Gram–Schmidt de forma exacta y en punto flotante, y explicar por qué la versión modificada conserva la ortogonalidad con vectores casi dependientes cuando la clásica la pierde.",
+          "Factorizar `A = QR`, usar `QᵀQ = I`, reconocer matrices ortogonales (rotaciones, permutaciones, reflexiones) y construir una reflexión de Householder.",
+          "Resolver problemas de mínimos cuadrados de forma exacta y con QR, comprobar que el residuo es ortogonal a las columnas y explicar por qué las ecuaciones normales pierden precisión con datos mal condicionados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Dot products and projection onto a line, least squares with the normal equations, and the four fundamental subspaces (Vectors, Systems of Equations and Vector Spaces modules)",
+          "Python floats, `math.sqrt` and `math.fsum`, and `fractions.Fraction`"
+        ],
+        "es": [
+          "Productos punto y proyección sobre una recta, mínimos cuadrados con las ecuaciones normales y los cuatro subespacios fundamentales (módulos Vectores, Sistemas de ecuaciones y Espacios vectoriales)",
+          "Flotantes de Python, `math.sqrt` y `math.fsum`, y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An inner product is any symmetric, linear, positive pairing `<u, v>`; it defines lengths and angles. The orthogonal complement of a span is the null space of the matrix whose rows span it, and dimensions add to n.",
+          "Projecting `b` onto `C(A)` gives `p = A x̂` with `AᵀA x̂ = Aᵀb`; the error `e = b - p` is perpendicular to every column. Projection matrices satisfy `P² = P = Pᵀ`, and `I - P` projects onto the complement.",
+          "Gram–Schmidt subtracts from each vector its components along the earlier ones. In floating point, use the modified version (subtract from the current vector), or better, Householder.",
+          "`A = QR` with orthonormal columns in `Q` and triangular `R`. Orthogonal matrices preserve lengths, angles and condition, and their inverse is their transpose.",
+          "Least squares via QR solves `R x = Qᵀ b` and works with `A`'s condition number; the normal equations work with its square and can lose all the digits a QR solution keeps."
+        ],
+        "es": [
+          "Un producto interno es cualquier emparejamiento `<u, v>` simétrico, lineal y positivo; define longitudes y ángulos. El complemento ortogonal de un espacio generado es el espacio nulo de la matriz cuyas filas lo generan, y las dimensiones suman n.",
+          "Proyectar `b` sobre `C(A)` da `p = A x̂` con `AᵀA x̂ = Aᵀb`; el error `e = b - p` es perpendicular a cada columna. Las matrices de proyección cumplen `P² = P = Pᵀ`, e `I - P` proyecta sobre el complemento.",
+          "Gram–Schmidt le resta a cada vector sus componentes en las direcciones anteriores. En punto flotante usa la versión modificada (restar al vector actual), o mejor aún, Householder.",
+          "`A = QR` con columnas ortonormales en `Q` y `R` triangular. Las matrices ortogonales conservan longitudes, ángulos y condicionamiento, y su inversa es su transpuesta.",
+          "Los mínimos cuadrados con QR resuelven `R x = Qᵀ b` y trabajan con el número de condición de `A`; las ecuaciones normales trabajan con su cuadrado y pueden perder todos los dígitos que conserva una solución por QR."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forming `(AᵀA)⁻¹` explicitly to project or to fit. It is slow, it squares the condition number, and it fails when the columns are dependent; solve with QR or `lstsq` instead.",
+          "Forgetting to normalise in Gram–Schmidt, then using `qᵢ · b` as a coordinate. Coordinates are dot products only in an ORTHONORMAL basis; for merely orthogonal vectors divide by `qᵢ · qᵢ`.",
+          "Using classical Gram–Schmidt on nearly dependent columns and trusting `QᵀQ = I`. Check the orthogonality you actually got, or use modified Gram–Schmidt or Householder.",
+          "Calling any matrix with perpendicular columns 'orthogonal'. An orthogonal matrix needs orthonormal columns AND must be square; a tall `Q` has `QᵀQ = I` but `QQᵀ` is only a projection."
+        ],
+        "es": [
+          "Formar `(AᵀA)⁻¹` explícitamente para proyectar o ajustar. Es lento, eleva al cuadrado el número de condición y falla cuando las columnas son dependientes; resuelve con QR o `lstsq`.",
+          "Olvidar normalizar en Gram–Schmidt y luego usar `qᵢ · b` como coordenada. Las coordenadas son productos punto solo en una base ORTONORMAL; para vectores solo ortogonales divide entre `qᵢ · qᵢ`.",
+          "Usar Gram–Schmidt clásico con columnas casi dependientes y confiar en `QᵀQ = I`. Comprueba la ortogonalidad que obtuviste de verdad, o usa Gram–Schmidt modificado o Householder.",
+          "Llamar 'ortogonal' a cualquier matriz con columnas perpendiculares. Una matriz ortogonal necesita columnas ortonormales Y debe ser cuadrada; una `Q` alta cumple `QᵀQ = I` pero `QQᵀ` es solo una proyección."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, project `b = [1, 2, 3]` onto the line through `a = [1, 1, 1]`, write `b = p + e`, and check `a · e = 0`. Then build the 3×3 projection matrix `aaᵀ/aᵀa` and confirm `P² = P`.",
+          "Core: with the polynomial inner product from the examples, run Gram–Schmidt on `1, x, x², x³` over [-1, 1] with fractions. Scale the results so they equal 1 at x = 1 and compare with the Legendre polynomials.",
+          "Core: write `qr_householder(A)` that zeroes each column below the diagonal with a reflection `I - 2vvᵀ/vᵀv`, and compare its `QᵀQ` with modified Gram–Schmidt on the nearly dependent vectors from the Gram–Schmidt example.",
+          "Core: fit a cubic to the flat-price data of the main program using the age column twice (age and age²) and compare R² and the coefficients. Does the extra column help or overfit?",
+          "Stretch: weighted least squares: give the last three flats weight 4 (they are more reliable). Minimise `Σ wᵢ rᵢ²` by scaling row i of `A` and `b` by `√wᵢ` and solving with QR, and explain how the fit changes."
+        ],
+        "es": [
+          "Calentamiento: a mano, proyecta `b = [1, 2, 3]` sobre la recta que pasa por `a = [1, 1, 1]`, escribe `b = p + e` y comprueba `a · e = 0`. Luego construye la matriz de proyección de 3×3 `aaᵀ/aᵀa` y confirma `P² = P`.",
+          "Núcleo: con el producto interno de polinomios de los ejemplos, ejecuta Gram–Schmidt sobre `1, x, x², x³` en [-1, 1] con fracciones. Escala los resultados para que valgan 1 en x = 1 y compáralos con los polinomios de Legendre.",
+          "Núcleo: escribe `qr_householder(A)` que anule cada columna debajo de la diagonal con una reflexión `I - 2vvᵀ/vᵀv`, y compara su `QᵀQ` con Gram–Schmidt modificado sobre los vectores casi dependientes del ejemplo de Gram–Schmidt.",
+          "Núcleo: ajusta un modelo a los precios de departamentos del programa principal usando la antigüedad dos veces (antigüedad y antigüedad²) y compara el R² y los coeficientes. ¿La columna extra ayuda o sobreajusta?",
+          "Extensión: mínimos cuadrados ponderados: dale peso 4 a los últimos tres departamentos (son más confiables). Minimiza `Σ wᵢ rᵢ²` escalando la fila i de `A` y de `b` por `√wᵢ` y resolviendo con QR, y explica cómo cambia el ajuste."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the error vector `e = b - p` of a least-squares fit perpendicular to every column of `A`, and why does that give the normal equations?",
+          "A projection matrix `P` onto a plane in R^3 has which eigenvalues, and what are the corresponding eigenvectors?",
+          "What is the difference between classical and modified Gram–Schmidt, and why does it matter only in floating point?",
+          "If `κ(A) = 10⁶` and you work with about 16 significant digits, roughly how many correct digits can you expect from the normal equations, and from QR?"
+        ],
+        "es": [
+          "¿Por qué el vector de error `e = b - p` de un ajuste por mínimos cuadrados es perpendicular a cada columna de `A`, y por qué eso da las ecuaciones normales?",
+          "Una matriz de proyección `P` sobre un plano de R^3, ¿qué valores propios tiene y cuáles son los vectores propios correspondientes?",
+          "¿Cuál es la diferencia entre Gram–Schmidt clásico y modificado, y por qué importa solo en punto flotante?",
+          "Si `κ(A) = 10⁶` y trabajas con unas 16 cifras significativas, ¿cuántas cifras correctas puedes esperar más o menos de las ecuaciones normales, y de QR?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Inner Products and Orthogonal Complements",
+            "es": "Productos internos y complementos ortogonales"
+          },
+          "definition": {
+            "en": "An inner product `<u, v>` is symmetric, linear in each argument and positive (`<v, v> > 0` for `v ≠ 0`); it defines length `√<v, v>` and orthogonality `<u, v> = 0`. Examples are the dot product, weighted sums `Σ wᵢuᵢvᵢ` and `∫ p(x)q(x) dx` for functions. The orthogonal complement `W⊥` is the set of vectors orthogonal to all of `W`; `dim W + dim W⊥ = n`.",
+            "es": "Un producto interno `<u, v>` es simétrico, lineal en cada argumento y positivo (`<v, v> > 0` para `v ≠ 0`); define la longitud `√<v, v>` y la ortogonalidad `<u, v> = 0`. Ejemplos son el producto punto, las sumas ponderadas `Σ wᵢuᵢvᵢ` y `∫ p(x)q(x) dx` para funciones. El complemento ortogonal `W⊥` es el conjunto de vectores ortogonales a todo `W`; `dim W + dim W⊥ = n`."
+          }
+        },
+        {
+          "term": {
+            "en": "Projections onto Subspaces",
+            "es": "Proyecciones sobre subespacios"
+          },
+          "definition": {
+            "en": "The projection of `b` onto the column space of `A` (independent columns) is `p = A(AᵀA)⁻¹Aᵀb = Pb`, the closest point of `C(A)` to `b`. The error `b - p` lies in the left null space. A projection matrix is symmetric and idempotent (`P² = P`), its eigenvalues are 1 and 0, and its trace equals its rank.",
+            "es": "La proyección de `b` sobre el espacio columna de `A` (columnas independientes) es `p = A(AᵀA)⁻¹Aᵀb = Pb`, el punto de `C(A)` más cercano a `b`. El error `b - p` está en el espacio nulo izquierdo. Una matriz de proyección es simétrica e idempotente (`P² = P`), sus valores propios son 1 y 0, y su traza es igual a su rango."
+          }
+        },
+        {
+          "term": {
+            "en": "Gram–Schmidt",
+            "es": "Gram–Schmidt"
+          },
+          "definition": {
+            "en": "Gram–Schmidt turns independent vectors `a₁, ..., aₖ` into orthogonal (or orthonormal) vectors `q₁, ..., qₖ` with the same span at every step, by subtracting from each vector its projections onto the previous `q`s. The modified variant subtracts each projection from the partly reduced vector, which is mathematically identical but much more stable in floating point.",
+            "es": "Gram–Schmidt convierte vectores independientes `a₁, ..., aₖ` en vectores ortogonales (u ortonormales) `q₁, ..., qₖ` con el mismo espacio generado en cada paso, restando a cada vector sus proyecciones sobre las `q` anteriores. La variante modificada resta cada proyección del vector ya parcialmente reducido, lo que es matemáticamente idéntico pero mucho más estable en punto flotante."
+          }
+        },
+        {
+          "term": {
+            "en": "QR Factorisation and Orthogonal Matrices",
+            "es": "Factorización QR y matrices ortogonales"
+          },
+          "definition": {
+            "en": "Every matrix with independent columns factors as `A = QR`, with orthonormal columns in `Q` (`QᵀQ = I`) and an upper triangular `R` holding the Gram–Schmidt coefficients. A square `Q` with `QᵀQ = I` is an orthogonal matrix: rotations, reflections and permutations; it preserves lengths and angles, has `det = ±1` and `Q⁻¹ = Qᵀ`. Libraries compute QR with Householder reflections.",
+            "es": "Toda matriz con columnas independientes se factoriza como `A = QR`, con columnas ortonormales en `Q` (`QᵀQ = I`) y una `R` triangular superior con los coeficientes de Gram–Schmidt. Una `Q` cuadrada con `QᵀQ = I` es una matriz ortogonal: rotaciones, reflexiones y permutaciones; conserva longitudes y ángulos, tiene `det = ±1` y `Q⁻¹ = Qᵀ`. Las bibliotecas calculan QR con reflexiones de Householder."
+          }
+        },
+        {
+          "term": {
+            "en": "Least Squares in Depth",
+            "es": "Mínimos cuadrados a fondo"
+          },
+          "definition": {
+            "en": "The least-squares solution `x̂` of an overdetermined `Ax = b` minimises `|Ax - b|²`; it solves the normal equations `AᵀAx̂ = Aᵀb`, or equivalently `Rx̂ = Qᵀb` with `A = QR`. The QR route depends on the condition number `κ(A)`, the normal equations on `κ(A)²`, so QR (or the SVD) is the numerically reliable method.",
+            "es": "La solución por mínimos cuadrados `x̂` de un sistema sobredeterminado `Ax = b` minimiza `|Ax - b|²`; resuelve las ecuaciones normales `AᵀAx̂ = Aᵀb`, o de forma equivalente `Rx̂ = Qᵀb` con `A = QR`. El camino por QR depende del número de condición `κ(A)`, las ecuaciones normales de `κ(A)²`, así que QR (o la SVD) es el método numéricamente confiable."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Orthogonal Complements",
+            "es": "Interactive Linear Algebra: Complementos ortogonales (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/orthogonal-complements.html"
+        },
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Orthogonal Projection",
+            "es": "Interactive Linear Algebra: Proyección ortogonal (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/projections.html"
+        },
+        {
+          "label": {
+            "en": "Interactive Linear Algebra: Orthogonal Sets and Gram–Schmidt",
+            "es": "Interactive Linear Algebra: Conjuntos ortogonales y Gram–Schmidt (en inglés)"
+          },
+          "url": "https://textbooks.math.gatech.edu/ila/orthogonal-sets.html"
+        },
+        {
+          "label": {
+            "en": "Boyd and Vandenberghe, Introduction to Applied Linear Algebra (VMLS), free book: QR and least squares",
+            "es": "Boyd y Vandenberghe, Introduction to Applied Linear Algebra (VMLS), libro gratuito: QR y mínimos cuadrados (en inglés)"
+          },
+          "url": "https://web.stanford.edu/~boyd/vmls/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With the inner product `<u, v> = u₁v₁ + 4u₂v₂`, which vector is orthogonal to `[4, 1]`?",
+            "es": "Con el producto interno `<u, v> = u₁v₁ + 4u₂v₂`, ¿qué vector es ortogonal a `[4, 1]`?"
+          },
+          "options": {
+            "en": [
+              "`[1, -1]`",
+              "`[1, -4]`",
+              "`[-1, 4]`",
+              "`[4, -1]`"
+            ],
+            "es": [
+              "`[1, -1]`",
+              "`[1, -4]`",
+              "`[-1, 4]`",
+              "`[4, -1]`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`<[4, 1], [1, -1]> = 4·1 + 4·(1·(-1)) = 0`. With the plain dot product the answer would be `[1, -4]`, which shows that orthogonality depends on the inner product.",
+            "es": "`<[4, 1], [1, -1]> = 4·1 + 4·(1·(-1)) = 0`. Con el producto punto común la respuesta sería `[1, -4]`, lo que muestra que la ortogonalidad depende del producto interno."
+          }
+        },
+        {
+          "question": {
+            "en": "`W` is a 2-dimensional subspace of R^5. What is the dimension of `W⊥`?",
+            "es": "`W` es un subespacio de dimensión 2 de R^5. ¿Cuál es la dimensión de `W⊥`?"
+          },
+          "options": {
+            "en": [
+              "It depends on the vectors that span W",
+              "2",
+              "5",
+              "3"
+            ],
+            "es": [
+              "Depende de los vectores que generan W",
+              "2",
+              "5",
+              "3"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`W⊥` is the null space of a 2×5 matrix of rank 2, so its dimension is `5 - 2 = 3`. In general `dim W + dim W⊥ = n`.",
+            "es": "`W⊥` es el espacio nulo de una matriz de 2×5 de rango 2, así que su dimensión es `5 - 2 = 3`. En general `dim W + dim W⊥ = n`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property does EVERY orthogonal projection matrix `P` have?",
+            "es": "¿Qué propiedad tiene TODA matriz de proyección ortogonal `P`?"
+          },
+          "options": {
+            "en": [
+              "`P² = P` and `Pᵀ = P`",
+              "`P` is invertible",
+              "`det(P) = 1`",
+              "`PᵀP = I`"
+            ],
+            "es": [
+              "`P² = P` y `Pᵀ = P`",
+              "`P` es invertible",
+              "`det(P) = 1`",
+              "`PᵀP = I`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Projecting twice is the same as projecting once, and orthogonal projections are symmetric. Unless it projects onto the whole space, `P` destroys the complement, so it is singular, its determinant is 0 and `PᵀP = P ≠ I`.",
+            "es": "Proyectar dos veces es lo mismo que proyectar una vez, y las proyecciones ortogonales son simétricas. Salvo que proyecte sobre todo el espacio, `P` destruye el complemento, así que es singular, su determinante es 0 y `PᵀP = P ≠ I`."
+          }
+        },
+        {
+          "question": {
+            "en": "In Gram–Schmidt, `a₁ = [1, 1]` and `a₂ = [1, 0]`. What is the second orthogonal vector before normalising?",
+            "es": "En Gram–Schmidt, `a₁ = [1, 1]` y `a₂ = [1, 0]`. ¿Cuál es el segundo vector ortogonal antes de normalizar?"
+          },
+          "options": {
+            "en": [
+              "`[0, -1]`",
+              "`[1, -1]/2` normalised to `[0.707, -0.707]`",
+              "`[1/2, -1/2]`",
+              "`[1, 0]`"
+            ],
+            "es": [
+              "`[0, -1]`",
+              "`[1, -1]/2` normalizado a `[0,707, -0,707]`",
+              "`[1/2, -1/2]`",
+              "`[1, 0]`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Subtract the projection: `a₂ - (a₂·a₁ / a₁·a₁) a₁ = [1, 0] - (1/2)[1, 1] = [1/2, -1/2]`, which is perpendicular to `[1, 1]`. The question asked for the vector before normalising.",
+            "es": "Resta la proyección: `a₂ - (a₂·a₁ / a₁·a₁) a₁ = [1, 0] - (1/2)[1, 1] = [1/2, -1/2]`, que es perpendicular a `[1, 1]`. La pregunta pedía el vector antes de normalizar."
+          }
+        },
+        {
+          "question": {
+            "en": "`A = QR` with `A` 100×3. What are the shapes of `Q` and `R` in the reduced factorisation?",
+            "es": "`A = QR` con `A` de 100×3. ¿Qué formas tienen `Q` y `R` en la factorización reducida?"
+          },
+          "options": {
+            "en": [
+              "`Q` is 100×3, `R` is 3×3 diagonal",
+              "`Q` is 3×3, `R` is 3×100",
+              "`Q` is 100×100, `R` is 100×3 diagonal",
+              "`Q` is 100×3, `R` is 3×3 upper triangular"
+            ],
+            "es": [
+              "`Q` es de 100×3, `R` es de 3×3 diagonal",
+              "`Q` es de 3×3, `R` es de 3×100",
+              "`Q` es de 100×100, `R` es de 100×3 diagonal",
+              "`Q` es de 100×3, `R` es de 3×3 triangular superior"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`Q` has one orthonormal column per column of `A`, and `R` records how each column of `A` is built from the first ones, so it is square and upper triangular. It is diagonal only if the columns of `A` were already orthogonal.",
+            "es": "`Q` tiene una columna ortonormal por cada columna de `A`, y `R` registra cómo se construye cada columna de `A` con las primeras, así que es cuadrada y triangular superior. Solo es diagonal si las columnas de `A` ya eran ortogonales."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these matrices is orthogonal?",
+            "es": "¿Cuál de estas matrices es ortogonal?"
+          },
+          "options": {
+            "en": [
+              "`[[1, 1], [-1, 1]]`",
+              "`[[0.6, -0.8], [0.8, 0.6]]`",
+              "`[[2, 0], [0, 0.5]]`",
+              "`[[1, 0], [1, 1]]`"
+            ],
+            "es": [
+              "`[[1, 1], [-1, 1]]`",
+              "`[[0,6, -0,8], [0,8, 0,6]]`",
+              "`[[2, 0], [0, 0,5]]`",
+              "`[[1, 0], [1, 1]]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Its columns are perpendicular and have length 1 (`0.36 + 0.64 = 1`): it is a rotation. `[[1, 1], [-1, 1]]` has perpendicular columns of length √2, so it also scales; the other two change lengths.",
+            "es": "Sus columnas son perpendiculares y tienen longitud 1 (`0,36 + 0,64 = 1`): es una rotación. `[[1, 1], [-1, 1]]` tiene columnas perpendiculares de longitud √2, así que además escala; las otras dos cambian las longitudes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do numerical libraries prefer QR over the normal equations for least squares?",
+            "es": "¿Por qué las bibliotecas numéricas prefieren QR sobre las ecuaciones normales para los mínimos cuadrados?"
+          },
+          "options": {
+            "en": [
+              "The normal equations only work for square matrices",
+              "QR gives a different, better-fitting answer",
+              "Forming `AᵀA` squares the condition number, so rounding errors are amplified far more",
+              "QR does not need the matrix `A`"
+            ],
+            "es": [
+              "Las ecuaciones normales solo funcionan con matrices cuadradas",
+              "QR da una respuesta distinta que ajusta mejor",
+              "Formar `AᵀA` eleva al cuadrado el número de condición, así que los errores de redondeo se amplifican mucho más",
+              "QR no necesita la matriz `A`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "In exact arithmetic both give the same `x̂`. In floating point, `κ(AᵀA) = κ(A)²`, so with `κ(A) = 10⁷` the normal equations can lose about 14 of 16 digits while QR loses about 7, as the example with times near 1000 shows.",
+            "es": "En aritmética exacta ambas dan el mismo `x̂`. En punto flotante, `κ(AᵀA) = κ(A)²`, así que con `κ(A) = 10⁷` las ecuaciones normales pueden perder unas 14 de 16 cifras mientras QR pierde unas 7, como muestra el ejemplo con tiempos cerca de 1000."
+          }
+        },
+        {
+          "question": {
+            "en": "At the least-squares solution, what is `Aᵀ(b - Ax̂)`?",
+            "es": "En la solución por mínimos cuadrados, ¿cuánto vale `Aᵀ(b - Ax̂)`?"
+          },
+          "options": {
+            "en": [
+              "The zero vector",
+              "`b`",
+              "The sum of squared errors",
+              "`x̂`"
+            ],
+            "es": [
+              "El vector cero",
+              "`b`",
+              "La suma de errores al cuadrado",
+              "`x̂`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "That is exactly the normal equations rewritten: the residual is orthogonal to every column of `A`, so all its dot products with the columns vanish. The exact example prints `[0, 0, 0]`.",
+            "es": "Son exactamente las ecuaciones normales reescritas: el residuo es ortogonal a cada columna de `A`, así que todos sus productos punto con las columnas se anulan. El ejemplo exacto imprime `[0, 0, 0]`."
+          }
+        }
+      ]
+    },
+    "la-svd-decompositions": {
+      "minutes": 135,
+      "prerequisites": [
+        "la-orthogonality"
+      ],
+      "whyItMatters": {
+        "en": "Almost every serious numerical computation starts by factoring a matrix. Solvers factor `A = LU` once and reuse it; optimisation and statistics factor covariance and Hessian matrices with Cholesky because they are symmetric positive definite; physics and machine learning diagonalise symmetric matrices with orthogonal eigenvectors (the spectral theorem); and the singular value decomposition, which works for every matrix, is the tool behind PCA, recommender systems, latent semantic analysis, image and video compression, noise reduction, pseudo-inverses and the numerical rank of a dataset. This capstone module puts the whole course together: eigenvalues, orthogonality, projections and least squares all reappear inside these factorisations, and you finish by compressing a real image with your own SVD.",
+        "es": "Casi todo cálculo numérico serio empieza factorizando una matriz. Los resolvedores factorizan `A = LU` una vez y la reutilizan; la optimización y la estadística factorizan matrices de covarianza y hessianas con Cholesky porque son simétricas definidas positivas; la física y el aprendizaje automático diagonalizan matrices simétricas con vectores propios ortogonales (el teorema espectral); y la descomposición en valores singulares, que funciona con cualquier matriz, es la herramienta detrás de PCA, los sistemas de recomendación, el análisis semántico latente, la compresión de imágenes y video, la reducción de ruido, las pseudoinversas y el rango numérico de un conjunto de datos. Este módulo final reúne todo el curso: los valores propios, la ortogonalidad, las proyecciones y los mínimos cuadrados reaparecen dentro de estas factorizaciones, y terminas comprimiendo una imagen real con tu propia SVD."
+      },
+      "objectives": {
+        "en": [
+          "State the spectral theorem, compute the eigen-decomposition of a symmetric matrix with Jacobi rotations, rebuild it as a sum of rank-one pieces and relate the Rayleigh quotient to its extreme eigenvalues.",
+          "Test positive definiteness with pivots, leading minors and energy `xᵀSx`, classify semidefinite and indefinite cases, and compute a Cholesky factorisation.",
+          "Factor `PA = LU` with partial pivoting, solve several right-hand sides with two triangular solves, and explain why pivoting is necessary in floating point.",
+          "Compute the SVD `A = UΣVᵀ` from the eigen-decomposition of `AᵀA`, read off rank, 2-norm and Frobenius norm, and use the pseudo-inverse for minimum-norm solutions.",
+          "Build best rank-k approximations (Eckart–Young), predict their error from the dropped singular values, connect the SVD of centred data to PCA, and apply it to recommendations and image compression."
+        ],
+        "es": [
+          "Enunciar el teorema espectral, calcular la descomposición propia de una matriz simétrica con rotaciones de Jacobi, reconstruirla como suma de piezas de rango uno y relacionar el cociente de Rayleigh con sus valores propios extremos.",
+          "Probar la definición positiva con pivotes, menores principales y energía `xᵀSx`, clasificar los casos semidefinidos e indefinidos y calcular una factorización de Cholesky.",
+          "Factorizar `PA = LU` con pivoteo parcial, resolver varios lados derechos con dos sustituciones triangulares y explicar por qué el pivoteo es necesario en punto flotante.",
+          "Calcular la SVD `A = UΣVᵀ` a partir de la descomposición propia de `AᵀA`, leer el rango, la norma 2 y la norma de Frobenius, y usar la pseudoinversa para soluciones de norma mínima.",
+          "Construir las mejores aproximaciones de rango k (Eckart–Young), predecir su error a partir de los valores singulares descartados, relacionar la SVD de datos centrados con PCA y aplicarla a recomendaciones y compresión de imágenes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Eigenvalues, diagonalisation, orthogonal matrices, Gram–Schmidt and QR (Determinants and Eigenvalues, Orthogonality modules)",
+          "Python floats with `math.sqrt` and `math.fsum`, nested lists and `fractions.Fraction`"
+        ],
+        "es": [
+          "Valores propios, diagonalización, matrices ortogonales, Gram–Schmidt y QR (módulos Determinantes y valores propios, Ortogonalidad)",
+          "Flotantes de Python con `math.sqrt` y `math.fsum`, listas anidadas y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Spectral theorem: a real symmetric `S` has real eigenvalues and orthonormal eigenvectors, `S = QΛQᵀ = Σ λᵢqᵢqᵢᵀ`. The Rayleigh quotient `xᵀSx/xᵀx` lies between the smallest and largest eigenvalue.",
+          "A symmetric matrix is positive definite when `xᵀSx > 0` for all `x ≠ 0`, equivalently when all pivots, all leading minors or all eigenvalues are positive. Exactly these matrices have a Cholesky factor `S = LLᵀ`.",
+          "`PA = LU` is Gaussian elimination recorded: `L` holds the multipliers, `U` the result, `P` the row swaps. Factor once in ~n³/3, then each new `b` costs ~n²; always pivot in floating point.",
+          "Every m×n matrix has `A = UΣVᵀ` with orthonormal `U`, `V` and singular values `σ₁ ≥ σ₂ ≥ ... ≥ 0` (square roots of the eigenvalues of `AᵀA`). Rank = number of nonzero σ, `‖A‖₂ = σ₁`, `‖A‖_F² = Σσᵢ²`.",
+          "Keeping the k largest singular triples gives the best rank-k approximation with error `√(Σ_{i>k} σᵢ²)`. PCA is the SVD of centred data: the right singular vectors are the principal directions."
+        ],
+        "es": [
+          "Teorema espectral: una `S` simétrica real tiene valores propios reales y vectores propios ortonormales, `S = QΛQᵀ = Σ λᵢqᵢqᵢᵀ`. El cociente de Rayleigh `xᵀSx/xᵀx` queda entre el menor y el mayor valor propio.",
+          "Una matriz simétrica es definida positiva cuando `xᵀSx > 0` para todo `x ≠ 0`, lo que equivale a que todos los pivotes, todos los menores principales o todos los valores propios sean positivos. Exactamente estas matrices tienen un factor de Cholesky `S = LLᵀ`.",
+          "`PA = LU` es la eliminación gaussiana registrada: `L` guarda los multiplicadores, `U` el resultado, `P` los intercambios de filas. Factoriza una vez en ~n³/3 y luego cada `b` nuevo cuesta ~n²; en punto flotante pivotea siempre.",
+          "Toda matriz de m×n tiene `A = UΣVᵀ` con `U`, `V` ortonormales y valores singulares `σ₁ ≥ σ₂ ≥ ... ≥ 0` (raíces cuadradas de los valores propios de `AᵀA`). Rango = número de σ no nulos, `‖A‖₂ = σ₁`, `‖A‖_F² = Σσᵢ²`.",
+          "Conservar los k mayores tríos singulares da la mejor aproximación de rango k, con error `√(Σ_{i>k} σᵢ²)`. PCA es la SVD de los datos centrados: los vectores singulares derechos son las direcciones principales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing singular values by forming `AᵀA` in production code. It squares the condition number and loses the small singular values; libraries use Golub–Kahan bidiagonalisation. Forming `AᵀA` is fine for learning and for well-conditioned small matrices.",
+          "Judging rank by testing singular values `== 0`. Rounding leaves tiny values like 1e-8; decide with a tolerance relative to `σ₁`.",
+          "Running PCA on uncentred (or unscaled) data. Without centring, the first component points at the mean; without scaling, the feature with the biggest units dominates.",
+          "Using LU without pivoting because 'the matrix is invertible'. A tiny pivot such as 1e-20 makes the multipliers huge and destroys the answer even though the matrix is perfectly well-conditioned."
+        ],
+        "es": [
+          "Calcular valores singulares formando `AᵀA` en código de producción. Eleva al cuadrado el número de condición y pierde los valores singulares pequeños; las bibliotecas usan la bidiagonalización de Golub–Kahan. Formar `AᵀA` está bien para aprender y para matrices pequeñas bien condicionadas.",
+          "Juzgar el rango comprobando si los valores singulares son `== 0`. El redondeo deja valores diminutos como 1e-8; decide con una tolerancia relativa a `σ₁`.",
+          "Hacer PCA con datos sin centrar (o sin escalar). Sin centrar, la primera componente apunta a la media; sin escalar, domina la variable con las unidades más grandes.",
+          "Usar LU sin pivoteo porque 'la matriz es invertible'. Un pivote diminuto como 1e-20 vuelve enormes los multiplicadores y destruye la respuesta aunque la matriz esté perfectamente bien condicionada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, find the eigenvalues and orthonormal eigenvectors of `[[2, 1], [1, 2]]`, write it as `λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ`, and check the result with `jacobi_eigen` from the examples.",
+          "Core: decide by pivots and by leading minors whether `[[4, 2, 0], [2, 5, 3], [0, 3, k]]` is positive definite for k = 1, 2 and 3. Find the exact threshold value of k and confirm with Cholesky.",
+          "Core: use the LU example to solve 100 random right-hand sides (seeded `random.Random(1)`) and count multiplications, then do the same with 100 full eliminations and compare the totals.",
+          "Core: in the ratings example, hide one rating (replace it by the user's average), compute a rank-2 approximation and use it as a prediction for the hidden rating. Repeat for three different hidden ratings and report the errors.",
+          "Stretch: extend the image capstone to choose k automatically as the smallest rank that keeps 95% of the energy, draw your own 16×24 picture, and plot (in text) relative error against the storage ratio for every k."
+        ],
+        "es": [
+          "Calentamiento: a mano, encuentra los valores propios y los vectores propios ortonormales de `[[2, 1], [1, 2]]`, escríbela como `λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ` y comprueba el resultado con `jacobi_eigen` de los ejemplos.",
+          "Núcleo: decide con los pivotes y con los menores principales si `[[4, 2, 0], [2, 5, 3], [0, 3, k]]` es definida positiva para k = 1, 2 y 3. Encuentra el valor umbral exacto de k y confírmalo con Cholesky.",
+          "Núcleo: usa el ejemplo de LU para resolver 100 lados derechos aleatorios (con `random.Random(1)`) y cuenta multiplicaciones; luego haz lo mismo con 100 eliminaciones completas y compara los totales.",
+          "Núcleo: en el ejemplo de calificaciones, oculta una calificación (reemplázala por el promedio del usuario), calcula una aproximación de rango 2 y úsala como predicción de la calificación oculta. Repite con tres calificaciones ocultas distintas e informa los errores.",
+          "Extensión: amplía el proyecto de la imagen para elegir k automáticamente como el menor rango que conserva el 95% de la energía, dibuja tu propia imagen de 16×24 y grafica (en texto) el error relativo frente a la proporción de almacenamiento para cada k."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why are the eigenvectors of a symmetric matrix for two different eigenvalues always perpendicular?",
+          "A symmetric 3×3 matrix has leading minors 2, 3 and 0. Is it positive definite, semidefinite or indefinite, and what does that mean for `xᵀSx`?",
+          "How are the singular values of `A` related to the eigenvalues of `AᵀA`, and why are they never negative?",
+          "An image of 400×600 pixels is compressed with a rank-20 SVD. How many numbers are stored, what fraction of the original is that, and how would you predict the error before reconstructing it?"
+        ],
+        "es": [
+          "¿Por qué los vectores propios de una matriz simétrica para dos valores propios distintos siempre son perpendiculares?",
+          "Una matriz simétrica de 3×3 tiene menores principales 2, 3 y 0. ¿Es definida positiva, semidefinida o indefinida, y qué significa eso para `xᵀSx`?",
+          "¿Cómo se relacionan los valores singulares de `A` con los valores propios de `AᵀA`, y por qué nunca son negativos?",
+          "Una imagen de 400×600 píxeles se comprime con una SVD de rango 20. ¿Cuántos números se guardan, qué fracción del original es eso y cómo predecirías el error antes de reconstruirla?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Symmetric Matrices and the Spectral Theorem",
+            "es": "Matrices simétricas y el teorema espectral"
+          },
+          "definition": {
+            "en": "A real matrix with `S = Sᵀ` has only real eigenvalues, and eigenvectors for different eigenvalues are orthogonal; the spectral theorem says it can always be written `S = QΛQᵀ` with an orthogonal `Q` of eigenvectors and a real diagonal `Λ`, i.e. as a sum of rank-one projections `Σ λᵢqᵢqᵢᵀ`. Jacobi's method computes this by plane rotations that zero off-diagonal entries.",
+            "es": "Una matriz real con `S = Sᵀ` tiene solo valores propios reales, y los vectores propios de valores propios distintos son ortogonales; el teorema espectral dice que siempre se puede escribir `S = QΛQᵀ` con una `Q` ortogonal de vectores propios y una `Λ` diagonal real, es decir, como una suma de proyecciones de rango uno `Σ λᵢqᵢqᵢᵀ`. El método de Jacobi la calcula con rotaciones planas que anulan entradas fuera de la diagonal."
+          }
+        },
+        {
+          "term": {
+            "en": "Positive Definiteness and Cholesky",
+            "es": "Definición positiva y Cholesky"
+          },
+          "definition": {
+            "en": "A symmetric matrix is positive definite when `xᵀSx > 0` for every nonzero `x`; equivalently all eigenvalues, all pivots or all leading principal minors are positive. With `≥` it is positive semidefinite (covariance matrices and every `AᵀA`). Positive definite matrices, and only they, factor as `S = LLᵀ` with a lower triangular `L` with positive diagonal: the Cholesky factorisation.",
+            "es": "Una matriz simétrica es definida positiva cuando `xᵀSx > 0` para todo `x` no nulo; equivalentemente, todos sus valores propios, todos sus pivotes o todos sus menores principales son positivos. Con `≥` es semidefinida positiva (las matrices de covarianza y toda `AᵀA`). Las matrices definidas positivas, y solo ellas, se factorizan como `S = LLᵀ` con una `L` triangular inferior de diagonal positiva: la factorización de Cholesky."
+          }
+        },
+        {
+          "term": {
+            "en": "LU Factorisation",
+            "es": "Factorización LU"
+          },
+          "definition": {
+            "en": "LU factorisation records Gaussian elimination as `PA = LU`: `U` is the upper triangular result, `L` is unit lower triangular and holds the multipliers, and the permutation `P` records the row swaps of partial pivoting (choosing the largest available pivot). Solving `Ax = b` then takes a forward solve `Ly = Pb` and a back solve `Ux = y`.",
+            "es": "La factorización LU registra la eliminación gaussiana como `PA = LU`: `U` es el resultado triangular superior, `L` es triangular inferior con unos en la diagonal y guarda los multiplicadores, y la permutación `P` registra los intercambios de filas del pivoteo parcial (elegir el pivote más grande disponible). Resolver `Ax = b` toma entonces una sustitución hacia adelante `Ly = Pb` y una hacia atrás `Ux = y`."
+          }
+        },
+        {
+          "term": {
+            "en": "The Singular Value Decomposition",
+            "es": "La descomposición en valores singulares"
+          },
+          "definition": {
+            "en": "Every m×n matrix factors as `A = UΣVᵀ`, where `V` (n×n) and `U` (m×m) are orthogonal and `Σ` is diagonal with singular values `σ₁ ≥ σ₂ ≥ ... ≥ 0`. `A` maps the right singular vector `vᵢ` to `σᵢuᵢ`. The `σᵢ²` are the eigenvalues of `AᵀA`, the number of nonzero σ is the rank, and the pseudo-inverse is `A⁺ = VΣ⁺Uᵀ`.",
+            "es": "Toda matriz de m×n se factoriza como `A = UΣVᵀ`, donde `V` (n×n) y `U` (m×m) son ortogonales y `Σ` es diagonal con valores singulares `σ₁ ≥ σ₂ ≥ ... ≥ 0`. `A` manda el vector singular derecho `vᵢ` a `σᵢuᵢ`. Los `σᵢ²` son los valores propios de `AᵀA`, el número de σ no nulos es el rango, y la pseudoinversa es `A⁺ = VΣ⁺Uᵀ`."
+          }
+        },
+        {
+          "term": {
+            "en": "Low-Rank Approximation and PCA",
+            "es": "Aproximación de rango bajo y PCA"
+          },
+          "definition": {
+            "en": "Truncating the SVD to its k largest terms, `A_k = Σ_{i≤k} σᵢuᵢvᵢᵀ`, gives the closest rank-k matrix to `A` in both the 2-norm and the Frobenius norm (Eckart–Young), with Frobenius error `√(Σ_{i>k} σᵢ²)`. Principal component analysis is the SVD of the centred data matrix: the right singular vectors are the principal directions and `σᵢ²/(m - 1)` the variances along them.",
+            "es": "Truncar la SVD a sus k términos más grandes, `A_k = Σ_{i≤k} σᵢuᵢvᵢᵀ`, da la matriz de rango k más cercana a `A` tanto en la norma 2 como en la de Frobenius (Eckart–Young), con error de Frobenius `√(Σ_{i>k} σᵢ²)`. El análisis de componentes principales es la SVD de la matriz de datos centrada: los vectores singulares derechos son las direcciones principales y `σᵢ²/(m - 1)` las varianzas a lo largo de ellas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Brunton and Kutz, Data-Driven Science and Engineering: Chapter 1, the SVD (book site with code and videos)",
+            "es": "Brunton y Kutz, Data-Driven Science and Engineering: capítulo 1, la SVD (sitio del libro con código y videos, en inglés)"
+          },
+          "url": "https://www.databookuw.com/"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.065: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning (Strang)",
+            "es": "MIT OpenCourseWare 18.065: Métodos matriciales en análisis de datos, procesamiento de señales y aprendizaje automático (Strang, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+        },
+        {
+          "label": {
+            "en": "Deisenroth, Faisal and Ong, Mathematics for Machine Learning (free book), Chapter 4: Matrix Decompositions",
+            "es": "Deisenroth, Faisal y Ong, Mathematics for Machine Learning (libro gratuito), capítulo 4: descomposiciones de matrices (en inglés)"
+          },
+          "url": "https://mml-book.github.io/"
+        },
+        {
+          "label": {
+            "en": "Gilbert Strang, Introduction to Linear Algebra: book site with chapter summaries and problem sets",
+            "es": "Gilbert Strang, Introduction to Linear Algebra: sitio del libro con resúmenes de capítulos y problemas (en inglés)"
+          },
+          "url": "https://math.mit.edu/~gs/linearalgebra/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which statement does the spectral theorem guarantee for a real symmetric matrix?",
+            "es": "¿Qué afirmación garantiza el teorema espectral para una matriz simétrica real?"
+          },
+          "options": {
+            "en": [
+              "Its eigenvalues are all positive",
+              "Its eigenvalues are real and it has an orthonormal basis of eigenvectors",
+              "It is invertible",
+              "Its eigenvectors are the standard basis vectors"
+            ],
+            "es": [
+              "Todos sus valores propios son positivos",
+              "Sus valores propios son reales y tiene una base ortonormal de vectores propios",
+              "Es invertible",
+              "Sus vectores propios son los vectores de la base estándar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Symmetry gives real eigenvalues and perpendicular eigenvectors, so `S = QΛQᵀ`. Eigenvalues can be negative or zero (then `S` is singular); positivity is the extra condition called positive definiteness.",
+            "es": "La simetría da valores propios reales y vectores propios perpendiculares, así que `S = QΛQᵀ`. Los valores propios pueden ser negativos o cero (y entonces `S` es singular); la positividad es la condición extra llamada definición positiva."
+          }
+        },
+        {
+          "question": {
+            "en": "The symmetric matrix `[[1, 3], [3, 1]]` is...",
+            "es": "La matriz simétrica `[[1, 3], [3, 1]]` es..."
+          },
+          "options": {
+            "en": [
+              "Positive semidefinite",
+              "Positive definite because all entries are positive",
+              "Indefinite: its eigenvalues are 4 and -2",
+              "Negative definite"
+            ],
+            "es": [
+              "Semidefinida positiva",
+              "Definida positiva porque todas sus entradas son positivas",
+              "Indefinida: sus valores propios son 4 y -2",
+              "Definida negativa"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The second pivot is `1 - 9 = -8` and the determinant is -8 < 0, so the eigenvalues have opposite signs (4 and -2). `x = [1, -1]` gives `xᵀSx = -4`. Positive entries say nothing about definiteness.",
+            "es": "El segundo pivote es `1 - 9 = -8` y el determinante es -8 < 0, así que los valores propios tienen signos opuestos (4 y -2). `x = [1, -1]` da `xᵀSx = -4`. Que las entradas sean positivas no dice nada sobre la definición."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the `L` in `PA = LU` contain?",
+            "es": "¿Qué contiene la `L` de `PA = LU`?"
+          },
+          "options": {
+            "en": [
+              "The elimination multipliers below a diagonal of ones",
+              "The pivots",
+              "The inverse of `A`",
+              "The row swaps"
+            ],
+            "es": [
+              "Los multiplicadores de la eliminación debajo de una diagonal de unos",
+              "Los pivotes",
+              "La inversa de `A`",
+              "Los intercambios de filas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each multiplier `lᵢⱼ` used to clear entry (i, j) is stored in `L`, so `L` undoes the elimination. The pivots sit on the diagonal of `U`, and the row swaps are recorded in `P`.",
+            "es": "Cada multiplicador `lᵢⱼ` usado para anular la entrada (i, j) se guarda en `L`, así que `L` deshace la eliminación. Los pivotes están en la diagonal de `U` y los intercambios de filas quedan en `P`."
+          }
+        },
+        {
+          "question": {
+            "en": "A matrix has singular values 9, 4, 0.000000001 and 0. What is its numerical rank?",
+            "es": "Una matriz tiene valores singulares 9, 4, 0,000000001 y 0. ¿Cuál es su rango numérico?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "3",
+              "4",
+              "2"
+            ],
+            "es": [
+              "1",
+              "3",
+              "4",
+              "2"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Relative to `σ₁ = 9`, the value 1e-9 is at rounding-noise level, so for practical purposes the matrix has rank 2. Numerical rank is the number of singular values above a tolerance, usually something like `σ₁ · n · 1e-16` or a problem-specific threshold.",
+            "es": "Comparado con `σ₁ = 9`, el valor 1e-9 está al nivel del ruido de redondeo, así que en la práctica la matriz tiene rango 2. El rango numérico es el número de valores singulares por encima de una tolerancia, normalmente algo como `σ₁ · n · 1e-16` o un umbral propio del problema."
+          }
+        },
+        {
+          "question": {
+            "en": "`A` has singular values 5 and 3. What are the 2-norm and the Frobenius norm of `A`?",
+            "es": "`A` tiene valores singulares 5 y 3. ¿Cuánto valen la norma 2 y la norma de Frobenius de `A`?"
+          },
+          "options": {
+            "en": [
+              "8 and 34",
+              "5 and √34",
+              "5 and 8",
+              "√34 and 5"
+            ],
+            "es": [
+              "8 y 34",
+              "5 y √34",
+              "5 y 8",
+              "√34 y 5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The 2-norm is the largest stretch, `σ₁ = 5`. The Frobenius norm is the square root of the sum of all squared entries, which equals `√(σ₁² + σ₂²) = √34`.",
+            "es": "La norma 2 es el mayor estiramiento, `σ₁ = 5`. La norma de Frobenius es la raíz cuadrada de la suma de todas las entradas al cuadrado, que es igual a `√(σ₁² + σ₂²) = √34`."
+          }
+        },
+        {
+          "question": {
+            "en": "Singular values are 10, 6, 3 and 1. What is the Frobenius error of the best rank-2 approximation?",
+            "es": "Los valores singulares son 10, 6, 3 y 1. ¿Cuál es el error de Frobenius de la mejor aproximación de rango 2?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "√10 ≈ 3.16",
+              "3",
+              "√146"
+            ],
+            "es": [
+              "4",
+              "√10 ≈ 3,16",
+              "3",
+              "√146"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Eckart–Young: the error comes only from the dropped singular values, `√(3² + 1²) = √10`. In the 2-norm the error would be the first dropped value, 3.",
+            "es": "Eckart–Young: el error viene solo de los valores singulares descartados, `√(3² + 1²) = √10`. En la norma 2 el error sería el primer valor descartado, 3."
+          }
+        },
+        {
+          "question": {
+            "en": "How is PCA related to the SVD?",
+            "es": "¿Cómo se relaciona PCA con la SVD?"
+          },
+          "options": {
+            "en": [
+              "PCA is the SVD of the correlation between rows",
+              "PCA uses the left singular vectors of the raw data",
+              "The principal directions are the right singular vectors of the centred data matrix",
+              "They are unrelated methods"
+            ],
+            "es": [
+              "PCA es la SVD de la correlación entre filas",
+              "PCA usa los vectores singulares izquierdos de los datos sin procesar",
+              "Las direcciones principales son los vectores singulares derechos de la matriz de datos centrada",
+              "Son métodos que no se relacionan"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "If `X` is centred (rows are samples), its covariance is `XᵀX/(m - 1) = VΣ²Vᵀ/(m - 1)`, so the eigenvectors of the covariance are the right singular vectors and the variances are `σᵢ²/(m - 1)`. Libraries compute PCA through the SVD for accuracy.",
+            "es": "Si `X` está centrada (las filas son muestras), su covarianza es `XᵀX/(m - 1) = VΣ²Vᵀ/(m - 1)`, así que los vectores propios de la covarianza son los vectores singulares derechos y las varianzas son `σᵢ²/(m - 1)`. Las bibliotecas calculan PCA mediante la SVD por precisión."
+          }
+        },
+        {
+          "question": {
+            "en": "A 100×200 grayscale image is stored at rank 10. How many numbers does that take compared with the original?",
+            "es": "Una imagen en escala de grises de 100×200 se guarda con rango 10. ¿Cuántos números ocupa comparada con la original?"
+          },
+          "options": {
+            "en": [
+              "3010 instead of 20000",
+              "1000 instead of 20000",
+              "2000 instead of 20000",
+              "10 instead of 20000"
+            ],
+            "es": [
+              "3010 en lugar de 20000",
+              "1000 en lugar de 20000",
+              "2000 en lugar de 20000",
+              "10 en lugar de 20000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each kept triple needs one u (100 numbers), one v (200 numbers) and one σ: `10 · (100 + 200 + 1) = 3010`, about 15% of the 20000 pixels.",
+            "es": "Cada trío conservado necesita un u (100 números), un v (200 números) y un σ: `10 · (100 + 200 + 1) = 3010`, cerca del 15% de los 20000 píxeles."
           }
         }
       ]

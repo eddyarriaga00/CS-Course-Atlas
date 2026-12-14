@@ -273,6 +273,10 @@
   "la-matrices",
   "la-systems",
   "la-applications",
+  "la-vector-spaces",
+  "la-determinants-eigen",
+  "la-orthogonality",
+  "la-svd-decompositions",
   "st-probability",
   "st-distributions",
   "st-inference",
@@ -589,6 +593,10 @@
   "la-matrices": "linear-algebra",
   "la-systems": "linear-algebra",
   "la-applications": "linear-algebra",
+  "la-vector-spaces": "linear-algebra",
+  "la-determinants-eigen": "linear-algebra",
+  "la-orthogonality": "linear-algebra",
+  "la-svd-decompositions": "linear-algebra",
   "st-probability": "statistics",
   "st-distributions": "statistics",
   "st-inference": "statistics",
@@ -4348,6 +4356,74 @@
    "es": {
     "title": "Vectores propios y aplicaciones",
     "description": "Las direcciones que una matriz solo estira: valores y vectores propios de matrices de 2×2 a mano, la iteración de potencias para encontrar el dominante, PageRank como vector propio de una matriz de enlaces, el cambio de base, y PCA y la idea de la SVD para reducir dimensiones y comprimir datos."
+   }
+  },
+  {
+   "id": "la-vector-spaces",
+   "title": "Vector Spaces and the Four Subspaces",
+   "description": "Linear algebra beyond arrows: the subspace test and vector spaces of polynomials and matrices, column spaces and null spaces read from one reduced row echelon form, bases, dimension and coordinates, Strang's four fundamental subspaces with their orthogonality, and the rank–nullity theorem applied to networks and to balancing chemical equations, all with exact fractions in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Vector Spaces and Subspaces",
+    "Column Space and Null Space",
+    "Basis and Dimension",
+    "The Four Fundamental Subspaces",
+    "The Rank–Nullity Theorem"
+   ],
+   "es": {
+    "title": "Espacios vectoriales y los cuatro subespacios",
+    "description": "El álgebra lineal más allá de las flechas: la prueba de subespacio y los espacios vectoriales de polinomios y matrices, el espacio columna y el espacio nulo leídos de una sola forma escalonada reducida, bases, dimensión y coordenadas, los cuatro subespacios fundamentales de Strang con su ortogonalidad, y el teorema del rango y la nulidad aplicado a redes y al balanceo de ecuaciones químicas, todo con fracciones exactas en Python."
+   }
+  },
+  {
+   "id": "la-determinants-eigen",
+   "title": "Determinants and Eigenvalues in Depth",
+   "description": "Determinants of any size computed by elimination and justified by their properties, cofactor expansion, the adjugate and Cramer's rule (and why they cost n!), the characteristic polynomial of 3×3 and larger matrices with Faddeev–LeVerrier and Cayley–Hamilton, algebraic and geometric multiplicity and diagonalisation A = PDP⁻¹, and matrix powers: fast exponentiation, Fibonacci and Markov chains with exact steady states.",
+   "difficulty": "advanced",
+   "topics": [
+    "Properties of Determinants",
+    "Cofactor Expansion and Cramer's Rule",
+    "The Characteristic Polynomial",
+    "Diagonalisation",
+    "Matrix Powers and Markov Chains"
+   ],
+   "es": {
+    "title": "Determinantes y valores propios a fondo",
+    "description": "Determinantes de cualquier tamaño calculados por eliminación y justificados por sus propiedades, la expansión por cofactores, la adjunta y la regla de Cramer (y por qué cuestan n!), el polinomio característico de matrices de 3×3 y mayores con Faddeev–LeVerrier y Cayley–Hamilton, la multiplicidad algebraica y geométrica y la diagonalización A = PDP⁻¹, y las potencias de matrices: exponenciación rápida, Fibonacci y cadenas de Markov con estados estacionarios exactos."
+   }
+  },
+  {
+   "id": "la-orthogonality",
+   "title": "Orthogonality, Projections and QR",
+   "description": "Right angles as a computational tool: inner products beyond the dot product (weighted and on polynomials) and orthogonal complements, projection matrices onto subspaces, Gram–Schmidt in exact and floating-point arithmetic (classical vs modified), QR factorisation, orthogonal matrices and Householder reflections, and least squares in depth, including why libraries solve it with QR instead of the normal equations.",
+   "difficulty": "advanced",
+   "topics": [
+    "Inner Products and Orthogonal Complements",
+    "Projections onto Subspaces",
+    "Gram–Schmidt",
+    "QR Factorisation and Orthogonal Matrices",
+    "Least Squares in Depth"
+   ],
+   "es": {
+    "title": "Ortogonalidad, proyecciones y QR",
+    "description": "Los ángulos rectos como herramienta de cálculo: productos internos más allá del producto punto (ponderados y sobre polinomios) y complementos ortogonales, matrices de proyección sobre subespacios, Gram–Schmidt en aritmética exacta y de punto flotante (clásico frente a modificado), la factorización QR, las matrices ortogonales y las reflexiones de Householder, y los mínimos cuadrados a fondo, incluido por qué las bibliotecas los resuelven con QR en lugar de las ecuaciones normales."
+   }
+  },
+  {
+   "id": "la-svd-decompositions",
+   "title": "The Spectral Theorem, SVD and Matrix Factorisations",
+   "description": "The factorisations that power scientific computing and data science: symmetric matrices and the spectral theorem computed with Jacobi rotations, positive definiteness and Cholesky, LU with partial pivoting, the singular value decomposition with rank, norms and the pseudo-inverse, low-rank approximation (Eckart–Young) for recommendations and its link to PCA, and a capstone that compresses an image with the SVD, all from scratch in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Symmetric Matrices and the Spectral Theorem",
+    "Positive Definiteness and Cholesky",
+    "LU Factorisation",
+    "The Singular Value Decomposition",
+    "Low-Rank Approximation and PCA"
+   ],
+   "es": {
+    "title": "El teorema espectral, la SVD y las factorizaciones de matrices",
+    "description": "Las factorizaciones que impulsan la computación científica y la ciencia de datos: las matrices simétricas y el teorema espectral calculado con rotaciones de Jacobi, la definición positiva y Cholesky, LU con pivoteo parcial, la descomposición en valores singulares con rango, normas y pseudoinversa, la aproximación de rango bajo (Eckart–Young) para recomendaciones y su relación con PCA, y un proyecto final que comprime una imagen con la SVD, todo desde cero en Python."
    }
   },
   {

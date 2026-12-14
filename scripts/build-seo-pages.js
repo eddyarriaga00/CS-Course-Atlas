@@ -396,9 +396,9 @@ const ROUTE_PAGES = [
         route: '/linear-algebra',
         filename: 'linear-algebra.html',
         title: 'Linear Algebra for CS | CS Course Atlas',
-        description: 'Learn linear algebra for computer science with geometric intuition and runnable Python: vectors, dot products and projections, span and bases, matrices as transformations, matrix multiplication, determinants and inverses, Gaussian elimination, rank, least squares, eigenvalues and eigenvectors, power iteration, PageRank, change of basis, PCA and the SVD.',
+        description: 'Learn linear algebra for computer science with geometric intuition and runnable Python: vectors and projections, matrices as transformations, determinants, Gaussian elimination, least squares, eigenvectors, PageRank and PCA, then vector spaces and the four fundamental subspaces, diagonalisation and Markov chains, Gram–Schmidt and QR, the spectral theorem, LU, Cholesky and the SVD.',
         heading: 'Linear Algebra for CS',
-        lead: 'Vectors and matrices, from arrows on a grid to PageRank.',
+        lead: 'Vectors and matrices, from arrows on a grid to the SVD.',
         moduleCategory: 'linear-algebra'
     },
     {

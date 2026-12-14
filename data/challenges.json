@@ -35291,6 +35291,92 @@
      "None"
     ]
    ]
+  },
+  {
+   "id": "la-cross-product",
+   "title": {
+    "en": "Cross product and triangle area",
+    "es": "Producto cruz y área de un triángulo"
+   },
+   "prompt": {
+    "en": "Write `cross(u, v)` for 3D vectors (lists) that returns `[u2*v3 - u3*v2, u3*v1 - u1*v3, u1*v2 - u2*v1]` (1-based names), and `triangle_area(a, b, c)` that returns the area of the triangle with corners `a`, `b`, `c`: half the length of `(b - a) × (c - a)`, rounded to 3 decimals.",
+    "es": "Escribe `cross(u, v)` para vectores 3D (listas) que devuelva `[u2*v3 - u3*v2, u3*v1 - u1*v3, u1*v2 - u2*v1]` (nombres desde 1), y `triangle_area(a, b, c)` que devuelva el área del triángulo con vértices `a`, `b`, `c`: la mitad de la longitud de `(b - a) × (c - a)`, redondeada a 3 decimales."
+   },
+   "starter": "import math\n\ndef cross(u, v):\n    # TODO: three 2x2 determinants\n    return [u[0] * v[0], u[1] * v[1], u[2] * v[2]]\n\ndef triangle_area(a, b, c):\n    return 0.0\n",
+   "solution": "import math\n\ndef cross(u, v):\n    return [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]\n\ndef triangle_area(a, b, c):\n    ab = [y - x for x, y in zip(a, b)]\n    ac = [y - x for x, y in zip(a, c)]\n    n = cross(ab, ac)\n    return round(math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) / 2, 3)\n",
+   "hint": {
+    "en": "In 0-based Python indices: `[u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]]`. For the area, build the two edge vectors from `a`, take their cross product and halve its length.",
+    "es": "Con índices de Python desde 0: `[u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]]`. Para el área, construye los dos vectores de lado desde `a`, calcula su producto cruz y toma la mitad de su longitud."
+   },
+   "tests": [
+    [
+     "cross([1, 0, 0], [0, 1, 0])",
+     "[0, 0, 1]"
+    ],
+    [
+     "cross([0, 1, 0], [1, 0, 0])",
+     "[0, 0, -1]"
+    ],
+    [
+     "cross([1, 2, 3], [4, 5, 6])",
+     "[-3, 6, -3]"
+    ],
+    [
+     "cross([2, 4, 6], [1, 2, 3])",
+     "[0, 0, 0]"
+    ],
+    [
+     "triangle_area([0, 0, 0], [4, 0, 0], [0, 3, 0])",
+     "6.0"
+    ],
+    [
+     "triangle_area([1, 0, 0], [0, 2, 0], [0, 0, 3])",
+     "3.5"
+    ]
+   ]
+  },
+  {
+   "id": "la-independent-3d",
+   "title": {
+    "en": "Three independent vectors?",
+    "es": "¿Tres vectores independientes?"
+   },
+   "prompt": {
+    "en": "Write `triple(u, v, w)` that returns the scalar triple product `u · (v × w)` for 3D integer vectors, and `independent(u, v, w)` that returns `True` exactly when the three vectors are linearly independent (the triple product is not 0).",
+    "es": "Escribe `triple(u, v, w)` que devuelva el producto triple escalar `u · (v × w)` para vectores 3D de enteros, e `independent(u, v, w)` que devuelva `True` exactamente cuando los tres vectores sean linealmente independientes (el producto triple no es 0)."
+   },
+   "starter": "def triple(u, v, w):\n    # TODO: dot u with the cross product of v and w\n    return sum(a * b * c for a, b, c in zip(u, v, w))\n\ndef independent(u, v, w):\n    return triple(u, v, w) != 0\n",
+   "solution": "def triple(u, v, w):\n    c = [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]]\n    return u[0] * c[0] + u[1] * c[1] + u[2] * c[2]\n\ndef independent(u, v, w):\n    return triple(u, v, w) != 0\n",
+   "hint": {
+    "en": "Compute `v × w` first, then its dot product with `u`. The result is the determinant of the 3×3 matrix with rows `u`, `v`, `w`, the signed volume of their box.",
+    "es": "Calcula primero `v × w` y luego su producto punto con `u`. El resultado es el determinante de la matriz de 3×3 con filas `u`, `v`, `w`, el volumen con signo de su caja."
+   },
+   "tests": [
+    [
+     "triple([1, 0, 0], [0, 1, 0], [0, 0, 1])",
+     "1"
+    ],
+    [
+     "triple([0, 1, 0], [1, 0, 0], [0, 0, 1])",
+     "-1"
+    ],
+    [
+     "triple([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+     "0"
+    ],
+    [
+     "independent([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+     "False"
+    ],
+    [
+     "independent([1, 1, 0], [1, 0, 1], [0, 1, 1])",
+     "True"
+    ],
+    [
+     "triple([2, 0, 0], [0, 3, 0], [1, 1, 4])",
+     "24"
+    ]
+   ]
   }
  ],
  "la-matrices": [
@@ -35449,6 +35535,84 @@
      "False"
     ]
    ]
+  },
+  {
+   "id": "la-inverse-3x3",
+   "title": {
+    "en": "Exact 3×3 inverse",
+    "es": "Inversa exacta de 3×3"
+   },
+   "prompt": {
+    "en": "Write `inverse3(M)` that returns the exact inverse of a 3×3 matrix as a list of lists of `Fraction`s, or `None` if the matrix is singular. Use cofactors (`adj(M) / det(M)`) or Gauss–Jordan elimination on `[M | I]`.",
+    "es": "Escribe `inverse3(M)` que devuelva la inversa exacta de una matriz de 3×3 como lista de listas de `Fraction`, o `None` si la matriz es singular. Usa cofactores (`adj(M) / det(M)`) o eliminación de Gauss–Jordan sobre `[M | I]`."
+   },
+   "starter": "from fractions import Fraction\n\ndef inverse3(M):\n    # TODO: cofactors or Gauss-Jordan\n    return [[Fraction(1, x) if x else Fraction(0) for x in row] for row in M]\n",
+   "solution": "from fractions import Fraction\n\ndef inverse3(M):\n    n = 3\n    aug = [[Fraction(x) for x in row] + [Fraction(int(i == j)) for j in range(n)] for i, row in enumerate(M)]\n    for c in range(n):\n        p = next((i for i in range(c, n) if aug[i][c] != 0), None)\n        if p is None:\n            return None\n        aug[c], aug[p] = aug[p], aug[c]\n        aug[c] = [x / aug[c][c] for x in aug[c]]\n        for i in range(n):\n            if i != c:\n                aug[i] = [a - aug[i][c] * b for a, b in zip(aug[i], aug[c])]\n    return [row[n:] for row in aug]\n",
+   "hint": {
+    "en": "Gauss–Jordan: append the identity to the right of `M`, reduce the left half to `I` (swapping rows when a pivot is 0), and the right half becomes `M⁻¹`. A column with no pivot means the matrix is singular.",
+    "es": "Gauss–Jordan: agrega la identidad a la derecha de `M`, reduce la mitad izquierda a `I` (intercambiando filas cuando un pivote es 0) y la mitad derecha se convierte en `M⁻¹`. Una columna sin pivote significa que la matriz es singular."
+   },
+   "tests": [
+    [
+     "inverse3([[2, -1, 0], [1, 3, 2], [0, 1, 4]])[0]",
+     "[Fraction(5, 12), Fraction(1, 6), Fraction(-1, 12)]"
+    ],
+    [
+     "inverse3([[1, 0, 0], [0, 2, 0], [0, 0, 4]])",
+     "[[1, 0, 0], [0, Fraction(1, 2), 0], [0, 0, Fraction(1, 4)]]"
+    ],
+    [
+     "inverse3([[0, 1, 0], [1, 0, 0], [0, 0, 1]])",
+     "[[0, 1, 0], [1, 0, 0], [0, 0, 1]]"
+    ],
+    [
+     "inverse3([[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "la-transformed-area",
+   "title": {
+    "en": "Area after a transformation",
+    "es": "Área después de una transformación"
+   },
+   "prompt": {
+    "en": "Write `area(points)` that returns the area of a polygon given by its corners in order, with the shoelace formula `|Σ (xᵢ yᵢ₊₁ - xᵢ₊₁ yᵢ)| / 2`, and `transformed_area(M, points)` that applies the 2×2 matrix `M` to every corner first and returns the area of the image.",
+    "es": "Escribe `area(points)` que devuelva el área de un polígono dado por sus vértices en orden, con la fórmula del cordón `|Σ (xᵢ yᵢ₊₁ - xᵢ₊₁ yᵢ)| / 2`, y `transformed_area(M, points)` que aplique primero la matriz de 2×2 `M` a cada vértice y devuelva el área de la imagen."
+   },
+   "starter": "def area(points):\n    # TODO: shoelace formula\n    return 0\n\ndef transformed_area(M, points):\n    return area(points)\n",
+   "solution": "def area(points):\n    s = 0\n    n = len(points)\n    for i in range(n):\n        x1, y1 = points[i]\n        x2, y2 = points[(i + 1) % n]\n        s += x1 * y2 - x2 * y1\n    return abs(s) / 2\n\ndef transformed_area(M, points):\n    img = [(M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y) for x, y in points]\n    return area(img)\n",
+   "hint": {
+    "en": "Wrap around with `(i + 1) % n` so the last corner connects to the first. The transformed area should always equal `|det(M)|` times the original area, which is a good self-test.",
+    "es": "Da la vuelta con `(i + 1) % n` para que el último vértice se conecte con el primero. El área transformada siempre debería ser `|det(M)|` por el área original, lo que es una buena autoprueba."
+   },
+   "tests": [
+    [
+     "area([(0, 0), (4, 0), (4, 3), (0, 3)])",
+     "12.0"
+    ],
+    [
+     "area([(0, 0), (4, 0), (0, 3)])",
+     "6.0"
+    ],
+    [
+     "transformed_area([[2, 0], [0, 3]], [(0, 0), (1, 0), (1, 1), (0, 1)])",
+     "6.0"
+    ],
+    [
+     "transformed_area([[1, 2], [0, 1]], [(0, 0), (4, 0), (0, 3)])",
+     "6.0"
+    ],
+    [
+     "transformed_area([[0, -2], [1, 0]], [(0, 0), (4, 0), (4, 3), (0, 3)])",
+     "24.0"
+    ],
+    [
+     "transformed_area([[1, 2], [2, 4]], [(0, 0), (1, 0), (1, 1), (0, 1)])",
+     "0.0"
+    ]
+   ]
   }
  ],
  "la-systems": [
@@ -35593,6 +35757,84 @@
     [
      "fit_line([1, 2, 3], [2, 2, 2])",
      "(0.0, 2.0)"
+    ]
+   ]
+  },
+  {
+   "id": "la-classify-system",
+   "title": {
+    "en": "One, none or infinitely many",
+    "es": "Una, ninguna o infinitas"
+   },
+   "prompt": {
+    "en": "Write `classify(aug)` for an augmented matrix `[A | b]` (lists of rows, last column is `b`) that returns `'unique'`, `'none'` or `'infinite'` depending on the number of solutions of `Ax = b`. Use exact arithmetic.",
+    "es": "Escribe `classify(aug)` para una matriz aumentada `[A | b]` (listas de filas, la última columna es `b`) que devuelva `'unique'`, `'none'` o `'infinite'` según el número de soluciones de `Ax = b`. Usa aritmética exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef classify(aug):\n    # TODO: compare rank(A), rank([A | b]) and the number of unknowns\n    if len(aug) == len(aug[0]) - 1:\n        return 'unique'\n    return 'infinite'\n",
+   "solution": "from fractions import Fraction\n\ndef rank(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols, r = len(R), len(R[0]), 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        for i in range(r + 1, rows):\n            f = R[i][c] / R[r][c]\n            R[i] = [a - f * x for a, x in zip(R[i], R[r])]\n        r += 1\n    return r\n\ndef classify(aug):\n    n = len(aug[0]) - 1\n    rA = rank([row[:n] for row in aug])\n    if rA < rank(aug):\n        return 'none'\n    return 'unique' if rA == n else 'infinite'\n",
+   "hint": {
+    "en": "If `rank(A) < rank([A | b])` some row reads `0 = c` with `c ≠ 0`: no solution. Otherwise the answer is unique exactly when the rank equals the number of unknowns. The number of equations alone decides nothing.",
+    "es": "Si `rango(A) < rango([A | b])` alguna fila dice `0 = c` con `c ≠ 0`: no hay solución. Si no, la respuesta es única exactamente cuando el rango es igual al número de incógnitas. El número de ecuaciones por sí solo no decide nada."
+   },
+   "tests": [
+    [
+     "classify([[2, 1, 1, 12], [1, 3, 0, 9], [0, 2, 3, 16]])",
+     "'unique'"
+    ],
+    [
+     "classify([[1, 2, 3], [2, 4, 7]])",
+     "'none'"
+    ],
+    [
+     "classify([[1, 2, 3], [2, 4, 6]])",
+     "'infinite'"
+    ],
+    [
+     "classify([[1, 0, 1], [0, 1, 2], [1, 1, 3]])",
+     "'unique'"
+    ],
+    [
+     "classify([[1, 1, 1, 3]])",
+     "'infinite'"
+    ],
+    [
+     "classify([[1, 0, 1], [0, 1, 2], [1, 1, 4]])",
+     "'none'"
+    ]
+   ]
+  },
+  {
+   "id": "la-back-substitution",
+   "title": {
+    "en": "Back substitution",
+    "es": "Sustitución hacia atrás"
+   },
+   "prompt": {
+    "en": "Write `back_substitute(U, y)` that solves `Ux = y` for an upper triangular `U` with nonzero diagonal, starting from the last row, and returns `x` as a list of `Fraction`s.",
+    "es": "Escribe `back_substitute(U, y)` que resuelva `Ux = y` para una `U` triangular superior con diagonal no nula, empezando por la última fila, y devuelva `x` como lista de `Fraction`."
+   },
+   "starter": "from fractions import Fraction\n\ndef back_substitute(U, y):\n    # TODO: last row first\n    return [Fraction(yi, U[i][i]) for i, yi in enumerate(y)]\n",
+   "solution": "from fractions import Fraction\n\ndef back_substitute(U, y):\n    n = len(U)\n    x = [Fraction(0)] * n\n    for i in range(n - 1, -1, -1):\n        s = sum(Fraction(U[i][j]) * x[j] for j in range(i + 1, n))\n        x[i] = (Fraction(y[i]) - s) / U[i][i]\n    return x\n",
+   "hint": {
+    "en": "Go from `i = n - 1` down to 0: subtract the already known terms `U[i][j] * x[j]` for `j > i` from `y[i]` and divide by the diagonal entry `U[i][i]`.",
+    "es": "Ve desde `i = n - 1` hasta 0: resta a `y[i]` los términos ya conocidos `U[i][j] * x[j]` para `j > i` y divide entre la entrada diagonal `U[i][i]`."
+   },
+   "tests": [
+    [
+     "back_substitute([[2, 1, 1], [0, 5, 2], [0, 0, 4]], [7, 12, 8])",
+     "[Fraction(17, 10), Fraction(8, 5), 2]"
+    ],
+    [
+     "back_substitute([[1, 2], [0, 3]], [5, 6])",
+     "[1, 2]"
+    ],
+    [
+     "back_substitute([[4]], [2])",
+     "[Fraction(1, 2)]"
+    ],
+    [
+     "back_substitute([[4, -6, 0], [0, 4, 1], [0, 0, 1]], [-2, 6, 2])",
+     "[1, 1, 2]"
     ]
    ]
   }
@@ -35743,6 +35985,980 @@
     [
      "to_basis([1, 2], [2, 4], [1, 1])",
      "None"
+    ]
+   ]
+  },
+  {
+   "id": "la-rayleigh-quotient",
+   "title": {
+    "en": "Rayleigh quotient",
+    "es": "Cociente de Rayleigh"
+   },
+   "prompt": {
+    "en": "Write `rayleigh(A, v)` that returns `vᵀAv / vᵀv` for a square matrix `A` and a nonzero vector `v` as an exact `Fraction`.",
+    "es": "Escribe `rayleigh(A, v)` que devuelva `vᵀAv / vᵀv` para una matriz cuadrada `A` y un vector no nulo `v` como una `Fraction` exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef rayleigh(A, v):\n    # TODO: v . (A v) divided by v . v\n    return Fraction(sum(A[i][i] for i in range(len(A))), len(A))\n",
+   "solution": "from fractions import Fraction\n\ndef rayleigh(A, v):\n    Av = [sum(a * x for a, x in zip(row, v)) for row in A]\n    return Fraction(sum(x * y for x, y in zip(v, Av))) / sum(x * x for x in v)\n",
+   "hint": {
+    "en": "Compute `Av` first, then the dot products `v · Av` and `v · v`, and divide them as `Fraction`s so that integer inputs give an exact answer.",
+    "es": "Calcula primero `Av`, luego los productos punto `v · Av` y `v · v`, y divídelos como `Fraction` para que las entradas enteras den una respuesta exacta."
+   },
+   "tests": [
+    [
+     "rayleigh([[2, 0], [0, 5]], [0, 1])",
+     "5"
+    ],
+    [
+     "rayleigh([[2, 1], [1, 2]], [1, 1])",
+     "3"
+    ],
+    [
+     "rayleigh([[2, 1], [1, 2]], [1, 0])",
+     "2"
+    ],
+    [
+     "rayleigh([[4, 1], [2, 3]], [1, 2])",
+     "Fraction(22, 5)"
+    ],
+    [
+     "rayleigh([[1, 2], [3, 4]], [3, -1])",
+     "Fraction(-1, 5)"
+    ]
+   ]
+  },
+  {
+   "id": "la-power-steps-exact",
+   "title": {
+    "en": "Exact power iteration",
+    "es": "Iteración de potencias exacta"
+   },
+   "prompt": {
+    "en": "Write `power_steps(A, v, k)` that applies `k` steps of power iteration with exact fractions: multiply by `A`, then divide every entry by the entry with the largest absolute value (the first such entry if there is a tie). Return the final vector as a list of `Fraction`s.",
+    "es": "Escribe `power_steps(A, v, k)` que aplique `k` pasos de iteración de potencias con fracciones exactas: multiplica por `A` y luego divide cada entrada entre la entrada de mayor valor absoluto (la primera de ellas si hay empate). Devuelve el vector final como lista de `Fraction`."
+   },
+   "starter": "from fractions import Fraction\n\ndef power_steps(A, v, k):\n    # TODO: multiply, then scale by the largest entry, k times\n    return [Fraction(x) for x in v]\n",
+   "solution": "from fractions import Fraction\n\ndef power_steps(A, v, k):\n    v = [Fraction(x) for x in v]\n    for _ in range(k):\n        w = [sum(a * x for a, x in zip(row, v)) for row in A]\n        big = max(w, key=abs)\n        v = [x / big for x in w]\n    return v\n",
+   "hint": {
+    "en": "`max(w, key=abs)` gives the entry with the largest absolute value, keeping its sign, so a dominant negative eigenvalue does not flip the vector back and forth. Scaling by it keeps the numbers exact without square roots.",
+    "es": "`max(w, key=abs)` da la entrada de mayor valor absoluto, conservando su signo, así que un valor propio dominante negativo no hace saltar el vector de un lado a otro. Escalar por ella mantiene los números exactos sin raíces cuadradas."
+   },
+   "tests": [
+    [
+     "power_steps([[2, 0], [0, 1]], [1, 1], 3)",
+     "[1, Fraction(1, 8)]"
+    ],
+    [
+     "power_steps([[2, 1], [1, 2]], [1, 0], 2)",
+     "[1, Fraction(4, 5)]"
+    ],
+    [
+     "power_steps([[1, 1], [1, 0]], [1, 0], 5)",
+     "[1, Fraction(5, 8)]"
+    ],
+    [
+     "power_steps([[3, 0], [0, 1]], [2, 4], 0)",
+     "[2, 4]"
+    ]
+   ]
+  }
+ ],
+ "la-vector-spaces": [
+  {
+   "id": "la-in-column-space",
+   "title": {
+    "en": "Is b in the column space?",
+    "es": "¿Está b en el espacio columna?"
+   },
+   "prompt": {
+    "en": "Write `in_column_space(A, b)` that returns `True` when `Ax = b` has at least one solution and `False` otherwise. `A` is a list of rows (any shape) and `b` a list with one entry per row. Use exact arithmetic.",
+    "es": "Escribe `in_column_space(A, b)` que devuelva `True` cuando `Ax = b` tiene al menos una solución y `False` en caso contrario. `A` es una lista de filas (de cualquier forma) y `b` una lista con una entrada por fila. Usa aritmética exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef in_column_space(A, b):\n    # TODO: compare rank(A) with rank([A | b])\n    return True\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef in_column_space(A, b):\n    _, p1 = rref(A)\n    _, p2 = rref([row + [bi] for row, bi in zip(A, b)])\n    return len(p1) == len(p2)\n",
+   "hint": {
+    "en": "`b` is reachable exactly when appending it as an extra column does not create a new pivot: compare the rank of `A` with the rank of `[A | b]`.",
+    "es": "`b` es alcanzable exactamente cuando agregarlo como columna extra no crea un pivote nuevo: compara el rango de `A` con el rango de `[A | b]`."
+   },
+   "tests": [
+    [
+     "in_column_space([[1, 2, 2, 2], [2, 4, 6, 8], [3, 6, 8, 10]], [1, 5, 6])",
+     "True"
+    ],
+    [
+     "in_column_space([[1, 2, 2, 2], [2, 4, 6, 8], [3, 6, 8, 10]], [1, 5, 7])",
+     "False"
+    ],
+    [
+     "in_column_space([[1, 0], [0, 1], [1, 1]], [2, 3, 5])",
+     "True"
+    ],
+    [
+     "in_column_space([[1, 0], [0, 1], [1, 1]], [2, 3, 4])",
+     "False"
+    ],
+    [
+     "in_column_space([[0, 0], [0, 0]], [0, 0])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "la-null-space-basis",
+   "title": {
+    "en": "Special solutions of Ax = 0",
+    "es": "Soluciones especiales de Ax = 0"
+   },
+   "prompt": {
+    "en": "Write `null_space(A)` that returns a basis of the null space as a list of vectors: one special solution per free column, in order of the free columns, with that free variable equal to 1 and the other free variables 0. Return `[]` when only `x = 0` solves `Ax = 0`.",
+    "es": "Escribe `null_space(A)` que devuelva una base del espacio nulo como lista de vectores: una solución especial por columna libre, en el orden de las columnas libres, con esa variable libre igual a 1 y las demás variables libres en 0. Devuelve `[]` cuando solo `x = 0` resuelve `Ax = 0`."
+   },
+   "starter": "from fractions import Fraction\n\ndef null_space(A):\n    # TODO: reduce A, then build one special solution per free column\n    return []\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef null_space(A):\n    R, pivots = rref(A)\n    n = len(A[0])\n    basis = []\n    for f in range(n):\n        if f in pivots:\n            continue\n        x = [Fraction(0)] * n\n        x[f] = Fraction(1)\n        for i, p in enumerate(pivots):\n            x[p] = -R[i][f]\n        basis.append(x)\n    return basis\n",
+   "hint": {
+    "en": "After `rref`, the pivot variable in row i of a special solution equals minus the entry of `R` in row i of the free column.",
+    "es": "Después de `rref`, la variable pivote de la fila i de una solución especial es igual a menos la entrada de `R` en la fila i de la columna libre."
+   },
+   "tests": [
+    [
+     "null_space([[1, 2, 2, 2], [2, 4, 6, 8], [3, 6, 8, 10]])",
+     "[[-2, 1, 0, 0], [2, 0, -2, 1]]"
+    ],
+    [
+     "null_space([[1, 1, 1]])",
+     "[[-1, 1, 0], [-1, 0, 1]]"
+    ],
+    [
+     "null_space([[1, 0], [0, 1]])",
+     "[]"
+    ],
+    [
+     "null_space([[2, 4], [1, 2]])",
+     "[[-2, 1]]"
+    ]
+   ]
+  },
+  {
+   "id": "la-extract-basis",
+   "title": {
+    "en": "Extract a basis",
+    "es": "Extraer una base"
+   },
+   "prompt": {
+    "en": "Write `extract_basis(vectors)` that returns the sublist of `vectors` (same vectors, original order) that forms a basis of their span: keep a vector only if it is not a combination of the vectors before it.",
+    "es": "Escribe `extract_basis(vectors)` que devuelva la sublista de `vectors` (los mismos vectores, en el orden original) que forma una base de su espacio generado: conserva un vector solo si no es combinación de los vectores anteriores."
+   },
+   "starter": "from fractions import Fraction\n\ndef extract_basis(vectors):\n    # TODO: put the vectors in columns and keep the pivot columns\n    return [v for v in vectors if any(v)]\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef extract_basis(vectors):\n    cols = [list(row) for row in zip(*vectors)]\n    _, pivots = rref(cols)\n    return [vectors[p] for p in pivots]\n",
+   "hint": {
+    "en": "Place the vectors side by side as columns (`zip(*vectors)`), reduce, and return `vectors[p]` for each pivot column `p`. Pivot columns are exactly the vectors that are not combinations of earlier ones.",
+    "es": "Pon los vectores lado a lado como columnas (`zip(*vectors)`), reduce y devuelve `vectors[p]` para cada columna pivote `p`. Las columnas pivote son exactamente los vectores que no son combinación de los anteriores."
+   },
+   "tests": [
+    [
+     "extract_basis([[1, 0, 1, 2], [2, 1, 3, 4], [0, 1, 1, 0], [1, 1, 1, 1], [3, 2, 4, 5]])",
+     "[[1, 0, 1, 2], [2, 1, 3, 4], [1, 1, 1, 1]]"
+    ],
+    [
+     "extract_basis([[1, 2], [2, 4], [0, 1]])",
+     "[[1, 2], [0, 1]]"
+    ],
+    [
+     "extract_basis([[0, 0], [1, 1]])",
+     "[[1, 1]]"
+    ],
+    [
+     "extract_basis([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1]])",
+     "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]"
+    ]
+   ]
+  },
+  {
+   "id": "la-coordinates",
+   "title": {
+    "en": "Coordinates in a basis",
+    "es": "Coordenadas en una base"
+   },
+   "prompt": {
+    "en": "Write `coordinates(basis, v)` that returns the list of weights `c` with `c[0]*basis[0] + c[1]*basis[1] + ... = v`, or `None` if `v` is not in the span. The basis vectors are independent; use exact fractions.",
+    "es": "Escribe `coordinates(basis, v)` que devuelva la lista de pesos `c` con `c[0]*basis[0] + c[1]*basis[1] + ... = v`, o `None` si `v` no está en el espacio generado. Los vectores de la base son independientes; usa fracciones exactas."
+   },
+   "starter": "from fractions import Fraction\n\ndef coordinates(basis, v):\n    # TODO: solve [b1 b2 ... | v]\n    return [Fraction(x) for x in v[:len(basis)]]\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef coordinates(basis, v):\n    k = len(basis)\n    aug = [[b[i] for b in basis] + [v[i]] for i in range(len(v))]\n    R, pivots = rref(aug)\n    if k in pivots:\n        return None\n    return [R[i][k] for i in range(k)]\n",
+   "hint": {
+    "en": "Build the augmented matrix whose columns are the basis vectors followed by `v`. If the last column becomes a pivot, `v` is outside the span; otherwise row i of the last column holds the i-th coordinate.",
+    "es": "Construye la matriz aumentada cuyas columnas son los vectores de la base seguidos de `v`. Si la última columna se vuelve pivote, `v` está fuera del espacio generado; si no, la fila i de la última columna tiene la i-ésima coordenada."
+   },
+   "tests": [
+    [
+     "coordinates([[1, 0, 1, 2], [2, 1, 3, 4], [1, 1, 1, 1]], [4, 3, 6, 7])",
+     "[-1, 2, 1]"
+    ],
+    [
+     "coordinates([[1, 1], [1, -1]], [3, 1])",
+     "[2, 1]"
+    ],
+    [
+     "coordinates([[2, 0], [0, 4]], [1, 1])",
+     "[Fraction(1, 2), Fraction(1, 4)]"
+    ],
+    [
+     "coordinates([[1, 0, 0], [0, 1, 0]], [1, 2, 3])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "la-four-dims",
+   "title": {
+    "en": "Dimensions of the four subspaces",
+    "es": "Dimensiones de los cuatro subespacios"
+   },
+   "prompt": {
+    "en": "Write `four_dims(A)` for an m×n matrix (list of rows) that returns the tuple `(dim C(A), dim C(A^T), dim N(A), dim N(A^T))`.",
+    "es": "Escribe `four_dims(A)` para una matriz de m×n (lista de filas) que devuelva la tupla `(dim C(A), dim C(A^T), dim N(A), dim N(A^T))`."
+   },
+   "starter": "def four_dims(A):\n    m, n = len(A), len(A[0])\n    # TODO: compute the rank r first\n    return (m, n, 0, 0)\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef four_dims(A):\n    m, n = len(A), len(A[0])\n    r = len(rref(A)[1])\n    return (r, r, n - r, m - r)\n",
+   "hint": {
+    "en": "Everything follows from the rank r: the column and row spaces both have dimension r, the null space `n - r` and the left null space `m - r`.",
+    "es": "Todo sale del rango r: el espacio columna y el espacio fila tienen dimensión r, el espacio nulo `n - r` y el espacio nulo izquierdo `m - r`."
+   },
+   "tests": [
+    [
+     "four_dims([[1, 2, 0, 1], [2, 4, 1, 4], [3, 6, 1, 5]])",
+     "(2, 2, 2, 1)"
+    ],
+    [
+     "four_dims([[1, 0], [0, 1]])",
+     "(2, 2, 0, 0)"
+    ],
+    [
+     "four_dims([[1, 2, 3]])",
+     "(1, 1, 2, 0)"
+    ],
+    [
+     "four_dims([[1], [2], [3]])",
+     "(1, 1, 0, 2)"
+    ],
+    [
+     "four_dims([[0, 0], [0, 0], [0, 0]])",
+     "(0, 0, 2, 3)"
+    ]
+   ]
+  },
+  {
+   "id": "la-graph-loops",
+   "title": {
+    "en": "Count loops with rank–nullity",
+    "es": "Contar ciclos con rango y nulidad"
+   },
+   "prompt": {
+    "en": "A network has nodes `0..n_nodes-1` and a list of edges `(a, b)`. Write `loops(n_nodes, edges)` that returns the number of independent loops, `m - rank`, where the incidence matrix has one row per edge with -1 in column `a` and +1 in column `b`.",
+    "es": "Una red tiene nodos `0..n_nodes-1` y una lista de aristas `(a, b)`. Escribe `loops(n_nodes, edges)` que devuelva el número de ciclos independientes, `m - rango`, donde la matriz de incidencia tiene una fila por arista con -1 en la columna `a` y +1 en la columna `b`."
+   },
+   "starter": "def loops(n_nodes, edges):\n    # TODO: build the incidence matrix and compute its rank\n    return len(edges) - n_nodes\n",
+   "solution": "from fractions import Fraction\n\ndef rref(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(rows):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    return R, pivots\n\ndef loops(n_nodes, edges):\n    if not edges:\n        return 0\n    A = []\n    for a, b in edges:\n        row = [0] * n_nodes\n        row[a], row[b] = -1, 1\n        A.append(row)\n    return len(edges) - len(rref(A)[1])\n",
+   "hint": {
+    "en": "Build one row per edge, compute the rank with elimination, and subtract it from the number of edges. Edges minus nodes is only right for connected graphs, which is exactly the trap in the starter.",
+    "es": "Construye una fila por arista, calcula el rango con eliminación y réstaselo al número de aristas. Aristas menos nodos solo funciona en grafos conexos, que es justo la trampa del código inicial."
+   },
+   "tests": [
+    [
+     "loops(4, [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)])",
+     "2"
+    ],
+    [
+     "loops(6, [(0, 1), (1, 2), (2, 0), (3, 4), (4, 5), (5, 3)])",
+     "2"
+    ],
+    [
+     "loops(5, [(0, 1), (0, 2), (2, 3), (2, 4)])",
+     "0"
+    ],
+    [
+     "loops(3, [(0, 1), (1, 0)])",
+     "1"
+    ],
+    [
+     "loops(4, [])",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "la-determinants-eigen": [
+  {
+   "id": "la-det-elimination",
+   "title": {
+    "en": "Determinant by elimination",
+    "es": "Determinante por eliminación"
+   },
+   "prompt": {
+    "en": "Write `det(M)` for a square matrix of any size using elimination with exact fractions: the determinant is the product of the pivots, with the sign flipped once per row swap. Return 0 when a column has no pivot.",
+    "es": "Escribe `det(M)` para una matriz cuadrada de cualquier tamaño usando eliminación con fracciones exactas: el determinante es el producto de los pivotes, con el signo cambiado una vez por cada intercambio de filas. Devuelve 0 cuando una columna no tiene pivote."
+   },
+   "starter": "from fractions import Fraction\n\ndef det(M):\n    # TODO: eliminate, multiply the pivots, track swaps\n    d = Fraction(1)\n    for i in range(len(M)):\n        d *= M[i][i]\n    return d\n",
+   "solution": "from fractions import Fraction\n\ndef det(M):\n    A = [[Fraction(x) for x in row] for row in M]\n    n, d = len(A), Fraction(1)\n    for c in range(n):\n        p = next((i for i in range(c, n) if A[i][c] != 0), None)\n        if p is None:\n            return Fraction(0)\n        if p != c:\n            A[c], A[p] = A[p], A[c]\n            d = -d\n        d *= A[c][c]\n        for i in range(c + 1, n):\n            f = A[i][c] / A[c][c]\n            A[i] = [a - f * b for a, b in zip(A[i], A[c])]\n    return d\n",
+   "hint": {
+    "en": "Find a nonzero pivot in each column (swapping it up and flipping the sign), multiply it into the running product, and clear the entries below it. The diagonal of the ORIGINAL matrix is only the answer for triangular matrices.",
+    "es": "Encuentra un pivote no nulo en cada columna (súbelo con un intercambio y cambia el signo), multiplícalo en el producto acumulado y limpia las entradas de abajo. La diagonal de la matriz ORIGINAL solo es la respuesta para matrices triangulares."
+   },
+   "tests": [
+    [
+     "det([[0, 2, 1, 3], [1, 1, 0, 2], [2, 0, 3, 1], [1, 3, 1, 0]])",
+     "40"
+    ],
+    [
+     "det([[0, 1], [1, 0]])",
+     "-1"
+    ],
+    [
+     "det([[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+     "0"
+    ],
+    [
+     "det([[2, 1], [1, 1]])",
+     "1"
+    ],
+    [
+     "det([[1, 2], [3, 4]])",
+     "-2"
+    ],
+    [
+     "det([[5]])",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "la-cramer",
+   "title": {
+    "en": "Cramer's rule",
+    "es": "Regla de Cramer"
+   },
+   "prompt": {
+    "en": "Write `cramer(A, b)` that solves a square system with Cramer's rule, `x_i = det(A_i) / det(A)` where `A_i` is `A` with column i replaced by `b`. Return a list of `Fraction`s, or `None` if `det(A) = 0`. You may use any correct determinant function.",
+    "es": "Escribe `cramer(A, b)` que resuelva un sistema cuadrado con la regla de Cramer, `x_i = det(A_i) / det(A)` donde `A_i` es `A` con la columna i reemplazada por `b`. Devuelve una lista de `Fraction`, o `None` si `det(A) = 0`. Puedes usar cualquier función de determinante correcta."
+   },
+   "starter": "from fractions import Fraction\n\ndef cramer(A, b):\n    # TODO: one determinant per unknown, divided by det(A)\n    return [Fraction(bi) for bi in b]\n",
+   "solution": "from fractions import Fraction\n\ndef det(M):\n    A = [[Fraction(x) for x in row] for row in M]\n    n, d = len(A), Fraction(1)\n    for c in range(n):\n        p = next((i for i in range(c, n) if A[i][c] != 0), None)\n        if p is None:\n            return Fraction(0)\n        if p != c:\n            A[c], A[p] = A[p], A[c]\n            d = -d\n        d *= A[c][c]\n        for i in range(c + 1, n):\n            f = A[i][c] / A[c][c]\n            A[i] = [a - f * b for a, b in zip(A[i], A[c])]\n    return d\n\ndef cramer(A, b):\n    d = det(A)\n    if d == 0:\n        return None\n    out = []\n    for i in range(len(A)):\n        Ai = [row[:i] + [bi] + row[i + 1:] for row, bi in zip(A, b)]\n        out.append(det(Ai) / d)\n    return out\n",
+   "hint": {
+    "en": "Build `A_i` row by row with `row[:i] + [b_i] + row[i + 1:]`. Check `det(A)` first: a singular matrix has no unique solution.",
+    "es": "Construye `A_i` fila por fila con `row[:i] + [b_i] + row[i + 1:]`. Comprueba primero `det(A)`: una matriz singular no tiene solución única."
+   },
+   "tests": [
+    [
+     "cramer([[2, -1, 0], [1, 3, 2], [0, 1, 4]], [1, 10, 13])",
+     "[1, 1, 3]"
+    ],
+    [
+     "cramer([[1, 1], [1, -1]], [3, 1])",
+     "[2, 1]"
+    ],
+    [
+     "cramer([[3, 1], [1, 2]], [1, 1])",
+     "[Fraction(1, 5), Fraction(2, 5)]"
+    ],
+    [
+     "cramer([[1, 2], [2, 4]], [3, 6])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "la-char-poly-3",
+   "title": {
+    "en": "Characteristic polynomial of a 3×3",
+    "es": "Polinomio característico de 3×3"
+   },
+   "prompt": {
+    "en": "Write `char_poly3(A)` for a 3×3 matrix that returns the coefficients `[1, c2, c1, c0]` of `det(λI - A) = λ³ + c2 λ² + c1 λ + c0`. Use `c2 = -trace`, `c1 = ` the sum of the three 2×2 principal minors, and `c0 = -det(A)`.",
+    "es": "Escribe `char_poly3(A)` para una matriz de 3×3 que devuelva los coeficientes `[1, c2, c1, c0]` de `det(λI - A) = λ³ + c2 λ² + c1 λ + c0`. Usa `c2 = -traza`, `c1 = ` la suma de los tres menores principales de 2×2, y `c0 = -det(A)`."
+   },
+   "starter": "def char_poly3(A):\n    tr = A[0][0] + A[1][1] + A[2][2]\n    # TODO: principal minors and determinant\n    return [1, tr, 0, 0]\n",
+   "solution": "def char_poly3(A):\n    tr = A[0][0] + A[1][1] + A[2][2]\n    minors = 0\n    for i, j in ((0, 1), (0, 2), (1, 2)):\n        minors += A[i][i] * A[j][j] - A[i][j] * A[j][i]\n    d = (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1])\n         - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])\n         + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))\n    return [1, -tr, minors, -d]\n",
+   "hint": {
+    "en": "The principal minors use rows and columns (0,1), (0,2) and (1,2): `A[i][i]*A[j][j] - A[i][j]*A[j][i]`. Watch the signs: the λ² coefficient is MINUS the trace and the constant is MINUS the determinant for 3×3.",
+    "es": "Los menores principales usan las filas y columnas (0,1), (0,2) y (1,2): `A[i][i]*A[j][j] - A[i][j]*A[j][i]`. Cuidado con los signos: el coeficiente de λ² es MENOS la traza y el término constante es MENOS el determinante en 3×3."
+   },
+   "tests": [
+    [
+     "char_poly3([[4, 1, -1], [2, 5, -2], [1, 1, 2]])",
+     "[1, -11, 39, -45]"
+    ],
+    [
+     "char_poly3([[1, 0, 0], [0, 2, 0], [0, 0, 3]])",
+     "[1, -6, 11, -6]"
+    ],
+    [
+     "char_poly3([[0, 0, 0], [0, 0, 0], [0, 0, 0]])",
+     "[1, 0, 0, 0]"
+    ],
+    [
+     "char_poly3([[2, 1, 0], [1, 2, 0], [0, 0, 5]])",
+     "[1, -9, 23, -15]"
+    ]
+   ]
+  },
+  {
+   "id": "la-geometric-multiplicity",
+   "title": {
+    "en": "Geometric multiplicity",
+    "es": "Multiplicidad geométrica"
+   },
+   "prompt": {
+    "en": "Write `geometric_multiplicity(A, lam)` that returns the dimension of the eigenspace `N(A - lam I)` for a square matrix `A` (return 0 if `lam` is not an eigenvalue). Use exact arithmetic.",
+    "es": "Escribe `geometric_multiplicity(A, lam)` que devuelva la dimensión del espacio propio `N(A - lam I)` para una matriz cuadrada `A` (devuelve 0 si `lam` no es valor propio). Usa aritmética exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef geometric_multiplicity(A, lam):\n    # TODO: n minus the rank of A - lam*I\n    return 1\n",
+   "solution": "from fractions import Fraction\n\ndef rank(M):\n    R = [[Fraction(x) for x in row] for row in M]\n    rows, cols, r = len(R), len(R[0]), 0\n    for c in range(cols):\n        p = next((i for i in range(r, rows) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        for i in range(r + 1, rows):\n            f = R[i][c] / R[r][c]\n            R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        r += 1\n    return r\n\ndef geometric_multiplicity(A, lam):\n    n = len(A)\n    shifted = [[A[i][j] - (lam if i == j else 0) for j in range(n)] for i in range(n)]\n    return n - rank(shifted)\n",
+   "hint": {
+    "en": "By rank–nullity, `dim N(A - λI) = n - rank(A - λI)`. Subtract `lam` only on the diagonal, then count the pivots.",
+    "es": "Por el teorema del rango y la nulidad, `dim N(A - λI) = n - rango(A - λI)`. Resta `lam` solo en la diagonal y luego cuenta los pivotes."
+   },
+   "tests": [
+    [
+     "geometric_multiplicity([[4, 1, -1], [2, 5, -2], [1, 1, 2]], 3)",
+     "2"
+    ],
+    [
+     "geometric_multiplicity([[2, 1], [0, 2]], 2)",
+     "1"
+    ],
+    [
+     "geometric_multiplicity([[2, 0], [0, 2]], 2)",
+     "2"
+    ],
+    [
+     "geometric_multiplicity([[2, 1], [0, 2]], 5)",
+     "0"
+    ],
+    [
+     "geometric_multiplicity([[1, 2, 3], [0, 4, 5], [0, 0, 6]], 4)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "la-matrix-power",
+   "title": {
+    "en": "Matrix power by repeated squaring",
+    "es": "Potencia de matriz por cuadrados repetidos"
+   },
+   "prompt": {
+    "en": "Write `mat_pow(A, k)` that returns `A^k` for a square integer matrix and `k >= 0` (`A^0` is the identity) using repeated squaring, so that large k such as 1000 stay fast.",
+    "es": "Escribe `mat_pow(A, k)` que devuelva `A^k` para una matriz cuadrada de enteros y `k >= 0` (`A^0` es la identidad) usando cuadrados repetidos, para que k grandes como 1000 sigan siendo rápidos."
+   },
+   "starter": "def mat_pow(A, k):\n    # TODO: square and multiply\n    return A\n",
+   "solution": "def matmul(A, B):\n    return [[sum(A[i][t] * B[t][j] for t in range(len(B))) for j in range(len(B[0]))]\n            for i in range(len(A))]\n\ndef mat_pow(A, k):\n    n = len(A)\n    result = [[int(i == j) for j in range(n)] for i in range(n)]\n    while k:\n        if k & 1:\n            result = matmul(result, A)\n        A = matmul(A, A)\n        k >>= 1\n    return result\n",
+   "hint": {
+    "en": "Start from the identity. While `k > 0`: if its lowest bit is 1, multiply the result by the current power; square the current power; shift `k` right by one.",
+    "es": "Empieza por la identidad. Mientras `k > 0`: si su bit más bajo es 1, multiplica el resultado por la potencia actual; eleva al cuadrado la potencia actual; desplaza `k` un bit a la derecha."
+   },
+   "tests": [
+    [
+     "mat_pow([[1, 1], [1, 0]], 10)",
+     "[[89, 55], [55, 34]]"
+    ],
+    [
+     "mat_pow([[2, 0], [0, 3]], 5)",
+     "[[32, 0], [0, 243]]"
+    ],
+    [
+     "mat_pow([[5, 7], [1, 2]], 0)",
+     "[[1, 0], [0, 1]]"
+    ],
+    [
+     "mat_pow([[1, 1], [1, 0]], 300)[0][1] % 1000007",
+     "142282"
+    ],
+    [
+     "mat_pow([[0, 1], [1, 0]], 7)",
+     "[[0, 1], [1, 0]]"
+    ]
+   ]
+  },
+  {
+   "id": "la-steady-state",
+   "title": {
+    "en": "Steady state of a Markov chain",
+    "es": "Estado estacionario de una cadena de Markov"
+   },
+   "prompt": {
+    "en": "`M` is a column-stochastic matrix (columns sum to 1) given with `Fraction` entries. Write `steady_state(M)` that returns the exact vector `s` with `M s = s` and entries summing to 1, as a list of `Fraction`s. Assume the steady state is unique.",
+    "es": "`M` es una matriz estocástica por columnas (las columnas suman 1) con entradas `Fraction`. Escribe `steady_state(M)` que devuelva el vector exacto `s` con `M s = s` y entradas que suman 1, como lista de `Fraction`. Supón que el estado estacionario es único."
+   },
+   "starter": "from fractions import Fraction\n\ndef steady_state(M):\n    n = len(M)\n    # TODO: solve (M - I) s = 0 with sum(s) = 1\n    return [Fraction(1, n)] * n\n",
+   "solution": "from fractions import Fraction\n\ndef steady_state(M):\n    n = len(M)\n    A = [[Fraction(M[i][j]) - (i == j) for j in range(n)] for i in range(n - 1)]\n    A.append([Fraction(1)] * n)\n    aug = [row + [Fraction(0)] for row in A[:-1]] + [A[-1] + [Fraction(1)]]\n    for c in range(n):\n        p = next(i for i in range(c, n) if aug[i][c] != 0)\n        aug[c], aug[p] = aug[p], aug[c]\n        aug[c] = [x / aug[c][c] for x in aug[c]]\n        for i in range(n):\n            if i != c:\n                aug[i] = [a - aug[i][c] * v for a, v in zip(aug[i], aug[c])]\n    return [row[n] for row in aug]\n",
+   "hint": {
+    "en": "The n equations of `(M - I)s = 0` are dependent (they add up to 0 = 0), so drop one and add `s1 + ... + sn = 1` instead. Then solve the square system by elimination.",
+    "es": "Las n ecuaciones de `(M - I)s = 0` son dependientes (suman 0 = 0), así que quita una y agrega `s1 + ... + sn = 1` en su lugar. Luego resuelve el sistema cuadrado por eliminación."
+   },
+   "tests": [
+    [
+     "steady_state([[Fraction(5, 10), Fraction(2, 10), Fraction(1, 10)], [Fraction(3, 10), Fraction(7, 10), Fraction(2, 10)], [Fraction(2, 10), Fraction(1, 10), Fraction(7, 10)]])",
+     "[Fraction(7, 29), Fraction(13, 29), Fraction(9, 29)]"
+    ],
+    [
+     "steady_state([[Fraction(9, 10), Fraction(1, 2)], [Fraction(1, 10), Fraction(1, 2)]])",
+     "[Fraction(5, 6), Fraction(1, 6)]"
+    ],
+    [
+     "steady_state([[Fraction(1, 2), Fraction(1, 2)], [Fraction(1, 2), Fraction(1, 2)]])",
+     "[Fraction(1, 2), Fraction(1, 2)]"
+    ],
+    [
+     "steady_state([[Fraction(6, 10), Fraction(1, 10), Fraction(1, 10)], [Fraction(1, 10), Fraction(8, 10), Fraction(1, 10)], [Fraction(3, 10), Fraction(1, 10), Fraction(8, 10)]])",
+     "[Fraction(1, 5), Fraction(1, 3), Fraction(7, 15)]"
+    ]
+   ]
+  }
+ ],
+ "la-orthogonality": [
+  {
+   "id": "la-project-line-exact",
+   "title": {
+    "en": "Project onto a line, exactly",
+    "es": "Proyectar sobre una recta, exacto"
+   },
+   "prompt": {
+    "en": "Write `project(a, b)` that returns the projection of `b` onto the line through `a` (a nonzero vector), `p = (a·b / a·a) a`, as a list of `Fraction`s, and `residual(a, b)` that returns `b - p`.",
+    "es": "Escribe `project(a, b)` que devuelva la proyección de `b` sobre la recta que pasa por `a` (un vector no nulo), `p = (a·b / a·a) a`, como lista de `Fraction`, y `residual(a, b)` que devuelva `b - p`."
+   },
+   "starter": "from fractions import Fraction\n\ndef project(a, b):\n    # TODO: scale a by (a.b)/(a.a)\n    return [Fraction(x) for x in b]\n\ndef residual(a, b):\n    return [Fraction(0) for _ in b]\n",
+   "solution": "from fractions import Fraction\n\ndef project(a, b):\n    c = Fraction(sum(x * y for x, y in zip(a, b)), sum(x * x for x in a))\n    return [c * x for x in a]\n\ndef residual(a, b):\n    return [y - p for y, p in zip(b, project(a, b))]\n",
+   "hint": {
+    "en": "Compute the coefficient `c = Fraction(a·b, a·a)` once, then multiply every entry of `a` by it. The residual is `b - p`, entry by entry, and it should be perpendicular to `a`.",
+    "es": "Calcula el coeficiente `c = Fraction(a·b, a·a)` una vez y luego multiplica cada entrada de `a` por él. El residuo es `b - p`, entrada por entrada, y debería ser perpendicular a `a`."
+   },
+   "tests": [
+    [
+     "project([1, 1, 1], [1, 2, 3])",
+     "[2, 2, 2]"
+    ],
+    [
+     "residual([1, 1, 1], [1, 2, 3])",
+     "[-1, 0, 1]"
+    ],
+    [
+     "project([1, 2, 2], [3, 0, 0])",
+     "[Fraction(1, 3), Fraction(2, 3), Fraction(2, 3)]"
+    ],
+    [
+     "project([2, 0], [5, 7])",
+     "[5, 0]"
+    ],
+    [
+     "residual([3, 4], [3, 4])",
+     "[0, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "la-gram-schmidt-exact",
+   "title": {
+    "en": "Gram–Schmidt with fractions",
+    "es": "Gram–Schmidt con fracciones"
+   },
+   "prompt": {
+    "en": "Write `gram_schmidt(vectors)` that returns the ORTHOGONAL (not normalised) vectors produced by Gram–Schmidt, as lists of `Fraction`s: each output is the input minus its projections onto the previous outputs. The inputs are independent.",
+    "es": "Escribe `gram_schmidt(vectors)` que devuelva los vectores ORTOGONALES (sin normalizar) producidos por Gram–Schmidt, como listas de `Fraction`: cada salida es la entrada menos sus proyecciones sobre las salidas anteriores. Las entradas son independientes."
+   },
+   "starter": "from fractions import Fraction\n\ndef gram_schmidt(vectors):\n    # TODO: subtract projections onto the earlier outputs\n    return [[Fraction(x) for x in v] for v in vectors]\n",
+   "solution": "from fractions import Fraction\n\ndef dot(u, v):\n    return sum(a * b for a, b in zip(u, v))\n\ndef gram_schmidt(vectors):\n    out = []\n    for v in vectors:\n        w = [Fraction(x) for x in v]\n        for q in out:\n            c = dot(q, w) / dot(q, q)\n            w = [a - c * b for a, b in zip(w, q)]\n        out.append(w)\n    return out\n",
+   "hint": {
+    "en": "Keep a list of accepted vectors. For each new vector, subtract `(q·w / q·q) q` for every accepted `q`, then append the result.",
+    "es": "Guarda una lista de vectores aceptados. Para cada vector nuevo, resta `(q·w / q·q) q` por cada `q` aceptado y luego agrega el resultado."
+   },
+   "tests": [
+    [
+     "gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]])",
+     "[[1, 1, 0], [Fraction(1, 2), Fraction(-1, 2), 1], [Fraction(-2, 3), Fraction(2, 3), Fraction(2, 3)]]"
+    ],
+    [
+     "gram_schmidt([[1, 1], [1, 0]])",
+     "[[1, 1], [Fraction(1, 2), Fraction(-1, 2)]]"
+    ],
+    [
+     "gram_schmidt([[3, 0], [5, 2]])",
+     "[[3, 0], [0, 2]]"
+    ],
+    [
+     "gram_schmidt([[1, 0, 0]])",
+     "[[1, 0, 0]]"
+    ]
+   ]
+  },
+  {
+   "id": "la-projection-matrix",
+   "title": {
+    "en": "Projection matrix onto a plane",
+    "es": "Matriz de proyección sobre un plano"
+   },
+   "prompt": {
+    "en": "Write `projection_matrix(A)` for an n×2 matrix `A` (list of rows) with independent columns that returns `P = A (AᵀA)⁻¹ Aᵀ` as an n×n list of lists of `Fraction`s.",
+    "es": "Escribe `projection_matrix(A)` para una matriz `A` de n×2 (lista de filas) con columnas independientes que devuelva `P = A (AᵀA)⁻¹ Aᵀ` como una lista de listas de n×n de `Fraction`."
+   },
+   "starter": "from fractions import Fraction\n\ndef projection_matrix(A):\n    n = len(A)\n    # TODO: A (A^T A)^-1 A^T\n    return [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]\n",
+   "solution": "from fractions import Fraction\n\ndef projection_matrix(A):\n    A = [[Fraction(x) for x in row] for row in A]\n    a, b = [r[0] for r in A], [r[1] for r in A]\n    dot = lambda u, v: sum(x * y for x, y in zip(u, v))\n    g11, g12, g22 = dot(a, a), dot(a, b), dot(b, b)\n    det = g11 * g22 - g12 * g12\n    inv = [[g22 / det, -g12 / det], [-g12 / det, g11 / det]]\n    n = len(A)\n    return [[sum(A[i][k] * inv[k][l] * A[j][l] for k in range(2) for l in range(2)) for j in range(n)]\n            for i in range(n)]\n",
+   "hint": {
+    "en": "`AᵀA` is only 2×2, so invert it with the 2×2 formula. Then entry (i, j) of `P` is `Σₖ Σₗ A[i][k] inv[k][l] A[j][l]`.",
+    "es": "`AᵀA` es solo de 2×2, así que inviértela con la fórmula de 2×2. Luego la entrada (i, j) de `P` es `Σₖ Σₗ A[i][k] inv[k][l] A[j][l]`."
+   },
+   "tests": [
+    [
+     "projection_matrix([[1, 0], [1, 1], [1, 2]])",
+     "[[Fraction(5, 6), Fraction(1, 3), Fraction(-1, 6)], [Fraction(1, 3), Fraction(1, 3), Fraction(1, 3)], [Fraction(-1, 6), Fraction(1, 3), Fraction(5, 6)]]"
+    ],
+    [
+     "projection_matrix([[1, 0], [0, 1], [0, 0]])",
+     "[[1, 0, 0], [0, 1, 0], [0, 0, 0]]"
+    ],
+    [
+     "projection_matrix([[1, 0], [0, 1]])",
+     "[[1, 0], [0, 1]]"
+    ],
+    [
+     "sum(projection_matrix([[1, 2], [3, 4], [5, 7], [0, 1]])[i][i] for i in range(4))",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "la-is-orthogonal",
+   "title": {
+    "en": "Is Q orthogonal?",
+    "es": "¿Es Q ortogonal?"
+   },
+   "prompt": {
+    "en": "Write `is_orthogonal(Q, tol=1e-9)` for a square matrix of floats that returns `True` when `QᵀQ` equals the identity within `tol` in every entry, and `False` otherwise (including non-square input).",
+    "es": "Escribe `is_orthogonal(Q, tol=1e-9)` para una matriz cuadrada de flotantes que devuelva `True` cuando `QᵀQ` sea igual a la identidad con tolerancia `tol` en cada entrada, y `False` en caso contrario (incluida una entrada no cuadrada)."
+   },
+   "starter": "def is_orthogonal(Q, tol=1e-9):\n    # TODO: check every entry of Q^T Q\n    return all(abs(sum(x * x for x in col) - 1) < tol for col in zip(*Q))\n",
+   "solution": "def is_orthogonal(Q, tol=1e-9):\n    n = len(Q)\n    if any(len(row) != n for row in Q):\n        return False\n    cols = list(zip(*Q))\n    for i in range(n):\n        for j in range(n):\n            d = sum(a * b for a, b in zip(cols[i], cols[j]))\n            if abs(d - (1.0 if i == j else 0.0)) > tol:\n                return False\n    return True\n",
+   "hint": {
+    "en": "Unit-length columns are not enough: every pair of different columns must also have dot product 0. Compare each entry of `QᵀQ` with 1 on the diagonal and 0 elsewhere.",
+    "es": "Que las columnas tengan longitud 1 no basta: cada par de columnas distintas también debe tener producto punto 0. Compara cada entrada de `QᵀQ` con 1 en la diagonal y 0 fuera de ella."
+   },
+   "tests": [
+    [
+     "is_orthogonal([[0.6, -0.8], [0.8, 0.6]])",
+     "True"
+    ],
+    [
+     "is_orthogonal([[1.0, 0.0], [0.6, 0.8]])",
+     "False"
+    ],
+    [
+     "is_orthogonal([[0, 1, 0], [0, 0, 1], [1, 0, 0]])",
+     "True"
+    ],
+    [
+     "is_orthogonal([[1, 1], [-1, 1]])",
+     "False"
+    ],
+    [
+     "is_orthogonal([[1, 0], [0, 1], [0, 0]])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "la-orth-complement",
+   "title": {
+    "en": "Basis of the orthogonal complement",
+    "es": "Base del complemento ortogonal"
+   },
+   "prompt": {
+    "en": "Write `complement(rows)` that returns a basis of the orthogonal complement of the span of `rows` (vectors in R^n), i.e. the null space of the matrix with those rows: one special solution per free column, in order, as lists of `Fraction`s.",
+    "es": "Escribe `complement(rows)` que devuelva una base del complemento ortogonal del espacio generado por `rows` (vectores de R^n), es decir, el espacio nulo de la matriz con esas filas: una solución especial por columna libre, en orden, como listas de `Fraction`."
+   },
+   "starter": "from fractions import Fraction\n\ndef complement(rows):\n    # TODO: null space of the matrix whose rows are given\n    return []\n",
+   "solution": "from fractions import Fraction\n\ndef complement(rows):\n    R = [[Fraction(x) for x in row] for row in rows]\n    m, n = len(R), len(R[0])\n    pivots, r = [], 0\n    for c in range(n):\n        p = next((i for i in range(r, m) if R[i][c] != 0), None)\n        if p is None:\n            continue\n        R[r], R[p] = R[p], R[r]\n        R[r] = [x / R[r][c] for x in R[r]]\n        for i in range(m):\n            if i != r and R[i][c] != 0:\n                f = R[i][c]\n                R[i] = [a - f * b for a, b in zip(R[i], R[r])]\n        pivots.append(c)\n        r += 1\n    basis = []\n    for f in range(n):\n        if f in pivots:\n            continue\n        x = [Fraction(0)] * n\n        x[f] = Fraction(1)\n        for i, p in enumerate(pivots):\n            x[p] = -R[i][f]\n        basis.append(x)\n    return basis\n",
+   "hint": {
+    "en": "A vector is orthogonal to every row exactly when the matrix times it is 0, so reuse the reduced-row-echelon and special-solution method of the Vector Spaces module.",
+    "es": "Un vector es ortogonal a cada fila exactamente cuando la matriz por él da 0, así que reutiliza el método de forma escalonada reducida y soluciones especiales del módulo de Espacios vectoriales."
+   },
+   "tests": [
+    [
+     "complement([[1, 2, 0, 1], [0, 1, 1, 1]])",
+     "[[2, -1, 1, 0], [1, -1, 0, 1]]"
+    ],
+    [
+     "complement([[1, 1, 1]])",
+     "[[-1, 1, 0], [-1, 0, 1]]"
+    ],
+    [
+     "complement([[1, 0], [0, 1]])",
+     "[]"
+    ],
+    [
+     "complement([[0, 0, 1]])",
+     "[[1, 0, 0], [0, 1, 0]]"
+    ]
+   ]
+  },
+  {
+   "id": "la-poly-least-squares",
+   "title": {
+    "en": "Exact polynomial least squares",
+    "es": "Mínimos cuadrados polinomiales exactos"
+   },
+   "prompt": {
+    "en": "Write `poly_fit(ts, ys, degree)` that returns the exact least-squares coefficients `[c0, c1, ..., c_degree]` of `y ≈ c0 + c1 t + ... ` as `Fraction`s, by building the columns `t^k` and solving the normal equations `AᵀA c = Aᵀy` with exact elimination.",
+    "es": "Escribe `poly_fit(ts, ys, degree)` que devuelva los coeficientes exactos por mínimos cuadrados `[c0, c1, ..., c_degree]` de `y ≈ c0 + c1 t + ... ` como `Fraction`, construyendo las columnas `t^k` y resolviendo las ecuaciones normales `AᵀA c = Aᵀy` con eliminación exacta."
+   },
+   "starter": "from fractions import Fraction\n\ndef poly_fit(ts, ys, degree):\n    # TODO: build A with columns t^k, then solve A^T A c = A^T y\n    return [Fraction(0)] * (degree + 1)\n",
+   "solution": "from fractions import Fraction\n\ndef poly_fit(ts, ys, degree):\n    k = degree + 1\n    A = [[Fraction(t) ** j for j in range(k)] for t in ts]\n    M = [[sum(row[i] * row[j] for row in A) for j in range(k)] for i in range(k)]\n    v = [sum(row[i] * Fraction(y) for row, y in zip(A, ys)) for i in range(k)]\n    aug = [M[i] + [v[i]] for i in range(k)]\n    for c in range(k):\n        p = next(i for i in range(c, k) if aug[i][c] != 0)\n        aug[c], aug[p] = aug[p], aug[c]\n        aug[c] = [x / aug[c][c] for x in aug[c]]\n        for i in range(k):\n            if i != c:\n                aug[i] = [a - aug[i][c] * b for a, b in zip(aug[i], aug[c])]\n    return [aug[i][k] for i in range(k)]\n",
+   "hint": {
+    "en": "Row i of `A` is `[1, t, t², ..., t^degree]`. `AᵀA` is (degree+1)×(degree+1); reduce `[AᵀA | Aᵀy]` to RREF and read the last column.",
+    "es": "La fila i de `A` es `[1, t, t², ..., t^degree]`. `AᵀA` es de (degree+1)×(degree+1); reduce `[AᵀA | Aᵀy]` a RREF y lee la última columna."
+   },
+   "tests": [
+    [
+     "poly_fit([0, 1, 2, 3, 4, 5], [1, 2, 6, 10, 17, 27], 2)",
+     "[Fraction(31, 28), Fraction(1, 40), Fraction(57, 56)]"
+    ],
+    [
+     "poly_fit([0, 1, 2], [1, 3, 5], 1)",
+     "[1, 2]"
+    ],
+    [
+     "poly_fit([1, 2, 3, 4], [2, 4, 5, 4], 1)",
+     "[2, Fraction(7, 10)]"
+    ],
+    [
+     "poly_fit([-1, 0, 1], [1, 0, 1], 2)",
+     "[0, 0, 1]"
+    ]
+   ]
+  }
+ ],
+ "la-svd-decompositions": [
+  {
+   "id": "la-is-positive-definite",
+   "title": {
+    "en": "Positive definite?",
+    "es": "¿Definida positiva?"
+   },
+   "prompt": {
+    "en": "Write `is_positive_definite(S)` for a symmetric matrix with integer or fraction entries that returns `True` when every pivot of elimination without row swaps is positive, and `False` as soon as a pivot is zero or negative. Use exact fractions.",
+    "es": "Escribe `is_positive_definite(S)` para una matriz simétrica con entradas enteras o fracciones que devuelva `True` cuando cada pivote de la eliminación sin intercambios de filas sea positivo, y `False` en cuanto un pivote sea cero o negativo. Usa fracciones exactas."
+   },
+   "starter": "from fractions import Fraction\n\ndef is_positive_definite(S):\n    # TODO: eliminate without swaps and check every pivot\n    return all(S[i][i] > 0 for i in range(len(S)))\n",
+   "solution": "from fractions import Fraction\n\ndef is_positive_definite(S):\n    A = [[Fraction(x) for x in row] for row in S]\n    n = len(A)\n    for c in range(n):\n        if A[c][c] <= 0:\n            return False\n        for i in range(c + 1, n):\n            f = A[i][c] / A[c][c]\n            A[i] = [a - f * b for a, b in zip(A[i], A[c])]\n    return True\n",
+   "hint": {
+    "en": "A positive diagonal is not enough (try `[[1, 2], [2, 1]]`). Eliminate column by column without swapping, and stop with `False` if the current pivot is not strictly positive.",
+    "es": "Una diagonal positiva no basta (prueba `[[1, 2], [2, 1]]`). Elimina columna por columna sin intercambiar y detente con `False` si el pivote actual no es estrictamente positivo."
+   },
+   "tests": [
+    [
+     "is_positive_definite([[2, -1, 0], [-1, 2, -1], [0, -1, 2]])",
+     "True"
+    ],
+    [
+     "is_positive_definite([[1, 2], [2, 1]])",
+     "False"
+    ],
+    [
+     "is_positive_definite([[1, 1], [1, 1]])",
+     "False"
+    ],
+    [
+     "is_positive_definite([[4, 12, -16], [12, 37, -43], [-16, -43, 98]])",
+     "True"
+    ],
+    [
+     "is_positive_definite([[-1, 0], [0, -1]])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "la-cholesky",
+   "title": {
+    "en": "Cholesky factor",
+    "es": "Factor de Cholesky"
+   },
+   "prompt": {
+    "en": "Write `cholesky(S)` that returns the lower triangular `L` with `L Lᵀ = S` for a symmetric positive definite matrix, with every entry rounded to 4 decimals, or `None` if a value under a square root is not positive.",
+    "es": "Escribe `cholesky(S)` que devuelva la `L` triangular inferior con `L Lᵀ = S` para una matriz simétrica definida positiva, con cada entrada redondeada a 4 decimales, o `None` si un valor bajo una raíz cuadrada no es positivo."
+   },
+   "starter": "import math\n\ndef cholesky(S):\n    n = len(S)\n    # TODO: column by column\n    return [[math.sqrt(S[i][i]) if i == j else 0.0 for j in range(n)] for i in range(n)]\n",
+   "solution": "import math\n\ndef cholesky(S):\n    n = len(S)\n    L = [[0.0] * n for _ in range(n)]\n    for j in range(n):\n        d = S[j][j] - math.fsum(L[j][k] * L[j][k] for k in range(j))\n        if d <= 0:\n            return None\n        L[j][j] = math.sqrt(d)\n        for i in range(j + 1, n):\n            L[i][j] = (S[i][j] - math.fsum(L[i][k] * L[j][k] for k in range(j))) / L[j][j]\n    return [[round(x, 4) for x in row] for row in L]\n",
+   "hint": {
+    "en": "For each column j: `L[j][j] = sqrt(S[j][j] - Σₖ L[j][k]²)`, then for the rows below `L[i][j] = (S[i][j] - Σₖ L[i][k] L[j][k]) / L[j][j]`, with k running over the earlier columns.",
+    "es": "Para cada columna j: `L[j][j] = sqrt(S[j][j] - Σₖ L[j][k]²)`, y luego para las filas de abajo `L[i][j] = (S[i][j] - Σₖ L[i][k] L[j][k]) / L[j][j]`, con k recorriendo las columnas anteriores."
+   },
+   "tests": [
+    [
+     "cholesky([[4, 12, -16], [12, 37, -43], [-16, -43, 98]])",
+     "[[2.0, 0.0, 0.0], [6.0, 1.0, 0.0], [-8.0, 5.0, 3.0]]"
+    ],
+    [
+     "cholesky([[4, 2], [2, 5]])",
+     "[[2.0, 0.0], [1.0, 2.0]]"
+    ],
+    [
+     "cholesky([[2, 1], [1, 2]])",
+     "[[1.4142, 0.0], [0.7071, 1.2247]]"
+    ],
+    [
+     "cholesky([[1, 2], [2, 1]])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "la-lu-doolittle",
+   "title": {
+    "en": "LU without pivoting",
+    "es": "LU sin pivoteo"
+   },
+   "prompt": {
+    "en": "Write `lu(A)` that returns `(L, U)` with `A = L U`, `L` unit lower triangular (ones on the diagonal) and `U` upper triangular, using exact fractions and no row swaps. Assume every pivot is nonzero.",
+    "es": "Escribe `lu(A)` que devuelva `(L, U)` con `A = L U`, `L` triangular inferior unitaria (unos en la diagonal) y `U` triangular superior, usando fracciones exactas y sin intercambios de filas. Supón que todos los pivotes son distintos de cero."
+   },
+   "starter": "from fractions import Fraction\n\ndef lu(A):\n    n = len(A)\n    L = [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]\n    U = [[Fraction(x) for x in row] for row in A]\n    # TODO: eliminate below each pivot and store the multipliers in L\n    return L, U\n",
+   "solution": "from fractions import Fraction\n\ndef lu(A):\n    n = len(A)\n    L = [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]\n    U = [[Fraction(x) for x in row] for row in A]\n    for c in range(n):\n        for i in range(c + 1, n):\n            m = U[i][c] / U[c][c]\n            L[i][c] = m\n            U[i] = [a - m * b for a, b in zip(U[i], U[c])]\n    return L, U\n",
+   "hint": {
+    "en": "For each pivot column c and each row i below it, the multiplier is `U[i][c] / U[c][c]`: store it in `L[i][c]` and subtract that multiple of row c from row i of `U`.",
+    "es": "Para cada columna pivote c y cada fila i debajo, el multiplicador es `U[i][c] / U[c][c]`: guárdalo en `L[i][c]` y resta ese múltiplo de la fila c a la fila i de `U`."
+   },
+   "tests": [
+    [
+     "lu([[2, 1, 1], [4, -6, 0], [-2, 7, 2]])",
+     "([[1, 0, 0], [2, 1, 0], [-1, -1, 1]], [[2, 1, 1], [0, -8, -2], [0, 0, 1]])"
+    ],
+    [
+     "lu([[4, 3], [6, 3]])",
+     "([[1, 0], [Fraction(3, 2), 1]], [[4, 3], [0, Fraction(-3, 2)]])"
+    ],
+    [
+     "lu([[1, 0], [0, 1]])",
+     "([[1, 0], [0, 1]], [[1, 0], [0, 1]])"
+    ],
+    [
+     "lu([[2, 4, 2], [1, 5, 2], [4, -1, 9]])[1][2][2]",
+     "8"
+    ]
+   ]
+  },
+  {
+   "id": "la-singular-values-2x2",
+   "title": {
+    "en": "Singular values of a 2×2",
+    "es": "Valores singulares de 2×2"
+   },
+   "prompt": {
+    "en": "Write `singular_values(A)` for a 2×2 matrix that returns `(s1, s2)`, the singular values with `s1 >= s2`, each rounded to 4 decimals. Use the eigenvalues of the symmetric matrix `AᵀA`: `λ = (t ± sqrt(t² - 4d)) / 2` with its trace `t` and determinant `d`.",
+    "es": "Escribe `singular_values(A)` para una matriz de 2×2 que devuelva `(s1, s2)`, los valores singulares con `s1 >= s2`, cada uno redondeado a 4 decimales. Usa los valores propios de la matriz simétrica `AᵀA`: `λ = (t ± sqrt(t² - 4d)) / 2` con su traza `t` y su determinante `d`."
+   },
+   "starter": "import math\n\ndef singular_values(A):\n    # TODO: eigenvalues of A^T A, then square roots\n    (a, b), (c, d) = A\n    return (round(abs(a), 4), round(abs(d), 4))\n",
+   "solution": "import math\n\ndef singular_values(A):\n    (a, b), (c, d) = A\n    p, q, r = a * a + c * c, a * b + c * d, b * b + d * d\n    t, det = p + r, p * r - q * q\n    disc = math.sqrt(max(t * t - 4 * det, 0))\n    l1, l2 = (t + disc) / 2, max((t - disc) / 2, 0)\n    return (round(math.sqrt(l1), 4), round(math.sqrt(l2), 4))\n",
+   "hint": {
+    "en": "`AᵀA = [[a²+c², ab+cd], [ab+cd, b²+d²]]`. Its eigenvalues are never negative; take their square roots. Clamp tiny negative rounding results to 0 before `sqrt`.",
+    "es": "`AᵀA = [[a²+c², ab+cd], [ab+cd, b²+d²]]`. Sus valores propios nunca son negativos; toma sus raíces cuadradas. Lleva a 0 los resultados negativos diminutos por redondeo antes de `sqrt`."
+   },
+   "tests": [
+    [
+     "singular_values([[3, 0], [0, -2]])",
+     "(3.0, 2.0)"
+    ],
+    [
+     "singular_values([[1, 1], [0, 1]])",
+     "(1.618, 0.618)"
+    ],
+    [
+     "singular_values([[2, 2], [1, 1]])",
+     "(3.1623, 0.0)"
+    ],
+    [
+     "singular_values([[0.6, -0.8], [0.8, 0.6]])",
+     "(1.0, 1.0)"
+    ]
+   ]
+  },
+  {
+   "id": "la-rank-k-error",
+   "title": {
+    "en": "Eckart–Young error",
+    "es": "Error de Eckart–Young"
+   },
+   "prompt": {
+    "en": "Given the singular values of a matrix in decreasing order, write `rank_k_error(sigmas, k)` that returns the Frobenius error of the best rank-k approximation, `sqrt(sum of sigma_i² for i >= k)` (0-based), rounded to 4 decimals, and `relative_error(sigmas, k)` that divides it by `sqrt(sum of all sigma_i²)`, also rounded to 4 decimals.",
+    "es": "Dados los valores singulares de una matriz en orden decreciente, escribe `rank_k_error(sigmas, k)` que devuelva el error de Frobenius de la mejor aproximación de rango k, `sqrt(suma de sigma_i² para i >= k)` (desde 0), redondeado a 4 decimales, y `relative_error(sigmas, k)` que lo divida entre `sqrt(suma de todos los sigma_i²)`, también redondeado a 4 decimales."
+   },
+   "starter": "import math\n\ndef rank_k_error(sigmas, k):\n    # TODO: only the dropped singular values count\n    return round(sigmas[k] if k < len(sigmas) else 0.0, 4)\n\ndef relative_error(sigmas, k):\n    return 0.0\n",
+   "solution": "import math\n\ndef rank_k_error(sigmas, k):\n    return round(math.sqrt(math.fsum(s * s for s in sigmas[k:])), 4)\n\ndef relative_error(sigmas, k):\n    total = math.sqrt(math.fsum(s * s for s in sigmas))\n    return round(math.sqrt(math.fsum(s * s for s in sigmas[k:])) / total, 4)\n",
+   "hint": {
+    "en": "The first k singular values are kept, so the error comes from `sigmas[k:]` only: square them, add, take the square root. The largest dropped value alone is the 2-norm error, not the Frobenius one.",
+    "es": "Los primeros k valores singulares se conservan, así que el error viene solo de `sigmas[k:]`: elévalos al cuadrado, súmalos y saca la raíz. El mayor valor descartado por sí solo es el error en norma 2, no el de Frobenius."
+   },
+   "tests": [
+    [
+     "rank_k_error([10, 6, 3, 1], 2)",
+     "3.1623"
+    ],
+    [
+     "rank_k_error([10, 6, 3, 1], 0)",
+     "12.083"
+    ],
+    [
+     "rank_k_error([5, 3], 2)",
+     "0.0"
+    ],
+    [
+     "relative_error([10, 6, 3, 1], 2)",
+     "0.2617"
+    ],
+    [
+     "relative_error([4, 3], 1)",
+     "0.6"
+    ]
+   ]
+  },
+  {
+   "id": "la-smallest-rank",
+   "title": {
+    "en": "Smallest rank for an energy target",
+    "es": "Menor rango para una meta de energía"
+   },
+   "prompt": {
+    "en": "Write `smallest_rank(sigmas, keep)` that returns the smallest k such that the first k singular values hold at least the fraction `keep` of the total energy `sum(sigma²)` (with `0 < keep <= 1`), and `storage(m, n, k)` that returns the numbers needed to store a rank-k SVD of an m×n matrix, `k * (m + n + 1)`.",
+    "es": "Escribe `smallest_rank(sigmas, keep)` que devuelva el menor k tal que los primeros k valores singulares contengan al menos la fracción `keep` de la energía total `suma(sigma²)` (con `0 < keep <= 1`), y `storage(m, n, k)` que devuelva cuántos números hacen falta para guardar una SVD de rango k de una matriz de m×n, `k * (m + n + 1)`."
+   },
+   "starter": "def smallest_rank(sigmas, keep):\n    # TODO: accumulate sigma^2 until the share reaches keep\n    return round(keep * len(sigmas))\n\ndef storage(m, n, k):\n    return k * m * n\n",
+   "solution": "def smallest_rank(sigmas, keep):\n    total = sum(s * s for s in sigmas)\n    acc = 0\n    for k, s in enumerate(sigmas, 1):\n        acc += s * s\n        if acc >= keep * total - 1e-12:\n            return k\n    return len(sigmas)\n\ndef storage(m, n, k):\n    return k * (m + n + 1)\n",
+   "hint": {
+    "en": "Energy is measured with squares: add `s * s` one singular value at a time and stop at the first k whose running share reaches `keep`. Each kept triple stores one u (m numbers), one v (n numbers) and one sigma.",
+    "es": "La energía se mide con cuadrados: suma `s * s` un valor singular a la vez y detente en el primer k cuya proporción acumulada alcance `keep`. Cada trío conservado guarda un u (m números), un v (n números) y un sigma."
+   },
+   "tests": [
+    [
+     "smallest_rank([10, 6, 3, 1], 0.9)",
+     "2"
+    ],
+    [
+     "smallest_rank([10, 6, 3, 1], 0.99)",
+     "3"
+    ],
+    [
+     "smallest_rank([5, 5, 5, 5], 0.5)",
+     "2"
+    ],
+    [
+     "smallest_rank([7], 1.0)",
+     "1"
+    ],
+    [
+     "storage(400, 600, 20)",
+     "20020"
+    ],
+    [
+     "storage(14, 20, 2)",
+     "70"
     ]
    ]
   }

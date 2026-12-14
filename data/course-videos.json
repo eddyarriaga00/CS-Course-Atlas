@@ -8648,6 +8648,12 @@
      "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
      "channel": "3Blue1Brown"
     },
+    "Length and Normalisation": {
+     "id": "jCkhbKFZgLk",
+     "type": "video",
+     "title": "Unit vectors | Vectors | Precalculus | Khan Academy",
+     "channel": "Khan Academy"
+    },
     "Linear Combinations and Span": {
      "id": "k7RM-ot2NWY",
      "type": "video",
@@ -8757,10 +8763,10 @@
      "channel": "3Blue1Brown"
     },
     "Power Iteration": {
-     "id": "13r9QY6cmjc",
+     "id": "_PDyi5BVY-E",
      "type": "video",
-     "title": "22. Diagonalization and Powers of A",
-     "channel": "MIT OpenCourseWare"
+     "title": "Eigenvalue Power Method | Lecture 30 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
     },
     "PageRank": {
      "id": "v7n7wZhHJj8",
@@ -8779,6 +8785,166 @@
      "type": "video",
      "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
      "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "la-vector-spaces": {
+   "series": {
+    "id": "PLE7DDD91010BC51F8",
+    "type": "playlist",
+    "title": "MIT 18.06 Linear Algebra, Spring 2005",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Vector Spaces and Subspaces": {
+     "id": "TgKwz5Ikpc8",
+     "type": "video",
+     "title": "Abstract vector spaces | Chapter 16, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Column Space and Null Space": {
+     "id": "8o5Cmfpeo6g",
+     "type": "video",
+     "title": "6. Column Space and Nullspace",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Basis and Dimension": {
+     "id": "yjBerM5jWsc",
+     "type": "video",
+     "title": "9. Independence, Basis, and Dimension",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Four Fundamental Subspaces": {
+     "id": "nHlE7EgJFds",
+     "type": "video",
+     "title": "10. The Four Fundamental Subspaces",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Rank–Nullity Theorem": {
+     "id": "vpl8EZwrqPk",
+     "type": "video",
+     "title": "The Dimension Theorem | Dim(Null(A)) + Dim(Col(A)) = n  | Also, Rank!",
+     "channel": "Dr. Trefor Bazett"
+    }
+   }
+  },
+  "la-determinants-eigen": {
+   "series": {
+    "id": "PLE7DDD91010BC51F8",
+    "type": "playlist",
+    "title": "MIT 18.06 Linear Algebra, Spring 2005",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Properties of Determinants": {
+     "id": "srxexLishgY",
+     "type": "video",
+     "title": "18. Properties of Determinants",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Cofactor Expansion and Cramer's Rule": {
+     "id": "23LLB9mNJvc",
+     "type": "video",
+     "title": "19. Determinant Formulas and Cofactors",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Characteristic Polynomial": {
+     "id": "lXNXrLcoerU",
+     "type": "video",
+     "title": "Lec 21 | MIT 18.06 Linear Algebra, Spring 2005",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Diagonalisation": {
+     "id": "13r9QY6cmjc",
+     "type": "video",
+     "title": "22. Diagonalization and Powers of A",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Matrix Powers and Markov Chains": {
+     "id": "lGGDIGizcQ0",
+     "type": "video",
+     "title": "24. Markov Matrices; Fourier Series",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "la-orthogonality": {
+   "series": {
+    "id": "PLE7DDD91010BC51F8",
+    "type": "playlist",
+    "title": "MIT 18.06 Linear Algebra, Spring 2005",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Inner Products and Orthogonal Complements": {
+     "id": "YzZUIYRCE38",
+     "type": "video",
+     "title": "14. Orthogonal Vectors and Subspaces",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Projections onto Subspaces": {
+     "id": "Y_Ac6KiQ1t0",
+     "type": "video",
+     "title": "15. Projections onto Subspaces",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Gram–Schmidt": {
+     "id": "0MtwqhIwdrI",
+     "type": "video",
+     "title": "17. Orthogonal Matrices and Gram-Schmidt",
+     "channel": "MIT OpenCourseWare"
+    },
+    "QR Factorisation and Orthogonal Matrices": {
+     "id": "FAnNBw7d0vg",
+     "type": "video",
+     "title": "QR decomposition (for square matrices)",
+     "channel": "The Bright Side of Mathematics"
+    },
+    "Least Squares in Depth": {
+     "id": "WABC6wmuLOk",
+     "type": "video",
+     "title": "Normal equation solution of the least-squares problem | Lecture 27 | Matrix Algebra for Engineers",
+     "channel": "Jeffrey Chasnov"
+    }
+   }
+  },
+  "la-svd-decompositions": {
+   "series": {
+    "id": "PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv",
+    "type": "playlist",
+    "title": "Singular Value Decomposition  [Data-Driven Science and Engineering]",
+    "channel": "Steve Brunton"
+   },
+   "topics": {
+    "Symmetric Matrices and the Spectral Theorem": {
+     "id": "UCc9q_cAhho",
+     "type": "video",
+     "title": "25. Symmetric Matrices and Positive Definiteness",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Positive Definiteness and Cholesky": {
+     "id": "vF7eyJ2g3kU",
+     "type": "video",
+     "title": "27. Positive Definite Matrices and Minima",
+     "channel": "MIT OpenCourseWare"
+    },
+    "LU Factorisation": {
+     "id": "MsIvs_6vC38",
+     "type": "video",
+     "title": "4. Factorization into A = LU",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Singular Value Decomposition": {
+     "id": "mBcLRGuAFUk",
+     "type": "video",
+     "title": "Singular Value Decomposition (the SVD)",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Low-Rank Approximation and PCA": {
+     "id": "xy3QyyhiuY4",
+     "type": "video",
+     "title": "Singular Value Decomposition (SVD): Matrix Approximation",
+     "channel": "Steve Brunton"
     }
    }
   },
