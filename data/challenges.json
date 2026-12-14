@@ -28107,6 +28107,76 @@
      "0.25"
     ]
    ]
+  },
+  {
+   "id": "ml-minmax-scale",
+   "title": {
+    "en": "Min-max scaling fitted on training data",
+    "es": "Escalado min-max ajustado con el entrenamiento"
+   },
+   "prompt": {
+    "en": "Write `minmax(train, test)` for lists of numbers. Use the minimum and maximum of `train` only to map values to `(x - lo) / (hi - lo)` (if `hi == lo`, return 0.0 for every test value). Return the scaled `test` values rounded to 3 decimals. Test values may fall outside [0, 1].",
+    "es": "Escribe `minmax(train, test)` para listas de números. Usa solo el mínimo y el máximo de `train` para transformar los valores con `(x - lo) / (hi - lo)` (si `hi == lo`, devuelve 0.0 para cada valor de prueba). Devuelve los valores de `test` escalados, redondeados a 3 decimales. Los valores de prueba pueden quedar fuera de [0, 1]."
+   },
+   "starter": "def minmax(train, test):\n    lo, hi = min(test), max(test)\n    return [round((x - lo) / (hi - lo), 3) for x in test]\n",
+   "solution": "def minmax(train, test):\n    lo, hi = min(train), max(train)\n    if hi == lo:\n        return [0.0 for _ in test]\n    return [round((x - lo) / (hi - lo), 3) for x in test]\n",
+   "hint": {
+    "en": "Take `lo` and `hi` from `train`, never from `test`. A test value above the training maximum simply maps above 1.",
+    "es": "Toma `lo` y `hi` de `train`, nunca de `test`. Un valor de prueba por encima del máximo de entrenamiento simplemente queda por encima de 1."
+   },
+   "tests": [
+    [
+     "minmax([10, 20, 30], [15, 30])",
+     "[0.25, 1.0]"
+    ],
+    [
+     "minmax([10, 20, 30], [40, 0])",
+     "[1.5, -0.5]"
+    ],
+    [
+     "minmax([5, 5], [5, 7])",
+     "[0.0, 0.0]"
+    ],
+    [
+     "minmax([0, 8], [2, 6])",
+     "[0.25, 0.75]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-diagnose-fit",
+   "title": {
+    "en": "Diagnose underfitting and overfitting",
+    "es": "Diagnosticar subajuste y sobreajuste"
+   },
+   "prompt": {
+    "en": "Write `diagnose(train_err, val_err, target)` that returns `'underfitting'` if `train_err > target`, otherwise `'overfitting'` if `val_err - train_err > 0.05`, otherwise `'good fit'`. Errors are fractions such as 0.12.",
+    "es": "Escribe `diagnose(train_err, val_err, target)` que devuelva `'underfitting'` si `train_err > target`, si no `'overfitting'` si `val_err - train_err > 0.05`, y si no `'good fit'`. Los errores son fracciones como 0.12."
+   },
+   "starter": "def diagnose(train_err, val_err, target):\n    if val_err > train_err:\n        return 'overfitting'\n    return 'good fit'\n",
+   "solution": "def diagnose(train_err, val_err, target):\n    if train_err > target:\n        return 'underfitting'\n    if val_err - train_err > 0.05:\n        return 'overfitting'\n    return 'good fit'\n",
+   "hint": {
+    "en": "Check the training error first: if the model cannot even fit the training data, the gap does not matter yet. Only then look at the train/validation gap.",
+    "es": "Revisa primero el error de entrenamiento: si el modelo ni siquiera se ajusta a los datos de entrenamiento, la brecha todavía no importa. Solo después mira la brecha entre entrenamiento y validación."
+   },
+   "tests": [
+    [
+     "diagnose(0.18, 0.19, 0.10)",
+     "'underfitting'"
+    ],
+    [
+     "diagnose(0.02, 0.30, 0.10)",
+     "'overfitting'"
+    ],
+    [
+     "diagnose(0.06, 0.08, 0.10)",
+     "'good fit'"
+    ],
+    [
+     "diagnose(0.25, 0.60, 0.10)",
+     "'underfitting'"
+    ]
+   ]
   }
  ],
  "ml-regression": [
@@ -28247,6 +28317,72 @@
     [
      "gd_step(3.0, 0.0, [1, 2], [2, 4], 0.1)",
      "(2.5, -0.3)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-mae-rmse",
+   "title": {
+    "en": "MAE and RMSE together",
+    "es": "MAE y RMSE juntos"
+   },
+   "prompt": {
+    "en": "Write `mae_rmse(y_true, y_pred)` returning a tuple `(mae, rmse)`: the mean absolute error and the root mean squared error, both rounded to 3 decimals.",
+    "es": "Escribe `mae_rmse(y_true, y_pred)` que devuelva una tupla `(mae, rmse)`: el error absoluto medio y la raíz del error cuadrático medio, ambos redondeados a 3 decimales."
+   },
+   "starter": "def mae_rmse(y_true, y_pred):\n    errs = [t - p for t, p in zip(y_true, y_pred)]\n    m = sum(errs) / len(errs)\n    return round(m, 3), round(m ** 0.5, 3)\n",
+   "solution": "import math\n\ndef mae_rmse(y_true, y_pred):\n    errs = [t - p for t, p in zip(y_true, y_pred)]\n    mae = sum(abs(e) for e in errs) / len(errs)\n    rmse = math.sqrt(sum(e * e for e in errs) / len(errs))\n    return round(mae, 3), round(rmse, 3)\n",
+   "hint": {
+    "en": "Positive and negative errors must not cancel: MAE averages `abs(e)`, RMSE takes the square root of the mean of `e * e`.",
+    "es": "Los errores positivos y negativos no deben cancelarse: el MAE promedia `abs(e)` y el RMSE saca la raíz de la media de `e * e`."
+   },
+   "tests": [
+    [
+     "mae_rmse([3, 5, 7], [2, 5, 9])",
+     "(1.0, 1.291)"
+    ],
+    [
+     "mae_rmse([1, 1, 1, 1], [1, 1, 1, 5])",
+     "(1.0, 2.0)"
+    ],
+    [
+     "mae_rmse([10], [10])",
+     "(0.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-ridge-1d",
+   "title": {
+    "en": "One-feature ridge regression",
+    "es": "Regresión ridge con una variable"
+   },
+   "prompt": {
+    "en": "Write `ridge_line(xs, ys, lam)` for one feature. Centre both lists, compute the slope `w = sum(xc * yc) / (sum(xc * xc) + lam)`, set the intercept `b = mean(y) - w * mean(x)` (not penalised), and return `(w, b)` rounded to 3 decimals. With `lam = 0` this is ordinary least squares.",
+    "es": "Escribe `ridge_line(xs, ys, lam)` para una variable. Centra ambas listas, calcula la pendiente `w = sum(xc * yc) / (sum(xc * xc) + lam)`, fija el intercepto `b = mean(y) - w * mean(x)` (sin penalizar) y devuelve `(w, b)` redondeados a 3 decimales. Con `lam = 0` es mínimos cuadrados ordinarios."
+   },
+   "starter": "def ridge_line(xs, ys, lam):\n    w = sum(x * y for x, y in zip(xs, ys)) / (sum(x * x for x in xs) + lam)\n    return round(w, 3), 0.0\n",
+   "solution": "def ridge_line(xs, ys, lam):\n    mx = sum(xs) / len(xs)\n    my = sum(ys) / len(ys)\n    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))\n    sxx = sum((x - mx) ** 2 for x in xs)\n    w = sxy / (sxx + lam)\n    return round(w, 3), round(my - w * mx, 3)\n",
+   "hint": {
+    "en": "Centre first so the penalty only shrinks the slope; the intercept is recovered afterwards from the means.",
+    "es": "Centra primero para que la penalización solo encoja la pendiente; el intercepto se recupera después con las medias."
+   },
+   "tests": [
+    [
+     "ridge_line([1, 2, 3], [2, 4, 6], 0)",
+     "(2.0, 0.0)"
+    ],
+    [
+     "ridge_line([1, 2, 3], [2, 4, 6], 2)",
+     "(1.0, 2.0)"
+    ],
+    [
+     "ridge_line([0, 2, 4, 6], [1, 2, 3, 4], 0)",
+     "(0.5, 1.0)"
+    ],
+    [
+     "ridge_line([0, 2, 4, 6], [1, 2, 3, 4], 20)",
+     "(0.25, 1.75)"
     ]
    ]
   }
@@ -28395,6 +28531,72 @@
      "0.364"
     ]
    ]
+  },
+  {
+   "id": "ml-confusion-matrix",
+   "title": {
+    "en": "Build a confusion matrix",
+    "es": "Construir una matriz de confusión"
+   },
+   "prompt": {
+    "en": "Write `confusion(y_true, y_pred)` for binary labels 0 and 1. Return `[[tn, fp], [fn, tp]]`: rows are the true class (0 then 1) and columns the predicted class.",
+    "es": "Escribe `confusion(y_true, y_pred)` para etiquetas binarias 0 y 1. Devuelve `[[tn, fp], [fn, tp]]`: las filas son la clase real (0 y luego 1) y las columnas la clase predicha."
+   },
+   "starter": "def confusion(y_true, y_pred):\n    tp = sum(1 for t, p in zip(y_true, y_pred) if t == p == 1)\n    return [[0, 0], [0, tp]]\n",
+   "solution": "def confusion(y_true, y_pred):\n    m = [[0, 0], [0, 0]]\n    for t, p in zip(y_true, y_pred):\n        m[t][p] += 1\n    return m\n",
+   "hint": {
+    "en": "Use the true label as the row index and the predicted label as the column index, and add 1 to `m[t][p]` for every pair.",
+    "es": "Usa la etiqueta real como índice de fila y la predicha como índice de columna, y suma 1 a `m[t][p]` para cada par."
+   },
+   "tests": [
+    [
+     "confusion([1, 0, 1, 1, 0], [1, 0, 0, 1, 1])",
+     "[[1, 1], [1, 2]]"
+    ],
+    [
+     "confusion([0, 0, 0], [0, 0, 0])",
+     "[[3, 0], [0, 0]]"
+    ],
+    [
+     "confusion([1, 1], [0, 0])",
+     "[[0, 0], [2, 0]]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-roc-auc",
+   "title": {
+    "en": "ROC AUC by counting pairs",
+    "es": "ROC AUC contando pares"
+   },
+   "prompt": {
+    "en": "Write `auc(scores, labels)`: over every pair of one positive (label 1) and one negative (label 0), count 1 if the positive has the higher score and 0.5 for a tie. Return the count divided by the number of pairs, rounded to 3 decimals.",
+    "es": "Escribe `auc(scores, labels)`: sobre cada par de un positivo (etiqueta 1) y un negativo (etiqueta 0), cuenta 1 si el positivo tiene el puntaje mayor y 0.5 si empatan. Devuelve el conteo dividido por el número de pares, redondeado a 3 decimales."
+   },
+   "starter": "def auc(scores, labels):\n    pos = [s for s, y in zip(scores, labels) if y == 1]\n    return round(len(pos) / len(scores), 3)\n",
+   "solution": "def auc(scores, labels):\n    pos = [s for s, y in zip(scores, labels) if y == 1]\n    neg = [s for s, y in zip(scores, labels) if y == 0]\n    wins = sum(1.0 if p > n else 0.5 if p == n else 0.0 for p in pos for n in neg)\n    return round(wins / (len(pos) * len(neg)), 3)\n",
+   "hint": {
+    "en": "Split the scores into positives and negatives, then compare every positive with every negative. A tie is worth half a point.",
+    "es": "Separa los puntajes en positivos y negativos, y luego compara cada positivo con cada negativo. Un empate vale medio punto."
+   },
+   "tests": [
+    [
+     "auc([0.9, 0.8, 0.3, 0.1], [1, 1, 0, 0])",
+     "1.0"
+    ],
+    [
+     "auc([0.1, 0.4, 0.35, 0.8], [0, 0, 1, 1])",
+     "0.75"
+    ],
+    [
+     "auc([0.5, 0.5], [1, 0])",
+     "0.5"
+    ],
+    [
+     "auc([0.2, 0.9], [1, 0])",
+     "0.0"
+    ]
+   ]
   }
  ],
  "ml-beyond": [
@@ -28535,6 +28737,940 @@
     [
      "vote([[1, 0, 0, 1], [0, 0, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [0, 0, 1, 1]])",
      "[1, 0, 1, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-inertia",
+   "title": {
+    "en": "k-means inertia",
+    "es": "Inercia de k-means"
+   },
+   "prompt": {
+    "en": "Write `inertia(points, centroids, labels)` for 2-D points: the sum of squared Euclidean distances from each point to the centroid given by its label, rounded to 2 decimals.",
+    "es": "Escribe `inertia(points, centroids, labels)` para puntos en 2-D: la suma de las distancias euclidianas al cuadrado de cada punto al centroide indicado por su etiqueta, redondeada a 2 decimales."
+   },
+   "starter": "def inertia(points, centroids, labels):\n    return round(sum(abs(p[0] - centroids[0][0]) for p in points), 2)\n",
+   "solution": "def inertia(points, centroids, labels):\n    total = 0.0\n    for p, l in zip(points, labels):\n        c = centroids[l]\n        total += (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2\n    return round(total, 2)\n",
+   "hint": {
+    "en": "Look up each point's own centroid with `centroids[label]` and add the squared distance (no square root).",
+    "es": "Busca el centroide de cada punto con `centroids[etiqueta]` y suma la distancia al cuadrado (sin raíz)."
+   },
+   "tests": [
+    [
+     "inertia([(1, 1), (2, 1), (8, 8)], [(1.5, 1), (8, 8)], [0, 0, 1])",
+     "0.5"
+    ],
+    [
+     "inertia([(0, 0), (3, 4)], [(0, 0)], [0, 0])",
+     "25.0"
+    ],
+    [
+     "inertia([(1, 2)], [(9, 9), (1, 2)], [1])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-parity-gap",
+   "title": {
+    "en": "Selection-rate gap between groups",
+    "es": "Brecha de tasas de selección entre grupos"
+   },
+   "prompt": {
+    "en": "Write `selection_rates(preds, groups)` returning a dict from each group to the share of its rows with prediction 1, rounded to 3 decimals, and `parity_gap(preds, groups)` returning the largest rate minus the smallest, rounded to 3 decimals.",
+    "es": "Escribe `selection_rates(preds, groups)` que devuelva un diccionario de cada grupo a la proporción de sus filas con predicción 1, redondeada a 3 decimales, y `parity_gap(preds, groups)` que devuelva la mayor tasa menos la menor, redondeada a 3 decimales."
+   },
+   "starter": "def selection_rates(preds, groups):\n    return {g: round(sum(preds) / len(preds), 3) for g in groups}\n\ndef parity_gap(preds, groups):\n    return 0.0\n",
+   "solution": "def selection_rates(preds, groups):\n    by = {}\n    for p, g in zip(preds, groups):\n        by.setdefault(g, []).append(p)\n    return {g: round(sum(v) / len(v), 3) for g, v in by.items()}\n\ndef parity_gap(preds, groups):\n    by = {}\n    for p, g in zip(preds, groups):\n        by.setdefault(g, []).append(p)\n    r = [sum(v) / len(v) for v in by.values()]\n    return round(max(r) - min(r), 3)\n",
+   "hint": {
+    "en": "Collect the predictions of each group separately, then average each list. Compute the gap from the unrounded rates, then round.",
+    "es": "Junta por separado las predicciones de cada grupo y luego promedia cada lista. Calcula la brecha con las tasas sin redondear y redondea al final."
+   },
+   "tests": [
+    [
+     "selection_rates([1, 0, 1, 1, 0, 0], ['a', 'a', 'a', 'b', 'b', 'b'])",
+     "{'a': 0.667, 'b': 0.333}"
+    ],
+    [
+     "parity_gap([1, 0, 1, 1, 0, 0], ['a', 'a', 'a', 'b', 'b', 'b'])",
+     "0.333"
+    ],
+    [
+     "parity_gap([1, 1, 0, 0], ['x', 'y', 'x', 'y'])",
+     "0.0"
+    ],
+    [
+     "parity_gap([1, 0, 0, 0, 1, 1], ['p', 'p', 'q', 'q', 'r', 'r'])",
+     "1.0"
+    ]
+   ]
+  }
+ ],
+ "ml-trees-ensembles": [
+  {
+   "id": "ml-entropy",
+   "title": {
+    "en": "Entropy of a node",
+    "es": "Entropía de un nodo"
+   },
+   "prompt": {
+    "en": "Write `entropy(labels)` that returns `-sum(p * log2(p))` over the classes in `labels`, rounded to 3 decimals. An empty list has entropy `0.0`.",
+    "es": "Escribe `entropy(labels)` que devuelva `-sum(p * log2(p))` sobre las clases de `labels`, redondeado a 3 decimales. Una lista vacía tiene entropía `0.0`."
+   },
+   "starter": "import math\n\ndef entropy(labels):\n    n = len(labels)\n    p = labels.count(labels[0]) / n\n    return round(-p * math.log2(p), 3)\n",
+   "solution": "import math\nfrom collections import Counter\n\ndef entropy(labels):\n    n = len(labels)\n    h = 0.0\n    for c in Counter(labels).values():\n        p = c / n\n        h -= p * math.log2(p)\n    return round(h, 3) + 0.0\n",
+   "hint": {
+    "en": "Count each class with `Counter`, turn counts into shares `c / n`, and subtract `p * math.log2(p)` for each one. Skip the empty list (the loop does nothing) and add `0.0` so `-0.0` prints as `0.0`.",
+    "es": "Cuenta cada clase con `Counter`, convierte los conteos en proporciones `c / n` y resta `p * math.log2(p)` para cada una. La lista vacía no entra al ciclo, y suma `0.0` para que `-0.0` se muestre como `0.0`."
+   },
+   "tests": [
+    [
+     "entropy(['a', 'a', 'b', 'b'])",
+     "1.0"
+    ],
+    [
+     "entropy(['yes'] * 5)",
+     "0.0"
+    ],
+    [
+     "entropy(['a', 'b', 'c', 'd'])",
+     "2.0"
+    ],
+    [
+     "entropy(['y', 'y', 'y', 'n'])",
+     "0.811"
+    ],
+    [
+     "entropy([])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-info-gain",
+   "title": {
+    "en": "Information gain of a split",
+    "es": "Ganancia de información de una división"
+   },
+   "prompt": {
+    "en": "Write `info_gain(parent, children)` where `parent` is a list of labels and `children` is a list of label lists that partition it. Return the parent's entropy minus the size-weighted entropy of the children, rounded to 3 decimals.",
+    "es": "Escribe `info_gain(parent, children)`, donde `parent` es una lista de etiquetas y `children` es una lista de listas de etiquetas que la dividen. Devuelve la entropía del padre menos la entropía de los hijos ponderada por su tamaño, redondeada a 3 decimales."
+   },
+   "starter": "import math\nfrom collections import Counter\n\ndef H(ys):\n    n = len(ys)\n    return -sum(c / n * math.log2(c / n) for c in Counter(ys).values())\n\ndef info_gain(parent, children):\n    return round(H(parent) - sum(H(c) for c in children) / len(children), 3)\n",
+   "solution": "import math\nfrom collections import Counter\n\ndef H(ys):\n    n = len(ys)\n    return -math.fsum(c / n * math.log2(c / n) for c in Counter(ys).values())\n\ndef info_gain(parent, children):\n    n = len(parent)\n    after = math.fsum(len(c) / n * H(c) for c in children)\n    return round(H(parent) - after, 3) + 0.0\n",
+   "hint": {
+    "en": "Weight each child's entropy by `len(child) / len(parent)`, not by `1 / number_of_children`: a big impure child should hurt more than a tiny one.",
+    "es": "Pondera la entropía de cada hijo por `len(hijo) / len(padre)`, no por `1 / número_de_hijos`: un hijo grande e impuro debe pesar más que uno pequeño."
+   },
+   "tests": [
+    [
+     "info_gain(['y'] * 9 + ['n'] * 5, [['y', 'y', 'n', 'n', 'n'], ['y'] * 4, ['y', 'y', 'y', 'n', 'n']])",
+     "0.247"
+    ],
+    [
+     "info_gain(['y', 'y', 'n', 'n'], [['y', 'y'], ['n', 'n']])",
+     "1.0"
+    ],
+    [
+     "info_gain(['y', 'n', 'y', 'n'], [['y', 'n'], ['y', 'n']])",
+     "0.0"
+    ],
+    [
+     "info_gain(['a'] * 6 + ['b'] * 2, [['a'] * 4, ['a', 'a', 'b', 'b']])",
+     "0.311"
+    ]
+   ]
+  },
+  {
+   "id": "ml-best-sse-split",
+   "title": {
+    "en": "Best regression split",
+    "es": "Mejor división de regresión"
+   },
+   "prompt": {
+    "en": "Write `best_split(xs, ys)` for a regression stump. `xs` is sorted with distinct values. Try a threshold halfway between each pair of neighbours and return `(threshold, sse)` for the threshold with the smallest total sum of squared errors of the two sides around their own means (ties: the first one). Round both to 3 decimals.",
+    "es": "Escribe `best_split(xs, ys)` para un tocón de regresión. `xs` está ordenada y sin valores repetidos. Prueba un umbral a mitad de camino entre cada par de vecinos y devuelve `(umbral, sse)` para el umbral con la menor suma total de errores cuadráticos de los dos lados respecto de sus propias medias (en empate, el primero). Redondea ambos a 3 decimales."
+   },
+   "starter": "def best_split(xs, ys):\n    best = None\n    for i in range(1, len(xs)):\n        t = (xs[i - 1] + xs[i]) / 2\n        left, right = ys[:i], ys[i:]\n        sse = sum((y - sum(ys) / len(ys)) ** 2 for y in ys)\n        if best is None or sse < best[1]:\n            best = (round(t, 3), round(sse, 3))\n    return best\n",
+   "solution": "def sse(v):\n    m = sum(v) / len(v)\n    return sum((y - m) ** 2 for y in v)\n\ndef best_split(xs, ys):\n    best = None\n    for i in range(1, len(xs)):\n        t = (xs[i - 1] + xs[i]) / 2\n        cost = sse(ys[:i]) + sse(ys[i:])\n        if best is None or cost < best[1] - 1e-12:\n            best = (t, cost)\n    return (round(best[0], 3), round(best[1], 3))\n",
+   "hint": {
+    "en": "Each side is scored around its OWN mean: `sse(ys[:i]) + sse(ys[i:])`. Using the overall mean for both sides gives the same number for every threshold.",
+    "es": "Cada lado se puntúa respecto de su PROPIA media: `sse(ys[:i]) + sse(ys[i:])`. Usar la media global para ambos lados da el mismo número para todos los umbrales."
+   },
+   "tests": [
+    [
+     "best_split([1, 2, 3, 4], [1.0, 1.0, 5.0, 5.0])",
+     "(2.5, 0.0)"
+    ],
+    [
+     "best_split([1, 2, 3, 4, 5], [2.0, 2.2, 1.8, 7.0, 7.4])",
+     "(3.5, 0.16)"
+    ],
+    [
+     "best_split([0, 10], [3.0, 9.0])",
+     "(5.0, 0.0)"
+    ],
+    [
+     "best_split([1, 2, 3], [1.0, 4.0, 4.0])",
+     "(1.5, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-oob-rows",
+   "title": {
+    "en": "Out-of-bag rows",
+    "es": "Filas fuera de la bolsa"
+   },
+   "prompt": {
+    "en": "A bootstrap sample is given as a list of drawn row indices. Write `oob_rows(n, sample)` that returns the sorted list of row indices in `range(n)` that were never drawn, and `oob_share(n, sample)` that returns their share of `n`, rounded to 2 decimals.",
+    "es": "Una muestra bootstrap se da como una lista de índices de fila extraídos. Escribe `oob_rows(n, sample)` que devuelva la lista ordenada de índices de `range(n)` que nunca se extrajeron, y `oob_share(n, sample)` que devuelva su proporción respecto de `n`, redondeada a 2 decimales."
+   },
+   "starter": "def oob_rows(n, sample):\n    return sorted(set(sample))\n\ndef oob_share(n, sample):\n    return round(len(set(sample)) / n, 2)\n",
+   "solution": "def oob_rows(n, sample):\n    drawn = set(sample)\n    return [i for i in range(n) if i not in drawn]\n\ndef oob_share(n, sample):\n    return round(len(oob_rows(n, sample)) / n, 2)\n",
+   "hint": {
+    "en": "Turn the sample into a set of drawn rows, then keep every `i` in `range(n)` that is not in it. Duplicates in the sample do not matter.",
+    "es": "Convierte la muestra en un conjunto de filas extraídas y luego quédate con cada `i` de `range(n)` que no esté en él. Los repetidos de la muestra no importan."
+   },
+   "tests": [
+    [
+     "oob_rows(5, [0, 0, 2, 2, 4])",
+     "[1, 3]"
+    ],
+    [
+     "oob_rows(4, [3, 2, 1, 0])",
+     "[]"
+    ],
+    [
+     "oob_share(5, [0, 0, 2, 2, 4])",
+     "0.4"
+    ],
+    [
+     "oob_share(8, [1, 1, 1, 2, 2, 5, 6, 6])",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "ml-forest-vote",
+   "title": {
+    "en": "Predict with a forest",
+    "es": "Predecir con un bosque"
+   },
+   "prompt": {
+    "en": "Each tree is either a leaf label (a string) or a tuple `(feature, threshold, left, right)`: go left when `x[feature] <= threshold`. Write `predict_tree(tree, x)` and `forest_predict(trees, x)` that returns the most common label among the trees (ties: the alphabetically smallest label).",
+    "es": "Cada árbol es una etiqueta de hoja (un string) o una tupla `(variable, umbral, izquierda, derecha)`: ve a la izquierda cuando `x[variable] <= umbral`. Escribe `predict_tree(tree, x)` y `forest_predict(trees, x)`, que devuelva la etiqueta más común entre los árboles (en empate, la etiqueta alfabéticamente menor)."
+   },
+   "starter": "def predict_tree(tree, x):\n    f, t, left, right = tree\n    return left if x[f] <= t else right\n\ndef forest_predict(trees, x):\n    return predict_tree(trees[0], x)\n",
+   "solution": "from collections import Counter\n\ndef predict_tree(tree, x):\n    while isinstance(tree, tuple):\n        f, t, left, right = tree\n        tree = left if x[f] <= t else right\n    return tree\n\ndef forest_predict(trees, x):\n    votes = Counter(predict_tree(t, x) for t in trees)\n    best = max(votes.values())\n    return min(label for label, c in votes.items() if c == best)\n",
+   "hint": {
+    "en": "Walk down with a loop until the node is no longer a tuple. For the vote, find the highest count, then return `min()` of the labels with that count.",
+    "es": "Baja con un ciclo hasta que el nodo ya no sea una tupla. Para la votación, encuentra el conteo más alto y devuelve `min()` de las etiquetas con ese conteo."
+   },
+   "tests": [
+    [
+     "predict_tree((0, 5, (1, 2, 'a', 'b'), 'c'), [3, 1])",
+     "'a'"
+    ],
+    [
+     "predict_tree((0, 5, (1, 2, 'a', 'b'), 'c'), [3, 4])",
+     "'b'"
+    ],
+    [
+     "predict_tree('only', [9])",
+     "'only'"
+    ],
+    [
+     "forest_predict([(0, 5, 'no', 'yes'), (1, 1, 'no', 'yes'), 'yes'], [7, 0])",
+     "'yes'"
+    ],
+    [
+     "forest_predict([(0, 5, 'no', 'yes'), 'no', 'yes', (0, 1, 'yes', 'no')], [7])",
+     "'no'"
+    ]
+   ]
+  },
+  {
+   "id": "ml-boost-predict",
+   "title": {
+    "en": "Predict with a boosted ensemble",
+    "es": "Predecir con un conjunto con boosting"
+   },
+   "prompt": {
+    "en": "A boosted regression model is `f0`, a learning `rate` and a list of stumps `(threshold, left_value, right_value)` on a single number `x` (left when `x <= threshold`). Write `boost_predict(f0, rate, stumps, x)` that returns `f0 + rate * (sum of the stump outputs)`, rounded to 3 decimals.",
+    "es": "Un modelo de regresión con boosting es `f0`, una tasa `rate` y una lista de tocones `(umbral, valor_izq, valor_der)` sobre un solo número `x` (izquierda cuando `x <= umbral`). Escribe `boost_predict(f0, rate, stumps, x)` que devuelva `f0 + rate * (suma de las salidas de los tocones)`, redondeado a 3 decimales."
+   },
+   "starter": "def boost_predict(f0, rate, stumps, x):\n    total = f0\n    for t, lv, rv in stumps:\n        total = lv if x <= t else rv\n    return round(total, 3)\n",
+   "solution": "def boost_predict(f0, rate, stumps, x):\n    total = 0.0\n    for t, lv, rv in stumps:\n        total += lv if x <= t else rv\n    return round(f0 + rate * total, 3)\n",
+   "hint": {
+    "en": "Every stump contributes a correction; add them all up, then shrink the sum by `rate` and add the starting value `f0`.",
+    "es": "Cada tocón aporta una corrección; súmalas todas, luego encoge la suma por `rate` y agrega el valor inicial `f0`."
+   },
+   "tests": [
+    [
+     "boost_predict(10.0, 0.5, [(3, -4.0, 2.0), (5, -1.0, 1.0)], 2)",
+     "7.5"
+    ],
+    [
+     "boost_predict(10.0, 0.5, [(3, -4.0, 2.0), (5, -1.0, 1.0)], 6)",
+     "11.5"
+    ],
+    [
+     "boost_predict(2.0, 0.1, [], 1)",
+     "2.0"
+    ],
+    [
+     "boost_predict(0.0, 1.0, [(0, 1.0, 2.0)] * 3, 0)",
+     "3.0"
+    ]
+   ]
+  }
+ ],
+ "ml-svm-kernels": [
+  {
+   "id": "ml-svm-objective",
+   "title": {
+    "en": "Soft-margin SVM objective",
+    "es": "Objetivo de la SVM de margen suave"
+   },
+   "prompt": {
+    "en": "Write `svm_objective(w, b, data, C)` for 2-D points. `data` is a list of `((x1, x2), y)` with `y` in {-1, +1}. Return `0.5 * |w|^2 + C * sum(max(0, 1 - y * (w.x + b)))`, rounded to 3 decimals.",
+    "es": "Escribe `svm_objective(w, b, data, C)` para puntos en 2-D. `data` es una lista de `((x1, x2), y)` con `y` en {-1, +1}. Devuelve `0.5 * |w|^2 + C * sum(max(0, 1 - y * (w.x + b)))`, redondeado a 3 decimales."
+   },
+   "starter": "def svm_objective(w, b, data, C):\n    total = 0.0\n    for (x1, x2), y in data:\n        total += 1 - y * (w[0] * x1 + w[1] * x2 + b)\n    return round(0.5 * (w[0] ** 2 + w[1] ** 2) + C * total, 3)\n",
+   "solution": "def svm_objective(w, b, data, C):\n    hinge = 0.0\n    for (x1, x2), y in data:\n        hinge += max(0.0, 1 - y * (w[0] * x1 + w[1] * x2 + b))\n    return round(0.5 * (w[0] * w[0] + w[1] * w[1]) + C * hinge, 3)\n",
+   "hint": {
+    "en": "The hinge loss of a point is never negative: wrap `1 - y * score` in `max(0.0, ...)` so points safely outside the street contribute nothing.",
+    "es": "La pérdida hinge de un punto nunca es negativa: envuelve `1 - y * puntaje` en `max(0.0, ...)` para que los puntos seguros fuera de la calle no aporten nada."
+   },
+   "tests": [
+    [
+     "svm_objective((1.0, 0.0), 0.0, [((2, 0), 1), ((-2, 0), -1)], 1.0)",
+     "0.5"
+    ],
+    [
+     "svm_objective((1.0, 0.0), 0.0, [((0.5, 0), 1), ((-2, 0), -1)], 1.0)",
+     "1.0"
+    ],
+    [
+     "svm_objective((1.0, 1.0), -1.0, [((0, 0), 1), ((1, 1), -1)], 2.0)",
+     "9.0"
+    ],
+    [
+     "svm_objective((0.0, 0.0), 0.0, [((3, 4), 1)], 0.5)",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "ml-geometric-margin",
+   "title": {
+    "en": "Geometric margin",
+    "es": "Margen geométrico"
+   },
+   "prompt": {
+    "en": "Write `margin(w, b, data)` that returns the smallest value of `y * (w.x + b) / |w|` over all points (negative if some point is misclassified), rounded to 3 decimals. Points have any number of coordinates.",
+    "es": "Escribe `margin(w, b, data)` que devuelva el menor valor de `y * (w.x + b) / |w|` sobre todos los puntos (negativo si algún punto está mal clasificado), redondeado a 3 decimales. Los puntos pueden tener cualquier cantidad de coordenadas."
+   },
+   "starter": "def margin(w, b, data):\n    return round(min(y * (sum(wi * xi for wi, xi in zip(w, x)) + b) for x, y in data), 3)\n",
+   "solution": "import math\n\ndef margin(w, b, data):\n    norm = math.sqrt(sum(wi * wi for wi in w))\n    return round(min(y * (sum(wi * xi for wi, xi in zip(w, x)) + b) for x, y in data) / norm, 3)\n",
+   "hint": {
+    "en": "Compute the signed scores, take the minimum, then divide by `|w| = sqrt(sum(w_i^2))` so that scaling w and b does not change the answer.",
+    "es": "Calcula los puntajes con signo, toma el mínimo y luego divide por `|w| = sqrt(suma(w_i^2))` para que escalar w y b no cambie la respuesta."
+   },
+   "tests": [
+    [
+     "margin((3, 4), -5, [((3, 4), 1), ((0, 0), -1)])",
+     "1.0"
+    ],
+    [
+     "margin((6, 8), -10, [((3, 4), 1), ((0, 0), -1)])",
+     "1.0"
+    ],
+    [
+     "margin((1, 0), 0, [((2, 5), 1), ((1, 0), -1)])",
+     "-1.0"
+    ],
+    [
+     "margin((1, 1, 1), 0, [((1, 1, 1), 1), ((-2, 0, 0), -1)])",
+     "1.155"
+    ]
+   ]
+  },
+  {
+   "id": "ml-poly-kernel",
+   "title": {
+    "en": "Polynomial kernel",
+    "es": "Kernel polinómico"
+   },
+   "prompt": {
+    "en": "Write `poly_kernel(x, z, degree, c=1)` returning `(x.z + c) ** degree` for vectors of any length, and `gram(points, degree)` returning the full matrix (list of rows) of `poly_kernel(p, q, degree)` for every pair.",
+    "es": "Escribe `poly_kernel(x, z, degree, c=1)` que devuelva `(x.z + c) ** degree` para vectores de cualquier longitud, y `gram(points, degree)` que devuelva la matriz completa (lista de filas) de `poly_kernel(p, q, degree)` para cada par."
+   },
+   "starter": "def poly_kernel(x, z, degree, c=1):\n    return (x[0] * z[0] + c) ** degree\n\ndef gram(points, degree):\n    return [[poly_kernel(p, p, degree) for p in points]]\n",
+   "solution": "def poly_kernel(x, z, degree, c=1):\n    return (sum(a * b for a, b in zip(x, z)) + c) ** degree\n\ndef gram(points, degree):\n    return [[poly_kernel(p, q, degree) for q in points] for p in points]\n",
+   "hint": {
+    "en": "Use `zip(x, z)` for the dot product so any length works. The Gram matrix has one row per point and one column per point: two nested comprehensions.",
+    "es": "Usa `zip(x, z)` para el producto punto así funciona con cualquier longitud. La matriz de Gram tiene una fila y una columna por punto: dos listas por comprensión anidadas."
+   },
+   "tests": [
+    [
+     "poly_kernel((1, 2), (3, 0.5), 2)",
+     "25.0"
+    ],
+    [
+     "poly_kernel((1, 2, 3), (1, 1, 1), 1, 0)",
+     "6"
+    ],
+    [
+     "poly_kernel((1, 1), (2, -1), 3)",
+     "8"
+    ],
+    [
+     "gram([(1, 0), (0, 1)], 2)",
+     "[[4, 1], [1, 4]]"
+    ],
+    [
+     "gram([(1,)], 3)",
+     "[[8]]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-rbf-decision",
+   "title": {
+    "en": "Kernel SVM decision",
+    "es": "Decisión de una SVM con kernel"
+   },
+   "prompt": {
+    "en": "A trained RBF SVM is a list `support` of `(coef, point)` pairs, where `coef = alpha * y`, plus a bias `b`. Write `rbf(p, q, gamma)` = `exp(-gamma * |p - q|^2)` and `decision(support, b, x, gamma)` that returns the score `sum(coef * rbf(point, x)) + b` rounded to 3 decimals. Then write `predict(support, b, x, gamma)` returning `1` if the score is `>= 0`, else `-1`.",
+    "es": "Una SVM RBF entrenada es una lista `support` de pares `(coef, punto)`, donde `coef = alfa * y`, más un sesgo `b`. Escribe `rbf(p, q, gamma)` = `exp(-gamma * |p - q|^2)` y `decision(support, b, x, gamma)` que devuelva el puntaje `suma(coef * rbf(punto, x)) + b` redondeado a 3 decimales. Luego escribe `predict(support, b, x, gamma)` que devuelva `1` si el puntaje es `>= 0` y si no `-1`."
+   },
+   "starter": "import math\n\ndef rbf(p, q, gamma):\n    return math.exp(-gamma * sum(abs(a - b) for a, b in zip(p, q)))\n\ndef decision(support, b, x, gamma):\n    return round(sum(c * rbf(q, x, gamma) for c, q in support), 3)\n\ndef predict(support, b, x, gamma):\n    return 1 if decision(support, b, x, gamma) > 0 else -1\n",
+   "solution": "import math\n\ndef rbf(p, q, gamma):\n    return math.exp(-gamma * sum((a - b) ** 2 for a, b in zip(p, q)))\n\ndef decision(support, b, x, gamma):\n    return round(sum(c * rbf(q, x, gamma) for c, q in support) + b, 3)\n\ndef predict(support, b, x, gamma):\n    return 1 if decision(support, b, x, gamma) >= 0 else -1\n",
+   "hint": {
+    "en": "The kernel uses the SQUARED distance, and the bias is added after the sum. Compare the score with 0 using `>=`.",
+    "es": "El kernel usa la distancia AL CUADRADO, y el sesgo se suma después de la suma. Compara el puntaje con 0 usando `>=`."
+   },
+   "tests": [
+    [
+     "round(rbf((0, 0), (1, 1), 0.5), 3)",
+     "0.368"
+    ],
+    [
+     "decision([(1.0, (0, 0)), (-1.0, (2, 0))], 0.0, (0, 0), 1.0)",
+     "0.982"
+    ],
+    [
+     "decision([(1.0, (0, 0)), (-1.0, (2, 0))], 0.5, (2, 0), 1.0)",
+     "-0.482"
+    ],
+    [
+     "predict([(1.0, (0, 0)), (-1.0, (2, 0))], 0.0, (1, 0), 1.0)",
+     "1"
+    ],
+    [
+     "predict([(2.0, (0, 0)), (-1.0, (1, 0))], -0.5, (3, 0), 1.0)",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "ml-minkowski",
+   "title": {
+    "en": "Minkowski distances",
+    "es": "Distancias de Minkowski"
+   },
+   "prompt": {
+    "en": "Write `minkowski(a, b, p)` returning `(sum(|a_i - b_i| ** p)) ** (1 / p)` rounded to 3 decimals, where `p = 1` is Manhattan and `p = 2` is Euclidean. If `p` is `float('inf')`, return the largest absolute difference (Chebyshev distance), rounded too.",
+    "es": "Escribe `minkowski(a, b, p)` que devuelva `(suma(|a_i - b_i| ** p)) ** (1 / p)` redondeado a 3 decimales, donde `p = 1` es Manhattan y `p = 2` es euclidiana. Si `p` es `float('inf')`, devuelve la mayor diferencia absoluta (distancia de Chebyshov), también redondeada."
+   },
+   "starter": "def minkowski(a, b, p):\n    return round(sum(abs(x - y) for x, y in zip(a, b)) ** (1 / p), 3)\n",
+   "solution": "def minkowski(a, b, p):\n    diffs = [abs(x - y) for x, y in zip(a, b)]\n    if p == float('inf'):\n        return round(float(max(diffs)), 3)\n    return round(sum(d ** p for d in diffs) ** (1 / p), 3)\n",
+   "hint": {
+    "en": "Raise each absolute difference to the power p BEFORE summing, then take the 1/p root. Handle infinity first with `max`.",
+    "es": "Eleva cada diferencia absoluta a la potencia p ANTES de sumar y luego saca la raíz 1/p. Maneja primero el infinito con `max`."
+   },
+   "tests": [
+    [
+     "minkowski((0, 0), (3, 4), 2)",
+     "5.0"
+    ],
+    [
+     "minkowski((0, 0), (3, 4), 1)",
+     "7.0"
+    ],
+    [
+     "minkowski((0, 0), (3, 4), float('inf'))",
+     "4.0"
+    ],
+    [
+     "minkowski((1, 2, 3), (2, 4, 6), 3)",
+     "3.302"
+    ]
+   ]
+  },
+  {
+   "id": "ml-standardise-then-knn",
+   "title": {
+    "en": "Scale, then find the neighbour",
+    "es": "Escalar y luego buscar el vecino"
+   },
+   "prompt": {
+    "en": "Write `nearest_scaled(train, query)`. `train` is a list of `(features, label)` with numeric feature tuples. Standardise every feature with the mean and the population standard deviation of the TRAINING features (a feature with zero spread is divided by 1), apply the same transform to `query`, and return the label of the Euclidean nearest training row.",
+    "es": "Escribe `nearest_scaled(train, query)`. `train` es una lista de `(variables, etiqueta)` con tuplas de variables numéricas. Estandariza cada variable con la media y la desviación estándar poblacional de las variables de ENTRENAMIENTO (una variable sin dispersión se divide por 1), aplica la misma transformación a `query` y devuelve la etiqueta de la fila de entrenamiento más cercana en distancia euclidiana."
+   },
+   "starter": "def nearest_scaled(train, query):\n    best = min(train, key=lambda r: sum((a - b) ** 2 for a, b in zip(r[0], query)))\n    return best[1]\n",
+   "solution": "import math\n\ndef nearest_scaled(train, query):\n    d = len(query)\n    n = len(train)\n    mean = [sum(r[0][j] for r in train) / n for j in range(d)]\n    std = [math.sqrt(sum((r[0][j] - mean[j]) ** 2 for r in train) / n) or 1.0 for j in range(d)]\n    scale = lambda v: [(v[j] - mean[j]) / std[j] for j in range(d)]\n    q = scale(query)\n    best = min(train, key=lambda r: sum((a - b) ** 2 for a, b in zip(scale(r[0]), q)))\n    return best[1]\n",
+   "hint": {
+    "en": "Compute one mean and one standard deviation per column from `train` only, then scale both the training rows and the query with them before measuring distances.",
+    "es": "Calcula una media y una desviación estándar por columna solo con `train`, y luego escala con ellas tanto las filas de entrenamiento como la consulta antes de medir distancias."
+   },
+   "tests": [
+    [
+     "nearest_scaled([((25, 40000), 'A'), ((60, 41000), 'B'), ((27, 52000), 'C')], (26, 41500))",
+     "'A'"
+    ],
+    [
+     "nearest_scaled([((1, 5), 'x'), ((9, 5), 'y')], (3, 100))",
+     "'x'"
+    ],
+    [
+     "nearest_scaled([((0, 0), 'p'), ((10, 1), 'q'), ((0, 1), 'r')], (9, 0))",
+     "'p'"
+    ]
+   ]
+  }
+ ],
+ "ml-unsupervised": [
+  {
+   "id": "ml-kmeanspp-probs",
+   "title": {
+    "en": "k-means++ sampling weights",
+    "es": "Pesos de muestreo de k-means++"
+   },
+   "prompt": {
+    "en": "Write `pp_probabilities(points, centres)` for 2-D points. For each point, find the squared distance to its NEAREST centre, then return the list of those values divided by their total, each rounded to 3 decimals.",
+    "es": "Escribe `pp_probabilities(points, centres)` para puntos en 2-D. Para cada punto, encuentra la distancia al cuadrado a su centro MÁS CERCANO y luego devuelve la lista de esos valores divididos por su total, cada uno redondeado a 3 decimales."
+   },
+   "starter": "def pp_probabilities(points, centres):\n    d = [(p[0] - centres[0][0]) ** 2 + (p[1] - centres[0][1]) ** 2 for p in points]\n    return [round(x / len(d), 3) for x in d]\n",
+   "solution": "def pp_probabilities(points, centres):\n    d = [min((p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 for c in centres) for p in points]\n    total = sum(d)\n    return [round(x / total, 3) for x in d]\n",
+   "hint": {
+    "en": "Use `min(...)` over all centres for each point, keep the distance squared (no square root), and divide by the sum of all those values.",
+    "es": "Usa `min(...)` sobre todos los centros para cada punto, conserva la distancia al cuadrado (sin raíz) y divide por la suma de todos esos valores."
+   },
+   "tests": [
+    [
+     "pp_probabilities([(0, 0), (1, 0), (3, 0)], [(0, 0)])",
+     "[0.0, 0.1, 0.9]"
+    ],
+    [
+     "pp_probabilities([(0, 0), (2, 0), (5, 0), (6, 0)], [(0, 0), (6, 0)])",
+     "[0.0, 0.8, 0.2, 0.0]"
+    ],
+    [
+     "pp_probabilities([(1, 1), (2, 2)], [(0, 0)])",
+     "[0.2, 0.8]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-silhouette-point",
+   "title": {
+    "en": "Silhouette of one point",
+    "es": "Silueta de un punto"
+   },
+   "prompt": {
+    "en": "Write `silhouette_point(i, points, labels)` for 1-D points (numbers). `a` is the mean absolute distance from point `i` to the OTHER members of its cluster (0 if it is alone, in which case return `0.0`), and `b` is the smallest mean distance to the members of any other cluster. Return `(b - a) / max(a, b)` rounded to 3 decimals.",
+    "es": "Escribe `silhouette_point(i, points, labels)` para puntos en 1-D (números). `a` es la distancia absoluta media del punto `i` a los OTROS miembros de su grupo (si está solo, devuelve `0.0`), y `b` es la menor distancia media a los miembros de algún otro grupo. Devuelve `(b - a) / max(a, b)` redondeado a 3 decimales."
+   },
+   "starter": "def silhouette_point(i, points, labels):\n    own = [abs(points[i] - q) for q, l in zip(points, labels) if l == labels[i]]\n    other = [abs(points[i] - q) for q, l in zip(points, labels) if l != labels[i]]\n    a, b = sum(own) / len(own), sum(other) / len(other)\n    return round((b - a) / max(a, b), 3)\n",
+   "solution": "def silhouette_point(i, points, labels):\n    dists = {}\n    for j, (q, l) in enumerate(zip(points, labels)):\n        if j != i:\n            dists.setdefault(l, []).append(abs(points[i] - q))\n    own = dists.get(labels[i], [])\n    if not own:\n        return 0.0\n    a = sum(own) / len(own)\n    b = min(sum(v) / len(v) for l, v in dists.items() if l != labels[i])\n    return round((b - a) / max(a, b), 3)\n",
+   "hint": {
+    "en": "Group the distances by cluster, skipping the point itself. `b` uses the closest OTHER cluster on average, not all other points pooled together.",
+    "es": "Agrupa las distancias por grupo, saltando el propio punto. `b` usa el OTRO grupo más cercano en promedio, no todos los demás puntos juntos."
+   },
+   "tests": [
+    [
+     "silhouette_point(2, [0, 1, 2, 10, 11], ['A', 'A', 'A', 'B', 'B'])",
+     "0.824"
+    ],
+    [
+     "silhouette_point(0, [0, 1, 2, 10, 11], ['A', 'A', 'A', 'B', 'B'])",
+     "0.857"
+    ],
+    [
+     "silhouette_point(0, [0, 4, 5, 20], ['A', 'B', 'B', 'C'])",
+     "0.0"
+    ],
+    [
+     "silhouette_point(1, [0, 4, 5, 20, 21], ['A', 'B', 'B', 'C', 'C'])",
+     "0.75"
+    ],
+    [
+     "silhouette_point(2, [0, 3, 4], ['A', 'B', 'A'])",
+     "-0.75"
+    ]
+   ]
+  },
+  {
+   "id": "ml-linkage",
+   "title": {
+    "en": "Cluster linkage distances",
+    "es": "Distancias de enlace entre grupos"
+   },
+   "prompt": {
+    "en": "Write `linkage(a, b, method)` where `a` and `b` are lists of 2-D points and `method` is `'single'`, `'complete'` or `'average'`. Return the minimum, maximum or mean Euclidean distance over all pairs (one point from each cluster), rounded to 3 decimals.",
+    "es": "Escribe `linkage(a, b, method)` donde `a` y `b` son listas de puntos en 2-D y `method` es `'single'`, `'complete'` o `'average'`. Devuelve la distancia euclidiana mínima, máxima o media sobre todos los pares (un punto de cada grupo), redondeada a 3 decimales."
+   },
+   "starter": "import math\n\ndef linkage(a, b, method):\n    ca = (sum(p[0] for p in a) / len(a), sum(p[1] for p in a) / len(a))\n    cb = (sum(p[0] for p in b) / len(b), sum(p[1] for p in b) / len(b))\n    return round(math.dist(ca, cb), 3)\n",
+   "solution": "import math\n\ndef linkage(a, b, method):\n    d = [math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) for p in a for q in b]\n    if method == 'single':\n        return round(min(d), 3)\n    if method == 'complete':\n        return round(max(d), 3)\n    return round(sum(d) / len(d), 3)\n",
+   "hint": {
+    "en": "Build the list of distances for every pair `(p, q)` with `p` from `a` and `q` from `b`, then apply `min`, `max` or the mean. The distance between centroids is a different linkage.",
+    "es": "Arma la lista de distancias para cada par `(p, q)` con `p` de `a` y `q` de `b`, y luego aplica `min`, `max` o la media. La distancia entre centroides es otro enlace distinto."
+   },
+   "tests": [
+    [
+     "linkage([(0, 0), (0, 1)], [(3, 0), (5, 0)], 'single')",
+     "3.0"
+    ],
+    [
+     "linkage([(0, 0), (0, 1)], [(3, 0), (5, 0)], 'complete')",
+     "5.099"
+    ],
+    [
+     "linkage([(0, 0), (0, 1)], [(3, 0), (5, 0)], 'average')",
+     "4.065"
+    ],
+    [
+     "linkage([(1, 1)], [(4, 5)], 'average')",
+     "5.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-power-iteration",
+   "title": {
+    "en": "Top eigenvector by power iteration",
+    "es": "Vector propio principal por iteración de potencias"
+   },
+   "prompt": {
+    "en": "Write `top_eigen(M, iters=200)` for a small symmetric matrix `M` (list of rows). Start from a vector of ones, repeatedly multiply by `M` and normalise to length 1. Return `(eigenvalue, vector)` where the eigenvalue is `v . (M v)`, the vector is flipped if needed so its largest-magnitude entry is positive, and every number is rounded to 3 decimals.",
+    "es": "Escribe `top_eigen(M, iters=200)` para una matriz simétrica pequeña `M` (lista de filas). Empieza con un vector de unos, multiplica repetidamente por `M` y normaliza a longitud 1. Devuelve `(valor_propio, vector)`, donde el valor propio es `v . (M v)`, el vector se invierte si hace falta para que su entrada de mayor magnitud sea positiva, y cada número se redondea a 3 decimales."
+   },
+   "starter": "def top_eigen(M, iters=200):\n    v = [1.0] * len(M)\n    for _ in range(iters):\n        v = [sum(M[i][j] * v[j] for j in range(len(M))) for i in range(len(M))]\n    return round(max(v), 3), [round(x, 3) for x in v]\n",
+   "solution": "import math\n\ndef top_eigen(M, iters=200):\n    n = len(M)\n    mul = lambda v: [sum(M[i][j] * v[j] for j in range(n)) for i in range(n)]\n    v = [1.0] * n\n    for _ in range(iters):\n        w = mul(v)\n        norm = math.sqrt(sum(x * x for x in w))\n        v = [x / norm for x in w]\n    lam = sum(a * b for a, b in zip(v, mul(v)))\n    if max(v, key=abs) < 0:\n        v = [-x for x in v]\n    return round(lam, 3), [round(x, 3) + 0.0 for x in v]\n",
+   "hint": {
+    "en": "Normalise after every multiplication, otherwise the numbers explode. The eigenvalue is the Rayleigh quotient `v . Mv` once `v` has length 1.",
+    "es": "Normaliza después de cada multiplicación, si no los números explotan. El valor propio es el cociente de Rayleigh `v . Mv` cuando `v` tiene longitud 1."
+   },
+   "tests": [
+    [
+     "top_eigen([[2, 0], [0, 1]])",
+     "(2.0, [1.0, 0.0])"
+    ],
+    [
+     "top_eigen([[2, 1], [1, 2]])",
+     "(3.0, [0.707, 0.707])"
+    ],
+    [
+     "top_eigen([[1, 2], [2, 1]])",
+     "(3.0, [0.707, 0.707])"
+    ],
+    [
+     "top_eigen([[4, 1], [1, 3]])",
+     "(4.618, [0.851, 0.526])"
+    ]
+   ]
+  },
+  {
+   "id": "ml-gmm-responsibility",
+   "title": {
+    "en": "GMM responsibilities",
+    "es": "Responsabilidades de una GMM"
+   },
+   "prompt": {
+    "en": "Write `responsibilities(x, weights, means, variances)` for a 1-D Gaussian mixture. Compute `w_j * N(x; mean_j, var_j)` for each component, where `N(x; m, v) = exp(-(x - m)^2 / (2v)) / sqrt(2 * pi * v)`, then divide each by their sum. Return the list rounded to 3 decimals.",
+    "es": "Escribe `responsibilities(x, weights, means, variances)` para una mezcla gaussiana en 1-D. Calcula `w_j * N(x; media_j, var_j)` para cada componente, donde `N(x; m, v) = exp(-(x - m)^2 / (2v)) / sqrt(2 * pi * v)`, y luego divide cada uno por su suma. Devuelve la lista redondeada a 3 decimales."
+   },
+   "starter": "import math\n\ndef responsibilities(x, weights, means, variances):\n    d = [abs(x - m) for m in means]\n    total = sum(d)\n    return [round(1 - di / total, 3) for di in d]\n",
+   "solution": "import math\n\ndef responsibilities(x, weights, means, variances):\n    p = [w * math.exp(-(x - m) ** 2 / (2 * v)) / math.sqrt(2 * math.pi * v) for w, m, v in zip(weights, means, variances)]\n    total = sum(p)\n    return [round(pi / total, 3) for pi in p]\n",
+   "hint": {
+    "en": "Multiply each component's density by its weight before normalising. A wider component (bigger variance) has a lower peak but heavier tails, so distance to the mean is not enough.",
+    "es": "Multiplica la densidad de cada componente por su peso antes de normalizar. Una componente más ancha (mayor varianza) tiene un pico más bajo pero colas más pesadas, así que la distancia a la media no alcanza."
+   },
+   "tests": [
+    [
+     "responsibilities(0.0, [0.5, 0.5], [-1.0, 1.0], [1.0, 1.0])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "responsibilities(1.0, [0.5, 0.5], [0.0, 2.0], [1.0, 1.0])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "responsibilities(2.0, [0.5, 0.5], [0.0, 3.0], [1.0, 1.0])",
+     "[0.182, 0.818]"
+    ],
+    [
+     "responsibilities(4.0, [0.5, 0.5], [0.0, 3.0], [9.0, 1.0])",
+     "[0.184, 0.816]"
+    ],
+    [
+     "responsibilities(1.5, [0.9, 0.1], [0.0, 3.0], [1.0, 1.0])",
+     "[0.9, 0.1]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-dbscan-core",
+   "title": {
+    "en": "DBSCAN core points",
+    "es": "Puntos núcleo de DBSCAN"
+   },
+   "prompt": {
+    "en": "Write `core_points(points, eps, min_pts)` for 2-D points. A point is a core point if at least `min_pts` points, ITSELF INCLUDED, are within Euclidean distance `<= eps`. Return the sorted list of core point indices.",
+    "es": "Escribe `core_points(points, eps, min_pts)` para puntos en 2-D. Un punto es núcleo si al menos `min_pts` puntos, INCLUIDO ÉL MISMO, están a distancia euclidiana `<= eps`. Devuelve la lista ordenada de los índices de los puntos núcleo."
+   },
+   "starter": "import math\n\ndef core_points(points, eps, min_pts):\n    out = []\n    for i, p in enumerate(points):\n        n = sum(1 for j, q in enumerate(points) if j != i and math.dist(p, q) < eps)\n        if n >= min_pts:\n            out.append(i)\n    return out\n",
+   "solution": "import math\n\ndef core_points(points, eps, min_pts):\n    out = []\n    for i, p in enumerate(points):\n        n = sum(1 for q in points if math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) <= eps)\n        if n >= min_pts:\n            out.append(i)\n    return out\n",
+   "hint": {
+    "en": "Count the point itself (its distance to itself is 0) and use `<=` for the radius, as DBSCAN's definition does.",
+    "es": "Cuenta el propio punto (su distancia a sí mismo es 0) y usa `<=` para el radio, como hace la definición de DBSCAN."
+   },
+   "tests": [
+    [
+     "core_points([(0, 0), (1, 0), (2, 0), (10, 0)], 1, 3)",
+     "[1]"
+    ],
+    [
+     "core_points([(0, 0), (1, 0), (2, 0), (10, 0)], 1, 2)",
+     "[0, 1, 2]"
+    ],
+    [
+     "core_points([(0, 0), (0, 1), (1, 0), (1, 1), (5, 5)], 1.5, 4)",
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "core_points([(0, 0), (3, 4)], 5, 2)",
+     "[0, 1]"
+    ]
+   ]
+  }
+ ],
+ "ml-model-selection": [
+  {
+   "id": "ml-bias-variance",
+   "title": {
+    "en": "Bias and variance at one input",
+    "es": "Sesgo y varianza en una entrada"
+   },
+   "prompt": {
+    "en": "`preds` holds the predictions of several models (trained on different samples) at one input whose true value is `truth`. Write `bias_variance(preds, truth)` returning `(bias_squared, variance)`, where bias is `mean(preds) - truth` and variance is the mean squared deviation of `preds` from their mean (divide by n). Round both to 4 decimals.",
+    "es": "`preds` guarda las predicciones de varios modelos (entrenados con muestras distintas) en una entrada cuyo valor real es `truth`. Escribe `bias_variance(preds, truth)` que devuelva `(sesgo_al_cuadrado, varianza)`, donde el sesgo es `mean(preds) - truth` y la varianza es la desviación cuadrática media de `preds` respecto de su media (divide por n). Redondea ambos a 4 decimales."
+   },
+   "starter": "def bias_variance(preds, truth):\n    m = sum(preds) / len(preds)\n    var = sum((p - truth) ** 2 for p in preds) / len(preds)\n    return round(m - truth, 4), round(var, 4)\n",
+   "solution": "def bias_variance(preds, truth):\n    n = len(preds)\n    m = sum(preds) / n\n    var = sum((p - m) ** 2 for p in preds) / n\n    return round((m - truth) ** 2, 4), round(var, 4)\n",
+   "hint": {
+    "en": "Variance is measured around the models' OWN average, not around the truth, and the bias is squared. Their sum equals the mean squared error against the truth.",
+    "es": "La varianza se mide alrededor del promedio PROPIO de los modelos, no alrededor de la verdad, y el sesgo se eleva al cuadrado. Su suma es igual al error cuadrático medio respecto de la verdad."
+   },
+   "tests": [
+    [
+     "bias_variance([2.0, 2.4, 1.6, 2.0], 2.5)",
+     "(0.25, 0.08)"
+    ],
+    [
+     "bias_variance([3.0, 3.0, 3.0], 3.0)",
+     "(0.0, 0.0)"
+    ],
+    [
+     "bias_variance([1.0, 5.0], 3.0)",
+     "(0.0, 4.0)"
+    ],
+    [
+     "bias_variance([4.0, 4.0], 3.0)",
+     "(1.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-soft-threshold",
+   "title": {
+    "en": "Lasso soft-thresholding",
+    "es": "Umbral suave del lasso"
+   },
+   "prompt": {
+    "en": "Write `soft_threshold(z, t)` that moves `z` toward 0 by `t` and stops at 0: `z - t` if `z > t`, `z + t` if `z < -t`, else `0.0`. Then write `lasso_update(rho, lam, l1_ratio=1.0)` returning `soft_threshold(rho, lam * l1_ratio) / (1 + lam * (1 - l1_ratio))`, rounded to 4 decimals (the elastic-net coordinate update for a standardised feature).",
+    "es": "Escribe `soft_threshold(z, t)` que acerque `z` a 0 en `t` y se detenga en 0: `z - t` si `z > t`, `z + t` si `z < -t` y si no `0.0`. Luego escribe `lasso_update(rho, lam, l1_ratio=1.0)` que devuelva `soft_threshold(rho, lam * l1_ratio) / (1 + lam * (1 - l1_ratio))`, redondeado a 4 decimales (la actualización por coordenadas de elastic net para una variable estandarizada)."
+   },
+   "starter": "def soft_threshold(z, t):\n    return z - t\n\ndef lasso_update(rho, lam, l1_ratio=1.0):\n    return round(soft_threshold(rho, lam * l1_ratio), 4)\n",
+   "solution": "def soft_threshold(z, t):\n    if z > t:\n        return z - t\n    if z < -t:\n        return z + t\n    return 0.0\n\ndef lasso_update(rho, lam, l1_ratio=1.0):\n    return round(soft_threshold(rho, lam * l1_ratio) / (1 + lam * (1 - l1_ratio)), 4)\n",
+   "hint": {
+    "en": "Three cases: above `t`, below `-t`, and the dead zone in between, which returns exactly `0.0`. The ridge part of elastic net divides by `1 + lam * (1 - l1_ratio)`.",
+    "es": "Tres casos: por encima de `t`, por debajo de `-t` y la zona muerta del medio, que devuelve exactamente `0.0`. La parte ridge de elastic net divide por `1 + lam * (1 - l1_ratio)`."
+   },
+   "tests": [
+    [
+     "round(soft_threshold(0.8, 0.5), 4)",
+     "0.3"
+    ],
+    [
+     "soft_threshold(0.3, 0.5)",
+     "0.0"
+    ],
+    [
+     "soft_threshold(-1.0, 0.25)",
+     "-0.75"
+    ],
+    [
+     "lasso_update(0.8, 0.5)",
+     "0.3"
+    ],
+    [
+     "lasso_update(2.0, 1.0, 0.0)",
+     "1.0"
+    ],
+    [
+     "lasso_update(-2.0, 1.0, 0.5)",
+     "-1.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-stratified-folds",
+   "title": {
+    "en": "Stratified fold assignment",
+    "es": "Asignación de particiones estratificada"
+   },
+   "prompt": {
+    "en": "Write `stratified_folds(labels, k)` that returns a list with a fold number (0 to k - 1) for every row, so that each class is spread evenly: go through the rows in order and give the j-th row OF EACH CLASS fold `j % k`.",
+    "es": "Escribe `stratified_folds(labels, k)` que devuelva una lista con un número de partición (de 0 a k - 1) para cada fila, de modo que cada clase quede repartida por igual: recorre las filas en orden y asigna a la j-ésima fila DE CADA CLASE la partición `j % k`."
+   },
+   "starter": "def stratified_folds(labels, k):\n    return [i % k for i in range(len(labels))]\n",
+   "solution": "def stratified_folds(labels, k):\n    seen = {}\n    out = []\n    for lab in labels:\n        j = seen.get(lab, 0)\n        out.append(j % k)\n        seen[lab] = j + 1\n    return out\n",
+   "hint": {
+    "en": "Keep a separate counter per class in a dictionary. Counting over all rows together can put every rare positive in the same fold.",
+    "es": "Lleva un contador separado por clase en un diccionario. Contar sobre todas las filas juntas puede dejar todos los positivos raros en la misma partición."
+   },
+   "tests": [
+    [
+     "stratified_folds([0, 0, 1, 0, 1, 0], 2)",
+     "[0, 1, 0, 0, 1, 1]"
+    ],
+    [
+     "stratified_folds(['a', 'b', 'a', 'a', 'b', 'a'], 3)",
+     "[0, 0, 1, 2, 1, 0]"
+    ],
+    [
+     "stratified_folds([1, 0, 0, 0, 0, 1, 0, 0, 0, 0], 2)",
+     "[0, 0, 1, 0, 1, 1, 0, 1, 0, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-scale-no-leak",
+   "title": {
+    "en": "Scale without leaking",
+    "es": "Escalar sin fugas"
+   },
+   "prompt": {
+    "en": "Write `scale_test(train, test)` for lists of numbers. Compute the mean and the population standard deviation from `train` ONLY (if it is 0, use 1), and return the standardised `test` values rounded to 3 decimals.",
+    "es": "Escribe `scale_test(train, test)` para listas de números. Calcula la media y la desviación estándar poblacional SOLO con `train` (si es 0, usa 1) y devuelve los valores de `test` estandarizados, redondeados a 3 decimales."
+   },
+   "starter": "import math\n\ndef scale_test(train, test):\n    data = train + test\n    m = sum(data) / len(data)\n    s = math.sqrt(sum((x - m) ** 2 for x in data) / len(data))\n    return [round((x - m) / s, 3) for x in test]\n",
+   "solution": "import math\n\ndef scale_test(train, test):\n    m = sum(train) / len(train)\n    s = math.sqrt(sum((x - m) ** 2 for x in train) / len(train)) or 1.0\n    return [round((x - m) / s, 3) for x in test]\n",
+   "hint": {
+    "en": "The test rows must not influence the scaler: compute `m` and `s` from `train`, then apply them to `test`. Test values outside the training range simply get large z-scores.",
+    "es": "Las filas de prueba no deben influir en el escalador: calcula `m` y `s` con `train` y luego aplícalos a `test`. Los valores de prueba fuera del rango de entrenamiento simplemente obtienen puntajes z grandes."
+   },
+   "tests": [
+    [
+     "scale_test([2, 4, 6, 8], [5, 10])",
+     "[0.0, 2.236]"
+    ],
+    [
+     "scale_test([1, 1, 1], [1, 3])",
+     "[0.0, 2.0]"
+    ],
+    [
+     "scale_test([0, 10], [0, 20])",
+     "[-1.0, 3.0]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-average-precision",
+   "title": {
+    "en": "Average precision (PR-AUC)",
+    "es": "Precisión promedio (PR-AUC)"
+   },
+   "prompt": {
+    "en": "Write `average_precision(scores, labels)`. Sort the rows by score, highest first (ties keep their original order). Walk down the list; each time you reach a positive (label 1), record the precision so far (positives seen / rows seen). Return the mean of those precisions rounded to 3 decimals, or `0.0` if there are no positives.",
+    "es": "Escribe `average_precision(scores, labels)`. Ordena las filas por puntaje, de mayor a menor (los empates mantienen su orden original). Recorre la lista; cada vez que llegas a un positivo (etiqueta 1), anota la precisión hasta ese punto (positivos vistos / filas vistas). Devuelve la media de esas precisiones redondeada a 3 decimales, o `0.0` si no hay positivos."
+   },
+   "starter": "def average_precision(scores, labels):\n    ranked = sorted(zip(scores, labels))\n    hits = sum(labels)\n    return round(hits / len(labels), 3)\n",
+   "solution": "def average_precision(scores, labels):\n    order = sorted(range(len(scores)), key=lambda i: -scores[i])\n    hits, total = 0, 0.0\n    for rank, i in enumerate(order, 1):\n        if labels[i] == 1:\n            hits += 1\n            total += hits / rank\n    return round(total / hits, 3) if hits else 0.0\n",
+   "hint": {
+    "en": "Sort indices with `key=lambda i: -scores[i]` (stable, so ties keep order) and use `enumerate(order, 1)` so the rank starts at 1.",
+    "es": "Ordena los índices con `key=lambda i: -scores[i]` (es estable, así los empates mantienen su orden) y usa `enumerate(order, 1)` para que la posición empiece en 1."
+   },
+   "tests": [
+    [
+     "average_precision([0.9, 0.8, 0.7, 0.6], [1, 0, 1, 0])",
+     "0.833"
+    ],
+    [
+     "average_precision([0.9, 0.8, 0.7], [1, 1, 0])",
+     "1.0"
+    ],
+    [
+     "average_precision([0.1, 0.9, 0.5, 0.3], [1, 0, 0, 0])",
+     "0.25"
+    ],
+    [
+     "average_precision([0.5, 0.4], [0, 0])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-prior-correction",
+   "title": {
+    "en": "Undo class weighting",
+    "es": "Deshacer la ponderación de clases"
+   },
+   "prompt": {
+    "en": "A model trained with positive class weight `w` outputs probability `p`. Write `correct(p, w)` returning the corrected probability `(p / w) / (p / w + (1 - p))`, rounded to 4 decimals, and `brier(probs, labels)` returning the mean of `(p - y) ** 2`, rounded to 4 decimals.",
+    "es": "Un modelo entrenado con peso `w` para la clase positiva da una probabilidad `p`. Escribe `correct(p, w)` que devuelva la probabilidad corregida `(p / w) / (p / w + (1 - p))`, redondeada a 4 decimales, y `brier(probs, labels)` que devuelva la media de `(p - y) ** 2`, redondeada a 4 decimales."
+   },
+   "starter": "def correct(p, w):\n    return round(p / w, 4)\n\ndef brier(probs, labels):\n    return round(sum(abs(p - y) for p, y in zip(probs, labels)) / len(probs), 4)\n",
+   "solution": "def correct(p, w):\n    q = p / w\n    return round(q / (q + (1 - p)), 4)\n\ndef brier(probs, labels):\n    return round(sum((p - y) ** 2 for p, y in zip(probs, labels)) / len(probs), 4)\n",
+   "hint": {
+    "en": "Dividing the odds p / (1 - p) by w and converting back gives `(p / w) / (p / w + 1 - p)`. Simply dividing p by w is wrong for large p. The Brier score squares each error.",
+    "es": "Dividir las chances p / (1 - p) por w y volver a convertir da `(p / w) / (p / w + 1 - p)`. Dividir p por w sin más es incorrecto para p grandes. El puntaje de Brier eleva al cuadrado cada error."
+   },
+   "tests": [
+    [
+     "correct(0.5, 19)",
+     "0.05"
+    ],
+    [
+     "correct(0.95, 19)",
+     "0.5"
+    ],
+    [
+     "correct(0.3, 1)",
+     "0.3"
+    ],
+    [
+     "brier([0.9, 0.2, 0.6], [1, 0, 0])",
+     "0.1367"
+    ],
+    [
+     "brier([1.0, 0.0], [1, 0])",
+     "0.0"
     ]
    ]
   }

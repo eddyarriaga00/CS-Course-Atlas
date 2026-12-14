@@ -236,6 +236,10 @@
   "ml-regression",
   "ml-classification",
   "ml-beyond",
+  "ml-trees-ensembles",
+  "ml-svm-kernels",
+  "ml-unsupervised",
+  "ml-model-selection",
   "ip-approach",
   "ip-patterns",
   "ip-trees-graphs",
@@ -545,6 +549,10 @@
   "ml-regression": "machine-learning",
   "ml-classification": "machine-learning",
   "ml-beyond": "machine-learning",
+  "ml-trees-ensembles": "machine-learning",
+  "ml-svm-kernels": "machine-learning",
+  "ml-unsupervised": "machine-learning",
+  "ml-model-selection": "machine-learning",
   "ip-approach": "interview-prep",
   "ip-patterns": "interview-prep",
   "ip-trees-graphs": "interview-prep",
@@ -3772,6 +3780,74 @@
    "es": {
     "title": "Aprendizaje no supervisado y selección de modelos",
     "description": "Encuentra estructura sin etiquetas y elige modelos en los que puedas confiar: el agrupamiento k-means paso a paso y sus óptimos locales, elegir el número de grupos con el método del codo y varios reinicios, validación cruzada de k particiones combinada con una búsqueda en cuadrícula de hiperparámetros, conjuntos de modelos con votación por mayoría y bagging (la idea detrás de los bosques aleatorios), y la auditoría de un modelo para detectar sesgos con métricas por grupo y variables sustitutas."
+   }
+  },
+  {
+   "id": "ml-trees-ensembles",
+   "title": "Decision Trees and Ensembles",
+   "description": "Go from one decision tree to the models that win most tabular-data problems, all built from scratch: entropy, information gain and gain ratio; regression trees grown by squared error and pruned with cost-complexity; bagging with bootstrap samples and the out-of-bag estimate; random forests with feature subsampling and two kinds of feature importance; and gradient boosting that fits each new tree to the residuals, with shrinkage and early stopping.",
+   "difficulty": "advanced",
+   "topics": [
+    "Entropy and Information Gain",
+    "Regression Trees and Pruning",
+    "Bagging and Out-of-Bag Error",
+    "Random Forests and Feature Importance",
+    "Gradient Boosting"
+   ],
+   "es": {
+    "title": "Árboles de decisión y conjuntos de modelos",
+    "description": "Pasa de un solo árbol de decisión a los modelos que ganan la mayoría de los problemas con datos tabulares, todo construido desde cero: entropía, ganancia de información y razón de ganancia; árboles de regresión que crecen por error cuadrático y se podan por costo-complejidad; bagging con muestras bootstrap y la estimación fuera de la bolsa; bosques aleatorios con submuestreo de variables y dos tipos de importancia de variables; y gradient boosting, que ajusta cada árbol nuevo a los residuos, con encogimiento y parada temprana."
+   }
+  },
+  {
+   "id": "ml-svm-kernels",
+   "title": "Support Vector Machines and Kernels",
+   "description": "Learn the geometry behind margin-based classifiers and the kernel trick, implemented from scratch: the maximum-margin separator and its support vectors, soft margins with the hinge loss and the C trade-off trained by subgradient descent, explicit feature maps versus polynomial and RBF kernels with a kernel perceptron, a kernel SVM trained with simplified SMO, and k-nearest neighbours revisited with distance metrics, scaling and the curse of dimensionality.",
+   "difficulty": "advanced",
+   "topics": [
+    "Maximum-Margin Classifiers",
+    "Hinge Loss and Soft Margins",
+    "The Kernel Trick",
+    "Kernel SVMs and SMO",
+    "Distance Metrics and the Curse of Dimensionality"
+   ],
+   "es": {
+    "title": "Máquinas de vectores de soporte y kernels",
+    "description": "Aprende la geometría de los clasificadores basados en márgenes y el truco del kernel, implementados desde cero: el separador de margen máximo y sus vectores de soporte, los márgenes suaves con la pérdida hinge y el compromiso de C entrenados con descenso por subgradiente, los mapas de variables explícitos frente a los kernels polinómico y RBF con un perceptrón con kernel, una SVM con kernel entrenada con SMO simplificado, y los k vecinos más cercanos revisitados con métricas de distancia, escalado y la maldición de la dimensionalidad."
+   }
+  },
+  {
+   "id": "ml-unsupervised",
+   "title": "Unsupervised Learning in Depth",
+   "description": "Find structure in unlabelled data with algorithms written from scratch: k-means++ seeding and the silhouette score for comparing clusterings, agglomerative hierarchical clustering with single, complete and average linkage, principal component analysis by power iteration and deflation, Gaussian mixture models fitted with expectation-maximisation and compared with BIC, and density-based clustering (DBSCAN) with distance- and Gaussian-based anomaly detection.",
+   "difficulty": "advanced",
+   "topics": [
+    "k-Means++ and the Silhouette Score",
+    "Hierarchical Clustering",
+    "PCA by Power Iteration",
+    "Gaussian Mixtures and EM",
+    "Density-Based Clustering and Anomaly Detection"
+   ],
+   "es": {
+    "title": "Aprendizaje no supervisado en profundidad",
+    "description": "Encuentra estructura en datos sin etiquetas con algoritmos escritos desde cero: la inicialización k-means++ y el coeficiente de silueta para comparar agrupamientos, el agrupamiento jerárquico aglomerativo con enlace simple, completo y promedio, el análisis de componentes principales por iteración de potencias y deflación, los modelos de mezclas gaussianas ajustados con maximización de la esperanza y comparados con BIC, y el agrupamiento basado en densidad (DBSCAN) con detección de anomalías por distancias y por un modelo gaussiano."
+   }
+  },
+  {
+   "id": "ml-model-selection",
+   "title": "Model Selection and End-to-End Projects",
+   "description": "Choose, tune and evaluate models the way a professional does, all from scratch: the bias-variance decomposition measured by simulation, ridge, lasso and elastic net by coordinate descent with soft-thresholding, grid search, random search and nested cross-validation, feature engineering and the data-leakage traps that make validation scores lie, imbalanced classes with PR-AUC, class weights and probability calibration, and a complete churn project from raw rows to a single honest test score.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Bias-Variance Decomposition",
+    "Regularisation in Depth",
+    "Hyperparameter Search and Nested Cross-Validation",
+    "Feature Engineering and Data Leakage",
+    "Imbalanced Data and Calibration"
+   ],
+   "es": {
+    "title": "Selección de modelos y proyectos de principio a fin",
+    "description": "Elige, ajusta y evalúa modelos como lo hace un profesional, todo desde cero: la descomposición sesgo-varianza medida por simulación, ridge, lasso y elastic net por descenso por coordenadas con umbral suave, búsqueda en cuadrícula, búsqueda aleatoria y validación cruzada anidada, la ingeniería de variables y las trampas de fuga de datos que hacen mentir a las métricas de validación, las clases desbalanceadas con PR-AUC, pesos de clase y calibración de probabilidades, y un proyecto completo de abandono de clientes desde las filas crudas hasta una sola métrica de prueba honesta."
    }
   },
   {

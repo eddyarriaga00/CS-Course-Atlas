@@ -1160,6 +1160,28 @@ window.COURSE_CURRICULUM = {
           "ml-classification",
           "ml-beyond"
         ]
+      },
+      {
+        "id": "ml-advanced-supervised",
+        "title": {
+          "en": "Advanced Supervised Models",
+          "es": "Modelos supervisados avanzados"
+        },
+        "modules": [
+          "ml-trees-ensembles",
+          "ml-svm-kernels"
+        ]
+      },
+      {
+        "id": "ml-structure-practice",
+        "title": {
+          "en": "Unsupervised Structure and Real Projects",
+          "es": "Estructura no supervisada y proyectos reales"
+        },
+        "modules": [
+          "ml-unsupervised",
+          "ml-model-selection"
+        ]
       }
     ],
     "interview-prep": [
@@ -58782,12 +58804,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for five questions from your own life (for example \"how long will my bus take?\"), write down the target, its type and whether the task is regression, classification or unsupervised.",
           "Core: write `split(rows, ratios, seed)` that shuffles indices with `random.Random(seed)` and returns train, validation and test lists for ratios such as (0.6, 0.2, 0.2). Check the parts never overlap.",
           "Core: write a `Scaler` class with `fit(rows)` and `transform(rows)` that standardises every column. Fit it on training rows only and show that transformed test columns do not have mean exactly 0.",
+          "Core: plot (or print) a learning curve: train a k-NN model on the first 20, 40, 80 and 160 training rows and record training and validation error each time. Decide whether more data would help.",
           "Stretch: repeat the overfitting table from the last example with a different seed and 20, 40 and 80 points. How does the best k and the size of the train/test gap change as the dataset grows?"
         ],
         "es": [
           "Calentamiento: para cinco preguntas de tu vida (por ejemplo \"¿cuánto va a tardar mi autobús?\"), anota la variable objetivo, su tipo y si la tarea es regresión, clasificación o no supervisada.",
           "Núcleo: escribe `split(rows, ratios, seed)` que mezcle los índices con `random.Random(seed)` y devuelva listas de entrenamiento, validación y prueba para proporciones como (0.6, 0.2, 0.2). Comprueba que las partes nunca se solapan.",
           "Núcleo: escribe una clase `Scaler` con `fit(rows)` y `transform(rows)` que estandarice cada columna. Ajústala solo con las filas de entrenamiento y muestra que las columnas de prueba transformadas no tienen media exactamente 0.",
+          "Núcleo: grafica (o imprime) una curva de aprendizaje: entrena un modelo k-NN con las primeras 20, 40, 80 y 160 filas de entrenamiento y anota cada vez el error de entrenamiento y el de validación. Decide si más datos ayudarían.",
           "Extensión: repite la tabla de sobreajuste del último ejemplo con otra semilla y con 20, 40 y 80 puntos. ¿Cómo cambian el mejor k y la brecha entre entrenamiento y prueba a medida que crece el conjunto de datos?"
         ]
       },
@@ -58795,12 +58819,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why must the scaler's mean and standard deviation come from the training set only?",
           "What is the difference between the validation set and the test set, and what goes wrong if you use the test set for both jobs?",
-          "A model has 2% training error and 30% test error. Is it underfitting or overfitting, and what would you try?"
+          "A model has 2% training error and 30% test error. Is it underfitting or overfitting, and what would you try?",
+          "Why should rows from the same customer, patient or time period stay on the same side of a train/test split?"
         ],
         "es": [
           "¿Por qué la media y la desviación estándar del escalador deben salir solo del conjunto de entrenamiento?",
           "¿Cuál es la diferencia entre el conjunto de validación y el de prueba, y qué sale mal si usas el conjunto de prueba para ambas tareas?",
-          "Un modelo tiene 2% de error de entrenamiento y 30% de error de prueba. ¿Tiene subajuste o sobreajuste, y qué intentarías?"
+          "Un modelo tiene 2% de error de entrenamiento y 30% de error de prueba. ¿Tiene subajuste o sobreajuste, y qué intentarías?",
+          "¿Por qué las filas del mismo cliente, paciente o período de tiempo deben quedar del mismo lado de una división entrenamiento/prueba?"
         ]
       },
       "definitions": [
@@ -59035,6 +59061,56 @@ window.COURSE_CURRICULUM = {
             "en": "With k = 1 the nearest neighbour of a training point is itself, so training error is 0 while noise is copied into predictions. Large k averages too much and underfits.",
             "es": "Con k = 1 el vecino más cercano de un punto de entrenamiento es él mismo, así que el error de entrenamiento es 0 mientras el ruido se copia a las predicciones. Un k grande promedia demasiado y produce subajuste."
           }
+        },
+        {
+          "question": {
+            "en": "A dataset has 1000 customers, several rows per customer, and you split rows at random into train and test. Why can the test score be misleadingly high?",
+            "es": "Un conjunto de datos tiene 1000 clientes, con varias filas por cliente, y divides las filas al azar en entrenamiento y prueba. ¿Por qué la métrica de prueba puede salir engañosamente alta?"
+          },
+          "options": {
+            "en": [
+              "Random splits always produce an imbalanced test set",
+              "The same customer appears on both sides, so the model is tested on people it has already seen",
+              "The test set becomes larger than the training set",
+              "Rows from the same customer cannot be scaled"
+            ],
+            "es": [
+              "Las divisiones al azar siempre producen un conjunto de prueba desbalanceado",
+              "El mismo cliente aparece en ambos lados, así que el modelo se prueba con personas que ya vio",
+              "El conjunto de prueba queda más grande que el de entrenamiento",
+              "Las filas del mismo cliente no se pueden escalar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When rows are grouped (customers, patients, sessions), split by group so every customer is entirely in train or entirely in test. Time series need a split by time for the same reason.",
+            "es": "Cuando las filas están agrupadas (clientes, pacientes, sesiones), divide por grupo para que cada cliente quede entero en entrenamiento o entero en prueba. Las series de tiempo necesitan una división por tiempo por la misma razón."
+          }
+        },
+        {
+          "question": {
+            "en": "Training error is 18% and validation error is 19%, but a simple baseline already gets 20% and people manage 5%. What is the most likely diagnosis?",
+            "es": "El error de entrenamiento es 18% y el de validación 19%, pero un modelo de referencia simple ya logra 20% y las personas logran 5%. ¿Cuál es el diagnóstico más probable?"
+          },
+          "options": {
+            "en": [
+              "Data leakage",
+              "Overfitting: the gap between train and validation is too large",
+              "Underfitting: the model is too simple or the features are too weak",
+              "The validation set is too small"
+            ],
+            "es": [
+              "Fuga de datos",
+              "Sobreajuste: la brecha entre entrenamiento y validación es demasiado grande",
+              "Subajuste: el modelo es demasiado simple o las variables son demasiado débiles",
+              "El conjunto de validación es demasiado pequeño"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Both errors are high and close together, and barely better than the baseline. Try a more flexible model, better features or less regularisation; more data alone will not help much.",
+            "es": "Ambos errores son altos y parecidos, y apenas mejores que el modelo de referencia. Prueba un modelo más flexible, mejores variables o menos regularización; más datos por sí solos no ayudarán mucho."
+          }
         }
       ]
     },
@@ -59108,12 +59184,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: collect eight (x, y) pairs from your life (minutes of exercise and heart rate, kilometres and taxi fare) and fit the closed-form line. Interpret the slope in words.",
           "Core: change the learning rate in the gradient descent example to 0.001, 0.01, 0.03 and 0.045 and record how many steps it takes to get within 0.01 of the closed-form slope, or whether it diverges.",
           "Core: add a fourth feature (distance to the nearest school) to the multiple regression houses with made-up values, refit, and explain how the other weights change.",
+          "Core: print the residuals y - prediction of the multiple regression example sorted by prediction. Do they look like random noise, or do they show a curve or a funnel? What would you change?",
           "Stretch: write `ridge_cv(data, degree, lambdas)` that picks lambda for the polynomial example with leave-one-out validation (fit on all points but one, test on that one, average)."
         ],
         "es": [
           "Calentamiento: junta ocho pares (x, y) de tu vida (minutos de ejercicio y ritmo cardiaco, kilómetros y tarifa de taxi) y ajusta la recta en forma cerrada. Interpreta la pendiente en palabras.",
           "Núcleo: cambia la tasa de aprendizaje del ejemplo de descenso de gradiente a 0.001, 0.01, 0.03 y 0.045 y anota cuántos pasos necesita para quedar a menos de 0.01 de la pendiente en forma cerrada, o si diverge.",
           "Núcleo: agrega una cuarta variable (distancia a la escuela más cercana) a las casas de la regresión múltiple con valores inventados, vuelve a ajustar y explica cómo cambian los otros pesos.",
+          "Núcleo: imprime los residuos y - predicción del ejemplo de regresión múltiple ordenados por predicción. ¿Parecen ruido aleatorio o muestran una curva o un embudo? ¿Qué cambiarías?",
           "Extensión: escribe `ridge_cv(data, degree, lambdas)` que elija lambda para el ejemplo polinómico con validación dejando uno fuera (ajusta con todos los puntos menos uno, prueba con ese, y promedia)."
         ]
       },
@@ -59121,12 +59199,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does gradient descent diverge when the learning rate is too large?",
           "In the houses example, bedrooms alone are worth +51.7 but only -0.2 in the full model. How can both be right?",
-          "A model's RMSE is much larger than its MAE. What does that tell you about its errors?"
+          "A model's RMSE is much larger than its MAE. What does that tell you about its errors?",
+          "Why should features be standardised before ridge regression, and why is the intercept left out of the penalty?"
         ],
         "es": [
           "¿Por qué el descenso de gradiente diverge cuando la tasa de aprendizaje es demasiado grande?",
           "En el ejemplo de las casas, los dormitorios por sí solos valen +51.7, pero solo -0.2 en el modelo completo. ¿Cómo pueden ser correctos ambos?",
-          "El RMSE de un modelo es mucho mayor que su MAE. ¿Qué te dice eso sobre sus errores?"
+          "El RMSE de un modelo es mucho mayor que su MAE. ¿Qué te dice eso sobre sus errores?",
+          "¿Por qué hay que estandarizar las variables antes de una regresión ridge, y por qué el intercepto queda fuera de la penalización?"
         ]
       },
       "definitions": [
@@ -59361,6 +59441,56 @@ window.COURSE_CURRICULUM = {
             "en": "R² = 1 - SS_res / SS_tot. If the model's squared errors exceed those of the constant mean prediction, the ratio is above 1 and R² is negative. On test data this happens with badly overfitted models.",
             "es": "R² = 1 - SS_res / SS_tot. Si los errores al cuadrado del modelo superan a los de predecir siempre la media, el cociente es mayor que 1 y el R² es negativo. Con datos de prueba esto les pasa a los modelos muy sobreajustados."
           }
+        },
+        {
+          "question": {
+            "en": "Why is it usually a good idea to standardise features before fitting ridge regression?",
+            "es": "¿Por qué suele ser buena idea estandarizar las variables antes de ajustar una regresión ridge?"
+          },
+          "options": {
+            "en": [
+              "Ridge only accepts values between 0 and 1",
+              "The penalty treats all weights alike, so features on different scales would be penalised unequally",
+              "Standardising removes the need for an intercept",
+              "It makes the closed-form solution unnecessary"
+            ],
+            "es": [
+              "Ridge solo acepta valores entre 0 y 1",
+              "La penalización trata igual a todos los pesos, así que variables en escalas distintas se penalizarían de forma desigual",
+              "Estandarizar elimina la necesidad de un intercepto",
+              "Hace innecesaria la solución en forma cerrada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A feature measured in millimetres needs a much smaller weight than the same feature in metres, so it would be penalised less. Standardising puts every weight on the same footing; the intercept stays unpenalised.",
+            "es": "Una variable medida en milímetros necesita un peso mucho menor que la misma variable en metros, así que se penalizaría menos. Estandarizar pone a todos los pesos en igualdad de condiciones; el intercepto queda sin penalizar."
+          }
+        },
+        {
+          "question": {
+            "en": "Residuals of a linear model are small for small predictions and grow steadily for large ones. What does that suggest?",
+            "es": "Los residuos de un modelo lineal son pequeños para predicciones pequeñas y crecen de forma constante para las grandes. ¿Qué sugiere eso?"
+          },
+          "options": {
+            "en": [
+              "The learning rate is too small",
+              "The model is perfect",
+              "The error variance grows with the target; try predicting log(y) or a model of relative error",
+              "There are too few features to compute residuals"
+            ],
+            "es": [
+              "La tasa de aprendizaje es demasiado pequeña",
+              "El modelo es perfecto",
+              "La varianza del error crece con el objetivo; prueba predecir log(y) o un modelo de error relativo",
+              "Hay muy pocas variables para calcular residuos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A funnel-shaped residual plot (heteroscedasticity) is common for prices and incomes. Modelling log(y) turns multiplicative errors into additive ones and usually fixes it.",
+            "es": "Un gráfico de residuos en forma de embudo (heterocedasticidad) es común con precios e ingresos. Modelar log(y) convierte los errores multiplicativos en aditivos y suele arreglarlo."
+          }
         }
       ]
     },
@@ -59434,12 +59564,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, compute the Gini impurity of [yes, yes, no], [yes, no, no, no] and the weighted Gini of splitting six labels into those two groups.",
           "Core: extend the logistic regression example to two features (hours studied and hours slept, make up the data) and print the decision boundary as an equation.",
           "Core: add a `min_samples` rule to the decision tree (do not split a node with fewer than 3 rows) and compare the printed tree and test accuracy with the depth limit alone.",
+          "Core: compute the ROC AUC of the logistic regression example two ways: by sweeping thresholds and adding trapezoids, and by counting the share of (positive, negative) pairs ranked correctly. Check that they agree.",
           "Stretch: write `pr_curve(scores, truth)` that returns (threshold, precision, recall) for every distinct score and find the threshold with the best F1. Compare it with 0.5."
         ],
         "es": [
           "Calentamiento: a mano, calcula la impureza de Gini de [sí, sí, no], de [sí, no, no, no] y el Gini ponderado de dividir seis etiquetas en esos dos grupos.",
           "Núcleo: extiende el ejemplo de regresión logística a dos variables (horas de estudio y horas de sueño, inventa los datos) e imprime la frontera de decisión como una ecuación.",
           "Núcleo: agrega una regla `min_samples` al árbol de decisión (no dividir un nodo con menos de 3 filas) y compara el árbol impreso y la exactitud de prueba con la del límite de profundidad solo.",
+          "Núcleo: calcula el ROC AUC del ejemplo de regresión logística de dos formas: recorriendo umbrales y sumando trapecios, y contando la proporción de pares (positivo, negativo) ordenados correctamente. Comprueba que coinciden.",
           "Extensión: escribe `pr_curve(scores, truth)` que devuelva (umbral, precisión, exhaustividad) para cada puntuación distinta y encuentra el umbral con el mejor F1. Compáralo con 0.5."
         ]
       },
@@ -59447,12 +59579,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is log-loss a better training loss than accuracy for logistic regression?",
           "A cancer screening model can be tuned for high precision or high recall. Which matters more, and what does the other one cost?",
-          "Why does a decision tree with no depth limit almost always overfit?"
+          "Why does a decision tree with no depth limit almost always overfit?",
+          "What does an AUC of 0.85 mean in terms of pairs of examples, and why does it not depend on the threshold?"
         ],
         "es": [
           "¿Por qué la pérdida logarítmica es mejor pérdida de entrenamiento que la exactitud para la regresión logística?",
           "Un modelo de detección de cáncer se puede ajustar para alta precisión o alta exhaustividad. ¿Qué importa más, y qué cuesta la otra?",
-          "¿Por qué un árbol de decisión sin límite de profundidad casi siempre sobreajusta?"
+          "¿Por qué un árbol de decisión sin límite de profundidad casi siempre sobreajusta?",
+          "¿Qué significa un AUC de 0,85 en términos de pares de ejemplos, y por qué no depende del umbral?"
         ]
       },
       "definitions": [
@@ -59687,6 +59821,56 @@ window.COURSE_CURRICULUM = {
             "en": "Class weights (for example 19 for a 5% class) make each missed default cost as much as 19 wrong non-defaults, so the model stops ignoring them. Oversampling and threshold moving are related fixes.",
             "es": "Los pesos de clase (por ejemplo 19 para una clase de 5%) hacen que cada impago no detectado cueste lo mismo que 19 errores con préstamos normales, así que el modelo deja de ignorarlos. Sobremuestrear y mover el umbral son soluciones relacionadas."
           }
+        },
+        {
+          "question": {
+            "en": "A model's ROC AUC is 0.5. What does that mean?",
+            "es": "El ROC AUC de un modelo es 0,5. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "It is right half the time at threshold 0.5",
+              "Its scores rank a random positive above a random negative only half the time, no better than chance",
+              "Its precision is 0.5",
+              "It is perfectly calibrated"
+            ],
+            "es": [
+              "Acierta la mitad de las veces con umbral 0,5",
+              "Sus puntajes ordenan un positivo al azar por encima de un negativo al azar solo la mitad de las veces, no mejor que el azar",
+              "Su precisión es 0,5",
+              "Está perfectamente calibrado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "AUC is the probability that a random positive gets a higher score than a random negative. 1.0 is perfect ranking, 0.5 is random, and below 0.5 means the scores are inverted.",
+            "es": "El AUC es la probabilidad de que un positivo al azar obtenga un puntaje mayor que un negativo al azar. 1,0 es un orden perfecto, 0,5 es azar y por debajo de 0,5 significa que los puntajes están invertidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do k-NN and logistic regression trained by gradient descent need scaled features, while decision trees do not?",
+            "es": "¿Por qué k-NN y la regresión logística entrenada con descenso de gradiente necesitan variables escaladas, mientras que los árboles de decisión no?"
+          },
+          "options": {
+            "en": [
+              "Scaling makes trees overfit",
+              "Trees only work with categorical features",
+              "Trees split on one feature at a time by thresholds, which are unchanged by rescaling; distances and gradient steps are not",
+              "Trees scale features internally with the mean"
+            ],
+            "es": [
+              "Escalar hace que los árboles sobreajusten",
+              "Los árboles solo funcionan con variables categóricas",
+              "Los árboles dividen por una variable a la vez con umbrales, que no cambian al reescalar; las distancias y los pasos de gradiente sí",
+              "Los árboles escalan las variables internamente con la media"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any monotonic rescaling of a feature keeps the same ordering, so a tree finds equivalent thresholds. Distances mix features directly, and gradient descent converges slowly when feature scales differ.",
+            "es": "Cualquier reescalado monótono de una variable mantiene el mismo orden, así que un árbol encuentra umbrales equivalentes. Las distancias mezclan las variables directamente, y el descenso de gradiente converge lento cuando las escalas difieren."
+          }
         }
       ]
     },
@@ -59760,12 +59944,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, run one assign-and-update step of k-means for the points (1, 1), (2, 1), (8, 8), (9, 8) with starting centroids (1, 1) and (2, 1).",
           "Core: add the k-means++ starting rule to the elbow example (the first centroid at random, each next one chosen with probability proportional to its squared distance from the nearest existing centroid) and compare the worst-of-5 inertias.",
           "Core: make the cross-validation shuffle the indices with a seed before cutting folds, and add a stratified version that keeps the class balance in every fold.",
+          "Core: standardise the features before the k-means example, rerun it with 10 different seeds and report how often each seed finds the lowest inertia. Then repeat without scaling and compare the clusters.",
           "Stretch: turn the bagging example into a small random forest by letting each split consider one randomly chosen feature only, and compare 25 trees of each kind."
         ],
         "es": [
           "Calentamiento: a mano, ejecuta un paso de asignar y actualizar de k-means para los puntos (1, 1), (2, 1), (8, 8), (9, 8) con centroides iniciales (1, 1) y (2, 1).",
           "Núcleo: agrega la regla de inicio de k-means++ al ejemplo del codo (el primer centroide al azar y cada uno de los siguientes elegido con probabilidad proporcional a su distancia al cuadrado al centroide existente más cercano) y compara las inercias del peor de 5 inicios.",
           "Núcleo: haz que la validación cruzada mezcle los índices con una semilla antes de cortar las particiones, y agrega una versión estratificada que mantenga el balance de clases en cada partición.",
+          "Núcleo: estandariza las variables antes del ejemplo de k-means, ejecútalo de nuevo con 10 semillas distintas e informa cuántas veces cada semilla encuentra la menor inercia. Luego repite sin escalar y compara los grupos.",
           "Extensión: convierte el ejemplo de bagging en un pequeño bosque aleatorio dejando que cada división considere solo una variable elegida al azar, y compara 25 árboles de cada tipo."
         ]
       },
@@ -59773,12 +59959,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can two runs of k-means on the same data give different clusters, and what do practitioners do about it?",
           "Why is 5-fold cross-validation a more reliable way to choose k for k-NN than a single validation split?",
-          "A hiring model never sees applicants' gender but recommends far fewer women. How can that happen?"
+          "A hiring model never sees applicants' gender but recommends far fewer women. How can that happen?",
+          "Why can two fairness criteria such as demographic parity and equal opportunity not always be satisfied at the same time?"
         ],
         "es": [
           "¿Por qué dos ejecuciones de k-means con los mismos datos pueden dar grupos distintos, y qué hacen los profesionales al respecto?",
           "¿Por qué la validación cruzada de 5 particiones es una forma más confiable de elegir k para k-NN que una sola división de validación?",
-          "Un modelo de contratación nunca ve el género de los postulantes, pero recomienda a muchas menos mujeres. ¿Cómo puede pasar eso?"
+          "Un modelo de contratación nunca ve el género de los postulantes, pero recomienda a muchas menos mujeres. ¿Cómo puede pasar eso?",
+          "¿Por qué dos criterios de equidad como la paridad demográfica y la igualdad de oportunidades no siempre se pueden cumplir al mismo tiempo?"
         ]
       },
       "definitions": [
@@ -60012,6 +60200,1576 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Equal opportunity asks that qualified people in each group are approved at the same rate. A 33-point gap fails it, whether or not the group column was used, because proxies can carry the group.",
             "es": "La igualdad de oportunidades pide que las personas que califican en cada grupo se aprueben con la misma tasa. Una diferencia de 33 puntos no la cumple, se haya usado o no la columna del grupo, porque las variables sustitutas pueden llevar el grupo."
+          }
+        },
+        {
+          "question": {
+            "en": "You run k-means on customers described by age (20-70) and yearly income (20,000-150,000) without scaling. What will the clusters mostly reflect?",
+            "es": "Ejecutas k-means con clientes descritos por la edad (20-70) y el ingreso anual (20.000-150.000) sin escalar. ¿Qué reflejarán sobre todo los grupos?"
+          },
+          "options": {
+            "en": [
+              "Age, because it is listed first",
+              "Income, because its large numbers dominate the distances",
+              "Both features equally",
+              "Neither; k-means ignores units"
+            ],
+            "es": [
+              "La edad, porque aparece primero",
+              "El ingreso, porque sus números grandes dominan las distancias",
+              "Ambas variables por igual",
+              "Ninguna; k-means ignora las unidades"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A difference of 10,000 in income outweighs any possible age difference in squared Euclidean distance. Standardise features before k-means (and k-NN, PCA and SVMs).",
+            "es": "Una diferencia de 10.000 en el ingreso pesa más que cualquier diferencia posible de edad en la distancia euclidiana al cuadrado. Estandariza las variables antes de k-means (y de k-NN, PCA y las SVM)."
+          }
+        },
+        {
+          "question": {
+            "en": "A model has equal true positive rates for two groups but very different selection rates. Which statement is true?",
+            "es": "Un modelo tiene tasas de verdaderos positivos iguales para dos grupos pero tasas de selección muy distintas. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "It violates equal opportunity",
+              "It satisfies every fairness criterion",
+              "It satisfies equal opportunity but not demographic parity; with different base rates both rarely hold at once",
+              "Selection rates cannot differ if true positive rates are equal"
+            ],
+            "es": [
+              "Viola la igualdad de oportunidades",
+              "Cumple todos los criterios de equidad",
+              "Cumple igualdad de oportunidades pero no paridad demográfica; con tasas base distintas rara vez se cumplen ambas a la vez",
+              "Las tasas de selección no pueden diferir si las tasas de verdaderos positivos son iguales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Fairness criteria can conflict when groups have different base rates. Which one matters is a choice about the application, made together with the people affected, not a purely technical setting.",
+            "es": "Los criterios de equidad pueden entrar en conflicto cuando los grupos tienen tasas base distintas. Cuál importa es una decisión sobre la aplicación, tomada junto con las personas afectadas, no un ajuste puramente técnico."
+          }
+        }
+      ]
+    },
+    "ml-trees-ensembles": {
+      "minutes": 130,
+      "prerequisites": [
+        "ml-beyond"
+      ],
+      "whyItMatters": {
+        "en": "On tables of numbers and categories (sales, credit, sensors, clicks) the strongest models are still tree ensembles: random forests and gradient-boosted trees such as XGBoost, LightGBM and scikit-learn's HistGradientBoosting. They need little preprocessing, handle interactions and missing patterns, and are hard to beat without far more effort. To use them well you have to understand the single tree underneath: how a split is scored, why an unpruned tree memorises noise, and why averaging many trees (bagging) or adding many small trees (boosting) fixes two different problems. This module builds each piece from scratch so the hyperparameters stop being magic numbers.",
+        "es": "En tablas de números y categorías (ventas, crédito, sensores, clics) los modelos más fuertes siguen siendo los conjuntos de árboles: bosques aleatorios y árboles con gradient boosting como XGBoost, LightGBM y HistGradientBoosting de scikit-learn. Necesitan poco preprocesamiento, capturan interacciones y patrones de datos faltantes, y son difíciles de superar sin mucho más esfuerzo. Para usarlos bien tienes que entender el árbol individual que hay debajo: cómo se puntúa una división, por qué un árbol sin podar memoriza el ruido y por qué promediar muchos árboles (bagging) o sumar muchos árboles pequeños (boosting) resuelve dos problemas distintos. Este módulo construye cada pieza desde cero para que los hiperparámetros dejen de ser números mágicos."
+      },
+      "objectives": {
+        "en": [
+          "Compute entropy, information gain and gain ratio for a candidate split, and explain how they differ from Gini impurity and why ID-like columns fool them.",
+          "Grow a regression tree by minimising squared error and prune it back with cost-complexity (weakest-link) pruning chosen on validation data.",
+          "Train a bagged ensemble on bootstrap samples, explain the 63% rule, and use out-of-bag predictions as a free validation estimate.",
+          "Build a random forest by sampling features at every split, and compare impurity-based and permutation feature importance, including their failure with correlated features.",
+          "Implement gradient boosting as repeated fitting of small trees to residuals, and tune the learning rate, tree depth and number of rounds with early stopping."
+        ],
+        "es": [
+          "Calcular la entropía, la ganancia de información y la razón de ganancia de una división candidata, y explicar en qué se diferencian de la impureza de Gini y por qué las columnas tipo ID las engañan.",
+          "Hacer crecer un árbol de regresión minimizando el error cuadrático y podarlo con poda por costo-complejidad (eslabón más débil) elegida con datos de validación.",
+          "Entrenar un conjunto con bagging sobre muestras bootstrap, explicar la regla del 63% y usar las predicciones fuera de la bolsa como una estimación de validación gratuita.",
+          "Construir un bosque aleatorio muestreando variables en cada división, y comparar la importancia basada en impureza con la importancia por permutación, incluido su fallo con variables correlacionadas.",
+          "Implementar gradient boosting como el ajuste repetido de árboles pequeños a los residuos, y ajustar la tasa de aprendizaje, la profundidad y el número de rondas con parada temprana."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Decision trees with Gini impurity, k-fold cross-validation and majority-vote ensembles from Classification (ml-classification) and Unsupervised Learning and Model Selection (ml-beyond)",
+          "Python recursion, sorting with `key=`, `collections.Counter` and `random.Random`"
+        ],
+        "es": [
+          "Árboles de decisión con impureza de Gini, validación cruzada de k particiones y conjuntos con votación por mayoría de Clasificación (ml-classification) y Aprendizaje no supervisado y selección de modelos (ml-beyond)",
+          "Recursión en Python, ordenar con `key=`, `collections.Counter` y `random.Random`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A split is chosen greedily by how much it reduces impurity (entropy, Gini or squared error), weighted by the size of each child. Entropy and Gini usually pick the same split.",
+          "An unpruned tree has low bias and very high variance. Pruning (or depth and leaf-size limits) trades a little training error for much better generalisation.",
+          "Bagging averages trees trained on bootstrap samples; each sample leaves out about 37% of the rows, so out-of-bag votes give an honest error estimate without a separate validation set.",
+          "Random forests add feature subsampling, which decorrelates the trees so their average cancels more variance. Impurity importance is biased; permutation importance on held-out data is more trustworthy.",
+          "Boosting builds shallow trees in sequence, each correcting the current ensemble's residuals. A small learning rate with more rounds and early stopping almost always generalises better."
+        ],
+        "es": [
+          "Una división se elige de forma voraz según cuánto reduce la impureza (entropía, Gini o error cuadrático), ponderada por el tamaño de cada hijo. La entropía y Gini suelen elegir la misma división.",
+          "Un árbol sin podar tiene sesgo bajo y varianza muy alta. La poda (o los límites de profundidad y de tamaño de hoja) cambia un poco de error de entrenamiento por una generalización mucho mejor.",
+          "El bagging promedia árboles entrenados con muestras bootstrap; cada muestra deja fuera cerca del 37% de las filas, así que los votos fuera de la bolsa dan una estimación honesta del error sin un conjunto de validación aparte.",
+          "Los bosques aleatorios agregan el submuestreo de variables, que descorrelaciona los árboles para que su promedio cancele más varianza. La importancia por impureza está sesgada; la importancia por permutación con datos reservados es más confiable.",
+          "El boosting construye árboles poco profundos en secuencia, y cada uno corrige los residuos del conjunto actual. Una tasa de aprendizaje pequeña con más rondas y parada temprana casi siempre generaliza mejor."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting a single tree grow until every leaf is pure and then trusting its 100% training accuracy. Always compare with validation error and limit depth, leaf size or prune.",
+          "Feeding an ID, timestamp or free-text column to a tree. High-cardinality columns get large information gain by memorising rows; drop them or engineer meaningful features first.",
+          "Reading impurity-based feature importance as causal or exact. It favours high-cardinality features and splits credit between correlated ones; check with permutation importance on a test set.",
+          "Running gradient boosting with a large learning rate and many rounds without early stopping. Unlike bagging, boosting can overfit as you add trees."
+        ],
+        "es": [
+          "Dejar que un solo árbol crezca hasta que cada hoja sea pura y luego confiar en su 100% de exactitud de entrenamiento. Compara siempre con el error de validación y limita la profundidad, el tamaño de hoja o poda.",
+          "Darle a un árbol una columna de ID, de marca de tiempo o de texto libre. Las columnas con muchos valores distintos obtienen una gran ganancia de información memorizando filas; elimínalas o crea primero variables con sentido.",
+          "Leer la importancia de variables basada en impureza como causal o exacta. Favorece a las variables con muchos valores y reparte el crédito entre las correlacionadas; compruébala con importancia por permutación en un conjunto de prueba.",
+          "Ejecutar gradient boosting con una tasa de aprendizaje grande y muchas rondas sin parada temprana. A diferencia del bagging, el boosting sí puede sobreajustar a medida que agregas árboles."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute the entropy of a node with 6 positives and 2 negatives, then the information gain of a split into (4+, 0-) and (2+, 2-). Check your numbers with the `entropy` function from the examples.",
+          "Core: extend the regression tree example with a `min_leaf` parameter, plot (or print) validation MSE for min_leaf = 1, 2, 5, 10, and compare the best result with cost-complexity pruning.",
+          "Core: change the bagging example to regression (average the trees' numeric predictions) and show how the variance of the prediction at one input shrinks as the number of trees grows.",
+          "Core: add a third correlated copy of `income` to the random forest example and watch how impurity importance splits its credit three ways while permutation importance of each copy drops.",
+          "Stretch: turn the gradient boosting example into a classifier on the loan data with log-loss (residual y - p, leaf value sum(r) / sum(p(1 - p))), and add early stopping on a validation set."
+        ],
+        "es": [
+          "Calentamiento: a mano, calcula la entropía de un nodo con 6 positivos y 2 negativos, y luego la ganancia de información de una división en (4+, 0-) y (2+, 2-). Comprueba tus números con la función `entropy` de los ejemplos.",
+          "Núcleo: amplía el ejemplo del árbol de regresión con un parámetro `min_leaf`, grafica (o imprime) el MSE de validación para min_leaf = 1, 2, 5, 10 y compara el mejor resultado con la poda por costo-complejidad.",
+          "Núcleo: cambia el ejemplo de bagging a regresión (promedia las predicciones numéricas de los árboles) y muestra cómo se reduce la varianza de la predicción en una entrada a medida que crece el número de árboles.",
+          "Núcleo: agrega una tercera copia correlacionada de `income` al ejemplo del bosque aleatorio y observa cómo la importancia por impureza reparte su crédito entre tres mientras la importancia por permutación de cada copia baja.",
+          "Extensión: convierte el ejemplo de gradient boosting en un clasificador para los datos de préstamos con pérdida logarítmica (residuo y - p, valor de hoja sum(r) / sum(p(1 - p))) y agrega parada temprana con un conjunto de validación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A node holds 8 rows: 4 yes and 4 no. What are its entropy and Gini impurity, and what values would a pure node have?",
+          "Why does a bootstrap sample of n rows contain only about 63% of the distinct rows, and how does bagging use the rest?",
+          "What exactly is random about a random forest, and why does that make the average of its trees better than plain bagging?",
+          "In gradient boosting for squared error, what does each new tree try to predict, and what does the learning rate do?"
+        ],
+        "es": [
+          "Un nodo tiene 8 filas: 4 sí y 4 no. ¿Cuáles son su entropía y su impureza de Gini, y qué valores tendría un nodo puro?",
+          "¿Por qué una muestra bootstrap de n filas contiene solo cerca del 63% de las filas distintas, y cómo usa el bagging las demás?",
+          "¿Qué es exactamente lo aleatorio en un bosque aleatorio, y por qué eso hace que el promedio de sus árboles sea mejor que el bagging simple?",
+          "En gradient boosting con error cuadrático, ¿qué intenta predecir cada árbol nuevo y qué hace la tasa de aprendizaje?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Entropy and Information Gain",
+            "es": "Entropía y ganancia de información"
+          },
+          "definition": {
+            "en": "Entropy measures the uncertainty of the labels in a node: H = -sum(p * log2 p), 0 bits for a pure node and 1 bit for a 50/50 binary split. Information gain is the parent's entropy minus the size-weighted entropy of the children; ID3 and C4.5 split on the feature with the largest gain. Gain ratio divides the gain by the split's own entropy to penalise features with many values.",
+            "es": "La entropía mide la incertidumbre de las etiquetas en un nodo: H = -suma(p * log2 p), 0 bits para un nodo puro y 1 bit para una división binaria 50/50. La ganancia de información es la entropía del padre menos la entropía de los hijos ponderada por su tamaño; ID3 y C4.5 dividen por la variable con mayor ganancia. La razón de ganancia divide la ganancia por la entropía de la propia división para penalizar a las variables con muchos valores."
+          }
+        },
+        {
+          "term": {
+            "en": "Regression Trees and Pruning",
+            "es": "Árboles de regresión y poda"
+          },
+          "definition": {
+            "en": "A regression tree predicts the mean of the training targets in each leaf and chooses splits that minimise the total squared error of the children. Grown fully it memorises noise. Cost-complexity pruning minimises error + alpha * (number of leaves): increasing alpha collapses the weakest links one by one, giving a sequence of subtrees from which validation data picks the best.",
+            "es": "Un árbol de regresión predice la media de los objetivos de entrenamiento en cada hoja y elige divisiones que minimizan el error cuadrático total de los hijos. Si crece por completo memoriza el ruido. La poda por costo-complejidad minimiza error + alfa * (número de hojas): al aumentar alfa se colapsan los eslabones más débiles uno por uno, lo que da una secuencia de subárboles de la que los datos de validación eligen el mejor."
+          }
+        },
+        {
+          "term": {
+            "en": "Bagging and Out-of-Bag Error",
+            "es": "Bagging y error fuera de la bolsa"
+          },
+          "definition": {
+            "en": "Bagging (bootstrap aggregating) trains each model on a bootstrap sample (n rows drawn with replacement) and averages or votes their predictions, which reduces variance. Each row is left out of about 1/e = 37% of the samples; predicting each row only with the models that never saw it gives the out-of-bag (OOB) error, a nearly free estimate of test error.",
+            "es": "El bagging (agregación bootstrap) entrena cada modelo con una muestra bootstrap (n filas sacadas con reemplazo) y promedia o vota sus predicciones, lo que reduce la varianza. Cada fila queda fuera de cerca de 1/e = 37% de las muestras; predecir cada fila solo con los modelos que nunca la vieron da el error fuera de la bolsa (OOB), una estimación casi gratuita del error de prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "Random Forests and Feature Importance",
+            "es": "Bosques aleatorios e importancia de variables"
+          },
+          "definition": {
+            "en": "A random forest is bagging of deep trees in which each split may only consider a random subset of m features (often the square root of the total for classification). This decorrelates the trees so averaging removes more variance. Feature importance can be measured by total impurity decrease (fast but biased) or by permutation: the drop in a held-out score when one column is shuffled.",
+            "es": "Un bosque aleatorio es bagging de árboles profundos en el que cada división solo puede considerar un subconjunto aleatorio de m variables (a menudo la raíz cuadrada del total en clasificación). Esto descorrelaciona los árboles para que el promedio elimine más varianza. La importancia de variables se puede medir por la reducción total de impureza (rápida pero sesgada) o por permutación: la caída de una métrica con datos reservados al mezclar una columna."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Boosting",
+            "es": "Gradient boosting"
+          },
+          "definition": {
+            "en": "Gradient boosting builds an additive model F(x) = f0 + rate * sum of small trees. Each new tree is fitted to the negative gradient of the loss at the current predictions (for squared error, simply the residuals y - F(x)), then added after being shrunk by the learning rate. Depth, learning rate and number of rounds control the fit; early stopping on validation data picks the number of rounds.",
+            "es": "El gradient boosting construye un modelo aditivo F(x) = f0 + tasa * suma de árboles pequeños. Cada árbol nuevo se ajusta al gradiente negativo de la pérdida en las predicciones actuales (para el error cuadrático, simplemente los residuos y - F(x)) y luego se suma después de encogerlo por la tasa de aprendizaje. La profundidad, la tasa de aprendizaje y el número de rondas controlan el ajuste; la parada temprana con datos de validación elige el número de rondas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "An Introduction to Statistical Learning (2nd ed.), Chapter 8: Tree-Based Methods (free PDF)",
+            "es": "An Introduction to Statistical Learning (2.ª ed.), capítulo 8: métodos basados en árboles (PDF gratuito, en inglés)"
+          },
+          "url": "https://www.statlearning.com/"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Decision Trees",
+            "es": "Guía de usuario de scikit-learn: árboles de decisión (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/tree.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Ensembles (bagging, forests and boosting)",
+            "es": "Guía de usuario de scikit-learn: conjuntos (bagging, bosques y boosting) (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+        },
+        {
+          "label": {
+            "en": "Cornell CS4780 lecture notes 18: Bagging (Kilian Weinberger)",
+            "es": "Apuntes 18 de Cornell CS4780: bagging (Kilian Weinberger, en inglés)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote18.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A node has 8 rows: 4 of class A and 4 of class B. What is its entropy?",
+            "es": "Un nodo tiene 8 filas: 4 de la clase A y 4 de la clase B. ¿Cuál es su entropía?"
+          },
+          "options": {
+            "en": [
+              "1 bit",
+              "0 bits",
+              "0.5 bits",
+              "2 bits"
+            ],
+            "es": [
+              "1 bit",
+              "0 bits",
+              "0,5 bits",
+              "2 bits"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "H = -(0.5 log2 0.5 + 0.5 log2 0.5) = 1 bit, the maximum for two classes. Its Gini impurity would be 0.5, and a pure node scores 0 on both.",
+            "es": "H = -(0,5 log2 0,5 + 0,5 log2 0,5) = 1 bit, el máximo para dos clases. Su impureza de Gini sería 0,5, y un nodo puro obtiene 0 en ambas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a customer-ID column get the highest information gain of all features?",
+            "es": "¿Por qué una columna de ID de cliente puede obtener la mayor ganancia de información de todas las variables?"
+          },
+          "options": {
+            "en": [
+              "Entropy ignores categorical columns",
+              "IDs are always correlated with the label",
+              "It splits the data into one pure child per row, so the children's entropy is zero",
+              "The gain is computed on the test set"
+            ],
+            "es": [
+              "La entropía ignora las columnas categóricas",
+              "Los ID siempre están correlacionados con la etiqueta",
+              "Divide los datos en un hijo puro por fila, así que la entropía de los hijos es cero",
+              "La ganancia se calcula con el conjunto de prueba"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "One value per row means every child is pure, so the gain equals the parent's entropy, yet the split is useless for new customers. Gain ratio softens this, but the real fix is to drop such columns.",
+            "es": "Un valor por fila significa que cada hijo es puro, así que la ganancia es igual a la entropía del padre, aunque la división no sirve para clientes nuevos. La razón de ganancia lo suaviza, pero la solución real es eliminar esas columnas."
+          }
+        },
+        {
+          "question": {
+            "en": "In cost-complexity pruning, what happens as alpha increases?",
+            "es": "En la poda por costo-complejidad, ¿qué pasa a medida que aumenta alfa?"
+          },
+          "options": {
+            "en": [
+              "More bootstrap samples are drawn",
+              "The tree grows deeper",
+              "The learning rate decreases",
+              "Each extra leaf costs more, so weak branches are collapsed and the tree gets smaller"
+            ],
+            "es": [
+              "Se sacan más muestras bootstrap",
+              "El árbol crece más profundo",
+              "La tasa de aprendizaje disminuye",
+              "Cada hoja extra cuesta más, así que las ramas débiles se colapsan y el árbol se hace más pequeño"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The pruned tree minimises error + alpha * leaves. At alpha = 0 the full tree wins; larger alpha removes the branches that buy the least error reduction per leaf, down to a single leaf.",
+            "es": "El árbol podado minimiza error + alfa * hojas. Con alfa = 0 gana el árbol completo; un alfa mayor elimina las ramas que compran la menor reducción de error por hoja, hasta quedar una sola hoja."
+          }
+        },
+        {
+          "question": {
+            "en": "About what fraction of the original rows appear at least once in a bootstrap sample of the same size?",
+            "es": "¿Qué fracción aproximada de las filas originales aparece al menos una vez en una muestra bootstrap del mismo tamaño?"
+          },
+          "options": {
+            "en": [
+              "50%",
+              "63%",
+              "37%",
+              "100%"
+            ],
+            "es": [
+              "50%",
+              "63%",
+              "37%",
+              "100%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each row is missed with probability (1 - 1/n)^n, which approaches 1/e = 0.37, so about 63% appear. The missed 37% are that tree's out-of-bag rows.",
+            "es": "Cada fila queda fuera con probabilidad (1 - 1/n)^n, que se acerca a 1/e = 0,37, así que aparece cerca del 63%. El 37% que falta son las filas fuera de la bolsa de ese árbol."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a random forest add on top of bagging?",
+            "es": "¿Qué agrega un bosque aleatorio además del bagging?"
+          },
+          "options": {
+            "en": [
+              "Trees are trained one after another on residuals",
+              "Each tree is limited to depth 1",
+              "Each split considers only a random subset of the features",
+              "Rows are weighted by their error"
+            ],
+            "es": [
+              "Los árboles se entrenan uno tras otro sobre los residuos",
+              "Cada árbol se limita a profundidad 1",
+              "Cada división considera solo un subconjunto aleatorio de las variables",
+              "Las filas se ponderan según su error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Restricting each split to m random features stops every tree from using the same strong feature at the top, so trees disagree more and their average cancels more variance. Sequential fitting on residuals is boosting.",
+            "es": "Restringir cada división a m variables aleatorias evita que todos los árboles usen la misma variable fuerte arriba, así que los árboles discrepan más y su promedio cancela más varianza. Ajustar en secuencia sobre los residuos es boosting."
+          }
+        },
+        {
+          "question": {
+            "en": "Two features are near-copies of each other. What tends to happen to their impurity-based importance in a random forest?",
+            "es": "Dos variables son casi copias una de la otra. ¿Qué suele pasar con su importancia basada en impureza en un bosque aleatorio?"
+          },
+          "options": {
+            "en": [
+              "The credit is split between them, so each looks less important than the underlying signal is",
+              "Both get exactly zero",
+              "Both get double the importance",
+              "The forest refuses to train"
+            ],
+            "es": [
+              "El crédito se reparte entre ellas, así que cada una parece menos importante de lo que es la señal subyacente",
+              "Ambas obtienen exactamente cero",
+              "Ambas obtienen el doble de importancia",
+              "El bosque se niega a entrenar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Splits can use either copy, so the impurity decrease is shared. Permutation importance also drops for each copy because the other still carries the signal; inspect correlated groups together.",
+            "es": "Las divisiones pueden usar cualquiera de las copias, así que la reducción de impureza se comparte. La importancia por permutación también baja para cada copia porque la otra todavía lleva la señal; analiza juntos los grupos correlacionados."
+          }
+        },
+        {
+          "question": {
+            "en": "In gradient boosting with squared-error loss, what is each new tree trained to predict?",
+            "es": "En gradient boosting con pérdida de error cuadrático, ¿qué se entrena a predecir cada árbol nuevo?"
+          },
+          "options": {
+            "en": [
+              "The leaf indices of the previous tree",
+              "The original labels y",
+              "A bootstrap sample of y",
+              "The residuals y - F(x) of the current ensemble"
+            ],
+            "es": [
+              "Los índices de hoja del árbol anterior",
+              "Las etiquetas originales y",
+              "Una muestra bootstrap de y",
+              "Los residuos y - F(x) del conjunto actual"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "For L = 1/2 (y - F)^2 the negative gradient with respect to F is exactly y - F. Other losses (log-loss, absolute error) give other pseudo-residuals, but the recipe is the same.",
+            "es": "Para L = 1/2 (y - F)^2 el gradiente negativo respecto de F es exactamente y - F. Otras pérdidas (logarítmica, error absoluto) dan otros pseudorresiduos, pero la receta es la misma."
+          }
+        },
+        {
+          "question": {
+            "en": "A boosted model with learning rate 1.0 reaches its best validation error at round 5 and gets worse afterwards. What is the usual fix?",
+            "es": "Un modelo con boosting y tasa de aprendizaje 1,0 alcanza su mejor error de validación en la ronda 5 y luego empeora. ¿Cuál es la solución habitual?"
+          },
+          "options": {
+            "en": [
+              "Raise the learning rate to 2.0",
+              "Lower the learning rate, allow more rounds and stop early on validation error",
+              "Use deeper trees and no validation",
+              "Remove the shrinkage and train for 1000 rounds"
+            ],
+            "es": [
+              "Subir la tasa de aprendizaje a 2,0",
+              "Bajar la tasa de aprendizaje, permitir más rondas y parar temprano según el error de validación",
+              "Usar árboles más profundos y sin validación",
+              "Quitar el encogimiento y entrenar 1000 rondas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shrinkage makes each tree a small correction, so the ensemble approaches the data slowly and the validation curve is flatter and lower. Early stopping then picks the round where validation error is lowest.",
+            "es": "El encogimiento hace que cada árbol sea una corrección pequeña, así que el conjunto se acerca a los datos lentamente y la curva de validación es más plana y más baja. Luego la parada temprana elige la ronda con el menor error de validación."
+          }
+        }
+      ]
+    },
+    "ml-svm-kernels": {
+      "minutes": 125,
+      "prerequisites": [
+        "ml-trees-ensembles"
+      ],
+      "whyItMatters": {
+        "en": "Support vector machines were the state of the art for a decade, and their ideas are everywhere in modern machine learning: margins explain why some classifiers generalise better than others, the hinge loss is a standard surrogate loss, regularisation appears as the C parameter, and kernels show how a linear method can learn curved boundaries by working with similarities instead of raw features. Kernels also reappear in Gaussian processes, kernel PCA and the attention mechanism. SVMs remain a strong, well-understood choice for small and medium datasets with many features, such as text or bioinformatics. Understanding distances in high dimensions explains when kNN and kernel methods work and when they quietly fail.",
+        "es": "Las máquinas de vectores de soporte fueron el estado del arte durante una década, y sus ideas están por todas partes en el aprendizaje automático moderno: los márgenes explican por qué algunos clasificadores generalizan mejor que otros, la pérdida hinge es una pérdida sustituta estándar, la regularización aparece como el parámetro C y los kernels muestran cómo un método lineal puede aprender fronteras curvas trabajando con similitudes en lugar de con las variables originales. Los kernels también reaparecen en los procesos gaussianos, el PCA con kernel y el mecanismo de atención. Las SVM siguen siendo una opción fuerte y bien entendida para conjuntos de datos pequeños y medianos con muchas variables, como texto o bioinformática. Entender las distancias en alta dimensión explica cuándo funcionan kNN y los métodos con kernel y cuándo fallan en silencio."
+      },
+      "objectives": {
+        "en": [
+          "Compute the geometric margin of a linear classifier, find the maximum-margin separator for a small separable dataset and identify its support vectors.",
+          "Write the soft-margin SVM objective with the hinge loss, train it by subgradient descent and explain how C trades margin width against violations.",
+          "Show that a polynomial kernel equals a dot product of explicit feature maps, explain the RBF kernel as a similarity, and train a kernel perceptron in dual form.",
+          "Train a kernel SVM with simplified SMO, interpret alphas and support vectors, and tune gamma and C on validation data.",
+          "Compare Euclidean, Manhattan and cosine distances, explain why features must be scaled for kNN and SVMs, and demonstrate the curse of dimensionality."
+        ],
+        "es": [
+          "Calcular el margen geométrico de un clasificador lineal, encontrar el separador de margen máximo para un conjunto pequeño separable e identificar sus vectores de soporte.",
+          "Escribir el objetivo de la SVM de margen suave con la pérdida hinge, entrenarla con descenso por subgradiente y explicar cómo C equilibra el ancho del margen y las violaciones.",
+          "Mostrar que un kernel polinómico es igual a un producto punto de mapas de variables explícitos, explicar el kernel RBF como una similitud y entrenar un perceptrón con kernel en forma dual.",
+          "Entrenar una SVM con kernel con SMO simplificado, interpretar los alfas y los vectores de soporte, y ajustar gamma y C con datos de validación.",
+          "Comparar las distancias euclidiana, Manhattan y coseno, explicar por qué hay que escalar las variables para kNN y las SVM, y demostrar la maldición de la dimensionalidad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Logistic regression, gradient descent and k-nearest neighbours from Regression (ml-regression) and Classification (ml-classification)",
+          "Dot products, vector norms and Python list comprehensions"
+        ],
+        "es": [
+          "Regresión logística, descenso de gradiente y k vecinos más cercanos de Regresión (ml-regression) y Clasificación (ml-classification)",
+          "Productos punto, normas de vectores y listas por comprensión en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Among all lines that separate the data, the SVM picks the one with the widest street. Only the points on the edge of the street, the support vectors, determine it.",
+          "The soft-margin objective 1/2 |w|^2 + C * sum(hinge) balances a wide margin against points inside it. Small C regularises strongly; large C fits the training data closely.",
+          "A kernel K(x, z) is a dot product in some feature space, computed without building that space. Any algorithm written only with dot products, such as the perceptron or the SVM dual, can be kernelised.",
+          "With the RBF kernel, gamma sets how far each training point's influence reaches. Large gamma and large C overfit; tune both together on validation data.",
+          "Distance-based methods need scaled features, and in high dimensions all points look almost equally far apart, so kNN degrades when many features are irrelevant."
+        ],
+        "es": [
+          "Entre todas las rectas que separan los datos, la SVM elige la de la calle más ancha. Solo los puntos en el borde de la calle, los vectores de soporte, la determinan.",
+          "El objetivo de margen suave 1/2 |w|^2 + C * suma(hinge) equilibra un margen ancho con los puntos que quedan dentro de él. Un C pequeño regulariza fuerte; un C grande se ajusta mucho a los datos de entrenamiento.",
+          "Un kernel K(x, z) es un producto punto en algún espacio de variables, calculado sin construir ese espacio. Cualquier algoritmo escrito solo con productos punto, como el perceptrón o el dual de la SVM, se puede convertir a kernel.",
+          "Con el kernel RBF, gamma fija hasta dónde llega la influencia de cada punto de entrenamiento. Un gamma grande y un C grande sobreajustan; ajusta ambos juntos con datos de validación.",
+          "Los métodos basados en distancias necesitan variables escaladas, y en alta dimensión todos los puntos parecen casi igual de lejanos, así que kNN empeora cuando muchas variables son irrelevantes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Training an SVM or kNN on unscaled features. A column measured in dollars dominates one measured in years; standardise using training statistics only.",
+          "Tuning C and gamma one at a time, or on the test set. They interact strongly; search them together with cross-validation and touch the test set once.",
+          "Expecting a linear SVM to separate rings, bands or XOR patterns. If the boundary is curved, use a kernel or engineered features.",
+          "Using kNN with dozens of irrelevant features. Distances concentrate and neighbours become random; select features, reduce dimensions or learn a metric first."
+        ],
+        "es": [
+          "Entrenar una SVM o kNN con variables sin escalar. Una columna medida en dólares domina a una medida en años; estandariza usando solo estadísticas del entrenamiento.",
+          "Ajustar C y gamma de a uno, o con el conjunto de prueba. Interactúan con fuerza; búscalos juntos con validación cruzada y toca el conjunto de prueba una sola vez.",
+          "Esperar que una SVM lineal separe anillos, bandas o patrones XOR. Si la frontera es curva, usa un kernel o variables construidas.",
+          "Usar kNN con decenas de variables irrelevantes. Las distancias se concentran y los vecinos se vuelven aleatorios; selecciona variables, reduce dimensiones o aprende una métrica primero."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for w = (2, 1) and b = -6, compute y * (w.x + b) / |w| for the points ((1, 1), -1), ((4, 2), +1) and ((2, 3), +1). Which point defines the margin, and is any point misclassified?",
+          "Core: add a third feature equal to x1 * x2 to the XOR data from the SMO example and train the linear SVM from the hinge-loss example on it. Compare with the RBF kernel SVM.",
+          "Core: run the kernel perceptron with polynomial kernels of degree 1, 2 and 3 on the ring data and record epochs to converge, number of non-zero alphas and test accuracy.",
+          "Core: in the main program, replace the validation split with 5-fold cross-validation for the kernel SVM grid and check whether the chosen gamma and C change.",
+          "Stretch: implement weighted kNN (each neighbour votes with weight 1 / distance) and compare it with plain kNN as you add 0, 5, 20 and 100 noise features to the curse-of-dimensionality experiment."
+        ],
+        "es": [
+          "Calentamiento: para w = (2, 1) y b = -6, calcula y * (w.x + b) / |w| para los puntos ((1, 1), -1), ((4, 2), +1) y ((2, 3), +1). ¿Qué punto define el margen y hay algún punto mal clasificado?",
+          "Núcleo: agrega una tercera variable igual a x1 * x2 a los datos XOR del ejemplo de SMO y entrena con ellos la SVM lineal del ejemplo de la pérdida hinge. Compárala con la SVM con kernel RBF.",
+          "Núcleo: ejecuta el perceptrón con kernel con kernels polinómicos de grado 1, 2 y 3 en los datos del anillo y anota las épocas hasta converger, la cantidad de alfas no nulos y la exactitud de prueba.",
+          "Núcleo: en el programa principal, reemplaza la división de validación por validación cruzada de 5 particiones para la cuadrícula de la SVM con kernel y comprueba si cambian el gamma y el C elegidos.",
+          "Extensión: implementa kNN ponderado (cada vecino vota con peso 1 / distancia) y compáralo con kNN simple mientras agregas 0, 5, 20 y 100 variables de ruido al experimento de la maldición de la dimensionalidad."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is a support vector, and what happens to the SVM if you delete a training point that is not a support vector?",
+          "Write the soft-margin SVM objective and explain what happens to the street width and the number of violations as C goes from very small to very large.",
+          "Why can the polynomial kernel (x.z + 1)^2 be computed in 2-D even though it corresponds to a 6-dimensional feature space?",
+          "Why does kNN accuracy fall when you add many irrelevant features, even though no information was removed?"
+        ],
+        "es": [
+          "¿Qué es un vector de soporte y qué le pasa a la SVM si eliminas un punto de entrenamiento que no es vector de soporte?",
+          "Escribe el objetivo de la SVM de margen suave y explica qué pasa con el ancho de la calle y el número de violaciones cuando C va de muy pequeño a muy grande.",
+          "¿Por qué el kernel polinómico (x.z + 1)^2 se puede calcular en 2-D aunque corresponde a un espacio de variables de 6 dimensiones?",
+          "¿Por qué baja la exactitud de kNN cuando agregas muchas variables irrelevantes, aunque no se quitó ninguna información?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Maximum-Margin Classifiers",
+            "es": "Clasificadores de margen máximo"
+          },
+          "definition": {
+            "en": "For a linear classifier sign(w.x + b), the geometric margin of a point is y * (w.x + b) / |w|, its signed distance to the boundary. The maximum-margin (hard-margin SVM) classifier chooses w and b to maximise the smallest margin, equivalently to minimise |w|^2 subject to y * (w.x + b) >= 1. The points with margin exactly 1 / |w| are the support vectors.",
+            "es": "Para un clasificador lineal sign(w.x + b), el margen geométrico de un punto es y * (w.x + b) / |w|, su distancia con signo a la frontera. El clasificador de margen máximo (SVM de margen duro) elige w y b para maximizar el menor margen, lo que equivale a minimizar |w|^2 sujeto a y * (w.x + b) >= 1. Los puntos con margen exactamente 1 / |w| son los vectores de soporte."
+          }
+        },
+        {
+          "term": {
+            "en": "Hinge Loss and Soft Margins",
+            "es": "Pérdida hinge y márgenes suaves"
+          },
+          "definition": {
+            "en": "The hinge loss max(0, 1 - y * f(x)) is zero for points beyond their edge of the street and grows linearly for points inside it or on the wrong side. The soft-margin SVM minimises 1/2 |w|^2 + C * sum of hinge losses; C controls how much violations cost compared with a wide margin. The objective is convex, so subgradient descent or quadratic programming finds the optimum.",
+            "es": "La pérdida hinge max(0, 1 - y * f(x)) es cero para los puntos más allá de su borde de la calle y crece linealmente para los puntos dentro de ella o del lado equivocado. La SVM de margen suave minimiza 1/2 |w|^2 + C * suma de pérdidas hinge; C controla cuánto cuestan las violaciones frente a un margen ancho. El objetivo es convexo, así que el descenso por subgradiente o la programación cuadrática encuentran el óptimo."
+          }
+        },
+        {
+          "term": {
+            "en": "The Kernel Trick",
+            "es": "El truco del kernel"
+          },
+          "definition": {
+            "en": "A kernel is a function K(x, z) equal to a dot product phi(x).phi(z) in some feature space. Algorithms that use the data only through dot products can replace them with K and so learn non-linear boundaries without computing phi. Common kernels are the polynomial kernel (x.z + c)^d and the RBF (Gaussian) kernel exp(-gamma * |x - z|^2), whose feature space is infinite-dimensional.",
+            "es": "Un kernel es una función K(x, z) igual a un producto punto phi(x).phi(z) en algún espacio de variables. Los algoritmos que usan los datos solo mediante productos punto pueden reemplazarlos por K y así aprender fronteras no lineales sin calcular phi. Los kernels comunes son el polinómico (x.z + c)^d y el RBF (gaussiano) exp(-gamma * |x - z|^2), cuyo espacio de variables tiene dimensión infinita."
+          }
+        },
+        {
+          "term": {
+            "en": "Kernel SVMs and SMO",
+            "es": "SVM con kernel y SMO"
+          },
+          "definition": {
+            "en": "The SVM dual maximises sum(alpha) - 1/2 sum sum alpha_i alpha_j y_i y_j K(x_i, x_j) subject to 0 <= alpha_i <= C and sum(alpha_i y_i) = 0, and predicts sign(sum alpha_i y_i K(x_i, x) + b). Sequential Minimal Optimization (SMO) solves it by repeatedly picking two alphas that violate the optimality (KKT) conditions and updating them analytically. Points with alpha > 0 are the support vectors.",
+            "es": "El dual de la SVM maximiza suma(alfa) - 1/2 suma suma alfa_i alfa_j y_i y_j K(x_i, x_j) sujeto a 0 <= alfa_i <= C y suma(alfa_i y_i) = 0, y predice sign(suma alfa_i y_i K(x_i, x) + b). La optimización mínima secuencial (SMO) lo resuelve eligiendo repetidamente dos alfas que violan las condiciones de optimalidad (KKT) y actualizándolos de forma analítica. Los puntos con alfa > 0 son los vectores de soporte."
+          }
+        },
+        {
+          "term": {
+            "en": "Distance Metrics and the Curse of Dimensionality",
+            "es": "Métricas de distancia y la maldición de la dimensionalidad"
+          },
+          "definition": {
+            "en": "kNN and RBF kernels depend on a distance: Euclidean (straight line), Manhattan (sum of absolute differences) or cosine (angle between vectors). Distances are only meaningful when features are on comparable scales. The curse of dimensionality is the set of problems that appear as the number of features grows: data becomes sparse, and the nearest and farthest points end up at almost the same distance.",
+            "es": "kNN y los kernels RBF dependen de una distancia: euclidiana (línea recta), Manhattan (suma de diferencias absolutas) o coseno (ángulo entre vectores). Las distancias solo tienen sentido cuando las variables están en escalas comparables. La maldición de la dimensionalidad es el conjunto de problemas que aparecen al crecer el número de variables: los datos se vuelven dispersos y los puntos más cercano y más lejano terminan casi a la misma distancia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cornell CS4780 lecture notes: Support Vector Machines (Kilian Weinberger)",
+            "es": "Apuntes de Cornell CS4780: máquinas de vectores de soporte (Kilian Weinberger, en inglés)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote09.html"
+        },
+        {
+          "label": {
+            "en": "Cornell CS4780 lecture notes: Kernels",
+            "es": "Apuntes de Cornell CS4780: kernels (en inglés)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote13.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Support Vector Machines",
+            "es": "Guía de usuario de scikit-learn: máquinas de vectores de soporte (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/svm.html"
+        },
+        {
+          "label": {
+            "en": "Stanford CS229 notes: The Simplified SMO Algorithm (PDF)",
+            "es": "Apuntes de Stanford CS229: el algoritmo SMO simplificado (PDF, en inglés)"
+          },
+          "url": "https://cs229.stanford.edu/materials/smo.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What are the support vectors of a trained SVM?",
+            "es": "¿Qué son los vectores de soporte de una SVM entrenada?"
+          },
+          "options": {
+            "en": [
+              "The training points on or inside the margin, the only ones that determine the boundary",
+              "Every training point, weighted equally",
+              "The points farthest from the boundary",
+              "The centroids of the two classes"
+            ],
+            "es": [
+              "Los puntos de entrenamiento sobre el margen o dentro de él, los únicos que determinan la frontera",
+              "Todos los puntos de entrenamiento, con el mismo peso",
+              "Los puntos más lejanos de la frontera",
+              "Los centroides de las dos clases"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Points with alpha > 0 lie on the edge of the street (or inside it for a soft margin). Deleting any other point leaves the solution unchanged.",
+            "es": "Los puntos con alfa > 0 están en el borde de la calle (o dentro de ella con margen suave). Eliminar cualquier otro punto deja la solución igual."
+          }
+        },
+        {
+          "question": {
+            "en": "For a positive example (y = +1), what is the hinge loss when the score f(x) is 0.4?",
+            "es": "Para un ejemplo positivo (y = +1), ¿cuál es la pérdida hinge cuando el puntaje f(x) es 0,4?"
+          },
+          "options": {
+            "en": [
+              "1.4",
+              "0.0",
+              "0.4",
+              "0.6"
+            ],
+            "es": [
+              "1,4",
+              "0,0",
+              "0,4",
+              "0,6"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "max(0, 1 - y * f(x)) = max(0, 1 - 0.4) = 0.6. The point is on the correct side but inside the street, so it still pays a loss.",
+            "es": "max(0, 1 - y * f(x)) = max(0, 1 - 0,4) = 0,6. El punto está del lado correcto pero dentro de la calle, así que igual paga una pérdida."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens as you increase C in a soft-margin SVM?",
+            "es": "¿Qué pasa al aumentar C en una SVM de margen suave?"
+          },
+          "options": {
+            "en": [
+              "The street gets wider and more points are allowed inside",
+              "Violations cost more, so the street gets narrower and the model fits the training data more closely",
+              "The kernel becomes linear",
+              "The number of features increases"
+            ],
+            "es": [
+              "La calle se ensancha y se permiten más puntos dentro",
+              "Las violaciones cuestan más, así que la calle se estrecha y el modelo se ajusta más a los datos de entrenamiento",
+              "El kernel se vuelve lineal",
+              "Aumenta el número de variables"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "C multiplies the hinge term. Large C is weak regularisation (risk of overfitting); small C is strong regularisation (wide margin, more training errors).",
+            "es": "C multiplica el término hinge. Un C grande es una regularización débil (riesgo de sobreajuste); un C pequeño es una regularización fuerte (margen ancho, más errores de entrenamiento)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the kernel trick useful?",
+            "es": "¿Por qué es útil el truco del kernel?"
+          },
+          "options": {
+            "en": [
+              "It removes the need for labels",
+              "It computes dot products in a high-dimensional feature space without constructing the features",
+              "It makes training data linearly separable in the original space",
+              "It replaces gradient descent with sorting"
+            ],
+            "es": [
+              "Elimina la necesidad de etiquetas",
+              "Calcula productos punto en un espacio de variables de alta dimensión sin construir las variables",
+              "Hace que los datos de entrenamiento sean linealmente separables en el espacio original",
+              "Reemplaza el descenso de gradiente por un ordenamiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "(x.z + 1)^2 equals phi(x).phi(z) with 6 features for 2-D inputs; for 100 inputs and degree 5 the explicit space has over 96 million features, but the kernel is still one dot product and one power.",
+            "es": "(x.z + 1)^2 es igual a phi(x).phi(z) con 6 variables para entradas de 2-D; para 100 entradas y grado 5 el espacio explícito tiene más de 96 millones de variables, pero el kernel sigue siendo un producto punto y una potencia."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the RBF kernel value exp(-gamma * d^2) for two points at distance d = 1 with gamma = 1?",
+            "es": "¿Cuál es el valor del kernel RBF exp(-gamma * d^2) para dos puntos a distancia d = 1 con gamma = 1?"
+          },
+          "options": {
+            "en": [
+              "0.0",
+              "1.0",
+              "about 0.368",
+              "about 2.718"
+            ],
+            "es": [
+              "0.0",
+              "1.0",
+              "about 0.368",
+              "about 2.718"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "exp(-1) = 0.368. Identical points score 1 and the similarity decays towards 0 with distance; larger gamma makes it decay faster.",
+            "es": "exp(-1) = 0,368. Los puntos idénticos valen 1 y la similitud decae hacia 0 con la distancia; un gamma mayor la hace decaer más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "An RBF SVM reaches 100% training accuracy but much lower test accuracy, and almost every point is a support vector. What should you try first?",
+            "es": "Una SVM RBF llega al 100% de exactitud de entrenamiento pero tiene una exactitud de prueba mucho menor, y casi todos los puntos son vectores de soporte. ¿Qué deberías probar primero?"
+          },
+          "options": {
+            "en": [
+              "Lower gamma (and possibly C), chosen by cross-validation",
+              "Raise gamma further",
+              "Remove feature scaling",
+              "Evaluate on the training set instead"
+            ],
+            "es": [
+              "Bajar gamma (y quizás C), elegidos por validación cruzada",
+              "Subir todavía más gamma",
+              "Quitar el escalado de variables",
+              "Evaluar con el conjunto de entrenamiento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Large gamma gives each point a tiny bump of influence, so the boundary wraps around individual points. A smaller gamma makes the boundary smoother.",
+            "es": "Un gamma grande le da a cada punto una pequeña zona de influencia, así que la frontera rodea puntos individuales. Un gamma menor hace la frontera más suave."
+          }
+        },
+        {
+          "question": {
+            "en": "In SMO, why are alphas updated two at a time instead of one?",
+            "es": "En SMO, ¿por qué los alfas se actualizan de a dos en lugar de uno?"
+          },
+          "options": {
+            "en": [
+              "It halves the memory needed for the Gram matrix",
+              "One alpha at a time would be too fast",
+              "Each SVM has exactly two support vectors",
+              "The constraint sum(alpha_i * y_i) = 0 means changing one alpha alone would break it"
+            ],
+            "es": [
+              "Reduce a la mitad la memoria necesaria para la matriz de Gram",
+              "De a un alfa sería demasiado rápido",
+              "Toda SVM tiene exactamente dos vectores de soporte",
+              "La restricción suma(alfa_i * y_i) = 0 implica que cambiar un solo alfa la rompería"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With the equality constraint, the smallest change that stays feasible moves two alphas together. For a pair the optimum has a closed form, which is then clipped to the box [0, C].",
+            "es": "Con la restricción de igualdad, el cambio más pequeño que sigue siendo factible mueve dos alfas juntos. Para un par el óptimo tiene una forma cerrada, que luego se recorta a la caja [0, C]."
+          }
+        },
+        {
+          "question": {
+            "en": "Points are drawn uniformly in a 500-dimensional cube. What happens to the ratio between the farthest and nearest distances from a query point?",
+            "es": "Se sacan puntos uniformes en un cubo de 500 dimensiones. ¿Qué pasa con la razón entre la distancia más lejana y la más cercana desde un punto de consulta?"
+          },
+          "options": {
+            "en": [
+              "It approaches 1, so 'nearest' neighbours are barely nearer than anyone else",
+              "It grows without bound",
+              "It is exactly 2",
+              "It does not depend on dimension"
+            ],
+            "es": [
+              "Se acerca a 1, así que los vecinos 'más cercanos' apenas están más cerca que los demás",
+              "Crece sin límite",
+              "Es exactamente 2",
+              "No depende de la dimensión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Distances concentrate: in the example the relative contrast drops from 17.8 in 2-D to 0.17 in 500-D. With most features irrelevant, kNN's neighbours become almost random.",
+            "es": "Las distancias se concentran: en el ejemplo el contraste relativo baja de 17,8 en 2-D a 0,17 en 500-D. Con la mayoría de las variables irrelevantes, los vecinos de kNN se vuelven casi aleatorios."
+          }
+        }
+      ]
+    },
+    "ml-unsupervised": {
+      "minutes": 125,
+      "prerequisites": [
+        "ml-svm-kernels"
+      ],
+      "whyItMatters": {
+        "en": "Most of the world's data has no labels. Unsupervised learning is how you explore it before anyone has defined a target: segmenting customers, grouping documents or genes, compressing hundreds of correlated measurements into a few meaningful directions, and spotting the fraudulent transaction or failing machine that looks unlike the rest. These methods are also building blocks: PCA speeds up and stabilises supervised models, mixture models give probabilities instead of hard labels, and anomaly scores feed alerting systems. Because there is no test label to check against, the hard part is judging the result, so this module pairs every algorithm with a way to evaluate or choose it.",
+        "es": "La mayoría de los datos del mundo no tienen etiquetas. El aprendizaje no supervisado es la forma de explorarlos antes de que alguien haya definido un objetivo: segmentar clientes, agrupar documentos o genes, comprimir cientos de mediciones correlacionadas en unas pocas direcciones con sentido y detectar la transacción fraudulenta o la máquina que falla y que no se parece al resto. Estos métodos también son piezas de otros: el PCA acelera y estabiliza los modelos supervisados, los modelos de mezclas dan probabilidades en lugar de etiquetas fijas y los puntajes de anomalía alimentan sistemas de alertas. Como no hay una etiqueta de prueba para comparar, lo difícil es juzgar el resultado, así que este módulo acompaña cada algoritmo con una forma de evaluarlo o de elegirlo."
+      },
+      "objectives": {
+        "en": [
+          "Seed k-means with k-means++, explain why it avoids bad local optima, and compare values of k with the silhouette score instead of inertia alone.",
+          "Run agglomerative hierarchical clustering, read the merge sequence as a dendrogram, cut it into k groups and explain how single, complete and average linkage behave.",
+          "Compute principal components of standardised data with power iteration and deflation, interpret loadings and explained variance, and measure reconstruction error.",
+          "Fit a Gaussian mixture model with the EM algorithm, interpret responsibilities as soft cluster memberships, and choose the number of components with BIC.",
+          "Cluster with DBSCAN using eps and min_pts, and flag anomalies with nearest-neighbour distances and z-scores from a model of normal behaviour."
+        ],
+        "es": [
+          "Inicializar k-means con k-means++, explicar por qué evita malos óptimos locales y comparar valores de k con el coeficiente de silueta en lugar de solo la inercia.",
+          "Ejecutar agrupamiento jerárquico aglomerativo, leer la secuencia de fusiones como un dendrograma, cortarlo en k grupos y explicar cómo se comportan el enlace simple, completo y promedio.",
+          "Calcular las componentes principales de datos estandarizados con iteración de potencias y deflación, interpretar las cargas y la varianza explicada, y medir el error de reconstrucción.",
+          "Ajustar un modelo de mezclas gaussianas con el algoritmo EM, interpretar las responsabilidades como pertenencias suaves a los grupos y elegir el número de componentes con BIC.",
+          "Agrupar con DBSCAN usando eps y min_pts, y marcar anomalías con distancias a los vecinos más cercanos y puntajes z de un modelo del comportamiento normal."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "k-means and the elbow method from Unsupervised Learning and Model Selection (ml-beyond); distances and scaling from Support Vector Machines and Kernels (ml-svm-kernels)",
+          "Means, variances, matrix-vector products and Python loops over lists of lists"
+        ],
+        "es": [
+          "k-means y el método del codo de Aprendizaje no supervisado y selección de modelos (ml-beyond); distancias y escalado de Máquinas de vectores de soporte y kernels (ml-svm-kernels)",
+          "Medias, varianzas, productos matriz-vector y ciclos de Python sobre listas de listas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "k-means only finds a local optimum. k-means++ seeding plus several restarts makes good solutions far more likely; the silhouette score compares different k fairly, unlike inertia, which always falls.",
+          "Hierarchical clustering produces a whole tree of nested clusterings. The linkage rule defines cluster distance: single linkage chains, complete linkage makes compact groups, average linkage sits between.",
+          "PCA finds orthogonal directions of maximum variance, the eigenvectors of the covariance matrix. Standardise first, and judge how many components to keep from explained variance.",
+          "A Gaussian mixture is a soft, probabilistic k-means. EM alternates computing responsibilities and re-estimating weights, means and variances, and never decreases the likelihood.",
+          "DBSCAN finds clusters of any shape as dense regions and labels isolated points as noise. Anomaly detection asks how unlikely a point is under a model of normal data."
+        ],
+        "es": [
+          "k-means solo encuentra un óptimo local. La inicialización k-means++ más varios reinicios hace mucho más probables las buenas soluciones; el coeficiente de silueta compara distintos k con justicia, a diferencia de la inercia, que siempre baja.",
+          "El agrupamiento jerárquico produce un árbol completo de agrupamientos anidados. La regla de enlace define la distancia entre grupos: el enlace simple encadena, el completo forma grupos compactos y el promedio queda en el medio.",
+          "El PCA encuentra direcciones ortogonales de máxima varianza, los vectores propios de la matriz de covarianza. Estandariza primero y decide cuántas componentes conservar según la varianza explicada.",
+          "Una mezcla gaussiana es un k-means suave y probabilístico. EM alterna calcular responsabilidades y reestimar pesos, medias y varianzas, y nunca disminuye la verosimilitud.",
+          "DBSCAN encuentra grupos de cualquier forma como regiones densas y marca los puntos aislados como ruido. La detección de anomalías pregunta qué tan improbable es un punto según un modelo de los datos normales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing k by the lowest inertia. Inertia always decreases as k grows; use the silhouette score, BIC for mixtures, or the business meaning of the segments.",
+          "Running PCA, k-means or DBSCAN on unscaled features, so one column measured in large units decides everything.",
+          "Clustering before removing or reviewing extreme outliers. A few strange rows can grab their own clusters, distort the standard deviations and shift every centroid.",
+          "Reading clusters as ground truth. Every algorithm returns clusters even on random data; check stability across seeds and whether the groups mean something to a domain expert."
+        ],
+        "es": [
+          "Elegir k por la menor inercia. La inercia siempre baja al crecer k; usa el coeficiente de silueta, BIC para las mezclas o el significado de los segmentos para el negocio.",
+          "Ejecutar PCA, k-means o DBSCAN con variables sin escalar, de modo que una columna medida en unidades grandes lo decida todo.",
+          "Agrupar antes de quitar o revisar los valores atípicos extremos. Unas pocas filas raras pueden quedarse con grupos propios, distorsionar las desviaciones estándar y mover todos los centroides.",
+          "Leer los grupos como una verdad absoluta. Todo algoritmo devuelve grupos aun con datos aleatorios; comprueba su estabilidad con distintas semillas y si los grupos significan algo para un experto del área."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for points 0, 1, 2 in cluster A and 10, 11 in cluster B on a number line, compute the silhouette of the point 2 by hand (a = mean distance to its own cluster, b = mean distance to B).",
+          "Core: run the k-means++ example on uniformly random points (no real clusters) and compare the silhouette scores with those of the clustered data. What does that tell you about trusting a single number?",
+          "Core: add a sixth measurement to the PCA example that is just height in inches, rerun it, and explain how the loadings and explained variance change.",
+          "Core: start the EM example from the bad initial means 79 and 81 and from 54 and 80. Record the final log-likelihood and parameters each time.",
+          "Stretch: implement the k-distance plot for DBSCAN (each point's distance to its 4th neighbour, sorted) and use its elbow to choose eps for the band data. Compare with eps = 0.6."
+        ],
+        "es": [
+          "Calentamiento: para los puntos 0, 1, 2 del grupo A y 10, 11 del grupo B en una recta numérica, calcula a mano la silueta del punto 2 (a = distancia media a su propio grupo, b = distancia media a B).",
+          "Núcleo: ejecuta el ejemplo de k-means++ con puntos uniformes al azar (sin grupos reales) y compara los coeficientes de silueta con los de los datos agrupados. ¿Qué te dice eso sobre confiar en un solo número?",
+          "Núcleo: agrega al ejemplo de PCA una sexta medición que sea simplemente la estatura en pulgadas, vuelve a ejecutarlo y explica cómo cambian las cargas y la varianza explicada.",
+          "Núcleo: arranca el ejemplo de EM con las medias iniciales malas 79 y 81 y con 54 y 80. Anota cada vez la log-verosimilitud final y los parámetros.",
+          "Extensión: implementa el gráfico de k-distancias para DBSCAN (la distancia de cada punto a su 4.º vecino, ordenada) y usa su codo para elegir eps en los datos de la banda. Compáralo con eps = 0,6."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can you not choose k for k-means by picking the value with the lowest inertia, and what does the silhouette score measure instead?",
+          "Single linkage and complete linkage are run on a long chain of points. Which one keeps the chain together, and why?",
+          "What does power iteration converge to, and how do you get the second principal component once you have the first?",
+          "How is a Gaussian mixture model different from k-means, and what does the E-step compute?"
+        ],
+        "es": [
+          "¿Por qué no puedes elegir k para k-means tomando el valor con la menor inercia, y qué mide en cambio el coeficiente de silueta?",
+          "Se ejecutan el enlace simple y el enlace completo sobre una cadena larga de puntos. ¿Cuál mantiene unida la cadena y por qué?",
+          "¿A qué converge la iteración de potencias y cómo obtienes la segunda componente principal una vez que tienes la primera?",
+          "¿En qué se diferencia un modelo de mezclas gaussianas de k-means y qué calcula el paso E?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "k-Means++ and the Silhouette Score",
+            "es": "k-means++ y el coeficiente de silueta"
+          },
+          "definition": {
+            "en": "k-means++ picks the first centre at random and each next centre with probability proportional to its squared distance from the nearest centre chosen so far, which spreads the starting centres out. The silhouette of a point is (b - a) / max(a, b), where a is its mean distance to its own cluster and b to the nearest other cluster; the average over all points ranges from -1 to 1, higher meaning better-separated clusters.",
+            "es": "k-means++ elige el primer centro al azar y cada centro siguiente con probabilidad proporcional a su distancia al cuadrado al centro elegido más cercano, lo que reparte los centros iniciales. La silueta de un punto es (b - a) / max(a, b), donde a es su distancia media a su propio grupo y b al grupo vecino más cercano; el promedio sobre todos los puntos va de -1 a 1, y más alto significa grupos mejor separados."
+          }
+        },
+        {
+          "term": {
+            "en": "Hierarchical Clustering",
+            "es": "Agrupamiento jerárquico"
+          },
+          "definition": {
+            "en": "Agglomerative hierarchical clustering starts with every point as its own cluster and repeatedly merges the two closest clusters until one remains. The sequence of merges and their heights forms a dendrogram; cutting it at a height (or before the last k - 1 merges) gives k clusters. The linkage defines cluster distance: single (closest pair), complete (farthest pair) or average (mean of all pairs).",
+            "es": "El agrupamiento jerárquico aglomerativo empieza con cada punto como su propio grupo y fusiona repetidamente los dos grupos más cercanos hasta que queda uno. La secuencia de fusiones y sus alturas forma un dendrograma; cortarlo a una altura (o antes de las últimas k - 1 fusiones) da k grupos. El enlace define la distancia entre grupos: simple (el par más cercano), completo (el par más lejano) o promedio (la media de todos los pares)."
+          }
+        },
+        {
+          "term": {
+            "en": "PCA by Power Iteration",
+            "es": "PCA por iteración de potencias"
+          },
+          "definition": {
+            "en": "Principal component analysis finds orthogonal directions (principal components) along which standardised data varies most; they are the eigenvectors of the covariance matrix, and each eigenvalue is the variance along its direction. Power iteration repeatedly multiplies a vector by the matrix and normalises it, converging to the eigenvector with the largest eigenvalue; deflation subtracts that component so the next one can be found.",
+            "es": "El análisis de componentes principales encuentra direcciones ortogonales (componentes principales) en las que los datos estandarizados varían más; son los vectores propios de la matriz de covarianza, y cada valor propio es la varianza en su dirección. La iteración de potencias multiplica repetidamente un vector por la matriz y lo normaliza, y converge al vector propio con el mayor valor propio; la deflación resta esa componente para poder encontrar la siguiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Gaussian Mixtures and EM",
+            "es": "Mezclas gaussianas y EM"
+          },
+          "definition": {
+            "en": "A Gaussian mixture model describes data as coming from k Gaussian components with weights, means and variances. The expectation-maximisation (EM) algorithm alternates an E-step, computing each point's responsibility (the probability that each component generated it), and an M-step, re-estimating the parameters from responsibility-weighted data. The log-likelihood never decreases; BIC = -2 log L + parameters * ln(n) helps choose k.",
+            "es": "Un modelo de mezclas gaussianas describe los datos como provenientes de k componentes gaussianas con pesos, medias y varianzas. El algoritmo de maximización de la esperanza (EM) alterna un paso E, que calcula la responsabilidad de cada punto (la probabilidad de que cada componente lo haya generado), y un paso M, que reestima los parámetros con los datos ponderados por las responsabilidades. La log-verosimilitud nunca disminuye; BIC = -2 log L + parámetros * ln(n) ayuda a elegir k."
+          }
+        },
+        {
+          "term": {
+            "en": "Density-Based Clustering and Anomaly Detection",
+            "es": "Agrupamiento basado en densidad y detección de anomalías"
+          },
+          "definition": {
+            "en": "DBSCAN calls a point a core point if at least min_pts points (itself included) lie within distance eps, grows clusters from core points through their neighbourhoods, and labels points reachable from no core point as noise. Anomaly detection scores how unusual a point is, for example by its distance to its k-th nearest neighbour or by its z-score or density under a model fitted to normal data.",
+            "es": "DBSCAN llama punto núcleo a un punto si al menos min_pts puntos (incluido él mismo) están a distancia eps o menos, hace crecer los grupos desde los puntos núcleo a través de sus vecindarios y marca como ruido los puntos que no son alcanzables desde ningún punto núcleo. La detección de anomalías puntúa qué tan inusual es un punto, por ejemplo por su distancia a su k-ésimo vecino más cercano o por su puntaje z o su densidad según un modelo ajustado a los datos normales."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "An Introduction to Statistical Learning (2nd ed.), Chapter 12: Unsupervised Learning (free PDF)",
+            "es": "An Introduction to Statistical Learning (2.ª ed.), capítulo 12: aprendizaje no supervisado (PDF gratuito, en inglés)"
+          },
+          "url": "https://www.statlearning.com/"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Clustering",
+            "es": "Guía de usuario de scikit-learn: agrupamiento (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/clustering.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Gaussian mixture models",
+            "es": "Guía de usuario de scikit-learn: modelos de mezclas gaussianas (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/mixture.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Novelty and Outlier Detection",
+            "es": "Guía de usuario de scikit-learn: detección de novedades y valores atípicos (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How does k-means++ choose each new starting centre after the first?",
+            "es": "¿Cómo elige k-means++ cada nuevo centro inicial después del primero?"
+          },
+          "options": {
+            "en": [
+              "At random, with probability proportional to the squared distance to the nearest centre already chosen",
+              "Always the point farthest from all centres",
+              "Uniformly at random from all points",
+              "The mean of all points"
+            ],
+            "es": [
+              "Al azar, con probabilidad proporcional a la distancia al cuadrado al centro ya elegido más cercano",
+              "Siempre el punto más lejano de todos los centros",
+              "Uniformemente al azar entre todos los puntos",
+              "La media de todos los puntos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "D^2 sampling favours points far from the current centres but stays random, so a single outlier rarely becomes a centre. Taking the farthest point every time would be deterministic and outlier-prone.",
+            "es": "El muestreo D^2 favorece a los puntos lejanos de los centros actuales pero sigue siendo aleatorio, así que un valor atípico rara vez se vuelve centro. Tomar siempre el punto más lejano sería determinista y sensible a los atípicos."
+          }
+        },
+        {
+          "question": {
+            "en": "A point has mean distance a = 2 to its own cluster and b = 8 to the nearest other cluster. What is its silhouette?",
+            "es": "Un punto tiene distancia media a = 2 a su propio grupo y b = 8 al grupo vecino más cercano. ¿Cuál es su silueta?"
+          },
+          "options": {
+            "en": [
+              "-0.75",
+              "0.25",
+              "6",
+              "0.75"
+            ],
+            "es": [
+              "-0,75",
+              "0,25",
+              "6",
+              "0,75"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "(b - a) / max(a, b) = (8 - 2) / 8 = 0.75: well inside its cluster. A negative value would mean the point is closer to another cluster than to its own.",
+            "es": "(b - a) / max(a, b) = (8 - 2) / 8 = 0,75: bien dentro de su grupo. Un valor negativo significaría que el punto está más cerca de otro grupo que del suyo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which linkage tends to produce long, chained clusters?",
+            "es": "¿Qué enlace tiende a producir grupos largos y encadenados?"
+          },
+          "options": {
+            "en": [
+              "Single linkage",
+              "Complete linkage",
+              "Average linkage",
+              "Ward linkage"
+            ],
+            "es": [
+              "Enlace simple",
+              "Enlace completo",
+              "Enlace promedio",
+              "Enlace de Ward"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Single linkage merges clusters whose closest points are near, so a chain of close neighbours joins into one cluster even if its ends are far apart. Complete linkage uses the farthest pair and resists chaining.",
+            "es": "El enlace simple fusiona grupos cuyos puntos más cercanos están cerca, así que una cadena de vecinos cercanos se une en un solo grupo aunque sus extremos estén lejos. El enlace completo usa el par más lejano y resiste el encadenamiento."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do we usually standardise features before PCA?",
+            "es": "¿Por qué solemos estandarizar las variables antes del PCA?"
+          },
+          "options": {
+            "en": [
+              "Standardising makes the components non-orthogonal",
+              "PCA only works on integers",
+              "Otherwise the features with the largest units dominate the components",
+              "It doubles the explained variance"
+            ],
+            "es": [
+              "Estandarizar hace que las componentes no sean ortogonales",
+              "El PCA solo funciona con enteros",
+              "Si no, las variables con las unidades más grandes dominan las componentes",
+              "Duplica la varianza explicada"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "PCA maximises variance, and variance depends on units: grams vs kilograms changes everything. On standardised data PCA works on the correlation matrix and treats every feature equally.",
+            "es": "El PCA maximiza la varianza, y la varianza depende de las unidades: gramos frente a kilogramos lo cambia todo. Con datos estandarizados el PCA trabaja con la matriz de correlación y trata a todas las variables por igual."
+          }
+        },
+        {
+          "question": {
+            "en": "Five standardised features have covariance eigenvalues 3.7, 1.0, 0.16, 0.1 and 0.04. About how much variance do the first two components explain?",
+            "es": "Cinco variables estandarizadas tienen valores propios de covarianza 3,7, 1,0, 0,16, 0,1 y 0,04. ¿Qué parte de la varianza explican aproximadamente las dos primeras componentes?"
+          },
+          "options": {
+            "en": [
+              "100%",
+              "74%",
+              "40%",
+              "94%"
+            ],
+            "es": [
+              "100%",
+              "74%",
+              "40%",
+              "94%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Total variance is the sum of eigenvalues, 5.0. The first two give (3.7 + 1.0) / 5.0 = 94%, so two dimensions keep almost all the information.",
+            "es": "La varianza total es la suma de los valores propios, 5,0. Las dos primeras dan (3,7 + 1,0) / 5,0 = 94%, así que dos dimensiones conservan casi toda la información."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the E-step of EM for a Gaussian mixture compute?",
+            "es": "¿Qué calcula el paso E de EM para una mezcla gaussiana?"
+          },
+          "options": {
+            "en": [
+              "New means and variances",
+              "For each point, the probability that each component generated it",
+              "The number of components",
+              "The distance to the nearest centroid only"
+            ],
+            "es": [
+              "Nuevas medias y varianzas",
+              "Para cada punto, la probabilidad de que cada componente lo haya generado",
+              "El número de componentes",
+              "Solo la distancia al centroide más cercano"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The E-step computes responsibilities from the current parameters; the M-step then re-estimates weights, means and variances from the responsibility-weighted data.",
+            "es": "El paso E calcula las responsabilidades con los parámetros actuales; luego el paso M reestima los pesos, las medias y las varianzas con los datos ponderados por las responsabilidades."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about BIC for choosing the number of mixture components is correct?",
+            "es": "¿Qué afirmación sobre BIC para elegir el número de componentes de una mezcla es correcta?"
+          },
+          "options": {
+            "en": [
+              "It ignores the number of parameters",
+              "Higher is always better",
+              "Lower is better; it rewards likelihood but penalises extra parameters",
+              "It can only compare k = 1 and k = 2"
+            ],
+            "es": [
+              "Ignora el número de parámetros",
+              "Mayor siempre es mejor",
+              "Menor es mejor; premia la verosimilitud pero penaliza los parámetros extra",
+              "Solo puede comparar k = 1 y k = 2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "BIC = -2 log L + p ln(n). A third component may not raise the likelihood enough to pay for its three extra parameters, as in the example where k = 2 wins.",
+            "es": "BIC = -2 log L + p ln(n). Una tercera componente puede no subir la verosimilitud lo suficiente para pagar sus tres parámetros extra, como en el ejemplo donde gana k = 2."
+          }
+        },
+        {
+          "question": {
+            "en": "In DBSCAN, what happens to a point that has fewer than min_pts neighbours within eps and is not within eps of any core point?",
+            "es": "En DBSCAN, ¿qué pasa con un punto que tiene menos de min_pts vecinos a distancia eps y no está a distancia eps de ningún punto núcleo?"
+          },
+          "options": {
+            "en": [
+              "It is labelled noise",
+              "It starts a new cluster",
+              "It joins the largest cluster",
+              "DBSCAN fails"
+            ],
+            "es": [
+              "Se marca como ruido",
+              "Empieza un grupo nuevo",
+              "Se une al grupo más grande",
+              "DBSCAN falla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Such a point is neither core nor border, so it belongs to no cluster. That built-in noise label is why DBSCAN doubles as a simple anomaly detector.",
+            "es": "Un punto así no es núcleo ni borde, así que no pertenece a ningún grupo. Esa etiqueta de ruido incorporada es la razón por la que DBSCAN sirve también como detector de anomalías sencillo."
+          }
+        }
+      ]
+    },
+    "ml-model-selection": {
+      "minutes": 130,
+      "prerequisites": [
+        "ml-unsupervised"
+      ],
+      "whyItMatters": {
+        "en": "Knowing algorithms is half of machine learning; the other half is deciding which model to trust. Most failures in practice are not exotic: a validation score inflated by leakage, a test set peeked at during tuning, accuracy reported on data that is 95% one class, probabilities that are badly calibrated, or a model that is too flexible for the amount of data. This module gives you the tools to avoid those failures: the bias-variance view of error, regularisation that controls flexibility, search procedures whose estimates are honest, features that help instead of cheat, metrics that fit imbalanced problems, and a full project workflow that keeps the test set untouched until the end.",
+        "es": "Conocer algoritmos es la mitad del aprendizaje automático; la otra mitad es decidir en qué modelo confiar. La mayoría de los fracasos en la práctica no son exóticos: una métrica de validación inflada por una fuga de datos, un conjunto de prueba espiado durante el ajuste, una exactitud reportada sobre datos que son 95% de una clase, probabilidades mal calibradas o un modelo demasiado flexible para la cantidad de datos. Este módulo te da las herramientas para evitar esos fracasos: la visión sesgo-varianza del error, la regularización que controla la flexibilidad, procedimientos de búsqueda cuyas estimaciones son honestas, variables que ayudan en lugar de hacer trampa, métricas adecuadas para problemas desbalanceados y un flujo de proyecto completo que mantiene intacto el conjunto de prueba hasta el final."
+      },
+      "objectives": {
+        "en": [
+          "Estimate bias squared, variance and noise by refitting a model on many simulated training sets, and relate them to model complexity.",
+          "Fit ridge, lasso and elastic net with coordinate descent and soft-thresholding, and explain why the L1 penalty produces exact zeros and how each handles correlated features.",
+          "Tune hyperparameters with k-fold grid search and log-scale random search, and estimate the performance of the whole tuning procedure with nested cross-validation.",
+          "Engineer ratio, interaction and flag features, and detect target leakage and preprocessing leakage by fitting every data-dependent step inside each fold.",
+          "Evaluate imbalanced classifiers with precision, recall and PR-AUC, compare class weights with threshold moving, and check and correct probability calibration."
+        ],
+        "es": [
+          "Estimar el sesgo al cuadrado, la varianza y el ruido reajustando un modelo con muchos conjuntos de entrenamiento simulados, y relacionarlos con la complejidad del modelo.",
+          "Ajustar ridge, lasso y elastic net con descenso por coordenadas y umbral suave, y explicar por qué la penalización L1 produce ceros exactos y cómo cada una maneja las variables correlacionadas.",
+          "Ajustar hiperparámetros con búsqueda en cuadrícula con k particiones y búsqueda aleatoria en escala logarítmica, y estimar el desempeño de todo el procedimiento de ajuste con validación cruzada anidada.",
+          "Construir variables de razón, de interacción y de indicador, y detectar fugas del objetivo y fugas de preprocesamiento ajustando cada paso que depende de los datos dentro de cada partición.",
+          "Evaluar clasificadores desbalanceados con precisión, exhaustividad y PR-AUC, comparar los pesos de clase con mover el umbral, y comprobar y corregir la calibración de probabilidades."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Linear and logistic regression, ridge, cross-validation and grid search from Regression (ml-regression), Classification (ml-classification) and Unsupervised Learning and Model Selection (ml-beyond)",
+          "Solving small linear systems, Python closures and list slicing such as `rows[f::k]`"
+        ],
+        "es": [
+          "Regresión lineal y logística, ridge, validación cruzada y búsqueda en cuadrícula de Regresión (ml-regression), Clasificación (ml-classification) y Aprendizaje no supervisado y selección de modelos (ml-beyond)",
+          "Resolver sistemas lineales pequeños, clausuras de Python y rebanadas de listas como `rows[f::k]`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Expected test error = bias^2 + variance + irreducible noise. Flexible models lower bias and raise variance; the best complexity balances them for the amount of data you have.",
+          "Ridge (L2) shrinks all weights and shares them among correlated features; lasso (L1) sets some weights exactly to zero; elastic net mixes both. Always standardise before penalising.",
+          "The best score from a search is optimistically biased. Nested cross-validation (or a final untouched test set) measures the whole procedure honestly.",
+          "Anything fitted on data (scalers, imputers, feature selection, target encodings) must be fitted inside each training fold, or validation scores leak information and lie.",
+          "On imbalanced data use precision, recall and PR-AUC instead of accuracy. Class weights mostly shift the decision threshold and distort probabilities, which can be recalibrated."
+        ],
+        "es": [
+          "Error de prueba esperado = sesgo^2 + varianza + ruido irreducible. Los modelos flexibles bajan el sesgo y suben la varianza; la mejor complejidad los equilibra según la cantidad de datos que tienes.",
+          "Ridge (L2) encoge todos los pesos y los reparte entre las variables correlacionadas; lasso (L1) deja algunos pesos exactamente en cero; elastic net mezcla ambos. Estandariza siempre antes de penalizar.",
+          "La mejor métrica de una búsqueda tiene un sesgo optimista. La validación cruzada anidada (o un conjunto de prueba final intacto) mide todo el procedimiento con honestidad.",
+          "Todo lo que se ajusta con datos (escaladores, imputadores, selección de variables, codificaciones del objetivo) se debe ajustar dentro de cada partición de entrenamiento, o las métricas de validación filtran información y mienten.",
+          "Con datos desbalanceados usa precisión, exhaustividad y PR-AUC en lugar de exactitud. Los pesos de clase sobre todo mueven el umbral de decisión y distorsionan las probabilidades, que se pueden recalibrar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting the best cross-validation score from a large search as the expected performance. Report a nested-CV or held-out test estimate instead.",
+          "Scaling, imputing or selecting features on the full dataset before splitting. Put every data-dependent step in a pipeline that is refitted per fold.",
+          "Using features that are only known after the outcome (a refund issued, a cancellation date) or that encode the label indirectly. Ask when each column becomes available.",
+          "Judging an imbalanced classifier by accuracy or default threshold 0.5, or treating weighted-model scores as real probabilities without calibrating them."
+        ],
+        "es": [
+          "Reportar la mejor métrica de validación cruzada de una búsqueda grande como el desempeño esperado. Reporta en cambio una estimación con validación cruzada anidada o con un conjunto de prueba reservado.",
+          "Escalar, imputar o seleccionar variables con todo el conjunto de datos antes de dividirlo. Pon cada paso que depende de los datos en un pipeline que se reajuste en cada partición.",
+          "Usar variables que solo se conocen después del resultado (un reembolso emitido, una fecha de cancelación) o que codifican la etiqueta de forma indirecta. Pregunta cuándo está disponible cada columna.",
+          "Juzgar un clasificador desbalanceado por la exactitud o por el umbral por defecto 0,5, o tratar los puntajes de un modelo ponderado como probabilidades reales sin calibrarlos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for predictions 2.0, 2.4, 1.6 and 2.0 of four models at an input whose true value is 2.5, compute bias^2 and variance by hand. Check your answer with the challenge function.",
+          "Core: rerun the bias-variance simulation with 60 training points instead of 20 and explain which parts of the error change for degree 1 and degree 9.",
+          "Core: add an `l1_ratio` grid (0.2, 0.5, 0.8) and three lambda values to the regularisation example and choose the best combination with 5-fold cross-validation.",
+          "Core: in the leakage example, add a feature `refund_issued` that equals the label in 90% of rows and see what the select-then-CV and select-inside-CV accuracies become. Which check would catch it in a real project?",
+          "Stretch: extend the churn project with a gradient-boosted or random-forest model from earlier modules, compare it with logistic regression by nested cross-validation, and write a short model card (data, metric, threshold, known limits)."
+        ],
+        "es": [
+          "Calentamiento: para las predicciones 2,0, 2,4, 1,6 y 2,0 de cuatro modelos en una entrada cuyo valor real es 2,5, calcula a mano el sesgo^2 y la varianza. Comprueba tu respuesta con la función del desafío.",
+          "Núcleo: vuelve a ejecutar la simulación de sesgo-varianza con 60 puntos de entrenamiento en lugar de 20 y explica qué partes del error cambian para el grado 1 y el grado 9.",
+          "Núcleo: agrega una cuadrícula de `l1_ratio` (0,2, 0,5, 0,8) y tres valores de lambda al ejemplo de regularización y elige la mejor combinación con validación cruzada de 5 particiones.",
+          "Núcleo: en el ejemplo de fugas, agrega una variable `refund_issued` que sea igual a la etiqueta en el 90% de las filas y mira en qué se convierten las exactitudes de seleccionar-y-luego-validar y de seleccionar-dentro-de-la-validación. ¿Qué control la detectaría en un proyecto real?",
+          "Extensión: amplía el proyecto de abandono con un modelo de gradient boosting o de bosque aleatorio de los módulos anteriores, compáralo con la regresión logística mediante validación cruzada anidada y escribe una ficha del modelo breve (datos, métrica, umbral, limitaciones conocidas)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A degree-9 polynomial has tiny bias but huge variance on 20 points. Name two ways to reduce its test error without collecting more data.",
+          "Why does the lasso set some weights exactly to zero while ridge does not?",
+          "Your grid search over 56 settings reports a best CV error of 0.063. Why is that number optimistic, and how do you get an honest estimate?",
+          "A fraud model trained with class weight 19 outputs an average probability of 0.29 on data with 5% fraud. What went wrong, and how can you fix the probabilities without retraining?"
+        ],
+        "es": [
+          "Un polinomio de grado 9 tiene un sesgo pequeñísimo pero una varianza enorme con 20 puntos. Nombra dos formas de reducir su error de prueba sin juntar más datos.",
+          "¿Por qué el lasso deja algunos pesos exactamente en cero y ridge no?",
+          "Tu búsqueda en cuadrícula sobre 56 configuraciones reporta un mejor error de validación cruzada de 0,063. ¿Por qué ese número es optimista y cómo obtienes una estimación honesta?",
+          "Un modelo de fraude entrenado con peso de clase 19 da una probabilidad media de 0,29 con datos que tienen 5% de fraude. ¿Qué salió mal y cómo puedes arreglar las probabilidades sin volver a entrenar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Bias-Variance Decomposition",
+            "es": "La descomposición sesgo-varianza"
+          },
+          "definition": {
+            "en": "For squared error, the expected test error of a learning method at an input splits into bias^2 (how far the average prediction over many training sets is from the truth), variance (how much predictions vary between training sets) and irreducible noise. Simple models have high bias and low variance; flexible models the reverse. Regularisation, more data and averaging reduce variance.",
+            "es": "Para el error cuadrático, el error de prueba esperado de un método de aprendizaje en una entrada se divide en sesgo^2 (cuánto se aleja de la verdad la predicción media sobre muchos conjuntos de entrenamiento), varianza (cuánto cambian las predicciones entre conjuntos de entrenamiento) y ruido irreducible. Los modelos simples tienen sesgo alto y varianza baja; los flexibles, lo contrario. La regularización, más datos y promediar reducen la varianza."
+          }
+        },
+        {
+          "term": {
+            "en": "Regularisation in Depth",
+            "es": "La regularización en profundidad"
+          },
+          "definition": {
+            "en": "Regularisation adds a penalty on weight size to the training loss. Ridge uses lambda * |w|^2 / 2, shrinking all weights smoothly; lasso uses lambda * |w|_1, whose soft-thresholding update sets small weights exactly to zero; elastic net combines both. Coordinate descent optimises one weight at a time in closed form. Features must be standardised so one penalty treats them equally, and the intercept is not penalised.",
+            "es": "La regularización agrega a la pérdida de entrenamiento una penalización sobre el tamaño de los pesos. Ridge usa lambda * |w|^2 / 2, que encoge todos los pesos suavemente; lasso usa lambda * |w|_1, cuya actualización con umbral suave deja los pesos pequeños exactamente en cero; elastic net combina ambas. El descenso por coordenadas optimiza un peso a la vez en forma cerrada. Las variables se deben estandarizar para que una sola penalización las trate igual, y el intercepto no se penaliza."
+          }
+        },
+        {
+          "term": {
+            "en": "Hyperparameter Search and Nested Cross-Validation",
+            "es": "Búsqueda de hiperparámetros y validación cruzada anidada"
+          },
+          "definition": {
+            "en": "Hyperparameters (degree, lambda, depth, k) are chosen by comparing cross-validated scores over a grid or over random samples, often on a log scale. Because the best of many noisy scores is optimistic, nested cross-validation wraps the whole search in an outer loop: each outer fold runs its own inner search on its training part and scores the chosen model on data the search never saw.",
+            "es": "Los hiperparámetros (grado, lambda, profundidad, k) se eligen comparando métricas de validación cruzada sobre una cuadrícula o sobre muestras aleatorias, a menudo en escala logarítmica. Como el mejor de muchos puntajes con ruido es optimista, la validación cruzada anidada envuelve toda la búsqueda en un ciclo externo: cada partición externa hace su propia búsqueda interna con su parte de entrenamiento y puntúa el modelo elegido con datos que la búsqueda nunca vio."
+          }
+        },
+        {
+          "term": {
+            "en": "Feature Engineering and Data Leakage",
+            "es": "Ingeniería de variables y fuga de datos"
+          },
+          "definition": {
+            "en": "Feature engineering builds inputs that expose structure a model cannot easily find, such as ratios, interactions, flags, logs and aggregates. Data leakage is any way information unavailable at prediction time reaches training or validation: target leakage (features derived from the outcome) and preprocessing leakage (scalers, imputers or feature selection fitted on rows that are later used for validation).",
+            "es": "La ingeniería de variables construye entradas que muestran una estructura que el modelo no encuentra fácilmente, como razones, interacciones, indicadores, logaritmos y agregados. La fuga de datos es cualquier forma en que información no disponible al momento de predecir llega al entrenamiento o a la validación: la fuga del objetivo (variables derivadas del resultado) y la fuga de preprocesamiento (escaladores, imputadores o selección de variables ajustados con filas que luego se usan para validar)."
+          }
+        },
+        {
+          "term": {
+            "en": "Imbalanced Data and Calibration",
+            "es": "Datos desbalanceados y calibración"
+          },
+          "definition": {
+            "en": "With a rare positive class, accuracy rewards predicting the majority. Precision, recall and the area under the precision-recall curve (PR-AUC, average precision) describe performance on the rare class. Class weights or resampling push the model toward recall but inflate predicted probabilities. A model is calibrated if, among cases predicted at p, about a fraction p are positive; prior correction, Platt scaling or isotonic regression restore calibration.",
+            "es": "Con una clase positiva rara, la exactitud premia predecir la mayoritaria. La precisión, la exhaustividad y el área bajo la curva precisión-exhaustividad (PR-AUC, precisión promedio) describen el desempeño en la clase rara. Los pesos de clase o el remuestreo empujan el modelo hacia la exhaustividad pero inflan las probabilidades predichas. Un modelo está calibrado si, entre los casos predichos con p, aproximadamente una fracción p son positivos; la corrección del prior, el escalado de Platt o la regresión isotónica restauran la calibración."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "An Introduction to Statistical Learning (2nd ed.), Chapters 5-6: Resampling and Regularisation (free PDF)",
+            "es": "An Introduction to Statistical Learning (2.ª ed.), capítulos 5 y 6: remuestreo y regularización (PDF gratuito, en inglés)"
+          },
+          "url": "https://www.statlearning.com/"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Tuning the hyper-parameters of an estimator",
+            "es": "Guía de usuario de scikit-learn: ajuste de los hiperparámetros de un estimador (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/grid_search.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Common pitfalls and recommended practices (data leakage)",
+            "es": "Guía de usuario de scikit-learn: errores comunes y prácticas recomendadas (fuga de datos) (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Probability calibration",
+            "es": "Guía de usuario de scikit-learn: calibración de probabilidades (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/calibration.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A model's predictions change a lot when it is retrained on a different sample of the same size, but their average is close to the truth. What does it suffer from?",
+            "es": "Las predicciones de un modelo cambian mucho cuando se reentrena con otra muestra del mismo tamaño, pero su promedio está cerca de la verdad. ¿Qué problema tiene?"
+          },
+          "options": {
+            "en": [
+              "High bias",
+              "High variance",
+              "Irreducible noise",
+              "Data leakage"
+            ],
+            "es": [
+              "Sesgo alto",
+              "Varianza alta",
+              "Ruido irreducible",
+              "Fuga de datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Bias is the error of the average prediction; variance is the spread around that average. Regularisation, more data or bagging reduce it.",
+            "es": "El sesgo es el error de la predicción promedio; la varianza es la dispersión alrededor de ese promedio. La regularización, más datos o el bagging la reducen."
+          }
+        },
+        {
+          "question": {
+            "en": "What is soft_threshold(z = 0.3, t = 0.5), the lasso update for a weight whose least-squares value is 0.3 and whose penalty is 0.5?",
+            "es": "¿Cuánto vale soft_threshold(z = 0,3, t = 0,5), la actualización del lasso para un peso cuyo valor de mínimos cuadrados es 0,3 y cuya penalización es 0,5?"
+          },
+          "options": {
+            "en": [
+              "0.3",
+              "-0.2",
+              "0.0",
+              "0.8"
+            ],
+            "es": [
+              "0.3",
+              "-0.2",
+              "0.0",
+              "0.8"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "|z| <= t, so the weight is set exactly to zero. For z = 0.8 it would be 0.3: the penalty shrinks by t and stops at zero, which is why lasso selects features.",
+            "es": "|z| <= t, así que el peso queda exactamente en cero. Para z = 0,8 valdría 0,3: la penalización encoge en t y se detiene en cero, y por eso el lasso selecciona variables."
+          }
+        },
+        {
+          "question": {
+            "en": "Two features are almost identical copies. How do ridge and lasso typically treat them?",
+            "es": "Dos variables son casi copias idénticas. ¿Cómo suelen tratarlas ridge y lasso?"
+          },
+          "options": {
+            "en": [
+              "Ridge splits the weight between them; lasso tends to keep one and zero the other",
+              "Both set both weights to zero",
+              "Ridge drops one; lasso splits the weight",
+              "Neither is affected by correlated features"
+            ],
+            "es": [
+              "Ridge reparte el peso entre ellas; lasso tiende a quedarse con una y poner la otra en cero",
+              "Ambos ponen los dos pesos en cero",
+              "Ridge descarta una; lasso reparte el peso",
+              "Ninguno se ve afectado por variables correlacionadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The L2 penalty is smallest when weight is spread evenly; the L1 penalty is indifferent to how it is split, so the solution sits on a corner with one weight at zero. Elastic net keeps groups together.",
+            "es": "La penalización L2 es mínima cuando el peso se reparte por igual; a la L1 le da lo mismo cómo se reparte, así que la solución queda en una esquina con un peso en cero. Elastic net mantiene juntos los grupos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is random search often better than grid search with the same budget?",
+            "es": "¿Por qué la búsqueda aleatoria suele ser mejor que la búsqueda en cuadrícula con el mismo presupuesto?"
+          },
+          "options": {
+            "en": [
+              "It ignores unimportant hyperparameters automatically",
+              "It never needs cross-validation",
+              "It always finds the global optimum",
+              "It tries more distinct values of each important hyperparameter instead of repeating the same few"
+            ],
+            "es": [
+              "Ignora automáticamente los hiperparámetros poco importantes",
+              "Nunca necesita validación cruzada",
+              "Siempre encuentra el óptimo global",
+              "Prueba más valores distintos de cada hiperparámetro importante en lugar de repetir los mismos pocos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A 7 x 8 grid tries only 7 values of lambda; 56 random samples try 56. When only one or two hyperparameters matter, random search explores them more finely. Sample scale parameters on a log scale.",
+            "es": "Una cuadrícula de 7 x 8 prueba solo 7 valores de lambda; 56 muestras aleatorias prueban 56. Cuando solo importan uno o dos hiperparámetros, la búsqueda aleatoria los explora con más detalle. Muestrea los parámetros de escala en escala logarítmica."
+          }
+        },
+        {
+          "question": {
+            "en": "What does nested cross-validation estimate?",
+            "es": "¿Qué estima la validación cruzada anidada?"
+          },
+          "options": {
+            "en": [
+              "The best hyperparameters exactly",
+              "The performance of the whole procedure, including the hyperparameter search",
+              "The training error",
+              "The noise level of the labels"
+            ],
+            "es": [
+              "Exactamente los mejores hiperparámetros",
+              "El desempeño de todo el procedimiento, incluida la búsqueda de hiperparámetros",
+              "El error de entrenamiento",
+              "El nivel de ruido de las etiquetas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each outer fold tunes on its own training part and is scored on data the tuning never saw, so the average is an unbiased estimate of 'tune, then refit'. It may pick different settings per fold, and that is fine.",
+            "es": "Cada partición externa ajusta con su propia parte de entrenamiento y se puntúa con datos que el ajuste nunca vio, así que el promedio es una estimación sin sesgo de 'ajustar y luego reentrenar'. Puede elegir configuraciones distintas en cada partición, y está bien."
+          }
+        },
+        {
+          "question": {
+            "en": "You select the 10 features most correlated with the label using all rows, then run 5-fold cross-validation. Labels are pure noise. What will you likely see?",
+            "es": "Seleccionas las 10 variables más correlacionadas con la etiqueta usando todas las filas y luego haces validación cruzada de 5 particiones. Las etiquetas son puro ruido. ¿Qué verás probablemente?"
+          },
+          "options": {
+            "en": [
+              "Exactly 50% accuracy",
+              "An accuracy well above 50%, because the selection already saw the validation rows",
+              "An error, because noise cannot be cross-validated",
+              "Accuracy below 10%"
+            ],
+            "es": [
+              "Exactamente 50% de exactitud",
+              "Una exactitud muy por encima del 50%, porque la selección ya vio las filas de validación",
+              "Un error, porque el ruido no se puede validar",
+              "Una exactitud por debajo del 10%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Selection found features that happen to correlate with the noise labels in every row, including the validation rows. Selecting inside each training fold removes the leak, and accuracy falls to chance.",
+            "es": "La selección encontró variables que por casualidad se correlacionan con las etiquetas de ruido en todas las filas, incluidas las de validación. Seleccionar dentro de cada partición de entrenamiento elimina la fuga, y la exactitud cae al nivel del azar."
+          }
+        },
+        {
+          "question": {
+            "en": "A dataset has 5% positives. A model predicts 'negative' for everyone. Which metric exposes it best?",
+            "es": "Un conjunto de datos tiene 5% de positivos. Un modelo predice 'negativo' para todos. ¿Qué métrica lo deja mejor en evidencia?"
+          },
+          "options": {
+            "en": [
+              "Training loss",
+              "Accuracy",
+              "Recall (or PR-AUC) on the positive class",
+              "The number of features"
+            ],
+            "es": [
+              "La pérdida de entrenamiento",
+              "La exactitud",
+              "La exhaustividad (o PR-AUC) en la clase positiva",
+              "El número de variables"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Accuracy is 95% and looks great; recall on the positives is 0. PR-AUC summarises the whole precision-recall trade-off and its baseline equals the positive rate, 0.05.",
+            "es": "La exactitud es 95% y se ve muy bien; la exhaustividad en los positivos es 0. La PR-AUC resume todo el compromiso entre precisión y exhaustividad y su línea base es igual a la tasa de positivos, 0,05."
+          }
+        },
+        {
+          "question": {
+            "en": "Among cases where a model predicts 0.6, only 6% turn out positive. What is wrong?",
+            "es": "Entre los casos en que un modelo predice 0,6, solo el 6% resulta positivo. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "The model is badly calibrated: its scores overstate the probability",
+              "The model has perfect calibration",
+              "The model has no ranking ability at all",
+              "The test set is too large"
+            ],
+            "es": [
+              "El modelo está mal calibrado: sus puntajes exageran la probabilidad",
+              "El modelo tiene una calibración perfecta",
+              "El modelo no tiene ninguna capacidad de ordenar",
+              "El conjunto de prueba es demasiado grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Calibration compares predicted and observed frequencies. The model may still rank cases well (good AUC), but its probabilities need recalibrating, for example with prior correction or Platt scaling.",
+            "es": "La calibración compara las frecuencias predichas con las observadas. El modelo puede seguir ordenando bien los casos (buen AUC), pero sus probabilidades necesitan recalibrarse, por ejemplo con corrección del prior o escalado de Platt."
           }
         }
       ]

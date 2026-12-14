@@ -360,9 +360,9 @@ const ROUTE_PAGES = [
         route: '/machine-learning',
         filename: 'machine-learning.html',
         title: 'Machine Learning | CS Course Atlas',
-        description: 'Learn machine learning by writing every algorithm from scratch in plain Python: framing problems, train/validation/test splits, feature scaling and one-hot encoding, baselines, overfitting, linear regression with gradient descent and ridge, logistic regression, k-nearest neighbours, decision trees, precision, recall and ROC, class imbalance, k-means, cross-validation, grid search, ensembles and fairness.',
+        description: 'Learn machine learning by writing every algorithm from scratch in plain Python: train/validation/test splits, scaling, baselines, overfitting, linear and ridge regression with gradient descent, logistic regression, k-NN, precision, recall and ROC, k-means, cross-validation and fairness, then decision trees with entropy and pruning, bagging, random forests, gradient boosting, SVMs, the kernel trick and SMO, hierarchical clustering, PCA, Gaussian mixtures with EM, DBSCAN and anomaly detection, the bias-variance decomposition, lasso and elastic net, nested cross-validation, data leakage, imbalanced data, calibration and an end-to-end project.',
         heading: 'Machine Learning',
-        lead: 'From a framed question to a model you can trust.',
+        lead: 'From a framed question to ensembles, kernels and models you can trust.',
         moduleCategory: 'machine-learning'
     },
     {

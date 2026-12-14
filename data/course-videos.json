@@ -7508,6 +7508,166 @@
     }
    }
   },
+  "ml-trees-ensembles": {
+   "series": {
+    "id": "PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS",
+    "type": "playlist",
+    "title": "CORNELL CS4780 \"Machine Learning for Intelligent Systems\"",
+    "channel": "Kilian Weinberger"
+   },
+   "topics": {
+    "Entropy and Information Gain": {
+     "id": "YtebGVx-Fxw",
+     "type": "video",
+     "title": "Entropy (for data science) Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Regression Trees and Pruning": {
+     "id": "D0efHEJsfHo",
+     "type": "video",
+     "title": "How to Prune Regression Trees, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Bagging and Out-of-Bag Error": {
+     "id": "0LB1cy2sCXc",
+     "type": "video",
+     "title": "Machine Learning Lecture 30 \"Bagging\" -Cornell CS4780 SP17",
+     "channel": "Kilian Weinberger"
+    },
+    "Random Forests and Feature Importance": {
+     "id": "4EOCQJgqAOY",
+     "type": "video",
+     "title": "Machine Learning Lecture 31 \"Random Forests / Bagging\" -Cornell CS4780 SP17",
+     "channel": "Kilian Weinberger"
+    },
+    "Gradient Boosting": {
+     "id": "3CC4N4z3GJc",
+     "type": "video",
+     "title": "Gradient Boost Part 1 (of 4): Regression Main Ideas",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "ml-svm-kernels": {
+   "series": {
+    "id": "PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi",
+    "type": "playlist",
+    "title": "MIT 6.034 Artificial Intelligence, Fall 2010",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Maximum-Margin Classifiers": {
+     "id": "_PwhiWxHK8o",
+     "type": "video",
+     "title": "16. Learning: Support Vector Machines",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Hinge Loss and Soft Margins": {
+     "id": "FwYNPomeBBg",
+     "type": "video",
+     "title": "Machine Learning Lecture 15 \"(Linear) Support Vector Machines continued\" -Cornell CS4780 SP17",
+     "channel": "Kilian Weinberger"
+    },
+    "The Kernel Trick": {
+     "id": "Toet3EiSFcM",
+     "type": "video",
+     "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Kernel SVMs and SMO": {
+     "id": "RwF1esLCG4U",
+     "type": "video",
+     "title": "Machine Learning Lecture 24 \"Kernel Support Vector Machine\" -Cornell CS4780 SP17",
+     "channel": "Kilian Weinberger"
+    },
+    "Distance Metrics and the Curse of Dimensionality": {
+     "id": "BbYV8UfMJSA",
+     "type": "video",
+     "title": "Lecture 4 \"Curse of Dimensionality / Perceptron\" -Cornell CS4780 SP17",
+     "channel": "Kilian Weinberger"
+    }
+   }
+  },
+  "ml-unsupervised": {
+   "series": {
+    "id": "PLBv09BD7ez_6lYVoZ1RzVcOPIT5Lfjo0Y",
+    "type": "playlist",
+    "title": "Clustering Algorithms",
+    "channel": "Victor Lavrenko"
+   },
+   "topics": {
+    "k-Means++ and the Silhouette Score": {
+     "id": "_jg1UFoef1c",
+     "type": "video",
+     "title": "Silhouette Score for clustering Explained | Silhouette (clustering)- Validating Clustering Models",
+     "channel": "Unfold Data Science"
+    },
+    "Hierarchical Clustering": {
+     "id": "7xHsRkOdVwo",
+     "type": "video",
+     "title": "StatQuest: Hierarchical Clustering",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "PCA by Power Iteration": {
+     "id": "FgakZw6K1QQ",
+     "type": "video",
+     "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Gaussian Mixtures and EM": {
+     "id": "iQoXFmbXRJA",
+     "type": "video",
+     "title": "Expectation Maximization: how it works",
+     "channel": "Victor Lavrenko"
+    },
+    "Density-Based Clustering and Anomaly Detection": {
+     "id": "RDZUdRSDOok",
+     "type": "video",
+     "title": "Clustering with DBSCAN, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "ml-model-selection": {
+   "series": {
+    "id": "PLD63A284B7615313A",
+    "type": "playlist",
+    "title": "Machine Learning Course - CS 156",
+    "channel": "caltech"
+   },
+   "topics": {
+    "The Bias-Variance Decomposition": {
+     "id": "zrEyxfl2-a8",
+     "type": "video",
+     "title": "Lecture 08 - Bias-Variance Tradeoff",
+     "channel": "caltech"
+    },
+    "Regularisation in Depth": {
+     "id": "Xm2C_gTAl8c",
+     "type": "video",
+     "title": "Ridge vs Lasso Regression, Visualized!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Hyperparameter Search and Nested Cross-Validation": {
+     "id": "XXFLFWHP9Nc",
+     "type": "video",
+     "title": "11.5 Nested CV for Algorithm Selection (L11 Model Eval. Part 4)",
+     "channel": "Sebastian Raschka"
+    },
+    "Feature Engineering and Data Leakage": {
+     "id": "fE_25esn-5U",
+     "type": "video",
+     "title": "Data Leakage",
+     "channel": "Cynthia Rudin"
+    },
+    "Imbalanced Data and Calibration": {
+     "id": "AunotauS5yI",
+     "type": "video",
+     "title": "Probability Calibration : Data Science Concepts",
+     "channel": "ritvikmath"
+    }
+   }
+  },
   "ip-approach": {
    "series": {
     "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
