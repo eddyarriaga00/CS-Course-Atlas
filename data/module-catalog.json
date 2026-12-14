@@ -441,6 +441,10 @@
   "cry-integrity",
   "cry-public-key",
   "cry-protocols",
+  "cry-block-ciphers",
+  "cry-number-theory-rsa",
+  "cry-elliptic-curves",
+  "cry-advanced-protocols",
   "dl-foundations",
   "dl-training",
   "dl-architectures",
@@ -933,7 +937,11 @@
   "emb-interrupts-timing": "embedded-systems",
   "emb-rtos": "embedded-systems",
   "emb-signals-control": "embedded-systems",
-  "emb-low-power-reliability": "embedded-systems"
+  "emb-low-power-reliability": "embedded-systems",
+  "cry-block-ciphers": "cryptography",
+  "cry-number-theory-rsa": "cryptography",
+  "cry-elliptic-curves": "cryptography",
+  "cry-advanced-protocols": "cryptography"
  },
  "modules": [
   {
@@ -7372,6 +7380,74 @@
    "es": {
     "title": "Protocolos y criptografía en el mundo real",
     "description": "Cómo se combinan las primitivas en sistemas de los que depende la gente, y cómo fallan esos sistemas: un saludo de TLS 1.3 simulado con el calendario de claves HKDF real, hash de contraseñas y derivación de claves (sales, PBKDF2, scrypt y Argon2id), el secreto compartido de Shamir y los árboles de Merkle para repartir la confianza, compromisos con hash y de Pedersen con el protocolo de identificación de conocimiento cero de Schnorr, y la criptografía poscuántica (un esquema LWE de juguete) junto a las fallas clásicas del mundo real: mala aleatoriedad, canales laterales y reutilización de nonces."
+   }
+  },
+  {
+   "id": "cry-block-ciphers",
+   "title": "Block Ciphers in Depth: AES, Feistel and GCM",
+   "description": "The real AES-128 rebuilt round by round and checked against FIPS-197, the GF(2^8) arithmetic behind its S-box and MixColumns with differential and linear measurements, Feistel networks with the Luby-Rackoff round counts and the meet-in-the-middle attack that sank double DES, ECB, CBC and CTR checked against NIST SP 800-38A with CBC bit flipping, and AES-GCM from scratch with the nonce-reuse forgery that recovers its hash key.",
+   "difficulty": "advanced",
+   "topics": [
+    "AES Round by Round",
+    "Finite Field Arithmetic and the S-box",
+    "Feistel Networks and Meet-in-the-Middle",
+    "Modes on Real AES",
+    "GCM and Nonce Misuse"
+   ],
+   "es": {
+    "title": "Cifrados por bloques a fondo: AES, Feistel y GCM",
+    "description": "El AES-128 real reconstruido ronda por ronda y comprobado contra FIPS-197, la aritmética de GF(2^8) detrás de su caja S y de MixColumns con mediciones diferenciales y lineales, las redes de Feistel con los conteos de rondas de Luby-Rackoff y el ataque de encuentro a medio camino que hundió al doble DES, ECB, CBC y CTR comprobados contra NIST SP 800-38A con el volteo de bits en CBC, y AES-GCM desde cero con la falsificación por reutilizar el nonce que recupera su clave de hash."
+   }
+  },
+  {
+   "id": "cry-number-theory-rsa",
+   "title": "Number Theory and RSA in Depth",
+   "description": "The number theory under RSA and how real RSA deployments failed: the extended Euclidean algorithm, inverses, Euler and Carmichael functions, the Chinese remainder theorem with Garner recombination and the Hastad broadcast attack, square-and-multiply with simple power analysis, the Montgomery ladder and the Bellcore fault attack, Fermat and Miller-Rabin primality tests with Carmichael numbers and prime density, shared primes, Fermat factoring, Wiener and common-modulus attacks, and RSA-OAEP built from RFC 8017 and checked against OpenSSL.",
+   "difficulty": "advanced",
+   "topics": [
+    "Modular Arithmetic and Extended Euclid",
+    "Chinese Remainder Theorem",
+    "Fast Exponentiation and Side Channels",
+    "Primality Testing",
+    "Attacks on RSA Keys"
+   ],
+   "es": {
+    "title": "Teoría de números y RSA a fondo",
+    "description": "La teoría de números debajo de RSA y cómo fallaron implementaciones reales de RSA: el algoritmo de Euclides extendido, los inversos, las funciones de Euler y de Carmichael, el teorema chino del resto con la recombinación de Garner y el ataque de difusión de Hastad, elevar al cuadrado y multiplicar con análisis simple de consumo, la escalera de Montgomery y el ataque por fallos de Bellcore, las pruebas de primalidad de Fermat y Miller-Rabin con los números de Carmichael y la densidad de los primos, primos compartidos, factorización de Fermat, los ataques de Wiener y de módulo común, y RSA-OAEP construido a partir del RFC 8017 y comprobado contra OpenSSL."
+   }
+  },
+  {
+   "id": "cry-elliptic-curves",
+   "title": "Elliptic Curves in Depth: P-256, X25519 and Ed25519",
+   "description": "Elliptic-curve cryptography on the real curves: the group law and inversion-free Jacobian coordinates on NIST P-256 with point compression, Pollard rho, Pohlig-Hellman and an invalid-curve attack that show why prime-order groups and point validation matter, ECDSA with RFC 6979 deterministic nonces and the nonce failures that leaked real keys, X25519 with the Montgomery ladder and clamping checked against RFC 7748, and Ed25519 signatures checked against RFC 8032.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Group Law and Projective Coordinates",
+    "Discrete Logs and Invalid Curves",
+    "ECDSA and Nonce Failures",
+    "X25519 and the Montgomery Ladder",
+    "Ed25519 Signatures"
+   ],
+   "es": {
+    "title": "Curvas elípticas a fondo: P-256, X25519 y Ed25519",
+    "description": "Criptografía de curvas elípticas sobre las curvas reales: la ley de grupo y las coordenadas jacobianas sin inversiones en NIST P-256 con compresión de puntos, Pollard rho, Pohlig-Hellman y un ataque de curva inválida que muestran por qué importan los grupos de orden primo y la validación de puntos, ECDSA con los nonces deterministas del RFC 6979 y las fallas de nonce que filtraron claves reales, X25519 con la escalera de Montgomery y el recorte de la clave comprobado contra el RFC 7748, y las firmas Ed25519 comprobadas contra el RFC 8032."
+   }
+  },
+  {
+   "id": "cry-advanced-protocols",
+   "title": "Advanced Protocols and Post-Quantum Cryptography",
+   "description": "How modern protocols are built and attacked: authenticated key exchange with identity misbinding, SIGMA and forward secrecy, the TLS 1.3 key schedule checked value by value against the RFC 8448 trace with resumption and downgrade protection, sigma protocols beyond Schnorr (Chaum-Pedersen, CDS OR-proofs for encrypted votes and the weak Fiat-Shamir trap), Feldman verifiable secret sharing, proactive refresh and threshold Schnorr signing, lattices and a toy ML-KEM with the Fujisaki-Okamoto transform, and a capstone end-to-end encrypted messenger with X3DH and the Double Ratchet.",
+   "difficulty": "advanced",
+   "topics": [
+    "Authenticated Key Exchange",
+    "TLS 1.3 Key Schedule in Depth",
+    "Sigma Protocols and OR-Proofs",
+    "Verifiable and Threshold Secret Sharing",
+    "Lattices and ML-KEM"
+   ],
+   "es": {
+    "title": "Protocolos avanzados y criptografía poscuántica",
+    "description": "Cómo se construyen y se atacan los protocolos modernos: intercambio de claves autenticado con vinculación errónea de identidad, SIGMA y secreto hacia adelante, el calendario de claves de TLS 1.3 comprobado valor por valor contra la traza del RFC 8448 con reanudación y protección contra degradación, protocolos sigma más allá de Schnorr (Chaum-Pedersen, pruebas OR de CDS para votos cifrados y la trampa del Fiat-Shamir débil), secreto compartido verificable de Feldman, renovación proactiva y firmas de Schnorr con umbral, retículos y un ML-KEM de juguete con la transformación de Fujisaki-Okamoto, y un proyecto final: un mensajero cifrado de extremo a extremo con X3DH y el Double Ratchet."
    }
   },
   {

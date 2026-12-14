@@ -14944,6 +14944,142 @@
     }
    }
   },
+  "cry-block-ciphers": {
+   "topics": {
+    "AES Round by Round": {
+     "id": "NHuibtoL_qk",
+     "type": "video",
+     "title": "Lecture 8: Advanced Encryption Standard (AES) by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "Finite Field Arithmetic and the S-box": {
+     "id": "x1v2tX4_dkQ",
+     "type": "video",
+     "title": "Lecture 7: Introduction to Galois Fields for the AES by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "Feistel Networks and Meet-in-the-Middle": {
+     "id": "FGhj3CGxl8I",
+     "type": "video",
+     "title": "Feistel Cipher - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Modes on Real AES": {
+     "id": "4FBgb2uobWI",
+     "type": "video",
+     "title": "Lecture 9: Modes of Operation for Block Ciphers by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "GCM and Nonce Misuse": {
+     "id": "g_eY7JXOc8U",
+     "type": "video",
+     "title": "What is GCM? Galois Counter Mode (of operation) (usually seen as AES-GCM)",
+     "channel": "David Wong"
+    }
+   }
+  },
+  "cry-number-theory-rsa": {
+   "topics": {
+    "Modular Arithmetic and Extended Euclid": {
+     "id": "lq285DDdmtw",
+     "type": "video",
+     "title": "Extended Euclidean Algorithm (Solved Example 1)",
+     "channel": "Neso Academy"
+    },
+    "Chinese Remainder Theorem": {
+     "id": "e8DtzQkjOMQ",
+     "type": "video",
+     "title": "The Chinese Remainder Theorem (Solved Example 1)",
+     "channel": "Neso Academy"
+    },
+    "Fast Exponentiation and Side Channels": {
+     "id": "bFfyROX7V0s",
+     "type": "video",
+     "title": "RSA Power Analysis Side-Channel Attack - rhme2",
+     "channel": "LiveOverflow"
+    },
+    "Primality Testing": {
+     "id": "8i0UnX7Snkc",
+     "type": "video",
+     "title": "Testing for Primality (Miller-Rabin Test)",
+     "channel": "Neso Academy"
+    },
+    "Attacks on RSA Keys": {
+     "id": "-ShwJqAalOk",
+     "type": "video",
+     "title": "Breaking RSA - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cry-elliptic-curves": {
+   "topics": {
+    "The Group Law and Projective Coordinates": {
+     "id": "vnpZXJL6QCQ",
+     "type": "video",
+     "title": "Lecture 16: Introduction to Elliptic Curves by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "Discrete Logs and Invalid Curves": {
+     "id": "zTt4gvuQ6sY",
+     "type": "video",
+     "title": "Lecture 17: Elliptic Curve Cryptography (ECC) by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "ECDSA and Nonce Failures": {
+     "id": "OWv9c0mlppI",
+     "type": "video",
+     "title": "Attacking ECDSA with Not Random Keys: The Sony PlayStation 3 Hack",
+     "channel": "Sefik Ilkin Serengil"
+    },
+    "X25519 and the Montgomery Ladder": {
+     "id": "oubWLERyrYw",
+     "type": "video",
+     "title": "Curve25519 Introduction",
+     "channel": "Cry.College"
+    },
+    "Ed25519 Signatures": {
+     "id": "rPIpiH3X138",
+     "type": "video",
+     "title": "Curve Ed25519",
+     "channel": "Cry.College"
+    }
+   }
+  },
+  "cry-advanced-protocols": {
+   "topics": {
+    "Authenticated Key Exchange": {
+     "id": "UDyRrlCLhp0",
+     "type": "video",
+     "title": "Diffie-Hellman Key Exchange and Forward Secrecy",
+     "channel": "Practical Networking"
+    },
+    "TLS 1.3 Key Schedule in Depth": {
+     "id": "JA0vaIb4158",
+     "type": "video",
+     "title": "TLS 1.3 Handshake - many CHANGES from prior versions!",
+     "channel": "Practical Networking"
+    },
+    "Sigma Protocols and OR-Proofs": {
+     "id": "bh0hBwxOiVI",
+     "type": "video",
+     "title": "Sigma Protocols - Michele Orrú",
+     "channel": "ZKProof Standards"
+    },
+    "Verifiable and Threshold Secret Sharing": {
+     "id": "ReN0kMzDFro",
+     "type": "video",
+     "title": "FROST: Flexible Round-Optimized Schnorr Threshold Signatures - Chelsea Komlo",
+     "channel": "UCL Information Security Research Group"
+    },
+    "Lattices and ML-KEM": {
+     "id": "QDdOoYdb748",
+     "type": "video",
+     "title": "Lattice-based cryptography: The tricky math of dots",
+     "channel": "Chalk Talk"
+    }
+   }
+  },
   "dl-foundations": {
    "series": {
     "id": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",

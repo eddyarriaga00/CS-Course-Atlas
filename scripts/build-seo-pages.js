@@ -585,9 +585,9 @@ const ROUTE_PAGES = [
         route: '/cryptography',
         filename: 'cryptography.html',
         title: 'Cryptography | CS Course Atlas',
-        description: 'Learn cryptography by building it from scratch in Python: Kerckhoffs\'s principle, the one-time pad and perfect secrecy, semantic security and IND-CPA games, block ciphers, SPNs and AES, ECB, CBC and CTR modes and nonce reuse, hash functions and the birthday bound, length extension and HMAC, authenticated encryption, AES-GCM and padding-oracle attacks, discrete logarithms, Diffie-Hellman, RSA with OAEP and the CRT, Schnorr signatures, elliptic curves, the TLS 1.3 handshake, password hashing with PBKDF2 and Argon2, Shamir secret sharing, Merkle trees, commitments, zero-knowledge proofs and post-quantum cryptography.',
+        description: 'Learn cryptography by building it from scratch in Python: Kerckhoffs\'s principle, the one-time pad and perfect secrecy, semantic security and IND-CPA games, block ciphers, SPNs and AES, ECB, CBC and CTR modes and nonce reuse, hash functions and the birthday bound, length extension and HMAC, authenticated encryption, AES-GCM and padding-oracle attacks, discrete logarithms, Diffie-Hellman, RSA with OAEP and the CRT, Schnorr signatures, elliptic curves, the TLS 1.3 handshake, password hashing with PBKDF2 and Argon2, Shamir secret sharing, Merkle trees, commitments, zero-knowledge proofs and post-quantum cryptography; then AES-128 round by round and AES-GCM against FIPS and NIST test vectors, Feistel networks and meet-in-the-middle, the number theory and real-world attacks behind RSA, side channels, P-256, ECDSA, X25519 and Ed25519 against their RFCs, authenticated key exchange, the TLS 1.3 key schedule against RFC 8448, OR-proofs, threshold signatures, ML-KEM and an end-to-end encrypted messenger with the Double Ratchet.',
         heading: 'Cryptography',
-        lead: 'How secrets are kept and how real systems break: from perfect secrecy to TLS 1.3, built from scratch on toy parameters.',
+        lead: 'How secrets are kept and how real systems break: from perfect secrecy to AES-GCM, X25519, TLS 1.3 and post-quantum ML-KEM, built from scratch and checked against the standards.',
         moduleCategory: 'cryptography'
     },
     {

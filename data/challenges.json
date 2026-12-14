@@ -70947,6 +70947,72 @@
      "True"
     ]
    ]
+  },
+  {
+   "id": "cry-nonce-collision",
+   "title": {
+    "en": "Probability of a nonce collision",
+    "es": "Probabilidad de una colisión de nonces"
+   },
+   "prompt": {
+    "en": "Write `collision_probability(q, bits)` that returns the birthday approximation of the probability that q random nonces of `bits` bits contain a repeat: 1 - exp(-q(q-1) / 2^(bits+1)). Compute it as `-math.expm1(-x)` so tiny probabilities do not round to 0, and return the float; the tests round it.",
+    "es": "Escribe `collision_probability(q, bits)` que devuelva la aproximación del cumpleaños para la probabilidad de que q nonces aleatorios de `bits` bits tengan una repetición: 1 - exp(-q(q-1) / 2^(bits+1)). Calcúlala como `-math.expm1(-x)` para que las probabilidades diminutas no se redondeen a 0, y devuelve el valor de punto flotante; las pruebas lo redondean."
+   },
+   "starter": "import math\n\ndef collision_probability(q, bits):\n    return q * q / 2 ** bits  # TODO: use the birthday formula 1 - exp(-q(q-1)/2^(bits+1))\n",
+   "solution": "import math\n\ndef collision_probability(q, bits):\n    x = q * (q - 1) / 2 ** (bits + 1)\n    return -math.expm1(-x)\n",
+   "hint": {
+    "en": "x = q * (q - 1) / 2 ** (bits + 1); the answer is `-math.expm1(-x)`, which equals 1 - exp(-x) but stays accurate when x is tiny.",
+    "es": "x = q * (q - 1) / 2 ** (bits + 1); la respuesta es `-math.expm1(-x)`, que es igual a 1 - exp(-x) pero sigue siendo precisa cuando x es diminuto."
+   },
+   "tests": [
+    [
+     "round(collision_probability(2 ** 16, 32), 3)",
+     "0.393"
+    ],
+    [
+     "round(collision_probability(77163, 32), 2)",
+     "0.5"
+    ],
+    [
+     "collision_probability(2 ** 32, 96) < 1e-9",
+     "True"
+    ],
+    [
+     "collision_probability(1, 8)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-crib-drag",
+   "title": {
+    "en": "Crib dragging over a two-time pad",
+    "es": "Arrastrar una palabra probable sobre una libreta usada dos veces"
+   },
+   "prompt": {
+    "en": "`x` is c1 XOR c2 for two messages encrypted with the same pad. Write `crib_positions(x, crib)` that returns every position i (0 <= i <= len(x) - len(crib)) where XORing `crib` into x[i:i+len(crib)] gives only letters and spaces (`ch.isalpha() or ch == ' '` for each decoded character).",
+    "es": "`x` es c1 XOR c2 para dos mensajes cifrados con la misma libreta. Escribe `crib_positions(x, crib)` que devuelva cada posición i (0 <= i <= len(x) - len(crib)) donde hacer XOR de `crib` con x[i:i+len(crib)] dé solo letras y espacios (`ch.isalpha() or ch == ' '` para cada carácter decodificado)."
+   },
+   "starter": "def crib_positions(x, crib):\n    hits = []\n    for i in range(len(x) - len(crib)):  # TODO: off by one, and nothing is checked yet\n        hits.append(i)\n    return hits\n",
+   "solution": "def crib_positions(x, crib):\n    hits = []\n    for i in range(len(x) - len(crib) + 1):\n        piece = bytes(a ^ b for a, b in zip(x[i:i + len(crib)], crib))\n        if all(chr(c).isalpha() or chr(c) == ' ' for c in piece):\n            hits.append(i)\n    return hits\n",
+   "hint": {
+    "en": "Loop to `len(x) - len(crib) + 1`, XOR the slice with the crib, and keep i when every resulting character is a letter or a space.",
+    "es": "Recorre hasta `len(x) - len(crib) + 1`, haz XOR del trozo con la palabra probable y quédate con i cuando todos los caracteres resultantes sean letras o espacios."
+   },
+   "tests": [
+    [
+     "crib_positions(bytes(a ^ b for a, b in zip(b'attack the east gate', b'meet me at the river')), b'the ')",
+     "[1, 7, 11]"
+    ],
+    [
+     "crib_positions(bytes(4), b'ab')",
+     "[0, 1, 2]"
+    ],
+    [
+     "crib_positions(bytes([1, 2, 3]), b'!!!!')",
+     "[]"
+    ]
+   ]
   }
  ],
  "cry-integrity": [
@@ -71109,6 +71175,68 @@
      "(512).to_bytes(8, 'big')"
     ]
    ]
+  },
+  {
+   "id": "cry-hmac-by-hand",
+   "title": {
+    "en": "HMAC-SHA256 from its definition",
+    "es": "HMAC-SHA256 a partir de su definición"
+   },
+   "prompt": {
+    "en": "Write `hmac_sha256(key, msg)` without the `hmac` module: if the key is longer than 64 bytes replace it by its SHA-256 digest, pad it with zero bytes to 64, and return SHA-256((key XOR opad) + SHA-256((key XOR ipad) + msg)) as bytes, with ipad = 0x36 and opad = 0x5c repeated.",
+    "es": "Escribe `hmac_sha256(key, msg)` sin el módulo `hmac`: si la clave mide más de 64 bytes reemplázala por su resumen SHA-256, rellénala con bytes cero hasta 64 y devuelve SHA-256((clave XOR opad) + SHA-256((clave XOR ipad) + msg)) como bytes, con ipad = 0x36 y opad = 0x5c repetidos."
+   },
+   "starter": "import hashlib\n\ndef hmac_sha256(key, msg):\n    key = key.ljust(64, b'\\x00')\n    inner = hashlib.sha256(bytes(k ^ 0x36 for k in key) + msg).digest()\n    return hashlib.sha256(bytes(k ^ 0x36 for k in key) + inner).digest()  # TODO: outer pad and long keys\n",
+   "solution": "import hashlib\n\ndef hmac_sha256(key, msg):\n    if len(key) > 64:\n        key = hashlib.sha256(key).digest()\n    key = key.ljust(64, b'\\x00')\n    inner = hashlib.sha256(bytes(k ^ 0x36 for k in key) + msg).digest()\n    return hashlib.sha256(bytes(k ^ 0x5c for k in key) + inner).digest()\n",
+   "hint": {
+    "en": "Two different pads are the whole point: ipad (0x36) for the inner hash and opad (0x5c) for the outer one. Hash keys longer than the 64-byte block first.",
+    "es": "Los dos rellenos distintos son la clave de todo: ipad (0x36) para el hash interno y opad (0x5c) para el externo. Primero aplica el hash a las claves más largas que el bloque de 64 bytes."
+   },
+   "tests": [
+    [
+     "hmac_sha256(b'key', b'The quick brown fox jumps over the lazy dog').hex()",
+     "'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8'"
+    ],
+    [
+     "hmac_sha256(b'k' * 100, b'msg') == __import__('hmac').new(b'k' * 100, b'msg', 'sha256').digest()",
+     "True"
+    ],
+    [
+     "hmac_sha256(b'', b'') == __import__('hmac').new(b'', b'', 'sha256').digest()",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-truncated-collision",
+   "title": {
+    "en": "Find a collision in a truncated hash",
+    "es": "Encontrar una colisión en un hash truncado"
+   },
+   "prompt": {
+    "en": "Write `find_collision(bits)` that hashes `str(i).encode()` for i = 0, 1, 2, ... with SHA-256, keeps the top `bits` bits of each digest (`int.from_bytes(d, 'big') >> (256 - bits)`) in a dictionary, and returns the first pair `(earlier_message, new_message)` whose truncated values are equal.",
+    "es": "Escribe `find_collision(bits)` que calcule SHA-256 de `str(i).encode()` para i = 0, 1, 2, ..., guarde los `bits` bits más altos de cada resumen (`int.from_bytes(d, 'big') >> (256 - bits)`) en un diccionario y devuelva el primer par `(mensaje_anterior, mensaje_nuevo)` cuyos valores truncados sean iguales."
+   },
+   "starter": "import hashlib\n\ndef find_collision(bits):\n    seen = {}\n    i = 0\n    while True:\n        m = str(i).encode()\n        v = int.from_bytes(hashlib.sha256(m).digest(), 'big') >> (256 - bits)\n        seen[v] = m  # TODO: check for an earlier message with the same value first\n        if v in seen:\n            return seen[v], m\n        i += 1\n",
+   "solution": "import hashlib\n\ndef find_collision(bits):\n    seen = {}\n    i = 0\n    while True:\n        m = str(i).encode()\n        v = int.from_bytes(hashlib.sha256(m).digest(), 'big') >> (256 - bits)\n        if v in seen:\n            return seen[v], m\n        seen[v] = m\n        i += 1\n",
+   "hint": {
+    "en": "Look the value up before storing the new message; otherwise every message 'collides' with itself.",
+    "es": "Busca el valor antes de guardar el mensaje nuevo; si no, cada mensaje 'choca' consigo mismo."
+   },
+   "tests": [
+    [
+     "(lambda a, b: a != b and __import__('hashlib').sha256(a).digest()[:2] == __import__('hashlib').sha256(b).digest()[:2])(*find_collision(16))",
+     "True"
+    ],
+    [
+     "find_collision(16)[1]",
+     "b'251'"
+    ],
+    [
+     "find_collision(20)[1]",
+     "b'1877'"
+    ]
+   ]
   }
  ],
  "cry-public-key": [
@@ -71253,6 +71381,80 @@
     [
      "crt_decrypt(pow(3000, 17, 61 * 53), 61, 53, 413)",
      "pow(pow(3000, 17, 61 * 53), 413, 61 * 53)"
+    ]
+   ]
+  },
+  {
+   "id": "cry-bsgs",
+   "title": {
+    "en": "Baby-step giant-step",
+    "es": "Paso de bebé, paso de gigante"
+   },
+   "prompt": {
+    "en": "Write `bsgs(g, h, p, n)` that returns the x in range(n) with pow(g, x, p) == h, where g has order n modulo the prime p. Use m = ceil(sqrt(n)) (`math.isqrt(n - 1) + 1`): store g^j for j < m in a dict, then for i = 0, 1, ... check whether h * (g^-m)^i is in the table.",
+    "es": "Escribe `bsgs(g, h, p, n)` que devuelva el x en range(n) con pow(g, x, p) == h, donde g tiene orden n módulo el primo p. Usa m = techo(sqrt(n)) (`math.isqrt(n - 1) + 1`): guarda g^j para j < m en un diccionario y luego, para i = 0, 1, ..., revisa si h * (g^-m)^i está en la tabla."
+   },
+   "starter": "import math\n\ndef bsgs(g, h, p, n):\n    for x in range(n):  # TODO: this is brute force; build the baby-step table instead\n        if pow(g, x, p) == h:\n            return x + 1\n",
+   "solution": "import math\n\ndef bsgs(g, h, p, n):\n    m = math.isqrt(n - 1) + 1\n    table = {}\n    e = 1\n    for j in range(m):\n        table.setdefault(e, j)\n        e = e * g % p\n    step = pow(g, -m, p)\n    gamma = h % p\n    for i in range(m + 1):\n        if gamma in table:\n            return (i * m + table[gamma]) % n\n        gamma = gamma * step % p\n",
+   "hint": {
+    "en": "x = i*m + j where g^j = h * g^(-i*m). `pow(g, -m, p)` gives g^(-m); multiply gamma by it each giant step and look gamma up among the baby steps.",
+    "es": "x = i*m + j donde g^j = h * g^(-i*m). `pow(g, -m, p)` da g^(-m); multiplica gamma por ese valor en cada paso de gigante y busca gamma entre los pasos de bebé."
+   },
+   "tests": [
+    [
+     "bsgs(4, 8, 23, 11)",
+     "7"
+    ],
+    [
+     "bsgs(2, pow(2, 777, 1019), 1019, 1018)",
+     "777"
+    ],
+    [
+     "bsgs(5, pow(5, 123456, 1000003), 1000003, 1000002)",
+     "123456"
+    ],
+    [
+     "bsgs(3, 1, 7, 6)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-dh-validate",
+   "title": {
+    "en": "Validate a Diffie-Hellman public value",
+    "es": "Validar un valor público de Diffie-Hellman"
+   },
+   "prompt": {
+    "en": "In a safe-prime group p = 2q + 1 where keys live in the subgroup of prime order q, write `valid_public(y, p, q)` that returns `True` only if 1 < y < p - 1 and y^q = 1 mod p.",
+    "es": "En un grupo de primo seguro p = 2q + 1 donde las claves viven en el subgrupo de orden primo q, escribe `valid_public(y, p, q)` que devuelva `True` solo si 1 < y < p - 1 y y^q = 1 mod p."
+   },
+   "starter": "def valid_public(y, p, q):\n    return 0 < y < p  # TODO: exclude 1 and p - 1 and check the subgroup\n",
+   "solution": "def valid_public(y, p, q):\n    return 1 < y < p - 1 and pow(y, q, p) == 1\n",
+   "hint": {
+    "en": "1 and p - 1 have order 1 and 2 and would force a predictable shared secret; `pow(y, q, p) == 1` checks membership in the order-q subgroup.",
+    "es": "1 y p - 1 tienen orden 1 y 2 y forzarían un secreto compartido predecible; `pow(y, q, p) == 1` comprueba la pertenencia al subgrupo de orden q."
+   },
+   "tests": [
+    [
+     "valid_public(4, 23, 11)",
+     "True"
+    ],
+    [
+     "valid_public(5, 23, 11)",
+     "False"
+    ],
+    [
+     "valid_public(22, 23, 11)",
+     "False"
+    ],
+    [
+     "valid_public(1, 23, 11)",
+     "False"
+    ],
+    [
+     "valid_public(23, 23, 11)",
+     "False"
     ]
    ]
   }
@@ -71403,6 +71605,924 @@
     [
      "accept(23, 4, 8, 13, 3, 1)",
      "False"
+    ]
+   ]
+  },
+  {
+   "id": "cry-hkdf",
+   "title": {
+    "en": "HKDF from RFC 5869",
+    "es": "HKDF del RFC 5869"
+   },
+   "prompt": {
+    "en": "Write `hkdf(salt, ikm, info, length)` with SHA-256: PRK = HMAC(salt, ikm); then T(1) = HMAC(PRK, info + b'\\x01'), T(i) = HMAC(PRK, T(i-1) + info + bytes([i])), and return the first `length` bytes of T(1) + T(2) + ... The test uses RFC 5869 test case 1.",
+    "es": "Escribe `hkdf(salt, ikm, info, length)` con SHA-256: PRK = HMAC(salt, ikm); luego T(1) = HMAC(PRK, info + b'\\x01'), T(i) = HMAC(PRK, T(i-1) + info + bytes([i])), y devuelve los primeros `length` bytes de T(1) + T(2) + ... La prueba usa el caso de prueba 1 del RFC 5869."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef hkdf(salt, ikm, info, length):\n    prk = hmac.new(salt, ikm, hashlib.sha256).digest()\n    return hmac.new(prk, info + b'\\x01', hashlib.sha256).digest()[:length]  # TODO: more blocks\n",
+   "solution": "import hashlib\nimport hmac\n\ndef hkdf(salt, ikm, info, length):\n    prk = hmac.new(salt, ikm, hashlib.sha256).digest()\n    out, block, i = b'', b'', 1\n    while len(out) < length:\n        block = hmac.new(prk, block + info + bytes([i]), hashlib.sha256).digest()\n        out, i = out + block, i + 1\n    return out[:length]\n",
+   "hint": {
+    "en": "Each block is HMAC(PRK, previous block + info + counter byte), starting with an empty previous block and counter 1; loop until you have `length` bytes.",
+    "es": "Cada bloque es HMAC(PRK, bloque anterior + info + byte contador), empezando con un bloque anterior vacío y el contador en 1; repite hasta tener `length` bytes."
+   },
+   "tests": [
+    [
+     "hkdf(bytes(range(13)), b'\\x0b' * 22, bytes(range(0xf0, 0xfa)), 42).hex()",
+     "'3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865'"
+    ],
+    [
+     "len(hkdf(b'', b'secret', b'', 100))",
+     "100"
+    ],
+    [
+     "hkdf(b's', b'k', b'enc', 16) != hkdf(b's', b'k', b'mac', 16)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-lwe-decrypt",
+   "title": {
+    "en": "Decrypt one LWE bit",
+    "es": "Descifrar un bit LWE"
+   },
+   "prompt": {
+    "en": "In a toy LWE scheme a bit is encrypted as (a, b) with b = <a, s> + e + bit * (q // 2) mod q and small noise e. Write `lwe_decrypt(a, b, s, q)` that computes d = (b - <a, s>) mod q and returns 1 if q/4 < d < 3q/4, else 0.",
+    "es": "En un esquema LWE de juguete un bit se cifra como (a, b) con b = <a, s> + e + bit * (q // 2) mod q y un ruido e pequeño. Escribe `lwe_decrypt(a, b, s, q)` que calcule d = (b - <a, s>) mod q y devuelva 1 si q/4 < d < 3q/4, y 0 si no."
+   },
+   "starter": "def lwe_decrypt(a, b, s, q):\n    d = (b - sum(x * y for x, y in zip(a, s))) % q\n    return 1 if d > q // 2 else 0  # TODO: values near q are noise around 0\n",
+   "solution": "def lwe_decrypt(a, b, s, q):\n    d = (b - sum(x * y for x, y in zip(a, s))) % q\n    return 1 if q / 4 < d < 3 * q / 4 else 0\n",
+   "hint": {
+    "en": "Noise can push an encryption of 0 slightly below 0, which wraps around to just under q, so test for the middle band (q/4, 3q/4) instead of comparing with q/2.",
+    "es": "El ruido puede llevar un cifrado de 0 un poco por debajo de 0, lo que da la vuelta hasta justo debajo de q, así que revisa la franja del medio (q/4, 3q/4) en lugar de comparar con q/2."
+   },
+   "tests": [
+    [
+     "lwe_decrypt([1, 2, 3], (1 * 5 + 2 * 6 + 3 * 7 + 2 + 1664) % 3329, [5, 6, 7], 3329)",
+     "1"
+    ],
+    [
+     "lwe_decrypt([1, 2, 3], (1 * 5 + 2 * 6 + 3 * 7 - 3) % 3329, [5, 6, 7], 3329)",
+     "0"
+    ],
+    [
+     "lwe_decrypt([100, 200], (100 * 9 + 200 * 4 + 4) % 3329, [9, 4], 3329)",
+     "0"
+    ],
+    [
+     "lwe_decrypt([7], (7 * 11 - 5 + 1664) % 3329, [11], 3329)",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cry-block-ciphers": [
+  {
+   "id": "cry-gf-mul",
+   "title": {
+    "en": "Multiply in GF(2^8)",
+    "es": "Multiplicar en GF(2^8)"
+   },
+   "prompt": {
+    "en": "Write `gmul(a, b)` that multiplies two bytes in the AES field GF(2^8): for each set bit of `b` XOR the current `a` into the result, then double `a` (shift left by one and, if bit 8 became set, XOR with `0x11B`). FIPS-197 gives {57} * {83} = {c1}.",
+    "es": "Escribe `gmul(a, b)` que multiplique dos bytes en el cuerpo GF(2^8) de AES: por cada bit encendido de `b` haz XOR del `a` actual en el resultado, y luego duplica `a` (desplaza una posición a la izquierda y, si se encendió el bit 8, haz XOR con `0x11B`). FIPS-197 da {57} * {83} = {c1}."
+   },
+   "starter": "def gmul(a, b):\n    result = 0\n    while b:\n        if b & 1:\n            result ^= a\n        a = (a << 1) & 0xFF  # TODO: reduce instead of just cutting off the top bit\n        b >>= 1\n    return result\n",
+   "solution": "def gmul(a, b):\n    result = 0\n    while b:\n        if b & 1:\n            result ^= a\n        a <<= 1\n        if a & 0x100:\n            a ^= 0x11B\n        b >>= 1\n    return result\n",
+   "hint": {
+    "en": "Keep the shifted value as an integer, then test `a & 0x100`; when it is set, `a ^= 0x11B` reduces by x^8 + x^4 + x^3 + x + 1 and clears bit 8.",
+    "es": "Guarda el valor desplazado como entero y luego revisa `a & 0x100`; si está encendido, `a ^= 0x11B` reduce módulo x^8 + x^4 + x^3 + x + 1 y apaga el bit 8."
+   },
+   "tests": [
+    [
+     "gmul(0x57, 0x83)",
+     "0xc1"
+    ],
+    [
+     "gmul(0x57, 0x13)",
+     "0xfe"
+    ],
+    [
+     "gmul(0x80, 2)",
+     "0x1b"
+    ],
+    [
+     "gmul(0x53, 0xca)",
+     "1"
+    ],
+    [
+     "gmul(0, 0xab)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-shift-rows",
+   "title": {
+    "en": "ShiftRows on a column-order state",
+    "es": "ShiftRows sobre un estado por columnas"
+   },
+   "prompt": {
+    "en": "The AES state is a list of 16 bytes in column order: `s[4*c + r]` is row r, column c. Write `shift_rows(s)` that returns a new list where row r is rotated left by r positions (row 0 unchanged).",
+    "es": "El estado de AES es una lista de 16 bytes en orden de columnas: `s[4*c + r]` es la fila r, columna c. Escribe `shift_rows(s)` que devuelva una lista nueva donde la fila r esté rotada r posiciones a la izquierda (la fila 0 no cambia)."
+   },
+   "starter": "def shift_rows(s):\n    # TODO: this rotates the columns, not the rows\n    return s[4:] + s[:4]\n",
+   "solution": "def shift_rows(s):\n    return [s[4 * ((c + r) % 4) + r] for c in range(4) for r in range(4)]\n",
+   "hint": {
+    "en": "The new byte at row r, column c comes from row r, column (c + r) % 4, i.e. index `4 * ((c + r) % 4) + r`. Build the list with c in the outer loop so the result stays in column order.",
+    "es": "El nuevo byte en la fila r, columna c viene de la fila r, columna (c + r) % 4, es decir, del índice `4 * ((c + r) % 4) + r`. Arma la lista con c en el bucle externo para que el resultado siga en orden de columnas."
+   },
+   "tests": [
+    [
+     "shift_rows(list(range(16)))",
+     "[0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12, 1, 6, 11]"
+    ],
+    [
+     "shift_rows([7] * 16)",
+     "[7] * 16"
+    ],
+    [
+     "bytes(shift_rows(list(bytes.fromhex('d42711aee0bf98f1b8b45de51e415230')))).hex()",
+     "'d4bf5d30e0b452aeb84111f11e2798e5'"
+    ]
+   ]
+  },
+  {
+   "id": "cry-feistel-decrypt",
+   "title": {
+    "en": "Decrypt a Feistel network",
+    "es": "Descifrar una red de Feistel"
+   },
+   "prompt": {
+    "en": "The starter defines a round function `F(k, i, half)` on 8-bit halves and `encrypt(key, block, rounds)` that maps (L, R) to (R, L ^ F(key, i, R)) for i = 0, 1, ... Write `decrypt(key, block, rounds)` that inverts it for a 16-bit block (left half in the high byte).",
+    "es": "El código inicial define una función de ronda `F(k, i, half)` sobre mitades de 8 bits y `encrypt(key, block, rounds)` que lleva (L, R) a (R, L ^ F(key, i, R)) para i = 0, 1, ... Escribe `decrypt(key, block, rounds)` que lo invierta para un bloque de 16 bits (la mitad izquierda en el byte alto)."
+   },
+   "starter": "import hashlib\n\ndef F(k, i, half):\n    return hashlib.sha256(bytes([k, i, half])).digest()[0]\n\ndef encrypt(key, block, rounds=4):\n    L, R = block >> 8, block & 0xFF\n    for i in range(rounds):\n        L, R = R, L ^ F(key, i, R)\n    return (L << 8) | R\n\ndef decrypt(key, block, rounds=4):\n    L, R = block >> 8, block & 0xFF\n    for i in range(rounds):  # TODO: wrong order and wrong update\n        L, R = R, L ^ F(key, i, R)\n    return (L << 8) | R\n",
+   "solution": "import hashlib\n\ndef F(k, i, half):\n    return hashlib.sha256(bytes([k, i, half])).digest()[0]\n\ndef encrypt(key, block, rounds=4):\n    L, R = block >> 8, block & 0xFF\n    for i in range(rounds):\n        L, R = R, L ^ F(key, i, R)\n    return (L << 8) | R\n\ndef decrypt(key, block, rounds=4):\n    L, R = block >> 8, block & 0xFF\n    for i in reversed(range(rounds)):\n        L, R = R ^ F(key, i, L), L\n    return (L << 8) | R\n",
+   "hint": {
+    "en": "Undo the rounds from last to first. After a round, the new L is the old R, so the old R = L and the old L = R ^ F(key, i, L).",
+    "es": "Deshaz las rondas de la última a la primera. Tras una ronda, la nueva L es la vieja R, así que la vieja R = L y la vieja L = R ^ F(key, i, L)."
+   },
+   "tests": [
+    [
+     "decrypt(7, encrypt(7, 0x4142))",
+     "0x4142"
+    ],
+    [
+     "decrypt(200, encrypt(200, 0xBEEF, 3), 3)",
+     "0xBEEF"
+    ],
+    [
+     "all(decrypt(9, encrypt(9, b, 5), 5) == b for b in range(0, 65536, 997))",
+     "True"
+    ],
+    [
+     "decrypt(1, 0x1234, 0)",
+     "0x1234"
+    ]
+   ]
+  },
+  {
+   "id": "cry-cbc-flip",
+   "title": {
+    "en": "Forge a CBC plaintext by bit flipping",
+    "es": "Falsificar un texto CBC volteando bits"
+   },
+   "prompt": {
+    "en": "Write `cbc_flip(ct, block, known, wanted)` for 16-byte blocks: `ct` is a CBC ciphertext (bytes, without the IV), `known` is the current plaintext of block number `block` (block >= 1) and `wanted` the plaintext you want there. Return a new ciphertext where block `block - 1` is XORed with `known XOR wanted`, so that block decrypts to `wanted`.",
+    "es": "Escribe `cbc_flip(ct, block, known, wanted)` para bloques de 16 bytes: `ct` es un texto cifrado CBC (bytes, sin el IV), `known` es el texto en claro actual del bloque número `block` (block >= 1) y `wanted` el texto que quieres allí. Devuelve un texto cifrado nuevo donde el bloque `block - 1` tenga XOR con `known XOR wanted`, para que ese bloque se descifre como `wanted`."
+   },
+   "starter": "def cbc_flip(ct, block, known, wanted):\n    out = bytearray(ct)\n    start = 16 * block  # TODO: the change belongs in the previous block\n    for i in range(16):\n        out[start + i] ^= known[i] ^ wanted[i]\n    return bytes(out)\n",
+   "solution": "def cbc_flip(ct, block, known, wanted):\n    out = bytearray(ct)\n    start = 16 * (block - 1)\n    for i in range(16):\n        out[start + i] ^= known[i] ^ wanted[i]\n    return bytes(out)\n",
+   "hint": {
+    "en": "P_i = D(C_i) XOR C_(i-1), so editing C_(i-1) shifts P_i by exactly the same XOR. The bytes of block `block - 1` start at index `16 * (block - 1)`.",
+    "es": "P_i = D(C_i) XOR C_(i-1), así que editar C_(i-1) cambia P_i exactamente con el mismo XOR. Los bytes del bloque `block - 1` empiezan en el índice `16 * (block - 1)`."
+   },
+   "tests": [
+    [
+     "cbc_flip(bytes(32), 1, b'A' * 16, b'B' * 16)",
+     "bytes([3] * 16) + bytes(16)"
+    ],
+    [
+     "cbc_flip(bytes(range(48)), 2, b';role=guest;xyz=', b';role=admin;xyz=')[16:32]",
+     "bytes(a ^ b ^ c for a, b, c in zip(bytes(range(16, 32)), b';role=guest;xyz=', b';role=admin;xyz='))"
+    ],
+    [
+     "cbc_flip(bytes(range(48)), 2, b'x' * 16, b'x' * 16)",
+     "bytes(range(48))"
+    ]
+   ]
+  },
+  {
+   "id": "cry-gf128-mul",
+   "title": {
+    "en": "GHASH multiplication in GF(2^128)",
+    "es": "Multiplicación de GHASH en GF(2^128)"
+   },
+   "prompt": {
+    "en": "GCM multiplies 128-bit blocks (as integers, most significant bit = coefficient of x^0) with `R = 0xE1 << 120`: for i from 127 down to 0, if bit i of `y` is set XOR `x` into `z`; then if `x` is odd set `x = (x >> 1) ^ R`, else `x >>= 1`. Write `gf128_mul(x, y)`.",
+    "es": "GCM multiplica bloques de 128 bits (como enteros, con el bit más significativo como coeficiente de x^0) usando `R = 0xE1 << 120`: para i de 127 a 0, si el bit i de `y` está encendido haz XOR de `x` en `z`; luego, si `x` es impar, `x = (x >> 1) ^ R`, y si no, `x >>= 1`. Escribe `gf128_mul(x, y)`."
+   },
+   "starter": "R = 0xE1 << 120\n\ndef gf128_mul(x, y):\n    z = 0\n    for i in range(128):  # TODO: GCM walks y from bit 127 down to bit 0\n        if (y >> i) & 1:\n            z ^= x\n        x = (x >> 1) ^ R if x & 1 else x >> 1\n    return z\n",
+   "solution": "R = 0xE1 << 120\n\ndef gf128_mul(x, y):\n    z = 0\n    for i in range(127, -1, -1):\n        if (y >> i) & 1:\n            z ^= x\n        x = (x >> 1) ^ R if x & 1 else x >> 1\n    return z\n",
+   "hint": {
+    "en": "Loop `for i in range(127, -1, -1)`. In GCM's reflected bit order the value 1 of the field is `1 << 127`, so `gf128_mul(x, 1 << 127)` must return `x`.",
+    "es": "Usa `for i in range(127, -1, -1)`. En el orden de bits reflejado de GCM, el 1 del cuerpo es `1 << 127`, así que `gf128_mul(x, 1 << 127)` debe devolver `x`."
+   },
+   "tests": [
+    [
+     "gf128_mul(0x1234, 1 << 127)",
+     "0x1234"
+    ],
+    [
+     "hex(gf128_mul(0x0388dace60b6a392f328c2b971b2fe78, 0x66e94bd4ef8a2c3b884cfa59ca342b2e))",
+     "'0x5e2ec746917062882c85b0685353deb7'"
+    ],
+    [
+     "gf128_mul(0xabcdef, 0x123456789) == gf128_mul(0x123456789, 0xabcdef)",
+     "True"
+    ],
+    [
+     "gf128_mul(0, 12345)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-reused-keystream",
+   "title": {
+    "en": "Read a message encrypted under a reused nonce",
+    "es": "Leer un mensaje cifrado con un nonce reutilizado"
+   },
+   "prompt": {
+    "en": "Two messages were encrypted with AES-CTR (or GCM) under the same key and nonce. You know the first plaintext `m1` and both ciphertexts. Write `recover_second(c1, c2, m1)` that returns the second plaintext; if `c2` is longer than `m1`, return only the first `len(m1)` bytes, since the rest of the keystream is unknown.",
+    "es": "Se cifraron dos mensajes con AES-CTR (o GCM) con la misma clave y el mismo nonce. Conoces el primer texto en claro `m1` y ambos textos cifrados. Escribe `recover_second(c1, c2, m1)` que devuelva el segundo texto en claro; si `c2` es más largo que `m1`, devuelve solo los primeros `len(m1)` bytes, porque el resto del flujo de clave es desconocido."
+   },
+   "starter": "def recover_second(c1, c2, m1):\n    # TODO: c1 XOR m1 is the keystream; apply it to c2\n    return bytes(a ^ b for a, b in zip(c1, c2))\n",
+   "solution": "def recover_second(c1, c2, m1):\n    keystream = bytes(a ^ b for a, b in zip(c1, m1))\n    return bytes(a ^ b for a, b in zip(c2, keystream))\n",
+   "hint": {
+    "en": "The keystream is `c1 XOR m1`. XOR it with `c2`; `zip` stops at the shorter input, which gives exactly the first `len(m1)` bytes.",
+    "es": "El flujo de clave es `c1 XOR m1`. Hazle XOR con `c2`; `zip` se detiene en la entrada más corta, lo que da exactamente los primeros `len(m1)` bytes."
+   },
+   "tests": [
+    [
+     "recover_second(bytes(a ^ k for a, k in zip(b'PAY ALICE 100', bytes(range(40, 53)))), bytes(a ^ k for a, k in zip(b'PAY BOB   250', bytes(range(40, 53)))), b'PAY ALICE 100')",
+     "b'PAY BOB   250'"
+    ],
+    [
+     "recover_second(bytes(4), b'\\x01\\x02\\x03\\x04\\x05', b'abcd')",
+     "bytes([0x61 ^ 1, 0x62 ^ 2, 0x63 ^ 3, 0x64 ^ 4])"
+    ],
+    [
+     "len(recover_second(bytes(10), bytes(20), b'x' * 10))",
+     "10"
+    ]
+   ]
+  }
+ ],
+ "cry-number-theory-rsa": [
+  {
+   "id": "cry-egcd",
+   "title": {
+    "en": "Extended Euclidean algorithm",
+    "es": "Algoritmo de Euclides extendido"
+   },
+   "prompt": {
+    "en": "Write `egcd(a, b)` that returns a tuple `(g, s, t)` with g = gcd(a, b) and s*a + t*b = g, using the iterative algorithm (keep (r, s, t) for the last two rows and update with the quotient q = r0 // r1).",
+    "es": "Escribe `egcd(a, b)` que devuelva una tupla `(g, s, t)` con g = mcd(a, b) y s*a + t*b = g, usando el algoritmo iterativo (guarda (r, s, t) de las dos últimas filas y actualiza con el cociente q = r0 // r1)."
+   },
+   "starter": "def egcd(a, b):\n    r0, r1, s0, s1, t0, t1 = a, b, 1, 0, 0, 1\n    while r1:\n        q = r0 // r1\n        r0, r1 = r1, r0 - q * r1\n        s0, s1 = s1, s0 + q * s1  # TODO: check the sign\n        t0, t1 = t1, t0 + q * t1\n    return r0, s0, t0\n",
+   "solution": "def egcd(a, b):\n    r0, r1, s0, s1, t0, t1 = a, b, 1, 0, 0, 1\n    while r1:\n        q = r0 // r1\n        r0, r1 = r1, r0 - q * r1\n        s0, s1 = s1, s0 - q * s1\n        t0, t1 = t1, t0 - q * t1\n    return r0, s0, t0\n",
+   "hint": {
+    "en": "All three columns follow the same rule as the remainders: new = old - q * current. Check the invariant r = s*a + t*b on paper for the first two rows.",
+    "es": "Las tres columnas siguen la misma regla que los restos: nuevo = viejo - q * actual. Comprueba el invariante r = s*a + t*b en papel para las dos primeras filas."
+   },
+   "tests": [
+    [
+     "egcd(240, 46)",
+     "(2, -9, 47)"
+    ],
+    [
+     "egcd(17, 3120)[1] % 3120",
+     "2753"
+    ],
+    [
+     "(lambda g, s, t: s * 123456789 + t * 987654321 == g == 9)(*egcd(123456789, 987654321))",
+     "True"
+    ],
+    [
+     "egcd(7, 0)",
+     "(7, 1, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "cry-crt-solve",
+   "title": {
+    "en": "Solve a system with the CRT",
+    "es": "Resolver un sistema con el TCR"
+   },
+   "prompt": {
+    "en": "Write `crt(residues, moduli)` for pairwise coprime moduli: return the unique x with 0 <= x < product of the moduli and x = r_i mod n_i for every i. You may use `pow(m, -1, n)`.",
+    "es": "Escribe `crt(residues, moduli)` para módulos coprimos dos a dos: devuelve el único x con 0 <= x < producto de los módulos y x = r_i mod n_i para cada i. Puedes usar `pow(m, -1, n)`."
+   },
+   "starter": "def crt(residues, moduli):\n    x, m = 0, 1\n    for r, n in zip(residues, moduli):\n        x += r * m  # TODO: choose the multiple of m that fixes x mod n\n        m *= n\n    return x % m\n",
+   "solution": "def crt(residues, moduli):\n    x, m = 0, 1\n    for r, n in zip(residues, moduli):\n        k = (r - x) * pow(m, -1, n) % n\n        x += m * k\n        m *= n\n    return x % m\n",
+   "hint": {
+    "en": "To keep the old congruences, add a multiple of m: x + m*k. Choose k so that x + m*k = r mod n, i.e. k = (r - x) * m^-1 mod n.",
+    "es": "Para conservar las congruencias anteriores suma un múltiplo de m: x + m*k. Elige k para que x + m*k = r mod n, es decir, k = (r - x) * m^-1 mod n."
+   },
+   "tests": [
+    [
+     "crt([2, 3, 2], [3, 5, 7])",
+     "23"
+    ],
+    [
+     "crt([1, 2, 3, 4], [5, 7, 9, 11])",
+     "1731"
+    ],
+    [
+     "crt([42 % 61, 42 % 53], [61, 53])",
+     "42"
+    ],
+    [
+     "crt([0], [13])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-icbrt",
+   "title": {
+    "en": "Integer cube root",
+    "es": "Raíz cúbica entera"
+   },
+   "prompt": {
+    "en": "Hastad's attack needs an exact cube root of a number with thousands of bits, where floats are useless. Write `icbrt(n)` that returns the largest integer y with y**3 <= n, for any n >= 0, using only integers (binary search or Newton's method).",
+    "es": "El ataque de Hastad necesita la raíz cúbica exacta de un número de miles de bits, donde los flotantes no sirven. Escribe `icbrt(n)` que devuelva el mayor entero y con y**3 <= n, para cualquier n >= 0, usando solo enteros (búsqueda binaria o método de Newton)."
+   },
+   "starter": "def icbrt(n):\n    return round(n ** (1 / 3))  # TODO: floats lose precision for big n\n",
+   "solution": "def icbrt(n):\n    lo, hi = 0, 1 << (n.bit_length() // 3 + 1)\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        if mid ** 3 <= n:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo\n",
+   "hint": {
+    "en": "Binary search between 0 and 2^(bits/3 + 1): keep `lo` with lo^3 <= n, move `hi` below any mid with mid^3 > n, and stop when they meet.",
+    "es": "Búsqueda binaria entre 0 y 2^(bits/3 + 1): mantén `lo` con lo^3 <= n, baja `hi` por debajo de cualquier mid con mid^3 > n, y detente cuando se junten."
+   },
+   "tests": [
+    [
+     "icbrt(27)",
+     "3"
+    ],
+    [
+     "icbrt(26)",
+     "2"
+    ],
+    [
+     "icbrt(0)",
+     "0"
+    ],
+    [
+     "icbrt((12345678901234567890 ** 3) + 5)",
+     "12345678901234567890"
+    ],
+    [
+     "icbrt(2 ** 3000) == 2 ** 1000",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-strong-probable-prime",
+   "title": {
+    "en": "One round of Miller-Rabin",
+    "es": "Una ronda de Miller-Rabin"
+   },
+   "prompt": {
+    "en": "Write `passes(n, a)` for odd n > 3 and 1 < a < n - 1: write n - 1 = 2^s * d with d odd, compute x = a^d mod n, and return `True` if x is 1 or n - 1, or if squaring x up to s - 1 times reaches n - 1; otherwise return `False` (a is a witness that n is composite).",
+    "es": "Escribe `passes(n, a)` para n impar mayor que 3 y 1 < a < n - 1: escribe n - 1 = 2^s * d con d impar, calcula x = a^d mod n y devuelve `True` si x es 1 o n - 1, o si al elevar x al cuadrado hasta s - 1 veces llegas a n - 1; si no, devuelve `False` (a es un testigo de que n es compuesto)."
+   },
+   "starter": "def passes(n, a):\n    return pow(a, n - 1, n) == 1  # TODO: this is only Fermat's test\n",
+   "solution": "def passes(n, a):\n    d, s = n - 1, 0\n    while d % 2 == 0:\n        d, s = d // 2, s + 1\n    x = pow(a, d, n)\n    if x in (1, n - 1):\n        return True\n    for _ in range(s - 1):\n        x = x * x % n\n        if x == n - 1:\n            return True\n    return False\n",
+   "hint": {
+    "en": "First strip factors of 2 from n - 1. Fermat's test only checks the last value of the sequence; Miller-Rabin also rejects a sequence that reaches 1 without passing through n - 1.",
+    "es": "Primero quita los factores 2 de n - 1. La prueba de Fermat solo revisa el último valor de la sucesión; Miller-Rabin además rechaza una sucesión que llega a 1 sin pasar por n - 1."
+   },
+   "tests": [
+    [
+     "passes(561, 2)",
+     "False"
+    ],
+    [
+     "passes(2047, 2)",
+     "True"
+    ],
+    [
+     "passes(2047, 3)",
+     "False"
+    ],
+    [
+     "passes(97, 5)",
+     "True"
+    ],
+    [
+     "passes(2 ** 61 - 1, 3)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-fermat-factor",
+   "title": {
+    "en": "Fermat's factorisation of close primes",
+    "es": "Factorización de Fermat para primos cercanos"
+   },
+   "prompt": {
+    "en": "Write `fermat_factor(n)` for an odd n = p*q with p <= q close together: start at a = ceil(sqrt(n)) (use `math.isqrt`), increase a until a*a - n is a perfect square b*b, and return the tuple `(a - b, a + b)`.",
+    "es": "Escribe `fermat_factor(n)` para un n = p*q impar con p <= q cercanos: empieza en a = techo(sqrt(n)) (usa `math.isqrt`), aumenta a hasta que a*a - n sea un cuadrado perfecto b*b, y devuelve la tupla `(a - b, a + b)`."
+   },
+   "starter": "import math\n\ndef fermat_factor(n):\n    a = math.isqrt(n)  # TODO: this is the floor, and nothing is searched yet\n    b = math.isqrt(a * a - n) if a * a >= n else 0\n    return a - b, a + b\n",
+   "solution": "import math\n\ndef fermat_factor(n):\n    a = math.isqrt(n)\n    if a * a < n:\n        a += 1\n    while True:\n        b2 = a * a - n\n        b = math.isqrt(b2)\n        if b * b == b2:\n            return a - b, a + b\n        a += 1\n",
+   "hint": {
+    "en": "`math.isqrt(n)` rounds down, so add 1 when a*a < n. Inside the loop test `b * b == a * a - n` with `b = math.isqrt(a * a - n)`.",
+    "es": "`math.isqrt(n)` redondea hacia abajo, así que suma 1 cuando a*a < n. Dentro del bucle prueba `b * b == a * a - n` con `b = math.isqrt(a * a - n)`."
+   },
+   "tests": [
+    [
+     "fermat_factor(5959)",
+     "(59, 101)"
+    ],
+    [
+     "fermat_factor(1000003 * 1000033)",
+     "(1000003, 1000033)"
+    ],
+    [
+     "fermat_factor(49)",
+     "(7, 7)"
+    ],
+    [
+     "fermat_factor((2 ** 61 - 1) * (2 ** 61 + 15))",
+     "(2 ** 61 - 1, 2 ** 61 + 15)"
+    ]
+   ]
+  },
+  {
+   "id": "cry-mgf1",
+   "title": {
+    "en": "MGF1 from RFC 8017",
+    "es": "MGF1 del RFC 8017"
+   },
+   "prompt": {
+    "en": "OAEP masks with MGF1: concatenate SHA-256(seed + counter.to_bytes(4, 'big')) for counter = 0, 1, 2, ... and keep the first `length` bytes. Write `mgf1(seed, length)`.",
+    "es": "OAEP enmascara con MGF1: concatena SHA-256(seed + counter.to_bytes(4, 'big')) para counter = 0, 1, 2, ... y quédate con los primeros `length` bytes. Escribe `mgf1(seed, length)`."
+   },
+   "starter": "import hashlib\n\ndef mgf1(seed, length):\n    out = b''\n    counter = 1  # TODO: RFC 8017 starts the counter at 0\n    while len(out) < length:\n        out += hashlib.sha256(seed + counter.to_bytes(4, 'big')).digest()\n        counter += 1\n    return out[:length]\n",
+   "solution": "import hashlib\n\ndef mgf1(seed, length):\n    out = b''\n    counter = 0\n    while len(out) < length:\n        out += hashlib.sha256(seed + counter.to_bytes(4, 'big')).digest()\n        counter += 1\n    return out[:length]\n",
+   "hint": {
+    "en": "Start the counter at 0, append 32 bytes per step, and slice to `length` at the end.",
+    "es": "Empieza el contador en 0, agrega 32 bytes por paso y recorta a `length` al final."
+   },
+   "tests": [
+    [
+     "mgf1(b'seed', 4).hex()",
+     "__import__('hashlib').sha256(b'seed' + bytes(4)).hexdigest()[:8]"
+    ],
+    [
+     "len(mgf1(b'abc', 95))",
+     "95"
+    ],
+    [
+     "mgf1(b'x', 64)[32:] == __import__('hashlib').sha256(b'x' + (1).to_bytes(4, 'big')).digest()",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "cry-elliptic-curves": [
+  {
+   "id": "cry-ec-scalar-mult",
+   "title": {
+    "en": "Double-and-add scalar multiplication",
+    "es": "Multiplicación escalar con duplicar y sumar"
+   },
+   "prompt": {
+    "en": "The starter includes a working `ec_add(P, Q, a, p)` (None is the point at infinity). Write `scalar_mult(k, P, a, p)` that returns kP with double-and-add: walk the bits of k from the lowest, adding the current power-of-two multiple of P when the bit is 1 and doubling it each step. kP for k = 0 is None.",
+    "es": "El código inicial incluye un `ec_add(P, Q, a, p)` que funciona (None es el punto en el infinito). Escribe `scalar_mult(k, P, a, p)` que devuelva kP con duplicar y sumar: recorre los bits de k desde el más bajo, suma el múltiplo potencia de dos actual de P cuando el bit es 1 y duplícalo en cada paso. Para k = 0, kP es None."
+   },
+   "starter": "def ec_add(P, Q, a, p):\n    if P is None:\n        return Q\n    if Q is None:\n        return P\n    if P[0] == Q[0] and (P[1] + Q[1]) % p == 0:\n        return None\n    if P == Q:\n        lam = (3 * P[0] * P[0] + a) * pow(2 * P[1], -1, p) % p\n    else:\n        lam = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p\n    x = (lam * lam - P[0] - Q[0]) % p\n    return (x, (lam * (P[0] - x) - P[1]) % p)\n\ndef scalar_mult(k, P, a, p):\n    R = None\n    while k:\n        if k & 1:\n            R = ec_add(R, P, a, p)\n        k >>= 1  # TODO: P must be doubled every step\n    return R\n",
+   "solution": "def ec_add(P, Q, a, p):\n    if P is None:\n        return Q\n    if Q is None:\n        return P\n    if P[0] == Q[0] and (P[1] + Q[1]) % p == 0:\n        return None\n    if P == Q:\n        lam = (3 * P[0] * P[0] + a) * pow(2 * P[1], -1, p) % p\n    else:\n        lam = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p\n    x = (lam * lam - P[0] - Q[0]) % p\n    return (x, (lam * (P[0] - x) - P[1]) % p)\n\ndef scalar_mult(k, P, a, p):\n    R = None\n    while k:\n        if k & 1:\n            R = ec_add(R, P, a, p)\n        P = ec_add(P, P, a, p)\n        k >>= 1\n    return R\n",
+   "hint": {
+    "en": "After handling the current bit, set `P = ec_add(P, P, a, p)` so that P always holds 2^i times the original point.",
+    "es": "Después de procesar el bit actual, haz `P = ec_add(P, P, a, p)` para que P siempre tenga 2^i veces el punto original."
+   },
+   "tests": [
+    [
+     "scalar_mult(2, (3, 6), 2, 97)",
+     "(80, 10)"
+    ],
+    [
+     "scalar_mult(5, (3, 6), 2, 97)",
+     "None"
+    ],
+    [
+     "scalar_mult(13, (0, 10), 2, 97)",
+     "(87, 70)"
+    ],
+    [
+     "scalar_mult(23, (0, 10), 2, 97)",
+     "(49, 34)"
+    ],
+    [
+     "scalar_mult(0, (0, 10), 2, 97)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "cry-ec-decompress",
+   "title": {
+    "en": "Decompress a point",
+    "es": "Descomprimir un punto"
+   },
+   "prompt": {
+    "en": "For a prime p with p % 4 == 3, write `decompress(x, odd, a, b, p)` that returns the point (x, y) on y^2 = x^3 + ax + b whose y has parity `odd` (True means y is odd), or `None` if no point has that x. A square root of v is `pow(v, (p + 1) // 4, p)` when one exists.",
+    "es": "Para un primo p con p % 4 == 3, escribe `decompress(x, odd, a, b, p)` que devuelva el punto (x, y) de y^2 = x^3 + ax + b cuya y tenga la paridad `odd` (True significa que y es impar), o `None` si ningún punto tiene esa x. Una raíz cuadrada de v es `pow(v, (p + 1) // 4, p)` cuando existe."
+   },
+   "starter": "def decompress(x, odd, a, b, p):\n    v = (x ** 3 + a * x + b) % p\n    y = pow(v, (p + 1) // 4, p)\n    # TODO: check that y really is a square root, and pick the right parity\n    return (x, y)\n",
+   "solution": "def decompress(x, odd, a, b, p):\n    v = (x ** 3 + a * x + b) % p\n    y = pow(v, (p + 1) // 4, p)\n    if y * y % p != v:\n        return None\n    if (y % 2 == 1) != odd:\n        y = (p - y) % p\n    return (x, y)\n",
+   "hint": {
+    "en": "Verify `y * y % p == v` (otherwise return None). The two roots are y and p - y, which have opposite parity; keep the one whose parity matches `odd`.",
+    "es": "Verifica `y * y % p == v` (si no, devuelve None). Las dos raíces son y y p - y, que tienen paridad opuesta; quédate con la que coincide con `odd`."
+   },
+   "tests": [
+    [
+     "decompress(3, False, 2, 3, 103)",
+     "(3, 6)"
+    ],
+    [
+     "decompress(3, True, 2, 3, 103)",
+     "(3, 97)"
+    ],
+    [
+     "decompress(6, False, 2, 3, 103)",
+     "(6, 98)"
+    ],
+    [
+     "decompress(2, True, 2, 3, 103)",
+     "(2, 85)"
+    ],
+    [
+     "decompress(4, True, 2, 3, 103)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "cry-ecdsa-nonce-reuse",
+   "title": {
+    "en": "Recover an ECDSA key from a reused nonce",
+    "es": "Recuperar una clave ECDSA de un nonce reutilizado"
+   },
+   "prompt": {
+    "en": "Two ECDSA signatures (r, s1) on hash h1 and (r, s2) on hash h2 used the same nonce, so they share r. With group order `n`, write `recover_key(n, r, h1, s1, h2, s2)` that returns the private key d: k = (h1 - h2) / (s1 - s2) mod n, then d = (s1*k - h1) / r mod n.",
+    "es": "Dos firmas ECDSA, (r, s1) sobre el hash h1 y (r, s2) sobre el hash h2, usaron el mismo nonce, así que comparten r. Con el orden del grupo `n`, escribe `recover_key(n, r, h1, s1, h2, s2)` que devuelva la clave privada d: k = (h1 - h2) / (s1 - s2) mod n, y luego d = (s1*k - h1) / r mod n."
+   },
+   "starter": "def recover_key(n, r, h1, s1, h2, s2):\n    k = (h1 - h2) * pow(s1 - s2, -1, n) % n\n    return (s1 * k - h1) % n  # TODO: still need to divide by r\n",
+   "solution": "def recover_key(n, r, h1, s1, h2, s2):\n    k = (h1 - h2) * pow(s1 - s2, -1, n) % n\n    return (s1 * k - h1) * pow(r, -1, n) % n\n",
+   "hint": {
+    "en": "Division mod n is multiplication by `pow(x, -1, n)`. From s1 = k^-1 (h1 + r*d) you get d = (s1*k - h1) * r^-1 mod n.",
+    "es": "Dividir módulo n es multiplicar por `pow(x, -1, n)`. De s1 = k^-1 (h1 + r*d) se obtiene d = (s1*k - h1) * r^-1 mod n."
+   },
+   "tests": [
+    [
+     "recover_key(2**61 - 1, 555555555555, 111, 793626300222507047, 222, 1976510627987214735)",
+     "123456789012345"
+    ],
+    [
+     "recover_key(2**61 - 1, 555555555555, 2**60 + 7, 1684909191761852755, 31337, 1598804061897578475)",
+     "123456789012345"
+    ],
+    [
+     "recover_key(1009, 5, 10, pow(7, -1, 1009) * (10 + 5 * 77) % 1009, 20, pow(7, -1, 1009) * (20 + 5 * 77) % 1009)",
+     "77"
+    ]
+   ]
+  },
+  {
+   "id": "cry-x25519-clamp",
+   "title": {
+    "en": "Clamp an X25519 scalar",
+    "es": "Recortar un escalar X25519"
+   },
+   "prompt": {
+    "en": "Write `clamp(k)` for a 32-byte `bytes` key: clear the three lowest bits of byte 0, clear the top bit of byte 31 and set bit 6 of byte 31, then return the result as an integer read little-endian.",
+    "es": "Escribe `clamp(k)` para una clave `bytes` de 32 bytes: apaga los tres bits más bajos del byte 0, apaga el bit más alto del byte 31 y enciende el bit 6 del byte 31, y devuelve el resultado como entero leído en little-endian."
+   },
+   "starter": "def clamp(k):\n    k = bytearray(k)\n    k[0] &= 248\n    k[31] &= 127\n    k[31] |= 64\n    return int.from_bytes(k, 'big')  # TODO: X25519 is little-endian\n",
+   "solution": "def clamp(k):\n    k = bytearray(k)\n    k[0] &= 248\n    k[31] &= 127\n    k[31] |= 64\n    return int.from_bytes(k, 'little')\n",
+   "hint": {
+    "en": "Byte 0 is the least significant byte in X25519, so read the result with `int.from_bytes(k, 'little')`.",
+    "es": "En X25519 el byte 0 es el menos significativo, así que lee el resultado con `int.from_bytes(k, 'little')`."
+   },
+   "tests": [
+    [
+     "clamp(bytes(32))",
+     "2 ** 254"
+    ],
+    [
+     "clamp(b'\\xff' * 32)",
+     "2 ** 255 - 8"
+    ],
+    [
+     "clamp(bytes([7] + [0] * 31))",
+     "2 ** 254"
+    ],
+    [
+     "clamp(bytes(range(32))) % 8",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cry-point-validate",
+   "title": {
+    "en": "Validate a received point",
+    "es": "Validar un punto recibido"
+   },
+   "prompt": {
+    "en": "Write `valid_point(P, a, b, p)` that returns `True` only if P is a tuple (x, y) of integers with 0 <= x < p and 0 <= y < p that satisfies y^2 = x^3 + ax + b (mod p). The point at infinity `None` is not a valid public key, so return `False` for it.",
+    "es": "Escribe `valid_point(P, a, b, p)` que devuelva `True` solo si P es una tupla (x, y) de enteros con 0 <= x < p y 0 <= y < p que cumple y^2 = x^3 + ax + b (mod p). El punto en el infinito `None` no es una clave pública válida, así que devuelve `False` para él."
+   },
+   "starter": "def valid_point(P, a, b, p):\n    x, y = P\n    return (y * y - x ** 3 - a * x) % p == 0  # TODO: b, ranges and None\n",
+   "solution": "def valid_point(P, a, b, p):\n    if P is None:\n        return False\n    x, y = P\n    if not (0 <= x < p and 0 <= y < p):\n        return False\n    return (y * y - x ** 3 - a * x - b) % p == 0\n",
+   "hint": {
+    "en": "Handle `None` first, then the coordinate ranges, then the full equation including b. Forgetting b is exactly the bug that enables invalid-curve attacks.",
+    "es": "Primero trata `None`, luego los rangos de las coordenadas y luego la ecuación completa, incluida b. Olvidar b es justamente el error que permite los ataques de curva inválida."
+   },
+   "tests": [
+    [
+     "valid_point((3, 6), 2, 3, 97)",
+     "True"
+    ],
+    [
+     "valid_point((3, 7), 2, 3, 97)",
+     "False"
+    ],
+    [
+     "valid_point(None, 2, 3, 97)",
+     "False"
+    ],
+    [
+     "valid_point((3 + 97, 6), 2, 3, 97)",
+     "False"
+    ],
+    [
+     "valid_point((0, 0), 2, 0, 97)",
+     "True"
+    ],
+    [
+     "valid_point((3, 6), 2, 4, 97)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "cry-small-subgroup-log",
+   "title": {
+    "en": "Discrete log in a small subgroup",
+    "es": "Logaritmo discreto en un subgrupo pequeño"
+   },
+   "prompt": {
+    "en": "An invalid-curve attacker learns k mod r by finding the j with jP = Q in a subgroup of small order r. The starter includes `ec_add`. Write `small_log(P, Q, r, a, p)` that returns the j in range(r) with jP == Q (0P is None).",
+    "es": "Un atacante de curva inválida aprende k mod r buscando el j con jP = Q en un subgrupo de orden pequeño r. El código inicial incluye `ec_add`. Escribe `small_log(P, Q, r, a, p)` que devuelva el j en range(r) con jP == Q (0P es None)."
+   },
+   "starter": "def ec_add(P, Q, a, p):\n    if P is None:\n        return Q\n    if Q is None:\n        return P\n    if P[0] == Q[0] and (P[1] + Q[1]) % p == 0:\n        return None\n    if P == Q:\n        lam = (3 * P[0] * P[0] + a) * pow(2 * P[1], -1, p) % p\n    else:\n        lam = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p\n    x = (lam * lam - P[0] - Q[0]) % p\n    return (x, (lam * (P[0] - x) - P[1]) % p)\n\ndef small_log(P, Q, r, a, p):\n    T = P\n    for j in range(r):  # TODO: T must equal jP when j is tested\n        if T == Q:\n            return j\n        T = ec_add(T, P, a, p)\n",
+   "solution": "def ec_add(P, Q, a, p):\n    if P is None:\n        return Q\n    if Q is None:\n        return P\n    if P[0] == Q[0] and (P[1] + Q[1]) % p == 0:\n        return None\n    if P == Q:\n        lam = (3 * P[0] * P[0] + a) * pow(2 * P[1], -1, p) % p\n    else:\n        lam = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p\n    x = (lam * lam - P[0] - Q[0]) % p\n    return (x, (lam * (P[0] - x) - P[1]) % p)\n\ndef small_log(P, Q, r, a, p):\n    T = None\n    for j in range(r):\n        if T == Q:\n            return j\n        T = ec_add(T, P, a, p)\n",
+   "hint": {
+    "en": "Start with T = None (that is 0P), compare, then add P; after j additions T is jP.",
+    "es": "Empieza con T = None (que es 0P), compara y luego suma P; tras j sumas, T es jP."
+   },
+   "tests": [
+    [
+     "small_log((3, 6), (80, 10), 5, 2, 97)",
+     "2"
+    ],
+    [
+     "small_log((3, 6), None, 5, 2, 97)",
+     "0"
+    ],
+    [
+     "small_log((3, 6), (3, 6), 5, 2, 97)",
+     "1"
+    ],
+    [
+     "small_log((0, 10), (87, 70), 50, 2, 97)",
+     "13"
+    ]
+   ]
+  }
+ ],
+ "cry-advanced-protocols": [
+  {
+   "id": "cry-tls-expand-label",
+   "title": {
+    "en": "HKDF-Expand-Label for TLS 1.3",
+    "es": "HKDF-Expand-Label para TLS 1.3"
+   },
+   "prompt": {
+    "en": "The starter has `hkdf_expand(prk, info, length)`. Write `expand_label(secret, label, context, length)`: the info is `length` as 2 bytes big-endian, then one byte with the length of `b'tls13 ' + label`, that string, one byte with `len(context)`, and `context`. The test checks RFC 8448's 'derived' secret.",
+    "es": "El código inicial tiene `hkdf_expand(prk, info, length)`. Escribe `expand_label(secret, label, context, length)`: el info es `length` en 2 bytes big-endian, luego un byte con la longitud de `b'tls13 ' + label`, esa cadena, un byte con `len(context)` y `context`. La prueba comprueba el secreto 'derived' del RFC 8448."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef hkdf_expand(prk, info, length):\n    out, block, i = b'', b'', 1\n    while len(out) < length:\n        block = hmac.new(prk, block + info + bytes([i]), hashlib.sha256).digest()\n        out, i = out + block, i + 1\n    return out[:length]\n\ndef expand_label(secret, label, context, length):\n    info = length.to_bytes(2, 'big') + bytes([len(label)]) + label + bytes([len(context)]) + context  # TODO: 'tls13 ' prefix\n    return hkdf_expand(secret, info, length)\n",
+   "solution": "import hashlib\nimport hmac\n\ndef hkdf_expand(prk, info, length):\n    out, block, i = b'', b'', 1\n    while len(out) < length:\n        block = hmac.new(prk, block + info + bytes([i]), hashlib.sha256).digest()\n        out, i = out + block, i + 1\n    return out[:length]\n\ndef expand_label(secret, label, context, length):\n    full = b'tls13 ' + label\n    info = length.to_bytes(2, 'big') + bytes([len(full)]) + full + bytes([len(context)]) + context\n    return hkdf_expand(secret, info, length)\n",
+   "hint": {
+    "en": "Build `full = b'tls13 ' + label` first and use its length, not the length of `label`.",
+    "es": "Arma primero `full = b'tls13 ' + label` y usa su longitud, no la de `label`."
+   },
+   "tests": [
+    [
+     "expand_label(bytes.fromhex('33ad0a1c607ec03b09e6cd9893680ce210adf300aa1f2660e1b22e10f170f92a'), b'derived', hashlib.sha256(b'').digest(), 32).hex()",
+     "'6f2615a108c702c5678f54fc9dbab69716c076189c48250cebeac3576c3611ba'"
+    ],
+    [
+     "len(expand_label(bytes(32), b'key', b'', 16))",
+     "16"
+    ],
+    [
+     "expand_label(bytes(32), b'iv', b'', 12) != expand_label(bytes(32), b'key', b'', 12)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-kdf-chain",
+   "title": {
+    "en": "One step of the Double Ratchet chain",
+    "es": "Un paso de la cadena del Double Ratchet"
+   },
+   "prompt": {
+    "en": "Write `kdf_chain(ck)` for a 32-byte chain key: return the tuple `(next_chain_key, message_key)` where next_chain_key = HMAC-SHA256(ck, b'\\x02') and message_key = HMAC-SHA256(ck, b'\\x01'), as in the Signal Double Ratchet specification.",
+    "es": "Escribe `kdf_chain(ck)` para una clave de cadena de 32 bytes: devuelve la tupla `(next_chain_key, message_key)` donde next_chain_key = HMAC-SHA256(ck, b'\\x02') y message_key = HMAC-SHA256(ck, b'\\x01'), como en la especificación del Double Ratchet de Signal."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef kdf_chain(ck):\n    mk = hmac.new(ck, b'\\x01', hashlib.sha256).digest()\n    return ck, mk  # TODO: the chain key must move forward\n",
+   "solution": "import hashlib\nimport hmac\n\ndef kdf_chain(ck):\n    next_ck = hmac.new(ck, b'\\x02', hashlib.sha256).digest()\n    mk = hmac.new(ck, b'\\x01', hashlib.sha256).digest()\n    return next_ck, mk\n",
+   "hint": {
+    "en": "Compute both HMACs from the same input `ck`; returning the old chain key would reuse message keys and destroy forward secrecy.",
+    "es": "Calcula ambos HMAC a partir de la misma entrada `ck`; devolver la clave de cadena vieja reutilizaría claves de mensaje y destruiría el secreto hacia adelante."
+   },
+   "tests": [
+    [
+     "kdf_chain(bytes(32))[0].hex()[:16]",
+     "'4ee7be0c7872360c'"
+    ],
+    [
+     "kdf_chain(bytes(32))[1].hex()[:16]",
+     "'3d7afb663124ecbf'"
+    ],
+    [
+     "kdf_chain(kdf_chain(b'k' * 32)[0])[1] != kdf_chain(b'k' * 32)[1]",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-lagrange-zero",
+   "title": {
+    "en": "Lagrange coefficient at zero",
+    "es": "Coeficiente de Lagrange en cero"
+   },
+   "prompt": {
+    "en": "For threshold schemes, write `lagrange_at_zero(i, group, q)`: the product over j in `group`, j != i, of (0 - j) / (i - j) modulo the prime q. Then the secret is the sum of share_i * lagrange_at_zero(i, group, q).",
+    "es": "Para esquemas de umbral, escribe `lagrange_at_zero(i, group, q)`: el producto sobre j en `group`, j != i, de (0 - j) / (i - j) módulo el primo q. Así, el secreto es la suma de parte_i * lagrange_at_zero(i, group, q)."
+   },
+   "starter": "def lagrange_at_zero(i, group, q):\n    num = den = 1\n    for j in group:\n        if j != i:\n            num = num * j % q  # TODO: the factor is (0 - j)\n            den = den * (i - j) % q\n    return num * pow(den, -1, q) % q\n",
+   "solution": "def lagrange_at_zero(i, group, q):\n    num = den = 1\n    for j in group:\n        if j != i:\n            num = num * -j % q\n            den = den * (i - j) % q\n    return num * pow(den, -1, q) % q\n",
+   "hint": {
+    "en": "The numerator factor is (0 - j), i.e. `-j`; Python's `%` keeps the result in range. Divide by multiplying with `pow(den, -1, q)`.",
+    "es": "El factor del numerador es (0 - j), es decir, `-j`; el `%` de Python mantiene el resultado en rango. Divide multiplicando por `pow(den, -1, q)`."
+   },
+   "tests": [
+    [
+     "lagrange_at_zero(1, [1, 2], 11)",
+     "2"
+    ],
+    [
+     "lagrange_at_zero(2, [1, 2], 11)",
+     "10"
+    ],
+    [
+     "sum(s * lagrange_at_zero(i, [1, 2, 3], 11) for i, s in [(1, 10), (2, 10), (3, 3)]) % 11",
+     "3"
+    ],
+    [
+     "sum(s * lagrange_at_zero(i, [2, 4, 5], 11) for i, s in [(2, 10), (4, 0), (5, 1)]) % 11",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cry-feldman-check",
+   "title": {
+    "en": "Check a share with Feldman commitments",
+    "es": "Revisar una parte con compromisos de Feldman"
+   },
+   "prompt": {
+    "en": "Write `share_ok(i, share, commits, g, p)` that returns `True` when g^share equals the product of commits[j]^(i^j) for j = 0, 1, ..., all modulo p. (Tests use p = 23, g = 4 of order 11, coefficients [3, 5, 2], so commits = [18, 12, 16].)",
+    "es": "Escribe `share_ok(i, share, commits, g, p)` que devuelva `True` cuando g^share sea igual al producto de commits[j]^(i^j) para j = 0, 1, ..., todo módulo p. (Las pruebas usan p = 23, g = 4 de orden 11 y coeficientes [3, 5, 2], así que commits = [18, 12, 16].)"
+   },
+   "starter": "def share_ok(i, share, commits, g, p):\n    rhs = 1\n    for j, C in enumerate(commits):\n        rhs = rhs * pow(C, i, p) % p  # TODO: the exponent is i^j\n    return pow(g, share, p) == rhs\n",
+   "solution": "def share_ok(i, share, commits, g, p):\n    rhs = 1\n    for j, C in enumerate(commits):\n        rhs = rhs * pow(C, i ** j, p) % p\n    return pow(g, share, p) == rhs\n",
+   "hint": {
+    "en": "g^f(i) = g^(a_0 + a_1 i + a_2 i^2) = C_0 * C_1^i * C_2^(i^2), so commitment j is raised to `i ** j`.",
+    "es": "g^f(i) = g^(a_0 + a_1 i + a_2 i^2) = C_0 * C_1^i * C_2^(i^2), así que el compromiso j se eleva a `i ** j`."
+   },
+   "tests": [
+    [
+     "share_ok(1, 10, [18, 12, 16], 4, 23)",
+     "True"
+    ],
+    [
+     "share_ok(3, 3, [18, 12, 16], 4, 23)",
+     "True"
+    ],
+    [
+     "share_ok(4, 1, [18, 12, 16], 4, 23)",
+     "False"
+    ],
+    [
+     "share_ok(5, 1, [18, 12, 16], 4, 23)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cry-dleq-verify",
+   "title": {
+    "en": "Verify a Chaum-Pedersen proof",
+    "es": "Verificar una prueba de Chaum-Pedersen"
+   },
+   "prompt": {
+    "en": "Write `dleq_ok(g, h, A, B, t1, t2, c, s, p)` that returns `True` exactly when g^s = t1 * A^c and h^s = t2 * B^c, both modulo p. (Tests use the classroom group p = 23 with g = 4 and h = 9.)",
+    "es": "Escribe `dleq_ok(g, h, A, B, t1, t2, c, s, p)` que devuelva `True` exactamente cuando g^s = t1 * A^c y h^s = t2 * B^c, ambas módulo p. (Las pruebas usan el grupo de clase p = 23 con g = 4 y h = 9.)"
+   },
+   "starter": "def dleq_ok(g, h, A, B, t1, t2, c, s, p):\n    return pow(g, s, p) == t1 * pow(A, c, p) % p  # TODO: check the second base too\n",
+   "solution": "def dleq_ok(g, h, A, B, t1, t2, c, s, p):\n    return pow(g, s, p) == t1 * pow(A, c, p) % p and pow(h, s, p) == t2 * pow(B, c, p) % p\n",
+   "hint": {
+    "en": "Both equations must hold; checking only the first proves knowledge of log_g A but says nothing about B.",
+    "es": "Las dos ecuaciones deben cumplirse; revisar solo la primera prueba que se conoce log_g A pero no dice nada sobre B."
+   },
+   "tests": [
+    [
+     "dleq_ok(4, 9, 8, 4, 18, 16, 5, 5, 23)",
+     "True"
+    ],
+    [
+     "dleq_ok(4, 9, 3, 6, 13, 2, 2, 6, 23)",
+     "True"
+    ],
+    [
+     "dleq_ok(4, 9, 8, 6, 18, 16, 5, 5, 23)",
+     "False"
+    ],
+    [
+     "dleq_ok(4, 9, 8, 4, 18, 16, 5, 6, 23)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "cry-kem-compress",
+   "title": {
+    "en": "ML-KEM compression",
+    "es": "Compresión de ML-KEM"
+   },
+   "prompt": {
+    "en": "ML-KEM shrinks coefficients mod q = 3329 to d bits: compress(x, d) = round(x * 2^d / q) mod 2^d. Write `compress(x, d)` with integer arithmetic only: `((x << d) + q // 2) // q % (1 << d)`, and `decompress(y, d)` = `(y * q + (1 << (d - 1))) >> d`.",
+    "es": "ML-KEM reduce los coeficientes módulo q = 3329 a d bits: compress(x, d) = round(x * 2^d / q) mod 2^d. Escribe `compress(x, d)` solo con aritmética entera: `((x << d) + q // 2) // q % (1 << d)`, y `decompress(y, d)` = `(y * q + (1 << (d - 1))) >> d`."
+   },
+   "starter": "q = 3329\n\ndef compress(x, d):\n    return ((x << d) + q // 2) // q  # TODO: reduce mod 2^d\n\ndef decompress(y, d):\n    return (y * q + (1 << (d - 1))) >> d\n",
+   "solution": "q = 3329\n\ndef compress(x, d):\n    return ((x << d) + q // 2) // q % (1 << d)\n\ndef decompress(y, d):\n    return (y * q + (1 << (d - 1))) >> d\n",
+   "hint": {
+    "en": "Values close to q round up to 2^d, which must wrap to 0 because q itself is 0 modulo q: add `% (1 << d)`.",
+    "es": "Los valores cercanos a q se redondean a 2^d, que debe volver a 0 porque q es 0 módulo q: agrega `% (1 << d)`."
+   },
+   "tests": [
+    [
+     "compress(1665, 1)",
+     "1"
+    ],
+    [
+     "compress(3328, 1)",
+     "0"
+    ],
+    [
+     "compress(0, 4)",
+     "0"
+    ],
+    [
+     "decompress(compress(1000, 10), 10)",
+     "1001"
+    ],
+    [
+     "max(abs((decompress(compress(x, 4), 4) - x + q // 2) % q - q // 2) for x in range(q)) <= q // 32 + 1",
+     "True"
     ]
    ]
   }

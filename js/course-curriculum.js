@@ -2310,6 +2310,28 @@ window.COURSE_CURRICULUM = {
           "cry-public-key",
           "cry-protocols"
         ]
+      },
+      {
+        "id": "cry-primitives-depth",
+        "title": {
+          "en": "Inside the Primitives",
+          "es": "Dentro de las primitivas"
+        },
+        "modules": [
+          "cry-block-ciphers",
+          "cry-number-theory-rsa"
+        ]
+      },
+      {
+        "id": "cry-modern-systems",
+        "title": {
+          "en": "Curves, Protocols and Post-Quantum",
+          "es": "Curvas, protocolos y poscuántica"
+        },
+        "modules": [
+          "cry-elliptic-curves",
+          "cry-advanced-protocols"
+        ]
       }
     ],
     "deep-learning": [
@@ -134041,7 +134063,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "cry-foundations": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "sec-crypto",
         "discrete-number-theory"
@@ -134113,13 +134135,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the Kerckhoffs example, add a 24-bit key version of the cipher and measure how many keys match a 2-byte crib versus a 5-byte crib. Explain the false positives.",
           "Core: in the one-time pad example, write a function that, given c1 XOR c2 and a list of common words, prints every position where both messages decode to plausible text.",
           "Core: add OFB mode (keystream = E(E(...E(IV)))) to the modes example and show what happens when the IV repeats.",
-          "Stretch: in the main example, add an adversary that breaks CBC when the IV is a counter (predictable) by choosing m0 so that m0 XOR next_IV equals an earlier plaintext block XOR its IV."
+          "Stretch: in the main example, add an adversary that breaks CBC when the IV is a counter (predictable) by choosing m0 so that m0 XOR next_IV equals an earlier plaintext block XOR its IV.",
+          "Core: in the security-games example, play the IND-CPA game against CTR mode with a counter nonce the adversary can predict but that never repeats, and measure that the advantage stays close to 0; then let the counter wrap around and measure again."
         ],
         "es": [
           "Calentamiento: en el ejemplo de Kerckhoffs, agrega una versión del cifrado con clave de 24 bits y mide cuántas claves coinciden con una palabra conocida de 2 bytes frente a una de 5 bytes. Explica los falsos positivos.",
           "Núcleo: en el ejemplo de la libreta de un solo uso, escribe una función que, dados c1 XOR c2 y una lista de palabras comunes, imprima cada posición donde ambos mensajes se decodifican como texto plausible.",
           "Núcleo: agrega el modo OFB (flujo de clave = E(E(...E(IV)))) al ejemplo de modos y muestra qué pasa cuando el IV se repite.",
-          "Reto: en el ejemplo principal, agrega un adversario que rompa CBC cuando el IV es un contador (predecible), eligiendo m0 de modo que m0 XOR siguiente_IV sea igual a un bloque de texto anterior XOR su IV."
+          "Reto: en el ejemplo principal, agrega un adversario que rompa CBC cuando el IV es un contador (predecible), eligiendo m0 de modo que m0 XOR siguiente_IV sea igual a un bloque de texto anterior XOR su IV.",
+          "Núcleo: en el ejemplo de juegos de seguridad, juega el juego IND-CPA contra el modo CTR con un nonce contador que el adversario puede predecir pero que nunca se repite, y mide que la ventaja se mantiene cerca de 0; luego deja que el contador dé la vuelta y vuelve a medir."
         ]
       },
       "selfCheck": {
@@ -134368,11 +134392,61 @@ window.COURSE_CURRICULUM = {
             "en": "Among N equally likely values, a repeat is likely after about sqrt(N) draws. With 2^32 nonces that is around 2^16 messages, and a repeated CTR nonce reuses the keystream like a two-time pad. That is why GCM uses 96-bit nonces and limits messages per key.",
             "es": "Entre N valores igual de probables, una repetición es probable tras unos sqrt(N) sorteos. Con 2^32 nonces eso son unos 2^16 mensajes, y un nonce de CTR repetido reutiliza el flujo de clave como una libreta usada dos veces. Por eso GCM usa nonces de 96 bits y limita los mensajes por clave."
           }
+        },
+        {
+          "question": {
+            "en": "Shannon proved a limit for any perfectly secret cipher. What is it?",
+            "es": "Shannon demostró un límite para cualquier cifrado con secreto perfecto. ¿Cuál es?"
+          },
+          "options": {
+            "en": [
+              "The key must be at least as long as (have at least as many values as) the message",
+              "The cipher must use XOR",
+              "The key must be prime",
+              "The ciphertext must be twice as long as the message"
+            ],
+            "es": [
+              "La clave debe ser al menos tan larga como el mensaje (tener al menos tantos valores posibles)",
+              "El cifrado debe usar XOR",
+              "La clave debe ser un número primo",
+              "El texto cifrado debe medir el doble que el mensaje"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If there were fewer keys than messages, some message could not be reached from a given ciphertext, so the ciphertext would rule it out. That is why perfect secrecy is impractical and real ciphers aim for computational security.",
+            "es": "Si hubiera menos claves que mensajes, algún mensaje no se podría obtener a partir de un texto cifrado dado, así que el texto cifrado lo descartaría. Por eso el secreto perfecto es poco práctico y los cifrados reales apuntan a la seguridad computacional."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is the right way to generate a 128-bit AES key in Python?",
+            "es": "¿Cuál es la forma correcta de generar una clave AES de 128 bits en Python?"
+          },
+          "options": {
+            "en": [
+              "`random.getrandbits(128)`",
+              "`secrets.token_bytes(16)` (or `os.urandom(16)`)",
+              "`hashlib.sha256(b'my password').digest()[:16]`",
+              "`int(time.time()).to_bytes(16, 'big')`"
+            ],
+            "es": [
+              "`random.getrandbits(128)`",
+              "`secrets.token_bytes(16)` (u `os.urandom(16)`)",
+              "`hashlib.sha256(b'mi contraseña').digest()[:16]`",
+              "`int(time.time()).to_bytes(16, 'big')`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`secrets` and `os.urandom` read the operating system's cryptographic generator. `random` is a Mersenne Twister whose state can be recovered from its output, a hash of a password is only as strong as the password, and the time is guessable.",
+            "es": "`secrets` y `os.urandom` leen el generador criptográfico del sistema operativo. `random` es un Mersenne Twister cuyo estado se puede recuperar a partir de su salida, el hash de una contraseña es tan fuerte como la contraseña, y la hora se puede adivinar."
+          }
         }
       ]
     },
     "cry-integrity": {
-      "minutes": 120,
+      "minutes": 130,
       "prerequisites": [
         "cry-foundations"
       ],
@@ -134443,25 +134517,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the hash example, measure how many hashes the 20-bit and 28-bit collision searches need and compare them with sqrt(pi/2 * 2^b).",
           "Core: in the length-extension example, make the attacker try secret lengths from 1 to 32 and print how many server queries the forgery needs when the length is unknown.",
           "Core: in the timing example, add noise to the simulated time (a seeded random 0 to 3 extra steps) and change the attacker to repeat each guess several times and take the median.",
-          "Stretch: modify the padding-oracle server so it checks the MAC after decrypting but returns 'bad padding' before 'bad MAC'. Show that the attack works again (this is the Lucky 13 family of bugs)."
+          "Stretch: modify the padding-oracle server so it checks the MAC after decrypting but returns 'bad padding' before 'bad MAC'. Show that the attack works again (this is the Lucky 13 family of bugs).",
+          "Core: in the authenticated-encryption example, put a record sequence number in the associated data and show that replaying, dropping or reordering records is now detected by the receiver."
         ],
         "es": [
           "Calentamiento: en el ejemplo de hashes, mide cuántos hashes necesitan las búsquedas de colisiones de 20 y de 28 bits y compáralos con sqrt(pi/2 * 2^b).",
           "Núcleo: en el ejemplo de extensión de longitud, haz que el atacante pruebe longitudes de secreto de 1 a 32 e imprime cuántas consultas al servidor necesita la falsificación cuando no conoce la longitud.",
           "Núcleo: en el ejemplo de tiempos, agrega ruido al tiempo simulado (de 0 a 3 pasos extra con un random con semilla) y cambia al atacante para que repita cada intento varias veces y tome la mediana.",
-          "Reto: modifica el servidor del oráculo de relleno para que revise el MAC después de descifrar pero responda «relleno incorrecto» antes que «MAC incorrecto». Muestra que el ataque vuelve a funcionar (es la familia de errores de Lucky 13)."
+          "Reto: modifica el servidor del oráculo de relleno para que revise el MAC después de descifrar pero responda «relleno incorrecto» antes que «MAC incorrecto». Muestra que el ataque vuelve a funcionar (es la familia de errores de Lucky 13).",
+          "Núcleo: en el ejemplo de cifrado autenticado, pon un número de secuencia de registro en los datos asociados y muestra que ahora el receptor detecta registros repetidos, eliminados o reordenados."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does a 128-bit hash give only about 64 bits of security against collisions, and which applications need collision resistance rather than just preimage resistance?",
           "Explain why SHA-256(key || message) is forgeable but HMAC-SHA256(key, message) is not, in terms of what the attacker can compute from a tag.",
-          "A server decrypts AES-CBC, checks the padding and only then verifies an HMAC over the plaintext. What can go wrong, and how would you restructure it?"
+          "A server decrypts AES-CBC, checks the padding and only then verifies an HMAC over the plaintext. What can go wrong, and how would you restructure it?",
+          "Why should one key never be used for two different purposes (for example encryption and MAC, or AES-GCM and AES-CBC), and how does HKDF help keep keys separate?"
         ],
         "es": [
           "¿Por qué un hash de 128 bits da solo unos 64 bits de seguridad contra colisiones, y qué aplicaciones necesitan resistencia a colisiones y no solo a preimágenes?",
           "Explica por qué SHA-256(clave || mensaje) se puede falsificar pero HMAC-SHA256(clave, mensaje) no, en términos de lo que el atacante puede calcular a partir de una etiqueta.",
-          "Un servidor descifra AES-CBC, revisa el relleno y solo después verifica un HMAC sobre el texto plano. ¿Qué puede salir mal y cómo lo reestructurarías?"
+          "Un servidor descifra AES-CBC, revisa el relleno y solo después verifica un HMAC sobre el texto plano. ¿Qué puede salir mal y cómo lo reestructurarías?",
+          "¿Por qué nunca se debe usar una misma clave para dos propósitos distintos (por ejemplo, cifrar y calcular un MAC, o AES-GCM y AES-CBC), y cómo ayuda HKDF a mantener las claves separadas?"
         ]
       },
       "definitions": [
@@ -134696,11 +134774,61 @@ window.COURSE_CURRICULUM = {
             "en": "CBC decryption computes P_i = D(C_i) XOR C_(i-1). Changing the last byte of C_(i-1) changes only the last byte of P_i. When the oracle reports valid padding, that byte is almost certainly 0x01, which reveals the last byte of D(C_i) and hence of the real P_i.",
             "es": "El descifrado CBC calcula P_i = D(C_i) XOR C_(i-1). Cambiar el último byte de C_(i-1) solo cambia el último byte de P_i. Cuando el oráculo dice que el relleno es válido, ese byte casi seguro es 0x01, lo que revela el último byte de D(C_i) y, con él, el del P_i real."
           }
+        },
+        {
+          "question": {
+            "en": "Which of these hashes can be used directly as H(key || message) without a length-extension attack?",
+            "es": "¿Cuál de estos hashes se puede usar directamente como H(clave || mensaje) sin sufrir un ataque de extensión de longitud?"
+          },
+          "options": {
+            "en": [
+              "SHA-256",
+              "SHA-512",
+              "SHA3-256",
+              "MD5"
+            ],
+            "es": [
+              "SHA-256",
+              "SHA-512",
+              "SHA3-256",
+              "MD5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "SHA-3 is a sponge that outputs only part of its state, so the digest is not a resumable state. SHA-256, SHA-512 and MD5 are plain Merkle-Damgard and are extendable; still, HMAC is the conventional choice.",
+            "es": "SHA-3 es una esponja que solo entrega parte de su estado, así que el resumen no es un estado desde el que se pueda continuar. SHA-256, SHA-512 y MD5 son Merkle-Damgård simples y se pueden extender; aun así, HMAC es la opción habitual."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the associated data (AD) in an AEAD scheme such as AES-GCM or ChaCha20-Poly1305?",
+            "es": "¿Qué son los datos asociados (AD) en un esquema AEAD como AES-GCM o ChaCha20-Poly1305?"
+          },
+          "options": {
+            "en": [
+              "Data that is encrypted twice",
+              "Data that is authenticated but sent in the clear, such as headers, sequence numbers or a record type",
+              "The nonce",
+              "A second key"
+            ],
+            "es": [
+              "Datos que se cifran dos veces",
+              "Datos que se autentican pero se envían en claro, como encabezados, números de secuencia o el tipo de registro",
+              "El nonce",
+              "Una segunda clave"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The tag covers AD and ciphertext together, so moving a ciphertext under a different header, sequence number or user ID makes it fail. TLS 1.3 puts the record header in the AD.",
+            "es": "La etiqueta cubre juntos los AD y el texto cifrado, así que mover un texto cifrado bajo otro encabezado, número de secuencia o ID de usuario hace que falle. TLS 1.3 pone el encabezado del registro en los AD."
+          }
         }
       ]
     },
     "cry-public-key": {
-      "minutes": 130,
+      "minutes": 140,
       "prerequisites": [
         "cry-integrity"
       ],
@@ -134771,13 +134899,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the groups example, list the elements of order 11 in Z_23^* and check that each one generates the same subgroup as the squares.",
           "Core: in the RSA example, without timing anything, compare the bit lengths of the exponents and moduli that plain decryption and CRT decryption use, and estimate the speedup from the cost of modular exponentiation.",
           "Core: in the signatures example, give the signer a biased nonce (top 8 bits always zero) and discuss why lattice attacks can still recover the key from many signatures.",
-          "Stretch: implement Pohlig-Hellman for a prime p where p - 1 has only small factors and show how fast it solves discrete logs compared with BSGS in a safe-prime group of similar size."
+          "Stretch: implement Pohlig-Hellman for a prime p where p - 1 has only small factors and show how fast it solves discrete logs compared with BSGS in a safe-prime group of similar size.",
+          "Core: in the elliptic-curve example, implement ECDSA signing and verification on the toy curve (its 257 points form a group of prime order), and check that a changed message or a changed s is rejected."
         ],
         "es": [
           "Calentamiento: en el ejemplo de grupos, enumera los elementos de orden 11 de Z_23^* y comprueba que cada uno genera el mismo subgrupo que los cuadrados.",
           "Núcleo: en el ejemplo de RSA, sin medir tiempos: cuenta las longitudes en bits de los exponentes y módulos que usan el descifrado normal y el descifrado con CRT, y estima la aceleración a partir del costo de la exponenciación modular.",
           "Núcleo: en el ejemplo de firmas, dale al firmante un nonce sesgado (los 8 bits superiores siempre en cero) y comenta por qué los ataques de retículas pueden recuperar la clave a partir de muchas firmas.",
-          "Reto: implementa Pohlig-Hellman para un primo p en el que p - 1 solo tiene factores pequeños y muestra qué tan rápido resuelve logaritmos discretos comparado con BSGS en un grupo de primo seguro de tamaño parecido."
+          "Reto: implementa Pohlig-Hellman para un primo p en el que p - 1 solo tiene factores pequeños y muestra qué tan rápido resuelve logaritmos discretos comparado con BSGS en un grupo de primo seguro de tamaño parecido.",
+          "Núcleo: en el ejemplo de curvas elípticas, implementa la firma y la verificación ECDSA en la curva de juguete (sus 257 puntos forman un grupo de orden primo) y comprueba que se rechazan un mensaje modificado y un s modificado."
         ]
       },
       "selfCheck": {
@@ -135026,11 +135156,61 @@ window.COURSE_CURRICULUM = {
             "en": "The number field sieve factors n and solves discrete logs mod p in sub-exponential time, so 128-bit security needs about 3072-bit moduli. For well-chosen curves only Pollard's rho, with about sqrt(n) steps, is known, so a 256-bit curve suffices.",
             "es": "La criba del cuerpo de números factoriza n y resuelve logaritmos discretos módulo p en tiempo subexponencial, así que la seguridad de 128 bits necesita módulos de unos 3072 bits. Para curvas bien elegidas solo se conoce rho de Pollard, con unos sqrt(n) pasos, así que basta una curva de 256 bits."
           }
+        },
+        {
+          "question": {
+            "en": "What does a digital signature give that a MAC cannot?",
+            "es": "¿Qué da una firma digital que un MAC no puede dar?"
+          },
+          "options": {
+            "en": [
+              "Faster verification",
+              "Public verifiability and non-repudiation: anyone with the public key can check it, and only the private-key holder could have made it",
+              "Confidentiality of the message",
+              "Shorter tags"
+            ],
+            "es": [
+              "Verificación más rápida",
+              "Verificabilidad pública y no repudio: cualquiera con la clave pública puede comprobarla y solo quien tiene la clave privada pudo crearla",
+              "Confidencialidad del mensaje",
+              "Etiquetas más cortas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both parties of a MAC share the key, so either could have produced a tag, and third parties cannot check it. Software updates and certificates need signatures for exactly this reason.",
+            "es": "Las dos partes de un MAC comparten la clave, así que cualquiera de ellas pudo producir una etiqueta, y un tercero no puede comprobarla. Las actualizaciones de software y los certificados necesitan firmas justamente por eso."
+          }
+        },
+        {
+          "question": {
+            "en": "For about 128-bit security, which key sizes does NIST pair together?",
+            "es": "Para unos 128 bits de seguridad, ¿qué tamaños de clave empareja el NIST?"
+          },
+          "options": {
+            "en": [
+              "RSA 1024 and a 160-bit curve",
+              "RSA 2048 and a 224-bit curve",
+              "RSA 3072 and a 256-bit curve",
+              "RSA 15360 and a 512-bit curve"
+            ],
+            "es": [
+              "RSA 1024 y una curva de 160 bits",
+              "RSA 2048 y una curva de 224 bits",
+              "RSA 3072 y una curva de 256 bits",
+              "RSA 15360 y una curva de 512 bits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "SP 800-57 rates RSA-3072 and 256-bit curves (P-256, Curve25519) at 128 bits; RSA-2048 is about 112 bits. Sub-exponential factoring algorithms are why RSA keys must grow so much faster.",
+            "es": "SP 800-57 califica RSA-3072 y las curvas de 256 bits (P-256, Curve25519) en 128 bits; RSA-2048 da unos 112 bits. Los algoritmos de factorización subexponenciales son la razón por la que las claves RSA deben crecer mucho más rápido."
+          }
         }
       ]
     },
     "cry-protocols": {
-      "minutes": 130,
+      "minutes": 140,
       "prerequisites": [
         "cry-public-key"
       ],
@@ -135101,13 +135281,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the TLS example, change one byte of the ServerHello body after the server computes its Finished message and show which client check fails.",
           "Core: in the password example, add a pepper (a server-side secret mixed in with HMAC before PBKDF2) and explain what it protects against that a salt does not.",
           "Core: in the secret-sharing example, extend the Merkle tree to handle an odd number of leaves and write a function that proves two records at once with shared siblings.",
-          "Stretch: in the zero-knowledge example, show that if Victor's challenge could be predicted before Peggy commits, a cheating prover without x can always pass."
+          "Stretch: in the zero-knowledge example, show that if Victor's challenge could be predicted before Peggy commits, a cheating prover without x can always pass.",
+          "Core: in the post-quantum example, add ten LWE ciphertexts of 0 and 1 bits together coefficient-wise, decrypt the sum, and find how many additions it takes before the accumulated noise makes decryption fail."
         ],
         "es": [
           "Calentamiento: en el ejemplo de TLS, cambia un byte del cuerpo de ServerHello después de que el servidor calcula su mensaje Finished y muestra qué comprobación del cliente falla.",
           "Núcleo: en el ejemplo de contraseñas, agrega una pimienta (un secreto del servidor mezclado con HMAC antes de PBKDF2) y explica contra qué protege que una sal no cubre.",
           "Núcleo: en el ejemplo de secreto compartido, extiende el árbol de Merkle para que acepte un número impar de hojas y escribe una función que pruebe dos registros a la vez compartiendo hermanos.",
-          "Reto: en el ejemplo de conocimiento cero, muestra que si el desafío de Victor se pudiera predecir antes de que Peggy se comprometa, un probador tramposo sin x siempre podría pasar."
+          "Reto: en el ejemplo de conocimiento cero, muestra que si el desafío de Victor se pudiera predecir antes de que Peggy se comprometa, un probador tramposo sin x siempre podría pasar.",
+          "Núcleo: en el ejemplo poscuántico, suma coeficiente a coeficiente diez textos cifrados LWE de bits 0 y 1, descifra la suma y averigua cuántas sumas hacen falta antes de que el ruido acumulado haga fallar el descifrado."
         ]
       },
       "selfCheck": {
@@ -135355,6 +135537,1585 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Shor solves factoring and discrete logs (in any group) in polynomial time. Grover gives a quadratic speedup on brute force, so AES-256 keeps about 128-bit security. Hence the move to lattice-based ML-KEM and ML-DSA for public-key operations.",
             "es": "Shor resuelve la factorización y los logaritmos discretos (en cualquier grupo) en tiempo polinomial. Grover da una aceleración cuadrática a la fuerza bruta, así que AES-256 conserva unos 128 bits de seguridad. De ahí el paso a ML-KEM y ML-DSA, basados en retículas, para las operaciones de clave pública."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is Argon2id preferred over PBKDF2 for storing new passwords?",
+            "es": "¿Por qué se prefiere Argon2id a PBKDF2 para guardar contraseñas nuevas?"
+          },
+          "options": {
+            "en": [
+              "It produces longer hashes",
+              "It is memory-hard, so GPU and ASIC attackers cannot cheaply run many guesses in parallel",
+              "It does not need a salt",
+              "It is reversible for password recovery"
+            ],
+            "es": [
+              "Produce hashes más largos",
+              "Exige mucha memoria, así que los atacantes con GPU o ASIC no pueden probar muchas contraseñas en paralelo a bajo costo",
+              "No necesita sal",
+              "Es reversible para recuperar contraseñas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PBKDF2 only costs time, which specialised hardware parallelises cheaply. Argon2id (RFC 9106) also requires a large amount of memory per guess, which is expensive to replicate thousands of times.",
+            "es": "PBKDF2 solo cuesta tiempo, algo que el hardware especializado paraleliza a bajo costo. Argon2id (RFC 9106) además exige mucha memoria por intento, y replicar eso miles de veces es caro."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the Merkle tree example hash leaves with a 0x00 prefix and inner nodes with 0x01?",
+            "es": "¿Por qué el ejemplo de árbol de Merkle calcula el hash de las hojas con un prefijo 0x00 y el de los nodos internos con 0x01?"
+          },
+          "options": {
+            "en": [
+              "To make hashing faster",
+              "Domain separation: an inner node can never be passed off as a leaf, which blocks second-preimage forgeries of inclusion proofs",
+              "To sort the tree",
+              "Because SHA-256 requires a prefix byte"
+            ],
+            "es": [
+              "Para que el hash sea más rápido",
+              "Separación de dominios: un nodo interno nunca puede hacerse pasar por una hoja, lo que impide falsificar pruebas de inclusión con segundas preimágenes",
+              "Para ordenar el árbol",
+              "Porque SHA-256 exige un byte de prefijo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without the prefixes, the concatenation of two child hashes is a valid 'leaf' whose hash equals the parent. Certificate Transparency (RFC 6962) uses exactly these prefixes.",
+            "es": "Sin los prefijos, la concatenación de dos hashes hijos es una 'hoja' válida cuyo hash coincide con el del padre. Certificate Transparency (RFC 6962) usa exactamente estos prefijos."
+          }
+        }
+      ]
+    },
+    "cry-block-ciphers": {
+      "minutes": 130,
+      "prerequisites": [
+        "cry-integrity"
+      ],
+      "whyItMatters": {
+        "en": "The first half of this course treated a block cipher as a black box and built a toy SPN to see the idea. Professional work needs the real thing: when a library returns the wrong bytes, when a hardware team asks why AES has ten rounds, when an auditor finds a reused GCM nonce, you have to know what happens inside. This module opens the box. You implement AES-128 exactly as FIPS-197 specifies and watch the state change round by round on the standard's own test vector, derive the S-box from inverses in GF(2^8) and measure why it resists differential and linear cryptanalysis, see how Feistel networks (the structure of DES) work and why double encryption buys almost nothing, check ECB, CBC and CTR against NIST's published vectors, and finish with AES-GCM, the mode behind most TLS traffic, including the attack that turns one repeated nonce into universal forgeries. The code is slow and not constant-time on purpose so you can read it; production code always calls a vetted library that uses AES hardware instructions.",
+        "es": "La primera mitad del curso trató el cifrado por bloques como una caja negra y construyó una SPN de juguete para ver la idea. El trabajo profesional necesita lo real: cuando una biblioteca devuelve bytes equivocados, cuando un equipo de hardware pregunta por qué AES tiene diez rondas o cuando una auditoría encuentra un nonce de GCM reutilizado, tienes que saber qué pasa por dentro. Este módulo abre la caja. Implementas AES-128 tal como lo especifica FIPS-197 y ves cambiar el estado ronda por ronda con el propio vector de prueba del estándar, derivas la caja S a partir de inversos en GF(2^8) y mides por qué resiste el criptoanálisis diferencial y lineal, ves cómo funcionan las redes de Feistel (la estructura de DES) y por qué cifrar dos veces casi no aporta nada, compruebas ECB, CBC y CTR contra los vectores publicados por el NIST y terminas con AES-GCM, el modo detrás de la mayor parte del tráfico TLS, incluido el ataque que convierte un solo nonce repetido en falsificaciones a voluntad. El código es lento y no es de tiempo constante a propósito para que puedas leerlo; el código de producción siempre llama a una biblioteca revisada que usa las instrucciones de hardware para AES."
+      },
+      "objectives": {
+        "en": [
+          "Trace AES-128 through key expansion, SubBytes, ShiftRows, MixColumns and AddRoundKey, and check an implementation against the FIPS-197 test vectors.",
+          "Multiply, invert and exponentiate in GF(2^8), derive the AES S-box, and explain its differential uniformity, linear bias and the MDS branch number of MixColumns.",
+          "Build a Feistel network from a non-invertible round function, state the Luby-Rackoff round bounds, and run a meet-in-the-middle attack on double encryption.",
+          "Implement ECB, CBC and CTR on AES, verify them against NIST SP 800-38A, and predict error propagation and CBC bit-flipping attacks.",
+          "Implement AES-GCM with GHASH in GF(2^128), verify it against the GCM test cases, and explain how a repeated nonce reveals the hash key and enables forgeries."
+        ],
+        "es": [
+          "Seguir AES-128 a través de la expansión de clave, SubBytes, ShiftRows, MixColumns y AddRoundKey, y comprobar una implementación contra los vectores de prueba de FIPS-197.",
+          "Multiplicar, invertir y elevar a potencias en GF(2^8), derivar la caja S de AES y explicar su uniformidad diferencial, su sesgo lineal y el número de ramificación MDS de MixColumns.",
+          "Construir una red de Feistel con una función de ronda no invertible, enunciar las cotas de rondas de Luby-Rackoff y ejecutar un ataque de encuentro a medio camino contra el doble cifrado.",
+          "Implementar ECB, CBC y CTR sobre AES, verificarlos contra NIST SP 800-38A y predecir la propagación de errores y los ataques de volteo de bits en CBC.",
+          "Implementar AES-GCM con GHASH en GF(2^128), verificarlo contra los casos de prueba de GCM y explicar cómo un nonce repetido revela la clave de hash y permite falsificar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Modes of operation, IND-CPA and authenticated encryption from Foundations and Hashing, MACs and AE",
+          "Polynomials and modular arithmetic from Discrete Math; XOR and bit shifts in Python",
+          "Reading a specification and comparing your output with its test vectors"
+        ],
+        "es": [
+          "Modos de operación, IND-CPA y cifrado autenticado de Fundamentos y de Hashes, MAC y cifrado autenticado",
+          "Polinomios y aritmética modular de Matemáticas discretas; XOR y desplazamientos de bits en Python",
+          "Leer una especificación y comparar tu salida con sus vectores de prueba"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "AES-128 is ten rounds of SubBytes, ShiftRows, MixColumns (skipped in the last round) and AddRoundKey on a 4x4 byte state; after two rounds a single flipped input bit has spread across the whole block.",
+          "The S-box is inversion in GF(2^8) followed by an affine map: its best differential holds for 4 of 256 inputs and its best linear approximation has bias 2^-3, while MixColumns guarantees at least 5 active bytes across two rounds.",
+          "A Feistel network is invertible whatever its round function; three rounds give a pseudorandom permutation and four a strong one. Double encryption falls to meet-in-the-middle, which is why 3DES used three keys.",
+          "CBC needs an unpredictable IV and is malleable: flipping bits in one ciphertext block flips the same bits in the next plaintext block. CTR flips exactly the bits you flip. Neither mode gives integrity.",
+          "GCM is CTR plus a polynomial MAC keyed by H = E_K(0). Reusing a nonce leaks the XOR of plaintexts and lets an attacker solve for H, after which any ciphertext can be forged; use unique nonces or AES-GCM-SIV."
+        ],
+        "es": [
+          "AES-128 son diez rondas de SubBytes, ShiftRows, MixColumns (que se omite en la última) y AddRoundKey sobre un estado de 4x4 bytes; tras dos rondas, un solo bit cambiado en la entrada ya se extendió por todo el bloque.",
+          "La caja S es la inversión en GF(2^8) seguida de una transformación afín: su mejor diferencial se cumple para 4 de 256 entradas y su mejor aproximación lineal tiene sesgo 2^-3, mientras que MixColumns garantiza al menos 5 bytes activos en dos rondas.",
+          "Una red de Feistel es invertible sea cual sea su función de ronda; tres rondas dan una permutación pseudoaleatoria y cuatro una fuerte. El doble cifrado cae ante el encuentro a medio camino, por eso 3DES usaba tres claves.",
+          "CBC necesita un IV impredecible y es maleable: voltear bits de un bloque cifrado voltea los mismos bits del siguiente bloque en claro. CTR voltea exactamente los bits que tú voltees. Ningún modo da integridad.",
+          "GCM es CTR más un MAC polinomial con clave H = E_K(0). Reutilizar un nonce filtra el XOR de los textos en claro y permite despejar H, y desde ahí se puede falsificar cualquier texto cifrado; usa nonces únicos o AES-GCM-SIV."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing your own AES for production: table-based software AES leaks key bits through cache timing; use a library that uses AES-NI or a bitsliced constant-time implementation.",
+          "Testing a cipher only by decrypting what you encrypted: a round-trip test passes even when both directions are wrong in the same way. Always check published test vectors.",
+          "Generating GCM nonces from a counter that resets after a crash or restore, or sharing one key across many devices with random 96-bit nonces beyond about 2^32 messages.",
+          "Treating CBC or CTR ciphertext as tamper-proof, for example trusting a decrypted cookie's role field because 'only the server has the key'."
+        ],
+        "es": [
+          "Escribir tu propio AES para producción: el AES por software basado en tablas filtra bits de la clave por el tiempo de la caché; usa una biblioteca que aproveche AES-NI o una implementación bitsliced de tiempo constante.",
+          "Probar un cifrado solo descifrando lo que cifraste: la prueba de ida y vuelta pasa aunque ambas direcciones estén mal de la misma manera. Revisa siempre los vectores de prueba publicados.",
+          "Generar nonces de GCM con un contador que se reinicia tras una caída o una restauración, o compartir una clave entre muchos dispositivos con nonces aleatorios de 96 bits más allá de unos 2^32 mensajes.",
+          "Tratar el texto cifrado con CBC o CTR como si no se pudiera alterar, por ejemplo confiar en el campo de rol de una cookie descifrada porque «solo el servidor tiene la clave»."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the round-by-round example, also print the state after SubBytes and after ShiftRows in round 1 and compare them with the round 1 rows of FIPS-197 Appendix B.",
+          "Core: extend the S-box example to print the full difference distribution table row for input difference 0x01 and explain why no entry exceeds 4.",
+          "Core: add the AES-192 key schedule (Nk = 6, 12 rounds) to the round-by-round example and check it against the FIPS-197 Appendix C.2 vector.",
+          "Core: in the modes example, add PKCS#7 padding and decryption with CBC, then show that a single changed IV byte changes only the first plaintext block.",
+          "Stretch: extend the GCM example to messages of two blocks and recover H from a repeated nonce by finding the roots of a degree-2 polynomial over GF(2^128) (try all candidates from the factorisation, or brute-force a reduced field first)."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo ronda por ronda, imprime también el estado después de SubBytes y de ShiftRows en la ronda 1 y compáralo con las filas de la ronda 1 del apéndice B de FIPS-197.",
+          "Núcleo: amplía el ejemplo de la caja S para imprimir la fila completa de la tabla de distribución de diferencias para la diferencia de entrada 0x01 y explica por qué ninguna entrada supera 4.",
+          "Núcleo: agrega el calendario de claves de AES-192 (Nk = 6, 12 rondas) al ejemplo ronda por ronda y compruébalo contra el vector del apéndice C.2 de FIPS-197.",
+          "Núcleo: en el ejemplo de modos, agrega el relleno PKCS#7 y el descifrado con CBC, y muestra que cambiar un solo byte del IV cambia solo el primer bloque en claro.",
+          "Reto: amplía el ejemplo de GCM a mensajes de dos bloques y recupera H con un nonce repetido encontrando las raíces de un polinomio de grado 2 sobre GF(2^128) (prueba los candidatos de la factorización, o haz fuerza bruta primero en un campo reducido)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the last AES round skip MixColumns, and why does that not weaken the cipher?",
+          "The AES S-box has a maximum difference-table entry of 4 out of 256. What does that number mean for an attacker building a differential characteristic over several rounds?",
+          "Double encryption with two independent 56-bit DES keys has a 112-bit key. Why does it give only about 57 bits of security against a known-plaintext attacker, and what does that cost in memory?",
+          "Two AES-GCM messages of one block each were sent with the same key and nonce. Explain step by step how an attacker gets from the two (ciphertext, tag) pairs to a valid tag for a third ciphertext."
+        ],
+        "es": [
+          "¿Por qué la última ronda de AES omite MixColumns y por qué eso no debilita el cifrado?",
+          "La caja S de AES tiene como máximo 4 de 256 en su tabla de diferencias. ¿Qué significa ese número para un atacante que arma una característica diferencial de varias rondas?",
+          "El doble cifrado con dos claves DES independientes de 56 bits tiene una clave de 112 bits. ¿Por qué da solo unos 57 bits de seguridad ante un atacante con texto en claro conocido, y cuánto le cuesta en memoria?",
+          "Se enviaron dos mensajes AES-GCM de un bloque cada uno con la misma clave y el mismo nonce. Explica paso a paso cómo pasa un atacante de los dos pares (texto cifrado, etiqueta) a una etiqueta válida para un tercer texto cifrado."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "AES Round by Round",
+            "es": "AES ronda por ronda"
+          },
+          "definition": {
+            "en": "AES-128 encrypts a 16-byte state, viewed as a 4x4 matrix in column order, with an initial AddRoundKey and ten rounds of SubBytes (S-box per byte), ShiftRows (row r rotates left by r), MixColumns (a fixed matrix over GF(2^8) per column, omitted in round 10) and AddRoundKey with keys from the key expansion.",
+            "es": "AES-128 cifra un estado de 16 bytes, visto como una matriz de 4x4 en orden de columnas, con un AddRoundKey inicial y diez rondas de SubBytes (caja S por byte), ShiftRows (la fila r rota r posiciones a la izquierda), MixColumns (una matriz fija sobre GF(2^8) por columna, omitida en la ronda 10) y AddRoundKey con las claves de la expansión de clave."
+          }
+        },
+        {
+          "term": {
+            "en": "Finite Field Arithmetic and the S-box",
+            "es": "Aritmética de cuerpos finitos y la caja S"
+          },
+          "definition": {
+            "en": "GF(2^8) is the field of bytes seen as polynomials over GF(2) modulo x^8 + x^4 + x^3 + x + 1: addition is XOR and multiplication is polynomial multiplication with reduction. The AES S-box maps each byte to its multiplicative inverse (0 to 0) followed by a fixed affine transformation.",
+            "es": "GF(2^8) es el cuerpo de los bytes vistos como polinomios sobre GF(2) módulo x^8 + x^4 + x^3 + x + 1: la suma es XOR y la multiplicación es multiplicar polinomios y reducir. La caja S de AES lleva cada byte a su inverso multiplicativo (el 0 al 0) y luego aplica una transformación afín fija."
+          }
+        },
+        {
+          "term": {
+            "en": "Feistel Networks and Meet-in-the-Middle",
+            "es": "Redes de Feistel y encuentro a medio camino"
+          },
+          "definition": {
+            "en": "A Feistel round maps (L, R) to (R, L XOR F(k, R)); it is invertible for any F, so decryption runs the rounds backwards. Meet-in-the-middle attacks a cascade E_k2(E_k1(x)) by tabulating E_k1(x) for all k1 and matching D_k2(y) for all k2, costing about 2 * 2^k time instead of 2^(2k).",
+            "es": "Una ronda de Feistel lleva (L, R) a (R, L XOR F(k, R)); es invertible para cualquier F, así que descifrar es recorrer las rondas al revés. El encuentro a medio camino ataca una cascada E_k2(E_k1(x)) tabulando E_k1(x) para todo k1 y buscando coincidencias con D_k2(y) para todo k2, con un costo de unas 2 * 2^k operaciones en vez de 2^(2k)."
+          }
+        },
+        {
+          "term": {
+            "en": "Modes on Real AES",
+            "es": "Modos sobre AES real"
+          },
+          "definition": {
+            "en": "A mode of operation turns a 16-byte block cipher into encryption for any length: ECB encrypts blocks independently, CBC XORs each plaintext block with the previous ciphertext block (the IV first), CTR XORs the plaintext with E_K(counter). NIST SP 800-38A specifies them with test vectors.",
+            "es": "Un modo de operación convierte un cifrado por bloques de 16 bytes en cifrado para cualquier longitud: ECB cifra los bloques por separado, CBC hace XOR de cada bloque en claro con el bloque cifrado anterior (primero el IV) y CTR hace XOR del texto en claro con E_K(contador). NIST SP 800-38A los especifica con vectores de prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "GCM and Nonce Misuse",
+            "es": "GCM y el mal uso del nonce"
+          },
+          "definition": {
+            "en": "Galois/Counter Mode (NIST SP 800-38D) encrypts with CTR and authenticates with GHASH, a polynomial in H = E_K(0^128) over GF(2^128), masked by E_K(nonce || 1). Nonce misuse means encrypting two messages under one key with the same nonce, which breaks both confidentiality and authenticity.",
+            "es": "El modo Galois/Counter (NIST SP 800-38D) cifra con CTR y autentica con GHASH, un polinomio en H = E_K(0^128) sobre GF(2^128), enmascarado con E_K(nonce || 1). El mal uso del nonce es cifrar dos mensajes con la misma clave y el mismo nonce, lo que rompe tanto la confidencialidad como la autenticidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NIST FIPS 197 (updated 2023): Advanced Encryption Standard, with the round-by-round example in Appendix B",
+            "es": "NIST FIPS 197 (actualizado en 2023): Advanced Encryption Standard, con el ejemplo ronda por ronda en el apéndice B (en inglés)"
+          },
+          "url": "https://csrc.nist.gov/pubs/fips/197/final"
+        },
+        {
+          "label": {
+            "en": "NIST SP 800-38D: Galois/Counter Mode (GCM) and GMAC",
+            "es": "NIST SP 800-38D: el modo Galois/Counter (GCM) y GMAC (en inglés)"
+          },
+          "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final"
+        },
+        {
+          "label": {
+            "en": "Joan Daemen and Vincent Rijmen, The Design of Rijndael (Springer), and the Boneh-Shoup book, chapter 4",
+            "es": "Joan Daemen y Vincent Rijmen, The Design of Rijndael (Springer), y el libro de Boneh y Shoup, capítulo 4 (en inglés)"
+          },
+          "url": "https://toc.cryptobook.us/"
+        },
+        {
+          "label": {
+            "en": "RFC 8452: AES-GCM-SIV, nonce misuse-resistant authenticated encryption",
+            "es": "RFC 8452: AES-GCM-SIV, cifrado autenticado resistente al mal uso del nonce (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8452"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In which AES-128 round is MixColumns omitted?",
+            "es": "¿En qué ronda de AES-128 se omite MixColumns?"
+          },
+          "options": {
+            "en": [
+              "The first round",
+              "The fifth round",
+              "The tenth (last) round",
+              "It is never omitted"
+            ],
+            "es": [
+              "La primera ronda",
+              "La quinta ronda",
+              "La décima (última) ronda",
+              "Nunca se omite"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The final round is SubBytes, ShiftRows and AddRoundKey only. A last MixColumns would add no security because it is linear and keyless, and dropping it makes decryption structurally similar to encryption.",
+            "es": "La ronda final es solo SubBytes, ShiftRows y AddRoundKey. Un último MixColumns no agregaría seguridad porque es lineal y no usa clave, y quitarlo hace que el descifrado tenga una estructura parecida al cifrado."
+          }
+        },
+        {
+          "question": {
+            "en": "What is {57} * {83} in the AES field GF(2^8)?",
+            "es": "¿Cuánto es {57} * {83} en el cuerpo GF(2^8) de AES?"
+          },
+          "options": {
+            "en": [
+              "{d4}",
+              "{c1}",
+              "{fe}",
+              "{1b}"
+            ],
+            "es": [
+              "{d4}",
+              "{c1}",
+              "{fe}",
+              "{1b}"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "FIPS-197 uses this as its worked example: multiplying the polynomials and reducing modulo x^8 + x^4 + x^3 + x + 1 gives {c1}. {d4} is their sum (XOR), a classic confusion.",
+            "es": "FIPS-197 usa este caso como ejemplo resuelto: multiplicar los polinomios y reducir módulo x^8 + x^4 + x^3 + x + 1 da {c1}. {d4} es su suma (XOR), una confusión clásica."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the AES S-box built from inversion in GF(2^8) rather than chosen at random?",
+            "es": "¿Por qué la caja S de AES se construye con la inversión en GF(2^8) en lugar de elegirse al azar?"
+          },
+          "options": {
+            "en": [
+              "Inversion is the fastest operation in hardware",
+              "Inversion gives provably low differential uniformity (4) and linear bias, and the affine map removes its algebraic simplicity and fixed points",
+              "A random S-box would not be a permutation",
+              "It makes the key schedule invertible"
+            ],
+            "es": [
+              "La inversión es la operación más rápida en hardware",
+              "La inversión da una uniformidad diferencial (4) y un sesgo lineal demostrablemente bajos, y la transformación afín elimina su sencillez algebraica y sus puntos fijos",
+              "Una caja S aleatoria no sería una permutación",
+              "Hace invertible el calendario de claves"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Nyberg showed that inversion has near-optimal resistance to differential and linear cryptanalysis. The affine step breaks the simple algebraic form and ensures S(x) != x and S(x) != ~x.",
+            "es": "Nyberg demostró que la inversión tiene una resistencia casi óptima al criptoanálisis diferencial y lineal. El paso afín rompe la forma algebraica simple y asegura que S(x) != x y S(x) != ~x."
+          }
+        },
+        {
+          "question": {
+            "en": "A Feistel round function F is not invertible. What does that mean for decryption?",
+            "es": "La función de ronda F de una red de Feistel no es invertible. ¿Qué implica eso para el descifrado?"
+          },
+          "options": {
+            "en": [
+              "Decryption is impossible",
+              "Decryption needs F^-1 only in the last round",
+              "Nothing: decryption only evaluates F forwards, running the rounds in reverse order",
+              "Decryption requires brute force over one half"
+            ],
+            "es": [
+              "El descifrado es imposible",
+              "El descifrado necesita F^-1 solo en la última ronda",
+              "Nada: el descifrado solo evalúa F hacia adelante, recorriendo las rondas en orden inverso",
+              "El descifrado requiere fuerza bruta sobre una mitad"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "From (L', R') = (R, L XOR F(R)) you recover R = L' and L = R' XOR F(L'). F is evaluated, never inverted, which is why DES could use a non-bijective round function.",
+            "es": "A partir de (L', R') = (R, L XOR F(R)) recuperas R = L' y L = R' XOR F(L'). F se evalúa, nunca se invierte, y por eso DES pudo usar una función de ronda que no es biyectiva."
+          }
+        },
+        {
+          "question": {
+            "en": "Why did 3DES use three encryptions instead of two?",
+            "es": "¿Por qué 3DES usaba tres cifrados en lugar de dos?"
+          },
+          "options": {
+            "en": [
+              "Two encryptions with different keys cancel out",
+              "Meet-in-the-middle reduces double encryption to about the cost of one encryption key search plus a large table",
+              "Two encryptions would exceed the block size",
+              "DES keys must be used in groups of three"
+            ],
+            "es": [
+              "Dos cifrados con claves distintas se cancelan",
+              "El encuentro a medio camino reduce el doble cifrado a más o menos el costo de buscar una sola clave más una tabla grande",
+              "Dos cifrados superarían el tamaño de bloque",
+              "Las claves DES se deben usar de a tres"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Against double DES the attacker tabulates 2^56 forward encryptions and matches 2^56 backward decryptions: about 2^57 work and 2^56 memory, barely better than single DES.",
+            "es": "Contra el doble DES el atacante tabula 2^56 cifrados hacia adelante y cruza 2^56 descifrados hacia atrás: unas 2^57 operaciones y 2^56 de memoria, apenas mejor que un DES simple."
+          }
+        },
+        {
+          "question": {
+            "en": "An attacker flips bit 3 of ciphertext block 4 in CBC mode. What happens on decryption?",
+            "es": "Un atacante voltea el bit 3 del bloque cifrado 4 en modo CBC. ¿Qué pasa al descifrar?"
+          },
+          "options": {
+            "en": [
+              "Only bit 3 of plaintext block 4 flips",
+              "Plaintext block 4 becomes random-looking and bit 3 of plaintext block 5 flips",
+              "All blocks after 4 become garbage",
+              "Decryption fails with an error"
+            ],
+            "es": [
+              "Solo se voltea el bit 3 del bloque en claro 4",
+              "El bloque en claro 4 queda como basura aleatoria y se voltea el bit 3 del bloque en claro 5",
+              "Todos los bloques a partir del 4 quedan como basura",
+              "El descifrado falla con un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "P_i = D(C_i) XOR C_(i-1): changing C_4 scrambles D(C_4), and because C_4 is also XORed into P_5 the same bit flips there. That precise control is the CBC bit-flipping attack.",
+            "es": "P_i = D(C_i) XOR C_(i-1): cambiar C_4 revuelve D(C_4), y como C_4 también entra por XOR en P_5, el mismo bit se voltea allí. Ese control preciso es el ataque de volteo de bits en CBC."
+          }
+        },
+        {
+          "question": {
+            "en": "In AES-GCM, what is the hash key H?",
+            "es": "En AES-GCM, ¿qué es la clave de hash H?"
+          },
+          "options": {
+            "en": [
+              "A random value sent with each message",
+              "SHA-256 of the AES key",
+              "The AES encryption of the all-zero block under the message key",
+              "The nonce padded to 128 bits"
+            ],
+            "es": [
+              "Un valor aleatorio que se envía con cada mensaje",
+              "El SHA-256 de la clave AES",
+              "El cifrado AES del bloque de ceros con la clave del mensaje",
+              "El nonce rellenado a 128 bits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "H = E_K(0^128) is fixed for the key's lifetime. That is why learning it once, through a repeated nonce, breaks authentication for every later message under the key.",
+            "es": "H = E_K(0^128) es fija durante toda la vida de la clave. Por eso conocerla una vez, gracias a un nonce repetido, rompe la autenticación de todos los mensajes posteriores con esa clave."
+          }
+        },
+        {
+          "question": {
+            "en": "A fleet of devices shares one AES-GCM key and each picks random 96-bit nonces. Roughly when does NIST say to stop using the key?",
+            "es": "Una flota de dispositivos comparte una clave AES-GCM y cada uno elige nonces aleatorios de 96 bits. ¿Más o menos cuándo dice el NIST que hay que dejar de usar la clave?"
+          },
+          "options": {
+            "en": [
+              "After 2^96 messages",
+              "After 2^64 messages",
+              "After 2^32 messages",
+              "Never, random nonces cannot repeat"
+            ],
+            "es": [
+              "Después de 2^96 mensajes",
+              "Después de 2^64 mensajes",
+              "Después de 2^32 mensajes",
+              "Nunca, los nonces aleatorios no se repiten"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "SP 800-38D limits random-nonce GCM to 2^32 invocations per key, keeping the birthday collision probability around 2^-32. Deterministic counter nonces or per-device keys avoid the limit.",
+            "es": "SP 800-38D limita GCM con nonces aleatorios a 2^32 invocaciones por clave, lo que mantiene la probabilidad de colisión del cumpleaños cerca de 2^-32. Los nonces deterministas con contador o las claves por dispositivo evitan el límite."
+          }
+        }
+      ]
+    },
+    "cry-number-theory-rsa": {
+      "minutes": 130,
+      "prerequisites": [
+        "cry-public-key"
+      ],
+      "whyItMatters": {
+        "en": "Public-Key Cryptography showed that textbook RSA is deterministic and malleable and that OAEP-style padding fixes it. That is the theory; the failures that made the news came from the layer underneath. Tens of thousands of network devices generated RSA keys that shared primes, so a single gcd broke them. Printers shipped keys whose primes were so close that a 17th-century method factored them. Smart cards leaked their private exponent through power consumption, and one glitched signature from a CRT implementation exposed the whole key. Each of these is a fact of elementary number theory, and each is a mistake you can now catch in a code review or a key audit. This module rebuilds that number theory with code you can run: Euclid and inverses, the Chinese remainder theorem, fast exponentiation and its side channels, primality testing, and the classic attacks on RSA keys, ending with a complete RSA-OAEP that interoperates with OpenSSL. It also prepares you for the elliptic-curve and post-quantum modules, which use the same tools.",
+        "es": "Criptografía de clave pública mostró que el RSA de libro de texto es determinista y maleable y que un relleno estilo OAEP lo arregla. Esa es la teoría; las fallas que salieron en las noticias vinieron de la capa de abajo. Decenas de miles de dispositivos de red generaron claves RSA que compartían primos, así que un solo mcd las rompía. Hubo impresoras que salieron de fábrica con claves cuyos primos estaban tan cerca que un método del siglo XVII las factorizaba. Tarjetas inteligentes filtraron su exponente privado por el consumo eléctrico, y una sola firma alterada por un fallo en una implementación con CRT dejó expuesta toda la clave. Cada uno de estos casos es un hecho de teoría de números elemental, y cada uno es un error que ahora podrás detectar en una revisión de código o en una auditoría de claves. Este módulo reconstruye esa teoría de números con código que puedes ejecutar: Euclides e inversos, el teorema chino del resto, la exponenciación rápida y sus canales laterales, las pruebas de primalidad y los ataques clásicos a claves RSA, y termina con un RSA-OAEP completo que interopera con OpenSSL. También te prepara para los módulos de curvas elípticas y poscuántica, que usan las mismas herramientas."
+      },
+      "objectives": {
+        "en": [
+          "Run the extended Euclidean algorithm by hand and in code, compute modular inverses and explain why d can be taken modulo Carmichael's lambda(n).",
+          "Solve systems of congruences with the Chinese remainder theorem, use it to speed up RSA decryption, and carry out Hastad's broadcast attack.",
+          "Implement square-and-multiply and the Montgomery ladder, read an exponent from a simulated power trace, and explain the Bellcore fault attack and its countermeasure.",
+          "Implement Miller-Rabin, explain why Carmichael numbers defeat the Fermat test, and estimate the cost of generating an n-bit prime from the prime number theorem.",
+          "Detect and exploit shared primes, close primes, small private exponents and shared moduli, and explain how OAEP padding and good key generation prevent them."
+        ],
+        "es": [
+          "Ejecutar el algoritmo de Euclides extendido a mano y en código, calcular inversos modulares y explicar por qué d se puede tomar módulo la lambda(n) de Carmichael.",
+          "Resolver sistemas de congruencias con el teorema chino del resto, usarlo para acelerar el descifrado RSA y llevar a cabo el ataque de difusión de Hastad.",
+          "Implementar elevar al cuadrado y multiplicar y la escalera de Montgomery, leer un exponente en una traza de consumo simulada, y explicar el ataque por fallos de Bellcore y su contramedida.",
+          "Implementar Miller-Rabin, explicar por qué los números de Carmichael engañan a la prueba de Fermat y estimar el costo de generar un primo de n bits con el teorema de los números primos.",
+          "Detectar y explotar primos compartidos, primos cercanos, exponentes privados pequeños y módulos compartidos, y explicar cómo el relleno OAEP y una buena generación de claves los evitan."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "RSA, Diffie-Hellman and signatures from Public-Key Cryptography",
+          "Divisibility, primes, congruences and Fermat's little theorem from Discrete Math",
+          "Python big integers, `pow(base, exp, mod)` and `math.gcd`"
+        ],
+        "es": [
+          "RSA, Diffie-Hellman y firmas de Criptografía de clave pública",
+          "Divisibilidad, primos, congruencias y el pequeño teorema de Fermat de Matemáticas discretas",
+          "Enteros grandes en Python, `pow(base, exp, mod)` y `math.gcd`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The extended Euclidean algorithm finds s, t with s*a + t*b = gcd(a, b) in O(log n) steps; s is a's inverse when the gcd is 1. Any d with e*d = 1 mod lambda(n) decrypts, and lambda(n) = lcm(p-1, q-1) divides phi(n).",
+          "The CRT says x mod pq is the same as the pair (x mod p, x mod q). It makes RSA decryption about 4 times faster, and it is also how Hastad recovers a message sent with e = 3 to three people.",
+          "Square-and-multiply leaks each exponent bit through its operation pattern and timing; constant-time ladders fix that. A single faulty CRT signature reveals a prime through a gcd unless the signer verifies before releasing it.",
+          "Fermat's test is fooled by Carmichael numbers for every coprime base; Miller-Rabin has at most 1/4 liars for any odd composite, so 40 random bases give error below 2^-80. About ln(2^k)/2 odd candidates are needed per k-bit prime.",
+          "Real RSA failures are key-generation failures: shared primes (one gcd), close primes (Fermat), small d (Wiener), shared moduli. Use a vetted library, e = 65537, independent random primes and OAEP or PSS padding."
+        ],
+        "es": [
+          "El algoritmo de Euclides extendido encuentra s y t con s*a + t*b = mcd(a, b) en O(log n) pasos; s es el inverso de a cuando el mcd es 1. Cualquier d con e*d = 1 mod lambda(n) descifra, y lambda(n) = mcm(p-1, q-1) divide a phi(n).",
+          "El TCR dice que x mod pq es lo mismo que el par (x mod p, x mod q). Hace el descifrado RSA unas 4 veces más rápido, y también es la forma en que Hastad recupera un mensaje enviado con e = 3 a tres personas.",
+          "Elevar al cuadrado y multiplicar filtra cada bit del exponente por su patrón de operaciones y su tiempo; las escaleras de tiempo constante lo evitan. Una sola firma CRT con un fallo revela un primo con un mcd, a menos que quien firma verifique antes de entregarla.",
+          "La prueba de Fermat se deja engañar por los números de Carmichael con cualquier base coprima; Miller-Rabin tiene a lo sumo 1/4 de mentirosos para cualquier compuesto impar, así que 40 bases aleatorias dan un error menor que 2^-80. Hacen falta unos ln(2^k)/2 candidatos impares por cada primo de k bits.",
+          "Las fallas reales de RSA son fallas en la generación de claves: primos compartidos (un mcd), primos cercanos (Fermat), d pequeño (Wiener), módulos compartidos. Usa una biblioteca revisada, e = 65537, primos aleatorios independientes y relleno OAEP o PSS."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Generating primes right after boot on a device with no entropy source, so different devices produce the same primes.",
+          "Choosing q as the next prime after p (or deriving both from one seed in a way that keeps them close), which Fermat factorisation breaks instantly.",
+          "Picking a small private exponent d for faster signing, or reusing one modulus with different exponents for different users.",
+          "Returning different errors (or taking different times) for different OAEP decoding failures, which recreates a Bleichenbacher-style padding oracle."
+        ],
+        "es": [
+          "Generar primos justo después del arranque en un dispositivo sin fuente de entropía, de modo que distintos dispositivos producen los mismos primos.",
+          "Elegir q como el siguiente primo después de p (o derivar ambos de una sola semilla de forma que queden cerca), algo que la factorización de Fermat rompe al instante.",
+          "Elegir un exponente privado d pequeño para firmar más rápido, o reutilizar un mismo módulo con exponentes distintos para usuarios distintos.",
+          "Devolver errores distintos (o tardar tiempos distintos) para distintas fallas al decodificar OAEP, lo que recrea un oráculo de relleno estilo Bleichenbacher."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run the extended Euclid trace on (3120, 17) and on two consecutive Fibonacci numbers, and explain why the second has the most rows for its size.",
+          "Core: generalise Hastad's attack in the CRT example to e = 5 with five recipients, and find the largest message length for which it still works with 512-bit moduli.",
+          "Core: add a 'timing' column to the square-and-multiply example (count multiplications per key) and show that two keys with different Hamming weights are told apart.",
+          "Core: extend the primality example to count strong liars for every odd composite below 2,000 and report the worst fraction you find.",
+          "Stretch: implement batch GCD with a product tree and a remainder tree and use it to find the shared primes among 64 toy RSA moduli, counting the multiplications compared with all pairwise gcds."
+        ],
+        "es": [
+          "Calentamiento: ejecuta la traza de Euclides extendido con (3120, 17) y con dos números de Fibonacci consecutivos, y explica por qué la segunda tiene más filas para su tamaño.",
+          "Núcleo: generaliza el ataque de Hastad del ejemplo del TCR a e = 5 con cinco destinatarios y encuentra la mayor longitud de mensaje para la que todavía funciona con módulos de 512 bits.",
+          "Núcleo: agrega una columna de 'tiempo' al ejemplo de elevar al cuadrado y multiplicar (cuenta las multiplicaciones por clave) y muestra que se distinguen dos claves con distinto peso de Hamming.",
+          "Núcleo: amplía el ejemplo de primalidad para contar los mentirosos fuertes de cada compuesto impar menor que 2.000 e informa la peor proporción que encuentres.",
+          "Reto: implementa el mcd por lotes con un árbol de productos y un árbol de restos y úsalo para encontrar los primos compartidos entre 64 módulos RSA de juguete, contando las multiplicaciones frente a calcular todos los mcd por pares."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is it enough to compute d modulo lambda(n) = lcm(p-1, q-1) instead of phi(n) = (p-1)(q-1)? Use the example n = 3233.",
+          "A message m is encrypted with e = 3 and no padding to three recipients with 2048-bit moduli, and m is 1,000 bits long. Why does each single ciphertext resist a cube root while the three together do not?",
+          "Why does the Bellcore attack need only one faulty signature, and why does verifying the signature before releasing it stop the attack?",
+          "Two RSA public keys from different devices have moduli n1 and n2 with gcd(n1, n2) = p > 1. What can an attacker do, and what does that say about the devices' random number generators?"
+        ],
+        "es": [
+          "¿Por qué basta con calcular d módulo lambda(n) = mcm(p-1, q-1) en vez de phi(n) = (p-1)(q-1)? Usa el ejemplo n = 3233.",
+          "Un mensaje m se cifra con e = 3 y sin relleno para tres destinatarios con módulos de 2048 bits, y m tiene 1.000 bits. ¿Por qué cada texto cifrado por separado resiste una raíz cúbica pero los tres juntos no?",
+          "¿Por qué el ataque de Bellcore necesita solo una firma con fallo, y por qué verificar la firma antes de entregarla detiene el ataque?",
+          "Dos claves públicas RSA de distintos dispositivos tienen módulos n1 y n2 con mcd(n1, n2) = p > 1. ¿Qué puede hacer un atacante y qué dice eso de los generadores de números aleatorios de los dispositivos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Modular Arithmetic and Extended Euclid",
+            "es": "Aritmética modular y Euclides extendido"
+          },
+          "definition": {
+            "en": "Arithmetic on remainders modulo n. The extended Euclidean algorithm computes gcd(a, b) together with integers s, t such that s*a + t*b = gcd(a, b); when gcd(a, n) = 1, s mod n is the inverse of a. Euler phi(n) counts the units mod n; Carmichael lambda(n) is the smallest exponent with a^lambda = 1 for every unit.",
+            "es": "La aritmética con los restos módulo n. El algoritmo de Euclides extendido calcula mcd(a, b) junto con enteros s y t tales que s*a + t*b = mcd(a, b); cuando mcd(a, n) = 1, s mod n es el inverso de a. La phi(n) de Euler cuenta las unidades módulo n; la lambda(n) de Carmichael es el menor exponente con a^lambda = 1 para toda unidad."
+          }
+        },
+        {
+          "term": {
+            "en": "Chinese Remainder Theorem",
+            "es": "Teorema chino del resto"
+          },
+          "definition": {
+            "en": "If n1, ..., nk are pairwise coprime, every system x = r_i mod n_i has exactly one solution modulo their product, and Z_N is isomorphic to Z_n1 x ... x Z_nk. In RSA it lets decryption work mod p and mod q separately and recombine (Garner's formula).",
+            "es": "Si n1, ..., nk son coprimos dos a dos, todo sistema x = r_i mod n_i tiene exactamente una solución módulo su producto, y Z_N es isomorfo a Z_n1 x ... x Z_nk. En RSA permite descifrar por separado módulo p y módulo q y recombinar (fórmula de Garner)."
+          }
+        },
+        {
+          "term": {
+            "en": "Fast Exponentiation and Side Channels",
+            "es": "Exponenciación rápida y canales laterales"
+          },
+          "definition": {
+            "en": "Square-and-multiply computes a^e mod n with about log2(e) squarings and one multiplication per 1 bit. A side channel is information leaked by how a computation runs (time, power, cache use, faults) rather than by its output; the Montgomery ladder performs the same operations for every bit.",
+            "es": "Elevar al cuadrado y multiplicar calcula a^e mod n con unos log2(e) cuadrados y una multiplicación por cada bit 1. Un canal lateral es información que se filtra por cómo se ejecuta un cálculo (tiempo, consumo, uso de caché, fallos) y no por su resultado; la escalera de Montgomery hace las mismas operaciones para cada bit."
+          }
+        },
+        {
+          "term": {
+            "en": "Primality Testing",
+            "es": "Pruebas de primalidad"
+          },
+          "definition": {
+            "en": "Deciding whether n is prime without factoring it. The Fermat test checks a^(n-1) = 1 mod n and is fooled by Carmichael numbers; the Miller-Rabin test also checks that the square roots of 1 met along the way are +1 or -1, and each random base catches a composite with probability at least 3/4.",
+            "es": "Decidir si n es primo sin factorizarlo. La prueba de Fermat comprueba a^(n-1) = 1 mod n y se deja engañar por los números de Carmichael; la prueba de Miller-Rabin además comprueba que las raíces cuadradas de 1 que aparecen en el camino sean +1 o -1, y cada base aleatoria detecta un compuesto con probabilidad de al menos 3/4."
+          }
+        },
+        {
+          "term": {
+            "en": "Attacks on RSA Keys",
+            "es": "Ataques a claves RSA"
+          },
+          "definition": {
+            "en": "Attacks that exploit how keys were generated or used rather than the hardness of factoring: shared primes found by gcd, close primes found by Fermat factorisation, small private exponents recovered from continued fractions (Wiener), one modulus shared by several exponents, and unpadded or deterministically padded messages.",
+            "es": "Ataques que aprovechan cómo se generaron o usaron las claves, no la dificultad de factorizar: primos compartidos encontrados con un mcd, primos cercanos encontrados con la factorización de Fermat, exponentes privados pequeños recuperados con fracciones continuas (Wiener), un mismo módulo compartido por varios exponentes, y mensajes sin relleno o con relleno determinista."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Victor Shoup, A Computational Introduction to Number Theory and Algebra (free book)",
+            "es": "Victor Shoup, A Computational Introduction to Number Theory and Algebra (libro gratuito, en inglés)"
+          },
+          "url": "https://shoup.net/ntb/"
+        },
+        {
+          "label": {
+            "en": "RFC 8017: PKCS #1 v2.2, RSA Cryptography Specifications (OAEP and PSS)",
+            "es": "RFC 8017: PKCS #1 v2.2, especificaciones de criptografía RSA (OAEP y PSS) (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8017"
+        },
+        {
+          "label": {
+            "en": "Dan Boneh, Twenty Years of Attacks on the RSA Cryptosystem (Notices of the AMS, 1999)",
+            "es": "Dan Boneh, Twenty Years of Attacks on the RSA Cryptosystem (Notices of the AMS, 1999) (en inglés)"
+          },
+          "url": "https://crypto.stanford.edu/~dabo/pubs/papers/RSA-survey.pdf"
+        },
+        {
+          "label": {
+            "en": "Heninger, Durumeric, Wustrow and Halderman, Mining Your Ps and Qs (USENIX Security 2012)",
+            "es": "Heninger, Durumeric, Wustrow y Halderman, Mining Your Ps and Qs (USENIX Security 2012) (en inglés)"
+          },
+          "url": "https://factorable.net/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The extended Euclidean algorithm on (240, 46) returns gcd 2 = -9*240 + 47*46. What does this tell you about 46 modulo 240?",
+            "es": "El algoritmo de Euclides extendido con (240, 46) devuelve mcd 2 = -9*240 + 47*46. ¿Qué te dice esto de 46 módulo 240?"
+          },
+          "options": {
+            "en": [
+              "Its inverse is 47",
+              "Its inverse is -9",
+              "It has no inverse, because the gcd is not 1",
+              "Its inverse is 47 mod 120"
+            ],
+            "es": [
+              "Su inverso es 47",
+              "Su inverso es -9",
+              "No tiene inverso, porque el mcd no es 1",
+              "Su inverso es 47 mod 120"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "a has an inverse mod n exactly when gcd(a, n) = 1. Here 46*47 = 2 mod 240, not 1, so no inverse exists; the Bezout coefficients still exist.",
+            "es": "a tiene inverso módulo n exactamente cuando mcd(a, n) = 1. Aquí 46*47 = 2 mod 240, no 1, así que no existe el inverso; los coeficientes de Bézout existen igual."
+          }
+        },
+        {
+          "question": {
+            "en": "For n = 61 * 53, which statement about lambda(n) and phi(n) is correct?",
+            "es": "Para n = 61 * 53, ¿qué afirmación sobre lambda(n) y phi(n) es correcta?"
+          },
+          "options": {
+            "en": [
+              "lambda(n) = phi(n) = 3120",
+              "lambda(n) = 780 divides phi(n) = 3120, and both give working private exponents",
+              "Only phi(n) gives a working private exponent",
+              "lambda(n) is larger than phi(n)"
+            ],
+            "es": [
+              "lambda(n) = phi(n) = 3120",
+              "lambda(n) = 780 divide a phi(n) = 3120, y ambas dan exponentes privados que funcionan",
+              "Solo phi(n) da un exponente privado que funciona",
+              "lambda(n) es mayor que phi(n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "lambda = lcm(60, 52) = 780. Every unit satisfies a^780 = 1, so any d with ed = 1 mod 780 decrypts; RFC 8017 allows either choice.",
+            "es": "lambda = mcm(60, 52) = 780. Toda unidad cumple a^780 = 1, así que cualquier d con ed = 1 mod 780 descifra; el RFC 8017 permite cualquiera de las dos opciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Roughly how much faster is RSA decryption with the CRT than without it?",
+            "es": "¿Más o menos cuánto más rápido es el descifrado RSA con el TCR que sin él?"
+          },
+          "options": {
+            "en": [
+              "The same speed",
+              "About 2 times",
+              "About 4 times",
+              "About 100 times"
+            ],
+            "es": [
+              "Igual de rápido",
+              "Unas 2 veces",
+              "Unas 4 veces",
+              "Unas 100 veces"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each half-size exponentiation costs about 1/8 of a full one (half the bits, a quarter of the cost per multiplication), and there are two of them: about 1/4 of the work.",
+            "es": "Cada exponenciación de la mitad de tamaño cuesta cerca de 1/8 de una completa (la mitad de bits y un cuarto del costo por multiplicación), y son dos: cerca de 1/4 del trabajo."
+          }
+        },
+        {
+          "question": {
+            "en": "A power trace of left-to-right square-and-multiply reads S M S S M. What is the exponent?",
+            "es": "Una traza de consumo de elevar al cuadrado y multiplicar de izquierda a derecha dice S M S S M. ¿Cuál es el exponente?"
+          },
+          "options": {
+            "en": [
+              "101 in binary (5)",
+              "110 in binary (6)",
+              "1001 in binary (9)",
+              "It cannot be read from the trace"
+            ],
+            "es": [
+              "101 en binario (5)",
+              "110 en binario (6)",
+              "1001 en binario (9)",
+              "No se puede leer en la traza"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each bit starts with a square; a following M means the bit is 1. S M | S | S M gives 1, 0, 1. That is the simple power analysis attack the ladder prevents.",
+            "es": "Cada bit empieza con un cuadrado; una M a continuación significa que el bit es 1. S M | S | S M da 1, 0, 1. Ese es el ataque de análisis simple de consumo que evita la escalera."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are Carmichael numbers a problem for the Fermat primality test?",
+            "es": "¿Por qué los números de Carmichael son un problema para la prueba de primalidad de Fermat?"
+          },
+          "options": {
+            "en": [
+              "They are prime but fail the test",
+              "They satisfy a^(n-1) = 1 mod n for every base coprime to n, so no coprime base exposes them",
+              "They are too large to test",
+              "They make Miller-Rabin fail too"
+            ],
+            "es": [
+              "Son primos pero no pasan la prueba",
+              "Cumplen a^(n-1) = 1 mod n para toda base coprima con n, así que ninguna base coprima los delata",
+              "Son demasiado grandes para probarlos",
+              "También hacen fallar a Miller-Rabin"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "561 = 3 * 11 * 17 passes the Fermat test for all 320 coprime bases. Miller-Rabin catches it with most bases (only 8 strong liars among 558).",
+            "es": "561 = 3 * 11 * 17 pasa la prueba de Fermat con las 320 bases coprimas. Miller-Rabin lo detecta con casi todas las bases (solo 8 mentirosos fuertes entre 558)."
+          }
+        },
+        {
+          "question": {
+            "en": "About how many random odd 2048-bit candidates must be tested, on average, to find one prime?",
+            "es": "¿Más o menos cuántos candidatos impares aleatorios de 2048 bits hay que probar, en promedio, para encontrar un primo?"
+          },
+          "options": {
+            "en": [
+              "About 20",
+              "About 710",
+              "About 2,048",
+              "About 2^1024"
+            ],
+            "es": [
+              "Unos 20",
+              "Unos 710",
+              "Unos 2.048",
+              "Unos 2^1024"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Primes near N have density 1/ln N; ln(2^2048) is about 1,420, and restricting to odd numbers halves that to about 710. Sieving by small primes makes most rejections cheap.",
+            "es": "Los primos cerca de N tienen densidad 1/ln N; ln(2^2048) es cerca de 1.420, y quedarse solo con impares lo reduce a la mitad, unos 710. Cribar con primos pequeños abarata la mayoría de los descartes."
+          }
+        },
+        {
+          "question": {
+            "en": "A scan finds that two RSA moduli from different routers share a prime factor. What follows?",
+            "es": "Un escaneo descubre que dos módulos RSA de routers distintos comparten un factor primo. ¿Qué se sigue?"
+          },
+          "options": {
+            "en": [
+              "Nothing, factoring is still hard",
+              "Both keys are broken by one gcd, and the routers' key generation lacked entropy",
+              "Only the newer key is broken",
+              "The certificates must be re-signed but the keys are fine"
+            ],
+            "es": [
+              "Nada, factorizar sigue siendo difícil",
+              "Ambas claves se rompen con un mcd, y la generación de claves de los routers no tenía entropía",
+              "Solo la clave más nueva queda rota",
+              "Hay que volver a firmar los certificados pero las claves están bien"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "gcd(n1, n2) = p gives p, then q1 = n1/p and q2 = n2/p. Heninger et al. (2012) factored tens of thousands of real keys this way, mostly from embedded devices generating keys at first boot.",
+            "es": "mcd(n1, n2) = p da p, y luego q1 = n1/p y q2 = n2/p. Heninger y su equipo (2012) factorizaron así decenas de miles de claves reales, sobre todo de dispositivos embebidos que generaban claves en el primer arranque."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does OAEP decryption report every failure with the same error?",
+            "es": "¿Por qué el descifrado OAEP informa todas las fallas con el mismo error?"
+          },
+          "options": {
+            "en": [
+              "To save code",
+              "Different errors or timings form a padding oracle that lets an attacker decrypt (Bleichenbacher 1998, Manger 2001)",
+              "Because OAEP cannot detect which check failed",
+              "The standard requires error codes to be secret"
+            ],
+            "es": [
+              "Para ahorrar código",
+              "Errores o tiempos distintos forman un oráculo de relleno que permite descifrar (Bleichenbacher 1998, Manger 2001)",
+              "Porque OAEP no puede saber qué comprobación falló",
+              "El estándar exige que los códigos de error sean secretos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Bleichenbacher's attack on PKCS#1 v1.5 and Manger's on OAEP both turn a distinguishable rejection into a decryption oracle; RFC 8017 insists that an attacker must not learn which check failed. The ROBOT scan (2017) found the old attack still alive on major sites.",
+            "es": "El ataque de Bleichenbacher a PKCS#1 v1.5 y el de Manger a OAEP convierten un rechazo distinguible en un oráculo de descifrado; el RFC 8017 insiste en que el atacante no debe saber qué comprobación falló. El escaneo ROBOT (2017) encontró el viejo ataque todavía vivo en sitios importantes."
+          }
+        }
+      ]
+    },
+    "cry-elliptic-curves": {
+      "minutes": 130,
+      "prerequisites": [
+        "cry-number-theory-rsa"
+      ],
+      "whyItMatters": {
+        "en": "Public-Key Cryptography introduced elliptic curves on a toy curve with 257 points. Today almost every TLS connection, SSH login, Signal message and passkey uses curves with about 2^256 points: X25519 or P-256 for key agreement, Ed25519 or ECDSA for signatures. Their security does not come only from the hardness of the elliptic-curve discrete log; it depends on details that implementations get wrong. A server that does not check that a received point is on the curve hands out its private key piece by piece. A signer that repeats or biases a nonce leaks its key, which is how the PlayStation 3 was broken in 2010 and how several Bitcoin wallets were emptied. Curve25519 and Ed25519 were designed so that the easy implementation is the safe one. In this module you implement P-256, X25519 and Ed25519 yourself, check them against the official test vectors, run the attacks on toy parameters, and learn which checks a real library must do for you.",
+        "es": "Criptografía de clave pública presentó las curvas elípticas con una curva de juguete de 257 puntos. Hoy casi toda conexión TLS, inicio de sesión SSH, mensaje de Signal y llave de acceso usa curvas con unos 2^256 puntos: X25519 o P-256 para acordar claves, Ed25519 o ECDSA para firmar. Su seguridad no viene solo de lo difícil que es el logaritmo discreto en curvas elípticas; depende de detalles que las implementaciones hacen mal. Un servidor que no comprueba que un punto recibido está en la curva entrega su clave privada pedazo a pedazo. Quien firma y repite o sesga un nonce filtra su clave, que es como se rompió la PlayStation 3 en 2010 y como se vaciaron varias billeteras de Bitcoin. Curve25519 y Ed25519 se diseñaron para que la implementación fácil sea la segura. En este módulo implementas tú mismo P-256, X25519 y Ed25519, los compruebas contra los vectores de prueba oficiales, ejecutas los ataques con parámetros de juguete y aprendes qué comprobaciones debe hacer por ti una biblioteca real."
+      },
+      "objectives": {
+        "en": [
+          "Add, double and multiply points on P-256 in affine and Jacobian coordinates, verify the group axioms, and compress and decompress points.",
+          "Solve elliptic-curve discrete logs with Pollard rho and Pohlig-Hellman on toy curves and explain why curves need prime-order subgroups and point validation.",
+          "Implement ECDSA with RFC 6979 deterministic nonces, check it against the RFC's test vector, and recover a private key from a repeated or low-entropy nonce.",
+          "Implement X25519 with the Montgomery ladder, explain clamping, cofactors and twist security, and check it against RFC 7748.",
+          "Implement Ed25519 signing and verification, explain its deterministic nonce and encoding checks, and check it against RFC 8032."
+        ],
+        "es": [
+          "Sumar, duplicar y multiplicar puntos en P-256 con coordenadas afines y jacobianas, verificar los axiomas de grupo y comprimir y descomprimir puntos.",
+          "Resolver logaritmos discretos en curvas elípticas con Pollard rho y Pohlig-Hellman en curvas de juguete, y explicar por qué las curvas necesitan subgrupos de orden primo y validar los puntos.",
+          "Implementar ECDSA con los nonces deterministas del RFC 6979, comprobarlo contra el vector de prueba del RFC y recuperar una clave privada a partir de un nonce repetido o con poca entropía.",
+          "Implementar X25519 con la escalera de Montgomery, explicar el recorte de la clave, los cofactores y la seguridad frente al twist, y comprobarlo contra el RFC 7748.",
+          "Implementar la firma y la verificación Ed25519, explicar su nonce determinista y sus comprobaciones de codificación, y comprobarlo contra el RFC 8032."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Elliptic-curve point addition, ECDH and Schnorr signatures from Public-Key Cryptography",
+          "Modular inverses, the CRT and square-and-multiply from Number Theory and RSA in Depth",
+          "Python big integers, `bytes` and `int.from_bytes` with both byte orders"
+        ],
+        "es": [
+          "La suma de puntos en curvas elípticas, ECDH y las firmas de Schnorr de Criptografía de clave pública",
+          "Inversos modulares, el TCR y elevar al cuadrado y multiplicar de Teoría de números y RSA a fondo",
+          "Enteros grandes en Python, `bytes` e `int.from_bytes` con ambos órdenes de bytes"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Points on a curve over F_p form a group under the chord-and-tangent rule. Projective (Jacobian) coordinates replace one inversion per addition with a few multiplications, so a whole scalar multiplication needs a single inversion.",
+          "Generic attacks such as Pollard rho cost about sqrt(n) steps, so a 256-bit prime-order group gives 128-bit security. If the order is smooth, Pohlig-Hellman solves the log piece by piece; if points are not validated, invalid-curve points leak the key modulo small primes.",
+          "ECDSA needs a fresh secret nonce per signature: a repeated nonce reveals the key with two equations, and even small biases leak it through lattice attacks. RFC 6979 derives the nonce deterministically from the key and the message.",
+          "X25519 uses x-only Montgomery-ladder arithmetic with the same operations for every bit, clamped scalars that kill the cofactor, and a twist-secure curve, so almost any 32 bytes are a safe input; only the all-zero output must be rejected.",
+          "Ed25519 is a Schnorr signature on an Edwards curve with complete addition formulas, a deterministic nonce from a hash of the key and message, 32-byte keys and 64-byte signatures, and a check that s < L to prevent malleability."
+        ],
+        "es": [
+          "Los puntos de una curva sobre F_p forman un grupo con la regla de la cuerda y la tangente. Las coordenadas proyectivas (jacobianas) cambian una inversión por suma por unas pocas multiplicaciones, así que una multiplicación escalar completa necesita una sola inversión.",
+          "Los ataques genéricos como Pollard rho cuestan unos sqrt(n) pasos, así que un grupo de orden primo de 256 bits da 128 bits de seguridad. Si el orden es liso, Pohlig-Hellman resuelve el logaritmo por partes; si no se validan los puntos, los puntos de curvas inválidas filtran la clave módulo primos pequeños.",
+          "ECDSA necesita un nonce secreto nuevo por firma: un nonce repetido revela la clave con dos ecuaciones, y hasta sesgos pequeños la filtran mediante ataques con retículos. El RFC 6979 deriva el nonce de forma determinista a partir de la clave y el mensaje.",
+          "X25519 usa aritmética de escalera de Montgomery solo con la coordenada x y las mismas operaciones para cada bit, escalares recortados que eliminan el cofactor y una curva segura frente al twist, así que casi cualquier conjunto de 32 bytes es una entrada segura; solo hay que rechazar la salida de puros ceros.",
+          "Ed25519 es una firma de Schnorr sobre una curva de Edwards con fórmulas de suma completas, un nonce determinista obtenido con un hash de la clave y el mensaje, claves de 32 bytes y firmas de 64 bytes, y una comprobación de que s < L para evitar la maleabilidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Accepting a peer's public point without checking that it lies on the curve (and, for curves with a cofactor, in the right subgroup).",
+          "Generating ECDSA nonces with a weak or biased random number generator, or reusing them across signatures, for example in a virtual machine restored from a snapshot.",
+          "Comparing signatures or tags with `==` on secret data, or branching on secret scalar bits, which leaks timing.",
+          "Mixing up byte orders: X25519 and Ed25519 encode little-endian, while P-256 and ECDSA use big-endian, and a wrong order still 'works' in a self-test."
+        ],
+        "es": [
+          "Aceptar el punto público de la otra parte sin comprobar que está en la curva (y, en curvas con cofactor, en el subgrupo correcto).",
+          "Generar los nonces de ECDSA con un generador aleatorio débil o sesgado, o reutilizarlos entre firmas, por ejemplo en una máquina virtual restaurada desde una instantánea.",
+          "Comparar firmas o etiquetas con `==` sobre datos secretos, o tomar decisiones según los bits secretos del escalar, lo que filtra tiempo.",
+          "Confundir el orden de los bytes: X25519 y Ed25519 codifican en little-endian, mientras que P-256 y ECDSA usan big-endian, y un orden equivocado igual 'funciona' en una prueba contra uno mismo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the P-256 example, count field multiplications for one Jacobian addition and one doubling, and estimate the cost of a 256-bit scalar multiplication.",
+          "Core: in the discrete-log example, replace Floyd's cycle finding with distinguished points (points whose x ends in eight zero bits) and compare the number of steps and the memory used.",
+          "Core: add RFC 6979 test vectors for a second message ('test') to the ECDSA example, and implement the low-s normalisation used by Bitcoin.",
+          "Core: run the RFC 7748 iterated X25519 test for 1,000 iterations and check the published result (it takes a few seconds in the browser).",
+          "Stretch: implement the cofactor-8 point check for Ed25519 public keys (reject points of small order) and find one of the eight small-order points by multiplying a random point by L."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de P-256, cuenta las multiplicaciones en el cuerpo para una suma y una duplicación jacobianas, y estima el costo de una multiplicación escalar de 256 bits.",
+          "Núcleo: en el ejemplo de logaritmo discreto, reemplaza la detección de ciclos de Floyd por puntos distinguidos (puntos cuya x termina en ocho bits cero) y compara la cantidad de pasos y la memoria usada.",
+          "Núcleo: agrega al ejemplo de ECDSA los vectores del RFC 6979 para un segundo mensaje ('test') e implementa la normalización a s bajo que usa Bitcoin.",
+          "Núcleo: ejecuta la prueba iterada de X25519 del RFC 7748 con 1.000 iteraciones y comprueba el resultado publicado (tarda unos segundos en el navegador).",
+          "Reto: implementa la comprobación de cofactor 8 para claves públicas Ed25519 (rechazar puntos de orden pequeño) y encuentra uno de los ocho puntos de orden pequeño multiplicando un punto aleatorio por L."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does Jacobian-coordinate scalar multiplication need only one field inversion, and why does that matter for speed?",
+          "A curve has order n = 2^4 * 5 * 7 * 43 * 71 * 157. Why is it unsafe for Diffie-Hellman even though n is about 2^28, and what property should n have instead?",
+          "Two ECDSA signatures (r, s1) and (r, s2) on hashes h1 and h2 share the same r. Write the equations and show how to recover the nonce and then the private key.",
+          "Why does X25519 clamp the scalar (clear the low three bits, set bit 254), and why must an implementation still reject an all-zero shared secret?"
+        ],
+        "es": [
+          "¿Por qué la multiplicación escalar en coordenadas jacobianas necesita una sola inversión en el cuerpo y por qué eso importa para la velocidad?",
+          "Una curva tiene orden n = 2^4 * 5 * 7 * 43 * 71 * 157. ¿Por qué no es segura para Diffie-Hellman aunque n sea cercano a 2^28, y qué propiedad debería tener n?",
+          "Dos firmas ECDSA (r, s1) y (r, s2) sobre los hashes h1 y h2 comparten el mismo r. Escribe las ecuaciones y muestra cómo recuperar el nonce y luego la clave privada.",
+          "¿Por qué X25519 recorta el escalar (apaga los tres bits bajos y enciende el bit 254) y por qué una implementación igual debe rechazar un secreto compartido de puros ceros?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Group Law and Projective Coordinates",
+            "es": "La ley de grupo y las coordenadas proyectivas"
+          },
+          "definition": {
+            "en": "On a curve y^2 = x^3 + ax + b over F_p, the sum of two points is the reflection of the third intersection of the line through them (the tangent for doubling), with the point at infinity O as identity. Jacobian coordinates (X, Y, Z) represent (X/Z^2, Y/Z^3) so additions need no division until the end.",
+            "es": "En una curva y^2 = x^3 + ax + b sobre F_p, la suma de dos puntos es el reflejo de la tercera intersección de la recta que pasa por ellos (la tangente al duplicar), con el punto en el infinito O como neutro. Las coordenadas jacobianas (X, Y, Z) representan (X/Z^2, Y/Z^3), así que las sumas no necesitan divisiones hasta el final."
+          }
+        },
+        {
+          "term": {
+            "en": "Discrete Logs and Invalid Curves",
+            "es": "Logaritmos discretos y curvas inválidas"
+          },
+          "definition": {
+            "en": "The elliptic-curve discrete log problem: given P and Q = kP, find k. Pollard rho solves it in about sqrt(pi*n/2) steps; Pohlig-Hellman reduces it to the prime factors of the order. An invalid-curve attack sends points from a different curve with small-order subgroups to a victim that does not validate inputs.",
+            "es": "El problema del logaritmo discreto en curvas elípticas: dados P y Q = kP, encontrar k. Pollard rho lo resuelve en unos sqrt(pi*n/2) pasos; Pohlig-Hellman lo reduce a los factores primos del orden. Un ataque de curva inválida envía puntos de otra curva, con subgrupos de orden pequeño, a una víctima que no valida las entradas."
+          }
+        },
+        {
+          "term": {
+            "en": "ECDSA and Nonce Failures",
+            "es": "ECDSA y las fallas de nonce"
+          },
+          "definition": {
+            "en": "ECDSA signs a hash h with a per-signature nonce k: r = x(kG) mod n and s = k^-1 (h + r*d) mod n. If k repeats, is predictable or is biased, the private key d can be recovered; RFC 6979 derives k deterministically with HMAC-DRBG from d and h.",
+            "es": "ECDSA firma un hash h con un nonce k distinto en cada firma: r = x(kG) mod n y s = k^-1 (h + r*d) mod n. Si k se repite, es predecible o tiene sesgo, se puede recuperar la clave privada d; el RFC 6979 deriva k de forma determinista con HMAC-DRBG a partir de d y h."
+          }
+        },
+        {
+          "term": {
+            "en": "X25519 and the Montgomery Ladder",
+            "es": "X25519 y la escalera de Montgomery"
+          },
+          "definition": {
+            "en": "X25519 (RFC 7748) is Diffie-Hellman on Curve25519, v^2 = u^3 + 486662u^2 + u over the field of 2^255 - 19 elements, using only u-coordinates. The Montgomery ladder computes kP with one combined add-and-double step per scalar bit, the same work for every bit.",
+            "es": "X25519 (RFC 7748) es Diffie-Hellman sobre Curve25519, v^2 = u^3 + 486662u^2 + u sobre el cuerpo de 2^255 - 19 elementos, usando solo las coordenadas u. La escalera de Montgomery calcula kP con un paso combinado de suma y duplicación por cada bit del escalar, el mismo trabajo para cada bit."
+          }
+        },
+        {
+          "term": {
+            "en": "Ed25519 Signatures",
+            "es": "Firmas Ed25519"
+          },
+          "definition": {
+            "en": "Ed25519 (RFC 8032) is the EdDSA signature scheme on the twisted Edwards form of Curve25519 with SHA-512: the nonce r = H(prefix || M), R = rB, k = H(R || A || M) and S = r + k*a mod L. Signatures are 64 bytes, public keys 32 bytes.",
+            "es": "Ed25519 (RFC 8032) es el esquema de firmas EdDSA sobre la forma de Edwards torcida de Curve25519 con SHA-512: el nonce r = H(prefijo || M), R = rB, k = H(R || A || M) y S = r + k*a mod L. Las firmas ocupan 64 bytes y las claves públicas 32."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "RFC 7748: Elliptic Curves for Security (X25519 and X448)",
+            "es": "RFC 7748: curvas elípticas para seguridad (X25519 y X448) (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc7748"
+        },
+        {
+          "label": {
+            "en": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
+            "es": "RFC 8032: algoritmo de firma digital con curvas de Edwards (EdDSA) (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8032"
+        },
+        {
+          "label": {
+            "en": "RFC 6979: Deterministic Usage of DSA and ECDSA",
+            "es": "RFC 6979: uso determinista de DSA y ECDSA (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc6979"
+        },
+        {
+          "label": {
+            "en": "Daniel J. Bernstein and Tanja Lange, SafeCurves: choosing safe curves for elliptic-curve cryptography",
+            "es": "Daniel J. Bernstein y Tanja Lange, SafeCurves: cómo elegir curvas seguras para criptografía de curvas elípticas (en inglés)"
+          },
+          "url": "https://safecurves.cr.yp.to/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why do fast elliptic-curve implementations use projective (for example Jacobian) coordinates?",
+            "es": "¿Por qué las implementaciones rápidas de curvas elípticas usan coordenadas proyectivas (por ejemplo, jacobianas)?"
+          },
+          "options": {
+            "en": [
+              "They make points smaller to transmit",
+              "They avoid a modular inversion in every addition and doubling, leaving one inversion at the end",
+              "They are required for security",
+              "They make the curve equation linear"
+            ],
+            "es": [
+              "Hacen más pequeños los puntos al transmitirlos",
+              "Evitan una inversión modular en cada suma y duplicación, y dejan una sola inversión al final",
+              "Son obligatorias por seguridad",
+              "Hacen lineal la ecuación de la curva"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An inversion costs tens of multiplications. In the example the affine version did 375 inversions for one scalar multiplication; the Jacobian version did one.",
+            "es": "Una inversión cuesta decenas de multiplicaciones. En el ejemplo, la versión afín hizo 375 inversiones para una multiplicación escalar; la versión jacobiana hizo una."
+          }
+        },
+        {
+          "question": {
+            "en": "A compressed P-256 public key is 33 bytes. What does it contain?",
+            "es": "Una clave pública P-256 comprimida ocupa 33 bytes. ¿Qué contiene?"
+          },
+          "options": {
+            "en": [
+              "The x-coordinate and a hash of y",
+              "A prefix byte giving the parity of y, and the 32-byte x-coordinate",
+              "Half of x and half of y",
+              "The private key's top bits"
+            ],
+            "es": [
+              "La coordenada x y un hash de y",
+              "Un byte de prefijo con la paridad de y, y la coordenada x de 32 bytes",
+              "La mitad de x y la mitad de y",
+              "Los bits altos de la clave privada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Given x, the curve equation gives y^2, which has two square roots, y and p - y, of opposite parity. The prefix 02 or 03 picks one.",
+            "es": "Dada x, la ecuación de la curva da y^2, que tiene dos raíces cuadradas, y y p - y, de paridad opuesta. El prefijo 02 o 03 elige una."
+          }
+        },
+        {
+          "question": {
+            "en": "Roughly how many group operations does Pollard rho need for a discrete log in a prime-order group of size about 2^256?",
+            "es": "¿Más o menos cuántas operaciones de grupo necesita Pollard rho para un logaritmo discreto en un grupo de orden primo de tamaño cercano a 2^256?"
+          },
+          "options": {
+            "en": [
+              "About 2^256",
+              "About 2^128",
+              "About 2^64",
+              "About 256"
+            ],
+            "es": [
+              "Unas 2^256",
+              "Unas 2^128",
+              "Unas 2^64",
+              "Unas 256"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Rho finds a collision after about sqrt(pi*n/2) steps, the birthday bound. That is why a 256-bit curve is rated at 128-bit security, like AES-128.",
+            "es": "Rho encuentra una colisión tras unos sqrt(pi*n/2) pasos, la cota del cumpleaños. Por eso una curva de 256 bits se califica con 128 bits de seguridad, como AES-128."
+          }
+        },
+        {
+          "question": {
+            "en": "A TLS server computes ECDH with any (x, y) it receives, without checking the curve equation. What can an attacker do?",
+            "es": "Un servidor TLS calcula ECDH con cualquier (x, y) que recibe, sin comprobar la ecuación de la curva. ¿Qué puede hacer un atacante?"
+          },
+          "options": {
+            "en": [
+              "Nothing, the addition formulas fail on bad points",
+              "Send points of small order on other curves with the same a and learn the private key modulo many small primes, then combine with the CRT",
+              "Only cause a denial of service",
+              "Learn the server's certificate"
+            ],
+            "es": [
+              "Nada, las fórmulas de suma fallan con puntos malos",
+              "Enviar puntos de orden pequeño de otras curvas con la misma a y aprender la clave privada módulo muchos primos pequeños, para luego combinar con el TCR",
+              "Solo provocar una denegación de servicio",
+              "Conocer el certificado del servidor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The addition formulas never use b, so they silently compute on whatever curve the point lies on. This invalid-curve attack has hit real TLS and Bluetooth implementations.",
+            "es": "Las fórmulas de suma nunca usan b, así que calculan en silencio sobre la curva en la que esté el punto. Este ataque de curva inválida afectó a implementaciones reales de TLS y Bluetooth."
+          }
+        },
+        {
+          "question": {
+            "en": "Why did Sony's PlayStation 3 signing key leak in 2010?",
+            "es": "¿Por qué se filtró en 2010 la clave de firma de la PlayStation 3 de Sony?"
+          },
+          "options": {
+            "en": [
+              "The curve was too small",
+              "SHA-1 was broken",
+              "The same ECDSA nonce was used for every signature",
+              "The private key was printed in the firmware"
+            ],
+            "es": [
+              "La curva era demasiado pequeña",
+              "SHA-1 estaba roto",
+              "Se usó el mismo nonce de ECDSA en todas las firmas",
+              "La clave privada estaba impresa en el firmware"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a constant k, two signatures give s1 - s2 = k^-1 (h1 - h2), so k and then the key follow. fail0verflow presented this at the 27th Chaos Communication Congress.",
+            "es": "Con un k constante, dos firmas dan s1 - s2 = k^-1 (h1 - h2), así que salen k y después la clave. fail0verflow lo presentó en el 27.º Chaos Communication Congress."
+          }
+        },
+        {
+          "question": {
+            "en": "What does RFC 6979 change about ECDSA?",
+            "es": "¿Qué cambia el RFC 6979 en ECDSA?"
+          },
+          "options": {
+            "en": [
+              "It replaces SHA-256 with SHA-3",
+              "It derives the nonce deterministically from the private key and message hash, so signing needs no random numbers",
+              "It makes signatures shorter",
+              "It adds a second nonce"
+            ],
+            "es": [
+              "Reemplaza SHA-256 por SHA-3",
+              "Deriva el nonce de forma determinista a partir de la clave privada y el hash del mensaje, así que firmar no necesita números aleatorios",
+              "Hace más cortas las firmas",
+              "Agrega un segundo nonce"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Signatures stay compatible with any ECDSA verifier; the nonce is unpredictable to outsiders (it depends on the secret key) and repeats only for the same message.",
+            "es": "Las firmas siguen siendo compatibles con cualquier verificador ECDSA; el nonce es impredecible para terceros (depende de la clave secreta) y solo se repite para el mismo mensaje."
+          }
+        },
+        {
+          "question": {
+            "en": "Which X25519 inputs must an implementation reject or detect?",
+            "es": "¿Qué entradas de X25519 debe rechazar o detectar una implementación?"
+          },
+          "options": {
+            "en": [
+              "Any u-coordinate not on Curve25519",
+              "Inputs of small order, detected by an all-zero shared secret",
+              "Any u larger than 2^200",
+              "Nothing, every input is safe"
+            ],
+            "es": [
+              "Cualquier coordenada u que no esté en Curve25519",
+              "Entradas de orden pequeño, detectadas porque el secreto compartido es de puros ceros",
+              "Cualquier u mayor que 2^200",
+              "Nada, toda entrada es segura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Points on the twist are safe because the twist also has a large prime-order subgroup. Small-order points force a known output, which RFC 7748 says to check for when contributory behaviour matters.",
+            "es": "Los puntos del twist son seguros porque el twist también tiene un subgrupo grande de orden primo. Los puntos de orden pequeño fuerzan una salida conocida, y el RFC 7748 dice que hay que detectarla cuando importa que ambas partes contribuyan."
+          }
+        },
+        {
+          "question": {
+            "en": "Ed25519 verification rejects signatures with S >= L. Why?",
+            "es": "La verificación Ed25519 rechaza firmas con S >= L. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "S >= L would overflow 32 bytes",
+              "Otherwise S + L would be a second valid signature for the same message (malleability)",
+              "L is the field prime",
+              "It speeds up verification"
+            ],
+            "es": [
+              "S >= L desbordaría los 32 bytes",
+              "Si no, S + L sería una segunda firma válida para el mismo mensaje (maleabilidad)",
+              "L es el primo del cuerpo",
+              "Acelera la verificación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "S is only meaningful modulo L. Accepting S + L lets anyone produce a different encoding of a valid signature, which breaks systems that identify transactions by signature bytes.",
+            "es": "S solo tiene sentido módulo L. Aceptar S + L permite a cualquiera producir otra codificación de una firma válida, lo que rompe los sistemas que identifican transacciones por los bytes de la firma."
+          }
+        }
+      ]
+    },
+    "cry-advanced-protocols": {
+      "minutes": 130,
+      "prerequisites": [
+        "cry-protocols",
+        "cry-elliptic-curves"
+      ],
+      "whyItMatters": {
+        "en": "Protocols and Real-World Crypto showed how primitives combine in TLS, password storage, secret sharing and zero-knowledge proofs. This final module goes one level deeper, to the questions protocol designers and security reviewers actually argue about. Signing your Diffie-Hellman share sounds sufficient, yet it lets an attacker misbind identities; SIGMA, the design behind the TLS 1.3 and IKEv2 handshakes, fixes it. TLS 1.3's key schedule is a precise chain of HKDF calls, and you will reproduce the published RFC 8448 trace byte for byte. Zero-knowledge proofs power e-voting and privacy tokens, and one missing input to a hash has broken real deployments. Threshold cryptography protects the keys of certificate authorities and cryptocurrency custodians. Post-quantum key exchange based on lattices (ML-KEM, standardised by NIST in 2024) is already deployed in browsers. The capstone puts it all together in an end-to-end encrypted messenger in the style of Signal. As before, everything runs on toy parameters for learning; real systems use vetted libraries.",
+        "es": "Protocolos y criptografía en el mundo real mostró cómo se combinan las primitivas en TLS, el almacenamiento de contraseñas, el secreto compartido y las pruebas de conocimiento cero. Este módulo final baja un nivel más, a las preguntas que de verdad discuten quienes diseñan protocolos y quienes los revisan. Firmar tu valor de Diffie-Hellman suena suficiente, pero permite que un atacante vincule mal las identidades; SIGMA, el diseño detrás de los saludos de TLS 1.3 e IKEv2, lo arregla. El calendario de claves de TLS 1.3 es una cadena precisa de llamadas a HKDF, y reproducirás byte por byte la traza publicada en el RFC 8448. Las pruebas de conocimiento cero hacen funcionar el voto electrónico y los tokens de privacidad, y una sola entrada que faltaba en un hash rompió implementaciones reales. La criptografía de umbral protege las claves de autoridades de certificación y de custodios de criptomonedas. El intercambio de claves poscuántico basado en retículos (ML-KEM, estandarizado por el NIST en 2024) ya está desplegado en los navegadores. El proyecto final lo junta todo en un mensajero cifrado de extremo a extremo al estilo de Signal. Como antes, todo corre con parámetros de juguete para aprender; los sistemas reales usan bibliotecas revisadas."
+      },
+      "objectives": {
+        "en": [
+          "Explain man-in-the-middle and identity-misbinding attacks on key exchange, how SIGMA prevents them, and what forward secrecy protects.",
+          "Rebuild the TLS 1.3 key schedule with HKDF-Extract, HKDF-Expand-Label and Derive-Secret, check it against RFC 8448, and explain resumption PSKs and downgrade sentinels.",
+          "Prove and verify Chaum-Pedersen and CDS OR-proofs, make them non-interactive with strong Fiat-Shamir, and show how weak Fiat-Shamir allows false proofs.",
+          "Use Feldman commitments to verify Shamir shares, refresh shares proactively, and produce a threshold Schnorr signature without reconstructing the key.",
+          "Explain why lattice problems resist quantum computers, run a toy Module-LWE KEM in the style of ML-KEM with the Fujisaki-Okamoto transform, and design an end-to-end encrypted messaging protocol."
+        ],
+        "es": [
+          "Explicar los ataques de intermediario y de vinculación errónea de identidad contra el intercambio de claves, cómo los evita SIGMA y qué protege el secreto hacia adelante.",
+          "Reconstruir el calendario de claves de TLS 1.3 con HKDF-Extract, HKDF-Expand-Label y Derive-Secret, comprobarlo contra el RFC 8448 y explicar las PSK de reanudación y los centinelas contra la degradación.",
+          "Generar y verificar pruebas de Chaum-Pedersen y pruebas OR de CDS, volverlas no interactivas con Fiat-Shamir fuerte y mostrar cómo el Fiat-Shamir débil permite pruebas falsas.",
+          "Usar compromisos de Feldman para verificar partes de Shamir, renovar partes de forma proactiva y producir una firma de Schnorr con umbral sin reconstruir la clave.",
+          "Explicar por qué los problemas de retículos resisten a las computadoras cuánticas, ejecutar un KEM de juguete Module-LWE al estilo de ML-KEM con la transformación de Fujisaki-Okamoto, y diseñar un protocolo de mensajería cifrada de extremo a extremo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "TLS 1.3, Shamir sharing, commitments and Schnorr identification from Protocols and Real-World Crypto",
+          "X25519, Ed25519 and Schnorr signatures from Elliptic Curves in Depth",
+          "Polynomials, matrices and modular arithmetic from Discrete Math and Linear Algebra"
+        ],
+        "es": [
+          "TLS 1.3, el secreto compartido de Shamir, los compromisos y la identificación de Schnorr de Protocolos y criptografía en el mundo real",
+          "X25519, Ed25519 y las firmas de Schnorr de Curvas elípticas a fondo",
+          "Polinomios, matrices y aritmética modular de Matemáticas discretas y Álgebra lineal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Unauthenticated DH falls to a man in the middle, and signing only the DH shares allows identity misbinding. SIGMA signs both shares and MACs the sender's identity under the new key; fresh ephemeral keys give forward secrecy.",
+          "TLS 1.3 derives every key from a chain early secret -> handshake secret -> master secret, mixing in the (EC)DHE secret and the transcript hash at each step, so any change to any handshake message changes every key.",
+          "Sigma protocols prove statements about discrete logs: Chaum-Pedersen proves two logs are equal, CDS OR-proofs prove one of two statements without saying which. Fiat-Shamir must hash the full statement and all commitments.",
+          "Feldman commitments let every participant check their share against public values; refreshing with shares of zero retires stolen shares; threshold Schnorr (FROST, RFC 9591) signs with t shares and never rebuilds the key.",
+          "Lattice problems like Module-LWE have no known efficient quantum attack. ML-KEM (FIPS 203) hides a message in noisy linear equations and uses the Fujisaki-Okamoto re-encryption check for chosen-ciphertext security; deploy it in hybrid with X25519."
+        ],
+        "es": [
+          "Un DH sin autenticar cae ante un intermediario, y firmar solo los valores de DH permite la vinculación errónea de identidad. SIGMA firma ambos valores y calcula un MAC de la identidad del remitente con la clave nueva; las claves efímeras nuevas dan secreto hacia adelante.",
+          "TLS 1.3 deriva todas las claves de una cadena secreto temprano -> secreto de saludo -> secreto maestro, mezclando el secreto de (EC)DHE y el hash de la transcripción en cada paso, así que cualquier cambio en cualquier mensaje del saludo cambia todas las claves.",
+          "Los protocolos sigma prueban afirmaciones sobre logaritmos discretos: Chaum-Pedersen prueba que dos logaritmos son iguales y las pruebas OR de CDS prueban una de dos afirmaciones sin decir cuál. Fiat-Shamir debe incluir en el hash la afirmación completa y todos los compromisos.",
+          "Los compromisos de Feldman permiten que cada participante revise su parte contra valores públicos; renovar con partes de cero deja inservibles las partes robadas; Schnorr con umbral (FROST, RFC 9591) firma con t partes y nunca reconstruye la clave.",
+          "Problemas de retículos como Module-LWE no tienen ningún ataque cuántico eficiente conocido. ML-KEM (FIPS 203) esconde un mensaje en ecuaciones lineales con ruido y usa la comprobación por recifrado de Fujisaki-Okamoto para tener seguridad ante texto cifrado elegido; despliégalo en modo híbrido con X25519."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Designing your own handshake: signing shares without binding identities, or deriving keys without the transcript, recreates attacks that SIGMA and TLS 1.3 were designed to stop.",
+          "Computing a Fiat-Shamir challenge from the commitments only (weak Fiat-Shamir), which lets a prover choose the statement after the challenge.",
+          "Trusting a secret-sharing dealer blindly, or keeping old shares after a refresh, so that a cheating dealer or a slow attacker defeats the threshold.",
+          "Deploying post-quantum key exchange alone instead of in hybrid with X25519, or skipping the re-encryption check in a KEM, which opens chosen-ciphertext attacks."
+        ],
+        "es": [
+          "Diseñar tu propio saludo: firmar los valores sin vincular identidades o derivar claves sin la transcripción recrea los ataques que SIGMA y TLS 1.3 se diseñaron para detener.",
+          "Calcular el desafío de Fiat-Shamir solo con los compromisos (Fiat-Shamir débil), lo que permite al probador elegir la afirmación después del desafío.",
+          "Confiar a ciegas en quien reparte el secreto, o conservar las partes viejas después de una renovación, de modo que un repartidor tramposo o un atacante paciente derrotan el umbral.",
+          "Desplegar el intercambio de claves poscuántico solo en lugar de en modo híbrido con X25519, o saltarse la comprobación por recifrado de un KEM, lo que abre ataques de texto cifrado elegido."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the TLS 1.3 example, derive the client application traffic secret ('c ap traffic') from the master secret and print its AES-128-GCM key and IV.",
+          "Core: add a key-confirmation step to the SIGMA example so that Alice also checks Bob's MAC, and show which attack each check prevents.",
+          "Core: extend the voting example with a proof that the sum of all votes in one ballot list is at most 1 (a 1-out-of-3 election), using an OR-proof over three branches.",
+          "Core: in the toy KEM, measure decryption failures over 500 encapsulations with eta = 2 and then eta = 6 noise, and explain the trade-off between noise and failure rate.",
+          "Stretch: add out-of-order delivery to the capstone messenger: store skipped message keys (with a limit) so that message 3 can be read before message 2."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de TLS 1.3, deriva el secreto de tráfico de aplicación del cliente ('c ap traffic') a partir del secreto maestro e imprime su clave e IV de AES-128-GCM.",
+          "Núcleo: agrega un paso de confirmación de clave al ejemplo de SIGMA para que Alice también revise el MAC de Bob, y muestra qué ataque evita cada comprobación.",
+          "Núcleo: amplía el ejemplo de votación con una prueba de que la suma de los votos de una papeleta es como mucho 1 (una elección de 1 entre 3), usando una prueba OR con tres ramas.",
+          "Núcleo: en el KEM de juguete, mide las fallas de descifrado en 500 encapsulaciones con ruido eta = 2 y luego eta = 6, y explica el compromiso entre ruido y tasa de fallas.",
+          "Reto: agrega la entrega fuera de orden al mensajero del proyecto final: guarda las claves de mensajes saltados (con un límite) para que el mensaje 3 se pueda leer antes que el 2."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the 'sign your share' protocol, Eve never learns the session key. What exactly goes wrong, and which element of SIGMA stops it?",
+          "Why does TLS 1.3 put the transcript hash into Derive-Secret instead of deriving traffic keys from the (EC)DHE secret alone?",
+          "Explain why the CDS OR-proof reveals nothing about which vote (0 or 1) was cast, yet a cheater cannot prove a vote of 3.",
+          "ML-KEM decapsulation re-encrypts the decrypted message and compares ciphertexts. What attack does this prevent, and why does it return a pseudorandom key instead of an error on mismatch?"
+        ],
+        "es": [
+          "En el protocolo de 'firmar tu valor', Eve nunca conoce la clave de sesión. ¿Qué es exactamente lo que sale mal y qué elemento de SIGMA lo impide?",
+          "¿Por qué TLS 1.3 incluye el hash de la transcripción en Derive-Secret en vez de derivar las claves de tráfico solo a partir del secreto de (EC)DHE?",
+          "Explica por qué la prueba OR de CDS no revela nada sobre qué voto (0 o 1) se emitió, y aun así un tramposo no puede probar un voto de 3.",
+          "La desencapsulación de ML-KEM vuelve a cifrar el mensaje descifrado y compara los textos cifrados. ¿Qué ataque evita esto y por qué, si no coinciden, devuelve una clave pseudoaleatoria en lugar de un error?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Authenticated Key Exchange",
+            "es": "Intercambio de claves autenticado"
+          },
+          "definition": {
+            "en": "A protocol in which two parties agree on a fresh session key and each is assured of the other's identity. Secure AKE must resist men in the middle and identity misbinding, and should give forward secrecy: compromising long-term keys later does not reveal past session keys.",
+            "es": "Un protocolo en el que dos partes acuerdan una clave de sesión nueva y cada una tiene garantía de la identidad de la otra. Un AKE seguro debe resistir a intermediarios y a la vinculación errónea de identidad, y debería dar secreto hacia adelante: comprometer más tarde las claves de largo plazo no revela las claves de sesiones pasadas."
+          }
+        },
+        {
+          "term": {
+            "en": "TLS 1.3 Key Schedule in Depth",
+            "es": "El calendario de claves de TLS 1.3 a fondo"
+          },
+          "definition": {
+            "en": "RFC 8446 section 7.1 derives all TLS 1.3 secrets with HKDF: an early secret from the PSK (or zeros), a handshake secret mixing in the (EC)DHE secret, and a master secret, each feeding Derive-Secret(secret, label, transcript) to produce traffic, Finished, exporter and resumption secrets.",
+            "es": "La sección 7.1 del RFC 8446 deriva todos los secretos de TLS 1.3 con HKDF: un secreto temprano a partir de la PSK (o ceros), un secreto de saludo que mezcla el secreto de (EC)DHE, y un secreto maestro, y cada uno alimenta Derive-Secret(secreto, etiqueta, transcripción) para producir los secretos de tráfico, de Finished, de exportación y de reanudación."
+          }
+        },
+        {
+          "term": {
+            "en": "Sigma Protocols and OR-Proofs",
+            "es": "Protocolos sigma y pruebas OR"
+          },
+          "definition": {
+            "en": "A sigma protocol is a three-move proof (commitment, challenge, response) with special soundness and honest-verifier zero knowledge. Chaum-Pedersen proves log_g A = log_h B; the Cramer-Damgard-Schoenmakers OR-proof proves one of two statements by simulating the other branch. Fiat-Shamir replaces the challenge with a hash.",
+            "es": "Un protocolo sigma es una prueba de tres movimientos (compromiso, desafío, respuesta) con solidez especial y conocimiento cero frente a un verificador honesto. Chaum-Pedersen prueba log_g A = log_h B; la prueba OR de Cramer, Damgård y Schoenmakers prueba una de dos afirmaciones simulando la otra rama. Fiat-Shamir reemplaza el desafío por un hash."
+          }
+        },
+        {
+          "term": {
+            "en": "Verifiable and Threshold Secret Sharing",
+            "es": "Secreto compartido verificable y con umbral"
+          },
+          "definition": {
+            "en": "Verifiable secret sharing adds public commitments so participants can check their shares (Feldman, 1987: C_j = g^(a_j)). Threshold cryptography lets any t of n share holders jointly decrypt or sign while fewer than t learn nothing and the key is never assembled in one place.",
+            "es": "El secreto compartido verificable agrega compromisos públicos para que los participantes puedan revisar sus partes (Feldman, 1987: C_j = g^(a_j)). La criptografía de umbral permite que cualesquiera t de los n poseedores de partes descifren o firmen juntos, mientras que menos de t no aprenden nada y la clave nunca se arma en un solo lugar."
+          }
+        },
+        {
+          "term": {
+            "en": "Lattices and ML-KEM",
+            "es": "Retículos y ML-KEM"
+          },
+          "definition": {
+            "en": "A lattice is the set of integer combinations of basis vectors; finding short or close vectors is hard with a bad basis. Learning With Errors hides a secret in linear equations with small noise. ML-KEM (FIPS 203, 2024), derived from Kyber, is a key-encapsulation mechanism based on Module-LWE.",
+            "es": "Un retículo es el conjunto de combinaciones enteras de los vectores de una base; encontrar vectores cortos o cercanos es difícil con una base mala. Learning With Errors esconde un secreto en ecuaciones lineales con un ruido pequeño. ML-KEM (FIPS 203, 2024), derivado de Kyber, es un mecanismo de encapsulamiento de claves basado en Module-LWE."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "RFC 8448: Example Handshake Traces for TLS 1.3",
+            "es": "RFC 8448: trazas de ejemplo de saludos de TLS 1.3 (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8448"
+        },
+        {
+          "label": {
+            "en": "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+            "es": "NIST FIPS 203: estándar de mecanismo de encapsulamiento de claves basado en retículos modulares (ML-KEM) (en inglés)"
+          },
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "label": {
+            "en": "Signal specifications: X3DH, PQXDH and the Double Ratchet",
+            "es": "Especificaciones de Signal: X3DH, PQXDH y el Double Ratchet (en inglés)"
+          },
+          "url": "https://signal.org/docs/"
+        },
+        {
+          "label": {
+            "en": "Hugo Krawczyk, SIGMA: the SIGn-and-MAc approach to authenticated Diffie-Hellman (CRYPTO 2003)",
+            "es": "Hugo Krawczyk, SIGMA: el enfoque de firmar y autenticar con MAC para Diffie-Hellman autenticado (CRYPTO 2003) (en inglés)"
+          },
+          "url": "https://www.iacr.org/archive/crypto2003/27290399/27290399.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does forward secrecy guarantee?",
+            "es": "¿Qué garantiza el secreto hacia adelante?"
+          },
+          "options": {
+            "en": [
+              "Future sessions stay secure after a key leak",
+              "Recorded past sessions stay secret even if a long-term private key is stolen later",
+              "Messages arrive in order",
+              "Keys are rotated every hour"
+            ],
+            "es": [
+              "Las sesiones futuras siguen seguras tras una filtración de clave",
+              "Las sesiones pasadas grabadas siguen siendo secretas aunque más tarde roben una clave privada de largo plazo",
+              "Los mensajes llegan en orden",
+              "Las claves se rotan cada hora"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With fresh ephemeral DH keys deleted after each handshake, a stolen long-term key lets the thief impersonate in future but not decrypt what was recorded. Static-DH and RSA key transport lack this, one reason TLS 1.3 removed them.",
+            "es": "Con claves DH efímeras nuevas que se borran tras cada saludo, una clave de largo plazo robada permite suplantar en el futuro pero no descifrar lo grabado. El DH estático y el transporte de claves con RSA no lo tienen, una de las razones por las que TLS 1.3 los eliminó."
+          }
+        },
+        {
+          "question": {
+            "en": "In SIGMA, why does each party MAC its own identity under a key derived from the DH secret?",
+            "es": "En SIGMA, ¿por qué cada parte calcula un MAC de su propia identidad con una clave derivada del secreto de DH?"
+          },
+          "options": {
+            "en": [
+              "To encrypt the identity",
+              "To bind the identity to this session's key, so a signature cannot be relabelled by someone who lacks the key",
+              "To make the handshake shorter",
+              "Because signatures cannot cover identities"
+            ],
+            "es": [
+              "Para cifrar la identidad",
+              "Para vincular la identidad con la clave de esta sesión, de modo que alguien sin la clave no pueda reetiquetar una firma",
+              "Para acortar el saludo",
+              "Porque las firmas no pueden cubrir identidades"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Eve can sign the same shares, but she cannot compute the MAC under the session key, so Bob detects the relabelling. TLS 1.3 achieves the same binding with CertificateVerify over the transcript and the Finished MAC.",
+            "es": "Eve puede firmar los mismos valores, pero no puede calcular el MAC con la clave de sesión, así que Bob detecta el reetiquetado. TLS 1.3 logra la misma vinculación con CertificateVerify sobre la transcripción y el MAC de Finished."
+          }
+        },
+        {
+          "question": {
+            "en": "In TLS 1.3 without a PSK, what is the early secret?",
+            "es": "En TLS 1.3 sin PSK, ¿qué es el secreto temprano?"
+          },
+          "options": {
+            "en": [
+              "Random bytes sent by the client",
+              "HKDF-Extract with an empty salt over 32 zero bytes, a fixed public value",
+              "The ECDHE shared secret",
+              "The hash of the ClientHello"
+            ],
+            "es": [
+              "Bytes aleatorios enviados por el cliente",
+              "HKDF-Extract con sal vacía sobre 32 bytes cero, un valor público fijo",
+              "El secreto compartido de ECDHE",
+              "El hash del ClientHello"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is 33ad0a1c... for SHA-256, the same in every full handshake. Secrecy enters at the next step, when the ECDHE secret is extracted into the handshake secret.",
+            "es": "Es 33ad0a1c... con SHA-256, el mismo en todo saludo completo. El secreto entra en el paso siguiente, cuando el secreto de ECDHE se extrae en el secreto de saludo."
+          }
+        },
+        {
+          "question": {
+            "en": "A TLS 1.3 client receives a TLS 1.2 ServerHello whose random ends in 44 4F 57 4E 47 52 44 01. What must it do?",
+            "es": "Un cliente TLS 1.3 recibe un ServerHello de TLS 1.2 cuyo random termina en 44 4F 57 4E 47 52 44 01. ¿Qué debe hacer?"
+          },
+          "options": {
+            "en": [
+              "Continue with TLS 1.2",
+              "Abort: the bytes spell DOWNGRD, a sentinel showing an attacker forced a downgrade",
+              "Retry with TLS 1.0",
+              "Ignore the random field"
+            ],
+            "es": [
+              "Seguir con TLS 1.2",
+              "Abortar: los bytes dicen DOWNGRD, un centinela que muestra que un atacante forzó una degradación",
+              "Reintentar con TLS 1.0",
+              "Ignorar el campo random"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A TLS 1.3 server that ends up negotiating TLS 1.2 writes this sentinel into its random, which is signed, so an attacker who stripped TLS 1.3 from the ClientHello is detected.",
+            "es": "Un servidor TLS 1.3 que termina negociando TLS 1.2 escribe este centinela en su random, que va firmado, así que se detecta a un atacante que quitó TLS 1.3 del ClientHello."
+          }
+        },
+        {
+          "question": {
+            "en": "A Fiat-Shamir challenge is computed as H(t1, t2) without the statement (A, B). What goes wrong?",
+            "es": "Un desafío de Fiat-Shamir se calcula como H(t1, t2) sin la afirmación (A, B). ¿Qué sale mal?"
+          },
+          "options": {
+            "en": [
+              "Proofs become longer",
+              "A prover can pick the statement after seeing the challenge and 'prove' something false",
+              "Verification becomes slower",
+              "Nothing, the commitments already fix everything"
+            ],
+            "es": [
+              "Las pruebas se alargan",
+              "Un probador puede elegir la afirmación después de ver el desafío y 'probar' algo falso",
+              "La verificación se vuelve más lenta",
+              "Nada, los compromisos ya lo fijan todo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This weak Fiat-Shamir transform broke the Helios voting proofs (Bernhard, Pereira and Warinschi, 2012) and many zero-knowledge libraries in the 2022 'Frozen Heart' disclosures.",
+            "es": "Esta transformación de Fiat-Shamir débil rompió las pruebas de votación de Helios (Bernhard, Pereira y Warinschi, 2012) y muchas bibliotecas de conocimiento cero en las divulgaciones 'Frozen Heart' de 2022."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do encrypted-voting systems attach an OR-proof to each ballot?",
+            "es": "¿Por qué los sistemas de voto cifrado agregan una prueba OR a cada papeleta?"
+          },
+          "options": {
+            "en": [
+              "To reveal the vote to the authorities",
+              "To prove the ciphertext encrypts 0 or 1 without revealing which, so nobody can add extra votes through homomorphic tallying",
+              "To compress the ballot",
+              "To sign the voter's identity"
+            ],
+            "es": [
+              "Para revelar el voto a las autoridades",
+              "Para probar que el texto cifrado contiene 0 o 1 sin revelar cuál, y que nadie pueda sumar votos extra en el conteo homomórfico",
+              "Para comprimir la papeleta",
+              "Para firmar la identidad del votante"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Homomorphic tallying multiplies all ciphertexts, so a ballot encrypting 3 would silently count three times. The OR-proof rules that out while keeping the vote secret.",
+            "es": "El conteo homomórfico multiplica todos los textos cifrados, así que una papeleta que cifre 3 contaría tres veces en silencio. La prueba OR lo impide manteniendo el voto en secreto."
+          }
+        },
+        {
+          "question": {
+            "en": "In Feldman's verifiable secret sharing, what lets participant i check share s_i?",
+            "es": "En el secreto compartido verificable de Feldman, ¿qué permite al participante i revisar su parte s_i?"
+          },
+          "options": {
+            "en": [
+              "A signature from the dealer",
+              "Public commitments C_j = g^(a_j) to the polynomial's coefficients: g^(s_i) must equal the product of C_j^(i^j)",
+              "Asking two other participants",
+              "The hash of the secret"
+            ],
+            "es": [
+              "Una firma del repartidor",
+              "Los compromisos públicos C_j = g^(a_j) a los coeficientes del polinomio: g^(s_i) debe ser igual al producto de los C_j^(i^j)",
+              "Preguntar a otros dos participantes",
+              "El hash del secreto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Exponentiation is homomorphic: g^f(i) can be computed from g^(a_j) without knowing a_j. C_0 = g^secret also serves as the group's public key for threshold signing.",
+            "es": "La exponenciación es homomórfica: g^f(i) se calcula a partir de los g^(a_j) sin conocer los a_j. C_0 = g^secreto sirve además como clave pública del grupo para firmar con umbral."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are browsers deploying ML-KEM as a hybrid with X25519 (X25519MLKEM768) rather than alone?",
+            "es": "¿Por qué los navegadores despliegan ML-KEM en modo híbrido con X25519 (X25519MLKEM768) en lugar de solo?"
+          },
+          "options": {
+            "en": [
+              "ML-KEM is slower than RSA",
+              "The session stays secure if either component holds: X25519 against flaws in the new scheme, ML-KEM against a future quantum computer",
+              "X25519 is needed to sign ML-KEM keys",
+              "ML-KEM only works for short messages"
+            ],
+            "es": [
+              "ML-KEM es más lento que RSA",
+              "La sesión sigue segura si cualquiera de los dos componentes resiste: X25519 ante fallas del esquema nuevo, ML-KEM ante una futura computadora cuántica",
+              "X25519 hace falta para firmar las claves ML-KEM",
+              "ML-KEM solo funciona con mensajes cortos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Attackers can record traffic today and decrypt it once quantum computers exist ('harvest now, decrypt later'), so key exchange is migrating first; the hybrid hedges against undiscovered weaknesses in young post-quantum designs.",
+            "es": "Los atacantes pueden grabar el tráfico hoy y descifrarlo cuando existan computadoras cuánticas ('cosechar ahora, descifrar después'), así que el intercambio de claves migra primero; el modo híbrido protege ante debilidades aún no descubiertas en diseños poscuánticos jóvenes."
           }
         }
       ]
