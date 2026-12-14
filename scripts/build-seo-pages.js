@@ -441,9 +441,9 @@ const ROUTE_PAGES = [
         route: '/calculus',
         filename: 'calculus.html',
         title: 'Calculus for CS | CS Course Atlas',
-        description: 'Learn calculus for computer science with runnable Python: functions and ASCII plots, limits, continuity, limits at infinity and Big-O growth rates, epsilon-delta, derivatives and the chain rule behind backpropagation, finite differences and numerical error, symbolic differentiation, critical points, Newton\'s method, gradient descent, Euler steps for game physics, Riemann sums, the fundamental theorem of calculus, trapezoid and Simpson rules, probability densities, and geometric, harmonic and Taylor series.',
+        description: 'Learn calculus for computer science with runnable Python: limits and Big-O growth rates, derivatives and the chain rule behind backpropagation, Newton\'s method, gradient descent, Riemann sums and Simpson\'s rule, then substitution, integration by parts, partial fractions and improper integrals, convergence tests, power and Taylor series with error bounds, partial derivatives, gradients, Jacobians, Lagrange multipliers, double integrals, and differential equations with Euler, RK4, phase portraits and an SIR model.',
         heading: 'Calculus for CS',
-        lead: 'Change and accumulation, from growth rates to gradient descent.',
+        lead: 'Change and accumulation, from growth rates to differential equations.',
         moduleCategory: 'calculus'
     },
     {

@@ -10374,6 +10374,166 @@
     }
    }
   },
+  "calc-integration-techniques": {
+   "series": {
+    "id": "PLDesaqWTN6EQ2J4vgsN1HyBeRADEh4Cw-",
+    "type": "playlist",
+    "title": "Calculus 2 (Full Length Videos)",
+    "channel": "Professor Leonard"
+   },
+   "topics": {
+    "Integration by Substitution": {
+     "id": "7hCsQOKOYS8",
+     "type": "video",
+     "title": "U-substitution with definite integral",
+     "channel": "Khan Academy"
+    },
+    "Integration by Parts": {
+     "id": "dh__n9FVKA0",
+     "type": "video",
+     "title": "Integration by parts intro | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Partial Fractions": {
+     "id": "Mt92Ozs7aJg",
+     "type": "video",
+     "title": "Integration with partial fractions | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Trigonometric Integrals": {
+     "id": "pLrUBjiEo-w",
+     "type": "video",
+     "title": "Calculus 2 Lecture 7.2:  Techniques For Trigonometric Integrals",
+     "channel": "Professor Leonard"
+    },
+    "Improper Integrals": {
+     "id": "qv7DM5Ph0vU",
+     "type": "video",
+     "title": "Introduction to improper integrals | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    }
+   }
+  },
+  "calc-series": {
+   "series": {
+    "id": "PLSQl0a2vh4HDe1hn9KwPKKhzVOXeR_SeO",
+    "type": "playlist",
+    "title": "Series | AP Calculus BC | Khan Academy",
+    "channel": "Khan Academy"
+   },
+   "topics": {
+    "Sequences and Their Limits": {
+     "id": "FoNLQvf4NUs",
+     "type": "video",
+     "title": "Calculus 2 Lecture 9.1:  Convergence and Divergence of Sequences",
+     "channel": "Professor Leonard"
+    },
+    "Convergence Tests": {
+     "id": "0YeON4p0ogw",
+     "type": "video",
+     "title": "Calculus 2 - Geometric Series, P-Series, Ratio Test, Root Test, Alternating Series, Integral Test",
+     "channel": "The Organic Chemistry Tutor"
+    },
+    "Power Series": {
+     "id": "DlBQcj_zQk0",
+     "type": "video",
+     "title": "Power series intro | Series | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Taylor and Maclaurin Series": {
+     "id": "epgwuzzDHsQ",
+     "type": "video",
+     "title": "Taylor & Maclaurin polynomials intro (part 1) | Series | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Error Bounds and Approximating Functions": {
+     "id": "wgkRH5Uoavk",
+     "type": "video",
+     "title": "Taylor polynomial remainder (part 1) | Series | AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    }
+   }
+  },
+  "calc-multivariable": {
+   "series": {
+    "id": "PLSQl0a2vh4HC5feHa6Rc5c0wbRTx56nF7",
+    "type": "playlist",
+    "title": "Multivariable calculus",
+    "channel": "Khan Academy"
+   },
+   "topics": {
+    "Partial Derivatives": {
+     "id": "AXqhWeUEtQU",
+     "type": "video",
+     "title": "Partial derivatives, introduction",
+     "channel": "Khan Academy"
+    },
+    "Gradients and Directional Derivatives": {
+     "id": "N_ZRcLheNv0",
+     "type": "video",
+     "title": "Directional derivative",
+     "channel": "Khan Academy"
+    },
+    "The Multivariable Chain Rule and Jacobians": {
+     "id": "bohL918kXQk",
+     "type": "video",
+     "title": "The Jacobian matrix",
+     "channel": "Khan Academy"
+    },
+    "Constrained Optimisation and Lagrange Multipliers": {
+     "id": "yuqB-d5MjZA",
+     "type": "video",
+     "title": "Lagrange multipliers, using tangency to solve constrained optimization",
+     "channel": "Khan Academy"
+    },
+    "Double Integrals": {
+     "id": "85zGYB-34jQ",
+     "type": "video",
+     "title": "Double integral 1 | Double and triple integrals | Multivariable Calculus | Khan Academy",
+     "channel": "Khan Academy"
+    }
+   }
+  },
+  "calc-differential-equations": {
+   "series": {
+    "id": "PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6",
+    "type": "playlist",
+    "title": "Differential equations",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Slope Fields and First-Order Equations": {
+     "id": "LoaagZPWvpM",
+     "type": "video",
+     "title": "Slope field to visualize solutions | First order differential equations | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Separable and Linear Equations": {
+     "id": "DL-ozRGDlkY",
+     "type": "video",
+     "title": "Separable differential equations introduction | First order differential equations | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Euler and Runge–Kutta Solvers": {
+     "id": "HOWJp8NV5xU",
+     "type": "video",
+     "title": "Runge-Kutta Integrator Overview:  All Purpose Numerical Integration of Differential Equations",
+     "channel": "Steve Brunton"
+    },
+    "Systems and Phase Portraits": {
+     "id": "p_di4Zn4wz4",
+     "type": "video",
+     "title": "Differential equations, a tourist's guide | DE1",
+     "channel": "3Blue1Brown"
+    },
+    "Gradient Flow and Backpropagation": {
+     "id": "tIeHLnjs5U8",
+     "type": "video",
+     "title": "Backpropagation calculus | Deep Learning Chapter 4",
+     "channel": "3Blue1Brown"
+    }
+   }
+  },
   "dl-boolean": {
    "series": {
     "id": "QZwneRb-zqA",

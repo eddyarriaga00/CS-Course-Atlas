@@ -313,6 +313,10 @@
   "calc-derivatives",
   "calc-optimisation",
   "calc-integrals",
+  "calc-integration-techniques",
+  "calc-series",
+  "calc-multivariable",
+  "calc-differential-equations",
   "dl-boolean",
   "dl-combinational",
   "dl-sequential",
@@ -649,6 +653,10 @@
   "calc-derivatives": "calculus",
   "calc-optimisation": "calculus",
   "calc-integrals": "calculus",
+  "calc-integration-techniques": "calculus",
+  "calc-series": "calculus",
+  "calc-multivariable": "calculus",
+  "calc-differential-equations": "calculus",
   "dl-boolean": "digital-logic",
   "dl-combinational": "digital-logic",
   "dl-sequential": "digital-logic",
@@ -5068,6 +5076,74 @@
    "es": {
     "title": "Integrales y series",
     "description": "Acumula el cambio: el área como límite de sumas de Riemann, el teorema fundamental del cálculo que une integrales y derivadas, la integración numérica con las reglas del trapecio y de Simpson y sus errores, las densidades de probabilidad y los valores esperados como integrales, y las series, desde las sumas geométricas y armónicas en el análisis de algoritmos hasta las aproximaciones de Taylor de sin y exp."
+   }
+  },
+  {
+   "id": "calc-integration-techniques",
+   "title": "Integration Techniques",
+   "description": "The toolkit of a second calculus course, every answer checked in Python: substitution as the chain rule in reverse, integration by parts with the tabular method and reduction formulas (and why one of them is numerically unstable), partial fractions by the cover-up method with exact fractions, trigonometric integrals with Wallis' formula and Fourier orthogonality, and improper integrals with tail bounds and the integral test.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Integration by Substitution",
+    "Integration by Parts",
+    "Partial Fractions",
+    "Trigonometric Integrals",
+    "Improper Integrals"
+   ],
+   "es": {
+    "title": "Técnicas de integración",
+    "description": "La caja de herramientas de un segundo curso de cálculo, con cada respuesta comprobada en Python: la sustitución como la regla de la cadena al revés, la integración por partes con el método tabular y las fórmulas de reducción (y por qué una de ellas es numéricamente inestable), las fracciones parciales con el método de encubrimiento y fracciones exactas, las integrales trigonométricas con la fórmula de Wallis y la ortogonalidad de Fourier, y las integrales impropias con cotas de la cola y el criterio de la integral."
+   }
+  },
+  {
+   "id": "calc-series",
+   "title": "Infinite Series and Taylor Approximation",
+   "description": "How a computer evaluates exp, sin and log: limits of sequences and the N for a given epsilon, convergence tests (comparison, ratio, alternating) and why slow convergence looks like divergence, power series with their radius of convergence and generating functions, Taylor and Maclaurin series built with exact series arithmetic, and Lagrange error bounds with range reduction to write your own tested math library in Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Sequences and Their Limits",
+    "Convergence Tests",
+    "Power Series",
+    "Taylor and Maclaurin Series",
+    "Error Bounds and Approximating Functions"
+   ],
+   "es": {
+    "title": "Series infinitas y aproximación de Taylor",
+    "description": "Cómo evalúa una computadora exp, sen y log: límites de sucesiones y el N para un épsilon dado, criterios de convergencia (comparación, cociente, series alternantes) y por qué la convergencia lenta parece divergencia, series de potencias con su radio de convergencia y funciones generatrices, series de Taylor y de Maclaurin construidas con aritmética exacta de series, y cotas de error de Lagrange con reducción de rango para escribir tu propia biblioteca matemática probada en Python."
+   }
+  },
+  {
+   "id": "calc-multivariable",
+   "title": "Multivariable Calculus",
+   "description": "Calculus for functions of many variables, the setting of every loss function and simulation: partial derivatives and mixed partials, gradients and directional derivatives on a game terrain, the chain rule as a product of Jacobian matrices with Newton's method in 2D, critical points with the Hessian test and constrained optimisation with Lagrange multipliers (and what the multiplier means), and double integrals by Fubini, over curved regions, in polar coordinates and by Monte Carlo.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Partial Derivatives",
+    "Gradients and Directional Derivatives",
+    "The Multivariable Chain Rule and Jacobians",
+    "Constrained Optimisation and Lagrange Multipliers",
+    "Double Integrals"
+   ],
+   "es": {
+    "title": "Cálculo multivariable",
+    "description": "Cálculo para funciones de muchas variables, el escenario de toda función de pérdida y de toda simulación: derivadas parciales y parciales mixtas, gradientes y derivadas direccionales sobre el terreno de un juego, la regla de la cadena como producto de matrices jacobianas con el método de Newton en 2D, puntos críticos con el criterio de la hessiana y optimización con restricciones mediante multiplicadores de Lagrange (y qué significa el multiplicador), e integrales dobles con Fubini, sobre regiones curvas, en coordenadas polares y por Monte Carlo."
+   }
+  },
+  {
+   "id": "calc-differential-equations",
+   "title": "Differential Equations and Modelling",
+   "description": "Equations for things that change: slope fields, equilibria and their stability, separable and linear first-order equations for growth, cooling and logistic models, Euler, midpoint and RK4 solvers with their orders and stability limits, systems and phase portraits classified by trace and determinant with predator-prey orbits, gradient descent as gradient flow and backpropagation as the chain rule on a graph, and an SIR epidemic capstone, all in Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Slope Fields and First-Order Equations",
+    "Separable and Linear Equations",
+    "Euler and Runge–Kutta Solvers",
+    "Systems and Phase Portraits",
+    "Gradient Flow and Backpropagation"
+   ],
+   "es": {
+    "title": "Ecuaciones diferenciales y modelado",
+    "description": "Ecuaciones para lo que cambia: campos de pendientes, equilibrios y su estabilidad, ecuaciones de primer orden separables y lineales para crecimiento, enfriamiento y modelos logísticos, los métodos de Euler, del punto medio y RK4 con sus órdenes y límites de estabilidad, sistemas y retratos de fase clasificados por traza y determinante con órbitas de depredador y presa, el descenso de gradiente como flujo de gradiente y la retropropagación como la regla de la cadena sobre un grafo, y un proyecto final con el modelo epidémico SIR, todo en Python."
    }
   },
   {

@@ -44167,6 +44167,76 @@
      "None"
     ]
    ]
+  },
+  {
+   "id": "calc-bisection",
+   "title": {
+    "en": "Bisection and the intermediate value theorem",
+    "es": "Bisección y el teorema del valor intermedio"
+   },
+   "prompt": {
+    "en": "Write `bisect(f, lo, hi, tol)`. If `f(lo)` and `f(hi)` have the same sign, return `None`. Otherwise repeatedly replace `lo` or `hi` by the midpoint, keeping the half where the sign changes, until `hi - lo < tol`. Return the final midpoint rounded to 6 decimals.",
+    "es": "Escribe `bisect(f, lo, hi, tol)`. Si `f(lo)` y `f(hi)` tienen el mismo signo, devuelve `None`. Si no, reemplaza repetidamente `lo` o `hi` por el punto medio, conservando la mitad donde cambia el signo, hasta que `hi - lo < tol`. Devuelve el punto medio final redondeado a 6 decimales."
+   },
+   "starter": "import math\n\ndef bisect(f, lo, hi, tol):\n    # TODO: check the signs first, then halve\n    return round((lo + hi) / 2, 6)\n",
+   "solution": "import math\n\ndef bisect(f, lo, hi, tol):\n    if f(lo) * f(hi) > 0:\n        return None\n    while hi - lo >= tol:\n        mid = (lo + hi) / 2\n        if f(lo) * f(mid) <= 0:\n            hi = mid\n        else:\n            lo = mid\n    return round((lo + hi) / 2, 6)\n",
+   "hint": {
+    "en": "`f(lo) * f(mid) <= 0` means the sign changes in the left half, so move `hi` to `mid`; otherwise move `lo`. The intermediate value theorem keeps a root between `lo` and `hi` all the time.",
+    "es": "`f(lo) * f(mid) <= 0` significa que el signo cambia en la mitad izquierda, así que mueve `hi` a `mid`; si no, mueve `lo`. El teorema del valor intermedio mantiene una raíz entre `lo` y `hi` todo el tiempo."
+   },
+   "tests": [
+    [
+     "bisect(lambda x: x ** 3 - 2 * x - 5, 2, 3, 1e-9)",
+     "2.094551"
+    ],
+    [
+     "bisect(lambda x: x * x - 2, 0, 2, 1e-9)",
+     "1.414214"
+    ],
+    [
+     "bisect(math.cos, 0, 2, 1e-9)",
+     "1.570796"
+    ],
+    [
+     "bisect(lambda x: x * x + 1, -1, 1, 1e-6)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "calc-rational-limit",
+   "title": {
+    "en": "Limits of rational functions at infinity",
+    "es": "Límites de funciones racionales en el infinito"
+   },
+   "prompt": {
+    "en": "A polynomial is a coefficient list from the constant term up, with a nonzero last entry (`[0, 7, 4]` is `4n² + 7n`). Write `limit_at_infinity(num, den)` for `num(n) / den(n)` as n → ∞: return `0` if the numerator has lower degree, the `Fraction` of the leading coefficients if the degrees are equal, and `None` (no finite limit) if the numerator has higher degree.",
+    "es": "Un polinomio es una lista de coeficientes desde el término constante, con la última entrada distinta de cero (`[0, 7, 4]` es `4n² + 7n`). Escribe `limit_at_infinity(num, den)` para `num(n) / den(n)` cuando n → ∞: devuelve `0` si el numerador tiene menor grado, la `Fraction` de los coeficientes principales si los grados son iguales, y `None` (no hay límite finito) si el numerador tiene mayor grado."
+   },
+   "starter": "from fractions import Fraction\n\ndef limit_at_infinity(num, den):\n    # TODO: compare degrees first\n    return Fraction(num[-1], den[-1])\n",
+   "solution": "from fractions import Fraction\n\ndef limit_at_infinity(num, den):\n    dn, dd = len(num) - 1, len(den) - 1\n    if dn < dd:\n        return 0\n    if dn > dd:\n        return None\n    return Fraction(num[-1], den[-1])\n",
+   "hint": {
+    "en": "The degree is `len(coeffs) - 1`. Dividing top and bottom by the highest power of n in the denominator leaves only the leading terms in the limit.",
+    "es": "El grado es `len(coeffs) - 1`. Dividir arriba y abajo entre la mayor potencia de n del denominador deja solo los términos principales en el límite."
+   },
+   "tests": [
+    [
+     "limit_at_infinity([0, 7, 4], [0, 0, 2])",
+     "Fraction(2)"
+    ],
+    [
+     "limit_at_infinity([1, 1], [0, 0, 1])",
+     "0"
+    ],
+    [
+     "limit_at_infinity([0, 0, 0, 1], [5, 1])",
+     "None"
+    ],
+    [
+     "limit_at_infinity([3, 0, 6], [1, 0, 4])",
+     "Fraction(3, 2)"
+    ]
+   ]
   }
  ],
  "calc-derivatives": [
@@ -44307,6 +44377,76 @@
     [
      "best_step(lambda x: 7 * x, lambda x: 7, 3.0, [0.5, 0.25])",
      "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "calc-horner-derivative",
+   "title": {
+    "en": "Value and derivative in one pass",
+    "es": "Valor y derivada en una pasada"
+   },
+   "prompt": {
+    "en": "A polynomial is a coefficient list from the constant term up. Write `horner_both(coeffs, x)` that returns the tuple `(p(x), p'(x))` in a single Horner loop from the highest coefficient down: at each step update `d = d * x + p` FIRST, then `p = p * x + c`.",
+    "es": "Un polinomio es una lista de coeficientes desde el término constante. Escribe `horner_both(coeffs, x)` que devuelva la tupla `(p(x), p'(x))` en un solo ciclo de Horner desde el coeficiente más alto hacia abajo: en cada paso actualiza PRIMERO `d = d * x + p` y luego `p = p * x + c`."
+   },
+   "starter": "def horner_both(coeffs, x):\n    p, d = 0, 0\n    for c in reversed(coeffs):\n        p = p * x + c\n        # TODO: the derivative needs the OLD p\n        d = d * x + p\n    return (p, d)\n",
+   "solution": "def horner_both(coeffs, x):\n    p, d = 0, 0\n    for c in reversed(coeffs):\n        d = d * x + p\n        p = p * x + c\n    return (p, d)\n",
+   "hint": {
+    "en": "Differentiating the Horner recurrence p ← p·x + c gives d ← d·x + p, and it must use p before it is updated. That is why the order of the two lines matters.",
+    "es": "Derivar la recurrencia de Horner p ← p·x + c da d ← d·x + p, y debe usar p antes de actualizarla. Por eso importa el orden de las dos líneas."
+   },
+   "tests": [
+    [
+     "horner_both([5, 0, 3], 2)",
+     "(17, 12)"
+    ],
+    [
+     "horner_both([0, 0, 0, 1], 3)",
+     "(27, 27)"
+    ],
+    [
+     "horner_both([-5, -2, 0, 1], 2)",
+     "(-1, 10)"
+    ],
+    [
+     "horner_both([7], 10)",
+     "(7, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-tangent-line",
+   "title": {
+    "en": "Tangent line and linear approximation",
+    "es": "Recta tangente y aproximación lineal"
+   },
+   "prompt": {
+    "en": "Write `tangent(f, df, a)` that returns `(slope, intercept)` of the tangent line `y = slope * x + intercept` to `f` at `x = a`, where `df` is the derivative, each rounded to 4 decimals.",
+    "es": "Escribe `tangent(f, df, a)` que devuelva `(slope, intercept)` de la recta tangente `y = slope * x + intercept` a `f` en `x = a`, donde `df` es la derivada, cada valor redondeado a 4 decimales."
+   },
+   "starter": "def tangent(f, df, a):\n    slope = df(a)\n    # TODO: the line must pass through (a, f(a))\n    return (round(slope, 4), round(f(a), 4))\n",
+   "solution": "def tangent(f, df, a):\n    slope = df(a)\n    intercept = f(a) - slope * a\n    return (round(slope, 4), round(intercept, 4))\n",
+   "hint": {
+    "en": "The line y = f(a) + f'(a)(x - a) expands to slope f'(a) and intercept f(a) - f'(a)·a.",
+    "es": "La recta y = f(a) + f'(a)(x - a) se desarrolla en pendiente f'(a) e intercepto f(a) - f'(a)·a."
+   },
+   "tests": [
+    [
+     "tangent(lambda x: x * x, lambda x: 2 * x, 3)",
+     "(6, -9)"
+    ],
+    [
+     "tangent(lambda x: x ** 0.5, lambda x: 0.5 / x ** 0.5, 4)",
+     "(0.25, 1.0)"
+    ],
+    [
+     "tangent(lambda x: x ** 3, lambda x: 3 * x * x, -1)",
+     "(3, 2)"
+    ],
+    [
+     "tangent(lambda x: 5.0, lambda x: 0.0, 2)",
+     "(0.0, 5.0)"
     ]
    ]
   }
@@ -44451,6 +44591,76 @@
      "(8.325, 2.2)"
     ]
    ]
+  },
+  {
+   "id": "calc-newton-min",
+   "title": {
+    "en": "Newton's method for a minimum",
+    "es": "El método de Newton para un mínimo"
+   },
+   "prompt": {
+    "en": "Write `newton_min(df, d2f, x, steps)` that applies `x = x - df(x) / d2f(x)` exactly `steps` times, where `df` and `d2f` are the first and second derivatives of the function to minimise. Return x rounded to 6 decimals.",
+    "es": "Escribe `newton_min(df, d2f, x, steps)` que aplique `x = x - df(x) / d2f(x)` exactamente `steps` veces, donde `df` y `d2f` son la primera y la segunda derivada de la función a minimizar. Devuelve x redondeado a 6 decimales."
+   },
+   "starter": "def newton_min(df, d2f, x, steps):\n    for _ in range(steps):\n        # TODO: divide by the curvature, not a fixed rate\n        x = x - 0.1 * df(x)\n    return round(x, 6)\n",
+   "solution": "def newton_min(df, d2f, x, steps):\n    for _ in range(steps):\n        x = x - df(x) / d2f(x)\n    return round(x, 6)\n",
+   "hint": {
+    "en": "It is Newton's root-finding update applied to f': the new x is where the tangent line of f' crosses zero.",
+    "es": "Es la actualización de Newton para raíces aplicada a f': la nueva x es donde la recta tangente de f' cruza el cero."
+   },
+   "tests": [
+    [
+     "newton_min(lambda x: 2 * x - 4, lambda x: 2, 10.0, 1)",
+     "2.0"
+    ],
+    [
+     "newton_min(lambda x: 4 * x ** 3 - 3, lambda x: 12 * x * x, 1.0, 8)",
+     "0.90856"
+    ],
+    [
+     "newton_min(lambda x: 1 - 1 / x, lambda x: 1 / x ** 2, 0.5, 6)",
+     "1.0"
+    ],
+    [
+     "newton_min(lambda x: 3 * x * x - 3, lambda x: 6 * x, -2.0, 8)",
+     "-1.0"
+    ]
+   ]
+  },
+  {
+   "id": "calc-momentum",
+   "title": {
+    "en": "Gradient descent with momentum",
+    "es": "Descenso de gradiente con momentum"
+   },
+   "prompt": {
+    "en": "Write `descend_momentum(df, x0, lr, beta, steps)`. Start with `x = x0` and velocity `v = 0`; each step does `v = beta * v - lr * df(x)` and then `x = x + v`. Return x rounded to 4 decimals.",
+    "es": "Escribe `descend_momentum(df, x0, lr, beta, steps)`. Empieza con `x = x0` y velocidad `v = 0`; cada paso hace `v = beta * v - lr * df(x)` y luego `x = x + v`. Devuelve x redondeado a 4 decimales."
+   },
+   "starter": "def descend_momentum(df, x0, lr, beta, steps):\n    x, v = x0, 0.0\n    for _ in range(steps):\n        # TODO: keep a fraction beta of the previous velocity\n        x = x - lr * df(x)\n    return round(x, 4)\n",
+   "solution": "def descend_momentum(df, x0, lr, beta, steps):\n    x, v = x0, 0.0\n    for _ in range(steps):\n        v = beta * v - lr * df(x)\n        x = x + v\n    return round(x, 4)\n",
+   "hint": {
+    "en": "Velocity remembers past gradients: with beta = 0 it is plain gradient descent, with beta near 1 it keeps rolling. Update v first, then move x by v.",
+    "es": "La velocidad recuerda los gradientes pasados: con beta = 0 es descenso de gradiente simple, con beta cerca de 1 sigue rodando. Actualiza v primero y luego mueve x en v."
+   },
+   "tests": [
+    [
+     "descend_momentum(lambda x: 2 * x, 1.0, 0.1, 0.0, 10)",
+     "0.1074"
+    ],
+    [
+     "descend_momentum(lambda x: 2 * x, 1.0, 0.1, 0.5, 2)",
+     "0.54"
+    ],
+    [
+     "descend_momentum(lambda x: 2 * x - 6, 0.0, 0.05, 0.9, 300)",
+     "3.0"
+    ],
+    [
+     "descend_momentum(lambda x: 0.0, 2.5, 0.1, 0.9, 5)",
+     "2.5"
+    ]
+   ]
   }
  ],
  "calc-integrals": [
@@ -44591,6 +44801,964 @@
     [
      "partial_sum(lambda k: 1 / (k * (k + 1)), 99)",
      "0.99"
+    ]
+   ]
+  },
+  {
+   "id": "calc-net-vs-total",
+   "title": {
+    "en": "Displacement and distance",
+    "es": "Desplazamiento y distancia"
+   },
+   "prompt": {
+    "en": "Write `net_and_total(v, a, b, n)` that uses the midpoint rule with n slices on [a, b] to return the tuple `(displacement, distance)`: the integrals of `v(t)` and of `abs(v(t))`, each rounded to 4 decimals. Use `math.fsum`.",
+    "es": "Escribe `net_and_total(v, a, b, n)` que use la regla del punto medio con n franjas en [a, b] para devolver la tupla `(displacement, distance)`: las integrales de `v(t)` y de `abs(v(t))`, cada una redondeada a 4 decimales. Usa `math.fsum`."
+   },
+   "starter": "import math\n\ndef net_and_total(v, a, b, n):\n    h = (b - a) / n\n    mids = [a + (i + 0.5) * h for i in range(n)]\n    net = h * math.fsum(v(t) for t in mids)\n    # TODO: distance counts backwards motion too\n    return (round(net, 4), round(net, 4))\n",
+   "solution": "import math\n\ndef net_and_total(v, a, b, n):\n    h = (b - a) / n\n    mids = [a + (i + 0.5) * h for i in range(n)]\n    net = h * math.fsum(v(t) for t in mids)\n    dist = h * math.fsum(abs(v(t)) for t in mids)\n    return (round(net, 4), round(dist, 4))\n",
+   "hint": {
+    "en": "Same midpoints, two sums: one of `v(t)` and one of `abs(v(t))`. They differ exactly when the velocity is negative somewhere.",
+    "es": "Los mismos puntos medios, dos sumas: una de `v(t)` y otra de `abs(v(t))`. Difieren justo cuando la velocidad es negativa en algún momento."
+   },
+   "tests": [
+    [
+     "net_and_total(lambda t: t - 1, 0, 3, 30)",
+     "(1.5, 2.5)"
+    ],
+    [
+     "net_and_total(lambda t: 2.0, 0, 5, 10)",
+     "(10.0, 10.0)"
+    ],
+    [
+     "net_and_total(lambda t: -3.0, 1, 2, 4)",
+     "(-3.0, 3.0)"
+    ],
+    [
+     "net_and_total(math.sin, 0, 2 * math.pi, 1000)",
+     "(0.0, 4.0)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-geometric-sum",
+   "title": {
+    "en": "Geometric series, exactly",
+    "es": "Series geométricas, exactas"
+   },
+   "prompt": {
+    "en": "Write `geometric(a, r, n)` for the series `a + a*r + a*r**2 + ...` with `a` and `r` given as ints or `Fraction`s. Return the tuple `(S_n, limit)`: `S_n` is the exact sum of the first n terms as a `Fraction`, and `limit` is the exact infinite sum `a / (1 - r)` as a `Fraction` when `abs(r) < 1`, otherwise `None`.",
+    "es": "Escribe `geometric(a, r, n)` para la serie `a + a*r + a*r**2 + ...` con `a` y `r` dados como enteros o `Fraction`. Devuelve la tupla `(S_n, limit)`: `S_n` es la suma exacta de los primeros n términos como `Fraction`, y `limit` es la suma infinita exacta `a / (1 - r)` como `Fraction` cuando `abs(r) < 1`, y si no `None`."
+   },
+   "starter": "from fractions import Fraction\n\ndef geometric(a, r, n):\n    a, r = Fraction(a), Fraction(r)\n    s = sum(a * r ** k for k in range(n))\n    # TODO: the infinite sum only exists for |r| < 1\n    return (Fraction(s), a / (1 - r))\n",
+   "solution": "from fractions import Fraction\n\ndef geometric(a, r, n):\n    a, r = Fraction(a), Fraction(r)\n    s = sum((a * r ** k for k in range(n)), Fraction(0))\n    limit = a / (1 - r) if abs(r) < 1 else None\n    return (s, limit)\n",
+   "hint": {
+    "en": "Summing the n terms directly with `Fraction` is exact (or use a(1 - rⁿ)/(1 - r) when r ≠ 1). Check `abs(r) < 1` before dividing: r = 1 would divide by zero and r = 2 would give a meaningless negative 'sum'.",
+    "es": "Sumar los n términos directamente con `Fraction` es exacto (o usa a(1 - rⁿ)/(1 - r) cuando r ≠ 1). Revisa `abs(r) < 1` antes de dividir: r = 1 dividiría entre cero y r = 2 daría una 'suma' negativa sin sentido."
+   },
+   "tests": [
+    [
+     "geometric(1, Fraction(1, 2), 4)",
+     "(Fraction(15, 8), Fraction(2))"
+    ],
+    [
+     "geometric(3, Fraction(1, 4), 3)",
+     "(Fraction(63, 16), Fraction(4))"
+    ],
+    [
+     "geometric(1, 2, 5)",
+     "(Fraction(31), None)"
+    ],
+    [
+     "geometric(2, 1, 3)",
+     "(Fraction(6), None)"
+    ],
+    [
+     "geometric(1, Fraction(-1, 3), 2)",
+     "(Fraction(2, 3), Fraction(3, 4))"
+    ]
+   ]
+  }
+ ],
+ "calc-integration-techniques": [
+  {
+   "id": "calc-simpson-n-needed",
+   "title": {
+    "en": "How many Simpson intervals?",
+    "es": "¿Cuántos intervalos de Simpson?"
+   },
+   "prompt": {
+    "en": "Simpson's error on [a, b] with n intervals is at most `M4 * (b - a)**5 / (180 * n**4)`, where `M4` bounds the fourth derivative. Write `simpson_n(M4, a, b, tol)` that returns the smallest EVEN n ≥ 2 for which this bound is ≤ `tol`.",
+    "es": "El error de Simpson en [a, b] con n intervalos es a lo sumo `M4 * (b - a)**5 / (180 * n**4)`, donde `M4` acota la cuarta derivada. Escribe `simpson_n(M4, a, b, tol)` que devuelva el menor n PAR ≥ 2 para el cual esta cota sea ≤ `tol`."
+   },
+   "starter": "def simpson_n(M4, a, b, tol):\n    # TODO: try n = 2, 4, 6, ... until the bound is small enough\n    return 2\n",
+   "solution": "def simpson_n(M4, a, b, tol):\n    n = 2\n    while M4 * (b - a) ** 5 / (180 * n ** 4) > tol:\n        n += 2\n    return n\n",
+   "hint": {
+    "en": "Start at n = 2 and add 2 while `M4 * (b - a)**5 / (180 * n**4) > tol`. Simpson's rule needs pairs of intervals, which is why n moves in steps of 2.",
+    "es": "Empieza en n = 2 y suma 2 mientras `M4 * (b - a)**5 / (180 * n**4) > tol`. La regla de Simpson necesita pares de intervalos, por eso n avanza de 2 en 2."
+   },
+   "tests": [
+    [
+     "simpson_n(1, 0, 1, 1e-6)",
+     "10"
+    ],
+    [
+     "simpson_n(1, 0, 3.14159, 1e-8)",
+     "116"
+    ],
+    [
+     "simpson_n(24, 1, 2, 1e-10)",
+     "192"
+    ],
+    [
+     "simpson_n(1, 0, 1, 1)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "calc-reduction-exact",
+   "title": {
+    "en": "An exact reduction formula",
+    "es": "Una fórmula de reducción exacta"
+   },
+   "prompt": {
+    "en": "`I_n = ∫ from 0 to 1 of x^n e^x dx` satisfies `I_0 = e - 1` and `I_n = e - n * I_(n-1)`. Every `I_n` equals `A*e + B` with integers A and B. Write `reduction(n)` that returns the tuple `(A, B)` using integer arithmetic only (so it never loses precision).",
+    "es": "`I_n = ∫ de 0 a 1 de x^n e^x dx` cumple `I_0 = e - 1` e `I_n = e - n * I_(n-1)`. Cada `I_n` es igual a `A*e + B` con A y B enteros. Escribe `reduction(n)` que devuelva la tupla `(A, B)` usando solo aritmética entera (así nunca pierde precisión)."
+   },
+   "starter": "def reduction(n):\n    A, B = 1, -1          # I_0 = 1*e - 1\n    # TODO: apply I_k = e - k * I_(k-1) to the pair (A, B)\n    return (A, B)\n",
+   "solution": "def reduction(n):\n    A, B = 1, -1\n    for k in range(1, n + 1):\n        A, B = 1 - k * A, -k * B\n    return (A, B)\n",
+   "hint": {
+    "en": "If `I_(k-1) = A e + B`, then `e - k I_(k-1) = (1 - k A) e + (-k B)`. Update both integers together, for k from 1 to n.",
+    "es": "Si `I_(k-1) = A e + B`, entonces `e - k I_(k-1) = (1 - k A) e + (-k B)`. Actualiza ambos enteros a la vez, para k de 1 a n."
+   },
+   "tests": [
+    [
+     "reduction(0)",
+     "(1, -1)"
+    ],
+    [
+     "reduction(1)",
+     "(0, 1)"
+    ],
+    [
+     "reduction(2)",
+     "(1, -2)"
+    ],
+    [
+     "reduction(5)",
+     "(-44, 120)"
+    ],
+    [
+     "reduction(10)",
+     "(1334961, -3628800)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-cover-up",
+   "title": {
+    "en": "Partial fractions by cover-up",
+    "es": "Fracciones parciales por encubrimiento"
+   },
+   "prompt": {
+    "en": "Write `cover_up(p, roots)`: `p` lists the numerator's coefficients from the constant term up (`[5, 3]` is `3x + 5`) and `roots` are DISTINCT integers r_i of the denominator `(x - r_1)(x - r_2)...`. Return the list of coefficients `A_i = P(r_i) / Π_{j≠i} (r_i - r_j)` as `Fraction`s, in the order of `roots`.",
+    "es": "Escribe `cover_up(p, roots)`: `p` lista los coeficientes del numerador desde el término constante (`[5, 3]` es `3x + 5`) y `roots` son las raíces enteras DISTINTAS r_i del denominador `(x - r_1)(x - r_2)...`. Devuelve la lista de coeficientes `A_i = P(r_i) / Π_{j≠i} (r_i - r_j)` como `Fraction`, en el orden de `roots`."
+   },
+   "starter": "from fractions import Fraction\n\ndef cover_up(p, roots):\n    # TODO: evaluate P at each root and divide by the product of the differences\n    return [Fraction(0) for r in roots]\n",
+   "solution": "from fractions import Fraction\n\ndef cover_up(p, roots):\n    out = []\n    for i, r in enumerate(roots):\n        value = sum(Fraction(c) * r ** k for k, c in enumerate(p))\n        den = Fraction(1)\n        for j, s in enumerate(roots):\n            if j != i:\n                den *= r - s\n        out.append(value / den)\n    return out\n",
+   "hint": {
+    "en": "For each root r, P(r) is `sum(c * r**k for k, c in enumerate(p))`. The denominator is the product of `r - s` over the OTHER roots s. Wrap with `Fraction` so 7/3 stays 7/3.",
+    "es": "Para cada raíz r, P(r) es `sum(c * r**k for k, c in enumerate(p))`. El denominador es el producto de `r - s` sobre las OTRAS raíces s. Envuelve con `Fraction` para que 7/3 siga siendo 7/3."
+   },
+   "tests": [
+    [
+     "cover_up([1], [0, -1])",
+     "[Fraction(1), Fraction(-1)]"
+    ],
+    [
+     "cover_up([1, 3], [2, -1])",
+     "[Fraction(7, 3), Fraction(2, 3)]"
+    ],
+    [
+     "cover_up([5, 3], [1, -2, 3])",
+     "[Fraction(-4, 3), Fraction(-1, 15), Fraction(7, 5)]"
+    ],
+    [
+     "cover_up([0, 0, 1], [1, 2, 3])",
+     "[Fraction(1, 2), Fraction(-4), Fraction(9, 2)]"
+    ]
+   ]
+  },
+  {
+   "id": "calc-wallis",
+   "title": {
+    "en": "Wallis' integrals",
+    "es": "Las integrales de Wallis"
+   },
+   "prompt": {
+    "en": "`W_n = ∫ from 0 to π/2 of sin^n(x) dx` satisfies `W_n = (n-1)/n * W_(n-2)` with `W_0 = π/2` and `W_1 = 1`. Write `wallis(n)` that returns the exact `Fraction` c such that `W_n = c * π/2` when n is even and `W_n = c` when n is odd.",
+    "es": "`W_n = ∫ de 0 a π/2 de sen^n(x) dx` cumple `W_n = (n-1)/n * W_(n-2)` con `W_0 = π/2` y `W_1 = 1`. Escribe `wallis(n)` que devuelva la `Fraction` exacta c tal que `W_n = c * π/2` cuando n es par y `W_n = c` cuando n es impar."
+   },
+   "starter": "from fractions import Fraction\n\ndef wallis(n):\n    # TODO: multiply (n-1)/n, (n-3)/(n-2), ... down to n = 1 or 0\n    return Fraction(1)\n",
+   "solution": "from fractions import Fraction\n\ndef wallis(n):\n    c = Fraction(1)\n    while n >= 2:\n        c *= Fraction(n - 1, n)\n        n -= 2\n    return c\n",
+   "hint": {
+    "en": "Keep multiplying by `Fraction(n - 1, n)` and lowering n by 2 until n is 0 or 1; both base cases contribute a factor 1 (the π/2 is left out by the problem).",
+    "es": "Sigue multiplicando por `Fraction(n - 1, n)` y bajando n de 2 en 2 hasta que n sea 0 o 1; ambos casos base aportan un factor 1 (el π/2 queda fuera por el enunciado)."
+   },
+   "tests": [
+    [
+     "wallis(0)",
+     "Fraction(1)"
+    ],
+    [
+     "wallis(1)",
+     "Fraction(1)"
+    ],
+    [
+     "wallis(2)",
+     "Fraction(1, 2)"
+    ],
+    [
+     "wallis(3)",
+     "Fraction(2, 3)"
+    ],
+    [
+     "wallis(4)",
+     "Fraction(3, 8)"
+    ],
+    [
+     "wallis(7)",
+     "Fraction(16, 35)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-p-integral",
+   "title": {
+    "en": "Does it converge?",
+    "es": "¿Converge?"
+   },
+   "prompt": {
+    "en": "Write `p_tail(p, a)` that returns the value of the improper integral `∫ from a to ∞ of x**(-p) dx` (for `a > 0`) rounded to 6 decimals, or `None` if it diverges. Use the antiderivative: for `p > 1` the value is `a**(1 - p) / (p - 1)`.",
+    "es": "Escribe `p_tail(p, a)` que devuelva el valor de la integral impropia `∫ de a a ∞ de x**(-p) dx` (con `a > 0`) redondeado a 6 decimales, o `None` si diverge. Usa la antiderivada: para `p > 1` el valor es `a**(1 - p) / (p - 1)`."
+   },
+   "starter": "def p_tail(p, a):\n    # TODO: which p make the limit finite?\n    return round(a ** (1 - p) / (p - 1), 6)\n",
+   "solution": "def p_tail(p, a):\n    if p <= 1:\n        return None\n    return round(a ** (1 - p) / (p - 1), 6)\n",
+   "hint": {
+    "en": "For p ≤ 1 the antiderivative (ln x or x^(1-p)/(1-p)) grows without bound as x → ∞, so return None. Note p = 1 would also divide by zero in the formula.",
+    "es": "Para p ≤ 1 la antiderivada (ln x o x^(1-p)/(1-p)) crece sin límite cuando x → ∞, así que devuelve None. Fíjate que con p = 1 la fórmula además dividiría entre cero."
+   },
+   "tests": [
+    [
+     "p_tail(2, 1)",
+     "1.0"
+    ],
+    [
+     "p_tail(2, 10)",
+     "0.1"
+    ],
+    [
+     "p_tail(3, 2)",
+     "0.125"
+    ],
+    [
+     "p_tail(1, 1)",
+     "None"
+    ],
+    [
+     "p_tail(0.5, 1)",
+     "None"
+    ],
+    [
+     "p_tail(1.5, 4)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "calc-parts-tabular",
+   "title": {
+    "en": "The tabular method",
+    "es": "El método tabular"
+   },
+   "prompt": {
+    "en": "`∫ p(x) e^(ax) dx = e^(ax) q(x)` where `q = p/a - p'/a**2 + p''/a**3 - ...`. Write `parts_poly_exp(p, a)` that takes the coefficient list `p` (constant term first) and a nonzero integer `a`, and returns the coefficient list of `q` (same length) as `Fraction`s.",
+    "es": "`∫ p(x) e^(ax) dx = e^(ax) q(x)` donde `q = p/a - p'/a**2 + p''/a**3 - ...`. Escribe `parts_poly_exp(p, a)` que reciba la lista de coeficientes `p` (término constante primero) y un entero `a` distinto de cero, y devuelva la lista de coeficientes de `q` (de la misma longitud) como `Fraction`."
+   },
+   "starter": "from fractions import Fraction\n\ndef parts_poly_exp(p, a):\n    # TODO: add +p/a, -p'/a^2, +p''/a^3, ... coefficient by coefficient\n    return [Fraction(c, a) for c in p]\n",
+   "solution": "from fractions import Fraction\n\ndef parts_poly_exp(p, a):\n    q = [Fraction(0)] * len(p)\n    d, sign, power = [Fraction(c) for c in p], 1, 1\n    while d:\n        for k, c in enumerate(d):\n            q[k] += sign * c / Fraction(a) ** power\n        d = [k * d[k] for k in range(1, len(d))]\n        sign, power = -sign, power + 1\n    return q\n",
+   "hint": {
+    "en": "Keep the current derivative `d` (start with p). Add `sign * d[k] / a**power` into `q[k]`, then differentiate (`[k * d[k] for k in range(1, len(d))]`), flip the sign and raise the power, until `d` is empty.",
+    "es": "Guarda la derivada actual `d` (empieza con p). Suma `sign * d[k] / a**power` en `q[k]`, luego deriva (`[k * d[k] for k in range(1, len(d))]`), cambia el signo y sube la potencia, hasta que `d` quede vacía."
+   },
+   "tests": [
+    [
+     "parts_poly_exp([0, 1], 1)",
+     "[Fraction(-1), Fraction(1)]"
+    ],
+    [
+     "parts_poly_exp([0, 0, 1], 1)",
+     "[Fraction(2), Fraction(-2), Fraction(1)]"
+    ],
+    [
+     "parts_poly_exp([1], 2)",
+     "[Fraction(1, 2)]"
+    ],
+    [
+     "parts_poly_exp([0, 0, 0, 1], -1)",
+     "[Fraction(-6), Fraction(-6), Fraction(-3), Fraction(-1)]"
+    ],
+    [
+     "parts_poly_exp([1, 0, 1], 2)",
+     "[Fraction(3, 4), Fraction(-1, 2), Fraction(1, 2)]"
+    ]
+   ]
+  }
+ ],
+ "calc-series": [
+  {
+   "id": "calc-settles-from",
+   "title": {
+    "en": "From which n on?",
+    "es": "¿A partir de qué n?"
+   },
+   "prompt": {
+    "en": "Write `settles_from(a, L, eps, limit)` that returns the smallest N such that `abs(a(n) - L) < eps` for EVERY n from N to `limit` (inclusive). Check n = 1 .. limit. If even `a(limit)` is outside the band, return `None`.",
+    "es": "Escribe `settles_from(a, L, eps, limit)` que devuelva el menor N tal que `abs(a(n) - L) < eps` para TODO n desde N hasta `limit` (inclusive). Revisa n = 1 .. limit. Si incluso `a(limit)` está fuera de la franja, devuelve `None`."
+   },
+   "starter": "def settles_from(a, L, eps, limit):\n    # TODO: the first n inside the band is not the answer\n    for n in range(1, limit + 1):\n        if abs(a(n) - L) < eps:\n            return n\n    return None\n",
+   "solution": "def settles_from(a, L, eps, limit):\n    last_out = 0\n    for n in range(1, limit + 1):\n        if abs(a(n) - L) >= eps:\n            last_out = n\n    if last_out == limit:\n        return None\n    return last_out + 1\n",
+   "hint": {
+    "en": "Remember the LAST n that is outside the band; the answer is the one after it. If that last n is `limit` itself, the sequence has not settled yet.",
+    "es": "Recuerda el ÚLTIMO n que está fuera de la franja; la respuesta es el siguiente. Si ese último n es el propio `limit`, la sucesión todavía no se ha estabilizado."
+   },
+   "tests": [
+    [
+     "settles_from(lambda n: 1 / n, 0, 0.01, 1000)",
+     "101"
+    ],
+    [
+     "settles_from(lambda n: n ** (1 / n), 1, 0.01, 2000)",
+     "652"
+    ],
+    [
+     "settles_from(lambda n: (-1) ** n / n, 0, 0.1, 100)",
+     "11"
+    ],
+    [
+     "settles_from(lambda n: n, 0, 1, 50)",
+     "None"
+    ],
+    [
+     "settles_from(lambda n: 0.5 ** n, 0, 0.001, 30)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "calc-ratio-verdict",
+   "title": {
+    "en": "The ratio test, honestly",
+    "es": "El criterio del cociente, con honestidad"
+   },
+   "prompt": {
+    "en": "Write `ratio_verdict(a, n=100)` that computes `r = abs(a(n + 1) / a(n))` and returns `'converges'` if `r < 0.9`, `'diverges'` if `r > 1.1`, and `'inconclusive'` otherwise.",
+    "es": "Escribe `ratio_verdict(a, n=100)` que calcule `r = abs(a(n + 1) / a(n))` y devuelva `'converges'` si `r < 0.9`, `'diverges'` si `r > 1.1` e `'inconclusive'` en otro caso."
+   },
+   "starter": "def ratio_verdict(a, n=100):\n    r = abs(a(n + 1) / a(n))\n    # TODO: a ratio near 1 decides nothing\n    return 'converges' if r < 1 else 'diverges'\n",
+   "solution": "def ratio_verdict(a, n=100):\n    r = abs(a(n + 1) / a(n))\n    if r < 0.9:\n        return 'converges'\n    if r > 1.1:\n        return 'diverges'\n    return 'inconclusive'\n",
+   "hint": {
+    "en": "Three outcomes, not two. A ratio like 0.98 (from 1/n²) is close to 1, where the ratio test says nothing.",
+    "es": "Tres resultados, no dos. Un cociente como 0.98 (de 1/n²) está cerca de 1, donde el criterio del cociente no dice nada."
+   },
+   "tests": [
+    [
+     "ratio_verdict(lambda n: n / 3 ** n)",
+     "'converges'"
+    ],
+    [
+     "ratio_verdict(lambda n: 2 ** n / n ** 3)",
+     "'diverges'"
+    ],
+    [
+     "ratio_verdict(lambda n: 1 / n ** 2)",
+     "'inconclusive'"
+    ],
+    [
+     "ratio_verdict(lambda n: 1 / n)",
+     "'inconclusive'"
+    ],
+    [
+     "ratio_verdict(lambda n: (-2) ** n / 3 ** n)",
+     "'converges'"
+    ]
+   ]
+  },
+  {
+   "id": "calc-alternating-bound",
+   "title": {
+    "en": "Alternating sum with a guarantee",
+    "es": "Suma alternante con garantía"
+   },
+   "prompt": {
+    "en": "For `S = b(1) - b(2) + b(3) - ...` with `b` positive and decreasing to 0, write `alt_sum(b, n)` that returns the tuple `(S_n, bound)` where `S_n` is the sum of the first n terms and `bound = b(n + 1)` is the guaranteed error bound, both rounded to 6 decimals. Use `math.fsum`.",
+    "es": "Para `S = b(1) - b(2) + b(3) - ...` con `b` positiva y decreciente a 0, escribe `alt_sum(b, n)` que devuelva la tupla `(S_n, bound)` donde `S_n` es la suma de los primeros n términos y `bound = b(n + 1)` es la cota de error garantizada, ambas redondeadas a 6 decimales. Usa `math.fsum`."
+   },
+   "starter": "import math\n\ndef alt_sum(b, n):\n    # TODO: signs +, -, +, ... starting with +b(1)\n    s = math.fsum(b(k) for k in range(1, n + 1))\n    return (round(s, 6), round(b(n), 6))\n",
+   "solution": "import math\n\ndef alt_sum(b, n):\n    s = math.fsum((-1) ** (k + 1) * b(k) for k in range(1, n + 1))\n    return (round(s, 6), round(b(n + 1), 6))\n",
+   "hint": {
+    "en": "The sign of term k is `(-1) ** (k + 1)`, positive for k = 1. The bound is the first term you did NOT add: `b(n + 1)`.",
+    "es": "El signo del término k es `(-1) ** (k + 1)`, positivo para k = 1. La cota es el primer término que NO sumaste: `b(n + 1)`."
+   },
+   "tests": [
+    [
+     "alt_sum(lambda k: 1 / k, 4)",
+     "(0.583333, 0.2)"
+    ],
+    [
+     "alt_sum(lambda k: 1 / k, 100)",
+     "(0.688172, 0.009901)"
+    ],
+    [
+     "alt_sum(lambda k: 1 / (2 * k - 1), 3)",
+     "(0.866667, 0.142857)"
+    ],
+    [
+     "alt_sum(lambda k: 1 / 2 ** k, 10)",
+     "(0.333008, 0.000488)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-radius",
+   "title": {
+    "en": "Radius from coefficients",
+    "es": "Radio a partir de los coeficientes"
+   },
+   "prompt": {
+    "en": "Write `radius_estimate(c, n)` that returns `abs(c(n) / c(n + 1))` rounded to 3 decimals, an estimate of the radius of convergence of `sum c(k) x**k`. The coefficient function may return ints, floats or `Fraction`s; convert the ratio with `float` before rounding.",
+    "es": "Escribe `radius_estimate(c, n)` que devuelva `abs(c(n) / c(n + 1))` redondeado a 3 decimales, una estimación del radio de convergencia de `sum c(k) x**k`. La función de coeficientes puede devolver enteros, flotantes o `Fraction`; convierte el cociente con `float` antes de redondear."
+   },
+   "starter": "import math\nfrom fractions import Fraction\n\ndef radius_estimate(c, n):\n    # TODO: which way round is the ratio?\n    return round(float(abs(c(n + 1) / c(n))), 3)\n",
+   "solution": "import math\nfrom fractions import Fraction\n\ndef radius_estimate(c, n):\n    return round(float(abs(c(n) / c(n + 1))), 3)\n",
+   "hint": {
+    "en": "R = lim |c_n / c_(n+1)|: the CURRENT coefficient over the NEXT one. For 1/2^n that is 2^(n+1)/2^n = 2.",
+    "es": "R = lím |c_n / c_(n+1)|: el coeficiente ACTUAL entre el SIGUIENTE. Para 1/2^n eso es 2^(n+1)/2^n = 2."
+   },
+   "tests": [
+    [
+     "radius_estimate(lambda n: Fraction(1, 2 ** n), 50)",
+     "2.0"
+    ],
+    [
+     "radius_estimate(lambda n: Fraction(1, math.factorial(n)), 30)",
+     "31.0"
+    ],
+    [
+     "radius_estimate(lambda n: 3 ** n, 10)",
+     "0.333"
+    ],
+    [
+     "radius_estimate(lambda n: n, 999)",
+     "0.999"
+    ]
+   ]
+  },
+  {
+   "id": "calc-cauchy-product",
+   "title": {
+    "en": "Multiply two series",
+    "es": "Multiplica dos series"
+   },
+   "prompt": {
+    "en": "Write `series_mul(p, q, n)` that returns the first n coefficients of the product of two power series given by their coefficient lists `p` and `q` (constant term first; missing coefficients are 0). Coefficient k is `sum(p[i] * q[k - i] for i in 0..k)`.",
+    "es": "Escribe `series_mul(p, q, n)` que devuelva los primeros n coeficientes del producto de dos series de potencias dadas por sus listas de coeficientes `p` y `q` (término constante primero; los coeficientes que faltan valen 0). El coeficiente k es `sum(p[i] * q[k - i] for i in 0..k)`."
+   },
+   "starter": "from fractions import Fraction\n\ndef series_mul(p, q, n):\n    # TODO: convolution, treating missing coefficients as 0\n    return [p[k] * q[k] for k in range(n)]\n",
+   "solution": "from fractions import Fraction\n\ndef series_mul(p, q, n):\n    def get(s, i):\n        return s[i] if i < len(s) else 0\n    return [sum(get(p, i) * get(q, k - i) for i in range(k + 1)) for k in range(n)]\n",
+   "hint": {
+    "en": "Each coefficient of the product collects every way to make the power k from one power of p and one of q. A helper `get(s, i)` that returns 0 past the end avoids index errors.",
+    "es": "Cada coeficiente del producto junta todas las formas de obtener la potencia k con una potencia de p y una de q. Una función auxiliar `get(s, i)` que devuelva 0 después del final evita errores de índice."
+   },
+   "tests": [
+    [
+     "series_mul([1, 1], [1, 1], 3)",
+     "[1, 2, 1]"
+    ],
+    [
+     "series_mul([1, 1, 1, 1, 1], [1, -1], 5)",
+     "[1, 0, 0, 0, 0]"
+    ],
+    [
+     "series_mul([1, 2, 3], [4, 5], 5)",
+     "[4, 13, 22, 15, 0]"
+    ],
+    [
+     "series_mul([Fraction(1), Fraction(1), Fraction(1, 2)], [0, 1, 0, Fraction(-1, 6)], 4)",
+     "[0, Fraction(1), Fraction(1), Fraction(1, 3)]"
+    ]
+   ]
+  },
+  {
+   "id": "calc-exp-terms",
+   "title": {
+    "en": "Enough terms for e^x",
+    "es": "Suficientes términos para e^x"
+   },
+   "prompt": {
+    "en": "Write `exp_degree(x, tol)` that returns the smallest degree n such that the Lagrange bound `M * abs(x)**(n + 1) / math.factorial(n + 1)` is at most `tol`, where `M = 3 ** math.ceil(x)` if `x > 0` and `M = 1` otherwise (bounds for e^c with c between 0 and x).",
+    "es": "Escribe `exp_degree(x, tol)` que devuelva el menor grado n tal que la cota de Lagrange `M * abs(x)**(n + 1) / math.factorial(n + 1)` sea a lo sumo `tol`, donde `M = 3 ** math.ceil(x)` si `x > 0` y `M = 1` en otro caso (cotas de e^c con c entre 0 y x)."
+   },
+   "starter": "import math\n\ndef exp_degree(x, tol):\n    # TODO: increase n until the bound is small enough\n    return 0\n",
+   "solution": "import math\n\ndef exp_degree(x, tol):\n    M = 3 ** math.ceil(x) if x > 0 else 1\n    n = 0\n    while M * abs(x) ** (n + 1) / math.factorial(n + 1) > tol:\n        n += 1\n    return n\n",
+   "hint": {
+    "en": "Compute M once, then loop n = 0, 1, 2, ... while the bound is still larger than `tol`. For negative x every e^c with c ≤ 0 is at most 1.",
+    "es": "Calcula M una vez y luego recorre n = 0, 1, 2, ... mientras la cota siga siendo mayor que `tol`. Para x negativo todo e^c con c ≤ 0 es a lo sumo 1."
+   },
+   "tests": [
+    [
+     "exp_degree(1, 1e-10)",
+     "13"
+    ],
+    [
+     "exp_degree(0.35, 1e-16)",
+     "13"
+    ],
+    [
+     "exp_degree(-1, 1e-6)",
+     "9"
+    ],
+    [
+     "exp_degree(5, 1e-3)",
+     "21"
+    ],
+    [
+     "exp_degree(0, 1)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "calc-multivariable": [
+  {
+   "id": "calc-directional",
+   "title": {
+    "en": "Directional derivative",
+    "es": "Derivada direccional"
+   },
+   "prompt": {
+    "en": "Write `directional(f, x, y, ux, uy, h=1e-5)` that returns the rate of change of `f` at `(x, y)` in the direction of the vector `(ux, uy)`: normalise the vector to length 1, compute the gradient with central differences, and return their dot product rounded to 4 decimals.",
+    "es": "Escribe `directional(f, x, y, ux, uy, h=1e-5)` que devuelva la tasa de cambio de `f` en `(x, y)` en la dirección del vector `(ux, uy)`: normaliza el vector a longitud 1, calcula el gradiente con diferencias centrales y devuelve su producto punto redondeado a 4 decimales."
+   },
+   "starter": "import math\n\ndef directional(f, x, y, ux, uy, h=1e-5):\n    fx = (f(x + h, y) - f(x - h, y)) / (2 * h)\n    fy = (f(x, y + h) - f(x, y - h)) / (2 * h)\n    # TODO: the direction must have length 1\n    return round(fx * ux + fy * uy, 4)\n",
+   "solution": "import math\n\ndef directional(f, x, y, ux, uy, h=1e-5):\n    n = math.sqrt(ux * ux + uy * uy)\n    ux, uy = ux / n, uy / n\n    fx = (f(x + h, y) - f(x - h, y)) / (2 * h)\n    fy = (f(x, y + h) - f(x, y - h)) / (2 * h)\n    return round(fx * ux + fy * uy, 4)\n",
+   "hint": {
+    "en": "Divide `ux` and `uy` by `math.sqrt(ux*ux + uy*uy)` first. Without that, the direction (3, 4) would give five times the true rate.",
+    "es": "Divide primero `ux` y `uy` entre `math.sqrt(ux*ux + uy*uy)`. Sin eso, la dirección (3, 4) daría cinco veces la tasa verdadera."
+   },
+   "tests": [
+    [
+     "directional(lambda x, y: x * x + y * y, 1, 2, 1, 0)",
+     "2.0"
+    ],
+    [
+     "directional(lambda x, y: x * x + y * y, 1, 2, 3, 4)",
+     "4.4"
+    ],
+    [
+     "directional(lambda x, y: x * y, 2, 3, 0, 5)",
+     "2.0"
+    ],
+    [
+     "directional(lambda x, y: x * x - y, 1, 1, -1, 1)",
+     "-2.1213"
+    ]
+   ]
+  },
+  {
+   "id": "calc-hessian-test",
+   "title": {
+    "en": "Classify a critical point",
+    "es": "Clasifica un punto crítico"
+   },
+   "prompt": {
+    "en": "Write `classify(fxx, fyy, fxy)` for a critical point with these second partial derivatives. Return `'minimum'`, `'maximum'`, `'saddle'` or `'inconclusive'` using `D = fxx * fyy - fxy ** 2`.",
+    "es": "Escribe `classify(fxx, fyy, fxy)` para un punto crítico con esas segundas derivadas parciales. Devuelve `'minimum'`, `'maximum'`, `'saddle'` o `'inconclusive'` usando `D = fxx * fyy - fxy ** 2`."
+   },
+   "starter": "def classify(fxx, fyy, fxy):\n    # TODO: use D, not just the signs of fxx and fyy\n    if fxx > 0 and fyy > 0:\n        return 'minimum'\n    if fxx < 0 and fyy < 0:\n        return 'maximum'\n    return 'saddle'\n",
+   "solution": "def classify(fxx, fyy, fxy):\n    D = fxx * fyy - fxy ** 2\n    if D < 0:\n        return 'saddle'\n    if D == 0:\n        return 'inconclusive'\n    return 'minimum' if fxx > 0 else 'maximum'\n",
+   "hint": {
+    "en": "Check D first: negative means saddle whatever the signs of fxx and fyy, zero means the test says nothing, and only for positive D does the sign of fxx decide.",
+    "es": "Revisa D primero: negativo significa punto silla sean cuales sean los signos de fxx y fyy, cero significa que el criterio no dice nada, y solo con D positivo decide el signo de fxx."
+   },
+   "tests": [
+    [
+     "classify(2, 2, 0)",
+     "'minimum'"
+    ],
+    [
+     "classify(-6, 2, 0)",
+     "'saddle'"
+    ],
+    [
+     "classify(-2, -3, 1)",
+     "'maximum'"
+    ],
+    [
+     "classify(2, 2, 4)",
+     "'saddle'"
+    ],
+    [
+     "classify(1, 4, 2)",
+     "'inconclusive'"
+    ]
+   ]
+  },
+  {
+   "id": "calc-jacobian",
+   "title": {
+    "en": "A numerical Jacobian",
+    "es": "Una jacobiana numérica"
+   },
+   "prompt": {
+    "en": "Write `jacobian(F, x, y, h=1e-6)` for a function `F(x, y)` that returns a pair `(u, v)`. Return the 2×2 Jacobian `[[du/dx, du/dy], [dv/dx, dv/dy]]` computed with central differences, every entry rounded to 4 decimals.",
+    "es": "Escribe `jacobian(F, x, y, h=1e-6)` para una función `F(x, y)` que devuelve un par `(u, v)`. Devuelve la jacobiana de 2×2 `[[du/dx, du/dy], [dv/dx, dv/dy]]` calculada con diferencias centrales, con cada entrada redondeada a 4 decimales."
+   },
+   "starter": "import math\n\ndef jacobian(F, x, y, h=1e-6):\n    # TODO: rows are outputs, columns are inputs\n    return [[0.0, 0.0], [0.0, 0.0]]\n",
+   "solution": "import math\n\ndef jacobian(F, x, y, h=1e-6):\n    ax, bx = F(x + h, y), F(x - h, y)\n    ay, by = F(x, y + h), F(x, y - h)\n    return [[round((ax[i] - bx[i]) / (2 * h), 4), round((ay[i] - by[i]) / (2 * h), 4)] for i in range(2)]\n",
+   "hint": {
+    "en": "Nudge x to get the first COLUMN (both outputs), nudge y to get the second. Row i belongs to output i.",
+    "es": "Empuja x para obtener la primera COLUMNA (ambas salidas) y empuja y para la segunda. La fila i corresponde a la salida i."
+   },
+   "tests": [
+    [
+     "jacobian(lambda x, y: (x + y, x - y), 1, 2)",
+     "[[1.0, 1.0], [1.0, -1.0]]"
+    ],
+    [
+     "jacobian(lambda x, y: (x * y, x * x), 2, 3)",
+     "[[3.0, 2.0], [4.0, 0.0]]"
+    ],
+    [
+     "jacobian(lambda r, t: (r * math.cos(t), r * math.sin(t)), 2, 0)",
+     "[[1.0, 0.0], [0.0, 2.0]]"
+    ]
+   ]
+  },
+  {
+   "id": "calc-newton-2d",
+   "title": {
+    "en": "Newton's method in 2D",
+    "es": "El método de Newton en 2D"
+   },
+   "prompt": {
+    "en": "Write `newton2(F, J, x, y, steps)`. `F(x, y)` returns `(f1, f2)` and `J(x, y)` returns `[[a, b], [c, d]]`. Each step solves `J [dx, dy] = -F` with Cramer's rule (`det = a*d - b*c`, `dx = (-f1*d + b*f2) / det`, `dy = (-a*f2 + c*f1) / det`) and moves to `(x + dx, y + dy)`. Return the final point rounded to 6 decimals as a tuple.",
+    "es": "Escribe `newton2(F, J, x, y, steps)`. `F(x, y)` devuelve `(f1, f2)` y `J(x, y)` devuelve `[[a, b], [c, d]]`. Cada paso resuelve `J [dx, dy] = -F` con la regla de Cramer (`det = a*d - b*c`, `dx = (-f1*d + b*f2) / det`, `dy = (-a*f2 + c*f1) / det`) y se mueve a `(x + dx, y + dy)`. Devuelve el punto final redondeado a 6 decimales como tupla."
+   },
+   "starter": "def newton2(F, J, x, y, steps):\n    for _ in range(steps):\n        f1, f2 = F(x, y)\n        # TODO: solve the 2x2 system instead of this 1D-style guess\n        x, y = x - f1, y - f2\n    return (round(x, 6), round(y, 6))\n",
+   "solution": "def newton2(F, J, x, y, steps):\n    for _ in range(steps):\n        f1, f2 = F(x, y)\n        (a, b), (c, d) = J(x, y)\n        det = a * d - b * c\n        dx = (-f1 * d + b * f2) / det\n        dy = (-a * f2 + c * f1) / det\n        x, y = x + dx, y + dy\n    return (round(x, 6), round(y, 6))\n",
+   "hint": {
+    "en": "Unpack the Jacobian with `(a, b), (c, d) = J(x, y)`, compute det, dx and dy exactly as given, then update both coordinates together.",
+    "es": "Desempaca la jacobiana con `(a, b), (c, d) = J(x, y)`, calcula det, dx y dy exactamente como se indica y luego actualiza ambas coordenadas a la vez."
+   },
+   "tests": [
+    [
+     "newton2(lambda x, y: (x * x + y * y - 4, x - y), lambda x, y: [[2 * x, 2 * y], [1, -1]], 1.0, 1.0, 6)",
+     "(1.414214, 1.414214)"
+    ],
+    [
+     "newton2(lambda x, y: (x + y - 3, x - y - 1), lambda x, y: [[1, 1], [1, -1]], 0.0, 0.0, 1)",
+     "(2.0, 1.0)"
+    ],
+    [
+     "newton2(lambda x, y: (x * y - 6, x + y - 5), lambda x, y: [[y, x], [1, 1]], 4.0, 1.5, 8)",
+     "(3.0, 2.0)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-lagrange-split",
+   "title": {
+    "en": "Split a budget with Lagrange",
+    "es": "Reparte un presupuesto con Lagrange"
+   },
+   "prompt": {
+    "en": "Maximise `a*ln(x) + b*ln(y)` subject to `x + y = B` (a, b, B positive integers). Lagrange gives `a/x = λ = b/y`, so `x = a*B/(a + b)`. Write `best_split(a, b, B)` that returns the tuple `(x, y, lam)` as exact `Fraction`s.",
+    "es": "Maximiza `a*ln(x) + b*ln(y)` sujeto a `x + y = B` (a, b, B enteros positivos). Lagrange da `a/x = λ = b/y`, así que `x = a*B/(a + b)`. Escribe `best_split(a, b, B)` que devuelva la tupla `(x, y, lam)` como `Fraction` exactas."
+   },
+   "starter": "from fractions import Fraction\n\ndef best_split(a, b, B):\n    # TODO: equal marginal values a/x and b/y\n    x = Fraction(B, 2)\n    return (x, B - x, Fraction(a) / x)\n",
+   "solution": "from fractions import Fraction\n\ndef best_split(a, b, B):\n    x = Fraction(a * B, a + b)\n    y = B - x\n    return (x, y, Fraction(a) / x)\n",
+   "hint": {
+    "en": "From a/x = b/y and x + y = B: x = aB/(a + b), y = bB/(a + b), and λ = a/x = (a + b)/B. Use `Fraction` so 16/3 does not become 5.333...",
+    "es": "De a/x = b/y y x + y = B: x = aB/(a + b), y = bB/(a + b), y λ = a/x = (a + b)/B. Usa `Fraction` para que 16/3 no se vuelva 5.333..."
+   },
+   "tests": [
+    [
+     "best_split(1, 1, 10)",
+     "(Fraction(5), Fraction(5), Fraction(1, 5))"
+    ],
+    [
+     "best_split(2, 1, 8)",
+     "(Fraction(16, 3), Fraction(8, 3), Fraction(3, 8))"
+    ],
+    [
+     "best_split(3, 5, 4)",
+     "(Fraction(3, 2), Fraction(5, 2), Fraction(2))"
+    ]
+   ]
+  },
+  {
+   "id": "calc-double-midpoint",
+   "title": {
+    "en": "Double integral by midpoints",
+    "es": "Integral doble por puntos medios"
+   },
+   "prompt": {
+    "en": "Write `double_midpoint(f, a, b, c, d, n)` that approximates the integral of `f(x, y)` over `[a, b] × [c, d]` with an n × n grid of rectangles, each weighted by `f` at its centre. Return the result rounded to 6 decimals. Use `math.fsum`.",
+    "es": "Escribe `double_midpoint(f, a, b, c, d, n)` que aproxime la integral de `f(x, y)` sobre `[a, b] × [c, d]` con una cuadrícula de n × n rectángulos, cada uno ponderado por `f` en su centro. Devuelve el resultado redondeado a 6 decimales. Usa `math.fsum`."
+   },
+   "starter": "import math\n\ndef double_midpoint(f, a, b, c, d, n):\n    hx, hy = (b - a) / n, (d - c) / n\n    # TODO: evaluate at the CENTRE of each cell and multiply by its area\n    return round(math.fsum(f(a + i * hx, c + j * hy) for i in range(n) for j in range(n)), 6)\n",
+   "solution": "import math\n\ndef double_midpoint(f, a, b, c, d, n):\n    hx, hy = (b - a) / n, (d - c) / n\n    s = math.fsum(f(a + (i + 0.5) * hx, c + (j + 0.5) * hy) for i in range(n) for j in range(n))\n    return round(hx * hy * s, 6)\n",
+   "hint": {
+    "en": "The centre of cell (i, j) is `(a + (i + 0.5) * hx, c + (j + 0.5) * hy)`, and every cell has area `hx * hy`.",
+    "es": "El centro de la celda (i, j) es `(a + (i + 0.5) * hx, c + (j + 0.5) * hy)`, y cada celda tiene área `hx * hy`."
+   },
+   "tests": [
+    [
+     "double_midpoint(lambda x, y: 1.0, 0, 2, 0, 3, 4)",
+     "6.0"
+    ],
+    [
+     "double_midpoint(lambda x, y: x * y, 0, 1, 0, 1, 10)",
+     "0.25"
+    ],
+    [
+     "double_midpoint(lambda x, y: x * y * y, 0, 2, 0, 1, 4)",
+     "0.65625"
+    ],
+    [
+     "double_midpoint(lambda x, y: x + y, 0, 1, 0, 2, 3)",
+     "3.0"
+    ]
+   ]
+  }
+ ],
+ "calc-differential-equations": [
+  {
+   "id": "calc-euler-ode",
+   "title": {
+    "en": "Euler's method for any ODE",
+    "es": "El método de Euler para cualquier EDO"
+   },
+   "prompt": {
+    "en": "Write `euler(f, t0, y0, h, steps)` that applies `steps` explicit Euler steps to `y' = f(t, y)`: each step does `y = y + h * f(t, y)` and then `t = t + h`. Return the final y rounded to 6 decimals.",
+    "es": "Escribe `euler(f, t0, y0, h, steps)` que aplique `steps` pasos de Euler explícito a `y' = f(t, y)`: cada paso hace `y = y + h * f(t, y)` y luego `t = t + h`. Devuelve la y final redondeada a 6 decimales."
+   },
+   "starter": "def euler(f, t0, y0, h, steps):\n    t, y = t0, y0\n    for _ in range(steps):\n        # TODO: use the slope at the CURRENT point, then advance t\n        t = t + h\n        y = y + h * f(t, y)\n    return round(y, 6)\n",
+   "solution": "def euler(f, t0, y0, h, steps):\n    t, y = t0, y0\n    for _ in range(steps):\n        y = y + h * f(t, y)\n        t = t + h\n    return round(y, 6)\n",
+   "hint": {
+    "en": "Order matters: the slope must be evaluated at the old (t, y) before t moves. Updating t first gives a different (implicit-looking) method.",
+    "es": "El orden importa: la pendiente debe evaluarse en el (t, y) viejo antes de que t avance. Actualizar t primero da otro método (con aspecto de implícito)."
+   },
+   "tests": [
+    [
+     "euler(lambda t, y: y, 0, 1.0, 0.1, 10)",
+     "2.593742"
+    ],
+    [
+     "euler(lambda t, y: t, 0, 0.0, 0.5, 4)",
+     "1.5"
+    ],
+    [
+     "euler(lambda t, y: -2 * y + t, 0, 1.0, 0.25, 4)",
+     "0.328125"
+    ],
+    [
+     "euler(lambda t, y: 3.0, 0, 2.0, 0.1, 5)",
+     "3.5"
+    ]
+   ]
+  },
+  {
+   "id": "calc-rk4",
+   "title": {
+    "en": "Classical Runge–Kutta",
+    "es": "Runge–Kutta clásico"
+   },
+   "prompt": {
+    "en": "Write `rk4(f, t0, y0, h, steps)` for `y' = f(t, y)` using the classical RK4 step: `k1 = f(t, y)`, `k2 = f(t + h/2, y + h/2*k1)`, `k3 = f(t + h/2, y + h/2*k2)`, `k4 = f(t + h, y + h*k3)`, `y += h/6 * (k1 + 2*k2 + 2*k3 + k4)`. Return the final y rounded to 8 decimals.",
+    "es": "Escribe `rk4(f, t0, y0, h, steps)` para `y' = f(t, y)` usando el paso RK4 clásico: `k1 = f(t, y)`, `k2 = f(t + h/2, y + h/2*k1)`, `k3 = f(t + h/2, y + h/2*k2)`, `k4 = f(t + h, y + h*k3)`, `y += h/6 * (k1 + 2*k2 + 2*k3 + k4)`. Devuelve la y final redondeada a 8 decimales."
+   },
+   "starter": "def rk4(f, t0, y0, h, steps):\n    t, y = t0, y0\n    for _ in range(steps):\n        k1 = f(t, y)\n        # TODO: three more slopes and the 1-2-2-1 average\n        y += h * k1\n        t += h\n    return round(y, 8)\n",
+   "solution": "def rk4(f, t0, y0, h, steps):\n    t, y = t0, y0\n    for _ in range(steps):\n        k1 = f(t, y)\n        k2 = f(t + h / 2, y + h / 2 * k1)\n        k3 = f(t + h / 2, y + h / 2 * k2)\n        k4 = f(t + h, y + h * k3)\n        y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)\n        t += h\n    return round(y, 8)\n",
+   "hint": {
+    "en": "k2 and k3 are both sampled at the midpoint t + h/2, but k2 steps with k1 and k3 steps with k2. The weights 1, 2, 2, 1 add up to 6.",
+    "es": "k2 y k3 se toman ambos en el punto medio t + h/2, pero k2 avanza con k1 y k3 avanza con k2. Los pesos 1, 2, 2, 1 suman 6."
+   },
+   "tests": [
+    [
+     "rk4(lambda t, y: y, 0, 1.0, 0.1, 10)",
+     "2.71827974"
+    ],
+    [
+     "rk4(lambda t, y: t * t, 0, 0.0, 0.5, 2)",
+     "0.33333333"
+    ],
+    [
+     "rk4(lambda t, y: -y, 0, 2.0, 0.2, 5)",
+     "0.73577048"
+    ]
+   ]
+  },
+  {
+   "id": "calc-cooling",
+   "title": {
+    "en": "Newton's law of cooling",
+    "es": "La ley de enfriamiento de Newton"
+   },
+   "prompt": {
+    "en": "With `T(t) = Ta + (T0 - Ta) * exp(-k t)`: write `cooling_k(T0, T1, Ta, t)` that returns k from a reading T1 at time t, rounded to 5 decimals, and `time_to(T0, target, Ta, k)` that returns when T reaches `target`, rounded to 2 decimals.",
+    "es": "Con `T(t) = Ta + (T0 - Ta) * exp(-k t)`: escribe `cooling_k(T0, T1, Ta, t)` que devuelva k a partir de una lectura T1 en el tiempo t, redondeada a 5 decimales, y `time_to(T0, target, Ta, k)` que devuelva cuándo T llega a `target`, redondeado a 2 decimales."
+   },
+   "starter": "import math\n\ndef cooling_k(T0, T1, Ta, t):\n    # TODO: work with differences from the room temperature\n    return round(math.log(T0 / T1) / t, 5)\n\ndef time_to(T0, target, Ta, k):\n    return round(math.log(T0 / target) / k, 2)\n",
+   "solution": "import math\n\ndef cooling_k(T0, T1, Ta, t):\n    return round(math.log((T0 - Ta) / (T1 - Ta)) / t, 5)\n\ndef time_to(T0, target, Ta, k):\n    return round(math.log((T0 - Ta) / (target - Ta)) / k, 2)\n",
+   "hint": {
+    "en": "Solve T1 - Ta = (T0 - Ta) e^(-kt) for k: k = ln((T0 - Ta)/(T1 - Ta)) / t. The same logarithm with `target` in place of T1, divided by k, gives the time.",
+    "es": "Despeja k de T1 - Ta = (T0 - Ta) e^(-kt): k = ln((T0 - Ta)/(T1 - Ta)) / t. El mismo logaritmo con `target` en lugar de T1, dividido entre k, da el tiempo."
+   },
+   "tests": [
+    [
+     "cooling_k(90, 70, 20, 5)",
+     "0.06729"
+    ],
+    [
+     "time_to(90, 50, 20, 0.06729)",
+     "12.59"
+    ],
+    [
+     "cooling_k(100, 60, 20, 10)",
+     "0.06931"
+    ],
+    [
+     "time_to(100, 30, 20, 0.06931)",
+     "30.0"
+    ]
+   ]
+  },
+  {
+   "id": "calc-logistic",
+   "title": {
+    "en": "Logistic growth, exactly",
+    "es": "Crecimiento logístico, exacto"
+   },
+   "prompt": {
+    "en": "The logistic equation `P' = r P (1 - P/K)` with `P(0) = P0` has the solution `P(t) = K / (1 + A * exp(-r t))` with `A = (K - P0) / P0`. Write `logistic(P0, r, K, t)` returning P(t) rounded to 4 decimals, and `half_time(P0, r, K)` returning the time when P = K/2 (that is `ln(A) / r`), rounded to 4 decimals.",
+    "es": "La ecuación logística `P' = r P (1 - P/K)` con `P(0) = P0` tiene la solución `P(t) = K / (1 + A * exp(-r t))` con `A = (K - P0) / P0`. Escribe `logistic(P0, r, K, t)` que devuelva P(t) redondeada a 4 decimales, y `half_time(P0, r, K)` que devuelva el momento en que P = K/2 (es decir `ln(A) / r`), redondeado a 4 decimales."
+   },
+   "starter": "import math\n\ndef logistic(P0, r, K, t):\n    # TODO: the S-curve, not plain exponential growth\n    return round(P0 * math.exp(r * t), 4)\n\ndef half_time(P0, r, K):\n    return 0.0\n",
+   "solution": "import math\n\ndef logistic(P0, r, K, t):\n    A = (K - P0) / P0\n    return round(K / (1 + A * math.exp(-r * t)), 4)\n\ndef half_time(P0, r, K):\n    return round(math.log((K - P0) / P0) / r, 4)\n",
+   "hint": {
+    "en": "Compute A from the initial value, then plug in. At P = K/2 the denominator is 2, so A e^(-rt) = 1 and t = ln(A)/r.",
+    "es": "Calcula A a partir del valor inicial y luego sustituye. En P = K/2 el denominador vale 2, así que A e^(-rt) = 1 y t = ln(A)/r."
+   },
+   "tests": [
+    [
+     "logistic(10, 0.4, 1000, 0)",
+     "10.0"
+    ],
+    [
+     "logistic(10, 0.4, 1000, 10)",
+     "355.461"
+    ],
+    [
+     "logistic(500, 1.0, 1000, 3)",
+     "952.5741"
+    ],
+    [
+     "half_time(10, 0.4, 1000)",
+     "11.4878"
+    ],
+    [
+     "half_time(1, 2, 3)",
+     "0.3466"
+    ]
+   ]
+  },
+  {
+   "id": "calc-classify-system",
+   "title": {
+    "en": "Classify a linear system",
+    "es": "Clasifica un sistema lineal"
+   },
+   "prompt": {
+    "en": "For `x' = a x + b y`, `y' = c x + d y`, write `classify_system(a, b, c, d)` using `tr = a + d`, `det = a*d - b*c`: return `'saddle'` if det < 0; otherwise `'centre'` if tr == 0; otherwise `'stable '` or `'unstable '` (tr < 0 or > 0) followed by `'node'` if `tr*tr - 4*det >= 0` and `'spiral'` otherwise. (Inputs never have det == 0.)",
+    "es": "Para `x' = a x + b y`, `y' = c x + d y`, escribe `classify_system(a, b, c, d)` usando `tr = a + d`, `det = a*d - b*c`: devuelve `'saddle'` si det < 0; si no, `'centre'` si tr == 0; si no, `'stable '` o `'unstable '` (tr < 0 o > 0) seguido de `'node'` si `tr*tr - 4*det >= 0` y `'spiral'` en otro caso. (Las entradas nunca tienen det == 0.)"
+   },
+   "starter": "def classify_system(a, b, c, d):\n    tr, det = a + d, a * d - b * c\n    # TODO: saddle first, then centre, then node vs spiral\n    return 'stable node' if tr < 0 else 'unstable node'\n",
+   "solution": "def classify_system(a, b, c, d):\n    tr, det = a + d, a * d - b * c\n    if det < 0:\n        return 'saddle'\n    if tr == 0:\n        return 'centre'\n    kind = 'node' if tr * tr - 4 * det >= 0 else 'spiral'\n    return ('stable ' if tr < 0 else 'unstable ') + kind\n",
+   "hint": {
+    "en": "Check in this order: det < 0, then tr == 0, then the discriminant tr² - 4 det. Note the British spelling 'centre' and the space inside 'stable spiral'.",
+    "es": "Revisa en este orden: det < 0, luego tr == 0, luego el discriminante tr² - 4 det. Fíjate en la grafía británica 'centre' y en el espacio dentro de 'stable spiral'."
+   },
+   "tests": [
+    [
+     "classify_system(0, 1, -1, 0)",
+     "'centre'"
+    ],
+    [
+     "classify_system(0, 1, -1, -0.5)",
+     "'stable spiral'"
+    ],
+    [
+     "classify_system(0, 1, -1, -3)",
+     "'stable node'"
+    ],
+    [
+     "classify_system(1, 0, 0, -1)",
+     "'saddle'"
+    ],
+    [
+     "classify_system(1, 1, -1, 1)",
+     "'unstable spiral'"
+    ],
+    [
+     "classify_system(2, 0, 0, 3)",
+     "'unstable node'"
+    ]
+   ]
+  },
+  {
+   "id": "calc-sir-euler",
+   "title": {
+    "en": "An SIR step by step",
+    "es": "Un SIR paso a paso"
+   },
+   "prompt": {
+    "en": "Write `sir_euler(S, I, R, beta, gamma, dt, steps)` that advances the SIR model with explicit Euler. With `N = S + I + R` (fixed) each step computes `new = beta * S * I / N` and `rec = gamma * I` from the OLD values, then sets `S -= new*dt`, `I += (new - rec)*dt`, `R += rec*dt`. Return `(S, I, R)` each rounded to 2 decimals.",
+    "es": "Escribe `sir_euler(S, I, R, beta, gamma, dt, steps)` que avance el modelo SIR con Euler explícito. Con `N = S + I + R` (fijo), cada paso calcula `new = beta * S * I / N` y `rec = gamma * I` con los valores VIEJOS, y luego hace `S -= new*dt`, `I += (new - rec)*dt`, `R += rec*dt`. Devuelve `(S, I, R)` con cada valor redondeado a 2 decimales."
+   },
+   "starter": "def sir_euler(S, I, R, beta, gamma, dt, steps):\n    N = S + I + R\n    for _ in range(steps):\n        new = beta * S * I / N\n        S -= new * dt\n        I += new * dt\n        # TODO: recoveries must be computed from the OLD I, before it changed\n        rec = gamma * I\n        I -= rec * dt\n        R += rec * dt\n    return (round(S, 2), round(I, 2), round(R, 2))\n",
+   "solution": "def sir_euler(S, I, R, beta, gamma, dt, steps):\n    N = S + I + R\n    for _ in range(steps):\n        new = beta * S * I / N\n        rec = gamma * I\n        S -= new * dt\n        I += (new - rec) * dt\n        R += rec * dt\n    return (round(S, 2), round(I, 2), round(R, 2))\n",
+   "hint": {
+    "en": "Compute both rates before changing anything. In the starter, recoveries are computed after I has already grown, which is a different (and less standard) scheme; all three updates must use the same old S and I.",
+    "es": "Calcula ambas tasas antes de cambiar nada. En el código inicial las recuperaciones se calculan cuando I ya creció, lo que es otro esquema (y menos estándar); las tres actualizaciones deben usar los mismos S e I viejos."
+   },
+   "tests": [
+    [
+     "sir_euler(990, 10, 0, 0.3, 0.1, 1.0, 1)",
+     "(987.03, 11.97, 1.0)"
+    ],
+    [
+     "sir_euler(990, 10, 0, 0.3, 0.1, 0.5, 2)",
+     "(986.89, 12.06, 1.05)"
+    ],
+    [
+     "sir_euler(500, 0, 500, 0.3, 0.1, 1.0, 10)",
+     "(500.0, 0.0, 500.0)"
+    ],
+    [
+     "sir_euler(999, 1, 0, 0.5, 0.25, 0.1, 100)",
+     "(977.98, 11.39, 10.63)"
     ]
    ]
   }

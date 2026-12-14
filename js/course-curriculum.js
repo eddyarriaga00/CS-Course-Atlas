@@ -1574,6 +1574,28 @@ window.COURSE_CURRICULUM = {
           "calc-optimisation",
           "calc-integrals"
         ]
+      },
+      {
+        "id": "calc-techniques-series",
+        "title": {
+          "en": "Integration Techniques and Series",
+          "es": "Técnicas de integración y series"
+        },
+        "modules": [
+          "calc-integration-techniques",
+          "calc-series"
+        ]
+      },
+      {
+        "id": "calc-multivariable-odes",
+        "title": {
+          "en": "Multivariable Calculus and Differential Equations",
+          "es": "Cálculo multivariable y ecuaciones diferenciales"
+        },
+        "modules": [
+          "calc-multivariable",
+          "calc-differential-equations"
+        ]
       }
     ],
     "digital-logic": [
@@ -86328,12 +86350,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: use the plotter to draw `x**3 - 3*x` on `[-2.5, 2.5]` and mark by eye where it rises and where it falls.",
           "Core: build a two-sided table for `(math.sqrt(x) - 2) / (x - 4)` near 4 and guess the limit. Then confirm it by multiplying by the conjugate on paper.",
           "Core: for each pair `(n**2, n * log2(n))`, `(1000 * n, n**2)` and `(2**n, 3**n)`, compute the ratio for growing n and classify the pair as slower, same or faster.",
+          "Core: write `bisect(f, lo, hi, tol)` and solve `cos(x) = x` on [0, 1] to 8 decimals. Predict the number of halvings from `log2((hi - lo) / tol)` before running it, and explain which theorem guarantees the root stays inside the interval.",
           "Stretch: extend `find_delta` to report the largest delta (to 6 decimals) that works for `x**2` near 3 with epsilon 0.01, and compare it with the formula `min(1, eps / 7)`."
         ],
         "es": [
           "Calentamiento: usa el graficador para dibujar `x**3 - 3*x` en `[-2.5, 2.5]` y señala a ojo dónde sube y dónde baja.",
           "Núcleo: arma una tabla por ambos lados para `(math.sqrt(x) - 2) / (x - 4)` cerca de 4 y adivina el límite. Luego confírmalo en papel multiplicando por el conjugado.",
           "Núcleo: para cada par `(n**2, n * log2(n))`, `(1000 * n, n**2)` y `(2**n, 3**n)`, calcula el cociente para n creciente y clasifica el par como más lento, igual o más rápido.",
+          "Núcleo: escribe `bisect(f, lo, hi, tol)` y resuelve `cos(x) = x` en [0, 1] con 8 decimales. Predice el número de mitades con `log2((hi - lo) / tol)` antes de ejecutarlo y explica qué teorema garantiza que la raíz se queda dentro del intervalo.",
           "Extensión: amplía `find_delta` para que informe el mayor delta (con 6 decimales) que funciona para `x**2` cerca de 3 con épsilon 0.01, y compáralo con la fórmula `min(1, eps / 7)`."
         ]
       },
@@ -86341,12 +86365,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can `(x**2 - 1) / (x - 1)` have a limit at x = 1 even though Python cannot evaluate it there?",
           "An algorithm costs `5n² + 1000n` steps. Why is it still O(n²), and how does a limit justify dropping the 1000n?",
-          "In the epsilon-delta game, why does a steeper function force you to pick a smaller delta?"
+          "In the epsilon-delta game, why does a steeper function force you to pick a smaller delta?",
+          "Bisection halves the interval at each step. How many steps take an interval of width 1 below 10^-9, and why can the root never escape the interval?"
         ],
         "es": [
           "¿Por qué `(x**2 - 1) / (x - 1)` puede tener límite en x = 1 aunque Python no pueda evaluarla ahí?",
           "Un algoritmo cuesta `5n² + 1000n` pasos. ¿Por qué sigue siendo O(n²) y cómo justifica un límite que se descarte el 1000n?",
-          "En el juego de épsilon-delta, ¿por qué una función más empinada te obliga a elegir un delta más pequeño?"
+          "En el juego de épsilon-delta, ¿por qué una función más empinada te obliga a elegir un delta más pequeño?",
+          "La bisección parte el intervalo a la mitad en cada paso. ¿Cuántos pasos llevan un intervalo de ancho 1 por debajo de 10^-9, y por qué la raíz nunca puede escaparse del intervalo?"
         ]
       },
       "definitions": [
@@ -86439,19 +86465,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "The limit at 1 does not exist because f(1) is undefined",
               "The limit at 1 is probably 2",
+              "The limit at 1 does not exist because f(1) is undefined",
               "The limit at 1 is 0",
               "f is continuous at 1"
             ],
             "es": [
-              "El límite en 1 no existe porque f(1) no está definida",
               "El límite en 1 probablemente es 2",
+              "El límite en 1 no existe porque f(1) no está definida",
               "El límite en 1 es 0",
               "f es continua en 1"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Both sides approach 2, and the limit does not depend on f(1). f is not continuous at 1, though, because f(1) is undefined.",
             "es": "Ambos lados se acercan a 2 y el límite no depende de f(1). Sin embargo, f no es continua en 1, porque f(1) no está definida."
@@ -86465,18 +86491,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "0",
-              "2",
               "3.5",
+              "2",
               "Infinity"
             ],
             "es": [
               "0",
-              "2",
               "3.5",
+              "2",
               "Infinito"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Divide top and bottom by n²: `(4 + 7/n) / 2`, and `7/n` goes to 0, leaving 2. The two functions have the same growth rate, Theta(n²).",
             "es": "Divide arriba y abajo entre n²: `(4 + 7/n) / 2`, y `7/n` tiende a 0, lo que deja 2. Las dos funciones tienen la misma tasa de crecimiento, Theta(n²)."
@@ -86490,18 +86516,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "n, log n, n², 2ⁿ",
-              "log n, n, n log n, n², 2ⁿ",
+              "2ⁿ, n², n, log n",
               "log n, n², n log n, 2ⁿ",
-              "2ⁿ, n², n, log n"
+              "log n, n, n log n, n², 2ⁿ"
             ],
             "es": [
               "n, log n, n², 2ⁿ",
-              "log n, n, n log n, n², 2ⁿ",
+              "2ⁿ, n², n, log n",
               "log n, n², n log n, 2ⁿ",
-              "2ⁿ, n², n, log n"
+              "log n, n, n log n, n², 2ⁿ"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Each ratio of a slower function over the next one tends to 0, for example `n log n / n² = log n / n -> 0`.",
             "es": "Cada cociente de una función más lenta entre la siguiente tiende a 0, por ejemplo `n log n / n² = log n / n -> 0`."
@@ -86540,18 +86566,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "delta = 5 * epsilon",
-              "delta = epsilon / 5",
               "delta = epsilon",
+              "delta = epsilon / 5",
               "No delta works"
             ],
             "es": [
               "delta = 5 * épsilon",
-              "delta = épsilon / 5",
               "delta = épsilon",
+              "delta = épsilon / 5",
               "Ningún delta funciona"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "`|5x - 5a| = 5|x - a| < 5 delta`, so choosing `delta = epsilon / 5` makes the output error less than epsilon. A steeper slope needs a smaller delta.",
             "es": "`|5x - 5a| = 5|x - a| < 5 delta`, así que elegir `delta = épsilon / 5` hace que el error de salida sea menor que épsilon. Una pendiente más empinada necesita un delta más pequeño."
@@ -86564,22 +86590,72 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Because the function is increasing everywhere",
               "Because it is continuous and f(2) < 0 < f(3)",
+              "Because the function is increasing everywhere",
               "Because 2 and 3 are integers",
               "Because its derivative is zero there"
             ],
             "es": [
-              "Porque la función es creciente en todas partes",
               "Porque es continua y f(2) < 0 < f(3)",
+              "Porque la función es creciente en todas partes",
               "Porque 2 y 3 son enteros",
               "Porque su derivada es cero ahí"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "The intermediate value theorem guarantees a zero between two points of opposite sign for a continuous function. Bisection keeps the half where the sign change survives.",
             "es": "El teorema del valor intermedio garantiza un cero entre dos puntos de signo opuesto para una función continua. La bisección conserva la mitad donde sigue el cambio de signo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the limit of x² sin(1/x) as x → 0?",
+            "es": "¿Cuál es el límite de x² sen(1/x) cuando x → 0?"
+          },
+          "options": {
+            "en": [
+              "It does not exist, because sin(1/x) oscillates",
+              "∞, because 1/x blows up",
+              "1, because sin(u)/u → 1",
+              "0, because -x² ≤ x² sin(1/x) ≤ x² and both bounds go to 0"
+            ],
+            "es": [
+              "No existe, porque sen(1/x) oscila",
+              "∞, porque 1/x explota",
+              "1, porque sen(u)/u → 1",
+              "0, porque -x² ≤ x² sen(1/x) ≤ x² y ambas cotas tienden a 0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "This is the squeeze theorem: sin(1/x) oscillates wildly but stays between -1 and 1, so the product is trapped between -x² and x², which both tend to 0. Oscillation alone would prevent a limit (as for sin(1/x) by itself), but here it is crushed by x².",
+            "es": "Es el teorema del sándwich: sen(1/x) oscila sin control pero queda entre -1 y 1, así que el producto queda atrapado entre -x² y x², que tienden a 0. La oscilación sola impediría el límite (como pasa con sen(1/x) sola), pero aquí x² la aplasta."
+          }
+        },
+        {
+          "question": {
+            "en": "For f(x) = |x| / x, what are the one-sided limits at 0, and does the limit exist?",
+            "es": "Para f(x) = |x| / x, ¿cuáles son los límites laterales en 0 y existe el límite?"
+          },
+          "options": {
+            "en": [
+              "Both are 1, so the limit is 1",
+              "-1 from the left, 1 from the right, so the limit does not exist",
+              "Both are 0, so the limit is 0",
+              "The function is undefined at 0, so there are no one-sided limits"
+            ],
+            "es": [
+              "Ambos valen 1, así que el límite es 1",
+              "-1 por la izquierda, 1 por la derecha, así que el límite no existe",
+              "Ambos valen 0, así que el límite es 0",
+              "La función no está definida en 0, así que no hay límites laterales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For x < 0, |x|/x = -1, and for x > 0 it is 1. The two-sided limit exists only when both one-sided limits exist and agree; f(0) being undefined is irrelevant to the limit.",
+            "es": "Para x < 0, |x|/x = -1, y para x > 0 vale 1. El límite bilateral existe solo cuando ambos límites laterales existen y coinciden; que f(0) no esté definida no importa para el límite."
           }
         }
       ]
@@ -86656,12 +86732,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: compute secant slopes of `x**3` at x = 2 with h = 1, 0.1, 0.01 and predict the limit with the power rule.",
           "Core: differentiate `(x**2 + 1) * (3*x - 2)` once with the product rule and once by expanding first, and check both at three points with a central difference.",
           "Core: add a fourth layer `tanh` (derivative `1 - tanh(u)**2`) to the backpropagation example and confirm the new gradient numerically.",
+          "Core: derive the quotient rule by writing f/g as f · g^(-1) and using the product and chain rules, then check d/dx [sin(x) / x] at x = 0.5, 1 and 2 against a central difference.",
           "Stretch: extend the symbolic differentiator with `exp` and division nodes and a simplifier that folds `x * x` into `x ^ 2`."
         ],
         "es": [
           "Calentamiento: calcula pendientes secantes de `x**3` en x = 2 con h = 1, 0.1 y 0.01 y predice el límite con la regla de la potencia.",
           "Núcleo: deriva `(x**2 + 1) * (3*x - 2)` una vez con la regla del producto y otra expandiendo primero, y comprueba ambas en tres puntos con una diferencia central.",
           "Núcleo: agrega una cuarta capa `tanh` (derivada `1 - tanh(u)**2`) al ejemplo de retropropagación y confirma el nuevo gradiente numéricamente.",
+          "Núcleo: deduce la regla del cociente escribiendo f/g como f · g^(-1) y usando las reglas del producto y de la cadena, y luego comprueba d/dx [sen(x) / x] en x = 0.5, 1 y 2 contra una diferencia central.",
           "Extensión: amplía el derivador simbólico con nodos `exp` y de división, y con un simplificador que convierta `x * x` en `x ^ 2`."
         ]
       },
@@ -86669,12 +86747,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does the secant slope of x² at 3 equal exactly 6 + h, and what does that tell you about the limit?",
           "In backpropagation, why must the forward pass store intermediate values before the backward pass runs?",
-          "Why does a central difference with h = 1e-12 give a worse answer than one with h = 1e-5?"
+          "Why does a central difference with h = 1e-12 give a worse answer than one with h = 1e-5?",
+          "Why is the tangent line the best straight-line approximation of f near a, and how does its error shrink as x approaches a?"
         ],
         "es": [
           "¿Por qué la pendiente secante de x² en 3 es exactamente 6 + h y qué te dice eso sobre el límite?",
           "En la retropropagación, ¿por qué la pasada hacia adelante debe guardar los valores intermedios antes de la pasada hacia atrás?",
-          "¿Por qué una diferencia central con h = 1e-12 da una respuesta peor que una con h = 1e-5?"
+          "¿Por qué una diferencia central con h = 1e-12 da una respuesta peor que una con h = 1e-5?",
+          "¿Por qué la recta tangente es la mejor aproximación por una recta de f cerca de a, y cómo se reduce su error cuando x se acerca a a?"
         ]
       },
       "definitions": [
@@ -86793,18 +86873,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "2x cos(x)",
-              "2x sin(x) + x² cos(x)",
               "2x sin(x) - x² cos(x)",
+              "2x sin(x) + x² cos(x)",
               "x² cos(x)"
             ],
             "es": [
               "2x cos(x)",
-              "2x sin(x) + x² cos(x)",
               "2x sin(x) - x² cos(x)",
+              "2x sin(x) + x² cos(x)",
               "x² cos(x)"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Product rule `f'g + fg'` with f = x² and g = sin x. `2x cos(x)` is the wrong rule `f'g'`.",
             "es": "Regla del producto `f'g + fg'` con f = x² y g = sin x. `2x cos(x)` es la regla equivocada `f'g'`."
@@ -86817,19 +86897,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "5(3x + 1)⁴",
               "15(3x + 1)⁴",
+              "5(3x + 1)⁴",
               "5(3x + 1)⁴ + 3",
               "15x⁴"
             ],
             "es": [
-              "5(3x + 1)⁴",
               "15(3x + 1)⁴",
+              "5(3x + 1)⁴",
               "5(3x + 1)⁴ + 3",
               "15x⁴"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Chain rule: outer derivative `5u**4` at u = 3x + 1, times the inner derivative 3. Forgetting the inner derivative gives `5(3x + 1)⁴`.",
             "es": "Regla de la cadena: la derivada exterior `5u**4` en u = 3x + 1, por la derivada interior 3. Olvidar la derivada interior da `5(3x + 1)⁴`."
@@ -86843,18 +86923,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "5.5",
-              "3",
+              "0.5",
               "6",
-              "0.5"
+              "3"
             ],
             "es": [
               "5.5",
-              "3",
+              "0.5",
               "6",
-              "0.5"
+              "3"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "The chain rule multiplies local derivatives: `0.5 * 2 * 3 = 3`. Adding them (5.5) is the common confusion between sum and composition.",
             "es": "La regla de la cadena multiplica las derivadas locales: `0.5 * 2 * 3 = 3`. Sumarlas (5.5) es la confusión común entre suma y composición."
@@ -86908,6 +86988,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "This is catastrophic cancellation. Floats can store 1e-14 easily (down to about 1e-308), but `f(x+h) - f(x)` keeps only a couple of correct digits.",
             "es": "Es la cancelación catastrófica. Los flotantes guardan 1e-14 sin problema (hasta cerca de 1e-308), pero `f(x+h) - f(x)` conserva solo un par de dígitos correctos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the derivative of x / (x + 1)?",
+            "es": "¿Cuál es la derivada de x / (x + 1)?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "x / (x + 1)²",
+              "1 / (x + 1)²",
+              "-1 / (x + 1)²"
+            ],
+            "es": [
+              "1",
+              "x / (x + 1)²",
+              "1 / (x + 1)²",
+              "-1 / (x + 1)²"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Quotient rule: ((x + 1)·1 - x·1) / (x + 1)² = 1/(x + 1)². Differentiating top and bottom separately (giving 1/1 = 1) is the classic mistake.",
+            "es": "Regla del cociente: ((x + 1)·1 - x·1) / (x + 1)² = 1/(x + 1)². Derivar el numerador y el denominador por separado (y obtener 1/1 = 1) es el error clásico."
+          }
+        },
+        {
+          "question": {
+            "en": "The tangent line to f(x) = √x at x = 4 is used to estimate √4.1. What estimate does it give?",
+            "es": "La recta tangente a f(x) = √x en x = 4 se usa para estimar √4.1. ¿Qué estimación da?"
+          },
+          "options": {
+            "en": [
+              "2.025",
+              "2.05",
+              "2.1",
+              "2.0025"
+            ],
+            "es": [
+              "2.025",
+              "2.05",
+              "2.1",
+              "2.0025"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "f(4) = 2 and f'(4) = 1/(2√4) = 1/4, so L(x) = 2 + (x - 4)/4 and L(4.1) = 2.025. The true value is 2.02485: the error is about f''(4)/2 · 0.1² ≈ 1.6·10^-4, quadratic in the distance.",
+            "es": "f(4) = 2 y f'(4) = 1/(2√4) = 1/4, así que L(x) = 2 + (x - 4)/4 y L(4.1) = 2.025. El valor verdadero es 2.02485: el error es de unos f''(4)/2 · 0.1² ≈ 1.6·10^-4, cuadrático en la distancia."
           }
         }
       ]
@@ -86984,12 +87114,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: find and classify the critical points of `x**3 - 12*x` by hand, then confirm with the numerical `d1` and `d2` helpers.",
           "Core: a server costs `c(n) = 200/n + 2n` dollars per hour with n workers. Find the n that minimises cost with calculus, then check the nearest integers.",
           "Core: use Newton's method to compute `1/a` using only multiplication and subtraction (solve `1/x - a = 0`, update `x(2 - a x)`), and count steps to full precision for a = 7.",
+          "Core: find the global maximum and minimum of `x**3 - 6*x**2 + 9*x + 1` on [0, 5] by checking the critical points and both endpoints, then confirm with a scan in steps of 0.001 and with `newton_min` started from three different points.",
           "Stretch: add momentum to the 2D gradient descent (`v = 0.9 v - lr * grad; x += v`) and compare how many steps it needs to bring f below 1e-6."
         ],
         "es": [
           "Calentamiento: encuentra y clasifica a mano los puntos críticos de `x**3 - 12*x` y luego confírmalos con las funciones numéricas `d1` y `d2`.",
           "Núcleo: un servidor cuesta `c(n) = 200/n + 2n` dólares por hora con n trabajadores. Encuentra con cálculo el n que minimiza el costo y luego revisa los enteros más cercanos.",
           "Núcleo: usa el método de Newton para calcular `1/a` usando solo multiplicación y resta (resuelve `1/x - a = 0`, actualiza `x(2 - a x)`) y cuenta los pasos hasta la precisión completa para a = 7.",
+          "Núcleo: encuentra el máximo y el mínimo globales de `x**3 - 6*x**2 + 9*x + 1` en [0, 5] revisando los puntos críticos y ambos extremos, y confírmalo con un barrido en pasos de 0.001 y con `newton_min` iniciado desde tres puntos distintos.",
           "Extensión: agrega momentum al descenso de gradiente 2D (`v = 0.9 v - lr * grad; x += v`) y compara cuántos pasos necesita para dejar f por debajo de 1e-6."
         ]
       },
@@ -86997,12 +87129,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is f'(x) = 0 necessary but not sufficient for a local maximum or minimum?",
           "Newton's method for square roots gains about twice as many correct digits each step. Why is that much faster than bisection?",
-          "Why does a learning rate that is too large make gradient descent diverge, even though every step goes 'downhill'?"
+          "Why does a learning rate that is too large make gradient descent diverge, even though every step goes 'downhill'?",
+          "Newton's method for minimisation uses x - f'(x)/f''(x). Why can it land on a maximum, and why does gradient descent with a small learning rate not have that problem?"
         ],
         "es": [
           "¿Por qué f'(x) = 0 es necesaria pero no suficiente para un máximo o mínimo local?",
           "El método de Newton para raíces cuadradas gana cerca del doble de dígitos correctos en cada paso. ¿Por qué eso es mucho más rápido que la bisección?",
-          "¿Por qué una tasa de aprendizaje demasiado grande hace diverger el descenso de gradiente, aunque cada paso vaya 'cuesta abajo'?"
+          "¿Por qué una tasa de aprendizaje demasiado grande hace diverger el descenso de gradiente, aunque cada paso vaya 'cuesta abajo'?",
+          "El método de Newton para minimizar usa x - f'(x)/f''(x). ¿Por qué puede caer en un máximo, y por qué el descenso de gradiente con una tasa de aprendizaje pequeña no tiene ese problema?"
         ]
       },
       "definitions": [
@@ -87078,6 +87212,13 @@ window.COURSE_CURRICULUM = {
             "es": "Gaffer On Games: Fundamentos de integración (en inglés)"
           },
           "url": "https://gafferongames.com/post/integration_basics/"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Optimization problems",
+            "es": "Paul's Online Notes: Problemas de optimización (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx"
         }
       ],
       "quiz": [
@@ -87089,18 +87230,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A local maximum",
-              "A local minimum",
+              "Not enough information",
               "An inflection point",
-              "Not enough information"
+              "A local minimum"
             ],
             "es": [
               "Un máximo local",
-              "Un mínimo local",
+              "No hay información suficiente",
               "Un punto de inflexión",
-              "No hay información suficiente"
+              "Un mínimo local"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "The graph is flat and concave up there, like the bottom of a cup, so it is a local minimum.",
             "es": "La gráfica es plana y cóncava hacia arriba ahí, como el fondo de una taza, así que es un mínimo local."
@@ -87138,19 +87279,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
               "∂f/∂x = 2x, ∂f/∂y = 3",
+              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
               "∂f/∂x = 2xy + 3y, ∂f/∂y = x²",
               "∂f/∂x = x², ∂f/∂y = 2xy"
             ],
             "es": [
-              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
               "∂f/∂x = 2x, ∂f/∂y = 3",
+              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
               "∂f/∂x = 2xy + 3y, ∂f/∂y = x²",
               "∂f/∂x = x², ∂f/∂y = 2xy"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "For ∂f/∂x treat y as a constant: `x² y` becomes `2xy` and `3y` becomes 0. For ∂f/∂y treat x as a constant: `x² + 3`.",
             "es": "Para ∂f/∂x trata y como constante: `x² y` se vuelve `2xy` y `3y` se vuelve 0. Para ∂f/∂y trata x como constante: `x² + 3`."
@@ -87214,21 +87355,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "10π cm²/s",
-              "20π cm²/s",
+              "4π cm²/s",
               "25π cm²/s",
-              "4π cm²/s"
+              "20π cm²/s"
             ],
             "es": [
               "10π cm²/s",
-              "20π cm²/s",
+              "4π cm²/s",
               "25π cm²/s",
-              "4π cm²/s"
+              "20π cm²/s"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "`dA/dt = 2πr * dr/dt = 2π * 5 * 2 = 20π`. 25π is the area itself, not its rate of change.",
             "es": "`dA/dt = 2πr * dr/dt = 2π * 5 * 2 = 20π`. 25π es el área, no su tasa de cambio."
+          }
+        },
+        {
+          "question": {
+            "en": "What are the global maximum and minimum of f(x) = x³ - 3x on [0, 3]?",
+            "es": "¿Cuáles son el máximo y el mínimo globales de f(x) = x³ - 3x en [0, 3]?"
+          },
+          "options": {
+            "en": [
+              "Maximum 18 at x = 3, minimum -2 at x = 1",
+              "Maximum 0 at x = 0, minimum -2 at x = 1",
+              "Maximum 2 at x = -1, minimum -2 at x = 1",
+              "There is no maximum on this interval"
+            ],
+            "es": [
+              "Máximo 18 en x = 3, mínimo -2 en x = 1",
+              "Máximo 0 en x = 0, mínimo -2 en x = 1",
+              "Máximo 2 en x = -1, mínimo -2 en x = 1",
+              "No hay máximo en este intervalo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "On a closed interval compare the critical points inside it with the endpoints: f(0) = 0, f(1) = -2 (f' = 3x² - 3 = 0), f(3) = 18. The critical point x = -1 is outside [0, 3], and the maximum here is at an endpoint, where f' is not 0.",
+            "es": "En un intervalo cerrado compara los puntos críticos de adentro con los extremos: f(0) = 0, f(1) = -2 (f' = 3x² - 3 = 0), f(3) = 18. El punto crítico x = -1 está fuera de [0, 3], y aquí el máximo está en un extremo, donde f' no vale 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Newton's method for minimisation, x ← x - f'(x)/f''(x), is started where f''(x) < 0. What can happen?",
+            "es": "El método de Newton para minimizar, x ← x - f'(x)/f''(x), arranca donde f''(x) < 0. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "It raises an error because f'' must be positive",
+              "It always converges to the global minimum",
+              "It can converge to a local maximum, since it only looks for f'(x) = 0",
+              "It behaves exactly like gradient descent"
+            ],
+            "es": [
+              "Lanza un error porque f'' debe ser positiva",
+              "Siempre converge al mínimo global",
+              "Puede converger a un máximo local, porque solo busca f'(x) = 0",
+              "Se comporta exactamente como el descenso de gradiente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Newton's method finds roots of f', which include maxima and saddle points. Where f'' < 0 the step even points uphill. Gradient descent always moves against f', so for a small enough rate it decreases f; practical methods combine both ideas.",
+            "es": "El método de Newton busca raíces de f', y entre ellas hay máximos y puntos de inflexión con tangente horizontal. Donde f'' < 0 el paso incluso apunta cuesta arriba. El descenso de gradiente siempre se mueve contra f', así que con una tasa suficientemente pequeña disminuye f; los métodos prácticos combinan ambas ideas."
           }
         }
       ]
@@ -87305,12 +87496,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: compute the left, right and midpoint sums of `2*x + 1` on [0, 3] with n = 6 by hand and in Python, and explain why the midpoint sum is exact.",
           "Core: a download runs at `rate(t) = 50 * (1 - math.exp(-t / 3))` MB/s. Use Simpson's rule to find how many MB arrive in the first 10 seconds and check it with the antiderivative.",
           "Core: for the uniform density on [0, 4], compute P(1 < X < 2.5), E[X] and E[X²] by integration, and verify the variance `E[X²] - E[X]²` equals 16/12.",
+          "Core: a cart has velocity `v(t) = t**2 - 4*t + 3` m/s on [0, 4]. Compute its displacement with the antiderivative, its total distance by splitting at the sign changes t = 1 and t = 3, and check both with midpoint sums of `v` and `abs(v)`.",
           "Stretch: write `taylor_cos(x, terms)`, find how many terms give 6 correct decimals at x = 1 and at x = 10, and explain the difference using range reduction."
         ],
         "es": [
           "Calentamiento: calcula a mano y en Python las sumas izquierda, derecha y de punto medio de `2*x + 1` en [0, 3] con n = 6, y explica por qué la suma de punto medio es exacta.",
           "Núcleo: una descarga avanza a `rate(t) = 50 * (1 - math.exp(-t / 3))` MB/s. Usa la regla de Simpson para saber cuántos MB llegan en los primeros 10 segundos y compruébalo con la antiderivada.",
           "Núcleo: para la densidad uniforme en [0, 4], calcula por integración P(1 < X < 2.5), E[X] y E[X²], y verifica que la varianza `E[X²] - E[X]²` sea 16/12.",
+          "Núcleo: un carrito tiene velocidad `v(t) = t**2 - 4*t + 3` m/s en [0, 4]. Calcula su desplazamiento con la antiderivada, su distancia total partiendo en los cambios de signo t = 1 y t = 3, y comprueba ambos con sumas de punto medio de `v` y de `abs(v)`.",
           "Extensión: escribe `taylor_cos(x, terms)`, encuentra cuántos términos dan 6 decimales correctos en x = 1 y en x = 10, y explica la diferencia con la reducción de rango."
         ]
       },
@@ -87318,12 +87511,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does the derivative of the accumulated area A(x) equal f(x)? Explain with a thin strip.",
           "Simpson's rule and the trapezoid rule use the same function values. Why is Simpson so much more accurate for smooth functions?",
-          "A doubling dynamic array copies 1 + 2 + 4 + ... + n/2 elements over n appends. Why does that make each append O(1) on average?"
+          "A doubling dynamic array copies 1 + 2 + 4 + ... + n/2 elements over n appends. Why does that make each append O(1) on average?",
+          "Why is ∫ v dt only the displacement while ∫ |v| dt is the distance travelled, and how do you compute ∫ |v| dt exactly when v changes sign?"
         ],
         "es": [
           "¿Por qué la derivada del área acumulada A(x) es igual a f(x)? Explícalo con una tira delgada.",
           "La regla de Simpson y la del trapecio usan los mismos valores de la función. ¿Por qué Simpson es mucho más precisa para funciones suaves?",
-          "Un arreglo dinámico que se duplica copia 1 + 2 + 4 + ... + n/2 elementos a lo largo de n inserciones. ¿Por qué eso hace que cada inserción sea O(1) en promedio?"
+          "Un arreglo dinámico que se duplica copia 1 + 2 + 4 + ... + n/2 elementos a lo largo de n inserciones. ¿Por qué eso hace que cada inserción sea O(1) en promedio?",
+          "¿Por qué ∫ v dt es solo el desplazamiento mientras que ∫ |v| dt es la distancia recorrida, y cómo calculas ∫ |v| dt de forma exacta cuando v cambia de signo?"
         ]
       },
       "definitions": [
@@ -87399,6 +87594,13 @@ window.COURSE_CURRICULUM = {
             "es": "Khan Academy: Integración y acumulación del cambio"
           },
           "url": "https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Computing Definite Integrals",
+            "es": "Paul's Online Notes: Cálculo de integrales definidas (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcI/ComputingDefiniteIntegrals.aspx"
         }
       ],
       "quiz": [
@@ -87409,19 +87611,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "1.5",
-              "2",
               "2.5",
+              "2",
+              "1.5",
               "3"
             ],
             "es": [
-              "1.5",
-              "2",
               "2.5",
+              "2",
+              "1.5",
               "3"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "h = 0.5 and the left edges are 0, 0.5, 1, 1.5, so the sum is `0.5 * (0 + 0.5 + 1 + 1.5) = 1.5`. The exact area is 2; the left sum underestimates an increasing function.",
             "es": "h = 0.5 y los bordes izquierdos son 0, 0.5, 1 y 1.5, así que la suma es `0.5 * (0 + 0.5 + 1 + 1.5) = 1.5`. El área exacta es 2; la suma izquierda subestima una función creciente."
@@ -87434,19 +87636,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "3",
               "7",
+              "3",
               "9",
               "12"
             ],
             "es": [
-              "3",
               "7",
+              "3",
               "9",
               "12"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "An antiderivative is F(x) = x³, so the integral is `F(2) - F(1) = 8 - 1 = 7`. 12 is the value of 3x² at 2, not an area.",
             "es": "Una antiderivada es F(x) = x³, así que la integral es `F(2) - F(1) = 8 - 1 = 7`. 12 es el valor de 3x² en 2, no un área."
@@ -87460,18 +87662,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "sin(x)",
-              "cos(x)",
+              "cos(x) - 1",
               "-sin(x)",
-              "cos(x) - 1"
+              "cos(x)"
             ],
             "es": [
               "sin(x)",
-              "cos(x)",
+              "cos(x) - 1",
               "-sin(x)",
-              "cos(x) - 1"
+              "cos(x)"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Part 1 of the fundamental theorem: the rate at which accumulated area grows is the height of the function at x. A(x) itself is sin(x).",
             "es": "Parte 1 del teorema fundamental: la rapidez con que crece el área acumulada es la altura de la función en x. A(x) en sí es sin(x)."
@@ -87484,19 +87686,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "2",
-              "4",
               "16",
+              "4",
+              "2",
               "It stays the same"
             ],
             "es": [
-              "2",
-              "4",
               "16",
+              "4",
+              "2",
               "Se queda igual"
             ]
           },
-          "correct": 2,
+          "correct": 0,
           "explanation": {
             "en": "Simpson's error is proportional to h⁴, and halving h divides h⁴ by 16. The trapezoid and midpoint rules only gain a factor of 4.",
             "es": "El error de Simpson es proporcional a h⁴, y reducir h a la mitad divide h⁴ entre 16. Las reglas del trapecio y del punto medio solo ganan un factor de 4."
@@ -87510,18 +87712,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "It is not a valid density, because probabilities cannot exceed 1",
-              "Probability is concentrated near 0.1; only areas under f must be at most 1",
               "P(X = 0.1) = 3",
+              "Probability is concentrated near 0.1; only areas under f must be at most 1",
               "The expected value is 3"
             ],
             "es": [
               "No es una densidad válida, porque las probabilidades no pueden pasar de 1",
-              "La probabilidad se concentra cerca de 0.1; solo las áreas bajo f deben ser a lo sumo 1",
               "P(X = 0.1) = 3",
+              "La probabilidad se concentra cerca de 0.1; solo las áreas bajo f deben ser a lo sumo 1",
               "El valor esperado es 3"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Density is probability per unit of x. A tall, narrow peak can exceed 1 while the total area stays 1. The probability of any single exact value is 0.",
             "es": "La densidad es probabilidad por unidad de x. Un pico alto y estrecho puede superar 1 mientras el área total sigue siendo 1. La probabilidad de un valor exacto cualquiera es 0."
@@ -87535,21 +87737,1600 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Because the geometric series converges",
-              "Because it is about 2n H_n, and the harmonic number H_n grows like ln n",
+              "Because the Taylor series of log is used",
               "Because every partition splits the array exactly in half",
-              "Because the Taylor series of log is used"
+              "Because it is about 2n H_n, and the harmonic number H_n grows like ln n"
             ],
             "es": [
               "Porque la serie geométrica converge",
-              "Porque es cerca de 2n H_n, y el número armónico H_n crece como ln n",
+              "Porque se usa la serie de Taylor de log",
               "Porque cada partición divide el arreglo exactamente a la mitad",
-              "Porque se usa la serie de Taylor de log"
+              "Porque es cerca de 2n H_n, y el número armónico H_n crece como ln n"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The probability that elements i and j are ever compared is 2/(j - i + 1); summing over all pairs gives about `2n H_n`, and `H_n ≈ ln n + 0.5772`. Random pivots rarely split exactly in half, yet the average still works out.",
+            "es": "La probabilidad de que los elementos i y j se comparen alguna vez es 2/(j - i + 1); sumar sobre todos los pares da cerca de `2n H_n`, y `H_n ≈ ln n + 0.5772`. Los pivotes aleatorios casi nunca dividen exactamente a la mitad, y aun así el promedio funciona."
+          }
+        },
+        {
+          "question": {
+            "en": "A robot moves with velocity v(t) = t - 1 m/s for 0 ≤ t ≤ 3. What are its displacement and the total distance it travels?",
+            "es": "Un robot se mueve con velocidad v(t) = t - 1 m/s para 0 ≤ t ≤ 3. ¿Cuáles son su desplazamiento y la distancia total que recorre?"
+          },
+          "options": {
+            "en": [
+              "Both 1.5 m",
+              "Displacement 1.5 m, distance 2.5 m",
+              "Both 2.5 m",
+              "Displacement 2.5 m, distance 1.5 m"
+            ],
+            "es": [
+              "Ambos 1.5 m",
+              "Desplazamiento 1.5 m, distancia 2.5 m",
+              "Ambos 2.5 m",
+              "Desplazamiento 2.5 m, distancia 1.5 m"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "The probability that elements i and j are ever compared is 2/(j - i + 1); summing over all pairs gives about `2n H_n`, and `H_n ≈ ln n + 0.5772`. Random pivots rarely split exactly in half, yet the average still works out.",
-            "es": "La probabilidad de que los elementos i y j se comparen alguna vez es 2/(j - i + 1); sumar sobre todos los pares da cerca de `2n H_n`, y `H_n ≈ ln n + 0.5772`. Los pivotes aleatorios casi nunca dividen exactamente a la mitad, y aun así el promedio funciona."
+            "en": "∫ from 0 to 3 of (t - 1) dt = [t²/2 - t] = 4.5 - 3 = 1.5. It moves backwards 0.5 m until t = 1, then forwards 2 m, so the distance ∫|v| is 0.5 + 2 = 2.5 m. Split the integral where v changes sign.",
+            "es": "∫ de 0 a 3 de (t - 1) dt = [t²/2 - t] = 4.5 - 3 = 1.5. Retrocede 0.5 m hasta t = 1 y luego avanza 2 m, así que la distancia ∫|v| es 0.5 + 2 = 2.5 m. Parte la integral donde v cambia de signo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the sum of the geometric series 3 + 3/4 + 3/16 + ...?",
+            "es": "¿Cuál es la suma de la serie geométrica 3 + 3/4 + 3/16 + ...?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "3",
+              "4",
+              "It diverges"
+            ],
+            "es": [
+              "12",
+              "3",
+              "4",
+              "Diverge"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "First term a = 3, ratio r = 1/4, |r| < 1, so the sum is a/(1 - r) = 3/(3/4) = 4. The partial sums are 3, 3.75, 3.9375, ..., approaching 4 from below.",
+            "es": "Primer término a = 3, razón r = 1/4, |r| < 1, así que la suma es a/(1 - r) = 3/(3/4) = 4. Las sumas parciales son 3, 3.75, 3.9375, ..., y se acercan a 4 por debajo."
+          }
+        }
+      ]
+    },
+    "calc-integration-techniques": {
+      "minutes": 125,
+      "prerequisites": [
+        "calc-integrals"
+      ],
+      "whyItMatters": {
+        "en": "The fundamental theorem says an integral is easy once you have an antiderivative, but most integrands do not come with one attached. Integration techniques are the systematic ways of finding them: substitution undoes the chain rule, integration by parts undoes the product rule, partial fractions break rational functions into logarithms, and trigonometric identities turn powers of sines and cosines into something integrable. Programmers meet these results constantly without seeing the derivation: the normalising constant of the normal distribution, the expected running time of an algorithm with an exponential tail, the Fourier coefficients behind audio and image compression, and the closed forms that let a game or a simulation skip a loop. Knowing the techniques also tells you when to stop looking for a formula and integrate numerically, and how to check a formula you found (or an AI gave you) against a rule whose error you can predict.",
+        "es": "El teorema fundamental dice que una integral es fácil una vez que tienes una antiderivada, pero la mayoría de los integrandos no vienen con una de regalo. Las técnicas de integración son las formas sistemáticas de encontrarlas: la sustitución deshace la regla de la cadena, la integración por partes deshace la regla del producto, las fracciones parciales parten las funciones racionales en logaritmos y las identidades trigonométricas convierten potencias de senos y cosenos en algo integrable. Quien programa se topa con estos resultados todo el tiempo sin ver la deducción: la constante de normalización de la distribución normal, el tiempo esperado de un algoritmo con una cola exponencial, los coeficientes de Fourier detrás de la compresión de audio e imágenes, y las fórmulas cerradas que le permiten a un juego o a una simulación ahorrarse un ciclo. Conocer las técnicas también te dice cuándo dejar de buscar una fórmula e integrar numéricamente, y cómo comprobar una fórmula que encontraste (o que te dio una IA) contra una regla cuyo error puedes predecir."
+      },
+      "objectives": {
+        "en": [
+          "Recognise the pattern g'(x) f(g(x)) and integrate it by substitution, changing the limits of a definite integral together with the variable.",
+          "Apply integration by parts, including the tabular method for polynomial times exponential and reduction formulas, and explain why running a reduction formula forwards in floating point can be unstable.",
+          "Decompose a rational function with distinct linear factors into partial fractions with the cover-up method, verify the identity exactly, and integrate the result into logarithms.",
+          "Integrate powers of sine and cosine with identities and reduction formulas, and use the orthogonality of sin(mx) and sin(nx) that underlies Fourier series.",
+          "Decide whether an improper integral converges using limits, the p-test and comparison, and bound the tail you cut off when integrating numerically."
+        ],
+        "es": [
+          "Reconocer el patrón g'(x) f(g(x)) e integrarlo por sustitución, cambiando los límites de una integral definida junto con la variable.",
+          "Aplicar la integración por partes, incluidos el método tabular para polinomio por exponencial y las fórmulas de reducción, y explicar por qué aplicar una fórmula de reducción hacia adelante en punto flotante puede ser inestable.",
+          "Descomponer en fracciones parciales una función racional con factores lineales distintos usando el método de encubrimiento, verificar la identidad de forma exacta e integrar el resultado en logaritmos.",
+          "Integrar potencias de seno y coseno con identidades y fórmulas de reducción, y usar la ortogonalidad de sen(mx) y sen(nx) que sostiene las series de Fourier.",
+          "Decidir si una integral impropia converge usando límites, el criterio p y la comparación, y acotar la cola que descartas al integrar numéricamente."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Derivative rules (product, chain), antiderivatives and the fundamental theorem of calculus (earlier modules of this course)",
+          "Simpson's rule and how its error shrinks as h^4 (Integrals and Series module)",
+          "Python functions, lambdas and `fractions.Fraction`"
+        ],
+        "es": [
+          "Reglas de derivación (producto, cadena), antiderivadas y el teorema fundamental del cálculo (módulos anteriores de este curso)",
+          "La regla de Simpson y cómo su error se reduce como h^4 (módulo Integrales y series)",
+          "Funciones de Python, lambdas y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Substitution: if the integrand is f(g(x)) g'(x), set u = g(x), du = g'(x) dx. For a definite integral change the limits to g(a) and g(b), or substitute back before evaluating.",
+          "Parts: ∫u dv = uv - ∫v du. Pick u to get simpler when differentiated (polynomials, logs) and dv easy to integrate (exponentials, sines). Repeated parts gives the tabular method and reduction formulas.",
+          "Partial fractions: P(x)/((x - r1)...(x - rk)) = Σ Ai/(x - ri) with Ai = P(ri)/Π(ri - rj), so the integral is Σ Ai ln|x - ri|. Divide first if deg P ≥ deg Q.",
+          "∫ from 1 to ∞ of x^-p converges exactly when p > 1; ∫ from 0 to 1 of x^-p converges exactly when p < 1. Compare unknown integrands with these.",
+          "Always check an antiderivative: differentiate it, or compare F(b) - F(a) with Simpson's rule at n and 2n. The error must shrink about 16 times; if it does not, the formula is wrong."
+        ],
+        "es": [
+          "Sustitución: si el integrando es f(g(x)) g'(x), toma u = g(x), du = g'(x) dx. En una integral definida cambia los límites a g(a) y g(b), o regresa a x antes de evaluar.",
+          "Partes: ∫u dv = uv - ∫v du. Elige u que se simplifique al derivarla (polinomios, logaritmos) y dv fácil de integrar (exponenciales, senos). Repetir partes da el método tabular y las fórmulas de reducción.",
+          "Fracciones parciales: P(x)/((x - r1)...(x - rk)) = Σ Ai/(x - ri) con Ai = P(ri)/Π(ri - rj), así que la integral es Σ Ai ln|x - ri|. Divide primero si gr P ≥ gr Q.",
+          "∫ de 1 a ∞ de x^-p converge exactamente cuando p > 1; ∫ de 0 a 1 de x^-p converge exactamente cuando p < 1. Compara integrandos desconocidos con estos.",
+          "Comprueba siempre una antiderivada: derívala, o compara F(b) - F(a) con la regla de Simpson con n y 2n. El error debe reducirse unas 16 veces; si no, la fórmula está mal."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Substituting u = g(x) in a definite integral but keeping the old x-limits, or forgetting the factor from du = g'(x) dx (the main program shows the answer coming out exactly half).",
+          "Choosing u and dv the wrong way round in integration by parts, so the new integral is harder than the old one (u = e^x, dv = x dx).",
+          "Applying partial fractions to an improper rational function (numerator degree ≥ denominator degree) without dividing first, or dropping the absolute value in ln|x - r|.",
+          "Integrating straight across a point where the integrand blows up, such as ∫ from -1 to 1 of 1/x², and reporting a finite (negative!) number instead of 'divergent'."
+        ],
+        "es": [
+          "Sustituir u = g(x) en una integral definida pero conservar los límites viejos en x, u olvidar el factor de du = g'(x) dx (el programa principal muestra cómo la respuesta sale exactamente a la mitad).",
+          "Elegir u y dv al revés en la integración por partes, de modo que la integral nueva es más difícil que la original (u = e^x, dv = x dx).",
+          "Aplicar fracciones parciales a una función racional impropia (grado del numerador ≥ grado del denominador) sin dividir primero, u olvidar el valor absoluto en ln|x - r|.",
+          "Integrar de corrido a través de un punto donde el integrando explota, como ∫ de -1 a 1 de 1/x², e informar un número finito (¡y negativo!) en lugar de 'divergente'."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, integrate `x * exp(x**2)`, `sin(x) * cos(x)**4` and `1 / (x * log(x))` by substitution, then check each antiderivative with a central difference at two points.",
+          "Core: use the tabular method (or `parts_poly_exp` from the examples) to find ∫ x² e^(-3x) dx, then evaluate ∫ from 0 to ∞ of x² e^(-3x) dx exactly (it is 2/27) and confirm with Simpson's rule on [0, 20].",
+          "Core: decompose `(x**2 + 1) / (x * (x - 1) * (x + 2))` with the cover-up method, check the identity at three rational points with `Fraction`, and evaluate the integral from 2 to 5 with logarithms and with Simpson's rule.",
+          "Core: compute ∫ from 0 to 2π of sin(3x) cos(5x) dx and of sin²(4x) dx numerically, then explain both results with product-to-sum identities and say what they mean for a Fourier series.",
+          "Stretch: decide which of ∫ from 1 to ∞ of `1/(x**2 + x)`, `log(x)/x**2`, `1/sqrt(x**3 + 1)` and `x/(x**2 + 1)` converge, by comparison with p-integrals, and evaluate the convergent ones to 6 decimals with a tail bound you can justify."
+        ],
+        "es": [
+          "Calentamiento: integra a mano por sustitución `x * exp(x**2)`, `sin(x) * cos(x)**4` y `1 / (x * log(x))`, y comprueba cada antiderivada con una diferencia central en dos puntos.",
+          "Núcleo: usa el método tabular (o `parts_poly_exp` de los ejemplos) para encontrar ∫ x² e^(-3x) dx, y luego evalúa de forma exacta ∫ de 0 a ∞ de x² e^(-3x) dx (vale 2/27) y confírmalo con la regla de Simpson en [0, 20].",
+          "Núcleo: descompón `(x**2 + 1) / (x * (x - 1) * (x + 2))` con el método de encubrimiento, comprueba la identidad en tres puntos racionales con `Fraction` y evalúa la integral de 2 a 5 con logaritmos y con la regla de Simpson.",
+          "Núcleo: calcula numéricamente ∫ de 0 a 2π de sen(3x) cos(5x) dx y de sen²(4x) dx, y luego explica ambos resultados con identidades de producto a suma y di qué significan para una serie de Fourier.",
+          "Extensión: decide cuáles de ∫ de 1 a ∞ de `1/(x**2 + x)`, `log(x)/x**2`, `1/sqrt(x**3 + 1)` y `x/(x**2 + 1)` convergen, comparando con integrales p, y evalúa las convergentes con 6 decimales usando una cota de la cola que puedas justificar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why must the limits of a definite integral change when you substitute u = g(x), and what goes wrong if you keep the x-limits?",
+          "The recurrence I_n = e - n I_(n-1) is exact mathematics. Why does it give nonsense in floating point after about 15 steps, and why does running it backwards fix that?",
+          "The cover-up method finds A_i = P(r_i) / Π(r_i - r_j). Why does 'covering up' the factor (x - r_i) and plugging in x = r_i give exactly that coefficient?",
+          "∫ from 1 to ∞ of 1/x diverges while ∫ from 1 to ∞ of 1/x² converges, although both integrands go to 0. What is the difference, and what does it say about the series Σ 1/n and Σ 1/n²?"
+        ],
+        "es": [
+          "¿Por qué deben cambiar los límites de una integral definida cuando sustituyes u = g(x), y qué sale mal si conservas los límites en x?",
+          "La recurrencia I_n = e - n I_(n-1) es matemática exacta. ¿Por qué da disparates en punto flotante después de unos 15 pasos, y por qué recorrerla hacia atrás lo arregla?",
+          "El método de encubrimiento encuentra A_i = P(r_i) / Π(r_i - r_j). ¿Por qué 'tapar' el factor (x - r_i) y evaluar en x = r_i da exactamente ese coeficiente?",
+          "∫ de 1 a ∞ de 1/x diverge mientras que ∫ de 1 a ∞ de 1/x² converge, aunque ambos integrandos tienden a 0. ¿Cuál es la diferencia y qué dice eso de las series Σ 1/n y Σ 1/n²?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Integration by Substitution",
+            "es": "Integración por sustitución"
+          },
+          "definition": {
+            "en": "The reverse of the chain rule: ∫ f(g(x)) g'(x) dx = ∫ f(u) du with u = g(x). For a definite integral from a to b the new limits are g(a) and g(b). Substitution also changes the shape of an integrand, which can remove a singularity before numerical integration (x = t² turns 1/√x into 2).",
+            "es": "Es la regla de la cadena al revés: ∫ f(g(x)) g'(x) dx = ∫ f(u) du con u = g(x). En una integral definida de a a b los nuevos límites son g(a) y g(b). La sustitución también cambia la forma de un integrando, lo que puede eliminar una singularidad antes de integrar numéricamente (x = t² convierte 1/√x en 2)."
+          }
+        },
+        {
+          "term": {
+            "en": "Integration by Parts",
+            "es": "Integración por partes"
+          },
+          "definition": {
+            "en": "The reverse of the product rule: ∫ u dv = uv - ∫ v du. It trades an integral for (hopefully) a simpler one. Applied repeatedly it gives the tabular method, e.g. ∫ x² e^x dx = e^x (x² - 2x + 2), and reduction formulas that express I_n in terms of I_(n-1) or I_(n-2).",
+            "es": "Es la regla del producto al revés: ∫ u dv = uv - ∫ v du. Cambia una integral por otra (ojalá) más sencilla. Aplicada varias veces da el método tabular, por ejemplo ∫ x² e^x dx = e^x (x² - 2x + 2), y fórmulas de reducción que expresan I_n en términos de I_(n-1) o I_(n-2)."
+          }
+        },
+        {
+          "term": {
+            "en": "Partial Fractions",
+            "es": "Fracciones parciales"
+          },
+          "definition": {
+            "en": "Writing a proper rational function as a sum of simple fractions, one per factor of the denominator: for distinct linear factors, P(x)/Π(x - ri) = Σ Ai/(x - ri), with Ai found by the cover-up method. Each piece integrates to Ai ln|x - ri|. Repeated and quadratic factors need extra terms such as B/(x - r)² and (Cx + D)/(x² + 1).",
+            "es": "Escribir una función racional propia como suma de fracciones simples, una por factor del denominador: para factores lineales distintos, P(x)/Π(x - ri) = Σ Ai/(x - ri), con Ai hallado por el método de encubrimiento. Cada pieza se integra como Ai ln|x - ri|. Los factores repetidos y cuadráticos necesitan términos extra como B/(x - r)² y (Cx + D)/(x² + 1)."
+          }
+        },
+        {
+          "term": {
+            "en": "Trigonometric Integrals",
+            "es": "Integrales trigonométricas"
+          },
+          "definition": {
+            "en": "Integrals of products and powers of sin and cos, handled with identities: for an odd power save one factor and substitute u = cos x (or sin x); for even powers use sin² = (1 - cos 2x)/2 or the reduction formula ∫ sinⁿ = -(sinⁿ⁻¹ cos)/n + (n-1)/n ∫ sinⁿ⁻². Over a full period, sin(mx) and sin(nx) are orthogonal: their product integrates to 0 when m ≠ n.",
+            "es": "Integrales de productos y potencias de sen y cos, que se resuelven con identidades: con una potencia impar guarda un factor y sustituye u = cos x (o sen x); con potencias pares usa sen² = (1 - cos 2x)/2 o la fórmula de reducción ∫ senⁿ = -(senⁿ⁻¹ cos)/n + (n-1)/n ∫ senⁿ⁻². Sobre un periodo completo, sen(mx) y sen(nx) son ortogonales: su producto integra 0 cuando m ≠ n."
+          }
+        },
+        {
+          "term": {
+            "en": "Improper Integrals",
+            "es": "Integrales impropias"
+          },
+          "definition": {
+            "en": "An integral over an infinite interval, or of a function that is unbounded on the interval, defined as a limit: ∫ from a to ∞ of f = lim as R → ∞ of ∫ from a to R of f. It converges if the limit is finite. Benchmarks: ∫ from 1 to ∞ of x^-p converges iff p > 1, ∫ from 0 to 1 of x^-p converges iff p < 1; other integrands are judged by comparison.",
+            "es": "Una integral sobre un intervalo infinito, o de una función no acotada en el intervalo, definida como un límite: ∫ de a a ∞ de f = lím cuando R → ∞ de ∫ de a a R de f. Converge si el límite es finito. Referencias: ∫ de 1 a ∞ de x^-p converge si y solo si p > 1, ∫ de 0 a 1 de x^-p converge si y solo si p < 1; los demás integrandos se juzgan por comparación."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 2, Chapter 3: Techniques of Integration",
+            "es": "OpenStax Cálculo Volumen 2, Capítulo 3: Técnicas de integración (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-2/pages/3-introduction"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Integration Techniques",
+            "es": "Paul's Online Notes: Técnicas de integración (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcII/IntTechIntro.aspx"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.01SC Single Variable Calculus: Techniques of Integration",
+            "es": "MIT OpenCourseWare 18.01SC Cálculo de una variable: Técnicas de integración (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/"
+        },
+        {
+          "label": {
+            "en": "Python documentation: fractions — Rational numbers",
+            "es": "Documentación de Python: fractions — Números racionales"
+          },
+          "url": "https://docs.python.org/3/library/fractions.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which substitution turns ∫ x cos(x²) dx into a standard integral?",
+            "es": "¿Qué sustitución convierte ∫ x cos(x²) dx en una integral estándar?"
+          },
+          "options": {
+            "en": [
+              "u = x², so x dx = du/2",
+              "u = cos x",
+              "u = x, so the integral is unchanged",
+              "Integration by parts with u = x"
+            ],
+            "es": [
+              "u = x², así que x dx = du/2",
+              "u = cos x",
+              "u = x, así que la integral no cambia",
+              "Integración por partes con u = x"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The inside function x² has derivative 2x, and x dx is sitting right there: ∫ x cos(x²) dx = ½ ∫ cos u du = ½ sin(x²) + C. Parts would leave ∫ x² ... terms that are harder, not easier.",
+            "es": "La función de adentro x² tiene derivada 2x, y x dx está justo ahí: ∫ x cos(x²) dx = ½ ∫ cos u du = ½ sen(x²) + C. Partes dejaría términos ∫ x² ... más difíciles, no más fáciles."
+          }
+        },
+        {
+          "question": {
+            "en": "You substitute u = 1 + x² in ∫ from 0 to 1 of x (1 + x²)⁵ dx. What are the new limits?",
+            "es": "Sustituyes u = 1 + x² en ∫ de 0 a 1 de x (1 + x²)⁵ dx. ¿Cuáles son los nuevos límites?"
+          },
+          "options": {
+            "en": [
+              "From u = 0 to u = 2",
+              "From u = 0 to u = 1",
+              "From u = 1 to u = 2",
+              "The limits do not change"
+            ],
+            "es": [
+              "De u = 0 a u = 2",
+              "De u = 0 a u = 1",
+              "De u = 1 a u = 2",
+              "Los límites no cambian"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At x = 0, u = 1 + 0 = 1; at x = 1, u = 1 + 1 = 2. Keeping 0..1 integrates over the wrong piece of the u-axis: the example shows it gives 1/12 instead of 21/4.",
+            "es": "En x = 0, u = 1 + 0 = 1; en x = 1, u = 1 + 1 = 2. Conservar 0..1 integra sobre el tramo equivocado del eje u: el ejemplo muestra que da 1/12 en lugar de 21/4."
+          }
+        },
+        {
+          "question": {
+            "en": "In ∫ x e^x dx by parts, which choice works?",
+            "es": "En ∫ x e^x dx por partes, ¿qué elección funciona?"
+          },
+          "options": {
+            "en": [
+              "Parts cannot be used here",
+              "u = e^x, dv = x dx, giving (x²/2) e^x - ∫ (x²/2) e^x dx",
+              "u = x e^x, dv = dx",
+              "u = x, dv = e^x dx, giving x e^x - ∫ e^x dx"
+            ],
+            "es": [
+              "Aquí no se puede usar partes",
+              "u = e^x, dv = x dx, que da (x²/2) e^x - ∫ (x²/2) e^x dx",
+              "u = x e^x, dv = dx",
+              "u = x, dv = e^x dx, que da x e^x - ∫ e^x dx"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Differentiating x makes it simpler (1) while e^x integrates to itself, so the new integral is just ∫ e^x dx and the answer is (x - 1) e^x + C. The other choice raises the power of x and makes things worse.",
+            "es": "Derivar x lo simplifica (1) mientras que e^x se integra en sí misma, así que la integral nueva es solo ∫ e^x dx y la respuesta es (x - 1) e^x + C. La otra elección sube la potencia de x y empeora las cosas."
+          }
+        },
+        {
+          "question": {
+            "en": "The recurrence I_n = e - n·I_(n-1) is run forwards in floating point. Why is I_18 garbage?",
+            "es": "La recurrencia I_n = e - n·I_(n-1) se aplica hacia adelante en punto flotante. ¿Por qué I_18 es basura?"
+          },
+          "options": {
+            "en": [
+              "The formula itself is wrong for large n",
+              "The tiny rounding error in I_0 is multiplied by n at every step, so it grows like n!",
+              "Python floats overflow above 10^15",
+              "math.e is only accurate to 6 digits"
+            ],
+            "es": [
+              "La fórmula misma está mal para n grande",
+              "El pequeño error de redondeo en I_0 se multiplica por n en cada paso, así que crece como n!",
+              "Los flotantes de Python se desbordan por encima de 10^15",
+              "math.e solo es preciso a 6 dígitos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An error ε in I_0 becomes n!·ε in I_n: 18! ε ≈ 6·10^15 × 10^-16, comparable to the true value 0.136. Run backwards, the error is divided by n at each step, so even a wild starting guess converges.",
+            "es": "Un error ε en I_0 se vuelve n!·ε en I_n: 18! ε ≈ 6·10^15 × 10^-16, comparable al valor verdadero 0.136. Hacia atrás, el error se divide entre n en cada paso, así que hasta una suposición inicial disparatada converge."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the cover-up coefficient A for 1/(x - 2) in (3x + 1)/((x - 2)(x + 1))?",
+            "es": "¿Cuál es el coeficiente de encubrimiento A de 1/(x - 2) en (3x + 1)/((x - 2)(x + 1))?"
+          },
+          "options": {
+            "en": [
+              "-2/3",
+              "1",
+              "7/3",
+              "3"
+            ],
+            "es": [
+              "-2/3",
+              "1",
+              "7/3",
+              "3"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Cover up (x - 2) and evaluate the rest at x = 2: (3·2 + 1)/(2 + 1) = 7/3. The other coefficient is (3·(-1) + 1)/(-1 - 2) = 2/3, and 7/3 + 2/3 = 3 matches the leading coefficient of the numerator.",
+            "es": "Tapa (x - 2) y evalúa lo demás en x = 2: (3·2 + 1)/(2 + 1) = 7/3. El otro coeficiente es (3·(-1) + 1)/(-1 - 2) = 2/3, y 7/3 + 2/3 = 3 coincide con el coeficiente principal del numerador."
+          }
+        },
+        {
+          "question": {
+            "en": "What is ∫ from 0 to π/2 of sin⁴x dx?",
+            "es": "¿Cuánto vale ∫ de 0 a π/2 de sen⁴x dx?"
+          },
+          "options": {
+            "en": [
+              "3π/16",
+              "3/8",
+              "π/4",
+              "2/3"
+            ],
+            "es": [
+              "3π/16",
+              "3/8",
+              "π/4",
+              "2/3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Wallis' reduction W_n = (n-1)/n · W_(n-2) gives W_4 = (3/4)(1/2)(π/2) = 3π/16 ≈ 0.589. Even powers keep a factor π/2; odd powers give rationals like W_3 = 2/3.",
+            "es": "La reducción de Wallis W_n = (n-1)/n · W_(n-2) da W_4 = (3/4)(1/2)(π/2) = 3π/16 ≈ 0.589. Las potencias pares conservan un factor π/2; las impares dan racionales como W_3 = 2/3."
+          }
+        },
+        {
+          "question": {
+            "en": "Which improper integral converges?",
+            "es": "¿Qué integral impropia converge?"
+          },
+          "options": {
+            "en": [
+              "∫ from 1 to ∞ of 1/x dx",
+              "∫ from 1 to ∞ of 1/√x dx",
+              "∫ from 0 to 1 of 1/x dx",
+              "∫ from 0 to 1 of 1/√x dx"
+            ],
+            "es": [
+              "∫ de 1 a ∞ de 1/x dx",
+              "∫ de 1 a ∞ de 1/√x dx",
+              "∫ de 0 a 1 de 1/x dx",
+              "∫ de 0 a 1 de 1/√x dx"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Near 0 the rule is p < 1: x^(-1/2) gives 2√x from 0 to 1 = 2. Towards infinity the rule is p > 1, so 1/√x diverges there, and 1/x (p = 1) diverges at both ends: its antiderivative ln x is unbounded both ways.",
+            "es": "Cerca de 0 la regla es p < 1: x^(-1/2) da 2√x de 0 a 1 = 2. Hacia el infinito la regla es p > 1, así que 1/√x diverge allí, y 1/x (p = 1) diverge en ambos extremos: su antiderivada ln x no está acotada en ninguna de las dos direcciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Simpson's rule errors for your antiderivative check are 1.0e-3 at n = 8 and 6.6e-5 at n = 16. What does that suggest?",
+            "es": "Los errores de la regla de Simpson al comprobar tu antiderivada son 1.0e-3 con n = 8 y 6.6e-5 con n = 16. ¿Qué sugiere eso?"
+          },
+          "options": {
+            "en": [
+              "The antiderivative is wrong because the error is not 0",
+              "The antiderivative is right: the error shrank about 16x, as an h^4 rule should",
+              "Simpson's rule is broken for this function",
+              "You need n odd for Simpson's rule"
+            ],
+            "es": [
+              "La antiderivada está mal porque el error no es 0",
+              "La antiderivada está bien: el error bajó unas 16 veces, como debe pasar con una regla h^4",
+              "La regla de Simpson falla con esta función",
+              "Se necesita n impar para la regla de Simpson"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any numerical rule has some error; what matters is how it behaves. A ratio near 16 when n doubles means F(b) - F(a) is the true integral. A wrong formula leaves a gap that stops shrinking, like the 1.875 vs 3.75 in the main program.",
+            "es": "Toda regla numérica tiene algo de error; lo que importa es cómo se comporta. Un cociente cercano a 16 al duplicar n significa que F(b) - F(a) es la integral verdadera. Una fórmula equivocada deja una diferencia que deja de reducirse, como el 1.875 contra 3.75 del programa principal."
+          }
+        }
+      ]
+    },
+    "calc-series": {
+      "minutes": 125,
+      "prerequisites": [
+        "calc-integration-techniques"
+      ],
+      "whyItMatters": {
+        "en": "Every call to `math.exp`, `math.sin` or `math.log` is answered by a polynomial: the library shrinks the argument into a small interval and then sums a short series whose error is known in advance. Series are also how algorithm analysis counts work (geometric sums for doubling arrays, harmonic numbers for quicksort and hashing), how generating functions count strings, trees and tilings, and how physics engines and numerical methods approximate a function near a point. The earlier Integrals and Series module met series briefly; this module does what a university course does next: it makes 'converges' precise for sequences and series, gives the tests that decide convergence (and shows the cases they cannot decide), introduces power series and their radius of convergence, builds Taylor series with exact arithmetic, and uses Lagrange's remainder to decide how many terms a function needs before you write any code.",
+        "es": "Cada llamada a `math.exp`, `math.sin` o `math.log` se responde con un polinomio: la biblioteca reduce el argumento a un intervalo pequeño y luego suma una serie corta cuyo error se conoce de antemano. Las series también son la forma en que el análisis de algoritmos cuenta el trabajo (sumas geométricas para arreglos que se duplican, números armónicos para quicksort y el hashing), la forma en que las funciones generatrices cuentan cadenas, árboles y teselados, y la forma en que los motores de física y los métodos numéricos aproximan una función cerca de un punto. El módulo anterior de Integrales y series vio las series de pasada; este módulo hace lo que un curso universitario hace después: precisa qué significa 'converge' para sucesiones y series, da los criterios que deciden la convergencia (y muestra los casos que no pueden decidir), presenta las series de potencias y su radio de convergencia, construye series de Taylor con aritmética exacta y usa el resto de Lagrange para decidir cuántos términos necesita una función antes de escribir una línea de código."
+      },
+      "objectives": {
+        "en": [
+          "Compute limits of sequences, find the N from which a sequence stays within epsilon of its limit, and use 'monotone and bounded implies convergent' for recursive sequences.",
+          "Decide convergence of series with the divergence test, comparison and p-series, the ratio test and the alternating series test, and bound the error of a partial sum.",
+          "Find the radius of convergence of a power series, differentiate and integrate it term by term, and divide power series to read off counting sequences from generating functions.",
+          "Build Taylor and Maclaurin polynomials about different centres, combine series with exact Cauchy products, and explain why centring and the radius of convergence matter.",
+          "Use Lagrange's remainder to choose a polynomial degree for a target accuracy, and implement range-reduced exp, sin and log that agree with Python's math module."
+        ],
+        "es": [
+          "Calcular límites de sucesiones, encontrar el N a partir del cual una sucesión queda a menos de épsilon de su límite y usar 'monótona y acotada implica convergente' en sucesiones recursivas.",
+          "Decidir la convergencia de series con el criterio de divergencia, la comparación y las series p, el criterio del cociente y el de series alternantes, y acotar el error de una suma parcial.",
+          "Encontrar el radio de convergencia de una serie de potencias, derivarla e integrarla término a término y dividir series de potencias para leer sucesiones de conteo a partir de funciones generatrices.",
+          "Construir polinomios de Taylor y de Maclaurin alrededor de distintos centros, combinar series con productos de Cauchy exactos y explicar por qué importan el centro y el radio de convergencia.",
+          "Usar el resto de Lagrange para elegir el grado de un polinomio para una precisión dada, e implementar exp, sen y log con reducción de rango que coincidan con el módulo math de Python."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Limits, derivatives of standard functions, improper integrals and the integral test (earlier modules of this course)",
+          "Python loops, `math.fsum`, `math.factorial` and `fractions.Fraction`"
+        ],
+        "es": [
+          "Límites, derivadas de funciones estándar, integrales impropias y el criterio de la integral (módulos anteriores de este curso)",
+          "Ciclos de Python, `math.fsum`, `math.factorial` y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "a_n → L means: for every ε > 0 there is an N with |a_n - L| < ε for ALL n ≥ N. One n inside the band is not enough. Monotone and bounded sequences always converge.",
+          "If a_n does not go to 0, Σ a_n diverges; if it does, you still need a test. Σ 1/n^p converges iff p > 1. Ratio test: lim |a_(n+1)/a_n| < 1 converges, > 1 diverges, = 1 says nothing.",
+          "An alternating series with terms decreasing to 0 converges, and the error of S_N is at most the first omitted term. Slowly convergent series (1/n^1.1) look divergent in any table.",
+          "A power series Σ c_n (x - a)^n converges for |x - a| < R and diverges for |x - a| > R, with R = lim |c_n / c_(n+1)| when it exists. Inside R it can be differentiated and integrated term by term.",
+          "Lagrange: |f(x) - P_n(x)| ≤ M |x - a|^(n+1) / (n+1)!. Shrinking |x - a| by range reduction is what makes a short polynomial accurate everywhere."
+        ],
+        "es": [
+          "a_n → L significa: para todo ε > 0 hay un N con |a_n - L| < ε para TODO n ≥ N. Un solo n dentro de la franja no basta. Las sucesiones monótonas y acotadas siempre convergen.",
+          "Si a_n no tiende a 0, Σ a_n diverge; si tiende a 0, igual necesitas un criterio. Σ 1/n^p converge si y solo si p > 1. Criterio del cociente: lím |a_(n+1)/a_n| < 1 converge, > 1 diverge, = 1 no dice nada.",
+          "Una serie alternante con términos que decrecen a 0 converge, y el error de S_N es a lo sumo el primer término omitido. Las series que convergen despacio (1/n^1.1) parecen divergentes en cualquier tabla.",
+          "Una serie de potencias Σ c_n (x - a)^n converge para |x - a| < R y diverge para |x - a| > R, con R = lím |c_n / c_(n+1)| cuando existe. Dentro de R se puede derivar e integrar término a término.",
+          "Lagrange: |f(x) - P_n(x)| ≤ M |x - a|^(n+1) / (n+1)!. Achicar |x - a| con reducción de rango es lo que vuelve precisa en todas partes a un polinomio corto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Concluding that a series converges because its terms go to 0 (the harmonic series is the counterexample), or that it diverges because the partial sums are still growing in a table.",
+          "Using the ratio test on p-series or other terms where the limit is 1, and reading 0.98 as 'less than 1, so it converges'.",
+          "Evaluating a Taylor series far from its centre or outside its radius of convergence (ln x about 1 at x = 2.5): adding terms makes the answer worse, not better.",
+          "Summing a raw Taylor series for a large argument in floating point: huge alternating terms cancel and destroy digits even when the series converges mathematically."
+        ],
+        "es": [
+          "Concluir que una serie converge porque sus términos tienden a 0 (la serie armónica es el contraejemplo), o que diverge porque las sumas parciales todavía crecen en una tabla.",
+          "Usar el criterio del cociente con series p u otros términos donde el límite es 1, y leer 0.98 como 'menor que 1, así que converge'.",
+          "Evaluar una serie de Taylor lejos de su centro o fuera de su radio de convergencia (ln x alrededor de 1 en x = 2.5): sumar términos empeora la respuesta en lugar de mejorarla.",
+          "Sumar en punto flotante una serie de Taylor sin reducir el argumento cuando este es grande: términos alternantes enormes se cancelan y destruyen dígitos aunque la serie converja matemáticamente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a_n = (2n + 3)/(n + 1), find the limit, then find the N from which |a_n - L| < 0.001 on paper and confirm it with `settles_from` from the examples.",
+          "Core: classify Σ n²/2^n, Σ 1/(n ln n) for n ≥ 2, Σ (-1)^n/√n and Σ n!/10^n with a named test each, then check each verdict against a table of partial sums and say where the table alone would mislead you.",
+          "Core: find the radius of convergence of Σ n x^n / 3^n, then use term-by-term differentiation of the geometric series to find its sum at x = 1 exactly and check it numerically.",
+          "Core: with the `series_div` function, find the generating function coefficients of 1/(1 - x - 2x²) and explain what they count; then find a closed formula with partial fractions.",
+          "Stretch: write `my_cos(x)` with range reduction and the Lagrange bound to choose the number of terms, test it against `math.cos` on 10 000 points in [-100, 100], and report the worst error and the number of terms used."
+        ],
+        "es": [
+          "Calentamiento: para a_n = (2n + 3)/(n + 1), encuentra el límite y luego el N a partir del cual |a_n - L| < 0.001 en papel, y confírmalo con `settles_from` de los ejemplos.",
+          "Núcleo: clasifica Σ n²/2^n, Σ 1/(n ln n) para n ≥ 2, Σ (-1)^n/√n y Σ n!/10^n nombrando un criterio para cada una, luego compara cada veredicto con una tabla de sumas parciales y di dónde te engañaría la tabla sola.",
+          "Núcleo: encuentra el radio de convergencia de Σ n x^n / 3^n y luego usa la derivación término a término de la serie geométrica para encontrar su suma exacta en x = 1 y comprobarla numéricamente.",
+          "Núcleo: con la función `series_div`, encuentra los coeficientes de la función generatriz 1/(1 - x - 2x²) y explica qué cuentan; luego encuentra una fórmula cerrada con fracciones parciales.",
+          "Extensión: escribe `my_cos(x)` con reducción de rango y la cota de Lagrange para elegir el número de términos, pruébala contra `math.cos` en 10 000 puntos de [-100, 100] e informa el peor error y el número de términos usados."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the harmonic series diverge even though 1/n → 0? Give an argument that does not use a computer.",
+          "The ratio test gives L = 1 for both Σ 1/n and Σ 1/n². What does that tell you about the test, and which test settles each one?",
+          "Why is a degree-5 Taylor polynomial of sin about π/2 far more accurate at x = 2 than the one about 0?",
+          "A math library computes e^x for x = 50 by writing x = k ln 2 + r. Why does that make a short polynomial enough, and why is ln 2 split into two constants?"
+        ],
+        "es": [
+          "¿Por qué diverge la serie armónica aunque 1/n → 0? Da un argumento que no use una computadora.",
+          "El criterio del cociente da L = 1 tanto para Σ 1/n como para Σ 1/n². ¿Qué te dice eso del criterio, y qué criterio resuelve cada una?",
+          "¿Por qué un polinomio de Taylor de grado 5 de sen alrededor de π/2 es mucho más preciso en x = 2 que el centrado en 0?",
+          "Una biblioteca matemática calcula e^x para x = 50 escribiendo x = k ln 2 + r. ¿Por qué eso hace suficiente un polinomio corto, y por qué se parte ln 2 en dos constantes?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sequences and Their Limits",
+            "es": "Sucesiones y sus límites"
+          },
+          "definition": {
+            "en": "A sequence a_1, a_2, ... converges to L if for every ε > 0 there is an N such that |a_n - L| < ε for all n ≥ N. A sequence that is monotone (always increasing or always decreasing) and bounded always converges; a sequence with two subsequences tending to different values diverges.",
+            "es": "Una sucesión a_1, a_2, ... converge a L si para todo ε > 0 existe un N tal que |a_n - L| < ε para todo n ≥ N. Una sucesión monótona (siempre creciente o siempre decreciente) y acotada siempre converge; una sucesión con dos subsucesiones que tienden a valores distintos diverge."
+          }
+        },
+        {
+          "term": {
+            "en": "Convergence Tests",
+            "es": "Criterios de convergencia"
+          },
+          "definition": {
+            "en": "Rules that decide whether Σ a_n converges without finding its sum: the divergence test (a_n must go to 0), comparison with a known series such as the p-series Σ 1/n^p (converges iff p > 1), the integral test, the ratio test (lim |a_(n+1)/a_n| below or above 1) and the alternating series test (alternating signs with terms decreasing to 0).",
+            "es": "Reglas que deciden si Σ a_n converge sin encontrar su suma: el criterio de divergencia (a_n debe tender a 0), la comparación con una serie conocida como la serie p Σ 1/n^p (converge si y solo si p > 1), el criterio de la integral, el criterio del cociente (lím |a_(n+1)/a_n| por debajo o por encima de 1) y el criterio de series alternantes (signos alternados con términos que decrecen a 0)."
+          }
+        },
+        {
+          "term": {
+            "en": "Power Series",
+            "es": "Series de potencias"
+          },
+          "definition": {
+            "en": "A series Σ c_n (x - a)^n, a polynomial with infinitely many terms. It converges for |x - a| < R and diverges for |x - a| > R, where R is the radius of convergence (possibly 0 or infinite). Inside the radius it can be differentiated and integrated term by term, and its coefficients can encode a counting sequence (a generating function).",
+            "es": "Una serie Σ c_n (x - a)^n, un polinomio con infinitos términos. Converge para |x - a| < R y diverge para |x - a| > R, donde R es el radio de convergencia (que puede ser 0 o infinito). Dentro del radio se puede derivar e integrar término a término, y sus coeficientes pueden codificar una sucesión de conteo (una función generatriz)."
+          }
+        },
+        {
+          "term": {
+            "en": "Taylor and Maclaurin Series",
+            "es": "Series de Taylor y de Maclaurin"
+          },
+          "definition": {
+            "en": "The Taylor series of f about a is Σ f^(n)(a)/n! (x - a)^n: the power series whose derivatives at a all match f. A Maclaurin series is a Taylor series about 0, such as e^x = Σ x^n/n! and sin x = x - x³/3! + x⁵/5! - ... Truncating it gives the Taylor polynomial P_n, the best polynomial approximation near a.",
+            "es": "La serie de Taylor de f alrededor de a es Σ f^(n)(a)/n! (x - a)^n: la serie de potencias cuyas derivadas en a coinciden todas con las de f. Una serie de Maclaurin es una serie de Taylor alrededor de 0, como e^x = Σ x^n/n! y sen x = x - x³/3! + x⁵/5! - ... Truncarla da el polinomio de Taylor P_n, la mejor aproximación polinómica cerca de a."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Bounds and Approximating Functions",
+            "es": "Cotas de error y aproximación de funciones"
+          },
+          "definition": {
+            "en": "Lagrange's form of the remainder: f(x) - P_n(x) = f^(n+1)(c)/(n+1)! (x - a)^(n+1) for some c between a and x, so |error| ≤ M |x - a|^(n+1)/(n+1)! when |f^(n+1)| ≤ M. Libraries combine it with range reduction (shrinking x into a small interval using identities) to evaluate functions to full precision with short polynomials.",
+            "es": "La forma de Lagrange del resto: f(x) - P_n(x) = f^(n+1)(c)/(n+1)! (x - a)^(n+1) para algún c entre a y x, así que |error| ≤ M |x - a|^(n+1)/(n+1)! cuando |f^(n+1)| ≤ M. Las bibliotecas la combinan con la reducción de rango (llevar x a un intervalo pequeño usando identidades) para evaluar funciones con precisión completa usando polinomios cortos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 2, Chapter 5: Sequences and Series",
+            "es": "OpenStax Cálculo Volumen 2, Capítulo 5: Sucesiones y series (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-2/pages/5-introduction"
+        },
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 2, Chapter 6: Power Series",
+            "es": "OpenStax Cálculo Volumen 2, Capítulo 6: Series de potencias (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-2/pages/6-introduction"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Series and Sequences",
+            "es": "Paul's Online Notes: Series y sucesiones (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcII/SeriesIntro.aspx"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.01SC: Infinite Series",
+            "es": "MIT OpenCourseWare 18.01SC: Series infinitas (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A sequence has a_1 = 1 = L exactly, then moves away and only returns within ε = 0.001 of L for n ≥ 9124. What is the N in the definition of the limit?",
+            "es": "Una sucesión tiene a_1 = 1 = L exactamente, luego se aleja y solo vuelve a quedar a menos de ε = 0.001 de L para n ≥ 9124. ¿Cuál es el N de la definición de límite?"
+          },
+          "options": {
+            "en": [
+              "9124: the sequence must stay inside the band for every n ≥ N",
+              "1, because a_1 is already inside the band",
+              "0.001, the same as ε",
+              "There is no N because the sequence left the band"
+            ],
+            "es": [
+              "9124: la sucesión debe quedarse dentro de la franja para todo n ≥ N",
+              "1, porque a_1 ya está dentro de la franja",
+              "0.001, lo mismo que ε",
+              "No hay N porque la sucesión salió de la franja"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The definition asks for ALL n ≥ N. This is n^(1/n): a_1 = 1, it rises to about 1.44 at n = 3 and only creeps back within 0.001 of 1 from n = 9124. Leaving the band early does not matter; staying in it from some point on is what counts.",
+            "es": "La definición pide TODO n ≥ N. Es n^(1/n): a_1 = 1, sube a cerca de 1.44 en n = 3 y solo vuelve a menos de 0.001 de 1 desde n = 9124. Salir de la franja al principio no importa; lo que cuenta es quedarse en ella a partir de algún punto."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about Σ a_n is always true?",
+            "es": "¿Qué afirmación sobre Σ a_n es siempre verdadera?"
+          },
+          "options": {
+            "en": [
+              "If a_n > 0, the series diverges",
+              "If a_n tends to 0, the series converges",
+              "If the partial sums are still growing at n = 10^5, the series diverges",
+              "If a_n does not tend to 0, the series diverges"
+            ],
+            "es": [
+              "Si a_n > 0, la serie diverge",
+              "Si a_n tiende a 0, la serie converge",
+              "Si las sumas parciales siguen creciendo en n = 10^5, la serie diverge",
+              "Si a_n no tiende a 0, la serie diverge"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "That is the divergence test. Its converse is false (Σ 1/n), and growing partial sums prove nothing: Σ 1/n^1.1 converges to about 10.58 but is only near 7.4 after 100 000 terms.",
+            "es": "Ese es el criterio de divergencia. Su recíproco es falso (Σ 1/n), y unas sumas parciales que crecen no prueban nada: Σ 1/n^1.1 converge a cerca de 10.58 pero solo vale unos 7.4 tras 100 000 términos."
+          }
+        },
+        {
+          "question": {
+            "en": "For Σ n!/n^n the ratio |a_(n+1)/a_n| tends to what, and what follows?",
+            "es": "Para Σ n!/n^n el cociente |a_(n+1)/a_n| tiende a qué, y qué se concluye?"
+          },
+          "options": {
+            "en": [
+              "1, so the test is inconclusive",
+              "1/e ≈ 0.368, so the series converges",
+              "e, so the series diverges",
+              "0, so the series diverges"
+            ],
+            "es": [
+              "1, así que el criterio no concluye",
+              "1/e ≈ 0.368, así que la serie converge",
+              "e, así que la serie diverge",
+              "0, así que la serie diverge"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "a_(n+1)/a_n = (n+1)!/(n+1)^(n+1) · n^n/n! = (n/(n+1))^n = 1/(1 + 1/n)^n → 1/e < 1. The example prints 0.3697 at n = 100.",
+            "es": "a_(n+1)/a_n = (n+1)!/(n+1)^(n+1) · n^n/n! = (n/(n+1))^n = 1/(1 + 1/n)^n → 1/e < 1. El ejemplo imprime 0.3697 en n = 100."
+          }
+        },
+        {
+          "question": {
+            "en": "You sum Σ (-1)^(n+1)/n up to N = 100. How far can S_100 be from the true sum ln 2?",
+            "es": "Sumas Σ (-1)^(n+1)/n hasta N = 100. ¿Qué tan lejos puede estar S_100 de la suma verdadera ln 2?"
+          },
+          "options": {
+            "en": [
+              "At most 1/100²",
+              "At most 1/101",
+              "Exactly 0, alternating series are exact",
+              "It cannot be bounded without the exact sum"
+            ],
+            "es": [
+              "A lo sumo 1/100²",
+              "A lo sumo 1/101",
+              "Exactamente 0, las series alternantes son exactas",
+              "No se puede acotar sin la suma exacta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For an alternating series with terms decreasing to 0 the error is at most the first omitted term, here 1/101 ≈ 0.0099; the actual error is 0.00498, about half of it.",
+            "es": "En una serie alternante con términos que decrecen a 0 el error es a lo sumo el primer término omitido, aquí 1/101 ≈ 0.0099; el error real es 0.00498, cerca de la mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the radius of convergence of Σ x^n / 2^n?",
+            "es": "¿Cuál es el radio de convergencia de Σ x^n / 2^n?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "1/2",
+              "2",
+              "Infinite"
+            ],
+            "es": [
+              "1",
+              "1/2",
+              "2",
+              "Infinito"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It is the geometric series Σ (x/2)^n, which converges when |x/2| < 1, i.e. |x| < 2. The ratio of coefficients |c_n/c_(n+1)| = 2^(n+1)/2^n = 2 says the same.",
+            "es": "Es la serie geométrica Σ (x/2)^n, que converge cuando |x/2| < 1, es decir |x| < 2. El cociente de coeficientes |c_n/c_(n+1)| = 2^(n+1)/2^n = 2 dice lo mismo."
+          }
+        },
+        {
+          "question": {
+            "en": "The Taylor series of ln x about 1 is evaluated at x = 2.5 with 5 and then 20 terms. What happens?",
+            "es": "La serie de Taylor de ln x alrededor de 1 se evalúa en x = 2.5 con 5 y luego con 20 términos. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "20 terms is much worse: 2.5 is outside the radius of convergence 1",
+              "20 terms is much better, as always",
+              "Both are exact because ln is smooth",
+              "Python raises an error for x > 2"
+            ],
+            "es": [
+              "Con 20 términos es mucho peor: 2.5 está fuera del radio de convergencia 1",
+              "Con 20 términos es mucho mejor, como siempre",
+              "Ambas son exactas porque ln es suave",
+              "Python lanza un error para x > 2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The series in (x - 1) has radius 1 (ln has a singularity at 0, distance 1 from the centre), so at |x - 1| = 1.5 the terms grow and the partial sums swing wildly: the example prints -96.8 for 20 terms.",
+            "es": "La serie en (x - 1) tiene radio 1 (ln tiene una singularidad en 0, a distancia 1 del centro), así que en |x - 1| = 1.5 los términos crecen y las sumas parciales oscilan sin control: el ejemplo imprime -96.8 con 20 términos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Lagrange bound applies to the degree-n Maclaurin polynomial of e^x at x = 1?",
+            "es": "¿Qué cota de Lagrange aplica al polinomio de Maclaurin de grado n de e^x en x = 1?"
+          },
+          "options": {
+            "en": [
+              "e^(n+1)",
+              "1/n",
+              "1/(n+1)",
+              "e/(n+1)! (or 3/(n+1)!)"
+            ],
+            "es": [
+              "e^(n+1)",
+              "1/n",
+              "1/(n+1)",
+              "e/(n+1)! (o 3/(n+1)!)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Every derivative of e^x is e^x, which is at most e < 3 on [0, 1], and |x - 0|^(n+1) = 1. So the error is at most e/(n+1)!; the example checks the real error sits below 3/(n+1)! for n = 2..12.",
+            "es": "Toda derivada de e^x es e^x, que en [0, 1] es a lo sumo e < 3, y |x - 0|^(n+1) = 1. Así que el error es a lo sumo e/(n+1)!; el ejemplo comprueba que el error real queda por debajo de 3/(n+1)! para n = 2..12."
+          }
+        },
+        {
+          "question": {
+            "en": "Summing the raw sine series at x = 30 in floats gives -0.988004 instead of -0.988032. Why?",
+            "es": "Sumar en flotantes la serie de seno sin reducir en x = 30 da -0.988004 en vez de -0.988032. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Terms as large as 10^11 cancel each other and their rounding errors survive",
+              "The series diverges at x = 30",
+              "60 terms are not enough for any x",
+              "math.sin is wrong for large x"
+            ],
+            "es": [
+              "Términos de hasta 10^11 se cancelan entre sí y sus errores de redondeo sobreviven",
+              "La serie diverge en x = 30",
+              "60 términos no alcanzan para ningún x",
+              "math.sin está mal para x grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The series converges for every x, but the largest term 30^29/29! ≈ 7.8·10^11 carries an absolute rounding error near 10^-4, which no later cancellation can remove. Range reduction to |r| ≤ π/4 keeps all terms below 1.",
+            "es": "La serie converge para todo x, pero el término más grande 30^29/29! ≈ 7.8·10^11 arrastra un error de redondeo absoluto cercano a 10^-4, que ninguna cancelación posterior elimina. La reducción de rango a |r| ≤ π/4 mantiene todos los términos por debajo de 1."
+          }
+        }
+      ]
+    },
+    "calc-multivariable": {
+      "minutes": 130,
+      "prerequisites": [
+        "calc-optimisation",
+        "calc-integrals",
+        "la-matrices"
+      ],
+      "whyItMatters": {
+        "en": "Almost nothing interesting in computing depends on one variable. A neural network's loss depends on millions of weights, a game terrain's height on x and y, a robot's hand position on every joint angle, a pricing model on many inputs at once, and a probability on several random variables. Multivariable calculus is the language for all of them: partial derivatives measure the effect of one input with the others held fixed, the gradient collects them into the direction of steepest increase (the direction gradient descent walks against), Jacobian matrices carry derivatives through compositions of vector functions (which is exactly what backpropagation and robot kinematics compute), Lagrange multipliers optimise under constraints such as a budget or a fixed surface area, and double integrals compute areas, masses and probabilities over regions. This module turns each idea into code you can check numerically, so the formulas stop being symbols and become tools.",
+        "es": "Casi nada interesante en computación depende de una sola variable. La pérdida de una red neuronal depende de millones de pesos, la altura del terreno de un juego de x y de y, la posición de la mano de un robot de cada ángulo de sus articulaciones, un modelo de precios de muchas entradas a la vez, y una probabilidad de varias variables aleatorias. El cálculo multivariable es el lenguaje de todos ellos: las derivadas parciales miden el efecto de una entrada con las demás fijas, el gradiente las reúne en la dirección de mayor aumento (la dirección contra la que camina el descenso de gradiente), las matrices jacobianas llevan las derivadas a través de composiciones de funciones vectoriales (que es justo lo que calculan la retropropagación y la cinemática de robots), los multiplicadores de Lagrange optimizan bajo restricciones como un presupuesto o un área fija, y las integrales dobles calculan áreas, masas y probabilidades sobre regiones. Este módulo convierte cada idea en código que puedes comprobar numéricamente, para que las fórmulas dejen de ser símbolos y se vuelvan herramientas."
+      },
+      "objectives": {
+        "en": [
+          "Compute partial derivatives by hand and by central differences, interpret them as slopes of slices of a surface, and check that mixed partials agree.",
+          "Compute the gradient and directional derivatives, explain why the gradient is the direction of steepest ascent and is perpendicular to level curves, and use it to climb or descend.",
+          "Build Jacobian matrices, apply the multivariable chain rule as a matrix product, use the Jacobian determinant for change of variables, and solve a 2D system with Newton's method.",
+          "Find and classify critical points with the Hessian (second derivative) test, and solve constrained problems with Lagrange multipliers, interpreting λ as the marginal value of the constraint.",
+          "Evaluate double integrals as iterated integrals over rectangles and curved regions, switch to polar coordinates with the factor r, and compare grid rules with Monte Carlo."
+        ],
+        "es": [
+          "Calcular derivadas parciales a mano y con diferencias centrales, interpretarlas como pendientes de cortes de una superficie y comprobar que las parciales mixtas coinciden.",
+          "Calcular el gradiente y las derivadas direccionales, explicar por qué el gradiente es la dirección de mayor ascenso y es perpendicular a las curvas de nivel, y usarlo para subir o bajar.",
+          "Construir matrices jacobianas, aplicar la regla de la cadena multivariable como un producto de matrices, usar el determinante jacobiano para cambios de variable y resolver un sistema 2D con el método de Newton.",
+          "Encontrar y clasificar puntos críticos con el criterio de la hessiana (segunda derivada), y resolver problemas con restricciones mediante multiplicadores de Lagrange, interpretando λ como el valor marginal de la restricción.",
+          "Evaluar integrales dobles como integrales iteradas sobre rectángulos y regiones curvas, pasar a coordenadas polares con el factor r y comparar reglas de cuadrícula con Monte Carlo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Derivatives, the chain rule, critical points, Newton's method and gradient descent in one variable (earlier modules of this course)",
+          "Matrix multiplication and 2×2 determinants (Linear Algebra: Matrices and Transformations)",
+          "Python functions of several arguments, lambdas and nested loops"
+        ],
+        "es": [
+          "Derivadas, la regla de la cadena, puntos críticos, el método de Newton y el descenso de gradiente en una variable (módulos anteriores de este curso)",
+          "Multiplicación de matrices y determinantes de 2×2 (Álgebra lineal: Matrices y transformaciones)",
+          "Funciones de Python de varios argumentos, lambdas y ciclos anidados"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "∂f/∂x is the ordinary derivative in x with every other variable frozen. For smooth f the mixed partials agree: f_xy = f_yx.",
+          "∇f = (f_x, f_y) points uphill; D_u f = ∇f · u for a unit vector u, largest (= |∇f|) along ∇f, zero along the level curve, which is perpendicular to ∇f.",
+          "Chain rule: J(F ∘ G)(p) = J_F(G(p)) · J_G(p). The Jacobian determinant is the local area scale factor (r for polar coordinates). Newton in n dimensions solves J d = -F.",
+          "At a critical point, D = f_xx f_yy - f_xy²: D > 0 and f_xx > 0 minimum, D > 0 and f_xx < 0 maximum, D < 0 saddle, D = 0 no conclusion. With a constraint g = c, solve ∇f = λ ∇g; λ ≈ change in the optimum per unit of c.",
+          "∬ f dA = ∫ (∫ f dy) dx (Fubini); inner limits may depend on x. In polar coordinates dA = r dr dθ. Grid rules converge like h² for smooth f; Monte Carlo like 1/√N whatever the shape."
+        ],
+        "es": [
+          "∂f/∂x es la derivada ordinaria en x con todas las demás variables congeladas. Para f suave las parciales mixtas coinciden: f_xy = f_yx.",
+          "∇f = (f_x, f_y) apunta cuesta arriba; D_u f = ∇f · u para un vector unitario u, máxima (= |∇f|) en la dirección de ∇f y cero a lo largo de la curva de nivel, que es perpendicular a ∇f.",
+          "Regla de la cadena: J(F ∘ G)(p) = J_F(G(p)) · J_G(p). El determinante jacobiano es el factor local de escala de áreas (r en coordenadas polares). Newton en n dimensiones resuelve J d = -F.",
+          "En un punto crítico, D = f_xx f_yy - f_xy²: D > 0 y f_xx > 0 mínimo, D > 0 y f_xx < 0 máximo, D < 0 punto silla, D = 0 sin conclusión. Con una restricción g = c, resuelve ∇f = λ ∇g; λ ≈ cambio del óptimo por unidad de c.",
+          "∬ f dA = ∫ (∫ f dy) dx (Fubini); los límites interiores pueden depender de x. En polares dA = r dr dθ. Las reglas de cuadrícula convergen como h² para f suave; Monte Carlo como 1/√N sea cual sea la forma."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting to normalise the direction vector before computing a directional derivative, which scales the answer by the vector's length.",
+          "Classifying a critical point from f_xx and f_yy alone: x² + 4xy + y² has both positive and is still a saddle, because the cross term f_xy makes D negative.",
+          "Setting ∇f = 0 in a constrained problem: the optimum on the constraint is usually NOT a critical point of f; the condition is ∇f parallel to ∇g.",
+          "Dropping the Jacobian factor when changing variables in a double integral (dA = r dr dθ, not dr dθ), or swapping the order of integration without rewriting the limits of a non-rectangular region."
+        ],
+        "es": [
+          "Olvidar normalizar el vector de dirección antes de calcular una derivada direccional, lo que escala la respuesta por la longitud del vector.",
+          "Clasificar un punto crítico solo con f_xx y f_yy: x² + 4xy + y² tiene ambas positivas y aun así es un punto silla, porque el término cruzado f_xy hace negativo a D.",
+          "Igualar ∇f = 0 en un problema con restricción: el óptimo sobre la restricción casi nunca es un punto crítico de f; la condición es que ∇f sea paralelo a ∇g.",
+          "Olvidar el factor jacobiano al cambiar de variables en una integral doble (dA = r dr dθ, no dr dθ), o intercambiar el orden de integración sin reescribir los límites de una región no rectangular."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for f(x, y) = x³y - 2xy² + e^(xy), compute f_x, f_y, f_xy and f_yx by hand and check all four at (1, -1) with central differences.",
+          "Core: on the terrain from the gradient example, find the direction of steepest descent at (2, -1), the rate of change walking north-west, and a direction in which the height does not change; check each numerically.",
+          "Core: for spherical coordinates (ρ, θ, φ) → (ρ sin φ cos θ, ρ sin φ sin θ, ρ cos φ), compute the 3×3 Jacobian numerically at a point and confirm that its determinant equals ρ² sin φ.",
+          "Core: a rectangular box with no lid must hold 32 litres. Minimise the material with Lagrange multipliers, verify with a grid search, and use λ to predict how much extra material 1 more litre needs.",
+          "Stretch: estimate the volume of the unit ball as a double integral of 2√(1 - x² - y²) over the disc, with a Cartesian grid, in polar coordinates and by seeded Monte Carlo; compare the errors with 4π/3 as the work grows."
+        ],
+        "es": [
+          "Calentamiento: para f(x, y) = x³y - 2xy² + e^(xy), calcula a mano f_x, f_y, f_xy y f_yx, y comprueba las cuatro en (1, -1) con diferencias centrales.",
+          "Núcleo: en el terreno del ejemplo del gradiente, encuentra la dirección de mayor descenso en (2, -1), la tasa de cambio caminando hacia el noroeste y una dirección en la que la altura no cambia; compruébalas numéricamente.",
+          "Núcleo: para las coordenadas esféricas (ρ, θ, φ) → (ρ sen φ cos θ, ρ sen φ sen θ, ρ cos φ), calcula numéricamente la jacobiana de 3×3 en un punto y confirma que su determinante es ρ² sen φ.",
+          "Núcleo: una caja rectangular sin tapa debe contener 32 litros. Minimiza el material con multiplicadores de Lagrange, verifícalo con una búsqueda en cuadrícula y usa λ para predecir cuánto material extra necesita 1 litro más.",
+          "Extensión: estima el volumen de la bola unitaria como la integral doble de 2√(1 - x² - y²) sobre el disco, con una cuadrícula cartesiana, en coordenadas polares y por Monte Carlo con semilla; compara los errores con 4π/3 a medida que crece el trabajo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the directional derivative largest in the direction of the gradient? Use D_u f = |∇f| |u| cos θ.",
+          "Why must the chain rule for vector functions be a matrix PRODUCT, and why does the order of the two Jacobians matter?",
+          "At the constrained optimum of the server-budget problem, why are the two components of ∇T equal, and what does their common value λ = 1.6 tell the person who sets the budget?",
+          "A Monte Carlo estimate with 10 000 points has error about 0.005. Roughly how many points do you need for 0.0005, and why do grid rules not suffer from the same slow rate on smooth integrands?"
+        ],
+        "es": [
+          "¿Por qué la derivada direccional es máxima en la dirección del gradiente? Usa D_u f = |∇f| |u| cos θ.",
+          "¿Por qué la regla de la cadena para funciones vectoriales debe ser un PRODUCTO de matrices, y por qué importa el orden de las dos jacobianas?",
+          "En el óptimo con restricción del problema del presupuesto de servidores, ¿por qué las dos componentes de ∇T son iguales, y qué le dice su valor común λ = 1.6 a quien fija el presupuesto?",
+          "Una estimación de Monte Carlo con 10 000 puntos tiene un error de alrededor de 0.005. ¿Cuántos puntos necesitas aproximadamente para 0.0005, y por qué las reglas de cuadrícula no sufren la misma tasa lenta con integrandos suaves?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Partial Derivatives",
+            "es": "Derivadas parciales"
+          },
+          "definition": {
+            "en": "The partial derivative ∂f/∂x of f(x, y, ...) is the rate of change of f when only x changes and every other variable is held fixed: the slope of the slice of the graph in the x-direction. Second partials include the mixed ones f_xy and f_yx, which are equal whenever they are continuous (Clairaut's theorem).",
+            "es": "La derivada parcial ∂f/∂x de f(x, y, ...) es la tasa de cambio de f cuando solo cambia x y todas las demás variables se mantienen fijas: la pendiente del corte de la gráfica en la dirección x. Las segundas parciales incluyen las mixtas f_xy y f_yx, que son iguales siempre que sean continuas (teorema de Clairaut)."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradients and Directional Derivatives",
+            "es": "Gradientes y derivadas direccionales"
+          },
+          "definition": {
+            "en": "The gradient ∇f is the vector of all partial derivatives. The directional derivative in the direction of a unit vector u is D_u f = ∇f · u. It is largest, equal to |∇f|, when u points along ∇f (steepest ascent), most negative along -∇f, and zero along level curves, so ∇f is perpendicular to the level curves.",
+            "es": "El gradiente ∇f es el vector de todas las derivadas parciales. La derivada direccional en la dirección de un vector unitario u es D_u f = ∇f · u. Es máxima, igual a |∇f|, cuando u apunta como ∇f (mayor ascenso), mínima en la dirección -∇f, y cero a lo largo de las curvas de nivel, así que ∇f es perpendicular a las curvas de nivel."
+          }
+        },
+        {
+          "term": {
+            "en": "The Multivariable Chain Rule and Jacobians",
+            "es": "La regla de la cadena multivariable y las jacobianas"
+          },
+          "definition": {
+            "en": "The Jacobian of F: Rⁿ → Rᵐ is the m×n matrix of partial derivatives ∂F_i/∂x_j, the best linear approximation of F near a point. The chain rule says J(F ∘ G) = J_F(G(p)) · J_G(p). For a change of variables the absolute value of the Jacobian determinant is the local area or volume scale factor.",
+            "es": "La jacobiana de F: Rⁿ → Rᵐ es la matriz de m×n de derivadas parciales ∂F_i/∂x_j, la mejor aproximación lineal de F cerca de un punto. La regla de la cadena dice J(F ∘ G) = J_F(G(p)) · J_G(p). En un cambio de variables, el valor absoluto del determinante jacobiano es el factor local de escala de áreas o volúmenes."
+          }
+        },
+        {
+          "term": {
+            "en": "Constrained Optimisation and Lagrange Multipliers",
+            "es": "Optimización con restricciones y multiplicadores de Lagrange"
+          },
+          "definition": {
+            "en": "Unconstrained extrema occur where ∇f = 0 and are classified with the Hessian (second derivative) test. To optimise f subject to g = c, look for points where ∇f = λ ∇g and g = c: there the level curve of f is tangent to the constraint. The multiplier λ is the rate at which the optimal value changes as c changes.",
+            "es": "Los extremos sin restricción ocurren donde ∇f = 0 y se clasifican con el criterio de la hessiana (segunda derivada). Para optimizar f sujeta a g = c, busca puntos donde ∇f = λ ∇g y g = c: ahí la curva de nivel de f es tangente a la restricción. El multiplicador λ es la tasa a la que cambia el valor óptimo cuando cambia c."
+          }
+        },
+        {
+          "term": {
+            "en": "Double Integrals",
+            "es": "Integrales dobles"
+          },
+          "definition": {
+            "en": "∬ over R of f(x, y) dA is the limit of sums of f times small areas: the volume under the surface, or the total mass or probability over the region. By Fubini's theorem it can be computed as an iterated integral, one variable at a time, with inner limits that may depend on the outer variable. In polar coordinates dA = r dr dθ.",
+            "es": "∬ sobre R de f(x, y) dA es el límite de sumas de f por áreas pequeñas: el volumen bajo la superficie, o la masa o probabilidad total sobre la región. Por el teorema de Fubini se calcula como una integral iterada, una variable a la vez, con límites interiores que pueden depender de la variable exterior. En coordenadas polares dA = r dr dθ."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 3, Chapter 4: Differentiation of Functions of Several Variables",
+            "es": "OpenStax Cálculo Volumen 3, Capítulo 4: Derivación de funciones de varias variables (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-3/pages/4-introduction"
+        },
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 3, Chapter 5: Multiple Integration",
+            "es": "OpenStax Cálculo Volumen 3, Capítulo 5: Integración múltiple (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-3/pages/5-introduction"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.02SC Multivariable Calculus",
+            "es": "MIT OpenCourseWare 18.02SC Cálculo multivariable (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Lagrange Multipliers",
+            "es": "Paul's Online Notes: Multiplicadores de Lagrange (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcIII/LagrangeMultipliers.aspx"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For f(x, y) = x²y + 3y, what is ∂f/∂x at (2, 5)?",
+            "es": "Para f(x, y) = x²y + 3y, ¿cuánto vale ∂f/∂x en (2, 5)?"
+          },
+          "options": {
+            "en": [
+              "20",
+              "4",
+              "7",
+              "23"
+            ],
+            "es": [
+              "20",
+              "4",
+              "7",
+              "23"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Treat y as a constant: ∂f/∂x = 2xy, which is 2·2·5 = 20. The term 3y does not depend on x, so it disappears. 7 would be ∂f/∂y = x² + 3 at that point.",
+            "es": "Trata y como una constante: ∂f/∂x = 2xy, que vale 2·2·5 = 20. El término 3y no depende de x, así que desaparece. 7 sería ∂f/∂y = x² + 3 en ese punto."
+          }
+        },
+        {
+          "question": {
+            "en": "∇f(p) = (3, 4). What is the directional derivative at p in the direction of the vector (1, 0)? And what is the largest possible one?",
+            "es": "∇f(p) = (3, 4). ¿Cuál es la derivada direccional en p en la dirección del vector (1, 0)? ¿Y cuál es la mayor posible?"
+          },
+          "options": {
+            "en": [
+              "3, and the largest is 7",
+              "4, and the largest is 7",
+              "5, and the largest is 5",
+              "3, and the largest is 5"
+            ],
+            "es": [
+              "3, y la mayor es 7",
+              "4, y la mayor es 7",
+              "5, y la mayor es 5",
+              "3, y la mayor es 5"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "D_u f = ∇f · u = (3, 4)·(1, 0) = 3. The maximum is |∇f| = √(9 + 16) = 5, reached in the direction (3, 4)/5. Adding the components (7) is not a length.",
+            "es": "D_u f = ∇f · u = (3, 4)·(1, 0) = 3. El máximo es |∇f| = √(9 + 16) = 5, alcanzado en la dirección (3, 4)/5. Sumar las componentes (7) no da una longitud."
+          }
+        },
+        {
+          "question": {
+            "en": "How is the gradient related to the contour line (level curve) through the same point?",
+            "es": "¿Cómo se relaciona el gradiente con la curva de nivel que pasa por el mismo punto?"
+          },
+          "options": {
+            "en": [
+              "It is perpendicular to it",
+              "It is tangent to it",
+              "It points along the contour towards higher values",
+              "There is no fixed relation"
+            ],
+            "es": [
+              "Es perpendicular a ella",
+              "Es tangente a ella",
+              "Apunta a lo largo de la curva hacia valores mayores",
+              "No hay una relación fija"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Along the contour f does not change, so D_u f = ∇f · u = 0 for the tangent direction u: the dot product is zero exactly when the vectors are perpendicular. The example shows the height change along the contour shrinking like t².",
+            "es": "A lo largo de la curva de nivel f no cambia, así que D_u f = ∇f · u = 0 para la dirección tangente u: el producto punto es cero justo cuando los vectores son perpendiculares. El ejemplo muestra que el cambio de altura a lo largo de la curva se reduce como t²."
+          }
+        },
+        {
+          "question": {
+            "en": "G: R² → R² and F: R² → R³. What is the shape of the Jacobian of F ∘ G, and how is it computed?",
+            "es": "G: R² → R² y F: R² → R³. ¿Qué forma tiene la jacobiana de F ∘ G y cómo se calcula?"
+          },
+          "options": {
+            "en": [
+              "3×2, as J_F(p) times J_G(p)",
+              "2×3, as J_G(p) times J_F(G(p))",
+              "3×2, as J_F(G(p)) times J_G(p)",
+              "2×2, as the sum J_F + J_G"
+            ],
+            "es": [
+              "3×2, como J_F(p) por J_G(p)",
+              "2×3, como J_G(p) por J_F(G(p))",
+              "3×2, como J_F(G(p)) por J_G(p)",
+              "2×2, como la suma J_F + J_G"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The composite maps R² to R³, so its Jacobian is 3×2: (3×2)·(2×2). F's Jacobian must be evaluated where F is applied, at G(p), not at p; that is the multivariable version of f'(g(x))·g'(x).",
+            "es": "La composición va de R² a R³, así que su jacobiana es de 3×2: (3×2)·(2×2). La jacobiana de F debe evaluarse donde se aplica F, en G(p), no en p; es la versión multivariable de f'(g(x))·g'(x)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a small polar 'rectangle' dr by dθ have area r dr dθ?",
+            "es": "¿Por qué un pequeño 'rectángulo' polar de dr por dθ tiene área r dr dθ?"
+          },
+          "options": {
+            "en": [
+              "It does not; the area is dr dθ",
+              "Because r is always 1 on the unit circle",
+              "Because dr and dθ have different units",
+              "Its arc side has length r dθ; equivalently the Jacobian determinant of (r, θ) → (x, y) is r"
+            ],
+            "es": [
+              "No es así; el área es dr dθ",
+              "Porque r siempre es 1 en el círculo unitario",
+              "Porque dr y dθ tienen unidades distintas",
+              "Su lado en arco mide r dθ; dicho de otro modo, el determinante jacobiano de (r, θ) → (x, y) es r"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "An angle dθ sweeps an arc of length r dθ at radius r, so far-out boxes are bigger. det [[cos θ, -r sin θ], [sin θ, r cos θ]] = r says the same, and the example integrates r over [0, 1] × [0, 2π] to get π.",
+            "es": "Un ángulo dθ barre un arco de longitud r dθ a radio r, así que las cajas lejanas son más grandes. det [[cos θ, -r sen θ], [sen θ, r cos θ]] = r dice lo mismo, y el ejemplo integra r sobre [0, 1] × [0, 2π] para obtener π."
+          }
+        },
+        {
+          "question": {
+            "en": "At a critical point f_xx = 2, f_yy = 2 and f_xy = 4. What is it?",
+            "es": "En un punto crítico f_xx = 2, f_yy = 2 y f_xy = 4. ¿Qué es?"
+          },
+          "options": {
+            "en": [
+              "A minimum, because f_xx > 0 and f_yy > 0",
+              "A saddle point, because D = 4 - 16 < 0",
+              "A maximum, because f_xy > f_xx",
+              "The test is inconclusive"
+            ],
+            "es": [
+              "Un mínimo, porque f_xx > 0 y f_yy > 0",
+              "Un punto silla, porque D = 4 - 16 < 0",
+              "Un máximo, porque f_xy > f_xx",
+              "El criterio no concluye"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is x² + 4xy + y² at the origin. Along y = -x it equals -2x², so it goes down in that direction while going up along the axes. The cross term matters, which is why the test uses D, not just the pure second derivatives.",
+            "es": "Es x² + 4xy + y² en el origen. A lo largo de y = -x vale -2x², así que baja en esa dirección mientras sube a lo largo de los ejes. El término cruzado importa, y por eso el criterio usa D y no solo las segundas derivadas puras."
+          }
+        },
+        {
+          "question": {
+            "en": "You maximise f(x, y) subject to g(x, y) = c and find λ = 1.6 at the optimum. What does λ mean?",
+            "es": "Maximizas f(x, y) sujeta a g(x, y) = c y encuentras λ = 1.6 en el óptimo. ¿Qué significa λ?"
+          },
+          "options": {
+            "en": [
+              "The constraint is violated by 1.6",
+              "The optimum is 1.6 times the constraint",
+              "Raising c by a small amount δ raises the best value of f by about 1.6 δ",
+              "f increases by 1.6 per unit of x"
+            ],
+            "es": [
+              "La restricción se viola por 1.6",
+              "El óptimo es 1.6 veces la restricción",
+              "Subir c una cantidad pequeña δ sube el mejor valor de f en unos 1.6 δ",
+              "f aumenta 1.6 por cada unidad de x"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "λ = d(optimal f)/dc, the 'shadow price' of the constraint. In the main program one more server (budget 8 → 9) adds 1.525 to the throughput, and λ at budget 8.5 is 1.524.",
+            "es": "λ = d(f óptima)/dc, el 'precio sombra' de la restricción. En el programa principal un servidor más (presupuesto 8 → 9) suma 1.525 al rendimiento, y λ con presupuesto 8.5 es 1.524."
+          }
+        },
+        {
+          "question": {
+            "en": "What is ∫ from 0 to 1 ∫ from 0 to x of (x + y) dy dx?",
+            "es": "¿Cuánto vale ∫ de 0 a 1 ∫ de 0 a x de (x + y) dy dx?"
+          },
+          "options": {
+            "en": [
+              "1/2",
+              "1",
+              "3/2",
+              "1/3"
+            ],
+            "es": [
+              "1/2",
+              "1",
+              "3/2",
+              "1/3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Inner integral in y from 0 to x: xy + y²/2 evaluated gives x² + x²/2 = 3x²/2. Then ∫ from 0 to 1 of 3x²/2 dx = 1/2. The region is the triangle 0 ≤ y ≤ x ≤ 1, which is why the inner upper limit is x.",
+            "es": "Integral interior en y de 0 a x: xy + y²/2 evaluada da x² + x²/2 = 3x²/2. Luego ∫ de 0 a 1 de 3x²/2 dx = 1/2. La región es el triángulo 0 ≤ y ≤ x ≤ 1, y por eso el límite superior interior es x."
+          }
+        }
+      ]
+    },
+    "calc-differential-equations": {
+      "minutes": 130,
+      "prerequisites": [
+        "calc-integration-techniques",
+        "calc-multivariable"
+      ],
+      "whyItMatters": {
+        "en": "Most models of the world are written as rates: how fast a population grows, how quickly a drink cools, how an infection spreads, how a ball moves under gravity, how a loss decreases during training. A differential equation states the rate; solving it predicts the future. Some equations can be solved on paper with the techniques of this course (separation of variables, partial fractions, integrating factors), and those closed forms give the insight: doubling times, half-lives, carrying capacities, herd immunity thresholds. Most cannot, and then a numerical solver steps forward in time, which is what every physics engine, circuit simulator, climate model and epidemic dashboard does. Choosing the solver and the step size, knowing its error order and its stability limit, and reading the qualitative picture (equilibria, phase portraits) are core skills for anyone who simulates anything. The module closes the course by showing that gradient descent is itself the Euler method for an ODE and that backpropagation is the chain rule organised on a graph.",
+        "es": "La mayoría de los modelos del mundo se escriben como tasas: qué tan rápido crece una población, qué tan rápido se enfría una bebida, cómo se propaga una infección, cómo se mueve una pelota bajo la gravedad, cómo baja una pérdida durante el entrenamiento. Una ecuación diferencial enuncia la tasa; resolverla predice el futuro. Algunas ecuaciones se resuelven en papel con las técnicas de este curso (separación de variables, fracciones parciales, factores integrantes), y esas fórmulas cerradas dan la intuición: tiempos de duplicación, vidas medias, capacidades de carga, umbrales de inmunidad de rebaño. La mayoría no se puede, y entonces un método numérico avanza paso a paso en el tiempo, que es lo que hace cada motor de física, simulador de circuitos, modelo climático y tablero de epidemias. Elegir el método y el tamaño de paso, conocer su orden de error y su límite de estabilidad, y leer el panorama cualitativo (equilibrios, retratos de fase) son habilidades centrales para cualquiera que simule algo. El módulo cierra el curso mostrando que el descenso de gradiente es en sí el método de Euler para una EDO y que la retropropagación es la regla de la cadena organizada sobre un grafo."
+      },
+      "objectives": {
+        "en": [
+          "Read a first-order ODE as a slope field, verify a proposed solution by substitution, and find and classify the equilibria of an autonomous equation.",
+          "Solve separable and linear first-order equations on paper (exponential growth, Newton's cooling, logistic growth, integrating factors) and fit their parameters to data.",
+          "Implement Euler, midpoint and RK4, measure their orders of accuracy experimentally, and explain stiffness and the stability limit of explicit methods.",
+          "Turn a second-order equation into a first-order system, classify linear systems by trace and determinant, and simulate and plot a nonlinear phase portrait with a conserved quantity.",
+          "Explain gradient descent as Euler's method on the gradient flow, implement reverse-mode automatic differentiation, and build and analyse an SIR epidemic model."
+        ],
+        "es": [
+          "Leer una EDO de primer orden como un campo de pendientes, verificar una solución propuesta por sustitución, y encontrar y clasificar los equilibrios de una ecuación autónoma.",
+          "Resolver en papel ecuaciones de primer orden separables y lineales (crecimiento exponencial, enfriamiento de Newton, crecimiento logístico, factores integrantes) y ajustar sus parámetros a datos.",
+          "Implementar Euler, punto medio y RK4, medir experimentalmente sus órdenes de precisión y explicar la rigidez y el límite de estabilidad de los métodos explícitos.",
+          "Convertir una ecuación de segundo orden en un sistema de primer orden, clasificar sistemas lineales por traza y determinante, y simular y dibujar un retrato de fase no lineal con una cantidad conservada.",
+          "Explicar el descenso de gradiente como el método de Euler sobre el flujo de gradiente, implementar la diferenciación automática en modo inverso, y construir y analizar un modelo epidémico SIR."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Integration techniques (substitution, partial fractions) and Taylor series (earlier modules of this course)",
+          "Gradients, Jacobians and the chain rule in several variables (Multivariable Calculus module)",
+          "Python classes, lists of floats and loops over time steps"
+        ],
+        "es": [
+          "Técnicas de integración (sustitución, fracciones parciales) y series de Taylor (módulos anteriores de este curso)",
+          "Gradientes, jacobianas y la regla de la cadena en varias variables (módulo Cálculo multivariable)",
+          "Clases de Python, listas de flotantes y ciclos sobre pasos de tiempo"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "y' = f(t, y) assigns a slope to every point; solutions are curves tangent to it. Equilibria of y' = g(y) are zeros of g; one is stable when g changes from + to - across it.",
+          "Separable: dy/g(y) = f(t) dt, integrate both sides. Linear: multiply y' + p y = q by e^(∫p) to get (e^(∫p) y)' = e^(∫p) q. Growth y0 e^(kt), cooling Ta + (T0 - Ta) e^(-kt), logistic K/(1 + A e^(-rt)).",
+          "Euler has global error ~h, midpoint ~h², RK4 ~h⁴: halving h divides the error by 2, 4, 16. Explicit Euler on y' = -λy is stable only if |1 - λh| ≤ 1, i.e. h ≤ 2/λ.",
+          "A linear system y' = Ay: det < 0 saddle; det > 0 with tr² < 4 det spiral (centre if tr = 0), otherwise node; stable when tr < 0. Conserved quantities test a nonlinear solver.",
+          "Gradient descent x ← x - lr ∇f is Euler with step lr on x' = -∇f, so lr has a stability limit (2/a for f = a x²/2). Backprop = the chain rule applied once per node, outputs to inputs."
+        ],
+        "es": [
+          "y' = f(t, y) asigna una pendiente a cada punto; las soluciones son curvas tangentes a ella. Los equilibrios de y' = g(y) son los ceros de g; uno es estable cuando g pasa de + a - al cruzarlo.",
+          "Separable: dy/g(y) = f(t) dt, integra ambos lados. Lineal: multiplica y' + p y = q por e^(∫p) para obtener (e^(∫p) y)' = e^(∫p) q. Crecimiento y0 e^(kt), enfriamiento Ta + (T0 - Ta) e^(-kt), logístico K/(1 + A e^(-rt)).",
+          "Euler tiene error global ~h, el punto medio ~h², RK4 ~h⁴: reducir h a la mitad divide el error entre 2, 4 y 16. Euler explícito en y' = -λy es estable solo si |1 - λh| ≤ 1, es decir h ≤ 2/λ.",
+          "Un sistema lineal y' = Ay: det < 0 punto silla; det > 0 con tr² < 4 det espiral (centro si tr = 0), si no nodo; estable cuando tr < 0. Las cantidades conservadas sirven para probar un método numérico no lineal.",
+          "El descenso de gradiente x ← x - lr ∇f es Euler con paso lr sobre x' = -∇f, así que lr tiene un límite de estabilidad (2/a para f = a x²/2). Retropropagación = la regla de la cadena aplicada una vez por nodo, de las salidas a las entradas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting a simulation because it 'looks smooth' without halving the step and checking that the answer changes by the expected factor.",
+          "Using explicit Euler on a stiff or oscillating problem (y' = -50y, a frictionless spring): it explodes or gains energy, which is a property of the method, not of the model.",
+          "Dividing by g(y) when separating variables and silently losing the equilibrium solutions where g(y) = 0.",
+          "Reading the peak of an epidemic only from daily samples, or confusing the herd-immunity threshold 1 - 1/R0 with the final size, which overshoots it."
+        ],
+        "es": [
+          "Confiar en una simulación porque 'se ve suave' sin reducir el paso a la mitad y comprobar que la respuesta cambia por el factor esperado.",
+          "Usar Euler explícito en un problema rígido u oscilante (y' = -50y, un resorte sin fricción): explota o gana energía, y eso es una propiedad del método, no del modelo.",
+          "Dividir entre g(y) al separar variables y perder en silencio las soluciones de equilibrio donde g(y) = 0.",
+          "Leer el pico de una epidemia solo con muestras diarias, o confundir el umbral de inmunidad de rebaño 1 - 1/R0 con el tamaño final, que lo sobrepasa."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: sketch by hand the slope field of y' = t - y on [0, 3] × [-1, 3], guess the straight-line solution, and confirm it and the general solution y = t - 1 + C e^(-t) with the `field` helper.",
+          "Core: a server's queue drains at a rate proportional to its length, and 1200 jobs fall to 300 in 10 minutes. Model it, find the rate, predict when fewer than 10 jobs remain, and check with RK4.",
+          "Core: solve y' + y/t = t² for t > 0 with y(1) = 1 using an integrating factor, then measure the error of Euler, midpoint and RK4 at t = 2 for n = 10, 20, 40 and report the ratios.",
+          "Core: write the damped spring x'' + c x' + 4x = 0 as a system, classify it for c = 0, 1, 4 and 6 by trace and determinant, and confirm each class with an RK4 simulation and a text phase plot.",
+          "Stretch: extend the SIR capstone to SEIR (an exposed stage with rate σ = 1/5) and to vaccination of 1% of S per day from day 20; compare peak size, peak time and final size with the plain model and explain the differences."
+        ],
+        "es": [
+          "Calentamiento: dibuja a mano el campo de pendientes de y' = t - y en [0, 3] × [-1, 3], adivina la solución recta y confírmala junto con la solución general y = t - 1 + C e^(-t) usando la función `field`.",
+          "Núcleo: la cola de un servidor se vacía a una tasa proporcional a su longitud, y 1200 trabajos bajan a 300 en 10 minutos. Modélalo, encuentra la tasa, predice cuándo quedan menos de 10 trabajos y compruébalo con RK4.",
+          "Núcleo: resuelve y' + y/t = t² para t > 0 con y(1) = 1 usando un factor integrante, y luego mide el error de Euler, punto medio y RK4 en t = 2 para n = 10, 20, 40 e informa los cocientes.",
+          "Núcleo: escribe el resorte amortiguado x'' + c x' + 4x = 0 como un sistema, clasifícalo para c = 0, 1, 4 y 6 por traza y determinante, y confirma cada clase con una simulación RK4 y un retrato de fase en texto.",
+          "Extensión: amplía el proyecto SIR a SEIR (una etapa de expuestos con tasa σ = 1/5) y a la vacunación del 1% de S por día desde el día 20; compara el tamaño del pico, el momento del pico y el tamaño final con el modelo simple y explica las diferencias."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is y = 0 a stable equilibrium of y' = y(1 - y)(y - 0.3) while y = 0.3 is unstable? Answer from the signs of y' alone.",
+          "Halving the step of a solver changes its error from 2.1e-6 to 1.4e-7. What order is the method, and how small a step would you need for 1e-10?",
+          "Why does explicit Euler make a frictionless spring gain energy while RK4 keeps it almost constant?",
+          "In the SIR model, why does the number of infected people peak exactly when S/N falls to 1/R0, and why do more people than 1 - 1/R0 end up infected?"
+        ],
+        "es": [
+          "¿Por qué y = 0 es un equilibrio estable de y' = y(1 - y)(y - 0.3) mientras que y = 0.3 es inestable? Responde solo con los signos de y'.",
+          "Reducir a la mitad el paso de un método cambia su error de 2.1e-6 a 1.4e-7. ¿De qué orden es el método y qué tan pequeño debe ser el paso para llegar a 1e-10?",
+          "¿Por qué Euler explícito hace que un resorte sin fricción gane energía mientras que RK4 la mantiene casi constante?",
+          "En el modelo SIR, ¿por qué el número de infectados alcanza su pico exactamente cuando S/N baja a 1/R0, y por qué terminan infectadas más personas que 1 - 1/R0?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Slope Fields and First-Order Equations",
+            "es": "Campos de pendientes y ecuaciones de primer orden"
+          },
+          "definition": {
+            "en": "A first-order ODE y' = f(t, y) prescribes the slope of the solution at every point (t, y); drawing those slopes gives a slope field, and solutions are curves tangent to it. An initial condition y(t0) = y0 picks one curve. For an autonomous equation y' = g(y), the equilibria are the zeros of g, stable if nearby solutions move towards them.",
+            "es": "Una EDO de primer orden y' = f(t, y) fija la pendiente de la solución en cada punto (t, y); dibujar esas pendientes da un campo de pendientes, y las soluciones son curvas tangentes a él. Una condición inicial y(t0) = y0 elige una curva. En una ecuación autónoma y' = g(y), los equilibrios son los ceros de g, y son estables si las soluciones cercanas se mueven hacia ellos."
+          }
+        },
+        {
+          "term": {
+            "en": "Separable and Linear Equations",
+            "es": "Ecuaciones separables y lineales"
+          },
+          "definition": {
+            "en": "A separable equation y' = f(t) g(y) is solved by writing dy/g(y) = f(t) dt and integrating both sides (exponential growth, Newton's cooling, logistic growth). A linear equation y' + p(t) y = q(t) is solved by multiplying by the integrating factor e^(∫p dt), which turns the left side into the derivative of a product.",
+            "es": "Una ecuación separable y' = f(t) g(y) se resuelve escribiendo dy/g(y) = f(t) dt e integrando ambos lados (crecimiento exponencial, enfriamiento de Newton, crecimiento logístico). Una ecuación lineal y' + p(t) y = q(t) se resuelve multiplicando por el factor integrante e^(∫p dt), que convierte el lado izquierdo en la derivada de un producto."
+          }
+        },
+        {
+          "term": {
+            "en": "Euler and Runge–Kutta Solvers",
+            "es": "Métodos de Euler y de Runge–Kutta"
+          },
+          "definition": {
+            "en": "Numerical methods that advance y' = f(t, y) in steps of size h. Euler uses y + h f(t, y) (global error ~h); the midpoint method samples the slope halfway (~h²); classical RK4 averages four slopes with weights 1, 2, 2, 1 (~h⁴). Explicit methods have stability limits on h for fast-decaying (stiff) problems; implicit methods such as backward Euler avoid them.",
+            "es": "Métodos numéricos que avanzan y' = f(t, y) en pasos de tamaño h. Euler usa y + h f(t, y) (error global ~h); el método del punto medio toma la pendiente a mitad del paso (~h²); el RK4 clásico promedia cuatro pendientes con pesos 1, 2, 2, 1 (~h⁴). Los métodos explícitos tienen límites de estabilidad para h en problemas que decaen rápido (rígidos); los implícitos, como Euler hacia atrás, los evitan."
+          }
+        },
+        {
+          "term": {
+            "en": "Systems and Phase Portraits",
+            "es": "Sistemas y retratos de fase"
+          },
+          "definition": {
+            "en": "A system y' = F(y) moves a state vector through the phase plane; a second-order equation becomes a system by adding the velocity as a variable. For a linear system y' = Ay, the trace and determinant of A classify the origin as a node, spiral, centre or saddle, stable or unstable. A phase portrait draws the trajectories; closed orbits come from conserved quantities.",
+            "es": "Un sistema y' = F(y) mueve un vector de estado por el plano de fase; una ecuación de segundo orden se vuelve un sistema agregando la velocidad como variable. En un sistema lineal y' = Ay, la traza y el determinante de A clasifican el origen como nodo, espiral, centro o punto silla, estable o inestable. Un retrato de fase dibuja las trayectorias; las órbitas cerradas vienen de cantidades conservadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Flow and Backpropagation",
+            "es": "Flujo de gradiente y retropropagación"
+          },
+          "definition": {
+            "en": "The gradient flow x' = -∇f(x) moves downhill on f; gradient descent with learning rate lr is its Euler discretisation, with the same stability limit. Backpropagation (reverse-mode automatic differentiation) computes the gradient of a function built from simple operations by recording a computational graph and applying the chain rule from the output back to every input in one pass.",
+            "es": "El flujo de gradiente x' = -∇f(x) baja por f; el descenso de gradiente con tasa de aprendizaje lr es su discretización de Euler, con el mismo límite de estabilidad. La retropropagación (diferenciación automática en modo inverso) calcula el gradiente de una función hecha de operaciones simples registrando un grafo computacional y aplicando la regla de la cadena desde la salida hacia cada entrada en una sola pasada."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 2, Chapter 4: Introduction to Differential Equations",
+            "es": "OpenStax Cálculo Volumen 2, Capítulo 4: Introducción a las ecuaciones diferenciales (en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-2/pages/4-introduction"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.03SC Differential Equations",
+            "es": "MIT OpenCourseWare 18.03SC Ecuaciones diferenciales (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+        },
+        {
+          "label": {
+            "en": "Paul's Online Notes: Differential Equations",
+            "es": "Paul's Online Notes: Ecuaciones diferenciales (en inglés)"
+          },
+          "url": "https://tutorial.math.lamar.edu/Classes/DE/DE.aspx"
+        },
+        {
+          "label": {
+            "en": "Dive into Deep Learning: Automatic Differentiation",
+            "es": "Dive into Deep Learning: Diferenciación automática (en inglés)"
+          },
+          "url": "https://d2l.ai/chapter_preliminaries/autograd.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which function solves y' = y - t with y(0) = 1?",
+            "es": "¿Qué función resuelve y' = y - t con y(0) = 1?"
+          },
+          "options": {
+            "en": [
+              "y = e^t",
+              "y = t + 1",
+              "y = t + e^t",
+              "y = 1 - t"
+            ],
+            "es": [
+              "y = e^t",
+              "y = t + 1",
+              "y = t + e^t",
+              "y = 1 - t"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Substitute: y' = 1 and y - t = (t + 1) - t = 1, so the equation holds, and y(0) = 1. e^t gives y' = e^t but y - t = e^t - t, and t + e^t has y(0) = 1 but y' = 1 + e^t while y - t = e^t. Substituting is always the test.",
+            "es": "Sustituye: y' = 1 y y - t = (t + 1) - t = 1, así que la ecuación se cumple, y y(0) = 1. e^t da y' = e^t pero y - t = e^t - t, y t + e^t cumple y(0) = 1 pero y' = 1 + e^t mientras que y - t = e^t. Sustituir siempre es la prueba."
+          }
+        },
+        {
+          "question": {
+            "en": "For y' = y(1 - y), which equilibria are stable?",
+            "es": "Para y' = y(1 - y), ¿qué equilibrios son estables?"
+          },
+          "options": {
+            "en": [
+              "Both y = 0 and y = 1",
+              "Only y = 0",
+              "Only y = 1",
+              "Neither"
+            ],
+            "es": [
+              "Tanto y = 0 como y = 1",
+              "Solo y = 0",
+              "Solo y = 1",
+              "Ninguno"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Between 0 and 1 y' > 0, above 1 y' < 0, below 0 y' < 0. Solutions near 1 move towards it from both sides (stable); near 0 they move away (unstable). This is logistic growth to the capacity 1.",
+            "es": "Entre 0 y 1 y' > 0, por encima de 1 y' < 0, por debajo de 0 y' < 0. Las soluciones cerca de 1 se acercan a él por ambos lados (estable); cerca de 0 se alejan (inestable). Es el crecimiento logístico hacia la capacidad 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Coffee cools from 90 °C to 70 °C in 5 minutes in a 20 °C room. Under Newton's law, what is the rate constant k?",
+            "es": "Un café se enfría de 90 °C a 70 °C en 5 minutos en un cuarto a 20 °C. Según la ley de Newton, ¿cuál es la constante k?"
+          },
+          "options": {
+            "en": [
+              "ln(70/50)/5 ≈ 0.0673 per minute",
+              "20/5 = 4 per minute",
+              "ln(90/70)/5 ≈ 0.0503 per minute",
+              "(90 - 70)/90 ≈ 0.22 per minute"
+            ],
+            "es": [
+              "ln(70/50)/5 ≈ 0.0673 por minuto",
+              "20/5 = 4 por minuto",
+              "ln(90/70)/5 ≈ 0.0503 por minuto",
+              "(90 - 70)/90 ≈ 0.22 por minuto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "T - Ta decays exponentially: 70 - 20 = (90 - 20) e^(-5k), so e^(5k) = 70/50 and k = ln(1.4)/5. Using the temperatures themselves instead of the differences from the room ignores the room.",
+            "es": "T - Ta decae exponencialmente: 70 - 20 = (90 - 20) e^(-5k), así que e^(5k) = 70/50 y k = ln(1.4)/5. Usar las temperaturas mismas en lugar de las diferencias con el cuarto ignora el cuarto."
+          }
+        },
+        {
+          "question": {
+            "en": "Halving the step size of RK4 should divide the global error by about how much?",
+            "es": "Reducir a la mitad el paso de RK4 debería dividir el error global aproximadamente entre cuánto?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "2",
+              "4",
+              "16"
+            ],
+            "es": [
+              "8",
+              "2",
+              "4",
+              "16"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "RK4 is fourth order: error ~ C h⁴, and (1/2)⁴ = 1/16. The table in the example shows ratios 15.3, 15.7, 15.8, 15.9 approaching 16; Euler gives 2 and the midpoint method 4.",
+            "es": "RK4 es de cuarto orden: error ~ C h⁴, y (1/2)⁴ = 1/16. La tabla del ejemplo muestra cocientes 15.3, 15.7, 15.8, 15.9 que se acercan a 16; Euler da 2 y el punto medio 4."
+          }
+        },
+        {
+          "question": {
+            "en": "Explicit Euler on y' = -50y with h = 0.05 gives 3325 at t = 1 instead of almost 0. Why?",
+            "es": "Euler explícito en y' = -50y con h = 0.05 da 3325 en t = 1 en lugar de casi 0. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Floating-point rounding errors accumulate",
+              "Each step multiplies y by 1 - 50h = -1.5, whose size exceeds 1",
+              "The exact solution grows",
+              "h must divide 1 exactly"
+            ],
+            "es": [
+              "Se acumulan errores de redondeo de punto flotante",
+              "Cada paso multiplica y por 1 - 50h = -1.5, cuyo tamaño supera 1",
+              "La solución exacta crece",
+              "h debe dividir a 1 exactamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Euler gives y_(n+1) = (1 - 50h) y_n. Stability needs |1 - 50h| ≤ 1, i.e. h ≤ 0.04. At h = 0.04 the factor is -1 and y just flips sign; at 0.05 it grows by 1.5 each step: 1.5^20 ≈ 3325.",
+            "es": "Euler da y_(n+1) = (1 - 50h) y_n. La estabilidad exige |1 - 50h| ≤ 1, es decir h ≤ 0.04. Con h = 0.04 el factor es -1 y y solo cambia de signo; con 0.05 crece 1.5 veces por paso: 1.5^20 ≈ 3325."
+          }
+        },
+        {
+          "question": {
+            "en": "A linear system has trace -0.5 and determinant 1. What is the origin?",
+            "es": "Un sistema lineal tiene traza -0.5 y determinante 1. ¿Qué es el origen?"
+          },
+          "options": {
+            "en": [
+              "A saddle",
+              "A stable spiral",
+              "An unstable node",
+              "A centre"
+            ],
+            "es": [
+              "Un punto silla",
+              "Una espiral estable",
+              "Un nodo inestable",
+              "Un centro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "det > 0 rules out a saddle; tr² - 4 det = 0.25 - 4 < 0 means complex eigenvalues, so trajectories spiral; tr < 0 means they spiral inwards. It is a spring with light friction.",
+            "es": "det > 0 descarta un punto silla; tr² - 4 det = 0.25 - 4 < 0 significa valores propios complejos, así que las trayectorias giran en espiral; tr < 0 significa que giran hacia adentro. Es un resorte con poca fricción."
+          }
+        },
+        {
+          "question": {
+            "en": "Gradient descent on f(x) = 2x² (so f' = 4x) uses learning rate lr. For which lr does it converge?",
+            "es": "El descenso de gradiente sobre f(x) = 2x² (así que f' = 4x) usa una tasa de aprendizaje lr. ¿Para qué lr converge?"
+          },
+          "options": {
+            "en": [
+              "lr < 2",
+              "Any lr > 0",
+              "0 < lr < 0.5",
+              "Only lr = 0.25"
+            ],
+            "es": [
+              "lr < 2",
+              "Cualquier lr > 0",
+              "0 < lr < 0.5",
+              "Solo lr = 0.25"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each step multiplies x by 1 - 4 lr, which must have size below 1: 0 < lr < 0.5 = 2/a with a = 4. This is the Euler stability condition for x' = -4x; lr = 0.25 is the fastest (one step to 0), not the only one.",
+            "es": "Cada paso multiplica x por 1 - 4 lr, que debe tener tamaño menor que 1: 0 < lr < 0.5 = 2/a con a = 4. Es la condición de estabilidad de Euler para x' = -4x; lr = 0.25 es el más rápido (un paso hasta 0), no el único."
+          }
+        },
+        {
+          "question": {
+            "en": "In SIR with R0 = 3, what fraction of the population is still susceptible when infections peak?",
+            "es": "En SIR con R0 = 3, ¿qué fracción de la población sigue susceptible cuando las infecciones alcanzan su pico?"
+          },
+          "options": {
+            "en": [
+              "1/3",
+              "2/3",
+              "1/2",
+              "0.06"
+            ],
+            "es": [
+              "1/3",
+              "2/3",
+              "1/2",
+              "0.06"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "I' = I (β S/N - γ) is zero when S/N = γ/β = 1/R0 = 1/3. The simulation prints 0.3337 at the peak. 2/3 is the herd-immunity threshold 1 - 1/R0, and about 0.06 is the fraction still susceptible at the very end.",
+            "es": "I' = I (β S/N - γ) vale cero cuando S/N = γ/β = 1/R0 = 1/3. La simulación imprime 0.3337 en el pico. 2/3 es el umbral de inmunidad de rebaño 1 - 1/R0, y cerca de 0.06 es la fracción que sigue susceptible al final."
           }
         }
       ]
