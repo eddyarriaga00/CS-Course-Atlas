@@ -13020,6 +13020,142 @@
     }
    }
   },
+  "cg-rasterization-pipeline": {
+   "topics": {
+    "The Graphics Pipeline End to End": {
+     "id": "brDJVEPOeY8",
+     "type": "video",
+     "title": "How Real Time Computer Graphics and Rasterization work",
+     "channel": "FloatyMonkey"
+    },
+    "Barycentric Coordinates and Interpolation": {
+     "id": "k5wtuKWmV48",
+     "type": "video",
+     "title": "Triangle Rasterization",
+     "channel": "pikuma"
+    },
+    "Depth Buffers and Precision": {
+     "id": "CjckWVwd2ek",
+     "type": "video",
+     "title": "Z-Fighting - Interactive 3D Graphics",
+     "channel": "Udacity"
+    },
+    "Perspective-Correct Interpolation": {
+     "id": "1Dv2-cLAJXw",
+     "type": "video",
+     "title": "3D Programming Fundamentals [Perspective Correction] Tutorial 10",
+     "channel": "ChiliTomatoNoodle"
+    },
+    "Clipping in Homogeneous Space": {
+     "id": "nt57mpfGM1A",
+     "type": "video",
+     "title": "Why We Don't Clip Triangles at the Screen Edge | Guard Bands & Clipping | Extra",
+     "channel": "Rewheel Lab"
+    }
+   }
+  },
+  "cg-shading-textures": {
+   "topics": {
+    "Blinn-Phong Lighting": {
+     "id": "kqOnLErkGYw",
+     "type": "video",
+     "title": "Blinn Phong Shading: Theory and Implementation [Shaders Monthly #4]",
+     "channel": "GSN Composer"
+    },
+    "Texture Filtering and Mipmaps": {
+     "id": "8OtOFN17jxM",
+     "type": "video",
+     "title": "Mipmapping - Interactive 3D Graphics",
+     "channel": "Udacity"
+    },
+    "Normal and Bump Mapping": {
+     "id": "6_-NNKc4lrk",
+     "type": "video",
+     "title": "Shader Fundamentals - Normal Mapping",
+     "channel": "Dan Game Dev"
+    },
+    "Shadow Mapping": {
+     "id": "TXI8rWiOF0k",
+     "type": "video",
+     "title": "How Shadows Work in Games",
+     "channel": "Dzima"
+    },
+    "Gamma, HDR and Tone Mapping": {
+     "id": "fv-wlo8yVhk",
+     "type": "video",
+     "title": "Your Colors Suck (it's not your fault)",
+     "channel": "Acerola"
+    }
+   }
+  },
+  "cg-ray-tracing": {
+   "topics": {
+    "Ray-Primitive Intersection": {
+     "id": "EZXz-uPyCyA",
+     "type": "video",
+     "title": "Math for Game Developers - Ray Triangle Intersection",
+     "channel": "Jorge Rodriguez"
+    },
+    "Reflection, Refraction and Fresnel": {
+     "id": "wA1KVZ1eOuA",
+     "type": "video",
+     "title": "Coding Adventure: Ray-Tracing Glass",
+     "channel": "Sebastian Lague"
+    },
+    "Bounding Volume Hierarchies": {
+     "id": "C1H4zIiCOaI",
+     "type": "video",
+     "title": "Coding Adventure: More Ray Tracing!",
+     "channel": "Sebastian Lague"
+    },
+    "Monte Carlo Path Tracing": {
+     "id": "9NrODC6pbLg",
+     "type": "video",
+     "title": "Monte Carlo Ray Tracing in 5 minutes",
+     "channel": "UW Graphics Cartoons"
+    },
+    "Physically Based Materials": {
+     "id": "gya7x9H3mV0",
+     "type": "video",
+     "title": "Microfacet BRDF: Theory and Implementation of Basic PBR Materials [Shaders Monthly #9]",
+     "channel": "GSN Composer"
+    }
+   }
+  },
+  "cg-curves-animation": {
+   "topics": {
+    "B-Splines and Surface Patches": {
+     "id": "jvPPXbo87ds",
+     "type": "video",
+     "title": "The Continuity of Splines",
+     "channel": "Freya Holmér"
+    },
+    "Subdivision Curves and Surfaces": {
+     "id": "kC8jbGSiuIQ",
+     "type": "video",
+     "title": "Subdivision surfaces in 5 minutes",
+     "channel": "Graphics in 5 Minutes"
+    },
+    "Quaternions and Slerp": {
+     "id": "zjMuIxRvygQ",
+     "type": "video",
+     "title": "Quaternions and 3d rotation, explained interactively",
+     "channel": "3Blue1Brown"
+    },
+    "Skeletal Animation and Skinning": {
+     "id": "sgM1FpPd-Eo",
+     "type": "video",
+     "title": "How Skeletal Animations and Skinning work in Games",
+     "channel": "Dzima"
+    },
+    "Particle Systems": {
+     "id": "syR0klfncCk",
+     "type": "video",
+     "title": "4.1: Particle System Simulation - The Nature of Code",
+     "channel": "The Coding Train"
+    }
+   }
+  },
   "mob-foundations": {
    "topics": {
     "Native, Cross-Platform and Web Apps": {

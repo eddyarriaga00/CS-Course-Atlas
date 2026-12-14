@@ -522,9 +522,9 @@ const ROUTE_PAGES = [
         route: '/computer-graphics',
         filename: 'computer-graphics.html',
         title: 'Computer Graphics | CS Course Atlas',
-        description: 'Learn computer graphics by writing a renderer in JavaScript with live canvas pages: pixels, RGB, HSL and alpha compositing, Bresenham line drawing, triangle rasterisation with edge functions and the top-left rule, supersampling anti-aliasing, convolution blur and Sobel edge detection, 2D and 3D transformation matrices, the model-view-projection chain, perspective projection and cameras, clipping and viewports, scene graphs, meshes, back-face culling and the z-buffer, flat, Gouraud and Phong shading, perspective-correct texture mapping, the GPU pipeline with GLSL vertex and fragment shaders, ray tracing with shadows and reflections, Bézier curves, animation and easing, value noise and the Mandelbrot set.',
+        description: 'Learn computer graphics by writing a renderer in JavaScript with live canvas pages: pixels, RGB, HSL and alpha, Bresenham lines, triangle rasterisation with edge functions, anti-aliasing and convolution, 2D and 3D transformation matrices, the model-view-projection chain, cameras, clipping and scene graphs, a z-buffer, Phong shading, textures and GLSL shaders, ray tracing and Bézier curves, then the full GPU pipeline with barycentric coordinates, early-z, depth precision and z-fighting, perspective-correct interpolation and homogeneous clipping, Blinn-Phong, mipmaps and texture filtering, normal mapping, shadow maps with bias and PCF, gamma, HDR and tone mapping, ray-triangle and ray-box intersection, refraction and Fresnel, bounding volume hierarchies, Monte Carlo path tracing, PBR with GGX, B-splines and subdivision, quaternions and slerp, skeletal animation and skinning, particle systems and a capstone renderer.',
         heading: 'Computer Graphics',
-        lead: 'Draw images from first principles: rasterise, transform, shade and ray trace, one pixel at a time.',
+        lead: 'Draw images from first principles: rasterise, transform, shade and ray trace, one pixel at a time, up to a path tracer and a capstone renderer.',
         moduleCategory: 'computer-graphics'
     },
     {

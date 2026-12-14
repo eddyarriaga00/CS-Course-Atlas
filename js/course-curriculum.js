@@ -1988,6 +1988,28 @@ window.COURSE_CURRICULUM = {
           "cg-3d",
           "cg-advanced"
         ]
+      },
+      {
+        "id": "cg-realtime",
+        "title": {
+          "en": "The Real-Time Pipeline in Depth",
+          "es": "El pipeline en tiempo real a fondo"
+        },
+        "modules": [
+          "cg-rasterization-pipeline",
+          "cg-shading-textures"
+        ]
+      },
+      {
+        "id": "cg-beyond",
+        "title": {
+          "en": "Light Transport, Curves and Animation",
+          "es": "Transporte de luz, curvas y animación"
+        },
+        "modules": [
+          "cg-ray-tracing",
+          "cg-curves-animation"
+        ]
       }
     ],
     "mobile-dev": [
@@ -112541,12 +112563,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the main example so the sky goes from orange at the top to purple at the bottom.",
           "Core: add a filled circle to the framebuffer using the test dx*dx + dy*dy <= r*r at pixel centres, then add 4x4 supersampling to it.",
           "Core: extend the Bresenham function to draw a triangle outline, and check that its pixels match the edges of the filled version.",
+          "Core: draw the star of lines from the lines example with Xiaolin Wu's algorithm, which shades the two pixels nearest the ideal line by distance, and compare it with Bresenham side by side.",
           "Stretch: implement a sharpen kernel (0 -1 0 / -1 5 -1 / 0 -1 0) and clamp the results to 0..255."
         ],
         "es": [
           "Calentamiento: cambia el ejemplo principal para que el cielo vaya de naranja arriba a morado abajo.",
           "Núcleo: agrega un círculo relleno al framebuffer con la prueba dx*dx + dy*dy <= r*r en los centros de los píxeles, y luego agrégale supermuestreo de 4x4.",
           "Núcleo: extiende la función de Bresenham para dibujar el contorno de un triángulo y comprueba que sus píxeles coinciden con las aristas de la versión rellena.",
+          "Núcleo: dibuja la estrella de líneas del ejemplo de líneas con el algoritmo de Xiaolin Wu, que sombrea los dos píxeles más cercanos a la línea ideal según la distancia, y compárala lado a lado con Bresenham.",
           "Desafío: implementa un kernel de enfoque (0 -1 0 / -1 5 -1 / 0 -1 0) y limita los resultados a 0..255."
         ]
       },
@@ -112789,6 +112813,56 @@ window.COURSE_CURRICULUM = {
             "en": "out = src * 0.25 + dst * 0.75 per channel: red 255 * 0.25 ≈ 64 and blue 255 * 0.75 ≈ 191. Swapping the weights gives (191, 0, 64).",
             "es": "resultado = origen * 0.25 + destino * 0.75 por canal: rojo 255 * 0.25 ≈ 64 y azul 255 * 0.75 ≈ 191. Invertir los pesos da (191, 0, 64)."
           }
+        },
+        {
+          "question": {
+            "en": "How many pixels does Bresenham plot for a line from (0, 0) to (3, 10)?",
+            "es": "¿Cuántos píxeles dibuja Bresenham para una línea de (0, 0) a (3, 10)?"
+          },
+          "options": {
+            "en": [
+              "11",
+              "4",
+              "13",
+              "10"
+            ],
+            "es": [
+              "11",
+              "4",
+              "13",
+              "10"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The line is steep, so y is the major axis and the algorithm plots one pixel per y step: max(|dx|, |dy|) + 1 = 10 + 1 = 11. 4 would leave gaps, 13 would count both axes.",
+            "es": "La línea es empinada, así que y es el eje principal y el algoritmo dibuja un píxel por cada paso en y: max(|dx|, |dy|) + 1 = 10 + 1 = 11. Con 4 quedarían huecos, y 13 contaría ambos ejes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do rasterisers use a fill rule such as the top-left rule?",
+            "es": "¿Por qué los rasterizadores usan una regla de relleno como la superior-izquierda?"
+          },
+          "options": {
+            "en": [
+              "So a pixel centre lying exactly on an edge shared by two triangles is drawn by exactly one of them",
+              "To draw triangles faster",
+              "To anti-alias the edges",
+              "To decide which triangle is in front"
+            ],
+            "es": [
+              "Para que un centro de píxel que cae justo sobre una arista compartida por dos triángulos lo dibuje exactamente uno de ellos",
+              "Para dibujar triángulos más rápido",
+              "Para aplicar antialiasing a los bordes",
+              "Para decidir qué triángulo está adelante"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With >= on every edge both triangles claim the pixel (double blending with transparency); with > neither does (cracks). The top-left rule breaks the tie consistently. Depth decides visibility, not the fill rule.",
+            "es": "Con >= en todas las aristas ambos triángulos reclaman el píxel (doble mezcla con transparencia); con > ninguno lo hace (grietas). La regla superior-izquierda rompe el empate de forma consistente. La visibilidad la decide la profundidad, no la regla de relleno."
+          }
         }
       ]
     },
@@ -112863,12 +112937,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the 2D example, add a scale of 0.5 and predict where the roof tip lands for both orders before running it.",
           "Core: in the main example, move the camera to (3, 2, 5) with lookAt and check that the cube stays centred.",
           "Core: change the field of view from 60 to 90 degrees and explain what happens to the post heights.",
+          "Core: write a `lookAt(eye, target, up)` function that builds the view matrix from three basis vectors and a translation, and check that the target always projects to the centre of the screen.",
           "Stretch: add a third joint to the robot arm and compute the hand position for angles (30, 30, 30) by hand, then check it."
         ],
         "es": [
           "Calentamiento: en el ejemplo 2D agrega un escalado de 0.5 y predice dónde queda la punta del techo en ambos órdenes antes de ejecutarlo.",
           "Núcleo: en el ejemplo principal mueve la cámara a (3, 2, 5) con lookAt y comprueba que el cubo sigue centrado.",
           "Núcleo: cambia el campo de visión de 60 a 90 grados y explica qué pasa con la altura de los postes.",
+          "Núcleo: escribe una función `lookAt(eye, target, up)` que construya la matriz de vista a partir de tres vectores base y una traslación, y comprueba que el objetivo siempre se proyecta al centro de la pantalla.",
           "Desafío: agrega una tercera articulación al brazo robótico y calcula a mano la posición de la mano para los ángulos (30, 30, 30), y luego compruébala."
         ]
       },
@@ -113111,6 +113187,56 @@ window.COURSE_CURRICULUM = {
             "en": "The local transform is applied first (in the parent's space), then everything the parent does. Reversing it would apply the parent's transforms inside the child's space.",
             "es": "La transformación local se aplica primero (en el espacio del padre) y luego todo lo que hace el padre. Invertirlo aplicaría las transformaciones del padre dentro del espacio del hijo."
           }
+        },
+        {
+          "question": {
+            "en": "What is the inverse of a pure rotation matrix?",
+            "es": "¿Cuál es la inversa de una matriz de rotación pura?"
+          },
+          "options": {
+            "en": [
+              "Its transpose",
+              "Its negative",
+              "The same matrix",
+              "It has no inverse"
+            ],
+            "es": [
+              "Su transpuesta",
+              "Su negativa",
+              "La misma matriz",
+              "No tiene inversa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A rotation matrix is orthonormal: its columns are unit and perpendicular, so R^T R = I. That is why view matrices invert the camera rotation with a cheap transpose instead of a general inverse.",
+            "es": "Una matriz de rotación es ortonormal: sus columnas son unitarias y perpendiculares, así que R^T R = I. Por eso las matrices de vista invierten la rotación de la cámara con una transpuesta barata en lugar de una inversa general."
+          }
+        },
+        {
+          "question": {
+            "en": "In homogeneous coordinates, why are directions written with w = 0 and points with w = 1?",
+            "es": "En coordenadas homogéneas, ¿por qué las direcciones se escriben con w = 0 y los puntos con w = 1?"
+          },
+          "options": {
+            "en": [
+              "So translation moves points but leaves directions (like normals or velocities) unchanged",
+              "So directions are drawn in front of points",
+              "Because directions are always unit length",
+              "To make perspective division possible for directions"
+            ],
+            "es": [
+              "Para que la traslación mueva los puntos pero deje sin cambiar las direcciones (como normales o velocidades)",
+              "Para que las direcciones se dibujen delante de los puntos",
+              "Porque las direcciones siempre tienen longitud 1",
+              "Para que la división de perspectiva sea posible en las direcciones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The translation sits in the last column, which is multiplied by w. With w = 0 it contributes nothing, so a direction is rotated and scaled but not moved, which is exactly right for a direction.",
+            "es": "La traslación está en la última columna, que se multiplica por w. Con w = 0 no aporta nada, así que una dirección se rota y escala pero no se desplaza, que es exactamente lo correcto para una dirección."
+          }
         }
       ]
     },
@@ -113186,12 +113312,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the main example, reverse the vertex order of one quad and explain what disappears.",
           "Core: add a point light to the shading example (direction computed per pixel from the light position) and compare the three models again.",
           "Core: change the floor texture to 16x16 and find the rows where the affine version is most wrong.",
+          "Core: compute smooth vertex normals for the sphere by averaging the normals of the faces around each vertex, then compare Gouraud shading with face normals and with vertex normals.",
           "Stretch: add a second cube that intersects the first in the main example and check that the z-buffer handles the intersection."
         ],
         "es": [
           "Calentamiento: en el ejemplo principal invierte el orden de los vértices de un cuadrilátero y explica qué desaparece.",
           "Núcleo: agrega una luz puntual al ejemplo de sombreado (con la dirección calculada por píxel a partir de la posición de la luz) y vuelve a comparar los tres modelos.",
           "Núcleo: cambia la textura del piso a 16x16 y encuentra las filas donde la versión afín se equivoca más.",
+          "Núcleo: calcula normales suaves por vértice para la esfera promediando las normales de las caras alrededor de cada vértice, y luego compara el sombreado de Gouraud con normales de cara y con normales de vértice.",
           "Desafío: agrega un segundo cubo que atraviese al primero en el ejemplo principal y comprueba que el z-buffer resuelve la intersección."
         ]
       },
@@ -113441,6 +113569,56 @@ window.COURSE_CURRICULUM = {
             "en": "The rasteriser produces one fragment per covered pixel (or sample), and the fragment shader computes its colour. The vertex shader is the one that runs per vertex.",
             "es": "El rasterizador produce un fragmento por píxel (o muestra) cubierto, y el fragment shader calcula su color. El que se ejecuta por vértice es el vertex shader."
           }
+        },
+        {
+          "question": {
+            "en": "An object is scaled by (2, 1, 1). How must its normals be transformed so they stay perpendicular to the surface?",
+            "es": "Un objeto se escala por (2, 1, 1). ¿Cómo hay que transformar sus normales para que sigan perpendiculares a la superficie?"
+          },
+          "options": {
+            "en": [
+              "With the inverse transpose of the model matrix, then renormalise",
+              "With the model matrix itself",
+              "They do not change under scaling",
+              "With the projection matrix"
+            ],
+            "es": [
+              "Con la inversa transpuesta de la matriz de modelo, y luego renormalizar",
+              "Con la propia matriz de modelo",
+              "No cambian con el escalado",
+              "Con la matriz de proyección"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A non-uniform scale stretches tangents, and applying the same matrix to normals tilts them off the surface. The inverse transpose keeps n · t = 0; for pure rotations it equals the matrix itself.",
+            "es": "Un escalado no uniforme estira las tangentes, y aplicar la misma matriz a las normales las inclina fuera de la superficie. La inversa transpuesta mantiene n · t = 0; para rotaciones puras es igual a la propia matriz."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can Gouraud shading miss a specular highlight that Phong shading shows?",
+            "es": "¿Por qué el sombreado de Gouraud puede perder un brillo especular que el sombreado de Phong muestra?"
+          },
+          "options": {
+            "en": [
+              "Gouraud lights only the vertices and interpolates colours, so a highlight that falls inside a triangle is never computed",
+              "Gouraud has no specular term",
+              "Gouraud uses flat normals",
+              "Phong uses more lights"
+            ],
+            "es": [
+              "Gouraud ilumina solo los vértices e interpola colores, así que un brillo que cae dentro de un triángulo nunca se calcula",
+              "Gouraud no tiene término especular",
+              "Gouraud usa normales planas",
+              "Phong usa más luces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The example's Gouraud sphere has 0 highlight pixels while Phong has 61: Phong interpolates the normal and evaluates lighting per pixel, so a small sharp highlight between vertices still appears.",
+            "es": "La esfera de Gouraud del ejemplo tiene 0 píxeles de brillo mientras que la de Phong tiene 61: Phong interpola la normal y evalúa la iluminación por píxel, así que un brillo pequeño y nítido entre vértices sí aparece."
+          }
         }
       ]
     },
@@ -113514,12 +113692,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the main ray tracer, move the light and predict where the shadows will go before running it.",
           "Core: add a second light to the ray tracer (one shadow ray per light) and add their diffuse contributions.",
           "Core: animate the Bézier curve's control points with smoothstep keyframes, keeping the printed report independent of time.",
+          "Core: add soft shadows to the ray tracer by replacing the point light with 16 points on a small square light (from the seeded generator) and averaging the shadow rays.",
           "Stretch: zoom the Mandelbrot view into the region around (-0.75, 0.1) and raise the iteration limit; explain why more iterations are needed."
         ],
         "es": [
           "Calentamiento: en el trazador de rayos principal mueve la luz y predice dónde quedarán las sombras antes de ejecutarlo.",
           "Núcleo: agrega una segunda luz al trazador (un rayo de sombra por luz) y suma sus aportes difusos.",
           "Núcleo: anima los puntos de control de la curva de Bézier con fotogramas clave en smoothstep, manteniendo el informe impreso independiente del tiempo.",
+          "Núcleo: agrega sombras suaves al trazador de rayos reemplazando la luz puntual por 16 puntos sobre una pequeña luz cuadrada (con el generador con semilla) y promediando los rayos de sombra.",
           "Desafío: acerca la vista de Mandelbrot a la región alrededor de (-0.75, 0.1) y sube el límite de iteraciones; explica por qué hacen falta más."
         ]
       },
@@ -113768,6 +113948,1577 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Reproducibility lets you share worlds by seed, test generators and debug them. A seed does not make numbers more random; it makes them repeatable.",
             "es": "La reproducibilidad permite compartir mundos por su semilla, probar los generadores y depurarlos. Una semilla no hace los números más aleatorios; los hace repetibles."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes smoothstep, 3t² - 2t³, a good easing curve?",
+            "es": "¿Qué hace de smoothstep, 3t² - 2t³, una buena curva de suavizado?"
+          },
+          "options": {
+            "en": [
+              "Its slope is 0 at t = 0 and t = 1, so motion starts and stops gently",
+              "It is linear in the middle",
+              "It overshoots and bounces back",
+              "It reaches 1 at t = 0.5"
+            ],
+            "es": [
+              "Su pendiente es 0 en t = 0 y t = 1, así que el movimiento empieza y termina suavemente",
+              "Es lineal en el medio",
+              "Se pasa del valor y rebota",
+              "Llega a 1 en t = 0.5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The derivative 6t - 6t² is 0 at both ends, so there is no sudden jump in speed. It passes 0.5 at t = 0.5 (not 1), and it never overshoots.",
+            "es": "La derivada 6t - 6t² vale 0 en ambos extremos, así que no hay un salto brusco de velocidad. Pasa por 0.5 en t = 0.5 (no por 1) y nunca se pasa del valor."
+          }
+        },
+        {
+          "question": {
+            "en": "In fractal (fBm) noise, what does each new octave usually do?",
+            "es": "En el ruido fractal (fBm), ¿qué hace normalmente cada octava nueva?"
+          },
+          "options": {
+            "en": [
+              "Doubles the frequency and halves the amplitude, adding finer and fainter detail",
+              "Doubles the amplitude",
+              "Uses a different random seed only",
+              "Halves the frequency"
+            ],
+            "es": [
+              "Duplica la frecuencia y reduce a la mitad la amplitud, agregando detalle más fino y más tenue",
+              "Duplica la amplitud",
+              "Solo usa otra semilla aleatoria",
+              "Reduce la frecuencia a la mitad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Natural shapes like coastlines have detail at every scale, with small features weaker than large ones. Summing octaves at frequency 2^k and amplitude 1/2^k imitates that; the total amplitude stays below 2.",
+            "es": "Las formas naturales como las costas tienen detalle en todas las escalas, con rasgos pequeños más débiles que los grandes. Sumar octavas con frecuencia 2^k y amplitud 1/2^k imita eso; la amplitud total queda por debajo de 2."
+          }
+        }
+      ]
+    },
+    "cg-rasterization-pipeline": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-3d"
+      ],
+      "whyItMatters": {
+        "en": "Every frame of every game, map app and 3D web page goes through the same fixed sequence of stages on the GPU, and most rendering bugs are really pipeline bugs: textures that swim, objects that vanish when the camera gets close, flickering stripes where two surfaces meet, or a frame that is slow because each pixel is shaded five times. Rebuilding the pipeline once, with every stage visible and counted, turns those symptoms into causes you can name and fix: a missing divide by w, a near plane set too small, a draw order that defeats early-z, or a triangle that should have been clipped before the divide.",
+        "es": "Cada cuadro de cada videojuego, app de mapas y página web en 3D pasa por la misma secuencia fija de etapas en la GPU, y la mayoría de los errores de renderizado son en realidad errores del pipeline: texturas que se deslizan, objetos que desaparecen cuando la cámara se acerca, franjas que parpadean donde se tocan dos superficies o un cuadro lento porque cada píxel se sombrea cinco veces. Reconstruir el pipeline una vez, con cada etapa visible y contada, convierte esos síntomas en causas con nombre que puedes corregir: una división entre w que falta, un plano cercano demasiado pequeño, un orden de dibujo que anula el early-z o un triángulo que debió recortarse antes de la división."
+      },
+      "objectives": {
+        "en": [
+          "Trace a vertex and a triangle through every pipeline stage, from object space to a written pixel, and count the work each stage does.",
+          "Compute barycentric coordinates from edge functions, step them incrementally across a row, and use them to interpolate colours and other attributes.",
+          "Explain why perspective depth is non-linear, estimate the depth resolution at a given distance and bit depth, and prevent z-fighting with near-plane choice, more bits or reversed-Z.",
+          "Interpolate attributes perspective-correctly by interpolating a/w and 1/w, and recognise which quantities (NDC depth) may be interpolated linearly in screen space.",
+          "Clip polygons against the near plane in homogeneous coordinates with Sutherland-Hodgman, and explain why the other planes can be left to a guard band."
+        ],
+        "es": [
+          "Seguir un vértice y un triángulo por cada etapa del pipeline, del espacio del objeto a un píxel escrito, y contar el trabajo que hace cada etapa.",
+          "Calcular coordenadas baricéntricas a partir de funciones de arista, avanzarlas de forma incremental a lo largo de una fila y usarlas para interpolar colores y otros atributos.",
+          "Explicar por qué la profundidad en perspectiva no es lineal, estimar la resolución de profundidad a cierta distancia y cantidad de bits, y evitar el z-fighting eligiendo el plano cercano, más bits o Z invertida.",
+          "Interpolar atributos con corrección de perspectiva interpolando a/w y 1/w, y reconocer qué magnitudes (la profundidad NDC) se pueden interpolar linealmente en pantalla.",
+          "Recortar polígonos contra el plano cercano en coordenadas homogéneas con Sutherland-Hodgman, y explicar por qué los demás planos se pueden dejar a una banda de guarda."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Rasterise triangles with edge functions and use a z-buffer (Pixels and Rasterisation, Rendering 3D Scenes)",
+          "Build model, view and perspective projection matrices and divide by w (Transformations and Cameras)"
+        ],
+        "es": [
+          "Rasterizar triángulos con funciones de arista y usar un z-buffer (Píxeles y rasterización, Renderizado de escenas 3D)",
+          "Construir matrices de modelo, vista y proyección en perspectiva y dividir entre w (Transformaciones y cámaras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The pipeline is vertex shader, primitive assembly, clipping, perspective divide and viewport, rasterisation, early depth test, fragment shader and output merger; each stage has a fixed job and a cost you can count.",
+          "Barycentric weights are edge functions divided by the triangle area; they sum to 1, are all non-negative inside the triangle, and change by a constant per pixel step.",
+          "Stored depth is proportional to 1/distance, so precision piles up near the camera: moving the near plane out from 0.01 to 1 improves resolution at distance 50 a hundredfold.",
+          "Screen-space interpolation is only correct for quantities that are affine in screen space (1/w, a/w, NDC depth); recover the attribute by dividing a/w by 1/w.",
+          "Clip against z = -w before dividing by w: vertices behind the eye have w < 0 and project to the wrong side of the screen; side planes can be skipped thanks to the guard band."
+        ],
+        "es": [
+          "El pipeline es vertex shader, ensamblado de primitivas, recorte, división de perspectiva y viewport, rasterización, prueba de profundidad temprana, fragment shader y fusión de salida; cada etapa tiene un trabajo fijo y un costo que puedes contar.",
+          "Los pesos baricéntricos son funciones de arista divididas entre el área del triángulo; suman 1, son todos no negativos dentro del triángulo y cambian una cantidad constante en cada paso de píxel.",
+          "La profundidad guardada es proporcional a 1/distancia, así que la precisión se amontona cerca de la cámara: alejar el plano cercano de 0.01 a 1 mejora cien veces la resolución a distancia 50.",
+          "La interpolación en pantalla solo es correcta para magnitudes afines en pantalla (1/w, a/w, profundidad NDC); el atributo se recupera dividiendo a/w entre 1/w.",
+          "Recorta contra z = -w antes de dividir entre w: los vértices detrás del ojo tienen w < 0 y se proyectan del lado equivocado de la pantalla; los planos laterales se pueden omitir gracias a la banda de guarda."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Dividing by w before clipping, so a vertex behind the camera flips to the other side of the screen and the triangle smears across the image.",
+          "Setting the near plane to a tiny value \"to be safe\", which wastes almost all depth precision on the first few centimetres and causes z-fighting far away.",
+          "Interpolating texture coordinates or view-space depth linearly in screen space, which makes textures bend along the triangle diagonal.",
+          "Drawing opaque objects back to front, or writing to depth in the fragment shader, which defeats early-z and makes the GPU shade hidden pixels."
+        ],
+        "es": [
+          "Dividir entre w antes de recortar, de modo que un vértice detrás de la cámara salta al otro lado de la pantalla y el triángulo se estira por toda la imagen.",
+          "Poner el plano cercano en un valor diminuto \"por si acaso\", lo que desperdicia casi toda la precisión de profundidad en los primeros centímetros y provoca z-fighting a lo lejos.",
+          "Interpolar coordenadas de textura o la profundidad en espacio de vista de forma lineal en pantalla, lo que dobla las texturas a lo largo de la diagonal del triángulo.",
+          "Dibujar objetos opacos de atrás hacia adelante, o escribir la profundidad en el fragment shader, lo que anula el early-z y obliga a la GPU a sombrear píxeles ocultos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example, swap the drawing order so the floor is drawn before the cube, and explain why \"failed the depth test\" changes but the checksum does not.",
+          "Core: add a top-left fill rule to the rasteriser in the barycentric example and confirm that two triangles sharing an edge cover every pixel exactly once.",
+          "Core: extend the depth-precision example to print, for near 0.1 and a 24-bit buffer, the farthest distance at which two walls 1 cm apart are still resolved.",
+          "Core: render the receding wall with affine UVs split into 2, 8 and 32 sub-triangles, and measure how the number of wrong texels falls; this is how the PlayStation 1 hid the problem.",
+          "Stretch: generalise clipNear into a clipper for all six planes of the view volume and compare its output vertex counts with the guard-band approach for the floor grid."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal, invierte el orden de dibujo para que el piso se dibuje antes que el cubo, y explica por qué cambia \"failed the depth test\" pero no la suma de verificación.",
+          "Núcleo: agrega la regla de relleno superior-izquierda al rasterizador del ejemplo baricéntrico y confirma que dos triángulos con una arista común cubren cada píxel exactamente una vez.",
+          "Núcleo: extiende el ejemplo de precisión de profundidad para que imprima, con plano cercano 0.1 y un búfer de 24 bits, la distancia más lejana a la que todavía se distinguen dos paredes separadas 1 cm.",
+          "Núcleo: renderiza la pared que se aleja con UV afines dividida en 2, 8 y 32 subtriángulos, y mide cómo baja la cantidad de texeles incorrectos; así ocultaba el problema la PlayStation 1.",
+          "Desafío: generaliza clipNear a un recortador contra los seis planos del volumen de vista y compara la cantidad de vértices que produce con el enfoque de banda de guarda en la cuadrícula del piso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A pixel centre has edge-function values 30, 50 and 120 for a triangle whose doubled area is 200. What are its barycentric coordinates, and is it inside?",
+          "Why is it fine to interpolate NDC depth linearly across a triangle on screen, but not the distance to the camera?",
+          "A game uses near 0.01 and far 10 000 with a 24-bit depth buffer and has flickering roads in the distance. Name two fixes and why they work.",
+          "A triangle has one vertex with w = -2 after projection. What happens if you divide by w right away, and what should the pipeline do instead?"
+        ],
+        "es": [
+          "El centro de un píxel tiene valores de función de arista 30, 50 y 120 para un triángulo cuyo doble del área es 200. ¿Cuáles son sus coordenadas baricéntricas y está dentro?",
+          "¿Por qué está bien interpolar linealmente la profundidad NDC a lo largo de un triángulo en pantalla, pero no la distancia a la cámara?",
+          "Un juego usa plano cercano 0.01 y lejano 10 000 con un búfer de profundidad de 24 bits y tiene carreteras que parpadean a lo lejos. Nombra dos soluciones y por qué funcionan.",
+          "Un triángulo tiene un vértice con w = -2 después de la proyección. ¿Qué pasa si divides entre w de inmediato y qué debería hacer el pipeline en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Graphics Pipeline End to End",
+            "es": "El pipeline gráfico de principio a fin"
+          },
+          "definition": {
+            "en": "The fixed sequence a GPU applies to every draw call: the vertex shader transforms each vertex to clip space, primitives are assembled and clipped, the perspective divide and viewport map them to window coordinates, the rasteriser finds covered pixels, the depth test (often early, before shading) discards hidden fragments, the fragment shader computes colours and the output merger blends them into the framebuffer.",
+            "es": "La secuencia fija que una GPU aplica a cada llamada de dibujo: el vertex shader lleva cada vértice al espacio de recorte, las primitivas se ensamblan y se recortan, la división de perspectiva y el viewport las llevan a coordenadas de ventana, el rasterizador encuentra los píxeles cubiertos, la prueba de profundidad (a menudo temprana, antes de sombrear) descarta fragmentos ocultos, el fragment shader calcula colores y la fusión de salida los mezcla en el framebuffer."
+          }
+        },
+        {
+          "term": {
+            "en": "Barycentric Coordinates and Interpolation",
+            "es": "Coordenadas baricéntricas e interpolación"
+          },
+          "definition": {
+            "en": "Barycentric coordinates (λ0, λ1, λ2) express a point as a weighted average of a triangle's vertices, with weights that sum to 1. Each weight is the area of the sub-triangle opposite a vertex divided by the whole area, which is exactly an edge function divided by the doubled area; inside the triangle all three are non-negative, and any vertex attribute is interpolated as λ0·a0 + λ1·a1 + λ2·a2.",
+            "es": "Las coordenadas baricéntricas (λ0, λ1, λ2) expresan un punto como promedio ponderado de los vértices de un triángulo, con pesos que suman 1. Cada peso es el área del subtriángulo opuesto a un vértice dividida entre el área total, que es justo una función de arista dividida entre el doble del área; dentro del triángulo las tres son no negativas, y cualquier atributo de vértice se interpola como λ0·a0 + λ1·a1 + λ2·a2."
+          }
+        },
+        {
+          "term": {
+            "en": "Depth Buffers and Precision",
+            "es": "Búferes de profundidad y precisión"
+          },
+          "definition": {
+            "en": "A depth buffer stores, per pixel, the depth of the nearest surface drawn so far, usually as a 16- or 24-bit integer or a 32-bit float in [0, 1]. Perspective depth is proportional to 1/distance, so most of the representable values sit close to the near plane; when two surfaces fall into the same depth bucket they flicker (z-fighting). Larger near planes, more bits and reversed-Z spread precision more evenly.",
+            "es": "Un búfer de profundidad guarda, por píxel, la profundidad de la superficie más cercana dibujada hasta el momento, normalmente como entero de 16 o 24 bits o flotante de 32 bits en [0, 1]. La profundidad en perspectiva es proporcional a 1/distancia, así que la mayoría de los valores representables quedan cerca del plano cercano; cuando dos superficies caen en el mismo intervalo de profundidad parpadean (z-fighting). Un plano cercano más lejano, más bits y la Z invertida reparten mejor la precisión."
+          }
+        },
+        {
+          "term": {
+            "en": "Perspective-Correct Interpolation",
+            "es": "Interpolación con corrección de perspectiva"
+          },
+          "definition": {
+            "en": "After projection, equal steps on screen are not equal steps on the surface, so attributes such as texture coordinates cannot be interpolated linearly in screen space. Because a/w and 1/w are affine in screen space, the rasteriser interpolates those two and divides them per pixel, recovering the attribute exactly; plain linear (affine) interpolation makes textures bend and swim.",
+            "es": "Después de la proyección, pasos iguales en pantalla no son pasos iguales sobre la superficie, así que atributos como las coordenadas de textura no se pueden interpolar linealmente en pantalla. Como a/w y 1/w son afines en pantalla, el rasterizador interpola esos dos y los divide en cada píxel, recuperando el atributo exacto; la interpolación lineal simple (afín) hace que las texturas se doblen y se deslicen."
+          }
+        },
+        {
+          "term": {
+            "en": "Clipping in Homogeneous Space",
+            "es": "Recorte en el espacio homogéneo"
+          },
+          "definition": {
+            "en": "Clipping cuts primitives against the planes of the view volume, written in clip space as -w ≤ x, y, z ≤ w. Doing it before the perspective divide avoids dividing by zero or negative w for points behind the eye. Sutherland-Hodgman walks a polygon's edges and keeps inside vertices plus new intersection vertices whose attributes are interpolated linearly; real GPUs clip only against the near plane and rely on a large guard band for the sides.",
+            "es": "El recorte corta las primitivas contra los planos del volumen de vista, que en espacio de recorte se escriben -w ≤ x, y, z ≤ w. Hacerlo antes de la división de perspectiva evita dividir entre cero o entre un w negativo para puntos detrás del ojo. Sutherland-Hodgman recorre las aristas de un polígono y conserva los vértices de adentro más nuevos vértices de intersección cuyos atributos se interpolan linealmente; las GPU reales solo recortan contra el plano cercano y confían en una banda de guarda amplia para los lados."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Scratchapixel: Rasterization, a practical implementation",
+            "es": "Scratchapixel: Rasterización, una implementación práctica (en inglés)"
+          },
+          "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html"
+        },
+        {
+          "label": {
+            "en": "Fabian Giesen: A trip through the Graphics Pipeline 2011",
+            "es": "Fabian Giesen: Un viaje por el pipeline gráfico 2011 (en inglés)"
+          },
+          "url": "https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/"
+        },
+        {
+          "label": {
+            "en": "NVIDIA Developer: Depth Precision Visualized",
+            "es": "NVIDIA Developer: La precisión de profundidad visualizada (en inglés)"
+          },
+          "url": "https://developer.nvidia.com/content/depth-precision-visualized"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: Depth testing",
+            "es": "LearnOpenGL: Prueba de profundidad (en inglés)"
+          },
+          "url": "https://learnopengl.com/Advanced-OpenGL/Depth-testing"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In which order does a GPU run these stages for an opaque triangle?",
+            "es": "¿En qué orden ejecuta una GPU estas etapas para un triángulo opaco?"
+          },
+          "options": {
+            "en": [
+              "Vertex shader, clipping, perspective divide, rasterisation, early depth test, fragment shader",
+              "Rasterisation, vertex shader, clipping, fragment shader, depth test",
+              "Vertex shader, perspective divide, clipping, fragment shader, rasterisation",
+              "Fragment shader, vertex shader, rasterisation, clipping, depth test"
+            ],
+            "es": [
+              "Vertex shader, recorte, división de perspectiva, rasterización, prueba de profundidad temprana, fragment shader",
+              "Rasterización, vertex shader, recorte, fragment shader, prueba de profundidad",
+              "Vertex shader, división de perspectiva, recorte, fragment shader, rasterización",
+              "Fragment shader, vertex shader, rasterización, recorte, prueba de profundidad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Vertices are transformed first, primitives are clipped in clip space and only then divided by w, the rasteriser produces fragments, and the depth test can run before the fragment shader when the shader does not change depth.",
+            "es": "Primero se transforman los vértices, las primitivas se recortan en el espacio de recorte y solo después se dividen entre w, el rasterizador produce fragmentos, y la prueba de profundidad puede correr antes del fragment shader cuando el shader no cambia la profundidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Six opaque layers fully overlap. Which draw order lets early-z skip the most fragment shader work?",
+            "es": "Seis capas opacas se superponen por completo. ¿Qué orden de dibujo permite que el early-z se salte más trabajo del fragment shader?"
+          },
+          "options": {
+            "en": [
+              "Front to back",
+              "Back to front",
+              "Any order: early-z always shades the same number of fragments",
+              "Alphabetical by material"
+            ],
+            "es": [
+              "De adelante hacia atrás",
+              "De atrás hacia adelante",
+              "Cualquier orden: el early-z siempre sombrea la misma cantidad de fragmentos",
+              "Alfabético por material"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Drawn front to back, the nearest layer fills the depth buffer first and every hidden fragment fails the test before shading (1868 instead of 4368 runs in the example). Back to front, every layer is nearer than the last and gets shaded.",
+            "es": "Dibujadas de adelante hacia atrás, la capa más cercana llena primero el búfer de profundidad y cada fragmento oculto falla la prueba antes de sombrearse (1868 en lugar de 4368 ejecuciones en el ejemplo). De atrás hacia adelante, cada capa es más cercana que la anterior y se sombrea."
+          }
+        },
+        {
+          "question": {
+            "en": "A point has barycentric coordinates (0.7, 0.5, -0.2). What do you know?",
+            "es": "Un punto tiene coordenadas baricéntricas (0.7, 0.5, -0.2). ¿Qué sabes?"
+          },
+          "options": {
+            "en": [
+              "It is outside the triangle, beyond the edge opposite the third vertex",
+              "It is inside, close to the first vertex",
+              "It lies exactly on a vertex",
+              "The coordinates are invalid because one is negative"
+            ],
+            "es": [
+              "Está fuera del triángulo, más allá de la arista opuesta al tercer vértice",
+              "Está dentro, cerca del primer vértice",
+              "Está justo sobre un vértice",
+              "Las coordenadas no son válidas porque una es negativa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The weights still sum to 1, so they are valid, but a negative weight means the point is on the far side of the edge opposite that vertex: outside. Inside needs all three non-negative.",
+            "es": "Los pesos siguen sumando 1, así que son válidos, pero un peso negativo significa que el punto está del otro lado de la arista opuesta a ese vértice: afuera. Para estar dentro, los tres deben ser no negativos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a rasteriser step edge functions by a constant per pixel instead of recomputing them?",
+            "es": "¿Por qué un rasterizador avanza las funciones de arista sumando una constante por píxel en lugar de recalcularlas?"
+          },
+          "options": {
+            "en": [
+              "Edge functions are linear in x and y, so one step in x always adds the same amount",
+              "Because floating point cannot multiply",
+              "To apply the top-left rule",
+              "Because barycentric coordinates are only defined on vertices"
+            ],
+            "es": [
+              "Las funciones de arista son lineales en x e y, así que un paso en x siempre suma lo mismo",
+              "Porque el punto flotante no puede multiplicar",
+              "Para aplicar la regla superior-izquierda",
+              "Porque las coordenadas baricéntricas solo están definidas en los vértices"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "E(x, y) = A·x + B·y + C, so E(x + 1, y) - E(x, y) = A. Hardware evaluates edge functions with additions only, which the example checks against direct evaluation at all 3584 pixels.",
+            "es": "E(x, y) = A·x + B·y + C, así que E(x + 1, y) - E(x, y) = A. El hardware evalúa las funciones de arista solo con sumas, y el ejemplo lo compara con la evaluación directa en los 3584 píxeles."
+          }
+        },
+        {
+          "question": {
+            "en": "With far = 1000 and a 16-bit depth buffer, what happens to depth resolution at distance 50 when the near plane moves from 0.01 to 1?",
+            "es": "Con plano lejano 1000 y un búfer de profundidad de 16 bits, ¿qué le pasa a la resolución de profundidad a distancia 50 cuando el plano cercano pasa de 0.01 a 1?"
+          },
+          "options": {
+            "en": [
+              "It improves about 100 times (bucket from about 3.8 to about 0.038 units)",
+              "Nothing: only the far plane matters",
+              "It gets worse because the frustum is shorter",
+              "It improves only twice"
+            ],
+            "es": [
+              "Mejora unas 100 veces (intervalo de unas 3.8 a unas 0.038 unidades)",
+              "Nada: solo importa el plano lejano",
+              "Empeora porque el frustum es más corto",
+              "Solo mejora el doble"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Depth is about n/d away from the near plane, so the distance covered by one stored value grows like d²/n: multiplying n by 100 divides the bucket by 100. The far plane barely matters once it is much larger than n.",
+            "es": "La profundidad se comporta como n/d lejos del plano cercano, así que la distancia que cubre un valor guardado crece como d²/n: multiplicar n por 100 divide el intervalo entre 100. El plano lejano casi no importa cuando es mucho mayor que n."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these can be interpolated linearly across a triangle in screen space and still be exact?",
+            "es": "¿Cuál de estas magnitudes se puede interpolar linealmente en pantalla a lo largo de un triángulo y seguir siendo exacta?"
+          },
+          "options": {
+            "en": [
+              "u/w, 1/w and NDC depth",
+              "The texture coordinate u",
+              "The view-space distance w",
+              "The world-space position"
+            ],
+            "es": [
+              "u/w, 1/w y la profundidad NDC",
+              "La coordenada de textura u",
+              "La distancia en espacio de vista w",
+              "La posición en el espacio del mundo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Projection divides by w, so quantities of the form (something affine)/w stay affine on screen. Attributes themselves, including w and world position, must be recovered as (a/w) / (1/w).",
+            "es": "La proyección divide entre w, así que las magnitudes de la forma (algo afín)/w siguen siendo afines en pantalla. Los atributos mismos, incluidos w y la posición en el mundo, se recuperan como (a/w) / (1/w)."
+          }
+        },
+        {
+          "question": {
+            "en": "How many vertices can Sutherland-Hodgman output when a triangle is clipped against one plane?",
+            "es": "¿Cuántos vértices puede producir Sutherland-Hodgman al recortar un triángulo contra un plano?"
+          },
+          "options": {
+            "en": [
+              "0, 3 or 4",
+              "Always 3",
+              "3 or 6",
+              "Any number up to 9"
+            ],
+            "es": [
+              "0, 3 o 4",
+              "Siempre 3",
+              "3 o 6",
+              "Cualquier número hasta 9"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Fully outside gives 0; fully inside keeps 3; one vertex inside gives a smaller triangle (3); two vertices inside give a quad (4), which is split into two triangles.",
+            "es": "Completamente afuera da 0; completamente adentro conserva 3; un vértice adentro da un triángulo más pequeño (3); dos vértices adentro dan un cuadrilátero (4), que se divide en dos triángulos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a guard band?",
+            "es": "¿Qué es una banda de guarda?"
+          },
+          "options": {
+            "en": [
+              "A region much larger than the screen in which the rasteriser can handle coordinates, so triangles crossing the screen edges need no clipping",
+              "A strip of pixels reserved for the user interface",
+              "A depth range kept free between near and far",
+              "A buffer that stops z-fighting"
+            ],
+            "es": [
+              "Una región mucho más grande que la pantalla en la que el rasterizador maneja coordenadas, así que los triángulos que cruzan los bordes de la pantalla no necesitan recorte",
+              "Una franja de píxeles reservada para la interfaz",
+              "Un rango de profundidad libre entre el plano cercano y el lejano",
+              "Un búfer que evita el z-fighting"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Clipping creates new vertices and costs time, so GPUs only clip triangles that cross the near plane (or leave the huge guard band); everything else is rasterised with the bounding box clamped to the screen.",
+            "es": "Recortar crea vértices nuevos y cuesta tiempo, así que las GPU solo recortan triángulos que cruzan el plano cercano (o salen de la enorme banda de guarda); todo lo demás se rasteriza con el rectángulo delimitador limitado a la pantalla."
+          }
+        }
+      ]
+    },
+    "cg-shading-textures": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-rasterization-pipeline"
+      ],
+      "whyItMatters": {
+        "en": "A correct rasteriser only tells you which surface is visible; whether the result looks like plastic, stone or a cheap demo depends on shading. The same handful of techniques appears in every engine, from WebGL viewers to console games: a specular model, filtered textures, normal maps that fake detail, shadow maps and a tone-mapped linear-light pipeline. Each has a classic failure that players notice at once (shimmering floors, shadow acne, washed-out or crushed colours), and each failure has a precise cause you can measure. Knowing them lets you read shader code, tune an engine's settings sensibly and debug visuals instead of guessing.",
+        "es": "Un rasterizador correcto solo te dice qué superficie se ve; que el resultado parezca plástico, piedra o una demo barata depende del sombreado. El mismo puñado de técnicas aparece en todos los motores, de los visores WebGL a los juegos de consola: un modelo especular, texturas filtradas, mapas de normales que simulan detalle, mapas de sombras y un pipeline en luz lineal con mapeo de tonos. Cada una tiene una falla clásica que los jugadores notan enseguida (pisos que titilan, acné de sombras, colores lavados o aplastados), y cada falla tiene una causa precisa que puedes medir. Conocerlas te permite leer código de shaders, ajustar con criterio la configuración de un motor y depurar lo visual en vez de adivinar."
+      },
+      "objectives": {
+        "en": [
+          "Compute Phong and Blinn-Phong specular terms for several lights with attenuation, explain why Blinn-Phong needs about four times the exponent, and normalise it for energy.",
+          "Build a mip chain, choose a level of detail from the texture footprint, and compare nearest, bilinear and trilinear sampling against a supersampled reference.",
+          "Derive normals from a height map and transform tangent-space normals to world space with a TBN basis, and decode a normal map's RGB values.",
+          "Render a shadow map from a light, look up depths with slope-scaled bias, and soften edges with percentage-closer filtering, measuring errors against ray-traced shadows.",
+          "Do lighting in linear light, encode to sRGB for display, and map HDR values to the screen with exposure and Reinhard or filmic tone mapping."
+        ],
+        "es": [
+          "Calcular los términos especulares de Phong y Blinn-Phong para varias luces con atenuación, explicar por qué Blinn-Phong necesita un exponente unas cuatro veces mayor y normalizarlo por energía.",
+          "Construir una cadena de mipmaps, elegir un nivel de detalle a partir de la huella de la textura y comparar muestreo por vecino más cercano, bilineal y trilineal contra una referencia supermuestreada.",
+          "Obtener normales a partir de un mapa de alturas y llevar normales en espacio tangente al espacio del mundo con una base TBN, y decodificar los valores RGB de un mapa de normales.",
+          "Renderizar un mapa de sombras desde una luz, consultar profundidades con sesgo proporcional a la pendiente y suavizar bordes con filtrado por porcentaje más cercano, midiendo errores contra sombras trazadas con rayos.",
+          "Calcular la iluminación en luz lineal, codificar a sRGB para la pantalla y llevar valores HDR a la pantalla con exposición y mapeo de tonos de Reinhard o fílmico."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Shade with ambient, diffuse and specular terms and sample textures with UVs (Rendering 3D Scenes)",
+          "Interpolate attributes across triangles and use a depth buffer (The Rasterisation Pipeline in Depth)"
+        ],
+        "es": [
+          "Sombrear con términos ambiental, difuso y especular y muestrear texturas con UV (Renderizado de escenas 3D)",
+          "Interpolar atributos en triángulos y usar un búfer de profundidad (El pipeline de rasterización a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Blinn-Phong uses the half vector H = normalise(L + V); the angle between N and H is half the angle between R and V, so an exponent about 4x larger gives a similar highlight without Phong's hard cut-off.",
+          "Mipmaps cost one third more memory and let the sampler read a pre-averaged level whose texel size matches the pixel footprint; trilinear blends two levels, cutting the error from 0.31 to 0.02 in the example.",
+          "A normal map changes only the normal used for lighting, not the geometry: silhouettes stay flat, and the stored RGB is (n + 1) / 2 in tangent space.",
+          "Shadow mapping is a depth test from the light; acne comes from comparing a surface with its own quantised depth, fixed with a bias proportional to texel size times the slope, and PCF averages several comparisons.",
+          "Monitors expect sRGB, but light adds linearly: convert to linear, light, tone map HDR values into [0, 1], then encode to sRGB once at the end."
+        ],
+        "es": [
+          "Blinn-Phong usa el vector medio H = normalizar(L + V); el ángulo entre N y H es la mitad del ángulo entre R y V, así que un exponente unas 4 veces mayor da un brillo parecido sin el corte brusco de Phong.",
+          "Los mipmaps cuestan un tercio más de memoria y permiten al muestreador leer un nivel ya promediado cuyo tamaño de texel coincide con la huella del píxel; el trilineal mezcla dos niveles y en el ejemplo baja el error de 0.31 a 0.02.",
+          "Un mapa de normales solo cambia la normal usada para iluminar, no la geometría: las siluetas siguen planas, y el RGB guardado es (n + 1) / 2 en espacio tangente.",
+          "El mapeo de sombras es una prueba de profundidad desde la luz; el acné aparece al comparar una superficie con su propia profundidad cuantizada, se corrige con un sesgo proporcional al tamaño del texel por la pendiente, y el PCF promedia varias comparaciones.",
+          "Los monitores esperan sRGB, pero la luz se suma de forma lineal: convierte a lineal, ilumina, aplica mapeo de tonos a los valores HDR para llevarlos a [0, 1] y codifica a sRGB una sola vez al final."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using the same exponent when switching from Phong to Blinn-Phong, which makes every highlight look larger and duller.",
+          "Disabling mipmaps or generating them in the wrong colour space, which makes distant textures shimmer or darken.",
+          "Forgetting to transform tangent-space normals by the TBN matrix, or mixing up the green channel convention (OpenGL versus DirectX normal maps), so bumps look lit from the wrong side.",
+          "Doing lighting maths or blending directly on sRGB bytes, which darkens mid-tones and makes gradients and anti-aliased edges look wrong."
+        ],
+        "es": [
+          "Usar el mismo exponente al cambiar de Phong a Blinn-Phong, lo que hace que cada brillo se vea más grande y apagado.",
+          "Desactivar los mipmaps o generarlos en el espacio de color equivocado, lo que hace que las texturas lejanas titilen u oscurezcan.",
+          "Olvidar transformar las normales en espacio tangente con la matriz TBN, o confundir la convención del canal verde (mapas de normales de OpenGL frente a DirectX), de modo que los relieves parecen iluminados desde el lado equivocado.",
+          "Hacer cálculos de iluminación o mezclas directamente sobre bytes sRGB, lo que oscurece los tonos medios y hace que los degradados y los bordes con antialiasing se vean mal."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example, move the light lower (smaller y) and check that the shadow gets longer and the number of shadowed pixels grows.",
+          "Core: add a third light to the Blinn-Phong example and an energy-normalised version, `(s + 8) / (8 * Math.PI) * spec`, then compare peak values for s = 16, 64 and 256.",
+          "Core: in the texture filtering example, implement anisotropic filtering by taking 4 trilinear samples along the longer footprint axis at a lower level, and measure the error again.",
+          "Core: replace the bump height function with a single dome and print the normal at its centre, its edge and outside it; check that the normal-map RGB matches (n + 1) / 2.",
+          "Stretch: make the shadow map example use a perspective light (a spot light) instead of a directional one and explain why texel size now depends on distance from the light."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal, baja la luz (y más pequeña) y comprueba que la sombra se alarga y crece la cantidad de píxeles en sombra.",
+          "Núcleo: agrega una tercera luz al ejemplo de Blinn-Phong y una versión normalizada por energía, `(s + 8) / (8 * Math.PI) * spec`, y compara los valores máximos con s = 16, 64 y 256.",
+          "Núcleo: en el ejemplo de filtrado de texturas, implementa filtrado anisotrópico tomando 4 muestras trilineales a lo largo del eje más largo de la huella en un nivel más bajo, y vuelve a medir el error.",
+          "Núcleo: reemplaza la función de alturas del relieve por una sola cúpula e imprime la normal en su centro, en su borde y afuera; comprueba que el RGB del mapa de normales coincide con (n + 1) / 2.",
+          "Desafío: haz que el ejemplo de mapas de sombras use una luz en perspectiva (un foco) en lugar de una direccional y explica por qué ahora el tamaño del texel depende de la distancia a la luz."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A surface has N = (0, 1, 0), and the light and eye directions L and V are both at 30 degrees from N on opposite sides. What are N·H and R·V?",
+          "A texture is 1024 x 1024 and a pixel's UV footprint is 1/128 of the texture. Which mip level does the sampler pick, and what does trilinear filtering add?",
+          "A normal map pixel is (128, 128, 255). What tangent-space normal is that, and what does it do to the lighting?",
+          "Why does a shadow map without bias darken surfaces that face the light, and why does too much bias make objects look like they float?"
+        ],
+        "es": [
+          "Una superficie tiene N = (0, 1, 0), y las direcciones de la luz y del ojo, L y V, están ambas a 30 grados de N en lados opuestos. ¿Cuánto valen N·H y R·V?",
+          "Una textura mide 1024 x 1024 y la huella UV de un píxel es 1/128 de la textura. ¿Qué nivel de mipmap elige el muestreador y qué agrega el filtrado trilineal?",
+          "Un píxel de un mapa de normales vale (128, 128, 255). ¿Qué normal en espacio tangente es y qué efecto tiene en la iluminación?",
+          "¿Por qué un mapa de sombras sin sesgo oscurece superficies que miran hacia la luz, y por qué demasiado sesgo hace que los objetos parezcan flotar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Blinn-Phong Lighting",
+            "es": "Iluminación de Blinn-Phong"
+          },
+          "definition": {
+            "en": "An empirical local lighting model that adds ambient, diffuse (N·L) and specular terms. Phong computes the specular term as (R·V)^s with R the reflected light direction; Blinn-Phong uses (N·H)^s with the half vector H = normalise(L + V), which is cheaper, never cuts off abruptly and matches measured highlights better. Lights are usually attenuated with distance and the specular lobe can be normalised so total reflected energy does not grow with s.",
+            "es": "Un modelo empírico de iluminación local que suma términos ambiental, difuso (N·L) y especular. Phong calcula el término especular como (R·V)^s, con R la dirección de la luz reflejada; Blinn-Phong usa (N·H)^s con el vector medio H = normalizar(L + V), que es más barato, nunca se corta de golpe y se parece más a los brillos medidos. Las luces suelen atenuarse con la distancia y el lóbulo especular se puede normalizar para que la energía reflejada total no crezca con s."
+          }
+        },
+        {
+          "term": {
+            "en": "Texture Filtering and Mipmaps",
+            "es": "Filtrado de texturas y mipmaps"
+          },
+          "definition": {
+            "en": "Texture filtering reconstructs a colour from texels: nearest picks one texel, bilinear blends the four nearest. When a pixel covers many texels (minification), sampling the full-resolution texture aliases, so a mip chain of pre-averaged half-size copies is stored and the sampler picks the level whose texel size matches the pixel footprint; trilinear filtering blends two levels and anisotropic filtering takes several samples along an elongated footprint.",
+            "es": "El filtrado de texturas reconstruye un color a partir de texeles: el vecino más cercano elige un texel y el bilineal mezcla los cuatro más cercanos. Cuando un píxel cubre muchos texeles (minificación), muestrear la textura a resolución completa produce aliasing, así que se guarda una cadena de mipmaps de copias promediadas a la mitad de tamaño y el muestreador elige el nivel cuyo texel coincide con la huella del píxel; el filtrado trilineal mezcla dos niveles y el anisotrópico toma varias muestras a lo largo de una huella alargada."
+          }
+        },
+        {
+          "term": {
+            "en": "Normal and Bump Mapping",
+            "es": "Mapas de normales y de relieve"
+          },
+          "definition": {
+            "en": "Bump mapping perturbs the shading normal using the derivatives of a height map; normal mapping stores the perturbed normal directly in a texture, usually in tangent space as RGB = (n + 1) / 2. At shading time the tangent, bitangent and normal (the TBN basis) rotate it into world space. The geometry and silhouette are unchanged; only lighting reacts to the fake detail.",
+            "es": "El bump mapping perturba la normal de sombreado usando las derivadas de un mapa de alturas; el normal mapping guarda directamente la normal perturbada en una textura, normalmente en espacio tangente como RGB = (n + 1) / 2. Al sombrear, la tangente, la bitangente y la normal (la base TBN) la rotan al espacio del mundo. La geometría y la silueta no cambian; solo la iluminación reacciona al detalle simulado."
+          }
+        },
+        {
+          "term": {
+            "en": "Shadow Mapping",
+            "es": "Mapeo de sombras"
+          },
+          "definition": {
+            "en": "A two-pass technique: first render the scene's depth from the light into a texture (the shadow map), then, for each visible point, transform it into light space and compare its depth with the stored one; if something nearer to the light was stored, the point is in shadow. Finite resolution causes blocky edges and self-shadowing (acne), handled with slope-scaled bias, higher resolution or cascades, and percentage-closer filtering (PCF) for softer edges.",
+            "es": "Una técnica de dos pasadas: primero se renderiza la profundidad de la escena desde la luz en una textura (el mapa de sombras) y luego, para cada punto visible, se lleva al espacio de la luz y se compara su profundidad con la guardada; si se guardó algo más cercano a la luz, el punto está en sombra. La resolución finita causa bordes en bloques y autosombreado (acné), que se tratan con sesgo proporcional a la pendiente, más resolución o cascadas, y filtrado por porcentaje más cercano (PCF) para bordes más suaves."
+          }
+        },
+        {
+          "term": {
+            "en": "Gamma, HDR and Tone Mapping",
+            "es": "Gamma, HDR y mapeo de tonos"
+          },
+          "definition": {
+            "en": "Displays and image files use the non-linear sRGB encoding, roughly value^(1/2.2), so that 8 bits are spent where the eye is sensitive. Lighting must be computed in linear light, where intensities add, and the result can exceed 1 (high dynamic range). Exposure scales it, a tone-mapping curve such as Reinhard c/(1 + c) or a filmic ACES fit compresses it into [0, 1], and the final value is encoded to sRGB.",
+            "es": "Las pantallas y los archivos de imagen usan la codificación no lineal sRGB, aproximadamente valor^(1/2.2), para gastar los 8 bits donde el ojo es sensible. La iluminación debe calcularse en luz lineal, donde las intensidades se suman, y el resultado puede superar 1 (alto rango dinámico). La exposición lo escala, una curva de mapeo de tonos como Reinhard c/(1 + c) o un ajuste fílmico de ACES lo comprime a [0, 1], y el valor final se codifica a sRGB."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "LearnOpenGL: Advanced Lighting (Blinn-Phong)",
+            "es": "LearnOpenGL: Iluminación avanzada (Blinn-Phong) (en inglés)"
+          },
+          "url": "https://learnopengl.com/Advanced-Lighting/Advanced-Lighting"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: Shadow Mapping",
+            "es": "LearnOpenGL: Mapeo de sombras (en inglés)"
+          },
+          "url": "https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: Normal Mapping",
+            "es": "LearnOpenGL: Mapas de normales (en inglés)"
+          },
+          "url": "https://learnopengl.com/Advanced-Lighting/Normal-Mapping"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: Gamma Correction",
+            "es": "LearnOpenGL: Corrección gamma (en inglés)"
+          },
+          "url": "https://learnopengl.com/Advanced-Lighting/Gamma-Correction"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What vector does Blinn-Phong compare with the normal to compute the highlight?",
+            "es": "¿Qué vector compara Blinn-Phong con la normal para calcular el brillo?"
+          },
+          "options": {
+            "en": [
+              "The half vector between the light and view directions",
+              "The reflected light direction",
+              "The tangent of the surface",
+              "The direction from the light to the origin"
+            ],
+            "es": [
+              "El vector medio entre las direcciones de la luz y de la vista",
+              "La dirección de la luz reflejada",
+              "La tangente de la superficie",
+              "La dirección de la luz al origen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Blinn-Phong uses H = normalise(L + V) and the term (N·H)^s. Phong uses the reflected direction R and (R·V)^s; the two give similar highlights when Blinn's exponent is about four times larger.",
+            "es": "Blinn-Phong usa H = normalizar(L + V) y el término (N·H)^s. Phong usa la dirección reflejada R y (R·V)^s; los dos dan brillos parecidos cuando el exponente de Blinn es unas cuatro veces mayor."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Phong's specular term produce a hard edge at grazing angles that Blinn-Phong does not?",
+            "es": "¿Por qué el término especular de Phong produce un borde duro en ángulos rasantes y Blinn-Phong no?"
+          },
+          "options": {
+            "en": [
+              "R·V becomes negative and is clamped to 0 while the surface is still lit; N·H stays positive whenever the light and eye are both above the surface",
+              "Phong ignores the light colour",
+              "Blinn-Phong uses a larger exponent, which removes edges",
+              "Phong is computed per vertex"
+            ],
+            "es": [
+              "R·V se vuelve negativo y se limita a 0 mientras la superficie sigue iluminada; N·H sigue siendo positivo siempre que la luz y el ojo estén sobre la superficie",
+              "Phong ignora el color de la luz",
+              "Blinn-Phong usa un exponente mayor, que elimina los bordes",
+              "Phong se calcula por vértice"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "When the angle between R and V exceeds 90 degrees, Phong's term is exactly 0 even on lit pixels (786 of them in the example). H lies between L and V, so if both are in the upper hemisphere N·H is positive.",
+            "es": "Cuando el ángulo entre R y V pasa de 90 grados, el término de Phong vale exactamente 0 incluso en píxeles iluminados (786 en el ejemplo). H está entre L y V, así que si ambos están en el hemisferio superior N·H es positivo."
+          }
+        },
+        {
+          "question": {
+            "en": "How much extra memory does a full mip chain add to a square texture?",
+            "es": "¿Cuánta memoria extra agrega una cadena completa de mipmaps a una textura cuadrada?"
+          },
+          "options": {
+            "en": [
+              "About one third",
+              "Exactly double",
+              "About one half",
+              "Nothing, mips are computed on the fly"
+            ],
+            "es": [
+              "Más o menos un tercio",
+              "Exactamente el doble",
+              "Más o menos la mitad",
+              "Nada, los mipmaps se calculan al vuelo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each level has a quarter of the texels of the previous one: 1 + 1/4 + 1/16 + ... = 4/3. The example measures 21 844 bytes instead of 16 384 (x1.333).",
+            "es": "Cada nivel tiene la cuarta parte de los texeles del anterior: 1 + 1/4 + 1/16 + ... = 4/3. El ejemplo mide 21 844 bytes en lugar de 16 384 (x1.333)."
+          }
+        },
+        {
+          "question": {
+            "en": "A distant floor shimmers when the camera moves, even with bilinear filtering. What is the usual fix?",
+            "es": "Un piso lejano titila cuando la cámara se mueve, incluso con filtrado bilineal. ¿Cuál es la solución habitual?"
+          },
+          "options": {
+            "en": [
+              "Enable mipmapping (trilinear or anisotropic filtering)",
+              "Use nearest filtering",
+              "Increase the texture resolution",
+              "Turn off the depth test"
+            ],
+            "es": [
+              "Activar mipmapping (filtrado trilineal o anisotrópico)",
+              "Usar el vecino más cercano",
+              "Aumentar la resolución de la textura",
+              "Desactivar la prueba de profundidad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Bilinear only blends 4 texels, but a far pixel covers dozens, so it aliases. Mipmaps pre-average the texture to the right scale; a bigger texture makes the problem worse.",
+            "es": "El bilineal solo mezcla 4 texeles, pero un píxel lejano cubre decenas, así que produce aliasing. Los mipmaps promedian la textura de antemano a la escala correcta; una textura más grande empeora el problema."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a normal map change?",
+            "es": "¿Qué cambia un mapa de normales?"
+          },
+          "options": {
+            "en": [
+              "Only the normal used for lighting at each pixel",
+              "The positions of the vertices",
+              "The silhouette of the object",
+              "The depth written to the z-buffer"
+            ],
+            "es": [
+              "Solo la normal usada para iluminar en cada píxel",
+              "Las posiciones de los vértices",
+              "La silueta del objeto",
+              "La profundidad escrita en el z-buffer"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Normal mapping fakes detail in shading only. Geometry, silhouette and depth stay the same, which is why normal-mapped bricks still look flat at their edges; displacement mapping or tessellation is needed to move geometry.",
+            "es": "El normal mapping simula detalle solo en el sombreado. La geometría, la silueta y la profundidad no cambian, y por eso los ladrillos con mapa de normales se ven planos en sus bordes; para mover la geometría hace falta displacement mapping o teselación."
+          }
+        },
+        {
+          "question": {
+            "en": "What causes shadow acne?",
+            "es": "¿Qué causa el acné de sombras?"
+          },
+          "options": {
+            "en": [
+              "A surface compared with its own quantised depth in the shadow map, so parts of it shadow themselves",
+              "Too many lights in the scene",
+              "A shadow map with too much resolution",
+              "Using PCF"
+            ],
+            "es": [
+              "Una superficie comparada con su propia profundidad cuantizada en el mapa de sombras, de modo que partes de ella se sombrean a sí mismas",
+              "Demasiadas luces en la escena",
+              "Un mapa de sombras con demasiada resolución",
+              "Usar PCF"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each texel stores one depth for a patch; on a tilted surface, points in the patch farther from the light fail the test against their own surface. A slope-scaled bias fixes it (667 wrong pixels drop to 3 in the example).",
+            "es": "Cada texel guarda una sola profundidad para un parche; en una superficie inclinada, los puntos del parche más lejanos de la luz fallan la prueba contra su propia superficie. Un sesgo proporcional a la pendiente lo corrige (en el ejemplo, 667 píxeles incorrectos bajan a 3)."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the correct average of an sRGB black (0) and white (255) pixel, as a byte?",
+            "es": "¿Cuál es el promedio correcto de un píxel sRGB negro (0) y uno blanco (255), como byte?"
+          },
+          "options": {
+            "en": [
+              "About 188",
+              "128",
+              "64",
+              "255"
+            ],
+            "es": [
+              "Alrededor de 188",
+              "128",
+              "64",
+              "255"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In linear light the average is 0.5, and encoding 0.5 to sRGB gives byte 188. Averaging the bytes gives 128, which is only 0.216 in linear light: anti-aliased edges and resized images look too dark.",
+            "es": "En luz lineal el promedio es 0.5, y codificar 0.5 a sRGB da el byte 188. Promediar los bytes da 128, que en luz lineal es solo 0.216: los bordes con antialiasing y las imágenes redimensionadas se ven demasiado oscuros."
+          }
+        },
+        {
+          "question": {
+            "en": "Why apply a tone-mapping curve instead of clamping HDR values to 1?",
+            "es": "¿Por qué aplicar una curva de mapeo de tonos en lugar de limitar los valores HDR a 1?"
+          },
+          "options": {
+            "en": [
+              "Clamping turns every value above 1 into the same white, losing detail in bright areas; a curve compresses them smoothly",
+              "Tone mapping makes the image brighter everywhere",
+              "Clamping is slower",
+              "Monitors cannot display the value 1"
+            ],
+            "es": [
+              "Limitar convierte todo valor por encima de 1 en el mismo blanco y pierde detalle en zonas brillantes; una curva los comprime suavemente",
+              "El mapeo de tonos aclara toda la imagen",
+              "Limitar es más lento",
+              "Los monitores no pueden mostrar el valor 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With clamping, 2, 4 and 16 all become 1.000. Reinhard maps them to 0.667, 0.800 and 0.941, keeping their order visible; filmic curves also add contrast in the mid-tones.",
+            "es": "Al limitar, 2, 4 y 16 se convierten todos en 1.000. Reinhard los lleva a 0.667, 0.800 y 0.941 y mantiene visible su orden; las curvas fílmicas además agregan contraste en los tonos medios."
+          }
+        }
+      ]
+    },
+    "cg-ray-tracing": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-shading-textures"
+      ],
+      "whyItMatters": {
+        "en": "Ray tracing is how films are rendered, how architects preview lighting, and, with hardware ray tracing and path-traced modes, a growing part of games. It is also the cleanest way to understand light: every effect (soft shadows, colour bleeding, caustics under glass) falls out of following rays and averaging random samples. The same concepts drive real-time engines too: BVHs are used for collision and culling, PBR materials with GGX and Fresnel are the standard in Unreal, Unity and glTF, and Monte Carlo sampling with denoising is at the core of modern lighting. Knowing why an image is noisy, why a material glows at the edges or why a scene with a million triangles is still fast is the difference between using these tools and understanding them.",
+        "es": "El trazado de rayos es la forma en que se renderizan las películas, en que los arquitectos previsualizan la iluminación y, con el trazado de rayos por hardware y los modos con trazado de caminos, una parte cada vez mayor de los videojuegos. También es la forma más limpia de entender la luz: cada efecto (sombras suaves, sangrado de color, cáusticas bajo el vidrio) surge de seguir rayos y promediar muestras aleatorias. Los mismos conceptos impulsan los motores en tiempo real: las BVH se usan para colisiones y descarte, los materiales PBR con GGX y Fresnel son el estándar en Unreal, Unity y glTF, y el muestreo de Monte Carlo con eliminación de ruido está en el centro de la iluminación moderna. Saber por qué una imagen tiene ruido, por qué un material brilla en los bordes o por qué una escena con un millón de triángulos sigue siendo rápida es la diferencia entre usar estas herramientas y entenderlas."
+      },
+      "objectives": {
+        "en": [
+          "Intersect rays with planes, triangles (Möller-Trumbore, returning barycentrics) and axis-aligned boxes (slab test), handling parallel rays and origins inside a box.",
+          "Trace recursive reflection and refraction with Snell's law, detect total internal reflection and weight the two rays with exact or Schlick Fresnel.",
+          "Build a bounding volume hierarchy by median splits and traverse it with box tests, measuring the reduction in intersection tests.",
+          "Estimate integrals with Monte Carlo, explain the 1/sqrt(N) error, use cosine-weighted importance sampling and next-event estimation in a path tracer.",
+          "Evaluate a Cook-Torrance BRDF with GGX distribution, Smith geometry and Schlick Fresnel, set up dielectric and metal materials, and check energy with a white furnace test."
+        ],
+        "es": [
+          "Intersectar rayos con planos, triángulos (Möller-Trumbore, que devuelve baricéntricas) y cajas alineadas a los ejes (prueba de franjas), manejando rayos paralelos y orígenes dentro de una caja.",
+          "Trazar reflexión y refracción recursivas con la ley de Snell, detectar la reflexión interna total y ponderar los dos rayos con Fresnel exacto o de Schlick.",
+          "Construir una jerarquía de volúmenes envolventes por divisiones en la mediana y recorrerla con pruebas de cajas, midiendo cuánto bajan las pruebas de intersección.",
+          "Estimar integrales con Monte Carlo, explicar el error de 1/sqrt(N) y usar muestreo por importancia ponderado por coseno y estimación del siguiente evento en un trazador de caminos.",
+          "Evaluar un BRDF de Cook-Torrance con distribución GGX, geometría de Smith y Fresnel de Schlick, configurar materiales dieléctricos y metálicos, y comprobar la energía con una prueba de horno blanco."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Cast rays, intersect spheres and trace shadow and mirror rays (Ray Tracing and Animation)",
+          "Use Blinn-Phong lighting, linear light and tone mapping (Lighting, Textures and Shadows)"
+        ],
+        "es": [
+          "Lanzar rayos, intersectar esferas y trazar rayos de sombra y de espejo (Trazado de rayos y animación)",
+          "Usar iluminación de Blinn-Phong, luz lineal y mapeo de tonos (Iluminación, texturas y sombras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Möller-Trumbore finds t and the barycentrics u, v of a ray-triangle hit with cross and dot products; the slab test intersects three intervals to hit a box.",
+          "Refraction follows Snell's law n1 sin θ1 = n2 sin θ2; beyond the critical angle (41.8° from glass to air) all light reflects, and Fresnel says how much reflects at every other angle.",
+          "A BVH lets a ray skip whole groups of objects whose box it misses, turning O(n) tests per ray into roughly O(log n): 300 to 28 in the example.",
+          "Path tracing is Monte Carlo integration of the rendering equation; error falls like 1/sqrt(N), so 4x less noise costs 16x more samples, and good sampling (cosine-weighted, direct light) lowers the noise for free.",
+          "PBR materials use a microfacet BRDF: GGX controls highlight shape by roughness, Fresnel gives F0 = 0.04 for dielectrics and the base colour for metals, and a valid BRDF never reflects more energy than arrives."
+        ],
+        "es": [
+          "Möller-Trumbore encuentra t y las baricéntricas u, v de un impacto rayo-triángulo con productos cruz y punto; la prueba de franjas intersecta tres intervalos para pegarle a una caja.",
+          "La refracción sigue la ley de Snell n1 sen θ1 = n2 sen θ2; más allá del ángulo crítico (41.8° del vidrio al aire) toda la luz se refleja, y Fresnel dice cuánto se refleja en cualquier otro ángulo.",
+          "Una BVH permite que un rayo se salte grupos enteros de objetos cuya caja no toca, convirtiendo O(n) pruebas por rayo en más o menos O(log n): de 300 a 28 en el ejemplo.",
+          "El trazado de caminos es integración de Monte Carlo de la ecuación de renderizado; el error baja como 1/sqrt(N), así que 4 veces menos ruido cuesta 16 veces más muestras, y un buen muestreo (por coseno, luz directa) reduce el ruido gratis.",
+          "Los materiales PBR usan un BRDF de microfacetas: GGX controla la forma del brillo según la rugosidad, Fresnel da F0 = 0.04 para dieléctricos y el color base para metales, y un BRDF válido nunca refleja más energía de la que llega."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting secondary rays exactly on the surface, so they hit the surface they left (acne); offset the origin or ignore hits closer than a small epsilon.",
+          "Forgetting to flip the normal and the index ratio when a ray is inside glass, so refraction bends the wrong way and total internal reflection never happens.",
+          "Building a BVH by splitting objects in their original order instead of along an axis, which gives overlapping boxes and almost no speed-up.",
+          "Adding light from a lamp twice in a path tracer (once by sampling it directly and again when a bounce ray hits it), or forgetting to divide by the sample's probability."
+        ],
+        "es": [
+          "Empezar los rayos secundarios justo sobre la superficie, de modo que chocan con la superficie de la que salieron (acné); desplaza el origen o ignora impactos más cercanos que un épsilon pequeño.",
+          "Olvidar invertir la normal y el cociente de índices cuando un rayo está dentro del vidrio, de modo que la refracción se dobla al revés y la reflexión interna total nunca ocurre.",
+          "Construir una BVH dividiendo los objetos en su orden original en lugar de a lo largo de un eje, lo que da cajas superpuestas y casi ninguna mejora.",
+          "Sumar dos veces la luz de una lámpara en un trazador de caminos (una al muestrearla directamente y otra cuando un rayo de rebote la toca), u olvidar dividir entre la probabilidad de la muestra."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example, change SPP from 24 to 6 and to 96 and describe how the noise and the running time change.",
+          "Core: add a triangle mesh (a pyramid) to the main scene using the Möller-Trumbore function from the intersection example, with its own diffuse colour.",
+          "Core: replace the median split in the BVH example with a split at the middle of the longest axis, then with a simple surface area heuristic, and compare tests per ray.",
+          "Core: add Russian roulette to the path tracer: after 2 bounces continue with probability p = max colour component and divide the result by p; check the average luminance stays about the same.",
+          "Stretch: give the PBR spheres a real environment by sampling a sky gradient with GGX importance sampling, and compare the noise with cosine sampling at the same sample count."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal, cambia SPP de 24 a 6 y a 96 y describe cómo cambian el ruido y el tiempo de ejecución.",
+          "Núcleo: agrega una malla de triángulos (una pirámide) a la escena principal usando la función de Möller-Trumbore del ejemplo de intersecciones, con su propio color difuso.",
+          "Núcleo: reemplaza la división en la mediana del ejemplo de BVH por una división a la mitad del eje más largo y luego por una heurística simple de área de superficie, y compara las pruebas por rayo.",
+          "Núcleo: agrega ruleta rusa al trazador de caminos: después de 2 rebotes, continúa con probabilidad p = la componente de color más grande y divide el resultado entre p; comprueba que la luminancia promedio se mantiene más o menos igual.",
+          "Desafío: dale a las esferas PBR un entorno real muestreando un degradado de cielo con muestreo por importancia de GGX, y compara el ruido con el muestreo por coseno con la misma cantidad de muestras."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A ray from the origin with direction (0, 0, -1) meets an axis-aligned box from (-1, -1, -5) to (1, 1, -3). What do the three slabs give, and where does the ray enter and leave?",
+          "Light goes from glass (n = 1.5) into air at 50 degrees. What happens, and why?",
+          "Doubling the number of objects in a scene doubles the render time of a brute-force ray tracer. Roughly what happens with a BVH, and why?",
+          "A path-traced image at 16 samples per pixel has RMS noise 0.08. About how many samples are needed for 0.02, and what could reduce noise without more samples?"
+        ],
+        "es": [
+          "Un rayo desde el origen con dirección (0, 0, -1) se encuentra con una caja alineada a los ejes de (-1, -1, -5) a (1, 1, -3). ¿Qué dan las tres franjas y dónde entra y sale el rayo?",
+          "La luz pasa del vidrio (n = 1.5) al aire a 50 grados. ¿Qué ocurre y por qué?",
+          "Duplicar la cantidad de objetos de una escena duplica el tiempo de renderizado de un trazador de rayos por fuerza bruta. ¿Qué pasa más o menos con una BVH y por qué?",
+          "Una imagen con trazado de caminos a 16 muestras por píxel tiene un ruido RMS de 0.08. ¿Cuántas muestras hacen falta más o menos para 0.02, y qué podría reducir el ruido sin más muestras?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Ray-Primitive Intersection",
+            "es": "Intersección rayo-primitiva"
+          },
+          "definition": {
+            "en": "Finding the smallest positive t at which a ray o + t·d meets a surface. A plane needs one division; a triangle is solved with the Möller-Trumbore algorithm, which also returns the barycentric coordinates of the hit; an axis-aligned box uses the slab test, intersecting the t-intervals between each pair of parallel planes. These tests, plus spheres, are the building blocks of every ray tracer.",
+            "es": "Encontrar el menor t positivo en el que un rayo o + t·d se encuentra con una superficie. Un plano necesita una división; un triángulo se resuelve con el algoritmo de Möller-Trumbore, que también devuelve las coordenadas baricéntricas del impacto; una caja alineada a los ejes usa la prueba de franjas, intersectando los intervalos de t entre cada par de planos paralelos. Estas pruebas, junto con las esferas, son los bloques de todo trazador de rayos."
+          }
+        },
+        {
+          "term": {
+            "en": "Reflection, Refraction and Fresnel",
+            "es": "Reflexión, refracción y Fresnel"
+          },
+          "definition": {
+            "en": "At a smooth boundary light splits into a reflected ray (mirror direction) and a refracted ray bent by Snell's law, n1 sin θ1 = n2 sin θ2. Going into a less dense medium beyond the critical angle there is no refracted ray (total internal reflection). The Fresnel equations, often approximated with Schlick's formula, give the fraction reflected, which grows towards 1 at grazing angles.",
+            "es": "En un borde liso la luz se divide en un rayo reflejado (dirección de espejo) y un rayo refractado que se dobla según la ley de Snell, n1 sen θ1 = n2 sen θ2. Al pasar a un medio menos denso más allá del ángulo crítico no hay rayo refractado (reflexión interna total). Las ecuaciones de Fresnel, a menudo aproximadas con la fórmula de Schlick, dan la fracción reflejada, que crece hacia 1 en ángulos rasantes."
+          }
+        },
+        {
+          "term": {
+            "en": "Bounding Volume Hierarchies",
+            "es": "Jerarquías de volúmenes envolventes"
+          },
+          "definition": {
+            "en": "A bounding volume hierarchy (BVH) is a tree whose nodes store a box that encloses all the objects below them. A ray first tests a node's box and skips the whole subtree if it misses, so only a few leaves need exact tests. Trees are built top-down by splitting objects along an axis (median, middle or the surface area heuristic), and they are also used for collision detection and GPU ray tracing hardware.",
+            "es": "Una jerarquía de volúmenes envolventes (BVH) es un árbol cuyos nodos guardan una caja que encierra todos los objetos debajo de ellos. Un rayo primero prueba la caja de un nodo y se salta todo el subárbol si no la toca, así que solo unas pocas hojas necesitan pruebas exactas. Los árboles se construyen de arriba hacia abajo dividiendo los objetos a lo largo de un eje (mediana, mitad o la heurística de área de superficie), y también se usan para detectar colisiones y en el hardware de trazado de rayos de las GPU."
+          }
+        },
+        {
+          "term": {
+            "en": "Monte Carlo Path Tracing",
+            "es": "Trazado de caminos con Monte Carlo"
+          },
+          "definition": {
+            "en": "Path tracing estimates the light reaching each pixel (the rendering equation) by averaging random light paths. Each sample contributes f(x)/p(x), where p is the probability of choosing that direction; the error falls like 1/sqrt(N). Choosing directions with a p similar to the integrand (importance sampling, such as cosine-weighted bounces) and sampling light sources directly (next-event estimation) reduce noise.",
+            "es": "El trazado de caminos estima la luz que llega a cada píxel (la ecuación de renderizado) promediando caminos de luz aleatorios. Cada muestra aporta f(x)/p(x), donde p es la probabilidad de elegir esa dirección; el error baja como 1/sqrt(N). Elegir direcciones con una p parecida al integrando (muestreo por importancia, como los rebotes ponderados por coseno) y muestrear directamente las fuentes de luz (estimación del siguiente evento) reduce el ruido."
+          }
+        },
+        {
+          "term": {
+            "en": "Physically Based Materials",
+            "es": "Materiales basados en la física"
+          },
+          "definition": {
+            "en": "Physically based rendering (PBR) describes materials with a BRDF that obeys energy conservation and reciprocity. The common Cook-Torrance model adds a Lambertian diffuse term to a microfacet specular term D·F·G / (4 (n·l)(n·v)): D (usually GGX) is the distribution of microfacet normals set by roughness, F is Fresnel (F0 = 0.04 for most dielectrics, the base colour for metals) and G accounts for microfacets shadowing each other.",
+            "es": "El renderizado basado en la física (PBR) describe los materiales con un BRDF que cumple la conservación de la energía y la reciprocidad. El modelo común de Cook-Torrance suma un término difuso lambertiano a un término especular de microfacetas D·F·G / (4 (n·l)(n·v)): D (normalmente GGX) es la distribución de normales de las microfacetas fijada por la rugosidad, F es Fresnel (F0 = 0.04 para la mayoría de los dieléctricos, el color base para los metales) y G toma en cuenta que las microfacetas se hacen sombra entre sí."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ray Tracing in One Weekend (book series)",
+            "es": "Ray Tracing in One Weekend (serie de libros, en inglés)"
+          },
+          "url": "https://raytracing.github.io/"
+        },
+        {
+          "label": {
+            "en": "Physically Based Rendering: From Theory to Implementation (free online)",
+            "es": "Physically Based Rendering: From Theory to Implementation (gratis en línea, en inglés)"
+          },
+          "url": "https://pbr-book.org/"
+        },
+        {
+          "label": {
+            "en": "Scratchapixel: Ray-triangle intersection (Möller-Trumbore)",
+            "es": "Scratchapixel: Intersección rayo-triángulo (Möller-Trumbore) (en inglés)"
+          },
+          "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/ray-tracing-rendering-a-triangle/moller-trumbore-ray-triangle-intersection.html"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: PBR Theory",
+            "es": "LearnOpenGL: Teoría de PBR (en inglés)"
+          },
+          "url": "https://learnopengl.com/PBR/Theory"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does the Möller-Trumbore algorithm return besides the distance t?",
+            "es": "¿Qué devuelve el algoritmo de Möller-Trumbore además de la distancia t?"
+          },
+          "options": {
+            "en": [
+              "The barycentric coordinates u and v of the hit point",
+              "The colour of the triangle",
+              "The triangle's bounding box",
+              "The reflected ray"
+            ],
+            "es": [
+              "Las coordenadas baricéntricas u y v del punto de impacto",
+              "El color del triángulo",
+              "El rectángulo delimitador del triángulo",
+              "El rayo reflejado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It solves o + t·d = (1 - u - v)·a + u·b + v·c for t, u and v at once. The point is inside when u ≥ 0, v ≥ 0 and u + v ≤ 1, and u, v are then used to interpolate normals and UVs.",
+            "es": "Resuelve o + t·d = (1 - u - v)·a + u·b + v·c para t, u y v a la vez. El punto está dentro cuando u ≥ 0, v ≥ 0 y u + v ≤ 1, y luego u y v se usan para interpolar normales y UV."
+          }
+        },
+        {
+          "question": {
+            "en": "In the slab test, a ray hits the box when...",
+            "es": "En la prueba de franjas, un rayo toca la caja cuando..."
+          },
+          "options": {
+            "en": [
+              "the largest entry t is not greater than the smallest exit t (and the exit is ahead of the origin)",
+              "any one of the three slabs is hit",
+              "the ray direction has no zero component",
+              "the origin is inside the box"
+            ],
+            "es": [
+              "el mayor t de entrada no es mayor que el menor t de salida (y la salida está delante del origen)",
+              "cualquiera de las tres franjas es tocada",
+              "la dirección del rayo no tiene ninguna componente cero",
+              "el origen está dentro de la caja"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each pair of planes gives an interval of t; the ray is inside the box only where all three intervals overlap, which is [max of entries, min of exits]. A zero direction component gives an infinite interval, which works naturally.",
+            "es": "Cada par de planos da un intervalo de t; el rayo está dentro de la caja solo donde los tres intervalos se superponen, que es [máximo de las entradas, mínimo de las salidas]. Una componente de dirección cero da un intervalo infinito, que funciona con naturalidad."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the critical angle for light going from glass (n = 1.5) into air?",
+            "es": "¿Cuál es el ángulo crítico para la luz que pasa del vidrio (n = 1.5) al aire?"
+          },
+          "options": {
+            "en": [
+              "About 41.8 degrees",
+              "About 19.5 degrees",
+              "Exactly 45 degrees",
+              "There is none: light always leaves glass"
+            ],
+            "es": [
+              "Alrededor de 41.8 grados",
+              "Alrededor de 19.5 grados",
+              "Exactamente 45 grados",
+              "No existe: la luz siempre sale del vidrio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "sin θc = n2 / n1 = 1 / 1.5, so θc = asin(0.667) ≈ 41.8°. Beyond it all light is reflected, which is how optical fibres and the sparkle of diamonds work.",
+            "es": "sen θc = n2 / n1 = 1 / 1.5, así que θc = asen(0.667) ≈ 41.8°. Más allá de ese ángulo toda la luz se refleja, y así funcionan las fibras ópticas y el brillo de los diamantes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a pond reflect the sky strongly far away but you can see the bottom near your feet?",
+            "es": "¿Por qué un estanque refleja mucho el cielo a lo lejos pero cerca de tus pies puedes ver el fondo?"
+          },
+          "options": {
+            "en": [
+              "Fresnel reflectance grows towards 1 at grazing angles and is small (about 2-4%) when looking straight down",
+              "Water is more transparent near the shore",
+              "The sky is brighter at the horizon",
+              "Refraction stops at large distances"
+            ],
+            "es": [
+              "La reflectancia de Fresnel crece hacia 1 en ángulos rasantes y es pequeña (alrededor de 2-4%) al mirar hacia abajo",
+              "El agua es más transparente cerca de la orilla",
+              "El cielo es más brillante en el horizonte",
+              "La refracción se detiene a grandes distancias"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The example prints Schlick reflectance 0.040 at 0° and 0.410 at 80° for glass. Every material reflects more at grazing angles, which is why PBR shaders always include a Fresnel term.",
+            "es": "El ejemplo imprime una reflectancia de Schlick de 0.040 a 0° y de 0.410 a 80° para el vidrio. Todo material refleja más en ángulos rasantes, y por eso los shaders PBR siempre incluyen un término de Fresnel."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a BVH traversal fast?",
+            "es": "¿Qué hace que recorrer una BVH sea rápido?"
+          },
+          "options": {
+            "en": [
+              "A missed box rules out every object below it with one cheap test",
+              "It sorts the rays before tracing them",
+              "It stores every object twice",
+              "It uses fewer pixels"
+            ],
+            "es": [
+              "Una caja no tocada descarta con una prueba barata todos los objetos debajo de ella",
+              "Ordena los rayos antes de trazarlos",
+              "Guarda cada objeto dos veces",
+              "Usa menos píxeles"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The example's rays need 300 sphere tests each by brute force but only about 28 box and sphere tests with the BVH, with identical results. The gain comes from pruning whole subtrees.",
+            "es": "Los rayos del ejemplo necesitan 300 pruebas de esferas cada uno por fuerza bruta, pero solo unas 28 pruebas de cajas y esferas con la BVH, con resultados idénticos. La ganancia viene de podar subárboles enteros."
+          }
+        },
+        {
+          "question": {
+            "en": "A Monte Carlo estimate with N samples has error 0.4. About how many samples give error 0.1?",
+            "es": "Una estimación de Monte Carlo con N muestras tiene error 0.4. ¿Con más o menos cuántas muestras el error es 0.1?"
+          },
+          "options": {
+            "en": [
+              "16N",
+              "4N",
+              "2N",
+              "N squared"
+            ],
+            "es": [
+              "16N",
+              "4N",
+              "2N",
+              "N al cuadrado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Error falls like 1/sqrt(N): 4x less error needs 4² = 16x the samples. The example shows mean errors 0.448, 0.096 and 0.024 for 16, 256 and 4096 samples.",
+            "es": "El error baja como 1/sqrt(N): 4 veces menos error necesita 4² = 16 veces más muestras. El ejemplo muestra errores medios de 0.448, 0.096 y 0.024 para 16, 256 y 4096 muestras."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does cosine-weighted sampling help a diffuse path tracer?",
+            "es": "¿Por qué el muestreo ponderado por coseno ayuda a un trazador de caminos difuso?"
+          },
+          "options": {
+            "en": [
+              "Its probability is proportional to the cos θ factor in the integrand, so f/p varies much less between samples",
+              "It traces fewer rays per pixel",
+              "It removes the need for shadow rays",
+              "It makes the image brighter"
+            ],
+            "es": [
+              "Su probabilidad es proporcional al factor cos θ del integrando, así que f/p varía mucho menos entre muestras",
+              "Traza menos rayos por píxel",
+              "Elimina la necesidad de rayos de sombra",
+              "Hace la imagen más brillante"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With p = cos θ / π, the cos θ and the pdf cancel and each sample is just albedo times incoming light. In the extreme case of estimating the integral of cos θ itself, every sample gives exactly π: zero variance.",
+            "es": "Con p = cos θ / π, el cos θ y la densidad se cancelan y cada muestra es solo albedo por la luz que llega. En el caso extremo de estimar la integral del propio cos θ, cada muestra da exactamente π: varianza cero."
+          }
+        },
+        {
+          "question": {
+            "en": "In a metal/roughness PBR material, what is F0 for a metal?",
+            "es": "En un material PBR de metal/rugosidad, ¿cuánto vale F0 para un metal?"
+          },
+          "options": {
+            "en": [
+              "Its base colour, and it has no diffuse term",
+              "0.04, like every material",
+              "1 for every metal",
+              "The same as its roughness"
+            ],
+            "es": [
+              "Su color base, y no tiene término difuso",
+              "0.04, como todo material",
+              "1 para todo metal",
+              "Lo mismo que su rugosidad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Metals absorb refracted light, so their colour comes only from tinted specular reflection: F0 = base colour and diffuse = 0. Dielectrics use F0 ≈ 0.04 (uncoloured highlights) plus a diffuse base colour.",
+            "es": "Los metales absorben la luz refractada, así que su color viene solo de la reflexión especular teñida: F0 = color base y difuso = 0. Los dieléctricos usan F0 ≈ 0.04 (brillos sin color) más un color base difuso."
+          }
+        }
+      ]
+    },
+    "cg-curves-animation": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-advanced",
+        "cg-shading-textures"
+      ],
+      "whyItMatters": {
+        "en": "Most of what moves on screen is not a hand-placed triangle: characters are skinned meshes driven by skeletons, cameras and props follow splines and rotate with quaternions, smooth surfaces come from subdivision or patches, and fire, smoke and sparks are particle systems. These are the data structures inside Blender, Maya, Unity and Unreal, and the same maths appears in robotics and motion design. They also have famous failure modes (gimbal lock, collapsing elbows, popping particles, curves that ignore their control points) that are easy to recognise once you have built them yourself. The module ends with a capstone that combines the whole course in one software renderer.",
+        "es": "La mayor parte de lo que se mueve en pantalla no es un triángulo colocado a mano: los personajes son mallas con skinning movidas por esqueletos, las cámaras y los objetos siguen splines y rotan con cuaterniones, las superficies suaves salen de la subdivisión o de parches, y el fuego, el humo y las chispas son sistemas de partículas. Estas son las estructuras de datos dentro de Blender, Maya, Unity y Unreal, y las mismas matemáticas aparecen en la robótica y el diseño de movimiento. También tienen fallas famosas (bloqueo de cardán, codos que se colapsan, partículas que aparecen de golpe, curvas que ignoran sus puntos de control) fáciles de reconocer una vez que las construiste tú. El módulo termina con un proyecto final que combina todo el curso en un renderizador por software."
+      },
+      "objectives": {
+        "en": [
+          "Evaluate uniform cubic B-splines and their derivatives, show local control and C2 continuity, and evaluate a bicubic Bézier patch with normals from its tangents.",
+          "Apply Chaikin corner cutting and Loop subdivision, predicting vertex, edge and face counts per level and explaining what the limit surface is.",
+          "Build quaternions from axis and angle, rotate and compose with them, recognise gimbal lock with Euler angles, and interpolate with slerp along the shortest path.",
+          "Compute global bone transforms from a hierarchy, skinning matrices from inverse bind poses, and skin vertices rigidly and with linear blend skinning.",
+          "Simulate a particle system with a seeded emitter, a fixed pool, a fixed timestep and collisions, and choose additive or sorted alpha blending."
+        ],
+        "es": [
+          "Evaluar B-splines cúbicas uniformes y sus derivadas, mostrar el control local y la continuidad C2, y evaluar un parche bicúbico de Bézier con normales a partir de sus tangentes.",
+          "Aplicar el recorte de esquinas de Chaikin y la subdivisión de Loop, prediciendo la cantidad de vértices, aristas y caras por nivel y explicando cuál es la superficie límite.",
+          "Construir cuaterniones a partir de un eje y un ángulo, rotar y componer con ellos, reconocer el bloqueo de cardán con ángulos de Euler e interpolar con slerp por el camino más corto.",
+          "Calcular transformaciones globales de huesos a partir de una jerarquía, matrices de skinning a partir de las poses de enlace inversas, y aplicar skinning a vértices de forma rígida y por mezcla lineal.",
+          "Simular un sistema de partículas con un emisor con semilla, un pool fijo, un paso de tiempo fijo y colisiones, y elegir entre mezcla aditiva o alfa ordenada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Evaluate Bézier curves with de Casteljau and animate with lerp and easing (Ray Tracing and Animation)",
+          "Compose transforms in a scene graph and render with a z-buffer and Blinn-Phong (Transformations and Cameras, Lighting, Textures and Shadows)"
+        ],
+        "es": [
+          "Evaluar curvas de Bézier con de Casteljau y animar con lerp y suavizado (Trazado de rayos y animación)",
+          "Componer transformaciones en un grafo de escena y renderizar con z-buffer y Blinn-Phong (Transformaciones y cámaras; Iluminación, texturas y sombras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A uniform cubic B-spline segment blends 4 control points with weights that sum to 1; moving one point changes at most 4 segments, and joins are C2 (matching position, slope and curvature), but the curve does not pass through its control points.",
+          "Subdivision refines a coarse mesh by splitting and smoothing: Chaikin doubles the points of a polygon and converges to a quadratic B-spline; Loop multiplies triangles by 4 per level (V, E, F follow V + E, 2E + 3F, 4F).",
+          "Unit quaternions rotate with q v q*, compose by multiplication (order matters), avoid gimbal lock, and slerp gives constant angular speed; q and -q are the same rotation, so flip one to take the short path.",
+          "Skinning matrix = current global bone transform x inverse bind transform; linear blend skinning averages the transformed positions by weight, which is smooth but makes bent joints lose volume.",
+          "A robust particle system uses a seeded generator, a fixed-size pool, a fixed timestep with a spawn accumulator, and additive blending, which needs no sorting."
+        ],
+        "es": [
+          "Un segmento de B-spline cúbica uniforme mezcla 4 puntos de control con pesos que suman 1; mover un punto cambia como mucho 4 segmentos y las uniones son C2 (coinciden posición, pendiente y curvatura), pero la curva no pasa por sus puntos de control.",
+          "La subdivisión refina una malla gruesa dividiendo y suavizando: Chaikin duplica los puntos de un polígono y converge a una B-spline cuadrática; Loop multiplica los triángulos por 4 en cada nivel (V, A, C siguen V + A, 2A + 3C, 4C).",
+          "Los cuaterniones unitarios rotan con q v q*, se componen multiplicando (el orden importa), evitan el bloqueo de cardán, y slerp da velocidad angular constante; q y -q son la misma rotación, así que se invierte uno para tomar el camino corto.",
+          "Matriz de skinning = transformación global actual del hueso x transformación de enlace inversa; el skinning por mezcla lineal promedia las posiciones transformadas según los pesos, lo que es suave pero hace que las articulaciones dobladas pierdan volumen.",
+          "Un sistema de partículas robusto usa un generador con semilla, un pool de tamaño fijo, un paso de tiempo fijo con un acumulador de aparición y mezcla aditiva, que no necesita ordenar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Expecting a B-spline or Bézier patch to pass through its control points; only the end points of a Bézier curve are interpolated, and a B-spline interpolates none.",
+          "Interpolating rotations by lerping Euler angles or matrix entries, which gives wobbling, non-rotations and gimbal lock; convert to quaternions and slerp.",
+          "Forgetting the inverse bind matrix, so a skinned mesh is transformed twice and flies away from its skeleton in the rest pose.",
+          "Spawning particles with Math.random() and a variable frame time, which makes effects impossible to reproduce and changes their density with the frame rate."
+        ],
+        "es": [
+          "Esperar que una B-spline o un parche de Bézier pase por sus puntos de control; solo los extremos de una curva de Bézier se interpolan, y una B-spline no interpola ninguno.",
+          "Interpolar rotaciones haciendo lerp de ángulos de Euler o de entradas de matrices, lo que produce bamboleos, transformaciones que no son rotaciones y bloqueo de cardán; convierte a cuaterniones y usa slerp.",
+          "Olvidar la matriz de enlace inversa, de modo que una malla con skinning se transforma dos veces y se aleja de su esqueleto en la pose de reposo.",
+          "Generar partículas con Math.random() y un tiempo de cuadro variable, lo que hace imposible reproducir los efectos y cambia su densidad con la tasa de cuadros."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the capstone, change the slerp parameter from 0.35 to 0 and 1 and confirm the patch matches the two keyframe orientations.",
+          "Core: make the B-spline curve pass through its first and last control points by repeating each of them three times, and explain why that works.",
+          "Core: add Catmull-Clark-style subdivision for a quad polygon mesh (face points, edge points, moved vertices) and compare its V, E, F counts per level with Loop.",
+          "Core: replace linear blend skinning with dual quaternion skinning, or simply blend the bone rotations as angles in 2D, and measure the elbow thickness again.",
+          "Stretch: turn the capstone into an animation: render 8 frames with t from 0 to 1, keep the particle simulation running across frames, and print one checksum per frame."
+        ],
+        "es": [
+          "Calentamiento: en el proyecto final, cambia el parámetro de slerp de 0.35 a 0 y a 1 y confirma que el parche coincide con las dos orientaciones clave.",
+          "Núcleo: haz que la curva B-spline pase por su primer y su último punto de control repitiendo cada uno tres veces, y explica por qué funciona.",
+          "Núcleo: agrega subdivisión al estilo Catmull-Clark para una malla de cuadriláteros (puntos de cara, puntos de arista, vértices desplazados) y compara su cantidad de V, A, C por nivel con la de Loop.",
+          "Núcleo: reemplaza el skinning por mezcla lineal por skinning con cuaterniones duales, o simplemente mezcla las rotaciones de los huesos como ángulos en 2D, y vuelve a medir el grosor del codo.",
+          "Desafío: convierte el proyecto final en una animación: renderiza 8 cuadros con t de 0 a 1, mantén la simulación de partículas corriendo entre cuadros e imprime una suma de verificación por cuadro."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A closed uniform cubic B-spline has 10 control points. How many segments does it have, and how many segments change if you move one control point?",
+          "A triangle mesh has V = 6, E = 12, F = 8. What are V, E and F after two levels of Loop subdivision?",
+          "Why can you not interpolate between two orientations by lerping their Euler angles, and what goes wrong with plain lerp of quaternions?",
+          "In linear blend skinning, a vertex has weights 0.5 and 0.5 for two bones bent 180 degrees from each other around the same joint. Where does it end up, and why is that a problem?"
+        ],
+        "es": [
+          "Una B-spline cúbica uniforme cerrada tiene 10 puntos de control. ¿Cuántos segmentos tiene y cuántos segmentos cambian si mueves un punto de control?",
+          "Una malla de triángulos tiene V = 6, A = 12, C = 8. ¿Cuánto valen V, A y C después de dos niveles de subdivisión de Loop?",
+          "¿Por qué no se puede interpolar entre dos orientaciones haciendo lerp de sus ángulos de Euler, y qué falla con un lerp simple de cuaterniones?",
+          "En el skinning por mezcla lineal, un vértice tiene pesos 0.5 y 0.5 para dos huesos girados 180 grados uno respecto del otro alrededor de la misma articulación. ¿Dónde termina y por qué es un problema?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "B-Splines and Surface Patches",
+            "es": "B-splines y parches de superficie"
+          },
+          "definition": {
+            "en": "A B-spline is a piecewise polynomial curve defined by control points and basis functions; for a uniform cubic B-spline each segment blends 4 consecutive control points, giving local control and C2 continuity at the joins, but the curve only approximates its control points. A tensor-product patch, such as a bicubic Bézier patch, applies the same idea in two parameters u and v to a 4 x 4 grid of control points, and its normal comes from the cross product of the two tangents.",
+            "es": "Una B-spline es una curva polinómica a trozos definida por puntos de control y funciones base; en una B-spline cúbica uniforme cada segmento mezcla 4 puntos de control consecutivos, lo que da control local y continuidad C2 en las uniones, pero la curva solo se aproxima a sus puntos de control. Un parche de producto tensorial, como un parche bicúbico de Bézier, aplica la misma idea en dos parámetros u y v a una cuadrícula de 4 x 4 puntos de control, y su normal sale del producto cruz de las dos tangentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Subdivision Curves and Surfaces",
+            "es": "Curvas y superficies de subdivisión"
+          },
+          "definition": {
+            "en": "Subdivision builds a smooth shape by repeatedly refining a coarse control polygon or mesh: each step inserts new points and moves points with fixed weights. Chaikin's corner cutting converges to a quadratic B-spline; Loop subdivision splits every triangle into four and converges to a smooth surface; Catmull-Clark does the same for quad meshes and is the standard in film and modelling tools.",
+            "es": "La subdivisión construye una forma suave refinando una y otra vez un polígono o una malla de control gruesa: cada paso inserta puntos nuevos y mueve puntos con pesos fijos. El recorte de esquinas de Chaikin converge a una B-spline cuadrática; la subdivisión de Loop divide cada triángulo en cuatro y converge a una superficie suave; Catmull-Clark hace lo mismo con mallas de cuadriláteros y es el estándar en el cine y en las herramientas de modelado."
+          }
+        },
+        {
+          "term": {
+            "en": "Quaternions and Slerp",
+            "es": "Cuaterniones y slerp"
+          },
+          "definition": {
+            "en": "A unit quaternion q = (cos(θ/2), sin(θ/2)·axis) represents a rotation by θ about an axis. It rotates a vector with q v q*, composes rotations by multiplication, has no gimbal lock and is cheap to renormalise. Spherical linear interpolation (slerp) moves between two orientations along the shortest arc at constant angular speed; since q and -q are the same rotation, one is negated when their dot product is negative.",
+            "es": "Un cuaternión unitario q = (cos(θ/2), sen(θ/2)·eje) representa una rotación de θ alrededor de un eje. Rota un vector con q v q*, compone rotaciones multiplicando, no tiene bloqueo de cardán y es barato de renormalizar. La interpolación lineal esférica (slerp) va entre dos orientaciones por el arco más corto a velocidad angular constante; como q y -q son la misma rotación, se invierte uno cuando su producto punto es negativo."
+          }
+        },
+        {
+          "term": {
+            "en": "Skeletal Animation and Skinning",
+            "es": "Animación esquelética y skinning"
+          },
+          "definition": {
+            "en": "Skeletal animation moves a hierarchy of bones, each with a local transform relative to its parent; the global transform of a bone is its parent's global times its local. Skinning deforms a mesh with the skeleton: each vertex stores bone weights, and its position is the weighted sum of M_bone · inverse(bind_bone) · v. This linear blend skinning is fast and runs in the vertex shader but loses volume at strongly bent joints.",
+            "es": "La animación esquelética mueve una jerarquía de huesos, cada uno con una transformación local relativa a su padre; la transformación global de un hueso es la global de su padre por su local. El skinning deforma una malla con el esqueleto: cada vértice guarda pesos por hueso, y su posición es la suma ponderada de M_hueso · inversa(enlace_hueso) · v. Este skinning por mezcla lineal es rápido y corre en el vertex shader, pero pierde volumen en articulaciones muy dobladas."
+          }
+        },
+        {
+          "term": {
+            "en": "Particle Systems",
+            "es": "Sistemas de partículas"
+          },
+          "definition": {
+            "en": "A particle system simulates many small, short-lived points (sparks, smoke, rain) created by an emitter with randomised initial values, updated every step with simple physics (gravity, drag, collisions) and removed when their lifetime ends. Good systems use a fixed timestep, a seeded random generator for reproducibility, a fixed pool of reusable particles, and additive blending or depth sorting when drawing.",
+            "es": "Un sistema de partículas simula muchos puntos pequeños y de vida corta (chispas, humo, lluvia) creados por un emisor con valores iniciales aleatorios, actualizados en cada paso con física simple (gravedad, arrastre, colisiones) y eliminados cuando termina su vida. Los buenos sistemas usan un paso de tiempo fijo, un generador aleatorio con semilla para poder reproducirlos, un pool fijo de partículas reutilizables y mezcla aditiva u ordenamiento por profundidad al dibujar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Pomax: A Primer on Bézier Curves (with B-splines)",
+            "es": "Pomax: Introducción a las curvas de Bézier (con B-splines) (en inglés)"
+          },
+          "url": "https://pomax.github.io/bezierinfo/"
+        },
+        {
+          "label": {
+            "en": "3Blue1Brown and Ben Eater: Visualizing quaternions (interactive)",
+            "es": "3Blue1Brown y Ben Eater: Visualizar cuaterniones (interactivo, en inglés)"
+          },
+          "url": "https://eater.net/quaternions"
+        },
+        {
+          "label": {
+            "en": "LearnOpenGL: Skeletal Animation",
+            "es": "LearnOpenGL: Animación esquelética (en inglés)"
+          },
+          "url": "https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation"
+        },
+        {
+          "label": {
+            "en": "The Nature of Code: Particle Systems",
+            "es": "The Nature of Code: Sistemas de partículas (en inglés)"
+          },
+          "url": "https://natureofcode.com/particles/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What do you gain by using a uniform cubic B-spline instead of one high-degree Bézier curve through the same points?",
+            "es": "¿Qué ganas al usar una B-spline cúbica uniforme en lugar de una sola curva de Bézier de grado alto con los mismos puntos?"
+          },
+          "options": {
+            "en": [
+              "Local control and C2 continuity everywhere",
+              "The curve passes through every control point",
+              "Fewer control points are needed",
+              "It becomes a straight line between points"
+            ],
+            "es": [
+              "Control local y continuidad C2 en todas partes",
+              "La curva pasa por todos los puntos de control",
+              "Se necesitan menos puntos de control",
+              "Se vuelve una línea recta entre los puntos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each B-spline segment depends on only 4 control points, so a change is local (moving P5 changed only segments 2 and 3), and the joins match up to the second derivative. A single Bézier of degree n - 1 changes everywhere when any point moves.",
+            "es": "Cada segmento de una B-spline depende solo de 4 puntos de control, así que un cambio es local (mover P5 cambió solo los segmentos 2 y 3), y las uniones coinciden hasta la segunda derivada. Una sola Bézier de grado n - 1 cambia en todas partes cuando se mueve cualquier punto."
+          }
+        },
+        {
+          "question": {
+            "en": "How is the normal of a Bézier surface patch computed at (u, v)?",
+            "es": "¿Cómo se calcula la normal de un parche de superficie de Bézier en (u, v)?"
+          },
+          "options": {
+            "en": [
+              "The normalised cross product of the partial derivatives with respect to u and v",
+              "The average of the 16 control points",
+              "The direction from the centre of the patch",
+              "The normal of the nearest control point"
+            ],
+            "es": [
+              "El producto cruz normalizado de las derivadas parciales respecto de u y v",
+              "El promedio de los 16 puntos de control",
+              "La dirección desde el centro del parche",
+              "La normal del punto de control más cercano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The two partial derivatives are tangent vectors along the u and v directions of the surface; their cross product is perpendicular to both. The capstone computes them with derivative Bernstein weights.",
+            "es": "Las dos derivadas parciales son vectores tangentes en las direcciones u y v de la superficie; su producto cruz es perpendicular a ambas. El proyecto final las calcula con pesos de Bernstein derivados."
+          }
+        },
+        {
+          "question": {
+            "en": "After one Loop subdivision step, a mesh with F triangles has...",
+            "es": "Después de un paso de subdivisión de Loop, una malla con C triángulos tiene..."
+          },
+          "options": {
+            "en": [
+              "4F triangles",
+              "2F triangles",
+              "F + 3 triangles",
+              "3F triangles"
+            ],
+            "es": [
+              "4C triángulos",
+              "2C triángulos",
+              "C + 3 triángulos",
+              "3C triángulos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every triangle is split into four by inserting a point on each edge, so faces multiply by 4 per level: 8, 32, 128, 512 in the example, while V - E + F stays 2.",
+            "es": "Cada triángulo se divide en cuatro insertando un punto en cada arista, así que las caras se multiplican por 4 en cada nivel: 8, 32, 128, 512 en el ejemplo, mientras V - A + C sigue valiendo 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which quaternion rotates by 90 degrees about the z axis?",
+            "es": "¿Qué cuaternión rota 90 grados alrededor del eje z?"
+          },
+          "options": {
+            "en": [
+              "(0.707, 0, 0, 0.707)",
+              "(0, 0, 0, 1)",
+              "(1, 0, 0, 0.5)",
+              "(0.5, 0, 0, 0.5)"
+            ],
+            "es": [
+              "(0.707, 0, 0, 0.707)",
+              "(0, 0, 0, 1)",
+              "(1, 0, 0, 0.5)",
+              "(0.5, 0, 0, 0.5)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "q = (cos 45°, 0, 0, sin 45°). The half angle is the classic trap: (0, 0, 0, 1) is cos 90° and sin 90°, a 180 degree rotation.",
+            "es": "q = (cos 45°, 0, 0, sen 45°). El medio ángulo es la trampa clásica: (0, 0, 0, 1) es cos 90° y sen 90°, una rotación de 180 grados."
+          }
+        },
+        {
+          "question": {
+            "en": "What is gimbal lock?",
+            "es": "¿Qué es el bloqueo de cardán?"
+          },
+          "options": {
+            "en": [
+              "With Euler angles, at certain orientations two of the three angles rotate about the same axis, so one degree of freedom is lost",
+              "A quaternion that is not normalised",
+              "Two bones sharing the same parent",
+              "A camera that cannot look straight up because of the near plane"
+            ],
+            "es": [
+              "Con ángulos de Euler, en ciertas orientaciones dos de los tres ángulos rotan alrededor del mismo eje, así que se pierde un grado de libertad",
+              "Un cuaternión que no está normalizado",
+              "Dos huesos que comparten el mismo padre",
+              "Una cámara que no puede mirar hacia arriba por el plano cercano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "At pitch 90°, yaw 0.3 and roll -0.3 produce the identical quaternion in the example. Quaternions represent orientation directly, so they have no such singular configurations.",
+            "es": "Con pitch de 90°, yaw 0.3 y roll -0.3 producen el mismo cuaternión en el ejemplo. Los cuaterniones representan la orientación directamente, así que no tienen esas configuraciones singulares."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does slerp negate one quaternion when their dot product is negative?",
+            "es": "¿Por qué slerp invierte un cuaternión cuando su producto punto es negativo?"
+          },
+          "options": {
+            "en": [
+              "q and -q are the same rotation, and the negated one is closer, so the interpolation takes the short way",
+              "To keep the quaternion unit length",
+              "To avoid dividing by zero when they are equal",
+              "Because quaternion multiplication is not commutative"
+            ],
+            "es": [
+              "q y -q son la misma rotación y el invertido está más cerca, así que la interpolación toma el camino corto",
+              "Para mantener el cuaternión con longitud unitaria",
+              "Para evitar dividir entre cero cuando son iguales",
+              "Porque la multiplicación de cuaterniones no es conmutativa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Unit quaternions cover every rotation twice. Without the flip, interpolating between nearby orientations can spin the long way around, nearly 360 degrees.",
+            "es": "Los cuaterniones unitarios cubren cada rotación dos veces. Sin la inversión, interpolar entre orientaciones cercanas puede dar la vuelta larga, casi 360 grados."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the skinning matrix of a bone?",
+            "es": "¿Cuál es la matriz de skinning de un hueso?"
+          },
+          "options": {
+            "en": [
+              "Its current global transform multiplied by the inverse of its bind-pose global transform",
+              "Its local transform only",
+              "The inverse of its current global transform",
+              "The product of all bone weights"
+            ],
+            "es": [
+              "Su transformación global actual multiplicada por la inversa de su transformación global en la pose de enlace",
+              "Solo su transformación local",
+              "La inversa de su transformación global actual",
+              "El producto de todos los pesos de los huesos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The inverse bind matrix takes a vertex from model space into the bone's rest-pose space (it moved the elbow to the origin in the example); the current global matrix then places it where the bone is now. In the rest pose the product is the identity.",
+            "es": "La matriz de enlace inversa lleva un vértice del espacio del modelo al espacio del hueso en reposo (en el ejemplo, llevó el codo al origen); después la matriz global actual lo pone donde está el hueso ahora. En la pose de reposo el producto es la identidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is additive blending popular for sparks and fire particles?",
+            "es": "¿Por qué es popular la mezcla aditiva para partículas de chispas y fuego?"
+          },
+          "options": {
+            "en": [
+              "Addition is commutative, so particles can be drawn in any order without sorting",
+              "It makes particles darker",
+              "It needs a depth buffer for every particle",
+              "It removes the need for a timestep"
+            ],
+            "es": [
+              "La suma es conmutativa, así que las partículas se pueden dibujar en cualquier orden sin ordenarlas",
+              "Hace las partículas más oscuras",
+              "Necesita un búfer de profundidad por partícula",
+              "Elimina la necesidad de un paso de tiempo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "0.2 + 0.5 = 0.5 + 0.2, while \"over\" blending gave 0.25 or 0.32 depending on order in the example. Glowing effects also naturally get brighter where particles overlap.",
+            "es": "0.2 + 0.5 = 0.5 + 0.2, mientras que la mezcla \"over\" dio 0.25 o 0.32 según el orden en el ejemplo. Además, los efectos luminosos se vuelven naturalmente más brillantes donde se superponen partículas."
           }
         }
       ]

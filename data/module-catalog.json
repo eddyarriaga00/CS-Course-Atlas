@@ -385,6 +385,10 @@
   "cg-transforms",
   "cg-3d",
   "cg-advanced",
+  "cg-rasterization-pipeline",
+  "cg-shading-textures",
+  "cg-ray-tracing",
+  "cg-curves-animation",
   "mob-foundations",
   "mob-ui-navigation",
   "mob-data",
@@ -749,6 +753,10 @@
   "cg-transforms": "computer-graphics",
   "cg-3d": "computer-graphics",
   "cg-advanced": "computer-graphics",
+  "cg-rasterization-pipeline": "computer-graphics",
+  "cg-shading-textures": "computer-graphics",
+  "cg-ray-tracing": "computer-graphics",
+  "cg-curves-animation": "computer-graphics",
   "mob-foundations": "mobile-dev",
   "mob-ui-navigation": "mobile-dev",
   "mob-data": "mobile-dev",
@@ -6364,6 +6372,74 @@
    "es": {
     "title": "Trazado de rayos y animación",
     "description": "Más allá del rasterizador: trazado de rayos con intersección rayo–esfera, rayos de sombra y reflejos de espejo, curvas suaves con Bézier y de Casteljau, animación con lerp, funciones de suavizado, fotogramas clave y movimiento independiente de la tasa de cuadros, y gráficos procedimentales con ruido de valores con semilla y el conjunto de Mandelbrot, todo renderizado en vivo en un canvas."
+   }
+  },
+  {
+   "id": "cg-rasterization-pipeline",
+   "title": "The Rasterisation Pipeline in Depth",
+   "description": "How a GPU really turns triangles into pixels, rebuilt stage by stage in software: the full pipeline from vertex shader to output merger with early-z and overdraw, barycentric coordinates and incremental edge functions, depth buffers, depth precision, z-fighting and reversed-Z, perspective-correct interpolation of any attribute, and Sutherland-Hodgman clipping in homogeneous clip space with guard bands.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Graphics Pipeline End to End",
+    "Barycentric Coordinates and Interpolation",
+    "Depth Buffers and Precision",
+    "Perspective-Correct Interpolation",
+    "Clipping in Homogeneous Space"
+   ],
+   "es": {
+    "title": "El pipeline de rasterización a fondo",
+    "description": "Cómo una GPU convierte de verdad triángulos en píxeles, reconstruido etapa por etapa por software: el pipeline completo del vertex shader a la fusión de salida con early-z y sobredibujado, coordenadas baricéntricas y funciones de arista incrementales, búferes de profundidad, precisión de profundidad, z-fighting y Z invertida, interpolación con corrección de perspectiva de cualquier atributo, y recorte de Sutherland-Hodgman en el espacio homogéneo de recorte con bandas de guarda."
+   }
+  },
+  {
+   "id": "cg-shading-textures",
+   "title": "Lighting, Textures and Shadows",
+   "description": "What makes real-time images look solid and believable: Phong versus Blinn-Phong highlights with multiple attenuated lights and energy normalisation, texture filtering with nearest, bilinear and trilinear mipmapping measured against a supersampled reference, normal and bump mapping in tangent space, shadow maps with acne, slope-scaled bias and PCF, and linear-light workflows with sRGB, HDR exposure and tone mapping.",
+   "difficulty": "advanced",
+   "topics": [
+    "Blinn-Phong Lighting",
+    "Texture Filtering and Mipmaps",
+    "Normal and Bump Mapping",
+    "Shadow Mapping",
+    "Gamma, HDR and Tone Mapping"
+   ],
+   "es": {
+    "title": "Iluminación, texturas y sombras",
+    "description": "Lo que hace que las imágenes en tiempo real se vean sólidas y creíbles: brillos de Phong frente a Blinn-Phong con varias luces atenuadas y normalización de energía, filtrado de texturas con vecino más cercano, bilineal y mipmapping trilineal medidos contra una referencia supermuestreada, mapas de normales y de relieve en espacio tangente, mapas de sombras con acné, sesgo proporcional a la pendiente y PCF, y flujos de trabajo en luz lineal con sRGB, exposición HDR y mapeo de tonos."
+   }
+  },
+  {
+   "id": "cg-ray-tracing",
+   "title": "Ray Tracing and Physically Based Rendering",
+   "description": "From a toy ray tracer to the ideas behind film and modern real-time renderers: ray intersection with planes, triangles (Möller-Trumbore) and boxes (slab test), recursive reflection and refraction with Snell's law, total internal reflection and Fresnel, bounding volume hierarchies that cut 300 tests per ray to 28, Monte Carlo integration, importance sampling and noise in path tracing, and physically based materials with GGX, Fresnel and energy conservation.",
+   "difficulty": "advanced",
+   "topics": [
+    "Ray-Primitive Intersection",
+    "Reflection, Refraction and Fresnel",
+    "Bounding Volume Hierarchies",
+    "Monte Carlo Path Tracing",
+    "Physically Based Materials"
+   ],
+   "es": {
+    "title": "Trazado de rayos y renderizado basado en la física",
+    "description": "De un trazador de rayos de juguete a las ideas detrás del cine y de los renderizadores modernos en tiempo real: intersección de rayos con planos, triángulos (Möller-Trumbore) y cajas (prueba de franjas), reflexión y refracción recursivas con la ley de Snell, reflexión interna total y Fresnel, jerarquías de volúmenes envolventes que bajan de 300 pruebas por rayo a 28, integración de Monte Carlo, muestreo por importancia y ruido en el trazado de caminos, y materiales basados en la física con GGX, Fresnel y conservación de la energía."
+   }
+  },
+  {
+   "id": "cg-curves-animation",
+   "title": "Curves, Animation and a Capstone Renderer",
+   "description": "The geometry and motion behind modelling and animation tools, ending in a capstone renderer: uniform cubic B-splines with local control and C2 joins, Bézier surface patches, Chaikin and Loop subdivision, quaternions with composition, gimbal lock and slerp, skeletal animation with bind poses, bone hierarchies and linear blend skinning, and seeded particle systems with pools, fixed timesteps and additive blending.",
+   "difficulty": "advanced",
+   "topics": [
+    "B-Splines and Surface Patches",
+    "Subdivision Curves and Surfaces",
+    "Quaternions and Slerp",
+    "Skeletal Animation and Skinning",
+    "Particle Systems"
+   ],
+   "es": {
+    "title": "Curvas, animación y un renderizador final",
+    "description": "La geometría y el movimiento detrás de las herramientas de modelado y animación, terminando en un renderizador final: B-splines cúbicas uniformes con control local y uniones C2, parches de superficie de Bézier, subdivisión de Chaikin y de Loop, cuaterniones con composición, bloqueo de cardán y slerp, animación esquelética con poses de enlace, jerarquías de huesos y skinning por mezcla lineal, y sistemas de partículas con semilla, pools, paso de tiempo fijo y mezcla aditiva."
    }
   },
   {

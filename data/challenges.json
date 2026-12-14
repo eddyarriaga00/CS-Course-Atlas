@@ -58995,6 +58995,86 @@
      "113"
     ]
    ]
+  },
+  {
+   "id": "cg-hsl-to-rgb",
+   "lang": "js",
+   "title": {
+    "en": "HSL to RGB",
+    "es": "De HSL a RGB"
+   },
+   "prompt": {
+    "en": "Write `hslToRgb(h, s, l)` with `h` in degrees and `s`, `l` in [0, 1]. Compute `c = (1 - |2l - 1|) * s`, `h' = (h mod 360) / 60`, `x = c * (1 - |h' mod 2 - 1|)`, pick `[r, g, b]` from `(c, x, 0)`, `(x, c, 0)`, `(0, c, x)`, `(0, x, c)`, `(x, 0, c)`, `(c, 0, x)` by the sector of `h'`, add `m = l - c / 2` and return the three values times 255, rounded.",
+    "es": "Escribe `hslToRgb(h, s, l)` con `h` en grados y `s`, `l` en [0, 1]. Calcula `c = (1 - |2l - 1|) * s`, `h' = (h mod 360) / 60`, `x = c * (1 - |h' mod 2 - 1|)`, elige `[r, g, b]` entre `(c, x, 0)`, `(x, c, 0)`, `(0, c, x)`, `(0, x, c)`, `(x, 0, c)`, `(c, 0, x)` según el sector de `h'`, suma `m = l - c / 2` y devuelve los tres valores por 255, redondeados."
+   },
+   "starter": "function hslToRgb(h, s, l) {\n  const v = Math.round(l * 255);\n  return [v, v, v];\n}\n",
+   "solution": "function hslToRgb(h, s, l) {\n  const c = (1 - Math.abs(2 * l - 1)) * s;\n  const hp = (((h % 360) + 360) % 360) / 60;\n  const x = c * (1 - Math.abs((hp % 2) - 1));\n  const [r, g, b] = hp < 1 ? [c, x, 0] : hp < 2 ? [x, c, 0] : hp < 3 ? [0, c, x]\n    : hp < 4 ? [0, x, c] : hp < 5 ? [x, 0, c] : [c, 0, x];\n  const m = l - c / 2;\n  return [r, g, b].map((v) => Math.round((v + m) * 255));\n}\n",
+   "hint": {
+    "en": "Each 60-degree sector of the hue wheel has one channel at full chroma `c`, one rising or falling (`x`) and one at 0; `m` lifts all three to the right lightness.",
+    "es": "Cada sector de 60 grados de la rueda de tonos tiene un canal con croma completo `c`, uno que sube o baja (`x`) y uno en 0; `m` sube los tres a la luminosidad correcta."
+   },
+   "tests": [
+    [
+     "hslToRgb(0, 1, 0.5)",
+     "[255,0,0]"
+    ],
+    [
+     "hslToRgb(120, 1, 0.25)",
+     "[0,128,0]"
+    ],
+    [
+     "hslToRgb(210, 0.6, 0.4)",
+     "[41,102,163]"
+    ],
+    [
+     "hslToRgb(300, 0, 0.5)",
+     "[128,128,128]"
+    ],
+    [
+     "hslToRgb(420, 1, 0.5)",
+     "[255,255,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-coverage",
+   "lang": "js",
+   "title": {
+    "en": "Pixel coverage by supersampling",
+    "es": "Cobertura de un píxel por supermuestreo"
+   },
+   "prompt": {
+    "en": "Write `coverage(px, py, cx, cy, r, n)` that estimates how much of the pixel with corner `(px, py)` is inside the circle with centre `(cx, cy)` and radius `r`, using an `n x n` grid of samples at `(px + (i + 0.5) / n, py + (j + 0.5) / n)`. Return the fraction of samples with `dx*dx + dy*dy <= r*r`, rounded to 4 decimals.",
+    "es": "Escribe `coverage(px, py, cx, cy, r, n)` que estime cuánto del píxel con esquina `(px, py)` queda dentro del círculo de centro `(cx, cy)` y radio `r`, usando una cuadrícula de `n x n` muestras en `(px + (i + 0.5) / n, py + (j + 0.5) / n)`. Devuelve la fracción de muestras con `dx*dx + dy*dy <= r*r`, redondeada a 4 decimales."
+   },
+   "starter": "function coverage(px, py, cx, cy, r, n) {\n  // one sample at the centre: either 0 or 1\n  const dx = px + 0.5 - cx, dy = py + 0.5 - cy;\n  return dx * dx + dy * dy <= r * r ? 1 : 0;\n}\n",
+   "solution": "function coverage(px, py, cx, cy, r, n) {\n  let inside = 0;\n  for (let j = 0; j < n; j++) {\n    for (let i = 0; i < n; i++) {\n      const dx = px + (i + 0.5) / n - cx, dy = py + (j + 0.5) / n - cy;\n      if (dx * dx + dy * dy <= r * r) inside++;\n    }\n  }\n  return Math.round(inside / (n * n) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Two nested loops over i and j, count the samples inside and divide by `n * n`.",
+    "es": "Dos ciclos anidados sobre i y j; cuenta las muestras de adentro y divide entre `n * n`."
+   },
+   "tests": [
+    [
+     "coverage(0, 0, 0.5, 0.5, 2, 4)",
+     "1"
+    ],
+    [
+     "coverage(10, 10, 0, 0, 2, 4)",
+     "0"
+    ],
+    [
+     "coverage(0, 0, 0, 0.5, 0.5, 4)",
+     "0.375"
+    ],
+    [
+     "coverage(0, 0, 0, 0, 1, 4)",
+     "0.8125"
+    ],
+    [
+     "coverage(0, 0, 0, 0, 1, 1)",
+     "1"
+    ]
+   ]
   }
  ],
  "cg-transforms": [
@@ -59145,6 +59225,86 @@
      "false"
     ]
    ]
+  },
+  {
+   "id": "cg-rotate-about",
+   "lang": "js",
+   "title": {
+    "en": "Rotate about a pivot",
+    "es": "Rotar alrededor de un pivote"
+   },
+   "prompt": {
+    "en": "Write `rotateAbout(p, pivot, deg)` that rotates the 2D point `p` by `deg` degrees counter-clockwise around `pivot` (translate the pivot to the origin, rotate, translate back) and returns `[x, y]` rounded to 3 decimals (use `+ 0` to turn `-0` into `0`).",
+    "es": "Escribe `rotateAbout(p, pivot, deg)` que rote el punto 2D `p` `deg` grados en sentido antihorario alrededor de `pivot` (lleva el pivote al origen, rota y vuelve a trasladar) y devuelva `[x, y]` redondeados a 3 decimales (usa `+ 0` para convertir `-0` en `0`)."
+   },
+   "starter": "function rotateAbout(p, pivot, deg) {\n  // TODO: this rotates about the origin, not the pivot\n  const a = deg * Math.PI / 180;\n  return [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];\n}\n",
+   "solution": "function rotateAbout(p, pivot, deg) {\n  const a = deg * Math.PI / 180;\n  const x = p[0] - pivot[0], y = p[1] - pivot[1];\n  const r = [x * Math.cos(a) - y * Math.sin(a) + pivot[0], x * Math.sin(a) + y * Math.cos(a) + pivot[1]];\n  return r.map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Subtract the pivot, apply the rotation formula, add the pivot back: T(pivot) · R · T(-pivot).",
+    "es": "Resta el pivote, aplica la fórmula de rotación y vuelve a sumar el pivote: T(pivote) · R · T(-pivote)."
+   },
+   "tests": [
+    [
+     "rotateAbout([2, 0], [0, 0], 90)",
+     "[0,2]"
+    ],
+    [
+     "rotateAbout([2, 1], [1, 1], 90)",
+     "[1,2]"
+    ],
+    [
+     "rotateAbout([10, 10], [10, 10], 45)",
+     "[10,10]"
+    ],
+    [
+     "rotateAbout([3, 1], [1, 1], 180)",
+     "[-1,1]"
+    ],
+    [
+     "rotateAbout([1, 0], [0, 0], 30)",
+     "[0.866,0.5]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-world-position",
+   "lang": "js",
+   "title": {
+    "en": "World position in a scene graph",
+    "es": "Posición en el mundo en un grafo de escena"
+   },
+   "prompt": {
+    "en": "A chain of 2D scene-graph nodes is given from the root down, each as `{ angle, tx, ty }` (degrees, then a translation): its local matrix is `T(tx, ty) · R(angle)`. Write `worldPosition(chain, p)` that returns the world position of the point `p` given in the last node's local space, rounded to 2 decimals (`+ 0` turns `-0` into `0`).",
+    "es": "Se da una cadena de nodos 2D de un grafo de escena desde la raíz hacia abajo, cada uno como `{ angle, tx, ty }` (grados y luego una traslación): su matriz local es `T(tx, ty) · R(angle)`. Escribe `worldPosition(chain, p)` que devuelva la posición en el mundo del punto `p` dado en el espacio local del último nodo, redondeada a 2 decimales (`+ 0` convierte `-0` en `0`)."
+   },
+   "starter": "function worldPosition(chain, p) {\n  // TODO: also apply every rotation\n  let x = p[0], y = p[1];\n  for (const n of chain) { x += n.tx; y += n.ty; }\n  return [x, y];\n}\n",
+   "solution": "function worldPosition(chain, p) {\n  let [x, y] = p;\n  for (let i = chain.length - 1; i >= 0; i--) {\n    const n = chain[i], a = n.angle * Math.PI / 180;\n    [x, y] = [x * Math.cos(a) - y * Math.sin(a) + n.tx, x * Math.sin(a) + y * Math.cos(a) + n.ty];\n  }\n  return [Math.round(x * 100) / 100 + 0, Math.round(y * 100) / 100 + 0];\n}\n",
+   "hint": {
+    "en": "world = M_root · ... · M_last · p, so apply the LAST node first and walk up to the root; each node rotates, then translates.",
+    "es": "mundo = M_raíz · ... · M_último · p, así que aplica PRIMERO el último nodo y sube hasta la raíz; cada nodo rota y luego traslada."
+   },
+   "tests": [
+    [
+     "worldPosition([{ angle: 0, tx: 5, ty: 0 }], [1, 0])",
+     "[6,0]"
+    ],
+    [
+     "worldPosition([{ angle: 90, tx: 0, ty: 0 }, { angle: 0, tx: 10, ty: 0 }], [0, 0])",
+     "[0,10]"
+    ],
+    [
+     "worldPosition([{ angle: 90, tx: 0, ty: 0 }, { angle: 0, tx: 10, ty: 0 }], [2, 0])",
+     "[0,12]"
+    ],
+    [
+     "worldPosition([{ angle: 0, tx: 10, ty: 0 }, { angle: 90, tx: 0, ty: 0 }], [2, 0])",
+     "[10,2]"
+    ],
+    [
+     "worldPosition([{ angle: 60, tx: 10, ty: 0 }, { angle: 45, tx: 50, ty: 0 }], [40, 0])",
+     "[24.65,81.94]"
+    ]
+   ]
   }
  ],
  "cg-3d": [
@@ -59293,6 +59453,90 @@
     [
      "checker(0.5, 0.5, 2)",
      "1"
+    ]
+   ]
+  },
+  {
+   "id": "cg-vertex-normal",
+   "lang": "js",
+   "title": {
+    "en": "Smooth vertex normal",
+    "es": "Normal suave de un vértice"
+   },
+   "prompt": {
+    "en": "Write `vertexNormal(verts, tris, i)` returning the smooth normal of vertex `i`: the normalised sum of the (unnormalised) face normals `(b - a) × (c - a)` of every triangle `[a, b, c]` that uses vertex `i`. Round each component to 3 decimals (`+ 0` turns `-0` into `0`).",
+    "es": "Escribe `vertexNormal(verts, tris, i)` que devuelva la normal suave del vértice `i`: la suma normalizada de las normales de cara (sin normalizar) `(b - a) × (c - a)` de cada triángulo `[a, b, c]` que usa el vértice `i`. Redondea cada componente a 3 decimales (`+ 0` convierte `-0` en `0`)."
+   },
+   "starter": "function vertexNormal(verts, tris, i) {\n  // TODO: average over every triangle that touches vertex i\n  return [0, 0, 1];\n}\n",
+   "solution": "function vertexNormal(verts, tris, i) {\n  const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];\n  const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];\n  let n = [0, 0, 0];\n  for (const t of tris) {\n    if (!t.includes(i)) continue;\n    const [a, b, c] = t.map((k) => verts[k]);\n    const f = cross(sub(b, a), sub(c, a));\n    n = [n[0] + f[0], n[1] + f[1], n[2] + f[2]];\n  }\n  const l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);\n  return n.map((v) => Math.round(v / l * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Summing unnormalised cross products weights each face by its area, which is a common and sensible choice; normalise only the final sum.",
+    "es": "Sumar productos cruz sin normalizar pondera cada cara por su área, una elección común y razonable; normaliza solo la suma final."
+   },
+   "tests": [
+    [
+     "vertexNormal([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], 0)",
+     "[0,0,1]"
+    ],
+    [
+     "vertexNormal([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 2], [0, 3, 1]], 0)",
+     "[0,0.707,0.707]"
+    ],
+    [
+     "vertexNormal([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 2], [0, 3, 1], [0, 2, 3]], 0)",
+     "[0.577,0.577,0.577]"
+    ],
+    [
+     "vertexNormal([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 2], [0, 3, 1], [0, 2, 3]], 3)",
+     "[0.707,0.707,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-wrap-mode",
+   "lang": "js",
+   "title": {
+    "en": "Texture wrap modes",
+    "es": "Modos de repetición de textura"
+   },
+   "prompt": {
+    "en": "Write `texelIndex(u, size, mode)` that turns a texture coordinate `u` into a texel index in `0..size-1`. Compute `i = Math.floor(u * size)`, then for `\"repeat\"` wrap it around (also for negative values), for `\"clamp\"` limit it to the edges, and for `\"mirror\"` reflect every other copy (0, 1, ..., size-1, size-1, ..., 0, 0, 1, ...).",
+    "es": "Escribe `texelIndex(u, size, mode)` que convierta una coordenada de textura `u` en un índice de texel en `0..size-1`. Calcula `i = Math.floor(u * size)` y luego, para `\"repeat\"`, dale la vuelta (también con valores negativos), para `\"clamp\"` limítalo a los bordes y para `\"mirror\"` refleja una copia sí y otra no (0, 1, ..., size-1, size-1, ..., 0, 0, 1, ...)."
+   },
+   "starter": "function texelIndex(u, size, mode) {\n  return Math.floor(u * size) % size;\n}\n",
+   "solution": "function texelIndex(u, size, mode) {\n  const i = Math.floor(u * size);\n  if (mode === \"clamp\") return Math.min(size - 1, Math.max(0, i));\n  if (mode === \"repeat\") return ((i % size) + size) % size;\n  const period = 2 * size, k = ((i % period) + period) % period;\n  return k < size ? k : period - 1 - k;\n}\n",
+   "hint": {
+    "en": "Use `((i % size) + size) % size` so negative indices wrap correctly; mirror has period `2 * size` and counts back down in the second half.",
+    "es": "Usa `((i % size) + size) % size` para que los índices negativos den la vuelta bien; mirror tiene período `2 * size` y cuenta hacia atrás en la segunda mitad."
+   },
+   "tests": [
+    [
+     "texelIndex(0.3, 8, \"repeat\")",
+     "2"
+    ],
+    [
+     "texelIndex(1.3, 8, \"repeat\")",
+     "2"
+    ],
+    [
+     "texelIndex(-0.1, 8, \"repeat\")",
+     "7"
+    ],
+    [
+     "texelIndex(1.3, 8, \"clamp\")",
+     "7"
+    ],
+    [
+     "texelIndex(-0.1, 8, \"clamp\")",
+     "0"
+    ],
+    [
+     "texelIndex(1.3, 8, \"mirror\")",
+     "5"
+    ],
+    [
+     "texelIndex(-0.1, 8, \"mirror\")",
+     "0"
     ]
    ]
   }
@@ -59451,6 +59695,1002 @@
     [
      "escapeCount(0.26, 0, 50)",
      "30"
+    ]
+   ]
+  },
+  {
+   "id": "cg-smoothstep",
+   "lang": "js",
+   "title": {
+    "en": "Smoothstep",
+    "es": "Smoothstep"
+   },
+   "prompt": {
+    "en": "Write `smoothstep(e0, e1, x)` like GLSL: clamp `t = (x - e0) / (e1 - e0)` to [0, 1] and return `t * t * (3 - 2 * t)`, rounded to 4 decimals.",
+    "es": "Escribe `smoothstep(e0, e1, x)` como en GLSL: limita `t = (x - e0) / (e1 - e0)` a [0, 1] y devuelve `t * t * (3 - 2 * t)`, redondeado a 4 decimales."
+   },
+   "starter": "function smoothstep(e0, e1, x) {\n  return (x - e0) / (e1 - e0);\n}\n",
+   "solution": "function smoothstep(e0, e1, x) {\n  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));\n  return Math.round(t * t * (3 - 2 * t) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Normalise x into t, clamp it, then apply the cubic `3t² - 2t³`.",
+    "es": "Normaliza x en t, limítalo y luego aplica la cúbica `3t² - 2t³`."
+   },
+   "tests": [
+    [
+     "smoothstep(0, 1, 0.5)",
+     "0.5"
+    ],
+    [
+     "smoothstep(0, 1, 0.25)",
+     "0.1563"
+    ],
+    [
+     "smoothstep(10, 20, 5)",
+     "0"
+    ],
+    [
+     "smoothstep(10, 20, 25)",
+     "1"
+    ],
+    [
+     "smoothstep(10, 20, 17.5)",
+     "0.8438"
+    ]
+   ]
+  },
+  {
+   "id": "cg-keyframes",
+   "lang": "js",
+   "title": {
+    "en": "Sample keyframes",
+    "es": "Muestrear fotogramas clave"
+   },
+   "prompt": {
+    "en": "Write `sample(keys, t)` where `keys` is a list of `[time, value]` sorted by time. Return the value at time `t` by linear interpolation between the two surrounding keys, holding the first value before the first key and the last value after the last key. Round to 3 decimals.",
+    "es": "Escribe `sample(keys, t)` donde `keys` es una lista de `[tiempo, valor]` ordenada por tiempo. Devuelve el valor en el tiempo `t` interpolando linealmente entre las dos claves que lo rodean, manteniendo el primer valor antes de la primera clave y el último después de la última. Redondea a 3 decimales."
+   },
+   "starter": "function sample(keys, t) {\n  // TODO: find the segment that contains t\n  return keys[0][1];\n}\n",
+   "solution": "function sample(keys, t) {\n  const r = (v) => Math.round(v * 1000) / 1000;\n  if (t <= keys[0][0]) return r(keys[0][1]);\n  const last = keys[keys.length - 1];\n  if (t >= last[0]) return r(last[1]);\n  for (let i = 0; i + 1 < keys.length; i++) {\n    const [t0, v0] = keys[i], [t1, v1] = keys[i + 1];\n    if (t >= t0 && t <= t1) return r(v0 + (v1 - v0) * (t - t0) / (t1 - t0));\n  }\n}\n",
+   "hint": {
+    "en": "Handle the two ends first, then find i with `keys[i][0] <= t <= keys[i + 1][0]` and lerp with `(t - t0) / (t1 - t0)`.",
+    "es": "Resuelve primero los dos extremos, luego encuentra i con `keys[i][0] <= t <= keys[i + 1][0]` e interpola con `(t - t0) / (t1 - t0)`."
+   },
+   "tests": [
+    [
+     "sample([[0, 20], [1, 260], [3, 80]], 0.5)",
+     "140"
+    ],
+    [
+     "sample([[0, 20], [1, 260], [3, 80]], 2.5)",
+     "125"
+    ],
+    [
+     "sample([[0, 20], [1, 260], [3, 80]], -1)",
+     "20"
+    ],
+    [
+     "sample([[0, 20], [1, 260], [3, 80]], 9)",
+     "80"
+    ],
+    [
+     "sample([[0, 0], [3, 1]], 1)",
+     "0.333"
+    ]
+   ]
+  }
+ ],
+ "cg-rasterization-pipeline": [
+  {
+   "id": "cg-barycentric",
+   "lang": "js",
+   "title": {
+    "en": "Barycentric coordinates",
+    "es": "Coordenadas baricéntricas"
+   },
+   "prompt": {
+    "en": "Write `barycentric(a, b, c, p)` for 2D points given as `[x, y]`. Return `[l0, l1, l2]`, the weights of `a`, `b` and `c` at `p`, each rounded to 3 decimals. Use edge functions divided by the signed doubled area, so the result does not depend on the winding.",
+    "es": "Escribe `barycentric(a, b, c, p)` para puntos 2D dados como `[x, y]`. Devuelve `[l0, l1, l2]`, los pesos de `a`, `b` y `c` en `p`, cada uno redondeado a 3 decimales. Usa funciones de arista divididas entre el doble del área con signo, para que el resultado no dependa del sentido de giro."
+   },
+   "starter": "function barycentric(a, b, c, p) {\n  // edge(b, c, p) / edge(a, b, c) is the weight of a\n  return [1 / 3, 1 / 3, 1 / 3];\n}\n",
+   "solution": "function barycentric(a, b, c, p) {\n  const edge = (u, v, q) => (v[0] - u[0]) * (q[1] - u[1]) - (v[1] - u[1]) * (q[0] - u[0]);\n  const area = edge(a, b, c);\n  const r = (x) => Math.round(x * 1000) / 1000;\n  return [r(edge(b, c, p) / area), r(edge(c, a, p) / area), r(edge(a, b, p) / area)];\n}\n",
+   "hint": {
+    "en": "With `edge(u, v, q) = (v.x - u.x)(q.y - u.y) - (v.y - u.y)(q.x - u.x)` and `area = edge(a, b, c)`, the weights are `edge(b, c, p) / area`, `edge(c, a, p) / area` and `edge(a, b, p) / area`.",
+    "es": "Con `edge(u, v, q) = (v.x - u.x)(q.y - u.y) - (v.y - u.y)(q.x - u.x)` y `area = edge(a, b, c)`, los pesos son `edge(b, c, p) / area`, `edge(c, a, p) / area` y `edge(a, b, p) / area`."
+   },
+   "tests": [
+    [
+     "barycentric([0, 0], [10, 0], [0, 10], [0, 0])",
+     "[1,0,0]"
+    ],
+    [
+     "barycentric([0, 0], [10, 0], [0, 10], [5, 0])",
+     "[0.5,0.5,0]"
+    ],
+    [
+     "barycentric([0, 0], [10, 0], [0, 10], [2, 3])",
+     "[0.5,0.2,0.3]"
+    ],
+    [
+     "barycentric([0, 0], [0, 10], [10, 0], [2, 3])",
+     "[0.5,0.3,0.2]"
+    ],
+    [
+     "barycentric([0, 0], [10, 0], [0, 10], [8, 8])",
+     "[-0.6,0.8,0.8]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-perspective-lerp",
+   "lang": "js",
+   "title": {
+    "en": "Perspective-correct lerp",
+    "es": "Lerp con corrección de perspectiva"
+   },
+   "prompt": {
+    "en": "Two vertices on screen carry attribute values `a0` and `a1` and clip-space w values `w0` and `w1`. Write `perspLerp(a0, a1, w0, w1, t)` returning the perspective-correct attribute at screen fraction `t` (0 at the first vertex, 1 at the second), rounded to 3 decimals.",
+    "es": "Dos vértices en pantalla llevan valores de atributo `a0` y `a1` y valores w de recorte `w0` y `w1`. Escribe `perspLerp(a0, a1, w0, w1, t)` que devuelva el atributo con corrección de perspectiva en la fracción de pantalla `t` (0 en el primer vértice, 1 en el segundo), redondeado a 3 decimales."
+   },
+   "starter": "function perspLerp(a0, a1, w0, w1, t) {\n  // TODO: interpolate a/w and 1/w, then divide\n  return Math.round((a0 + (a1 - a0) * t) * 1000) / 1000;\n}\n",
+   "solution": "function perspLerp(a0, a1, w0, w1, t) {\n  const num = (1 - t) * a0 / w0 + t * a1 / w1;\n  const den = (1 - t) / w0 + t / w1;\n  return Math.round(num / den * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Lerp `a/w` and `1/w` separately with weights `1 - t` and `t`, then divide the first by the second.",
+    "es": "Interpola `a/w` y `1/w` por separado con pesos `1 - t` y `t`, y luego divide el primero entre el segundo."
+   },
+   "tests": [
+    [
+     "perspLerp(0, 1, 1, 1, 0.5)",
+     "0.5"
+    ],
+    [
+     "perspLerp(0, 1, 1, 3, 0.5)",
+     "0.25"
+    ],
+    [
+     "perspLerp(0, 8, 1.2, 9, 0.5)",
+     "0.941"
+    ],
+    [
+     "perspLerp(10, 20, 2, 4, 0)",
+     "10"
+    ],
+    [
+     "perspLerp(10, 20, 2, 4, 1)",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "cg-window-depth",
+   "lang": "js",
+   "title": {
+    "en": "Window depth",
+    "es": "Profundidad de ventana"
+   },
+   "prompt": {
+    "en": "Write `windowDepth(d, n, f)` returning the depth-buffer value in [0, 1] for a point at distance `d` in front of an OpenGL-style camera with near plane `n` and far plane `f`: NDC z is `(f + n) / (f - n) - 2 * f * n / ((f - n) * d)`, then map [-1, 1] to [0, 1]. Round to 4 decimals.",
+    "es": "Escribe `windowDepth(d, n, f)` que devuelva el valor del búfer de profundidad en [0, 1] para un punto a distancia `d` delante de una cámara al estilo OpenGL con plano cercano `n` y lejano `f`: la z NDC es `(f + n) / (f - n) - 2 * f * n / ((f - n) * d)`, y después se lleva [-1, 1] a [0, 1]. Redondea a 4 decimales."
+   },
+   "starter": "function windowDepth(d, n, f) {\n  // TODO: depth is not linear in distance\n  return Math.round((d - n) / (f - n) * 10000) / 10000;\n}\n",
+   "solution": "function windowDepth(d, n, f) {\n  const ndc = (f + n) / (f - n) - 2 * f * n / ((f - n) * d);\n  return Math.round((ndc * 0.5 + 0.5) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Compute the NDC value with the formula, then `ndc * 0.5 + 0.5`. Check: at `d = n` you get 0 and at `d = f` you get 1.",
+    "es": "Calcula el valor NDC con la fórmula y luego `ndc * 0.5 + 0.5`. Comprueba: en `d = n` obtienes 0 y en `d = f` obtienes 1."
+   },
+   "tests": [
+    [
+     "windowDepth(1, 1, 100)",
+     "0"
+    ],
+    [
+     "windowDepth(100, 1, 100)",
+     "1"
+    ],
+    [
+     "windowDepth(2, 1, 100)",
+     "0.5051"
+    ],
+    [
+     "windowDepth(10, 1, 100)",
+     "0.9091"
+    ],
+    [
+     "windowDepth(50, 0.1, 1000)",
+     "0.9981"
+    ]
+   ]
+  },
+  {
+   "id": "cg-clip-near",
+   "lang": "js",
+   "title": {
+    "en": "Clip against the near plane",
+    "es": "Recortar contra el plano cercano"
+   },
+   "prompt": {
+    "en": "Write `clipNear(poly)` for a polygon given as a list of clip-space points `[x, y, z, w]`. Keep the part with `z + w >= 0` using Sutherland-Hodgman (walk each edge from a point to the next, keep inside points, add the intersection when the edge crosses the plane) and return the new list with every coordinate rounded to 3 decimals.",
+    "es": "Escribe `clipNear(poly)` para un polígono dado como lista de puntos de recorte `[x, y, z, w]`. Conserva la parte con `z + w >= 0` usando Sutherland-Hodgman (recorre cada arista de un punto al siguiente, conserva los puntos de adentro y agrega la intersección cuando la arista cruza el plano) y devuelve la nueva lista con cada coordenada redondeada a 3 decimales."
+   },
+   "starter": "function clipNear(poly) {\n  // TODO: also add the points where edges cross z = -w\n  return poly.filter((p) => p[2] + p[3] >= 0);\n}\n",
+   "solution": "function clipNear(poly) {\n  const out = [];\n  const d = (p) => p[2] + p[3];\n  for (let i = 0; i < poly.length; i++) {\n    const a = poly[i], b = poly[(i + 1) % poly.length];\n    if (d(a) >= 0) out.push(a);\n    if ((d(a) >= 0) !== (d(b) >= 0)) {\n      const t = d(a) / (d(a) - d(b));\n      out.push(a.map((v, k) => v + (b[k] - v) * t));\n    }\n  }\n  return out.map((p) => p.map((v) => Math.round(v * 1000) / 1000));\n}\n",
+   "hint": {
+    "en": "With `d(p) = z + w`, an edge from `a` to `b` crosses the plane when the signs differ; the crossing is at `t = d(a) / (d(a) - d(b))` and every coordinate is `a + (b - a) * t`.",
+    "es": "Con `d(p) = z + w`, una arista de `a` a `b` cruza el plano cuando los signos son distintos; el cruce está en `t = d(a) / (d(a) - d(b))` y cada coordenada es `a + (b - a) * t`."
+   },
+   "tests": [
+    [
+     "clipNear([[0, 0, 1, 2], [1, 0, 1, 2], [0, 1, 1, 2]])",
+     "[[0,0,1,2],[1,0,1,2],[0,1,1,2]]"
+    ],
+    [
+     "clipNear([[0, 0, -3, 1], [1, 0, -3, 1], [0, 1, -3, 1]])",
+     "[]"
+    ],
+    [
+     "clipNear([[-1, 0, 2, 3], [1, 0, 2, 3], [0, 0, -3, 1]])",
+     "[[-1,0,2,3],[1,0,2,3],[0.286,0,-1.571,1.571],[-0.286,0,-1.571,1.571]]"
+    ],
+    [
+     "clipNear([[0, 0, 2, 3], [0, 0, -4, 2], [1, 0, -4, 2]]).length",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cg-depth-test",
+   "lang": "js",
+   "title": {
+    "en": "A one-row z-buffer",
+    "es": "Un z-buffer de una fila"
+   },
+   "prompt": {
+    "en": "Write `resolve(width, fragments)` where each fragment is `[x, z, colour]`. Start with a depth buffer of `Infinity` and a colour buffer of `null`, process the fragments in order, and keep a fragment only when its `z` is strictly smaller than the stored depth. Return the colour buffer.",
+    "es": "Escribe `resolve(width, fragments)` donde cada fragmento es `[x, z, colour]`. Empieza con un búfer de profundidad lleno de `Infinity` y un búfer de color lleno de `null`, procesa los fragmentos en orden y conserva un fragmento solo cuando su `z` es estrictamente menor que la profundidad guardada. Devuelve el búfer de color."
+   },
+   "starter": "function resolve(width, fragments) {\n  const colour = new Array(width).fill(null);\n  // TODO: last one drawn should not always win\n  for (const [x, z, c] of fragments) colour[x] = c;\n  return colour;\n}\n",
+   "solution": "function resolve(width, fragments) {\n  const colour = new Array(width).fill(null);\n  const depth = new Array(width).fill(Infinity);\n  for (const [x, z, c] of fragments) {\n    if (z < depth[x]) { depth[x] = z; colour[x] = c; }\n  }\n  return colour;\n}\n",
+   "hint": {
+    "en": "Keep a second array `depth` filled with `Infinity` and only write `colour[x]` (and `depth[x]`) when `z < depth[x]`.",
+    "es": "Guarda un segundo arreglo `depth` lleno de `Infinity` y solo escribe `colour[x]` (y `depth[x]`) cuando `z < depth[x]`."
+   },
+   "tests": [
+    [
+     "resolve(3, [[0, 0.5, 'red'], [0, 0.7, 'blue'], [2, 0.1, 'green']])",
+     "[\"red\",null,\"green\"]"
+    ],
+    [
+     "resolve(2, [[1, 0.9, 'a'], [1, 0.4, 'b'], [1, 0.6, 'c']])",
+     "[null,\"b\"]"
+    ],
+    [
+     "resolve(2, [[0, 0.5, 'a'], [0, 0.5, 'b']])",
+     "[\"a\",null]"
+    ],
+    [
+     "resolve(2, [])",
+     "[null,null]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-early-z",
+   "lang": "js",
+   "title": {
+    "en": "Counting shader runs with early-z",
+    "es": "Contar ejecuciones del shader con early-z"
+   },
+   "prompt": {
+    "en": "Fragments arrive at one pixel with depths `depths`, in drawing order. With early-z the fragment shader only runs for a fragment that is strictly nearer than everything before it. Write `shadedWithEarlyZ(depths)` returning how many times the shader runs.",
+    "es": "Llegan fragmentos a un píxel con profundidades `depths`, en orden de dibujo. Con early-z, el fragment shader solo corre para un fragmento que esté estrictamente más cerca que todo lo anterior. Escribe `shadedWithEarlyZ(depths)` que devuelva cuántas veces corre el shader."
+   },
+   "starter": "function shadedWithEarlyZ(depths) {\n  return depths.length;\n}\n",
+   "solution": "function shadedWithEarlyZ(depths) {\n  let nearest = Infinity, runs = 0;\n  for (const z of depths) {\n    if (z < nearest) { nearest = z; runs++; }\n  }\n  return runs;\n}\n",
+   "hint": {
+    "en": "Track the nearest depth so far, starting at `Infinity`; count a run each time a new depth beats it.",
+    "es": "Guarda la profundidad más cercana hasta el momento, empezando en `Infinity`; cuenta una ejecución cada vez que una profundidad nueva la supera."
+   },
+   "tests": [
+    [
+     "shadedWithEarlyZ([0.5, 0.7, 0.3, 0.4, 0.2])",
+     "3"
+    ],
+    [
+     "shadedWithEarlyZ([0.1, 0.2, 0.3, 0.4])",
+     "1"
+    ],
+    [
+     "shadedWithEarlyZ([0.9, 0.7, 0.5, 0.3])",
+     "4"
+    ],
+    [
+     "shadedWithEarlyZ([])",
+     "0"
+    ],
+    [
+     "shadedWithEarlyZ([0.5, 0.5])",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cg-shading-textures": [
+  {
+   "id": "cg-blinn-phong",
+   "lang": "js",
+   "title": {
+    "en": "Blinn-Phong specular",
+    "es": "Especular de Blinn-Phong"
+   },
+   "prompt": {
+    "en": "Write `blinnSpec(n, l, v, s)` for unit vectors `n`, `l` (towards the light) and `v` (towards the eye), each `[x, y, z]`. Return `max(0, N·H)^s` with `H = normalise(l + v)`, or 0 when `N·L <= 0`, rounded to 4 decimals.",
+    "es": "Escribe `blinnSpec(n, l, v, s)` para vectores unitarios `n`, `l` (hacia la luz) y `v` (hacia el ojo), cada uno `[x, y, z]`. Devuelve `max(0, N·H)^s` con `H = normalizar(l + v)`, o 0 cuando `N·L <= 0`, redondeado a 4 decimales."
+   },
+   "starter": "function blinnSpec(n, l, v, s) {\n  // TODO: build the half vector\n  return 0;\n}\n",
+   "solution": "function blinnSpec(n, l, v, s) {\n  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];\n  if (dot(n, l) <= 0) return 0;\n  const h = [l[0] + v[0], l[1] + v[1], l[2] + v[2]];\n  const len = Math.sqrt(dot(h, h));\n  const nh = Math.max(0, dot(n, h) / len);\n  return Math.round(Math.pow(nh, s) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Add `l` and `v`, divide by the length to get H, then raise `max(0, dot(n, H))` to the power `s`.",
+    "es": "Suma `l` y `v`, divide entre la longitud para obtener H y luego eleva `max(0, dot(n, H))` a la potencia `s`."
+   },
+   "tests": [
+    [
+     "blinnSpec([0, 1, 0], [0, 1, 0], [0, 1, 0], 32)",
+     "1"
+    ],
+    [
+     "blinnSpec([0, 1, 0], [0.6, 0.8, 0], [-0.6, 0.8, 0], 16)",
+     "1"
+    ],
+    [
+     "blinnSpec([0, 1, 0], [1, 0, 0], [0, 1, 0], 2)",
+     "0"
+    ],
+    [
+     "blinnSpec([0, 1, 0], [0, 0.6, 0.8], [0, 1, 0], 8)",
+     "0.4096"
+    ],
+    [
+     "blinnSpec([0, 1, 0], [0, -1, 0], [0, 1, 0], 8)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cg-mip-level",
+   "lang": "js",
+   "title": {
+    "en": "Pick a mip level",
+    "es": "Elegir un nivel de mipmap"
+   },
+   "prompt": {
+    "en": "Write `mipLevel(texSize, footprint, levels)` where `footprint` is how far the UV moves between neighbouring pixels (in 0..1 texture units). Return the level of detail `log2(footprint * texSize)`, clamped to `[0, levels - 1]` and rounded to 2 decimals.",
+    "es": "Escribe `mipLevel(texSize, footprint, levels)` donde `footprint` es cuánto se mueve la UV entre píxeles vecinos (en unidades de textura de 0..1). Devuelve el nivel de detalle `log2(footprint * texSize)`, limitado a `[0, levels - 1]` y redondeado a 2 decimales."
+   },
+   "starter": "function mipLevel(texSize, footprint, levels) {\n  return Math.round(Math.log2(footprint * texSize) * 100) / 100;\n}\n",
+   "solution": "function mipLevel(texSize, footprint, levels) {\n  const lod = Math.log2(footprint * texSize);\n  return Math.round(Math.min(levels - 1, Math.max(0, lod)) * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Magnification (footprint smaller than a texel) gives a negative LOD that must become 0, and very small textures cannot go past the last level.",
+    "es": "La magnificación (huella menor que un texel) da un LOD negativo que debe volverse 0, y las texturas muy pequeñas no pueden pasar del último nivel."
+   },
+   "tests": [
+    [
+     "mipLevel(1024, 1 / 128, 11)",
+     "3"
+    ],
+    [
+     "mipLevel(256, 1 / 1024, 9)",
+     "0"
+    ],
+    [
+     "mipLevel(64, 0.5, 7)",
+     "5"
+    ],
+    [
+     "mipLevel(64, 4, 7)",
+     "6"
+    ],
+    [
+     "mipLevel(512, 0.01, 10)",
+     "2.36"
+    ]
+   ]
+  },
+  {
+   "id": "cg-downsample",
+   "lang": "js",
+   "title": {
+    "en": "Next mip level",
+    "es": "El siguiente nivel de mipmap"
+   },
+   "prompt": {
+    "en": "Write `downsample(img)` for a square greyscale image given as an array of rows with an even size. Return the next mip level: each output texel is the average of a 2x2 block, rounded to the nearest integer.",
+    "es": "Escribe `downsample(img)` para una imagen cuadrada en escala de grises dada como arreglo de filas con tamaño par. Devuelve el siguiente nivel de mipmap: cada texel de salida es el promedio de un bloque de 2x2, redondeado al entero más cercano."
+   },
+   "starter": "function downsample(img) {\n  // TODO: average, do not just skip every other texel\n  return img.filter((_, y) => y % 2 === 0).map((row) => row.filter((_, x) => x % 2 === 0));\n}\n",
+   "solution": "function downsample(img) {\n  const h = img.length / 2, out = [];\n  for (let y = 0; y < h; y++) {\n    const row = [];\n    for (let x = 0; x < h; x++) {\n      row.push(Math.round((img[2 * y][2 * x] + img[2 * y][2 * x + 1] + img[2 * y + 1][2 * x] + img[2 * y + 1][2 * x + 1]) / 4));\n    }\n    out.push(row);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Output texel (x, y) averages input texels (2x, 2y), (2x + 1, 2y), (2x, 2y + 1) and (2x + 1, 2y + 1).",
+    "es": "El texel de salida (x, y) promedia los texeles de entrada (2x, 2y), (2x + 1, 2y), (2x, 2y + 1) y (2x + 1, 2y + 1)."
+   },
+   "tests": [
+    [
+     "downsample([[0, 255], [255, 0]])",
+     "[[128]]"
+    ],
+    [
+     "downsample([[10, 10, 0, 0], [10, 10, 0, 0], [4, 8, 1, 1], [12, 16, 1, 3]])",
+     "[[10,0],[10,2]]"
+    ],
+    [
+     "downsample([[200, 0, 200, 0], [200, 0, 200, 0], [200, 0, 200, 0], [200, 0, 200, 0]])",
+     "[[100,100],[100,100]]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-normal-decode",
+   "lang": "js",
+   "title": {
+    "en": "Decode a normal map texel",
+    "es": "Decodificar un texel de mapa de normales"
+   },
+   "prompt": {
+    "en": "Write `decodeNormal(rgb)` that turns a normal-map texel `[r, g, b]` (bytes 0..255) into a unit tangent-space normal: map each channel with `c / 255 * 2 - 1`, normalise the vector, and round each component to 3 decimals.",
+    "es": "Escribe `decodeNormal(rgb)` que convierta un texel de mapa de normales `[r, g, b]` (bytes 0..255) en una normal unitaria en espacio tangente: transforma cada canal con `c / 255 * 2 - 1`, normaliza el vector y redondea cada componente a 3 decimales."
+   },
+   "starter": "function decodeNormal(rgb) {\n  return rgb.map((c) => Math.round(c / 255 * 1000) / 1000);\n}\n",
+   "solution": "function decodeNormal(rgb) {\n  const v = rgb.map((c) => c / 255 * 2 - 1);\n  const len = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);\n  return v.map((c) => Math.round(c / len * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "After `c / 255 * 2 - 1` the vector is only roughly unit length because of 8-bit rounding; divide by its length.",
+    "es": "Después de `c / 255 * 2 - 1` el vector solo mide aproximadamente 1 por el redondeo a 8 bits; divídelo entre su longitud."
+   },
+   "tests": [
+    [
+     "decodeNormal([128, 128, 255])",
+     "[0.004,0.004,1]"
+    ],
+    [
+     "decodeNormal([255, 128, 128])",
+     "[1,0.004,0.004]"
+    ],
+    [
+     "decodeNormal([201, 71, 215])",
+     "[0.577,-0.443,0.686]"
+    ],
+    [
+     "decodeNormal([0, 128, 128])",
+     "[-1,0.004,0.004]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-shadow-test",
+   "lang": "js",
+   "title": {
+    "en": "Shadow-map lookup with PCF",
+    "es": "Consulta del mapa de sombras con PCF"
+   },
+   "prompt": {
+    "en": "Write `pcf(map, x, y, depth, bias)`. `map` is an array of rows of stored depths (bigger means closer to the light), and `depth` is the point's own depth in the same convention. A texel lights the point when `depth + bias >= map[j][i]`. Average this test over the 3x3 texels around `(x, y)`, skipping texels outside the map (they count as lit), and return the lit fraction rounded to 3 decimals.",
+    "es": "Escribe `pcf(map, x, y, depth, bias)`. `map` es un arreglo de filas de profundidades guardadas (más grande significa más cerca de la luz), y `depth` es la profundidad del punto con la misma convención. Un texel ilumina el punto cuando `depth + bias >= map[j][i]`. Promedia esta prueba sobre los 3x3 texeles alrededor de `(x, y)`, contando como iluminados los texeles fuera del mapa, y devuelve la fracción iluminada redondeada a 3 decimales."
+   },
+   "starter": "function pcf(map, x, y, depth, bias) {\n  return depth + bias >= map[y][x] ? 1 : 0;\n}\n",
+   "solution": "function pcf(map, x, y, depth, bias) {\n  let lit = 0;\n  for (let dj = -1; dj <= 1; dj++) {\n    for (let di = -1; di <= 1; di++) {\n      const j = y + dj, i = x + di;\n      if (j < 0 || i < 0 || j >= map.length || i >= map[0].length) { lit++; continue; }\n      if (depth + bias >= map[j][i]) lit++;\n    }\n  }\n  return Math.round(lit / 9 * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Two loops from -1 to 1; count a texel as lit when it is outside the map or passes the test, then divide by 9.",
+    "es": "Dos ciclos de -1 a 1; cuenta un texel como iluminado cuando está fuera del mapa o pasa la prueba, y luego divide entre 9."
+   },
+   "tests": [
+    [
+     "pcf([[0, 0, 0], [0, 0, 0], [0, 0, 0]], 1, 1, 0, 0.01)",
+     "1"
+    ],
+    [
+     "pcf([[5, 5, 5], [5, 5, 5], [5, 5, 5]], 1, 1, 0, 0.01)",
+     "0"
+    ],
+    [
+     "pcf([[5, 0, 0], [5, 0, 0], [5, 0, 0]], 1, 1, 0, 0.01)",
+     "0.667"
+    ],
+    [
+     "pcf([[5, 0], [0, 0]], 0, 0, 0, 0.01)",
+     "0.889"
+    ],
+    [
+     "pcf([[0.02, 0.02, 0.02], [0.02, 0.02, 0.02], [0.02, 0.02, 0.02]], 1, 1, 0, 0.01)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cg-srgb",
+   "lang": "js",
+   "title": {
+    "en": "Linear light to sRGB",
+    "es": "De luz lineal a sRGB"
+   },
+   "prompt": {
+    "en": "Write `toSrgb(c)` that encodes a linear value in [0, 1] as an sRGB byte: `12.92 * c` when `c <= 0.0031308`, otherwise `1.055 * c^(1/2.4) - 0.055`, then multiply by 255 and round. Also write `mixSrgb(a, b)` returning the byte that is the correct 50/50 mix of two sRGB bytes (decode both to linear with the inverse formula, average, encode).",
+    "es": "Escribe `toSrgb(c)` que codifique un valor lineal en [0, 1] como byte sRGB: `12.92 * c` cuando `c <= 0.0031308` y, si no, `1.055 * c^(1/2.4) - 0.055`, luego multiplica por 255 y redondea. Escribe también `mixSrgb(a, b)` que devuelva el byte que es la mezcla 50/50 correcta de dos bytes sRGB (decodifica ambos a lineal con la fórmula inversa, promedia y codifica)."
+   },
+   "starter": "function toSrgb(c) {\n  return Math.round(c * 255);\n}\nfunction mixSrgb(a, b) {\n  return Math.round((a + b) / 2);\n}\n",
+   "solution": "function toSrgb(c) {\n  const v = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;\n  return Math.round(v * 255);\n}\nfunction fromSrgb(byte) {\n  const c = byte / 255;\n  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);\n}\nfunction mixSrgb(a, b) {\n  return toSrgb((fromSrgb(a) + fromSrgb(b)) / 2);\n}\n",
+   "hint": {
+    "en": "The inverse is `c / 12.92` when `c <= 0.04045`, otherwise `((c + 0.055) / 1.055)^2.4`, with `c = byte / 255`.",
+    "es": "La inversa es `c / 12.92` cuando `c <= 0.04045` y, si no, `((c + 0.055) / 1.055)^2.4`, con `c = byte / 255`."
+   },
+   "tests": [
+    [
+     "toSrgb(0)",
+     "0"
+    ],
+    [
+     "toSrgb(1)",
+     "255"
+    ],
+    [
+     "toSrgb(0.5)",
+     "188"
+    ],
+    [
+     "toSrgb(0.18)",
+     "118"
+    ],
+    [
+     "mixSrgb(0, 255)",
+     "188"
+    ],
+    [
+     "mixSrgb(100, 100)",
+     "100"
+    ]
+   ]
+  }
+ ],
+ "cg-ray-tracing": [
+  {
+   "id": "cg-ray-plane",
+   "lang": "js",
+   "title": {
+    "en": "Ray meets plane",
+    "es": "El rayo se encuentra con un plano"
+   },
+   "prompt": {
+    "en": "Write `rayPlane(o, d, q, n)` returning the distance `t` (rounded to 3 decimals) at which the ray `o + t * d` meets the plane through point `q` with normal `n`, or `null` when the ray is parallel (`|d·n| < 1e-9`) or the hit is behind the origin (`t <= 0`). Vectors are `[x, y, z]`.",
+    "es": "Escribe `rayPlane(o, d, q, n)` que devuelva la distancia `t` (redondeada a 3 decimales) en la que el rayo `o + t * d` se encuentra con el plano que pasa por el punto `q` con normal `n`, o `null` cuando el rayo es paralelo (`|d·n| < 1e-9`) o el impacto está detrás del origen (`t <= 0`). Los vectores son `[x, y, z]`."
+   },
+   "starter": "function rayPlane(o, d, q, n) {\n  return null;\n}\n",
+   "solution": "function rayPlane(o, d, q, n) {\n  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];\n  const den = dot(d, n);\n  if (Math.abs(den) < 1e-9) return null;\n  const t = dot([q[0] - o[0], q[1] - o[1], q[2] - o[2]], n) / den;\n  return t > 0 ? Math.round(t * 1000) / 1000 : null;\n}\n",
+   "hint": {
+    "en": "`t = (q - o)·n / (d·n)`. Check the denominator before dividing and the sign of t after.",
+    "es": "`t = (q - o)·n / (d·n)`. Revisa el denominador antes de dividir y el signo de t después."
+   },
+   "tests": [
+    [
+     "rayPlane([0, 0, 0], [0, -1, 0], [0, -2, 0], [0, 1, 0])",
+     "2"
+    ],
+    [
+     "rayPlane([0, 1, 0], [0, -0.6, -0.8], [0, 0, 0], [0, 1, 0])",
+     "1.667"
+    ],
+    [
+     "rayPlane([0, 0, 0], [1, 0, 0], [0, -2, 0], [0, 1, 0])",
+     "null"
+    ],
+    [
+     "rayPlane([0, 0, 0], [0, 1, 0], [0, -2, 0], [0, 1, 0])",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "cg-ray-triangle",
+   "lang": "js",
+   "title": {
+    "en": "Möller-Trumbore",
+    "es": "Möller-Trumbore"
+   },
+   "prompt": {
+    "en": "Write `rayTriangle(o, d, a, b, c)` using Möller-Trumbore. Return `[t, u, v]` rounded to 3 decimals when the ray hits the triangle (`u >= 0`, `v >= 0`, `u + v <= 1`, `t > 1e-6`), or `null` otherwise (also when the ray is parallel, `|det| < 1e-12`).",
+    "es": "Escribe `rayTriangle(o, d, a, b, c)` usando Möller-Trumbore. Devuelve `[t, u, v]` redondeados a 3 decimales cuando el rayo toca el triángulo (`u >= 0`, `v >= 0`, `u + v <= 1`, `t > 1e-6`), o `null` en otro caso (también cuando el rayo es paralelo, `|det| < 1e-12`)."
+   },
+   "starter": "function rayTriangle(o, d, a, b, c) {\n  // e1 = b - a, e2 = c - a, p = d x e2, det = e1 . p\n  return null;\n}\n",
+   "solution": "function rayTriangle(o, d, a, b, c) {\n  const sub = (x, y) => [x[0] - y[0], x[1] - y[1], x[2] - y[2]];\n  const dot = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];\n  const cross = (x, y) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];\n  const e1 = sub(b, a), e2 = sub(c, a), p = cross(d, e2), det = dot(e1, p);\n  if (Math.abs(det) < 1e-12) return null;\n  const s = sub(o, a), u = dot(s, p) / det;\n  if (u < 0 || u > 1) return null;\n  const q = cross(s, e1), v = dot(d, q) / det;\n  if (v < 0 || u + v > 1) return null;\n  const t = dot(e2, q) / det;\n  if (t <= 1e-6) return null;\n  const r = (x) => Math.round(x * 1000) / 1000;\n  return [r(t), r(u), r(v)];\n}\n",
+   "hint": {
+    "en": "With `s = o - a`: `u = (s·p) / det`, `q = s × e1`, `v = (d·q) / det` and `t = (e2·q) / det`.",
+    "es": "Con `s = o - a`: `u = (s·p) / det`, `q = s × e1`, `v = (d·q) / det` y `t = (e2·q) / det`."
+   },
+   "tests": [
+    [
+     "rayTriangle([0, 0, 0], [0, 0, -1], [-1, -1, -3], [1, -1, -3], [0, 1, -3])",
+     "[3,0.25,0.5]"
+    ],
+    [
+     "rayTriangle([0.5, -0.5, 0], [0, 0, -1], [-1, -1, -3], [1, -1, -3], [0, 1, -3])",
+     "[3,0.625,0.25]"
+    ],
+    [
+     "rayTriangle([0.9, 0.9, 0], [0, 0, -1], [-1, -1, -3], [1, -1, -3], [0, 1, -3])",
+     "null"
+    ],
+    [
+     "rayTriangle([0, 0, 0], [1, 0, 0], [-1, -1, -3], [1, -1, -3], [0, 1, -3])",
+     "null"
+    ],
+    [
+     "rayTriangle([0, 0, -5], [0, 0, -1], [-1, -1, -3], [1, -1, -3], [0, 1, -3])",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "cg-slab",
+   "lang": "js",
+   "title": {
+    "en": "Ray against a box",
+    "es": "Rayo contra una caja"
+   },
+   "prompt": {
+    "en": "Write `rayBox(o, d, lo, hi)` with the slab test. Return the first hit distance (the entry `t`, or the exit `t` if the origin is inside the box) rounded to 3 decimals, or `null` if the ray misses or the box is behind it. Directions may contain zeros.",
+    "es": "Escribe `rayBox(o, d, lo, hi)` con la prueba de franjas. Devuelve la distancia del primer impacto (el `t` de entrada, o el de salida si el origen está dentro de la caja) redondeada a 3 decimales, o `null` si el rayo no toca la caja o la caja está detrás. Las direcciones pueden tener ceros."
+   },
+   "starter": "function rayBox(o, d, lo, hi) {\n  return null;\n}\n",
+   "solution": "function rayBox(o, d, lo, hi) {\n  let tmin = -Infinity, tmax = Infinity;\n  for (let k = 0; k < 3; k++) {\n    const inv = 1 / d[k];\n    let t1 = (lo[k] - o[k]) * inv, t2 = (hi[k] - o[k]) * inv;\n    if (t1 > t2) [t1, t2] = [t2, t1];\n    tmin = Math.max(tmin, t1);\n    tmax = Math.min(tmax, t2);\n  }\n  if (tmax < Math.max(tmin, 0)) return null;\n  const t = tmin >= 0 ? tmin : tmax;\n  return Math.round(t * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "For each axis compute the two plane distances with `1 / d[k]` (Infinity is fine), swap so t1 <= t2, then `tmin = max(t1s)` and `tmax = min(t2s)`. There is a hit if `tmax >= max(tmin, 0)`.",
+    "es": "Para cada eje calcula las dos distancias a los planos con `1 / d[k]` (Infinity sirve), intercámbialas para que t1 <= t2 y luego `tmin = max(t1)` y `tmax = min(t2)`. Hay impacto si `tmax >= max(tmin, 0)`."
+   },
+   "tests": [
+    [
+     "rayBox([0, 0, 0], [0, 0, -1], [-1, -1, -5], [1, 1, -3])",
+     "3"
+    ],
+    [
+     "rayBox([0, 0, -4], [0, 0, -1], [-1, -1, -5], [1, 1, -3])",
+     "1"
+    ],
+    [
+     "rayBox([2, 0, 0], [0, 0, -1], [-1, -1, -5], [1, 1, -3])",
+     "null"
+    ],
+    [
+     "rayBox([0, 0, 0], [0, 0, 1], [-1, -1, -5], [1, 1, -3])",
+     "null"
+    ],
+    [
+     "rayBox([0, 0, 0], [0.6, 0, -0.8], [0, -1, -5], [3, 1, -3])",
+     "3.75"
+    ]
+   ]
+  },
+  {
+   "id": "cg-refract",
+   "lang": "js",
+   "title": {
+    "en": "Snell's law",
+    "es": "Ley de Snell"
+   },
+   "prompt": {
+    "en": "Write `refractAngle(thetaDeg, n1, n2)` returning the refraction angle in degrees (rounded to 1 decimal) for light hitting a flat boundary at `thetaDeg` from the normal, going from index `n1` to `n2`, or the string `\"TIR\"` when there is total internal reflection.",
+    "es": "Escribe `refractAngle(thetaDeg, n1, n2)` que devuelva el ángulo de refracción en grados (redondeado a 1 decimal) para luz que llega a un borde plano a `thetaDeg` de la normal, pasando del índice `n1` al `n2`, o la cadena `\"TIR\"` cuando hay reflexión interna total."
+   },
+   "starter": "function refractAngle(thetaDeg, n1, n2) {\n  return thetaDeg;\n}\n",
+   "solution": "function refractAngle(thetaDeg, n1, n2) {\n  const s = n1 / n2 * Math.sin(thetaDeg * Math.PI / 180);\n  if (s > 1) return \"TIR\";\n  return Math.round(Math.asin(s) * 180 / Math.PI * 10) / 10;\n}\n",
+   "hint": {
+    "en": "sin θ2 = n1 / n2 · sin θ1. If that is greater than 1 there is no refracted ray.",
+    "es": "sen θ2 = n1 / n2 · sen θ1. Si eso es mayor que 1 no hay rayo refractado."
+   },
+   "tests": [
+    [
+     "refractAngle(0, 1, 1.5)",
+     "0"
+    ],
+    [
+     "refractAngle(60, 1, 1.5)",
+     "35.3"
+    ],
+    [
+     "refractAngle(30, 1.5, 1)",
+     "48.6"
+    ],
+    [
+     "refractAngle(45, 1.5, 1)",
+     "\"TIR\""
+    ],
+    [
+     "refractAngle(30, 1, 1.33)",
+     "22.1"
+    ]
+   ]
+  },
+  {
+   "id": "cg-mc-mean",
+   "lang": "js",
+   "title": {
+    "en": "A Monte Carlo estimator",
+    "es": "Un estimador de Monte Carlo"
+   },
+   "prompt": {
+    "en": "Write `mcEstimate(f, pdf, xs)` that returns the Monte Carlo estimate of an integral: the average of `f(x) / pdf(x)` over the sample positions `xs`, rounded to 4 decimals.",
+    "es": "Escribe `mcEstimate(f, pdf, xs)` que devuelva la estimación de Monte Carlo de una integral: el promedio de `f(x) / pdf(x)` sobre las posiciones de muestra `xs`, redondeado a 4 decimales."
+   },
+   "starter": "function mcEstimate(f, pdf, xs) {\n  // TODO: divide by the probability of each sample\n  return Math.round(xs.reduce((s, x) => s + f(x), 0) / xs.length * 10000) / 10000;\n}\n",
+   "solution": "function mcEstimate(f, pdf, xs) {\n  let sum = 0;\n  for (const x of xs) sum += f(x) / pdf(x);\n  return Math.round(sum / xs.length * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Each sample contributes `f(x) / pdf(x)`; the estimate is their mean. With a uniform pdf on [0, 2] the pdf is 0.5 everywhere.",
+    "es": "Cada muestra aporta `f(x) / pdf(x)`; la estimación es su promedio. Con una densidad uniforme en [0, 2] la densidad vale 0.5 en todas partes."
+   },
+   "tests": [
+    [
+     "mcEstimate((x) => x * x, () => 1, [0.1, 0.5, 0.9])",
+     "0.3567"
+    ],
+    [
+     "mcEstimate((x) => 1, () => 0.5, [0.2, 1.4, 1.9])",
+     "2"
+    ],
+    [
+     "mcEstimate((x) => 2 * x, (x) => 2 * x, [0.3, 0.8])",
+     "1"
+    ],
+    [
+     "mcEstimate((x) => x, () => 0.5, [0.5, 1.5])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "cg-schlick",
+   "lang": "js",
+   "title": {
+    "en": "Schlick Fresnel and F0",
+    "es": "Fresnel de Schlick y F0"
+   },
+   "prompt": {
+    "en": "Write `f0(n1, n2)` returning `((n1 - n2) / (n1 + n2))^2` and `schlick(cosTheta, n1, n2)` returning `F0 + (1 - F0) * (1 - cosTheta)^5`, both rounded to 4 decimals.",
+    "es": "Escribe `f0(n1, n2)` que devuelva `((n1 - n2) / (n1 + n2))^2` y `schlick(cosTheta, n1, n2)` que devuelva `F0 + (1 - F0) * (1 - cosTheta)^5`, ambos redondeados a 4 decimales."
+   },
+   "starter": "function f0(n1, n2) {\n  return 0.04;\n}\nfunction schlick(cosTheta, n1, n2) {\n  return f0(n1, n2);\n}\n",
+   "solution": "function f0(n1, n2) {\n  return Math.round(((n1 - n2) / (n1 + n2)) ** 2 * 10000) / 10000;\n}\nfunction schlick(cosTheta, n1, n2) {\n  const r0 = ((n1 - n2) / (n1 + n2)) ** 2;\n  return Math.round((r0 + (1 - r0) * Math.pow(1 - cosTheta, 5)) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Compute R0 without rounding inside `schlick`, and round only the final result.",
+    "es": "Calcula R0 sin redondear dentro de `schlick` y redondea solo el resultado final."
+   },
+   "tests": [
+    [
+     "f0(1, 1.5)",
+     "0.04"
+    ],
+    [
+     "f0(1, 1.33)",
+     "0.0201"
+    ],
+    [
+     "schlick(1, 1, 1.5)",
+     "0.04"
+    ],
+    [
+     "schlick(0, 1, 1.5)",
+     "1"
+    ],
+    [
+     "schlick(0.5, 1, 1.5)",
+     "0.07"
+    ]
+   ]
+  }
+ ],
+ "cg-curves-animation": [
+  {
+   "id": "cg-bspline-point",
+   "lang": "js",
+   "title": {
+    "en": "Evaluate a B-spline segment",
+    "es": "Evaluar un segmento de B-spline"
+   },
+   "prompt": {
+    "en": "Write `bspline(p0, p1, p2, p3, t)` for 2D points `[x, y]` returning the point of the uniform cubic B-spline segment at `t` in [0, 1], with each coordinate rounded to 3 decimals. The weights are `(1-t)^3/6`, `(3t^3 - 6t^2 + 4)/6`, `(-3t^3 + 3t^2 + 3t + 1)/6` and `t^3/6`.",
+    "es": "Escribe `bspline(p0, p1, p2, p3, t)` para puntos 2D `[x, y]` que devuelva el punto del segmento de B-spline cúbica uniforme en `t` dentro de [0, 1], con cada coordenada redondeada a 3 decimales. Los pesos son `(1-t)^3/6`, `(3t^3 - 6t^2 + 4)/6`, `(-3t^3 + 3t^2 + 3t + 1)/6` y `t^3/6`."
+   },
+   "starter": "function bspline(p0, p1, p2, p3, t) {\n  // a Bezier would start at p0; a B-spline does not\n  return p0;\n}\n",
+   "solution": "function bspline(p0, p1, p2, p3, t) {\n  const w = [(1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t * t + 4) / 6, (-3 * t ** 3 + 3 * t * t + 3 * t + 1) / 6, t ** 3 / 6];\n  const pts = [p0, p1, p2, p3];\n  return [0, 1].map((k) => Math.round(pts.reduce((s, p, i) => s + w[i] * p[k], 0) * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "Compute the four weights once and sum `w[i] * p[i]` for x and for y.",
+    "es": "Calcula los cuatro pesos una vez y suma `w[i] * p[i]` para x y para y."
+   },
+   "tests": [
+    [
+     "bspline([0, 0], [6, 0], [12, 0], [18, 0], 0)",
+     "[6,0]"
+    ],
+    [
+     "bspline([0, 0], [6, 0], [12, 0], [18, 0], 1)",
+     "[12,0]"
+    ],
+    [
+     "bspline([0, 0], [0, 6], [6, 6], [6, 0], 0.5)",
+     "[3,5.75]"
+    ],
+    [
+     "bspline([10, 80], [30, 20], [60, 30], [80, 85], 0)",
+     "[31.667,31.667]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-chaikin",
+   "lang": "js",
+   "title": {
+    "en": "One Chaikin step",
+    "es": "Un paso de Chaikin"
+   },
+   "prompt": {
+    "en": "Write `chaikin(poly)` for a closed polygon given as a list of `[x, y]` points. For every edge from a point to the next (wrapping around), output the points at 1/4 and 3/4 along it, in order. Round coordinates to 3 decimals.",
+    "es": "Escribe `chaikin(poly)` para un polígono cerrado dado como lista de puntos `[x, y]`. Para cada arista de un punto al siguiente (dando la vuelta al final), devuelve los puntos a 1/4 y 3/4 de su largo, en orden. Redondea las coordenadas a 3 decimales."
+   },
+   "starter": "function chaikin(poly) {\n  // TODO: replace every edge by two points\n  return poly;\n}\n",
+   "solution": "function chaikin(poly) {\n  const r = (v) => Math.round(v * 1000) / 1000;\n  const out = [];\n  for (let i = 0; i < poly.length; i++) {\n    const p = poly[i], q = poly[(i + 1) % poly.length];\n    out.push([r(0.75 * p[0] + 0.25 * q[0]), r(0.75 * p[1] + 0.25 * q[1])]);\n    out.push([r(0.25 * p[0] + 0.75 * q[0]), r(0.25 * p[1] + 0.75 * q[1])]);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "The point at 1/4 is `0.75 * p + 0.25 * q`, the one at 3/4 is `0.25 * p + 0.75 * q`; the last edge goes from the last point back to the first.",
+    "es": "El punto a 1/4 es `0.75 * p + 0.25 * q` y el de 3/4 es `0.25 * p + 0.75 * q`; la última arista va del último punto de vuelta al primero."
+   },
+   "tests": [
+    [
+     "chaikin([[0, 0], [4, 0], [4, 4], [0, 4]])",
+     "[[1,0],[3,0],[4,1],[4,3],[3,4],[1,4],[0,3],[0,1]]"
+    ],
+    [
+     "chaikin([[0, 0], [8, 0], [0, 8]]).length",
+     "6"
+    ],
+    [
+     "chaikin([[0, 0], [8, 0], [0, 8]])[3]",
+     "[2,6]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-loop-counts",
+   "lang": "js",
+   "title": {
+    "en": "Loop subdivision counts",
+    "es": "Conteos de la subdivisión de Loop"
+   },
+   "prompt": {
+    "en": "For a closed triangle mesh, one Loop subdivision step turns `(V, E, F)` into `(V + E, 2E + 3F, 4F)`. Write `loopCounts(V, E, F, levels)` returning `[V, E, F]` after `levels` steps.",
+    "es": "En una malla de triángulos cerrada, un paso de subdivisión de Loop convierte `(V, A, C)` en `(V + A, 2A + 3C, 4C)`. Escribe `loopCounts(V, E, F, levels)` que devuelva `[V, E, F]` después de `levels` pasos."
+   },
+   "starter": "function loopCounts(V, E, F, levels) {\n  return [V, E, F * 4 ** levels];\n}\n",
+   "solution": "function loopCounts(V, E, F, levels) {\n  for (let i = 0; i < levels; i++) {\n    [V, E, F] = [V + E, 2 * E + 3 * F, 4 * F];\n  }\n  return [V, E, F];\n}\n",
+   "hint": {
+    "en": "Update all three at once from the old values each step; using the new E to compute V would be wrong.",
+    "es": "Actualiza los tres a la vez a partir de los valores viejos en cada paso; usar la A nueva para calcular V estaría mal."
+   },
+   "tests": [
+    [
+     "loopCounts(6, 12, 8, 0)",
+     "[6,12,8]"
+    ],
+    [
+     "loopCounts(6, 12, 8, 1)",
+     "[18,48,32]"
+    ],
+    [
+     "loopCounts(6, 12, 8, 3)",
+     "[258,768,512]"
+    ],
+    [
+     "loopCounts(4, 6, 4, 2)",
+     "[34,96,64]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-quat-rotate",
+   "lang": "js",
+   "title": {
+    "en": "Rotate with a quaternion",
+    "es": "Rotar con un cuaternión"
+   },
+   "prompt": {
+    "en": "Write `rotate(axis, angleDeg, v)` that builds the unit quaternion for a rotation of `angleDeg` degrees about `axis` (normalise it first) and returns `v` rotated by it, computed as q v q*, with each component rounded to 3 decimals (turn `-0` into `0`).",
+    "es": "Escribe `rotate(axis, angleDeg, v)` que construya el cuaternión unitario para una rotación de `angleDeg` grados alrededor de `axis` (normalízalo primero) y devuelva `v` rotado con él, calculado como q v q*, con cada componente redondeada a 3 decimales (convierte `-0` en `0`)."
+   },
+   "starter": "function rotate(axis, angleDeg, v) {\n  // q = (cos(a/2), sin(a/2) * axis)\n  return v;\n}\n",
+   "solution": "function rotate(axis, angleDeg, v) {\n  const l = Math.sqrt(axis[0] ** 2 + axis[1] ** 2 + axis[2] ** 2);\n  const a = angleDeg * Math.PI / 180, s = Math.sin(a / 2);\n  const q = [Math.cos(a / 2), axis[0] / l * s, axis[1] / l * s, axis[2] / l * s];\n  const mul = (p, r) => [\n    p[0] * r[0] - p[1] * r[1] - p[2] * r[2] - p[3] * r[3],\n    p[0] * r[1] + p[1] * r[0] + p[2] * r[3] - p[3] * r[2],\n    p[0] * r[2] - p[1] * r[3] + p[2] * r[0] + p[3] * r[1],\n    p[0] * r[3] + p[1] * r[2] - p[2] * r[1] + p[3] * r[0]];\n  const out = mul(mul(q, [0, ...v]), [q[0], -q[1], -q[2], -q[3]]);\n  return out.slice(1).map((c) => Math.round(c * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Use the half angle in the quaternion, multiply q · (0, v) · conj(q) with the Hamilton product, and keep the x, y, z part. Adding `+ 0` turns `-0` into `0`.",
+    "es": "Usa el medio ángulo en el cuaternión, multiplica q · (0, v) · conj(q) con el producto de Hamilton y quédate con la parte x, y, z. Sumar `+ 0` convierte `-0` en `0`."
+   },
+   "tests": [
+    [
+     "rotate([0, 0, 1], 90, [1, 0, 0])",
+     "[0,1,0]"
+    ],
+    [
+     "rotate([0, 0, 2], 180, [1, 2, 3])",
+     "[-1,-2,3]"
+    ],
+    [
+     "rotate([1, 0, 0], 90, [0, 1, 0])",
+     "[0,0,1]"
+    ],
+    [
+     "rotate([1, 1, 1], 120, [1, 0, 0])",
+     "[0,1,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-slerp-angle",
+   "lang": "js",
+   "title": {
+    "en": "Slerp between two angles",
+    "es": "Slerp entre dos ángulos"
+   },
+   "prompt": {
+    "en": "Two rotations about the same axis by `a` and `b` degrees are given. Write `slerpAngle(a, b, t)` that builds their quaternions (only the w and axis components matter: `[cos(x/2), sin(x/2)]`), slerps along the shortest path (negate one if their dot product is negative), and returns the resulting rotation angle in degrees in (-180, 180], rounded to 1 decimal.",
+    "es": "Se dan dos rotaciones alrededor del mismo eje de `a` y `b` grados. Escribe `slerpAngle(a, b, t)` que construya sus cuaterniones (solo importan la componente w y la del eje: `[cos(x/2), sin(x/2)]`), haga slerp por el camino más corto (invierte uno si su producto punto es negativo) y devuelva el ángulo de rotación resultante en grados en (-180, 180], redondeado a 1 decimal."
+   },
+   "starter": "function slerpAngle(a, b, t) {\n  // TODO: angles that wrap around need the short path\n  return Math.round((a + (b - a) * t) * 10) / 10;\n}\n",
+   "solution": "function slerpAngle(a, b, t) {\n  const rad = Math.PI / 180;\n  const p = [Math.cos(a * rad / 2), Math.sin(a * rad / 2)];\n  let q = [Math.cos(b * rad / 2), Math.sin(b * rad / 2)];\n  let d = p[0] * q[0] + p[1] * q[1];\n  if (d < 0) { q = q.map((c) => -c); d = -d; }\n  const th = Math.acos(Math.min(1, d));\n  let r;\n  if (th < 1e-9) r = p;\n  else r = p.map((c, i) => (Math.sin((1 - t) * th) * c + Math.sin(t * th) * q[i]) / Math.sin(th));\n  let ang = 2 * Math.atan2(r[1], r[0]) / rad;\n  while (ang > 180) ang -= 360;\n  while (ang <= -180) ang += 360;\n  return Math.round(ang * 10) / 10;\n}\n",
+   "hint": {
+    "en": "After slerping the two-component quaternions, the angle is `2 * atan2(r[1], r[0])`; wrap it into (-180, 180].",
+    "es": "Después de hacer slerp con los cuaterniones de dos componentes, el ángulo es `2 * atan2(r[1], r[0])`; llévalo al rango (-180, 180]."
+   },
+   "tests": [
+    [
+     "slerpAngle(0, 120, 0.5)",
+     "60"
+    ],
+    [
+     "slerpAngle(0, 120, 0.25)",
+     "30"
+    ],
+    [
+     "slerpAngle(170, -170, 0.5)",
+     "180"
+    ],
+    [
+     "slerpAngle(-30, 30, 0.75)",
+     "15"
+    ]
+   ]
+  },
+  {
+   "id": "cg-lbs",
+   "lang": "js",
+   "title": {
+    "en": "Linear blend skinning",
+    "es": "Skinning por mezcla lineal"
+   },
+   "prompt": {
+    "en": "Write `skin(v, mats, weights)` for a 2D vertex `v = [x, y]`. Each matrix in `mats` is `[a, b, c, d, e, f]` meaning `x' = a x + c y + e`, `y' = b x + d y + f` (already the skinning matrix of a bone). Return the weighted sum of the transformed positions, each coordinate rounded to 2 decimals.",
+    "es": "Escribe `skin(v, mats, weights)` para un vértice 2D `v = [x, y]`. Cada matriz de `mats` es `[a, b, c, d, e, f]`, que significa `x' = a x + c y + e`, `y' = b x + d y + f` (ya es la matriz de skinning de un hueso). Devuelve la suma ponderada de las posiciones transformadas, con cada coordenada redondeada a 2 decimales."
+   },
+   "starter": "function skin(v, mats, weights) {\n  // TODO: transform by every bone, then blend\n  return v;\n}\n",
+   "solution": "function skin(v, mats, weights) {\n  let x = 0, y = 0;\n  mats.forEach((m, i) => {\n    x += weights[i] * (m[0] * v[0] + m[2] * v[1] + m[4]);\n    y += weights[i] * (m[1] * v[0] + m[3] * v[1] + m[5]);\n  });\n  return [Math.round(x * 100) / 100, Math.round(y * 100) / 100];\n}\n",
+   "hint": {
+    "en": "Apply each matrix to `v`, multiply the result by that bone's weight and add everything up.",
+    "es": "Aplica cada matriz a `v`, multiplica el resultado por el peso de ese hueso y suma todo."
+   },
+   "tests": [
+    [
+     "skin([5, 0], [[1, 0, 0, 1, 0, 0]], [1])",
+     "[5,0]"
+    ],
+    [
+     "skin([5, 0], [[1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 10, 0]], [0.5, 0.5])",
+     "[10,0]"
+    ],
+    [
+     "skin([1, 0], [[1, 0, 0, 1, 0, 0], [-1, 0, 0, -1, 0, 0]], [0.5, 0.5])",
+     "[0,0]"
+    ],
+    [
+     "skin([2, 1], [[0, 1, -1, 0, 0, 0], [1, 0, 0, 1, 0, 0]], [0.25, 0.75])",
+     "[1.25,1.25]"
     ]
    ]
   }
