@@ -1942,6 +1942,28 @@ window.COURSE_CURRICULUM = {
           "cl-scaling",
           "cl-operations"
         ]
+      },
+      {
+        "id": "cl-data-events",
+        "title": {
+          "en": "Data and Event-Driven Systems",
+          "es": "Datos y sistemas orientados a eventos"
+        },
+        "modules": [
+          "cl-storage-databases",
+          "cl-serverless-events"
+        ]
+      },
+      {
+        "id": "cl-secure-reliable",
+        "title": {
+          "en": "Security, Cost and Reliability",
+          "es": "Seguridad, costo y confiabilidad"
+        },
+        "modules": [
+          "cl-security-iam",
+          "cl-cost-reliability"
+        ]
       }
     ],
     "computer-graphics": [
@@ -109464,12 +109486,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: classify five services you use (a hosted email, a managed database, a VM, a PaaS such as Render, a spreadsheet app) as IaaS, PaaS or SaaS and list two layers you still own in each.",
           "Core: extend the IAM evaluator with a `Condition` that only allows requests whose source IP is inside a CIDR (use `ipaddress`), and test it with three requests.",
           "Core: for a demand trace of 24 hourly values, compute the cost of a fixed fleet sized for the peak versus an elastic fleet, with an hourly rate you choose and label as illustrative.",
+          "Core: compute the composite availability of a request that passes a CDN (99.99%), one load balancer (99.99%) and app servers in one, two and three zones (99.5% each), and print the yearly downtime of each design.",
           "Stretch: write `translate(architecture, provider)` that converts a list of service names from one provider to another and reports any service with no equivalent in the table."
         ],
         "es": [
           "Calentamiento: clasifica cinco servicios que uses (un correo alojado, una base de datos administrada, una VM, un PaaS como Render, una hoja de cálculo en línea) como IaaS, PaaS o SaaS y anota dos capas que sigan siendo tuyas en cada uno.",
           "Núcleo: amplía el evaluador de IAM con una `Condition` que solo permita solicitudes cuya IP de origen esté dentro de un CIDR (usa `ipaddress`) y pruébalo con tres solicitudes.",
           "Núcleo: para una traza de demanda de 24 valores por hora, calcula el costo de una flota fija dimensionada para el pico frente a una flota elástica, con una tarifa por hora que elijas y marques como ilustrativa.",
+          "Núcleo: calcula la disponibilidad compuesta de una petición que pasa por una CDN (99,99%), un balanceador (99,99%) y servidores de aplicación en una, dos y tres zonas (99,5% cada uno), e imprime la caída anual de cada diseño.",
           "Reto: escribe `translate(architecture, provider)` que convierta una lista de nombres de servicios de un proveedor a otro e informe cualquier servicio sin equivalente en la tabla."
         ]
       },
@@ -109719,6 +109743,56 @@ window.COURSE_CURRICULUM = {
             "en": "Ingress is usually free and IAM has no charge, but egress is billed per GB and can dominate for media-heavy apps or cross-region replication.",
             "es": "La entrada suele ser gratuita e IAM no tiene costo, pero la salida se cobra por GB y puede dominar en aplicaciones con mucho contenido multimedia o replicación entre regiones."
           }
+        },
+        {
+          "question": {
+            "en": "A law requires customer data of EU residents to stay in the EU. What does deploying in an EU region guarantee on its own?",
+            "es": "Una ley exige que los datos de clientes residentes en la UE se queden en la UE. ¿Qué garantiza por sí solo desplegar en una región de la UE?"
+          },
+          "options": {
+            "en": [
+              "That the data you store in regional services is kept in that region, but not backups, logs, CDN caches or global services you configure elsewhere",
+              "That no copy of the data can ever leave the EU",
+              "That the provider handles compliance for you",
+              "Nothing, regions are only for latency"
+            ],
+            "es": [
+              "Que los datos que guardas en servicios regionales se mantienen en esa región, pero no los respaldos, logs, cachés de CDN o servicios globales que configures en otro lugar",
+              "Que ninguna copia de los datos puede salir nunca de la UE",
+              "Que el proveedor se encarga del cumplimiento por ti",
+              "Nada, las regiones solo sirven para la latencia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Regional services keep data in the region you pick, which is the basis of residency. But cross-region replication, backups copied to another region, logs shipped to a central account and some global services can move data out, so residency is a design decision across the whole system.",
+            "es": "Los servicios regionales mantienen los datos en la región que elijas, y esa es la base de la residencia. Pero la replicación entre regiones, los respaldos copiados a otra región, los logs enviados a una cuenta central y algunos servicios globales pueden sacar los datos, así que la residencia es una decisión de diseño de todo el sistema."
+          }
+        },
+        {
+          "question": {
+            "en": "How should a CI/CD pipeline authenticate to a cloud account?",
+            "es": "¿Cómo debería autenticarse un pipeline de CI/CD ante una cuenta en la nube?"
+          },
+          "options": {
+            "en": [
+              "By assuming a narrowly scoped role through identity federation (for example OIDC), getting short-lived credentials per run",
+              "With the root account's access keys stored as a CI secret",
+              "With a personal developer's long-lived access keys",
+              "With a shared password in the repository"
+            ],
+            "es": [
+              "Asumiendo un rol de alcance reducido mediante federación de identidad (por ejemplo, OIDC), y obteniendo credenciales de corta duración en cada ejecución",
+              "Con las claves de acceso de la cuenta raíz guardadas como secreto de CI",
+              "Con las claves de acceso de larga duración de un desarrollador",
+              "Con una contraseña compartida en el repositorio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Federation lets the CI provider prove which repository and branch is running, and the cloud exchanges that for temporary credentials of a role with only the permissions the pipeline needs. Nothing long-lived is stored, so nothing long-lived can leak.",
+            "es": "La federación permite que el proveedor de CI demuestre qué repositorio y qué rama se están ejecutando, y la nube lo cambia por credenciales temporales de un rol con solo los permisos que necesita el pipeline. No se guarda nada de larga duración, así que nada de larga duración se puede filtrar."
+          }
         }
       ]
     },
@@ -109794,12 +109868,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: with `ipaddress`, list how many /24 subnets fit in 10.0.0.0/20 and print the first and last usable address of each.",
           "Core: add a `restore(key, version)` method to the bucket model that makes an old version current again, and a lifecycle rule that deletes non-current versions after 30 days.",
           "Core: add an outbound rule list to the security group checker and show why a stateful group needs no rule for replies while the NACL does.",
+          "Core: with illustrative rates, compare the monthly cost of sending 5 TB from private subnets to object storage through a NAT gateway (hourly fee plus per-GB processing) and through a private gateway endpoint (no per-GB fee), and explain the security benefit of the endpoint.",
           "Stretch: extend the load balancer model with least-connections balancing and connection draining: a target leaving service finishes its in-flight requests for 30 s before removal."
         ],
         "es": [
           "Calentamiento: con `ipaddress`, cuenta cuántas subredes /24 caben en 10.0.0.0/20 e imprime la primera y la última dirección utilizable de cada una.",
           "Núcleo: agrega al modelo de bucket un método `restore(key, version)` que vuelva actual una versión antigua, y una regla de ciclo de vida que borre las versiones no actuales después de 30 días.",
           "Núcleo: agrega una lista de reglas de salida al verificador de grupos de seguridad y muestra por qué un grupo con estado no necesita regla para las respuestas mientras que la ACL sí.",
+          "Núcleo: con tarifas ilustrativas, compara el costo mensual de enviar 5 TB desde subredes privadas al almacenamiento de objetos a través de un NAT gateway (cargo por hora más procesamiento por GB) y a través de un endpoint de gateway privado (sin cargo por GB), y explica el beneficio de seguridad del endpoint.",
           "Reto: amplía el modelo del balanceador con balanceo por menor número de conexiones y drenado de conexiones: un destino que sale de servicio termina sus solicitudes en curso durante 30 s antes de retirarse."
         ]
       },
@@ -110049,6 +110125,56 @@ window.COURSE_CURRICULUM = {
             "en": "Detection takes 30 s, and a client that resolved the name just before the switch keeps the cached answer for up to the full TTL.",
             "es": "La detección tarda 30 s, y un cliente que resolvió el nombre justo antes del cambio conserva la respuesta en caché hasta por todo el TTL."
           }
+        },
+        {
+          "question": {
+            "en": "In AWS a subnet reserves five addresses. How many instances can a /28 subnet hold?",
+            "es": "En AWS una subred reserva cinco direcciones. ¿Cuántas instancias caben en una subred /28?"
+          },
+          "options": {
+            "en": [
+              "11",
+              "16",
+              "14",
+              "13"
+            ],
+            "es": [
+              "11",
+              "16",
+              "14",
+              "13"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A /28 has 2^(32-28) = 16 addresses. AWS keeps the network address, the VPC router, DNS, one for future use and the broadcast address, leaving 11. Other clouds reserve a similar handful, which is why tiny subnets fill up surprisingly fast.",
+            "es": "Una /28 tiene 2^(32-28) = 16 direcciones. AWS se queda con la dirección de red, el router de la VPC, el DNS, una para uso futuro y la dirección de broadcast, y quedan 11. Otras nubes reservan un puñado parecido, por eso las subredes pequeñas se llenan sorprendentemente rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "Requests to an API vary from 5 ms to 30 s. Which load-balancing algorithm keeps the busiest target from piling up work?",
+            "es": "Las peticiones a una API varían entre 5 ms y 30 s. ¿Qué algoritmo de balanceo evita que el destino más ocupado acumule trabajo?"
+          },
+          "options": {
+            "en": [
+              "Least outstanding requests (least connections)",
+              "Round robin",
+              "Random with equal weights",
+              "DNS round robin"
+            ],
+            "es": [
+              "Menos peticiones pendientes (least connections)",
+              "Round robin",
+              "Aleatorio con pesos iguales",
+              "Round robin por DNS"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Round robin gives every target the same number of requests, not the same amount of work, so a target that drew a few 30-second requests keeps receiving more. Least outstanding requests sends each new request to the target with the fewest in flight.",
+            "es": "Round robin le da a cada destino la misma cantidad de peticiones, no la misma cantidad de trabajo, así que un destino al que le tocaron algunas peticiones de 30 segundos sigue recibiendo más. Menos peticiones pendientes envía cada petición nueva al destino con menos peticiones en curso."
+          }
         }
       ]
     },
@@ -110124,12 +110250,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change `COOLDOWN` and `BOOT` in the flash-sale model and record the longest drain time and the worker-minutes used for each combination.",
           "Core: add a step-scaling policy to the autoscaling example (add 1 above 70% CPU, add 3 above 90%) and compare its actions with target tracking on the same trace.",
           "Core: give the queue model a per-message idempotency key stored in a `processed` set and show that redelivered `order-2` is skipped.",
+          "Core: add a time-to-live to the cache-aside model so entries expire after N reads, and compare hit ratio and the number of stale reads for N = 5 and N = 50 while the database value changes every 20 reads.",
           "Stretch: add a rolling update to the Kubernetes model: replace Pods of image 1.4 with 1.5 one at a time, never dropping below `replicas - 1` Ready Pods."
         ],
         "es": [
           "Calentamiento: cambia `COOLDOWN` y `BOOT` en el modelo de la venta relámpago y anota el mayor tiempo de vaciado y los minutos-worker usados en cada combinación.",
           "Núcleo: agrega una política de escalado por pasos al ejemplo de autoescalado (sumar 1 arriba de 70% de CPU, sumar 3 arriba de 90%) y compara sus acciones con el seguimiento de objetivo en la misma traza.",
           "Núcleo: da al modelo de cola una clave de idempotencia por mensaje guardada en un conjunto `processed` y muestra que el `order-2` reentregado se omite.",
+          "Núcleo: agrega un tiempo de vida al modelo de cache-aside para que las entradas venzan después de N lecturas, y compara la tasa de aciertos y la cantidad de lecturas desactualizadas para N = 5 y N = 50 mientras el valor en la base de datos cambia cada 20 lecturas.",
           "Reto: agrega una actualización progresiva al modelo de Kubernetes: reemplaza los Pods de la imagen 1.4 por la 1.5 uno por uno, sin bajar nunca de `replicas - 1` Pods listos."
         ]
       },
@@ -110379,6 +110507,56 @@ window.COURSE_CURRICULUM = {
             "en": "Controllers continuously compare the declared state with what exists and create or delete Pods to close the gap. Services only route traffic.",
             "es": "Los controladores comparan de forma continua el estado declarado con lo que existe y crean o borran Pods para cerrar la diferencia. Los Services solo enrutan tráfico."
           }
+        },
+        {
+          "question": {
+            "en": "With cache-aside, why do many teams delete the cache key after writing to the database instead of writing the new value into the cache?",
+            "es": "Con cache-aside, ¿por qué muchos equipos borran la clave de la caché después de escribir en la base de datos en lugar de escribir el valor nuevo en la caché?"
+          },
+          "options": {
+            "en": [
+              "Two concurrent writers can update the cache in the wrong order and leave a stale value; deleting lets the next read load the current value",
+              "Deleting is faster than writing",
+              "Caches cannot store updated values",
+              "It avoids having to write to the database"
+            ],
+            "es": [
+              "Dos escritores concurrentes pueden actualizar la caché en el orden equivocado y dejar un valor viejo; borrar deja que la siguiente lectura cargue el valor actual",
+              "Borrar es más rápido que escribir",
+              "Las cachés no pueden guardar valores actualizados",
+              "Evita tener que escribir en la base de datos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If writer A updates the database, writer B updates the database and the cache, and then A's delayed cache write lands, the cache keeps A's old value indefinitely. Invalidation plus a TTL keeps the window of staleness short.",
+            "es": "Si el escritor A actualiza la base de datos, el escritor B actualiza la base y la caché, y después llega la escritura atrasada de A a la caché, la caché se queda con el valor viejo de A indefinidamente. Invalidar y usar un TTL mantiene corta la ventana de datos desactualizados."
+          }
+        },
+        {
+          "question": {
+            "en": "A queue has 12,000 messages waiting, 600 more arrive per minute, and each worker processes 100 per minute. How many workers drain the backlog in 10 minutes?",
+            "es": "Una cola tiene 12.000 mensajes esperando, llegan 600 más por minuto y cada worker procesa 100 por minuto. ¿Cuántos workers vacían el atraso en 10 minutos?"
+          },
+          "options": {
+            "en": [
+              "18",
+              "12",
+              "6",
+              "120"
+            ],
+            "es": [
+              "18",
+              "12",
+              "6",
+              "120"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Workers must keep up with arrivals (600/min = 6 workers) and also clear 12,000 messages in 10 minutes (1,200/min = 12 workers): 6 + 12 = 18. Scaling only on the backlog and forgetting the arrival rate leaves the queue growing.",
+            "es": "Los workers deben seguir el ritmo de las llegadas (600/min = 6 workers) y además vaciar 12.000 mensajes en 10 minutos (1.200/min = 12 workers): 6 + 12 = 18. Escalar solo según el atraso y olvidar la tasa de llegada deja la cola creciendo."
+          }
         }
       ]
     },
@@ -110454,12 +110632,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the plan example, add `\"aws_bucket.assets\": {\"versioning\": False}` to the actual state and predict the plan line before running it.",
           "Core: give the observability example a second alert on p95 latency above 500 ms for 2 minutes, using a per-minute list of p95 values you invent.",
           "Core: compute the error budget for a 99.9% monthly SLO and how many 10-minute incidents it allows; then decide whether a risky deploy should go out after two incidents.",
+          "Core: add state locking to the plan-and-apply model: a second `apply` that starts while the first holds the lock must fail with a clear message, and a lock older than 15 minutes can be broken only with an explicit `force_unlock`.",
           "Stretch: extend the cost model to recommend, for each hour, how many instances to run on spot given that up to 20% of spot capacity can be reclaimed at once."
         ],
         "es": [
           "Calentamiento: en el ejemplo del plan, agrega `\"aws_bucket.assets\": {\"versioning\": False}` al estado real y predice la línea del plan antes de ejecutarlo.",
           "Núcleo: agrega al ejemplo de observabilidad una segunda alerta por latencia p95 arriba de 500 ms durante 2 minutos, usando una lista por minuto de valores p95 que inventes.",
           "Núcleo: calcula el presupuesto de errores de un SLO mensual de 99.9% y cuántos incidentes de 10 minutos permite; luego decide si un despliegue arriesgado debe salir después de dos incidentes.",
+          "Núcleo: agrega bloqueo de estado al modelo de plan y apply: un segundo `apply` que empieza mientras el primero tiene el bloqueo debe fallar con un mensaje claro, y un bloqueo de más de 15 minutos solo se puede romper con un `force_unlock` explícito.",
           "Reto: amplía el modelo de costos para recomendar, en cada hora, cuántas instancias correr en spot sabiendo que hasta el 20% de la capacidad spot se puede recuperar de golpe."
         ]
       },
@@ -110708,6 +110888,1584 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Committing first would lock in waste. Right-size from real utilisation, then reserve the steady baseline; spot only suits interruptible work.",
             "es": "Comprometerse primero fijaría el desperdicio. Ajusta el tamaño según la utilización real y luego reserva la base constante; spot solo sirve para trabajo interrumpible."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do teams store Terraform-style state remotely with locking?",
+            "es": "¿Por qué los equipos guardan el estado al estilo Terraform de forma remota y con bloqueo?"
+          },
+          "options": {
+            "en": [
+              "So everyone plans against the same state and two applies cannot change it at the same time and corrupt it",
+              "To make plans run faster",
+              "Because local state files cannot hold secrets",
+              "So the provider can bill per resource"
+            ],
+            "es": [
+              "Para que todos planifiquen contra el mismo estado y dos applies no puedan cambiarlo al mismo tiempo y corromperlo",
+              "Para que los planes corran más rápido",
+              "Porque los archivos de estado locales no pueden guardar secretos",
+              "Para que el proveedor pueda cobrar por recurso"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "State maps code to real resource IDs. With local copies, two people plan against different views and the later apply can recreate or orphan resources. A remote backend gives one shared copy, and the lock serialises applies. State can contain secrets, so it must also be encrypted and access-controlled.",
+            "es": "El estado relaciona el código con los IDs reales de los recursos. Con copias locales, dos personas planifican contra vistas distintas y el apply posterior puede recrear recursos o dejarlos huérfanos. Un backend remoto da una sola copia compartida y el bloqueo pone en fila los applies. El estado puede contener secretos, así que además debe estar cifrado y con control de acceso."
+          }
+        },
+        {
+          "question": {
+            "en": "Checkout became slow and you need to know which of six services spent the time. Which signal answers that most directly?",
+            "es": "Checkout se volvió lento y necesitas saber cuál de seis servicios gastó el tiempo. ¿Qué señal lo responde de forma más directa?"
+          },
+          "options": {
+            "en": [
+              "A distributed trace of a slow checkout request",
+              "The average CPU of each service",
+              "The total number of log lines per service",
+              "An uptime check on the home page"
+            ],
+            "es": [
+              "Una traza distribuida de una petición de checkout lenta",
+              "La CPU media de cada servicio",
+              "La cantidad total de líneas de log por servicio",
+              "Una comprobación de disponibilidad de la página de inicio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A trace records every span of one request across services with start times and durations, so the slow hop is visible at once. Metrics tell you that latency rose; logs tell you what happened inside one service; traces tell you where the time went.",
+            "es": "Una traza registra cada span de una petición a través de los servicios con sus instantes de inicio y duraciones, así que el salto lento se ve de inmediato. Las métricas te dicen que subió la latencia; los logs, qué pasó dentro de un servicio; las trazas, adónde se fue el tiempo."
+          }
+        }
+      ]
+    },
+    "cl-storage-databases": {
+      "minutes": 120,
+      "prerequisites": [
+        "cl-infrastructure",
+        "cl-scaling"
+      ],
+      "whyItMatters": {
+        "en": "Compute is easy to replace; data is not. Almost every serious cloud incident ends with a question about data: did we lose any writes in the failover, why did the bucket throttle during the sale, why is the database slow although the instance is idle, can a customer's data leave the EU? The earlier modules showed which kinds of storage exist. This one opens them up: how a provider reaches eleven nines of durability, what a volume's IOPS number really promises, what a read replica can and cannot do in a failover, and how to choose a store from the access pattern instead of from habit.",
+        "es": "El cómputo es fácil de reemplazar; los datos no. Casi todos los incidentes serios en la nube terminan con una pregunta sobre los datos: ¿perdimos escrituras en la conmutación por error?, ¿por qué el bucket limitó las peticiones durante la venta?, ¿por qué la base de datos va lenta si la instancia está ociosa?, ¿pueden los datos de un cliente salir de la UE? Los módulos anteriores mostraron qué tipos de almacenamiento existen. Este los abre por dentro: cómo un proveedor llega a once nueves de durabilidad, qué promete realmente el número de IOPS de un volumen, qué puede y qué no puede hacer una réplica de lectura en una conmutación por error, y cómo elegir un almacén a partir del patrón de acceso y no por costumbre."
+      },
+      "objectives": {
+        "en": [
+          "Compare replication and erasure coding by storage overhead and by the probability of losing data, and rebuild an object from any k of its k + m shards.",
+          "Design object keys and uploads for scale: spread hot prefixes, use multipart uploads, read multipart ETags correctly and prevent lost updates with conditional writes.",
+          "Work out whether IOPS, throughput, queue depth or burst credits limit a block volume, and explain how incremental snapshots share blocks.",
+          "Explain the different jobs of a synchronous standby and an asynchronous read replica, route reads so users see their own writes, and size connection pools against a database's limit.",
+          "Choose a storage service from the access pattern, and design multi-region data with home regions or last-writer-wins while respecting data residency."
+        ],
+        "es": [
+          "Comparar replicación y codificación de borrado por sobrecosto de almacenamiento y por probabilidad de perder datos, y reconstruir un objeto a partir de cualquier grupo de k de sus k + m fragmentos.",
+          "Diseñar claves y cargas de objetos para escalar: repartir prefijos calientes, usar cargas multiparte, interpretar bien los ETag multiparte y evitar actualizaciones perdidas con escrituras condicionales.",
+          "Deducir si a un volumen de bloque lo limitan las IOPS, el rendimiento, la profundidad de cola o los créditos de ráfaga, y explicar cómo las instantáneas incrementales comparten bloques.",
+          "Explicar las funciones distintas de una réplica en espera síncrona y de una réplica de lectura asíncrona, enrutar lecturas para que los usuarios vean sus propias escrituras y dimensionar pools de conexiones contra el límite de una base de datos.",
+          "Elegir un servicio de almacenamiento a partir del patrón de acceso y diseñar datos multirregión con regiones de origen o last-writer-wins respetando la residencia de los datos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Object, block and file storage basics and lifecycle rules (Compute, Storage and Networking)",
+          "Read replicas, caching and replication lag at an intuitive level (Scalable and Serverless Architectures)"
+        ],
+        "es": [
+          "Fundamentos de almacenamiento de objetos, bloques y archivos y reglas de ciclo de vida (Cómputo, almacenamiento y redes)",
+          "Réplicas de lectura, caché y retraso de replicación a nivel intuitivo (Arquitecturas escalables y serverless)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Durability is about not losing bytes; availability is about reaching them. Erasure coding with k data and m parity shards survives any m losses at (k + m) / k overhead, far cheaper than 3x replication, and fast repair matters as much as the code.",
+          "Object stores scale by partitioning the key space. Spread hot write paths over many prefixes, upload big objects in parts, and use If-Match / If-None-Match conditional writes instead of read-modify-write races.",
+          "A block volume is limited by IOPS, by MB/s and by the latency your queue depth can hide; small volumes may run on burst credits that silently run out. Snapshots are incremental, and deleting one never breaks the others.",
+          "A synchronous standby in another zone gives RPO 0 failover but serves no reads; an asynchronous read replica scales reads but lags and loses recent writes if promoted. Route a user's reads to the primary until the replica has caught up.",
+          "Pick storage by access pattern: objects for blobs, relational for transactions and joins, key-value for predictable lookups, warehouses for scans, file shares for shared POSIX files. Multi-region writes need a conflict strategy and a residency plan."
+        ],
+        "es": [
+          "La durabilidad trata de no perder bytes; la disponibilidad, de poder llegar a ellos. La codificación de borrado con k fragmentos de datos y m de paridad sobrevive a cualquier pérdida de m fragmentos con un sobrecosto de (k + m) / k, mucho más barato que replicar 3 veces, y la reparación rápida importa tanto como el código.",
+          "Los almacenes de objetos escalan particionando el espacio de claves. Reparte las rutas de escritura calientes en muchos prefijos, sube los objetos grandes por partes y usa escrituras condicionales If-Match / If-None-Match en lugar de carreras de leer-modificar-escribir.",
+          "Un volumen de bloque está limitado por las IOPS, por los MB/s y por la latencia que tu profundidad de cola puede ocultar; los volúmenes pequeños pueden depender de créditos de ráfaga que se agotan sin avisar. Las instantáneas son incrementales y borrar una nunca rompe las demás.",
+          "Una réplica en espera síncrona en otra zona da conmutación con RPO 0 pero no sirve lecturas; una réplica de lectura asíncrona escala las lecturas pero va con retraso y pierde las escrituras recientes si se promueve. Envía las lecturas de un usuario al primario hasta que la réplica lo alcance.",
+          "Elige el almacenamiento por el patrón de acceso: objetos para blobs, relacional para transacciones y joins, clave-valor para búsquedas predecibles, data warehouses para recorridos analíticos y recursos compartidos de archivos para archivos POSIX compartidos. Las escrituras multirregión necesitan una estrategia de conflictos y un plan de residencia."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating eleven nines of durability as a backup: a bug or a person that deletes or overwrites objects is replicated perfectly. Turn on versioning, object lock where needed, and keep copies in another account.",
+          "Promoting an asynchronous read replica during an outage without realising it silently drops the writes it had not applied yet.",
+          "Benchmarking a new volume for ten minutes on burst credits, then running out of credits in production and dropping to a tenth of the speed.",
+          "Letting every autoscaled instance or function open its own pool of database connections until the database hits its connection limit and refuses everyone."
+        ],
+        "es": [
+          "Tratar los once nueves de durabilidad como si fueran un respaldo: un error de programación o una persona que borra o sobrescribe objetos se replica a la perfección. Activa el versionado, el bloqueo de objetos cuando haga falta y guarda copias en otra cuenta.",
+          "Promover una réplica de lectura asíncrona durante una caída sin darte cuenta de que descarta en silencio las escrituras que todavía no había aplicado.",
+          "Medir un volumen nuevo durante diez minutos con créditos de ráfaga y luego quedarte sin créditos en producción y bajar a una décima parte de la velocidad.",
+          "Dejar que cada instancia autoescalada o función abra su propio pool de conexiones a la base de datos hasta que la base llegue a su límite de conexiones y rechace a todos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with the durability model from the examples, find the smallest m for which a 10 + m code beats 3x replication, and print the storage overhead of both.",
+          "Core: extend the erasure-coding example to a 6 + 3 code, delete three random shards with `random.Random(1)`, rebuild the object and assert it matches.",
+          "Core: add a `restore_snapshot(name)` method to the snapshot model that rebuilds the full volume from stored blocks, and show that it still works after deleting an older snapshot.",
+          "Core: extend the replica model with a second replica that lags 200 ms and a router that sends each read to the least-lagged replica that has caught up with the session, falling back to the primary.",
+          "Stretch: write a storage chooser for your own project with at least six data sets, the access pattern of each, the chosen store, the expected monthly size, and a residency or multi-region note per data set."
+        ],
+        "es": [
+          "Calentamiento: con el modelo de durabilidad de los ejemplos, encuentra el m más pequeño con el que un código 10 + m supera a la replicación 3x e imprime el sobrecosto de almacenamiento de ambos.",
+          "Núcleo: amplía el ejemplo de codificación de borrado a un código 6 + 3, borra tres fragmentos al azar con `random.Random(1)`, reconstruye el objeto y comprueba que coincide.",
+          "Núcleo: agrega al modelo de instantáneas un método `restore_snapshot(name)` que reconstruya el volumen completo a partir de los bloques guardados, y muestra que sigue funcionando después de borrar una instantánea anterior.",
+          "Núcleo: amplía el modelo de réplicas con una segunda réplica que va 200 ms atrasada y un enrutador que envíe cada lectura a la réplica menos atrasada que ya alcanzó a la sesión, y si ninguna lo hizo, al primario.",
+          "Extensión: escribe un selector de almacenamiento para tu propio proyecto con al menos seis conjuntos de datos, el patrón de acceso de cada uno, el almacén elegido, el tamaño mensual esperado y una nota de residencia o multirregión por conjunto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 4 + 2 erasure-coded object and a 3x replicated object both survive two lost disks. Why does the erasure-coded one cost half as much raw storage, and what does it pay for that saving?",
+          "A team writes 10,000 log objects per second under keys like `2026-12-14/...` and gets 503 Slow Down errors. Explain the cause and two fixes.",
+          "A database on a general-purpose volume shows 3,000 IOPS and 20% CPU while queries crawl. What would you measure next, and why might the volume be the bottleneck?",
+          "During a zone outage you can promote either the synchronous standby or an asynchronous read replica. Which do you choose, what does the other choice lose, and why?"
+        ],
+        "es": [
+          "Un objeto con codificación de borrado 4 + 2 y un objeto replicado 3 veces sobreviven ambos a la pérdida de dos discos. ¿Por qué el de codificación de borrado cuesta la mitad de almacenamiento bruto y qué paga a cambio de ese ahorro?",
+          "Un equipo escribe 10.000 objetos de logs por segundo con claves como `2026-12-14/...` y recibe errores 503 Slow Down. Explica la causa y dos soluciones.",
+          "Una base de datos sobre un volumen de propósito general muestra 3.000 IOPS y 20% de CPU mientras las consultas van muy lentas. ¿Qué medirías después y por qué el volumen podría ser el cuello de botella?",
+          "Durante la caída de una zona puedes promover la réplica en espera síncrona o una réplica de lectura asíncrona. ¿Cuál eliges, qué se pierde con la otra opción y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Durability Math and Erasure Coding",
+            "es": "Cálculo de durabilidad y codificación de borrado"
+          },
+          "definition": {
+            "en": "Durability is the probability of not losing stored data over a period, often quoted in nines. Erasure coding splits an object into k data shards plus m parity shards computed so that any k of the k + m rebuild it; Reed-Solomon codes are the usual choice. It tolerates m failures at (k + m) / k storage overhead.",
+            "es": "La durabilidad es la probabilidad de no perder datos guardados durante un periodo, y suele expresarse en nueves. La codificación de borrado divide un objeto en k fragmentos de datos más m fragmentos de paridad calculados de forma que cualesquiera k de los k + m lo reconstruyen; los códigos Reed-Solomon son la opción habitual. Tolera m fallas con un sobrecosto de almacenamiento de (k + m) / k."
+          }
+        },
+        {
+          "term": {
+            "en": "Object Storage at Scale",
+            "es": "Almacenamiento de objetos a escala"
+          },
+          "definition": {
+            "en": "Object stores keep immutable objects under keys in a flat namespace, partitioned by key range so each partition can scale separately. Large objects are uploaded in independent parts and assembled at the end, and conditional requests (If-Match, If-None-Match on the ETag) give optimistic concurrency without locks.",
+            "es": "Los almacenes de objetos guardan objetos inmutables bajo claves en un espacio de nombres plano, particionado por rangos de claves para que cada partición escale por separado. Los objetos grandes se suben en partes independientes que se ensamblan al final, y las peticiones condicionales (If-Match, If-None-Match sobre el ETag) dan concurrencia optimista sin bloqueos."
+          }
+        },
+        {
+          "term": {
+            "en": "Block Volumes, Snapshots and File Shares",
+            "es": "Volúmenes de bloque, instantáneas y recursos compartidos de archivos"
+          },
+          "definition": {
+            "en": "A block volume is a network disk attached to one VM, sold by size, IOPS and throughput, sometimes with burst credits. Snapshots copy only blocks changed since the previous snapshot to object storage. A file share exposes a POSIX file system over NFS or SMB to many machines at once.",
+            "es": "Un volumen de bloque es un disco de red conectado a una VM, que se vende por tamaño, IOPS y rendimiento, a veces con créditos de ráfaga. Las instantáneas copian al almacenamiento de objetos solo los bloques que cambiaron desde la instantánea anterior. Un recurso compartido de archivos expone un sistema de archivos POSIX por NFS o SMB a muchas máquinas a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Managed Databases: Replication and Failover",
+            "es": "Bases de datos administradas: replicación y conmutación por error"
+          },
+          "definition": {
+            "en": "A managed database runs the engine, patching, backups and failover for you. A synchronous standby confirms each commit before the client sees it and takes over automatically; asynchronous read replicas apply the log later to serve reads. Failover time is detection plus promotion plus the DNS or endpoint switch.",
+            "es": "Una base de datos administrada opera por ti el motor, los parches, los respaldos y la conmutación por error. Una réplica en espera síncrona confirma cada commit antes de que el cliente lo vea y toma el control automáticamente; las réplicas de lectura asíncronas aplican el registro más tarde para servir lecturas. El tiempo de conmutación es la detección más la promoción más el cambio de DNS o de endpoint."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Region Data and Choosing Storage",
+            "es": "Datos multirregión y elección de almacenamiento"
+          },
+          "definition": {
+            "en": "Multi-region data is either written in one home region per record and replicated out, or written anywhere and merged with a conflict rule such as last-writer-wins. Choosing storage means matching the access pattern (blobs, transactions, key lookups, scans, shared files), latency, size, cost and residency rules to a service.",
+            "es": "Los datos multirregión se escriben en una región de origen por registro y se replican hacia fuera, o se escriben en cualquier región y se combinan con una regla de conflictos como last-writer-wins. Elegir almacenamiento significa emparejar el patrón de acceso (blobs, transacciones, búsquedas por clave, recorridos analíticos, archivos compartidos), la latencia, el tamaño, el costo y las reglas de residencia con un servicio."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Amazon S3 User Guide: data protection and durability",
+            "es": "Guía de usuario de Amazon S3: protección de datos y durabilidad (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+        },
+        {
+          "label": {
+            "en": "Google Cloud: Storage options and how to choose",
+            "es": "Google Cloud: opciones de almacenamiento y cómo elegir (en inglés)"
+          },
+          "url": "https://cloud.google.com/architecture/storage-advisor"
+        },
+        {
+          "label": {
+            "en": "Azure Architecture Center: Choose a data store",
+            "es": "Azure Architecture Center: elegir un almacén de datos (en inglés)"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview"
+        },
+        {
+          "label": {
+            "en": "Designing Data-Intensive Applications (Kleppmann), chapters on replication and partitioning",
+            "es": "Designing Data-Intensive Applications (Kleppmann), capítulos de replicación y particionamiento (en inglés)"
+          },
+          "url": "https://dataintensive.net/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An object is stored with a 6 + 3 erasure code. How many shards can be lost before the object is unreadable, and what is the raw storage overhead?",
+            "es": "Un objeto se guarda con un código de borrado 6 + 3. ¿Cuántos fragmentos se pueden perder antes de que el objeto sea ilegible y cuál es el sobrecosto de almacenamiento bruto?"
+          },
+          "options": {
+            "en": [
+              "Up to 3 shards; 1.5x",
+              "Up to 6 shards; 3x",
+              "Exactly 1 shard; 2x",
+              "Up to 3 shards; 9x"
+            ],
+            "es": [
+              "Hasta 3 fragmentos; 1,5x",
+              "Hasta 6 fragmentos; 3x",
+              "Exactamente 1 fragmento; 2x",
+              "Hasta 3 fragmentos; 9x"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Any 6 of the 9 shards rebuild the object, so it survives any 3 losses. It stores 9 shards of one sixth of the object each: 9/6 = 1.5 times the data, against 3 times for triple replication that also survives only 2 losses.",
+            "es": "Cualesquiera 6 de los 9 fragmentos reconstruyen el objeto, así que sobrevive a cualquier pérdida de 3. Guarda 9 fragmentos de un sexto del objeto cada uno: 9/6 = 1,5 veces los datos, frente a 3 veces de la replicación triple, que además solo sobrevive a 2 pérdidas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does faster repair of failed disks improve durability so much?",
+            "es": "¿Por qué una reparación más rápida de los discos fallados mejora tanto la durabilidad?"
+          },
+          "options": {
+            "en": [
+              "Data is lost only if enough further shards fail during the repair window, and that chance shrinks with the window",
+              "Repairs make the disks themselves fail less often",
+              "Repair speed only affects availability, not durability",
+              "Faster repair lets the provider use fewer parity shards"
+            ],
+            "es": [
+              "Los datos solo se pierden si fallan suficientes fragmentos adicionales durante la ventana de reparación, y esa probabilidad se reduce con la ventana",
+              "Las reparaciones hacen que los propios discos fallen menos",
+              "La velocidad de reparación solo afecta a la disponibilidad, no a la durabilidad",
+              "Una reparación más rápida permite al proveedor usar menos fragmentos de paridad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With one shard missing, the object is at risk only until it is rebuilt. The probability that m more devices fail inside that window grows roughly with the window raised to the power m, so halving repair time multiplies durability enormously.",
+            "es": "Con un fragmento faltante, el objeto solo está en riesgo hasta que se reconstruye. La probabilidad de que fallen m dispositivos más dentro de esa ventana crece aproximadamente con la ventana elevada a la potencia m, así que reducir a la mitad el tiempo de reparación multiplica enormemente la durabilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "A multipart upload in 3 parts finished with ETag `9b2c...-3`. A teammate compares it with the MD5 of the local file and they differ. What does that mean?",
+            "es": "Una carga multiparte en 3 partes terminó con el ETag `9b2c...-3`. Un compañero lo compara con el MD5 del archivo local y no coinciden. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "Nothing is wrong: a multipart ETag is the MD5 of the parts' MD5s plus the part count, not the MD5 of the file",
+              "The upload is corrupted and must be repeated",
+              "The service compressed the file",
+              "One of the three parts was lost"
+            ],
+            "es": [
+              "No pasa nada: un ETag multiparte es el MD5 de los MD5 de las partes más la cantidad de partes, no el MD5 del archivo",
+              "La carga está corrupta y hay que repetirla",
+              "El servicio comprimió el archivo",
+              "Se perdió una de las tres partes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For multipart uploads the ETag is computed over the concatenated part digests and suffixed with `-N`. To verify integrity, compare per-part checksums or ask for an additional whole-object checksum.",
+            "es": "En las cargas multiparte el ETag se calcula sobre los digests concatenados de las partes y lleva el sufijo `-N`. Para verificar la integridad, compara los checksums por parte o pide un checksum adicional del objeto completo."
+          }
+        },
+        {
+          "question": {
+            "en": "Two workers read `config.json` (ETag `a1`) and both write a new version. How do you make sure the second writer does not silently overwrite the first?",
+            "es": "Dos workers leen `config.json` (ETag `a1`) y ambos escriben una versión nueva. ¿Cómo te aseguras de que el segundo no sobrescriba en silencio al primero?"
+          },
+          "options": {
+            "en": [
+              "Send each PUT with `If-Match: a1`; the second gets 412 Precondition Failed and must re-read",
+              "Enable versioning, which rejects concurrent writes",
+              "Use a larger part size",
+              "Write to a read replica first"
+            ],
+            "es": [
+              "Enviar cada PUT con `If-Match: a1`; el segundo recibe 412 Precondition Failed y debe volver a leer",
+              "Activar el versionado, que rechaza las escrituras concurrentes",
+              "Usar un tamaño de parte mayor",
+              "Escribir primero en una réplica de lectura"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A conditional write succeeds only if the object still has the ETag you read, which is optimistic concurrency control. Versioning keeps both versions but does not stop the lost update: the latest write still becomes current.",
+            "es": "Una escritura condicional solo tiene éxito si el objeto todavía tiene el ETag que leíste, lo que es control de concurrencia optimista. El versionado guarda ambas versiones pero no evita la actualización perdida: la última escritura igual queda como actual."
+          }
+        },
+        {
+          "question": {
+            "en": "A volume offers 3,000 IOPS and 125 MB/s. A backup job reads in 1 MiB blocks. What limits it?",
+            "es": "Un volumen ofrece 3.000 IOPS y 125 MB/s. Un trabajo de respaldo lee en bloques de 1 MiB. ¿Qué lo limita?"
+          },
+          "options": {
+            "en": [
+              "Throughput: 125 MB/s allows only about 125 operations of 1 MiB per second",
+              "IOPS: 3,000 operations per second",
+              "CPU of the instance",
+              "Nothing; it will reach 3,000 MiB/s"
+            ],
+            "es": [
+              "El rendimiento: 125 MB/s permite solo unas 125 operaciones de 1 MiB por segundo",
+              "Las IOPS: 3.000 operaciones por segundo",
+              "La CPU de la instancia",
+              "Nada; llegará a 3.000 MiB/s"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Achieved operations per second are the minimum of the IOPS limit and throughput divided by block size. Large blocks hit the MB/s limit long before the IOPS limit; small random I/O hits IOPS first.",
+            "es": "Las operaciones por segundo logradas son el mínimo entre el límite de IOPS y el rendimiento dividido por el tamaño de bloque. Los bloques grandes chocan con el límite de MB/s mucho antes que con el de IOPS; la E/S aleatoria pequeña choca primero con las IOPS."
+          }
+        },
+        {
+          "question": {
+            "en": "You delete the middle snapshot of a chain of three incremental snapshots. What happens to the newest one?",
+            "es": "Borras la instantánea del medio de una cadena de tres instantáneas incrementales. ¿Qué pasa con la más nueva?"
+          },
+          "options": {
+            "en": [
+              "It still restores fully: blocks it references are kept, only unreferenced blocks are freed",
+              "It becomes corrupt because it depended on the deleted one",
+              "It is automatically deleted too",
+              "It must be converted to a full snapshot first"
+            ],
+            "es": [
+              "Sigue restaurándose completa: los bloques que referencia se conservan y solo se liberan los que nadie referencia",
+              "Queda corrupta porque dependía de la borrada",
+              "También se borra automáticamente",
+              "Primero hay que convertirla en una instantánea completa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each snapshot is a complete list of block references; storage is shared between snapshots. Deleting one frees only the blocks no other snapshot points to, which is why the bill may barely drop after deleting a snapshot.",
+            "es": "Cada instantánea es una lista completa de referencias a bloques; el almacenamiento se comparte entre instantáneas. Borrar una libera solo los bloques a los que no apunta ninguna otra, por eso la factura a veces casi no baja al borrar una instantánea."
+          }
+        },
+        {
+          "question": {
+            "en": "Right after saving their profile, users sometimes see the old name because reads go to a replica. Which fix keeps most reads on replicas?",
+            "es": "Justo después de guardar su perfil, los usuarios a veces ven el nombre viejo porque las lecturas van a una réplica. ¿Qué solución mantiene la mayoría de las lecturas en las réplicas?"
+          },
+          "options": {
+            "en": [
+              "Track the commit position of each session's last write and read from a replica only once it has applied that position",
+              "Send every read to the primary",
+              "Make replication synchronous to all replicas",
+              "Add a cache in front of the replicas"
+            ],
+            "es": [
+              "Guardar la posición de commit de la última escritura de cada sesión y leer de una réplica solo cuando ya la haya aplicado",
+              "Enviar todas las lecturas al primario",
+              "Hacer síncrona la replicación a todas las réplicas",
+              "Poner una caché delante de las réplicas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Read-your-writes only needs the replica to be at least as fresh as the user's own last write. Everyone else, and this user a moment later, can still read from replicas; sending all reads to the primary throws away the scaling.",
+            "es": "Read-your-writes solo necesita que la réplica esté al menos tan actualizada como la última escritura del propio usuario. Todos los demás, y este usuario un momento después, pueden seguir leyendo de las réplicas; enviar todas las lecturas al primario desperdicia la escalabilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Two regions accept writes to the same shopping cart and resolve conflicts with last-writer-wins. Within the replication delay, a user adds a book in one region and a lamp in the other. What can happen?",
+            "es": "Dos regiones aceptan escrituras al mismo carrito y resuelven conflictos con last-writer-wins. Dentro del retraso de replicación, un usuario agrega un libro en una región y una lámpara en la otra. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "Both regions converge on the later write and the earlier item is lost",
+              "Both items are merged automatically",
+              "Both regions reject the second write",
+              "The regions stay different forever"
+            ],
+            "es": [
+              "Ambas regiones convergen en la escritura posterior y el artículo anterior se pierde",
+              "Ambos artículos se combinan automáticamente",
+              "Ambas regiones rechazan la segunda escritura",
+              "Las regiones quedan distintas para siempre"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "LWW guarantees convergence, not preservation: the write with the older timestamp is discarded everywhere. Avoid it with a home region per record, or model the cart as a mergeable data type (a set of added and removed items).",
+            "es": "LWW garantiza convergencia, no conservación: la escritura con la marca de tiempo más antigua se descarta en todas partes. Se evita con una región de origen por registro o modelando el carrito como un tipo de datos combinable (un conjunto de artículos agregados y quitados)."
+          }
+        }
+      ]
+    },
+    "cl-serverless-events": {
+      "minutes": 120,
+      "prerequisites": [
+        "cl-scaling",
+        "cl-storage-databases"
+      ],
+      "whyItMatters": {
+        "en": "Serverless platforms remove servers from your to-do list but add new rules: functions are billed per millisecond and per gigabyte, they start cold, they scale until something downstream breaks, and every managed queue, stream and event bus delivers at least once. Teams that ignore these rules get surprise bills, latency spikes and double-charged customers. Teams that learn them can build systems that absorb traffic spikes, retry safely and cost almost nothing when idle. This module turns the intuitions from the scaling module into models you can reason with.",
+        "es": "Las plataformas serverless quitan los servidores de tu lista de tareas pero agregan reglas nuevas: las funciones se cobran por milisegundo y por gigabyte, arrancan en frío, escalan hasta que algo río abajo se rompe, y todas las colas, streams y buses de eventos administrados entregan al menos una vez. Los equipos que ignoran estas reglas terminan con facturas sorpresa, picos de latencia y clientes cobrados dos veces. Los equipos que las aprenden pueden construir sistemas que absorben picos de tráfico, reintentan con seguridad y casi no cuestan nada cuando están ociosos. Este módulo convierte las intuiciones del módulo de escalado en modelos con los que puedes razonar."
+      },
+      "objectives": {
+        "en": [
+          "Explain how synchronous, asynchronous and poll-based invocations handle errors and retries, and pick a memory size from duration and GB-second cost.",
+          "Predict cold starts, throttling and latency percentiles from a traffic trace, and decide when provisioned concurrency, reserved concurrency or a connection proxy is needed.",
+          "Choose between a queue, a partitioned stream and pub/sub for a use case, reason about ordering per key, consumer groups and replay, and size partitions from throughput limits.",
+          "Model a workflow as a state machine with retries, exponential backoff, catches and compensating steps.",
+          "Make consumers idempotent with idempotency keys and records, report partial batch failures, and publish events reliably with the transactional outbox."
+        ],
+        "es": [
+          "Explicar cómo manejan los errores y los reintentos las invocaciones síncronas, asíncronas y por sondeo, y elegir un tamaño de memoria a partir de la duración y el costo en GB-segundos.",
+          "Predecir arranques en frío, limitación y percentiles de latencia a partir de una traza de tráfico, y decidir cuándo hace falta concurrencia aprovisionada, concurrencia reservada o un proxy de conexiones.",
+          "Elegir entre una cola, un stream particionado y pub/sub para un caso de uso, razonar sobre el orden por clave, los grupos de consumidores y la reproducción, y dimensionar particiones según los límites de rendimiento.",
+          "Modelar un flujo de trabajo como una máquina de estados con reintentos, espera exponencial, capturas y pasos de compensación.",
+          "Hacer idempotentes a los consumidores con claves y registros de idempotencia, reportar fallas parciales de lotes y publicar eventos de forma confiable con el outbox transaccional."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Serverless functions, queues and pub/sub at an introductory level (Scalable and Serverless Architectures)",
+          "Database replication and connection limits (Cloud Storage and Databases in Depth)"
+        ],
+        "es": [
+          "Funciones serverless, colas y pub/sub a nivel introductorio (Arquitecturas escalables y serverless)",
+          "Replicación de bases de datos y límites de conexiones (Almacenamiento y bases de datos en la nube a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The invocation model decides who retries: the caller for synchronous calls, the platform (then a failure destination) for asynchronous events, and the poller for queues and streams, where one bad record can block a whole shard.",
+          "Memory buys CPU, so a CPU-bound function can be faster and barely more expensive with more memory, until it reaches a full vCPU. Measure duration at several sizes instead of guessing.",
+          "Cold starts come from new environments: big packages and heavy init make them longer and, under bursts, more frequent. Provisioned concurrency removes them for a price; reserved concurrency caps a function so it cannot exhaust a database.",
+          "Queues spread work over competing consumers; streams keep per-key order in partitions and let consumers replay from offsets; pub/sub copies each event to every subscriber. Pick by ordering, replay and fan-out needs.",
+          "Delivery is at least once, so every consumer with side effects needs an idempotency key and a record of what it already did; the transactional outbox guarantees that a committed change always produces its event."
+        ],
+        "es": [
+          "El modelo de invocación decide quién reintenta: quien llama en las llamadas síncronas, la plataforma (y después un destino de fallas) en los eventos asíncronos, y el poller en colas y streams, donde un registro malo puede bloquear todo un shard.",
+          "La memoria compra CPU, así que una función limitada por CPU puede ser más rápida y apenas más cara con más memoria, hasta llegar a una vCPU completa. Mide la duración con varios tamaños en lugar de adivinar.",
+          "Los arranques en frío vienen de entornos nuevos: los paquetes grandes y la inicialización pesada los alargan y, en las ráfagas, los vuelven más frecuentes. La concurrencia aprovisionada los elimina a cambio de un precio; la concurrencia reservada pone un tope a una función para que no agote una base de datos.",
+          "Las colas reparten el trabajo entre consumidores que compiten; los streams mantienen el orden por clave en particiones y permiten a los consumidores reproducir desde offsets; pub/sub copia cada evento a cada suscriptor. Elige según las necesidades de orden, reproducción y fan-out.",
+          "La entrega es al menos una vez, así que todo consumidor con efectos secundarios necesita una clave de idempotencia y un registro de lo que ya hizo; el outbox transaccional garantiza que un cambio confirmado siempre produzca su evento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Publishing an event right after committing to the database in the same handler, so a crash between the two leaves a committed order with no event (or an event for an order that was rolled back).",
+          "Letting a function scale to hundreds of concurrent environments that each open database connections, turning a traffic spike into a database outage.",
+          "Retrying immediately and forever: without exponential backoff, a cap and a dead-letter destination, retries amplify an outage and a poison message blocks the queue or shard.",
+          "Assuming a FIFO queue or a stream gives exactly-once processing; they reduce duplicates or keep order, but consumers still see redeliveries after timeouts and crashes."
+        ],
+        "es": [
+          "Publicar un evento justo después de hacer commit en la base de datos dentro del mismo handler, de modo que una caída entre ambos deja un pedido confirmado sin evento (o un evento de un pedido que se revirtió).",
+          "Dejar que una función escale a cientos de entornos concurrentes que abren cada uno conexiones a la base de datos, convirtiendo un pico de tráfico en una caída de la base.",
+          "Reintentar de inmediato y para siempre: sin espera exponencial, un tope y un destino de mensajes muertos, los reintentos amplifican una caída y un mensaje venenoso bloquea la cola o el shard.",
+          "Suponer que una cola FIFO o un stream dan procesamiento exactamente una vez; reducen duplicados o mantienen el orden, pero los consumidores igual ven reentregas después de timeouts y caídas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the memory-sizing example, change the handler to 200 ms of CPU and 800 ms of waiting on an API, and explain why the cheapest memory size changes.",
+          "Core: add a burst-scaling limit to the cold-start model (at most 10 new environments per second) and show how it changes throttles and p99 during the spike.",
+          "Core: extend the state-machine interpreter with a `Parallel` state that runs two branches and fails if either fails, and use it to reserve stock and authorise payment at the same time.",
+          "Core: give the stream model a consumer group with two consumers and three partitions, then simulate one consumer leaving and print the partition assignment before and after the rebalance.",
+          "Stretch: build a small order pipeline of your own with an outbox, a relay that crashes at a chosen point, two idempotent consumers and a dead-letter queue, and prove with assertions that every order is charged exactly once."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de tamaño de memoria, cambia el handler a 200 ms de CPU y 800 ms de espera a una API, y explica por qué cambia el tamaño de memoria más barato.",
+          "Núcleo: agrega al modelo de arranques en frío un límite de escalado en ráfaga (como máximo 10 entornos nuevos por segundo) y muestra cómo cambian la limitación y el p99 durante el pico.",
+          "Núcleo: amplía el intérprete de máquinas de estados con un estado `Parallel` que ejecute dos ramas y falle si alguna falla, y úsalo para reservar inventario y autorizar el pago al mismo tiempo.",
+          "Núcleo: dale al modelo de stream un grupo de consumidores con dos consumidores y tres particiones, simula que un consumidor se va e imprime la asignación de particiones antes y después del rebalanceo.",
+          "Extensión: construye tu propio pipeline de pedidos con un outbox, un relay que se cae en un punto elegido, dos consumidores idempotentes y una cola de mensajes muertos, y demuestra con aserciones que cada pedido se cobra exactamente una vez."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A function takes 1.2 s at 512 MB and 0.35 s at 2048 MB. Which costs less per invocation in GB-seconds, and what else would make you choose the bigger size?",
+          "Traffic jumps from 5 to 200 requests per second for one minute every hour. Why do cold starts cluster at the start of each spike, and what are two ways to reduce their impact?",
+          "Order events must be processed in order per order id, and analytics wants to replay last week's events. Queue, stream or pub/sub, and why?",
+          "Why is an idempotency record written with a 'put if absent' condition and an IN_PROGRESS state instead of a simple 'have I seen this id?' check?"
+        ],
+        "es": [
+          "Una función tarda 1,2 s con 512 MB y 0,35 s con 2048 MB. ¿Cuál cuesta menos por invocación en GB-segundos y qué otra cosa te haría elegir el tamaño mayor?",
+          "El tráfico salta de 5 a 200 peticiones por segundo durante un minuto cada hora. ¿Por qué los arranques en frío se concentran al inicio de cada pico y cuáles son dos formas de reducir su impacto?",
+          "Los eventos de pedidos deben procesarse en orden por id de pedido, y analítica quiere reproducir los eventos de la semana pasada. ¿Cola, stream o pub/sub, y por qué?",
+          "¿Por qué un registro de idempotencia se escribe con una condición de 'poner si no existe' y un estado IN_PROGRESS en lugar de una simple comprobación de '¿ya vi este id?'?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Functions as a Service in Depth",
+            "es": "Funciones como servicio a fondo"
+          },
+          "definition": {
+            "en": "Functions as a service run your handler in short-lived managed environments, triggered synchronously by a call, asynchronously by an event, or by a poller reading a queue or stream. You choose memory (which also sets CPU share) and a timeout, and pay per request plus GB-seconds of execution.",
+            "es": "Las funciones como servicio ejecutan tu handler en entornos administrados de vida corta, disparados de forma síncrona por una llamada, asíncrona por un evento, o por un poller que lee una cola o un stream. Eliges la memoria (que también fija la parte de CPU) y un timeout, y pagas por petición más los GB-segundos de ejecución."
+          }
+        },
+        {
+          "term": {
+            "en": "Cold Starts and Concurrency",
+            "es": "Arranques en frío y concurrencia"
+          },
+          "definition": {
+            "en": "A cold start is the extra latency of creating a new execution environment: fetching code, starting the runtime and running initialisation. Concurrency is the number of environments busy at once; limits throttle requests beyond it, reserved concurrency guarantees and caps it, and provisioned concurrency keeps environments initialised in advance.",
+            "es": "Un arranque en frío es la latencia extra de crear un entorno de ejecución nuevo: descargar el código, iniciar el runtime y ejecutar la inicialización. La concurrencia es la cantidad de entornos ocupados a la vez; los límites rechazan las peticiones que la superan, la concurrencia reservada la garantiza y le pone tope, y la concurrencia aprovisionada mantiene entornos inicializados de antemano."
+          }
+        },
+        {
+          "term": {
+            "en": "Queues, Streams and Pub/Sub",
+            "es": "Colas, streams y pub/sub"
+          },
+          "definition": {
+            "en": "A queue delivers each message to one of many competing consumers and deletes it once acknowledged. A stream is an append-only log split into partitions by key, read by consumer groups that track offsets and can replay. Pub/sub delivers a copy of every event to each subscription, optionally filtered.",
+            "es": "Una cola entrega cada mensaje a uno de muchos consumidores que compiten y lo borra una vez confirmado. Un stream es un registro de solo anexado dividido en particiones por clave, leído por grupos de consumidores que llevan offsets y pueden reproducir. Pub/sub entrega una copia de cada evento a cada suscripción, opcionalmente filtrada."
+          }
+        },
+        {
+          "term": {
+            "en": "Workflows and Step Functions",
+            "es": "Flujos de trabajo y step functions"
+          },
+          "definition": {
+            "en": "A workflow service runs a state machine you define in JSON or YAML: task states call functions or APIs, choice states branch, and each task can declare retries with backoff and catches that route errors to other states. It stores progress durably, so long, multi-step processes survive crashes and can run compensating steps.",
+            "es": "Un servicio de flujos de trabajo ejecuta una máquina de estados que defines en JSON o YAML: los estados de tarea llaman funciones o APIs, los estados de elección ramifican, y cada tarea puede declarar reintentos con espera y capturas que envían los errores a otros estados. Guarda el progreso de forma duradera, así que los procesos largos de varios pasos sobreviven a caídas y pueden ejecutar pasos de compensación."
+          }
+        },
+        {
+          "term": {
+            "en": "Idempotent Consumers and Delivery Guarantees",
+            "es": "Consumidores idempotentes y garantías de entrega"
+          },
+          "definition": {
+            "en": "At-least-once delivery means a message can arrive more than once, so a consumer is idempotent when processing a duplicate has no extra effect, usually by recording an idempotency key with a conditional write. The transactional outbox writes the event in the same database transaction as the change and publishes it afterwards.",
+            "es": "La entrega al menos una vez significa que un mensaje puede llegar más de una vez, así que un consumidor es idempotente cuando procesar un duplicado no tiene efecto adicional, normalmente registrando una clave de idempotencia con una escritura condicional. El outbox transaccional escribe el evento en la misma transacción de base de datos que el cambio y lo publica después."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "AWS Lambda Developer Guide: Understanding concurrency and scaling",
+            "es": "Guía de AWS Lambda: concurrencia y escalado (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+        },
+        {
+          "label": {
+            "en": "Google Cloud Pub/Sub: Exactly-once and at-least-once delivery",
+            "es": "Google Cloud Pub/Sub: entrega exactamente una vez y al menos una vez (en inglés)"
+          },
+          "url": "https://cloud.google.com/pubsub/docs/exactly-once-delivery"
+        },
+        {
+          "label": {
+            "en": "Amazon States Language specification",
+            "es": "Especificación de Amazon States Language (en inglés)"
+          },
+          "url": "https://states-language.net/spec.html"
+        },
+        {
+          "label": {
+            "en": "microservices.io: Transactional outbox pattern",
+            "es": "microservices.io: patrón de outbox transaccional (en inglés)"
+          },
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An asynchronously invoked function throws an error. What usually happens to the event?",
+            "es": "Una función invocada de forma asíncrona lanza un error. ¿Qué suele pasar con el evento?"
+          },
+          "options": {
+            "en": [
+              "The platform retries it a few times and then sends it to a configured failure destination or dead-letter queue",
+              "The caller receives the error immediately",
+              "It is lost silently",
+              "It blocks every later event until fixed"
+            ],
+            "es": [
+              "La plataforma lo reintenta algunas veces y luego lo envía a un destino de fallas o a una cola de mensajes muertos configurada",
+              "Quien llamó recibe el error de inmediato",
+              "Se pierde en silencio",
+              "Bloquea todos los eventos posteriores hasta que se corrija"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With asynchronous invocation the caller already got an acknowledgement, so the platform owns retries. Configure a failure destination or DLQ, or events that keep failing are dropped after the retries. Blocking later events is the behaviour of poll-based stream shards.",
+            "es": "Con la invocación asíncrona quien llamó ya recibió una confirmación, así que los reintentos son responsabilidad de la plataforma. Configura un destino de fallas o una DLQ; si no, los eventos que siguen fallando se descartan después de los reintentos. Bloquear los eventos posteriores es el comportamiento de los shards de un stream con sondeo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can doubling a CPU-bound function's memory leave its cost almost unchanged?",
+            "es": "¿Por qué duplicar la memoria de una función limitada por CPU puede dejar su costo casi igual?"
+          },
+          "options": {
+            "en": [
+              "More memory also gives more CPU, so the duration roughly halves and GB-seconds stay similar",
+              "Memory is free; only requests are billed",
+              "Bigger functions get a volume discount",
+              "The platform ignores the memory setting for billing"
+            ],
+            "es": [
+              "Más memoria también da más CPU, así que la duración baja casi a la mitad y los GB-segundos quedan parecidos",
+              "La memoria es gratis; solo se cobran las peticiones",
+              "Las funciones más grandes tienen descuento por volumen",
+              "La plataforma ignora la memoria al facturar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Billing is memory x duration. When CPU share grows with memory, a CPU-bound handler finishes proportionally sooner, so the product barely changes until the function already has a full vCPU, after which extra memory only adds cost.",
+            "es": "La facturación es memoria x duración. Cuando la parte de CPU crece con la memoria, un handler limitado por CPU termina proporcionalmente antes, así que el producto casi no cambia hasta que la función ya tiene una vCPU completa; a partir de ahí, más memoria solo agrega costo."
+          }
+        },
+        {
+          "question": {
+            "en": "A function handles 400 requests/s at 250 ms each. Roughly how many concurrent environments does it need?",
+            "es": "Una función atiende 400 peticiones/s de 250 ms cada una. ¿Cuántos entornos concurrentes necesita aproximadamente?"
+          },
+          "options": {
+            "en": [
+              "100",
+              "400",
+              "1,600",
+              "4"
+            ],
+            "es": [
+              "100",
+              "400",
+              "1.600",
+              "4"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Little's law: concurrency = arrival rate x time in the system = 400 x 0.25 = 100. If the account or function limit is lower, the excess is throttled.",
+            "es": "Ley de Little: concurrencia = tasa de llegada x tiempo en el sistema = 400 x 0,25 = 100. Si el límite de la cuenta o de la función es menor, el exceso se limita."
+          }
+        },
+        {
+          "question": {
+            "en": "What does reserved concurrency of 20 on a function do?",
+            "es": "¿Qué hace una concurrencia reservada de 20 en una función?"
+          },
+          "options": {
+            "en": [
+              "Guarantees it up to 20 environments and caps it at 20, which also protects downstream systems",
+              "Keeps 20 environments initialised to remove cold starts",
+              "Lets it exceed the account limit by 20",
+              "Reserves 20 GB of memory"
+            ],
+            "es": [
+              "Le garantiza hasta 20 entornos y le pone un tope de 20, lo que también protege a los sistemas río abajo",
+              "Mantiene 20 entornos inicializados para eliminar los arranques en frío",
+              "Le permite superar el límite de la cuenta en 20",
+              "Reserva 20 GB de memoria"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Reserved concurrency is a guarantee and a ceiling; it does not pre-warm anything. Keeping environments initialised is provisioned concurrency, which costs money even while idle.",
+            "es": "La concurrencia reservada es una garantía y un techo; no precalienta nada. Mantener entornos inicializados es la concurrencia aprovisionada, que cuesta dinero incluso estando ociosa."
+          }
+        },
+        {
+          "question": {
+            "en": "Events for one order must be handled in order, but different orders can be processed in parallel. What do you configure on a stream?",
+            "es": "Los eventos de un pedido deben manejarse en orden, pero pedidos distintos pueden procesarse en paralelo. ¿Qué configuras en un stream?"
+          },
+          "options": {
+            "en": [
+              "Use the order id as the partition key",
+              "Use a random partition key for even load",
+              "Use a single partition",
+              "Use one consumer group per order"
+            ],
+            "es": [
+              "Usar el id del pedido como clave de partición",
+              "Usar una clave de partición aleatoria para repartir la carga",
+              "Usar una sola partición",
+              "Usar un grupo de consumidores por pedido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Records with the same key go to the same partition and are read in order by one consumer of the group; different keys spread over partitions for parallelism. A single partition keeps order but removes parallelism; random keys lose per-order ordering.",
+            "es": "Los registros con la misma clave van a la misma partición y los lee en orden un consumidor del grupo; las claves distintas se reparten en particiones para tener paralelismo. Una sola partición mantiene el orden pero elimina el paralelismo; las claves aleatorias pierden el orden por pedido."
+          }
+        },
+        {
+          "question": {
+            "en": "A stream has 4 partitions and its consumer group has 6 consumers. What happens?",
+            "es": "Un stream tiene 4 particiones y su grupo de consumidores tiene 6 consumidores. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "4 consumers each read one partition and 2 sit idle",
+              "Each consumer reads two thirds of a partition",
+              "All 6 share every partition",
+              "The stream adds 2 partitions automatically"
+            ],
+            "es": [
+              "4 consumidores leen una partición cada uno y 2 quedan ociosos",
+              "Cada consumidor lee dos tercios de una partición",
+              "Los 6 comparten todas las particiones",
+              "El stream agrega 2 particiones automáticamente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Within a group, a partition is assigned to at most one consumer to preserve its order, so parallelism is capped by the partition count. Add partitions (with care, because key-to-partition mapping changes) to scale further.",
+            "es": "Dentro de un grupo, una partición se asigna a lo sumo a un consumidor para conservar su orden, así que el paralelismo está acotado por la cantidad de particiones. Para escalar más, agrega particiones (con cuidado, porque cambia la correspondencia entre claves y particiones)."
+          }
+        },
+        {
+          "question": {
+            "en": "A workflow task has Retry with IntervalSeconds 2, BackoffRate 2 and MaxAttempts 3. It times out every time. When is it attempted?",
+            "es": "Una tarea de un flujo de trabajo tiene Retry con IntervalSeconds 2, BackoffRate 2 y MaxAttempts 3. Siempre da timeout. ¿Cuándo se intenta?"
+          },
+          "options": {
+            "en": [
+              "At t = 0, 2, 6 and 14 seconds, then the error goes to Catch",
+              "At t = 0, 2, 4 and 6 seconds",
+              "At t = 0, 2 and 4 seconds only",
+              "Forever, every 2 seconds"
+            ],
+            "es": [
+              "En t = 0, 2, 6 y 14 segundos, y luego el error va a Catch",
+              "En t = 0, 2, 4 y 6 segundos",
+              "Solo en t = 0, 2 y 4 segundos",
+              "Para siempre, cada 2 segundos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "MaxAttempts counts retries after the first attempt, and waits grow 2, 4, 8 seconds. After the last retry fails, a matching Catch routes the execution to its recovery state, such as a compensation step.",
+            "es": "MaxAttempts cuenta los reintentos después del primer intento, y las esperas crecen 2, 4, 8 segundos. Cuando falla el último reintento, un Catch que coincide envía la ejecución a su estado de recuperación, como un paso de compensación."
+          }
+        },
+        {
+          "question": {
+            "en": "A handler saves an order and then publishes OrderPlaced. Sometimes the process dies between the two. Which pattern fixes it?",
+            "es": "Un handler guarda un pedido y luego publica OrderPlaced. A veces el proceso muere entre los dos pasos. ¿Qué patrón lo soluciona?"
+          },
+          "options": {
+            "en": [
+              "Transactional outbox: write the event row in the same transaction and let a relay publish it",
+              "Publish first, then save",
+              "Retry the publish three times inside the handler",
+              "Use a bigger function timeout"
+            ],
+            "es": [
+              "Outbox transaccional: escribir la fila del evento en la misma transacción y dejar que un relay la publique",
+              "Publicar primero y guardar después",
+              "Reintentar la publicación tres veces dentro del handler",
+              "Usar un timeout de función mayor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Two separate systems cannot be updated atomically by the handler. The outbox turns the dual write into one local transaction; the relay publishes at least once, and idempotent consumers absorb the occasional duplicate.",
+            "es": "El handler no puede actualizar dos sistemas separados de forma atómica. El outbox convierte la doble escritura en una sola transacción local; el relay publica al menos una vez y los consumidores idempotentes absorben algún duplicado ocasional."
+          }
+        }
+      ]
+    },
+    "cl-security-iam": {
+      "minutes": 125,
+      "prerequisites": [
+        "cl-foundations",
+        "cl-infrastructure",
+        "cl-operations"
+      ],
+      "whyItMatters": {
+        "en": "Providers secure their data centres, hypervisors and global network extremely well; the breaches you read about almost always start in the customer's half: a public bucket, an over-privileged role, a leaked long-lived key, a database port open to the world. The foundations module evaluated a simple IAM policy and the operations module encrypted data with a master key. Real accounts add organisation guardrails, boundaries, resource policies, cross-account roles, key rotation and compliance audits. This module models each of those so you can predict what a policy allows, find the path an attacker would take, and prove to an auditor that your controls hold.",
+        "es": "Los proveedores protegen extremadamente bien sus centros de datos, hipervisores y red global; las brechas que aparecen en las noticias casi siempre empiezan en la mitad del cliente: un bucket público, un rol con demasiados privilegios, una clave de larga duración filtrada, un puerto de base de datos abierto al mundo. El módulo de fundamentos evaluó una política de IAM sencilla y el de operaciones cifró datos con una clave maestra. Las cuentas reales agregan barreras de la organización, límites, políticas de recursos, roles entre cuentas, rotación de claves y auditorías de cumplimiento. Este módulo modela cada una de esas piezas para que puedas predecir qué permite una política, encontrar el camino que tomaría un atacante y demostrarle a un auditor que tus controles se cumplen."
+      },
+      "objectives": {
+        "en": [
+          "Assign each security control to the provider, the customer or both for VMs, managed databases, containers, functions, object storage and SaaS.",
+          "Evaluate requests through organisation policies, permission boundaries, identity and resource policies, conditions and cross-account rules, and explain every decision.",
+          "Derive a least-privilege policy from access logs, find privilege-escalation paths through roles and PassRole, and replace long-lived keys with short-lived signed credentials.",
+          "Use KMS envelope encryption with encryption context, rotate keys and re-wrap data keys without re-encrypting data, crypto-shred a tenant, and rotate secrets without downtime.",
+          "Analyse network reachability through routes and security groups that reference each other, and express compliance controls as automated checks."
+        ],
+        "es": [
+          "Asignar cada control de seguridad al proveedor, al cliente o a ambos para VM, bases de datos administradas, contenedores, funciones, almacenamiento de objetos y SaaS.",
+          "Evaluar peticiones a través de políticas de la organización, límites de permisos, políticas de identidad y de recursos, condiciones y reglas entre cuentas, y explicar cada decisión.",
+          "Derivar una política de mínimo privilegio a partir de los registros de acceso, encontrar rutas de escalada de privilegios a través de roles y PassRole, y reemplazar las claves de larga duración por credenciales firmadas de corta duración.",
+          "Usar cifrado de sobre con KMS y contexto de cifrado, rotar claves y re-envolver claves de datos sin volver a cifrar los datos, aplicar crypto-shredding a un cliente y rotar secretos sin cortes de servicio.",
+          "Analizar la alcanzabilidad de red a través de rutas y grupos de seguridad que se referencian entre sí, y expresar controles de cumplimiento como comprobaciones automáticas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Basic IAM policy evaluation, regions and the shared responsibility idea (Cloud Foundations)",
+          "VPCs, subnets, security groups and envelope encryption basics (Compute, Storage and Networking; Operating in the Cloud)"
+        ],
+        "es": [
+          "Evaluación básica de políticas de IAM, regiones y la idea de responsabilidad compartida (Fundamentos de la nube)",
+          "VPC, subredes, grupos de seguridad y fundamentos del cifrado de sobre (Cómputo, almacenamiento y redes; Operar en la nube)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The provider's share shrinks as you move from SaaS to VMs, but identity, data classification, backups and most configuration never move to the provider.",
+          "Evaluation is deny-first: an explicit deny anywhere wins, organisation policies and boundaries only limit, an allow must come from an identity or resource policy, and cross-account access needs both accounts to agree.",
+          "Least privilege is a process, not a one-off policy: generate permissions from real usage, remove unused grants, watch for escalation paths such as PassRole and self-editing roles, and prefer short-lived credentials over keys.",
+          "Envelope encryption keeps master keys inside the KMS; encryption context binds ciphertext to its purpose, rotation adds key versions, re-encryption re-wraps small data keys, and deleting a key destroys every copy of the data it protects.",
+          "Defence in depth means a resource is safe only if routing, security groups and policies all agree; compliance frameworks ask you to prove that continuously, which is why controls are written as code."
+        ],
+        "es": [
+          "La parte del proveedor se achica al pasar de SaaS a VM, pero la identidad, la clasificación de datos, los respaldos y la mayor parte de la configuración nunca pasan al proveedor.",
+          "La evaluación pone la denegación primero: una denegación explícita en cualquier lugar gana, las políticas de la organización y los límites solo restringen, un permiso debe venir de una política de identidad o de recurso, y el acceso entre cuentas necesita que ambas cuentas estén de acuerdo.",
+          "El mínimo privilegio es un proceso, no una política única: genera permisos a partir del uso real, quita los permisos sin uso, vigila rutas de escalada como PassRole y los roles que se editan a sí mismos, y prefiere credenciales de corta duración a las claves.",
+          "El cifrado de sobre mantiene las claves maestras dentro del KMS; el contexto de cifrado ata el texto cifrado a su propósito, la rotación agrega versiones de clave, el re-cifrado re-envuelve las pequeñas claves de datos, y borrar una clave destruye todas las copias de los datos que protege.",
+          "La defensa en profundidad significa que un recurso solo está seguro si el enrutamiento, los grupos de seguridad y las políticas están todos de acuerdo; los marcos de cumplimiento piden demostrarlo de forma continua, por eso los controles se escriben como código."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Granting `iam:PassRole` on `*` or letting a role attach policies to itself, which turns a modest role into an administrator in two steps.",
+          "Keeping long-lived access keys for people and CI instead of single sign-on and short-lived role credentials, so one leaked laptop or log line exposes the account for years.",
+          "Deleting or disabling a KMS key without checking what it protects, which makes backups and snapshots permanently unreadable.",
+          "Relying on a single layer, such as 'the database is in a private subnet', while its security group allows 0.0.0.0/0; one routing change later it is on the internet."
+        ],
+        "es": [
+          "Conceder `iam:PassRole` sobre `*` o dejar que un rol se adjunte políticas a sí mismo, lo que convierte a un rol modesto en administrador en dos pasos.",
+          "Mantener claves de acceso de larga duración para personas y CI en lugar de inicio de sesión único y credenciales de rol de corta duración, de modo que una laptop o una línea de log filtrada expone la cuenta durante años.",
+          "Borrar o desactivar una clave de KMS sin revisar qué protege, lo que deja los respaldos y las instantáneas ilegibles para siempre.",
+          "Confiar en una sola capa, como 'la base de datos está en una subred privada', mientras su grupo de seguridad permite 0.0.0.0/0; un cambio de enrutamiento después, está en internet."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a 'managed Kubernetes control plane' column to the shared-responsibility table and justify each cell with one sentence.",
+          "Core: add `NumericLessThan` and `DateLessThan` conditions to the policy engine and use them to allow a contractor to read a bucket only until a fixed date and only for objects smaller than 10 MB.",
+          "Core: extend the escalation graph with three more edges (for example a role that can update a function's code, or create access keys for other users) and print every path to an admin role, not just the shortest.",
+          "Core: add a `revoke(version)` step to the KMS model and show which stored records become unreadable, then re-encrypt the survivors before revoking.",
+          "Stretch: write ten compliance checks for an inventory of your own design (logging, encryption, public access, MFA, key age, backups, tagging), map each to a control family, and print a report that fails a CI job when any HIGH check fails."
+        ],
+        "es": [
+          "Calentamiento: agrega a la tabla de responsabilidad compartida una columna de 'plano de control de Kubernetes administrado' y justifica cada celda con una oración.",
+          "Núcleo: agrega las condiciones `NumericLessThan` y `DateLessThan` al motor de políticas y úsalas para que un contratista pueda leer un bucket solo hasta una fecha fija y solo objetos de menos de 10 MB.",
+          "Núcleo: amplía el grafo de escalada con tres aristas más (por ejemplo, un rol que puede actualizar el código de una función o crear claves de acceso para otros usuarios) e imprime todas las rutas hacia un rol de administrador, no solo la más corta.",
+          "Núcleo: agrega al modelo de KMS un paso `revoke(version)` y muestra qué registros guardados quedan ilegibles; luego vuelve a cifrar los sobrevivientes antes de revocar.",
+          "Extensión: escribe diez comprobaciones de cumplimiento para un inventario diseñado por ti (logs, cifrado, acceso público, MFA, antigüedad de claves, respaldos, etiquetas), asigna cada una a una familia de controles e imprime un informe que haga fallar un job de CI cuando falle alguna comprobación HIGH."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An organisation policy denies every action outside two regions, and a developer's identity policy allows `*` on `*`. Can the developer create a VM in a third region? Which part of the evaluation decides?",
+          "A bucket policy in account A allows a role from account B to read objects, but the role's own identity policy has no S3 permissions. Can the role read? What changes if both accounts were the same?",
+          "Why is `iam:PassRole` considered a sensitive permission, and how do you grant it safely?",
+          "What do you lose if you delete a KMS key version that older data keys were wrapped with, and how does key rotation avoid that problem?"
+        ],
+        "es": [
+          "Una política de la organización deniega toda acción fuera de dos regiones, y la política de identidad de un desarrollador permite `*` sobre `*`. ¿Puede el desarrollador crear una VM en una tercera región? ¿Qué parte de la evaluación decide?",
+          "Una política de bucket en la cuenta A permite a un rol de la cuenta B leer objetos, pero la propia política de identidad del rol no tiene permisos de S3. ¿Puede leer el rol? ¿Qué cambia si ambas cuentas fueran la misma?",
+          "¿Por qué `iam:PassRole` se considera un permiso sensible y cómo se concede de forma segura?",
+          "¿Qué pierdes si borras una versión de clave de KMS con la que se envolvieron claves de datos anteriores y cómo evita ese problema la rotación de claves?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Shared Responsibility in Practice",
+            "es": "Responsabilidad compartida en la práctica"
+          },
+          "definition": {
+            "en": "The shared responsibility model divides security work: the provider secures the facilities, hardware, hypervisor and the managed parts of each service, and the customer secures what they configure and put in it. The split shifts toward the provider for managed services but identity, data and access configuration stay with the customer.",
+            "es": "El modelo de responsabilidad compartida divide el trabajo de seguridad: el proveedor protege las instalaciones, el hardware, el hipervisor y las partes administradas de cada servicio, y el cliente protege lo que configura y lo que pone dentro. La división se inclina hacia el proveedor en los servicios administrados, pero la identidad, los datos y la configuración de acceso quedan del lado del cliente."
+          }
+        },
+        {
+          "term": {
+            "en": "IAM Policy Evaluation in Depth",
+            "es": "Evaluación de políticas de IAM a fondo"
+          },
+          "definition": {
+            "en": "Policy evaluation combines every policy that applies to a request: organisation guardrails, permission boundaries, session policies, identity policies and resource policies. An explicit deny wins, guardrails and boundaries can only restrict, an allow must come from an identity or resource policy, and conditions compare request context such as source IP, MFA or tags.",
+            "es": "La evaluación de políticas combina todas las políticas que se aplican a una petición: barreras de la organización, límites de permisos, políticas de sesión, políticas de identidad y políticas de recursos. Una denegación explícita gana, las barreras y los límites solo pueden restringir, un permiso debe venir de una política de identidad o de recurso, y las condiciones comparan el contexto de la petición, como la IP de origen, la MFA o las etiquetas."
+          }
+        },
+        {
+          "term": {
+            "en": "Least Privilege and Temporary Credentials",
+            "es": "Mínimo privilegio y credenciales temporales"
+          },
+          "definition": {
+            "en": "Least privilege grants only the actions and resources a principal actually needs, refined from access logs and reviewed regularly. Temporary credentials are short-lived, signed tokens issued when a principal assumes a role, so leaked credentials expire on their own instead of staying valid like long-lived access keys.",
+            "es": "El mínimo privilegio concede solo las acciones y los recursos que un principal realmente necesita, ajustados a partir de los registros de acceso y revisados con regularidad. Las credenciales temporales son tokens firmados de corta duración que se emiten cuando un principal asume un rol, así que las credenciales filtradas vencen solas en lugar de seguir siendo válidas como las claves de acceso de larga duración."
+          }
+        },
+        {
+          "term": {
+            "en": "Keys, Secrets and Rotation",
+            "es": "Claves, secretos y rotación"
+          },
+          "definition": {
+            "en": "A key management service keeps master keys in hardware and exposes only encrypt, decrypt and data-key operations, enabling envelope encryption with authenticated encryption context. Rotation creates new key versions while old ones still decrypt; secret managers store credentials and rotate them through a create, test and promote cycle.",
+            "es": "Un servicio de gestión de claves guarda las claves maestras en hardware y solo expone operaciones de cifrar, descifrar y generar claves de datos, lo que permite el cifrado de sobre con un contexto de cifrado autenticado. La rotación crea versiones nuevas de la clave mientras las anteriores siguen descifrando; los gestores de secretos guardan credenciales y las rotan con un ciclo de crear, probar y promover."
+          }
+        },
+        {
+          "term": {
+            "en": "Network Segmentation and Compliance",
+            "es": "Segmentación de red y cumplimiento"
+          },
+          "definition": {
+            "en": "Network segmentation splits a virtual network into tiers whose traffic is limited by routes, security groups and private endpoints, so a compromise in one tier cannot reach the others freely. Compliance frameworks such as ISO 27001, SOC 2 or PCI DSS require evidence that such controls exist and keep working, usually gathered by automated checks over the resource inventory.",
+            "es": "La segmentación de red divide una red virtual en capas cuyo tráfico está limitado por rutas, grupos de seguridad y endpoints privados, de modo que comprometer una capa no permite llegar libremente a las demás. Los marcos de cumplimiento como ISO 27001, SOC 2 o PCI DSS exigen evidencia de que esos controles existen y siguen funcionando, normalmente reunida con comprobaciones automáticas sobre el inventario de recursos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "AWS IAM User Guide: Policy evaluation logic",
+            "es": "Guía de usuario de AWS IAM: lógica de evaluación de políticas (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "label": {
+            "en": "Google Cloud: Envelope encryption",
+            "es": "Google Cloud: cifrado de sobre (en inglés)"
+          },
+          "url": "https://cloud.google.com/kms/docs/envelope-encryption"
+        },
+        {
+          "label": {
+            "en": "Microsoft Learn: Shared responsibility in the cloud",
+            "es": "Microsoft Learn: responsabilidad compartida en la nube (en inglés)"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+        },
+        {
+          "label": {
+            "en": "CIS Benchmarks (cloud foundations benchmarks)",
+            "es": "CIS Benchmarks (benchmarks de fundamentos de la nube, en inglés)"
+          },
+          "url": "https://www.cisecurity.org/cis-benchmarks"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For a managed database service, which of these is still the customer's job?",
+            "es": "En un servicio de base de datos administrada, ¿cuál de estas tareas sigue siendo del cliente?"
+          },
+          "options": {
+            "en": [
+              "Deciding who can connect and keeping backups and restore tests that meet the business's needs",
+              "Patching the database engine",
+              "Replacing failed disks",
+              "Securing the hypervisor"
+            ],
+            "es": [
+              "Decidir quién puede conectarse y mantener respaldos y pruebas de restauración que cumplan con lo que necesita el negocio",
+              "Aplicar parches al motor de la base de datos",
+              "Reemplazar discos fallados",
+              "Proteger el hipervisor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The provider patches the engine and runs the hardware, but network access, users and grants, data classification and whether backups match your recovery objectives remain yours.",
+            "es": "El proveedor aplica parches al motor y opera el hardware, pero el acceso de red, los usuarios y permisos, la clasificación de datos y que los respaldos cumplan tus objetivos de recuperación siguen siendo tuyos."
+          }
+        },
+        {
+          "question": {
+            "en": "An organisation policy (SCP) contains only `Allow s3:*`. A user's identity policy allows `ec2:RunInstances`. Can the user launch a VM?",
+            "es": "Una política de la organización (SCP) contiene solo `Allow s3:*`. La política de identidad de un usuario permite `ec2:RunInstances`. ¿Puede el usuario lanzar una VM?"
+          },
+          "options": {
+            "en": [
+              "No: guardrails set the maximum, and EC2 is outside it",
+              "Yes: the identity policy allows it",
+              "Yes: SCPs only apply to the root user",
+              "Only with MFA"
+            ],
+            "es": [
+              "No: las barreras fijan el máximo y EC2 queda fuera",
+              "Sí: la política de identidad lo permite",
+              "Sí: las SCP solo se aplican al usuario raíz",
+              "Solo con MFA"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An action must be allowed by every layer that applies. The SCP does not grant anything, but by allowing only S3 it implicitly denies everything else for the whole account.",
+            "es": "Una acción debe estar permitida por todas las capas que se aplican. La SCP no concede nada, pero al permitir solo S3 deniega implícitamente todo lo demás para toda la cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "A role has a permission boundary allowing `s3:*` and an identity policy allowing `s3:*` and `dynamodb:*`. What can it do?",
+            "es": "Un rol tiene un límite de permisos que permite `s3:*` y una política de identidad que permite `s3:*` y `dynamodb:*`. ¿Qué puede hacer?"
+          },
+          "options": {
+            "en": [
+              "Only S3 actions: effective permissions are the intersection",
+              "S3 and DynamoDB: boundaries add permissions",
+              "Nothing: boundaries replace identity policies",
+              "Only DynamoDB actions"
+            ],
+            "es": [
+              "Solo acciones de S3: los permisos efectivos son la intersección",
+              "S3 y DynamoDB: los límites agregan permisos",
+              "Nada: los límites reemplazan a las políticas de identidad",
+              "Solo acciones de DynamoDB"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A boundary caps what identity policies can grant. It is commonly used so that developers can create roles for their apps without being able to create roles more powerful than a set maximum.",
+            "es": "Un límite pone tope a lo que pueden conceder las políticas de identidad. Se usa mucho para que los desarrolladores puedan crear roles para sus apps sin poder crear roles más poderosos que un máximo fijado."
+          }
+        },
+        {
+          "question": {
+            "en": "A statement allows `ec2:TerminateInstances` with the condition `\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}`. A script calls it with long-lived access keys. What happens?",
+            "es": "Una declaración permite `ec2:TerminateInstances` con la condición `\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}`. Un script la llama con claves de acceso de larga duración. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Implicit deny: the MFA key is absent or false, so the statement does not match",
+              "Allowed, because conditions only apply in the console",
+              "Explicit deny",
+              "Allowed, but logged as a warning"
+            ],
+            "es": [
+              "Denegación implícita: la clave de MFA no está o es falsa, así que la declaración no coincide",
+              "Se permite, porque las condiciones solo se aplican en la consola",
+              "Denegación explícita",
+              "Se permite, pero se registra como advertencia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Requests signed with plain access keys carry no MFA context. A statement whose condition is not met simply does not apply; with no other allow, the result is the implicit deny.",
+            "es": "Las peticiones firmadas con claves de acceso simples no llevan contexto de MFA. Una declaración cuya condición no se cumple simplemente no se aplica; sin otro permiso, el resultado es la denegación implícita."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of permissions on a CI role most directly allows privilege escalation?",
+            "es": "¿Qué par de permisos en un rol de CI permite más directamente una escalada de privilegios?"
+          },
+          "options": {
+            "en": [
+              "`iam:PassRole` on `*` plus permission to create functions",
+              "`s3:GetObject` plus `s3:ListBucket`",
+              "`logs:PutLogEvents` plus `cloudwatch:PutMetricData`",
+              "`sqs:SendMessage` plus `sqs:ReceiveMessage`"
+            ],
+            "es": [
+              "`iam:PassRole` sobre `*` más permiso para crear funciones",
+              "`s3:GetObject` más `s3:ListBucket`",
+              "`logs:PutLogEvents` más `cloudwatch:PutMetricData`",
+              "`sqs:SendMessage` más `sqs:ReceiveMessage`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The CI role can create a function, pass it the most powerful role in the account and run arbitrary code with that role's permissions. Scope PassRole to specific roles and services.",
+            "es": "El rol de CI puede crear una función, pasarle el rol más poderoso de la cuenta y ejecutar código arbitrario con los permisos de ese rol. Limita PassRole a roles y servicios específicos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do KMS encryption calls accept an encryption context such as `tenant=acme`?",
+            "es": "¿Por qué las llamadas de cifrado de KMS aceptan un contexto de cifrado como `tenant=acme`?"
+          },
+          "options": {
+            "en": [
+              "It is authenticated with the ciphertext, so decryption fails unless the same context is supplied, and it is logged for auditing",
+              "It encrypts the data a second time",
+              "It hides the tenant name from the provider",
+              "It selects which region stores the key"
+            ],
+            "es": [
+              "Se autentica junto con el texto cifrado, así que el descifrado falla si no se entrega el mismo contexto, y queda registrado para auditoría",
+              "Cifra los datos una segunda vez",
+              "Oculta el nombre del cliente al proveedor",
+              "Elige en qué región se guarda la clave"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Encryption context is additional authenticated data: not secret, but bound to the ciphertext. It stops a wrapped key for one tenant from being decrypted in another tenant's context, and it appears in audit logs.",
+            "es": "El contexto de cifrado son datos autenticados adicionales: no es secreto, pero queda atado al texto cifrado. Impide que una clave envuelta de un cliente se descifre en el contexto de otro cliente y aparece en los registros de auditoría."
+          }
+        },
+        {
+          "question": {
+            "en": "A company must be able to erase one customer's data, including from backups. Which design makes that practical?",
+            "es": "Una empresa debe poder borrar los datos de un cliente, incluidos los respaldos. ¿Qué diseño lo hace práctico?"
+          },
+          "options": {
+            "en": [
+              "Encrypt each customer's data with its own data key and delete that key (crypto-shredding)",
+              "Search every backup file and delete matching rows",
+              "Keep backups for only one day",
+              "Store backups in a different region"
+            ],
+            "es": [
+              "Cifrar los datos de cada cliente con su propia clave de datos y borrar esa clave (crypto-shredding)",
+              "Buscar en cada archivo de respaldo y borrar las filas que coincidan",
+              "Guardar respaldos solo un día",
+              "Guardar los respaldos en otra región"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Backups are hard to edit and often immutable. If every copy of the data is ciphertext under a per-customer key, destroying the key makes all copies unreadable at once.",
+            "es": "Los respaldos son difíciles de editar y a menudo son inmutables. Si cada copia de los datos es texto cifrado con una clave por cliente, destruir la clave vuelve ilegibles todas las copias a la vez."
+          }
+        },
+        {
+          "question": {
+            "en": "A database's security group allows port 5432 from 0.0.0.0/0, but it sits in a private subnet with no internet route. How should a reviewer rate it?",
+            "es": "El grupo de seguridad de una base de datos permite el puerto 5432 desde 0.0.0.0/0, pero está en una subred privada sin ruta a internet. ¿Cómo debería calificarlo un revisor?"
+          },
+          "options": {
+            "en": [
+              "As a finding: today only routing protects it, and one route or subnet change would expose it",
+              "As safe, because there is no route",
+              "As safe, because databases need open ports",
+              "As a provider problem"
+            ],
+            "es": [
+              "Como un hallazgo: hoy solo lo protege el enrutamiento, y un cambio de ruta o de subred lo expondría",
+              "Como seguro, porque no hay ruta",
+              "Como seguro, porque las bases de datos necesitan puertos abiertos",
+              "Como un problema del proveedor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Defence in depth expects every layer to be correct on its own. The rule should allow 5432 only from the application's security group.",
+            "es": "La defensa en profundidad espera que cada capa sea correcta por sí misma. La regla debería permitir el 5432 solo desde el grupo de seguridad de la aplicación."
+          }
+        }
+      ]
+    },
+    "cl-cost-reliability": {
+      "minutes": 130,
+      "prerequisites": [
+        "cl-operations",
+        "cl-storage-databases",
+        "cl-security-iam"
+      ],
+      "whyItMatters": {
+        "en": "The last decisions in a cloud project are rarely about a single service; they are trade-offs between money and risk. How much should we commit to for a discount, can this job run on spot, are we allowed to ship this risky release, and would we really be back in 30 minutes if a region failed? The operations module introduced plans, error budgets and recovery strategies. This module makes them quantitative and puts them together: you will allocate a bill, buy commitments with a rule you can defend, page only when the error budget is burning fast, time a failover step by step, and finish by choosing and rolling out an architecture that meets explicit requirements at the lowest cost.",
+        "es": "Las últimas decisiones de un proyecto en la nube rara vez tratan de un solo servicio; son compromisos entre dinero y riesgo. ¿Cuánto deberíamos comprometer para obtener un descuento?, ¿este trabajo puede correr en spot?, ¿podemos sacar esta versión riesgosa?, ¿de verdad volveríamos en 30 minutos si fallara una región? El módulo de operaciones presentó los planes, los presupuestos de errores y las estrategias de recuperación. Este módulo los vuelve cuantitativos y los junta: vas a asignar una factura, comprar compromisos con una regla que puedas defender, enviar alertas solo cuando el presupuesto de errores se consume rápido, cronometrar una conmutación paso a paso y terminar eligiendo y desplegando una arquitectura que cumpla requisitos explícitos al menor costo."
+      },
+      "objectives": {
+        "en": [
+          "Allocate a cloud bill to teams with tags and a fair split of shared costs, compute unit costs, forecast month-end spend and flag anomalies.",
+          "Pick a commitment level from an hourly usage curve and estimate the real cost of spot capacity with interruptions and checkpoints.",
+          "Define an SLO, compute its error budget, and design multi-window burn-rate alerts that page on fast burns and open tickets on slow ones.",
+          "Compute composite availability, build a failover timeline that yields real RTO and RPO for each disaster-recovery strategy, and use a game day to find the slow steps.",
+          "Read an infrastructure-as-code plan with in-place updates, replacements, moves and destroy protection, order the apply safely, and choose an architecture against availability, capacity, recovery and budget requirements."
+        ],
+        "es": [
+          "Asignar una factura de la nube a los equipos con etiquetas y un reparto justo de los costos compartidos, calcular costos unitarios, pronosticar el gasto a fin de mes y marcar anomalías.",
+          "Elegir un nivel de compromiso a partir de una curva de uso por hora y estimar el costo real de la capacidad spot con interrupciones y checkpoints.",
+          "Definir un SLO, calcular su presupuesto de errores y diseñar alertas de tasa de consumo con varias ventanas que llamen a la guardia ante consumos rápidos y abran tickets ante consumos lentos.",
+          "Calcular la disponibilidad compuesta, construir una cronología de conmutación que dé el RTO y el RPO reales de cada estrategia de recuperación ante desastres y usar un game day para encontrar los pasos lentos.",
+          "Leer un plan de infraestructura como código con actualizaciones en el lugar, reemplazos, movimientos y protección contra borrado, ordenar el apply de forma segura y elegir una arquitectura según requisitos de disponibilidad, capacidad, recuperación y presupuesto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Terraform-style plans, observability, recovery strategies and cost basics (Operating in the Cloud)",
+          "Managed databases, replication and storage choices (Cloud Storage and Databases in Depth)",
+          "IAM, encryption and compliance controls (Cloud Security and IAM in Depth)"
+        ],
+        "es": [
+          "Planes al estilo Terraform, observabilidad, estrategias de recuperación y fundamentos de costos (Operar en la nube)",
+          "Bases de datos administradas, replicación y elección de almacenamiento (Almacenamiento y bases de datos en la nube a fondo)",
+          "IAM, cifrado y controles de cumplimiento (Seguridad e IAM en la nube a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Cost you cannot attribute, you cannot manage: tag everything, split shared costs by a stated rule, and judge spend by unit cost (per order, per search) rather than by the size of the bill.",
+          "Commit to a level of usage only while it is used in more hours than the commitment's price ratio; run interruptible work on spot with checkpoints, and spread it across instance types and zones.",
+          "An SLO turns reliability into a budget. Page on burn rate over two windows (fast burns within minutes, slow burns as tickets), and let the remaining budget decide whether risky releases go out.",
+          "Real RTO is a timeline: detect, decide, restore data and compute in parallel, switch traffic. The human 'decide' step and untested quotas are usually the slowest parts, which is why game days matter.",
+          "A good architecture is the cheapest one that meets explicit requirements. Encode it as code, read every plan for replacements, protect stateful resources from destruction, and keep the numbers (availability, RTO, RPO, unit cost) next to the design."
+        ],
+        "es": [
+          "Lo que no puedes atribuir no lo puedes administrar: etiqueta todo, reparte los costos compartidos con una regla explícita y juzga el gasto por el costo unitario (por pedido, por búsqueda) y no por el tamaño de la factura.",
+          "Compromete un nivel de uso solo mientras se use en más horas que la proporción de precio del compromiso; ejecuta el trabajo interrumpible en spot con checkpoints y repártelo entre tipos de instancia y zonas.",
+          "Un SLO convierte la confiabilidad en un presupuesto. Alerta por tasa de consumo en dos ventanas (los consumos rápidos en minutos, los lentos como tickets) y deja que el presupuesto restante decida si salen las versiones riesgosas.",
+          "El RTO real es una cronología: detectar, decidir, restaurar datos y cómputo en paralelo y cambiar el tráfico. El paso humano de 'decidir' y las cuotas sin probar suelen ser las partes más lentas, por eso importan los game days.",
+          "Una buena arquitectura es la más barata que cumple requisitos explícitos. Escríbela como código, lee cada plan buscando reemplazos, protege los recursos con estado contra la destrucción y mantén los números (disponibilidad, RTO, RPO, costo unitario) junto al diseño."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Buying commitments to cover the peak, so they sit unused most of the night and the weekend and cost more than on-demand would have.",
+          "Alerting on every short error spike, or only on monthly SLO breaches: the first trains people to ignore pages, the second notices problems weeks too late.",
+          "Writing a disaster-recovery plan that has never been executed, with quotas, credentials and runbook steps that fail on the day.",
+          "Approving an infrastructure plan without reading it, missing a `-/+` replacement of a database caused by changing a force-new attribute."
+        ],
+        "es": [
+          "Comprar compromisos para cubrir el pico, de modo que quedan sin uso gran parte de la noche y del fin de semana y cuestan más de lo que habría costado on-demand.",
+          "Alertar por cada pico corto de errores, o solo por incumplimientos mensuales del SLO: lo primero enseña a ignorar las alertas y lo segundo detecta los problemas semanas tarde.",
+          "Escribir un plan de recuperación ante desastres que nunca se ejecutó, con cuotas, credenciales y pasos del runbook que fallan el día que se necesitan.",
+          "Aprobar un plan de infraestructura sin leerlo y no ver un reemplazo `-/+` de una base de datos causado por cambiar un atributo que fuerza la recreación."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the FinOps example, split shared costs evenly between teams instead of proportionally and discuss which rule you would defend to each team lead.",
+          "Core: add a second commitment product with a 30% discount and no term, and find the mix of the two commitment levels that minimises the weekly cost.",
+          "Core: generate a month of per-minute error ratios with three incidents of your choice and tune the burn-rate thresholds so that exactly the incidents you consider page-worthy page.",
+          "Core: add a 'pilot light with pre-warmed AMIs' strategy to the disaster-recovery model that halves the compute step, and find the cheapest strategy that meets RTO 15 minutes.",
+          "Stretch: take an app you know, write down requirements (SLO, RTO, RPO, peak load, budget), model two or three architectures like the capstone, and write a one-page decision record with the numbers."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de FinOps, reparte los costos compartidos en partes iguales entre los equipos en lugar de forma proporcional y discute qué regla defenderías ante cada líder de equipo.",
+          "Núcleo: agrega un segundo producto de compromiso con 30% de descuento y sin plazo, y encuentra la combinación de los dos niveles de compromiso que minimiza el costo semanal.",
+          "Núcleo: genera un mes de proporciones de error por minuto con tres incidentes que tú elijas y ajusta los umbrales de tasa de consumo para que alerten exactamente los incidentes que consideras dignos de llamar a la guardia.",
+          "Núcleo: agrega al modelo de recuperación ante desastres una estrategia de 'pilot light con imágenes precalentadas' que reduzca a la mitad el paso de cómputo, y encuentra la estrategia más barata que cumple un RTO de 15 minutos.",
+          "Extensión: toma una app que conozcas, escribe sus requisitos (SLO, RTO, RPO, carga pico, presupuesto), modela dos o tres arquitecturas como en el proyecto final y escribe un registro de decisión de una página con los números."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The checkout team's bill doubled in six months. Why is that not enough to call it waste, and which number would you look at instead?",
+          "A commitment costs 50% of on-demand. Usage is at least 8 instances every hour, 10 or more in 51% of hours and 11 or more in 45% of hours. What commitment level minimises cost, and why?",
+          "A 99.9% SLO service returns 5% errors for 3 minutes. Should it page? Use the 1-hour burn rate in your answer.",
+          "Your plan says warm standby gives RTO 12 minutes, but the game day took 35. Name two steps that typically explain the gap and how to fix them."
+        ],
+        "es": [
+          "La factura del equipo de checkout se duplicó en seis meses. ¿Por qué eso no basta para llamarlo desperdicio y qué número mirarías en su lugar?",
+          "Un compromiso cuesta el 50% de on-demand. El uso es de al menos 8 instancias cada hora, de 10 o más en el 51% de las horas y de 11 o más en el 45% de las horas. ¿Qué nivel de compromiso minimiza el costo y por qué?",
+          "Un servicio con SLO de 99,9% devuelve 5% de errores durante 3 minutos. ¿Debería alertar a la guardia? Usa la tasa de consumo de 1 hora en tu respuesta.",
+          "Tu plan dice que el warm standby da un RTO de 12 minutos, pero el game day tardó 35. Menciona dos pasos que suelen explicar la diferencia y cómo corregirlos."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "FinOps and Cost Modelling",
+            "es": "FinOps y modelado de costos"
+          },
+          "definition": {
+            "en": "FinOps is the practice of making engineering, finance and product teams jointly accountable for cloud spend. It relies on cost allocation (tags, accounts, shared-cost rules), unit economics that relate cost to business output, budgets and forecasts, and anomaly detection.",
+            "es": "FinOps es la práctica de hacer que los equipos de ingeniería, finanzas y producto sean responsables en conjunto del gasto en la nube. Se apoya en la asignación de costos (etiquetas, cuentas, reglas para costos compartidos), en la economía unitaria que relaciona el costo con el resultado del negocio, en presupuestos y pronósticos, y en la detección de anomalías."
+          }
+        },
+        {
+          "term": {
+            "en": "Commitments and Spot Capacity",
+            "es": "Compromisos y capacidad spot"
+          },
+          "definition": {
+            "en": "Commitments (reserved capacity, savings plans, committed-use discounts) trade a fixed hourly or yearly payment for a lower rate. Spot or preemptible capacity sells spare servers at a deep discount but can be reclaimed with short notice, so it suits fault-tolerant, checkpointed or stateless work.",
+            "es": "Los compromisos (capacidad reservada, planes de ahorro, descuentos por uso comprometido) cambian un pago fijo por hora o por año por una tarifa menor. La capacidad spot o interrumpible vende servidores sobrantes con un gran descuento, pero puede ser recuperada con poco aviso, así que sirve para trabajo tolerante a fallas, con checkpoints o sin estado."
+          }
+        },
+        {
+          "term": {
+            "en": "SLOs, Error Budgets and Burn Rates",
+            "es": "SLOs, presupuestos de errores y tasas de consumo"
+          },
+          "definition": {
+            "en": "A service level objective sets a target for a service level indicator, such as 99.9% successful requests over 30 days. The error budget is the allowed failure (0.1%), and the burn rate is how fast it is being spent relative to the even pace; alerts fire when the burn rate is high over both a long and a short window.",
+            "es": "Un objetivo de nivel de servicio fija una meta para un indicador de nivel de servicio, como 99,9% de peticiones exitosas en 30 días. El presupuesto de errores es la falla permitida (0,1%), y la tasa de consumo es la velocidad con que se gasta respecto del ritmo parejo; las alertas se disparan cuando la tasa de consumo es alta tanto en una ventana larga como en una corta."
+          }
+        },
+        {
+          "term": {
+            "en": "Disaster Recovery in Practice",
+            "es": "Recuperación ante desastres en la práctica"
+          },
+          "definition": {
+            "en": "Disaster recovery restores service after losing a zone, a region or data. Its targets are RTO (how long until service is back) and RPO (how much recent data may be lost), and strategies range from backup and restore to pilot light, warm standby and active-active, each faster and more expensive than the last. Plans are proven only by regular failover exercises.",
+            "es": "La recuperación ante desastres restablece el servicio después de perder una zona, una región o datos. Sus metas son el RTO (cuánto tarda en volver el servicio) y el RPO (cuántos datos recientes se pueden perder), y las estrategias van desde respaldo y restauración hasta pilot light, warm standby y activo-activo, cada una más rápida y más cara que la anterior. Los planes solo se demuestran con ejercicios de conmutación regulares."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: From Plan to Production",
+            "es": "Proyecto final: del plan a producción"
+          },
+          "definition": {
+            "en": "Taking an architecture to production means writing it as infrastructure as code, reviewing each plan for creates, in-place updates, replacements and moves, protecting stateful resources with lifecycle rules such as prevent_destroy and create_before_destroy, and checking the design against explicit availability, capacity, recovery and cost requirements.",
+            "es": "Llevar una arquitectura a producción significa escribirla como infraestructura como código, revisar cada plan buscando creaciones, actualizaciones en el lugar, reemplazos y movimientos, proteger los recursos con estado con reglas de ciclo de vida como prevent_destroy y create_before_destroy, y comprobar el diseño contra requisitos explícitos de disponibilidad, capacidad, recuperación y costo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "FinOps Foundation: FinOps Framework",
+            "es": "FinOps Foundation: marco de FinOps (en inglés)"
+          },
+          "url": "https://www.finops.org/framework/"
+        },
+        {
+          "label": {
+            "en": "Google SRE Workbook: Alerting on SLOs",
+            "es": "Google SRE Workbook: alertas sobre SLOs (en inglés)"
+          },
+          "url": "https://sre.google/workbook/alerting-on-slos/"
+        },
+        {
+          "label": {
+            "en": "AWS Well-Architected Framework: Reliability pillar",
+            "es": "AWS Well-Architected Framework: pilar de confiabilidad (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+        },
+        {
+          "label": {
+            "en": "Terraform docs: The lifecycle meta-argument",
+            "es": "Documentación de Terraform: el meta-argumento lifecycle (en inglés)"
+          },
+          "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Shared networking costs 2,800 $ and cannot be tagged. Team A has 8,200 $ and team B 3,300 $ of tagged cost. With a proportional split, roughly how much shared cost goes to team A?",
+            "es": "Las redes compartidas cuestan 2.800 $ y no se pueden etiquetar. El equipo A tiene 8.200 $ y el equipo B 3.300 $ de costo etiquetado. Con un reparto proporcional, ¿cuánto costo compartido le toca aproximadamente al equipo A?"
+          },
+          "options": {
+            "en": [
+              "About 2,000 $",
+              "1,400 $",
+              "2,800 $",
+              "About 800 $"
+            ],
+            "es": [
+              "Unos 2.000 $",
+              "1.400 $",
+              "2.800 $",
+              "Unos 800 $"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Team A carries 8,200 / 11,500 = 71% of tagged spend, so 0.71 x 2,800 = about 2,000 $. An even split (1,400 $) is simpler but charges small teams for big teams' traffic; whichever rule you choose, publish it.",
+            "es": "El equipo A tiene 8.200 / 11.500 = 71% del gasto etiquetado, así que 0,71 x 2.800 = unos 2.000 $. Un reparto en partes iguales (1.400 $) es más simple pero les cobra a los equipos pequeños el tráfico de los grandes; elijas la regla que elijas, publícala."
+          }
+        },
+        {
+          "question": {
+            "en": "Which metric best shows whether a growing cloud bill is healthy?",
+            "es": "¿Qué métrica muestra mejor si una factura de la nube que crece es sana?"
+          },
+          "options": {
+            "en": [
+              "Cost per unit of business output, such as per 1,000 orders",
+              "Total monthly cost",
+              "Number of running instances",
+              "Average CPU utilisation"
+            ],
+            "es": [
+              "El costo por unidad de resultado del negocio, como por cada 1.000 pedidos",
+              "El costo mensual total",
+              "La cantidad de instancias en ejecución",
+              "La utilización media de CPU"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Unit cost connects spend to value. A bill can rise while unit cost falls (healthy growth) or stay flat while unit cost rises (growing waste with shrinking business).",
+            "es": "El costo unitario conecta el gasto con el valor. Una factura puede subir mientras el costo unitario baja (crecimiento sano) o mantenerse igual mientras el costo unitario sube (desperdicio creciente con un negocio que se achica)."
+          }
+        },
+        {
+          "question": {
+            "en": "A commitment costs 60% of the on-demand rate. When does committing to one more instance save money?",
+            "es": "Un compromiso cuesta el 60% de la tarifa on-demand. ¿Cuándo ahorra dinero comprometer una instancia más?"
+          },
+          "options": {
+            "en": [
+              "When that extra instance is in use in more than 60% of hours",
+              "Always, because it is 40% cheaper",
+              "Only if it is used 100% of the time",
+              "When average utilisation is above 40%"
+            ],
+            "es": [
+              "Cuando esa instancia adicional se usa en más del 60% de las horas",
+              "Siempre, porque es 40% más barata",
+              "Solo si se usa el 100% del tiempo",
+              "Cuando la utilización media supera el 40%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "You pay 0.6 every hour and save 1.0 only in the hours the unit is used, so the break-even utilisation equals the price ratio. Each additional unit is used in fewer hours, which is why the optimum sits below the peak.",
+            "es": "Pagas 0,6 cada hora y ahorras 1,0 solo en las horas en que se usa la unidad, así que la utilización de equilibrio es igual a la proporción de precio. Cada unidad adicional se usa en menos horas, por eso el óptimo queda por debajo del pico."
+          }
+        },
+        {
+          "question": {
+            "en": "A 40-hour batch job runs on spot without checkpoints and gets interrupted several times. What happens to its cost?",
+            "es": "Un trabajo por lotes de 40 horas corre en spot sin checkpoints y es interrumpido varias veces. ¿Qué pasa con su costo?"
+          },
+          "options": {
+            "en": [
+              "It can exceed on-demand, because each interruption throws away all progress",
+              "It stays 70% cheaper regardless",
+              "It becomes free, because interrupted hours are not billed",
+              "It is unaffected, because spot never interrupts batch jobs"
+            ],
+            "es": [
+              "Puede superar al de on-demand, porque cada interrupción tira todo el avance",
+              "Sigue siendo 70% más barato pase lo que pase",
+              "Se vuelve gratis, porque las horas interrumpidas no se cobran",
+              "No se ve afectado, porque spot nunca interrumpe trabajos por lotes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without checkpoints, a long job on interruptible capacity keeps restarting from zero and may need many times its nominal hours. Frequent checkpoints cap the lost work per interruption and keep spot cheap.",
+            "es": "Sin checkpoints, un trabajo largo en capacidad interrumpible vuelve a empezar de cero una y otra vez y puede necesitar muchas veces sus horas nominales. Los checkpoints frecuentes ponen tope al trabajo perdido por interrupción y mantienen barato el spot."
+          }
+        },
+        {
+          "question": {
+            "en": "For a 99.9% SLO, what does a burn rate of 14.4 sustained for one hour mean?",
+            "es": "Para un SLO de 99,9%, ¿qué significa una tasa de consumo de 14,4 sostenida durante una hora?"
+          },
+          "options": {
+            "en": [
+              "About 2% of the 30-day error budget was spent in that hour",
+              "14.4% of requests failed",
+              "The SLO is already breached",
+              "The service was down for 14.4 minutes"
+            ],
+            "es": [
+              "Se gastó alrededor del 2% del presupuesto de errores de 30 días en esa hora",
+              "Fallaron el 14,4% de las peticiones",
+              "El SLO ya se incumplió",
+              "El servicio estuvo caído 14,4 minutos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Burn rate 1 spends the budget evenly over 720 hours. At 14.4x, one hour consumes 14.4/720 = 2% of it, which is why the SRE workbook pages at that rate over a 1-hour window.",
+            "es": "Una tasa de consumo de 1 gasta el presupuesto de forma pareja en 720 horas. A 14,4x, una hora consume 14,4/720 = 2% del presupuesto, por eso el SRE Workbook alerta a ese ritmo en una ventana de 1 hora."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do burn-rate alerts require a short window (for example 5 minutes) in addition to the long one (1 hour)?",
+            "es": "¿Por qué las alertas de tasa de consumo exigen una ventana corta (por ejemplo, 5 minutos) además de la larga (1 hora)?"
+          },
+          "options": {
+            "en": [
+              "So the alert resolves quickly once the problem stops, instead of firing for the rest of the hour",
+              "To page on every short blip",
+              "Because the long window is too slow to ever fire",
+              "To reduce the monitoring bill"
+            ],
+            "es": [
+              "Para que la alerta se resuelva rápido cuando el problema se detiene, en lugar de seguir disparada el resto de la hora",
+              "Para alertar ante cada pico corto",
+              "Porque la ventana larga es demasiado lenta para dispararse alguna vez",
+              "Para reducir la factura de monitoreo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The long window gives significance; the short window checks the burn is still happening. Without it, a 20-minute incident keeps the 1-hour average high and the page open long after recovery.",
+            "es": "La ventana larga da significancia; la corta comprueba que el consumo sigue ocurriendo. Sin ella, un incidente de 20 minutos mantiene alto el promedio de 1 hora y la alerta abierta mucho después de la recuperación."
+          }
+        },
+        {
+          "question": {
+            "en": "A request path needs DNS (99.99%), a load balancer (99.99%), app servers and a third-party payment API (99.9%). Even with perfectly redundant app servers, what bounds the path's availability?",
+            "es": "Una ruta de petición necesita DNS (99,99%), un balanceador (99,99%), servidores de aplicación y una API de pagos externa (99,9%). Aun con servidores de aplicación perfectamente redundantes, ¿qué acota la disponibilidad de la ruta?"
+          },
+          "options": {
+            "en": [
+              "The product of the serial dependencies, at most about 99.88%, dominated by the payment API",
+              "The best component, 99.99%",
+              "The average of the components",
+              "Nothing; redundancy makes it 100%"
+            ],
+            "es": [
+              "El producto de las dependencias en serie, como máximo un 99,88%, dominado por la API de pagos",
+              "El mejor componente, 99,99%",
+              "El promedio de los componentes",
+              "Nada; la redundancia la vuelve 100%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Serial dependencies multiply: 0.9999 x 0.9999 x 0.999 = about 0.9988. Redundancy helps only the parts that are duplicated; a single external dependency caps the whole path unless you add fallbacks such as queueing payments.",
+            "es": "Las dependencias en serie se multiplican: 0,9999 x 0,9999 x 0,999 = alrededor de 0,9988. La redundancia solo ayuda a las partes duplicadas; una sola dependencia externa pone tope a toda la ruta salvo que agregues alternativas como encolar los pagos."
+          }
+        },
+        {
+          "question": {
+            "en": "A plan shows `-/+ db.main (engine forces replacement)` and the resource has `prevent_destroy = true`. What happens on apply?",
+            "es": "Un plan muestra `-/+ db.main (engine forces replacement)` y el recurso tiene `prevent_destroy = true`. ¿Qué pasa al hacer apply?"
+          },
+          "options": {
+            "en": [
+              "The tool refuses the plan with an error and changes nothing",
+              "It replaces the database and keeps the data",
+              "It updates the engine in place",
+              "It destroys the database but skips creating a new one"
+            ],
+            "es": [
+              "La herramienta rechaza el plan con un error y no cambia nada",
+              "Reemplaza la base de datos y conserva los datos",
+              "Actualiza el motor en el lugar",
+              "Destruye la base de datos pero no crea una nueva"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Changing a force-new attribute means destroy and recreate, which would lose the data. `prevent_destroy` makes any plan that would destroy the resource fail, forcing a deliberate migration instead.",
+            "es": "Cambiar un atributo que fuerza la recreación significa destruir y volver a crear, lo que perdería los datos. `prevent_destroy` hace fallar cualquier plan que destruiría el recurso y obliga a hacer una migración deliberada."
           }
         }
       ]

@@ -57183,6 +57183,84 @@
      "('on-demand', 0.0)"
     ]
    ]
+  },
+  {
+   "id": "cl-breakeven",
+   "title": {
+    "en": "Reservation break-even",
+    "es": "Punto de equilibrio de una reserva"
+   },
+   "prompt": {
+    "en": "A reservation costs `ratio` times the on-demand hourly rate for every hour of the term, used or not. Write `breakeven(ratio)` returning the utilisation (fraction of hours the instance runs) at which the reservation and on-demand cost the same, rounded to 2 decimals, and `saves(ratio, utilisation)` returning True if the reservation is strictly cheaper at that utilisation.",
+    "es": "Una reserva cuesta `ratio` veces la tarifa por hora on-demand durante cada hora del plazo, se use o no. Escribe `breakeven(ratio)` que devuelva la utilización (fracción de horas en que corre la instancia) con la que la reserva y on-demand cuestan lo mismo, redondeada a 2 decimales, y `saves(ratio, utilisation)` que devuelva True si la reserva es estrictamente más barata con esa utilización."
+   },
+   "starter": "def breakeven(ratio):\n    # TODO: on-demand only charges the hours you run\n    return round(1 - ratio, 2)\n\ndef saves(ratio, utilisation):\n    return utilisation > 1 - ratio\n",
+   "solution": "def breakeven(ratio):\n    return round(ratio, 2)\n\ndef saves(ratio, utilisation):\n    return ratio < utilisation\n",
+   "hint": {
+    "en": "Per hour of the term the reservation costs `ratio` and on-demand costs `utilisation` (rate 1 times the fraction of hours used). They are equal when `utilisation == ratio`.",
+    "es": "Por cada hora del plazo la reserva cuesta `ratio` y on-demand cuesta `utilisation` (tarifa 1 por la fracción de horas usadas). Son iguales cuando `utilisation == ratio`."
+   },
+   "tests": [
+    [
+     "breakeven(0.62)",
+     "0.62"
+    ],
+    [
+     "saves(0.62, 0.7)",
+     "True"
+    ],
+    [
+     "saves(0.62, 0.5)",
+     "False"
+    ],
+    [
+     "breakeven(0.4)",
+     "0.4"
+    ],
+    [
+     "saves(0.4, 0.45)",
+     "True"
+    ],
+    [
+     "saves(0.4, 0.3)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "cl-pick-region",
+   "title": {
+    "en": "Pick a region",
+    "es": "Elegir una región"
+   },
+   "prompt": {
+    "en": "`latency` maps region name to a dict of country to latency in ms, `traffic` maps country to its share of users, and `allowed` is the set of regions permitted by data-residency rules. Write `pick_region(latency, traffic, allowed)` returning the allowed region with the lowest traffic-weighted average latency (alphabetically first on ties), or `None` if no region is allowed.",
+    "es": "`latency` relaciona cada región con un diccionario de país a latencia en ms, `traffic` relaciona cada país con su proporción de usuarios, y `allowed` es el conjunto de regiones permitidas por las reglas de residencia de datos. Escribe `pick_region(latency, traffic, allowed)` que devuelva la región permitida con la menor latencia promedio ponderada por tráfico (la alfabéticamente primera en caso de empate), o `None` si ninguna región está permitida."
+   },
+   "starter": "def pick_region(latency, traffic, allowed):\n    # TODO: respect residency and weight by traffic\n    return min(latency, key=lambda r: sum(latency[r].values()))\n",
+   "solution": "def pick_region(latency, traffic, allowed):\n    options = sorted(r for r in latency if r in allowed)\n    if not options:\n        return None\n    def weighted(r):\n        return sum(latency[r][c] * share for c, share in traffic.items())\n    return min(options, key=weighted)\n",
+   "hint": {
+    "en": "Filter to allowed regions, sort them for the tie-break, and minimise `sum(latency[r][c] * share)` over countries.",
+    "es": "Filtra las regiones permitidas, ordénalas para el desempate y minimiza `sum(latency[r][c] * share)` sobre los países."
+   },
+   "tests": [
+    [
+     "pick_region({'eu-west': {'DE': 20, 'US': 90}, 'us-east': {'DE': 95, 'US': 15}}, {'DE': 0.7, 'US': 0.3}, {'eu-west', 'us-east'})",
+     "'eu-west'"
+    ],
+    [
+     "pick_region({'eu-west': {'DE': 20, 'US': 90}, 'us-east': {'DE': 95, 'US': 15}}, {'DE': 0.2, 'US': 0.8}, {'eu-west', 'us-east'})",
+     "'us-east'"
+    ],
+    [
+     "pick_region({'eu-west': {'DE': 20, 'US': 90}, 'us-east': {'DE': 95, 'US': 15}}, {'DE': 0.2, 'US': 0.8}, {'eu-west'})",
+     "'eu-west'"
+    ],
+    [
+     "pick_region({'a': {'X': 10}}, {'X': 1.0}, set())",
+     "None"
+    ]
+   ]
   }
  ],
  "cl-infrastructure": [
@@ -57337,6 +57415,80 @@
      "'HUUUUUUUHH'"
     ]
    ]
+  },
+  {
+   "id": "cl-usable-hosts",
+   "title": {
+    "en": "Usable addresses in a subnet",
+    "es": "Direcciones utilizables en una subred"
+   },
+   "prompt": {
+    "en": "Write `usable(cidr, reserved=5)` returning how many addresses of the IPv4 subnet `cidr` (a string like `'10.0.1.0/24'`) are left for instances after the provider reserves `reserved` of them (never negative). Use `ipaddress`.",
+    "es": "Escribe `usable(cidr, reserved=5)` que devuelva cuántas direcciones de la subred IPv4 `cidr` (una cadena como `'10.0.1.0/24'`) quedan para instancias después de que el proveedor reserva `reserved` (nunca negativo). Usa `ipaddress`."
+   },
+   "starter": "import ipaddress\n\ndef usable(cidr, reserved=5):\n    # TODO: the provider keeps some addresses for itself\n    return ipaddress.ip_network(cidr).num_addresses\n",
+   "solution": "import ipaddress\n\ndef usable(cidr, reserved=5):\n    return max(0, ipaddress.ip_network(cidr).num_addresses - reserved)\n",
+   "hint": {
+    "en": "`ipaddress.ip_network(cidr).num_addresses` counts every address in the block; subtract the reserved ones and clamp at zero.",
+    "es": "`ipaddress.ip_network(cidr).num_addresses` cuenta todas las direcciones del bloque; resta las reservadas y limita a cero."
+   },
+   "tests": [
+    [
+     "usable('10.0.1.0/24')",
+     "251"
+    ],
+    [
+     "usable('10.0.1.0/28')",
+     "11"
+    ],
+    [
+     "usable('10.0.0.0/20')",
+     "4091"
+    ],
+    [
+     "usable('10.0.0.0/30')",
+     "0"
+    ],
+    [
+     "usable('10.0.1.0/24', reserved=4)",
+     "252"
+    ]
+   ]
+  },
+  {
+   "id": "cl-least-outstanding",
+   "title": {
+    "en": "Least outstanding requests",
+    "es": "Menos peticiones pendientes"
+   },
+   "prompt": {
+    "en": "Write `assign(durations, targets)` that sends requests in order to `targets` (a list of names). Each request goes to the target with the fewest requests still in flight at that moment (ties: first in the list). All requests arrive one second apart starting at t=0, and request i finishes at `t + durations[i]`; a request finishing exactly at time t is no longer in flight at t. Return the list of chosen target names.",
+    "es": "Escribe `assign(durations, targets)` que envíe peticiones en orden a `targets` (una lista de nombres). Cada petición va al destino con menos peticiones todavía en curso en ese momento (empates: el primero de la lista). Todas las peticiones llegan con un segundo de diferencia empezando en t=0, y la petición i termina en `t + durations[i]`; una petición que termina exactamente en el instante t ya no está en curso en t. Devuelve la lista de nombres de destinos elegidos."
+   },
+   "starter": "def assign(durations, targets):\n    # TODO: pick the target with the fewest requests in flight\n    return [targets[i % len(targets)] for i in range(len(durations))]\n",
+   "solution": "def assign(durations, targets):\n    busy = {t: [] for t in targets}\n    out = []\n    for now, d in enumerate(durations):\n        for t in targets:\n            busy[t] = [end for end in busy[t] if end > now]\n        choice = min(targets, key=lambda t: len(busy[t]))\n        busy[choice].append(now + d)\n        out.append(choice)\n    return out\n",
+   "hint": {
+    "en": "Keep, per target, the end times of its requests; at each arrival drop those that ended (`end <= now`) and choose with `min(targets, key=...)`, which keeps the first on ties.",
+    "es": "Guarda, por destino, los instantes de fin de sus peticiones; en cada llegada quita las que terminaron (`end <= now`) y elige con `min(targets, key=...)`, que conserva el primero en caso de empate."
+   },
+   "tests": [
+    [
+     "assign([30, 1, 1, 1], ['a', 'b'])",
+     "['a', 'b', 'b', 'b']"
+    ],
+    [
+     "assign([1, 1, 1, 1], ['a', 'b'])",
+     "['a', 'a', 'a', 'a']"
+    ],
+    [
+     "assign([5, 5, 5], ['a', 'b', 'c'])",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "assign([10, 10, 1, 1], ['a', 'b'])",
+     "['a', 'b', 'a', 'a']"
+    ]
+   ]
   }
  ],
  "cl-scaling": [
@@ -57483,6 +57635,80 @@
      "(1, 0.0)"
     ]
    ]
+  },
+  {
+   "id": "cl-drain-workers",
+   "title": {
+    "en": "Workers to drain a backlog",
+    "es": "Workers para vaciar un atraso"
+   },
+   "prompt": {
+    "en": "Write `workers_needed(backlog, arrivals_per_min, per_worker_per_min, minutes)` returning the minimum whole number of workers that keep up with arrivals AND clear `backlog` messages within `minutes`.",
+    "es": "Escribe `workers_needed(backlog, arrivals_per_min, per_worker_per_min, minutes)` que devuelva la cantidad mínima entera de workers que siguen el ritmo de las llegadas Y vacían `backlog` mensajes en `minutes`."
+   },
+   "starter": "import math\n\ndef workers_needed(backlog, arrivals_per_min, per_worker_per_min, minutes):\n    # TODO: new messages keep arriving while you drain\n    return math.ceil(backlog / minutes / per_worker_per_min)\n",
+   "solution": "import math\n\ndef workers_needed(backlog, arrivals_per_min, per_worker_per_min, minutes):\n    rate = arrivals_per_min + backlog / minutes\n    return math.ceil(rate / per_worker_per_min)\n",
+   "hint": {
+    "en": "The required processing rate is arrivals plus backlog divided by minutes; divide by one worker's rate and round up.",
+    "es": "La tasa de procesamiento necesaria es las llegadas más el atraso dividido por los minutos; divide por la tasa de un worker y redondea hacia arriba."
+   },
+   "tests": [
+    [
+     "workers_needed(12000, 600, 100, 10)",
+     "18"
+    ],
+    [
+     "workers_needed(0, 450, 100, 5)",
+     "5"
+    ],
+    [
+     "workers_needed(1000, 0, 100, 10)",
+     "1"
+    ],
+    [
+     "workers_needed(5000, 250, 60, 15)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "cl-step-scaling",
+   "title": {
+    "en": "Step scaling",
+    "es": "Escalado por pasos"
+   },
+   "prompt": {
+    "en": "Write `step_adjust(cpu, steps)` where `steps` is a list of `(threshold, change)` pairs. Return the `change` of the step with the HIGHEST threshold that `cpu` is greater than or equal to, or 0 if `cpu` is below every threshold. Thresholds may be listed in any order.",
+    "es": "Escribe `step_adjust(cpu, steps)` donde `steps` es una lista de pares `(threshold, change)`. Devuelve el `change` del paso con el umbral MÁS ALTO que `cpu` iguale o supere, o 0 si `cpu` está por debajo de todos los umbrales. Los umbrales pueden venir en cualquier orden."
+   },
+   "starter": "def step_adjust(cpu, steps):\n    # TODO: use the highest threshold reached, not the first one listed\n    for threshold, change in steps:\n        if cpu >= threshold:\n            return change\n    return 0\n",
+   "solution": "def step_adjust(cpu, steps):\n    best = None\n    for threshold, change in steps:\n        if cpu >= threshold and (best is None or threshold > best[0]):\n            best = (threshold, change)\n    return best[1] if best else 0\n",
+   "hint": {
+    "en": "Track the reached step with the largest threshold, or sort the steps by threshold descending and return the first one reached.",
+    "es": "Guarda el paso alcanzado con el umbral más grande, u ordena los pasos por umbral de mayor a menor y devuelve el primero alcanzado."
+   },
+   "tests": [
+    [
+     "step_adjust(95, [(70, 1), (90, 3)])",
+     "3"
+    ],
+    [
+     "step_adjust(75, [(70, 1), (90, 3)])",
+     "1"
+    ],
+    [
+     "step_adjust(50, [(70, 1), (90, 3)])",
+     "0"
+    ],
+    [
+     "step_adjust(92, [(90, 3), (70, 1)])",
+     "3"
+    ],
+    [
+     "step_adjust(20, [(0, -1), (30, 0), (70, 2)])",
+     "-1"
+    ]
+   ]
   }
  ],
  "cl-operations": [
@@ -57627,6 +57853,996 @@
     [
      "right_size([('s', 2), ('m', 4), ('l', 8)], 'l', 95, 60)",
      "'l'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-nearest-rank",
+   "title": {
+    "en": "Nearest-rank percentile",
+    "es": "Percentil por rango más cercano"
+   },
+   "prompt": {
+    "en": "Write `percentile(values, p)` using the nearest-rank method: sort the values and return the element at rank `ceil(p / 100 * n)` (1-based), using rank 1 when that is 0. `values` is non-empty and `p` is between 0 and 100.",
+    "es": "Escribe `percentile(values, p)` con el método del rango más cercano: ordena los valores y devuelve el elemento en el rango `ceil(p / 100 * n)` (empezando en 1), usando el rango 1 cuando ese cálculo da 0. `values` no está vacía y `p` está entre 0 y 100."
+   },
+   "starter": "def percentile(values, p):\n    # TODO: sort first, and use a 1-based rank\n    return values[int(p / 100 * len(values))]\n",
+   "solution": "import math\n\ndef percentile(values, p):\n    s = sorted(values)\n    rank = max(1, math.ceil(p / 100 * len(s)))\n    return s[rank - 1]\n",
+   "hint": {
+    "en": "Sort, compute `rank = max(1, math.ceil(p / 100 * n))`, and return `s[rank - 1]`.",
+    "es": "Ordena, calcula `rank = max(1, math.ceil(p / 100 * n))` y devuelve `s[rank - 1]`."
+   },
+   "tests": [
+    [
+     "percentile([45, 44, 980, 43, 46, 1200, 44, 45, 47, 43], 50)",
+     "45"
+    ],
+    [
+     "percentile([45, 44, 980, 43, 46, 1200, 44, 45, 47, 43], 90)",
+     "980"
+    ],
+    [
+     "percentile([45, 44, 980, 43, 46, 1200, 44, 45, 47, 43], 99)",
+     "1200"
+    ],
+    [
+     "percentile([7], 0)",
+     "7"
+    ],
+    [
+     "percentile([5, 1, 3, 2, 4], 40)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "cl-drift-report",
+   "title": {
+    "en": "Drift report",
+    "es": "Informe de deriva"
+   },
+   "prompt": {
+    "en": "`recorded` and `actual` map resource addresses to attribute dicts. Write `drift(recorded, actual)` returning a sorted list of strings: `'missing <addr>'` for resources in `recorded` but not in `actual`, `'unmanaged <addr>'` for resources only in `actual`, and `'changed <addr>.<attr>'` for each attribute whose value differs (an attribute missing on one side counts as different).",
+    "es": "`recorded` y `actual` relacionan direcciones de recursos con diccionarios de atributos. Escribe `drift(recorded, actual)` que devuelva una lista ordenada de cadenas: `'missing <addr>'` para los recursos que están en `recorded` pero no en `actual`, `'unmanaged <addr>'` para los que solo están en `actual`, y `'changed <addr>.<attr>'` para cada atributo cuyo valor difiere (un atributo que falta de un lado cuenta como distinto)."
+   },
+   "starter": "def drift(recorded, actual):\n    # TODO: also report attribute changes and unmanaged resources\n    return sorted('missing ' + a for a in recorded if a not in actual)\n",
+   "solution": "def drift(recorded, actual):\n    out = []\n    for a in recorded:\n        if a not in actual:\n            out.append('missing ' + a)\n            continue\n        for k in set(recorded[a]) | set(actual[a]):\n            if recorded[a].get(k) != actual[a].get(k):\n                out.append(f'changed {a}.{k}')\n    out += ['unmanaged ' + a for a in actual if a not in recorded]\n    return sorted(out)\n",
+   "hint": {
+    "en": "Walk `recorded` for missing and changed resources (compare over the union of attribute names), then walk `actual` for unmanaged ones, and sort at the end.",
+    "es": "Recorre `recorded` buscando recursos faltantes y cambiados (compara sobre la unión de nombres de atributos), luego recorre `actual` buscando los no administrados, y ordena al final."
+   },
+   "tests": [
+    [
+     "drift({'vm.web': {'size': 'm'}}, {'vm.web': {'size': 'l'}})",
+     "['changed vm.web.size']"
+    ],
+    [
+     "drift({'vm.web': {'size': 'm'}, 'db.main': {}}, {'vm.web': {'size': 'm'}})",
+     "['missing db.main']"
+    ],
+    [
+     "drift({}, {'bucket.tmp': {'public': True}})",
+     "['unmanaged bucket.tmp']"
+    ],
+    [
+     "drift({'a': {'x': 1}}, {'a': {'x': 1, 'y': 2}, 'b': {}})",
+     "['changed a.y', 'unmanaged b']"
+    ],
+    [
+     "drift({'a': {'x': 1}}, {'a': {'x': 1}})",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "cl-storage-databases": [
+  {
+   "id": "cl-ec-overhead",
+   "title": {
+    "en": "Replication or erasure coding?",
+    "es": "¿Replicación o codificación de borrado?"
+   },
+   "prompt": {
+    "en": "Write `scheme(k, m)` that returns a tuple `(overhead, tolerated)`: `overhead` is the raw storage per stored byte, `(k + m) / k`, rounded to 2 decimals, and `tolerated` is how many shards can be lost. Replication with r copies is written as `k = 1, m = r - 1`.",
+    "es": "Escribe `scheme(k, m)` que devuelva una tupla `(overhead, tolerated)`: `overhead` es el almacenamiento bruto por byte guardado, `(k + m) / k`, redondeado a 2 decimales, y `tolerated` es cuántos fragmentos se pueden perder. La replicación con r copias se escribe como `k = 1, m = r - 1`."
+   },
+   "starter": "def scheme(k, m):\n    # TODO: overhead counts ALL shards relative to the data shards\n    return (round(m / k, 2), k)\n",
+   "solution": "def scheme(k, m):\n    return (round((k + m) / k, 2), m)\n",
+   "hint": {
+    "en": "Overhead is total shards over data shards; any k shards rebuild the data, so you can lose the other m.",
+    "es": "El sobrecosto es el total de fragmentos sobre los fragmentos de datos; cualesquiera k fragmentos reconstruyen los datos, así que puedes perder los otros m."
+   },
+   "tests": [
+    [
+     "scheme(1, 2)",
+     "(3.0, 2)"
+    ],
+    [
+     "scheme(6, 3)",
+     "(1.5, 3)"
+    ],
+    [
+     "scheme(10, 4)",
+     "(1.4, 4)"
+    ],
+    [
+     "scheme(4, 2)",
+     "(1.5, 2)"
+    ],
+    [
+     "scheme(1, 1)",
+     "(2.0, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "cl-xor-parity",
+   "title": {
+    "en": "Rebuild a lost shard with XOR",
+    "es": "Reconstruir un fragmento perdido con XOR"
+   },
+   "prompt": {
+    "en": "The simplest erasure code has one parity shard: the byte-wise XOR of all data shards. `shards` is a list of equal-length `bytes`, where exactly one entry is `None` (lost) and the last entry is the parity. Write `rebuild(shards)` that returns the missing shard as `bytes`.",
+    "es": "El código de borrado más simple tiene un fragmento de paridad: el XOR byte a byte de todos los fragmentos de datos. `shards` es una lista de `bytes` de igual largo, donde exactamente una entrada es `None` (perdida) y la última entrada es la paridad. Escribe `rebuild(shards)` que devuelva como `bytes` el fragmento que falta."
+   },
+   "starter": "def rebuild(shards):\n    # TODO: XOR every surviving shard together\n    for s in shards:\n        if s is not None:\n            return s\n",
+   "solution": "def rebuild(shards):\n    size = len(next(s for s in shards if s is not None))\n    out = bytearray(size)\n    for s in shards:\n        if s is None:\n            continue\n        for i, b in enumerate(s):\n            out[i] ^= b\n    return bytes(out)\n",
+   "hint": {
+    "en": "XOR of all shards, data and parity, is zero, so the missing one equals the XOR of all the others. Start from `bytearray(size)` and XOR each surviving shard into it.",
+    "es": "El XOR de todos los fragmentos, datos y paridad, es cero, así que el que falta es igual al XOR de todos los demás. Empieza con `bytearray(size)` y aplica XOR con cada fragmento sobreviviente."
+   },
+   "tests": [
+    [
+     "rebuild([b'ab', None, bytes([ord('a') ^ ord('x'), ord('b') ^ ord('y')])])",
+     "b'xy'"
+    ],
+    [
+     "rebuild([None, b'\\x0f', b'\\x0f'])",
+     "b'\\x00'"
+    ],
+    [
+     "rebuild([b'\\x01\\x02', b'\\x04\\x08', None, b'\\x10\\x20'])",
+     "b'\\x15*'"
+    ],
+    [
+     "rebuild([b'cat', None, bytes(a ^ b for a, b in zip(b'cat', b'dog'))])",
+     "b'dog'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-multipart-etag",
+   "title": {
+    "en": "Multipart ETag",
+    "es": "ETag multiparte"
+   },
+   "prompt": {
+    "en": "Write `multipart_etag(data, part_size)` that splits `data` (bytes) into parts of `part_size` bytes (the last may be shorter) and returns the S3-style ETag: the hex MD5 of the concatenated binary MD5 digests of the parts, followed by `-` and the number of parts. Use `hashlib`.",
+    "es": "Escribe `multipart_etag(data, part_size)` que divida `data` (bytes) en partes de `part_size` bytes (la última puede ser más corta) y devuelva el ETag al estilo S3: el MD5 en hexadecimal de los digests MD5 binarios concatenados de las partes, seguido de `-` y la cantidad de partes. Usa `hashlib`."
+   },
+   "starter": "import hashlib\n\ndef multipart_etag(data, part_size):\n    # TODO: this is the MD5 of the whole object, not of the part digests\n    return hashlib.md5(data).hexdigest()\n",
+   "solution": "import hashlib\n\ndef multipart_etag(data, part_size):\n    parts = [data[i:i + part_size] for i in range(0, len(data), part_size)]\n    digests = b''.join(hashlib.md5(p).digest() for p in parts)\n    return hashlib.md5(digests).hexdigest() + '-' + str(len(parts))\n",
+   "hint": {
+    "en": "Use `.digest()` (raw bytes) for each part, join them, MD5 that, and append `-` plus `len(parts)`.",
+    "es": "Usa `.digest()` (bytes crudos) para cada parte, únelos, calcula el MD5 de eso y agrega `-` más `len(parts)`."
+   },
+   "tests": [
+    [
+     "multipart_etag(b'abcdef', 4).endswith('-2')",
+     "True"
+    ],
+    [
+     "multipart_etag(b'abcdef', 4)",
+     "__import__('hashlib').md5(__import__('hashlib').md5(b'abcd').digest() + __import__('hashlib').md5(b'ef').digest()).hexdigest() + '-2'"
+    ],
+    [
+     "multipart_etag(b'x' * 10, 5) == multipart_etag(b'x' * 10, 3)",
+     "False"
+    ],
+    [
+     "multipart_etag(b'hello', 100)",
+     "__import__('hashlib').md5(__import__('hashlib').md5(b'hello').digest()).hexdigest() + '-1'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-volume-ops",
+   "title": {
+    "en": "Which limit binds?",
+    "es": "¿Qué límite manda?"
+   },
+   "prompt": {
+    "en": "A volume allows `iops` operations per second and `mbps` megabytes per second (1 MB = 1024 KiB here). Write `achieved(iops, mbps, block_kib, wanted)` returning a tuple `(ops, limit)`: `ops` is the integer operations per second the workload gets, the minimum of `wanted`, `iops` and `mbps * 1024 // block_kib`; `limit` is `'ok'` if it gets `wanted`, otherwise `'IOPS'` or `'MB/s'` for whichever limit is lower (prefer `'IOPS'` on a tie).",
+    "es": "Un volumen permite `iops` operaciones por segundo y `mbps` megabytes por segundo (aquí 1 MB = 1024 KiB). Escribe `achieved(iops, mbps, block_kib, wanted)` que devuelva una tupla `(ops, limit)`: `ops` son las operaciones por segundo enteras que obtiene la carga, el mínimo entre `wanted`, `iops` y `mbps * 1024 // block_kib`; `limit` es `'ok'` si obtiene `wanted`, y si no `'IOPS'` o `'MB/s'` según cuál límite sea menor (en caso de empate, `'IOPS'`)."
+   },
+   "starter": "def achieved(iops, mbps, block_kib, wanted):\n    # TODO: throughput also limits operations when blocks are large\n    ops = min(wanted, iops)\n    return (ops, 'ok' if ops == wanted else 'IOPS')\n",
+   "solution": "def achieved(iops, mbps, block_kib, wanted):\n    by_tput = mbps * 1024 // block_kib\n    ops = min(wanted, iops, by_tput)\n    if ops == wanted:\n        return (ops, 'ok')\n    return (ops, 'IOPS' if iops <= by_tput else 'MB/s')\n",
+   "hint": {
+    "en": "Convert the MB/s limit into operations with `mbps * 1024 // block_kib`, then take the minimum of the three numbers.",
+    "es": "Convierte el límite de MB/s en operaciones con `mbps * 1024 // block_kib` y luego toma el mínimo de los tres números."
+   },
+   "tests": [
+    [
+     "achieved(3000, 125, 8, 9000)",
+     "(3000, 'IOPS')"
+    ],
+    [
+     "achieved(3000, 125, 1024, 450)",
+     "(125, 'MB/s')"
+    ],
+    [
+     "achieved(16000, 1000, 8, 9000)",
+     "(9000, 'ok')"
+    ],
+    [
+     "achieved(500, 500, 256, 900)",
+     "(500, 'IOPS')"
+    ],
+    [
+     "achieved(3000, 125, 256, 900)",
+     "(500, 'MB/s')"
+    ]
+   ]
+  },
+  {
+   "id": "cl-read-router",
+   "title": {
+    "en": "Read-your-writes router",
+    "es": "Enrutador read-your-writes"
+   },
+   "prompt": {
+    "en": "Write `route(session_lsn, replicas)` where `replicas` is a dict mapping replica name to the last log position (LSN) it has applied. Return the name of the replica with the HIGHEST applied LSN among those with `applied >= session_lsn` (ties: alphabetically first name); if none has caught up, return `'primary'`.",
+    "es": "Escribe `route(session_lsn, replicas)` donde `replicas` es un diccionario que relaciona el nombre de cada réplica con la última posición del registro (LSN) que aplicó. Devuelve el nombre de la réplica con el LSN aplicado MÁS ALTO entre las que cumplen `applied >= session_lsn` (empates: el nombre alfabéticamente primero); si ninguna lo alcanzó, devuelve `'primary'`."
+   },
+   "starter": "def route(session_lsn, replicas):\n    # TODO: only replicas that have caught up with the session may serve it\n    return max(sorted(replicas), key=lambda r: replicas[r])\n",
+   "solution": "def route(session_lsn, replicas):\n    ready = [r for r in sorted(replicas) if replicas[r] >= session_lsn]\n    if not ready:\n        return 'primary'\n    return max(ready, key=lambda r: replicas[r])\n",
+   "hint": {
+    "en": "Filter first (`applied >= session_lsn`), then pick the maximum; iterating over `sorted(replicas)` makes `max` keep the alphabetically first name on ties.",
+    "es": "Filtra primero (`applied >= session_lsn`) y luego elige el máximo; recorrer `sorted(replicas)` hace que `max` conserve el nombre alfabéticamente primero en los empates."
+   },
+   "tests": [
+    [
+     "route(10, {'r1': 12, 'r2': 9})",
+     "'r1'"
+    ],
+    [
+     "route(10, {'r1': 8, 'r2': 9})",
+     "'primary'"
+    ],
+    [
+     "route(5, {'b': 7, 'a': 7})",
+     "'a'"
+    ],
+    [
+     "route(0, {'r1': 3, 'r2': 4})",
+     "'r2'"
+    ],
+    [
+     "route(4, {})",
+     "'primary'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-lww-merge",
+   "title": {
+    "en": "Last-writer-wins merge",
+    "es": "Combinación last-writer-wins"
+   },
+   "prompt": {
+    "en": "Each region holds a dict mapping key to `(value, timestamp, region)`. Write `merge(a, b)` returning a new dict with every key from both, keeping the entry with the larger timestamp; on equal timestamps keep the entry whose region name is alphabetically larger (a deterministic tie-break, as real systems need).",
+    "es": "Cada región guarda un diccionario que relaciona cada clave con `(value, timestamp, region)`. Escribe `merge(a, b)` que devuelva un diccionario nuevo con todas las claves de ambos, conservando la entrada con la marca de tiempo mayor; si las marcas son iguales, conserva la entrada cuyo nombre de región es alfabéticamente mayor (un desempate determinista, como necesitan los sistemas reales)."
+   },
+   "starter": "def merge(a, b):\n    # TODO: compare timestamps instead of letting b overwrite a\n    out = dict(a)\n    out.update(b)\n    return out\n",
+   "solution": "def merge(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        if k not in out or (v[1], v[2]) > (out[k][1], out[k][2]):\n            out[k] = v\n    return out\n",
+   "hint": {
+    "en": "Compare `(timestamp, region)` tuples: Python compares the timestamp first and uses the region only on ties.",
+    "es": "Compara tuplas `(timestamp, region)`: Python compara primero la marca de tiempo y usa la región solo en los empates."
+   },
+   "tests": [
+    [
+     "merge({'c': ('book', 1000, 'us')}, {'c': ('lamp', 1150, 'eu')})",
+     "{'c': ('lamp', 1150, 'eu')}"
+    ],
+    [
+     "merge({'c': ('lamp', 1150, 'eu')}, {'c': ('book', 1000, 'us')})",
+     "{'c': ('lamp', 1150, 'eu')}"
+    ],
+    [
+     "merge({'x': (1, 5, 'eu')}, {'x': (2, 5, 'us')})",
+     "{'x': (2, 5, 'us')}"
+    ],
+    [
+     "merge({'x': (2, 5, 'us')}, {'x': (1, 5, 'eu')})",
+     "{'x': (2, 5, 'us')}"
+    ],
+    [
+     "merge({'a': (1, 1, 'eu')}, {'b': (2, 1, 'us')})",
+     "{'a': (1, 1, 'eu'), 'b': (2, 1, 'us')}"
+    ]
+   ]
+  }
+ ],
+ "cl-serverless-events": [
+  {
+   "id": "cl-gb-seconds",
+   "title": {
+    "en": "Cost of a function",
+    "es": "Costo de una función"
+   },
+   "prompt": {
+    "en": "Write `monthly_cost(memory_mb, duration_ms, calls, gb_s_price, request_price)` returning the monthly cost rounded to 2 decimals: billed duration is `duration_ms` rounded UP to a whole millisecond, compute cost is `memory_mb / 1024 * billed_ms / 1000` GB-seconds per call times `gb_s_price`, plus `request_price` per call.",
+    "es": "Escribe `monthly_cost(memory_mb, duration_ms, calls, gb_s_price, request_price)` que devuelva el costo mensual redondeado a 2 decimales: la duración facturada es `duration_ms` redondeada HACIA ARRIBA al milisegundo entero, el costo de cómputo es `memory_mb / 1024 * billed_ms / 1000` GB-segundos por llamada multiplicado por `gb_s_price`, más `request_price` por llamada."
+   },
+   "starter": "def monthly_cost(memory_mb, duration_ms, calls, gb_s_price, request_price):\n    # TODO: memory is in MB, duration in ms, and requests are billed too\n    return round(memory_mb * duration_ms * calls * gb_s_price, 2)\n",
+   "solution": "import math\n\ndef monthly_cost(memory_mb, duration_ms, calls, gb_s_price, request_price):\n    billed_ms = math.ceil(duration_ms)\n    gb_s = memory_mb / 1024 * billed_ms / 1000\n    return round(calls * (gb_s * gb_s_price + request_price), 2)\n",
+   "hint": {
+    "en": "Convert MB to GB by dividing by 1024 and ms to s by dividing by 1000; use `math.ceil` for the billed milliseconds.",
+    "es": "Convierte MB a GB dividiendo por 1024 y ms a s dividiendo por 1000; usa `math.ceil` para los milisegundos facturados."
+   },
+   "tests": [
+    [
+     "monthly_cost(1024, 1000, 1000000, 0.00001, 0.0000002)",
+     "10.2"
+    ],
+    [
+     "monthly_cost(512, 99.2, 2000000, 0.00002, 0.0)",
+     "2.0"
+    ],
+    [
+     "monthly_cost(128, 1, 10, 1.0, 0.5)",
+     "5.0"
+    ],
+    [
+     "monthly_cost(2048, 250, 0, 0.00001, 0.0000002)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "cl-cold-count",
+   "title": {
+    "en": "Count the cold starts",
+    "es": "Contar los arranques en frío"
+   },
+   "prompt": {
+    "en": "Requests arrive at sorted times `arrivals` (ms), each runs `run_ms` on an environment. A request reuses any environment that is free (`free_at <= t`); otherwise a new environment is created (a cold start) which is busy for `init_ms + run_ms`. Write `cold_starts(arrivals, run_ms, init_ms)` returning the number of cold starts. There is no concurrency limit and environments are never reclaimed.",
+    "es": "Las peticiones llegan en los instantes ordenados `arrivals` (ms) y cada una se ejecuta `run_ms` en un entorno. Una petición reutiliza cualquier entorno libre (`free_at <= t`); si no hay, se crea uno nuevo (un arranque en frío) que queda ocupado `init_ms + run_ms`. Escribe `cold_starts(arrivals, run_ms, init_ms)` que devuelva la cantidad de arranques en frío. No hay límite de concurrencia y los entornos nunca se recuperan."
+   },
+   "starter": "def cold_starts(arrivals, run_ms, init_ms):\n    # TODO: environments can be reused once they are free again\n    return len(arrivals)\n",
+   "solution": "def cold_starts(arrivals, run_ms, init_ms):\n    free_at = []\n    cold = 0\n    for t in arrivals:\n        for i, f in enumerate(free_at):\n            if f <= t:\n                free_at[i] = t + run_ms\n                break\n        else:\n            cold += 1\n            free_at.append(t + init_ms + run_ms)\n    return cold\n",
+   "hint": {
+    "en": "Keep a list with the time each environment becomes free. For each arrival, reuse the first free one (and set its new free time) or append a new one and count a cold start.",
+    "es": "Guarda una lista con el instante en que cada entorno queda libre. Para cada llegada, reutiliza el primero libre (y fija su nuevo instante de liberación) o agrega uno nuevo y cuenta un arranque en frío."
+   },
+   "tests": [
+    [
+     "cold_starts([0, 1000, 2000], 100, 500)",
+     "1"
+    ],
+    [
+     "cold_starts([0, 10, 20], 100, 500)",
+     "3"
+    ],
+    [
+     "cold_starts([0, 700, 750], 100, 500)",
+     "2"
+    ],
+    [
+     "cold_starts([], 100, 500)",
+     "0"
+    ],
+    [
+     "cold_starts([0, 50, 650, 660, 670], 100, 500)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cl-partitions-needed",
+   "title": {
+    "en": "How many partitions?",
+    "es": "¿Cuántas particiones?"
+   },
+   "prompt": {
+    "en": "Each stream partition accepts at most `max_records` records/s and `max_kb` KB/s. Write `partitions(records_per_s, record_kb, max_records=1000, max_kb=1024)` returning the minimum whole number of partitions that satisfies both limits (at least 1).",
+    "es": "Cada partición de un stream acepta como máximo `max_records` registros/s y `max_kb` KB/s. Escribe `partitions(records_per_s, record_kb, max_records=1000, max_kb=1024)` que devuelva la cantidad mínima entera de particiones que cumple ambos límites (como mínimo 1)."
+   },
+   "starter": "def partitions(records_per_s, record_kb, max_records=1000, max_kb=1024):\n    # TODO: the byte limit matters too\n    return max(1, -(-records_per_s // max_records))\n",
+   "solution": "import math\n\ndef partitions(records_per_s, record_kb, max_records=1000, max_kb=1024):\n    by_count = math.ceil(records_per_s / max_records)\n    by_bytes = math.ceil(records_per_s * record_kb / max_kb)\n    return max(1, by_count, by_bytes)\n",
+   "hint": {
+    "en": "Compute the partitions needed for each limit with `math.ceil` and take the larger one.",
+    "es": "Calcula las particiones necesarias para cada límite con `math.ceil` y toma la mayor."
+   },
+   "tests": [
+    [
+     "partitions(3000, 0.5)",
+     "3"
+    ],
+    [
+     "partitions(3000, 2)",
+     "6"
+    ],
+    [
+     "partitions(800, 4)",
+     "4"
+    ],
+    [
+     "partitions(0, 1)",
+     "1"
+    ],
+    [
+     "partitions(2500, 1, max_records=500, max_kb=4096)",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "cl-backoff-schedule",
+   "title": {
+    "en": "Retry schedule",
+    "es": "Calendario de reintentos"
+   },
+   "prompt": {
+    "en": "Write `attempt_times(interval, rate, max_attempts, cap=None)` returning the list of start times (seconds) of every attempt of a task that always fails: the first attempt is at 0, and retry number i (0-based) waits `interval * rate ** i` seconds after the previous attempt, capped at `cap` seconds if given. There are `max_attempts` retries after the first attempt. Return integers if the times are whole numbers (use `int` when `t == int(t)`).",
+    "es": "Escribe `attempt_times(interval, rate, max_attempts, cap=None)` que devuelva la lista de instantes de inicio (segundos) de cada intento de una tarea que siempre falla: el primer intento es en 0, y el reintento número i (desde 0) espera `interval * rate ** i` segundos después del intento anterior, con un tope de `cap` segundos si se indica. Hay `max_attempts` reintentos después del primer intento. Devuelve enteros cuando los instantes son números enteros (usa `int` cuando `t == int(t)`)."
+   },
+   "starter": "def attempt_times(interval, rate, max_attempts, cap=None):\n    # TODO: waits grow exponentially and may be capped\n    return [i * interval for i in range(max_attempts + 1)]\n",
+   "solution": "def attempt_times(interval, rate, max_attempts, cap=None):\n    t, out = 0, [0]\n    for i in range(max_attempts):\n        wait = interval * rate ** i\n        if cap is not None:\n            wait = min(wait, cap)\n        t += wait\n        out.append(int(t) if t == int(t) else t)\n    return out\n",
+   "hint": {
+    "en": "Accumulate the waits: 2, then 2 + 4, then 2 + 4 + 8. Apply `min(wait, cap)` before adding.",
+    "es": "Acumula las esperas: 2, luego 2 + 4, luego 2 + 4 + 8. Aplica `min(wait, cap)` antes de sumar."
+   },
+   "tests": [
+    [
+     "attempt_times(2, 2.0, 3)",
+     "[0, 2, 6, 14]"
+    ],
+    [
+     "attempt_times(1, 2, 4, cap=5)",
+     "[0, 1, 3, 7, 12]"
+    ],
+    [
+     "attempt_times(3, 1, 2)",
+     "[0, 3, 6]"
+    ],
+    [
+     "attempt_times(1, 1.5, 2)",
+     "[0, 1, 2.5]"
+    ],
+    [
+     "attempt_times(5, 2, 0)",
+     "[0]"
+    ]
+   ]
+  },
+  {
+   "id": "cl-idempotent-consumer",
+   "title": {
+    "en": "An idempotent consumer",
+    "es": "Un consumidor idempotente"
+   },
+   "prompt": {
+    "en": "Write `process(messages)` where each message is a dict with `key` and `amount`. Apply each key's charge once: return a tuple `(total_charged, duplicates)` where `total_charged` sums `amount` over the first delivery of each key and `duplicates` counts the deliveries that were skipped.",
+    "es": "Escribe `process(messages)` donde cada mensaje es un diccionario con `key` y `amount`. Aplica el cobro de cada clave una sola vez: devuelve una tupla `(total_charged, duplicates)` donde `total_charged` suma `amount` en la primera entrega de cada clave y `duplicates` cuenta las entregas que se omitieron."
+   },
+   "starter": "def process(messages):\n    # TODO: redelivered messages must not be charged again\n    return (sum(m['amount'] for m in messages), 0)\n",
+   "solution": "def process(messages):\n    seen = set()\n    total, dup = 0, 0\n    for m in messages:\n        if m['key'] in seen:\n            dup += 1\n            continue\n        seen.add(m['key'])\n        total += m['amount']\n    return (total, dup)\n",
+   "hint": {
+    "en": "Keep a set of keys already processed; skip and count a message whose key is in it.",
+    "es": "Mantén un conjunto de claves ya procesadas; omite y cuenta un mensaje cuya clave ya esté en él."
+   },
+   "tests": [
+    [
+     "process([{'key': 'a', 'amount': 5}, {'key': 'a', 'amount': 5}, {'key': 'b', 'amount': 3}])",
+     "(8, 1)"
+    ],
+    [
+     "process([])",
+     "(0, 0)"
+    ],
+    [
+     "process([{'key': 'x', 'amount': 10}] * 4)",
+     "(10, 3)"
+    ],
+    [
+     "process([{'key': 'p', 'amount': 1}, {'key': 'q', 'amount': 2}, {'key': 'p', 'amount': 1}, {'key': 'q', 'amount': 2}])",
+     "(3, 2)"
+    ]
+   ]
+  },
+  {
+   "id": "cl-outbox-relay",
+   "title": {
+    "en": "Outbox relay",
+    "es": "Relay del outbox"
+   },
+   "prompt": {
+    "en": "`outbox` is a list of dicts with `id` and `sent` (bool). Write `relay(outbox, crash_after=None)` that publishes, in order, the ids of unsent rows and marks each as sent AFTER publishing it. If `crash_after` is an id, the relay crashes right after publishing that id and before marking it sent. Return the list of ids published in this run. Rows are modified in place.",
+    "es": "`outbox` es una lista de diccionarios con `id` y `sent` (bool). Escribe `relay(outbox, crash_after=None)` que publique, en orden, los ids de las filas no enviadas y marque cada una como enviada DESPUÉS de publicarla. Si `crash_after` es un id, el relay se cae justo después de publicar ese id y antes de marcarlo como enviado. Devuelve la lista de ids publicados en esta ejecución. Las filas se modifican en el lugar."
+   },
+   "starter": "def relay(outbox, crash_after=None):\n    # TODO: skip rows already sent, and stop on the crash\n    return [r['id'] for r in outbox]\n",
+   "solution": "def relay(outbox, crash_after=None):\n    published = []\n    for row in outbox:\n        if row['sent']:\n            continue\n        published.append(row['id'])\n        if row['id'] == crash_after:\n            return published\n        row['sent'] = True\n    return published\n",
+   "hint": {
+    "en": "Loop over rows, skip sent ones, append the id, return immediately if it is the crash point, otherwise set `sent = True`.",
+    "es": "Recorre las filas, omite las enviadas, agrega el id, devuelve de inmediato si es el punto de caída y, si no, pon `sent = True`."
+   },
+   "tests": [
+    [
+     "relay([{'id': 'e1', 'sent': False}, {'id': 'e2', 'sent': False}])",
+     "['e1', 'e2']"
+    ],
+    [
+     "relay([{'id': 'e1', 'sent': True}, {'id': 'e2', 'sent': False}])",
+     "['e2']"
+    ],
+    [
+     "relay([{'id': 'e1', 'sent': False}, {'id': 'e2', 'sent': False}], crash_after='e1')",
+     "['e1']"
+    ],
+    [
+     "(lambda o: (relay(o, crash_after='e2'), relay(o)))([{'id': 'e1', 'sent': False}, {'id': 'e2', 'sent': False}, {'id': 'e3', 'sent': False}])",
+     "(['e1', 'e2'], ['e2', 'e3'])"
+    ]
+   ]
+  }
+ ],
+ "cl-security-iam": [
+  {
+   "id": "cl-policy-layers",
+   "title": {
+    "en": "Evaluate the layers",
+    "es": "Evaluar las capas"
+   },
+   "prompt": {
+    "en": "Each argument is the result of one policy type for a request: `'Allow'`, `'Deny'` or `None` (no matching statement). Write `decide(scp, boundary, identity, resource)`: any `'Deny'` gives `'Deny'`; `scp` must be `'Allow'` (or the string `'none'` meaning the account has no organisation policy); if `boundary` is not `'none'`, the identity allow only counts when `boundary == 'Allow'`; the result is `'Allow'` if the (bounded) identity policy or the resource policy allows, otherwise `'Deny'`.",
+    "es": "Cada argumento es el resultado de un tipo de política para una petición: `'Allow'`, `'Deny'` o `None` (ninguna declaración coincide). Escribe `decide(scp, boundary, identity, resource)`: cualquier `'Deny'` da `'Deny'`; `scp` debe ser `'Allow'` (o la cadena `'none'`, que indica que la cuenta no tiene política de la organización); si `boundary` no es `'none'`, el permiso de identidad solo cuenta cuando `boundary == 'Allow'`; el resultado es `'Allow'` si lo permite la política de identidad (limitada) o la de recurso, y si no, `'Deny'`."
+   },
+   "starter": "def decide(scp, boundary, identity, resource):\n    # TODO: explicit denies and guardrails come first\n    if identity == 'Allow' or resource == 'Allow':\n        return 'Allow'\n    return 'Deny'\n",
+   "solution": "def decide(scp, boundary, identity, resource):\n    if 'Deny' in (scp, boundary, identity, resource):\n        return 'Deny'\n    if scp != 'none' and scp != 'Allow':\n        return 'Deny'\n    id_ok = identity == 'Allow' and (boundary == 'none' or boundary == 'Allow')\n    return 'Allow' if id_ok or resource == 'Allow' else 'Deny'\n",
+   "hint": {
+    "en": "Check for any explicit deny first, then the guardrail, then combine the identity allow (only inside the boundary) with the resource allow.",
+    "es": "Revisa primero si hay alguna denegación explícita, después la barrera, y por último combina el permiso de identidad (solo dentro del límite) con el permiso del recurso."
+   },
+   "tests": [
+    [
+     "decide('Allow', 'none', 'Allow', None)",
+     "'Allow'"
+    ],
+    [
+     "decide(None, 'none', 'Allow', None)",
+     "'Deny'"
+    ],
+    [
+     "decide('none', None, 'Allow', None)",
+     "'Deny'"
+    ],
+    [
+     "decide('none', None, None, 'Allow')",
+     "'Allow'"
+    ],
+    [
+     "decide('Allow', 'Allow', 'Allow', 'Deny')",
+     "'Deny'"
+    ],
+    [
+     "decide('none', 'none', None, None)",
+     "'Deny'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-condition-ip",
+   "title": {
+    "en": "Conditions on source IP and MFA",
+    "es": "Condiciones sobre IP de origen y MFA"
+   },
+   "prompt": {
+    "en": "Write `conditions_ok(cond, ctx)` for two operators. `cond` maps an operator to `{key: value}`: `'IpAddress'` passes if `ctx[key]` is inside the CIDR `value` (a string or a list of strings), `'Bool'` passes if `str(ctx[key]).lower() == value`. Every operator and key must pass, and a key missing from `ctx` fails. Use `ipaddress`.",
+    "es": "Escribe `conditions_ok(cond, ctx)` para dos operadores. `cond` relaciona un operador con `{key: value}`: `'IpAddress'` se cumple si `ctx[key]` está dentro del CIDR `value` (una cadena o una lista de cadenas), y `'Bool'` se cumple si `str(ctx[key]).lower() == value`. Deben cumplirse todos los operadores y claves, y una clave ausente en `ctx` no se cumple. Usa `ipaddress`."
+   },
+   "starter": "import ipaddress\n\ndef conditions_ok(cond, ctx):\n    # TODO: check IP ranges and booleans, and fail on missing keys\n    return all(key in ctx for pairs in cond.values() for key in pairs)\n",
+   "solution": "import ipaddress\n\ndef conditions_ok(cond, ctx):\n    for op, pairs in cond.items():\n        for key, want in pairs.items():\n            if key not in ctx:\n                return False\n            if op == 'IpAddress':\n                nets = want if isinstance(want, list) else [want]\n                ip = ipaddress.ip_address(ctx[key])\n                if not any(ip in ipaddress.ip_network(n) for n in nets):\n                    return False\n            elif op == 'Bool':\n                if str(ctx[key]).lower() != want:\n                    return False\n    return True\n",
+   "hint": {
+    "en": "Loop over operators and keys; return False as soon as one check fails. `ipaddress.ip_address(x) in ipaddress.ip_network(cidr)` tests membership.",
+    "es": "Recorre los operadores y las claves; devuelve False en cuanto falle una comprobación. `ipaddress.ip_address(x) in ipaddress.ip_network(cidr)` comprueba la pertenencia."
+   },
+   "tests": [
+    [
+     "conditions_ok({'IpAddress': {'ip': '10.0.0.0/8'}}, {'ip': '10.2.3.4'})",
+     "True"
+    ],
+    [
+     "conditions_ok({'IpAddress': {'ip': ['192.168.0.0/16', '10.0.0.0/8']}}, {'ip': '172.16.0.1'})",
+     "False"
+    ],
+    [
+     "conditions_ok({'Bool': {'mfa': 'true'}}, {'mfa': True})",
+     "True"
+    ],
+    [
+     "conditions_ok({'Bool': {'mfa': 'true'}}, {})",
+     "False"
+    ],
+    [
+     "conditions_ok({'Bool': {'mfa': 'true'}, 'IpAddress': {'ip': '10.0.0.0/8'}}, {'mfa': True, 'ip': '8.8.8.8'})",
+     "False"
+    ],
+    [
+     "conditions_ok({}, {})",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cl-unused-grants",
+   "title": {
+    "en": "Unused permissions",
+    "es": "Permisos sin uso"
+   },
+   "prompt": {
+    "en": "Write `unused(granted, used)` where `granted` is a list of action patterns (with `*` wildcards) and `used` is a list of actions seen in the logs. Return, in the original order, the patterns that match none of the used actions. Use `fnmatch.fnmatchcase`.",
+    "es": "Escribe `unused(granted, used)` donde `granted` es una lista de patrones de acciones (con comodines `*`) y `used` es una lista de acciones vistas en los registros. Devuelve, en el orden original, los patrones que no coinciden con ninguna de las acciones usadas. Usa `fnmatch.fnmatchcase`."
+   },
+   "starter": "from fnmatch import fnmatchcase\n\ndef unused(granted, used):\n    # TODO: a wildcard grant is used if it matches any used action\n    return [g for g in granted if g not in used]\n",
+   "solution": "from fnmatch import fnmatchcase\n\ndef unused(granted, used):\n    return [g for g in granted if not any(fnmatchcase(u, g) for u in used)]\n",
+   "hint": {
+    "en": "For each pattern, check `any(fnmatchcase(action, pattern) for action in used)`.",
+    "es": "Para cada patrón, comprueba `any(fnmatchcase(action, pattern) for action in used)`."
+   },
+   "tests": [
+    [
+     "unused(['s3:*', 'sqs:DeleteQueue'], ['s3:GetObject'])",
+     "['sqs:DeleteQueue']"
+    ],
+    [
+     "unused(['s3:Get*', 's3:Put*'], ['s3:GetObject', 's3:PutObject'])",
+     "[]"
+    ],
+    [
+     "unused(['iam:PassRole', 'logs:*'], [])",
+     "['iam:PassRole', 'logs:*']"
+    ],
+    [
+     "unused(['dynamodb:PutItem', 'dynamodb:*'], ['dynamodb:GetItem'])",
+     "['dynamodb:PutItem']"
+    ]
+   ]
+  },
+  {
+   "id": "cl-escalation-path",
+   "title": {
+    "en": "Can this identity become admin?",
+    "es": "¿Puede esta identidad llegar a administrador?"
+   },
+   "prompt": {
+    "en": "`edges` maps each principal to the list of principals whose permissions it can obtain (by assuming a role, passing a role, editing policies...). Write `shortest_path(edges, start, goal)` returning the shortest list of principals from `start` to `goal` inclusive (breadth-first, following each list in order), or `None` if there is no path.",
+    "es": "`edges` relaciona cada principal con la lista de principales cuyos permisos puede obtener (asumiendo un rol, pasando un rol, editando políticas...). Escribe `shortest_path(edges, start, goal)` que devuelva la lista más corta de principales desde `start` hasta `goal` incluidos (en anchura, siguiendo cada lista en orden), o `None` si no hay camino."
+   },
+   "starter": "def shortest_path(edges, start, goal):\n    # TODO: search the graph instead of looking at direct edges only\n    if goal in edges.get(start, []):\n        return [start, goal]\n    return None\n",
+   "solution": "from collections import deque\n\ndef shortest_path(edges, start, goal):\n    prev = {start: None}\n    todo = deque([start])\n    while todo:\n        node = todo.popleft()\n        if node == goal:\n            path = []\n            while node is not None:\n                path.append(node)\n                node = prev[node]\n            return path[::-1]\n        for nxt in edges.get(node, []):\n            if nxt not in prev:\n                prev[nxt] = node\n                todo.append(nxt)\n    return None\n",
+   "hint": {
+    "en": "Use a `deque` for breadth-first search and a `prev` dict to remember how you reached each node; rebuild the path backwards from the goal.",
+    "es": "Usa un `deque` para la búsqueda en anchura y un diccionario `prev` para recordar cómo llegaste a cada nodo; reconstruye el camino hacia atrás desde la meta."
+   },
+   "tests": [
+    [
+     "shortest_path({'u': ['a'], 'a': ['b'], 'b': ['admin']}, 'u', 'admin')",
+     "['u', 'a', 'b', 'admin']"
+    ],
+    [
+     "shortest_path({'u': ['a', 'admin'], 'a': ['admin']}, 'u', 'admin')",
+     "['u', 'admin']"
+    ],
+    [
+     "shortest_path({'u': ['a'], 'a': []}, 'u', 'admin')",
+     "None"
+    ],
+    [
+     "shortest_path({'u': ['a'], 'a': ['u']}, 'u', 'admin')",
+     "None"
+    ],
+    [
+     "shortest_path({}, 'admin', 'admin')",
+     "['admin']"
+    ]
+   ]
+  },
+  {
+   "id": "cl-token-check",
+   "title": {
+    "en": "Verify a short-lived token",
+    "es": "Verificar un token de corta duración"
+   },
+   "prompt": {
+    "en": "A token is a tuple `(claim, sig)` where `claim` is `'principal|role|expiry'` and `sig` is the first 16 hex characters of `hmac.new(key, claim.encode(), hashlib.sha256).hexdigest()`. Write `check(token, key, now)` returning `'bad signature'`, `'expired'` (when `now >= expiry`) or `'ok'`, checking the signature first. Compare signatures with `hmac.compare_digest`.",
+    "es": "Un token es una tupla `(claim, sig)` donde `claim` es `'principal|role|expiry'` y `sig` son los primeros 16 caracteres hexadecimales de `hmac.new(key, claim.encode(), hashlib.sha256).hexdigest()`. Escribe `check(token, key, now)` que devuelva `'bad signature'`, `'expired'` (cuando `now >= expiry`) u `'ok'`, revisando primero la firma. Compara las firmas con `hmac.compare_digest`."
+   },
+   "starter": "import hashlib, hmac\n\ndef check(token, key, now):\n    # TODO: never trust the claim before verifying the signature\n    claim, sig = token\n    return 'ok' if now < int(claim.split('|')[2]) else 'expired'\n",
+   "solution": "import hashlib, hmac\n\ndef check(token, key, now):\n    claim, sig = token\n    good = hmac.new(key, claim.encode(), hashlib.sha256).hexdigest()[:16]\n    if not hmac.compare_digest(sig, good):\n        return 'bad signature'\n    return 'ok' if now < int(claim.split('|')[2]) else 'expired'\n",
+   "hint": {
+    "en": "Recompute the signature over the claim with the key, compare, and only then read the expiry from the claim.",
+    "es": "Recalcula la firma sobre el claim con la clave, compárala y solo después lee el vencimiento del claim."
+   },
+   "tests": [
+    [
+     "check(('dev|deployer|100', __import__('hmac').new(b'k', b'dev|deployer|100', 'sha256').hexdigest()[:16]), b'k', 50)",
+     "'ok'"
+    ],
+    [
+     "check(('dev|deployer|100', __import__('hmac').new(b'k', b'dev|deployer|100', 'sha256').hexdigest()[:16]), b'k', 100)",
+     "'expired'"
+    ],
+    [
+     "check(('dev|admin|100', __import__('hmac').new(b'k', b'dev|deployer|100', 'sha256').hexdigest()[:16]), b'k', 50)",
+     "'bad signature'"
+    ],
+    [
+     "check(('dev|admin|999', '0000000000000000'), b'k', 1000)",
+     "'bad signature'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-reachable",
+   "title": {
+    "en": "What can the internet reach?",
+    "es": "¿Qué puede alcanzar internet?"
+   },
+   "prompt": {
+    "en": "`resources` maps a name to `(public_route, sg)` and `rules` maps a security group to a list of sources, each either `'0.0.0.0/0'` or another security group name. A resource is reachable if its group allows `'0.0.0.0/0'` and `public_route` is True, or if its group allows the group of an already reachable resource. Write `reachable(resources, rules)` returning the sorted list of reachable resource names.",
+    "es": "`resources` relaciona un nombre con `(public_route, sg)` y `rules` relaciona un grupo de seguridad con una lista de orígenes, cada uno `'0.0.0.0/0'` u otro nombre de grupo de seguridad. Un recurso es alcanzable si su grupo permite `'0.0.0.0/0'` y `public_route` es True, o si su grupo permite el grupo de un recurso ya alcanzable. Escribe `reachable(resources, rules)` que devuelva la lista ordenada de nombres de recursos alcanzables."
+   },
+   "starter": "def reachable(resources, rules):\n    # TODO: also follow security groups that trust reachable groups\n    return sorted(n for n, (pub, sg) in resources.items() if pub and '0.0.0.0/0' in rules[sg])\n",
+   "solution": "def reachable(resources, rules):\n    found = {n for n, (pub, sg) in resources.items() if pub and '0.0.0.0/0' in rules[sg]}\n    changed = True\n    while changed:\n        changed = False\n        groups = {resources[n][1] for n in found}\n        for n, (pub, sg) in resources.items():\n            if n not in found and any(src in groups for src in rules[sg]):\n                found.add(n)\n                changed = True\n    return sorted(found)\n",
+   "hint": {
+    "en": "Start from the directly reachable set, then repeat: add any resource whose rules list a group of a resource already in the set, until nothing changes.",
+    "es": "Empieza con el conjunto alcanzable directamente y repite: agrega cualquier recurso cuyas reglas incluyan el grupo de un recurso ya incluido, hasta que no cambie nada."
+   },
+   "tests": [
+    [
+     "reachable({'lb': (True, 'g1'), 'app': (False, 'g2'), 'db': (False, 'g3')}, {'g1': ['0.0.0.0/0'], 'g2': ['g1'], 'g3': ['g2']})",
+     "['app', 'db', 'lb']"
+    ],
+    [
+     "reachable({'db': (False, 'g3')}, {'g3': ['0.0.0.0/0']})",
+     "[]"
+    ],
+    [
+     "reachable({'lb': (True, 'g1'), 'db': (False, 'g3')}, {'g1': ['0.0.0.0/0'], 'g3': ['g9']})",
+     "['lb']"
+    ],
+    [
+     "reachable({'a': (True, 'ga'), 'b': (True, 'gb')}, {'ga': [], 'gb': ['ga']})",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "cl-cost-reliability": [
+  {
+   "id": "cl-allocate-shared",
+   "title": {
+    "en": "Allocate shared costs",
+    "es": "Asignar costos compartidos"
+   },
+   "prompt": {
+    "en": "Write `allocate(direct, shared)` where `direct` maps team to its tagged cost and `shared` is the cost to split. Return a dict mapping each team to its total cost (direct plus a share proportional to its direct cost), rounded to 2 decimals.",
+    "es": "Escribe `allocate(direct, shared)` donde `direct` relaciona cada equipo con su costo etiquetado y `shared` es el costo a repartir. Devuelve un diccionario que relacione cada equipo con su costo total (directo más una parte proporcional a su costo directo), redondeado a 2 decimales."
+   },
+   "starter": "def allocate(direct, shared):\n    # TODO: split in proportion to direct cost, not evenly\n    each = shared / len(direct)\n    return {t: round(c + each, 2) for t, c in direct.items()}\n",
+   "solution": "def allocate(direct, shared):\n    total = sum(direct.values())\n    return {t: round(c + shared * c / total, 2) for t, c in direct.items()}\n",
+   "hint": {
+    "en": "Each team's share is `shared * cost / total_direct`.",
+    "es": "La parte de cada equipo es `shared * cost / total_direct`."
+   },
+   "tests": [
+    [
+     "allocate({'a': 300, 'b': 100}, 40)",
+     "{'a': 330.0, 'b': 110.0}"
+    ],
+    [
+     "allocate({'x': 50}, 10)",
+     "{'x': 60.0}"
+    ],
+    [
+     "allocate({'a': 1, 'b': 2}, 0)",
+     "{'a': 1.0, 'b': 2.0}"
+    ],
+    [
+     "allocate({'checkout': 8200, 'search': 3300}, 4100)",
+     "{'checkout': 11123.48, 'search': 4476.52}"
+    ]
+   ]
+  },
+  {
+   "id": "cl-best-commit",
+   "title": {
+    "en": "Cheapest commitment level",
+    "es": "Nivel de compromiso más barato"
+   },
+   "prompt": {
+    "en": "`usage` is a list of hourly usage (instances). A commitment of `c` instances costs `c * ratio` every hour; usage above `c` costs 1 per instance-hour. Write `best_commit(usage, ratio)` returning the integer `c` between 0 and `max(usage)` with the lowest total cost (the smallest `c` on ties).",
+    "es": "`usage` es una lista de uso por hora (instancias). Un compromiso de `c` instancias cuesta `c * ratio` cada hora; el uso por encima de `c` cuesta 1 por instancia-hora. Escribe `best_commit(usage, ratio)` que devuelva el entero `c` entre 0 y `max(usage)` con el menor costo total (el `c` más chico en caso de empate)."
+   },
+   "starter": "def best_commit(usage, ratio):\n    # TODO: the peak is rarely the cheapest level\n    return max(usage)\n",
+   "solution": "def best_commit(usage, ratio):\n    def cost(c):\n        return sum(c * ratio + max(0, u - c) for u in usage)\n    return min(range(max(usage) + 1), key=cost)\n",
+   "hint": {
+    "en": "Write a `cost(c)` helper and use `min(range(max(usage) + 1), key=cost)`; `min` keeps the first (smallest) value on ties.",
+    "es": "Escribe una función auxiliar `cost(c)` y usa `min(range(max(usage) + 1), key=cost)`; `min` conserva el primer valor (el más chico) en caso de empate."
+   },
+   "tests": [
+    [
+     "best_commit([10, 10, 10, 10], 0.6)",
+     "10"
+    ],
+    [
+     "best_commit([2, 2, 10, 10], 0.6)",
+     "2"
+    ],
+    [
+     "best_commit([4, 4, 4, 8, 8, 8, 8, 8, 8, 8], 0.5)",
+     "8"
+    ],
+    [
+     "best_commit([0, 0, 5], 0.5)",
+     "0"
+    ],
+    [
+     "best_commit([8] * 7 + [10] * 6 + [12] * 11, 0.5)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "cl-burn-rate",
+   "title": {
+    "en": "Burn rate over a window",
+    "es": "Tasa de consumo en una ventana"
+   },
+   "prompt": {
+    "en": "Write `burn_rate(errors, requests, slo)` where `errors` and `requests` are lists of per-minute counts over a window. Return the observed error ratio divided by the budget ratio `1 - slo`, rounded to 1 decimal (0.0 if there are no requests).",
+    "es": "Escribe `burn_rate(errors, requests, slo)` donde `errors` y `requests` son listas de conteos por minuto en una ventana. Devuelve la proporción de errores observada dividida por la proporción del presupuesto `1 - slo`, redondeada a 1 decimal (0.0 si no hay peticiones)."
+   },
+   "starter": "def burn_rate(errors, requests, slo):\n    # TODO: divide by the error budget ratio, not by the SLO\n    total = sum(requests)\n    return round(sum(errors) / total / slo, 1) if total else 0.0\n",
+   "solution": "def burn_rate(errors, requests, slo):\n    total = sum(requests)\n    if not total:\n        return 0.0\n    return round(sum(errors) / total / (1 - slo), 1)\n",
+   "hint": {
+    "en": "Observed ratio is `sum(errors) / sum(requests)`; the budget ratio for 99.9% is 0.001.",
+    "es": "La proporción observada es `sum(errors) / sum(requests)`; la proporción del presupuesto para 99,9% es 0,001."
+   },
+   "tests": [
+    [
+     "burn_rate([1] * 60, [1000] * 60, 0.999)",
+     "1.0"
+    ],
+    [
+     "burn_rate([50] * 3 + [0] * 57, [1000] * 60, 0.999)",
+     "2.5"
+    ],
+    [
+     "burn_rate([200] * 5, [1000] * 5, 0.999)",
+     "200.0"
+    ],
+    [
+     "burn_rate([], [], 0.999)",
+     "0.0"
+    ],
+    [
+     "burn_rate([5, 5], [1000, 1000], 0.99)",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "cl-should-page",
+   "title": {
+    "en": "Multi-window alert",
+    "es": "Alerta con varias ventanas"
+   },
+   "prompt": {
+    "en": "`ratios` is a list of per-minute error ratios (newest last) with the same request count every minute. Write `should_page(ratios, slo, long_w, short_w, threshold)` that returns True only if the burn rate averaged over the last `long_w` minutes AND over the last `short_w` minutes are both strictly above `threshold`. Burn rate = mean ratio / (1 - slo). If there are fewer minutes than a window, average over what exists.",
+    "es": "`ratios` es una lista de proporciones de error por minuto (la más reciente al final) con la misma cantidad de peticiones por minuto. Escribe `should_page(ratios, slo, long_w, short_w, threshold)` que devuelva True solo si la tasa de consumo promedio de los últimos `long_w` minutos Y la de los últimos `short_w` minutos están ambas estrictamente por encima de `threshold`. Tasa de consumo = proporción media / (1 - slo). Si hay menos minutos que la ventana, promedia sobre los que existen."
+   },
+   "starter": "def should_page(ratios, slo, long_w, short_w, threshold):\n    # TODO: both windows must be burning\n    long = ratios[-long_w:]\n    return sum(long) / len(long) / (1 - slo) > threshold\n",
+   "solution": "def should_page(ratios, slo, long_w, short_w, threshold):\n    def burn(w):\n        part = ratios[-w:]\n        return sum(part) / len(part) / (1 - slo)\n    return burn(long_w) > threshold and burn(short_w) > threshold\n",
+   "hint": {
+    "en": "Write a small `burn(w)` helper using `ratios[-w:]` and require both windows to exceed the threshold.",
+    "es": "Escribe una pequeña función `burn(w)` con `ratios[-w:]` y exige que ambas ventanas superen el umbral."
+   },
+   "tests": [
+    [
+     "should_page([0.0] * 40 + [0.2] * 20, 0.999, 60, 5, 14.4)",
+     "True"
+    ],
+    [
+     "should_page([0.0] * 40 + [0.2] * 15 + [0.0] * 5, 0.999, 60, 5, 14.4)",
+     "False"
+    ],
+    [
+     "should_page([0.0] * 57 + [0.05] * 3, 0.999, 60, 5, 14.4)",
+     "False"
+    ],
+    [
+     "should_page([0.02] * 10, 0.999, 60, 5, 14.4)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "cl-failover-rto",
+   "title": {
+    "en": "RTO from a timeline",
+    "es": "RTO a partir de una cronología"
+   },
+   "prompt": {
+    "en": "Write `rto_minutes(steps)` where `steps` is a dict with second counts for `detect`, `decide`, `data` (restore or promote), `compute` (scale up) and `dns`. Data and compute run in parallel after the decision, and DNS starts when both are done. Return the RTO in minutes rounded to 1 decimal.",
+    "es": "Escribe `rto_minutes(steps)` donde `steps` es un diccionario con conteos de segundos para `detect`, `decide`, `data` (restaurar o promover), `compute` (escalar) y `dns`. Los datos y el cómputo corren en paralelo después de la decisión, y el DNS empieza cuando ambos terminan. Devuelve el RTO en minutos redondeado a 1 decimal."
+   },
+   "starter": "def rto_minutes(steps):\n    # TODO: data and compute happen at the same time\n    return round(sum(steps.values()) / 60, 1)\n",
+   "solution": "def rto_minutes(steps):\n    total = steps['detect'] + steps['decide'] + max(steps['data'], steps['compute']) + steps['dns']\n    return round(total / 60, 1)\n",
+   "hint": {
+    "en": "RTO = detect + decide + max(data, compute) + dns.",
+    "es": "RTO = detect + decide + max(data, compute) + dns."
+   },
+   "tests": [
+    [
+     "rto_minutes({'detect': 120, 'decide': 300, 'data': 120, 'compute': 240, 'dns': 60})",
+     "12.0"
+    ],
+    [
+     "rto_minutes({'detect': 150, 'decide': 1260, 'data': 130, 'compute': 610, 'dns': 60})",
+     "34.7"
+    ],
+    [
+     "rto_minutes({'detect': 300, 'decide': 900, 'data': 5400, 'compute': 1800, 'dns': 300})",
+     "115.0"
+    ],
+    [
+     "rto_minutes({'detect': 60, 'decide': 0, 'data': 0, 'compute': 120, 'dns': 0})",
+     "3.0"
+    ]
+   ]
+  },
+  {
+   "id": "cl-plan-action",
+   "title": {
+    "en": "Update or replace?",
+    "es": "¿Actualizar o reemplazar?"
+   },
+   "prompt": {
+    "en": "Write `action(old, new, force_new)` for one resource: `old` and `new` are attribute dicts (or `None` if the resource does not exist on that side) and `force_new` is a set of attribute names that cannot change in place. Return `'create'`, `'destroy'`, `'replace'` (some changed attribute is in `force_new`), `'update'` (other changes) or `'no-op'`. An attribute missing on one side counts as changed.",
+    "es": "Escribe `action(old, new, force_new)` para un recurso: `old` y `new` son diccionarios de atributos (o `None` si el recurso no existe de ese lado) y `force_new` es un conjunto de nombres de atributos que no pueden cambiar en el lugar. Devuelve `'create'`, `'destroy'`, `'replace'` (algún atributo cambiado está en `force_new`), `'update'` (otros cambios) o `'no-op'`. Un atributo que falta de un lado cuenta como cambiado."
+   },
+   "starter": "def action(old, new, force_new):\n    # TODO: some attributes force a replacement\n    if old is None:\n        return 'create'\n    if new is None:\n        return 'destroy'\n    return 'update' if old != new else 'no-op'\n",
+   "solution": "def action(old, new, force_new):\n    if old is None:\n        return 'create'\n    if new is None:\n        return 'destroy'\n    changed = {k for k in set(old) | set(new) if old.get(k) != new.get(k)}\n    if changed & set(force_new):\n        return 'replace'\n    return 'update' if changed else 'no-op'\n",
+   "hint": {
+    "en": "Collect the changed keys over the union of both dicts, then check whether any of them is in `force_new`.",
+    "es": "Reúne las claves cambiadas sobre la unión de ambos diccionarios y luego revisa si alguna está en `force_new`."
+   },
+   "tests": [
+    [
+     "action(None, {'size': 'l'}, set())",
+     "'create'"
+    ],
+    [
+     "action({'size': 'l'}, None, set())",
+     "'destroy'"
+    ],
+    [
+     "action({'engine': 'pg15', 'size': 'l'}, {'engine': 'pg15', 'size': 'xl'}, {'engine'})",
+     "'update'"
+    ],
+    [
+     "action({'engine': 'pg15', 'size': 'l'}, {'engine': 'mysql8', 'size': 'l'}, {'engine'})",
+     "'replace'"
+    ],
+    [
+     "action({'a': 1}, {'a': 1}, {'a'})",
+     "'no-op'"
+    ],
+    [
+     "action({'a': 1}, {'a': 1, 'b': 2}, {'b'})",
+     "'replace'"
     ]
    ]
   }

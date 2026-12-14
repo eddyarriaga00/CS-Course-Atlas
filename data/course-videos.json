@@ -12639,20 +12639,20 @@
      "channel": "Fireship"
     },
     "Pricing Models and Cost Basics": {
-     "id": "a9__D53WsUs",
+     "id": "-t148tYgnJU",
      "type": "video",
-     "title": "What is AWS? | Amazon Web Services",
-     "channel": "Amazon Web Services"
+     "title": "Amazon/AWS EC2 Pricing Simply Explained | On-Demand, Spot, Reserved, Savings Plans",
+     "channel": "Tiny Technical Tutorials"
     }
    }
   },
   "cl-infrastructure": {
    "topics": {
     "Virtual Machines and Instance Types": {
-     "id": "cjXI-yxqGTI",
+     "id": "mQP0wqNT_DI",
      "type": "video",
-     "title": "Containers vs VMs: What's the difference?",
-     "channel": "IBM Technology"
+     "title": "Virtual Machines explained in 15 Mins",
+     "channel": "TechWorld with Nana"
     },
     "Object, Block and File Storage": {
      "id": "PmxWTTpXNLI",
@@ -12745,6 +12745,142 @@
      "type": "video",
      "title": "Cloud Optimization for Elasticity and Performance at the Lowest Cost with IBM Turbonomic",
      "channel": "FinOps Foundation"
+    }
+   }
+  },
+  "cl-storage-databases": {
+   "topics": {
+    "Durability Math and Erasure Coding": {
+     "id": "fBRMaEAFLE0",
+     "type": "video",
+     "title": "Reed Solomon Encoding - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Object Storage at Scale": {
+     "id": "DzRyrvUF-C0",
+     "type": "video",
+     "title": "AWS re:Invent 2019: Beyond eleven nines: Lessons from Amazon S3 culture of durability (STG331-R1)",
+     "channel": "AWS Events"
+    },
+    "Block Volumes, Snapshots and File Shares": {
+     "id": "btcbNARavUM",
+     "type": "video",
+     "title": "What's the Difference Between Block, Object, and File Storage in AWS?",
+     "channel": "CloudWolf AWS"
+    },
+    "Managed Databases: Replication and Failover": {
+     "id": "bI8Ry6GhMSE",
+     "type": "video",
+     "title": "Database Replication Explained (in 5 Minutes)",
+     "channel": "Aced (formerly Exponent)"
+    },
+    "Multi-Region Data and Choosing Storage": {
+     "id": "kkeFE6iRfMM",
+     "type": "video",
+     "title": "How To Choose The Right Database?",
+     "channel": "ByteByteGo"
+    }
+   }
+  },
+  "cl-serverless-events": {
+   "topics": {
+    "Functions as a Service in Depth": {
+     "id": "Rjq7SKudjpo",
+     "type": "video",
+     "title": "Here's how AWS Lambda works under the hood",
+     "channel": "Master AWS with Yan"
+    },
+    "Cold Starts and Concurrency": {
+     "id": "BhQh9QZdiKQ",
+     "type": "video",
+     "title": "AWS Lambda Function Execution and Cold Start",
+     "channel": "Be A Better Dev"
+    },
+    "Queues, Streams and Pub/Sub": {
+     "id": "x4k1XEjNzYQ",
+     "type": "video",
+     "title": "Kafka vs. RabbitMQ vs. Messaging Middleware vs. Pulsar",
+     "channel": "ByteByteGo"
+    },
+    "Workflows and Step Functions": {
+     "id": "zCIpWFYDJ8s",
+     "type": "video",
+     "title": "What are AWS Step Functions? (and why you should love them)",
+     "channel": "Be A Better Dev"
+    },
+    "Idempotent Consumers and Delivery Guarantees": {
+     "id": "XAccGbtl3Z8",
+     "type": "video",
+     "title": "Idempotency - What it is and How to Implement it",
+     "channel": "Alex Hyett"
+    }
+   }
+  },
+  "cl-security-iam": {
+   "topics": {
+    "Shared Responsibility in Practice": {
+     "id": "U632-ND7dKQ",
+     "type": "video",
+     "title": "AWS Compliance - The Shared Responsibility Model",
+     "channel": "Amazon Web Services"
+    },
+    "IAM Policy Evaluation in Depth": {
+     "id": "qsF6Kauh2J4",
+     "type": "video",
+     "title": "IAM Policy Evaluation Series: AWS IAM policy language explained | Amazon Web Services",
+     "channel": "Amazon Web Services"
+    },
+    "Least Privilege and Temporary Credentials": {
+     "id": "8GZ6516Kao4",
+     "type": "video",
+     "title": "What is the Principle of Least Privilege?",
+     "channel": "Google Cloud Tech"
+    },
+    "Keys, Secrets and Rotation": {
+     "id": "iETENR5MEB8",
+     "type": "video",
+     "title": "What is Secrets Management?",
+     "channel": "IBM Technology"
+    },
+    "Network Segmentation and Compliance": {
+     "id": "sesacY7Xz3c",
+     "type": "video",
+     "title": "Cybersecurity Architecture: Networks",
+     "channel": "IBM Technology"
+    }
+   }
+  },
+  "cl-cost-reliability": {
+   "topics": {
+    "FinOps and Cost Modelling": {
+     "id": "Y-c_xw9bHFw",
+     "type": "video",
+     "title": "What is FinOps? The Operating Model & Cultural Practice to Maximize the Value of Technology",
+     "channel": "FinOps Foundation"
+    },
+    "Commitments and Spot Capacity": {
+     "id": "wcPNnUo60pc",
+     "type": "video",
+     "title": "How to Manage Spot Instance Interruption",
+     "channel": "Amazon Web Services"
+    },
+    "SLOs, Error Budgets and Burn Rates": {
+     "id": "E3ReKuJ8ewA",
+     "type": "video",
+     "title": "The Art of SLOs (Service Level Objectives)",
+     "channel": "Google Cloud Tech"
+    },
+    "Disaster Recovery in Practice": {
+     "id": "cJZw5mrxryA",
+     "type": "video",
+     "title": "Disaster Recovery of Workloads on AWS | AWS Events",
+     "channel": "AWS Events"
+    },
+    "Capstone: From Plan to Production": {
+     "id": "5odtVlORq_w",
+     "type": "video",
+     "title": "6 Pillars of the AWS Well Architected Framework (you should really know this)",
+     "channel": "Be A Better Dev"
     }
    }
   },

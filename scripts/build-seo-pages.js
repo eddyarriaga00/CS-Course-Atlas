@@ -513,9 +513,9 @@ const ROUTE_PAGES = [
         route: '/cloud-computing',
         filename: 'cloud-computing.html',
         title: 'Cloud Computing | CS Course Atlas',
-        description: 'Learn cloud computing with runnable Python models, vendor-neutral across AWS, Google Cloud and Azure: IaaS, PaaS and SaaS, the shared responsibility model, regions and availability zones, IAM policy evaluation and least privilege, pricing models, virtual machines, object, block and file storage, VPC subnet planning with CIDR, route tables and NAT, security groups and network ACLs, load balancers and DNS failover, autoscaling, serverless cold starts, managed databases and caching, queues and pub/sub, Kubernetes, Terraform plan and apply, observability, encryption and audit logs, disaster recovery with RTO and RPO, and cost optimisation.',
+        description: 'Learn cloud computing with runnable Python models, vendor-neutral across AWS, Google Cloud and Azure: IaaS, PaaS and SaaS, shared responsibility, regions and zones, IAM, pricing, virtual machines, storage, VPC planning with CIDR, security groups, load balancers and DNS failover, autoscaling, serverless, managed databases, queues, Kubernetes, Terraform plan and apply, observability and disaster recovery, then erasure coding and durability math, object storage partitions and conditional writes, block volume IOPS and snapshots, synchronous standbys, read replicas and failover, multi-region data, cold starts and concurrency, streams and consumer groups, workflows with retries and compensation, idempotent consumers and the outbox, IAM policy evaluation with guardrails, boundaries and cross-account access, privilege escalation, KMS key rotation, network reachability and compliance as code, FinOps, commitments and spot, SLO burn-rate alerts, failover game days and a capstone architecture.',
         heading: 'Cloud Computing',
-        lead: 'Run software on rented infrastructure, reason about it with models, and keep it secure, reliable and affordable.',
+        lead: 'Run software on rented infrastructure, reason about it with models, and keep it secure, reliable and affordable, from first VM to capstone architecture.',
         moduleCategory: 'cloud-computing'
     },
     {

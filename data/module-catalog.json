@@ -377,6 +377,10 @@
   "cl-infrastructure",
   "cl-scaling",
   "cl-operations",
+  "cl-storage-databases",
+  "cl-serverless-events",
+  "cl-security-iam",
+  "cl-cost-reliability",
   "cg-raster",
   "cg-transforms",
   "cg-3d",
@@ -737,6 +741,10 @@
   "cl-infrastructure": "cloud-computing",
   "cl-scaling": "cloud-computing",
   "cl-operations": "cloud-computing",
+  "cl-storage-databases": "cloud-computing",
+  "cl-serverless-events": "cloud-computing",
+  "cl-security-iam": "cloud-computing",
+  "cl-cost-reliability": "cloud-computing",
   "cg-raster": "computer-graphics",
   "cg-transforms": "computer-graphics",
   "cg-3d": "computer-graphics",
@@ -6220,6 +6228,74 @@
    "es": {
     "title": "Operar en la nube",
     "description": "Operar sistemas en la nube día tras día: infraestructura como código con un motor de plan/apply al estilo Terraform sobre el estado deseado frente al real (dependencias, deriva, reemplazos), observabilidad con percentiles, registros estructurados, trazas y reglas de alerta, seguridad y cumplimiento (cifrado de sobre en reposo, TLS en tránsito, secretos fuera del código, registros de auditoría a prueba de alteraciones), confiabilidad con diseños multi-AZ y multirregión, respaldos, RTO y RPO y experimentos de caos, y optimización de costos con ajuste de tamaño, combinaciones de compromisos y spot y pronósticos de presupuesto."
+   }
+  },
+  {
+   "id": "cl-storage-databases",
+   "title": "Cloud Storage and Databases in Depth",
+   "description": "How cloud storage keeps data safe and fast, and how to pick the right store: durability math with replication and Reed-Solomon-style erasure coding, object storage partitions, multipart uploads and conditional writes, block volume IOPS, throughput, burst credits and incremental snapshots, managed databases with synchronous standbys, lagging read replicas, read-your-writes routing and connection limits, and multi-region data with last-writer-wins, home regions, residency and a storage decision guide.",
+   "difficulty": "advanced",
+   "topics": [
+    "Durability Math and Erasure Coding",
+    "Object Storage at Scale",
+    "Block Volumes, Snapshots and File Shares",
+    "Managed Databases: Replication and Failover",
+    "Multi-Region Data and Choosing Storage"
+   ],
+   "es": {
+    "title": "Almacenamiento y bases de datos en la nube a fondo",
+    "description": "Cómo el almacenamiento en la nube mantiene los datos seguros y rápidos, y cómo elegir el almacén correcto: cálculo de durabilidad con replicación y codificación de borrado al estilo Reed-Solomon, particiones del almacenamiento de objetos, cargas multiparte y escrituras condicionales, IOPS, rendimiento, créditos de ráfaga e instantáneas incrementales de volúmenes de bloque, bases de datos administradas con réplicas en espera síncronas, réplicas de lectura con retraso, enrutamiento read-your-writes y límites de conexiones, y datos multirregión con last-writer-wins, regiones de origen, residencia de datos y una guía para decidir el almacenamiento."
+   }
+  },
+  {
+   "id": "cl-serverless-events",
+   "title": "Serverless and Event-Driven Systems",
+   "description": "Build systems out of functions and events and keep them correct under retries: synchronous, asynchronous and poll-based invocation, memory-to-CPU scaling and GB-second billing, cold starts, provisioned and reserved concurrency and database connection limits, queues versus partitioned streams versus pub/sub with filters, workflows as state machines with retries, backoff, catches and compensation, and idempotent consumers with idempotency records, partial batch failures and the transactional outbox.",
+   "difficulty": "advanced",
+   "topics": [
+    "Functions as a Service in Depth",
+    "Cold Starts and Concurrency",
+    "Queues, Streams and Pub/Sub",
+    "Workflows and Step Functions",
+    "Idempotent Consumers and Delivery Guarantees"
+   ],
+   "es": {
+    "title": "Sistemas serverless y orientados a eventos",
+    "description": "Construye sistemas con funciones y eventos y mantenlos correctos ante los reintentos: invocación síncrona, asíncrona y por sondeo, escalado de memoria a CPU y facturación por GB-segundo, arranques en frío, concurrencia aprovisionada y reservada y límites de conexiones a la base de datos, colas frente a streams particionados frente a pub/sub con filtros, flujos de trabajo como máquinas de estados con reintentos, espera exponencial, capturas y compensación, y consumidores idempotentes con registros de idempotencia, fallas parciales de lotes y el outbox transaccional."
+   }
+  },
+  {
+   "id": "cl-security-iam",
+   "title": "Cloud Security and IAM in Depth",
+   "description": "Secure a cloud account the way auditors and attackers look at it: the shared responsibility model service by service, a policy engine with explicit denies, conditions, NotAction, organisation guardrails, permission boundaries, resource policies and cross-account access, least privilege from access logs, privilege-escalation paths and short-lived credentials, KMS envelope encryption with key versions, encryption context, re-encryption, crypto-shredding and secret rotation, and network segmentation with reachability analysis and compliance checks as code.",
+   "difficulty": "advanced",
+   "topics": [
+    "Shared Responsibility in Practice",
+    "IAM Policy Evaluation in Depth",
+    "Least Privilege and Temporary Credentials",
+    "Keys, Secrets and Rotation",
+    "Network Segmentation and Compliance"
+   ],
+   "es": {
+    "title": "Seguridad e IAM en la nube a fondo",
+    "description": "Protege una cuenta en la nube como la miran los auditores y los atacantes: el modelo de responsabilidad compartida servicio por servicio, un motor de políticas con denegaciones explícitas, condiciones, NotAction, barreras de la organización, límites de permisos, políticas de recursos y acceso entre cuentas, mínimo privilegio a partir de los registros de acceso, rutas de escalada de privilegios y credenciales de corta duración, cifrado de sobre con KMS con versiones de clave, contexto de cifrado, re-cifrado, crypto-shredding y rotación de secretos, y segmentación de red con análisis de alcanzabilidad y controles de cumplimiento como código."
+   }
+  },
+  {
+   "id": "cl-cost-reliability",
+   "title": "Cost, Reliability and a Capstone Architecture",
+   "description": "Run a cloud system like a business: FinOps cost allocation with tags and shared costs, unit economics, forecasts and anomaly detection, choosing a commitment level and running batch work on spot with checkpoints, SLOs with error budgets and multi-window burn-rate alerts, disaster recovery measured as real failover timelines and game days, and a capstone that plans an infrastructure-as-code rollout with replacements, create-before-destroy and prevent-destroy, then scores three architectures for a ticketing app.",
+   "difficulty": "advanced",
+   "topics": [
+    "FinOps and Cost Modelling",
+    "Commitments and Spot Capacity",
+    "SLOs, Error Budgets and Burn Rates",
+    "Disaster Recovery in Practice",
+    "Capstone: From Plan to Production"
+   ],
+   "es": {
+    "title": "Costo, confiabilidad y una arquitectura final",
+    "description": "Opera un sistema en la nube como un negocio: asignación de costos FinOps con etiquetas y costos compartidos, economía unitaria, pronósticos y detección de anomalías, elección de un nivel de compromiso y ejecución de trabajos por lotes en spot con checkpoints, SLOs con presupuestos de errores y alertas de tasa de consumo con varias ventanas, recuperación ante desastres medida como cronologías reales de conmutación y game days, y un proyecto final que planifica un despliegue con infraestructura como código con reemplazos, create-before-destroy y prevent-destroy, y luego evalúa tres arquitecturas para una app de venta de entradas."
    }
   },
   {
