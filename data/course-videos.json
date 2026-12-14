@@ -7055,10 +7055,10 @@
      "channel": "NetworkChuck"
     },
     "Registries and Tags": {
-     "id": "vWSRWpOPHws",
+     "id": "CM8eYfYTh4c",
      "type": "video",
-     "title": "Private Repository explained | Registry on AWS - Docker in Practice || Docker Tutorial 11",
-     "channel": "TechWorld with Nana"
+     "title": "Docker Tags vs Digests: Run a Local Registry, Pull by Digest, Pin What You Run (Docker Lesson 34)",
+     "channel": "DevOps Simplified"
     },
     "The Container Lifecycle": {
      "id": "nFeJum_UuMg",
@@ -7185,6 +7185,166 @@
      "type": "video",
      "title": "PaaS Explained",
      "channel": "IBM Technology"
+    }
+   }
+  },
+  "dk-images-layers": {
+   "series": {
+    "id": "PLy7NrYWoggjzfAHlUusx2wuDwfCrmJYcs",
+    "type": "playlist",
+    "title": "Docker Tutorial for Beginners",
+    "channel": "TechWorld with Nana"
+   },
+   "topics": {
+    "OCI Images and Content Addressing": {
+     "id": "bj8I9ixbxXk",
+     "type": "video",
+     "title": "Podman Deep Dive #2 - Images, Registries & the OCI Format: Layers, Tags vs Digests",
+     "channel": "PingToPrompt"
+    },
+    "Union Filesystems and Copy-on-Write": {
+     "id": "hXbXSRLXiS8",
+     "type": "video",
+     "title": "Understanding OverlayFS | OverlayFS | Docker",
+     "channel": "WhatsCoding"
+    },
+    "BuildKit Caching in Depth": {
+     "id": "cogbWWk1oxY",
+     "type": "video",
+     "title": "Docker BuildKit Cache Mounts and Build Secrets: Faster Builds, No Leaked Passwords (Lesson 33)",
+     "channel": "DevOps Simplified"
+    },
+    "Multi-Platform Images": {
+     "id": "hWSHtHasJUI",
+     "type": "video",
+     "title": "How to Build Multi-Architecture Docker Images with BuildX | Deploy containers to x86 and ARM!",
+     "channel": "DevOps Directive"
+    },
+    "Supply Chain: SBOMs, Scanning and Signing": {
+     "id": "hF95PiItWtM",
+     "type": "video",
+     "title": "SLSA, SigStore, SBOM & Software Supply Chain Security. What does it all mean? - Abdel Sghiouar",
+     "channel": "NDC Conferences"
+    }
+   }
+  },
+  "dk-networking-storage": {
+   "series": {
+    "id": "PLIhvC56v63IJlnU4k60d0oFIrsbXEivQo",
+    "type": "playlist",
+    "title": "Docker Tutorials - NetworkChuck",
+    "channel": "NetworkChuck"
+   },
+   "topics": {
+    "Bridge Networks, veth Pairs and NAT": {
+     "id": "W7X6u2BGVRY",
+     "type": "video",
+     "title": "How Docker Networking Actually Works",
+     "channel": "KodeKloud"
+    },
+    "Embedded DNS and Service Discovery": {
+     "id": "UMKsTlX_zU0",
+     "type": "video",
+     "title": "Docker Deep Dive #5 - Docker Networking Internals: iptables, Embedded DNS & the Firewall Bypass",
+     "channel": "PingToPrompt"
+    },
+    "Network Drivers: Host, None, Macvlan and Overlay": {
+     "id": "fBRgw5dyBd4",
+     "type": "video",
+     "title": "Docker Networking Tutorial (Bridge - None - Host - IPvlan - Macvlan - Overlay)",
+     "channel": "Anton Putra"
+    },
+    "Volumes, Bind Mounts and Permissions": {
+     "id": "keINzeYs_lc",
+     "type": "video",
+     "title": "Docker Bind Mount vs Docker Volume Mount",
+     "channel": "Automation Avenue"
+    },
+    "Backups, Restores and Data Safety": {
+     "id": "ZEy8iFbgbPA",
+     "type": "video",
+     "title": "Migrate Docker Volumes from one Host to another // backup and restore",
+     "channel": "Christian Lempa"
+    }
+   }
+  },
+  "dk-container-internals": {
+   "series": {
+    "id": "8fi7uSYlOdc",
+    "type": "video",
+    "title": "Containers From Scratch • Liz Rice • GOTO 2018",
+    "channel": "GOTO Conferences"
+   },
+   "topics": {
+    "Namespaces": {
+     "id": "sK5i-N34im8",
+     "type": "video",
+     "title": "Cgroups, namespaces, and beyond: what are containers made from?",
+     "channel": "Docker"
+    },
+    "Control Groups (cgroups v2)": {
+     "id": "dNFb1X_XuPk",
+     "type": "video",
+     "title": "Container Security Fundamentals - cgroups",
+     "channel": "Datadog"
+    },
+    "Capabilities and seccomp": {
+     "id": "lBIvPys7L8w",
+     "type": "video",
+     "title": "Container Security Fundamentals - Linux Capabilities (Part 1)",
+     "channel": "Datadog"
+    },
+    "Rootless Containers and User Namespaces": {
+     "id": "ZgXpWKgQclc",
+     "type": "video",
+     "title": "Rootless Podman: Understanding Root inside and outside a container (part 1)",
+     "channel": "Red Hat"
+    },
+    "Runtimes, Sandboxes and VMs": {
+     "id": "21onkZfL2yM",
+     "type": "video",
+     "title": "Docker vs Containerd: Understanding the Differences and Choosing the Right Containerization Tool",
+     "channel": "KodeKloud"
+    }
+   }
+  },
+  "dk-kubernetes-intro": {
+   "series": {
+    "id": "PLy7NrYWoggjziYQIDorlXjTvvwweTYoNC",
+    "type": "playlist",
+    "title": "Complete Kubernetes Tutorial for Beginners",
+    "channel": "TechWorld with Nana"
+   },
+   "topics": {
+    "Pods and the Control Loop": {
+     "id": "TlHvYWVUZyc",
+     "type": "video",
+     "title": "Kubernetes Explained in 6 Minutes | k8s Architecture",
+     "channel": "ByteByteGo"
+    },
+    "Deployments and Rolling Updates": {
+     "id": "lxc4EXZOOvE",
+     "type": "video",
+     "title": "Most Common Kubernetes Deployment Strategies (Examples & Code)",
+     "channel": "Anton Putra"
+    },
+    "Services and Ingress": {
+     "id": "T4Z7visMM4E",
+     "type": "video",
+     "title": "Kubernetes Services explained | ClusterIP vs NodePort vs LoadBalancer vs Headless Service",
+     "channel": "TechWorld with Nana"
+    },
+    "ConfigMaps, Secrets and Resources": {
+     "id": "FAnQTgr04mU",
+     "type": "video",
+     "title": "Kubernetes ConfigMap and Secret as Kubernetes Volumes | Demo",
+     "channel": "TechWorld with Nana"
+    },
+    "Probes, Autoscaling and Self-Healing": {
+     "id": "fqfieWP1jY4",
+     "type": "video",
+     "title": "Kubernetes Health Checks: Liveness vs. Readiness vs. Startup Probe",
+     "channel": "Anton Putra"
     }
    }
   },

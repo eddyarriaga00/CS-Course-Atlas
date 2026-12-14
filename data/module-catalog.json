@@ -228,6 +228,10 @@
   "dk-dockerfiles",
   "dk-compose",
   "dk-deploying",
+  "dk-images-layers",
+  "dk-networking-storage",
+  "dk-container-internals",
+  "dk-kubernetes-intro",
   "ml-workflow",
   "ml-regression",
   "ml-classification",
@@ -533,6 +537,10 @@
   "dk-dockerfiles": "docker",
   "dk-compose": "docker",
   "dk-deploying": "docker",
+  "dk-images-layers": "docker",
+  "dk-networking-storage": "docker",
+  "dk-container-internals": "docker",
+  "dk-kubernetes-intro": "docker",
   "ml-workflow": "machine-learning",
   "ml-regression": "machine-learning",
   "ml-classification": "machine-learning",
@@ -3628,6 +3636,74 @@
    "es": {
     "title": "Desplegar a producción",
     "description": "Lleva contenedores de un commit a usuarios reales de forma segura: pipelines de CI/CD en GitHub Actions que prueban, construyen y publican imágenes etiquetadas, estrategias de despliegue rolling, blue-green y canary con vuelta atrás, una sola imagen configurada para cada entorno al estilo twelve-factor, monitoreo con registros estructurados, métricas, alertas y chequeos de liveness y readiness, y lo que una plataforma como Render, Fly.io o Cloud Run hace por ti."
+   }
+  },
+  {
+   "id": "dk-images-layers",
+   "title": "Images in Depth",
+   "description": "What an image really is and how to build and ship it well: the OCI format with content-addressed layers, configs, manifests and digests, union filesystems with copy-on-write and whiteouts, BuildKit cache keys, ARG invalidation and cache mounts, multi-platform images with image indexes and cross-compilation, and the supply chain: SBOMs, vulnerability scanning with CI gates and signing images by digest.",
+   "difficulty": "advanced",
+   "topics": [
+    "OCI Images and Content Addressing",
+    "Union Filesystems and Copy-on-Write",
+    "BuildKit Caching in Depth",
+    "Multi-Platform Images",
+    "Supply Chain: SBOMs, Scanning and Signing"
+   ],
+   "es": {
+    "title": "Imágenes a fondo",
+    "description": "Qué es realmente una imagen y cómo construirla y distribuirla bien: el formato OCI con capas direccionadas por contenido, configuraciones, manifiestos y digests, sistemas de archivos de unión con copy-on-write y whiteouts, las claves de caché de BuildKit, la invalidación por ARG y los cache mounts, imágenes multiplataforma con índices de imagen y compilación cruzada, y la cadena de suministro: SBOMs, escaneo de vulnerabilidades con compuertas en CI y firma de imágenes por digest."
+   }
+  },
+  {
+   "id": "dk-networking-storage",
+   "title": "Networking and Storage in Depth",
+   "description": "How container traffic and data really flow: bridges, veth pairs, IP address management and the NAT rules behind -p, Docker's embedded DNS with aliases, round robin and the stale-DNS trap, host, none, macvlan and overlay networks with VXLAN and MTU, volumes versus bind mounts with pre-population, UID ownership and read-only mounts, and backups that restore: consistent snapshots, retention, RPO, RTO and restore drills.",
+   "difficulty": "advanced",
+   "topics": [
+    "Bridge Networks, veth Pairs and NAT",
+    "Embedded DNS and Service Discovery",
+    "Network Drivers: Host, None, Macvlan and Overlay",
+    "Volumes, Bind Mounts and Permissions",
+    "Backups, Restores and Data Safety"
+   ],
+   "es": {
+    "title": "Redes y almacenamiento a fondo",
+    "description": "Cómo fluyen realmente el tráfico y los datos de los contenedores: bridges, pares veth, gestión de direcciones IP y las reglas NAT detrás de -p, el DNS integrado de Docker con alias, round robin y la trampa del DNS desactualizado, las redes host, none, macvlan y overlay con VXLAN y MTU, volúmenes frente a bind mounts con prellenado, propiedad por UID y montajes de solo lectura, y copias de seguridad que se pueden restaurar: instantáneas consistentes, retención, RPO, RTO y simulacros de restauración."
+   }
+  },
+  {
+   "id": "dk-container-internals",
+   "title": "How Containers Really Work",
+   "description": "Open the box: Linux namespaces that give a process its own PIDs, mounts, network and hostname, and the duties of PID 1; cgroups v2 limits for memory, CPU and PIDs with OOM kills and throttling; capabilities and seccomp that cut root down to size; user namespaces and rootless containers; and the runtime stack from dockerd to containerd and runc, compared with gVisor, Kata, Firecracker and full virtual machines.",
+   "difficulty": "advanced",
+   "topics": [
+    "Namespaces",
+    "Control Groups (cgroups v2)",
+    "Capabilities and seccomp",
+    "Rootless Containers and User Namespaces",
+    "Runtimes, Sandboxes and VMs"
+   ],
+   "es": {
+    "title": "Cómo funcionan realmente los contenedores",
+    "description": "Abre la caja: los namespaces de Linux que le dan a un proceso sus propios PID, montajes, red y nombre de host, y las responsabilidades del PID 1; los límites de cgroups v2 para memoria, CPU y PID con OOM kills y throttling; las capabilities y seccomp que reducen el poder de root; los namespaces de usuario y los contenedores rootless; y la pila de runtimes desde dockerd hasta containerd y runc, comparada con gVisor, Kata, Firecracker y las máquinas virtuales completas."
+   }
+  },
+  {
+   "id": "dk-kubernetes-intro",
+   "title": "Kubernetes Fundamentals",
+   "description": "Run containers on a cluster: the control loop that turns desired state into running pods, the scheduler and pods as shared network units, Deployments and ReplicaSets with maxSurge, maxUnavailable, rollout history and undo, Services, label selectors, kube-proxy and Ingress, ConfigMaps, Secrets, resource requests, limits and QoS classes, and liveness, readiness and startup probes, CrashLoopBackOff and the Horizontal Pod Autoscaler, ending in a capstone that deploys a multi-service app.",
+   "difficulty": "advanced",
+   "topics": [
+    "Pods and the Control Loop",
+    "Deployments and Rolling Updates",
+    "Services and Ingress",
+    "ConfigMaps, Secrets and Resources",
+    "Probes, Autoscaling and Self-Healing"
+   ],
+   "es": {
+    "title": "Fundamentos de Kubernetes",
+    "description": "Ejecuta contenedores en un clúster: el bucle de control que convierte el estado deseado en pods en ejecución, el scheduler y los pods como unidades de red compartida, Deployments y ReplicaSets con maxSurge, maxUnavailable, historial de rollouts y undo, Services, selectores de etiquetas, kube-proxy e Ingress, ConfigMaps, Secrets, requests, limits y clases QoS, y probes de liveness, readiness y startup, CrashLoopBackOff y el Horizontal Pod Autoscaler, para terminar con un proyecto final que despliega una app de varios servicios."
    }
   },
   {

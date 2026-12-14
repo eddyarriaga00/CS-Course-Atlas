@@ -351,9 +351,9 @@ const ROUTE_PAGES = [
         route: '/docker',
         filename: 'docker.html',
         title: 'Docker & Deployment | CS Course Atlas',
-        description: 'Learn Docker and deployment with runnable Python models next to the real commands: containers versus VMs, images, docker run, registries and tags, the container lifecycle, Dockerfiles, layer caching, .dockerignore, multi-stage builds, security, volumes, networks, Docker Compose, secrets, healthchecks, CI/CD with GitHub Actions, rolling, blue-green and canary deployments, twelve-factor config, monitoring and platforms.',
+        description: 'Learn Docker and deployment with runnable Python models next to the real commands: containers versus VMs, images, registries, Dockerfiles, layer caching, multi-stage builds, volumes, networks, Docker Compose, healthchecks, CI/CD, rolling, blue-green and canary deployments, twelve-factor config and monitoring, then OCI images and digests, overlay filesystems, BuildKit caching, multi-platform images, SBOMs, scanning and signing, bridge networks, NAT, embedded DNS, volumes and backups, namespaces, cgroups, capabilities, seccomp and rootless containers, and Kubernetes pods, Deployments, Services, Ingress, ConfigMaps, Secrets, probes and autoscaling.',
         heading: 'Docker & Deployment',
-        lead: 'Containers, Compose and shipping to production.',
+        lead: 'Containers, Compose, production, internals and Kubernetes.',
         moduleCategory: 'docker'
     },
     {

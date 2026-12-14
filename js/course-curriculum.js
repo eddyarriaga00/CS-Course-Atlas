@@ -1114,6 +1114,28 @@ window.COURSE_CURRICULUM = {
           "dk-compose",
           "dk-deploying"
         ]
+      },
+      {
+        "id": "dk-deeper",
+        "title": {
+          "en": "Images, Networks and Storage in Depth",
+          "es": "Imágenes, redes y almacenamiento a fondo"
+        },
+        "modules": [
+          "dk-images-layers",
+          "dk-networking-storage"
+        ]
+      },
+      {
+        "id": "dk-orchestrate",
+        "title": {
+          "en": "Internals and Orchestration",
+          "es": "Funcionamiento interno y orquestación"
+        },
+        "modules": [
+          "dk-container-internals",
+          "dk-kubernetes-intro"
+        ]
       }
     ],
     "machine-learning": [
@@ -55715,12 +55737,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run `nginx:1.27-alpine` in the background on host port 8080, open it in a browser, read its logs, then stop and remove it. Write down each command and what `docker ps -a` shows after each step.",
           "Core: start two containers from the same image, create a file in one with `docker exec`, and check with `docker container diff` that the other container and the image are unchanged.",
           "Core: extend the `parse_ref` function from the main example so it also accepts a digest (`name@sha256:...`) and a registry with a port (`localhost:5000/tools:dev`). Test it on six references.",
+          "Core: run `docker run --rm alpine sh -c 'exit 3'`, `docker run --rm --memory 16m alpine sh -c 'tail /dev/zero'` and a container you stop with `docker stop`; record each exit code and explain it with the 128 + signal rule.",
           "Stretch: add the `paused` state and `restart=unless-stopped` to the lifecycle model, and print a table of which commands are allowed in each state."
         ],
         "es": [
           "Calentamiento: ejecuta `nginx:1.27-alpine` en segundo plano en el puerto 8080 del host, ábrelo en el navegador, lee sus registros y luego deténlo y elimínalo. Anota cada comando y lo que muestra `docker ps -a` después de cada paso.",
           "Núcleo: inicia dos contenedores a partir de la misma imagen, crea un archivo en uno con `docker exec` y comprueba con `docker container diff` que el otro contenedor y la imagen no cambiaron.",
           "Núcleo: amplía la función `parse_ref` del ejemplo principal para que acepte también un digest (`nombre@sha256:...`) y un registro con puerto (`localhost:5000/tools:dev`). Pruébala con seis referencias.",
+          "Núcleo: ejecuta `docker run --rm alpine sh -c 'exit 3'`, `docker run --rm --memory 16m alpine sh -c 'tail /dev/zero'` y un contenedor que detienes con `docker stop`; anota cada código de salida y explícalo con la regla de 128 + señal.",
           "Extensión: agrega el estado `paused` y `restart=unless-stopped` al modelo del ciclo de vida, e imprime una tabla con los comandos permitidos en cada estado."
         ]
       },
@@ -55970,6 +55994,56 @@ window.COURSE_CURRICULUM = {
             "en": "137 is 128 + 9, death by SIGKILL. It happens after `docker kill`, after a `docker stop` the app ignored for 10 seconds, or when the kernel's out-of-memory killer stops it.",
             "es": "137 es 128 + 9, muerte por SIGKILL. Ocurre tras `docker kill`, tras un `docker stop` que la app ignoró durante 10 segundos, o cuando el mecanismo de falta de memoria del kernel la detiene."
           }
+        },
+        {
+          "question": {
+            "en": "A container was started with `--restart unless-stopped`. You run `docker stop web`, then the host reboots. Is `web` running after the reboot?",
+            "es": "Un contenedor se inició con `--restart unless-stopped`. Ejecutas `docker stop web` y después el host se reinicia. ¿Está corriendo `web` después del reinicio?"
+          },
+          "options": {
+            "en": [
+              "Yes, restart policies always bring containers back",
+              "No, because you stopped it on purpose and `unless-stopped` respects that",
+              "Only if it exited with a non-zero code",
+              "Only if the image was pulled again"
+            ],
+            "es": [
+              "Sí, las políticas de reinicio siempre levantan los contenedores",
+              "No, porque lo detuviste a propósito y `unless-stopped` lo respeta",
+              "Solo si terminó con un código distinto de cero",
+              "Solo si la imagen se volvió a descargar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`unless-stopped` restarts after crashes and daemon restarts, except when the container was manually stopped. `always` would bring it back when the daemon starts; `on-failure` only restarts on non-zero exits.",
+            "es": "`unless-stopped` reinicia después de fallas y de reinicios del daemon, salvo cuando el contenedor se detuvo manualmente. `always` lo levantaría al arrancar el daemon; `on-failure` solo reinicia ante salidas distintas de cero."
+          }
+        },
+        {
+          "question": {
+            "en": "Which command opens a shell inside an already running container named `api` without starting a new container?",
+            "es": "¿Qué comando abre una shell dentro de un contenedor ya en ejecución llamado `api` sin iniciar un contenedor nuevo?"
+          },
+          "options": {
+            "en": [
+              "docker run -it api sh",
+              "docker exec -it api sh",
+              "docker attach api sh",
+              "docker start -i api sh"
+            ],
+            "es": [
+              "docker run -it api sh",
+              "docker exec -it api sh",
+              "docker attach api sh",
+              "docker start -i api sh"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`exec` runs an extra process in the existing container's namespaces. `run` would create a new container from an image, and `attach` connects to the main process's input and output instead of starting a shell.",
+            "es": "`exec` ejecuta un proceso adicional en los namespaces del contenedor existente. `run` crearía un contenedor nuevo a partir de una imagen, y `attach` se conecta a la entrada y salida del proceso principal en lugar de iniciar una shell."
+          }
         }
       ]
     },
@@ -56043,12 +56117,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a Dockerfile for a one-file Flask or FastAPI app, build it with `docker build -t hello:0.1 .`, run it with a published port and call it with curl.",
           "Core: change one line of `app.py` and rebuild twice, once with `COPY . .` before the install and once after. Compare the build output and the time.",
           "Core: add a `.dockerignore`, then compare the \"transferring context\" size and `docker image ls` before and after switching the base image to a `-slim` variant.",
+          "Core: build the same app on `python:3.12`, `python:3.12-slim` and a distroless or Alpine-based image, then compare `docker image ls` sizes, start-up time and whether `docker exec ... sh` still works.",
           "Stretch: turn a Node or Go project into a multi-stage build whose final image runs as a non-root user, and check it with `docker run --rm IMAGE id`."
         ],
         "es": [
           "Calentamiento: escribe un Dockerfile para una app de Flask o FastAPI de un solo archivo, constrúyela con `docker build -t hello:0.1 .`, ejecútala con un puerto publicado y llámala con curl.",
           "Núcleo: cambia una línea de `app.py` y reconstruye dos veces, una con `COPY . .` antes de la instalación y otra después. Compara la salida del build y el tiempo.",
           "Núcleo: agrega un `.dockerignore` y compara el tamaño de \"transferring context\" y `docker image ls` antes y después de cambiar la imagen base por una variante `-slim`.",
+          "Núcleo: construye la misma app sobre `python:3.12`, `python:3.12-slim` y una imagen distroless o basada en Alpine, y compara los tamaños de `docker image ls`, el tiempo de arranque y si `docker exec ... sh` sigue funcionando.",
           "Extensión: convierte un proyecto de Node o Go en un build multi-etapa cuya imagen final se ejecute con un usuario sin privilegios, y compruébalo con `docker run --rm IMAGEN id`."
         ]
       },
@@ -56298,6 +56374,56 @@ window.COURSE_CURRICULUM = {
             "en": "Containers run as root by default. A non-root user cannot modify system files, install packages or abuse root-only kernel features, which limits what an exploit can do.",
             "es": "Los contenedores se ejecutan como root por defecto. Un usuario sin privilegios no puede modificar archivos del sistema, instalar paquetes ni abusar de funciones del kernel exclusivas de root, lo que limita lo que puede hacer un ataque."
           }
+        },
+        {
+          "question": {
+            "en": "What is the difference between `ARG` and `ENV` in a Dockerfile?",
+            "es": "¿Cuál es la diferencia entre `ARG` y `ENV` en un Dockerfile?"
+          },
+          "options": {
+            "en": [
+              "There is none; they are aliases",
+              "`ARG` is available only during the build (set with `--build-arg`); `ENV` is also stored in the image and visible to the running container",
+              "`ENV` is only for secrets and is never saved in the image",
+              "`ARG` values are encrypted in the image"
+            ],
+            "es": [
+              "No hay ninguna; son alias",
+              "`ARG` solo está disponible durante el build (se define con `--build-arg`); `ENV` además queda guardado en la imagen y lo ve el contenedor en ejecución",
+              "`ENV` es solo para secretos y nunca se guarda en la imagen",
+              "Los valores de `ARG` se cifran en la imagen"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Neither is a safe place for secrets: ENV values are visible in `docker inspect`, and ARG values used in RUN can show up in the image history. Use build secrets (`RUN --mount=type=secret`) for credentials.",
+            "es": "Ninguno es un lugar seguro para secretos: los valores de ENV se ven en `docker inspect`, y los valores de ARG usados en RUN pueden aparecer en el historial de la imagen. Usa secretos de build (`RUN --mount=type=secret`) para las credenciales."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*` written as one RUN instead of three?",
+            "es": "¿Por qué se escribe `RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*` como un solo RUN en lugar de tres?"
+          },
+          "options": {
+            "en": [
+              "Docker only allows one RUN per Dockerfile",
+              "So the package lists are deleted in the same layer that downloaded them, and a cached old `apt-get update` layer is never reused with a new install",
+              "Because `&&` makes the commands run in parallel",
+              "So the step can never be cached"
+            ],
+            "es": [
+              "Docker solo permite un RUN por Dockerfile",
+              "Para que las listas de paquetes se borren en la misma capa que las descargó, y nunca se reutilice una capa vieja de `apt-get update` en caché con una instalación nueva",
+              "Porque `&&` hace que los comandos corran en paralelo",
+              "Para que el paso nunca pueda guardarse en caché"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Separate steps would keep the lists in an earlier layer (no size saving) and could combine a stale cached `update` with a new `install`, failing to find packages. One RUN avoids both.",
+            "es": "Pasos separados dejarían las listas en una capa anterior (sin ahorro de tamaño) y podrían combinar un `update` viejo en caché con un `install` nuevo, que no encuentra los paquetes. Un solo RUN evita ambas cosas."
+          }
         }
       ]
     },
@@ -56371,12 +56497,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run `postgres:16` with a named volume, create a table, remove the container, start a new one with the same volume and check the table is still there.",
           "Core: write a `compose.yaml` for an API, Postgres and Redis. Publish only the API, reach the others by service name, and check with `docker compose exec api` that `db` resolves.",
           "Core: add a healthcheck to the database and `condition: service_healthy` to the API, then compare `docker compose up` logs with and without the condition.",
+          "Core: add `deploy.resources.limits` and a `restart: unless-stopped` policy to every service in your compose file, run `docker compose up -d`, then kill the API process and check with `docker compose ps` and `docker stats` how Compose reacts.",
           "Stretch: move the database password into a Compose secret read from `/run/secrets/db_password`, and add a `debug` profile with an admin UI that only starts with `--profile debug`."
         ],
         "es": [
           "Calentamiento: ejecuta `postgres:16` con un volumen con nombre, crea una tabla, elimina el contenedor, inicia uno nuevo con el mismo volumen y comprueba que la tabla sigue ahí.",
           "Núcleo: escribe un `compose.yaml` para una API, Postgres y Redis. Publica solo la API, llega a los demás por el nombre del servicio y comprueba con `docker compose exec api` que `db` se resuelve.",
           "Núcleo: agrega un healthcheck a la base de datos y `condition: service_healthy` a la API, y compara los registros de `docker compose up` con y sin la condición.",
+          "Núcleo: agrega `deploy.resources.limits` y una política `restart: unless-stopped` a cada servicio de tu archivo compose, ejecuta `docker compose up -d`, luego mata el proceso de la API y revisa con `docker compose ps` y `docker stats` cómo reacciona Compose.",
           "Extensión: pasa la contraseña de la base de datos a un secreto de Compose que se lea desde `/run/secrets/db_password`, y agrega un perfil `debug` con una interfaz de administración que solo arranque con `--profile debug`."
         ]
       },
@@ -56626,6 +56754,56 @@ window.COURSE_CURRICULUM = {
             "en": "Docker counts consecutive failures, and any success resets the count. One pass made it healthy, and two failures since then are below the threshold of 3.",
             "es": "Docker cuenta los fallos consecutivos, y cualquier éxito reinicia la cuenta. Una revisión exitosa lo dejó healthy, y los dos fallos posteriores no llegan al umbral de 3."
           }
+        },
+        {
+          "question": {
+            "en": "Two developers run the same `compose.yaml` from folders named `shop` and `shop-v2` on one machine. Why do their containers and volumes not collide?",
+            "es": "Dos desarrolladores ejecutan el mismo `compose.yaml` desde carpetas llamadas `shop` y `shop-v2` en una máquina. ¿Por qué no chocan sus contenedores y volúmenes?"
+          },
+          "options": {
+            "en": [
+              "Compose generates random names on every run",
+              "Compose prefixes names with the project name, which defaults to the folder name, so they get `shop-db-1` and `shop-v2-db-1`, `shop_pgdata` and `shop-v2_pgdata`",
+              "Volumes are always shared, only containers are separate",
+              "They do collide; only one project can run per machine"
+            ],
+            "es": [
+              "Compose genera nombres aleatorios en cada ejecución",
+              "Compose antepone a los nombres el nombre del proyecto, que por defecto es el nombre de la carpeta, así que obtienen `shop-db-1` y `shop-v2-db-1`, `shop_pgdata` y `shop-v2_pgdata`",
+              "Los volúmenes siempre se comparten, solo los contenedores son distintos",
+              "Sí chocan; solo puede correr un proyecto por máquina"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The project name scopes containers, networks and volumes. Set it explicitly with `name:` in the file or `-p`, so that renaming the folder does not suddenly point at a new, empty volume. Published host ports can still clash between projects.",
+            "es": "El nombre del proyecto agrupa contenedores, redes y volúmenes. Defínelo de forma explícita con `name:` en el archivo o con `-p`, para que renombrar la carpeta no apunte de pronto a un volumen nuevo y vacío. Los puertos publicados en el host sí pueden chocar entre proyectos."
+          }
+        },
+        {
+          "question": {
+            "en": "You change only the `image:` tag of the `api` service and run `docker compose up -d`. What does Compose do?",
+            "es": "Cambias solo la etiqueta de `image:` del servicio `api` y ejecutas `docker compose up -d`. ¿Qué hace Compose?"
+          },
+          "options": {
+            "en": [
+              "Restarts every service in the project",
+              "Recreates only the `api` container with the new image and leaves the others running",
+              "Nothing until you run `docker compose down`",
+              "Updates the running container in place without recreating it"
+            ],
+            "es": [
+              "Reinicia todos los servicios del proyecto",
+              "Recrea solo el contenedor `api` con la imagen nueva y deja los demás en ejecución",
+              "Nada hasta que ejecutes `docker compose down`",
+              "Actualiza el contenedor en ejecución en su lugar sin recrearlo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Compose compares each service's configuration with its running container and recreates only those that changed (dependants may be restarted if needed). Containers are never modified in place; they are replaced.",
+            "es": "Compose compara la configuración de cada servicio con su contenedor en ejecución y recrea solo los que cambiaron (los dependientes pueden reiniciarse si hace falta). Los contenedores nunca se modifican en su lugar; se reemplazan."
+          }
         }
       ]
     },
@@ -56699,12 +56877,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a GitHub Actions workflow that runs your tests on every pull request and, on `main`, builds an image tagged with the commit SHA (push optional).",
           "Core: extend the rolling deploy in the main example with `batch=2` and a fleet of 5, and print which replicas run which version after each batch, including a rollback.",
           "Core: write a config loader for your API with required and optional variables, types and defaults, and make the app exit with a clear message when something is missing.",
+          "Core: write a tiny script that reads a list of request latencies and error flags from a log file, prints the p50, p95 and p99 latency and the error rate per minute, and flags any minute that breaks an SLO of p95 < 300 ms and errors < 1%.",
           "Stretch: deploy a containerised API to a free tier of Render, Fly.io or Cloud Run, with a `/health/ready` endpoint, a secret set in the platform and JSON logs you can search."
         ],
         "es": [
           "Calentamiento: escribe un workflow de GitHub Actions que ejecute tus pruebas en cada pull request y, en `main`, construya una imagen etiquetada con el SHA del commit (publicarla es opcional).",
           "Núcleo: amplía el despliegue rolling del ejemplo principal con `batch=2` y una flota de 5, e imprime qué réplicas ejecutan cada versión después de cada lote, incluyendo una vuelta atrás.",
           "Núcleo: escribe un cargador de configuración para tu API con variables obligatorias y opcionales, tipos y valores por defecto, y haz que la app termine con un mensaje claro cuando falte algo.",
+          "Núcleo: escribe un script pequeño que lea de un archivo de log una lista de latencias de solicitudes y marcas de error, imprima la latencia p50, p95 y p99 y la tasa de errores por minuto, y marque cada minuto que incumpla un SLO de p95 < 300 ms y errores < 1%.",
           "Extensión: despliega una API en contenedor en el nivel gratuito de Render, Fly.io o Cloud Run, con un endpoint `/health/ready`, un secreto definido en la plataforma y registros JSON que puedas buscar."
         ]
       },
@@ -56953,6 +57133,1580 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Many fast requests can pull the average down while 1 in 20 users waits seconds. Percentiles describe what those users actually feel.",
             "es": "Muchas peticiones rápidas pueden bajar el promedio mientras 1 de cada 20 usuarios espera varios segundos. Los percentiles describen lo que esos usuarios realmente sienten."
+          }
+        },
+        {
+          "question": {
+            "en": "A blue-green deploy switches traffic to green and errors jump. What is the fastest safe rollback?",
+            "es": "Un despliegue blue-green cambia el tráfico a green y los errores se disparan. ¿Cuál es la reversión segura más rápida?"
+          },
+          "options": {
+            "en": [
+              "Rebuild the previous image from source and redeploy it",
+              "Point the router back to blue, which is still running the old version",
+              "Scale green to zero and wait for users to retry",
+              "Restart the green containers"
+            ],
+            "es": [
+              "Reconstruir la imagen anterior desde el código y desplegarla de nuevo",
+              "Volver a apuntar el router a blue, que sigue ejecutando la versión anterior",
+              "Escalar green a cero y esperar a que los usuarios reintenten",
+              "Reiniciar los contenedores green"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Keeping blue alive until green is proven is the whole point of blue-green: rollback is a router change that takes seconds. Database migrations must stay backward compatible for that to work.",
+            "es": "Mantener blue vivo hasta que green esté probado es justamente la idea de blue-green: revertir es un cambio en el router que tarda segundos. Para que funcione, las migraciones de base de datos deben seguir siendo compatibles hacia atrás."
+          }
+        },
+        {
+          "question": {
+            "en": "A rolling deploy will run the old and the new app version side by side for a few minutes, and the new version renames a database column. What is the safe approach?",
+            "es": "Un despliegue gradual va a ejecutar la versión antigua y la nueva de la app al mismo tiempo durante unos minutos, y la versión nueva renombra una columna de la base de datos. ¿Cuál es el enfoque seguro?"
+          },
+          "options": {
+            "en": [
+              "Rename the column in a migration right before the deploy",
+              "Expand and contract: add the new column, have the new version write both and read the new one, backfill, and drop the old column in a later release",
+              "Rename the column right after the deploy finishes",
+              "Run the migration from every container when it starts"
+            ],
+            "es": [
+              "Renombrar la columna en una migración justo antes del despliegue",
+              "Expandir y contraer: agregar la columna nueva, hacer que la versión nueva escriba en ambas y lea la nueva, completar los datos y borrar la columna antigua en un lanzamiento posterior",
+              "Renombrar la columna justo después de que termine el despliegue",
+              "Ejecutar la migración desde cada contenedor cuando arranca"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "During a rolling or canary release both versions hit the same database, so every schema change must work with both. A rename breaks whichever version expects the other name; expand-contract spreads it over releases that each stay compatible, which also keeps rollback possible.",
+            "es": "Durante un lanzamiento rolling o canary ambas versiones usan la misma base de datos, así que cada cambio de esquema debe funcionar con las dos. Un renombre rompe a la versión que espera el otro nombre; expandir y contraer lo reparte en lanzamientos que siguen siendo compatibles, lo que además mantiene posible la reversión."
+          }
+        }
+      ]
+    },
+    "dk-images-layers": {
+      "minutes": 110,
+      "prerequisites": [
+        "dk-dockerfiles",
+        "dk-deploying"
+      ],
+      "whyItMatters": {
+        "en": "In the first unit you treated an image as a black box you build and run. In real teams the hard questions are about what is inside that box: why did this deploy pull 900 MB, why does CI rebuild everything after a one-line change, why does the image crash with `exec format error` on the new ARM servers, and can we prove that the image in production is the one CI built and that it has no known critical vulnerabilities? All of those answers come from the same few ideas: content-addressed blobs, stacked layers, cache keys, image indexes and signatures over digests.",
+        "es": "En la primera unidad trataste la imagen como una caja negra que construyes y ejecutas. En los equipos reales las preguntas difíciles son sobre lo que hay dentro de esa caja: por qué este despliegue descargó 900 MB, por qué CI reconstruye todo después de cambiar una línea, por qué la imagen falla con `exec format error` en los nuevos servidores ARM, y si podemos demostrar que la imagen en producción es la que construyó CI y que no tiene vulnerabilidades críticas conocidas. Todas esas respuestas salen de unas pocas ideas: blobs direccionados por contenido, capas apiladas, claves de caché, índices de imagen y firmas sobre digests."
+      },
+      "objectives": {
+        "en": [
+          "Describe an OCI image as layers, a config and a manifest, all named by SHA-256 digests, and explain why a digest pins exact content while a tag does not.",
+          "Predict the merged filesystem of an overlay stack, including copy-up on write and whiteouts on delete, and explain why deleting a file in a later layer never shrinks an image.",
+          "Work out which build steps BuildKit reuses after a change, including COPY checksums, ARG invalidation and the effect of `--mount=type=cache`.",
+          "Build and inspect multi-platform images, explain how a host picks a manifest from an image index, and avoid slow emulated builds.",
+          "Generate an SBOM, interpret a vulnerability scan, gate CI on severity, and sign and verify images by digest."
+        ],
+        "es": [
+          "Describir una imagen OCI como capas, una configuración y un manifiesto, todos nombrados por digests SHA-256, y explicar por qué un digest fija el contenido exacto y una etiqueta no.",
+          "Predecir el sistema de archivos combinado de una pila overlay, incluidos el copy-up al escribir y los whiteouts al borrar, y explicar por qué borrar un archivo en una capa posterior nunca reduce una imagen.",
+          "Deducir qué pasos reutiliza BuildKit después de un cambio, incluidos los checksums de COPY, la invalidación por ARG y el efecto de `--mount=type=cache`.",
+          "Construir e inspeccionar imágenes multiplataforma, explicar cómo un host elige un manifiesto de un índice de imagen y evitar builds emulados lentos.",
+          "Generar un SBOM, interpretar un escaneo de vulnerabilidades, bloquear CI según la severidad y firmar y verificar imágenes por digest."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Writing Dockerfiles with layer-friendly ordering and multi-stage builds (Dockerfiles and Images)",
+          "Building and pushing tagged images from CI (Deploying Containers)"
+        ],
+        "es": [
+          "Escribir Dockerfiles con un orden amigable para las capas y builds multi-etapa (Dockerfiles e imágenes)",
+          "Construir y publicar imágenes etiquetadas desde CI (Desplegar contenedores)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An image is a manifest that lists a config blob and layer blobs by digest. The image digest is the SHA-256 of the manifest bytes, so changing any layer or any config field gives a new digest.",
+          "Registries and hosts store blobs by digest, so identical layers are uploaded, stored and downloaded once, no matter how many images or tags share them.",
+          "overlayfs stacks read-only layers under one writable layer. Writes copy the whole file up first; deletes add a whiteout. Nothing in a lower layer is ever removed, so clean up in the same RUN that created the files.",
+          "A build step is reused only when its instruction, its inputs (file checksums for COPY, ARG values for RUN) and every step before it are unchanged. Cache mounts keep package caches between builds even when the step reruns.",
+          "A multi-platform tag points to an image index; each host pulls the manifest for its OS and architecture. Sign and deploy by digest, scan SBOMs in CI, and fail the build on findings above your severity threshold."
+        ],
+        "es": [
+          "Una imagen es un manifiesto que lista un blob de configuración y blobs de capas por digest. El digest de la imagen es el SHA-256 de los bytes del manifiesto, así que cambiar cualquier capa o cualquier campo de la configuración da un digest nuevo.",
+          "Los registros y los hosts guardan blobs por digest, así que las capas idénticas se suben, se almacenan y se descargan una sola vez, sin importar cuántas imágenes o etiquetas las compartan.",
+          "overlayfs apila capas de solo lectura debajo de una capa escribible. Las escrituras primero copian el archivo completo hacia arriba; los borrados agregan un whiteout. Nada de una capa inferior se elimina nunca, así que limpia en el mismo RUN que creó los archivos.",
+          "Un paso del build se reutiliza solo si su instrucción, sus entradas (checksums de archivos para COPY, valores de ARG para RUN) y todos los pasos anteriores no cambiaron. Los cache mounts conservan las cachés de paquetes entre builds aunque el paso se vuelva a ejecutar.",
+          "Una etiqueta multiplataforma apunta a un índice de imagen; cada host descarga el manifiesto de su sistema operativo y arquitectura. Firma y despliega por digest, escanea los SBOMs en CI y haz fallar el build si hay hallazgos por encima de tu umbral de severidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Signing or approving a tag. Tags can be moved to another image at any time; signatures, policies and deployments must refer to the digest.",
+          "Running `RUN apt-get install ...` and `RUN rm -rf /var/lib/apt/lists/*` as two steps. The second step only hides the files; the first layer still ships them.",
+          "Declaring `ARG BUILD_DATE` or a commit SHA near the top of the Dockerfile. Every RUN after it misses the cache on every build; declare such ARGs as late as possible.",
+          "Building on an Apple Silicon laptop and pushing straight to production. The image is arm64 only, and amd64 servers fail with `exec format error`; build with `--platform` in CI."
+        ],
+        "es": [
+          "Firmar o aprobar una etiqueta. Las etiquetas se pueden mover a otra imagen en cualquier momento; las firmas, las políticas y los despliegues deben referirse al digest.",
+          "Ejecutar `RUN apt-get install ...` y `RUN rm -rf /var/lib/apt/lists/*` como dos pasos. El segundo paso solo oculta los archivos; la primera capa los sigue incluyendo.",
+          "Declarar `ARG BUILD_DATE` o el SHA de un commit cerca del inicio del Dockerfile. Todos los RUN posteriores fallan la caché en cada build; declara esos ARG lo más tarde posible.",
+          "Construir en una laptop con Apple Silicon y publicar directo a producción. La imagen es solo arm64 y los servidores amd64 fallan con `exec format error`; construye con `--platform` en CI."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `docker buildx imagetools inspect --raw python:3.12-slim` and identify the media type, the platforms in the index and one manifest digest. Then pull that manifest by digest.",
+          "Core: build an image that downloads and extracts an archive in three RUN steps, check its size with `docker history`, then rewrite it as one RUN and as a multi-stage build and compare the three sizes.",
+          "Core: extend the overlay model from the examples with `rename(old, new)`, implemented as copy-up plus whiteout, and print the merged view and the upper layer after renaming a file from a lower layer.",
+          "Core: add a `RUN --mount=type=cache,target=/root/.cache/pip` to a Python image, change one dependency and time two rebuilds with and without the cache mount.",
+          "Stretch: in a CI workflow, build for `linux/amd64,linux/arm64`, generate an SBOM, fail on HIGH vulnerabilities, sign the pushed digest with cosign and verify it in a deploy job."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `docker buildx imagetools inspect --raw python:3.12-slim` e identifica el media type, las plataformas del índice y el digest de un manifiesto. Luego descarga ese manifiesto por digest.",
+          "Núcleo: construye una imagen que descargue y extraiga un archivo comprimido en tres pasos RUN, revisa su tamaño con `docker history`, y luego reescríbela con un solo RUN y como build multi-etapa y compara los tres tamaños.",
+          "Núcleo: amplía el modelo overlay de los ejemplos con `rename(old, new)`, implementado como copy-up más whiteout, e imprime la vista combinada y la capa superior después de renombrar un archivo de una capa inferior.",
+          "Núcleo: agrega un `RUN --mount=type=cache,target=/root/.cache/pip` a una imagen de Python, cambia una dependencia y mide dos reconstrucciones con y sin el cache mount.",
+          "Extensión: en un workflow de CI, construye para `linux/amd64,linux/arm64`, genera un SBOM, falla ante vulnerabilidades HIGH, firma el digest publicado con cosign y verifícalo en un job de despliegue."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two tags, `api:1.5.0` and `api:latest`, show the same digest. A teammate pushes a new build to `latest`. Which of the two now points somewhere else, and what happens to a server that deploys by the old digest?",
+          "Your image is 1.3 GB although the final application is 40 MB. Using what you know about layers, list two likely causes and how to confirm them.",
+          "You add `ARG GIT_SHA` right after `FROM` so the app can print its version. Why did every build get slow, and where should the ARG go?",
+          "Why does a vulnerability scanner need an SBOM or the image's package database, and why is a signature over a tag worthless?"
+        ],
+        "es": [
+          "Dos etiquetas, `api:1.5.0` y `api:latest`, muestran el mismo digest. Un compañero publica un build nuevo en `latest`. ¿Cuál de las dos apunta ahora a otro lugar y qué pasa con un servidor que despliega por el digest antiguo?",
+          "Tu imagen pesa 1,3 GB aunque la aplicación final ocupa 40 MB. Con lo que sabes de capas, menciona dos causas probables y cómo confirmarlas.",
+          "Agregas `ARG GIT_SHA` justo después de `FROM` para que la app pueda mostrar su versión. ¿Por qué todos los builds se volvieron lentos y dónde debería ir el ARG?",
+          "¿Por qué un escáner de vulnerabilidades necesita un SBOM o la base de datos de paquetes de la imagen, y por qué una firma sobre una etiqueta no sirve de nada?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "OCI Images and Content Addressing",
+            "es": "Imágenes OCI y direccionamiento por contenido"
+          },
+          "definition": {
+            "en": "The Open Container Initiative image format stores an image as blobs named by the SHA-256 of their bytes: layer tarballs, a JSON config (command, user, environment, diff_ids) and a manifest listing both. The image digest is the digest of the manifest, so it identifies exact content.",
+            "es": "El formato de imagen de la Open Container Initiative guarda una imagen como blobs nombrados por el SHA-256 de sus bytes: archivos tar de capas, una configuración JSON (comando, usuario, entorno, diff_ids) y un manifiesto que lista ambos. El digest de la imagen es el digest del manifiesto, así que identifica un contenido exacto."
+          }
+        },
+        {
+          "term": {
+            "en": "Union Filesystems and Copy-on-Write",
+            "es": "Sistemas de archivos de unión y copy-on-write"
+          },
+          "definition": {
+            "en": "A union filesystem such as overlayfs presents several read-only layers plus one writable layer as a single directory tree. Lookups go from the top layer down; writing a lower file first copies it up, and deleting one creates a whiteout marker that hides it.",
+            "es": "Un sistema de archivos de unión como overlayfs presenta varias capas de solo lectura más una capa escribible como un solo árbol de directorios. Las búsquedas van de la capa superior hacia abajo; escribir un archivo inferior primero lo copia hacia arriba, y borrarlo crea una marca whiteout que lo oculta."
+          }
+        },
+        {
+          "term": {
+            "en": "BuildKit Caching in Depth",
+            "es": "Caché de BuildKit a fondo"
+          },
+          "definition": {
+            "en": "BuildKit computes a cache key for each step from its parent, its instruction and its inputs: checksums of copied files for COPY and ADD, and ARG and ENV values for RUN. A changed key reruns that step and everything after it; cache mounts persist directories such as package caches across builds.",
+            "es": "BuildKit calcula una clave de caché para cada paso a partir de su padre, su instrucción y sus entradas: checksums de los archivos copiados para COPY y ADD, y valores de ARG y ENV para RUN. Una clave distinta vuelve a ejecutar ese paso y todos los siguientes; los cache mounts conservan directorios como las cachés de paquetes entre builds."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Platform Images",
+            "es": "Imágenes multiplataforma"
+          },
+          "definition": {
+            "en": "A multi-platform image is an image index (manifest list) whose entries point to one manifest per OS, architecture and variant, such as linux/amd64 and linux/arm64/v8. Clients pull the entry that matches their platform; buildx builds all of them natively, by cross-compiling or under QEMU emulation.",
+            "es": "Una imagen multiplataforma es un índice de imagen (manifest list) cuyas entradas apuntan a un manifiesto por sistema operativo, arquitectura y variante, como linux/amd64 y linux/arm64/v8. Los clientes descargan la entrada que coincide con su plataforma; buildx las construye todas de forma nativa, con compilación cruzada o bajo emulación QEMU."
+          }
+        },
+        {
+          "term": {
+            "en": "Supply Chain: SBOMs, Scanning and Signing",
+            "es": "Cadena de suministro: SBOMs, escaneo y firma"
+          },
+          "definition": {
+            "en": "A software bill of materials lists every package and version in an image. Scanners match it against vulnerability advisories so CI can block images above a severity threshold, and tools such as cosign sign the image digest so deploys can verify who built exactly that content.",
+            "es": "Una lista de materiales de software (SBOM) enumera cada paquete y versión de una imagen. Los escáneres la comparan con avisos de vulnerabilidades para que CI pueda bloquear imágenes por encima de un umbral de severidad, y herramientas como cosign firman el digest de la imagen para que los despliegues puedan verificar quién construyó exactamente ese contenido."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OCI Image Format Specification",
+            "es": "Especificación del formato de imagen OCI (en inglés)"
+          },
+          "url": "https://github.com/opencontainers/image-spec/blob/main/spec.md"
+        },
+        {
+          "label": {
+            "en": "Docker docs: OverlayFS storage driver",
+            "es": "Documentación de Docker: el driver de almacenamiento OverlayFS (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Multi-platform builds",
+            "es": "Documentación de Docker: builds multiplataforma (en inglés)"
+          },
+          "url": "https://docs.docker.com/build/building/multi-platform/"
+        },
+        {
+          "label": {
+            "en": "Sigstore docs: Signing containers with cosign",
+            "es": "Documentación de Sigstore: firmar contenedores con cosign (en inglés)"
+          },
+          "url": "https://docs.sigstore.dev/cosign/signing/signing_with_containers/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What exactly is an image digest such as `sha256:4f1c...`?",
+            "es": "¿Qué es exactamente un digest de imagen como `sha256:4f1c...`?"
+          },
+          "options": {
+            "en": [
+              "The SHA-256 hash of the image's manifest bytes",
+              "A random ID the registry assigns on push",
+              "The hash of the newest layer only",
+              "A signature created with the registry's private key"
+            ],
+            "es": [
+              "El hash SHA-256 de los bytes del manifiesto de la imagen",
+              "Un ID aleatorio que el registro asigna al publicar",
+              "El hash solo de la capa más nueva",
+              "Una firma creada con la clave privada del registro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The manifest lists the config and every layer by digest, and the image digest hashes the manifest. Any change anywhere produces a new digest, which is why pulling by digest is reproducible. It is not a signature: anyone can compute it.",
+            "es": "El manifiesto lista la configuración y cada capa por digest, y el digest de la imagen es el hash del manifiesto. Cualquier cambio en cualquier parte produce un digest nuevo, por eso descargar por digest es reproducible. No es una firma: cualquiera puede calcularlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Two images share the same five base layers and differ only in the last one. You push both. How many layers does the registry receive for the second push?",
+            "es": "Dos imágenes comparten las mismas cinco capas base y solo difieren en la última. Publicas ambas. ¿Cuántas capas recibe el registro en el segundo push?"
+          },
+          "options": {
+            "en": [
+              "Six, because each image is stored separately",
+              "One, plus the new config and manifest",
+              "None, because tags deduplicate images",
+              "Five, because only base layers are deduplicated"
+            ],
+            "es": [
+              "Seis, porque cada imagen se guarda por separado",
+              "Una, más la nueva configuración y el nuevo manifiesto",
+              "Ninguna, porque las etiquetas deduplican imágenes",
+              "Cinco, porque solo se deduplican las capas base"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Blobs are stored by digest. The client asks whether each blob exists and skips the ones that do (\"Layer already exists\"), so only the changed layer, the new config and the new manifest are uploaded.",
+            "es": "Los blobs se guardan por digest. El cliente pregunta si cada blob existe y omite los que ya están (\"Layer already exists\"), así que solo se suben la capa que cambió, la configuración nueva y el manifiesto nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "A Dockerfile has `RUN curl -o /tmp/sdk.tgz ...` followed by a separate `RUN rm /tmp/sdk.tgz`. What happens to the image size?",
+            "es": "Un Dockerfile tiene `RUN curl -o /tmp/sdk.tgz ...` seguido de un `RUN rm /tmp/sdk.tgz` aparte. ¿Qué pasa con el tamaño de la imagen?"
+          },
+          "options": {
+            "en": [
+              "It shrinks by the size of the archive",
+              "It stays the same because the rm is skipped",
+              "It still includes the archive, because the rm only adds a whiteout in a new layer",
+              "It doubles, because the file is copied up before deletion"
+            ],
+            "es": [
+              "Se reduce en el tamaño del archivo",
+              "Queda igual porque el rm se omite",
+              "Sigue incluyendo el archivo, porque el rm solo agrega un whiteout en una capa nueva",
+              "Se duplica, porque el archivo se copia hacia arriba antes de borrarlo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Layers are immutable. The delete is recorded as a whiteout that hides the file in the merged view, but the bytes remain in the earlier layer and are pushed and pulled. Download, use and delete in one RUN, or use a multi-stage build.",
+            "es": "Las capas son inmutables. El borrado se registra como un whiteout que oculta el archivo en la vista combinada, pero los bytes siguen en la capa anterior y se suben y descargan. Descarga, usa y borra en un solo RUN, o usa un build multi-etapa."
+          }
+        },
+        {
+          "question": {
+            "en": "A container modifies one byte of a 200 MB file that comes from an image layer. What does overlayfs do?",
+            "es": "Un contenedor modifica un byte de un archivo de 200 MB que viene de una capa de la imagen. ¿Qué hace overlayfs?"
+          },
+          "options": {
+            "en": [
+              "Edits the file in place in the image layer",
+              "Copies the whole 200 MB file into the container's writable layer, then changes it",
+              "Stores only the changed byte as a diff",
+              "Refuses the write because image layers are read-only"
+            ],
+            "es": [
+              "Edita el archivo en su lugar dentro de la capa de la imagen",
+              "Copia el archivo completo de 200 MB a la capa escribible del contenedor y luego lo cambia",
+              "Guarda solo el byte cambiado como diferencia",
+              "Rechaza la escritura porque las capas de la imagen son de solo lectura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Copy-up works on whole files. That is why write-heavy data such as databases belongs in volumes, which bypass the union filesystem, and why the first write to a big file can be slow.",
+            "es": "El copy-up funciona con archivos completos. Por eso los datos con muchas escrituras, como las bases de datos, van en volúmenes, que no pasan por el sistema de archivos de unión, y por eso la primera escritura en un archivo grande puede ser lenta."
+          }
+        },
+        {
+          "question": {
+            "en": "You change only `README.md`, which is not in `.dockerignore`. The Dockerfile has `COPY requirements.txt .`, `RUN pip install -r requirements.txt`, then `COPY . .`. What reruns?",
+            "es": "Cambias solo `README.md`, que no está en `.dockerignore`. El Dockerfile tiene `COPY requirements.txt .`, `RUN pip install -r requirements.txt` y luego `COPY . .`. ¿Qué se vuelve a ejecutar?"
+          },
+          "options": {
+            "en": [
+              "Nothing, README files are ignored by BuildKit",
+              "Everything from FROM onwards",
+              "Only `COPY . .` and the steps after it",
+              "Only `RUN pip install`"
+            ],
+            "es": [
+              "Nada, BuildKit ignora los archivos README",
+              "Todo desde FROM",
+              "Solo `COPY . .` y los pasos posteriores",
+              "Solo `RUN pip install`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "COPY keys on the checksums of the files it copies. `COPY requirements.txt` is unchanged, so the install stays cached; `COPY . .` includes README.md, so it and every later step rerun. Adding README.md to `.dockerignore` would avoid even that.",
+            "es": "COPY usa como clave los checksums de los archivos que copia. `COPY requirements.txt` no cambió, así que la instalación sigue en caché; `COPY . .` incluye README.md, así que ese paso y todos los posteriores se ejecutan de nuevo. Agregar README.md a `.dockerignore` evitaría incluso eso."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt` add over a plain RUN?",
+            "es": "¿Qué agrega `RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt` frente a un RUN normal?"
+          },
+          "options": {
+            "en": [
+              "It makes the step always cached",
+              "It keeps pip's download cache between builds without putting it in the image, so a rerun only downloads new packages",
+              "It stores installed packages in a volume at run time",
+              "It shares the cache with every container started from the image"
+            ],
+            "es": [
+              "Hace que el paso siempre esté en caché",
+              "Conserva la caché de descargas de pip entre builds sin meterla en la imagen, así que una nueva ejecución solo descarga los paquetes nuevos",
+              "Guarda los paquetes instalados en un volumen en tiempo de ejecución",
+              "Comparte la caché con cada contenedor iniciado desde la imagen"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The layer cache and a cache mount are different things. When the step's key changes it still reruns, but the mounted directory survives from previous builds on that builder and never ends up in a layer.",
+            "es": "La caché de capas y un cache mount son cosas distintas. Cuando cambia la clave del paso, igual se vuelve a ejecutar, pero el directorio montado sobrevive de builds anteriores en ese builder y nunca termina en una capa."
+          }
+        },
+        {
+          "question": {
+            "en": "An image built on an Apple Silicon Mac fails on an x86 server with `exec format error`. What is the best fix?",
+            "es": "Una imagen construida en una Mac con Apple Silicon falla en un servidor x86 con `exec format error`. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Add `--privileged` to `docker run`",
+              "Rebuild with `docker buildx build --platform linux/amd64,linux/arm64` so the tag becomes an image index",
+              "Change the base image to `alpine`",
+              "Set `ENTRYPOINT` to `/bin/sh`"
+            ],
+            "es": [
+              "Agregar `--privileged` a `docker run`",
+              "Reconstruir con `docker buildx build --platform linux/amd64,linux/arm64` para que la etiqueta sea un índice de imagen",
+              "Cambiar la imagen base a `alpine`",
+              "Poner `ENTRYPOINT` en `/bin/sh`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The binaries in the image are arm64 and the server's CPU cannot execute them. A multi-platform build publishes one manifest per architecture behind the same tag, and each host pulls the one it can run.",
+            "es": "Los binarios de la imagen son arm64 y la CPU del servidor no puede ejecutarlos. Un build multiplataforma publica un manifiesto por arquitectura detrás de la misma etiqueta, y cada host descarga el que puede ejecutar."
+          }
+        },
+        {
+          "question": {
+            "en": "Which deployment policy actually protects you from a tampered or swapped image?",
+            "es": "¿Qué política de despliegue te protege de verdad contra una imagen alterada o reemplazada?"
+          },
+          "options": {
+            "en": [
+              "Only deploy tags that match semantic versioning",
+              "Only deploy images whose scan shows no CRITICAL findings",
+              "Only deploy by digest, and only digests with a valid signature from your CI identity",
+              "Only deploy images pulled from Docker Hub"
+            ],
+            "es": [
+              "Desplegar solo etiquetas que sigan versionado semántico",
+              "Desplegar solo imágenes cuyo escaneo no muestre hallazgos CRITICAL",
+              "Desplegar solo por digest, y solo digests con una firma válida de la identidad de tu CI",
+              "Desplegar solo imágenes descargadas de Docker Hub"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Tag naming and scans say nothing about who built the image. A signature over the digest, verified at deploy time (for example by an admission policy), proves the exact content came from your pipeline.",
+            "es": "El nombre de una etiqueta y los escaneos no dicen nada de quién construyó la imagen. Una firma sobre el digest, verificada al desplegar (por ejemplo con una política de admisión), demuestra que ese contenido exacto salió de tu pipeline."
+          }
+        }
+      ]
+    },
+    "dk-networking-storage": {
+      "minutes": 105,
+      "prerequisites": [
+        "dk-compose",
+        "net-ip"
+      ],
+      "whyItMatters": {
+        "en": "Most container outages that are not code bugs are networking or storage bugs: a service that cannot reach another, a port that answers on the laptop but not on the server, requests that hang only when responses are large, a database that lost its data on upgrade, or a backup that turns out to be unusable on the day you need it. The Compose module showed you what to type. This module shows what Docker builds underneath (bridges, NAT rules, a DNS server, overlay tunnels, mounts) so you can debug those failures instead of guessing, and so your data survives mistakes.",
+        "es": "La mayoría de las caídas de contenedores que no son errores de código son errores de red o de almacenamiento: un servicio que no llega a otro, un puerto que responde en la laptop pero no en el servidor, solicitudes que se cuelgan solo cuando las respuestas son grandes, una base de datos que perdió sus datos al actualizarse, o una copia de seguridad que resulta inútil justo el día que la necesitas. El módulo de Compose te mostró qué escribir. Este módulo muestra qué construye Docker por debajo (bridges, reglas NAT, un servidor DNS, túneles overlay, montajes) para que puedas depurar esas fallas en vez de adivinar, y para que tus datos sobrevivan a los errores."
+      },
+      "objectives": {
+        "en": [
+          "Trace a packet from the internet to a container and back through the bridge, the veth pair and the DNAT and MASQUERADE rules that `-p` creates.",
+          "Explain how Docker's embedded DNS at 127.0.0.11 scopes names to networks, returns all replicas for an alias, and why clients that cache DNS forever break after redeploys.",
+          "Choose between bridge, host, none, macvlan and overlay networks, and diagnose MTU problems caused by VXLAN encapsulation.",
+          "Predict what a container sees through a named volume, a bind mount and a read-only mount, and fix permission errors caused by mismatched UIDs.",
+          "Design a backup plan with consistent copies, a retention schedule and RPO/RTO targets, and prove it with restore tests."
+        ],
+        "es": [
+          "Seguir un paquete desde internet hasta un contenedor y de vuelta, pasando por el bridge, el par veth y las reglas DNAT y MASQUERADE que crea `-p`.",
+          "Explicar cómo el DNS integrado de Docker en 127.0.0.11 limita los nombres a cada red, devuelve todas las réplicas de un alias, y por qué los clientes que guardan el DNS para siempre fallan después de un redespliegue.",
+          "Elegir entre las redes bridge, host, none, macvlan y overlay, y diagnosticar problemas de MTU causados por el encapsulamiento VXLAN.",
+          "Predecir qué ve un contenedor a través de un volumen con nombre, un bind mount y un montaje de solo lectura, y corregir errores de permisos causados por UID que no coinciden.",
+          "Diseñar un plan de copias de seguridad con copias consistentes, un calendario de retención y metas de RPO/RTO, y comprobarlo con pruebas de restauración."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Compose networks, volumes and service names (Multi-Container Apps)",
+          "IP addresses, subnets, ports and NAT (Computer Networks)"
+        ],
+        "es": [
+          "Redes, volúmenes y nombres de servicio en Compose (Apps con varios contenedores)",
+          "Direcciones IP, subredes, puertos y NAT (Redes de computadoras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Each bridge network is a Linux bridge with its own subnet. A container gets one end of a veth pair as `eth0`; `-p` adds a DNAT rule from a host port to the container's IP, and outbound traffic is MASQUERADEd behind the host's address.",
+          "On user-defined networks Docker runs a DNS server at 127.0.0.11 that answers container and service names only for networks the caller is on, returns every replica's IP for a shared name or alias, and forwards other names to the host's resolvers.",
+          "`host` removes network isolation and NAT, `none` removes networking, `macvlan` gives a container its own address on the LAN, and `overlay` spans hosts with VXLAN, whose 50 bytes of overhead lower the usable MTU to 1450 on a 1500-byte link.",
+          "A new, empty named volume is pre-filled with the image's files at the mount path; a bind mount hides them and shows the host folder as is. Permissions are checked by numeric UID, so the container user must match the owner of what it writes.",
+          "Back up databases with their own tools or a crash-consistent snapshot, never by copying live files; keep a retention schedule; and measure RPO and RTO with regular restore drills, keeping one copy off-site."
+        ],
+        "es": [
+          "Cada red bridge es un bridge de Linux con su propia subred. Un contenedor recibe un extremo de un par veth como `eth0`; `-p` agrega una regla DNAT desde un puerto del host hacia la IP del contenedor, y el tráfico de salida se enmascara (MASQUERADE) detrás de la dirección del host.",
+          "En las redes definidas por el usuario, Docker ejecuta un servidor DNS en 127.0.0.11 que responde nombres de contenedores y servicios solo para las redes en las que está quien pregunta, devuelve la IP de cada réplica para un nombre o alias compartido y reenvía los demás nombres a los resolvers del host.",
+          "`host` quita el aislamiento de red y el NAT, `none` quita la red, `macvlan` le da al contenedor su propia dirección en la LAN y `overlay` abarca varios hosts con VXLAN, cuyos 50 bytes de sobrecosto bajan la MTU útil a 1450 en un enlace de 1500 bytes.",
+          "Un volumen con nombre nuevo y vacío se llena con los archivos de la imagen en la ruta de montaje; un bind mount los oculta y muestra la carpeta del host tal cual. Los permisos se verifican por UID numérico, así que el usuario del contenedor debe coincidir con el dueño de lo que escribe.",
+          "Respalda las bases de datos con sus propias herramientas o con una instantánea consistente ante caídas, nunca copiando archivos en uso; mantén un calendario de retención; y mide el RPO y el RTO con simulacros de restauración periódicos, guardando una copia fuera del sitio."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Publishing a database with `-p 5432:5432` on a server. It is now reachable from the internet, and Docker's iptables rules can bypass host firewalls such as ufw; bind to `127.0.0.1:5432:5432` or do not publish at all.",
+          "A reverse proxy that resolves upstream names once at startup. After the upstream containers are recreated with new IPs, it keeps sending traffic to addresses that no longer exist.",
+          "Bind-mounting an empty host folder over a path where the image ships files (for example a default config). The files seem to vanish, because the mount hides them.",
+          "Backing up a running database with `tar` or `cp` of its data directory and never testing a restore. The copy can mix pages from different moments and fail to start."
+        ],
+        "es": [
+          "Publicar una base de datos con `-p 5432:5432` en un servidor. Ahora es accesible desde internet, y las reglas de iptables de Docker pueden saltarse firewalls del host como ufw; usa `127.0.0.1:5432:5432` o no la publiques.",
+          "Un proxy inverso que resuelve los nombres de los upstream una sola vez al arrancar. Cuando los contenedores upstream se recrean con IP nuevas, sigue enviando tráfico a direcciones que ya no existen.",
+          "Montar con bind mount una carpeta vacía del host sobre una ruta donde la imagen trae archivos (por ejemplo una configuración por defecto). Los archivos parecen desaparecer porque el montaje los oculta.",
+          "Respaldar una base de datos en ejecución con `tar` o `cp` de su directorio de datos y nunca probar una restauración. La copia puede mezclar páginas de distintos momentos y no arrancar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: start two containers on a user-defined network, run `docker network inspect`, then inside one run `cat /etc/resolv.conf` and `getent hosts <other>`. Repeat on the default bridge and explain the difference.",
+          "Core: on a Linux host, publish a port and find the DNAT rule Docker created with `sudo iptables -t nat -L DOCKER -n`. Then publish on `127.0.0.1` only and check what changed.",
+          "Core: run three replicas behind one network alias, query the alias repeatedly with `nslookup`, then recreate the replicas and show how a client that cached the first answer fails.",
+          "Core: reproduce a `Permission denied` on a bind mount with a non-root container user, then fix it two ways: by changing the host folder's owner and by running with `--user` matching its UID.",
+          "Stretch: write a backup script for a Postgres container that runs `pg_dump`, keeps 7 daily and 4 weekly files, copies them off the host, and runs a weekly restore test into a scratch container that checks row counts."
+        ],
+        "es": [
+          "Calentamiento: inicia dos contenedores en una red definida por el usuario, ejecuta `docker network inspect` y luego, dentro de uno, ejecuta `cat /etc/resolv.conf` y `getent hosts <otro>`. Repite en el bridge por defecto y explica la diferencia.",
+          "Núcleo: en un host Linux, publica un puerto y encuentra la regla DNAT que creó Docker con `sudo iptables -t nat -L DOCKER -n`. Luego publica solo en `127.0.0.1` y revisa qué cambió.",
+          "Núcleo: ejecuta tres réplicas detrás de un alias de red, consulta el alias varias veces con `nslookup`, luego recrea las réplicas y muestra cómo falla un cliente que guardó la primera respuesta.",
+          "Núcleo: reproduce un `Permission denied` en un bind mount con un usuario no root en el contenedor, y luego corrígelo de dos formas: cambiando el dueño de la carpeta del host y ejecutando con `--user` igual a su UID.",
+          "Extensión: escribe un script de respaldo para un contenedor de Postgres que ejecute `pg_dump`, conserve 7 archivos diarios y 4 semanales, los copie fuera del host y haga una prueba de restauración semanal en un contenedor temporal que verifique la cantidad de filas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A request from the internet reaches `host:8080`. Name, in order, the pieces it passes through to reach a process listening on port 80 in a container, and say which one rewrites the destination.",
+          "After a deploy, nginx in front of your API returns 502 errors until you restart nginx. What happened, and how do you fix it permanently?",
+          "Small API responses work across a multi-host overlay network but large ones hang. What is the likely cause and the fix?",
+          "Why is `tar` of `/var/lib/postgresql/data` while Postgres runs a risky backup, and what are two safe alternatives?"
+        ],
+        "es": [
+          "Una solicitud desde internet llega a `host:8080`. Nombra, en orden, las piezas por las que pasa hasta llegar a un proceso que escucha en el puerto 80 dentro de un contenedor, y di cuál reescribe el destino.",
+          "Después de un despliegue, el nginx que está delante de tu API devuelve errores 502 hasta que reinicias nginx. ¿Qué pasó y cómo lo arreglas de forma permanente?",
+          "Las respuestas pequeñas de la API funcionan a través de una red overlay entre varios hosts, pero las grandes se cuelgan. ¿Cuál es la causa probable y la solución?",
+          "¿Por qué hacer `tar` de `/var/lib/postgresql/data` mientras Postgres está en ejecución es un respaldo riesgoso, y cuáles son dos alternativas seguras?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Bridge Networks, veth Pairs and NAT",
+            "es": "Redes bridge, pares veth y NAT"
+          },
+          "definition": {
+            "en": "A bridge network is a virtual switch on the host with its own subnet. Each container is plugged in through a veth pair (one end is the container's `eth0`), and Docker writes iptables rules: DNAT for published ports and MASQUERADE so outbound traffic leaves with the host's address.",
+            "es": "Una red bridge es un switch virtual en el host con su propia subred. Cada contenedor se conecta mediante un par veth (un extremo es el `eth0` del contenedor), y Docker escribe reglas de iptables: DNAT para los puertos publicados y MASQUERADE para que el tráfico de salida use la dirección del host."
+          }
+        },
+        {
+          "term": {
+            "en": "Embedded DNS and Service Discovery",
+            "es": "DNS integrado y descubrimiento de servicios"
+          },
+          "definition": {
+            "en": "On user-defined networks each container uses Docker's embedded DNS server at 127.0.0.11. It resolves container names, Compose service names and network aliases visible on the caller's networks, returns all IPs for a name shared by replicas, and forwards other queries upstream.",
+            "es": "En las redes definidas por el usuario cada contenedor usa el servidor DNS integrado de Docker en 127.0.0.11. Resuelve nombres de contenedores, nombres de servicios de Compose y alias de red visibles en las redes de quien pregunta, devuelve todas las IP de un nombre compartido por réplicas y reenvía las demás consultas hacia afuera."
+          }
+        },
+        {
+          "term": {
+            "en": "Network Drivers: Host, None, Macvlan and Overlay",
+            "es": "Drivers de red: host, none, macvlan y overlay"
+          },
+          "definition": {
+            "en": "Network drivers decide how a container connects: bridge (private subnet with NAT), host (shares the host's network stack), none (loopback only), macvlan (its own MAC and IP on the physical LAN) and overlay (one virtual network across several hosts, tunnelled with VXLAN over UDP 4789).",
+            "es": "Los drivers de red deciden cómo se conecta un contenedor: bridge (subred privada con NAT), host (comparte la pila de red del host), none (solo loopback), macvlan (su propia MAC e IP en la LAN física) y overlay (una red virtual entre varios hosts, tunelizada con VXLAN sobre UDP 4789)."
+          }
+        },
+        {
+          "term": {
+            "en": "Volumes, Bind Mounts and Permissions",
+            "es": "Volúmenes, bind mounts y permisos"
+          },
+          "definition": {
+            "en": "A named volume is storage managed by Docker that is pre-filled from the image when first mounted empty; a bind mount shows a host path exactly as it is and hides the image's files there. Access is checked by numeric UID and GID, and `:ro` makes a mount read-only even for root.",
+            "es": "Un volumen con nombre es almacenamiento gestionado por Docker que se llena desde la imagen cuando se monta vacío por primera vez; un bind mount muestra una ruta del host tal cual y oculta los archivos de la imagen en ese lugar. El acceso se verifica por UID y GID numéricos, y `:ro` hace que un montaje sea de solo lectura incluso para root."
+          }
+        },
+        {
+          "term": {
+            "en": "Backups, Restores and Data Safety",
+            "es": "Copias de seguridad, restauraciones y seguridad de los datos"
+          },
+          "definition": {
+            "en": "A backup plan defines how copies are made consistently (dumps, snapshots, WAL archiving), how long they are kept (retention), how much data may be lost (recovery point objective, RPO) and how fast service must return (recovery time objective, RTO), proven by regular restore tests and an off-site copy.",
+            "es": "Un plan de copias de seguridad define cómo se hacen copias consistentes (volcados, instantáneas, archivado de WAL), cuánto tiempo se guardan (retención), cuántos datos se pueden perder (objetivo de punto de recuperación, RPO) y qué tan rápido debe volver el servicio (objetivo de tiempo de recuperación, RTO), comprobado con pruebas de restauración periódicas y una copia fuera del sitio."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Docker docs: Networking overview",
+            "es": "Documentación de Docker: introducción a las redes (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/network/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Packet filtering and firewalls",
+            "es": "Documentación de Docker: filtrado de paquetes y firewalls (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Volumes (including back up and restore)",
+            "es": "Documentación de Docker: volúmenes (incluye respaldo y restauración, en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/storage/volumes/"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Backup and Restore",
+            "es": "Documentación de PostgreSQL: respaldo y restauración (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/backup.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `docker run -p 8080:80 nginx` add on a Linux host so that traffic reaches the container?",
+            "es": "¿Qué agrega `docker run -p 8080:80 nginx` en un host Linux para que el tráfico llegue al contenedor?"
+          },
+          "options": {
+            "en": [
+              "A DNAT rule that rewrites host port 8080 to the container's IP on port 80",
+              "A second network card for the container",
+              "A process that copies bytes between two sockets for every packet, with no kernel rules",
+              "An entry in /etc/hosts mapping nginx to 8080"
+            ],
+            "es": [
+              "Una regla DNAT que reescribe el puerto 8080 del host a la IP del contenedor en el puerto 80",
+              "Una segunda tarjeta de red para el contenedor",
+              "Un proceso que copia bytes entre dos sockets por cada paquete, sin reglas del kernel",
+              "Una entrada en /etc/hosts que relaciona nginx con 8080"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Port publishing is NAT in the kernel's nat table (Docker also runs a small `docker-proxy` for some cases such as connections from the host itself). The container only ever sees traffic on port 80.",
+            "es": "Publicar un puerto es NAT en la tabla nat del kernel (Docker también ejecuta un pequeño `docker-proxy` para algunos casos, como las conexiones desde el propio host). El contenedor solo ve tráfico en el puerto 80."
+          }
+        },
+        {
+          "question": {
+            "en": "A container on the default `bridge` network cannot reach another container by name, but it can by IP. Why?",
+            "es": "Un contenedor en la red `bridge` por defecto no puede llegar a otro contenedor por nombre, pero sí por IP. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The other container has no published ports",
+              "The default bridge has no embedded DNS; name resolution only works on user-defined networks",
+              "Container names are case sensitive",
+              "DNS only works for containers started with --privileged"
+            ],
+            "es": [
+              "El otro contenedor no tiene puertos publicados",
+              "El bridge por defecto no tiene DNS integrado; la resolución de nombres solo funciona en redes definidas por el usuario",
+              "Los nombres de contenedores distinguen mayúsculas",
+              "El DNS solo funciona en contenedores iniciados con --privileged"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Create a network (`docker network create app`) or use Compose, which creates one per project; then names and aliases resolve through 127.0.0.11.",
+            "es": "Crea una red (`docker network create app`) o usa Compose, que crea una por proyecto; así los nombres y alias se resuelven a través de 127.0.0.11."
+          }
+        },
+        {
+          "question": {
+            "en": "Three containers share the network alias `search`. What does a DNS query for `search` from another container on that network return?",
+            "es": "Tres contenedores comparten el alias de red `search`. ¿Qué devuelve una consulta DNS de `search` desde otro contenedor de esa red?"
+          },
+          "options": {
+            "en": [
+              "Only the oldest container's IP",
+              "An error, because aliases must be unique",
+              "The IPs of all three containers, so clients can spread their connections",
+              "The host's IP"
+            ],
+            "es": [
+              "Solo la IP del contenedor más antiguo",
+              "Un error, porque los alias deben ser únicos",
+              "Las IP de los tres contenedores, para que los clientes repartan sus conexiones",
+              "La IP del host"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is DNS round robin. It only balances if clients re-resolve and use different answers; a client that resolves once and caches forever keeps hitting one replica, even after it is gone.",
+            "es": "Es DNS round robin. Solo reparte la carga si los clientes vuelven a resolver y usan respuestas distintas; un cliente que resuelve una vez y lo guarda para siempre sigue usando una sola réplica, incluso cuando ya no existe."
+          }
+        },
+        {
+          "question": {
+            "en": "Two services run with `--network host` and both listen on port 8080. What happens to the second one?",
+            "es": "Dos servicios corren con `--network host` y ambos escuchan en el puerto 8080. ¿Qué le pasa al segundo?"
+          },
+          "options": {
+            "en": [
+              "Docker remaps it to a random port",
+              "It fails with \"address already in use\" because both share the host's network stack",
+              "Both work because each container has its own port space",
+              "The first one is stopped automatically"
+            ],
+            "es": [
+              "Docker lo reasigna a un puerto aleatorio",
+              "Falla con \"address already in use\" porque ambos comparten la pila de red del host",
+              "Ambos funcionan porque cada contenedor tiene su propio espacio de puertos",
+              "El primero se detiene automáticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Host networking skips the network namespace, so there is no NAT and no separate port space. `-p` flags are ignored, and port conflicts are your problem.",
+            "es": "La red host no usa un namespace de red propio, así que no hay NAT ni un espacio de puertos separado. Las opciones `-p` se ignoran, y los conflictos de puertos son problema tuyo."
+          }
+        },
+        {
+          "question": {
+            "en": "On a network with a 1500-byte MTU, what is the largest packet a container on a VXLAN overlay can send without fragmentation?",
+            "es": "En una red con MTU de 1500 bytes, ¿cuál es el paquete más grande que puede enviar un contenedor en una overlay VXLAN sin fragmentación?"
+          },
+          "options": {
+            "en": [
+              "1500 bytes",
+              "1472 bytes",
+              "1450 bytes",
+              "1400 bytes"
+            ],
+            "es": [
+              "1500 bytes",
+              "1472 bytes",
+              "1450 bytes",
+              "1400 bytes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "VXLAN wraps the container's frame (14 bytes of inner Ethernet) in VXLAN (8), UDP (8) and IPv4 (20) headers: 50 bytes, leaving 1450. 1472 is the largest ping payload on a plain 1500-byte link (1500 minus 28 bytes of IP and ICMP headers).",
+            "es": "VXLAN envuelve la trama del contenedor (14 bytes de Ethernet interno) con encabezados VXLAN (8), UDP (8) e IPv4 (20): 50 bytes, así que quedan 1450. 1472 es el payload de ping más grande en un enlace normal de 1500 bytes (1500 menos 28 bytes de encabezados IP e ICMP)."
+          }
+        },
+        {
+          "question": {
+            "en": "The image has files in `/usr/share/nginx/html`. You run it with `-v ./empty:/usr/share/nginx/html` (an empty host folder). What does nginx serve?",
+            "es": "La imagen tiene archivos en `/usr/share/nginx/html`. La ejecutas con `-v ./empty:/usr/share/nginx/html` (una carpeta vacía del host). ¿Qué sirve nginx?"
+          },
+          "options": {
+            "en": [
+              "The image's files, copied into the host folder",
+              "Nothing: the bind mount hides the image's files",
+              "The image's files, because bind mounts are read-only",
+              "A merge of both folders"
+            ],
+            "es": [
+              "Los archivos de la imagen, copiados a la carpeta del host",
+              "Nada: el bind mount oculta los archivos de la imagen",
+              "Los archivos de la imagen, porque los bind mounts son de solo lectura",
+              "Una mezcla de ambas carpetas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only an empty named volume is pre-populated from the image. A bind mount shows the host folder exactly as it is, covering whatever the image had at that path.",
+            "es": "Solo un volumen con nombre vacío se llena desde la imagen. Un bind mount muestra la carpeta del host exactamente como está y tapa lo que la imagen tenía en esa ruta."
+          }
+        },
+        {
+          "question": {
+            "en": "A container running as `USER 1000` gets `Permission denied` writing to a bind-mounted folder owned by root on the host. Which fix is correct?",
+            "es": "Un contenedor que corre como `USER 1000` recibe `Permission denied` al escribir en una carpeta montada con bind mount cuyo dueño en el host es root. ¿Qué solución es correcta?"
+          },
+          "options": {
+            "en": [
+              "Create a user with the same name inside the image",
+              "Change the folder's owner on the host to UID 1000 (or run the container with --user matching the folder's owner)",
+              "Add EXPOSE for the folder",
+              "Run `chmod` inside the container as user 1000"
+            ],
+            "es": [
+              "Crear un usuario con el mismo nombre dentro de la imagen",
+              "Cambiar el dueño de la carpeta en el host al UID 1000 (o ejecutar el contenedor con --user igual al dueño de la carpeta)",
+              "Agregar EXPOSE para la carpeta",
+              "Ejecutar `chmod` dentro del contenedor como el usuario 1000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The kernel compares numbers, not user names, and the container shares the host's UIDs unless user namespaces are used. User 1000 cannot chmod a folder it does not own.",
+            "es": "El kernel compara números, no nombres de usuario, y el contenedor comparte los UID del host salvo que se usen namespaces de usuario. El usuario 1000 no puede hacer chmod a una carpeta que no le pertenece."
+          }
+        },
+        {
+          "question": {
+            "en": "Your database must lose at most 15 minutes of data and be back within an hour. Which statement about RPO and RTO is right?",
+            "es": "Tu base de datos puede perder como máximo 15 minutos de datos y debe volver en menos de una hora. ¿Qué afirmación sobre RPO y RTO es correcta?"
+          },
+          "options": {
+            "en": [
+              "Nightly dumps satisfy the RPO as long as they are kept for 30 days",
+              "The RPO is 15 minutes, so you need backups or WAL archiving at least that often; the RTO of one hour must be proven by timing real restores",
+              "RTO is how often backups run and RPO is how long restores take",
+              "Keeping three copies guarantees both targets"
+            ],
+            "es": [
+              "Los volcados nocturnos cumplen el RPO siempre que se guarden 30 días",
+              "El RPO es 15 minutos, así que necesitas respaldos o archivado de WAL al menos con esa frecuencia; el RTO de una hora se debe comprobar midiendo restauraciones reales",
+              "El RTO es cada cuánto se hacen respaldos y el RPO es cuánto tardan las restauraciones",
+              "Tener tres copias garantiza ambas metas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "RPO (recovery point objective) bounds data loss and is set by backup frequency; RTO (recovery time objective) bounds downtime and is only known if you rehearse restores. Retention and the 3-2-1 rule protect against other failures but do not set either number.",
+            "es": "El RPO (objetivo de punto de recuperación) limita la pérdida de datos y depende de la frecuencia de respaldo; el RTO (objetivo de tiempo de recuperación) limita el tiempo de caída y solo se conoce si ensayas restauraciones. La retención y la regla 3-2-1 protegen contra otras fallas, pero no fijan ninguno de los dos números."
+          }
+        }
+      ]
+    },
+    "dk-container-internals": {
+      "minutes": 110,
+      "prerequisites": [
+        "dk-containers",
+        "dk-networking-storage"
+      ],
+      "whyItMatters": {
+        "en": "\"A container is a lightweight VM\" is the most common wrong mental model in this field, and it leads to real mistakes: running untrusted code in a plain container, giving `--privileged` to make an error go away, or not understanding why an app was killed with exit code 137. A container is an ordinary Linux process that the kernel has wrapped in namespaces, cgroups, capabilities and a seccomp filter. Once you can see those pieces you can read `docker inspect`, debug OOM kills and CPU throttling, harden containers properly, and choose a stronger sandbox when the code you run is not your own.",
+        "es": "\"Un contenedor es una VM liviana\" es el modelo mental equivocado más común en este campo, y lleva a errores reales: ejecutar código no confiable en un contenedor común, dar `--privileged` para que desaparezca un error, o no entender por qué una app terminó con el código de salida 137. Un contenedor es un proceso normal de Linux que el kernel envolvió en namespaces, cgroups, capabilities y un filtro seccomp. Cuando puedes ver esas piezas, puedes leer `docker inspect`, depurar OOM kills y throttling de CPU, endurecer los contenedores como corresponde y elegir un sandbox más fuerte cuando el código que ejecutas no es tuyo."
+      },
+      "objectives": {
+        "en": [
+          "Name the Linux namespaces a container uses, map container PIDs to host PIDs, and explain the signal and reaping duties of PID 1.",
+          "Translate `--memory`, `--cpus` and `--pids-limit` into cgroup v2 files, and predict OOM kills, CPU throttling and fork failures.",
+          "Decide which capabilities an operation needs, harden a container with `--cap-drop ALL` plus specific `--cap-add`, and explain what seccomp and `--privileged` change.",
+          "Read a uid_map, convert container UIDs to host UIDs, and weigh the security benefits and trade-offs of rootless containers.",
+          "Describe the path from `docker run` through dockerd, containerd, the shim and runc, and choose between runc, gVisor, microVMs and VMs for a given threat model."
+        ],
+        "es": [
+          "Nombrar los namespaces de Linux que usa un contenedor, relacionar los PID del contenedor con los PID del host y explicar las responsabilidades de señales y recolección del PID 1.",
+          "Traducir `--memory`, `--cpus` y `--pids-limit` a archivos de cgroup v2, y predecir OOM kills, throttling de CPU y fallas de fork.",
+          "Decidir qué capabilities necesita una operación, endurecer un contenedor con `--cap-drop ALL` más `--cap-add` específicos y explicar qué cambian seccomp y `--privileged`.",
+          "Leer un uid_map, convertir UID del contenedor a UID del host y evaluar los beneficios de seguridad y las desventajas de los contenedores rootless.",
+          "Describir el camino desde `docker run` pasando por dockerd, containerd, el shim y runc, y elegir entre runc, gVisor, microVMs y VMs según el modelo de amenazas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Processes, PIDs, signals and file permissions in Linux (Command Line & Linux)",
+          "Running containers with resource flags and reading exit codes (Containers and Images)"
+        ],
+        "es": [
+          "Procesos, PID, señales y permisos de archivos en Linux (Línea de comandos y Linux)",
+          "Ejecutar contenedores con opciones de recursos y leer códigos de salida (Contenedores e imágenes)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Namespaces control what a process can see: its own PID numbers (the app is PID 1), mount table, network stack, hostname, IPC and optionally user IDs. The host still sees the same process with a normal PID.",
+          "cgroups control how much a process can use. Exceeding `memory.max` triggers the OOM killer (exit 137, OOMKilled=true); `cpu.max` throttles instead of failing; `pids.max` stops fork bombs.",
+          "Root inside a container is not all-powerful: Docker keeps only 14 capabilities by default, and the default seccomp profile blocks dangerous syscalls such as `mount` or `reboot` unless the matching capability is granted. `--privileged` removes all of that.",
+          "User namespaces map container UIDs to an unprivileged host range, so root inside is an ordinary user outside. Rootless mode runs the whole engine that way, at the cost of some networking and storage features.",
+          "`docker run` goes CLI to dockerd to containerd to a shim to runc, which sets everything up, execs your process and exits. All runc containers share the host kernel; gVisor and microVMs such as Kata or Firecracker add a kernel boundary for untrusted code."
+        ],
+        "es": [
+          "Los namespaces controlan qué puede ver un proceso: sus propios números de PID (la app es el PID 1), su tabla de montajes, su pila de red, su nombre de host, IPC y opcionalmente los ID de usuario. El host sigue viendo el mismo proceso con un PID normal.",
+          "Los cgroups controlan cuánto puede usar un proceso. Superar `memory.max` activa el OOM killer (salida 137, OOMKilled=true); `cpu.max` frena en lugar de fallar; `pids.max` detiene las fork bombs.",
+          "Root dentro de un contenedor no lo puede todo: Docker conserva solo 14 capabilities por defecto, y el perfil seccomp por defecto bloquea syscalls peligrosas como `mount` o `reboot` salvo que se otorgue la capability correspondiente. `--privileged` elimina todo eso.",
+          "Los namespaces de usuario relacionan los UID del contenedor con un rango sin privilegios en el host, así que root adentro es un usuario común afuera. El modo rootless ejecuta todo el motor de esa forma, a cambio de algunas funciones de red y almacenamiento.",
+          "`docker run` pasa del CLI a dockerd, a containerd, a un shim y a runc, que prepara todo, ejecuta tu proceso y termina. Todos los contenedores runc comparten el kernel del host; gVisor y las microVMs como Kata o Firecracker agregan una frontera de kernel para el código no confiable."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using `--privileged` to fix a permission error. It grants every capability, disables seccomp and exposes host devices; find the one capability or device the app needs instead.",
+          "A shell script or an app without signal handling as PID 1. `docker stop` waits 10 seconds and then kills it, and orphaned child processes pile up as zombies; use exec-form CMD and `--init`.",
+          "Sizing a runtime's heap or worker count from the host's RAM and CPU count instead of the container's limits, so the app is OOM-killed or throttled under load.",
+          "Adding developers to the `docker` group on shared machines. Anyone who can talk to a rootful Docker daemon can mount the host's root filesystem; it is root access."
+        ],
+        "es": [
+          "Usar `--privileged` para arreglar un error de permisos. Otorga todas las capabilities, desactiva seccomp y expone los dispositivos del host; busca en cambio la capability o el dispositivo que la app necesita.",
+          "Un script de shell o una app sin manejo de señales como PID 1. `docker stop` espera 10 segundos y luego lo mata, y los procesos hijos huérfanos se acumulan como zombis; usa CMD en forma exec y `--init`.",
+          "Dimensionar el heap de un runtime o la cantidad de workers según la RAM y las CPU del host en lugar de los límites del contenedor, de modo que la app muere por OOM o sufre throttling con carga.",
+          "Agregar desarrolladores al grupo `docker` en máquinas compartidas. Cualquiera que pueda hablar con un daemon de Docker rootful puede montar el sistema de archivos raíz del host; es acceso de root."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: start a container, find its host PID with `docker inspect -f '{{.State.Pid}}'`, then compare `ps` on the host with `ps` inside, and list its namespaces with `sudo lsns -p <pid>`.",
+          "Core: run a container with `--memory 64m` and a command that allocates more, read the exit code and `docker inspect` OOMKilled field, then repeat with `--cpus 0.5` and a busy loop while watching `cpu.stat`.",
+          "Core: run `alpine` with `--cap-drop ALL` and try `ping`, `chown` and binding port 80 as root; add back only the capabilities each one needs and record which flag fixed what.",
+          "Core: extend the uid_map model from the examples to also map GIDs, and print how files owned by host UIDs 1000, 100000 and 0 appear inside the container.",
+          "Stretch: install rootless Docker or Podman, run a web server in it, and compare `ps -o user` on the host, published ports below 1024 and container start time with the rootful engine."
+        ],
+        "es": [
+          "Calentamiento: inicia un contenedor, encuentra su PID en el host con `docker inspect -f '{{.State.Pid}}'`, compara `ps` en el host con `ps` adentro y lista sus namespaces con `sudo lsns -p <pid>`.",
+          "Núcleo: ejecuta un contenedor con `--memory 64m` y un comando que reserve más memoria, lee el código de salida y el campo OOMKilled de `docker inspect`, y luego repite con `--cpus 0.5` y un bucle ocupado mientras observas `cpu.stat`.",
+          "Núcleo: ejecuta `alpine` con `--cap-drop ALL` e intenta `ping`, `chown` y escuchar en el puerto 80 como root; agrega solo las capabilities que necesita cada operación y anota qué opción arregló qué.",
+          "Núcleo: amplía el modelo de uid_map de los ejemplos para relacionar también los GID, e imprime cómo se ven dentro del contenedor los archivos cuyos dueños en el host son los UID 1000, 100000 y 0.",
+          "Extensión: instala Docker rootless o Podman, ejecuta un servidor web y compara `ps -o user` en el host, los puertos publicados menores que 1024 y el tiempo de arranque del contenedor con el motor rootful."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A teammate says containers are \"small VMs\". Using namespaces and cgroups, explain what a container actually is and what it shares with the host.",
+          "A Java service in a container with `--memory 1g` exits with code 137 under load. What happened, how do you confirm it, and what are two ways to fix it?",
+          "Why is `--cap-drop ALL --cap-add NET_BIND_SERVICE` safer than the default, and why is `--privileged` dangerous even for a trusted image?",
+          "When would you run a workload in gVisor or a Firecracker microVM instead of a normal runc container?"
+        ],
+        "es": [
+          "Un compañero dice que los contenedores son \"VMs pequeñas\". Usando namespaces y cgroups, explica qué es realmente un contenedor y qué comparte con el host.",
+          "Un servicio Java en un contenedor con `--memory 1g` termina con código 137 bajo carga. ¿Qué pasó, cómo lo confirmas y cuáles son dos formas de arreglarlo?",
+          "¿Por qué `--cap-drop ALL --cap-add NET_BIND_SERVICE` es más seguro que la configuración por defecto, y por qué `--privileged` es peligroso incluso con una imagen confiable?",
+          "¿Cuándo ejecutarías una carga de trabajo en gVisor o en una microVM Firecracker en lugar de un contenedor runc normal?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Namespaces",
+            "es": "Namespaces"
+          },
+          "definition": {
+            "en": "A Linux namespace wraps one global resource so a process sees its own private copy: PID (process numbers), mount (filesystem tree), network (interfaces, ports, routes), UTS (hostname), IPC, user (UID/GID mapping) and cgroup. A container is a process started in a new set of them.",
+            "es": "Un namespace de Linux envuelve un recurso global para que un proceso vea su propia copia privada: PID (números de proceso), mount (árbol de archivos), network (interfaces, puertos, rutas), UTS (nombre de host), IPC, user (mapeo de UID/GID) y cgroup. Un contenedor es un proceso iniciado en un conjunto nuevo de ellos."
+          }
+        },
+        {
+          "term": {
+            "en": "Control Groups (cgroups v2)",
+            "es": "Grupos de control (cgroups v2)"
+          },
+          "definition": {
+            "en": "Control groups organise processes into a tree and enforce limits per group through files in /sys/fs/cgroup, such as memory.max (hard memory limit, enforced by the OOM killer), cpu.max (CPU quota per period) and pids.max (maximum number of processes).",
+            "es": "Los grupos de control organizan los procesos en un árbol y aplican límites por grupo mediante archivos en /sys/fs/cgroup, como memory.max (límite duro de memoria, aplicado por el OOM killer), cpu.max (cuota de CPU por período) y pids.max (cantidad máxima de procesos)."
+          }
+        },
+        {
+          "term": {
+            "en": "Capabilities and seccomp",
+            "es": "Capabilities y seccomp"
+          },
+          "definition": {
+            "en": "Capabilities split root's privileges into about 40 units, such as CAP_NET_BIND_SERVICE or CAP_SYS_ADMIN, that can be granted or dropped one by one. seccomp attaches a filter that allows or rejects individual system calls; Docker applies a default profile to every container.",
+            "es": "Las capabilities dividen los privilegios de root en unas 40 unidades, como CAP_NET_BIND_SERVICE o CAP_SYS_ADMIN, que se pueden otorgar o quitar de a una. seccomp agrega un filtro que permite o rechaza llamadas al sistema individuales; Docker aplica un perfil por defecto a cada contenedor."
+          }
+        },
+        {
+          "term": {
+            "en": "Rootless Containers and User Namespaces",
+            "es": "Contenedores rootless y namespaces de usuario"
+          },
+          "definition": {
+            "en": "A user namespace maps user and group IDs inside the container to a different range outside, configured through /etc/subuid and /etc/subgid. Rootless containers run the engine and containers as an ordinary user, so UID 0 inside maps to an unprivileged host UID.",
+            "es": "Un namespace de usuario relaciona los ID de usuario y de grupo dentro del contenedor con otro rango afuera, configurado en /etc/subuid y /etc/subgid. Los contenedores rootless ejecutan el motor y los contenedores como un usuario común, así que el UID 0 de adentro corresponde a un UID sin privilegios en el host."
+          }
+        },
+        {
+          "term": {
+            "en": "Runtimes, Sandboxes and VMs",
+            "es": "Runtimes, sandboxes y VMs"
+          },
+          "definition": {
+            "en": "A low-level OCI runtime such as runc turns a bundle (root filesystem plus config.json) into a running, isolated process. Higher layers (dockerd, containerd, CRI-O) manage images and lifecycles; sandboxed runtimes such as gVisor (runsc), Kata Containers and Firecracker add a kernel boundary, and full VMs run a complete guest OS.",
+            "es": "Un runtime OCI de bajo nivel como runc convierte un bundle (sistema de archivos raíz más config.json) en un proceso aislado en ejecución. Las capas superiores (dockerd, containerd, CRI-O) gestionan imágenes y ciclos de vida; los runtimes con sandbox como gVisor (runsc), Kata Containers y Firecracker agregan una frontera de kernel, y las VMs completas ejecutan un sistema operativo invitado entero."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "man7.org: namespaces(7)",
+            "es": "man7.org: namespaces(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+        },
+        {
+          "label": {
+            "en": "Linux kernel docs: Control Group v2",
+            "es": "Documentación del kernel de Linux: Control Group v2 (en inglés)"
+          },
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Seccomp security profiles",
+            "es": "Documentación de Docker: perfiles de seguridad seccomp (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/security/seccomp/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Rootless mode",
+            "es": "Documentación de Docker: modo rootless (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/security/rootless/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "From the host, a container's main process shows PID 48213. What PID does it see for itself inside the container?",
+            "es": "Desde el host, el proceso principal de un contenedor aparece con el PID 48213. ¿Qué PID ve para sí mismo dentro del contenedor?"
+          },
+          "options": {
+            "en": [
+              "48213, PIDs are global",
+              "1, because it is the first process in its own PID namespace",
+              "0, the kernel's PID",
+              "A random PID chosen by Docker"
+            ],
+            "es": [
+              "48213, los PID son globales",
+              "1, porque es el primer proceso de su propio namespace de PID",
+              "0, el PID del kernel",
+              "Un PID aleatorio elegido por Docker"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PID namespaces number processes separately. The same process has PID 1 inside and a normal PID on the host, where tools like `ps`, `top` and `kill` still see it.",
+            "es": "Los namespaces de PID numeran los procesos por separado. El mismo proceso tiene el PID 1 adentro y un PID normal en el host, donde herramientas como `ps`, `top` y `kill` lo siguen viendo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can `docker stop` take 10 seconds on a container whose PID 1 is a script that never installed a SIGTERM handler?",
+            "es": "¿Por qué `docker stop` puede tardar 10 segundos en un contenedor cuyo PID 1 es un script que nunca instaló un manejador de SIGTERM?"
+          },
+          "options": {
+            "en": [
+              "Docker always waits 10 seconds before sending any signal",
+              "The kernel ignores signals without a handler for PID 1 in a namespace, so SIGTERM does nothing and Docker sends SIGKILL after the timeout",
+              "SIGTERM is blocked by seccomp",
+              "The container's cgroup delays signals"
+            ],
+            "es": [
+              "Docker siempre espera 10 segundos antes de enviar cualquier señal",
+              "El kernel ignora las señales sin manejador para el PID 1 de un namespace, así que SIGTERM no hace nada y Docker envía SIGKILL al terminar el plazo",
+              "seccomp bloquea SIGTERM",
+              "El cgroup del contenedor retrasa las señales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PID 1 is special: default signal actions do not apply to it. Use exec-form CMD so your app (with a handler) is PID 1, or `--init` to run tini, which forwards signals and reaps zombies.",
+            "es": "El PID 1 es especial: las acciones por defecto de las señales no se aplican a él. Usa CMD en forma exec para que tu app (con su manejador) sea el PID 1, o `--init` para ejecutar tini, que reenvía señales y recolecta zombis."
+          }
+        },
+        {
+          "question": {
+            "en": "A container started with `--cpus 1` runs four busy threads. What happens?",
+            "es": "Un contenedor iniciado con `--cpus 1` ejecuta cuatro hilos ocupados. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It is killed with exit code 137",
+              "It is throttled: together the threads get about 100 ms of CPU time per 100 ms period, so work takes about four times longer",
+              "Three threads are terminated",
+              "It uses four CPUs because the limit only applies to processes, not threads"
+            ],
+            "es": [
+              "Lo matan con código de salida 137",
+              "Sufre throttling: entre todos los hilos reciben unos 100 ms de CPU por cada período de 100 ms, así que el trabajo tarda unas cuatro veces más",
+              "Se terminan tres hilos",
+              "Usa cuatro CPU porque el límite solo aplica a procesos, no a hilos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "CPU limits are a quota per period in `cpu.max`. Exceeding it never kills anything; the group is paused until the next period. Memory is different: exceeding memory.max triggers the OOM killer.",
+            "es": "Los límites de CPU son una cuota por período en `cpu.max`. Superarla nunca mata nada; el grupo se pausa hasta el siguiente período. La memoria es distinta: superar memory.max activa el OOM killer."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `docker inspect` show for a container that exceeded its memory limit and was killed?",
+            "es": "¿Qué muestra `docker inspect` para un contenedor que superó su límite de memoria y fue eliminado?"
+          },
+          "options": {
+            "en": [
+              "ExitCode 1 and Error \"out of memory\"",
+              "ExitCode 137 and OOMKilled true",
+              "ExitCode 143 and OOMKilled false",
+              "ExitCode 0, because the kernel cleaned up"
+            ],
+            "es": [
+              "ExitCode 1 y Error \"out of memory\"",
+              "ExitCode 137 y OOMKilled true",
+              "ExitCode 143 y OOMKilled false",
+              "ExitCode 0, porque el kernel limpió todo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The OOM killer sends SIGKILL (signal 9), and exit codes for signals are 128 + the signal number. 143 is 128 + 15, a SIGTERM, which is what a normal `docker stop` produces.",
+            "es": "El OOM killer envía SIGKILL (señal 9), y los códigos de salida por señal son 128 + el número de la señal. 143 es 128 + 15, un SIGTERM, que es lo que produce un `docker stop` normal."
+          }
+        },
+        {
+          "question": {
+            "en": "A web server running as root in a container started with `--cap-drop ALL` fails to listen on port 80. Which single flag fixes it?",
+            "es": "Un servidor web que corre como root en un contenedor iniciado con `--cap-drop ALL` no puede escuchar en el puerto 80. ¿Qué opción lo arregla?"
+          },
+          "options": {
+            "en": [
+              "--cap-add SYS_ADMIN",
+              "--cap-add NET_BIND_SERVICE",
+              "--privileged",
+              "--cap-add NET_ADMIN"
+            ],
+            "es": [
+              "--cap-add SYS_ADMIN",
+              "--cap-add NET_BIND_SERVICE",
+              "--privileged",
+              "--cap-add NET_ADMIN"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Binding to ports below 1024 needs CAP_NET_BIND_SERVICE (or a lowered `ip_unprivileged_port_start`). SYS_ADMIN and `--privileged` would also work but grant vastly more power; NET_ADMIN is for changing network configuration.",
+            "es": "Escuchar en puertos menores que 1024 requiere CAP_NET_BIND_SERVICE (o bajar `ip_unprivileged_port_start`). SYS_ADMIN y `--privileged` también funcionarían, pero otorgan muchísimo más poder; NET_ADMIN sirve para cambiar la configuración de red."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Docker's default seccomp profile do?",
+            "es": "¿Qué hace el perfil seccomp por defecto de Docker?"
+          },
+          "options": {
+            "en": [
+              "Encrypts the container's system calls",
+              "Allows the common syscalls and rejects risky ones (or allows them only when the matching capability is granted), such as mount, reboot and loading kernel modules",
+              "Blocks all network syscalls unless ports are published",
+              "Logs every syscall for auditing"
+            ],
+            "es": [
+              "Cifra las llamadas al sistema del contenedor",
+              "Permite las syscalls comunes y rechaza las riesgosas (o las permite solo si se otorga la capability correspondiente), como mount, reboot y cargar módulos del kernel",
+              "Bloquea todas las syscalls de red salvo que se publiquen puertos",
+              "Registra cada syscall para auditoría"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "seccomp reduces the kernel attack surface a container can reach. It is a filter, not encryption or logging, and `--privileged` or `--security-opt seccomp=unconfined` turn it off.",
+            "es": "seccomp reduce la superficie de ataque del kernel a la que puede llegar un contenedor. Es un filtro, no cifrado ni registro, y `--privileged` o `--security-opt seccomp=unconfined` lo desactivan."
+          }
+        },
+        {
+          "question": {
+            "en": "With the uid_map line `0 100000 65536`, which host UID owns a file created by root inside the container?",
+            "es": "Con la línea de uid_map `0 100000 65536`, ¿qué UID del host es dueño de un archivo creado por root dentro del contenedor?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "65536",
+              "100000",
+              "165536"
+            ],
+            "es": [
+              "0",
+              "65536",
+              "100000",
+              "165536"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The line means: container UIDs starting at 0, mapped to host UIDs starting at 100000, for 65536 IDs. So container UID n is host UID 100000 + n, and root (0) is host UID 100000, an unprivileged user.",
+            "es": "La línea significa: UID del contenedor desde 0, relacionados con UID del host desde 100000, para 65536 ID. Así, el UID n del contenedor es el UID 100000 + n del host, y root (0) es el UID 100000 del host, un usuario sin privilegios."
+          }
+        },
+        {
+          "question": {
+            "en": "Which component actually creates the namespaces and cgroups and then executes the container's process?",
+            "es": "¿Qué componente crea realmente los namespaces y los cgroups y luego ejecuta el proceso del contenedor?"
+          },
+          "options": {
+            "en": [
+              "The docker CLI",
+              "dockerd",
+              "runc (the OCI runtime), started by containerd through a shim",
+              "The registry"
+            ],
+            "es": [
+              "El CLI de docker",
+              "dockerd",
+              "runc (el runtime OCI), iniciado por containerd a través de un shim",
+              "El registro"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "dockerd and containerd manage images and lifecycles, and the shim keeps the container attached. runc reads config.json, sets up isolation, execs the process and exits; Kubernetes uses the same runc via containerd or CRI-O.",
+            "es": "dockerd y containerd gestionan imágenes y ciclos de vida, y el shim mantiene conectado al contenedor. runc lee config.json, prepara el aislamiento, ejecuta el proceso y termina; Kubernetes usa el mismo runc a través de containerd o CRI-O."
+          }
+        }
+      ]
+    },
+    "dk-kubernetes-intro": {
+      "minutes": 125,
+      "prerequisites": [
+        "dk-deploying",
+        "dk-container-internals"
+      ],
+      "whyItMatters": {
+        "en": "Compose runs a stack on one machine. When an app needs several machines, zero-downtime releases, automatic restarts and scaling with load, most teams reach for Kubernetes, either directly or through managed services such as GKE, EKS or AKS. Its YAML looks overwhelming until you see the single idea behind it: you declare what should exist, and controllers keep comparing that with what does exist and act on the difference. This module builds that idea up from pods to a full release with probes and autoscaling, using the container knowledge from the rest of the course.",
+        "es": "Compose ejecuta un stack en una sola máquina. Cuando una app necesita varias máquinas, lanzamientos sin caídas, reinicios automáticos y escalado según la carga, la mayoría de los equipos recurren a Kubernetes, directamente o mediante servicios administrados como GKE, EKS o AKS. Su YAML parece abrumador hasta que ves la única idea que hay detrás: declaras lo que debería existir, y los controladores comparan eso todo el tiempo con lo que existe y actúan sobre la diferencia. Este módulo construye esa idea desde los pods hasta un lanzamiento completo con probes y autoescalado, usando lo que aprendiste sobre contenedores en el resto del curso."
+      },
+      "objectives": {
+        "en": [
+          "Explain the reconcile loop, what the scheduler does with resource requests, and why a pod's containers share one network namespace.",
+          "Configure a Deployment's rolling update with maxSurge and maxUnavailable, follow a rollout through its ReplicaSets, and roll back a bad release.",
+          "Expose pods with a Service through label selectors, explain why only Ready pods get traffic, and route HTTP by host and path with an Ingress.",
+          "Inject configuration with ConfigMaps and Secrets, explain why base64 is not encryption, and set requests and limits that give the right QoS class.",
+          "Write liveness, readiness and startup probes that do not cause restart storms, read CrashLoopBackOff, and compute what the Horizontal Pod Autoscaler will do."
+        ],
+        "es": [
+          "Explicar el bucle de reconciliación, qué hace el scheduler con los requests de recursos y por qué los contenedores de un pod comparten un namespace de red.",
+          "Configurar el rolling update de un Deployment con maxSurge y maxUnavailable, seguir un rollout a través de sus ReplicaSets y revertir un lanzamiento defectuoso.",
+          "Exponer pods con un Service mediante selectores de etiquetas, explicar por qué solo los pods Ready reciben tráfico y enrutar HTTP por host y ruta con un Ingress.",
+          "Inyectar configuración con ConfigMaps y Secrets, explicar por qué base64 no es cifrado y definir requests y limits que den la clase QoS correcta.",
+          "Escribir probes de liveness, readiness y startup que no provoquen tormentas de reinicios, interpretar CrashLoopBackOff y calcular qué hará el Horizontal Pod Autoscaler."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Building, tagging and deploying container images with health checks and rolling releases (Deploying Containers)",
+          "Container networking, cgroup limits and exit codes (earlier modules of this course)"
+        ],
+        "es": [
+          "Construir, etiquetar y desplegar imágenes de contenedores con health checks y lanzamientos graduales (Desplegar contenedores)",
+          "Redes de contenedores, límites de cgroups y códigos de salida (módulos anteriores de este curso)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Kubernetes is declarative: you apply desired state, and controllers loop forever comparing it with actual state and creating or deleting objects to close the gap. Never fix pods by hand; change the spec.",
+          "A pod is one or more containers that share an IP, ports and volumes. The scheduler places pods on nodes whose free allocatable resources cover the pods' requests; if none can, the pod stays Pending.",
+          "A Deployment manages ReplicaSets. A rolling update grows the new ReplicaSet and shrinks the old one within maxSurge and maxUnavailable, pauses when new pods are not Ready, and `kubectl rollout undo` scales an older ReplicaSet back up.",
+          "A Service selects pods by label and gives them one stable name and virtual IP; only Ready pods become endpoints. An Ingress routes external HTTP by host and path to Services through one load balancer.",
+          "ConfigMaps and Secrets keep config out of images (Secrets are only base64-encoded). Readiness controls traffic, liveness restarts stuck processes, startup protects slow boots, and the HPA sets replicas to ceil(current x metric / target)."
+        ],
+        "es": [
+          "Kubernetes es declarativo: aplicas el estado deseado y los controladores lo comparan sin parar con el estado real, creando o borrando objetos para cerrar la diferencia. Nunca arregles pods a mano; cambia la especificación.",
+          "Un pod es uno o más contenedores que comparten IP, puertos y volúmenes. El scheduler ubica los pods en nodos cuyos recursos asignables libres cubren los requests de los pods; si ninguno puede, el pod queda Pending.",
+          "Un Deployment gestiona ReplicaSets. Un rolling update hace crecer el ReplicaSet nuevo y achica el antiguo dentro de maxSurge y maxUnavailable, se detiene cuando los pods nuevos no están Ready, y `kubectl rollout undo` vuelve a escalar un ReplicaSet anterior.",
+          "Un Service selecciona pods por etiqueta y les da un nombre estable y una IP virtual; solo los pods Ready pasan a ser endpoints. Un Ingress enruta el HTTP externo por host y ruta hacia los Services a través de un solo balanceador de carga.",
+          "Los ConfigMaps y los Secrets mantienen la configuración fuera de las imágenes (los Secrets solo están codificados en base64). La readiness controla el tráfico, la liveness reinicia procesos trabados, la startup protege los arranques lentos y el HPA fija las réplicas en ceil(actuales x métrica / objetivo)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "A liveness probe that checks the database or another dependency. When that dependency has a hiccup, Kubernetes restarts every healthy pod at once; check dependencies in readiness, not liveness.",
+          "No resource requests. The scheduler packs pods blindly, nodes get overcommitted, and the HPA cannot compute CPU utilisation because it is measured as a percentage of the request.",
+          "Committing Secret manifests to Git thinking they are encrypted. `data:` values are base64; anyone with the file or read access to the namespace can decode them.",
+          "Using the `latest` tag in a Deployment. A pod restarted on another node may pull a different image, and changing what `latest` points to does not trigger a rollout; use version tags or digests."
+        ],
+        "es": [
+          "Una liveness probe que revisa la base de datos u otra dependencia. Cuando esa dependencia tiene un problema momentáneo, Kubernetes reinicia todos los pods sanos a la vez; revisa las dependencias en la readiness, no en la liveness.",
+          "No definir requests de recursos. El scheduler ubica los pods a ciegas, los nodos quedan sobrecomprometidos y el HPA no puede calcular el uso de CPU porque se mide como porcentaje del request.",
+          "Subir manifiestos de Secrets a Git creyendo que están cifrados. Los valores de `data:` están en base64; cualquiera con el archivo o con permiso de lectura en el namespace puede decodificarlos.",
+          "Usar la etiqueta `latest` en un Deployment. Un pod reiniciado en otro nodo puede descargar una imagen distinta, y cambiar a qué apunta `latest` no dispara un rollout; usa etiquetas de versión o digests."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: start a local cluster with kind or minikube, create a Deployment of `nginx:1.27` with 3 replicas, delete one pod and watch with `kubectl get pods -w` how the ReplicaSet replaces it.",
+          "Core: expose the Deployment with a ClusterIP Service, run a temporary pod with `kubectl run -it --rm debug --image=busybox -- sh` and reach it by `<service>.<namespace>.svc.cluster.local`. Then label one pod differently and watch the endpoints change.",
+          "Core: roll out an image that fails its readiness probe with `maxUnavailable: 0`, confirm the Service keeps serving, read `kubectl rollout status` and `kubectl describe`, then `kubectl rollout undo`.",
+          "Core: move the app's settings into a ConfigMap and its database URL into a Secret, mount the ConfigMap as a file and as env vars, change it and compare which one updates without a restart.",
+          "Stretch: deploy the capstone stack (web, api, worker, postgres with a PersistentVolumeClaim, an Ingress), add requests, limits, probes and an HPA, then generate load and record the HPA's decisions and any Pending pods."
+        ],
+        "es": [
+          "Calentamiento: inicia un clúster local con kind o minikube, crea un Deployment de `nginx:1.27` con 3 réplicas, borra un pod y observa con `kubectl get pods -w` cómo el ReplicaSet lo reemplaza.",
+          "Núcleo: expón el Deployment con un Service ClusterIP, ejecuta un pod temporal con `kubectl run -it --rm debug --image=busybox -- sh` y llega a él con `<servicio>.<namespace>.svc.cluster.local`. Luego cambia la etiqueta de un pod y observa cómo cambian los endpoints.",
+          "Núcleo: despliega una imagen que falla su readiness probe con `maxUnavailable: 0`, confirma que el Service sigue respondiendo, lee `kubectl rollout status` y `kubectl describe`, y luego ejecuta `kubectl rollout undo`.",
+          "Núcleo: pasa la configuración de la app a un ConfigMap y la URL de su base de datos a un Secret, monta el ConfigMap como archivo y como variables de entorno, cámbialo y compara cuál se actualiza sin reiniciar.",
+          "Extensión: despliega el stack del proyecto final (web, api, worker, postgres con un PersistentVolumeClaim, un Ingress), agrega requests, limits, probes y un HPA, y luego genera carga y anota las decisiones del HPA y los pods Pending que aparezcan."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "You delete a pod that belongs to a Deployment and a new one appears within seconds. Which controller created it, and why is editing a pod directly a bad way to change your app?",
+          "A Deployment has 4 replicas, `maxSurge: 1` and `maxUnavailable: 0`, and the new image never passes readiness. What does the rollout do, and what do users see?",
+          "A Service has no endpoints although its pods are Running. Give two likely causes.",
+          "Your pods are restarted every few minutes during a database outage. What is probably wrong with the probes, and how would you fix them?"
+        ],
+        "es": [
+          "Borras un pod que pertenece a un Deployment y aparece uno nuevo en segundos. ¿Qué controlador lo creó y por qué editar un pod directamente es una mala forma de cambiar tu app?",
+          "Un Deployment tiene 4 réplicas, `maxSurge: 1` y `maxUnavailable: 0`, y la imagen nueva nunca pasa la readiness. ¿Qué hace el rollout y qué ven los usuarios?",
+          "Un Service no tiene endpoints aunque sus pods están Running. Da dos causas probables.",
+          "Tus pods se reinician cada pocos minutos durante una caída de la base de datos. ¿Qué es probable que esté mal en las probes y cómo lo arreglarías?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Pods and the Control Loop",
+            "es": "Pods y el bucle de control"
+          },
+          "definition": {
+            "en": "A pod is the smallest deployable unit: one or more containers scheduled together on one node, sharing a network namespace (one IP) and volumes. Controllers run reconcile loops that compare each object's desired spec with the actual state and act to make them match.",
+            "es": "Un pod es la unidad desplegable más pequeña: uno o más contenedores que se programan juntos en un nodo y comparten un namespace de red (una IP) y volúmenes. Los controladores ejecutan bucles de reconciliación que comparan la especificación deseada de cada objeto con el estado real y actúan para que coincidan."
+          }
+        },
+        {
+          "term": {
+            "en": "Deployments and Rolling Updates",
+            "es": "Deployments y rolling updates"
+          },
+          "definition": {
+            "en": "A Deployment declares a pod template and a replica count and manages ReplicaSets for it. Changing the template starts a rolling update that moves pods from the old ReplicaSet to a new one within maxSurge (extra pods allowed) and maxUnavailable (pods allowed to be missing), keeping old ReplicaSets for rollbacks.",
+            "es": "Un Deployment declara una plantilla de pod y una cantidad de réplicas, y gestiona ReplicaSets para ellos. Cambiar la plantilla inicia un rolling update que pasa los pods del ReplicaSet antiguo a uno nuevo dentro de maxSurge (pods extra permitidos) y maxUnavailable (pods que pueden faltar), conservando los ReplicaSets antiguos para poder revertir."
+          }
+        },
+        {
+          "term": {
+            "en": "Services and Ingress",
+            "es": "Services e Ingress"
+          },
+          "definition": {
+            "en": "A Service gives a set of pods, chosen by a label selector, a stable DNS name and virtual IP (ClusterIP), optionally exposed on every node (NodePort) or through a cloud load balancer (LoadBalancer). An Ingress maps external HTTP hosts and paths to Services through an ingress controller.",
+            "es": "Un Service le da a un conjunto de pods, elegidos por un selector de etiquetas, un nombre DNS estable y una IP virtual (ClusterIP), y opcionalmente lo expone en cada nodo (NodePort) o mediante un balanceador de carga de la nube (LoadBalancer). Un Ingress relaciona hosts y rutas HTTP externas con Services a través de un controlador de ingress."
+          }
+        },
+        {
+          "term": {
+            "en": "ConfigMaps, Secrets and Resources",
+            "es": "ConfigMaps, Secrets y recursos"
+          },
+          "definition": {
+            "en": "ConfigMaps hold non-secret settings and Secrets hold sensitive values (base64-encoded, protected by access control and optional encryption at rest); both can be injected as environment variables or files. Requests reserve CPU and memory for scheduling, limits cap usage, and together they set a pod's QoS class.",
+            "es": "Los ConfigMaps guardan configuración no secreta y los Secrets guardan valores sensibles (codificados en base64, protegidos por control de acceso y cifrado en reposo opcional); ambos se pueden inyectar como variables de entorno o archivos. Los requests reservan CPU y memoria para la programación, los limits ponen un tope al uso, y juntos definen la clase QoS de un pod."
+          }
+        },
+        {
+          "term": {
+            "en": "Probes, Autoscaling and Self-Healing",
+            "es": "Probes, autoescalado y autorreparación"
+          },
+          "definition": {
+            "en": "The kubelet runs probes: liveness restarts a container that stops responding, readiness adds or removes a pod from Service endpoints, and startup delays the other probes while an app boots. Failed containers restart with exponential back-off (CrashLoopBackOff), and the Horizontal Pod Autoscaler adjusts replicas from metrics.",
+            "es": "El kubelet ejecuta probes: la liveness reinicia un contenedor que deja de responder, la readiness agrega o quita un pod de los endpoints del Service, y la startup retrasa las demás probes mientras la app arranca. Los contenedores que fallan se reinician con espera exponencial (CrashLoopBackOff), y el Horizontal Pod Autoscaler ajusta las réplicas según métricas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Kubernetes docs: Concepts overview",
+            "es": "Documentación de Kubernetes: conceptos (disponible en español)"
+          },
+          "url": "https://kubernetes.io/docs/concepts/"
+        },
+        {
+          "label": {
+            "en": "Kubernetes docs: Deployments",
+            "es": "Documentación de Kubernetes: Deployments"
+          },
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+        },
+        {
+          "label": {
+            "en": "Kubernetes docs: Configure liveness, readiness and startup probes",
+            "es": "Documentación de Kubernetes: configurar probes de liveness, readiness y startup"
+          },
+          "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+        },
+        {
+          "label": {
+            "en": "Kubernetes docs: Horizontal Pod Autoscaling",
+            "es": "Documentación de Kubernetes: Horizontal Pod Autoscaling"
+          },
+          "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A Deployment says `replicas: 3` and a node failure kills one of its pods. What brings the count back to 3?",
+            "es": "Un Deployment dice `replicas: 3` y la falla de un nodo mata uno de sus pods. ¿Qué devuelve la cantidad a 3?"
+          },
+          "options": {
+            "en": [
+              "An operator must run `kubectl apply` again",
+              "The ReplicaSet controller notices 2 running pods, compares with the desired 3 and creates a new pod, which the scheduler places on a healthy node",
+              "The failed node restarts the pod when it comes back",
+              "The Service creates a replacement pod"
+            ],
+            "es": [
+              "Un operador debe ejecutar `kubectl apply` de nuevo",
+              "El controlador del ReplicaSet ve 2 pods en ejecución, compara con los 3 deseados y crea un pod nuevo, que el scheduler ubica en un nodo sano",
+              "El nodo que falló reinicia el pod cuando vuelve",
+              "El Service crea un pod de reemplazo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That is the reconcile loop: controllers continuously drive actual state toward desired state. Services never create pods; they only route to them.",
+            "es": "Ese es el bucle de reconciliación: los controladores llevan continuamente el estado real hacia el deseado. Los Services nunca crean pods; solo enrutan hacia ellos."
+          }
+        },
+        {
+          "question": {
+            "en": "Two containers run in the same pod. How does the sidecar reach the main container listening on port 8000?",
+            "es": "Dos contenedores corren en el mismo pod. ¿Cómo llega el sidecar al contenedor principal que escucha en el puerto 8000?"
+          },
+          "options": {
+            "en": [
+              "Through the Service's ClusterIP only",
+              "At `localhost:8000`, because containers in a pod share one network namespace",
+              "It cannot; containers in a pod are isolated from each other",
+              "Through the node's IP and a NodePort"
+            ],
+            "es": [
+              "Solo a través de la ClusterIP del Service",
+              "En `localhost:8000`, porque los contenedores de un pod comparten un namespace de red",
+              "No puede; los contenedores de un pod están aislados entre sí",
+              "A través de la IP del nodo y un NodePort"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A pod has one IP and one port space shared by its containers, which is why sidecars such as proxies and log shippers work, and why two containers in a pod cannot both listen on the same port.",
+            "es": "Un pod tiene una IP y un espacio de puertos compartidos por sus contenedores; por eso funcionan los sidecars como proxies y enviadores de logs, y por eso dos contenedores de un pod no pueden escuchar en el mismo puerto."
+          }
+        },
+        {
+          "question": {
+            "en": "A new pod requests 500m CPU, and every node has less than 500m of allocatable CPU left. What happens?",
+            "es": "Un pod nuevo pide 500m de CPU y a todos los nodos les quedan menos de 500m de CPU asignable. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It starts on the least-loaded node anyway",
+              "It stays Pending until resources free up or a node is added",
+              "It runs with whatever CPU is left",
+              "The scheduler evicts a random pod to make room"
+            ],
+            "es": [
+              "Arranca igual en el nodo menos cargado",
+              "Queda Pending hasta que se liberen recursos o se agregue un nodo",
+              "Corre con la CPU que quede",
+              "El scheduler desaloja un pod al azar para hacer lugar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The scheduler only places a pod where the sum of requests fits the node's allocatable capacity. Pending pods are exactly what a cluster autoscaler watches to add nodes. (Preemption can evict lower-priority pods, but only when priorities are configured.)",
+            "es": "El scheduler solo ubica un pod donde la suma de requests cabe en la capacidad asignable del nodo. Los pods Pending son justamente lo que vigila un cluster autoscaler para agregar nodos. (La preemption puede desalojar pods de menor prioridad, pero solo si se configuraron prioridades.)"
+          }
+        },
+        {
+          "question": {
+            "en": "A Deployment with 10 replicas uses `maxSurge: 25%` and `maxUnavailable: 25%`. What are the limits during a rollout?",
+            "es": "Un Deployment con 10 réplicas usa `maxSurge: 25%` y `maxUnavailable: 25%`. ¿Cuáles son los límites durante un rollout?"
+          },
+          "options": {
+            "en": [
+              "At most 12 pods and at least 7 available",
+              "At most 13 pods and at least 8 available",
+              "At most 12 pods and at least 8 available",
+              "At most 13 pods and at least 7 available"
+            ],
+            "es": [
+              "Como máximo 12 pods y al menos 7 disponibles",
+              "Como máximo 13 pods y al menos 8 disponibles",
+              "Como máximo 12 pods y al menos 8 disponibles",
+              "Como máximo 13 pods y al menos 7 disponibles"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "25% of 10 is 2.5. maxSurge rounds up (3 extra, so 13 pods) and maxUnavailable rounds down (2 missing, so 8 available), erring on the side of availability.",
+            "es": "El 25% de 10 es 2,5. maxSurge redondea hacia arriba (3 extra, o sea 13 pods) y maxUnavailable redondea hacia abajo (pueden faltar 2, o sea 8 disponibles), inclinándose por la disponibilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pods receive traffic from a Service with selector `app: api`?",
+            "es": "¿Qué pods reciben tráfico de un Service con selector `app: api`?"
+          },
+          "options": {
+            "en": [
+              "Every pod in the namespace",
+              "Pods labelled `app: api` that are Ready",
+              "Pods labelled `app: api`, Ready or not",
+              "Pods created by a Deployment named api"
+            ],
+            "es": [
+              "Todos los pods del namespace",
+              "Los pods con la etiqueta `app: api` que están Ready",
+              "Los pods con la etiqueta `app: api`, estén Ready o no",
+              "Los pods creados por un Deployment llamado api"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Selection is by labels, not by owner or name, and readiness filters the endpoints. That is why a failing readiness probe takes a pod out of rotation without restarting it.",
+            "es": "La selección es por etiquetas, no por dueño ni por nombre, y la readiness filtra los endpoints. Por eso una readiness probe que falla saca un pod de rotación sin reiniciarlo."
+          }
+        },
+        {
+          "question": {
+            "en": "A Secret contains `password: aHVudGVyMg==`. Which statement is true?",
+            "es": "Un Secret contiene `password: aHVudGVyMg==`. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "The value is encrypted with the cluster's key",
+              "The value is base64 and anyone who can read the Secret can decode it; protection comes from RBAC and encryption at rest",
+              "Kubernetes rotates the value automatically",
+              "The value is a hash, so the original cannot be recovered"
+            ],
+            "es": [
+              "El valor está cifrado con la clave del clúster",
+              "El valor está en base64 y cualquiera que pueda leer el Secret puede decodificarlo; la protección viene de RBAC y del cifrado en reposo",
+              "Kubernetes rota el valor automáticamente",
+              "El valor es un hash, así que no se puede recuperar el original"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`aHVudGVyMg==` decodes to `hunter2`. Limit who can read Secrets, enable encryption at rest for etcd, and keep them out of Git (Sealed Secrets, SOPS or an external secret manager).",
+            "es": "`aHVudGVyMg==` se decodifica como `hunter2`. Limita quién puede leer los Secrets, activa el cifrado en reposo de etcd y mantenlos fuera de Git (Sealed Secrets, SOPS o un gestor de secretos externo)."
+          }
+        },
+        {
+          "question": {
+            "en": "An app takes 90 seconds to start. Its liveness probe starts after 10 s, runs every 10 s and fails after 3 failures, so the app restarts forever. What is the best fix?",
+            "es": "Una app tarda 90 segundos en arrancar. Su liveness probe empieza a los 10 s, corre cada 10 s y falla tras 3 fallos, así que la app se reinicia para siempre. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Remove the liveness probe",
+              "Add a startupProbe with enough failureThreshold x periodSeconds to cover the boot; liveness only starts after it succeeds",
+              "Set the readiness probe's initialDelaySeconds to 90",
+              "Increase the container's CPU limit"
+            ],
+            "es": [
+              "Quitar la liveness probe",
+              "Agregar una startupProbe con suficiente failureThreshold x periodSeconds para cubrir el arranque; la liveness empieza recién cuando esta tiene éxito",
+              "Poner initialDelaySeconds de la readiness probe en 90",
+              "Subir el límite de CPU del contenedor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A startup probe holds off liveness and readiness until the app has booted, while liveness keeps reacting quickly afterwards. Readiness never restarts containers, so changing it does not stop the kill loop.",
+            "es": "Una startup probe retiene la liveness y la readiness hasta que la app terminó de arrancar, y después la liveness sigue reaccionando rápido. La readiness nunca reinicia contenedores, así que cambiarla no detiene el ciclo de reinicios."
+          }
+        },
+        {
+          "question": {
+            "en": "An HPA targets 50% CPU. There are 4 pods averaging 80% of their CPU request. How many replicas will it ask for?",
+            "es": "Un HPA apunta al 50% de CPU. Hay 4 pods con un promedio de 80% de su request de CPU. ¿Cuántas réplicas va a pedir?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "es": [
+              "5",
+              "6",
+              "7",
+              "8"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "desired = ceil(4 x 80 / 50) = ceil(6.4) = 7. The ratio 1.6 is far outside the 10% tolerance, so the HPA acts, within minReplicas and maxReplicas.",
+            "es": "deseadas = ceil(4 x 80 / 50) = ceil(6,4) = 7. La razón 1,6 está muy fuera de la tolerancia del 10%, así que el HPA actúa, dentro de minReplicas y maxReplicas."
           }
         }
       ]

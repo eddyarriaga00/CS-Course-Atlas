@@ -26283,6 +26283,84 @@
      "'app error'"
     ]
    ]
+  },
+  {
+   "id": "dk-restart-policy",
+   "title": {
+    "en": "Will it restart?",
+    "es": "¿Se reinicia?"
+   },
+   "prompt": {
+    "en": "Write `restarts(policy, exit_code, stopped_by_user)` for Docker restart policies `\"no\"`, `\"on-failure\"`, `\"always\"` and `\"unless-stopped\"`, after the container's main process exits. Return `True` if Docker restarts it right away. Rules: `no` never restarts; `on-failure` restarts only on a non-zero exit code and not after a manual stop; `always` and `unless-stopped` restart on any exit except a manual stop.",
+    "es": "Escribe `restarts(policy, exit_code, stopped_by_user)` para las políticas de reinicio de Docker `\"no\"`, `\"on-failure\"`, `\"always\"` y `\"unless-stopped\"`, después de que termina el proceso principal del contenedor. Devuelve `True` si Docker lo reinicia de inmediato. Reglas: `no` nunca reinicia; `on-failure` reinicia solo con un código de salida distinto de cero y no después de una detención manual; `always` y `unless-stopped` reinician ante cualquier salida salvo una detención manual."
+   },
+   "starter": "def restarts(policy, exit_code, stopped_by_user):\n    return policy != 'no'\n",
+   "solution": "def restarts(policy, exit_code, stopped_by_user):\n    if policy == 'no' or stopped_by_user:\n        return False\n    if policy == 'on-failure':\n        return exit_code != 0\n    return True\n",
+   "hint": {
+    "en": "A manual stop is never undone right away by any policy. After that, only `on-failure` looks at the exit code.",
+    "es": "Ninguna política deshace de inmediato una detención manual. Después de eso, solo `on-failure` mira el código de salida."
+   },
+   "tests": [
+    [
+     "restarts('no', 1, False)",
+     "False"
+    ],
+    [
+     "restarts('on-failure', 1, False)",
+     "True"
+    ],
+    [
+     "restarts('on-failure', 0, False)",
+     "False"
+    ],
+    [
+     "restarts('always', 0, False)",
+     "True"
+    ],
+    [
+     "restarts('unless-stopped', 137, True)",
+     "False"
+    ],
+    [
+     "restarts('always', 143, True)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "dk-ps-filter",
+   "title": {
+    "en": "Filter docker ps",
+    "es": "Filtrar docker ps"
+   },
+   "prompt": {
+    "en": "Each container is a dict with `\"name\"`, `\"status\"` (`\"running\"`, `\"exited\"`, `\"created\"` or `\"paused\"`) and `\"image\"`. Write `ps(containers, all=False, ancestor=None)` that returns the names, in order, that `docker ps` would list: only running ones unless `all` is True, and only those whose image equals `ancestor` when it is given.",
+    "es": "Cada contenedor es un diccionario con `\"name\"`, `\"status\"` (`\"running\"`, `\"exited\"`, `\"created\"` o `\"paused\"`) e `\"image\"`. Escribe `ps(containers, all=False, ancestor=None)` que devuelva los nombres, en orden, que listaría `docker ps`: solo los que están en ejecución salvo que `all` sea True, y solo aquellos cuya imagen sea igual a `ancestor` cuando se indica."
+   },
+   "starter": "def ps(containers, all=False, ancestor=None):\n    return [c['name'] for c in containers]\n",
+   "solution": "def ps(containers, all=False, ancestor=None):\n    out = []\n    for c in containers:\n        if not all and c['status'] != 'running':\n            continue\n        if ancestor is not None and c['image'] != ancestor:\n            continue\n        out.append(c['name'])\n    return out\n",
+   "hint": {
+    "en": "Apply the two filters one after the other with `continue`, and keep the original order.",
+    "es": "Aplica los dos filtros uno después del otro con `continue` y conserva el orden original."
+   },
+   "tests": [
+    [
+     "ps([{'name': 'web', 'status': 'running', 'image': 'nginx'}, {'name': 'old', 'status': 'exited', 'image': 'nginx'}])",
+     "['web']"
+    ],
+    [
+     "ps([{'name': 'web', 'status': 'running', 'image': 'nginx'}, {'name': 'old', 'status': 'exited', 'image': 'nginx'}], all=True)",
+     "['web', 'old']"
+    ],
+    [
+     "ps([{'name': 'web', 'status': 'running', 'image': 'nginx'}, {'name': 'db', 'status': 'running', 'image': 'postgres'}], ancestor='postgres')",
+     "['db']"
+    ],
+    [
+     "ps([{'name': 'p', 'status': 'paused', 'image': 'redis'}])",
+     "[]"
+    ]
+   ]
   }
  ],
  "dk-dockerfiles": [
@@ -26431,6 +26509,84 @@
     [
      "final_size([{'name': 'deps', 'base_mb': 900, 'adds_mb': [200], 'copy_from': []}, {'name': 'test', 'base_mb': 900, 'adds_mb': [5], 'copy_from': [('deps', 200)]}, {'name': 'run', 'base_mb': 125, 'adds_mb': [3], 'copy_from': [('deps', 60)]}])",
      "188"
+    ]
+   ]
+  },
+  {
+   "id": "dk-layer-count",
+   "title": {
+    "en": "Which instructions add layers?",
+    "es": "¿Qué instrucciones agregan capas?"
+   },
+   "prompt": {
+    "en": "Write `layer_steps(dockerfile)` that takes the text of a Dockerfile and returns how many filesystem layers its instructions add on top of the base image. Only `RUN`, `COPY` and `ADD` create filesystem layers; other instructions only change metadata. Ignore blank lines and comment lines starting with `#`, and treat instruction names case-insensitively.",
+    "es": "Escribe `layer_steps(dockerfile)` que reciba el texto de un Dockerfile y devuelva cuántas capas de sistema de archivos agregan sus instrucciones encima de la imagen base. Solo `RUN`, `COPY` y `ADD` crean capas de sistema de archivos; las demás instrucciones solo cambian metadatos. Ignora las líneas vacías y los comentarios que empiezan con `#`, y trata los nombres de instrucciones sin distinguir mayúsculas."
+   },
+   "starter": "def layer_steps(dockerfile):\n    return len(dockerfile.strip().splitlines()) - 1\n",
+   "solution": "def layer_steps(dockerfile):\n    count = 0\n    for line in dockerfile.splitlines():\n        line = line.strip()\n        if not line or line.startswith('#'):\n            continue\n        if line.split()[0].upper() in ('RUN', 'COPY', 'ADD'):\n            count += 1\n    return count\n",
+   "hint": {
+    "en": "Split into lines, skip blanks and comments, and check the first word with `.upper()` against the three layer-creating instructions.",
+    "es": "Divide en líneas, omite las vacías y los comentarios, y compara la primera palabra con `.upper()` contra las tres instrucciones que crean capas."
+   },
+   "tests": [
+    [
+     "layer_steps('FROM python:3.12\\nWORKDIR /app\\nCOPY . .\\nRUN pip install -r r.txt\\nCMD [\"python\", \"app.py\"]')",
+     "2"
+    ],
+    [
+     "layer_steps('FROM alpine\\n# comment\\n\\nrun apk add curl\\nadd a.tgz /\\nENV A=1')",
+     "2"
+    ],
+    [
+     "layer_steps('FROM scratch\\nCOPY app /app\\nENTRYPOINT [\"/app\"]')",
+     "1"
+    ],
+    [
+     "layer_steps('FROM nginx\\nEXPOSE 80\\nUSER nginx')",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "dk-pinned-base",
+   "title": {
+    "en": "Is the base image pinned?",
+    "es": "¿Está fijada la imagen base?"
+   },
+   "prompt": {
+    "en": "Write `pin_level(ref)` for the image after `FROM`. Return `\"digest\"` if it contains `@sha256:`, `\"latest\"` if it has no tag or the tag is `latest`, and `\"tag\"` otherwise. A registry port such as `localhost:5000/app` is not a tag: only a `:` in the last `/`-separated part counts.",
+    "es": "Escribe `pin_level(ref)` para la imagen que va después de `FROM`. Devuelve `\"digest\"` si contiene `@sha256:`, `\"latest\"` si no tiene etiqueta o la etiqueta es `latest`, y `\"tag\"` en otro caso. El puerto de un registro como `localhost:5000/app` no es una etiqueta: solo cuenta un `:` en la última parte separada por `/`."
+   },
+   "starter": "def pin_level(ref):\n    if ':' in ref:\n        return 'tag'\n    return 'latest'\n",
+   "solution": "def pin_level(ref):\n    if '@sha256:' in ref:\n        return 'digest'\n    last = ref.rsplit('/', 1)[-1]\n    if ':' not in last or last.endswith(':latest'):\n        return 'latest'\n    return 'tag'\n",
+   "hint": {
+    "en": "Check for a digest first. Then look only at `ref.rsplit('/', 1)[-1]` to decide whether there is a tag and whether it is `latest`.",
+    "es": "Revisa primero si hay digest. Luego mira solo `ref.rsplit('/', 1)[-1]` para decidir si hay etiqueta y si es `latest`."
+   },
+   "tests": [
+    [
+     "pin_level('python:3.12-slim')",
+     "'tag'"
+    ],
+    [
+     "pin_level('python')",
+     "'latest'"
+    ],
+    [
+     "pin_level('node:latest')",
+     "'latest'"
+    ],
+    [
+     "pin_level('localhost:5000/app')",
+     "'latest'"
+    ],
+    [
+     "pin_level('python:3.12-slim@sha256:abc123')",
+     "'digest'"
+    ],
+    [
+     "pin_level('ghcr.io/acme/base:2.1')",
+     "'tag'"
     ]
    ]
   }
@@ -26603,6 +26759,72 @@
      "True"
     ]
    ]
+  },
+  {
+   "id": "dk-compose-names",
+   "title": {
+    "en": "Names Compose creates",
+    "es": "Nombres que crea Compose"
+   },
+   "prompt": {
+    "en": "Write `compose_names(project, services, volumes)` that returns a dict with three keys: `\"containers\"` (a list of `\"<project>-<service>-1\"` for each service), `\"network\"` (`\"<project>_default\"`) and `\"volumes\"` (a list of `\"<project>_<volume>\"`). The project name is lowercased and every character that is not a letter, digit, `-` or `_` is removed.",
+    "es": "Escribe `compose_names(project, services, volumes)` que devuelva un diccionario con tres claves: `\"containers\"` (una lista de `\"<proyecto>-<servicio>-1\"` para cada servicio), `\"network\"` (`\"<proyecto>_default\"`) y `\"volumes\"` (una lista de `\"<proyecto>_<volumen>\"`). El nombre del proyecto se pasa a minúsculas y se quita todo carácter que no sea letra, dígito, `-` o `_`."
+   },
+   "starter": "def compose_names(project, services, volumes):\n    return {'containers': [f'{project}-{s}-1' for s in services],\n            'network': f'{project}_default',\n            'volumes': [f'{project}_{v}' for v in volumes]}\n",
+   "solution": "def compose_names(project, services, volumes):\n    p = ''.join(ch for ch in project.lower() if ch.isalnum() or ch in '-_')\n    return {'containers': [f'{p}-{s}-1' for s in services],\n            'network': f'{p}_default',\n            'volumes': [f'{p}_{v}' for v in volumes]}\n",
+   "hint": {
+    "en": "Normalise the project name first with `.lower()` and a filter on each character, then build the three name patterns.",
+    "es": "Normaliza primero el nombre del proyecto con `.lower()` y un filtro sobre cada carácter, y luego arma los tres patrones de nombres."
+   },
+   "tests": [
+    [
+     "compose_names('shop', ['api', 'db'], ['pgdata'])",
+     "{'containers': ['shop-api-1', 'shop-db-1'], 'network': 'shop_default', 'volumes': ['shop_pgdata']}"
+    ],
+    [
+     "compose_names('My Shop', ['web'], [])",
+     "{'containers': ['myshop-web-1'], 'network': 'myshop_default', 'volumes': []}"
+    ],
+    [
+     "compose_names('shop-v2', ['db'], ['pgdata', 'cache'])",
+     "{'containers': ['shop-v2-db-1'], 'network': 'shop-v2_default', 'volumes': ['shop-v2_pgdata', 'shop-v2_cache']}"
+    ]
+   ]
+  },
+  {
+   "id": "dk-recreate",
+   "title": {
+    "en": "Which services get recreated?",
+    "es": "¿Qué servicios se recrean?"
+   },
+   "prompt": {
+    "en": "`old` and `new` map service names to their configuration dicts. Write `to_recreate(old, new)` returning a sorted list of the services `docker compose up -d` would create or recreate: services that are new or whose configuration changed. Services removed from `new` are not listed (Compose reports them as orphans).",
+    "es": "`old` y `new` relacionan nombres de servicios con sus diccionarios de configuración. Escribe `to_recreate(old, new)` que devuelva una lista ordenada de los servicios que `docker compose up -d` crearía o recrearía: los servicios nuevos o cuya configuración cambió. Los servicios eliminados de `new` no se listan (Compose los reporta como huérfanos)."
+   },
+   "starter": "def to_recreate(old, new):\n    return sorted(new)\n",
+   "solution": "def to_recreate(old, new):\n    return sorted(name for name, cfg in new.items() if old.get(name) != cfg)\n",
+   "hint": {
+    "en": "For each service in `new`, compare its config with `old.get(name)`, which is `None` for new services.",
+    "es": "Para cada servicio de `new`, compara su configuración con `old.get(name)`, que es `None` para los servicios nuevos."
+   },
+   "tests": [
+    [
+     "to_recreate({'api': {'image': 'api:1'}, 'db': {'image': 'pg:16'}}, {'api': {'image': 'api:2'}, 'db': {'image': 'pg:16'}})",
+     "['api']"
+    ],
+    [
+     "to_recreate({'api': {'image': 'api:1'}}, {'api': {'image': 'api:1'}})",
+     "[]"
+    ],
+    [
+     "to_recreate({'api': {'image': 'api:1'}}, {'api': {'image': 'api:1'}, 'cache': {'image': 'redis:7'}})",
+     "['cache']"
+    ],
+    [
+     "to_recreate({'api': {'image': 'api:1'}, 'old': {'image': 'x'}}, {'api': {'image': 'api:1', 'environment': {'DEBUG': '1'}}})",
+     "['api']"
+    ]
+   ]
   }
  ],
  "dk-deploying": [
@@ -26747,6 +26969,996 @@
     [
      "check_config({'DEBUG': 'False'}, {'DEBUG': 'bool'})",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "dk-percentile",
+   "title": {
+    "en": "p95 latency",
+    "es": "Latencia p95"
+   },
+   "prompt": {
+    "en": "Write `percentile(values, p)` using the nearest-rank method: sort the values, compute `rank = math.ceil(p / 100 * n)` (with `n` the number of values), and return the value at position `rank` counting from 1. For `p == 0` return the smallest value.",
+    "es": "Escribe `percentile(values, p)` usando el método de rango más cercano: ordena los valores, calcula `rank = math.ceil(p / 100 * n)` (con `n` la cantidad de valores) y devuelve el valor en la posición `rank` contando desde 1. Si `p == 0` devuelve el valor más pequeño."
+   },
+   "starter": "def percentile(values, p):\n    return sum(values) / len(values)\n",
+   "solution": "import math\n\n\ndef percentile(values, p):\n    s = sorted(values)\n    rank = math.ceil(p / 100 * len(s))\n    return s[max(rank, 1) - 1]\n",
+   "hint": {
+    "en": "Sort first; positions start at 1 in the formula but lists start at 0, so subtract one, and use at least rank 1.",
+    "es": "Ordena primero; en la fórmula las posiciones empiezan en 1 pero las listas en 0, así que resta uno, y usa como mínimo el rango 1."
+   },
+   "tests": [
+    [
+     "percentile([120, 80, 300, 95, 110, 2000, 90, 105, 130, 100], 95)",
+     "2000"
+    ],
+    [
+     "percentile([120, 80, 300, 95, 110, 2000, 90, 105, 130, 100], 50)",
+     "105"
+    ],
+    [
+     "percentile([5, 1, 3], 0)",
+     "1"
+    ],
+    [
+     "percentile(list(range(1, 101)), 99)",
+     "99"
+    ],
+    [
+     "percentile([7], 95)",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "dk-error-budget",
+   "title": {
+    "en": "Error budget left",
+    "es": "Presupuesto de errores restante"
+   },
+   "prompt": {
+    "en": "Write `budget_left(slo, total, failed)`. `slo` is an availability target such as `99.9` (percent). The error budget is the number of requests allowed to fail: `total * (100 - slo) / 100`. Return the percentage of the budget that is still unspent, rounded to 1 decimal with `round()`. It can be negative when the budget is overspent. If the budget is 0, return `0.0`.",
+    "es": "Escribe `budget_left(slo, total, failed)`. `slo` es una meta de disponibilidad como `99.9` (por ciento). El presupuesto de errores es la cantidad de solicitudes que pueden fallar: `total * (100 - slo) / 100`. Devuelve el porcentaje del presupuesto que todavía no se gastó, redondeado a 1 decimal con `round()`. Puede ser negativo si el presupuesto se excedió. Si el presupuesto es 0, devuelve `0.0`."
+   },
+   "starter": "def budget_left(slo, total, failed):\n    return round(100 - failed / total * 100, 1)\n",
+   "solution": "def budget_left(slo, total, failed):\n    budget = total * (100 - slo) / 100\n    if budget == 0:\n        return 0.0\n    return round((budget - failed) / budget * 100, 1)\n",
+   "hint": {
+    "en": "First compute how many failures the SLO allows, then what share of that allowance is left after `failed`.",
+    "es": "Primero calcula cuántas fallas permite el SLO y luego qué parte de esa cantidad queda después de `failed`."
+   },
+   "tests": [
+    [
+     "budget_left(99.9, 1000000, 250)",
+     "75.0"
+    ],
+    [
+     "budget_left(99.0, 10000, 100)",
+     "0.0"
+    ],
+    [
+     "budget_left(99.5, 20000, 150)",
+     "-50.0"
+    ],
+    [
+     "budget_left(100, 5000, 0)",
+     "0.0"
+    ]
+   ]
+  }
+ ],
+ "dk-images-layers": [
+  {
+   "id": "dk-blob-dedup",
+   "title": {
+    "en": "Which blobs must be uploaded?",
+    "es": "¿Qué blobs hay que subir?"
+   },
+   "prompt": {
+    "en": "A registry already holds the blob digests in the list `stored`. Write `to_upload(layers, stored)` that returns the digests from `layers` (in order) that still need uploading. A digest that appears twice in `layers` is uploaded only once.",
+    "es": "Un registro ya tiene los digests de blobs de la lista `stored`. Escribe `to_upload(layers, stored)` que devuelva los digests de `layers` (en orden) que todavía hay que subir. Un digest que aparece dos veces en `layers` se sube una sola vez."
+   },
+   "starter": "def to_upload(layers, stored):\n    return [d for d in layers if d not in stored]\n",
+   "solution": "def to_upload(layers, stored):\n    seen = set(stored)\n    out = []\n    for d in layers:\n        if d not in seen:\n            out.append(d)\n            seen.add(d)\n    return out\n",
+   "hint": {
+    "en": "Keep a set of digests that are already present, starting with `stored`, and add each digest to it when you schedule it for upload.",
+    "es": "Mantén un conjunto de digests que ya están presentes, empezando por `stored`, y agrega cada digest cuando lo programes para subir."
+   },
+   "tests": [
+    [
+     "to_upload(['a', 'b', 'c'], ['a'])",
+     "['b', 'c']"
+    ],
+    [
+     "to_upload(['a', 'b'], ['a', 'b'])",
+     "[]"
+    ],
+    [
+     "to_upload(['x', 'y', 'x'], [])",
+     "['x', 'y']"
+    ],
+    [
+     "to_upload(['base', 'py', 'app', 'py'], ['base'])",
+     "['py', 'app']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-overlay-read",
+   "title": {
+    "en": "Read through the layers",
+    "es": "Leer a través de las capas"
+   },
+   "prompt": {
+    "en": "Write `read(layers, path)` for an overlay stack. `layers` is a list of dicts, bottom layer first, top (container) layer last. Search from the top down: if a layer contains the key `'.wh.' + path` the file was deleted, return `None`; if it contains `path`, return its value. If no layer has it, return `None`. (Whiteouts here use the simple key `'.wh.' + path`.)",
+    "es": "Escribe `read(layers, path)` para una pila overlay. `layers` es una lista de diccionarios, primero la capa inferior y al final la capa superior (del contenedor). Busca de arriba hacia abajo: si una capa contiene la clave `'.wh.' + path` el archivo fue borrado y devuelves `None`; si contiene `path`, devuelve su valor. Si ninguna capa lo tiene, devuelve `None`. (Aquí los whiteouts usan la clave simple `'.wh.' + path`.)"
+   },
+   "starter": "def read(layers, path):\n    for layer in layers:\n        if path in layer:\n            return layer[path]\n    return None\n",
+   "solution": "def read(layers, path):\n    for layer in reversed(layers):\n        if '.wh.' + path in layer:\n            return None\n        if path in layer:\n            return layer[path]\n    return None\n",
+   "hint": {
+    "en": "Iterate with `reversed(layers)` and check the whiteout key before the file itself in each layer.",
+    "es": "Recorre con `reversed(layers)` y revisa la clave whiteout antes que el propio archivo en cada capa."
+   },
+   "tests": [
+    [
+     "read([{'/a': 1}, {'/a': 2}], '/a')",
+     "2"
+    ],
+    [
+     "read([{'/a': 1}, {}], '/a')",
+     "1"
+    ],
+    [
+     "read([{'/a': 1}, {'.wh./a': ''}], '/a')",
+     "None"
+    ],
+    [
+     "read([{'/a': 1}, {'.wh./a': ''}, {'/a': 3}], '/a')",
+     "3"
+    ],
+    [
+     "read([{'/b': 1}], '/a')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "dk-layer-bytes",
+   "title": {
+    "en": "Bytes shipped by the layers",
+    "es": "Bytes que viajan en las capas"
+   },
+   "prompt": {
+    "en": "Each build step is a tuple `(path, size)`: a positive size creates the file in a new layer, and `size == 0` deletes the path in a new layer (a whiteout). Write `image_size(steps)` returning `(shipped, visible)`: `shipped` is the total of all positive sizes (layers never lose bytes) and `visible` is the size of the files that still exist at the end. A path can be created again after being deleted.",
+    "es": "Cada paso del build es una tupla `(path, size)`: un tamaño positivo crea el archivo en una capa nueva, y `size == 0` borra la ruta en una capa nueva (un whiteout). Escribe `image_size(steps)` que devuelva `(shipped, visible)`: `shipped` es la suma de todos los tamaños positivos (las capas nunca pierden bytes) y `visible` es el tamaño de los archivos que siguen existiendo al final. Una ruta puede volver a crearse después de borrarse."
+   },
+   "starter": "def image_size(steps):\n    total = sum(size for _, size in steps)\n    return (total, total)\n",
+   "solution": "def image_size(steps):\n    shipped = 0\n    files = {}\n    for path, size in steps:\n        if size > 0:\n            shipped += size\n            files[path] = size\n        else:\n            files.pop(path, None)\n    return (shipped, sum(files.values()))\n",
+   "hint": {
+    "en": "Add every positive size to `shipped`; keep a dict of the files that currently exist for `visible`, removing the path when its size is 0.",
+    "es": "Suma cada tamaño positivo a `shipped`; para `visible` mantén un diccionario de los archivos que existen en ese momento y quita la ruta cuando su tamaño es 0."
+   },
+   "tests": [
+    [
+     "image_size([('/sdk.tgz', 450), ('/sdk', 900), ('/sdk.tgz', 0)])",
+     "(1350, 900)"
+    ],
+    [
+     "image_size([('/app', 40)])",
+     "(40, 40)"
+    ],
+    [
+     "image_size([('/a', 10), ('/a', 0), ('/a', 5)])",
+     "(15, 5)"
+    ],
+    [
+     "image_size([('/x', 7), ('/x', 0)])",
+     "(7, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "dk-cache-miss",
+   "title": {
+    "en": "First cache miss",
+    "es": "Primer fallo de caché"
+   },
+   "prompt": {
+    "en": "A build is a list of steps; each step is a dict with `\"text\"` (the instruction) and optional `\"files\"` (contents copied by COPY) and `\"args\"` (ARG values a RUN sees). Write `first_miss(old, new)` returning the 0-based index of the first step whose dict differs between the two builds (same length), or `-1` if all are equal. Every step from that index on reruns.",
+    "es": "Un build es una lista de pasos; cada paso es un diccionario con `\"text\"` (la instrucción) y opcionalmente `\"files\"` (el contenido que copia COPY) y `\"args\"` (los valores de ARG que ve un RUN). Escribe `first_miss(old, new)` que devuelva el índice (desde 0) del primer paso cuyo diccionario difiere entre los dos builds (del mismo largo), o `-1` si todos son iguales. Todos los pasos desde ese índice se vuelven a ejecutar."
+   },
+   "starter": "def first_miss(old, new):\n    for i in range(len(new)):\n        if old[i]['text'] != new[i]['text']:\n            return i\n    return -1\n",
+   "solution": "def first_miss(old, new):\n    for i in range(len(new)):\n        if old[i] != new[i]:\n            return i\n    return -1\n",
+   "hint": {
+    "en": "Comparing only the instruction text misses changed file contents and ARG values. Compare the whole step dict.",
+    "es": "Comparar solo el texto de la instrucción no detecta cambios en el contenido de los archivos ni en los valores de ARG. Compara el diccionario completo del paso."
+   },
+   "tests": [
+    [
+     "first_miss([{'text': 'FROM x'}, {'text': 'COPY .', 'files': 'v1'}], [{'text': 'FROM x'}, {'text': 'COPY .', 'files': 'v2'}])",
+     "1"
+    ],
+    [
+     "first_miss([{'text': 'FROM x'}], [{'text': 'FROM x'}])",
+     "-1"
+    ],
+    [
+     "first_miss([{'text': 'FROM x'}, {'text': 'RUN make', 'args': {'V': '1'}}], [{'text': 'FROM x'}, {'text': 'RUN make', 'args': {'V': '2'}}])",
+     "1"
+    ],
+    [
+     "first_miss([{'text': 'FROM a'}, {'text': 'RUN b'}], [{'text': 'FROM c'}, {'text': 'RUN b'}])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "dk-pick-platform",
+   "title": {
+    "en": "Pick a manifest from an index",
+    "es": "Elegir un manifiesto de un índice"
+   },
+   "prompt": {
+    "en": "Write `pick(index, os, arch, variant=None)`. `index` is a list of dicts with `\"digest\"`, `\"os\"`, `\"arch\"` and optionally `\"variant\"`. Return the digest of the first entry with the same os and arch whose variant matches: an entry without a variant matches any requested variant, and an entry with a variant must equal the requested one. Return `None` if nothing matches.",
+    "es": "Escribe `pick(index, os, arch, variant=None)`. `index` es una lista de diccionarios con `\"digest\"`, `\"os\"`, `\"arch\"` y opcionalmente `\"variant\"`. Devuelve el digest de la primera entrada con el mismo os y arch cuya variante coincida: una entrada sin variante coincide con cualquier variante pedida, y una entrada con variante debe ser igual a la pedida. Devuelve `None` si nada coincide."
+   },
+   "starter": "def pick(index, os, arch, variant=None):\n    for m in index:\n        if m['arch'] == arch:\n            return m['digest']\n    return None\n",
+   "solution": "def pick(index, os, arch, variant=None):\n    for m in index:\n        if m['os'] != os or m['arch'] != arch:\n            continue\n        if 'variant' in m and m['variant'] != variant:\n            continue\n        return m['digest']\n    return None\n",
+   "hint": {
+    "en": "Skip entries whose os or arch differ, then skip entries that have a `variant` different from the requested one.",
+    "es": "Omite las entradas cuyo os o arch sean distintos, y luego omite las que tienen una `variant` distinta de la pedida."
+   },
+   "tests": [
+    [
+     "pick([{'digest': 'a1', 'os': 'linux', 'arch': 'amd64'}, {'digest': 'b2', 'os': 'linux', 'arch': 'arm64', 'variant': 'v8'}], 'linux', 'arm64', 'v8')",
+     "'b2'"
+    ],
+    [
+     "pick([{'digest': 'a1', 'os': 'linux', 'arch': 'amd64'}], 'linux', 'arm64')",
+     "None"
+    ],
+    [
+     "pick([{'digest': 'c3', 'os': 'linux', 'arch': 'arm', 'variant': 'v6'}, {'digest': 'd4', 'os': 'linux', 'arch': 'arm', 'variant': 'v7'}], 'linux', 'arm', 'v7')",
+     "'d4'"
+    ],
+    [
+     "pick([{'digest': 'w1', 'os': 'windows', 'arch': 'amd64'}, {'digest': 'l1', 'os': 'linux', 'arch': 'amd64'}], 'linux', 'amd64')",
+     "'l1'"
+    ],
+    [
+     "pick([{'digest': 'e5', 'os': 'linux', 'arch': 'arm64'}], 'linux', 'arm64', 'v8')",
+     "'e5'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-vuln-gate",
+   "title": {
+    "en": "Vulnerability gate",
+    "es": "Compuerta de vulnerabilidades"
+   },
+   "prompt": {
+    "en": "`installed` maps package names to version strings like `\"3.0.13\"`; `advisories` is a list of `(package, fixed_in, severity)`. A package is vulnerable if it is installed with a version lower than `fixed_in` (compare numerically, part by part). Write `gate(installed, advisories, fail_on)` returning `\"FAIL\"` if any vulnerable finding has severity at or above `fail_on`, else `\"PASS\"`. Severities rank LOW < MEDIUM < HIGH < CRITICAL.",
+    "es": "`installed` relaciona nombres de paquetes con versiones como `\"3.0.13\"`; `advisories` es una lista de `(package, fixed_in, severity)`. Un paquete es vulnerable si está instalado con una versión menor que `fixed_in` (compara numéricamente, parte por parte). Escribe `gate(installed, advisories, fail_on)` que devuelva `\"FAIL\"` si algún hallazgo vulnerable tiene una severidad igual o superior a `fail_on`, y si no `\"PASS\"`. Las severidades se ordenan LOW < MEDIUM < HIGH < CRITICAL."
+   },
+   "starter": "def gate(installed, advisories, fail_on):\n    for pkg, fixed, sev in advisories:\n        if pkg in installed and installed[pkg] < fixed and sev == fail_on:\n            return 'FAIL'\n    return 'PASS'\n",
+   "solution": "RANK = {'LOW': 1, 'MEDIUM': 2, 'HIGH': 3, 'CRITICAL': 4}\n\n\ndef version(v):\n    return tuple(int(x) for x in v.split('.'))\n\n\ndef gate(installed, advisories, fail_on):\n    for pkg, fixed, sev in advisories:\n        if pkg in installed and version(installed[pkg]) < version(fixed) and RANK[sev] >= RANK[fail_on]:\n            return 'FAIL'\n    return 'PASS'\n",
+   "hint": {
+    "en": "Turn versions into tuples of ints (`'2.10.0'` -> `(2, 10, 0)`) so they compare numerically, and rank severities with a dict so you can use `>=`.",
+    "es": "Convierte las versiones en tuplas de enteros (`'2.10.0'` -> `(2, 10, 0)`) para que se comparen numéricamente, y ordena las severidades con un diccionario para poder usar `>=`."
+   },
+   "tests": [
+    [
+     "gate({'openssl': '3.0.13'}, [('openssl', '3.0.14', 'HIGH')], 'HIGH')",
+     "'FAIL'"
+    ],
+    [
+     "gate({'openssl': '3.0.14'}, [('openssl', '3.0.14', 'HIGH')], 'HIGH')",
+     "'PASS'"
+    ],
+    [
+     "gate({'flask': '2.10.0'}, [('flask', '2.9.1', 'CRITICAL')], 'HIGH')",
+     "'PASS'"
+    ],
+    [
+     "gate({'zlib': '1.2.13'}, [('zlib', '1.3.1', 'CRITICAL')], 'HIGH')",
+     "'FAIL'"
+    ],
+    [
+     "gate({'jinja2': '3.1.2'}, [('jinja2', '3.1.3', 'MEDIUM')], 'HIGH')",
+     "'PASS'"
+    ],
+    [
+     "gate({}, [('x', '1.0', 'CRITICAL')], 'LOW')",
+     "'PASS'"
+    ]
+   ]
+  }
+ ],
+ "dk-networking-storage": [
+  {
+   "id": "dk-dnat-lookup",
+   "title": {
+    "en": "Where does the packet go?",
+    "es": "¿A dónde va el paquete?"
+   },
+   "prompt": {
+    "en": "`rules` is a list of published-port rules `(host_ip, host_port, container_ip, container_port)`, where `host_ip` is `\"0.0.0.0\"` (all interfaces) or a specific address such as `\"127.0.0.1\"`. Write `dnat(rules, dst_ip, dst_port)` that returns `\"container_ip:container_port\"` for the first rule that matches the destination, or `\"refused\"` if none does.",
+    "es": "`rules` es una lista de reglas de puertos publicados `(host_ip, host_port, container_ip, container_port)`, donde `host_ip` es `\"0.0.0.0\"` (todas las interfaces) o una dirección específica como `\"127.0.0.1\"`. Escribe `dnat(rules, dst_ip, dst_port)` que devuelva `\"container_ip:container_port\"` para la primera regla que coincida con el destino, o `\"refused\"` si ninguna coincide."
+   },
+   "starter": "def dnat(rules, dst_ip, dst_port):\n    for host_ip, host_port, cip, cport in rules:\n        if host_port == dst_port:\n            return f'{cip}:{cport}'\n    return 'refused'\n",
+   "solution": "def dnat(rules, dst_ip, dst_port):\n    for host_ip, host_port, cip, cport in rules:\n        if host_port == dst_port and host_ip in ('0.0.0.0', dst_ip):\n            return f'{cip}:{cport}'\n    return 'refused'\n",
+   "hint": {
+    "en": "A rule matches when the port is equal and its host IP is either `0.0.0.0` or exactly the destination IP.",
+    "es": "Una regla coincide cuando el puerto es igual y su IP del host es `0.0.0.0` o exactamente la IP de destino."
+   },
+   "tests": [
+    [
+     "dnat([('0.0.0.0', 8080, '172.17.0.2', 80)], '203.0.113.5', 8080)",
+     "'172.17.0.2:80'"
+    ],
+    [
+     "dnat([('127.0.0.1', 5432, '172.17.0.3', 5432)], '203.0.113.5', 5432)",
+     "'refused'"
+    ],
+    [
+     "dnat([('127.0.0.1', 5432, '172.17.0.3', 5432)], '127.0.0.1', 5432)",
+     "'172.17.0.3:5432'"
+    ],
+    [
+     "dnat([('0.0.0.0', 8080, '172.17.0.2', 80)], '203.0.113.5', 9090)",
+     "'refused'"
+    ],
+    [
+     "dnat([('127.0.0.1', 80, '172.17.0.4', 80), ('0.0.0.0', 80, '172.17.0.5', 8080)], '10.0.0.7', 80)",
+     "'172.17.0.5:8080'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-next-ip",
+   "title": {
+    "en": "Allocate the next container IP",
+    "es": "Asignar la siguiente IP de contenedor"
+   },
+   "prompt": {
+    "en": "Write `next_ip(subnet, used)` using the `ipaddress` module. `subnet` is a string like `\"172.18.0.0/24\"`, and `used` is a list of addresses already taken. The first host address (`.1`) is the gateway and is never handed out. Return the lowest free host address as a string, or `None` if the subnet is full.",
+    "es": "Escribe `next_ip(subnet, used)` usando el módulo `ipaddress`. `subnet` es una cadena como `\"172.18.0.0/24\"`, y `used` es una lista de direcciones ya ocupadas. La primera dirección de host (`.1`) es la puerta de enlace y nunca se entrega. Devuelve la dirección de host libre más baja como cadena, o `None` si la subred está llena."
+   },
+   "starter": "import ipaddress\n\n\ndef next_ip(subnet, used):\n    for ip in ipaddress.ip_network(subnet).hosts():\n        if str(ip) not in used:\n            return str(ip)\n    return None\n",
+   "solution": "import ipaddress\n\n\ndef next_ip(subnet, used):\n    hosts = ipaddress.ip_network(subnet).hosts()\n    next(hosts, None)  # skip the gateway\n    for ip in hosts:\n        if str(ip) not in used:\n            return str(ip)\n    return None\n",
+   "hint": {
+    "en": "`ip_network(subnet).hosts()` yields usable addresses in order; skip the first one (the gateway) and compare `str(ip)` with the strings in `used`.",
+    "es": "`ip_network(subnet).hosts()` entrega las direcciones utilizables en orden; omite la primera (la puerta de enlace) y compara `str(ip)` con las cadenas de `used`."
+   },
+   "tests": [
+    [
+     "next_ip('172.18.0.0/24', [])",
+     "'172.18.0.2'"
+    ],
+    [
+     "next_ip('172.18.0.0/24', ['172.18.0.2', '172.18.0.3'])",
+     "'172.18.0.4'"
+    ],
+    [
+     "next_ip('172.18.0.0/24', ['172.18.0.3'])",
+     "'172.18.0.2'"
+    ],
+    [
+     "next_ip('10.0.0.0/30', ['10.0.0.2'])",
+     "None"
+    ],
+    [
+     "next_ip('10.0.0.0/29', ['10.0.0.2', '10.0.0.4'])",
+     "'10.0.0.3'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-scoped-dns",
+   "title": {
+    "en": "Network-scoped DNS",
+    "es": "DNS limitado por red"
+   },
+   "prompt": {
+    "en": "`networks` maps a network name to a dict of `{container_name: ip}`. Write `resolve(networks, asker, name)` that returns a sorted list of the IPs for `name` on every network that `asker` is also attached to. A container is attached to a network if its name is a key there. Return an empty list if nothing matches.",
+    "es": "`networks` relaciona el nombre de una red con un diccionario `{nombre_contenedor: ip}`. Escribe `resolve(networks, asker, name)` que devuelva una lista ordenada de las IP de `name` en todas las redes a las que también está conectado `asker`. Un contenedor está conectado a una red si su nombre es una clave ahí. Devuelve una lista vacía si nada coincide."
+   },
+   "starter": "def resolve(networks, asker, name):\n    return sorted(net[name] for net in networks.values() if name in net)\n",
+   "solution": "def resolve(networks, asker, name):\n    return sorted(net[name] for net in networks.values() if asker in net and name in net)\n",
+   "hint": {
+    "en": "Only look inside networks where `asker` itself appears as a key.",
+    "es": "Busca solo dentro de las redes donde el propio `asker` aparece como clave."
+   },
+   "tests": [
+    [
+     "resolve({'front': {'proxy': '10.0.1.2', 'api': '10.0.1.3'}, 'back': {'api': '10.0.2.3', 'db': '10.0.2.4'}}, 'proxy', 'api')",
+     "['10.0.1.3']"
+    ],
+    [
+     "resolve({'front': {'proxy': '10.0.1.2', 'api': '10.0.1.3'}, 'back': {'api': '10.0.2.3', 'db': '10.0.2.4'}}, 'proxy', 'db')",
+     "[]"
+    ],
+    [
+     "resolve({'front': {'proxy': '10.0.1.2', 'api': '10.0.1.3'}, 'back': {'api': '10.0.2.3', 'db': '10.0.2.4'}}, 'api', 'db')",
+     "['10.0.2.4']"
+    ],
+    [
+     "resolve({'a': {'x': '10.0.0.9', 'y': '10.0.0.2'}, 'b': {'x': '10.0.1.9', 'y': '10.0.1.2'}}, 'x', 'y')",
+     "['10.0.0.2', '10.0.1.2']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-overlay-mtu",
+   "title": {
+    "en": "Does it fit through the overlay?",
+    "es": "¿Cabe por la overlay?"
+   },
+   "prompt": {
+    "en": "Write `fits(payload, link_mtu=1500, overlay=True)` for a ping payload size in bytes. Inside the container a ping packet is `payload + 28` bytes (IP and ICMP headers). The container's MTU is `link_mtu - 50` on a VXLAN overlay and `link_mtu` otherwise. Return `True` if the packet fits in the container's MTU.",
+    "es": "Escribe `fits(payload, link_mtu=1500, overlay=True)` para un tamaño de payload de ping en bytes. Dentro del contenedor un paquete de ping ocupa `payload + 28` bytes (encabezados IP e ICMP). La MTU del contenedor es `link_mtu - 50` en una overlay VXLAN y `link_mtu` en otro caso. Devuelve `True` si el paquete cabe en la MTU del contenedor."
+   },
+   "starter": "def fits(payload, link_mtu=1500, overlay=True):\n    return payload <= link_mtu\n",
+   "solution": "def fits(payload, link_mtu=1500, overlay=True):\n    mtu = link_mtu - 50 if overlay else link_mtu\n    return payload + 28 <= mtu\n",
+   "hint": {
+    "en": "Compute the container MTU first, then compare the whole packet (`payload + 28`), not just the payload.",
+    "es": "Calcula primero la MTU del contenedor y luego compara el paquete completo (`payload + 28`), no solo el payload."
+   },
+   "tests": [
+    [
+     "fits(1400)",
+     "True"
+    ],
+    [
+     "fits(1422)",
+     "True"
+    ],
+    [
+     "fits(1423)",
+     "False"
+    ],
+    [
+     "fits(1472, overlay=False)",
+     "True"
+    ],
+    [
+     "fits(1472)",
+     "False"
+    ],
+    [
+     "fits(8900, link_mtu=9001)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dk-mount-view",
+   "title": {
+    "en": "What does the container see?",
+    "es": "¿Qué ve el contenedor?"
+   },
+   "prompt": {
+    "en": "Write `visible(image_files, kind, source)` returning the sorted list of file names a container sees at the mount path. `image_files` is the list of files the image has there. For `kind == \"volume\"`, `source` is the volume's current file list: if it is empty, the volume is filled with the image's files; otherwise it shows its own files. For `kind == \"bind\"`, `source` is the host folder's file list, shown as is.",
+    "es": "Escribe `visible(image_files, kind, source)` que devuelva la lista ordenada de nombres de archivo que ve un contenedor en la ruta de montaje. `image_files` es la lista de archivos que la imagen tiene ahí. Si `kind == \"volume\"`, `source` es la lista actual de archivos del volumen: si está vacía, el volumen se llena con los archivos de la imagen; si no, muestra sus propios archivos. Si `kind == \"bind\"`, `source` es la lista de archivos de la carpeta del host, que se muestra tal cual."
+   },
+   "starter": "def visible(image_files, kind, source):\n    return sorted(set(image_files) | set(source))\n",
+   "solution": "def visible(image_files, kind, source):\n    if kind == 'volume' and not source:\n        return sorted(image_files)\n    return sorted(source)\n",
+   "hint": {
+    "en": "Mounts never merge with the image's directory. Only one case shows the image's files: an empty named volume.",
+    "es": "Los montajes nunca se mezclan con el directorio de la imagen. Solo un caso muestra los archivos de la imagen: un volumen con nombre vacío."
+   },
+   "tests": [
+    [
+     "visible(['seed.db'], 'volume', [])",
+     "['seed.db']"
+    ],
+    [
+     "visible(['seed.db'], 'volume', ['orders.db'])",
+     "['orders.db']"
+    ],
+    [
+     "visible(['index.html'], 'bind', [])",
+     "[]"
+    ],
+    [
+     "visible(['index.html'], 'bind', ['b.html', 'a.html'])",
+     "['a.html', 'b.html']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-retention",
+   "title": {
+    "en": "Which backups to keep",
+    "es": "Qué respaldos conservar"
+   },
+   "prompt": {
+    "en": "Backups are named by day numbers `0, 1, 2, ...` (one per day, `days` is a sorted list). Write `keep(days, daily, weekly)` that returns the sorted list of days to keep: the last `daily` days, plus the last `weekly` days that are multiples of 7. Do not list a day twice.",
+    "es": "Los respaldos se nombran por número de día `0, 1, 2, ...` (uno por día; `days` es una lista ordenada). Escribe `keep(days, daily, weekly)` que devuelva la lista ordenada de días a conservar: los últimos `daily` días, más los últimos `weekly` días que son múltiplos de 7. No repitas ningún día."
+   },
+   "starter": "def keep(days, daily, weekly):\n    return days[-daily:] + [d for d in days if d % 7 == 0][-weekly:]\n",
+   "solution": "def keep(days, daily, weekly):\n    recent = days[-daily:] if daily else []\n    sundays = [d for d in days if d % 7 == 0]\n    weeks = sundays[-weekly:] if weekly else []\n    return sorted(set(recent) | set(weeks))\n",
+   "hint": {
+    "en": "Build both groups, join them with a set to remove duplicates, and sort. Watch out: `list[-0:]` is the whole list, so handle `0` separately.",
+    "es": "Arma ambos grupos, únelos con un conjunto para quitar duplicados y ordena. Cuidado: `lista[-0:]` es la lista completa, así que trata el `0` aparte."
+   },
+   "tests": [
+    [
+     "keep(list(range(30)), 3, 2)",
+     "[21, 27, 28, 29]"
+    ],
+    [
+     "keep(list(range(10)), 2, 5)",
+     "[0, 7, 8, 9]"
+    ],
+    [
+     "keep(list(range(15)), 2, 1)",
+     "[13, 14]"
+    ],
+    [
+     "keep(list(range(20)), 0, 2)",
+     "[7, 14]"
+    ],
+    [
+     "keep(list(range(5)), 7, 0)",
+     "[0, 1, 2, 3, 4]"
+    ]
+   ]
+  }
+ ],
+ "dk-container-internals": [
+  {
+   "id": "dk-pid-map",
+   "title": {
+    "en": "Container PIDs",
+    "es": "PID del contenedor"
+   },
+   "prompt": {
+    "en": "`procs` is a list of `(host_pid, namespace)` tuples in start order. Inside each namespace (except `\"host\"`), processes are numbered 1, 2, 3, ... in start order. Write `container_pid(procs, host_pid)` returning the PID that process sees for itself, or the host PID itself if its namespace is `\"host\"`.",
+    "es": "`procs` es una lista de tuplas `(host_pid, namespace)` en orden de inicio. Dentro de cada namespace (salvo `\"host\"`), los procesos se numeran 1, 2, 3, ... en orden de inicio. Escribe `container_pid(procs, host_pid)` que devuelva el PID que ese proceso ve para sí mismo, o el propio PID del host si su namespace es `\"host\"`."
+   },
+   "starter": "def container_pid(procs, host_pid):\n    for i, (pid, ns) in enumerate(procs):\n        if pid == host_pid:\n            return i + 1\n",
+   "solution": "def container_pid(procs, host_pid):\n    counters = {}\n    for pid, ns in procs:\n        counters[ns] = counters.get(ns, 0) + 1\n        if pid == host_pid:\n            return pid if ns == 'host' else counters[ns]\n    return None\n",
+   "hint": {
+    "en": "Keep a separate counter per namespace while you walk the list, and return the counter of the matching process's namespace.",
+    "es": "Lleva un contador separado por namespace mientras recorres la lista, y devuelve el contador del namespace del proceso buscado."
+   },
+   "tests": [
+    [
+     "container_pid([(1, 'host'), (500, 'c1'), (501, 'c1')], 501)",
+     "2"
+    ],
+    [
+     "container_pid([(1, 'host'), (500, 'c1'), (600, 'c2'), (601, 'c1')], 600)",
+     "1"
+    ],
+    [
+     "container_pid([(1, 'host'), (500, 'c1'), (600, 'c2'), (601, 'c1')], 601)",
+     "2"
+    ],
+    [
+     "container_pid([(1, 'host'), (2, 'host')], 2)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "dk-cpu-throttle",
+   "title": {
+    "en": "CPU throttling per period",
+    "es": "Throttling de CPU por período"
+   },
+   "prompt": {
+    "en": "Write `throttled_ms(cpus, threads, period_ms=100)`. A container limited to `cpus` CPUs gets `cpus * period_ms` milliseconds of CPU per period; each busy thread wants a whole `period_ms`. Return how many milliseconds of demand are throttled per period (never negative), rounded to the nearest integer with `round()`.",
+    "es": "Escribe `throttled_ms(cpus, threads, period_ms=100)`. Un contenedor limitado a `cpus` CPU recibe `cpus * period_ms` milisegundos de CPU por período; cada hilo ocupado quiere un `period_ms` completo. Devuelve cuántos milisegundos de demanda sufren throttling por período (nunca negativo), redondeado al entero más cercano con `round()`."
+   },
+   "starter": "def throttled_ms(cpus, threads, period_ms=100):\n    return round(threads * period_ms - cpus * period_ms)\n",
+   "solution": "def throttled_ms(cpus, threads, period_ms=100):\n    demand = threads * period_ms\n    quota = cpus * period_ms\n    return round(max(0, demand - quota))\n",
+   "hint": {
+    "en": "Demand is `threads * period_ms`, the quota is `cpus * period_ms`; when demand is below the quota nothing is throttled, so clamp at 0.",
+    "es": "La demanda es `threads * period_ms` y la cuota es `cpus * period_ms`; si la demanda está por debajo de la cuota no hay throttling, así que limita a 0."
+   },
+   "tests": [
+    [
+     "throttled_ms(1.5, 4)",
+     "250"
+    ],
+    [
+     "throttled_ms(2, 1)",
+     "0"
+    ],
+    [
+     "throttled_ms(0.5, 1)",
+     "50"
+    ],
+    [
+     "throttled_ms(1, 3, period_ms=50)",
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "dk-oom-step",
+   "title": {
+    "en": "When does the OOM killer strike?",
+    "es": "¿Cuándo actúa el OOM killer?"
+   },
+   "prompt": {
+    "en": "Write `oom_step(limit_mb, start_mb, allocations)`. Memory use starts at `start_mb`; each number in `allocations` adds (or, if negative, frees) that many MB in order. Return the 1-based index of the allocation that first makes usage strictly greater than `limit_mb`, or `0` if it never happens.",
+    "es": "Escribe `oom_step(limit_mb, start_mb, allocations)`. El uso de memoria empieza en `start_mb`; cada número de `allocations` suma (o, si es negativo, libera) esa cantidad de MB en orden. Devuelve el índice (desde 1) de la reserva que primero deja el uso estrictamente por encima de `limit_mb`, o `0` si nunca pasa."
+   },
+   "starter": "def oom_step(limit_mb, start_mb, allocations):\n    if start_mb + sum(allocations) > limit_mb:\n        return len(allocations)\n    return 0\n",
+   "solution": "def oom_step(limit_mb, start_mb, allocations):\n    used = start_mb\n    for i, mb in enumerate(allocations, 1):\n        used += mb\n        if used > limit_mb:\n            return i\n    return 0\n",
+   "hint": {
+    "en": "Check after every single allocation, not only at the end: freeing memory later does not undo a kill that already happened.",
+    "es": "Revisa después de cada reserva, no solo al final: liberar memoria después no deshace una eliminación que ya ocurrió."
+   },
+   "tests": [
+    [
+     "oom_step(512, 300, [100, 80, 50])",
+     "3"
+    ],
+    [
+     "oom_step(512, 300, [100, 100])",
+     "0"
+    ],
+    [
+     "oom_step(256, 200, [100, -100, 10])",
+     "1"
+    ],
+    [
+     "oom_step(100, 10, [50, -20, 40, 30])",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "dk-caps-needed",
+   "title": {
+    "en": "Missing capabilities",
+    "es": "Capabilities que faltan"
+   },
+   "prompt": {
+    "en": "Write `missing(ops, flags)`. The default set is `{'CHOWN', 'NET_BIND_SERVICE', 'NET_RAW', 'KILL', 'SETUID', 'SETGID'}` (a shortened list). `flags` is a list such as `['--cap-drop=ALL', '--cap-add=NET_RAW']`, applied in order (`--cap-drop=ALL` empties the set). `ops` maps each operation to the capability it needs. Return a sorted list of the operations that would fail.",
+    "es": "Escribe `missing(ops, flags)`. El conjunto por defecto es `{'CHOWN', 'NET_BIND_SERVICE', 'NET_RAW', 'KILL', 'SETUID', 'SETGID'}` (una lista acortada). `flags` es una lista como `['--cap-drop=ALL', '--cap-add=NET_RAW']`, aplicada en orden (`--cap-drop=ALL` vacía el conjunto). `ops` relaciona cada operación con la capability que necesita. Devuelve una lista ordenada de las operaciones que fallarían."
+   },
+   "starter": "def missing(ops, flags):\n    caps = {'CHOWN', 'NET_BIND_SERVICE', 'NET_RAW', 'KILL', 'SETUID', 'SETGID'}\n    return sorted(op for op, cap in ops.items() if cap not in caps)\n",
+   "solution": "def missing(ops, flags):\n    caps = {'CHOWN', 'NET_BIND_SERVICE', 'NET_RAW', 'KILL', 'SETUID', 'SETGID'}\n    for f in flags:\n        name = f.split('=', 1)[1]\n        if f.startswith('--cap-drop='):\n            caps = set() if name == 'ALL' else caps - {name}\n        elif f.startswith('--cap-add='):\n            caps.add(name)\n    return sorted(op for op, cap in ops.items() if cap not in caps)\n",
+   "hint": {
+    "en": "Apply the flags to a copy of the default set first (drop ALL, drop one, add one), then check each operation's capability.",
+    "es": "Aplica primero las opciones a una copia del conjunto por defecto (quitar ALL, quitar una, agregar una) y luego revisa la capability de cada operación."
+   },
+   "tests": [
+    [
+     "missing({'bind 80': 'NET_BIND_SERVICE', 'ping': 'NET_RAW'}, ['--cap-drop=ALL', '--cap-add=NET_BIND_SERVICE'])",
+     "['ping']"
+    ],
+    [
+     "missing({'strace': 'SYS_PTRACE', 'chown': 'CHOWN'}, [])",
+     "['strace']"
+    ],
+    [
+     "missing({'strace': 'SYS_PTRACE'}, ['--cap-add=SYS_PTRACE'])",
+     "[]"
+    ],
+    [
+     "missing({'ping': 'NET_RAW', 'kill': 'KILL'}, ['--cap-drop=NET_RAW'])",
+     "['ping']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-uid-map",
+   "title": {
+    "en": "Map a container UID to the host",
+    "es": "Relacionar un UID del contenedor con el host"
+   },
+   "prompt": {
+    "en": "A uid_map is a list of `(inside_start, outside_start, length)` lines. Write `to_host(uid_map, uid)` that returns the host UID for container `uid`: find the line whose range `inside_start <= uid < inside_start + length` and return `outside_start + (uid - inside_start)`. If no line covers it, return `65534` (nobody).",
+    "es": "Un uid_map es una lista de líneas `(inside_start, outside_start, length)`. Escribe `to_host(uid_map, uid)` que devuelva el UID del host para el `uid` del contenedor: busca la línea cuyo rango cumple `inside_start <= uid < inside_start + length` y devuelve `outside_start + (uid - inside_start)`. Si ninguna línea lo cubre, devuelve `65534` (nobody)."
+   },
+   "starter": "def to_host(uid_map, uid):\n    return uid_map[0][1] + uid\n",
+   "solution": "def to_host(uid_map, uid):\n    for inside, outside, length in uid_map:\n        if inside <= uid < inside + length:\n            return outside + (uid - inside)\n    return 65534\n",
+   "hint": {
+    "en": "Loop over the lines and check the half-open range `[inside, inside + length)`; the end of the range is not included.",
+    "es": "Recorre las líneas y revisa el rango semiabierto `[inside, inside + length)`; el final del rango no se incluye."
+   },
+   "tests": [
+    [
+     "to_host([(0, 100000, 65536)], 0)",
+     "100000"
+    ],
+    [
+     "to_host([(0, 100000, 65536)], 999)",
+     "100999"
+    ],
+    [
+     "to_host([(0, 1000, 1), (1, 100000, 65535)], 0)",
+     "1000"
+    ],
+    [
+     "to_host([(0, 1000, 1), (1, 100000, 65535)], 33)",
+     "100032"
+    ],
+    [
+     "to_host([(0, 100000, 65536)], 65536)",
+     "65534"
+    ]
+   ]
+  },
+  {
+   "id": "dk-runtime-pick",
+   "title": {
+    "en": "Pick an isolation level",
+    "es": "Elegir un nivel de aislamiento"
+   },
+   "prompt": {
+    "en": "Write `pick_runtime(trusted, needs_kvm_free, cold_start_ms)`. Rules, in order: trusted code -> `\"runc\"`. Untrusted code on hosts without hardware virtualisation (`needs_kvm_free` is True) -> `\"gvisor\"`. Otherwise untrusted code that must start in under 500 ms -> `\"firecracker\"`, and anything else -> `\"vm\"`.",
+    "es": "Escribe `pick_runtime(trusted, needs_kvm_free, cold_start_ms)`. Reglas, en orden: código confiable -> `\"runc\"`. Código no confiable en hosts sin virtualización por hardware (`needs_kvm_free` es True) -> `\"gvisor\"`. Si no, el código no confiable que debe arrancar en menos de 500 ms -> `\"firecracker\"`, y cualquier otro caso -> `\"vm\"`."
+   },
+   "starter": "def pick_runtime(trusted, needs_kvm_free, cold_start_ms):\n    return 'runc' if trusted else 'vm'\n",
+   "solution": "def pick_runtime(trusted, needs_kvm_free, cold_start_ms):\n    if trusted:\n        return 'runc'\n    if needs_kvm_free:\n        return 'gvisor'\n    if cold_start_ms < 500:\n        return 'firecracker'\n    return 'vm'\n",
+   "hint": {
+    "en": "Check the rules in the order given and return as soon as one applies; \"under 500 ms\" means strictly less than 500.",
+    "es": "Revisa las reglas en el orden dado y devuelve en cuanto una se cumpla; \"menos de 500 ms\" significa estrictamente menor que 500."
+   },
+   "tests": [
+    [
+     "pick_runtime(True, False, 100)",
+     "'runc'"
+    ],
+    [
+     "pick_runtime(False, True, 100)",
+     "'gvisor'"
+    ],
+    [
+     "pick_runtime(False, False, 200)",
+     "'firecracker'"
+    ],
+    [
+     "pick_runtime(False, False, 500)",
+     "'vm'"
+    ],
+    [
+     "pick_runtime(True, True, 5000)",
+     "'runc'"
+    ]
+   ]
+  }
+ ],
+ "dk-kubernetes-intro": [
+  {
+   "id": "dk-reconcile",
+   "title": {
+    "en": "One reconcile pass",
+    "es": "Una pasada de reconciliación"
+   },
+   "prompt": {
+    "en": "Write `reconcile(desired, actual)`. `desired` maps app names to replica counts; `actual` maps app names to the number of running pods (an app may be missing from either dict, meaning 0). Return a dict `{app: change}` with the number of pods to create (positive) or delete (negative) for every app whose change is not zero.",
+    "es": "Escribe `reconcile(desired, actual)`. `desired` relaciona nombres de apps con cantidades de réplicas; `actual` relaciona nombres de apps con la cantidad de pods en ejecución (una app puede faltar en cualquiera de los dos diccionarios, lo que significa 0). Devuelve un diccionario `{app: cambio}` con la cantidad de pods a crear (positivo) o borrar (negativo) para cada app cuyo cambio no sea cero."
+   },
+   "starter": "def reconcile(desired, actual):\n    return {app: n - actual.get(app, 0) for app, n in desired.items() if n != actual.get(app, 0)}\n",
+   "solution": "def reconcile(desired, actual):\n    out = {}\n    for app in set(desired) | set(actual):\n        change = desired.get(app, 0) - actual.get(app, 0)\n        if change:\n            out[app] = change\n    return out\n",
+   "hint": {
+    "en": "Loop over the union of both dicts' keys, so an app that is running but no longer desired gets a negative change.",
+    "es": "Recorre la unión de las claves de ambos diccionarios, para que una app que está en ejecución pero ya no se desea reciba un cambio negativo."
+   },
+   "tests": [
+    [
+     "reconcile({'api': 3}, {'api': 1})",
+     "{'api': 2}"
+    ],
+    [
+     "reconcile({'api': 3}, {'api': 3})",
+     "{}"
+    ],
+    [
+     "reconcile({'web': 2}, {'web': 2, 'old': 1})",
+     "{'old': -1}"
+    ],
+    [
+     "reconcile({'worker': 2}, {})",
+     "{'worker': 2}"
+    ],
+    [
+     "reconcile({}, {'api': 2})",
+     "{'api': -2}"
+    ]
+   ]
+  },
+  {
+   "id": "dk-schedule-node",
+   "title": {
+    "en": "Schedule a pod",
+    "es": "Programar un pod"
+   },
+   "prompt": {
+    "en": "Write `schedule(nodes, request)`. `nodes` maps node names to `(allocatable_m, used_m)` CPU in millicores. Return the name of the node with the most free CPU (`allocatable - used`) that can fit `request`; break ties by name (alphabetically first). Return `\"Pending\"` if no node fits.",
+    "es": "Escribe `schedule(nodes, request)`. `nodes` relaciona nombres de nodos con `(allocatable_m, used_m)` de CPU en milicores. Devuelve el nombre del nodo con más CPU libre (`allocatable - used`) en el que quepa `request`; desempata por nombre (el primero en orden alfabético). Devuelve `\"Pending\"` si no cabe en ningún nodo."
+   },
+   "starter": "def schedule(nodes, request):\n    return min(nodes)\n",
+   "solution": "def schedule(nodes, request):\n    fits = [(-(a - u), name) for name, (a, u) in nodes.items() if a - u >= request]\n    if not fits:\n        return 'Pending'\n    return min(fits)[1]\n",
+   "hint": {
+    "en": "Filter nodes whose free CPU is at least the request, then pick the largest free value; sorting tuples like `(-free, name)` handles the tie-break.",
+    "es": "Filtra los nodos cuya CPU libre sea al menos el request y luego elige el mayor valor libre; ordenar tuplas como `(-libre, nombre)` resuelve el desempate."
+   },
+   "tests": [
+    [
+     "schedule({'a': (2000, 1500), 'b': (2000, 500)}, 250)",
+     "'b'"
+    ],
+    [
+     "schedule({'a': (2000, 1900), 'b': (2000, 1950)}, 250)",
+     "'Pending'"
+    ],
+    [
+     "schedule({'b': (1000, 0), 'a': (1000, 0)}, 500)",
+     "'a'"
+    ],
+    [
+     "schedule({'a': (2000, 1700), 'b': (4000, 3800)}, 250)",
+     "'a'"
+    ],
+    [
+     "schedule({'a': (1000, 750), 'b': (1000, 900)}, 250)",
+     "'a'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-surge-limits",
+   "title": {
+    "en": "Resolve maxSurge and maxUnavailable",
+    "es": "Resolver maxSurge y maxUnavailable"
+   },
+   "prompt": {
+    "en": "Write `rollout_bounds(replicas, max_surge, max_unavailable)`. Each limit is an int or a string percentage like `\"25%\"`. Percentages are taken of `replicas`; maxSurge rounds up and maxUnavailable rounds down. If both resolve to 0, maxUnavailable becomes 1. Return `(min_available, max_pods)` = `(replicas - unavailable, replicas + surge)`.",
+    "es": "Escribe `rollout_bounds(replicas, max_surge, max_unavailable)`. Cada límite es un entero o un porcentaje en texto como `\"25%\"`. Los porcentajes se calculan sobre `replicas`; maxSurge redondea hacia arriba y maxUnavailable hacia abajo. Si ambos dan 0, maxUnavailable pasa a ser 1. Devuelve `(min_available, max_pods)` = `(replicas - unavailable, replicas + surge)`."
+   },
+   "starter": "def rollout_bounds(replicas, max_surge, max_unavailable):\n    def val(v):\n        return replicas * int(v[:-1]) // 100 if isinstance(v, str) else v\n    return (replicas - val(max_unavailable), replicas + val(max_surge))\n",
+   "solution": "import math\n\n\ndef rollout_bounds(replicas, max_surge, max_unavailable):\n    def val(v, up):\n        if isinstance(v, str):\n            x = replicas * int(v[:-1]) / 100\n            return math.ceil(x) if up else math.floor(x)\n        return v\n    surge = val(max_surge, True)\n    unavailable = val(max_unavailable, False)\n    if surge == 0 and unavailable == 0:\n        unavailable = 1\n    return (replicas - unavailable, replicas + surge)\n",
+   "hint": {
+    "en": "Write a helper that converts `\"25%\"` with `math.ceil` or `math.floor` depending on which limit it is, then handle the both-zero case.",
+    "es": "Escribe una función auxiliar que convierta `\"25%\"` con `math.ceil` o `math.floor` según de qué límite se trate, y luego resuelve el caso en que ambos son cero."
+   },
+   "tests": [
+    [
+     "rollout_bounds(10, '25%', '25%')",
+     "(8, 13)"
+    ],
+    [
+     "rollout_bounds(4, 1, 0)",
+     "(4, 5)"
+    ],
+    [
+     "rollout_bounds(3, '50%', '50%')",
+     "(2, 5)"
+    ],
+    [
+     "rollout_bounds(5, 0, 0)",
+     "(4, 5)"
+    ],
+    [
+     "rollout_bounds(1, '25%', '25%')",
+     "(1, 2)"
+    ]
+   ]
+  },
+  {
+   "id": "dk-ingress-route",
+   "title": {
+    "en": "Ingress routing",
+    "es": "Enrutamiento de Ingress"
+   },
+   "prompt": {
+    "en": "`rules` is a list of `(host, prefix, service)`. Write `route(rules, host, path)` returning the service of the matching rule with the longest prefix, or `\"404\"`. A rule matches when the host is equal and the prefix matches whole path segments: the prefix is `\"/\"`, or the path equals the prefix, or the path starts with `prefix + \"/\"`.",
+    "es": "`rules` es una lista de `(host, prefix, service)`. Escribe `route(rules, host, path)` que devuelva el servicio de la regla coincidente con el prefijo más largo, o `\"404\"`. Una regla coincide cuando el host es igual y el prefijo coincide por segmentos completos de la ruta: el prefijo es `\"/\"`, o la ruta es igual al prefijo, o la ruta empieza con `prefix + \"/\"`."
+   },
+   "starter": "def route(rules, host, path):\n    for h, prefix, svc in rules:\n        if h == host and path.startswith(prefix):\n            return svc\n    return '404'\n",
+   "solution": "def route(rules, host, path):\n    best = None\n    for h, prefix, svc in rules:\n        if h != host:\n            continue\n        if prefix == '/' or path == prefix or path.startswith(prefix + '/'):\n            if best is None or len(prefix) > len(best[0]):\n                best = (prefix, svc)\n    return best[1] if best else '404'\n",
+   "hint": {
+    "en": "Collect every matching rule and keep the one with the longest prefix; plain `startswith(prefix)` wrongly lets `/api` match `/apiary`.",
+    "es": "Reúne todas las reglas que coinciden y quédate con la del prefijo más largo; un simple `startswith(prefix)` hace mal que `/api` coincida con `/apiary`."
+   },
+   "tests": [
+    [
+     "route([('shop.io', '/', 'web'), ('shop.io', '/api', 'api')], 'shop.io', '/api/orders')",
+     "'api'"
+    ],
+    [
+     "route([('shop.io', '/', 'web'), ('shop.io', '/api', 'api')], 'shop.io', '/apiary')",
+     "'web'"
+    ],
+    [
+     "route([('shop.io', '/api', 'api')], 'shop.io', '/api')",
+     "'api'"
+    ],
+    [
+     "route([('shop.io', '/', 'web')], 'blog.io', '/')",
+     "'404'"
+    ],
+    [
+     "route([('a.io', '/', 'web'), ('a.io', '/api', 'api'), ('a.io', '/api/v2', 'api-v2')], 'a.io', '/api/v2/users')",
+     "'api-v2'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-qos-class",
+   "title": {
+    "en": "QoS class of a pod",
+    "es": "Clase QoS de un pod"
+   },
+   "prompt": {
+    "en": "Write `qos(containers)`. Each container is a dict that may have `\"requests\"` and `\"limits\"` dicts with `\"cpu\"` and `\"memory\"` strings. Return `\"BestEffort\"` if no container has any request or limit; `\"Guaranteed\"` if every container has both cpu and memory limits and its requests (when given) equal those limits; otherwise `\"Burstable\"`.",
+    "es": "Escribe `qos(containers)`. Cada contenedor es un diccionario que puede tener diccionarios `\"requests\"` y `\"limits\"` con cadenas `\"cpu\"` y `\"memory\"`. Devuelve `\"BestEffort\"` si ningún contenedor tiene requests ni limits; `\"Guaranteed\"` si todos los contenedores tienen límites de cpu y memoria y sus requests (si están) son iguales a esos límites; en otro caso `\"Burstable\"`."
+   },
+   "starter": "def qos(containers):\n    if all(not c for c in containers):\n        return 'BestEffort'\n    return 'Guaranteed'\n",
+   "solution": "def qos(containers):\n    if all(not c.get('requests') and not c.get('limits') for c in containers):\n        return 'BestEffort'\n    for c in containers:\n        lim, req = c.get('limits', {}), c.get('requests', {})\n        for res in ('cpu', 'memory'):\n            if res not in lim or req.get(res, lim[res]) != lim[res]:\n                return 'Burstable'\n    return 'Guaranteed'\n",
+   "hint": {
+    "en": "Check BestEffort first. For Guaranteed, every container needs both limits, and a missing request counts as equal to the limit (`req.get(res, lim[res])`).",
+    "es": "Revisa primero BestEffort. Para Guaranteed, cada contenedor necesita ambos límites, y un request ausente cuenta como igual al límite (`req.get(res, lim[res])`)."
+   },
+   "tests": [
+    [
+     "qos([{}])",
+     "'BestEffort'"
+    ],
+    [
+     "qos([{'requests': {'cpu': '250m', 'memory': '256Mi'}, 'limits': {'memory': '512Mi'}}])",
+     "'Burstable'"
+    ],
+    [
+     "qos([{'requests': {'cpu': '1', 'memory': '2Gi'}, 'limits': {'cpu': '1', 'memory': '2Gi'}}])",
+     "'Guaranteed'"
+    ],
+    [
+     "qos([{'limits': {'cpu': '500m', 'memory': '1Gi'}}])",
+     "'Guaranteed'"
+    ],
+    [
+     "qos([{'limits': {'cpu': '1', 'memory': '1Gi'}}, {}])",
+     "'Burstable'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-hpa-replicas",
+   "title": {
+    "en": "What will the HPA do?",
+    "es": "¿Qué hará el HPA?"
+   },
+   "prompt": {
+    "en": "Write `hpa(current, metric, target, min_r, max_r)`. If `abs(metric / target - 1) <= 0.1`, the desired count is `current`; otherwise it is `math.ceil(current * metric / target)`. Clamp the result between `min_r` and `max_r` and return it.",
+    "es": "Escribe `hpa(current, metric, target, min_r, max_r)`. Si `abs(metric / target - 1) <= 0.1`, la cantidad deseada es `current`; si no, es `math.ceil(current * metric / target)`. Limita el resultado entre `min_r` y `max_r` y devuélvelo."
+   },
+   "starter": "import math\n\n\ndef hpa(current, metric, target, min_r, max_r):\n    return math.ceil(current * metric / target)\n",
+   "solution": "import math\n\n\ndef hpa(current, metric, target, min_r, max_r):\n    ratio = metric / target\n    desired = current if abs(ratio - 1) <= 0.1 else math.ceil(current * ratio)\n    return max(min_r, min(max_r, desired))\n",
+   "hint": {
+    "en": "Apply the tolerance check first, then `math.ceil`, then clamp with `max(min_r, min(max_r, x))`.",
+    "es": "Aplica primero la revisión de tolerancia, luego `math.ceil`, y por último limita con `max(min_r, min(max_r, x))`."
+   },
+   "tests": [
+    [
+     "hpa(4, 80, 50, 2, 10)",
+     "7"
+    ],
+    [
+     "hpa(4, 63, 60, 2, 10)",
+     "4"
+    ],
+    [
+     "hpa(6, 20, 60, 3, 10)",
+     "3"
+    ],
+    [
+     "hpa(10, 250, 50, 2, 20)",
+     "20"
+    ],
+    [
+     "hpa(3, 90, 60, 1, 10)",
+     "5"
     ]
    ]
   }
