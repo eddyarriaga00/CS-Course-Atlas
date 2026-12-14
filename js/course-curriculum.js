@@ -2264,6 +2264,28 @@ window.COURSE_CURRICULUM = {
           "par-patterns",
           "par-concurrency-models"
         ]
+      },
+      {
+        "id": "par-algorithms-memory",
+        "title": {
+          "en": "Parallel Algorithms and Memory Models in Depth",
+          "es": "Algoritmos paralelos y modelos de memoria a fondo"
+        },
+        "modules": [
+          "par-algorithms",
+          "par-memory-models"
+        ]
+      },
+      {
+        "id": "par-gpu-distributed",
+        "title": {
+          "en": "GPUs and Distributed-Memory HPC",
+          "es": "GPU y HPC de memoria distribuida"
+        },
+        "modules": [
+          "par-gpu-data-parallel",
+          "par-distributed-hpc"
+        ]
       }
     ],
     "cryptography": [
@@ -130959,7 +130981,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "par-foundations": {
-      "minutes": 115,
+      "minutes": 125,
       "prerequisites": [
         "os-concurrency",
         "arch-performance"
@@ -131031,12 +131053,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the build example, cut the cost of `test_e2e` from 14 to 6 and predict the new span and the best possible speedup before running it.",
           "Core: in the Amdahl example, set the per-worker overhead to 0 and check that the measured speedups match Amdahl's formula and the Karp-Flatt metric stays at f.",
           "Core: add a `schedule(guided)` policy to the load-balancing example (each grab takes remaining/(2p) iterations, at least 1) and compare its makespan and number of grabs.",
+          "Core: add Gustafson's law to the Amdahl example: for each core count, measure the serial fraction on the parallel run and compare the scaled speedup with the measured speedup of a problem that grows with p.",
           "Stretch: extend the fib DAG with a cutoff (calls with n below 8 run sequentially as one strand of cost fib-work) and measure how work, span and greedy times change."
         ],
         "es": [
           "Calentamiento: en el ejemplo de la compilación, baja el costo de `test_e2e` de 14 a 6 y predice el nuevo span y la mejor aceleración posible antes de ejecutarlo.",
           "Núcleo: en el ejemplo de Amdahl, pon en 0 la sobrecarga por trabajador y comprueba que las aceleraciones medidas coinciden con la fórmula de Amdahl y que la métrica de Karp-Flatt se queda en f.",
           "Núcleo: agrega una política `schedule(guided)` al ejemplo de balanceo de carga (cada toma se lleva lo que queda dividido entre 2p iteraciones, al menos 1) y compara su makespan y su número de tomas.",
+          "Núcleo: agrega la ley de Gustafson al ejemplo de Amdahl: para cada cantidad de núcleos, mide la fracción serial en la ejecución paralela y compara la aceleración escalada con la aceleración medida de un problema que crece con p.",
           "Reto: extiende el grafo de fib con un umbral (las llamadas con n menor que 8 se ejecutan en secuencia como un solo tramo con el costo de su trabajo) y mide cómo cambian el trabajo, el span y los tiempos voraces."
         ]
       },
@@ -131044,12 +131068,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A web server spends 90% of each request waiting for a database. Will running it with many concurrent tasks on one core help, and would a second core help much more? Explain with the timeline idea.",
           "A computation has work 1,000 and span 50. What are the best possible time and the Brent upper bound on 10 processors, and why is buying 100 processors a poor idea?",
-          "Why does a work-stealing thief take the task at the TOP (oldest end) of the victim's deque while the owner pops from the bottom?"
+          "Why does a work-stealing thief take the task at the TOP (oldest end) of the victim's deque while the owner pops from the bottom?",
+          "For the same 5% serial fraction, Amdahl's law caps speedup at 20 while Gustafson's law promises about 95 on 100 processors. Why are both right?"
         ],
         "es": [
           "Un servidor web pasa el 90% de cada petición esperando a una base de datos. ¿Le ayuda ejecutarse con muchas tareas concurrentes en un solo núcleo, y le ayudaría mucho más un segundo núcleo? Explícalo con la idea de la línea de tiempo.",
           "Un cómputo tiene trabajo 1.000 y span 50. ¿Cuáles son el mejor tiempo posible y la cota superior de Brent con 10 procesadores, y por qué comprar 100 procesadores es mala idea?",
-          "¿Por qué un ladrón en el robo de trabajo toma la tarea de ARRIBA (el extremo más antiguo) de la deque de la víctima, mientras que el dueño saca de abajo?"
+          "¿Por qué un ladrón en el robo de trabajo toma la tarea de ARRIBA (el extremo más antiguo) de la deque de la víctima, mientras que el dueño saca de abajo?",
+          "Para la misma fracción serial del 5%, la ley de Amdahl limita la aceleración a 20 mientras que la de Gustafson promete unas 95 con 100 procesadores. ¿Por qué tienen razón las dos?"
         ]
       },
       "definitions": [
@@ -131125,6 +131151,13 @@ window.COURSE_CURRICULUM = {
             "es": "Paul McKenney, Is Parallel Programming Hard, And, If So, What Can You Do About It? (libro gratuito, en inglés)"
           },
           "url": "https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html"
+        },
+        {
+          "label": {
+            "en": "OpenCilk documentation: fork-join tasks, the work-span model and the Cilkscale scalability analyzer",
+            "es": "Documentación de OpenCilk: tareas fork-join, el modelo de trabajo y span y el analizador de escalabilidad Cilkscale (en inglés)"
+          },
+          "url": "https://www.opencilk.org/doc/"
         }
       ],
       "quiz": [
@@ -131277,11 +131310,61 @@ window.COURSE_CURRICULUM = {
             "en": "A purely serial bottleneck would give a constant e. An e that rises with p points to costs that grow with p, such as synchronisation, communication or load imbalance.",
             "es": "Un cuello de botella puramente serial daría una e constante. Una e que sube con p apunta a costos que crecen con p, como sincronización, comunicación o desbalance de carga."
           }
+        },
+        {
+          "question": {
+            "en": "A program runs on 100 processors and spends 5% of that parallel run time in serial code. What scaled speedup does Gustafson's law give?",
+            "es": "Un programa corre en 100 procesadores y pasa el 5% de ese tiempo de ejecución paralela en código serial. ¿Qué aceleración escalada da la ley de Gustafson?"
+          },
+          "options": {
+            "en": [
+              "About 17",
+              "About 20",
+              "About 95",
+              "Exactly 100"
+            ],
+            "es": [
+              "Unas 17",
+              "Unas 20",
+              "Unas 95",
+              "Exactamente 100"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Gustafson measures the serial fraction s on the parallel run and asks how long the same work would take on one processor: S = s + p(1 - s) = p - s(p - 1) = 100 - 0.05 x 99 = 95.05. Amdahl with a 5% serial fraction of the ONE-processor time caps speedup at 20. The two laws answer different questions: a fixed problem (Amdahl) versus a problem that grows with the machine (Gustafson).",
+            "es": "Gustafson mide la fracción serial s en la ejecución paralela y pregunta cuánto tardaría el mismo trabajo en un procesador: S = s + p(1 - s) = p - s(p - 1) = 100 - 0.05 x 99 = 95.05. Amdahl con una fracción serial del 5% del tiempo en UN procesador limita la aceleración a 20. Las dos leyes responden preguntas distintas: un problema fijo (Amdahl) frente a un problema que crece con la máquina (Gustafson)."
+          }
+        },
+        {
+          "question": {
+            "en": "A randomized work-stealing scheduler runs a computation with work T1 and span Tinf on p processors. What is its expected running time?",
+            "es": "Un planificador con robo de trabajo aleatorio ejecuta un cálculo con trabajo T1 y span Tinf en p procesadores. ¿Cuál es su tiempo de ejecución esperado?"
+          },
+          "options": {
+            "en": [
+              "T1 + Tinf",
+              "T1/p + O(Tinf)",
+              "T1 / Tinf",
+              "p x Tinf"
+            ],
+            "es": [
+              "T1 + Tinf",
+              "T1/p + O(Tinf)",
+              "T1 / Tinf",
+              "p x Tinf"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Blumofe and Leiserson proved that randomized work stealing achieves T1/p + O(Tinf) in expectation, within a constant of Brent's greedy bound, while the number of steals is only O(p Tinf). That is why Cilk, TBB, Java's ForkJoinPool, Go and Rayon use it: when parallelism T1/Tinf is much larger than p, the steals are rare and speedup is nearly linear.",
+            "es": "Blumofe y Leiserson demostraron que el robo de trabajo aleatorio logra T1/p + O(Tinf) en esperanza, a una constante de la cota voraz de Brent, mientras que la cantidad de robos es solo O(p Tinf). Por eso lo usan Cilk, TBB, el ForkJoinPool de Java, Go y Rayon: cuando el paralelismo T1/Tinf es mucho mayor que p, los robos son raros y la aceleración es casi lineal."
+          }
         }
       ]
     },
     "par-shared-memory": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "par-foundations"
       ],
@@ -131352,12 +131435,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the memory-model example, add the load-buffering test (T1: r1 = x; y = 1, T2: r2 = y; x = 1) and check which models allow r1 = r2 = 1 (in this store-buffer model, none do).",
           "Core: in the bounded-buffer example, replace `signal` with `broadcast` and re-run the `if` version; explain why it still fails.",
           "Core: give the thread-pool example a second condition variable for 'queue not full' with a capacity of 2 and check that `main` now blocks while submitting.",
+          "Core: in the false-sharing example, try paddings of 8, 16, 32 and 64 bytes between the counters and find the smallest padding that removes every cache-line transfer.",
           "Stretch: add a third strategy to the histogram example, 16 striped locks (one per bucket), and compare its misses and time with one global lock and with privatisation."
         ],
         "es": [
           "Calentamiento: en el ejemplo de modelos de memoria, agrega la prueba de load buffering (T1: r1 = x; y = 1, T2: r2 = y; x = 1) y comprueba qué modelos permiten r1 = r2 = 1 (en este modelo de búfer de escritura, ninguno).",
           "Núcleo: en el ejemplo del búfer acotado, cambia `signal` por `broadcast` y vuelve a ejecutar la versión con `if`; explica por qué sigue fallando.",
           "Núcleo: dale al ejemplo del pool de hilos una segunda variable de condición para 'cola no llena' con capacidad 2 y comprueba que ahora `main` se bloquea mientras envía tareas.",
+          "Núcleo: en el ejemplo de falso compartimiento prueba rellenos de 8, 16, 32 y 64 bytes entre los contadores y encuentra el menor relleno que elimina todas las transferencias de líneas de caché.",
           "Reto: agrega una tercera estrategia al ejemplo del histograma, 16 candados particionados (uno por cubeta), y compara sus fallos y su tiempo con un candado global y con la privatización."
         ]
       },
@@ -131365,12 +131450,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Describe an interleaving with two consumers and one producer in which a consumer that waits with `if` removes an item from an empty buffer.",
           "In the store-buffering test both threads store 1 and then load the other variable. How can both loads return 0 on x86, and what instruction or C11 operation prevents it?",
-          "Explain the ABA problem in a Treiber stack step by step, and why a version counter next to the pointer fixes it."
+          "Explain the ABA problem in a Treiber stack step by step, and why a version counter next to the pointer fixes it.",
+          "Why does a spinlock that spins on an atomic exchange slow down even the thread that holds the lock, and how does test-and-test-and-set help?"
         ],
         "es": [
           "Describe una intercalación con dos consumidores y un productor en la que un consumidor que espera con `if` saca un elemento de un búfer vacío.",
           "En la prueba de store buffering ambos hilos escriben 1 y luego leen la otra variable. ¿Cómo pueden ambas lecturas devolver 0 en x86, y qué instrucción u operación de C11 lo impide?",
-          "Explica paso a paso el problema ABA en una pila de Treiber y por qué un contador de versión junto al puntero lo arregla."
+          "Explica paso a paso el problema ABA en una pila de Treiber y por qué un contador de versión junto al puntero lo arregla.",
+          "¿Por qué un spinlock que espera con un intercambio atómico frena incluso al hilo que tiene el candado, y cómo ayuda test-and-test-and-set?"
         ]
       },
       "definitions": [
@@ -131605,11 +131692,61 @@ window.COURSE_CURRICULUM = {
             "en": "There is no race because each thread touches its own element, but all four live in one 64-byte line, so every write invalidates the others' copies. Padding or accumulating in a local variable removes the traffic.",
             "es": "No hay condición de carrera porque cada hilo toca su propio elemento, pero los cuatro viven en una línea de 64 bytes, así que cada escritura invalida las copias de los demás. El relleno o acumular en una variable local elimina ese tráfico."
           }
+        },
+        {
+          "question": {
+            "en": "Why do spinlocks usually spin with test-and-test-and-set (read until free, then try the atomic exchange) instead of calling the atomic exchange in a loop?",
+            "es": "¿Por qué los spinlocks suelen esperar con test-and-test-and-set (leer hasta que esté libre y entonces intentar el intercambio atómico) en lugar de llamar al intercambio atómico en un ciclo?"
+          },
+          "options": {
+            "en": [
+              "Because reads are atomic and exchanges are not",
+              "Every exchange needs the cache line in exclusive state, so spinning with exchanges bounces the line between cores; plain reads spin on a shared copy in the local cache",
+              "Because test-and-set is not available on x86",
+              "To make the lock fair"
+            ],
+            "es": [
+              "Porque las lecturas son atómicas y los intercambios no",
+              "Cada intercambio necesita la línea de caché en estado exclusivo, así que esperar con intercambios hace rebotar la línea entre núcleos; las lecturas comunes esperan sobre una copia compartida en la caché local",
+              "Porque test-and-set no existe en x86",
+              "Para que el candado sea equitativo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An atomic exchange is a write, so each attempt invalidates every other core's copy of the lock's line and takes it exclusively, generating coherence traffic even while the lock is held. Spinning on a plain read keeps a shared copy in each waiting core's cache and generates no traffic until the holder releases the lock. It is still unfair and can cause a burst when the lock is freed, which ticket and MCS queue locks address.",
+            "es": "Un intercambio atómico es una escritura, así que cada intento invalida la copia de la línea del candado en todos los demás núcleos y la toma en exclusiva, generando tráfico de coherencia incluso mientras el candado está tomado. Esperar con una lectura común mantiene una copia compartida en la caché de cada núcleo que espera y no genera tráfico hasta que el dueño libera el candado. Igual no es equitativo y puede causar una avalancha cuando se libera el candado, cosa que resuelven los ticket locks y los candados de cola MCS."
+          }
+        },
+        {
+          "question": {
+            "en": "A reusable barrier counts arriving threads and resets the counter when the last one arrives. Why do correct implementations use sense reversal (or two phases)?",
+            "es": "Una barrera reutilizable cuenta los hilos que llegan y reinicia el contador cuando llega el último. ¿Por qué las implementaciones correctas usan inversión de sentido (o dos fases)?"
+          },
+          "options": {
+            "en": [
+              "To make the barrier faster",
+              "A fast thread can leave and reach the next use of the barrier before slow threads have noticed the release, and without a per-episode flag it can be counted in the wrong episode",
+              "Because counters cannot be reset",
+              "To avoid false sharing"
+            ],
+            "es": [
+              "Para que la barrera sea más rápida",
+              "Un hilo rápido puede salir y llegar al siguiente uso de la barrera antes de que los hilos lentos noten la liberación, y sin una bandera por episodio se lo puede contar en el episodio equivocado",
+              "Porque los contadores no se pueden reiniciar",
+              "Para evitar el falso compartimiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If waiting threads spin on 'count == 0', the first thread of the next episode may increment the count before a slow thread has seen it reach zero, and that slow thread waits forever. Sense reversal flips a shared flag each episode and each thread waits for the flag to match its own local sense, so the episodes cannot mix. The example's barrier solves the same problem with a generation number.",
+            "es": "Si los hilos que esperan revisan 'count == 0', el primer hilo del episodio siguiente puede incrementar el contador antes de que un hilo lento lo haya visto llegar a cero, y ese hilo lento espera para siempre. La inversión de sentido invierte una bandera compartida en cada episodio y cada hilo espera a que la bandera coincida con su propio sentido local, así los episodios no se mezclan. La barrera del ejemplo resuelve el mismo problema con un número de generación."
+          }
         }
       ]
     },
     "par-patterns": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "par-shared-memory"
       ],
@@ -131680,12 +131817,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run the Blelloch scan in the main example by hand for flags [1, 0, 1, 1] and check the offsets it prints for that input.",
           "Core: add a combiner that is wrong (it averages instead of sums) to the MapReduce example and show which word counts change.",
           "Core: change the warp kernel so odd and even values are first sorted into separate halves of the array, and measure the SIMD efficiency again.",
+          "Core: in the reduction example, sum 10,000 seeded random floats left to right, as a pairwise tree and with `math.fsum`, and print how far the first two are from the exact result.",
           "Stretch: run the BFS on a 6x6 grid from the centre and on a 36-node path, and compare supersteps and average parallelism."
         ],
         "es": [
           "Calentamiento: ejecuta a mano el scan de Blelloch del ejemplo principal con las banderas [1, 0, 1, 1] y comprueba los desplazamientos que imprime para esa entrada.",
           "Núcleo: agrega al ejemplo de MapReduce un combinador incorrecto (que promedia en vez de sumar) y muestra qué conteos de palabras cambian.",
           "Núcleo: cambia el kernel del warp para que primero se separen los valores pares e impares en mitades distintas del arreglo, y vuelve a medir la eficiencia SIMD.",
+          "Núcleo: en el ejemplo de reducción, suma 10,000 floats aleatorios con semilla de izquierda a derecha, como árbol por pares y con `math.fsum`, y muestra qué tan lejos están los dos primeros del resultado exacto.",
           "Reto: ejecuta el BFS en una cuadrícula de 6x6 desde el centro y en un camino de 36 nodos, y compara los superpasos y el paralelismo promedio."
         ]
       },
@@ -131693,12 +131832,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is Blelloch's scan called work-efficient, and when would Hillis-Steele's scan still be the better choice?",
           "In a warp of 32 threads, 31 take the cheap branch of an if/else and one takes the expensive branch. How long does the warp take, and how could you restructure the data to avoid it?",
-          "A MapReduce word count runs with 10 reducers but finishes only 2x faster than with one. Name two likely causes and a fix for each."
+          "A MapReduce word count runs with 10 reducers but finishes only 2x faster than with one. Name two likely causes and a fix for each.",
+          "Why can a parallel floating-point sum differ between runs, and what are two ways to make it reproducible?"
         ],
         "es": [
           "¿Por qué se dice que el scan de Blelloch es eficiente en trabajo, y cuándo seguiría siendo mejor opción el scan de Hillis-Steele?",
           "En un warp de 32 hilos, 31 toman la rama barata de un if/else y uno toma la rama cara. ¿Cuánto tarda el warp y cómo podrías reorganizar los datos para evitarlo?",
-          "Un conteo de palabras con MapReduce corre con 10 reducers pero termina solo 2 veces más rápido que con uno. Nombra dos causas probables y un arreglo para cada una."
+          "Un conteo de palabras con MapReduce corre con 10 reducers pero termina solo 2 veces más rápido que con uno. Nombra dos causas probables y un arreglo para cada una.",
+          "¿Por qué una suma paralela de punto flotante puede variar entre ejecuciones, y cuáles son dos formas de hacerla reproducible?"
         ]
       },
       "definitions": [
@@ -131933,11 +132074,61 @@ window.COURSE_CURRICULUM = {
             "en": "There is one superstep per level, and the number of levels is at most the diameter; each edge is examined a constant number of times in total. A long path graph therefore has almost no parallelism.",
             "es": "Hay un superpaso por nivel, y el número de niveles es como mucho el diámetro; cada arista se revisa un número constante de veces en total. Por eso un grafo que es un camino largo casi no tiene paralelismo."
           }
+        },
+        {
+          "question": {
+            "en": "What are the work and span of the Hillis-Steele inclusive scan on n elements?",
+            "es": "¿Cuáles son el trabajo y el span del scan inclusivo de Hillis-Steele sobre n elementos?"
+          },
+          "options": {
+            "en": [
+              "O(n) work, O(log n) span",
+              "O(n log n) work, O(log n) span",
+              "O(n) work, O(n) span",
+              "O(n log n) work, O(n) span"
+            ],
+            "es": [
+              "Trabajo O(n), span O(log n)",
+              "Trabajo O(n log n), span O(log n)",
+              "Trabajo O(n), span O(n)",
+              "Trabajo O(n log n), span O(n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hillis-Steele runs log2 n steps; in step d every element i >= 2^d adds element i - 2^d, so almost n additions per step and about n log n in total. It is not work-efficient, unlike Blelloch's scan with about 2n operations, but it has half as many steps and a simpler access pattern, so it is often used inside a warp or a block where there are more lanes than work.",
+            "es": "Hillis-Steele hace log2 n pasos; en el paso d cada elemento i >= 2^d suma el elemento i - 2^d, así que casi n sumas por paso y unas n log n en total. No es eficiente en trabajo, a diferencia del scan de Blelloch con unas 2n operaciones, pero tiene la mitad de pasos y un patrón de acceso más simple, por eso se usa a menudo dentro de un warp o de un bloque, donde hay más carriles que trabajo."
+          }
+        },
+        {
+          "question": {
+            "en": "A parallel sum of the same million floats gives slightly different results from run to run. What is the cause?",
+            "es": "Una suma paralela del mismo millón de floats da resultados un poco distintos de una ejecución a otra. ¿Cuál es la causa?"
+          },
+          "options": {
+            "en": [
+              "A data race in the reduction",
+              "Floating-point addition is not associative, and a dynamic schedule combines partial sums in a different order each run",
+              "The floats are corrupted in memory",
+              "The CPU rounds differently on each core"
+            ],
+            "es": [
+              "Una carrera de datos en la reducción",
+              "La suma de punto flotante no es asociativa, y una planificación dinámica combina las sumas parciales en un orden distinto en cada ejecución",
+              "Los floats se corrompen en memoria",
+              "La CPU redondea distinto en cada núcleo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each addition rounds, so (a + b) + c can differ from a + (b + c): with 1e16, 1, -1e16 and 1 a sequential sum gives 1.0 and a pairwise tree gives 0.0. A reduction whose combination order depends on timing (dynamic scheduling, atomics, work stealing) therefore varies between runs. For reproducible results fix the reduction tree (static chunks combined in a fixed order), or use compensated or exact summation such as math.fsum.",
+            "es": "Cada suma redondea, así que (a + b) + c puede ser distinto de a + (b + c): con 1e16, 1, -1e16 y 1 una suma secuencial da 1.0 y un árbol por pares da 0.0. Una reducción cuyo orden de combinación depende de los tiempos (planificación dinámica, atómicos, robo de trabajo) varía entonces entre ejecuciones. Para obtener resultados reproducibles fija el árbol de reducción (bloques estáticos combinados en un orden fijo), o usa suma compensada o exacta como math.fsum."
+          }
         }
       ]
     },
     "par-concurrency-models": {
-      "minutes": 120,
+      "minutes": 130,
       "prerequisites": [
         "par-patterns"
       ],
@@ -132008,12 +132199,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the actor supervision example, change MAX_RESTARTS to 3 and predict the summer's final total before running it.",
           "Core: add a `select`-style operation to the channel scheduler that waits on two channels and takes whichever is ready first (ties go to the first case).",
           "Core: add a `timeout(coro, limit)` helper to the event loop that cancels a task that has not finished within `limit` virtual time units.",
+          "Core: give the actor example a bounded mailbox of 3 messages and make senders wait when it is full; then show how two actors that send to each other while both mailboxes are full can deadlock.",
           "Stretch: extend the linearizability checker to a counter with `inc` and `read` operations and test it on a history where two increments overlap."
         ],
         "es": [
           "Calentamiento: en el ejemplo de supervisión de actores, cambia MAX_RESTARTS a 3 y predice el total final del sumador antes de ejecutarlo.",
           "Núcleo: agrega al planificador de canales una operación al estilo `select` que espere en dos canales y tome el que esté listo primero (los empates van al primer caso).",
           "Núcleo: agrega al ciclo de eventos una función `timeout(coro, limit)` que cancele una tarea que no terminó dentro de `limit` unidades de tiempo virtual.",
+          "Núcleo: dale al ejemplo de actores un buzón acotado de 3 mensajes y haz que los emisores esperen cuando esté lleno; luego muestra cómo dos actores que se envían mensajes mutuamente con los dos buzones llenos pueden interbloquearse.",
           "Reto: extiende el comprobador de linealizabilidad a un contador con operaciones `inc` y `read` y pruébalo con un historial en el que se superponen dos incrementos."
         ]
       },
@@ -132021,12 +132214,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Two clients update an account actor with 'get balance' followed by 'set balance'. Why can a deposit be lost even though the actor handles one message at a time, and how do you fix it?",
           "A history has write(1) from time 0 to 3 and then read() returning 0 from time 5 to 7. Is it linearizable for a register that starts at 0? What if the read had started at time 2?",
-          "Why does a vector-clock race detector report a race in a run where the two accesses were far apart in time, and why is that useful rather than a false alarm?"
+          "Why does a vector-clock race detector report a race in a run where the two accesses were far apart in time, and why is that useful rather than a false alarm?",
+          "What does structured concurrency guarantee that a bare `go` statement or `spawn` call does not, and how does that help with errors and cancellation?"
         ],
         "es": [
           "Dos clientes actualizan un actor de cuenta con 'obtener saldo' seguido de 'asignar saldo'. ¿Por qué se puede perder un depósito aunque el actor atiende un mensaje a la vez, y cómo se arregla?",
           "Un historial tiene write(1) del tiempo 0 al 3 y luego read() que devuelve 0 del tiempo 5 al 7. ¿Es linealizable para un registro que empieza en 0? ¿Y si la lectura hubiera empezado en el tiempo 2?",
-          "¿Por qué un detector de condiciones de carrera con relojes vectoriales reporta una carrera en una ejecución donde los dos accesos estuvieron muy separados en el tiempo, y por qué eso es útil y no una falsa alarma?"
+          "¿Por qué un detector de condiciones de carrera con relojes vectoriales reporta una carrera en una ejecución donde los dos accesos estuvieron muy separados en el tiempo, y por qué eso es útil y no una falsa alarma?",
+          "¿Qué garantiza la concurrencia estructurada que no garantiza una sentencia `go` o una llamada `spawn` sueltas, y cómo ayuda eso con los errores y la cancelación?"
         ]
       },
       "definitions": [
@@ -132260,6 +132455,1587 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Send marks types that are safe to move to another thread. Two threads cloning or dropping the same Rc would race on its plain counter, so the compiler rejects the program. Arc pays for atomic increments to be Send and Sync.",
             "es": "Send marca los tipos que se pueden mover con seguridad a otro hilo. Dos hilos que clonen o liberen el mismo Rc tendrían una carrera sobre su contador común, así que el compilador rechaza el programa. Arc paga incrementos atómicos para ser Send y Sync."
+          }
+        },
+        {
+          "question": {
+            "en": "A Go `select` waits on two channels and both have a value ready. Which case runs?",
+            "es": "Un `select` de Go espera en dos canales y los dos tienen un valor listo. ¿Qué caso se ejecuta?"
+          },
+          "options": {
+            "en": [
+              "Always the first case written",
+              "One of the ready cases chosen uniformly at random",
+              "Both, in order",
+              "Neither; select needs exactly one ready channel"
+            ],
+            "es": [
+              "Siempre el primer caso escrito",
+              "Uno de los casos listos elegido al azar de manera uniforme",
+              "Los dos, en orden",
+              "Ninguno; select necesita exactamente un canal listo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Go picks uniformly at random among the ready cases, so no channel can be starved by always being listed second. Code must therefore not depend on case order for priority; if one channel must win, check it first in a separate non-blocking select. Many other CSP-style libraries make the same choice for the same reason.",
+            "es": "Go elige al azar de manera uniforme entre los casos listos, así ningún canal puede quedar sin atención por estar siempre listado segundo. Por eso el código no debe depender del orden de los casos para dar prioridad; si un canal tiene que ganar, revísalo primero en un select no bloqueante aparte. Muchas otras bibliotecas al estilo CSP toman la misma decisión por la misma razón."
+          }
+        },
+        {
+          "question": {
+            "en": "What does structured concurrency (Trio nurseries, Kotlin coroutine scopes, Java's StructuredTaskScope, Python's TaskGroup) guarantee?",
+            "es": "¿Qué garantiza la concurrencia estructurada (nurseries de Trio, scopes de corrutinas de Kotlin, StructuredTaskScope de Java, TaskGroup de Python)?"
+          },
+          "options": {
+            "en": [
+              "That tasks run in parallel on different cores",
+              "That a block does not exit until every task started inside it has finished, so errors propagate to the parent and cancellation reaches every child",
+              "That tasks never deadlock",
+              "That tasks run in the order they were started"
+            ],
+            "es": [
+              "Que las tareas corren en paralelo en núcleos distintos",
+              "Que un bloque no termina hasta que terminó cada tarea iniciada dentro de él, así los errores se propagan al padre y la cancelación llega a cada hijo",
+              "Que las tareas nunca se interbloquean",
+              "Que las tareas corren en el orden en que se iniciaron"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Structured concurrency ties task lifetimes to lexical scopes, like structured programming did for control flow: no task outlives the block that started it. That makes exceptions in children impossible to lose, cancelling the parent cancels the whole tree, and resources opened in the block are not used after it closes. It says nothing about parallelism or deadlock freedom.",
+            "es": "La concurrencia estructurada ata la vida de las tareas a ámbitos léxicos, como hizo la programación estructurada con el flujo de control: ninguna tarea sobrevive al bloque que la inició. Así es imposible perder las excepciones de los hijos, cancelar al padre cancela todo el árbol, y los recursos abiertos en el bloque no se usan después de que se cierra. No dice nada sobre paralelismo ni sobre la ausencia de interbloqueos."
+          }
+        }
+      ]
+    },
+    "par-algorithms": {
+      "minutes": 130,
+      "prerequisites": [
+        "par-patterns"
+      ],
+      "whyItMatters": {
+        "en": "The patterns module showed what a reduction, a scan, a sorting network and a frontier BFS look like. This module teaches you to design and judge such algorithms yourself, the way the parallel-algorithms literature and libraries such as Thrust, CUB, ParlayLib and the Graph Algorithm Platform do it. The questions are always the same: how much work does the algorithm do compared with the best sequential one, how long is its critical path, and how many processors can it keep busy? Answering them needs recurrences, a feel for grain size and a small toolbox of primitives that turn \"obviously sequential\" problems into short-span ones: scan, sample-based partitioning, co-ranking, pointer jumping and frontier-based graph traversal. Every tool here is used in production: radix sort built from scans is how GPUs sort, sample sort is how clusters sort terabytes, merge path is how GPU merges split work evenly, and direction-optimizing BFS won the Graph500 benchmark.",
+        "es": "El módulo de patrones mostró cómo se ven una reducción, un scan, una red de ordenamiento y un BFS por fronteras. Este módulo te enseña a diseñar y evaluar esos algoritmos por tu cuenta, como lo hacen la literatura de algoritmos paralelos y bibliotecas como Thrust, CUB, ParlayLib y Galois. Las preguntas siempre son las mismas: cuánto trabajo hace el algoritmo comparado con el mejor secuencial, qué tan largo es su camino crítico y cuántos procesadores puede mantener ocupados. Responderlas requiere recurrencias, intuición para el tamaño de grano y una pequeña caja de herramientas de primitivas que convierten problemas \"obviamente secuenciales\" en problemas de span corto: scan, particionado por muestreo, co-ranking, salto de punteros y recorrido de grafos por fronteras. Todas se usan en producción: el radix sort hecho con scans es como ordenan las GPU, el sample sort es como los clústeres ordenan terabytes, merge path es como las mezclas en GPU reparten el trabajo de forma pareja, y el BFS que optimiza la dirección ganó el benchmark Graph500."
+      },
+      "objectives": {
+        "en": [
+          "Write and solve work and span recurrences for divide-and-conquer algorithms, and choose a grain size that balances spawn overhead against span.",
+          "Build stream compaction, segmented scan, carry-lookahead addition and radix sort from a scan over an associative operator.",
+          "Explain how oversampling balances sample-sort buckets and split a parallel merge evenly with co-ranking (merge path).",
+          "Rank a linked list and find forest roots by pointer jumping, and explain why Wyllie's algorithm is not work-efficient.",
+          "Compare top-down, bottom-up and direction-optimizing BFS by edges examined, and label propagation with hooking and shortcutting for connected components."
+        ],
+        "es": [
+          "Escribir y resolver recurrencias de trabajo y span para algoritmos de divide y vencerás, y elegir un tamaño de grano que equilibre el costo de crear tareas con el span.",
+          "Construir compactación de flujos, scan segmentado, suma con acarreo anticipado y radix sort a partir de un scan sobre un operador asociativo.",
+          "Explicar cómo el sobremuestreo equilibra las cubetas del sample sort y repartir una mezcla paralela en partes iguales con co-ranking (merge path).",
+          "Calcular el ranking de una lista enlazada y encontrar las raíces de un bosque con salto de punteros, y explicar por qué el algoritmo de Wyllie no es eficiente en trabajo.",
+          "Comparar BFS de arriba hacia abajo, de abajo hacia arriba y con optimización de dirección según las aristas examinadas, y propagación de etiquetas con enganche y atajos para componentes conexas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Work, span and Brent's theorem (Thinking in Parallel)",
+          "Blelloch scan, bitonic sort and frontier BFS (Parallel Algorithms and Patterns)",
+          "Python lists, recursion and dictionaries"
+        ],
+        "es": [
+          "Trabajo, span y el teorema de Brent (Pensar en paralelo)",
+          "Scan de Blelloch, ordenamiento bitónico y BFS por fronteras (Algoritmos y patrones paralelos)",
+          "Listas, recursión y diccionarios en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "For divide and conquer, work adds the cost of both halves and span takes only one: merge sort with a serial merge has span ~2n and parallelism ~log n, while a parallel merge brings span down to O(log^3 n).",
+          "Grain size is a trade-off: tiny tasks drown in spawn overhead, huge ones leave the span long; parallelism of 10 to 100 times p is the usual target.",
+          "Any associative operator can be scanned in O(log n) span, so filtering, segmented sums, carries and radix-sort partitions all become one or two data-parallel passes.",
+          "Sample sort's speed is set by its largest bucket; oversampling by s shrinks the imbalance, and many equal keys need tie-breaking. Co-ranking splits a merge into equal output pieces with binary search.",
+          "Pointer jumping halves path lengths each round (O(log n) span, O(n log n) work); graph algorithms are judged by rounds and edges touched, which is why bottom-up BFS and hooking with shortcutting win on big frontiers and long paths."
+        ],
+        "es": [
+          "En divide y vencerás, el trabajo suma el costo de las dos mitades y el span toma solo una: merge sort con mezcla secuencial tiene span ~2n y paralelismo ~log n, mientras que una mezcla paralela baja el span a O(log^3 n).",
+          "El tamaño de grano es un compromiso: las tareas diminutas se ahogan en el costo de crearlas y las enormes dejan el span largo; lo habitual es apuntar a un paralelismo de 10 a 100 veces p.",
+          "Cualquier operador asociativo se puede escanear con span O(log n), así que filtrar, sumas segmentadas, acarreos y particiones de radix sort se vuelven una o dos pasadas de paralelismo de datos.",
+          "La velocidad del sample sort la fija su cubeta más grande; sobremuestrear por s reduce el desbalance, y muchas claves iguales requieren desempate. El co-ranking divide una mezcla en partes iguales de la salida con búsqueda binaria.",
+          "El salto de punteros reduce a la mitad las longitudes de camino en cada ronda (span O(log n), trabajo O(n log n)); los algoritmos de grafos se juzgan por rondas y aristas tocadas, por eso BFS de abajo hacia arriba y el enganche con atajos ganan con fronteras grandes y caminos largos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting only the span. An algorithm with O(log n) span but O(n log n) work, such as Wyllie's list ranking, loses to the sequential loop unless p is larger than log n.",
+          "Picking the grain size by intuition. Measure: in the example a grain of 1 is slower than one core, and a grain of n/2 leaves 14 of 16 cores idle.",
+          "Using scan with an operator that is not associative. A parallel scan regroups the operations, so the segmented operator must be checked for associativity, as the example does on random triples.",
+          "Assuming random splitters always balance a sample sort. Few samples, skewed inputs and especially many duplicate keys can overload one bucket badly."
+        ],
+        "es": [
+          "Reportar solo el span. Un algoritmo con span O(log n) pero trabajo O(n log n), como el ranking de listas de Wyllie, pierde contra el ciclo secuencial a menos que p sea mayor que log n.",
+          "Elegir el tamaño de grano por intuición. Mide: en el ejemplo un grano de 1 es más lento que un núcleo, y un grano de n/2 deja ociosos 14 de 16 núcleos.",
+          "Usar scan con un operador que no es asociativo. Un scan paralelo reagrupa las operaciones, así que hay que comprobar que el operador segmentado sea asociativo, como hace el ejemplo con ternas aleatorias.",
+          "Suponer que divisores aleatorios siempre equilibran un sample sort. Pocas muestras, entradas sesgadas y sobre todo muchas claves duplicadas pueden sobrecargar mucho una cubeta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the radix-sort runtime, change the keys to 16 bits and predict the new work and span before running it.",
+          "Core: add a `parallel_merge_sort` cost function with a cutoff of 64 elements (sorted serially) to the recurrence example and compare its parallelism with the version without a cutoff.",
+          "Core: use the segmented scan from the scan example to compute, for each segment, its maximum instead of its sum, and check the operator is still associative.",
+          "Core: in the sample-sort example, break ties by pairing each key with its index and show that the 'half the keys equal to 7' case becomes balanced.",
+          "Stretch: implement random-mate list contraction (flip a coin per node, splice out heads whose successor is tails, recurse, then reinsert) and count its total work against Wyllie's n log n."
+        ],
+        "es": [
+          "Calentamiento: en el runtime de radix sort cambia las claves a 16 bits y predice el nuevo trabajo y span antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de recurrencias una función de costo `parallel_merge_sort` con un umbral de 64 elementos (ordenados en serie) y compara su paralelismo con la versión sin umbral.",
+          "Núcleo: usa el scan segmentado del ejemplo de scan para calcular, en cada segmento, su máximo en lugar de su suma, y comprueba que el operador sigue siendo asociativo.",
+          "Núcleo: en el ejemplo de sample sort, desempata emparejando cada clave con su índice y muestra que el caso 'la mitad de las claves iguales a 7' queda equilibrado.",
+          "Desafío: implementa la contracción de listas random-mate (lanza una moneda por nodo, saca las caras cuyo sucesor salió cruz, recursa y luego reinsértalas) y cuenta su trabajo total contra el n log n de Wyllie."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Merge sort with a serial merge has work O(n log n). What is its span, its parallelism, and what single change fixes it?",
+          "Why does stream compaction need an exclusive scan of the keep flags, and how does the last scan value tell you the output size?",
+          "Sample sort on 16 buckets uses one sample per bucket and the largest bucket is 3.5 times the ideal. What do you change, and what input still defeats it?",
+          "A direction-optimizing BFS is processing a frontier that touches most of the remaining edges. Why is bottom-up cheaper there, and why is it expensive on the first level?"
+        ],
+        "es": [
+          "Merge sort con mezcla secuencial tiene trabajo O(n log n). ¿Cuál es su span, su paralelismo y qué único cambio lo arregla?",
+          "¿Por qué la compactación de flujos necesita un scan exclusivo de las banderas de conservación, y cómo te dice el último valor del scan el tamaño de la salida?",
+          "Un sample sort con 16 cubetas usa una muestra por cubeta y la cubeta más grande es 3.5 veces la ideal. ¿Qué cambias y qué entrada todavía lo derrota?",
+          "Un BFS que optimiza la dirección procesa una frontera que toca la mayoría de las aristas restantes. ¿Por qué ahí conviene de abajo hacia arriba, y por qué sale caro en el primer nivel?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Work-Span Recurrences and Granularity",
+            "es": "Recurrencias de trabajo y span y granularidad"
+          },
+          "definition": {
+            "en": "Recurrences give the work T1(n), which adds the cost of every subproblem, and the span Tinf(n), which follows only the longest chain, for example T1(n) = 2 T1(n/2) + n and Tinf(n) = Tinf(n/2) + n for merge sort with a serial merge. Granularity is the size of the smallest task: below a chosen grain the code runs serially so that spawn overhead stays small.",
+            "es": "Las recurrencias dan el trabajo T1(n), que suma el costo de cada subproblema, y el span Tinf(n), que sigue solo la cadena más larga; por ejemplo T1(n) = 2 T1(n/2) + n y Tinf(n) = Tinf(n/2) + n para merge sort con mezcla secuencial. La granularidad es el tamaño de la tarea más pequeña: por debajo de un grano elegido el código corre en serie para que el costo de crear tareas siga siendo bajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Scan as a Building Block",
+            "es": "El scan como bloque de construcción"
+          },
+          "definition": {
+            "en": "A scan (prefix sum) over any associative operator runs in O(n) work and O(log n) span. Many problems reduce to one: stream compaction scans keep flags to find output positions, segmented scan scans (flag, value) pairs, carry-lookahead addition scans generate/propagate/kill states, and a radix-sort pass is a split built from a scan.",
+            "es": "Un scan (suma prefija) sobre cualquier operador asociativo corre con trabajo O(n) y span O(log n). Muchos problemas se reducen a uno: la compactación de flujos escanea banderas de conservación para hallar posiciones de salida, el scan segmentado escanea pares (bandera, valor), la suma con acarreo anticipado escanea estados generar/propagar/matar y una pasada de radix sort es un split hecho con un scan."
+          }
+        },
+        {
+          "term": {
+            "en": "Sample Sort and Parallel Merging",
+            "es": "Sample sort y mezcla paralela"
+          },
+          "definition": {
+            "en": "Sample sort chooses p - 1 splitters from a sorted random sample, sends each key to its bucket and sorts the buckets independently; taking s samples per bucket (oversampling) makes the largest bucket close to n/p. A parallel merge finds, by binary search, where each output position k splits the two inputs (co-ranking, or merge path), so p workers merge equal pieces.",
+            "es": "El sample sort elige p - 1 divisores de una muestra aleatoria ordenada, manda cada clave a su cubeta y ordena las cubetas por separado; tomar s muestras por cubeta (sobremuestreo) hace que la cubeta más grande quede cerca de n/p. Una mezcla paralela encuentra, con búsqueda binaria, dónde divide cada posición de salida k a las dos entradas (co-ranking o merge path), así p trabajadores mezclan partes iguales."
+          }
+        },
+        {
+          "term": {
+            "en": "Pointer Jumping and List Ranking",
+            "es": "Salto de punteros y ranking de listas"
+          },
+          "definition": {
+            "en": "Pointer jumping replaces every node's pointer by its pointer's pointer in synchronous rounds, so the distance each pointer covers doubles and a path of length n is collapsed in ceil(log2 n) rounds. List ranking (Wyllie's algorithm) uses it to compute each node's distance to the end of a linked list in O(log n) span and O(n log n) work.",
+            "es": "El salto de punteros reemplaza el puntero de cada nodo por el puntero de su puntero en rondas sincrónicas, así la distancia que cubre cada puntero se duplica y un camino de longitud n colapsa en ceil(log2 n) rondas. El ranking de listas (algoritmo de Wyllie) lo usa para calcular la distancia de cada nodo al final de una lista enlazada con span O(log n) y trabajo O(n log n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Parallel Graph Algorithms",
+            "es": "Algoritmos paralelos de grafos"
+          },
+          "definition": {
+            "en": "Graph algorithms whose rounds touch many vertices at once: frontier-based BFS, either top-down (the frontier scans its edges) or bottom-up (unvisited vertices look for a parent in the frontier), and the direction-optimizing hybrid that switches between them; and connected components by label propagation (one round per unit of diameter) or by hooking trees together and shortcutting them with pointer jumping (O(log n) rounds).",
+            "es": "Algoritmos de grafos cuyas rondas tocan muchos vértices a la vez: BFS por fronteras, de arriba hacia abajo (la frontera recorre sus aristas) o de abajo hacia arriba (los vértices no visitados buscan un padre en la frontera), y el híbrido que optimiza la dirección cambiando entre ambos; y componentes conexas por propagación de etiquetas (una ronda por unidad de diámetro) o enganchando árboles y acortándolos con salto de punteros (O(log n) rondas)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Blelloch and Maggs, Parallel Algorithms (free chapter): work-depth model, scan, pointer jumping and graph algorithms",
+            "es": "Blelloch y Maggs, Parallel Algorithms (capítulo gratuito, en inglés): modelo trabajo-profundidad, scan, salto de punteros y algoritmos de grafos"
+          },
+          "url": "https://www.cs.cmu.edu/~guyb/papers/BM04.pdf"
+        },
+        {
+          "label": {
+            "en": "Acar and Blelloch, Algorithms: Parallel and Sequential (CMU 15-210 textbook)",
+            "es": "Acar y Blelloch, Algorithms: Parallel and Sequential (libro de CMU 15-210, en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~15210/docs/book.pdf"
+        },
+        {
+          "label": {
+            "en": "Beamer, Asanović and Patterson, Direction-Optimizing Breadth-First Search (SC 2012)",
+            "es": "Beamer, Asanović y Patterson, Direction-Optimizing Breadth-First Search (SC 2012, en inglés)"
+          },
+          "url": "https://scottbeamer.net/pubs/beamer-sc2012.pdf"
+        },
+        {
+          "label": {
+            "en": "CMU 15-418/618 Parallel Computer Architecture and Programming: lecture slides and assignments",
+            "es": "CMU 15-418/618 Parallel Computer Architecture and Programming: diapositivas y tareas (en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~15418/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Merge sort uses a serial merge but sorts its two halves in parallel. What are its span and parallelism?",
+            "es": "Un merge sort usa una mezcla secuencial pero ordena sus dos mitades en paralelo. ¿Cuáles son su span y su paralelismo?"
+          },
+          "options": {
+            "en": [
+              "Span O(log n), parallelism O(n)",
+              "Span O(n), parallelism O(log n)",
+              "Span O(n log n), parallelism 1",
+              "Span O(log^2 n), parallelism O(n / log n)"
+            ],
+            "es": [
+              "Span O(log n), paralelismo O(n)",
+              "Span O(n), paralelismo O(log n)",
+              "Span O(n log n), paralelismo 1",
+              "Span O(log^2 n), paralelismo O(n / log n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Span follows one branch: Tinf(n) = Tinf(n/2) + n = n + n/2 + n/4 + ... ≈ 2n, so it is O(n). Work is O(n log n), so parallelism T1/Tinf is only O(log n): about 11 for a million elements in the example. The serial merge at the top level is the bottleneck, and a parallel merge fixes it.",
+            "es": "El span sigue una sola rama: Tinf(n) = Tinf(n/2) + n = n + n/2 + n/4 + ... ≈ 2n, o sea O(n). El trabajo es O(n log n), así que el paralelismo T1/Tinf es solo O(log n): unos 11 para un millón de elementos en el ejemplo. La mezcla secuencial del nivel superior es el cuello de botella, y una mezcla paralela lo resuelve."
+          }
+        },
+        {
+          "question": {
+            "en": "A parallel sum spawns one task per leaf of size g. Spawning costs 15 units. What happens as g goes from 1 to n?",
+            "es": "Una suma paralela crea una tarea por hoja de tamaño g. Crear una tarea cuesta 15 unidades. ¿Qué pasa cuando g va de 1 a n?"
+          },
+          "options": {
+            "en": [
+              "Time keeps falling, so g = 1 is best",
+              "Time first falls (less overhead) and then rises (longer span), so a middle grain is best",
+              "Time keeps rising, so g = n is best",
+              "Grain size does not affect time, only work"
+            ],
+            "es": [
+              "El tiempo baja siempre, así que g = 1 es lo mejor",
+              "El tiempo primero baja (menos costo de creación) y después sube (span más largo), así que lo mejor es un grano intermedio",
+              "El tiempo sube siempre, así que g = n es lo mejor",
+              "El tamaño de grano no afecta el tiempo, solo el trabajo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With g = 1 the work is about 17 times the useful work because of spawn overhead, so 16 cores are slower than one. With g = n there is one task and no parallelism. Between them Brent's bound T1/p + Tinf has a minimum; in the example it is around g = 1024, where the speedup on 16 cores is about 15.5.",
+            "es": "Con g = 1 el trabajo es unas 17 veces el trabajo útil por el costo de crear tareas, así que 16 núcleos son más lentos que uno. Con g = n hay una sola tarea y nada de paralelismo. Entre ambos, la cota de Brent T1/p + Tinf tiene un mínimo; en el ejemplo está cerca de g = 1024, donde la aceleración con 16 núcleos es de unas 15.5 veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Stream compaction keeps the odd values of [17, 4, 9, 22, 3]. What is the exclusive scan of the keep flags, and where does 9 go?",
+            "es": "La compactación de flujos conserva los valores impares de [17, 4, 9, 22, 3]. ¿Cuál es el scan exclusivo de las banderas y a dónde va el 9?"
+          },
+          "options": {
+            "en": [
+              "[1, 1, 2, 2, 3]; position 2",
+              "[0, 1, 1, 2, 2]; position 1",
+              "[0, 0, 1, 1, 2]; position 1",
+              "[1, 0, 1, 0, 1]; position 2"
+            ],
+            "es": [
+              "[1, 1, 2, 2, 3]; posición 2",
+              "[0, 1, 1, 2, 2]; posición 1",
+              "[0, 0, 1, 1, 2]; posición 1",
+              "[1, 0, 1, 0, 1]; posición 2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The flags are [1, 0, 1, 0, 1]. The exclusive scan counts the kept elements strictly to the left: [0, 1, 1, 2, 2]. 9 is at index 2, whose scan value is 1, so it lands at output position 1, right after 17. The output size is the last scan value plus the last flag: 2 + 1 = 3.",
+            "es": "Las banderas son [1, 0, 1, 0, 1]. El scan exclusivo cuenta los elementos conservados estrictamente a la izquierda: [0, 1, 1, 2, 2]. El 9 está en el índice 2, cuyo valor de scan es 1, así que cae en la posición de salida 1, justo después del 17. El tamaño de la salida es el último valor del scan más la última bandera: 2 + 1 = 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a segmented scan run with the same parallel algorithm as an ordinary scan?",
+            "es": "¿Por qué un scan segmentado puede correr con el mismo algoritmo paralelo que un scan común?"
+          },
+          "options": {
+            "en": [
+              "Because each segment is scanned by a separate thread",
+              "Because the operator on (flag, value) pairs is associative, and a parallel scan only needs associativity",
+              "Because segment flags are sorted",
+              "Because addition is commutative"
+            ],
+            "es": [
+              "Porque cada segmento lo escanea un hilo distinto",
+              "Porque el operador sobre pares (bandera, valor) es asociativo, y un scan paralelo solo necesita asociatividad",
+              "Porque las banderas de segmento están ordenadas",
+              "Porque la suma es conmutativa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Blelloch's and Hillis-Steele's scans regroup the operations into a tree, which is valid exactly when the operator is associative. The pair operator (fa, va) + (fb, vb) = (fa or fb, vb if fb else va + vb) is associative (the example checks it on 2,000 random triples), even though it is not commutative. One scan then handles all segments at once, however uneven they are.",
+            "es": "Los scans de Blelloch y de Hillis-Steele reagrupan las operaciones en un árbol, lo que es válido exactamente cuando el operador es asociativo. El operador de pares (fa, va) + (fb, vb) = (fa o fb, vb si fb si no va + vb) es asociativo (el ejemplo lo comprueba con 2,000 ternas aleatorias), aunque no es conmutativo. Así un solo scan maneja todos los segmentos a la vez, por desparejos que sean."
+          }
+        },
+        {
+          "question": {
+            "en": "A sample sort uses 16 buckets. What is the main effect of taking 64 samples per bucket instead of 1?",
+            "es": "Un sample sort usa 16 cubetas. ¿Cuál es el efecto principal de tomar 64 muestras por cubeta en lugar de 1?"
+          },
+          "options": {
+            "en": [
+              "Fewer comparisons in the final local sorts on average",
+              "The splitters estimate the true quantiles better, so the largest bucket is much closer to n/16",
+              "It removes the need to sort the buckets",
+              "It makes duplicate keys harmless"
+            ],
+            "es": [
+              "Menos comparaciones en promedio en los ordenamientos locales finales",
+              "Los divisores estiman mejor los cuantiles reales, así que la cubeta más grande queda mucho más cerca de n/16",
+              "Elimina la necesidad de ordenar las cubetas",
+              "Hace inofensivas las claves duplicadas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With one sample per bucket the splitters are noisy and the largest bucket was 3.5 times the ideal in the example; with 64 samples it was 1.23 times. The parallel time is set by the largest bucket, so this matters directly. Duplicates are a separate problem: if half the keys are equal, they all go to one bucket regardless of the sample, unless ties are broken by index.",
+            "es": "Con una muestra por cubeta los divisores son ruidosos y en el ejemplo la cubeta más grande fue 3.5 veces la ideal; con 64 muestras fue 1.23 veces. El tiempo paralelo lo fija la cubeta más grande, así que esto importa directamente. Los duplicados son otro problema: si la mitad de las claves son iguales, todas van a la misma cubeta sin importar la muestra, a menos que se desempate por índice."
+          }
+        },
+        {
+          "question": {
+            "en": "What does co-ranking (merge path) compute for output position k of merge(A, B)?",
+            "es": "¿Qué calcula el co-ranking (merge path) para la posición de salida k de merge(A, B)?"
+          },
+          "options": {
+            "en": [
+              "The value that will be stored at position k",
+              "How many of the first k outputs come from A (and so k - i from B), found by binary search",
+              "The number of inversions between A and B",
+              "Which processor owns position k in round-robin order"
+            ],
+            "es": [
+              "El valor que quedará en la posición k",
+              "Cuántas de las primeras k salidas vienen de A (y por lo tanto k - i de B), encontrado con búsqueda binaria",
+              "La cantidad de inversiones entre A y B",
+              "Qué procesador tiene la posición k en orden circular"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first k merged elements are exactly A[:i] and B[:k-i] for one i, found in O(log n) by binary search. Giving worker w the output range [w*n/p, (w+1)*n/p) and co-ranking both ends lets every worker merge an equal-sized piece independently, with no load imbalance, which is how GPU merges and merge sorts split work.",
+            "es": "Los primeros k elementos mezclados son exactamente A[:i] y B[:k-i] para un único i, que se encuentra en O(log n) con búsqueda binaria. Dar al trabajador w el rango de salida [w*n/p, (w+1)*n/p) y hacer co-ranking de los dos extremos permite que cada trabajador mezcle una parte del mismo tamaño de forma independiente, sin desbalance, que es como las GPU reparten el trabajo de mezclas y merge sorts."
+          }
+        },
+        {
+          "question": {
+            "en": "Wyllie's list ranking on n nodes takes how many rounds and how much total work?",
+            "es": "El ranking de listas de Wyllie sobre n nodos, ¿cuántas rondas y cuánto trabajo total requiere?"
+          },
+          "options": {
+            "en": [
+              "n rounds, O(n) work",
+              "ceil(log2 n) rounds, O(n log n) work",
+              "1 round, O(n^2) work",
+              "log2 n rounds, O(n) work"
+            ],
+            "es": [
+              "n rondas, trabajo O(n)",
+              "ceil(log2 n) rondas, trabajo O(n log n)",
+              "1 ronda, trabajo O(n^2)",
+              "log2 n rondas, trabajo O(n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each round doubles the distance every pointer covers, so a list of n nodes collapses in about log2 n rounds (16 for 65,536 nodes in the example). But every node works in every round, giving n log n work, 16 times the sequential walk there. Random-mate contraction keeps O(log n) span while cutting work to O(n).",
+            "es": "Cada ronda duplica la distancia que cubre cada puntero, así que una lista de n nodos colapsa en unas log2 n rondas (16 para 65,536 nodos en el ejemplo). Pero todos los nodos trabajan en todas las rondas, lo que da trabajo n log n, 16 veces el recorrido secuencial en ese caso. La contracción random-mate conserva el span O(log n) y baja el trabajo a O(n)."
+          }
+        },
+        {
+          "question": {
+            "en": "Connected components on a path of 1,024 vertices: why does label propagation need hundreds of rounds while hooking plus shortcutting needs only a few?",
+            "es": "Componentes conexas en un camino de 1,024 vértices: ¿por qué la propagación de etiquetas necesita cientos de rondas mientras que el enganche con atajos necesita solo unas pocas?"
+          },
+          "options": {
+            "en": [
+              "Label propagation does more work per round",
+              "A label moves only one edge per round, so it needs about the diameter; hooking merges whole trees and pointer jumping flattens them, giving O(log n) rounds",
+              "Hooking uses a better random seed",
+              "Label propagation visits vertices in a worse order"
+            ],
+            "es": [
+              "La propagación de etiquetas hace más trabajo por ronda",
+              "Una etiqueta avanza solo una arista por ronda, así que necesita del orden del diámetro; el enganche une árboles completos y el salto de punteros los aplana, lo que da O(log n) rondas",
+              "El enganche usa una mejor semilla aleatoria",
+              "La propagación de etiquetas visita los vértices en un peor orden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In label propagation the minimum label spreads one hop per synchronous round, so rounds grow with the graph's diameter (526 rounds in the example). Shiloach-Vishkin-style algorithms hook a root onto a smaller label, then shortcut every tree to a star with pointer jumping, so components combine like a tournament: 7 rounds in the example.",
+            "es": "En la propagación de etiquetas la etiqueta mínima avanza un salto por ronda sincrónica, así que las rondas crecen con el diámetro del grafo (526 rondas en el ejemplo). Los algoritmos al estilo Shiloach-Vishkin enganchan una raíz a una etiqueta menor y luego convierten cada árbol en estrella con salto de punteros, así las componentes se combinan como en un torneo: 7 rondas en el ejemplo."
+          }
+        }
+      ]
+    },
+    "par-memory-models": {
+      "minutes": 135,
+      "prerequisites": [
+        "par-shared-memory",
+        "par-concurrency-models"
+      ],
+      "whyItMatters": {
+        "en": "Shared Memory Programming showed that store buffers can make both threads of the store-buffering test read 0, and Concurrency Models checked a register history for linearizability. This module turns those observations into the precise reasoning that compilers, CPUs and verification tools use. C++, Java, Rust and Go all define concurrency through happens-before and promise sequential consistency only to data-race-free programs; break that promise and C++ gives you undefined behaviour. Hardware vendors publish their memory models as axioms over candidate executions, and tools such as herd, CDSChecker, GenMC, Lincheck and Jepsen's Knossos check real code against them. Lock-free data structures add two more questions: who is guaranteed to make progress, and when can a removed node be freed? Knowing these models lets you write a correct release/acquire handoff, choose between a mutex, a CAS loop and fetch-and-add, explain why your lock-free queue leaks or crashes, and test concurrent code by exhausting interleavings instead of hoping a stress test hits the bug.",
+        "es": "Programación con memoria compartida mostró que los búferes de escritura pueden hacer que los dos hilos de la prueba store-buffering lean 0, y Modelos de concurrencia comprobó la linealizabilidad de una historia de un registro. Este módulo convierte esas observaciones en el razonamiento preciso que usan los compiladores, las CPU y las herramientas de verificación. C++, Java, Rust y Go definen la concurrencia mediante happens-before y prometen consistencia secuencial solo a los programas sin carreras de datos; si rompes esa promesa, C++ te da comportamiento indefinido. Los fabricantes de hardware publican sus modelos de memoria como axiomas sobre ejecuciones candidatas, y herramientas como herd, CDSChecker, GenMC, Lincheck y Knossos de Jepsen comprueban código real contra ellos. Las estructuras sin candados agregan dos preguntas más: quién tiene garantizado avanzar y cuándo se puede liberar un nodo que se quitó. Conocer estos modelos te permite escribir un traspaso release/acquire correcto, elegir entre un mutex, un ciclo CAS y fetch-and-add, explicar por qué tu cola sin candados pierde memoria o se cae, y probar código concurrente agotando los entrelazados en lugar de esperar que una prueba de estrés tope con el error."
+      },
+      "objectives": {
+        "en": [
+          "Tell a data race from a race condition, and find both by enumerating interleavings with a vector-clock race detector.",
+          "Build the happens-before relation from program order and synchronizes-with edges, and use DRF-SC to decide whether a program is guaranteed sequentially consistent.",
+          "Enumerate candidate executions (rf, co, fr) of litmus tests and decide which outcomes SC, TSO and a relaxed model allow.",
+          "Classify algorithms as blocking, lock-free or wait-free under adversarial schedules, and compare epoch-based reclamation with hazard pointers.",
+          "Check histories of a concurrent queue for linearizability with the Wing-Gong search, and model-check small lock algorithms for mutual exclusion."
+        ],
+        "es": [
+          "Distinguir una carrera de datos de una condición de carrera, y encontrar ambas enumerando entrelazados con un detector de carreras de relojes vectoriales.",
+          "Construir la relación happens-before a partir del orden de programa y las aristas synchronizes-with, y usar DRF-SC para decidir si un programa tiene garantizada la consistencia secuencial.",
+          "Enumerar las ejecuciones candidatas (rf, co, fr) de pruebas litmus y decidir qué resultados permiten SC, TSO y un modelo relajado.",
+          "Clasificar algoritmos como bloqueantes, sin candados (lock-free) o sin espera (wait-free) bajo planificaciones adversarias, y comparar la recuperación por épocas con los hazard pointers.",
+          "Comprobar la linealizabilidad de historias de una cola concurrente con la búsqueda de Wing-Gong, y verificar con un model checker la exclusión mutua de algoritmos de candados pequeños."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Store buffers, fences, release/acquire and CAS (Shared Memory Programming)",
+          "Linearizability and vector clocks (Concurrency Models and Correctness)",
+          "Python recursion, sets and tuples"
+        ],
+        "es": [
+          "Búferes de escritura, barreras, release/acquire y CAS (Programación con memoria compartida)",
+          "Linealizabilidad y relojes vectoriales (Modelos de concurrencia y corrección)",
+          "Recursión, conjuntos y tuplas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A data race is two unordered conflicting accesses, at least one a write and not both atomic; a race condition is a timing-dependent wrong result. Locks remove data races but cannot fix a check-then-act split across two critical sections.",
+          "Happens-before is the transitive closure of program order and synchronizes-with (a release store read by an acquire load, an unlock followed by a lock). If no sequentially consistent execution has a data race, every execution behaves sequentially consistently (DRF-SC).",
+          "An axiomatic model forbids a candidate execution when certain relations form a cycle: SC uses all of po, rf, co and fr; TSO drops write-to-read program order; relaxed models keep only fences, dependencies and acquire/release, so MP, LB and IRIW become possible.",
+          "Blocking code stalls everyone when a lock holder stalls; lock-free code guarantees system progress but not fairness; wait-free code bounds every thread's steps. Freeing a node a reader may still hold needs epochs (cheap, but one stalled reader blocks all reclamation) or hazard pointers (bounded garbage, a cost per access).",
+          "A history is linearizable if some order of its operations respects real-time order and the sequential specification; Wing-Gong search checks this, and exhaustive interleaving exploration with state caching finds the shortest counterexample to properties such as mutual exclusion."
+        ],
+        "es": [
+          "Una carrera de datos son dos accesos en conflicto sin orden, al menos uno escritura y no ambos atómicos; una condición de carrera es un resultado incorrecto que depende de los tiempos. Los candados eliminan las carreras de datos pero no arreglan un verificar-y-actuar repartido en dos secciones críticas.",
+          "Happens-before es la clausura transitiva del orden de programa y synchronizes-with (un store release leído por un load acquire, un unlock seguido de un lock). Si ninguna ejecución secuencialmente consistente tiene una carrera de datos, toda ejecución se comporta de forma secuencialmente consistente (DRF-SC).",
+          "Un modelo axiomático prohíbe una ejecución candidata cuando ciertas relaciones forman un ciclo: SC usa todo po, rf, co y fr; TSO quita el orden de programa de escritura a lectura; los modelos relajados conservan solo barreras, dependencias y acquire/release, así que MP, LB e IRIW pasan a ser posibles.",
+          "El código bloqueante detiene a todos cuando se detiene quien tiene el candado; el código lock-free garantiza el progreso del sistema pero no la equidad; el código wait-free acota los pasos de cada hilo. Liberar un nodo que un lector todavía puede tener requiere épocas (baratas, pero un lector detenido bloquea toda la recuperación) o hazard pointers (basura acotada, un costo por acceso).",
+          "Una historia es linealizable si algún orden de sus operaciones respeta el orden en tiempo real y la especificación secuencial; la búsqueda de Wing-Gong lo comprueba, y la exploración exhaustiva de entrelazados con caché de estados encuentra el contraejemplo más corto a propiedades como la exclusión mutua."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking a race detector only reports accesses that happened close together in time. Two accesses with no happens-before path are a data race even if seconds apart, because a different schedule could overlap them.",
+          "Using `memory_order_relaxed` for a flag that publishes data. Relaxed atomics are race-free for the flag itself but create no synchronizes-with edge, so the data read is still a data race.",
+          "Assuming that what you observe on x86 is what the language allows. TSO forbids MP and LB reorderings, but ARM, POWER and the compiler may produce them; test against the language model, not one machine.",
+          "Calling a CAS loop wait-free, or freeing a popped node immediately. CAS loops can starve a thread forever, and a concurrent reader may still dereference the node you just freed."
+        ],
+        "es": [
+          "Creer que un detector de carreras solo reporta accesos que ocurrieron cerca en el tiempo. Dos accesos sin camino happens-before son una carrera de datos aunque estén a segundos de distancia, porque otra planificación podría superponerlos.",
+          "Usar `memory_order_relaxed` para una bandera que publica datos. Los atómicos relajados no tienen carrera en la bandera misma, pero no crean ninguna arista synchronizes-with, así que la lectura de los datos sigue siendo una carrera de datos.",
+          "Suponer que lo que observas en x86 es lo que permite el lenguaje. TSO prohíbe los reordenamientos de MP y LB, pero ARM, POWER y el compilador pueden producirlos; prueba contra el modelo del lenguaje, no contra una máquina.",
+          "Decir que un ciclo CAS es wait-free, o liberar de inmediato un nodo que se sacó de la pila. Los ciclos CAS pueden dejar a un hilo sin avanzar para siempre, y un lector concurrente todavía puede desreferenciar el nodo que acabas de liberar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the race example, add a third style that locks the whole withdrawal but forgets the lock in one thread, and predict whether the detector reports a race before running it.",
+          "Core: add the load-buffering test with release/acquire (both loads acquire, both stores release) to the axiomatic checker and confirm the relaxed model now forbids r0 = r1 = 1.",
+          "Core: give the progress simulator a fourth algorithm, a ticket lock (fetch_add a ticket, spin until `now_serving` equals it), and check it is starvation-free under round robin but still blocking under suspension.",
+          "Core: add a `dequeue` that is split into two steps (read head, then increment) to the queue explorer and find a non-linearizable history with two dequeuers.",
+          "Stretch: extend the model checker with a ticket lock and with Dekker's algorithm, and find the smallest number of fences that makes each one correct under TSO."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de carreras agrega un tercer estilo que bloquea todo el retiro pero olvida el candado en un hilo, y predice si el detector reporta una carrera antes de ejecutarlo.",
+          "Núcleo: agrega al verificador axiomático la prueba load-buffering con release/acquire (las dos lecturas acquire, las dos escrituras release) y confirma que el modelo relajado ahora prohíbe r0 = r1 = 1.",
+          "Núcleo: agrega al simulador de progreso un cuarto algoritmo, un ticket lock (fetch_add de un turno y espera activa hasta que `now_serving` lo iguale), y comprueba que no deja hilos sin avanzar con round robin pero sigue siendo bloqueante ante una suspensión.",
+          "Núcleo: agrega al explorador de la cola un `dequeue` dividido en dos pasos (leer head y luego incrementarlo) y encuentra una historia no linealizable con dos consumidores.",
+          "Desafío: extiende el model checker con un ticket lock y con el algoritmo de Dekker, y encuentra la menor cantidad de barreras que hace correcto a cada uno bajo TSO."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the bank example, why does 'lock each access' remove every data race but still pay out 140 from a balance of 100?",
+          "Thread 0 writes `data` and then does a relaxed store to `flag`; thread 1 reads `flag == 1` with a relaxed load and then reads `data`. Is there a data race, and what single change removes it?",
+          "Why is the IRIW outcome (readers disagree about the order of two independent writes) forbidden under TSO but allowed in the relaxed model of the example?",
+          "A lock-free stack frees popped nodes at once and occasionally crashes under load. Explain the bug and how epoch-based reclamation and hazard pointers each prevent it."
+        ],
+        "es": [
+          "En el ejemplo del banco, ¿por qué 'bloquear cada acceso' elimina todas las carreras de datos pero igual paga 140 desde un saldo de 100?",
+          "El hilo 0 escribe `data` y luego hace un store relajado a `flag`; el hilo 1 lee `flag == 1` con un load relajado y luego lee `data`. ¿Hay una carrera de datos, y qué único cambio la elimina?",
+          "¿Por qué el resultado IRIW (los lectores no coinciden en el orden de dos escrituras independientes) está prohibido bajo TSO pero permitido en el modelo relajado del ejemplo?",
+          "Una pila sin candados libera de inmediato los nodos que saca y a veces se cae bajo carga. Explica el error y cómo lo evitan la recuperación por épocas y los hazard pointers."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Data Races vs Race Conditions",
+            "es": "Carreras de datos frente a condiciones de carrera"
+          },
+          "definition": {
+            "en": "A data race is a pair of accesses to the same memory location from different threads, at least one a write and at least one non-atomic, that are not ordered by happens-before; in C and C++ it is undefined behaviour. A race condition is a bug whose outcome depends on the relative timing of threads; it can exist without any data race, for example when a check and the action it guards are in separate critical sections.",
+            "es": "Una carrera de datos es un par de accesos a la misma posición de memoria desde hilos distintos, al menos uno escritura y al menos uno no atómico, que no están ordenados por happens-before; en C y C++ es comportamiento indefinido. Una condición de carrera es un error cuyo resultado depende de los tiempos relativos de los hilos; puede existir sin ninguna carrera de datos, por ejemplo cuando una verificación y la acción que protege están en secciones críticas separadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Happens-Before and DRF-SC",
+            "es": "Happens-before y DRF-SC"
+          },
+          "definition": {
+            "en": "Happens-before is the partial order on the events of an execution formed by program order and synchronizes-with edges (a release store read by an acquire load, an unlock and the next lock of the same mutex), closed under transitivity. DRF-SC is the guarantee given by C++, Java, Rust and Go: if no sequentially consistent execution of a program has a data race, all its executions appear sequentially consistent.",
+            "es": "Happens-before es el orden parcial sobre los eventos de una ejecución formado por el orden de programa y las aristas synchronizes-with (un store release leído por un load acquire, un unlock y el siguiente lock del mismo mutex), cerrado por transitividad. DRF-SC es la garantía que dan C++, Java, Rust y Go: si ninguna ejecución secuencialmente consistente de un programa tiene una carrera de datos, todas sus ejecuciones parecen secuencialmente consistentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Axiomatic Memory Models",
+            "es": "Modelos de memoria axiomáticos"
+          },
+          "definition": {
+            "en": "An axiomatic memory model judges candidate executions: each read picks the write it reads from (rf), each location's writes get a coherence order (co), and from-read edges (fr) link a read to the writes after the one it saw. The model allows the execution only if certain unions of relations are acyclic, for example po, rf, co and fr for sequential consistency, or preserved program order, external rf, co, fr and fences for TSO.",
+            "es": "Un modelo de memoria axiomático juzga ejecuciones candidatas: cada lectura elige la escritura de la que lee (rf), las escrituras de cada posición reciben un orden de coherencia (co) y las aristas from-read (fr) unen una lectura con las escrituras posteriores a la que vio. El modelo permite la ejecución solo si ciertas uniones de relaciones son acíclicas, por ejemplo po, rf, co y fr para la consistencia secuencial, o el orden de programa preservado, rf externo, co, fr y las barreras para TSO."
+          }
+        },
+        {
+          "term": {
+            "en": "Progress Guarantees and Memory Reclamation",
+            "es": "Garantías de progreso y recuperación de memoria"
+          },
+          "definition": {
+            "en": "Progress guarantees describe what a concurrent algorithm promises when threads are delayed: blocking (a stalled thread can stop others), lock-free (some thread always completes an operation) or wait-free (every thread completes each operation in a bounded number of its own steps). Safe memory reclamation decides when a removed node can be freed although other threads may still read it, using epochs, hazard pointers or reference counting.",
+            "es": "Las garantías de progreso describen qué promete un algoritmo concurrente cuando los hilos se retrasan: bloqueante (un hilo detenido puede frenar a otros), lock-free (algún hilo siempre completa una operación) o wait-free (cada hilo completa cada operación en una cantidad acotada de sus propios pasos). La recuperación segura de memoria decide cuándo se puede liberar un nodo quitado aunque otros hilos todavía puedan leerlo, usando épocas, hazard pointers o conteo de referencias."
+          }
+        },
+        {
+          "term": {
+            "en": "Linearizability and Model Checking",
+            "es": "Linealizabilidad y verificación de modelos"
+          },
+          "definition": {
+            "en": "Linearizability requires that every operation of a concurrent object appears to take effect atomically at some instant between its call and its return, consistent with the object's sequential specification; the Wing-Gong algorithm searches for such an order. Model checking explores every reachable state or interleaving of a small program to prove a property, such as mutual exclusion, or to produce a counterexample trace.",
+            "es": "La linealizabilidad exige que cada operación de un objeto concurrente parezca tener efecto de forma atómica en algún instante entre su llamada y su retorno, de acuerdo con la especificación secuencial del objeto; el algoritmo de Wing-Gong busca ese orden. La verificación de modelos (model checking) explora todos los estados o entrelazados alcanzables de un programa pequeño para demostrar una propiedad, como la exclusión mutua, o para producir una traza de contraejemplo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Boehm, Foundations of the C++ Concurrency Memory Model: papers and notes on happens-before and DRF-SC",
+            "es": "Boehm, Foundations of the C++ Concurrency Memory Model: artículos y notas sobre happens-before y DRF-SC (en inglés)"
+          },
+          "url": "https://www.hboehm.info/c++mm/"
+        },
+        {
+          "label": {
+            "en": "The Go Memory Model: happens-before, data races and synchronization explained by the Go team",
+            "es": "The Go Memory Model: happens-before, carreras de datos y sincronización explicados por el equipo de Go (en inglés)"
+          },
+          "url": "https://go.dev/ref/mem"
+        },
+        {
+          "label": {
+            "en": "Cambridge relaxed-memory concurrency group: x86-TSO, ARM, POWER and C++ models with litmus tests",
+            "es": "Grupo de concurrencia con memoria relajada de Cambridge: modelos x86-TSO, ARM, POWER y C++ con pruebas litmus (en inglés)"
+          },
+          "url": "https://www.cl.cam.ac.uk/~pes20/weakmemory/"
+        },
+        {
+          "label": {
+            "en": "herd and diy tools: simulate and test axiomatic memory models on litmus tests",
+            "es": "Herramientas herd y diy: simular y probar modelos de memoria axiomáticos con pruebas litmus (en inglés)"
+          },
+          "url": "https://diy.inria.fr/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Every access to `balance` is inside a lock, but a withdrawal reads the balance in one critical section and writes the new balance in another. What does the program have?",
+            "es": "Todos los accesos a `balance` están dentro de un candado, pero un retiro lee el saldo en una sección crítica y escribe el nuevo saldo en otra. ¿Qué tiene el programa?"
+          },
+          "options": {
+            "en": [
+              "A data race but no race condition",
+              "A race condition but no data race",
+              "Both a data race and a race condition",
+              "Neither"
+            ],
+            "es": [
+              "Una carrera de datos pero ninguna condición de carrera",
+              "Una condición de carrera pero ninguna carrera de datos",
+              "Una carrera de datos y una condición de carrera",
+              "Ninguna de las dos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The lock orders every pair of accesses through happens-before, so there is no data race. But the check and the update are not atomic together: two threads can both read 100, both decide they can withdraw 70, and both write 30. The result depends on timing, which is a race condition. The example's detector finds 0 racy executions and still prints the broken outcome (30, 140).",
+            "es": "El candado ordena cada par de accesos mediante happens-before, así que no hay carrera de datos. Pero la verificación y la actualización no son atómicas juntas: dos hilos pueden leer 100, decidir que pueden retirar 70 y escribir 30. El resultado depende de los tiempos, y eso es una condición de carrera. El detector del ejemplo encuentra 0 ejecuciones con carrera y aun así imprime el resultado roto (30, 140)."
+          }
+        },
+        {
+          "question": {
+            "en": "Thread 0: `data = 42; flag.store(1, release)`. Thread 1: `if (flag.load(acquire) == 1) use(data)`. When thread 1 sees 1, what is guaranteed?",
+            "es": "Hilo 0: `data = 42; flag.store(1, release)`. Hilo 1: `if (flag.load(acquire) == 1) use(data)`. Cuando el hilo 1 ve 1, ¿qué está garantizado?"
+          },
+          "options": {
+            "en": [
+              "Nothing: `data` may still be 0",
+              "The store to `data` happens-before the read of `data`, so it reads 42 and there is no data race",
+              "Only that `flag` is 1; `data` needs its own atomic",
+              "That both threads see all memory in the same order"
+            ],
+            "es": [
+              "Nada: `data` todavía puede valer 0",
+              "La escritura de `data` ocurre-antes (happens-before) de la lectura de `data`, así que lee 42 y no hay carrera de datos",
+              "Solo que `flag` vale 1; `data` necesita su propio atómico",
+              "Que los dos hilos ven toda la memoria en el mismo orden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The acquire load reads the value written by the release store, which creates a synchronizes-with edge. Program order before the release and after the acquire plus that edge form a happens-before path from `data = 42` to `use(data)`, so the read must see 42 and the accesses do not race. It does not give a single global order of all memory (that needs seq_cst).",
+            "es": "El load acquire lee el valor escrito por el store release, y eso crea una arista synchronizes-with. El orden de programa antes del release y después del acquire, más esa arista, forman un camino happens-before desde `data = 42` hasta `use(data)`, así que la lectura debe ver 42 y los accesos no compiten. No da un orden global único de toda la memoria (eso requiere seq_cst)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does DRF-SC promise?",
+            "es": "¿Qué promete DRF-SC?"
+          },
+          "options": {
+            "en": [
+              "Every program behaves sequentially consistently",
+              "If no sequentially consistent execution has a data race, every execution behaves sequentially consistently",
+              "Data races are detected at run time",
+              "Atomics are always seq_cst"
+            ],
+            "es": [
+              "Que todo programa se comporta de forma secuencialmente consistente",
+              "Que si ninguna ejecución secuencialmente consistente tiene una carrera de datos, toda ejecución se comporta de forma secuencialmente consistente",
+              "Que las carreras de datos se detectan en tiempo de ejecución",
+              "Que los atómicos son siempre seq_cst"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "DRF-SC is a contract: programmers keep their programs data-race-free (checked by reasoning about SC executions only), and in return compilers and hardware may reorder anything they like as long as such programs cannot tell. Programs with data races get no such guarantee: undefined behaviour in C and C++, weaker but defined semantics in Java.",
+            "es": "DRF-SC es un contrato: los programadores mantienen sus programas sin carreras de datos (lo que se comprueba razonando solo sobre ejecuciones SC), y a cambio los compiladores y el hardware pueden reordenar lo que quieran mientras esos programas no puedan notarlo. Los programas con carreras de datos no reciben esa garantía: comportamiento indefinido en C y C++, una semántica más débil pero definida en Java."
+          }
+        },
+        {
+          "question": {
+            "en": "In an axiomatic model, a read r reads from write w1, and w2 is the next write to the same location in coherence order. Which edge does that create?",
+            "es": "En un modelo axiomático, una lectura r lee de la escritura w1, y w2 es la siguiente escritura a la misma posición en el orden de coherencia. ¿Qué arista crea eso?"
+          },
+          "options": {
+            "en": [
+              "rf from w2 to r",
+              "fr (from-read) from r to w2",
+              "po from w1 to w2",
+              "co from r to w1"
+            ],
+            "es": [
+              "rf de w2 a r",
+              "fr (from-read) de r a w2",
+              "po de w1 a w2",
+              "co de r a w1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "From-read says r saw a value that w2 later overwrote, so r must be ordered before w2. Together with rf (w1 to r) and co (w1 to w2), fr is what lets the model detect impossible executions: the store-buffering outcome 0/0 creates a cycle po, fr, po, fr that SC forbids.",
+            "es": "From-read dice que r vio un valor que w2 sobrescribió después, así que r tiene que ordenarse antes de w2. Junto con rf (de w1 a r) y co (de w1 a w2), fr es lo que permite al modelo detectar ejecuciones imposibles: el resultado 0/0 de store-buffering crea un ciclo po, fr, po, fr que SC prohíbe."
+          }
+        },
+        {
+          "question": {
+            "en": "Which litmus-test outcome is allowed on x86 (TSO) but forbidden under sequential consistency?",
+            "es": "¿Qué resultado de prueba litmus está permitido en x86 (TSO) pero prohibido bajo consistencia secuencial?"
+          },
+          "options": {
+            "en": [
+              "Message passing: flag = 1 but data = 0",
+              "Store buffering: both threads read 0",
+              "Load buffering: both reads see the other thread's later write",
+              "CoRR: a thread reads a new value and then the old one"
+            ],
+            "es": [
+              "Paso de mensajes: flag = 1 pero data = 0",
+              "Store buffering: los dos hilos leen 0",
+              "Load buffering: las dos lecturas ven la escritura posterior del otro hilo",
+              "CoRR: un hilo lee un valor nuevo y luego el viejo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "TSO only relaxes write-to-read program order (a store waits in the buffer while a later load goes ahead), which is exactly what store buffering needs. MP and LB need other reorderings that TSO keeps, and CoRR violates per-location coherence, which every model keeps. The table in the example shows SB allowed in TSO and Relaxed, MP and LB only in Relaxed.",
+            "es": "TSO solo relaja el orden de programa de escritura a lectura (un store espera en el búfer mientras un load posterior se adelanta), que es justo lo que necesita store buffering. MP y LB necesitan otros reordenamientos que TSO conserva, y CoRR viola la coherencia por posición, que todos los modelos conservan. La tabla del ejemplo muestra SB permitido en TSO y Relaxed, y MP y LB solo en Relaxed."
+          }
+        },
+        {
+          "question": {
+            "en": "A counter is incremented with a CAS retry loop. Which progress guarantee does it have?",
+            "es": "Un contador se incrementa con un ciclo de reintentos CAS. ¿Qué garantía de progreso tiene?"
+          },
+          "options": {
+            "en": [
+              "Blocking",
+              "Lock-free but not wait-free",
+              "Wait-free",
+              "Obstruction-free only when one thread runs"
+            ],
+            "es": [
+              "Bloqueante",
+              "Lock-free pero no wait-free",
+              "Wait-free",
+              "Solo obstruction-free cuando corre un hilo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A CAS fails only because another thread's CAS succeeded, so the system as a whole always makes progress, even if a thread is suspended mid-operation: lock-free. But one thread can lose every race forever; in the example an adversarial scheduler, and even plain round robin, starves a thread completely. A single fetch_add instruction is wait-free.",
+            "es": "Un CAS falla solo porque el CAS de otro hilo tuvo éxito, así que el sistema en conjunto siempre avanza, aunque un hilo se suspenda a mitad de una operación: es lock-free. Pero un hilo puede perder todas las carreras para siempre; en el ejemplo, un planificador adversario, e incluso un round robin simple, deja a un hilo sin avanzar por completo. Una sola instrucción fetch_add es wait-free."
+          }
+        },
+        {
+          "question": {
+            "en": "With epoch-based reclamation, one reader thread enters a read-side critical section and is then descheduled for a long time. What happens?",
+            "es": "Con recuperación por épocas, un hilo lector entra a una sección crítica de lectura y luego queda fuera de la CPU por mucho tiempo. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Nothing: other threads keep freeing memory normally",
+              "The global epoch cannot advance, so no retired node can be freed and garbage grows without bound",
+              "The reader's node is freed and it crashes",
+              "The other threads block until the reader returns"
+            ],
+            "es": [
+              "Nada: los otros hilos siguen liberando memoria normalmente",
+              "La época global no puede avanzar, así que no se puede liberar ningún nodo retirado y la basura crece sin límite",
+              "Se libera el nodo del lector y se cae",
+              "Los otros hilos se bloquean hasta que vuelve el lector"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "EBR frees a node only after every active thread has moved past the epoch in which it was retired. A stalled reader pins the epoch, so other threads keep working (it is not blocking for them) but nothing can be reclaimed: 1,000 unfreed nodes in the example. Hazard pointers protect only the specific nodes a reader announces, so garbage stays bounded.",
+            "es": "EBR libera un nodo solo después de que todos los hilos activos pasaron la época en la que se retiró. Un lector detenido fija la época, así que los otros hilos siguen trabajando (no los bloquea) pero no se puede recuperar nada: 1,000 nodos sin liberar en el ejemplo. Los hazard pointers protegen solo los nodos específicos que anuncia un lector, así que la basura queda acotada."
+          }
+        },
+        {
+          "question": {
+            "en": "An enqueue reserves a slot with fetch_add and writes the value in a second step; a dequeue returns EMPTY if the head slot is unwritten. Why is this queue not linearizable?",
+            "es": "Un enqueue reserva una posición con fetch_add y escribe el valor en un segundo paso; un dequeue devuelve EMPTY si la posición de la cabeza no está escrita. ¿Por qué esta cola no es linealizable?"
+          },
+          "options": {
+            "en": [
+              "Because fetch_add is not atomic",
+              "A dequeue that starts after enq(B) has returned can still see an earlier, reserved-but-unwritten slot and return EMPTY, which no sequential order allows",
+              "Because two enqueues can get the same slot",
+              "Because dequeue is not wait-free"
+            ],
+            "es": [
+              "Porque fetch_add no es atómico",
+              "Un dequeue que empieza después de que enq(B) retornó todavía puede ver una posición anterior reservada pero sin escribir y devolver EMPTY, lo que ningún orden secuencial permite",
+              "Porque dos enqueue pueden obtener la misma posición",
+              "Porque dequeue no es wait-free"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Real-time order forces enq(B) to come before the dequeue, so in any linearization the queue holds at least B when the dequeue takes effect, and EMPTY is impossible. The explorer finds exactly one such interleaving out of ten, where T0 reserved slot 0 but had not written it yet. Stress tests rarely hit such windows; exhaustive exploration does.",
+            "es": "El orden en tiempo real obliga a que enq(B) vaya antes del dequeue, así que en cualquier linealización la cola contiene al menos B cuando el dequeue tiene efecto, y EMPTY es imposible. El explorador encuentra exactamente uno de esos entrelazados entre diez, en el que T0 reservó la posición 0 pero todavía no la había escrito. Las pruebas de estrés rara vez caen en esas ventanas; la exploración exhaustiva sí."
+          }
+        }
+      ]
+    },
+    "par-gpu-data-parallel": {
+      "minutes": 130,
+      "prerequisites": [
+        "par-patterns",
+        "arch-parallel-gpus"
+      ],
+      "whyItMatters": {
+        "en": "GPUs do most of the world's floating-point work, from training and serving neural networks to simulation, graphics and data analytics, and their programming model rewards a very particular way of thinking. Parallel Algorithms and Patterns introduced warps, divergence and coalescing, and the architecture course showed how SMs are built. This module is the programmer's side in depth: how a kernel's index arithmetic maps data onto threads, why the same loop can move 8 times more bytes than needed because of a data layout, how shared-memory tiles turn a memory-bound matrix multiply into a compute-bound one and how one wrong index brings back bank conflicts, how registers and shared memory per thread limit how many warps can hide memory latency, and how the classic reduction went from 17% lane use to full speed in a few rewrites. These are exactly the reasoning steps behind CUDA's best-practices guide, profilers such as Nsight Compute, and libraries such as cuBLAS, CUTLASS and FlashAttention; the simulator lets you see every count without a GPU.",
+        "es": "Las GPU hacen la mayor parte del trabajo de punto flotante del mundo, desde entrenar y servir redes neuronales hasta simulación, gráficos y análisis de datos, y su modelo de programación premia una forma de pensar muy particular. Algoritmos y patrones paralelos presentó los warps, la divergencia y la coalescencia, y el curso de arquitectura mostró cómo se construyen los SM. Este módulo es el lado del programador a fondo: cómo la aritmética de índices de un kernel reparte los datos entre hilos, por qué el mismo ciclo puede mover 8 veces más bytes de los necesarios por una disposición de datos, cómo los tiles en memoria compartida convierten una multiplicación de matrices limitada por memoria en una limitada por cómputo y cómo un índice equivocado trae de vuelta los conflictos de bancos, cómo los registros y la memoria compartida por hilo limitan cuántos warps pueden ocultar la latencia de memoria, y cómo la reducción clásica pasó de 17% de uso de carriles a velocidad completa en unas pocas reescrituras. Son exactamente los pasos de razonamiento detrás de la guía de buenas prácticas de CUDA, perfiladores como Nsight Compute y bibliotecas como cuBLAS, CUTLASS y FlashAttention; el simulador te deja ver cada cuenta sin tener una GPU."
+      },
+      "objectives": {
+        "en": [
+          "Map threads to data with blockIdx, blockDim and threadIdx, size a grid, use bounds checks and grid-stride loops, and say which threads share a warp in 2D blocks.",
+          "Count the 32-byte sectors a warp access needs for unit, misaligned, strided and broadcast patterns, and choose between array-of-structures and structure-of-arrays layouts.",
+          "Use shared-memory tiles to cut DRAM traffic in matrix multiply and transpose, and detect and remove bank conflicts with padding.",
+          "Compute occupancy from block size, registers and shared memory, name the limiting resource, and estimate the warps needed to hide latency with Little's law.",
+          "Compare reduction kernels by lane use, bank conflicts and barriers, and finish a reduction with warp shuffles."
+        ],
+        "es": [
+          "Asignar hilos a datos con blockIdx, blockDim y threadIdx, dimensionar un grid, usar verificaciones de límites y ciclos grid-stride, y decir qué hilos comparten un warp en bloques 2D.",
+          "Contar los sectores de 32 bytes que necesita un acceso de un warp para patrones unitarios, desalineados, con paso y de difusión, y elegir entre disposiciones de arreglo de estructuras y estructura de arreglos.",
+          "Usar tiles en memoria compartida para reducir el tráfico a DRAM en la multiplicación y la transposición de matrices, y detectar y eliminar conflictos de bancos con relleno.",
+          "Calcular la ocupación a partir del tamaño de bloque, los registros y la memoria compartida, nombrar el recurso limitante y estimar con la ley de Little los warps necesarios para ocultar la latencia.",
+          "Comparar kernels de reducción por uso de carriles, conflictos de bancos y barreras, y terminar una reducción con warp shuffles."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Warps, divergence and coalescing (Parallel Algorithms and Patterns)",
+          "GPU architecture and SIMT (Multicore, Vector and GPU Architecture)",
+          "Python list comprehensions and integer arithmetic"
+        ],
+        "es": [
+          "Warps, divergencia y coalescencia (Algoritmos y patrones paralelos)",
+          "Arquitectura de GPU y SIMT (Arquitectura multinúcleo, vectorial y de GPU)",
+          "Listas por comprensión y aritmética entera en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A kernel is one scalar function run by every thread; i = blockIdx.x * blockDim.x + threadIdx.x maps threads to data, the grid is rounded up so a bounds check is mandatory, and grid-stride loops decouple the grid size from n.",
+          "A warp's loads are served in 32-byte sectors: unit stride uses every byte, stride 8 or more wastes 7/8 of the traffic, and structure-of-arrays layouts keep each field contiguous so warps coalesce.",
+          "Shared-memory tiles let a block reuse each DRAM value T times; 32 banks of 4-byte words serialise lanes that hit different words of one bank, and padding a tile row by one word turns a 32-way column conflict into none.",
+          "Occupancy is limited by warps, blocks, registers or shared memory per SM, whichever runs out first; by Little's law you need about (compute + latency) / compute warps in flight to keep the scheduler busy.",
+          "Fast reductions keep active lanes contiguous (sequential addressing) to avoid divergence and bank conflicts, and finish inside a warp with shuffles, which need neither shared memory nor barriers."
+        ],
+        "es": [
+          "Un kernel es una función escalar que ejecuta cada hilo; i = blockIdx.x * blockDim.x + threadIdx.x asigna hilos a datos, el grid se redondea hacia arriba así que la verificación de límites es obligatoria, y los ciclos grid-stride desacoplan el tamaño del grid de n.",
+          "Las lecturas de un warp se sirven en sectores de 32 bytes: el paso unitario usa todos los bytes, un paso de 8 o más desperdicia 7/8 del tráfico, y las disposiciones de estructura de arreglos mantienen contiguo cada campo para que los warps coalescan.",
+          "Los tiles en memoria compartida permiten que un bloque reutilice T veces cada valor de DRAM; 32 bancos de palabras de 4 bytes serializan los carriles que tocan palabras distintas de un mismo banco, y rellenar una fila del tile con una palabra convierte un conflicto de columna de 32 vías en ninguno.",
+          "La ocupación la limitan los warps, los bloques, los registros o la memoria compartida por SM, lo que se agote primero; por la ley de Little necesitas unos (cómputo + latencia) / cómputo warps en vuelo para mantener ocupado al planificador.",
+          "Las reducciones rápidas mantienen contiguos los carriles activos (direccionamiento secuencial) para evitar divergencia y conflictos de bancos, y terminan dentro de un warp con shuffles, que no necesitan memoria compartida ni barreras."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting the bounds check. The grid is rounded up to whole blocks, so the last threads have indices past n and write out of bounds without `if (i < n)`.",
+          "Choosing a data layout for the CPU. Array-of-structures is natural in object-oriented code but makes every warp read a strided pattern; in the example it moves 8 times more bytes.",
+          "Writing a shared-memory tile column-wise without padding. Rows of 32 words put a whole column in one bank, turning one access into 32 serial ones.",
+          "Maximising occupancy at any cost. Occupancy only needs to be high enough to hide latency; using more registers for reuse at lower occupancy is often faster, so measure."
+        ],
+        "es": [
+          "Olvidar la verificación de límites. El grid se redondea a bloques completos, así que los últimos hilos tienen índices más allá de n y escriben fuera del arreglo sin `if (i < n)`.",
+          "Elegir la disposición de datos pensando en la CPU. El arreglo de estructuras es natural en código orientado a objetos pero hace que cada warp lea con paso; en el ejemplo mueve 8 veces más bytes.",
+          "Escribir un tile de memoria compartida por columnas sin relleno. Filas de 32 palabras ponen toda una columna en un banco, y un acceso se convierte en 32 accesos en serie.",
+          "Maximizar la ocupación a cualquier costo. La ocupación solo tiene que ser lo bastante alta para ocultar la latencia; usar más registros para reutilizar datos con menor ocupación suele ser más rápido, así que mide."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the SIMT example, launch SAXPY for n = 1000 with blocks of 128 and 256 threads and predict how many lanes sit idle in each case before running it.",
+          "Core: add a 'tiled, 32x32' kernel to the matrix-multiply simulator (T = 32, so each warp is one row) and compare its DRAM bytes and conflicts with the 16x16 version.",
+          "Core: in the coalescing example, model a particle update that reads x, y, z and vx, vy, vz in AoS and in SoA, and compute the sector efficiency of each layout.",
+          "Core: in the occupancy example, find the largest number of registers per thread a 256-thread block can use while keeping 50% occupancy.",
+          "Stretch: add a fifth reduction kernel that has each thread first add two elements while loading into shared memory ('first add during load') and compare its warp instructions with kernel 4."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo SIMT, lanza SAXPY para n = 1000 con bloques de 128 y de 256 hilos y predice cuántos carriles quedan ociosos en cada caso antes de ejecutarlo.",
+          "Núcleo: agrega al simulador de multiplicación de matrices un kernel 'tiled, 32x32' (T = 32, así que cada warp es una fila) y compara sus bytes de DRAM y sus conflictos con la versión de 16x16.",
+          "Núcleo: en el ejemplo de coalescencia, modela una actualización de partículas que lee x, y, z y vx, vy, vz en AoS y en SoA, y calcula la eficiencia de sectores de cada disposición.",
+          "Núcleo: en el ejemplo de ocupación, encuentra la mayor cantidad de registros por hilo que puede usar un bloque de 256 hilos manteniendo 50% de ocupación.",
+          "Desafío: agrega un quinto kernel de reducción en el que cada hilo primero suma dos elementos mientras carga en memoria compartida ('first add during load') y compara sus instrucciones de warp con el kernel 4."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A kernel is launched for n = 100 with 64 threads per block. How many blocks and threads are launched, which warps do useless work, and what goes wrong without the bounds check?",
+          "Why does a warp reading `a[32 * i]` cost 32 sectors while one reading `a[i]` costs 4, and how does structure-of-arrays help a kernel that updates one field of a particle?",
+          "Explain why reading a column of a float[32][32] shared-memory tile is a 32-way bank conflict and why declaring it float[32][33] fixes it.",
+          "A kernel uses 128 registers per thread and occupancy is 25%. Is that necessarily a problem? What would you check, and how does Little's law answer it?"
+        ],
+        "es": [
+          "Un kernel se lanza para n = 100 con 64 hilos por bloque. ¿Cuántos bloques e hilos se lanzan, qué warps hacen trabajo inútil y qué falla sin la verificación de límites?",
+          "¿Por qué un warp que lee `a[32 * i]` cuesta 32 sectores mientras que uno que lee `a[i]` cuesta 4, y cómo ayuda la estructura de arreglos a un kernel que actualiza un campo de una partícula?",
+          "Explica por qué leer una columna de un tile de memoria compartida float[32][32] es un conflicto de bancos de 32 vías y por qué declararlo float[32][33] lo arregla.",
+          "Un kernel usa 128 registros por hilo y la ocupación es de 25%. ¿Es necesariamente un problema? ¿Qué revisarías y cómo responde la ley de Little?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Kernels, Grids, Blocks and Warps",
+            "es": "Kernels, grids, bloques y warps"
+          },
+          "definition": {
+            "en": "In the SIMT model a kernel is a function launched over a grid of thread blocks; each thread finds its data from blockIdx, blockDim and threadIdx. A block runs on one streaming multiprocessor and can share memory and barriers; the hardware executes its threads in warps of 32 lanes, numbered with threadIdx.x varying fastest, that issue one instruction at a time.",
+            "es": "En el modelo SIMT un kernel es una función que se lanza sobre un grid de bloques de hilos; cada hilo encuentra sus datos a partir de blockIdx, blockDim y threadIdx. Un bloque corre en un multiprocesador (SM) y puede compartir memoria y barreras; el hardware ejecuta sus hilos en warps de 32 carriles, numerados con threadIdx.x variando más rápido, que emiten una instrucción a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory Coalescing and Data Layout",
+            "es": "Coalescencia de memoria y disposición de datos"
+          },
+          "definition": {
+            "en": "Coalescing is the merging of a warp's 32 memory accesses into as few memory transactions as possible; on current NVIDIA GPUs global memory is served in 32-byte sectors. Consecutive lanes reading consecutive words need the fewest sectors, so data layout matters: a structure of arrays keeps each field contiguous, while an array of structures makes a warp read with a stride equal to the structure size.",
+            "es": "La coalescencia es la fusión de los 32 accesos a memoria de un warp en la menor cantidad posible de transacciones; en las GPU NVIDIA actuales la memoria global se sirve en sectores de 32 bytes. Los carriles consecutivos que leen palabras consecutivas necesitan la menor cantidad de sectores, así que la disposición de los datos importa: una estructura de arreglos mantiene contiguo cada campo, mientras que un arreglo de estructuras hace que el warp lea con un paso igual al tamaño de la estructura."
+          }
+        },
+        {
+          "term": {
+            "en": "Shared-Memory Tiling and Bank Conflicts",
+            "es": "Tiling en memoria compartida y conflictos de bancos"
+          },
+          "definition": {
+            "en": "Tiling stages a block of data in fast on-chip shared memory so that each value loaded from DRAM is reused by many threads, as in tiled matrix multiply and transpose. Shared memory is split into 32 banks of 4-byte words; when lanes of a warp access different words in the same bank, the access is serialised into that many passes (a bank conflict), which padding the array usually removes.",
+            "es": "El tiling coloca un bloque de datos en la memoria compartida rápida del chip para que cada valor cargado desde DRAM lo reutilicen muchos hilos, como en la multiplicación y la transposición de matrices por tiles. La memoria compartida se divide en 32 bancos de palabras de 4 bytes; cuando carriles de un warp acceden a palabras distintas del mismo banco, el acceso se serializa en esa cantidad de pasadas (un conflicto de bancos), que normalmente se elimina rellenando el arreglo."
+          }
+        },
+        {
+          "term": {
+            "en": "Occupancy and Latency Hiding",
+            "es": "Ocupación y ocultamiento de latencia"
+          },
+          "definition": {
+            "en": "Occupancy is the number of warps resident on an SM divided by the maximum it supports; it is limited by the block size, the number of blocks per SM, registers per thread and shared memory per block. GPUs hide the latency of memory and arithmetic by switching each cycle to a warp that is ready, so they need enough warps in flight, roughly latency times issue rate divided by the work between stalls (Little's law).",
+            "es": "La ocupación es la cantidad de warps residentes en un SM dividida por el máximo que admite; la limitan el tamaño de bloque, la cantidad de bloques por SM, los registros por hilo y la memoria compartida por bloque. Las GPU ocultan la latencia de la memoria y de la aritmética cambiando en cada ciclo a un warp que esté listo, así que necesitan suficientes warps en vuelo, aproximadamente la latencia por la tasa de emisión dividida por el trabajo entre esperas (ley de Little)."
+          }
+        },
+        {
+          "term": {
+            "en": "Reductions, Divergence and Warp Shuffles",
+            "es": "Reducciones, divergencia y warp shuffles"
+          },
+          "definition": {
+            "en": "A parallel reduction combines n values with an associative operator in log n steps. On a GPU its speed depends on keeping active threads contiguous so whole warps retire instead of diverging, on access patterns free of bank conflicts, and on finishing inside a warp with shuffle instructions such as __shfl_down_sync, which exchange registers between lanes without shared memory or barriers.",
+            "es": "Una reducción paralela combina n valores con un operador asociativo en log n pasos. En una GPU su velocidad depende de mantener contiguos los hilos activos para que se retiren warps completos en lugar de divergir, de patrones de acceso sin conflictos de bancos y de terminar dentro de un warp con instrucciones shuffle como __shfl_down_sync, que intercambian registros entre carriles sin memoria compartida ni barreras."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NVIDIA, CUDA C++ Best Practices Guide: coalescing, shared memory, occupancy and more",
+            "es": "NVIDIA, CUDA C++ Best Practices Guide: coalescencia, memoria compartida, ocupación y más (en inglés)"
+          },
+          "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/"
+        },
+        {
+          "label": {
+            "en": "Mark Harris, Optimizing Parallel Reduction in CUDA (the seven reduction kernels)",
+            "es": "Mark Harris, Optimizing Parallel Reduction in CUDA (los siete kernels de reducción, en inglés)"
+          },
+          "url": "https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf"
+        },
+        {
+          "label": {
+            "en": "NVIDIA Technical Blog: Using Shared Memory in CUDA C/C++",
+            "es": "Blog técnico de NVIDIA: Using Shared Memory in CUDA C/C++ (en inglés)"
+          },
+          "url": "https://developer.nvidia.com/blog/using-shared-memory-cuda-cc/"
+        },
+        {
+          "label": {
+            "en": "NVIDIA Technical Blog: An Efficient Matrix Transpose in CUDA C/C++ (tiling and padding)",
+            "es": "Blog técnico de NVIDIA: An Efficient Matrix Transpose in CUDA C/C++ (tiling y relleno, en inglés)"
+          },
+          "url": "https://developer.nvidia.com/blog/efficient-matrix-transpose-cuda-cc/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A kernel processes n = 1,000 elements with 256 threads per block. How many blocks do you launch, and why do you still need `if (i < n)`?",
+            "es": "Un kernel procesa n = 1,000 elementos con 256 hilos por bloque. ¿Cuántos bloques lanzas y por qué igual necesitas `if (i < n)`?"
+          },
+          "options": {
+            "en": [
+              "3 blocks; the check is optional",
+              "4 blocks (1,024 threads); the last 24 threads have i >= n and would access out of bounds",
+              "1,000 blocks of one thread each, so no check is needed",
+              "4 blocks; the check prevents warp divergence"
+            ],
+            "es": [
+              "3 bloques; la verificación es opcional",
+              "4 bloques (1,024 hilos); los últimos 24 hilos tienen i >= n y accederían fuera del arreglo",
+              "1,000 bloques de un hilo cada uno, así que no hace falta verificar",
+              "4 bloques; la verificación evita la divergencia de warps"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The grid is ceil(1000 / 256) = 4 blocks, so 1,024 threads run the kernel. Threads 1,000 to 1,023 compute indices past the end of the array; without the bounds check they read and write memory that does not belong to the array. The check itself causes a little divergence in one warp, which is harmless.",
+            "es": "El grid es ceil(1000 / 256) = 4 bloques, así que 1,024 hilos ejecutan el kernel. Los hilos 1,000 a 1,023 calculan índices más allá del final del arreglo; sin la verificación de límites leen y escriben memoria que no pertenece al arreglo. La verificación en sí causa un poco de divergencia en un warp, lo que es inofensivo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 16x16 thread block, which threads form warp 0?",
+            "es": "En un bloque de hilos de 16x16, ¿qué hilos forman el warp 0?"
+          },
+          "options": {
+            "en": [
+              "threadIdx.y = 0 to 31 with threadIdx.x = 0",
+              "Rows threadIdx.y = 0 and 1, all 16 threadIdx.x values in each",
+              "A random set of 32 threads",
+              "The 32 threads on the diagonal"
+            ],
+            "es": [
+              "threadIdx.y = 0 a 31 con threadIdx.x = 0",
+              "Las filas threadIdx.y = 0 y 1, con los 16 valores de threadIdx.x en cada una",
+              "Un conjunto aleatorio de 32 hilos",
+              "Los 32 hilos de la diagonal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Threads are linearised as threadIdx.x + blockDim.x * threadIdx.y and cut into groups of 32. With blockDim.x = 16, the first 32 linear ids are two rows. That is why, in the matrix-multiply example, a warp touches two rows of A and two distinct addresses per k.",
+            "es": "Los hilos se linealizan como threadIdx.x + blockDim.x * threadIdx.y y se cortan en grupos de 32. Con blockDim.x = 16, los primeros 32 ids lineales son dos filas. Por eso, en el ejemplo de multiplicación de matrices, un warp toca dos filas de A y dos direcciones distintas por cada k."
+          }
+        },
+        {
+          "question": {
+            "en": "Each lane of a warp reads one 4-byte float at `a[8 * lane]`, with `a` aligned. How many 32-byte sectors are transferred, and what fraction is useful?",
+            "es": "Cada carril de un warp lee un float de 4 bytes en `a[8 * lane]`, con `a` alineado. ¿Cuántos sectores de 32 bytes se transfieren y qué fracción es útil?"
+          },
+          "options": {
+            "en": [
+              "4 sectors, 100%",
+              "8 sectors, 50%",
+              "32 sectors, 12.5%",
+              "1 sector, 100%"
+            ],
+            "es": [
+              "4 sectores, 100%",
+              "8 sectores, 50%",
+              "32 sectores, 12.5%",
+              "1 sector, 100%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Consecutive lanes are 32 bytes apart, so every lane hits its own sector: 32 sectors, 1,024 bytes moved for 128 useful bytes. Any stride of 8 floats or more costs the same, which is why array-of-structures layouts with 32-byte structures are as bad as the worst stride.",
+            "es": "Los carriles consecutivos están a 32 bytes de distancia, así que cada carril toca su propio sector: 32 sectores, 1,024 bytes movidos para 128 bytes útiles. Cualquier paso de 8 floats o más cuesta lo mismo, y por eso las disposiciones de arreglo de estructuras con estructuras de 32 bytes son tan malas como el peor paso."
+          }
+        },
+        {
+          "question": {
+            "en": "Lanes of a warp read `tile[lane][0]` from `__shared__ float tile[32][32]`. How is the access served?",
+            "es": "Los carriles de un warp leen `tile[lane][0]` de `__shared__ float tile[32][32]`. ¿Cómo se sirve el acceso?"
+          },
+          "options": {
+            "en": [
+              "In one pass, because all addresses are different",
+              "In 32 passes: every word is in bank 0, a 32-way bank conflict",
+              "As a broadcast in one pass",
+              "In 2 passes, one per half-warp"
+            ],
+            "es": [
+              "En una pasada, porque todas las direcciones son distintas",
+              "En 32 pasadas: todas las palabras están en el banco 0, un conflicto de 32 vías",
+              "Como una difusión en una pasada",
+              "En 2 pasadas, una por medio warp"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Word lane*32 lives in bank (lane*32) mod 32 = 0 for every lane, so 32 different words compete for one bank and are served one per pass. Declaring the tile [32][33] moves each row one bank further, so column accesses spread over all 32 banks; the transpose in the example drops from 1,056 passes to the ideal 64.",
+            "es": "La palabra lane*32 está en el banco (lane*32) mod 32 = 0 para todos los carriles, así que 32 palabras distintas compiten por un banco y se sirven una por pasada. Declarar el tile como [32][33] corre cada fila un banco más, así que los accesos por columna se reparten entre los 32 bancos; la transposición del ejemplo baja de 1,056 pasadas a las 64 ideales."
+          }
+        },
+        {
+          "question": {
+            "en": "A tiled matrix multiply uses T x T tiles in shared memory. Ignoring caches, how does DRAM traffic for A and B change compared with the naive kernel?",
+            "es": "Una multiplicación de matrices por tiles usa tiles de T x T en memoria compartida. Sin contar las cachés, ¿cómo cambia el tráfico a DRAM de A y B respecto del kernel ingenuo?"
+          },
+          "options": {
+            "en": [
+              "It is unchanged; tiling only reduces bank conflicts",
+              "Each loaded element is reused by T threads, so traffic falls by roughly a factor of T and arithmetic intensity rises accordingly",
+              "It falls by T squared",
+              "It rises, because tiles are loaded twice"
+            ],
+            "es": [
+              "No cambia; el tiling solo reduce los conflictos de bancos",
+              "Cada elemento cargado lo reutilizan T hilos, así que el tráfico baja aproximadamente en un factor de T y la intensidad aritmética sube en la misma proporción",
+              "Baja en T al cuadrado",
+              "Sube, porque los tiles se cargan dos veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each output needs 2N inputs; with tiles a block loads each needed value once per phase and every thread in the tile's row or column reuses it, so per-output DRAM loads drop from 2N to 2N/T. The table in the example shows 8,192 loads per element at T = 1 versus 512 at T = 16. Larger tiles need more shared memory and threads, which is where register tiling comes in.",
+            "es": "Cada salida necesita 2N entradas; con tiles un bloque carga cada valor necesario una vez por fase y todos los hilos de la fila o columna del tile lo reutilizan, así que las cargas a DRAM por salida bajan de 2N a 2N/T. La tabla del ejemplo muestra 8,192 cargas por elemento con T = 1 contra 512 con T = 16. Tiles más grandes necesitan más memoria compartida e hilos, y ahí entra el tiling en registros."
+          }
+        },
+        {
+          "question": {
+            "en": "An SM holds at most 64 warps and 65,536 registers. A kernel uses 256-thread blocks and 64 registers per thread. What limits occupancy?",
+            "es": "Un SM admite como máximo 64 warps y 65,536 registros. Un kernel usa bloques de 256 hilos y 64 registros por hilo. ¿Qué limita la ocupación?"
+          },
+          "options": {
+            "en": [
+              "Warps: 8 blocks fit, 100% occupancy",
+              "Registers: 256 x 64 = 16,384 per block, so only 4 blocks (32 warps, 50%) fit",
+              "Shared memory, because every kernel uses some",
+              "Nothing; occupancy is always 100%"
+            ],
+            "es": [
+              "Los warps: caben 8 bloques, 100% de ocupación",
+              "Los registros: 256 x 64 = 16,384 por bloque, así que caben solo 4 bloques (32 warps, 50%)",
+              "La memoria compartida, porque todo kernel usa algo",
+              "Nada; la ocupación siempre es 100%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "65,536 / 16,384 = 4 blocks of 8 warps, 32 of 64 warps: 50% occupancy, limited by registers. With 32 registers per thread, 8 blocks fit and warps and registers limit together at 100%. Whether 50% is a problem depends on whether 32 warps hide the latency, which Little's law estimates.",
+            "es": "65,536 / 16,384 = 4 bloques de 8 warps, 32 de 64 warps: 50% de ocupación, limitada por los registros. Con 32 registros por hilo caben 8 bloques y los warps y los registros limitan juntos al 100%. Si 50% es un problema depende de si 32 warps ocultan la latencia, que es lo que estima la ley de Little."
+          }
+        },
+        {
+          "question": {
+            "en": "Each warp computes for 10 cycles and then waits 400 cycles for memory. Roughly how many resident warps does a scheduler that issues one instruction per cycle need to stay busy?",
+            "es": "Cada warp calcula durante 10 ciclos y luego espera 400 ciclos a la memoria. ¿Aproximadamente cuántos warps residentes necesita un planificador que emite una instrucción por ciclo para estar siempre ocupado?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "10",
+              "41",
+              "400"
+            ],
+            "es": [
+              "1",
+              "10",
+              "41",
+              "400"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "By Little's law, work in flight = throughput x latency: each warp is busy 10 of every 410 cycles, so (10 + 400) / 10 = 41 warps keep the issue slot full. The simulation shows 78% use at 32 warps and 100% from 41. With more independent instructions between loads (ILP), fewer warps are needed.",
+            "es": "Por la ley de Little, trabajo en vuelo = rendimiento x latencia: cada warp está ocupado 10 de cada 410 ciclos, así que (10 + 400) / 10 = 41 warps llenan la ranura de emisión. La simulación muestra 78% de uso con 32 warps y 100% desde 41. Con más instrucciones independientes entre cargas (ILP) hacen falta menos warps."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the reduction step `if (tid % (2*s) == 0) sdata[tid] += sdata[tid + s]` slow on a GPU?",
+            "es": "¿Por qué el paso de reducción `if (tid % (2*s) == 0) sdata[tid] += sdata[tid + s]` es lento en una GPU?"
+          },
+          "options": {
+            "en": [
+              "Because % is not supported in CUDA",
+              "Active threads are scattered, so every warp stays busy with few useful lanes (17% lane use in the example); keeping active threads contiguous lets whole warps retire",
+              "Because it has bank conflicts on every step",
+              "Because it needs atomics"
+            ],
+            "es": [
+              "Porque % no está soportado en CUDA",
+              "Los hilos activos quedan dispersos, así que todos los warps siguen ocupados con pocos carriles útiles (17% de uso de carriles en el ejemplo); mantener contiguos los hilos activos permite que se retiren warps completos",
+              "Porque tiene conflictos de bancos en cada paso",
+              "Porque necesita atómicos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In step s only every 2s-th thread works, but those threads are spread over all 8 warps, so all 8 warps issue the instruction with mostly idle lanes: 47 warp instructions for the whole reduction. Sequential addressing (`if (tid < s) sdata[tid] += sdata[tid + s]`) uses the first s threads, so warps beyond s/32 skip the step entirely, and its contiguous accesses avoid the bank conflicts of the strided-index version.",
+            "es": "En el paso s solo trabaja uno de cada 2s hilos, pero esos hilos están repartidos en los 8 warps, así que los 8 warps emiten la instrucción con la mayoría de sus carriles ociosos: 47 instrucciones de warp para toda la reducción. El direccionamiento secuencial (`if (tid < s) sdata[tid] += sdata[tid + s]`) usa los primeros s hilos, así que los warps más allá de s/32 se saltan el paso por completo, y sus accesos contiguos evitan los conflictos de bancos de la versión con índice con paso."
+          }
+        }
+      ]
+    },
+    "par-distributed-hpc": {
+      "minutes": 140,
+      "prerequisites": [
+        "par-algorithms",
+        "par-concurrency-models"
+      ],
+      "whyItMatters": {
+        "en": "Weather and climate models, molecular dynamics, training of large neural networks and every big-data pipeline run on many machines that share no memory and talk only by messages. The rest of this course assumed one shared address space; here every byte that moves between nodes costs latency and bandwidth, and the algorithms change accordingly. MPI, the standard of supercomputing for thirty years, gives you send, receive and collectives such as allreduce, and the choice of collective algorithm decides whether distributed training scales (NCCL's ring allreduce is the reason data-parallel training works). Bulk-synchronous parallelism structures programs as supersteps with a simple cost model, and it is how Pregel, Giraph and many graph systems run. Dataflow engines such as MapReduce and Spark hide messages behind partitions, shuffles and lineage, and their performance is mostly about shuffles. Finally, scalability analysis (strong and weak scaling, isoefficiency) and load balancing tell you how many nodes are worth paying for. The capstone puts it all together on a real computation, so you finish the course able to parallelize, verify and measure a program end to end.",
+        "es": "Los modelos del clima, la dinámica molecular, el entrenamiento de grandes redes neuronales y cualquier pipeline de big data corren en muchas máquinas que no comparten memoria y solo se comunican por mensajes. El resto del curso supuso un único espacio de direcciones compartido; aquí cada byte que se mueve entre nodos cuesta latencia y ancho de banda, y los algoritmos cambian en consecuencia. MPI, el estándar de la supercomputación desde hace treinta años, te da envío, recepción y operaciones colectivas como allreduce, y la elección del algoritmo colectivo decide si el entrenamiento distribuido escala (el allreduce en anillo de NCCL es la razón por la que funciona el entrenamiento con paralelismo de datos). El paralelismo síncrono por superpasos (BSP) estructura los programas en superpasos con un modelo de costo simple, y es como corren Pregel, Giraph y muchos sistemas de grafos. Los motores de flujo de datos como MapReduce y Spark esconden los mensajes detrás de particiones, shuffles y linaje, y su rendimiento depende sobre todo de los shuffles. Por último, el análisis de escalabilidad (escalado fuerte y débil, isoeficiencia) y el balanceo de carga te dicen cuántos nodos vale la pena pagar. El proyecto final lo junta todo en un cálculo real, así terminas el curso capaz de paralelizar, verificar y medir un programa de punta a punta."
+      },
+      "objectives": {
+        "en": [
+          "Predict message times with the alpha-beta model, find the half-performance message size, and explain how eager and rendezvous sends cause or avoid deadlock.",
+          "Derive and compare the costs of flat and binomial broadcast and of reduce-plus-broadcast, recursive-doubling and ring allreduce for small and large messages.",
+          "Write a computation as BSP supersteps, compute w + g*h + l, and show how partitioning changes h.",
+          "Split a dataflow job into stages at wide dependencies, measure the effect of map-side combining on shuffle size, and recover lost partitions from lineage.",
+          "Compute strong- and weak-scaling efficiency and isoefficiency from a performance model, compare decompositions, and measure randomized work stealing with cheap and expensive steals."
+        ],
+        "es": [
+          "Predecir tiempos de mensajes con el modelo alfa-beta, encontrar el tamaño de mensaje de medio rendimiento y explicar cómo los envíos eager y rendezvous causan o evitan interbloqueos.",
+          "Deducir y comparar los costos de broadcast plano y binomial y de reduce más broadcast, allreduce por duplicación recursiva y en anillo para mensajes chicos y grandes.",
+          "Escribir un cálculo como superpasos BSP, calcular w + g*h + l y mostrar cómo el particionado cambia h.",
+          "Dividir un trabajo de flujo de datos en etapas en las dependencias anchas, medir el efecto de la combinación del lado del mapeo en el tamaño del shuffle y recuperar particiones perdidas a partir del linaje.",
+          "Calcular la eficiencia de escalado fuerte y débil y la isoeficiencia a partir de un modelo de rendimiento, comparar descomposiciones y medir el robo de trabajo aleatorio con robos baratos y caros."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Work, span, Brent and decomposition (Thinking in Parallel, Parallel Algorithm Design)",
+          "Message passing and channels (Concurrency Models and Correctness)",
+          "Python generators (`yield`), dictionaries and floats"
+        ],
+        "es": [
+          "Trabajo, span, Brent y descomposición (Pensar en paralelo, Diseño de algoritmos paralelos)",
+          "Paso de mensajes y canales (Modelos de concurrencia y corrección)",
+          "Generadores de Python (`yield`), diccionarios y números de punto flotante"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A message of n words costs about alpha + beta*n: below n = alpha/beta it is latency-bound, so batch small messages. Large sends wait for the matching receive, so code that relies on buffering deadlocks when messages grow.",
+          "Collective algorithms trade latency terms against bandwidth terms: binomial trees and recursive doubling take log p rounds of the full message, ring allreduce takes 2(p - 1) rounds of n/p words, so trees win for small messages and rings for large ones.",
+          "A BSP superstep costs w + g*h + l (largest local work, largest communication volume, barrier); a partition that keeps neighbours together shrinks h, and balanced work keeps w low.",
+          "Dataflow engines pipeline narrow operations inside a stage and cut stages at shuffles; map-side combining shrinks shuffles, and lineage lets a lost partition be recomputed instead of replicated.",
+          "Strong scaling keeps the problem fixed and eventually drowns in communication; weak scaling grows the problem with p; isoefficiency says how fast it must grow. Work stealing balances irregular work, but expensive remote steals cut efficiency, so steal big tasks and steal locally first."
+        ],
+        "es": [
+          "Un mensaje de n palabras cuesta aproximadamente alfa + beta*n: por debajo de n = alfa/beta está limitado por la latencia, así que agrupa los mensajes chicos. Los envíos grandes esperan a la recepción correspondiente, así que el código que depende del búfer se interbloquea cuando los mensajes crecen.",
+          "Los algoritmos colectivos intercambian términos de latencia por términos de ancho de banda: los árboles binomiales y la duplicación recursiva hacen log p rondas del mensaje completo, el allreduce en anillo hace 2(p - 1) rondas de n/p palabras, así que los árboles ganan con mensajes chicos y el anillo con mensajes grandes.",
+          "Un superpaso BSP cuesta w + g*h + l (el mayor trabajo local, el mayor volumen de comunicación, la barrera); una partición que mantiene juntos a los vecinos achica h, y un trabajo equilibrado mantiene bajo w.",
+          "Los motores de flujo de datos encadenan las operaciones estrechas dentro de una etapa y cortan etapas en los shuffles; la combinación del lado del mapeo achica los shuffles, y el linaje permite recalcular una partición perdida en lugar de replicarla.",
+          "El escalado fuerte mantiene fijo el problema y tarde o temprano se ahoga en comunicación; el escalado débil hace crecer el problema con p; la isoeficiencia dice qué tan rápido debe crecer. El robo de trabajo equilibra trabajo irregular, pero los robos remotos caros bajan la eficiencia, así que hay que robar tareas grandes y robar primero localmente."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing message-passing code only with small inputs. MPI implementations buffer small messages eagerly, so a send-send-receive-receive exchange works in tests and deadlocks in production when messages exceed the eager limit.",
+          "Using one collective algorithm for every message size. A ring allreduce is 7 times slower than recursive doubling for 8 words and twice as fast for a million in the example; good libraries switch by size.",
+          "Shuffling raw records. Without map-side combining, a word count ships one record per word; with it, one per distinct word per partition (403 versus 30 records in the example).",
+          "Reporting speedup on a problem that fits one node comfortably. Strong scaling always flattens; check efficiency, and use weak scaling or isoefficiency to decide how many nodes the problem deserves."
+        ],
+        "es": [
+          "Probar código de paso de mensajes solo con entradas chicas. Las implementaciones de MPI almacenan en búfer los mensajes chicos de forma eager, así que un intercambio enviar-enviar-recibir-recibir funciona en las pruebas y se interbloquea en producción cuando los mensajes superan el límite eager.",
+          "Usar un mismo algoritmo colectivo para cualquier tamaño de mensaje. Un allreduce en anillo es 7 veces más lento que la duplicación recursiva para 8 palabras y el doble de rápido para un millón en el ejemplo; las buenas bibliotecas cambian según el tamaño.",
+          "Hacer shuffle de los registros crudos. Sin combinación del lado del mapeo, un conteo de palabras envía un registro por palabra; con ella, uno por palabra distinta por partición (403 contra 30 registros en el ejemplo).",
+          "Reportar aceleración en un problema que entra cómodo en un nodo. El escalado fuerte siempre se aplana; revisa la eficiencia, y usa escalado débil o isoeficiencia para decidir cuántos nodos merece el problema."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the ping-pong example, double alpha and predict the new half-performance size n_1/2 and the effective bandwidth at 2,000 words before running it.",
+          "Core: add a scatter-plus-allgather broadcast (van de Geijn) to the collectives example and find the message size at which it beats the binomial tree for P = 16.",
+          "Core: in the BSP example, add a third partition that assigns vertices round-robin in blocks of 4 and compare its h and total cost with the other two.",
+          "Core: add a `join` of the word counts with a small (word, category) dataset to the mini Spark and print the new stage list; then make it a broadcast join with no second shuffle.",
+          "Stretch: change the capstone to a 2D block decomposition (P = 4 and 16 as 2x2 and 4x4 grids, exchanging four halos) and compare its time with strips; check that the answer is still bit-for-bit the serial one."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo ping-pong duplica alfa y predice el nuevo tamaño de medio rendimiento n_1/2 y el ancho de banda efectivo con 2,000 palabras antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de colectivas un broadcast por scatter más allgather (van de Geijn) y encuentra el tamaño de mensaje a partir del cual le gana al árbol binomial con P = 16.",
+          "Núcleo: en el ejemplo BSP agrega una tercera partición que asigne los vértices en orden circular en bloques de 4 y compara su h y su costo total con las otras dos.",
+          "Núcleo: agrega al mini Spark un `join` de los conteos de palabras con un pequeño conjunto (palabra, categoría) e imprime la nueva lista de etapas; después conviértelo en un broadcast join sin segundo shuffle.",
+          "Desafío: cambia el proyecto final a una descomposición en bloques 2D (P = 4 y 16 como grillas de 2x2 y 4x4, intercambiando cuatro halos) y compara su tiempo con las franjas; comprueba que la respuesta siga siendo idéntica bit a bit a la serial."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two ranks exchange 1-million-word arrays by each calling send and then receive. Why does it work with small arrays and hang with large ones, and what are two correct ways to write it?",
+          "For P = 16 and a 1-million-word gradient, compare recursive-doubling and ring allreduce using the alpha-beta model. Which wins and why, and which wins for 8 words?",
+          "A Spark job reads logs, filters them, maps to (user, 1), reduces by key, then joins with a user table. How many stages does it have, and what happens when an executor holding one reduce output partition dies?",
+          "Strong scaling of the capstone stops improving between 16 and 32 ranks. Name the cost that grows, two changes that would help, and what weak scaling would show instead."
+        ],
+        "es": [
+          "Dos rangos intercambian arreglos de un millón de palabras llamando cada uno a enviar y luego a recibir. ¿Por qué funciona con arreglos chicos y se cuelga con grandes, y cuáles son dos formas correctas de escribirlo?",
+          "Con P = 16 y un gradiente de un millón de palabras, compara el allreduce por duplicación recursiva y en anillo usando el modelo alfa-beta. ¿Cuál gana y por qué, y cuál gana con 8 palabras?",
+          "Un trabajo de Spark lee logs, los filtra, los mapea a (usuario, 1), reduce por clave y luego hace un join con una tabla de usuarios. ¿Cuántas etapas tiene, y qué pasa cuando se cae un ejecutor que tenía una partición de salida del reduce?",
+          "El escalado fuerte del proyecto final deja de mejorar entre 16 y 32 rangos. Nombra el costo que crece, dos cambios que ayudarían y qué mostraría en cambio el escalado débil."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Message Passing and Point-to-Point Costs",
+            "es": "Paso de mensajes y costos punto a punto"
+          },
+          "definition": {
+            "en": "In message passing, processes with private memories cooperate only through explicit send and receive operations, as in MPI. The alpha-beta (Hockney) model prices a message of n words at alpha + beta*n, where alpha is the per-message latency and beta the time per word; small messages are sent eagerly into buffers, large ones use a rendezvous that waits for the matching receive.",
+            "es": "En el paso de mensajes, procesos con memorias privadas cooperan solo mediante operaciones explícitas de envío y recepción, como en MPI. El modelo alfa-beta (de Hockney) cobra un mensaje de n palabras como alfa + beta*n, donde alfa es la latencia por mensaje y beta el tiempo por palabra; los mensajes chicos se envían de forma eager a búferes, y los grandes usan un rendezvous que espera la recepción correspondiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Collective Communication Algorithms",
+            "es": "Algoritmos de comunicación colectiva"
+          },
+          "definition": {
+            "en": "Collective operations involve every process of a group: broadcast, scatter, gather, reduce, allgather, reduce-scatter and allreduce. Each has several algorithms with different alpha-beta costs, for example a binomial-tree broadcast (log p rounds), recursive-doubling allreduce (log p rounds of the full message) and ring allreduce (a reduce-scatter and an allgather of 2(p - 1) steps of n/p words).",
+            "es": "Las operaciones colectivas involucran a todos los procesos de un grupo: broadcast, scatter, gather, reduce, allgather, reduce-scatter y allreduce. Cada una tiene varios algoritmos con distintos costos alfa-beta, por ejemplo un broadcast en árbol binomial (log p rondas), el allreduce por duplicación recursiva (log p rondas del mensaje completo) y el allreduce en anillo (un reduce-scatter y un allgather de 2(p - 1) pasos de n/p palabras)."
+          }
+        },
+        {
+          "term": {
+            "en": "Bulk-Synchronous Parallel",
+            "es": "Paralelismo síncrono por superpasos (BSP)"
+          },
+          "definition": {
+            "en": "Bulk-synchronous parallel (Valiant) organises a program into supersteps: each processor computes on local data, sends messages, and then all processors wait at a barrier, after which the messages are available. A superstep costs w + g*h + l, with w the largest local work, h the largest number of words any processor sends or receives, g the cost per word and l the barrier latency.",
+            "es": "El paralelismo síncrono por superpasos (de Valiant) organiza un programa en superpasos: cada procesador calcula sobre sus datos locales, envía mensajes y luego todos esperan en una barrera, después de la cual los mensajes están disponibles. Un superpaso cuesta w + g*h + l, con w el mayor trabajo local, h la mayor cantidad de palabras que envía o recibe un procesador, g el costo por palabra y l la latencia de la barrera."
+          }
+        },
+        {
+          "term": {
+            "en": "Dataflow Engines: MapReduce and Spark",
+            "es": "Motores de flujo de datos: MapReduce y Spark"
+          },
+          "definition": {
+            "en": "Dataflow engines express a job as transformations of partitioned datasets. Narrow dependencies (map, filter) let each output partition be computed from one input partition and are pipelined inside a stage; wide dependencies (reduceByKey, join, groupBy) need a shuffle that ends the stage. Lost partitions are rebuilt by re-running their lineage rather than by keeping replicas.",
+            "es": "Los motores de flujo de datos expresan un trabajo como transformaciones de conjuntos de datos particionados. Las dependencias estrechas (map, filter) permiten calcular cada partición de salida a partir de una partición de entrada y se encadenan dentro de una etapa; las dependencias anchas (reduceByKey, join, groupBy) necesitan un shuffle que termina la etapa. Las particiones perdidas se reconstruyen volviendo a ejecutar su linaje en lugar de mantener réplicas."
+          }
+        },
+        {
+          "term": {
+            "en": "Scalability and Distributed Load Balancing",
+            "es": "Escalabilidad y balanceo de carga distribuido"
+          },
+          "definition": {
+            "en": "Scalability analysis measures how efficiency E = T1 / (p Tp) behaves as p grows: with a fixed problem (strong scaling), with a fixed problem per processor (weak scaling), or by asking how fast the problem must grow to keep E constant (isoefficiency). Distributed load balancing assigns irregular work to nodes, often by randomized work stealing, where idle nodes take tasks from busy ones at a communication cost.",
+            "es": "El análisis de escalabilidad mide cómo se comporta la eficiencia E = T1 / (p Tp) cuando crece p: con un problema fijo (escalado fuerte), con un problema fijo por procesador (escalado débil), o preguntando qué tan rápido debe crecer el problema para mantener E constante (isoeficiencia). El balanceo de carga distribuido asigna trabajo irregular a los nodos, a menudo con robo de trabajo aleatorio, en el que los nodos ociosos toman tareas de los ocupados a cambio de un costo de comunicación."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "LLNL tutorial: Message Passing Interface (MPI), from point-to-point to collectives",
+            "es": "Tutorial de LLNL: Message Passing Interface (MPI), de punto a punto a colectivas (en inglés)"
+          },
+          "url": "https://hpc-tutorials.llnl.gov/mpi/"
+        },
+        {
+          "label": {
+            "en": "Thakur, Rabenseifner and Gropp, Optimization of Collective Communication Operations in MPICH",
+            "es": "Thakur, Rabenseifner y Gropp, Optimization of Collective Communication Operations in MPICH (en inglés)"
+          },
+          "url": "https://www.mcs.anl.gov/~thakur/papers/ijhpca-coll.pdf"
+        },
+        {
+          "label": {
+            "en": "Zaharia et al., Resilient Distributed Datasets (NSDI 2012), the paper behind Spark",
+            "es": "Zaharia y otros, Resilient Distributed Datasets (NSDI 2012), el artículo detrás de Spark (en inglés)"
+          },
+          "url": "https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf"
+        },
+        {
+          "label": {
+            "en": "MPI Forum: the official MPI standard documents",
+            "es": "MPI Forum: los documentos oficiales del estándar MPI (en inglés)"
+          },
+          "url": "https://www.mpi-forum.org/docs/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With alpha = 2 microseconds and beta = 0.001 microseconds per word, at what message size does a transfer reach half of the peak bandwidth?",
+            "es": "Con alfa = 2 microsegundos y beta = 0.001 microsegundos por palabra, ¿con qué tamaño de mensaje una transferencia llega a la mitad del ancho de banda pico?"
+          },
+          "options": {
+            "en": [
+              "2 words",
+              "2,000 words",
+              "1,000,000 words",
+              "It never does"
+            ],
+            "es": [
+              "2 palabras",
+              "2,000 palabras",
+              "1,000,000 palabras",
+              "Nunca llega"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Effective bandwidth is n / (alpha + beta*n). It is half of the peak 1/beta when alpha = beta*n, so n_1/2 = alpha / beta = 2,000 words. Below that, latency dominates, which is why many tiny messages should be packed into one; far above it, the transfer runs near peak (98% at 100,000 words in the example).",
+            "es": "El ancho de banda efectivo es n / (alfa + beta*n). Es la mitad del pico 1/beta cuando alfa = beta*n, así que n_1/2 = alfa / beta = 2,000 palabras. Por debajo de eso domina la latencia, y por eso conviene empaquetar muchos mensajes chicos en uno; muy por encima, la transferencia corre cerca del pico (98% con 100,000 palabras en el ejemplo)."
+          }
+        },
+        {
+          "question": {
+            "en": "Two ranks each call a blocking send of a large array to the other and then a receive. What happens with an MPI library that sends large messages by rendezvous?",
+            "es": "Dos rangos llaman cada uno a un envío bloqueante de un arreglo grande al otro y luego a una recepción. ¿Qué pasa con una biblioteca MPI que envía los mensajes grandes por rendezvous?"
+          },
+          "options": {
+            "en": [
+              "It works, just slower",
+              "Deadlock: each send waits for a receive that the other rank will only post after its own send completes",
+              "The messages are dropped",
+              "MPI reorders the calls automatically"
+            ],
+            "es": [
+              "Funciona, solo que más lento",
+              "Interbloqueo: cada envío espera una recepción que el otro rango solo va a publicar después de que termine su propio envío",
+              "Los mensajes se descartan",
+              "MPI reordena las llamadas automáticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A rendezvous send cannot complete until the matching receive is posted, and both ranks are stuck in their sends: a cycle of waiting. With small messages the library copies them into buffers and returns, so the same code works, which hides the bug. Fixes: order by parity, use MPI_Sendrecv, or post non-blocking Isend/Irecv and wait for both.",
+            "es": "Un envío rendezvous no puede terminar hasta que se publique la recepción correspondiente, y los dos rangos quedan atascados en sus envíos: un ciclo de espera. Con mensajes chicos la biblioteca los copia a búferes y retorna, así que el mismo código funciona, lo que esconde el error. Arreglos: ordenar por paridad, usar MPI_Sendrecv o publicar Isend/Irecv no bloqueantes y esperar a ambos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the alpha-beta cost of a binomial-tree broadcast of n words to p processes?",
+            "es": "¿Cuál es el costo alfa-beta de un broadcast en árbol binomial de n palabras a p procesos?"
+          },
+          "options": {
+            "en": [
+              "(p - 1)(alpha + beta*n)",
+              "log2(p) * (alpha + beta*n)",
+              "alpha + beta*n",
+              "2(p - 1)(alpha + beta*n/p)"
+            ],
+            "es": [
+              "(p - 1)(alfa + beta*n)",
+              "log2(p) * (alfa + beta*n)",
+              "alfa + beta*n",
+              "2(p - 1)(alfa + beta*n/p)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In each round every process that has the data sends it to one that does not, so the number of informed processes doubles and log2(p) rounds suffice, each costing one full message. The flat broadcast pays p - 1 sends at the root. For very large messages a scatter followed by an allgather is better still, because it avoids sending the whole message log p times.",
+            "es": "En cada ronda cada proceso que tiene los datos los envía a uno que no los tiene, así que la cantidad de procesos informados se duplica y alcanzan log2(p) rondas, cada una con el costo de un mensaje completo. El broadcast plano paga p - 1 envíos en la raíz. Para mensajes muy grandes es todavía mejor un scatter seguido de un allgather, porque evita enviar el mensaje completo log p veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do data-parallel training frameworks use ring allreduce for large gradients?",
+            "es": "¿Por qué los frameworks de entrenamiento con paralelismo de datos usan allreduce en anillo para gradientes grandes?"
+          },
+          "options": {
+            "en": [
+              "It has the fewest rounds",
+              "Each process sends and receives only about 2n(p - 1)/p words in total, independent of p, so it is bandwidth-optimal",
+              "It needs no reduction operator",
+              "It tolerates node failures"
+            ],
+            "es": [
+              "Tiene la menor cantidad de rondas",
+              "Cada proceso envía y recibe solo unas 2n(p - 1)/p palabras en total, sin depender de p, así que es óptimo en ancho de banda",
+              "No necesita un operador de reducción",
+              "Tolera caídas de nodos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ring allreduce has 2(p - 1) rounds (more latency terms than a tree) but each round moves only n/p words, so the bandwidth term is about 2*beta*n whatever p is. For a 1-million-word message on 16 ranks the example measures 1,935 microseconds versus 4,008 for recursive doubling; for 8 words the ring is 60 versus 8.",
+            "es": "El allreduce en anillo tiene 2(p - 1) rondas (más términos de latencia que un árbol), pero cada ronda mueve solo n/p palabras, así que el término de ancho de banda es de unas 2*beta*n sea cual sea p. Para un mensaje de un millón de palabras en 16 rangos el ejemplo mide 1,935 microsegundos contra 4,008 de la duplicación recursiva; para 8 palabras el anillo da 60 contra 8."
+          }
+        },
+        {
+          "question": {
+            "en": "In BSP, a superstep has local work 57 on the busiest processor, at most 14 words sent or received by any processor, g = 4 and l = 200. What does it cost?",
+            "es": "En BSP, un superpaso tiene trabajo local 57 en el procesador más ocupado, a lo sumo 14 palabras enviadas o recibidas por algún procesador, g = 4 y l = 200. ¿Cuánto cuesta?"
+          },
+          "options": {
+            "en": [
+              "57 + 14 + 200 = 271",
+              "57 + 4 x 14 + 200 = 313",
+              "4 x (57 + 14) + 200 = 484",
+              "max(57, 56, 200) = 200"
+            ],
+            "es": [
+              "57 + 14 + 200 = 271",
+              "57 + 4 x 14 + 200 = 313",
+              "4 x (57 + 14) + 200 = 484",
+              "max(57, 56, 200) = 200"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The BSP cost is w + g*h + l = 57 + 4*14 + 200 = 313, the block-partition row of the example. With the hash partition h was 51, so the superstep cost 462: same work, but neighbours scattered across workers multiply communication. Because l is paid every superstep, BSP algorithms also try to need few supersteps.",
+            "es": "El costo BSP es w + g*h + l = 57 + 4*14 + 200 = 313, la fila de la partición por bloques del ejemplo. Con la partición por hash h era 51, así que el superpaso costaba 462: el mismo trabajo, pero los vecinos repartidos entre trabajadores multiplican la comunicación. Como l se paga en cada superpaso, los algoritmos BSP también buscan necesitar pocos superpasos."
+          }
+        },
+        {
+          "question": {
+            "en": "A Spark job is textFile -> flatMap -> filter -> map -> reduceByKey -> map -> collect. How many stages does it run?",
+            "es": "Un trabajo de Spark es textFile -> flatMap -> filter -> map -> reduceByKey -> map -> collect. ¿Cuántas etapas ejecuta?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "5",
+              "7"
+            ],
+            "es": [
+              "1",
+              "2",
+              "5",
+              "7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Narrow transformations are pipelined into one task per partition, so textFile, flatMap, filter and map form stage 0. reduceByKey needs a shuffle, which ends the stage; the reduce side and the following map run in stage 1. Counting stages means counting shuffles plus one, and shuffles are where most of the cost lives.",
+            "es": "Las transformaciones estrechas se encadenan en una tarea por partición, así que textFile, flatMap, filter y map forman la etapa 0. reduceByKey necesita un shuffle, que termina la etapa; el lado del reduce y el map siguiente corren en la etapa 1. Contar etapas es contar shuffles más uno, y en los shuffles está la mayor parte del costo."
+          }
+        },
+        {
+          "question": {
+            "en": "An executor that held one cached output partition of reduceByKey dies, but the shuffle files written by the map tasks survive. What does Spark recompute?",
+            "es": "Se cae un ejecutor que tenía en caché una partición de salida de reduceByKey, pero sobreviven los archivos de shuffle escritos por las tareas de mapeo. ¿Qué recalcula Spark?"
+          },
+          "options": {
+            "en": [
+              "The whole job from the input files",
+              "Only the one reduce task for that partition, reading the saved shuffle files",
+              "Nothing; partitions are replicated three times",
+              "Every reduce partition"
+            ],
+            "es": [
+              "Todo el trabajo desde los archivos de entrada",
+              "Solo la tarea de reduce de esa partición, leyendo los archivos de shuffle guardados",
+              "Nada; las particiones se replican tres veces",
+              "Todas las particiones del reduce"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Lineage records how each partition was built. With the map outputs still on disk, only the lost reduce partition is rebuilt: one task in the example. If the shuffle files are lost too, Spark re-runs the map tasks of the previous stage as well (3 map tasks plus 1 reduce in the example), which is why long lineages are sometimes cut with checkpoints.",
+            "es": "El linaje registra cómo se construyó cada partición. Con las salidas del mapeo todavía en disco, solo se reconstruye la partición de reduce perdida: una tarea en el ejemplo. Si también se pierden los archivos de shuffle, Spark vuelve a ejecutar además las tareas de mapeo de la etapa anterior (3 tareas de mapeo más 1 de reduce en el ejemplo), y por eso a veces se cortan los linajes largos con checkpoints."
+          }
+        },
+        {
+          "question": {
+            "en": "A stencil code on a fixed 2048 x 2048 grid drops to 32% efficiency at 1,024 ranks with strip decomposition but keeps 77% with square blocks. Why?",
+            "es": "Un código de stencil sobre una grilla fija de 2048 x 2048 baja a 32% de eficiencia con 1,024 rangos usando franjas, pero mantiene 77% con bloques cuadrados. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Blocks need fewer messages",
+              "Each strip still exchanges two full rows of n words, while a block exchanges four edges of n/sqrt(p) words, so communication per rank shrinks as p grows only with blocks",
+              "Blocks have less computation",
+              "Strips cannot use allreduce"
+            ],
+            "es": [
+              "Los bloques necesitan menos mensajes",
+              "Cada franja sigue intercambiando dos filas completas de n palabras, mientras que un bloque intercambia cuatro bordes de n/sqrt(p) palabras, así que la comunicación por rango baja al crecer p solo con bloques",
+              "Los bloques tienen menos cálculo",
+              "Las franjas no pueden usar allreduce"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Computation per rank is n^2/p either way, but the halo is the surface of each piece: 2n words for a strip regardless of p, 4n/sqrt(p) for a block. Blocks actually send more messages (4 instead of 2), so they lose on latency for small p, but their bandwidth term keeps shrinking. That surface-to-volume ratio is the core of domain decomposition.",
+            "es": "El cálculo por rango es n^2/p en ambos casos, pero el halo es la superficie de cada pedazo: 2n palabras para una franja sin importar p, 4n/sqrt(p) para un bloque. Los bloques en realidad envían más mensajes (4 en lugar de 2), así que pierden en latencia con p chico, pero su término de ancho de banda sigue bajando. Esa relación entre superficie y volumen es el núcleo de la descomposición de dominios."
           }
         }
       ]

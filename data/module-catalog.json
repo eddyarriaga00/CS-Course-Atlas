@@ -433,6 +433,10 @@
   "par-shared-memory",
   "par-patterns",
   "par-concurrency-models",
+  "par-algorithms",
+  "par-memory-models",
+  "par-gpu-data-parallel",
+  "par-distributed-hpc",
   "cry-foundations",
   "cry-integrity",
   "cry-public-key",
@@ -817,6 +821,10 @@
   "par-shared-memory": "parallel-programming",
   "par-patterns": "parallel-programming",
   "par-concurrency-models": "parallel-programming",
+  "par-algorithms": "parallel-programming",
+  "par-memory-models": "parallel-programming",
+  "par-gpu-data-parallel": "parallel-programming",
+  "par-distributed-hpc": "parallel-programming",
   "cry-foundations": "cryptography",
   "cry-integrity": "cryptography",
   "cry-public-key": "cryptography",
@@ -7228,6 +7236,74 @@
    "es": {
     "title": "Modelos de concurrencia y corrección",
     "description": "Formas de escribir programas concurrentes sin compartir memoria mutable, y formas de saber que son correctos: actores con buzones y supervisión, canales CSP con planificación al estilo de las goroutines, búferes y detección de interbloqueos, async/await sobre un ciclo de eventos con reloj virtual, comprobación de linealizabilidad, detección de condiciones de carrera con relojes vectoriales y pruebas de simulación determinista, y principios de diseño como la inmutabilidad, la transferencia de propiedad y la concurrencia estructurada."
+   }
+  },
+  {
+   "id": "par-algorithms",
+   "title": "Parallel Algorithm Design and Analysis",
+   "description": "Design parallel algorithms the way researchers analyse them: work-span recurrences for divide and conquer and the grain-size trade-off, scan as a building block (stream compaction, segmented scan, carry-lookahead addition, radix sort), sample sort with oversampling and merge-path co-ranking, pointer jumping and list ranking, and direction-optimizing BFS and connected components, all counted on a deterministic work-span runtime in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Work-Span Recurrences and Granularity",
+    "Scan as a Building Block",
+    "Sample Sort and Parallel Merging",
+    "Pointer Jumping and List Ranking",
+    "Parallel Graph Algorithms"
+   ],
+   "es": {
+    "title": "Diseño y análisis de algoritmos paralelos",
+    "description": "Diseña algoritmos paralelos como los analizan los investigadores: recurrencias de trabajo y span para divide y vencerás y el compromiso del tamaño de grano, el scan como bloque de construcción (compactación de flujos, scan segmentado, suma con acarreo anticipado, radix sort), sample sort con sobremuestreo y co-ranking de merge path, salto de punteros y ranking de listas, y BFS que optimiza la dirección y componentes conexas, todo contado en un runtime determinista de trabajo y span en Python."
+   }
+  },
+  {
+   "id": "par-memory-models",
+   "title": "Memory Models, Atomics and Linearizability",
+   "description": "Reason about concurrent code the way language specifications and verification tools do: data races versus race conditions with a vector-clock detector, happens-before graphs and the DRF-SC guarantee, axiomatic memory models that accept or reject candidate executions under SC, TSO and a relaxed model, progress guarantees and safe memory reclamation with epochs and hazard pointers, and linearizability checking of a concurrent queue, capped by a model checker that finds the shortest execution breaking a lock.",
+   "difficulty": "advanced",
+   "topics": [
+    "Data Races vs Race Conditions",
+    "Happens-Before and DRF-SC",
+    "Axiomatic Memory Models",
+    "Progress Guarantees and Memory Reclamation",
+    "Linearizability and Model Checking"
+   ],
+   "es": {
+    "title": "Modelos de memoria, atómicos y linealizabilidad",
+    "description": "Razona sobre código concurrente como lo hacen las especificaciones de los lenguajes y las herramientas de verificación: carreras de datos frente a condiciones de carrera con un detector de relojes vectoriales, grafos de happens-before y la garantía DRF-SC, modelos de memoria axiomáticos que aceptan o rechazan ejecuciones candidatas bajo SC, TSO y un modelo relajado, garantías de progreso y recuperación segura de memoria con épocas y hazard pointers, y verificación de linealizabilidad de una cola concurrente, con un verificador de modelos que encuentra la ejecución más corta que rompe un candado."
+   }
+  },
+  {
+   "id": "par-gpu-data-parallel",
+   "title": "GPU and Data-Parallel Programming",
+   "description": "Program GPUs the way CUDA developers tune them, with a warp-level simulator in Python: the SIMT model of grids, blocks, warps and grid-stride loops, coalescing into 32-byte sectors with AoS versus SoA layouts and a naive transpose, shared-memory tiling and bank conflicts with padding, occupancy limits from registers and shared memory and latency hiding by Little's law, and Harris's reduction kernels from divergent to warp-shuffle, capped by four matrix-multiply kernels measured for DRAM traffic and conflicts.",
+   "difficulty": "advanced",
+   "topics": [
+    "Kernels, Grids, Blocks and Warps",
+    "Memory Coalescing and Data Layout",
+    "Shared-Memory Tiling and Bank Conflicts",
+    "Occupancy and Latency Hiding",
+    "Reductions, Divergence and Warp Shuffles"
+   ],
+   "es": {
+    "title": "Programación de GPU y paralelismo de datos",
+    "description": "Programa GPU como las ajustan los desarrolladores de CUDA, con un simulador a nivel de warp en Python: el modelo SIMT de grids, bloques, warps y ciclos grid-stride, la coalescencia en sectores de 32 bytes con disposiciones AoS frente a SoA y una transposición ingenua, el tiling en memoria compartida y los conflictos de bancos con relleno, los límites de ocupación por registros y memoria compartida y el ocultamiento de latencia según la ley de Little, y los kernels de reducción de Harris desde el divergente hasta el de warp shuffle, con cuatro kernels de multiplicación de matrices medidos por tráfico a DRAM y conflictos."
+   }
+  },
+  {
+   "id": "par-distributed-hpc",
+   "title": "Distributed-Memory Parallelism and HPC",
+   "description": "Scale past one machine with a deterministic message-passing simulator in Python: the alpha-beta cost model, ping-pong benchmarks and deadlocks from blocking sends, broadcast and allreduce algorithms (binomial tree, recursive doubling, ring) checked against their formulas, bulk-synchronous PageRank with the w + gh + l cost, a miniature Spark with stages, shuffles, map-side combining and lineage recovery, strong and weak scaling, isoefficiency and randomized work stealing, and a capstone that parallelizes a heat-diffusion solver end to end.",
+   "difficulty": "advanced",
+   "topics": [
+    "Message Passing and Point-to-Point Costs",
+    "Collective Communication Algorithms",
+    "Bulk-Synchronous Parallel",
+    "Dataflow Engines: MapReduce and Spark",
+    "Scalability and Distributed Load Balancing"
+   ],
+   "es": {
+    "title": "Paralelismo de memoria distribuida y HPC",
+    "description": "Escala más allá de una máquina con un simulador determinista de paso de mensajes en Python: el modelo de costo alfa-beta, benchmarks ping-pong e interbloqueos por envíos bloqueantes, algoritmos de broadcast y allreduce (árbol binomial, duplicación recursiva, anillo) contrastados con sus fórmulas, PageRank síncrono por superpasos con el costo w + gh + l, un Spark en miniatura con etapas, shuffles, combinación del lado del mapeo y recuperación por linaje, escalado fuerte y débil, isoeficiencia y robo de trabajo aleatorio, y un proyecto final que paraleliza de punta a punta un solucionador de difusión de calor."
    }
   },
   {

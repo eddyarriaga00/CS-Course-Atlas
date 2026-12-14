@@ -14551,10 +14551,10 @@
      "channel": "MIT OpenCourseWare"
     },
     "Decomposition Strategies": {
-     "id": "7ENFeb-J75k",
+     "id": "CGTz4atX4M8",
      "type": "video",
-     "title": "Multithreading Code - Computerphile",
-     "channel": "Computerphile"
+     "title": "Strategies for Parallel Algorithms: Domain and Functional Decomposition, illustrated by MPI",
+     "channel": "Jan Verschelde"
     },
     "Load Balancing and Work Stealing": {
      "id": "Z7r4aAZ9Vqo",
@@ -14663,6 +14663,142 @@
      "type": "video",
      "title": "Nathaniel J. Smith - Trio: Async concurrency for mere mortals - PyCon 2018",
      "channel": "PyCon 2018"
+    }
+   }
+  },
+  "par-algorithms": {
+   "topics": {
+    "Work-Span Recurrences and Granularity": {
+     "id": "Kkj4Qafepio",
+     "type": "video",
+     "title": "Guy Blelloch - Parallel Algorithms Come of Age",
+     "channel": "Carnegie Mellon Qatar"
+    },
+    "Scan as a Building Block": {
+     "id": "Yp2eDz6dvNA",
+     "type": "video",
+     "title": "Segmented Scan - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Sample Sort and Parallel Merging": {
+     "id": "GvtgV2NkdVg",
+     "type": "video",
+     "title": "Parallel Merge - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Pointer Jumping and List Ranking": {
+     "id": "ihnknZirVuA",
+     "type": "video",
+     "title": "List Ranking Part1 - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Parallel Graph Algorithms": {
+     "id": "Dq0ImVxQsRo",
+     "type": "video",
+     "title": "Merrills Linear-Complexity BFS on GPUs Part1 - Intro to Parallel Programming",
+     "channel": "Udacity"
+    }
+   }
+  },
+  "par-memory-models": {
+   "topics": {
+    "Data Races vs Race Conditions": {
+     "id": "KGnXr62bgHM",
+     "type": "video",
+     "title": "Race Condition vs Data Races in Java",
+     "channel": "Defog Tech"
+    },
+    "Happens-Before and DRF-SC": {
+     "id": "mDYLRX2pbFw",
+     "type": "video",
+     "title": "Memory Consistency Models: They Are Broken and Why We Should Care - Sarita Adve",
+     "channel": "Rice Ken Kennedy Institute"
+    },
+    "Axiomatic Memory Models": {
+     "id": "bacvkX_Hyqs",
+     "type": "video",
+     "title": "Weak Memory Models 101",
+     "channel": "JetBrains Research"
+    },
+    "Progress Guarantees and Memory Reclamation": {
+     "id": "c1gO9aB9nbs",
+     "type": "video",
+     "title": "CppCon 2014: Herb Sutter \"Lock-Free Programming (or, Juggling Razor Blades), Part I\"",
+     "channel": "CppCon"
+    },
+    "Linearizability and Model Checking": {
+     "id": "hwbpUEGHvvY",
+     "type": "video",
+     "title": "Nikita Koval — Lin-Check: Testing concurrent data structures in Java",
+     "channel": "Hydra"
+    }
+   }
+  },
+  "par-gpu-data-parallel": {
+   "topics": {
+    "Kernels, Grids, Blocks and Warps": {
+     "id": "usY0643pYs8",
+     "type": "video",
+     "title": "Thread Blocks And GPU Hardware - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Memory Coalescing and Data Layout": {
+     "id": "mLxZyWOI340",
+     "type": "video",
+     "title": "Coalesce Memory Access - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Shared-Memory Tiling and Bank Conflicts": {
+     "id": "ajKpsY3ojAo",
+     "type": "video",
+     "title": "Shared Memory - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Occupancy and Latency Hiding": {
+     "id": "2NGQvnT_3gU",
+     "type": "video",
+     "title": "Occupancy Part1 - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Reductions, Divergence and Warp Shuffles": {
+     "id": "RzPDlnZhxtQ",
+     "type": "video",
+     "title": "Reduction Using Global and Shared Memory - Intro to Parallel Programming",
+     "channel": "Udacity"
+    }
+   }
+  },
+  "par-distributed-hpc": {
+   "topics": {
+    "Message Passing and Point-to-Point Costs": {
+     "id": "AXs5BCectDM",
+     "type": "video",
+     "title": "Introduction to MPI and basic calls",
+     "channel": "NPTEL IIT Delhi"
+    },
+    "Collective Communication Algorithms": {
+     "id": "Y41_KB8L5Sg",
+     "type": "video",
+     "title": "PPCES 2025 - MPI Blocking Collective Communication",
+     "channel": "IT Center RWTH Aachen"
+    },
+    "Bulk-Synchronous Parallel": {
+     "id": "jDlapnjlk-o",
+     "type": "video",
+     "title": "The Bulk Synchronous Parallel Model",
+     "channel": "Professor Rob H. Bisseling, Utrecht University"
+    },
+    "Dataflow Engines: MapReduce and Spark": {
+     "id": "dmL0N3qfSc8",
+     "type": "video",
+     "title": "A Deeper Understanding of Spark Internals - Aaron Davidson (Databricks)",
+     "channel": "Spark Summit"
+    },
+    "Scalability and Distributed Load Balancing": {
+     "id": "539pseJ3EUc",
+     "type": "video",
+     "title": "Weak Vs Strong Scaling - Intro to Parallel Programming",
+     "channel": "Udacity"
     }
    }
   },

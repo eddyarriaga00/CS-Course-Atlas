@@ -68983,6 +68983,84 @@
      "0.0989"
     ]
    ]
+  },
+  {
+   "id": "par-gustafson",
+   "title": {
+    "en": "Gustafson's scaled speedup",
+    "es": "Aceleración escalada de Gustafson"
+   },
+   "prompt": {
+    "en": "Write `gustafson(s, p)` that returns the scaled speedup s + p * (1 - s) for a serial fraction `s` measured on the parallel run with `p` processors, rounded to 2 decimals.",
+    "es": "Escribe `gustafson(s, p)` que devuelva la aceleración escalada s + p * (1 - s) para una fracción serial `s` medida en la ejecución paralela con `p` procesadores, redondeada a 2 decimales."
+   },
+   "starter": "def gustafson(s, p):\n    # TODO: this is Amdahl's law, not Gustafson's\n    return round(1 / (s + (1 - s) / p), 2)\n",
+   "solution": "def gustafson(s, p):\n    return round(s + p * (1 - s), 2)\n",
+   "hint": {
+    "en": "The parallel part keeps all p processors busy, the serial part one: total work is s + p(1 - s) in units of the parallel run time.",
+    "es": "La parte paralela mantiene ocupados a los p procesadores y la serial a uno: el trabajo total es s + p(1 - s) en unidades del tiempo de la ejecución paralela."
+   },
+   "tests": [
+    [
+     "gustafson(0.05, 100)",
+     "95.05"
+    ],
+    [
+     "gustafson(0.0, 64)",
+     "64.0"
+    ],
+    [
+     "gustafson(1.0, 64)",
+     "1.0"
+    ],
+    [
+     "gustafson(0.1, 8)",
+     "7.3"
+    ],
+    [
+     "gustafson(0.25, 4)",
+     "3.25"
+    ]
+   ]
+  },
+  {
+   "id": "par-pipeline-time",
+   "title": {
+    "en": "Time through a pipeline",
+    "es": "Tiempo a través de un pipeline"
+   },
+   "prompt": {
+    "en": "Write `pipeline_time(stages, items)`: `stages` lists the time each stage of a linear pipeline needs per item (one worker per stage), and `items` items go through it in order. Return the time until the last item leaves: the first item takes the sum of the stages, and after that one item finishes every `max(stages)` time units. Return 0 for no items.",
+    "es": "Escribe `pipeline_time(stages, items)`: `stages` lista el tiempo que necesita por elemento cada etapa de un pipeline lineal (un trabajador por etapa), y `items` elementos pasan por él en orden. Devuelve el tiempo hasta que sale el último elemento: el primero tarda la suma de las etapas, y después sale un elemento cada `max(stages)` unidades de tiempo. Devuelve 0 si no hay elementos."
+   },
+   "starter": "def pipeline_time(stages, items):\n    # TODO: the slowest stage sets the rate\n    return sum(stages) * items\n",
+   "solution": "def pipeline_time(stages, items):\n    if items == 0:\n        return 0\n    return sum(stages) + (items - 1) * max(stages)\n",
+   "hint": {
+    "en": "Fill time plus (items - 1) times the bottleneck stage.",
+    "es": "Tiempo de llenado más (items - 1) veces la etapa cuello de botella."
+   },
+   "tests": [
+    [
+     "pipeline_time([2, 7, 3], 10)",
+     "75"
+    ],
+    [
+     "pipeline_time([2, 7, 3], 1)",
+     "12"
+    ],
+    [
+     "pipeline_time([5, 5, 5], 4)",
+     "30"
+    ],
+    [
+     "pipeline_time([1, 2], 0)",
+     "0"
+    ],
+    [
+     "pipeline_time([4], 6)",
+     "24"
+    ]
+   ]
   }
  ],
  "par-shared-memory": [
@@ -69131,6 +69209,88 @@
     [
      "lock_makespan([(0, 4), (1, 4), (2, 4), (3, 4)])",
      "16"
+    ]
+   ]
+  },
+  {
+   "id": "par-pool-size",
+   "title": {
+    "en": "Sizing a thread pool",
+    "es": "Dimensionar un pool de hilos"
+   },
+   "prompt": {
+    "en": "Write `pool_size(cores, compute_ms, wait_ms)` that returns how many pool threads keep `cores` cores busy when each task computes for `compute_ms` and then blocks for `wait_ms`: cores x (1 + wait / compute), rounded to the nearest integer.",
+    "es": "Escribe `pool_size(cores, compute_ms, wait_ms)` que devuelva cuántos hilos de pool mantienen ocupados `cores` núcleos cuando cada tarea calcula durante `compute_ms` y luego se bloquea `wait_ms`: núcleos x (1 + espera / cálculo), redondeado al entero más cercano."
+   },
+   "starter": "def pool_size(cores, compute_ms, wait_ms):\n    # TODO: blocked threads leave cores idle\n    return cores\n",
+   "solution": "def pool_size(cores, compute_ms, wait_ms):\n    return round(cores * (1 + wait_ms / compute_ms))\n",
+   "hint": {
+    "en": "While a thread waits, another can use its core; the ratio (compute + wait) / compute says how many threads one core can serve.",
+    "es": "Mientras un hilo espera, otro puede usar su núcleo; la razón (cálculo + espera) / cálculo dice cuántos hilos puede atender un núcleo."
+   },
+   "tests": [
+    [
+     "pool_size(8, 2, 18)",
+     "80"
+    ],
+    [
+     "pool_size(8, 10, 0)",
+     "8"
+    ],
+    [
+     "pool_size(4, 1, 1)",
+     "8"
+    ],
+    [
+     "pool_size(16, 3, 2)",
+     "27"
+    ],
+    [
+     "pool_size(1, 5, 95)",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "par-shared-lines",
+   "title": {
+    "en": "Which threads falsely share?",
+    "es": "¿Qué hilos comparten en falso?"
+   },
+   "prompt": {
+    "en": "Write `shared_pairs(addresses, line=64)`. Thread i repeatedly writes the byte address `addresses[i]`. Return the number of pairs of threads that write DIFFERENT addresses in the SAME cache line of `line` bytes (false sharing).",
+    "es": "Escribe `shared_pairs(addresses, line=64)`. El hilo i escribe repetidamente en la dirección de byte `addresses[i]`. Devuelve la cantidad de pares de hilos que escriben direcciones DISTINTAS en la MISMA línea de caché de `line` bytes (falso compartimiento)."
+   },
+   "starter": "def shared_pairs(addresses, line=64):\n    n = 0\n    for i in range(len(addresses)):\n        for j in range(i + 1, len(addresses)):\n            if addresses[i] == addresses[j]:   # TODO: same LINE, different address\n                n += 1\n    return n\n",
+   "solution": "def shared_pairs(addresses, line=64):\n    n = 0\n    for i in range(len(addresses)):\n        for j in range(i + 1, len(addresses)):\n            a, b = addresses[i], addresses[j]\n            if a != b and a // line == b // line:\n                n += 1\n    return n\n",
+   "hint": {
+    "en": "Two addresses are in the same line when `a // line == b // line`; true sharing (the same address) is not false sharing.",
+    "es": "Dos direcciones están en la misma línea cuando `a // line == b // line`; compartir de verdad (la misma dirección) no es falso compartimiento."
+   },
+   "tests": [
+    [
+     "shared_pairs([0, 8, 16, 24])",
+     "6"
+    ],
+    [
+     "shared_pairs([0, 64, 128, 192])",
+     "0"
+    ],
+    [
+     "shared_pairs([0, 8, 64, 72])",
+     "2"
+    ],
+    [
+     "shared_pairs([0, 0, 8])",
+     "2"
+    ],
+    [
+     "shared_pairs([0, 8, 16, 24], line=16)",
+     "2"
+    ],
+    [
+     "shared_pairs([])",
+     "0"
     ]
    ]
   }
@@ -69293,6 +69453,84 @@
     [
      "bfs_frontiers({5: []}, 5)",
      "[1]"
+    ]
+   ]
+  },
+  {
+   "id": "par-hillis-steele",
+   "title": {
+    "en": "Hillis-Steele scan with a work count",
+    "es": "Scan de Hillis-Steele con conteo de trabajo"
+   },
+   "prompt": {
+    "en": "Write `hillis_steele(a)` that returns `(scan, additions)`: the inclusive prefix sums of `a` computed in steps d = 1, 2, 4, ... where every element i >= d simultaneously adds the value at i - d from the previous step, and the total number of additions performed.",
+    "es": "Escribe `hillis_steele(a)` que devuelva `(scan, additions)`: las sumas prefijas inclusivas de `a` calculadas en pasos d = 1, 2, 4, ... donde cada elemento i >= d suma al mismo tiempo el valor en i - d del paso anterior, y la cantidad total de sumas realizadas."
+   },
+   "starter": "def hillis_steele(a):\n    out, acc = [], 0\n    for x in a:\n        acc += x\n        out.append(acc)\n    return out, len(a) - 1  # TODO: count the parallel algorithm's additions\n",
+   "solution": "def hillis_steele(a):\n    x, adds, d = list(a), 0, 1\n    while d < len(x):\n        x = [x[i] + x[i - d] if i >= d else x[i] for i in range(len(x))]\n        adds += len(x) - d\n        d *= 2\n    return x, adds\n",
+   "hint": {
+    "en": "Each step builds a new list from the old one; step d performs len(a) - d additions.",
+    "es": "Cada paso construye una lista nueva a partir de la vieja; el paso d hace len(a) - d sumas."
+   },
+   "tests": [
+    [
+     "hillis_steele([1, 1, 1, 1, 1, 1, 1, 1])",
+     "([1, 2, 3, 4, 5, 6, 7, 8], 17)"
+    ],
+    [
+     "hillis_steele([3, 1, 7, 0, 4, 1, 6, 3])",
+     "([3, 4, 11, 11, 15, 16, 22, 25], 17)"
+    ],
+    [
+     "hillis_steele([5])",
+     "([5], 0)"
+    ],
+    [
+     "hillis_steele([])",
+     "([], 0)"
+    ],
+    [
+     "hillis_steele([1, 2, 3])",
+     "([1, 3, 6], 3)"
+    ]
+   ]
+  },
+  {
+   "id": "par-tree-reduce",
+   "title": {
+    "en": "Pairwise tree reduction",
+    "es": "Reducción en árbol por pares"
+   },
+   "prompt": {
+    "en": "Write `tree_reduce(values)` that sums a list the way a parallel tree does: repeatedly replace the list by the sums of adjacent pairs (a[0] + a[1], a[2] + a[3], ...), carrying an odd last element to the next level unchanged, until one value is left. Return 0.0 for an empty list.",
+    "es": "Escribe `tree_reduce(values)` que sume una lista como lo hace un árbol paralelo: reemplaza repetidamente la lista por las sumas de pares adyacentes (a[0] + a[1], a[2] + a[3], ...), pasando sin cambios al siguiente nivel un último elemento impar, hasta que quede un solo valor. Devuelve 0.0 para una lista vacía."
+   },
+   "starter": "def tree_reduce(values):\n    total = 0.0\n    for v in values:     # TODO: a left-to-right sum, not a tree\n        total += v\n    return total\n",
+   "solution": "def tree_reduce(values):\n    if not values:\n        return 0.0\n    level = list(values)\n    while len(level) > 1:\n        nxt = [level[i] + level[i + 1] for i in range(0, len(level) - 1, 2)]\n        if len(level) % 2:\n            nxt.append(level[-1])\n        level = nxt\n    return level[0]\n",
+   "hint": {
+    "en": "Pair up indices 0-1, 2-3, ...; if the length is odd, append the last element to the next level.",
+    "es": "Empareja los índices 0-1, 2-3, ...; si la longitud es impar, agrega el último elemento al siguiente nivel."
+   },
+   "tests": [
+    [
+     "tree_reduce([1e16, 1.0, -1e16, 1.0])",
+     "0.0"
+    ],
+    [
+     "tree_reduce([1.0, 2.0, 3.0])",
+     "6.0"
+    ],
+    [
+     "tree_reduce([])",
+     "0.0"
+    ],
+    [
+     "tree_reduce([0.5] * 8)",
+     "4.0"
+    ],
+    [
+     "tree_reduce([1e16, -1e16, 1.0, 1.0])",
+     "2.0"
     ]
    ]
   }
@@ -69463,6 +69701,1100 @@
     [
      "has_race([('T1', 'acq', 'm'), ('T1', 'w', 'x'), ('T1', 'rel', 'm'), ('T2', 'acq', 'n'), ('T2', 'w', 'x'), ('T2', 'rel', 'n')])",
      "True"
+    ]
+   ]
+  },
+  {
+   "id": "par-lamport",
+   "title": {
+    "en": "Lamport timestamps",
+    "es": "Marcas de tiempo de Lamport"
+   },
+   "prompt": {
+    "en": "Write `lamport(events, n)` for `n` processes. `events` lists in order of execution tuples `(p, kind, msg)` with kind 'local', 'send' or 'recv' (`msg` names the message; a recv always comes after its send). Each process starts with clock 0; local and send events do clock += 1; a recv sets clock = max(clock, timestamp of the send) + 1. Return the list of timestamps, one per event.",
+    "es": "Escribe `lamport(events, n)` para `n` procesos. `events` lista en orden de ejecución tuplas `(p, kind, msg)` con kind 'local', 'send' o 'recv' (`msg` nombra el mensaje; un recv siempre va después de su send). Cada proceso empieza con reloj 0; los eventos local y send hacen reloj += 1; un recv hace reloj = max(reloj, marca del send) + 1. Devuelve la lista de marcas de tiempo, una por evento."
+   },
+   "starter": "def lamport(events, n):\n    clock = [0] * n\n    out = []\n    for p, kind, msg in events:\n        clock[p] += 1          # TODO: a recv must jump past the send\n        out.append(clock[p])\n    return out\n",
+   "solution": "def lamport(events, n):\n    clock = [0] * n\n    sent = {}\n    out = []\n    for p, kind, msg in events:\n        if kind == 'recv':\n            clock[p] = max(clock[p], sent[msg]) + 1\n        else:\n            clock[p] += 1\n            if kind == 'send':\n                sent[msg] = clock[p]\n        out.append(clock[p])\n    return out\n",
+   "hint": {
+    "en": "Remember each send's timestamp in a dictionary keyed by the message name and use it at the matching recv.",
+    "es": "Guarda la marca de cada send en un diccionario indexado por el nombre del mensaje y úsala en el recv correspondiente."
+   },
+   "tests": [
+    [
+     "lamport([(0, 'send', 'm'), (1, 'recv', 'm')], 2)",
+     "[1, 2]"
+    ],
+    [
+     "lamport([(1, 'local', None), (1, 'local', None), (0, 'send', 'm'), (1, 'recv', 'm')], 2)",
+     "[1, 2, 1, 3]"
+    ],
+    [
+     "lamport([(0, 'local', None), (0, 'local', None), (0, 'send', 'm'), (1, 'recv', 'm'), (1, 'send', 'k'), (0, 'recv', 'k')], 2)",
+     "[1, 2, 3, 4, 5, 6]"
+    ],
+    [
+     "lamport([], 3)",
+     "[]"
+    ],
+    [
+     "lamport([(2, 'send', 'a'), (0, 'send', 'b'), (1, 'recv', 'a'), (1, 'recv', 'b')], 3)",
+     "[1, 1, 2, 3]"
+    ]
+   ]
+  },
+  {
+   "id": "par-wait-cycle",
+   "title": {
+    "en": "Find the goroutines stuck in a cycle",
+    "es": "Encontrar las goroutines atrapadas en un ciclo"
+   },
+   "prompt": {
+    "en": "Write `stuck_in_cycle(waits_on)`, where `waits_on` maps each goroutine name to the goroutine it is blocked waiting for, or None if it is running. Return the sorted list of goroutines that lie on a cycle of waiting (they can never proceed).",
+    "es": "Escribe `stuck_in_cycle(waits_on)`, donde `waits_on` asigna a cada nombre de goroutine la goroutine que está esperando bloqueada, o None si está corriendo. Devuelve la lista ordenada de las goroutines que están en un ciclo de espera (nunca pueden avanzar)."
+   },
+   "starter": "def stuck_in_cycle(waits_on):\n    # TODO: only goroutines ON a cycle, not every waiting one\n    return sorted(g for g, w in waits_on.items() if w is not None)\n",
+   "solution": "def stuck_in_cycle(waits_on):\n    on_cycle = set()\n    for start in waits_on:\n        path, g = [], start\n        while g is not None and g not in path:\n            path.append(g)\n            g = waits_on.get(g)\n        if g is not None:\n            on_cycle.update(path[path.index(g):])\n    return sorted(on_cycle)\n",
+   "hint": {
+    "en": "Follow the waits-on pointers from each goroutine; if you come back to a goroutine already on the current path, the part of the path from it onwards is a cycle.",
+    "es": "Sigue los punteros de espera desde cada goroutine; si vuelves a una goroutine que ya está en el camino actual, la parte del camino desde ella en adelante es un ciclo."
+   },
+   "tests": [
+    [
+     "stuck_in_cycle({'a': 'b', 'b': 'a'})",
+     "['a', 'b']"
+    ],
+    [
+     "stuck_in_cycle({'a': 'b', 'b': None})",
+     "[]"
+    ],
+    [
+     "stuck_in_cycle({'main': 'w1', 'w1': 'w2', 'w2': 'w3', 'w3': 'w1'})",
+     "['w1', 'w2', 'w3']"
+    ],
+    [
+     "stuck_in_cycle({})",
+     "[]"
+    ],
+    [
+     "stuck_in_cycle({'x': 'x', 'y': 'x', 'z': None})",
+     "['x']"
+    ]
+   ]
+  }
+ ],
+ "par-algorithms": [
+  {
+   "id": "par-segmented-sum",
+   "title": {
+    "en": "Segmented running sum",
+    "es": "Suma acumulada segmentada"
+   },
+   "prompt": {
+    "en": "Write `segmented_sum(values, flags)` that returns the inclusive running sum of `values`, restarting at every position where `flags[i] == 1` (that element starts a new segment). For example `segmented_sum([3, 1, 4, 1], [1, 0, 1, 0])` is `[3, 4, 4, 5]`.",
+    "es": "Escribe `segmented_sum(values, flags)` que devuelva la suma acumulada inclusiva de `values`, reiniciándose en cada posición donde `flags[i] == 1` (ese elemento empieza un segmento nuevo). Por ejemplo `segmented_sum([3, 1, 4, 1], [1, 0, 1, 0])` es `[3, 4, 4, 5]`."
+   },
+   "starter": "def segmented_sum(values, flags):\n    out, acc = [], 0\n    for v, f in zip(values, flags):\n        # TODO: restart at a flag\n        acc += v\n        out.append(acc)\n    return out\n",
+   "solution": "def segmented_sum(values, flags):\n    out, acc = [], 0\n    for v, f in zip(values, flags):\n        acc = v if f else acc + v\n        out.append(acc)\n    return out\n",
+   "hint": {
+    "en": "When the flag is 1 the running total becomes the current value; otherwise add the value to it.",
+    "es": "Cuando la bandera vale 1 el total acumulado pasa a ser el valor actual; si no, súmale el valor."
+   },
+   "tests": [
+    [
+     "segmented_sum([3, 1, 4, 1], [1, 0, 1, 0])",
+     "[3, 4, 4, 5]"
+    ],
+    [
+     "segmented_sum([3, 1, 4, 1, 5, 9, 2, 6, 5, 3], [1, 0, 0, 1, 0, 0, 0, 1, 0, 0])",
+     "[3, 4, 8, 1, 6, 15, 17, 6, 11, 14]"
+    ],
+    [
+     "segmented_sum([5, 5, 5], [1, 1, 1])",
+     "[5, 5, 5]"
+    ],
+    [
+     "segmented_sum([2, 3], [0, 0])",
+     "[2, 5]"
+    ],
+    [
+     "segmented_sum([], [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "par-radix-split",
+   "title": {
+    "en": "One radix-sort split",
+    "es": "Un split de radix sort"
+   },
+   "prompt": {
+    "en": "Write `split_by_bit(keys, bit)` that returns a stable partition of `keys`: first every key whose bit number `bit` is 0, then every key whose bit is 1, each group in its original order. This is one pass of LSD radix sort.",
+    "es": "Escribe `split_by_bit(keys, bit)` que devuelva una partición estable de `keys`: primero todas las claves cuyo bit número `bit` vale 0 y después todas las que lo tienen en 1, cada grupo en su orden original. Es una pasada de radix sort LSD."
+   },
+   "starter": "def split_by_bit(keys, bit):\n    # TODO: zeros first, ones after, keeping the order\n    return list(keys)\n",
+   "solution": "def split_by_bit(keys, bit):\n    zeros = [k for k in keys if not (k >> bit) & 1]\n    ones = [k for k in keys if (k >> bit) & 1]\n    return zeros + ones\n",
+   "hint": {
+    "en": "`(k >> bit) & 1` extracts the bit. Two list comprehensions over `keys` keep each group in order.",
+    "es": "`(k >> bit) & 1` extrae el bit. Dos listas por comprensión sobre `keys` mantienen cada grupo en orden."
+   },
+   "tests": [
+    [
+     "split_by_bit([5, 2, 7, 4, 1], 0)",
+     "[2, 4, 5, 7, 1]"
+    ],
+    [
+     "split_by_bit([5, 2, 7, 4, 1], 1)",
+     "[5, 4, 1, 2, 7]"
+    ],
+    [
+     "split_by_bit([3, 1, 2, 0], 2)",
+     "[3, 1, 2, 0]"
+    ],
+    [
+     "split_by_bit([6, 3, 6, 3], 0)",
+     "[6, 6, 3, 3]"
+    ],
+    [
+     "split_by_bit(split_by_bit([5, 2, 7, 4, 1], 0), 1)",
+     "[4, 5, 1, 2, 7]"
+    ]
+   ]
+  },
+  {
+   "id": "par-list-rank",
+   "title": {
+    "en": "List ranking by pointer jumping",
+    "es": "Ranking de listas con salto de punteros"
+   },
+   "prompt": {
+    "en": "Write `list_rank(succ)` where `succ[i]` is the next node of node `i` in a linked list (`-1` for the tail). Return a tuple `(ranks, rounds)`: `ranks[i]` is the number of links from `i` to the tail, and `rounds` is how many synchronous pointer-jumping rounds Wyllie's algorithm needs until every pointer is `-1` (each round reads only the previous round's arrays).",
+    "es": "Escribe `list_rank(succ)` donde `succ[i]` es el nodo siguiente del nodo `i` en una lista enlazada (`-1` para la cola). Devuelve una tupla `(ranks, rounds)`: `ranks[i]` es la cantidad de enlaces de `i` hasta la cola, y `rounds` es cuántas rondas sincrónicas de salto de punteros necesita el algoritmo de Wyllie hasta que todos los punteros sean `-1` (cada ronda lee solo los arreglos de la ronda anterior)."
+   },
+   "starter": "def list_rank(succ):\n    n = len(succ)\n    ranks = []\n    for i in range(n):\n        r, j = 0, i\n        while succ[j] != -1:\n            r, j = r + 1, succ[j]\n        ranks.append(r)\n    return ranks, 0  # TODO: count the jumping rounds\n",
+   "solution": "def list_rank(succ):\n    n = len(succ)\n    nxt = list(succ)\n    rank = [0 if s == -1 else 1 for s in succ]\n    rounds = 0\n    while any(x != -1 for x in nxt):\n        rank = [rank[i] + (rank[nxt[i]] if nxt[i] != -1 else 0) for i in range(n)]\n        nxt = [nxt[nxt[i]] if nxt[i] != -1 else -1 for i in range(n)]\n        rounds += 1\n    return rank, rounds\n",
+   "hint": {
+    "en": "Start with rank 1 for every node that has a successor. In each round build new lists from the old ones: rank[i] + rank[nxt[i]] and nxt[nxt[i]].",
+    "es": "Empieza con ranking 1 para cada nodo que tiene sucesor. En cada ronda construye listas nuevas a partir de las viejas: rank[i] + rank[nxt[i]] y nxt[nxt[i]]."
+   },
+   "tests": [
+    [
+     "list_rank([6, 5, 7, 0, -1, 4, 2, 1])",
+     "([6, 2, 4, 7, 0, 1, 5, 3], 3)"
+    ],
+    [
+     "list_rank([-1])",
+     "([0], 0)"
+    ],
+    [
+     "list_rank([1, -1])",
+     "([1, 0], 1)"
+    ],
+    [
+     "list_rank([1, 2, 3, 4, -1])",
+     "([4, 3, 2, 1, 0], 3)"
+    ],
+    [
+     "list_rank([-1, 0, 1, 2, 3, 4, 5, 6, 7])",
+     "([0, 1, 2, 3, 4, 5, 6, 7, 8], 4)"
+    ]
+   ]
+  },
+  {
+   "id": "par-bucket-sizes",
+   "title": {
+    "en": "Sample-sort bucket sizes",
+    "es": "Tamaños de cubetas de sample sort"
+   },
+   "prompt": {
+    "en": "Write `bucket_sizes(keys, splitters)` for a sample sort with sorted `splitters` s1 <= s2 <= ... : a key goes to bucket j, where j is the number of splitters that are less than or equal to the key (so a key equal to a splitter goes to the bucket on its right). Return the list of bucket sizes, of length `len(splitters) + 1`.",
+    "es": "Escribe `bucket_sizes(keys, splitters)` para un sample sort con `splitters` ordenados s1 <= s2 <= ... : una clave va a la cubeta j, donde j es la cantidad de divisores menores o iguales que la clave (así una clave igual a un divisor va a la cubeta de su derecha). Devuelve la lista de tamaños de las cubetas, de longitud `len(splitters) + 1`."
+   },
+   "starter": "from bisect import bisect_left\n\ndef bucket_sizes(keys, splitters):\n    sizes = [0] * (len(splitters) + 1)\n    for k in keys:\n        sizes[bisect_left(splitters, k)] += 1\n    return sizes\n",
+   "solution": "from bisect import bisect_right\n\ndef bucket_sizes(keys, splitters):\n    sizes = [0] * (len(splitters) + 1)\n    for k in keys:\n        sizes[bisect_right(splitters, k)] += 1\n    return sizes\n",
+   "hint": {
+    "en": "`bisect_right(splitters, k)` counts the splitters that are <= k; `bisect_left` counts only those < k, which sends keys equal to a splitter the wrong way.",
+    "es": "`bisect_right(splitters, k)` cuenta los divisores <= k; `bisect_left` cuenta solo los < k, lo que manda para el lado equivocado a las claves iguales a un divisor."
+   },
+   "tests": [
+    [
+     "bucket_sizes([1, 5, 9, 12, 20, 3], [6, 12])",
+     "[3, 1, 2]"
+    ],
+    [
+     "bucket_sizes([6, 6, 6], [6])",
+     "[0, 3]"
+    ],
+    [
+     "bucket_sizes([], [1, 2])",
+     "[0, 0, 0]"
+    ],
+    [
+     "bucket_sizes(list(range(20)), [5, 10, 15])",
+     "[5, 5, 5, 5]"
+    ],
+    [
+     "bucket_sizes([7] * 5 + [1, 2, 30], [7, 10])",
+     "[2, 5, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "par-corank",
+   "title": {
+    "en": "Co-ranking for a parallel merge",
+    "es": "Co-ranking para una mezcla paralela"
+   },
+   "prompt": {
+    "en": "Write `corank(k, a, b)` for sorted lists `a` and `b`. Return `i` such that the first `k` elements of the stable merge of `a` and `b` (ties taken from `a` first) are exactly `a[:i]` and `b[:k - i]`. Use binary search for full marks in spirit; any correct method passes.",
+    "es": "Escribe `corank(k, a, b)` para listas ordenadas `a` y `b`. Devuelve `i` tal que los primeros `k` elementos de la mezcla estable de `a` y `b` (en los empates se toma primero de `a`) sean exactamente `a[:i]` y `b[:k - i]`. Lo ideal es usar búsqueda binaria; cualquier método correcto pasa."
+   },
+   "starter": "def corank(k, a, b):\n    # TODO: how many of the first k come from a?\n    return min(k, len(a)) // 2\n",
+   "solution": "def corank(k, a, b):\n    lo, hi = max(0, k - len(b)), min(k, len(a))\n    while lo < hi:\n        i = (lo + hi) // 2\n        if a[i] <= b[k - i - 1]:\n            lo = i + 1\n        else:\n            hi = i\n    return lo\n",
+   "hint": {
+    "en": "i lies between max(0, k - len(b)) and min(k, len(a)). If a[i] <= b[k - i - 1], then a[i] also belongs in the prefix, so i is too small.",
+    "es": "i está entre max(0, k - len(b)) y min(k, len(a)). Si a[i] <= b[k - i - 1], entonces a[i] también pertenece al prefijo, así que i es demasiado chico."
+   },
+   "tests": [
+    [
+     "corank(6, [7, 11, 13, 15, 20, 24], [0, 15, 16, 19, 20, 42])",
+     "4"
+    ],
+    [
+     "corank(0, [1, 2], [3, 4])",
+     "0"
+    ],
+    [
+     "corank(2, [1, 2], [3, 4])",
+     "2"
+    ],
+    [
+     "corank(2, [3, 4], [1, 2])",
+     "0"
+    ],
+    [
+     "corank(3, [5, 5, 5], [5, 5, 5])",
+     "3"
+    ],
+    [
+     "corank(4, [1, 3, 5, 7], [2, 4, 6, 8])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "par-label-rounds",
+   "title": {
+    "en": "Connected components by label propagation",
+    "es": "Componentes conexas por propagación de etiquetas"
+   },
+   "prompt": {
+    "en": "Write `label_rounds(n, edges)` for an undirected graph with vertices `0..n-1`. Every vertex starts with its own id as label. In each synchronous round every vertex takes the minimum of its own label and its neighbours' labels from the previous round. Return `(labels, rounds)`, where `rounds` counts the rounds in which at least one label changed.",
+    "es": "Escribe `label_rounds(n, edges)` para un grafo no dirigido con vértices `0..n-1`. Cada vértice empieza con su propio id como etiqueta. En cada ronda sincrónica cada vértice toma el mínimo entre su etiqueta y las etiquetas de sus vecinos de la ronda anterior. Devuelve `(labels, rounds)`, donde `rounds` cuenta las rondas en las que cambió al menos una etiqueta."
+   },
+   "starter": "def label_rounds(n, edges):\n    lab = list(range(n))\n    for u, v in edges:          # updates in place: not synchronous\n        lab[u] = lab[v] = min(lab[u], lab[v])\n    return lab, 1\n",
+   "solution": "def label_rounds(n, edges):\n    lab, rounds = list(range(n)), 0\n    while True:\n        new = list(lab)\n        for u, v in edges:\n            new[u] = min(new[u], lab[v])\n            new[v] = min(new[v], lab[u])\n        if new == lab:\n            return lab, rounds\n        lab, rounds = new, rounds + 1\n",
+   "hint": {
+    "en": "Copy the labels at the start of each round and read neighbours only from the old copy; stop when a round changes nothing.",
+    "es": "Copia las etiquetas al inicio de cada ronda y lee a los vecinos solo de la copia vieja; detente cuando una ronda no cambie nada."
+   },
+   "tests": [
+    [
+     "label_rounds(4, [(0, 1), (1, 2), (2, 3)])",
+     "([0, 0, 0, 0], 3)"
+    ],
+    [
+     "label_rounds(4, [(3, 2), (2, 1), (1, 0)])",
+     "([0, 0, 0, 0], 3)"
+    ],
+    [
+     "label_rounds(5, [(0, 1), (3, 4)])",
+     "([0, 0, 2, 3, 3], 1)"
+    ],
+    [
+     "label_rounds(3, [])",
+     "([0, 1, 2], 0)"
+    ],
+    [
+     "label_rounds(6, [(5, 4), (4, 3), (3, 2), (2, 1), (1, 0)])",
+     "([0, 0, 0, 0, 0, 0], 5)"
+    ]
+   ]
+  }
+ ],
+ "par-memory-models": [
+  {
+   "id": "par-happens-before",
+   "title": {
+    "en": "Does a happen-before b?",
+    "es": "¿Ocurre a antes que b?"
+   },
+   "prompt": {
+    "en": "Write `happens_before(threads, sw, a, b)`. `threads` is a list of lists of event names, each list in program order; `sw` is a list of synchronizes-with pairs `(x, y)`. Return True if there is a path from event `a` to event `b` using program-order edges (an event to any later event of the same thread) and `sw` edges. An event does not happen before itself.",
+    "es": "Escribe `happens_before(threads, sw, a, b)`. `threads` es una lista de listas de nombres de eventos, cada lista en orden de programa; `sw` es una lista de pares synchronizes-with `(x, y)`. Devuelve True si hay un camino del evento `a` al evento `b` usando aristas de orden de programa (de un evento a cualquier evento posterior del mismo hilo) y aristas `sw`. Un evento no ocurre antes que sí mismo."
+   },
+   "starter": "def happens_before(threads, sw, a, b):\n    # TODO: follow sw edges too\n    for t in threads:\n        if a in t and b in t:\n            return t.index(a) < t.index(b)\n    return False\n",
+   "solution": "def happens_before(threads, sw, a, b):\n    succ = {}\n    for t in threads:\n        for i, e in enumerate(t):\n            succ.setdefault(e, []).extend(t[i + 1:])\n    for x, y in sw:\n        succ.setdefault(x, []).append(y)\n    seen, stack = set(), list(succ.get(a, []))\n    while stack:\n        e = stack.pop()\n        if e == b:\n            return True\n        if e not in seen:\n            seen.add(e)\n            stack.extend(succ.get(e, []))\n    return False\n",
+   "hint": {
+    "en": "Build a successor list: each event points to every later event of its thread and to its sw targets. Then search from `a`'s successors.",
+    "es": "Arma una lista de sucesores: cada evento apunta a todos los eventos posteriores de su hilo y a sus destinos sw. Después busca desde los sucesores de `a`."
+   },
+   "tests": [
+    [
+     "happens_before([['a', 'b'], ['c', 'd']], [('b', 'c')], 'a', 'd')",
+     "True"
+    ],
+    [
+     "happens_before([['a', 'b'], ['c', 'd']], [], 'a', 'd')",
+     "False"
+    ],
+    [
+     "happens_before([['a', 'b'], ['c', 'd']], [('b', 'c')], 'd', 'a')",
+     "False"
+    ],
+    [
+     "happens_before([['a', 'b'], ['c', 'd'], ['e', 'f']], [('b', 'c'), ('d', 'e')], 'a', 'f')",
+     "True"
+    ],
+    [
+     "happens_before([['a', 'b']], [], 'a', 'a')",
+     "False"
+    ],
+    [
+     "happens_before([['a', 'b'], ['c']], [], 'a', 'b')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "par-from-reads",
+   "title": {
+    "en": "Derive the from-read edges",
+    "es": "Derivar las aristas from-read"
+   },
+   "prompt": {
+    "en": "Write `from_reads(rf, co)`. `rf` maps each read name to the write it reads from; `co` is a list of lists, each giving the writes to one location in coherence order (the initial write first). Return the sorted list of pairs `(r, w)` such that `w` comes after `rf[r]` in the same coherence list.",
+    "es": "Escribe `from_reads(rf, co)`. `rf` asigna a cada nombre de lectura la escritura de la que lee; `co` es una lista de listas, cada una con las escrituras a una posición en orden de coherencia (la escritura inicial primero). Devuelve la lista ordenada de pares `(r, w)` tales que `w` viene después de `rf[r]` en la misma lista de coherencia."
+   },
+   "starter": "def from_reads(rf, co):\n    out = []\n    for r, w in rf.items():\n        for order in co:\n            if w in order:\n                # TODO: every LATER write, not just the next one\n                i = order.index(w)\n                if i + 1 < len(order):\n                    out.append((r, order[i + 1]))\n    return sorted(out)\n",
+   "solution": "def from_reads(rf, co):\n    out = []\n    for r, w in rf.items():\n        for order in co:\n            if w in order:\n                i = order.index(w)\n                out.extend((r, later) for later in order[i + 1:])\n    return sorted(out)\n",
+   "hint": {
+    "en": "Find the list that contains the write read from, then pair the read with every write after it in that list.",
+    "es": "Encuentra la lista que contiene la escritura leída y luego empareja la lectura con todas las escrituras que vienen después en esa lista."
+   },
+   "tests": [
+    [
+     "from_reads({'r1': 'init_x'}, [['init_x', 'wx1']])",
+     "[('r1', 'wx1')]"
+    ],
+    [
+     "from_reads({'r1': 'wx1'}, [['init_x', 'wx1']])",
+     "[]"
+    ],
+    [
+     "from_reads({'r1': 'init_x', 'r2': 'init_y'}, [['init_x', 'wx1'], ['init_y', 'wy1']])",
+     "[('r1', 'wx1'), ('r2', 'wy1')]"
+    ],
+    [
+     "from_reads({'r': 'init'}, [['init', 'w1', 'w2']])",
+     "[('r', 'w1'), ('r', 'w2')]"
+    ],
+    [
+     "from_reads({'r': 'w1'}, [['init', 'w1', 'w2', 'w3']])",
+     "[('r', 'w2'), ('r', 'w3')]"
+    ],
+    [
+     "from_reads({}, [['init', 'w1']])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "par-acyclic",
+   "title": {
+    "en": "Is the relation acyclic?",
+    "es": "¿La relación es acíclica?"
+   },
+   "prompt": {
+    "en": "Memory-model axioms say 'this relation has no cycle'. Write `acyclic(edges)` where `edges` is a list of pairs `(a, b)` meaning a must come before b. Return True if the directed graph has no cycle (a self-loop `(a, a)` is a cycle).",
+    "es": "Los axiomas de los modelos de memoria dicen 'esta relación no tiene ciclos'. Escribe `acyclic(edges)` donde `edges` es una lista de pares `(a, b)` que significan que a tiene que ir antes que b. Devuelve True si el grafo dirigido no tiene ciclos (un lazo `(a, a)` es un ciclo)."
+   },
+   "starter": "def acyclic(edges):\n    # TODO: only catches cycles of length 2\n    pairs = set(edges)\n    return not any((b, a) in pairs for a, b in edges)\n",
+   "solution": "def acyclic(edges):\n    nodes = {x for e in edges for x in e}\n    indeg = {n: 0 for n in nodes}\n    succ = {n: [] for n in nodes}\n    for a, b in edges:\n        succ[a].append(b)\n        indeg[b] += 1\n    ready = [n for n in nodes if indeg[n] == 0]\n    done = 0\n    while ready:\n        n = ready.pop()\n        done += 1\n        for m in succ[n]:\n            indeg[m] -= 1\n            if indeg[m] == 0:\n                ready.append(m)\n    return done == len(nodes)\n",
+   "hint": {
+    "en": "Kahn's algorithm: repeatedly remove nodes with no incoming edges. If some nodes can never be removed, they lie on a cycle.",
+    "es": "Algoritmo de Kahn: quita repetidamente los nodos sin aristas entrantes. Si algunos nodos nunca se pueden quitar, están en un ciclo."
+   },
+   "tests": [
+    [
+     "acyclic([('a', 'b'), ('b', 'c')])",
+     "True"
+    ],
+    [
+     "acyclic([('a', 'b'), ('b', 'a')])",
+     "False"
+    ],
+    [
+     "acyclic([('wx', 'ry'), ('ry', 'wy'), ('wy', 'rx'), ('rx', 'wx')])",
+     "False"
+    ],
+    [
+     "acyclic([('a', 'a')])",
+     "False"
+    ],
+    [
+     "acyclic([])",
+     "True"
+    ],
+    [
+     "acyclic([('a', 'b'), ('a', 'c'), ('b', 'd'), ('c', 'd')])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "par-tso-ppo",
+   "title": {
+    "en": "Program order that TSO preserves",
+    "es": "El orden de programa que conserva TSO"
+   },
+   "prompt": {
+    "en": "Write `tso_ppo(ops)` for one thread's operations, a list of 'W' (store), 'R' (load) and 'F' (fence). Return the sorted list of index pairs `(i, j)` with `i < j`, both memory operations (not fences), that TSO keeps in order: every such pair except a store followed by a load, unless a fence lies between them.",
+    "es": "Escribe `tso_ppo(ops)` para las operaciones de un hilo, una lista de 'W' (store), 'R' (load) y 'F' (barrera). Devuelve la lista ordenada de pares de índices `(i, j)` con `i < j`, ambos operaciones de memoria (no barreras), que TSO mantiene en orden: todos esos pares salvo un store seguido de un load, a menos que haya una barrera entre ellos."
+   },
+   "starter": "def tso_ppo(ops):\n    out = []\n    for i in range(len(ops)):\n        for j in range(i + 1, len(ops)):\n            if ops[i] != 'F' and ops[j] != 'F':\n                out.append((i, j))  # TODO: drop W->R without a fence\n    return out\n",
+   "solution": "def tso_ppo(ops):\n    out = []\n    for i in range(len(ops)):\n        for j in range(i + 1, len(ops)):\n            if ops[i] == 'F' or ops[j] == 'F':\n                continue\n            fenced = 'F' in ops[i + 1:j]\n            if ops[i] == 'W' and ops[j] == 'R' and not fenced:\n                continue\n            out.append((i, j))\n    return out\n",
+   "hint": {
+    "en": "Loop over all pairs, skip fences, and skip W followed by R when `'F' not in ops[i + 1:j]`.",
+    "es": "Recorre todos los pares, salta las barreras y salta W seguido de R cuando `'F' not in ops[i + 1:j]`."
+   },
+   "tests": [
+    [
+     "tso_ppo(['W', 'R'])",
+     "[]"
+    ],
+    [
+     "tso_ppo(['W', 'F', 'R'])",
+     "[(0, 2)]"
+    ],
+    [
+     "tso_ppo(['R', 'W'])",
+     "[(0, 1)]"
+    ],
+    [
+     "tso_ppo(['W', 'W', 'R', 'R'])",
+     "[(0, 1), (2, 3)]"
+    ],
+    [
+     "tso_ppo(['W', 'R', 'F', 'R'])",
+     "[(0, 3), (1, 3)]"
+    ],
+    [
+     "tso_ppo(['F'])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "par-queue-linearizable",
+   "title": {
+    "en": "Is a queue history linearizable?",
+    "es": "¿Es linealizable una historia de una cola?"
+   },
+   "prompt": {
+    "en": "Write `queue_linearizable(history)` for a FIFO queue that starts empty. Each operation is `(op, value, call, ret)`: `('enq', x, call, ret)` or `('deq', result, call, ret)`, where `result` is the dequeued value or `'EMPTY'`. Operation A must come before B if `A.ret < B.call`. Return True if some order respecting that and the FIFO specification exists.",
+    "es": "Escribe `queue_linearizable(history)` para una cola FIFO que empieza vacía. Cada operación es `(op, value, call, ret)`: `('enq', x, call, ret)` o `('deq', result, call, ret)`, donde `result` es el valor desencolado o `'EMPTY'`. La operación A debe ir antes que B si `A.ret < B.call`. Devuelve True si existe algún orden que respete eso y la especificación FIFO."
+   },
+   "starter": "def queue_linearizable(history):\n    # TODO: search all orders that respect real time\n    q = []\n    for op, v, call, ret in sorted(history, key=lambda h: h[2]):\n        if op == 'enq':\n            q.append(v)\n        elif v != (q.pop(0) if q else 'EMPTY'):\n            return False\n    return True\n",
+   "solution": "def queue_linearizable(history):\n    def search(rest, q):\n        if not rest:\n            return True\n        first_ret = min(h[3] for h in rest)\n        for k, (op, v, call, ret) in enumerate(rest):\n            if call > first_ret:\n                continue\n            nq = list(q)\n            if op == 'enq':\n                nq.append(v)\n            elif v != (nq.pop(0) if nq else 'EMPTY'):\n                continue\n            if search(rest[:k] + rest[k + 1:], nq):\n                return True\n        return False\n    return search(list(history), [])\n",
+   "hint": {
+    "en": "An operation may go next only if it was called before the earliest return among the remaining ones. Try each candidate on a copy of the queue and recurse; backtrack when a result does not match.",
+    "es": "Una operación puede ir a continuación solo si se llamó antes del primer retorno entre las que faltan. Prueba cada candidata sobre una copia de la cola y recursa; retrocede cuando un resultado no coincide."
+   },
+   "tests": [
+    [
+     "queue_linearizable([('enq', 'A', 0, 4), ('enq', 'B', 1, 2), ('deq', 'EMPTY', 3, 3)])",
+     "False"
+    ],
+    [
+     "queue_linearizable([('enq', 'A', 0, 4), ('enq', 'B', 1, 2), ('deq', 'A', 3, 5)])",
+     "True"
+    ],
+    [
+     "queue_linearizable([('enq', 'A', 0, 1), ('enq', 'B', 2, 3), ('deq', 'B', 4, 5)])",
+     "False"
+    ],
+    [
+     "queue_linearizable([('enq', 'A', 0, 3), ('enq', 'B', 1, 4), ('deq', 'B', 5, 6)])",
+     "True"
+    ],
+    [
+     "queue_linearizable([('deq', 'EMPTY', 0, 2), ('enq', 'A', 1, 3)])",
+     "True"
+    ],
+    [
+     "queue_linearizable([('enq', 'A', 0, 1), ('deq', 'A', 2, 3), ('deq', 'A', 4, 5)])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "par-interleavings",
+   "title": {
+    "en": "How many interleavings?",
+    "es": "¿Cuántos entrelazados hay?"
+   },
+   "prompt": {
+    "en": "Model checkers fight state explosion. Write `interleavings(lengths)` that returns how many different interleavings exist of threads with the given numbers of atomic steps, each thread keeping its own order. For example `interleavings([2, 2])` is 6.",
+    "es": "Los model checkers pelean contra la explosión de estados. Escribe `interleavings(lengths)` que devuelva cuántos entrelazados distintos existen para hilos con las cantidades de pasos atómicos dadas, manteniendo cada hilo su propio orden. Por ejemplo `interleavings([2, 2])` es 6."
+   },
+   "starter": "def interleavings(lengths):\n    # TODO: this counts ordered sequences of ALL steps\n    from math import factorial\n    return factorial(sum(lengths))\n",
+   "solution": "def interleavings(lengths):\n    from math import factorial\n    total = factorial(sum(lengths))\n    for n in lengths:\n        total //= factorial(n)\n    return total\n",
+   "hint": {
+    "en": "It is a multinomial coefficient: (n1 + n2 + ...)! divided by n1! n2! ..., because the steps of each thread must stay in order.",
+    "es": "Es un coeficiente multinomial: (n1 + n2 + ...)! dividido por n1! n2! ..., porque los pasos de cada hilo tienen que mantener su orden."
+   },
+   "tests": [
+    [
+     "interleavings([2, 2])",
+     "6"
+    ],
+    [
+     "interleavings([3, 3])",
+     "20"
+    ],
+    [
+     "interleavings([1, 1, 1])",
+     "6"
+    ],
+    [
+     "interleavings([5])",
+     "1"
+    ],
+    [
+     "interleavings([10, 10])",
+     "184756"
+    ],
+    [
+     "interleavings([4, 4, 4])",
+     "34650"
+    ]
+   ]
+  }
+ ],
+ "par-gpu-data-parallel": [
+  {
+   "id": "par-warp-lane",
+   "title": {
+    "en": "Which warp and lane?",
+    "es": "¿Qué warp y qué carril?"
+   },
+   "prompt": {
+    "en": "Write `warp_lane(tx, ty, block_x)` for a 2D thread block of width `block_x`. Threads are numbered `tx + block_x * ty` and cut into warps of 32. Return the tuple `(warp, lane)` of thread (tx, ty).",
+    "es": "Escribe `warp_lane(tx, ty, block_x)` para un bloque de hilos 2D de ancho `block_x`. Los hilos se numeran `tx + block_x * ty` y se cortan en warps de 32. Devuelve la tupla `(warp, lane)` del hilo (tx, ty)."
+   },
+   "starter": "def warp_lane(tx, ty, block_x):\n    # TODO: linearise x-fastest first\n    return ty // 32, tx % 32\n",
+   "solution": "def warp_lane(tx, ty, block_x):\n    t = tx + block_x * ty\n    return t // 32, t % 32\n",
+   "hint": {
+    "en": "Compute the linear id first, then use // and % with 32.",
+    "es": "Calcula primero el id lineal y luego usa // y % con 32."
+   },
+   "tests": [
+    [
+     "warp_lane(0, 0, 16)",
+     "(0, 0)"
+    ],
+    [
+     "warp_lane(5, 1, 16)",
+     "(0, 21)"
+    ],
+    [
+     "warp_lane(0, 2, 16)",
+     "(1, 0)"
+    ],
+    [
+     "warp_lane(31, 0, 32)",
+     "(0, 31)"
+    ],
+    [
+     "warp_lane(3, 7, 4)",
+     "(0, 31)"
+    ],
+    [
+     "warp_lane(10, 3, 32)",
+     "(3, 10)"
+    ]
+   ]
+  },
+  {
+   "id": "par-stride-efficiency",
+   "title": {
+    "en": "Efficiency of a strided warp load",
+    "es": "Eficiencia de una carga con paso"
+   },
+   "prompt": {
+    "en": "Write `stride_efficiency(stride, elem=4, warp=32, sector=32)`. Lane i of a warp loads `elem` bytes at byte address `i * stride * elem` (the base is aligned). Return useful bytes divided by bytes transferred in whole `sector`-byte sectors, rounded to 4 decimals.",
+    "es": "Escribe `stride_efficiency(stride, elem=4, warp=32, sector=32)`. El carril i de un warp carga `elem` bytes en la dirección `i * stride * elem` (la base está alineada). Devuelve los bytes útiles divididos por los bytes transferidos en sectores completos de `sector` bytes, redondeado a 4 decimales."
+   },
+   "starter": "def stride_efficiency(stride, elem=4, warp=32, sector=32):\n    # TODO: count distinct sectors, not lanes\n    return round(1 / stride, 4)\n",
+   "solution": "def stride_efficiency(stride, elem=4, warp=32, sector=32):\n    sectors = {(i * stride * elem) // sector for i in range(warp)}\n    return round(warp * elem / (len(sectors) * sector), 4)\n",
+   "hint": {
+    "en": "Put `address // sector` for every lane into a set; the number of distinct sectors times the sector size is what moves.",
+    "es": "Pon `address // sector` de cada carril en un conjunto; la cantidad de sectores distintos por el tamaño del sector es lo que se mueve."
+   },
+   "tests": [
+    [
+     "stride_efficiency(1)",
+     "1.0"
+    ],
+    [
+     "stride_efficiency(2)",
+     "0.5"
+    ],
+    [
+     "stride_efficiency(4)",
+     "0.25"
+    ],
+    [
+     "stride_efficiency(8)",
+     "0.125"
+    ],
+    [
+     "stride_efficiency(64)",
+     "0.125"
+    ],
+    [
+     "stride_efficiency(1, elem=8)",
+     "1.0"
+    ],
+    [
+     "stride_efficiency(3)",
+     "0.3333"
+    ]
+   ]
+  },
+  {
+   "id": "par-bank-ways",
+   "title": {
+    "en": "Shared-memory bank conflict degree",
+    "es": "Grado de conflicto de bancos"
+   },
+   "prompt": {
+    "en": "Write `bank_ways(words, banks=32)`: `words` lists the 4-byte shared-memory word index each lane accesses. Word w is in bank `w % banks`; lanes reading the SAME word are served together (broadcast). Return the number of passes needed: the largest number of DIFFERENT words requested from any one bank.",
+    "es": "Escribe `bank_ways(words, banks=32)`: `words` lista el índice de palabra de 4 bytes de memoria compartida que accede cada carril. La palabra w está en el banco `w % banks`; los carriles que leen la MISMA palabra se atienden juntos (difusión). Devuelve la cantidad de pasadas necesarias: la mayor cantidad de palabras DISTINTAS pedidas a un mismo banco."
+   },
+   "starter": "def bank_ways(words, banks=32):\n    count = {}\n    for w in words:          # TODO: same word is a broadcast\n        count[w % banks] = count.get(w % banks, 0) + 1\n    return max(count.values())\n",
+   "solution": "def bank_ways(words, banks=32):\n    per_bank = {}\n    for w in set(words):\n        per_bank.setdefault(w % banks, set()).add(w)\n    return max(len(s) for s in per_bank.values())\n",
+   "hint": {
+    "en": "Remove duplicate words first (a set), then count distinct words per bank.",
+    "es": "Quita primero las palabras repetidas (un conjunto) y luego cuenta las palabras distintas por banco."
+   },
+   "tests": [
+    [
+     "bank_ways(list(range(32)))",
+     "1"
+    ],
+    [
+     "bank_ways([32 * i for i in range(32)])",
+     "32"
+    ],
+    [
+     "bank_ways([33 * i for i in range(32)])",
+     "1"
+    ],
+    [
+     "bank_ways([7] * 32)",
+     "1"
+    ],
+    [
+     "bank_ways([2 * i for i in range(32)])",
+     "2"
+    ],
+    [
+     "bank_ways([0, 32, 32, 64])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "par-blocks-per-sm",
+   "title": {
+    "en": "How many blocks fit on an SM?",
+    "es": "¿Cuántos bloques entran en un SM?"
+   },
+   "prompt": {
+    "en": "Write `blocks_per_sm(threads, regs, smem)` for an SM with at most 64 warps, 32 blocks, 65,536 registers and 167,936 bytes of shared memory. A block has ceil(threads / 32) warps; each warp uses `regs * 32` registers rounded UP to a multiple of 256; a block's shared memory `smem` is rounded up to a multiple of 128 (0 means none). Return the number of resident blocks: the minimum over the four limits.",
+    "es": "Escribe `blocks_per_sm(threads, regs, smem)` para un SM con como máximo 64 warps, 32 bloques, 65,536 registros y 167,936 bytes de memoria compartida. Un bloque tiene ceil(threads / 32) warps; cada warp usa `regs * 32` registros redondeados HACIA ARRIBA a un múltiplo de 256; la memoria compartida `smem` de un bloque se redondea hacia arriba a un múltiplo de 128 (0 significa nada). Devuelve la cantidad de bloques residentes: el mínimo entre los cuatro límites."
+   },
+   "starter": "def blocks_per_sm(threads, regs, smem):\n    warps = (threads + 31) // 32\n    # TODO: registers and shared memory also limit\n    return min(64 // warps, 32)\n",
+   "solution": "def blocks_per_sm(threads, regs, smem):\n    up = lambda x, u: (x + u - 1) // u * u\n    warps = (threads + 31) // 32\n    limits = [64 // warps, 32, 65536 // (up(regs * 32, 256) * warps)]\n    if smem:\n        limits.append(167936 // up(smem, 128))\n    return min(limits)\n",
+   "hint": {
+    "en": "Compute the four limits separately: 64 // warps, 32, 65536 // (registers per warp x warps) and 167936 // rounded shared memory, then take the minimum.",
+    "es": "Calcula los cuatro límites por separado: 64 // warps, 32, 65536 // (registros por warp x warps) y 167936 // memoria compartida redondeada, y luego toma el mínimo."
+   },
+   "tests": [
+    [
+     "blocks_per_sm(256, 32, 0)",
+     "8"
+    ],
+    [
+     "blocks_per_sm(256, 64, 0)",
+     "4"
+    ],
+    [
+     "blocks_per_sm(256, 32, 49152)",
+     "3"
+    ],
+    [
+     "blocks_per_sm(64, 32, 0)",
+     "32"
+    ],
+    [
+     "blocks_per_sm(128, 255, 0)",
+     "2"
+    ],
+    [
+     "blocks_per_sm(512, 40, 16384)",
+     "3"
+    ],
+    [
+     "blocks_per_sm(100, 30, 1000)",
+     "16"
+    ]
+   ]
+  },
+  {
+   "id": "par-warps-needed",
+   "title": {
+    "en": "Warps needed to hide latency",
+    "es": "Warps necesarios para ocultar la latencia"
+   },
+   "prompt": {
+    "en": "Write `warps_needed(compute, latency, ilp=1)`. Each warp issues `compute` instructions, then waits `latency` cycles; with `ilp` independent loads in flight per warp it can overlap that many waits. One instruction issues per cycle. By Little's law the scheduler needs ceil((compute + latency) / (compute * ilp)) warps. Return that integer.",
+    "es": "Escribe `warps_needed(compute, latency, ilp=1)`. Cada warp emite `compute` instrucciones y luego espera `latency` ciclos; con `ilp` cargas independientes en vuelo por warp puede superponer esa cantidad de esperas. Se emite una instrucción por ciclo. Por la ley de Little el planificador necesita ceil((compute + latency) / (compute * ilp)) warps. Devuelve ese entero."
+   },
+   "starter": "def warps_needed(compute, latency, ilp=1):\n    # TODO: Little's law, rounded up\n    return latency // compute\n",
+   "solution": "def warps_needed(compute, latency, ilp=1):\n    return -(-(compute + latency) // (compute * ilp))\n",
+   "hint": {
+    "en": "Ceiling division in Python: -(-a // b).",
+    "es": "División con techo en Python: -(-a // b)."
+   },
+   "tests": [
+    [
+     "warps_needed(10, 400)",
+     "41"
+    ],
+    [
+     "warps_needed(10, 400, ilp=2)",
+     "21"
+    ],
+    [
+     "warps_needed(20, 400)",
+     "21"
+    ],
+    [
+     "warps_needed(4, 600)",
+     "151"
+    ],
+    [
+     "warps_needed(100, 100)",
+     "2"
+    ],
+    [
+     "warps_needed(1, 31)",
+     "32"
+    ]
+   ]
+  },
+  {
+   "id": "par-shuffle-down",
+   "title": {
+    "en": "Simulate a warp-shuffle reduction",
+    "es": "Simular una reducción con warp shuffle"
+   },
+   "prompt": {
+    "en": "Write `shuffle_reduce(values)` for a warp whose length is a power of two. For offset = n/2, n/4, ..., 1, every lane l simultaneously sets `v[l] = v[l] + v[l + offset]` if `l + offset < n`; otherwise lane l keeps its value (shuffle-down does not wrap around). Return the final list; lane 0 holds the total.",
+    "es": "Escribe `shuffle_reduce(values)` para un warp cuya longitud es potencia de dos. Para offset = n/2, n/4, ..., 1, cada carril l hace al mismo tiempo `v[l] = v[l] + v[l + offset]` si `l + offset < n`; si no, el carril l conserva su valor (shuffle-down no da la vuelta). Devuelve la lista final; el carril 0 tiene el total."
+   },
+   "starter": "def shuffle_reduce(values):\n    v = list(values)\n    n = len(v)\n    off = n // 2\n    while off:\n        # TODO: this wraps around like a rotation\n        v = [v[l] + v[(l + off) % n] for l in range(n)]\n        off //= 2\n    return v\n",
+   "solution": "def shuffle_reduce(values):\n    v = list(values)\n    n = len(v)\n    off = n // 2\n    while off:\n        v = [v[l] + v[l + off] if l + off < n else v[l] for l in range(n)]\n        off //= 2\n    return v\n",
+   "hint": {
+    "en": "Build the new list from the old one in a single comprehension so every lane reads the values from before the step, and leave lanes with l + offset >= n unchanged instead of wrapping around.",
+    "es": "Construye la lista nueva a partir de la vieja en una sola comprensión para que cada carril lea los valores de antes del paso, y deja sin cambios los carriles con l + offset >= n en lugar de dar la vuelta."
+   },
+   "tests": [
+    [
+     "shuffle_reduce([1, 2, 3, 4])",
+     "[10, 9, 7, 4]"
+    ],
+    [
+     "shuffle_reduce([1] * 8)",
+     "[8, 7, 6, 5, 4, 3, 2, 1]"
+    ],
+    [
+     "shuffle_reduce([5, 7])",
+     "[12, 7]"
+    ],
+    [
+     "shuffle_reduce([3])",
+     "[3]"
+    ],
+    [
+     "shuffle_reduce(list(range(16)))[0]",
+     "120"
+    ],
+    [
+     "shuffle_reduce([1, 0, 0, 0, 0, 0, 0, 1])",
+     "[2, 1, 1, 1, 1, 1, 1, 1]"
+    ]
+   ]
+  }
+ ],
+ "par-distributed-hpc": [
+  {
+   "id": "par-batch-messages",
+   "title": {
+    "en": "Batching small messages",
+    "es": "Agrupar mensajes chicos"
+   },
+   "prompt": {
+    "en": "Write `batching(sizes, alpha, beta)` where `sizes` lists the word counts of messages from one rank to another. Return a tuple `(separate, packed)`: the alpha-beta time to send them one by one (each costs `alpha + beta * n`) and the time to send them packed into one message, both rounded to 3 decimals.",
+    "es": "Escribe `batching(sizes, alpha, beta)` donde `sizes` lista la cantidad de palabras de los mensajes de un rango a otro. Devuelve una tupla `(separate, packed)`: el tiempo alfa-beta de enviarlos uno por uno (cada uno cuesta `alpha + beta * n`) y el tiempo de enviarlos empaquetados en un solo mensaje, ambos redondeados a 3 decimales."
+   },
+   "starter": "def batching(sizes, alpha, beta):\n    total = 0\n    for n in sizes:\n        total += n\n    # TODO: separate messages pay alpha each time\n    t = round(alpha + beta * total, 3)\n    return t, t\n",
+   "solution": "def batching(sizes, alpha, beta):\n    separate = 0.0\n    total = 0\n    for n in sizes:\n        separate += alpha + beta * n\n        total += n\n    return round(separate, 3), round(alpha + beta * total, 3)\n",
+   "hint": {
+    "en": "Separate messages pay one alpha each; the packed message pays alpha once for all the words.",
+    "es": "Los mensajes separados pagan un alfa cada uno; el mensaje empaquetado paga alfa una sola vez por todas las palabras."
+   },
+   "tests": [
+    [
+     "batching([1] * 100, 2.0, 0.001)",
+     "(200.1, 2.1)"
+    ],
+    [
+     "batching([1000, 1000], 2.0, 0.001)",
+     "(6.0, 4.0)"
+    ],
+    [
+     "batching([5], 1.0, 0.5)",
+     "(3.5, 3.5)"
+    ],
+    [
+     "batching([], 2.0, 0.001)",
+     "(0.0, 2.0)"
+    ],
+    [
+     "batching([10, 20, 30], 0.0, 1.0)",
+     "(60.0, 60.0)"
+    ]
+   ]
+  },
+  {
+   "id": "par-mpi-deadlock",
+   "title": {
+    "en": "Will this exchange deadlock?",
+    "es": "¿Se interbloquea este intercambio?"
+   },
+   "prompt": {
+    "en": "Write `deadlocks(programs, eager)`. `programs[r]` is rank r's list of operations, `('send', dst, words)` or `('recv', src)`. A send of at most `eager` words is buffered and completes at once; a larger send completes only together with the matching `('recv', r)` at the head of the destination's program. A recv completes when a buffered message from that source is waiting. Repeatedly complete whatever can complete; return True if some rank can never finish, else False.",
+    "es": "Escribe `deadlocks(programs, eager)`. `programs[r]` es la lista de operaciones del rango r, `('send', dst, words)` o `('recv', src)`. Un envío de a lo sumo `eager` palabras se almacena en búfer y termina de inmediato; un envío más grande termina solo junto con el `('recv', r)` correspondiente al frente del programa del destino. Un recv termina cuando hay esperando un mensaje en búfer de ese origen. Completa repetidamente lo que se pueda completar; devuelve True si algún rango nunca puede terminar, si no False."
+   },
+   "starter": "def deadlocks(programs, eager):\n    # TODO: large sends wait for the receiver\n    return False\n",
+   "solution": "def deadlocks(programs, eager):\n    pcs = [0] * len(programs)\n    box = {}\n    def head(r):\n        return programs[r][pcs[r]] if pcs[r] < len(programs[r]) else None\n    progress = True\n    while progress:\n        progress = False\n        for r in range(len(programs)):\n            op = head(r)\n            if op is None:\n                continue\n            if op[0] == 'send' and op[2] <= eager:\n                box[(r, op[1])] = box.get((r, op[1]), 0) + 1\n                pcs[r] += 1\n                progress = True\n            elif op[0] == 'send':\n                other = head(op[1])\n                if other == ('recv', r):\n                    pcs[r] += 1\n                    pcs[op[1]] += 1\n                    progress = True\n            elif box.get((op[1], r), 0) > 0:\n                box[(op[1], r)] -= 1\n                pcs[r] += 1\n                progress = True\n    return any(pcs[r] < len(programs[r]) for r in range(len(programs)))\n",
+   "hint": {
+    "en": "Keep a program counter per rank and a count of buffered messages per (src, dst). Loop until a full pass completes nothing, then check whether every rank reached the end.",
+    "es": "Lleva un contador de programa por rango y una cuenta de mensajes en búfer por (origen, destino). Repite hasta que una pasada completa no termine nada y luego revisa si todos los rangos llegaron al final."
+   },
+   "tests": [
+    [
+     "deadlocks([[('send', 1, 10), ('recv', 1)], [('send', 0, 10), ('recv', 0)]], 100)",
+     "False"
+    ],
+    [
+     "deadlocks([[('send', 1, 1000), ('recv', 1)], [('send', 0, 1000), ('recv', 0)]], 100)",
+     "True"
+    ],
+    [
+     "deadlocks([[('send', 1, 1000), ('recv', 1)], [('recv', 0), ('send', 0, 1000)]], 100)",
+     "False"
+    ],
+    [
+     "deadlocks([[('recv', 1)], [('recv', 0)]], 100)",
+     "True"
+    ],
+    [
+     "deadlocks([[('send', 1, 5)], [('recv', 0)], []], 100)",
+     "False"
+    ],
+    [
+     "deadlocks([[('send', 1, 500)], [('send', 2, 500)], [('send', 0, 500)]], 100)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "par-allreduce-cost",
+   "title": {
+    "en": "Cost of an allreduce algorithm",
+    "es": "Costo de un algoritmo de allreduce"
+   },
+   "prompt": {
+    "en": "Write `allreduce_time(algo, p, n, alpha, beta)` with p a power of two, returning the alpha-beta time rounded to 3 decimals for `algo` = 'reduce_bcast' (2 log2 p (alpha + beta n)), 'recursive_doubling' (log2 p (alpha + beta n)) or 'ring' (2 (p - 1) (alpha + beta n / p)).",
+    "es": "Escribe `allreduce_time(algo, p, n, alpha, beta)` con p potencia de dos, que devuelva el tiempo alfa-beta redondeado a 3 decimales para `algo` = 'reduce_bcast' (2 log2 p (alfa + beta n)), 'recursive_doubling' (log2 p (alfa + beta n)) o 'ring' (2 (p - 1) (alfa + beta n / p))."
+   },
+   "starter": "def allreduce_time(algo, p, n, alpha, beta):\n    import math\n    lg = math.log2(p)\n    # TODO: the ring sends n/p words per step\n    if algo == 'ring':\n        return round(2 * (p - 1) * (alpha + beta * n), 3)\n    k = 2 if algo == 'reduce_bcast' else 1\n    return round(k * lg * (alpha + beta * n), 3)\n",
+   "solution": "def allreduce_time(algo, p, n, alpha, beta):\n    import math\n    lg = math.log2(p)\n    if algo == 'ring':\n        return round(2 * (p - 1) * (alpha + beta * n / p), 3)\n    k = 2 if algo == 'reduce_bcast' else 1\n    return round(k * lg * (alpha + beta * n), 3)\n",
+   "hint": {
+    "en": "`math.log2(p)` gives the number of rounds of the tree algorithms; in the ring each of the 2(p - 1) steps moves only n/p words.",
+    "es": "`math.log2(p)` da la cantidad de rondas de los algoritmos en árbol; en el anillo cada uno de los 2(p - 1) pasos mueve solo n/p palabras."
+   },
+   "tests": [
+    [
+     "allreduce_time('ring', 16, 1000000, 2.0, 0.001)",
+     "1935.0"
+    ],
+    [
+     "allreduce_time('recursive_doubling', 16, 1000000, 2.0, 0.001)",
+     "4008.0"
+    ],
+    [
+     "allreduce_time('reduce_bcast', 16, 8, 2.0, 0.001)",
+     "16.064"
+    ],
+    [
+     "allreduce_time('ring', 16, 8, 2.0, 0.001)",
+     "60.015"
+    ],
+    [
+     "allreduce_time('ring', 2, 100, 1.0, 1.0)",
+     "102.0"
+    ],
+    [
+     "allreduce_time('recursive_doubling', 1024, 64, 1.5, 0.01)",
+     "21.4"
+    ]
+   ]
+  },
+  {
+   "id": "par-bsp-cost",
+   "title": {
+    "en": "Total BSP cost",
+    "es": "Costo BSP total"
+   },
+   "prompt": {
+    "en": "Write `bsp_cost(supersteps, g, l)`. Each superstep is a tuple `(work, sent, received)` of equal-length lists with one entry per processor. A superstep costs `max(work) + g * h + l` where h is the largest value in `sent` or `received`. Return the total cost of all supersteps.",
+    "es": "Escribe `bsp_cost(supersteps, g, l)`. Cada superpaso es una tupla `(work, sent, received)` de listas de igual longitud con una entrada por procesador. Un superpaso cuesta `max(work) + g * h + l`, donde h es el mayor valor de `sent` o de `received`. Devuelve el costo total de todos los superpasos."
+   },
+   "starter": "def bsp_cost(supersteps, g, l):\n    total = 0\n    for work, sent, received in supersteps:\n        # TODO: the BUSIEST processor sets each term\n        total += sum(work) + g * sum(sent) + l\n    return total\n",
+   "solution": "def bsp_cost(supersteps, g, l):\n    total = 0\n    for work, sent, received in supersteps:\n        h = max(max(sent), max(received))\n        total += max(work) + g * h + l\n    return total\n",
+   "hint": {
+    "en": "In BSP every term is a maximum over processors, because everyone waits at the barrier for the slowest.",
+    "es": "En BSP cada término es un máximo sobre los procesadores, porque todos esperan en la barrera al más lento."
+   },
+   "tests": [
+    [
+     "bsp_cost([([57, 50, 40, 30], [14, 10, 3, 2], [5, 6, 14, 9])], 4, 200)",
+     "313"
+    ],
+    [
+     "bsp_cost([([10, 10], [0, 0], [0, 0])], 4, 100)",
+     "110"
+    ],
+    [
+     "bsp_cost([([5, 1], [2, 0], [0, 2]), ([1, 5], [0, 3], [3, 0])], 2, 10)",
+     "40"
+    ],
+    [
+     "bsp_cost([], 4, 200)",
+     "0"
+    ],
+    [
+     "bsp_cost([([100], [0], [0])] * 3, 1, 1)",
+     "303"
+    ]
+   ]
+  },
+  {
+   "id": "par-count-stages",
+   "title": {
+    "en": "Count the stages of a pipeline",
+    "es": "Contar las etapas de un pipeline"
+   },
+   "prompt": {
+    "en": "Write `count_stages(ops)` for a linear Spark-style pipeline given as a list of operation names. The wide operations 'reduceByKey', 'groupByKey', 'join', 'repartition', 'sortByKey' and 'distinct' each need a shuffle that starts a new stage; all other operations are narrow. Return the number of stages (a non-empty pipeline has at least 1).",
+    "es": "Escribe `count_stages(ops)` para un pipeline lineal al estilo de Spark dado como una lista de nombres de operaciones. Las operaciones anchas 'reduceByKey', 'groupByKey', 'join', 'repartition', 'sortByKey' y 'distinct' necesitan un shuffle que empieza una etapa nueva; todas las demás son estrechas. Devuelve la cantidad de etapas (un pipeline no vacío tiene al menos 1)."
+   },
+   "starter": "def count_stages(ops):\n    # TODO: only wide operations start a stage\n    return len(ops)\n",
+   "solution": "def count_stages(ops):\n    wide = {'reduceByKey', 'groupByKey', 'join', 'repartition', 'sortByKey', 'distinct'}\n    if not ops:\n        return 0\n    return 1 + sum(1 for op in ops if op in wide)\n",
+   "hint": {
+    "en": "Start at one stage and add one for every wide operation.",
+    "es": "Empieza con una etapa y suma una por cada operación ancha."
+   },
+   "tests": [
+    [
+     "count_stages(['textFile', 'flatMap', 'filter', 'map', 'reduceByKey', 'map', 'collect'])",
+     "2"
+    ],
+    [
+     "count_stages(['textFile', 'map', 'filter'])",
+     "1"
+    ],
+    [
+     "count_stages(['textFile', 'map', 'reduceByKey', 'join', 'sortByKey'])",
+     "4"
+    ],
+    [
+     "count_stages([])",
+     "0"
+    ],
+    [
+     "count_stages(['parallelize', 'distinct', 'repartition', 'groupByKey'])",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "par-isoefficiency",
+   "title": {
+    "en": "Isoefficiency grid size",
+    "es": "Tamaño de grilla de isoeficiencia"
+   },
+   "prompt": {
+    "en": "Write `min_grid(p, target=0.8)` for the stencil model with square blocks: one iteration on an n x n grid costs T(n, 1) = n*n on one rank and T(n, p) = n*n/p + 4*(50 + 2*n/sqrt(p)) + 50*log2(p) on p > 1 ranks. Efficiency is T(n, 1) / (p * T(n, p)). Return the smallest n that is a multiple of 16 (starting at 16) with efficiency >= target.",
+    "es": "Escribe `min_grid(p, target=0.8)` para el modelo de stencil con bloques cuadrados: una iteración sobre una grilla de n x n cuesta T(n, 1) = n*n en un rango y T(n, p) = n*n/p + 4*(50 + 2*n/sqrt(p)) + 50*log2(p) en p > 1 rangos. La eficiencia es T(n, 1) / (p * T(n, p)). Devuelve el menor n múltiplo de 16 (empezando en 16) con eficiencia >= target."
+   },
+   "starter": "import math\n\ndef min_grid(p, target=0.8):\n    # TODO: search n upwards in steps of 16\n    return 16 * p\n",
+   "solution": "import math\n\ndef min_grid(p, target=0.8):\n    def t(n, p):\n        if p == 1:\n            return n * n\n        return n * n / p + 4 * (50 + 2 * n / math.sqrt(p)) + 50 * math.log2(p)\n    n = 16\n    while t(n, 1) / (p * t(n, p)) < target:\n        n += 16\n    return n\n",
+   "hint": {
+    "en": "Write the time model as a function, then loop n = 16, 32, 48, ... until the efficiency reaches the target.",
+    "es": "Escribe el modelo de tiempo como una función y luego recorre n = 16, 32, 48, ... hasta que la eficiencia llegue al objetivo."
+   },
+   "tests": [
+    [
+     "min_grid(4)",
+     "112"
+    ],
+    [
+     "min_grid(16)",
+     "240"
+    ],
+    [
+     "min_grid(64)",
+     "512"
+    ],
+    [
+     "min_grid(1024)",
+     "2288"
+    ],
+    [
+     "min_grid(1)",
+     "16"
+    ],
+    [
+     "min_grid(16, target=0.5)",
+     "112"
     ]
    ]
   }
