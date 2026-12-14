@@ -42431,6 +42431,76 @@
      "'a'"
     ]
    ]
+  },
+  {
+   "id": "toc-epsilon-closure",
+   "title": {
+    "en": "Compute an ε-closure",
+    "es": "Calcula una clausura ε"
+   },
+   "prompt": {
+    "en": "Write `eclose(eps, states)` where `eps` maps a state to the list of states reachable by one ε-move. Return the sorted list of all states reachable from `states` using zero or more ε-moves.",
+    "es": "Escribe `eclose(eps, states)` donde `eps` asigna a un estado la lista de estados alcanzables con un movimiento ε. Devuelve la lista ordenada de todos los estados alcanzables desde `states` usando cero o más movimientos ε."
+   },
+   "starter": "def eclose(eps, states):\n    # TODO: follows only one epsilon step\n    out = set(states)\n    for s in states:\n        out.update(eps.get(s, []))\n    return sorted(out)\n",
+   "solution": "def eclose(eps, states):\n    out, todo = set(states), list(states)\n    while todo:\n        s = todo.pop()\n        for t in eps.get(s, []):\n            if t not in out:\n                out.add(t)\n                todo.append(t)\n    return sorted(out)\n",
+   "hint": {
+    "en": "Use a worklist: start with the given states, and whenever you add a new state, also push it so its own ε-moves are followed.",
+    "es": "Usa una lista de trabajo: empieza con los estados dados y, cada vez que agregues un estado nuevo, apílalo también para seguir sus propios movimientos ε."
+   },
+   "tests": [
+    [
+     "eclose({0: [1], 1: [2], 2: []}, [0])",
+     "[0, 1, 2]"
+    ],
+    [
+     "eclose({0: [1, 3], 1: [2], 3: [4]}, [0])",
+     "[0, 1, 2, 3, 4]"
+    ],
+    [
+     "eclose({0: [1], 1: [0]}, [1])",
+     "[0, 1]"
+    ],
+    [
+     "eclose({}, [5, 2])",
+     "[2, 5]"
+    ]
+   ]
+  },
+  {
+   "id": "toc-product-count",
+   "title": {
+    "en": "Size of the product automaton",
+    "es": "Tamaño del autómata producto"
+   },
+   "prompt": {
+    "en": "Write `product_size(d1, s1, d2, s2, alphabet)` for two total DFAs given as transition dicts and start states. Return the number of pairs (p, q) reachable from (s1, s2) when both machines read the same symbols.",
+    "es": "Escribe `product_size(d1, s1, d2, s2, alphabet)` para dos AFD totales dados como diccionarios de transiciones y estados iniciales. Devuelve el número de pares (p, q) alcanzables desde (s1, s2) cuando ambas máquinas leen los mismos símbolos."
+   },
+   "starter": "def product_size(d1, s1, d2, s2, alphabet):\n    # TODO: counts all pairs, reachable or not\n    n1 = len({p for p, _ in d1})\n    n2 = len({q for q, _ in d2})\n    return n1 * n2\n",
+   "solution": "def product_size(d1, s1, d2, s2, alphabet):\n    seen, todo = {(s1, s2)}, [(s1, s2)]\n    while todo:\n        p, q = todo.pop()\n        for a in alphabet:\n            nxt = (d1[(p, a)], d2[(q, a)])\n            if nxt not in seen:\n                seen.add(nxt)\n                todo.append(nxt)\n    return len(seen)\n",
+   "hint": {
+    "en": "Search over pairs starting from (s1, s2); from (p, q) on symbol a go to (d1[(p, a)], d2[(q, a)]). Count the pairs you visit.",
+    "es": "Busca sobre pares empezando en (s1, s2); desde (p, q) con el símbolo a ve a (d1[(p, a)], d2[(q, a)]). Cuenta los pares que visites."
+   },
+   "tests": [
+    [
+     "product_size({(0,'a'):1,(1,'a'):0}, 0, {(0,'a'):1,(1,'a'):2,(2,'a'):0}, 0, 'a')",
+     "6"
+    ],
+    [
+     "product_size({(0,'a'):1,(1,'a'):0}, 0, {(0,'a'):1,(1,'a'):0}, 0, 'a')",
+     "2"
+    ],
+    [
+     "product_size({(0,'0'):0,(0,'1'):1,(1,'0'):1,(1,'1'):0}, 0, {(0,'0'):1,(0,'1'):0,(1,'0'):0,(1,'1'):1}, 0, '01')",
+     "4"
+    ],
+    [
+     "product_size({(0,'a'):0}, 0, {(0,'a'):1,(1,'a'):1,(2,'a'):2}, 0, 'a')",
+     "2"
+    ]
+   ]
   }
  ],
  "toc-limits-cfg": [
@@ -42585,6 +42655,76 @@
      "(False, 0)"
     ]
    ]
+  },
+  {
+   "id": "toc-catalan-trees",
+   "title": {
+    "en": "Count the trees of an ambiguous sum",
+    "es": "Cuenta los árboles de una suma ambigua"
+   },
+   "prompt": {
+    "en": "Under the ambiguous grammar E → E + E | a, write `trees(n)` that returns the number of parse trees of the string a + a + … + a with n plus signs. Split on which + is applied last: the left side has i pluses and the right side n − 1 − i.",
+    "es": "Con la gramática ambigua E → E + E | a, escribe `trees(n)` que devuelva el número de árboles de derivación de la cadena a + a + … + a con n signos más. Divide según qué + se aplica al final: el lado izquierdo tiene i signos más y el derecho n − 1 − i."
+   },
+   "starter": "def trees(n):\n    # TODO: assumes the grammar is unambiguous\n    return 1\n",
+   "solution": "def trees(n):\n    t = [1]\n    for m in range(1, n + 1):\n        t.append(sum(t[i] * t[m - 1 - i] for i in range(m)))\n    return t[n]\n",
+   "hint": {
+    "en": "Build a list t where t[0] = 1 and t[m] = sum over i of t[i] * t[m - 1 - i]. These are the Catalan numbers.",
+    "es": "Construye una lista t con t[0] = 1 y t[m] = suma sobre i de t[i] * t[m - 1 - i]. Son los números de Catalan."
+   },
+   "tests": [
+    [
+     "trees(0)",
+     "1"
+    ],
+    [
+     "trees(2)",
+     "2"
+    ],
+    [
+     "trees(3)",
+     "5"
+    ],
+    [
+     "trees(6)",
+     "132"
+    ]
+   ]
+  },
+  {
+   "id": "toc-leftmost-step",
+   "title": {
+    "en": "One leftmost derivation step",
+    "es": "Un paso de derivación por la izquierda"
+   },
+   "prompt": {
+    "en": "A sentential form is a list of symbols; variables are uppercase single letters. Write `leftmost_step(form, head, body)` that replaces the leftmost variable by the list `body` if that variable equals `head`, returning the new list. Return `None` if there is no variable or the leftmost one is not `head`.",
+    "es": "Una forma sentencial es una lista de símbolos; las variables son letras mayúsculas sueltas. Escribe `leftmost_step(form, head, body)` que reemplace la variable de más a la izquierda por la lista `body` si esa variable es igual a `head`, devolviendo la lista nueva. Devuelve `None` si no hay variables o si la de más a la izquierda no es `head`."
+   },
+   "starter": "def leftmost_step(form, head, body):\n    # TODO: replaces the first occurrence of head, even if another variable comes first\n    if head not in form:\n        return None\n    i = form.index(head)\n    return form[:i] + body + form[i + 1:]\n",
+   "solution": "def leftmost_step(form, head, body):\n    for i, s in enumerate(form):\n        if s.isupper():\n            if s != head:\n                return None\n            return form[:i] + list(body) + form[i + 1:]\n    return None\n",
+   "hint": {
+    "en": "Scan from the left for the first uppercase symbol. Only that one may be replaced; if it is a different variable the step is illegal for a leftmost derivation.",
+    "es": "Recorre desde la izquierda buscando el primer símbolo en mayúscula. Solo ese se puede reemplazar; si es otra variable, el paso no es legal en una derivación por la izquierda."
+   },
+   "tests": [
+    [
+     "leftmost_step(['S'], 'S', ['(', 'S', ')', 'S'])",
+     "['(', 'S', ')', 'S']"
+    ],
+    [
+     "leftmost_step(['(', 'S', ')', 'S'], 'S', [])",
+     "['(', ')', 'S']"
+    ],
+    [
+     "leftmost_step(['a', 'A', 'B'], 'B', ['b'])",
+     "None"
+    ],
+    [
+     "leftmost_step(['a', 'b'], 'S', [])",
+     "None"
+    ]
+   ]
   }
  ],
  "toc-computability": [
@@ -42725,6 +42865,80 @@
     [
      "missing([[True]])",
      "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-config-string",
+   "title": {
+    "en": "Write a configuration",
+    "es": "Escribe una configuración"
+   },
+   "prompt": {
+    "en": "Write `config(tape, head, state)` that returns the configuration string u q v: the tape symbols left of the head, then the state in square brackets, then the scanned symbol and everything to its right. Strip blank symbols `_` from both ends of the tape, but never remove the scanned cell.",
+    "es": "Escribe `config(tape, head, state)` que devuelva la cadena de configuración u q v: los símbolos de la cinta a la izquierda del cabezal, luego el estado entre corchetes y después el símbolo leído y todo lo que está a su derecha. Quita los blancos `_` de ambos extremos de la cinta, pero nunca la celda leída."
+   },
+   "starter": "def config(tape, head, state):\n    # TODO: forgets the brackets and keeps the blanks\n    return ''.join(tape[:head]) + state + ''.join(tape[head:])\n",
+   "solution": "def config(tape, head, state):\n    left = ''.join(tape[:head]).lstrip('_')\n    right = tape[head] + ''.join(tape[head + 1:]).rstrip('_')\n    return left + '[' + state + ']' + right\n",
+   "hint": {
+    "en": "Strip leading blanks only from the part left of the head and trailing blanks only from the part right of the scanned cell; keep `tape[head]` even if it is a blank.",
+    "es": "Quita los blancos iniciales solo de la parte a la izquierda del cabezal y los blancos finales solo de la parte a la derecha de la celda leída; conserva `tape[head]` aunque sea un blanco."
+   },
+   "tests": [
+    [
+     "config(list('_1011_'), 1, 'q0')",
+     "'[q0]1011'"
+    ],
+    [
+     "config(list('_1011_'), 5, 'carry')",
+     "'1011[carry]_'"
+    ],
+    [
+     "config(list('ab'), 1, 'p')",
+     "'a[p]b'"
+    ],
+    [
+     "config(list('__x__'), 2, 's')",
+     "'[s]x'"
+    ]
+   ]
+  },
+  {
+   "id": "toc-shortlex-index",
+   "title": {
+    "en": "Position in the shortlex enumeration",
+    "es": "Posición en la enumeración por longitud"
+   },
+   "prompt": {
+    "en": "Strings over an alphabet are listed in shortlex order: by length, then alphabetically (ε is number 0). Write `index(w, alphabet)` returning the position of `w` in that list, without enumerating the strings before it. `alphabet` is a string of distinct symbols in alphabetical order.",
+    "es": "Las cadenas sobre un alfabeto se enumeran en orden por longitud y luego alfabético (ε es el número 0). Escribe `index(w, alphabet)` que devuelva la posición de `w` en esa lista, sin enumerar las cadenas anteriores. `alphabet` es una cadena de símbolos distintos en orden alfabético."
+   },
+   "starter": "def index(w, alphabet):\n    # TODO: ignores the shorter strings that come first\n    k = len(alphabet)\n    value = 0\n    for ch in w:\n        value = value * k + alphabet.index(ch)\n    return value\n",
+   "solution": "def index(w, alphabet):\n    k = len(alphabet)\n    shorter = sum(k ** L for L in range(len(w)))\n    value = 0\n    for ch in w:\n        value = value * k + alphabet.index(ch)\n    return shorter + value\n",
+   "hint": {
+    "en": "First count all strings shorter than `w` (k⁰ + k¹ + … + k^(n−1)), then add the position of `w` among strings of its own length, read as a base-k number.",
+    "es": "Primero cuenta todas las cadenas más cortas que `w` (k⁰ + k¹ + … + k^(n−1)) y luego suma la posición de `w` entre las cadenas de su misma longitud, leída como un número en base k."
+   },
+   "tests": [
+    [
+     "index('', 'ab')",
+     "0"
+    ],
+    [
+     "index('b', 'ab')",
+     "2"
+    ],
+    [
+     "index('aa', 'ab')",
+     "3"
+    ],
+    [
+     "index('ba', 'ab')",
+     "5"
+    ],
+    [
+     "index('011', '01')",
+     "10"
     ]
    ]
   }
@@ -42875,6 +43089,940 @@
     [
      "reduce(3, [], 3)",
      "(3, [], 0)"
+    ]
+   ]
+  },
+  {
+   "id": "toc-verify-clique",
+   "title": {
+    "en": "Verify a clique certificate",
+    "es": "Verifica un certificado de clique"
+   },
+   "prompt": {
+    "en": "Write `is_clique(edges, k, nodes)`: return `True` when `nodes` is a list of exactly `k` distinct vertices and every pair of them is joined by an edge in `edges` (a list of undirected pairs).",
+    "es": "Escribe `is_clique(edges, k, nodes)`: devuelve `True` cuando `nodes` es una lista de exactamente `k` vértices distintos y cada par de ellos está unido por una arista de `edges` (una lista de pares no dirigidos)."
+   },
+   "starter": "def is_clique(edges, k, nodes):\n    # TODO: only checks the size\n    return len(nodes) == k\n",
+   "solution": "from itertools import combinations\n\ndef is_clique(edges, k, nodes):\n    E = {frozenset(e) for e in edges}\n    if len(nodes) != k or len(set(nodes)) != k:\n        return False\n    return all(frozenset((u, v)) in E for u, v in combinations(nodes, 2))\n",
+   "hint": {
+    "en": "Store edges as `frozenset` pairs so direction does not matter, reject repeated vertices, and check every pair with `itertools.combinations(nodes, 2)`.",
+    "es": "Guarda las aristas como pares `frozenset` para que la dirección no importe, rechaza vértices repetidos y revisa cada par con `itertools.combinations(nodes, 2)`."
+   },
+   "tests": [
+    [
+     "is_clique([(1,2),(2,3),(1,3),(3,4)], 3, [1,2,3])",
+     "True"
+    ],
+    [
+     "is_clique([(1,2),(2,3),(1,3),(3,4)], 3, [2,3,4])",
+     "False"
+    ],
+    [
+     "is_clique([(1,2)], 2, [1,1])",
+     "False"
+    ],
+    [
+     "is_clique([(1,2),(2,3),(1,3)], 2, [3,1])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-sat-search",
+   "title": {
+    "en": "Find an assignment with a SAT oracle",
+    "es": "Encuentra una asignación con un oráculo de SAT"
+   },
+   "prompt": {
+    "en": "An oracle `is_sat(clauses, n)` is provided. Write `find_assignment(clauses, n)` that returns a list of n booleans satisfying every clause, or `None` if the formula is unsatisfiable. Use the oracle at most n + 1 times: fix x1, x2, … one at a time, trying True first (fixing a variable can be done by adding a one-literal clause).",
+    "es": "Se da un oráculo `is_sat(clauses, n)`. Escribe `find_assignment(clauses, n)` que devuelva una lista de n booleanos que satisfaga cada cláusula, o `None` si la fórmula es insatisfacible. Usa el oráculo a lo sumo n + 1 veces: fija x1, x2, … de a una, probando primero True (fijar una variable se puede hacer agregando una cláusula de un literal)."
+   },
+   "starter": "from itertools import product\n\ndef is_sat(clauses, n):\n    # brute-force SAT oracle: True if some assignment satisfies every clause\n    for vals in product([False, True], repeat=n):\n        if all(any(vals[abs(l) - 1] == (l > 0) for l in c) for c in clauses):\n            return True\n    return False\n\ndef find_assignment(clauses, n):\n    # TODO: guesses all True without asking the oracle\n    return [True] * n\n",
+   "solution": "from itertools import product\n\ndef is_sat(clauses, n):\n    # brute-force SAT oracle: True if some assignment satisfies every clause\n    for vals in product([False, True], repeat=n):\n        if all(any(vals[abs(l) - 1] == (l > 0) for l in c) for c in clauses):\n            return True\n    return False\n\ndef find_assignment(clauses, n):\n    if not is_sat(clauses, n):\n        return None\n    fixed = list(clauses)\n    out = []\n    for v in range(1, n + 1):\n        if is_sat(fixed + [(v,)], n):\n            fixed.append((v,))\n            out.append(True)\n        else:\n            fixed.append((-v,))\n            out.append(False)\n    return out\n",
+   "hint": {
+    "en": "After checking the whole formula once, add the unit clause `(v,)` and ask the oracle; if it says no, add `(-v,)` instead (it must be satisfiable then). Record each choice.",
+    "es": "Después de revisar una vez la fórmula completa, agrega la cláusula unitaria `(v,)` y pregunta al oráculo; si dice que no, agrega `(-v,)` en su lugar (entonces tiene que ser satisfacible). Registra cada elección."
+   },
+   "tests": [
+    [
+     "find_assignment([(1, 2), (-1, 2), (-2, 3)], 3)",
+     "[True, True, True]"
+    ],
+    [
+     "find_assignment([(-1,), (1, -2), (2, 3)], 3)",
+     "[False, False, True]"
+    ],
+    [
+     "find_assignment([(1,), (-1,)], 1)",
+     "None"
+    ],
+    [
+     "find_assignment([(-1, -2), (1,), (2, -3)], 3)",
+     "[True, False, False]"
+    ]
+   ]
+  }
+ ],
+ "toc-regular-in-depth": [
+  {
+   "id": "toc-dfa-empty",
+   "title": {
+    "en": "Is the language empty?",
+    "es": "¿El lenguaje es vacío?"
+   },
+   "prompt": {
+    "en": "Write `is_empty(delta, start, accepting)` for a DFA given as a dict `delta[(state, symbol)] -> state`. Return `True` when no accepting state is reachable from `start`, and `False` otherwise. States that never appear as a key's first element have no outgoing transitions.",
+    "es": "Escribe `is_empty(delta, start, accepting)` para un AFD dado como diccionario `delta[(estado, símbolo)] -> estado`. Devuelve `True` cuando ningún estado de aceptación es alcanzable desde `start`, y `False` en caso contrario. Los estados que nunca aparecen como primer elemento de una clave no tienen transiciones salientes."
+   },
+   "starter": "def is_empty(delta, start, accepting):\n    # TODO: only looks at the start state\n    return start not in accepting\n",
+   "solution": "def is_empty(delta, start, accepting):\n    seen, todo = {start}, [start]\n    while todo:\n        q = todo.pop()\n        if q in accepting:\n            return False\n        for (p, _), t in delta.items():\n            if p == q and t not in seen:\n                seen.add(t)\n                todo.append(t)\n    return True\n",
+   "hint": {
+    "en": "Do a depth-first or breadth-first search from `start`, following every `(p, a) -> t` with `p` equal to the current state, and stop as soon as you reach an accepting state.",
+    "es": "Haz una búsqueda en profundidad o en anchura desde `start`, siguiendo cada `(p, a) -> t` con `p` igual al estado actual, y detente en cuanto llegues a un estado de aceptación."
+   },
+   "tests": [
+    [
+     "is_empty({(0,'a'):1,(1,'a'):2,(2,'a'):2}, 0, {2})",
+     "False"
+    ],
+    [
+     "is_empty({(0,'a'):1,(1,'a'):0,(2,'a'):2}, 0, {2})",
+     "True"
+    ],
+    [
+     "is_empty({(0,'a'):0}, 0, {0})",
+     "False"
+    ],
+    [
+     "is_empty({(0,'a'):1,(0,'b'):3,(1,'b'):1,(3,'a'):4}, 0, {4})",
+     "False"
+    ],
+    [
+     "is_empty({(0,'a'):1,(1,'b'):1}, 0, set())",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-dfa-equiv",
+   "title": {
+    "en": "Shortest counterexample to equivalence",
+    "es": "Contraejemplo más corto a la equivalencia"
+   },
+   "prompt": {
+    "en": "Write `difference(d1, d2, alphabet)` where `d1` and `d2` are total DFAs given as `(delta, start, accepting)`. Return the shortest string accepted by exactly one of them (among strings of that length, the first in alphabetical order), or `None` if they are equivalent. Use breadth-first search over pairs of states, trying symbols in sorted order.",
+    "es": "Escribe `difference(d1, d2, alphabet)` donde `d1` y `d2` son AFD totales dados como `(delta, start, accepting)`. Devuelve la cadena más corta aceptada por exactamente uno de ellos (entre las de esa longitud, la primera en orden alfabético), o `None` si son equivalentes. Usa búsqueda en anchura sobre pares de estados, probando los símbolos en orden."
+   },
+   "starter": "def difference(d1, d2, alphabet):\n    # TODO: only compares the start states\n    (t1, s1, a1), (t2, s2, a2) = d1, d2\n    return '' if (s1 in a1) != (s2 in a2) else None\n",
+   "solution": "from collections import deque\n\ndef difference(d1, d2, alphabet):\n    (t1, s1, a1), (t2, s2, a2) = d1, d2\n    seen = {(s1, s2): ''}\n    queue = deque([(s1, s2)])\n    while queue:\n        p, q = queue.popleft()\n        w = seen[(p, q)]\n        if (p in a1) != (q in a2):\n            return w\n        for c in sorted(alphabet):\n            nxt = (t1[(p, c)], t2[(q, c)])\n            if nxt not in seen:\n                seen[nxt] = w + c\n                queue.append(nxt)\n    return None\n",
+   "hint": {
+    "en": "Store, for each visited pair, the string that first reached it. With a queue and symbols tried in sorted order, the first pair whose acceptance differs gives the answer.",
+    "es": "Guarda, para cada par visitado, la cadena con la que se alcanzó por primera vez. Con una cola y los símbolos probados en orden, el primer par cuya aceptación difiere da la respuesta."
+   },
+   "tests": [
+    [
+     "difference(({(0,'0'):0,(0,'1'):1,(1,'0'):1,(1,'1'):0},0,{0}), ({(0,'0'):0,(0,'1'):0},0,{0}), '01')",
+     "'1'"
+    ],
+    [
+     "difference(({(0,'0'):0,(0,'1'):1,(1,'0'):1,(1,'1'):0},0,{0}), ({(0,'0'):0,(0,'1'):1,(1,'0'):1,(1,'1'):0},0,{0}), '01')",
+     "None"
+    ],
+    [
+     "difference(({(0,'a'):1,(1,'a'):0},0,{0}), ({(0,'a'):1,(1,'a'):2,(2,'a'):0},0,{0}), 'a')",
+     "'aa'"
+    ],
+    [
+     "difference(({(0,'a'):0,(0,'b'):1,(1,'a'):1,(1,'b'):1},0,{1}), ({(0,'a'):1,(0,'b'):1,(1,'a'):1,(1,'b'):1},0,{1}), 'ab')",
+     "'a'"
+    ]
+   ]
+  },
+  {
+   "id": "toc-dfa-infinite",
+   "title": {
+    "en": "Finite or infinite?",
+    "es": "¿Finito o infinito?"
+   },
+   "prompt": {
+    "en": "Write `is_infinite(delta, start, accepting)` for a DFA with `delta[(state, symbol)] -> state`. Return `True` exactly when the language is infinite, that is, when some cycle lies on a path from `start` to an accepting state.",
+    "es": "Escribe `is_infinite(delta, start, accepting)` para un AFD con `delta[(estado, símbolo)] -> estado`. Devuelve `True` exactamente cuando el lenguaje es infinito, es decir, cuando algún ciclo está en un camino de `start` a un estado de aceptación."
+   },
+   "starter": "def is_infinite(delta, start, accepting):\n    # TODO: any cycle anywhere is not enough\n    return any(p == t for (p, _), t in delta.items())\n",
+   "solution": "def is_infinite(delta, start, accepting):\n    def reach(src):\n        seen, todo = {src}, [src]\n        while todo:\n            q = todo.pop()\n            for (p, _), t in delta.items():\n                if p == q and t not in seen:\n                    seen.add(t)\n                    todo.append(t)\n        return seen\n    useful = {q for q in reach(start) if reach(q) & set(accepting)}\n    for q in useful:\n        for (p, _), t in delta.items():\n            if p == q and t in useful and q in reach(t):\n                return True\n    return False\n",
+   "hint": {
+    "en": "Keep only useful states: reachable from `start` and able to reach `accepting`. The language is infinite iff some edge q -> t between useful states has t reaching back to q.",
+    "es": "Quédate solo con los estados útiles: alcanzables desde `start` y capaces de llegar a `accepting`. El lenguaje es infinito si y solo si alguna arista q -> t entre estados útiles tiene a t llegando de vuelta a q."
+   },
+   "tests": [
+    [
+     "is_infinite({(0,'a'):1,(1,'a'):2,(2,'a'):2}, 0, {1})",
+     "False"
+    ],
+    [
+     "is_infinite({(0,'a'):1,(1,'a'):0}, 0, {1})",
+     "True"
+    ],
+    [
+     "is_infinite({(0,'a'):1,(1,'a'):2,(2,'a'):2}, 0, {2})",
+     "True"
+    ],
+    [
+     "is_infinite({(0,'a'):1,(0,'b'):2,(1,'a'):1,(1,'b'):1,(2,'a'):3,(2,'b'):3,(3,'a'):3,(3,'b'):3}, 0, {2})",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "toc-mn-classes",
+   "title": {
+    "en": "Count Myhill–Nerode classes",
+    "es": "Cuenta las clases de Myhill–Nerode"
+   },
+   "prompt": {
+    "en": "Write `count_classes(member, alphabet, n)` that groups all strings of length at most `n` by their signature: the tuple of `member(x + z)` over all suffixes `z` of length at most `n`, listed in shortlex order (by length, then alphabetically). Return the number of distinct signatures. `member` is a function from strings to booleans.",
+    "es": "Escribe `count_classes(member, alphabet, n)` que agrupe todas las cadenas de longitud a lo sumo `n` por su firma: la tupla de `member(x + z)` para todos los sufijos `z` de longitud a lo sumo `n`, en orden por longitud y luego alfabético. Devuelve el número de firmas distintas. `member` es una función de cadenas a booleanos."
+   },
+   "starter": "def count_classes(member, alphabet, n):\n    # TODO: only uses the empty suffix\n    return len({member(''.join(x)) for x in [''] + list(alphabet)})\n",
+   "solution": "from itertools import product\n\ndef count_classes(member, alphabet, n):\n    strings = [''.join(t) for k in range(n + 1) for t in product(sorted(alphabet), repeat=k)]\n    sigs = {tuple(member(x + z) for z in strings) for x in strings}\n    return len(sigs)\n",
+   "hint": {
+    "en": "Generate the strings of each length with `itertools.product(sorted(alphabet), repeat=k)`; use the same list for prefixes and suffixes, and collect the signatures in a set.",
+    "es": "Genera las cadenas de cada longitud con `itertools.product(sorted(alphabet), repeat=k)`; usa la misma lista para prefijos y sufijos, y reúne las firmas en un conjunto."
+   },
+   "tests": [
+    [
+     "count_classes(lambda w: w.count('1') % 2 == 0, '01', 3)",
+     "2"
+    ],
+    [
+     "count_classes(lambda w: len(w) >= 2 and w[-2] == '1', '01', 4)",
+     "4"
+    ],
+    [
+     "count_classes(lambda w: w.endswith('ab'), 'ab', 3)",
+     "3"
+    ],
+    [
+     "count_classes(lambda w: w == 'a' * (len(w) // 2) + 'b' * (len(w) // 2), 'ab', 3)",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "toc-moore-min",
+   "title": {
+    "en": "Minimal number of states",
+    "es": "Número mínimo de estados"
+   },
+   "prompt": {
+    "en": "Write `minimal_size(states, delta, accepting, alphabet)` that returns the number of states of the minimal DFA equivalent to a total DFA whose states are all reachable. Refine the partition {accepting, rejecting} until a round changes nothing, using as signature a state's block together with the blocks reached on each symbol.",
+    "es": "Escribe `minimal_size(states, delta, accepting, alphabet)` que devuelva el número de estados del AFD mínimo equivalente a un AFD total cuyos estados son todos alcanzables. Refina la partición {aceptan, rechazan} hasta que una ronda no cambie nada, usando como firma el bloque del estado junto con los bloques a los que llega con cada símbolo."
+   },
+   "starter": "def minimal_size(states, delta, accepting, alphabet):\n    # TODO: only separates accepting from rejecting states\n    return len({q in accepting for q in states})\n",
+   "solution": "def minimal_size(states, delta, accepting, alphabet):\n    block = {q: int(q in accepting) for q in states}\n    while True:\n        sig = {q: (block[q],) + tuple(block[delta[(q, a)]] for a in sorted(alphabet)) for q in states}\n        ids = {s: i for i, s in enumerate(sorted(set(sig.values())))}\n        new = {q: ids[sig[q]] for q in states}\n        if len(set(new.values())) == len(set(block.values())):\n            return len(set(new.values()))\n        block = new\n",
+   "hint": {
+    "en": "Number the blocks with integers. Each round, map every state to (its block, block after symbol 1, block after symbol 2, ...), renumber the distinct tuples, and stop when the count of blocks stays the same.",
+    "es": "Numera los bloques con enteros. En cada ronda, asigna a cada estado (su bloque, el bloque tras el símbolo 1, el bloque tras el símbolo 2, ...), renumera las tuplas distintas y detente cuando el número de bloques no cambie."
+   },
+   "tests": [
+    [
+     "minimal_size(range(12), {(r, c): (2 * r + int(c)) % 12 for r in range(12) for c in '01'}, {0, 6}, '01')",
+     "4"
+    ],
+    [
+     "minimal_size(range(6), {(r, c): (2 * r + int(c)) % 6 for r in range(6) for c in '01'}, {0}, '01')",
+     "4"
+    ],
+    [
+     "minimal_size(range(5), {(r, c): (2 * r + int(c)) % 5 for r in range(5) for c in '01'}, {0}, '01')",
+     "5"
+    ],
+    [
+     "minimal_size(range(4), {(r, c): (r + 1) % 4 for r in range(4) for c in 'a'}, {0, 2}, 'a')",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "toc-derivative-match",
+   "title": {
+    "en": "Match with derivatives",
+    "es": "Reconoce con derivadas"
+   },
+   "prompt": {
+    "en": "Regular expressions are tuples: `('0',)` is ∅, `('e',)` is ε, `('c', x)` a symbol, `('|', r, s)`, `('.', r, s)` and `('*', r)`. Write `nullable(r)`, `deriv(r, a)` and `matches(r, w)` (take one derivative per symbol, then test `nullable`). No simplification is needed.",
+    "es": "Las expresiones regulares son tuplas: `('0',)` es ∅, `('e',)` es ε, `('c', x)` un símbolo, `('|', r, s)`, `('.', r, s)` y `('*', r)`. Escribe `nullable(r)`, `deriv(r, a)` y `matches(r, w)` (toma una derivada por símbolo y luego prueba `nullable`). No hace falta simplificar."
+   },
+   "starter": "def nullable(r):\n    return r[0] in ('e', '*')\n\ndef deriv(r, a):\n    # TODO: only symbols are handled\n    if r[0] == 'c':\n        return ('e',) if r[1] == a else ('0',)\n    return ('0',)\n\ndef matches(r, w):\n    for a in w:\n        r = deriv(r, a)\n    return nullable(r)\n",
+   "solution": "def nullable(r):\n    k = r[0]\n    if k in ('e', '*'):\n        return True\n    if k == '|':\n        return nullable(r[1]) or nullable(r[2])\n    if k == '.':\n        return nullable(r[1]) and nullable(r[2])\n    return False\n\ndef deriv(r, a):\n    k = r[0]\n    if k == 'c':\n        return ('e',) if r[1] == a else ('0',)\n    if k == '|':\n        return ('|', deriv(r[1], a), deriv(r[2], a))\n    if k == '.':\n        d = ('.', deriv(r[1], a), r[2])\n        return ('|', d, deriv(r[2], a)) if nullable(r[1]) else d\n    if k == '*':\n        return ('.', deriv(r[1], a), r)\n    return ('0',)\n\ndef matches(r, w):\n    for a in w:\n        r = deriv(r, a)\n    return nullable(r)\n",
+   "hint": {
+    "en": "Union derives both sides; concatenation derives the first part and, if the first part is nullable, also the second; star becomes d(r) followed by the same star. A union is nullable if either side is; a concatenation only if both are.",
+    "es": "La unión deriva ambos lados; la concatenación deriva la primera parte y, si esa parte acepta ε, también la segunda; la estrella se convierte en d(r) seguida de la misma estrella. Una unión acepta ε si alguno de sus lados lo acepta; una concatenación solo si ambos lo aceptan."
+   },
+   "tests": [
+    [
+     "matches(('.', ('*', ('|', ('c','a'), ('c','b'))), ('c','a')), 'bba')",
+     "True"
+    ],
+    [
+     "matches(('.', ('*', ('|', ('c','a'), ('c','b'))), ('c','a')), 'ab')",
+     "False"
+    ],
+    [
+     "matches(('.', ('*', ('c','a')), ('c','b')), 'b')",
+     "True"
+    ],
+    [
+     "matches(('*', ('.', ('c','a'), ('c','b'))), 'abab')",
+     "True"
+    ],
+    [
+     "matches(('|', ('c','a'), ('.', ('c','a'), ('c','a'))), 'aa')",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "toc-context-free-in-depth": [
+  {
+   "id": "toc-cfg-nullable",
+   "title": {
+    "en": "Nullable variables",
+    "es": "Variables anulables"
+   },
+   "prompt": {
+    "en": "Write `nullable(g)` that returns the sorted list of variables that can derive ε. Grammars are dicts from a variable to a list of bodies; each body is a tuple of symbols, `()` is ε, and any symbol that is not a key is a terminal. Iterate until nothing changes: a variable is nullable if some body consists only of nullable variables (the empty body counts).",
+    "es": "Escribe `nullable(g)` que devuelva la lista ordenada de variables que pueden derivar ε. Las gramáticas son diccionarios de una variable a una lista de cuerpos; cada cuerpo es una tupla de símbolos, `()` es ε y cualquier símbolo que no sea una clave es un terminal. Itera hasta que nada cambie: una variable es anulable si algún cuerpo está formado solo por variables anulables (el cuerpo vacío cuenta)."
+   },
+   "starter": "def nullable(g):\n    # TODO: misses variables that are nullable only indirectly\n    return sorted(h for h, bodies in g.items() if () in bodies)\n",
+   "solution": "def nullable(g):\n    out, changed = set(), True\n    while changed:\n        changed = False\n        for h, bodies in g.items():\n            if h not in out and any(all(s in out for s in b) for b in bodies):\n                out.add(h)\n                changed = True\n    return sorted(out)\n",
+   "hint": {
+    "en": "Start with an empty set and repeat a pass over all rules, adding a head whenever one of its bodies has every symbol already in the set. `all(...)` of an empty body is `True`.",
+    "es": "Empieza con un conjunto vacío y repite pasadas sobre todas las reglas, agregando una cabeza cuando uno de sus cuerpos tiene todos sus símbolos ya en el conjunto. `all(...)` sobre un cuerpo vacío es `True`."
+   },
+   "tests": [
+    [
+     "nullable({'S': [('A','S','A'), ('a','B')], 'A': [('B',), ('S',)], 'B': [('b',), ()]})",
+     "['A', 'B']"
+    ],
+    [
+     "nullable({'S': [('A','B')], 'A': [()], 'B': [('A','A')]})",
+     "['A', 'B', 'S']"
+    ],
+    [
+     "nullable({'S': [('a',)]})",
+     "[]"
+    ],
+    [
+     "nullable({'S': [('X',)], 'X': [('Y',)], 'Y': [('Z',), ('y',)], 'Z': [()]})",
+     "['S', 'X', 'Y', 'Z']"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cfg-useful",
+   "title": {
+    "en": "Remove useless variables",
+    "es": "Quita las variables inútiles"
+   },
+   "prompt": {
+    "en": "Write `useful(g, start)` returning the sorted list of variables that are both generating (derive some terminal string) and reachable from `start` using only rules whose symbols are all generating terminals or variables. Grammars are dicts from a variable to a list of bodies; each body is a tuple of symbols, `()` is ε, and any symbol that is not a key is a terminal.",
+    "es": "Escribe `useful(g, start)` que devuelva la lista ordenada de variables que generan alguna cadena de terminales y que además son alcanzables desde `start` usando solo reglas cuyos símbolos son terminales o variables que generan. Las gramáticas son diccionarios de una variable a una lista de cuerpos; cada cuerpo es una tupla de símbolos, `()` es ε y cualquier símbolo que no sea una clave es un terminal."
+   },
+   "starter": "def useful(g, start):\n    # TODO: keeps every variable reachable from start\n    seen, todo = {start}, [start]\n    while todo:\n        for b in g[todo.pop()]:\n            for s in b:\n                if s in g and s not in seen:\n                    seen.add(s)\n                    todo.append(s)\n    return sorted(seen)\n",
+   "solution": "def useful(g, start):\n    gen, changed = set(), True\n    while changed:\n        changed = False\n        for h, bodies in g.items():\n            if h not in gen and any(all(s in gen or s not in g for s in b) for b in bodies):\n                gen.add(h)\n                changed = True\n    if start not in gen:\n        return []\n    seen, todo = {start}, [start]\n    while todo:\n        for b in g[todo.pop()]:\n            if all(s in gen or s not in g for s in b):\n                for s in b:\n                    if s in g and s not in seen:\n                        seen.add(s)\n                        todo.append(s)\n    return sorted(seen)\n",
+   "hint": {
+    "en": "First compute generating variables by a fixed point (terminals count as generating). Then search from `start`, but only through rules whose every symbol is a terminal or a generating variable. If `start` is not generating, nothing is useful.",
+    "es": "Primero calcula las variables que generan con un punto fijo (los terminales cuentan como que generan). Luego busca desde `start`, pero solo a través de reglas en las que cada símbolo es un terminal o una variable que genera. Si `start` no genera nada, ninguna variable es útil."
+   },
+   "tests": [
+    [
+     "useful({'S': [('A','B'), ('a',)], 'A': [('a','A')], 'B': [('b',)]}, 'S')",
+     "['S']"
+    ],
+    [
+     "useful({'S': [('a','S','b'), ('D',)], 'D': [('d',)], 'E': [('e',)]}, 'S')",
+     "['D', 'S']"
+    ],
+    [
+     "useful({'S': [('A',)], 'A': [('A','a')]}, 'S')",
+     "[]"
+    ],
+    [
+     "useful({'S': [('A','C')], 'A': [('a',)], 'C': [('c',)], 'X': [('S',)]}, 'S')",
+     "['A', 'C', 'S']"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cyk-trees",
+   "title": {
+    "en": "Count parse trees",
+    "es": "Cuenta árboles de derivación"
+   },
+   "prompt": {
+    "en": "Write `count_trees(g, start, w)` for a grammar in CNF (bodies are `(B, C)` with two variables or `(a,)` with one terminal) and a non-empty string `w`. Return the number of distinct parse trees of `w` from `start`, using CYK with counts.",
+    "es": "Escribe `count_trees(g, start, w)` para una gramática en FNC (los cuerpos son `(B, C)` con dos variables o `(a,)` con un terminal) y una cadena `w` no vacía. Devuelve el número de árboles de derivación distintos de `w` desde `start`, usando CYK con conteos."
+   },
+   "starter": "def count_trees(g, start, w):\n    # TODO: answers membership only (0 or 1)\n    n = len(w)\n    T = {}\n    for i, ch in enumerate(w):\n        T[(i, i + 1)] = {h for h, bs in g.items() if (ch,) in bs}\n    for span in range(2, n + 1):\n        for i in range(n - span + 1):\n            j = i + span\n            T[(i, j)] = {h for h, bs in g.items() for b in bs if len(b) == 2\n                         for k in range(i + 1, j) if b[0] in T[(i, k)] and b[1] in T[(k, j)]}\n    return int(start in T[(0, n)])\n",
+   "solution": "def count_trees(g, start, w):\n    n = len(w)\n    T = {}\n    for i, ch in enumerate(w):\n        T[(i, i + 1)] = {h: 1 for h, bs in g.items() if (ch,) in bs}\n    for span in range(2, n + 1):\n        for i in range(n - span + 1):\n            j = i + span\n            cell = {}\n            for k in range(i + 1, j):\n                for h, bs in g.items():\n                    for b in bs:\n                        if len(b) == 2 and b[0] in T[(i, k)] and b[1] in T[(k, j)]:\n                            cell[h] = cell.get(h, 0) + T[(i, k)][b[0]] * T[(k, j)][b[1]]\n            T[(i, j)] = cell\n    return T[(0, n)].get(start, 0)\n",
+   "hint": {
+    "en": "Make each cell a dict from variable to count. For a rule A → BC and a split point k, add count(B on the left part) × count(C on the right part) to A's count.",
+    "es": "Haz que cada celda sea un diccionario de variable a conteo. Para una regla A → BC y un punto de corte k, suma conteo(B en la parte izquierda) × conteo(C en la parte derecha) al conteo de A."
+   },
+   "tests": [
+    [
+     "count_trees({'E': [('E','P'), ('a',)], 'P': [('O','E')], 'O': [('+',)]}, 'E', 'a+a+a')",
+     "2"
+    ],
+    [
+     "count_trees({'E': [('E','P'), ('a',)], 'P': [('O','E')], 'O': [('+',)]}, 'E', 'a+a+a+a+a')",
+     "14"
+    ],
+    [
+     "count_trees({'S': [('I','S'), ('I','R'), ('x',)], 'R': [('S','Q')], 'Q': [('E','S')], 'I': [('i',)], 'E': [('e',)]}, 'S', 'iixex')",
+     "2"
+    ],
+    [
+     "count_trees({'S': [('A','B')], 'A': [('a',)], 'B': [('b',)]}, 'S', 'ba')",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cfg-words",
+   "title": {
+    "en": "All short strings of a grammar",
+    "es": "Todas las cadenas cortas de una gramática"
+   },
+   "prompt": {
+    "en": "Write `words(g, start, n)` that returns all terminal strings of length at most `n` derivable from `start`, sorted by length and then alphabetically. Grammars are dicts from a variable to a list of bodies; each body is a tuple of symbols, `()` is ε, and any symbol that is not a key is a terminal. Use a fixed point over sets of strings per variable, discarding anything longer than `n`.",
+    "es": "Escribe `words(g, start, n)` que devuelva todas las cadenas de terminales de longitud a lo sumo `n` derivables desde `start`, ordenadas por longitud y luego alfabéticamente. Las gramáticas son diccionarios de una variable a una lista de cuerpos; cada cuerpo es una tupla de símbolos, `()` es ε y cualquier símbolo que no sea una clave es un terminal. Usa un punto fijo sobre conjuntos de cadenas por variable, descartando todo lo que mida más de `n`."
+   },
+   "starter": "def words(g, start, n):\n    # TODO: only one round of expansion\n    out = set()\n    for b in g[start]:\n        if all(s not in g for s in b):\n            out.add(''.join(b))\n    return sorted(out, key=lambda w: (len(w), w))\n",
+   "solution": "from itertools import product\n\ndef words(g, start, n):\n    L = {h: set() for h in g}\n    changed = True\n    while changed:\n        changed = False\n        for h, bodies in g.items():\n            for b in bodies:\n                for combo in product(*[L[s] if s in g else {s} for s in b]):\n                    w = ''.join(combo)\n                    if len(w) <= n and w not in L[h]:\n                        L[h].add(w)\n                        changed = True\n    return sorted(L[start], key=lambda w: (len(w), w))\n",
+   "hint": {
+    "en": "Keep a set of strings for each variable. Repeatedly combine the current sets along each body with `itertools.product` (a terminal stands for itself) and add new strings of length at most `n` until a full pass adds nothing.",
+    "es": "Guarda un conjunto de cadenas por variable. Combina una y otra vez los conjuntos actuales a lo largo de cada cuerpo con `itertools.product` (un terminal se representa a sí mismo) y agrega las cadenas nuevas de longitud a lo sumo `n` hasta que una pasada completa no agregue nada."
+   },
+   "tests": [
+    [
+     "words({'S': [('a','S','b'), ()]}, 'S', 6)",
+     "['', 'ab', 'aabb', 'aaabbb']"
+    ],
+    [
+     "words({'S': [('S','S'), ('(','S',')'), ()]}, 'S', 4)",
+     "['', '()', '(())', '()()']"
+    ],
+    [
+     "words({'S': [('A','b')], 'A': [('a','A'), ()]}, 'S', 3)",
+     "['b', 'ab', 'aab']"
+    ],
+    [
+     "words({'S': [('a',), ('S','S')]}, 'S', 3)",
+     "['a', 'aa', 'aaa']"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cfl-meet-regular",
+   "title": {
+    "en": "Does a CFG meet a regular language?",
+    "es": "¿Una GLC se cruza con un lenguaje regular?"
+   },
+   "prompt": {
+    "en": "Write `meets(g, start, delta, q0, accepting, states)` for a CNF grammar `g` (bodies `(B, C)` or `(a,)`) and a total DFA. Return `True` when some string is both generated from `start` and accepted by the DFA. Use the triple construction: (p, A, q) is generating when A → a with `delta[(p, a)] == q`, or A → BC with (p, B, r) and (r, C, q) generating for some r.",
+    "es": "Escribe `meets(g, start, delta, q0, accepting, states)` para una gramática `g` en FNC (cuerpos `(B, C)` o `(a,)`) y un AFD total. Devuelve `True` cuando alguna cadena es generada desde `start` y aceptada por el AFD. Usa la construcción de triples: (p, A, q) genera algo cuando A → a con `delta[(p, a)] == q`, o A → BC con (p, B, r) y (r, C, q) generando algo para algún r."
+   },
+   "starter": "def meets(g, start, delta, q0, accepting, states):\n    # TODO: ignores the DFA completely\n    return True\n",
+   "solution": "def meets(g, start, delta, q0, accepting, states):\n    gen, changed = set(), True\n    while changed:\n        changed = False\n        for A, bodies in g.items():\n            for p in states:\n                for q in states:\n                    if (p, A, q) in gen:\n                        continue\n                    for b in bodies:\n                        if (len(b) == 1 and delta[(p, b[0])] == q) or \\\n                           (len(b) == 2 and any((p, b[0], r) in gen and (r, b[1], q) in gen for r in states)):\n                            gen.add((p, A, q))\n                            changed = True\n                            break\n    return any((q0, start, f) in gen for f in accepting)\n",
+   "hint": {
+    "en": "Compute the set of generating triples by a fixed point over all (p, A, q). At the end, the intersection is non-empty exactly when (q0, start, f) is generating for some accepting f.",
+    "es": "Calcula el conjunto de triples que generan algo con un punto fijo sobre todos los (p, A, q). Al final, la intersección no es vacía exactamente cuando (q0, start, f) genera algo para algún f de aceptación."
+   },
+   "tests": [
+    [
+     "meets({'S': [('A','T'), ('A','B')], 'T': [('S','B')], 'A': [('a',)], 'B': [('b',)]}, 'S', {(0,'a'):1,(1,'a'):0,(0,'b'):0,(1,'b'):1}, 0, {0}, [0, 1])",
+     "True"
+    ],
+    [
+     "meets({'S': [('A','T'), ('A','B')], 'T': [('S','B')], 'A': [('a',)], 'B': [('b',)]}, 'S', {(0,'a'):0,(0,'b'):1,(1,'a'):2,(1,'b'):1,(2,'a'):2,(2,'b'):2}, 0, {0}, [0, 1, 2])",
+     "False"
+    ],
+    [
+     "meets({'S': [('A','T'), ('A','B')], 'T': [('S','B')], 'A': [('a',)], 'B': [('b',)]}, 'S', {(0,'a'):1,(1,'a'):2,(2,'a'):2,(0,'b'):0,(1,'b'):1,(2,'b'):2}, 0, {1}, [0, 1, 2])",
+     "True"
+    ],
+    [
+     "meets({'S': [('A','A')], 'A': [('a',)]}, 'S', {(0,'a'):1,(1,'a'):2,(2,'a'):2}, 0, {1}, [0, 1, 2])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cfg-infinite",
+   "title": {
+    "en": "Finite or infinite grammar?",
+    "es": "¿Gramática finita o infinita?"
+   },
+   "prompt": {
+    "en": "Write `is_infinite(g, start)` for a grammar with no ε-rules and no useless variables. Return `True` when the language is infinite: some rule A → … B … with at least two symbols has B able to derive a form containing A again (follow any rule, including unit rules, to get back).",
+    "es": "Escribe `is_infinite(g, start)` para una gramática sin reglas ε y sin variables inútiles. Devuelve `True` cuando el lenguaje es infinito: alguna regla A → … B … con al menos dos símbolos tiene a B capaz de derivar una forma que vuelve a contener a A (sigue cualquier regla, incluidas las unitarias, para volver)."
+   },
+   "starter": "def is_infinite(g, start):\n    # TODO: only catches direct self-recursion\n    return any(h in b for h, bodies in g.items() for b in bodies if len(b) > 1)\n",
+   "solution": "def is_infinite(g, start):\n    edges = {h: {s for b in bodies for s in b if s in g} for h, bodies in g.items()}\n    def reaches(src, dst):\n        seen, todo = {src}, [src]\n        while todo:\n            u = todo.pop()\n            if u == dst:\n                return True\n            for v in edges[u] - seen:\n                seen.add(v)\n                todo.append(v)\n        return False\n    for h, bodies in g.items():\n        for b in bodies:\n            if len(b) > 1:\n                for s in b:\n                    if s in g and reaches(s, h):\n                        return True\n    return False\n",
+   "hint": {
+    "en": "Build a graph with an edge A → B whenever B occurs in a body of A. The language is infinite iff some 'growing' edge (from a body of length at least 2) lies on a cycle, i.e. its target reaches its source.",
+    "es": "Construye un grafo con una arista A → B cada vez que B aparece en un cuerpo de A. El lenguaje es infinito si y solo si alguna arista «que crece» (de un cuerpo de longitud al menos 2) está en un ciclo, es decir, su destino llega de vuelta a su origen."
+   },
+   "tests": [
+    [
+     "is_infinite({'S': [('A','B')], 'A': [('a',), ('a','a')], 'B': [('b',)]}, 'S')",
+     "False"
+    ],
+    [
+     "is_infinite({'S': [('a','S','b'), ('a','b')]}, 'S')",
+     "True"
+    ],
+    [
+     "is_infinite({'S': [('A',)], 'A': [('B',), ('a',)], 'B': [('A',), ('b','A')]}, 'S')",
+     "True"
+    ],
+    [
+     "is_infinite({'S': [('A',)], 'A': [('B',), ('a',)], 'B': [('A',), ('b',)]}, 'S')",
+     "False"
+    ]
+   ]
+  }
+ ],
+ "toc-turing-reductions": [
+  {
+   "id": "toc-counter-machine",
+   "title": {
+    "en": "Run a counter machine",
+    "es": "Ejecuta una máquina de contadores"
+   },
+   "prompt": {
+    "en": "Write `run_counters(program, regs)`. The program is a list of instructions: `('inc', r, nxt)` adds 1 to register `r` and jumps to `nxt`; `('dec', r, nxt, zero)` subtracts 1 and jumps to `nxt` if `r > 0`, otherwise jumps to `zero`; `('halt',)` stops. Start at instruction 0 and return a new dict with the final register values.",
+    "es": "Escribe `run_counters(program, regs)`. El programa es una lista de instrucciones: `('inc', r, nxt)` suma 1 al registro `r` y salta a `nxt`; `('dec', r, nxt, zero)` resta 1 y salta a `nxt` si `r > 0`, y si no salta a `zero`; `('halt',)` se detiene. Empieza en la instrucción 0 y devuelve un diccionario nuevo con los valores finales de los registros."
+   },
+   "starter": "def run_counters(program, regs):\n    # TODO: only runs the first instruction\n    regs = dict(regs)\n    ins = program[0]\n    if ins[0] == 'inc':\n        regs[ins[1]] += 1\n    return regs\n",
+   "solution": "def run_counters(program, regs):\n    regs, pc = dict(regs), 0\n    while program[pc][0] != 'halt':\n        ins = program[pc]\n        if ins[0] == 'inc':\n            regs[ins[1]] += 1\n            pc = ins[2]\n        elif regs[ins[1]] > 0:\n            regs[ins[1]] -= 1\n            pc = ins[2]\n        else:\n            pc = ins[3]\n    return regs\n",
+   "hint": {
+    "en": "Keep a program counter `pc` and loop until the instruction is `('halt',)`. For `dec`, test the register before subtracting: a zero register is left unchanged and control goes to the fourth field.",
+    "es": "Mantén un contador de programa `pc` y repite hasta que la instrucción sea `('halt',)`. En `dec`, revisa el registro antes de restar: un registro en cero no cambia y el control va al cuarto campo."
+   },
+   "tests": [
+    [
+     "run_counters([('dec','a',1,2), ('inc','b',0), ('halt',)], {'a': 3, 'b': 0})",
+     "{'a': 0, 'b': 3}"
+    ],
+    [
+     "run_counters([('halt',)], {'a': 5})",
+     "{'a': 5}"
+    ],
+    [
+     "run_counters([('dec','a',1,6), ('dec','b',2,4), ('inc','c',3), ('inc','t',1), ('dec','t',5,0), ('inc','b',4), ('halt',)], {'a': 3, 'b': 4, 'c': 0, 't': 0})['c']",
+     "12"
+    ],
+    [
+     "run_counters([('inc','x',1), ('inc','x',2), ('dec','x',3,4), ('dec','x',2,4), ('halt',)], {'x': 0})",
+     "{'x': 0}"
+    ]
+   ]
+  },
+  {
+   "id": "toc-counter-double",
+   "title": {
+    "en": "Program a doubling machine",
+    "es": "Programa una máquina que duplica"
+   },
+   "prompt": {
+    "en": "A runner `run(program, regs)` for counter machines is provided (same instruction format as before). Set `DOUBLE` to a program that, started with `a = n` and `b = 0`, halts with `b = 2n` (any value of `a` at the end is fine). Only `inc`, `dec` and `halt` are available.",
+    "es": "Se da un ejecutor `run(program, regs)` para máquinas de contadores (mismo formato de instrucciones que antes). Asigna a `DOUBLE` un programa que, iniciado con `a = n` y `b = 0`, se detenga con `b = 2n` (no importa el valor final de `a`). Solo están disponibles `inc`, `dec` y `halt`."
+   },
+   "starter": "def run(program, regs):\n    regs, pc = dict(regs), 0\n    while program[pc][0] != 'halt':\n        ins = program[pc]\n        if ins[0] == 'inc':\n            regs[ins[1]] += 1\n            pc = ins[2]\n        elif regs[ins[1]] > 0:\n            regs[ins[1]] -= 1\n            pc = ins[2]\n        else:\n            pc = ins[3]\n    return regs\n\n# TODO: this only copies a into b\nDOUBLE = [('dec', 'a', 1, 2), ('inc', 'b', 0), ('halt',)]\n",
+   "solution": "def run(program, regs):\n    regs, pc = dict(regs), 0\n    while program[pc][0] != 'halt':\n        ins = program[pc]\n        if ins[0] == 'inc':\n            regs[ins[1]] += 1\n            pc = ins[2]\n        elif regs[ins[1]] > 0:\n            regs[ins[1]] -= 1\n            pc = ins[2]\n        else:\n            pc = ins[3]\n    return regs\n\nDOUBLE = [('dec', 'a', 1, 3), ('inc', 'b', 2), ('inc', 'b', 0), ('halt',)]\n",
+   "hint": {
+    "en": "Loop: decrement `a`; if it was positive, increment `b` twice and go back to the start; when `a` is zero, halt.",
+    "es": "Bucle: decrementa `a`; si era positivo, incrementa `b` dos veces y vuelve al inicio; cuando `a` sea cero, detente."
+   },
+   "tests": [
+    [
+     "run(DOUBLE, {'a': 0, 'b': 0})['b']",
+     "0"
+    ],
+    [
+     "run(DOUBLE, {'a': 1, 'b': 0})['b']",
+     "2"
+    ],
+    [
+     "run(DOUBLE, {'a': 7, 'b': 0})['b']",
+     "14"
+    ],
+    [
+     "all(op[0] in ('inc', 'dec', 'halt') for op in DOUBLE)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-pcp-bfs",
+   "title": {
+    "en": "Shortest PCP solution",
+    "es": "Solución más corta de PCP"
+   },
+   "prompt": {
+    "en": "Write `solve_pcp(dominoes, max_len)` that returns a shortest solution as a list of 1-based indices (among solutions of that length, the first in lexicographic order of indices), or `None` if there is none with at most `max_len` dominoes. `dominoes` is a list of `(top, bottom)` strings.",
+    "es": "Escribe `solve_pcp(dominoes, max_len)` que devuelva una solución de longitud mínima como lista de índices que empiezan en 1 (entre las soluciones de esa longitud, la primera en orden lexicográfico de índices), o `None` si no hay ninguna con a lo sumo `max_len` fichas. `dominoes` es una lista de cadenas `(arriba, abajo)`."
+   },
+   "starter": "def solve_pcp(dominoes, max_len):\n    # TODO: only tries single dominoes\n    for i, (t, b) in enumerate(dominoes):\n        if t == b:\n            return [i + 1]\n    return None\n",
+   "solution": "def solve_pcp(dominoes, max_len):\n    level = [([], '', '')]\n    for _ in range(max_len):\n        nxt = []\n        for seq, top, bot in level:\n            for i, (t, b) in enumerate(dominoes):\n                T, Bt = top + t, bot + b\n                if T == Bt:\n                    return seq + [i + 1]\n                if T.startswith(Bt) or Bt.startswith(T):\n                    nxt.append((seq + [i + 1], T, Bt))\n        level = nxt\n    return None\n",
+   "hint": {
+    "en": "Search level by level: level k holds every index sequence of length k whose rows are still prefix-compatible. Extend in index order and return the first sequence whose two rows are equal.",
+    "es": "Busca nivel por nivel: el nivel k contiene toda secuencia de índices de longitud k cuyas filas siguen siendo compatibles como prefijos. Extiende en orden de índices y devuelve la primera secuencia cuyas dos filas sean iguales."
+   },
+   "tests": [
+    [
+     "solve_pcp([('b','ca'), ('a','ab'), ('ca','a'), ('abc','c')], 6)",
+     "[2, 1, 3, 2, 4]"
+    ],
+    [
+     "solve_pcp([('1','101'), ('10','00'), ('011','11')], 6)",
+     "[1, 3, 2, 3]"
+    ],
+    [
+     "solve_pcp([('ab','a'), ('ba','b')], 6)",
+     "None"
+    ],
+    [
+     "solve_pcp([('a','a')], 3)",
+     "[1]"
+    ]
+   ]
+  },
+  {
+   "id": "toc-lba-decide",
+   "title": {
+    "en": "Decide acceptance for an LBA",
+    "es": "Decide la aceptación de un ALA"
+   },
+   "prompt": {
+    "en": "Write `decide_lba(delta, word, start, accept, n_states, n_symbols)`. The tape is `['<'] + list(word) + ['>']` with the head on cell 1; `delta[(state, symbol)] = (new_state, write, move)` with move in {-1, 0, +1}. Run for at most `n_states * (len(word) + 2) * n_symbols ** len(word)` steps: return `True` if the state becomes `accept`, `False` if the bound is reached first (the machine is looping) or no rule applies.",
+    "es": "Escribe `decide_lba(delta, word, start, accept, n_states, n_symbols)`. La cinta es `['<'] + list(word) + ['>']` con el cabezal en la celda 1; `delta[(estado, símbolo)] = (nuevo_estado, escribir, mover)` con mover en {-1, 0, +1}. Ejecuta a lo sumo `n_states * (len(word) + 2) * n_symbols ** len(word)` pasos: devuelve `True` si el estado se vuelve `accept`, y `False` si se alcanza primero la cota (la máquina cicla) o si ninguna regla se aplica."
+   },
+   "starter": "def decide_lba(delta, word, start, accept, n_states, n_symbols):\n    # TODO: gives up after 10 steps and guesses 'accept'\n    tape, state, head = ['<'] + list(word) + ['>'], start, 1\n    for _ in range(10):\n        if state == accept:\n            return True\n        if (state, tape[head]) not in delta:\n            return False\n        state, tape[head], move = delta[(state, tape[head])]\n        head += move\n    return True\n",
+   "solution": "def decide_lba(delta, word, start, accept, n_states, n_symbols):\n    tape, state, head = ['<'] + list(word) + ['>'], start, 1\n    bound = n_states * (len(word) + 2) * n_symbols ** len(word)\n    for _ in range(bound + 1):\n        if state == accept:\n            return True\n        if (state, tape[head]) not in delta:\n            return False\n        state, tape[head], move = delta[(state, tape[head])]\n        head += move\n    return False\n",
+   "hint": {
+    "en": "Compute the bound first and use a `for` loop with that many iterations instead of `while`. Check for acceptance at the top of each iteration, so a machine that accepts on its last allowed step is still accepted.",
+    "es": "Calcula primero la cota y usa un bucle `for` con esa cantidad de iteraciones en lugar de `while`. Revisa la aceptación al comienzo de cada iteración, para que una máquina que acepta en su último paso permitido igual sea aceptada."
+   },
+   "tests": [
+    [
+     "decide_lba({('s','a'):('s','a',1), ('s','>'):('y','>',0), ('s','b'):('l','b',-1), ('l','a'):('l','a',-1), ('l','b'):('l','b',-1), ('l','<'):('r','<',1), ('r','a'):('r','a',1), ('r','b'):('r','b',1), ('r','>'):('l','>',-1)}, 'aaa', 's', 'y', 4, 2)",
+     "True"
+    ],
+    [
+     "decide_lba({('s','a'):('s','a',1), ('s','>'):('y','>',0), ('s','b'):('l','b',-1), ('l','a'):('l','a',-1), ('l','b'):('l','b',-1), ('l','<'):('r','<',1), ('r','a'):('r','a',1), ('r','b'):('r','b',1), ('r','>'):('l','>',-1)}, 'aab', 's', 'y', 4, 2)",
+     "False"
+    ],
+    [
+     "decide_lba({('s','0'):('s','1',1), ('s','1'):('s','0',1), ('s','>'):('y','>',0)}, '0110', 's', 'y', 2, 2)",
+     "True"
+    ],
+    [
+     "decide_lba({('s','0'):('s','0',0)}, '0', 's', 'y', 2, 2)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "toc-reduce-regular",
+   "title": {
+    "en": "A reduction to REGULAR_TM",
+    "es": "Una reducción a REGULAR_TM"
+   },
+   "prompt": {
+    "en": "Machines are Python functions from strings to `True`/`False`. Write `make_m2(M, w)` returning a new machine `M2` such that `M2(x)` accepts every x of the form 0ⁿ1ⁿ (n ≥ 0) and, for any other x, answers `M(w)`. Then L(M2) is Σ* (regular) if M accepts w, and {0ⁿ1ⁿ} (not regular) otherwise, so A_TM ≤m REGULAR_TM.",
+    "es": "Las máquinas son funciones de Python de cadenas a `True`/`False`. Escribe `make_m2(M, w)` que devuelva una máquina nueva `M2` tal que `M2(x)` acepte toda x de la forma 0ⁿ1ⁿ (n ≥ 0) y, para cualquier otra x, responda `M(w)`. Entonces L(M2) es Σ* (regular) si M acepta w, y {0ⁿ1ⁿ} (no regular) en caso contrario, así que A_TM ≤m REGULAR_TM."
+   },
+   "starter": "def make_m2(M, w):\n    # TODO: runs M on x instead of on w\n    def M2(x):\n        return M(x)\n    return M2\n",
+   "solution": "def make_m2(M, w):\n    def M2(x):\n        n = len(x) // 2\n        if x == '0' * n + '1' * n:\n            return True\n        return M(w)\n    return M2\n",
+   "hint": {
+    "en": "Inside `M2`, first test whether `x` equals `'0' * n + '1' * n` with `n = len(x) // 2`; if so accept. Otherwise ignore `x` and return `M(w)` for the fixed `w` captured by the closure.",
+    "es": "Dentro de `M2`, primero revisa si `x` es igual a `'0' * n + '1' * n` con `n = len(x) // 2`; si es así, acepta. Si no, ignora `x` y devuelve `M(w)` para la `w` fija que captura el closure."
+   },
+   "tests": [
+    [
+     "make_m2(lambda s: s == 'yes', 'yes')('10')",
+     "True"
+    ],
+    [
+     "make_m2(lambda s: s == 'yes', 'no')('10')",
+     "False"
+    ],
+    [
+     "make_m2(lambda s: s == 'yes', 'no')('0011')",
+     "True"
+    ],
+    [
+     "make_m2(lambda s: s == 'yes', 'no')('')",
+     "True"
+    ],
+    [
+     "[make_m2(lambda s: len(s) % 2 == 0, 'ab')(x) for x in ['1', '01', '011']]",
+     "[True, True, True]"
+    ]
+   ]
+  },
+  {
+   "id": "toc-self-program",
+   "title": {
+    "en": "A program that knows itself",
+    "es": "Un programa que se conoce a sí mismo"
+   },
+   "prompt": {
+    "en": "Set `PROGRAM` to the text of a one-line Python program such that executing it assigns its own complete text to the variable `me`. The test runs `exec(PROGRAM, ns)` and compares `ns['me']` with `PROGRAM`. The program may not read the variable `PROGRAM` or any file.",
+    "es": "Asigna a `PROGRAM` el texto de un programa de Python de una línea tal que, al ejecutarlo, asigne su propio texto completo a la variable `me`. La prueba ejecuta `exec(PROGRAM, ns)` y compara `ns['me']` con `PROGRAM`. El programa no puede leer la variable `PROGRAM` ni ningún archivo."
+   },
+   "starter": "# TODO: me should equal the whole program text\nPROGRAM = \"me = 'me = ...'\"\n\ndef check():\n    ns = {}\n    exec(PROGRAM, ns)\n    return ns.get('me') == PROGRAM\n",
+   "solution": "T = 'me = {0!r}.format({0!r})'\nPROGRAM = T.format(T)\n\ndef check():\n    ns = {}\n    exec(PROGRAM, ns)\n    return ns.get('me') == PROGRAM\n",
+   "hint": {
+    "en": "Use a template string T containing a placeholder for its own `repr`: `T = 'me = {0!r}.format({0!r})'`. Then `T.format(T)` is a program that rebuilds exactly that text when run.",
+    "es": "Usa una plantilla T que contenga un lugar para su propio `repr`: `T = 'me = {0!r}.format({0!r})'`. Entonces `T.format(T)` es un programa que, al ejecutarse, reconstruye exactamente ese texto."
+   },
+   "tests": [
+    [
+     "check()",
+     "True"
+    ],
+    [
+     "'PROGRAM' not in PROGRAM and 'open(' not in PROGRAM",
+     "True"
+    ],
+    [
+     "PROGRAM.count(chr(10))",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "toc-np-completeness": [
+  {
+   "id": "toc-subset-sum-dp",
+   "title": {
+    "en": "Pseudo-polynomial subset sum",
+    "es": "Subset sum pseudopolinomial"
+   },
+   "prompt": {
+    "en": "Write `subset_sum(nums, target)` for non-negative integers. Return `True` when some subset (each number used at most once, the empty subset allowed) sums exactly to `target`. Use a set of reachable sums, never larger than `target`.",
+    "es": "Escribe `subset_sum(nums, target)` para enteros no negativos. Devuelve `True` cuando algún subconjunto (cada número usado a lo sumo una vez, se permite el subconjunto vacío) suma exactamente `target`. Usa un conjunto de sumas alcanzables, nunca mayores que `target`."
+   },
+   "starter": "def subset_sum(nums, target):\n    # TODO: greedy, takes numbers while they fit\n    total = 0\n    for x in sorted(nums, reverse=True):\n        if total + x <= target:\n            total += x\n    return total == target\n",
+   "solution": "def subset_sum(nums, target):\n    reach = {0}\n    for x in nums:\n        reach |= {s + x for s in reach if s + x <= target}\n    return target in reach\n",
+   "hint": {
+    "en": "Start with `{0}`. For each number x, add `s + x` for every reachable `s` (building the new sums from the old set, so x is used at most once) and drop sums above the target.",
+    "es": "Empieza con `{0}`. Para cada número x, agrega `s + x` para cada `s` alcanzable (construyendo las sumas nuevas a partir del conjunto anterior, para usar x a lo sumo una vez) y descarta las sumas mayores que el objetivo."
+   },
+   "tests": [
+    [
+     "subset_sum([8, 6, 5], 11)",
+     "True"
+    ],
+    [
+     "subset_sum([3, 34, 4, 12, 5, 2], 30)",
+     "False"
+    ],
+    [
+     "subset_sum([7, 7], 14)",
+     "True"
+    ],
+    [
+     "subset_sum([5], 10)",
+     "False"
+    ],
+    [
+     "subset_sum([], 0)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-sat-to-subset",
+   "title": {
+    "en": "Build the SUBSET-SUM instance",
+    "es": "Construye la instancia de SUBSET-SUM"
+   },
+   "prompt": {
+    "en": "Write `reduce_3sat(clauses, n)` for clauses given as tuples of non-zero ints (k means x_k, −k means ¬x_k). Return `(numbers, target)`: numbers are base-10 integers with n variable digits followed by m clause digits, listed as y1, z1, …, yn, zn, then g1, h1, …, gm, hm. y_i has a 1 in column i and a 1 in each clause column containing x_i; z_i likewise for ¬x_i; g_j and h_j have a 1 in clause column j. The target is n ones followed by m threes.",
+    "es": "Escribe `reduce_3sat(clauses, n)` para cláusulas dadas como tuplas de enteros distintos de cero (k significa x_k, −k significa ¬x_k). Devuelve `(numbers, target)`: los números son enteros en base 10 con n dígitos de variable seguidos de m dígitos de cláusula, en el orden y1, z1, …, yn, zn y luego g1, h1, …, gm, hm. y_i tiene un 1 en la columna i y un 1 en cada columna de cláusula que contiene x_i; z_i igual para ¬x_i; g_j y h_j tienen un 1 en la columna de cláusula j. El objetivo es n unos seguidos de m treses."
+   },
+   "starter": "def reduce_3sat(clauses, n):\n    # TODO: clause columns are missing\n    numbers = []\n    for i in range(n):\n        digit = 10 ** (n - 1 - i)\n        numbers += [digit, digit]\n    return numbers, int('1' * n)\n",
+   "solution": "def reduce_3sat(clauses, n):\n    m = len(clauses)\n    def num(var_col, clause_cols):\n        digits = [0] * (n + m)\n        if var_col is not None:\n            digits[var_col] = 1\n        for c in clause_cols:\n            digits[n + c] += 1\n        return int(''.join(map(str, digits)))\n    numbers = []\n    for i in range(1, n + 1):\n        numbers.append(num(i - 1, [c for c, cl in enumerate(clauses) if i in cl]))\n        numbers.append(num(i - 1, [c for c, cl in enumerate(clauses) if -i in cl]))\n    for c in range(m):\n        numbers += [num(None, [c]), num(None, [c])]\n    return numbers, int('1' * n + '3' * m)\n",
+   "hint": {
+    "en": "Build each number as a list of n + m digits and join it into a string before converting with `int`. Column index n + j is clause j (0-based). A clause that contains a literal twice still adds just 1 to that column.",
+    "es": "Construye cada número como una lista de n + m dígitos y únela en una cadena antes de convertirla con `int`. El índice de columna n + j es la cláusula j (desde 0). Una cláusula que contiene un literal dos veces igual suma solo 1 a esa columna."
+   },
+   "tests": [
+    [
+     "reduce_3sat([(1, 2, -3)], 3)",
+     "([1001, 1000, 101, 100, 10, 11, 1, 1], 1113)"
+    ],
+    [
+     "reduce_3sat([(1, 2, -3), (-1, 2, 3)], 3)[1]",
+     "11133"
+    ],
+    [
+     "reduce_3sat([(1, 2, -3), (-1, 2, 3)], 3)[0][:2]",
+     "[10010, 10001]"
+    ],
+    [
+     "len(reduce_3sat([(1, -2, 3), (2, 3, -4), (-1, -3, 4)], 4)[0])",
+     "14"
+    ]
+   ]
+  },
+  {
+   "id": "toc-max3sat-greedy",
+   "title": {
+    "en": "7/8 by conditional expectations",
+    "es": "7/8 por esperanzas condicionales"
+   },
+   "prompt": {
+    "en": "Write `derandomise(clauses, n)` returning a dict {1: bool, …, n: bool}. Fix x1, x2, …, xn in order; for each, compute the expected number of satisfied clauses (unassigned variables are fair coins, use `fractions.Fraction`) with the variable set to True and to False, and keep True when it is at least as good.",
+    "es": "Escribe `derandomise(clauses, n)` que devuelva un diccionario {1: bool, …, n: bool}. Fija x1, x2, …, xn en orden; para cada una, calcula el número esperado de cláusulas satisfechas (las variables sin asignar son monedas justas, usa `fractions.Fraction`) con la variable en True y en False, y quédate con True cuando sea al menos igual de bueno."
+   },
+   "starter": "def derandomise(clauses, n):\n    # TODO: ignores the clauses\n    return {i: True for i in range(1, n + 1)}\n",
+   "solution": "from fractions import Fraction\n\ndef derandomise(clauses, n):\n    def expected(a):\n        total = Fraction(0)\n        for cl in clauses:\n            if any(abs(l) in a and a[abs(l)] == (l > 0) for l in cl):\n                total += 1\n            else:\n                free = len({abs(l) for l in cl if abs(l) not in a})\n                total += 1 - Fraction(1, 2 ** free)\n        return total\n    a = {}\n    for v in range(1, n + 1):\n        a[v] = expected({**a, v: True}) >= expected({**a, v: False})\n    return a\n",
+   "hint": {
+    "en": "A clause already satisfied counts 1. Otherwise it fails only if all its free variables (count distinct ones) come out wrong, so it counts 1 − 1/2^free (0 when nothing is free).",
+    "es": "Una cláusula ya satisfecha cuenta 1. Si no, falla solo si todas sus variables libres (cuenta las distintas) salen mal, así que cuenta 1 − 1/2^libres (0 cuando no queda ninguna libre)."
+   },
+   "tests": [
+    [
+     "derandomise([(-1, -2, -3)], 3)",
+     "{1: False, 2: True, 3: True}"
+    ],
+    [
+     "derandomise([(1, 2, 3), (-1, 2, 3)], 3)",
+     "{1: True, 2: True, 3: True}"
+    ],
+    [
+     "derandomise([(-1, -1, -1), (-2, 3, 3)], 3)",
+     "{1: False, 2: False, 3: True}"
+    ],
+    [
+     "sum(any(derandomise([(1,2,3),(-1,2,4),(1,-3,-4),(-2,-3,4),(2,3,-4),(-1,-2,-3),(1,-2,4),(-1,3,-4)], 4)[abs(l)] == (l > 0) for l in c) for c in [(1,2,3),(-1,2,4),(1,-3,-4),(-2,-3,4),(2,3,-4),(-1,-2,-3),(1,-2,4),(-1,3,-4)]) >= 7",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-buss-kernel",
+   "title": {
+    "en": "Buss's kernel for vertex cover",
+    "es": "El núcleo de Buss para cobertura de vértices"
+   },
+   "prompt": {
+    "en": "Write `kernel(edges, k)` for a list of undirected edges (pairs). Repeatedly take the alphabetically smallest vertex with degree greater than the current k, put it in `forced`, delete its edges and decrease k; return `None` if k drops below 0. Afterwards return `None` if more than k² edges remain, else `(forced, remaining_edges_sorted, k)` with edges as sorted tuples.",
+    "es": "Escribe `kernel(edges, k)` para una lista de aristas no dirigidas (pares). Toma repetidamente el vértice alfabéticamente menor con grado mayor que el k actual, ponlo en `forced`, borra sus aristas y disminuye k; devuelve `None` si k queda por debajo de 0. Después devuelve `None` si quedan más de k² aristas, y si no `(forced, aristas_restantes_ordenadas, k)` con las aristas como tuplas ordenadas."
+   },
+   "starter": "def kernel(edges, k):\n    # TODO: never applies the high-degree rule\n    edges = sorted(tuple(sorted(e)) for e in edges)\n    return None if len(edges) > k * k else ([], edges, k)\n",
+   "solution": "def kernel(edges, k):\n    edges = {tuple(sorted(e)) for e in edges}\n    forced = []\n    while True:\n        deg = {}\n        for u, v in edges:\n            deg[u] = deg.get(u, 0) + 1\n            deg[v] = deg.get(v, 0) + 1\n        high = sorted(u for u, d in deg.items() if d > k)\n        if not high:\n            break\n        forced.append(high[0])\n        edges = {e for e in edges if high[0] not in e}\n        k -= 1\n        if k < 0:\n            return None\n    if len(edges) > k * k:\n        return None\n    return forced, sorted(edges), k\n",
+   "hint": {
+    "en": "Recompute degrees after every deletion, since removing a vertex lowers its neighbours' degrees while k also drops. Normalise each edge with `tuple(sorted(e))` so (b, a) and (a, b) are the same.",
+    "es": "Recalcula los grados después de cada borrado, porque quitar un vértice baja el grado de sus vecinos mientras k también baja. Normaliza cada arista con `tuple(sorted(e))` para que (b, a) y (a, b) sean la misma."
+   },
+   "tests": [
+    [
+     "kernel([('h', 'a'), ('h', 'b'), ('h', 'c'), ('x', 'y')], 2)",
+     "(['h'], [('x', 'y')], 1)"
+    ],
+    [
+     "kernel([('a', 'b'), ('b', 'c'), ('c', 'a')], 2)",
+     "([], [('a', 'b'), ('a', 'c'), ('b', 'c')], 2)"
+    ],
+    [
+     "kernel([('a', 'b'), ('c', 'd'), ('e', 'f')], 1)",
+     "None"
+    ],
+    [
+     "kernel([('h', str(i)) for i in range(5)] + [('g', str(i)) for i in range(5)], 1)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "toc-tqbf-eval",
+   "title": {
+    "en": "Evaluate a quantified formula",
+    "es": "Evalúa una fórmula cuantificada"
+   },
+   "prompt": {
+    "en": "Write `tqbf(prefix, matrix)`. `prefix` is a list of pairs like `('A', 'x')` (for all) or `('E', 'y')` (exists); `matrix` is a Python function taking a dict of variable values and returning a bool. Return the truth value of the whole formula, trying False before True for each variable.",
+    "es": "Escribe `tqbf(prefix, matrix)`. `prefix` es una lista de pares como `('A', 'x')` (para todo) o `('E', 'y')` (existe); `matrix` es una función de Python que recibe un diccionario de valores de variables y devuelve un booleano. Devuelve el valor de verdad de toda la fórmula, probando False antes que True para cada variable."
+   },
+   "starter": "def tqbf(prefix, matrix):\n    # TODO: treats every quantifier as 'exists'\n    from itertools import product\n    names = [v for _, v in prefix]\n    return any(matrix(dict(zip(names, vals))) for vals in product([False, True], repeat=len(names)))\n",
+   "solution": "def tqbf(prefix, matrix, a=None):\n    a = a or {}\n    if not prefix:\n        return matrix(a)\n    (q, x), rest = prefix[0], prefix[1:]\n    results = (tqbf(rest, matrix, {**a, x: v}) for v in (False, True))\n    return all(results) if q == 'A' else any(results)\n",
+   "hint": {
+    "en": "Recurse on the first quantifier: evaluate the rest of the prefix with the variable False and True, then combine with `all` for 'A' and `any` for 'E'. When the prefix is empty, call `matrix`.",
+    "es": "Haz recursión sobre el primer cuantificador: evalúa el resto del prefijo con la variable en False y en True, y combina con `all` para 'A' y `any` para 'E'. Cuando el prefijo esté vacío, llama a `matrix`."
+   },
+   "tests": [
+    [
+     "tqbf([('A','x'), ('E','y')], lambda a: a['x'] != a['y'])",
+     "True"
+    ],
+    [
+     "tqbf([('E','y'), ('A','x')], lambda a: a['x'] != a['y'])",
+     "False"
+    ],
+    [
+     "tqbf([('A','x')], lambda a: a['x'] or not a['x'])",
+     "True"
+    ],
+    [
+     "tqbf([('A','a'), ('E','b'), ('A','c')], lambda a: (a['a'] != a['b']) or a['c'])",
+     "True"
+    ],
+    [
+     "tqbf([('A','a'), ('A','b')], lambda a: a['a'] or a['b'])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "toc-geography",
+   "title": {
+    "en": "Win at generalized geography",
+    "es": "Gana en geografía generalizada"
+   },
+   "prompt": {
+    "en": "Write `first_player_wins(board, start)`. `board` maps each node to a list of successors. The token starts on `start` (already used); players alternate moving it along an edge to an unused node, and a player who cannot move loses. Return `True` if the player who moves first has a winning strategy.",
+    "es": "Escribe `first_player_wins(board, start)`. `board` asigna a cada nodo una lista de sucesores. La ficha empieza en `start` (ya usado); los jugadores se turnan para moverla por una arista hacia un nodo no usado, y el jugador que no puede mover pierde. Devuelve `True` si el jugador que mueve primero tiene una estrategia ganadora."
+   },
+   "starter": "def first_player_wins(board, start):\n    # TODO: only checks whether a first move exists\n    return len(board[start]) > 0\n",
+   "solution": "def first_player_wins(board, start):\n    def wins(node, used):\n        return any(not wins(nxt, used | {nxt}) for nxt in board[node] if nxt not in used)\n    return wins(start, frozenset([start]))\n",
+   "hint": {
+    "en": "The player to move from `node` wins if some unused successor leads to a position where the OTHER player (now to move) loses. Pass the set of used nodes down the recursion.",
+    "es": "El jugador que mueve desde `node` gana si algún sucesor no usado lleva a una posición donde el OTRO jugador (al que ahora le toca) pierde. Pasa el conjunto de nodos usados por la recursión."
+   },
+   "tests": [
+    [
+     "first_player_wins({1: [2, 3], 2: [4, 7], 3: [4, 5], 4: [6], 5: [6], 6: [1], 7: []}, 1)",
+     "True"
+    ],
+    [
+     "first_player_wins({1: [2], 2: [3], 3: []}, 1)",
+     "False"
+    ],
+    [
+     "first_player_wins({1: [2], 2: []}, 1)",
+     "True"
+    ],
+    [
+     "first_player_wins({1: [2, 3], 2: [3], 3: [2]}, 1)",
+     "False"
     ]
    ]
   }

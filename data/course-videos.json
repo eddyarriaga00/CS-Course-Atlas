@@ -10047,10 +10047,170 @@
      "channel": "MIT OpenCourseWare"
     },
     "Coping with Hardness": {
-     "id": "OY41QYPI8cw",
+     "id": "m_dOtat56vY",
      "type": "video",
-     "title": "P vs. NP - An Introduction",
-     "channel": "Undefined Behavior"
+     "title": "Vertex Cover - Georgia Tech - Computability, Complexity, Theory: Algorithms",
+     "channel": "Udacity"
+    }
+   }
+  },
+  "toc-regular-in-depth": {
+   "series": {
+    "id": "CuYZIsBSguw",
+    "type": "video",
+    "title": "Closure Properties of Regular Languages + Proofs",
+    "channel": "Easy Theory"
+   },
+   "topics": {
+    "Decision Procedures and Counterexamples": {
+     "id": "ql0rBl29_fQ",
+     "type": "video",
+     "title": "Equivalence for DFAs is Decidable (3 different proofs!)",
+     "channel": "Easy Theory"
+    },
+    "Closure Under Reversal, Homomorphism and Quotient": {
+     "id": "utlPZgorDLg",
+     "type": "video",
+     "title": "Regular Languages Closed Under Inverse (Homo)Morphism",
+     "channel": "Easy Theory"
+    },
+    "The Myhill–Nerode Theorem": {
+     "id": "zmdkr4BMqR4",
+     "type": "video",
+     "title": "What is the Myhill-Nerode Equivalence Relation?",
+     "channel": "Easy Theory"
+    },
+    "Hopcroft's Partition Refinement": {
+     "id": "D01O7TKCQX8",
+     "type": "video",
+     "title": "Compilers: Hopcroft's algorithm",
+     "channel": "DavidWesselsVIU"
+    },
+    "Brzozowski Derivatives": {
+     "id": "s9EPoy9r-ok",
+     "type": "video",
+     "title": "Brzozowski Derivatives (aka WTF is a regex derivative?!)",
+     "channel": "Easy Theory"
+    }
+   }
+  },
+  "toc-context-free-in-depth": {
+   "series": {
+    "id": "P_F0-kY_kKQ",
+    "type": "video",
+    "title": "Closure Properties of Context-Free Languages",
+    "channel": "Easy Theory"
+   },
+   "topics": {
+    "Simplifying Grammars and Chomsky Normal Form": {
+     "id": "FNPSlnj3Vt0",
+     "type": "video",
+     "title": "Conversion of CFG to Chomsky Normal Form",
+     "channel": "Neso Academy"
+    },
+    "CYK Parse Forests and Ambiguity": {
+     "id": "WqpkuM8UVss",
+     "type": "video",
+     "title": "Problems of Ambiguity in CFGs",
+     "channel": "Neso Academy"
+    },
+    "From Grammars to PDAs and Back": {
+     "id": "X0nrYIVGs3M",
+     "type": "video",
+     "title": "Pushdown Automaton to Context-Free Grammar Conversion (PDA to CFG)",
+     "channel": "Easy Theory"
+    },
+    "Closure and Non-Closure of Context-Free Languages": {
+     "id": "fiipLIVwR9o",
+     "type": "video",
+     "title": "Context-Free Languagess are Closed Under Intersection with Regular Languages",
+     "channel": "Easy Theory"
+    },
+    "Decision Problems and Deterministic PDAs": {
+     "id": "GzR5FiiIogY",
+     "type": "video",
+     "title": "Deterministic Context-Free Languages (DCFLs), what are they?",
+     "channel": "Easy Theory"
+    }
+   }
+  },
+  "toc-turing-reductions": {
+   "series": {
+    "id": "_aEoMFJ0fuk",
+    "type": "video",
+    "title": "Undecidability in 2 Hours (A_TM, Rice's Theorem, LBAs, EQ_CFG)",
+    "channel": "Easy Theory"
+   },
+   "topics": {
+    "Stacks, Queues and Counter Machines": {
+     "id": "PXN7jTNGQIw",
+     "type": "video",
+     "title": "Turing Machine Alternative (Counter Machines) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Mapping Reductions and Recognisability": {
+     "id": "-5TAx4tZlro",
+     "type": "video",
+     "title": "Mapping Reducibility + Reductions, what are they?",
+     "channel": "Easy Theory"
+    },
+    "The Post Correspondence Problem": {
+     "id": "VZNN1OGoqr8",
+     "type": "video",
+     "title": "The Post Correspondence Problem",
+     "channel": "Neso Academy"
+    },
+    "Computation Histories and LBAs": {
+     "id": "MGqoLm2aAgc",
+     "type": "video",
+     "title": "10. Computation History Method",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Recursion Theorem": {
+     "id": "N-_XmLanPYg",
+     "type": "video",
+     "title": "11. Recursion Theorem and Logic",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "toc-np-completeness": {
+   "series": {
+    "id": "W9G_1xG77LE",
+    "type": "video",
+    "title": "NP-Complete Explained (Cook-Levin Theorem)",
+    "channel": "Undefined Behavior"
+   },
+   "topics": {
+    "The Cook–Levin Tableau": {
+     "id": "LW_37i96htQ",
+     "type": "video",
+     "title": "Cook-Levin Theorem: Full Proof (SAT is NP-complete)",
+     "channel": "Easy Theory"
+    },
+    "Subset Sum and Weak NP-Hardness": {
+     "id": "i8Kt9IBZ8FU",
+     "type": "video",
+     "title": "3 CNF Subset Sum - Georgia Tech - Computability, Complexity, Theory: Complexity",
+     "channel": "Udacity"
+    },
+    "Gadget Reductions: 3-Colouring": {
+     "id": "c__DzvVZw4I",
+     "type": "video",
+     "title": "Reduce SAT to 3-Colorability - Intro to Algorithms",
+     "channel": "Udacity"
+    },
+    "Approximation, Inapproximability and Kernels": {
+     "id": "zM5MW5NKZJg",
+     "type": "video",
+     "title": "R9. Approximation Algorithms: Traveling Salesman Problem",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Beyond NP: coNP, PSPACE and Games": {
+     "id": "cT_qwkTigv4",
+     "type": "video",
+     "title": "17. Space Complexity, PSPACE, Savitch's Theorem",
+     "channel": "MIT OpenCourseWare"
     }
    }
   },

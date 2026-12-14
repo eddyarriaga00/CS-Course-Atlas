@@ -1528,6 +1528,28 @@ window.COURSE_CURRICULUM = {
           "toc-computability",
           "toc-complexity"
         ]
+      },
+      {
+        "id": "toc-languages-deep",
+        "title": {
+          "en": "Languages in Depth",
+          "es": "Lenguajes a fondo"
+        },
+        "modules": [
+          "toc-regular-in-depth",
+          "toc-context-free-in-depth"
+        ]
+      },
+      {
+        "id": "toc-hardness-deep",
+        "title": {
+          "en": "Undecidability and Intractability in Depth",
+          "es": "Indecidibilidad e intratabilidad a fondo"
+        },
+        "modules": [
+          "toc-turing-reductions",
+          "toc-np-completeness"
+        ]
       }
     ],
     "calculus": [
@@ -83284,12 +83306,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: design a DFA over {0,1} for strings with an even number of 0s and an odd number of 1s, and trace it on 0110 and 1001.",
           "Core: build an NFA for 'the fourth symbol from the end is 1', run the subset construction and confirm it produces 16 DFA states.",
           "Core: extend the Thompson parser in the main example with `+` (one or more) and `?` (optional) without adding new fragment types.",
+          "Core: implement the product construction for union and intersection of two DFAs, and check the result against running both machines on every string up to length 8.",
           "Stretch: prove with the table-filling algorithm that the minimal DFA for 'binary multiples of 5' has exactly 5 states."
         ],
         "es": [
           "Calentamiento: diseña un AFD sobre {0,1} para cadenas con un número par de 0 y un número impar de 1, y trázalo con 0110 y 1001.",
           "Básico: construye un AFN para «el cuarto símbolo desde el final es 1», aplica la construcción de subconjuntos y confirma que produce 16 estados del AFD.",
           "Básico: amplía el analizador de Thompson del ejemplo principal con `+` (una o más veces) y `?` (opcional) sin agregar tipos de fragmento nuevos.",
+          "Básico: implementa la construcción producto para la unión y la intersección de dos AFD, y compara el resultado con ejecutar ambas máquinas en cada cadena de longitud hasta 8.",
           "Reto: demuestra con el algoritmo de llenado de tabla que el AFD mínimo para «múltiplos de 5 en binario» tiene exactamente 5 estados."
         ]
       },
@@ -83297,12 +83321,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can a DFA never recognise a language that needs to count without bound, and what exactly is 'finite' about it?",
           "In the subset construction, what does one DFA state represent, and why can the DFA have up to 2^n states?",
-          "Two DFA states are equivalent when no string distinguishes them. Why does merging equivalent states never change the language?"
+          "Two DFA states are equivalent when no string distinguishes them. Why does merging equivalent states never change the language?",
+          "The subset construction only builds the subsets it can reach from the start set. Why is that enough, and can the result still be exponential?"
         ],
         "es": [
           "¿Por qué un AFD nunca puede reconocer un lenguaje que necesita contar sin límite, y qué es exactamente lo «finito» en él?",
           "En la construcción de subconjuntos, ¿qué representa un estado del AFD y por qué el AFD puede tener hasta 2^n estados?",
-          "Dos estados de un AFD son equivalentes cuando ninguna cadena los distingue. ¿Por qué fusionar estados equivalentes nunca cambia el lenguaje?"
+          "Dos estados de un AFD son equivalentes cuando ninguna cadena los distingue. ¿Por qué fusionar estados equivalentes nunca cambia el lenguaje?",
+          "La construcción de subconjuntos solo construye los subconjuntos que puede alcanzar desde el conjunto inicial. ¿Por qué basta con eso, y aun así el resultado puede ser exponencial?"
         ]
       },
       "definitions": [
@@ -83530,6 +83556,56 @@ window.COURSE_CURRICULUM = {
             "en": "Equal counts require remembering an unbounded difference, which no finite set of states can do (module 2 proves it with the pumping lemma). Every finite language, like 'length at most 100', is regular.",
             "es": "Contar lo mismo exige recordar una diferencia sin límite, algo que ningún conjunto finito de estados puede hacer (el módulo 2 lo demuestra con el lema de bombeo). Todo lenguaje finito, como «longitud a lo sumo 100», es regular."
           }
+        },
+        {
+          "question": {
+            "en": "Thompson's construction turns a regular expression into an ε-NFA. How does the number of NFA states grow with the length of the expression?",
+            "es": "La construcción de Thompson convierte una expresión regular en un AFN-ε. ¿Cómo crece el número de estados del AFN con la longitud de la expresión?"
+          },
+          "options": {
+            "en": [
+              "Linearly: at most two new states per symbol or operator",
+              "Quadratically",
+              "Exponentially",
+              "It does not depend on the expression"
+            ],
+            "es": [
+              "Linealmente: a lo sumo dos estados nuevos por símbolo u operador",
+              "Cuadráticamente",
+              "Exponencialmente",
+              "No depende de la expresión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each symbol, union and star adds at most two states, and concatenation adds none, so the NFA has O(n) states. The exponential cost appears only if you convert it to a DFA.",
+            "es": "Cada símbolo, unión y estrella agrega a lo sumo dos estados, y la concatenación no agrega ninguno, así que el AFN tiene O(n) estados. El costo exponencial aparece solo si lo conviertes en AFD."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these languages over {0, 1} is regular?",
+            "es": "¿Cuál de estos lenguajes sobre {0, 1} es regular?"
+          },
+          "options": {
+            "en": [
+              "Binary numbers divisible by 7",
+              "Strings with equally many 0s and 1s",
+              "Palindromes",
+              "Strings of the form 0ⁿ1ⁿ"
+            ],
+            "es": [
+              "Números binarios divisibles entre 7",
+              "Cadenas con tantos 0 como 1",
+              "Palíndromos",
+              "Cadenas de la forma 0ⁿ1ⁿ"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A DFA can track the remainder mod 7 with 7 states (reading bit b maps r to 2r + b mod 7). The other three need unbounded memory, which a finite automaton does not have.",
+            "es": "Un AFD puede seguir el residuo módulo 7 con 7 estados (leer el bit b lleva r a 2r + b mód 7). Los otros tres necesitan memoria sin límite, que un autómata finito no tiene."
+          }
         }
       ]
     },
@@ -83605,12 +83681,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: use the pumping game in the topic example to show that {0ⁿ1ᵐ : n > m} is not regular; which string s do you pick?",
           "Core: write a CFG for {aⁱbʲ : i ≠ j} and generate all its strings of length at most 5 with the breadth-first generator.",
           "Core: extend the ambiguous expression grammar with `-` and confirm that the unambiguous version parses `8 - 3 - 2` as `(8 - 3) - 2`.",
+          "Core: give a CFG for {aⁱbʲcᵏ : i = j or j = k}, find a string with two parse trees, and explain why every grammar for this language is ambiguous (it is inherently ambiguous).",
           "Stretch: convert the grammar S → aSb | SS | ε to Chomsky normal form by hand and check it with the CYK code on all strings up to length 8."
         ],
         "es": [
           "Calentamiento: usa el juego de bombeo del ejemplo del tema para mostrar que {0ⁿ1ᵐ : n > m} no es regular; ¿qué cadena s eliges?",
           "Básico: escribe una GLC para {aⁱbʲ : i ≠ j} y genera todas sus cadenas de longitud a lo sumo 5 con el generador por anchura.",
           "Básico: amplía la gramática ambigua de expresiones con `-` y confirma que la versión no ambigua analiza `8 - 3 - 2` como `(8 - 3) - 2`.",
+          "Básico: da una GLC para {aⁱbʲcᵏ : i = j o j = k}, encuentra una cadena con dos árboles de derivación y explica por qué toda gramática para este lenguaje es ambigua (es inherentemente ambiguo).",
           "Reto: convierte a mano la gramática S → aSb | SS | ε a forma normal de Chomsky y compruébala con el código de CYK en todas las cadenas de longitud hasta 8."
         ]
       },
@@ -83618,12 +83696,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "In a pumping-lemma proof, which choices are yours and which belong to the adversary, and why does the order matter?",
           "Why can a PDA recognise balanced brackets when no DFA can, and what does nondeterminism add for palindromes?",
-          "What does a cell of the CYK table contain, and why does the algorithm take cubic time in the length of the string?"
+          "What does a cell of the CYK table contain, and why does the algorithm take cubic time in the length of the string?",
+          "In the pumping lemma for context-free languages, why must the pumped window vxy have length at most p, and how does that rule out every split of aᵖbᵖcᵖ?"
         ],
         "es": [
           "En una demostración con el lema de bombeo, ¿qué elecciones son tuyas y cuáles del adversario, y por qué importa el orden?",
           "¿Por qué un autómata de pila puede reconocer paréntesis balanceados cuando ningún AFD puede, y qué aporta el no determinismo para los palíndromos?",
-          "¿Qué contiene una celda de la tabla de CYK y por qué el algoritmo tarda un tiempo cúbico en la longitud de la cadena?"
+          "¿Qué contiene una celda de la tabla de CYK y por qué el algoritmo tarda un tiempo cúbico en la longitud de la cadena?",
+          "En el lema de bombeo para lenguajes libres de contexto, ¿por qué la ventana vxy que se bombea debe tener longitud a lo sumo p, y cómo descarta eso toda división de aᵖbᵖcᵖ?"
         ]
       },
       "definitions": [
@@ -83851,6 +83931,56 @@ window.COURSE_CURRICULUM = {
             "en": "aⁿbⁿ has the grammar S → aSb | ε but fails the regular pumping lemma. aⁿbⁿcⁿ and ww are not context-free; 'ends in ab' is regular.",
             "es": "aⁿbⁿ tiene la gramática S → aSb | ε pero no cumple el lema de bombeo regular. aⁿbⁿcⁿ y ww no son libres de contexto; «termina en ab» es regular."
           }
+        },
+        {
+          "question": {
+            "en": "CYK fills a triangular table for a string of length n. How many cells does it have, and what is the total running time for a fixed grammar?",
+            "es": "CYK llena una tabla triangular para una cadena de longitud n. ¿Cuántas celdas tiene, y cuál es el tiempo total para una gramática fija?"
+          },
+          "options": {
+            "en": [
+              "n cells, O(n) time",
+              "n(n+1)/2 cells, O(n³) time",
+              "2ⁿ cells, O(2ⁿ) time",
+              "n² cells, O(n²) time"
+            ],
+            "es": [
+              "n celdas, tiempo O(n)",
+              "n(n+1)/2 celdas, tiempo O(n³)",
+              "2ⁿ celdas, tiempo O(2ⁿ)",
+              "n² celdas, tiempo O(n²)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "There is one cell per substring w[i..j], so n(n+1)/2 cells, and each cell tries up to n − 1 split points: O(n³) overall, times a factor for the grammar size.",
+            "es": "Hay una celda por cada subcadena w[i..j], así que n(n+1)/2 celdas, y cada celda prueba hasta n − 1 puntos de corte: O(n³) en total, multiplicado por un factor del tamaño de la gramática."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean for a context-free LANGUAGE (not a grammar) to be inherently ambiguous?",
+            "es": "¿Qué significa que un LENGUAJE libre de contexto (no una gramática) sea inherentemente ambiguo?"
+          },
+          "options": {
+            "en": [
+              "Some grammar for it is ambiguous",
+              "Every grammar for it is ambiguous",
+              "No PDA accepts it",
+              "It is not context-free"
+            ],
+            "es": [
+              "Alguna gramática para él es ambigua",
+              "Toda gramática para él es ambigua",
+              "Ningún autómata de pila lo acepta",
+              "No es libre de contexto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ambiguity is normally a property of a grammar, and an ambiguous grammar can often be rewritten. A language is inherently ambiguous when no unambiguous grammar exists, as for {aⁱbʲcᵏ : i = j or j = k}, where strings with i = j = k always get two trees.",
+            "es": "La ambigüedad suele ser una propiedad de una gramática, y una gramática ambigua muchas veces se puede reescribir. Un lenguaje es inherentemente ambiguo cuando no existe ninguna gramática no ambigua, como {aⁱbʲcᵏ : i = j o j = k}, donde las cadenas con i = j = k siempre tienen dos árboles."
+          }
         }
       ]
     },
@@ -83926,12 +84056,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a Turing machine table for the binary decrement of a positive number and run it in the workbench with tape printouts.",
           "Core: modify the palindrome machine to decide {w#w : w ∈ {a,b}*} and compare its step counts with the palindrome machine.",
           "Core: write a recogniser for 'some program in this finite list halts on input 0' that uses dovetailing, and explain why it is not a decider.",
+          "Core: write an enumerator that, for n = 1, 2, 3, …, runs a recogniser for n steps on the first n strings in shortlex order and prints each newly accepted string, then argue that it prints exactly the recognised language.",
           "Stretch: give a reduction (as a source-code transformation) from HALT to EQ = {(P, Q) : P and Q compute the same function}."
         ],
         "es": [
           "Calentamiento: escribe la tabla de una máquina de Turing que reste 1 a un número binario positivo y ejecútala en el banco de pruebas con impresiones de la cinta.",
           "Básico: modifica la máquina de palíndromos para decidir {w#w : w ∈ {a,b}*} y compara su número de pasos con el de la máquina de palíndromos.",
           "Básico: escribe un reconocedor para «algún programa de esta lista finita se detiene con la entrada 0» que use entrelazado, y explica por qué no es un decisor.",
+          "Básico: escribe un enumerador que, para n = 1, 2, 3, …, ejecute un reconocedor durante n pasos sobre las primeras n cadenas en orden por longitud e imprima cada cadena aceptada por primera vez, y argumenta que imprime exactamente el lenguaje reconocido.",
           "Reto: da una reducción (como transformación de código fuente) de HALT a EQ = {(P, Q) : P y Q calculan la misma función}."
         ]
       },
@@ -83939,12 +84071,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between a decider and a recogniser, and why is a language decidable exactly when it and its complement are both recognisable?",
           "Walk through the diagonal argument: what goes wrong if a program halts(P, x) existed?",
-          "In a reduction from HALT to B, what does the transformation do with the pair (P, w), and why must the transformation itself always halt?"
+          "In a reduction from HALT to B, what does the transformation do with the pair (P, w), and why must the transformation itself always halt?",
+          "Why is the set of Turing machines countable while the set of all languages is uncountable, and what does that imply before we name any specific undecidable problem?"
         ],
         "es": [
           "¿Cuál es la diferencia entre un decisor y un reconocedor, y por qué un lenguaje es decidible exactamente cuando él y su complemento son reconocibles?",
           "Recorre el argumento diagonal: ¿qué falla si existiera un programa halts(P, x)?",
-          "En una reducción de HALT a B, ¿qué hace la transformación con el par (P, w) y por qué la transformación misma debe detenerse siempre?"
+          "En una reducción de HALT a B, ¿qué hace la transformación con el par (P, w) y por qué la transformación misma debe detenerse siempre?",
+          "¿Por qué el conjunto de máquinas de Turing es numerable mientras que el de todos los lenguajes no lo es, y qué implica eso antes de nombrar cualquier problema indecidible concreto?"
         ]
       },
       "definitions": [
@@ -84172,6 +84306,56 @@ window.COURSE_CURRICULUM = {
             "en": "A step budget can confirm halting but never non-halting. If budgets were enough in general, HALT would be decidable.",
             "es": "Un presupuesto de pasos puede confirmar que se detiene, pero nunca que no se detiene. Si los presupuestos bastaran en general, HALT sería decidible."
           }
+        },
+        {
+          "question": {
+            "en": "A language L and its complement are both recognisable. What follows?",
+            "es": "Un lenguaje L y su complemento son ambos reconocibles. ¿Qué se sigue?"
+          },
+          "options": {
+            "en": [
+              "L is decidable",
+              "L is regular",
+              "L is finite",
+              "Nothing more can be said"
+            ],
+            "es": [
+              "L es decidible",
+              "L es regular",
+              "L es finito",
+              "No se puede decir nada más"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Run both recognisers in parallel, one step at a time. Every string is in L or in its complement, so one of them eventually accepts, and the combined machine always halts with the right answer.",
+            "es": "Ejecuta ambos reconocedores en paralelo, un paso a la vez. Toda cadena está en L o en su complemento, así que uno de ellos termina aceptando, y la máquina combinada siempre se detiene con la respuesta correcta."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these problems is decidable?",
+            "es": "¿Cuál de estos problemas es decidible?"
+          },
+          "options": {
+            "en": [
+              "Does DFA D accept string w?",
+              "Does Turing machine M halt on w?",
+              "Does M accept every string?",
+              "Do M1 and M2 accept the same language?"
+            ],
+            "es": [
+              "¿El AFD D acepta la cadena w?",
+              "¿La máquina de Turing M se detiene con w?",
+              "¿M acepta todas las cadenas?",
+              "¿M1 y M2 aceptan el mismo lenguaje?"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Simulating a DFA takes exactly |w| steps, so A_DFA is decidable. The other three are about Turing machines and are undecidable by reduction from the halting problem.",
+            "es": "Simular un AFD toma exactamente |w| pasos, así que A_DFA es decidible. Los otros tres son sobre máquinas de Turing y son indecidibles por reducción desde el problema de la parada."
+          }
         }
       ]
     },
@@ -84247,12 +84431,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a polynomial-time verifier for CLIQUE (a graph, k and a set of vertices) and state its running time.",
           "Core: reduce VERTEX-COVER to SET-COVER as a code transformation and test it against brute force on all graphs with 4 vertices.",
           "Core: extend the exam-scheduling main example to k slots and find the smallest k for which the DPLL solver finds a timetable.",
+          "Core: implement the reduction HAMILTONIAN-PATH ≤p HAMILTONIAN-CYCLE (add one new vertex joined to every vertex) and check by brute force on all graphs with up to 5 vertices that it preserves yes and no answers.",
           "Stretch: implement the 3-SAT → 3-COLOURING reduction (a palette triangle, one gadget per variable and per clause) and check it on small formulas."
         ],
         "es": [
           "Calentamiento: escribe un verificador en tiempo polinomial para CLIQUE (un grafo, k y un conjunto de vértices) y di su tiempo de ejecución.",
           "Básico: reduce COBERTURA DE VÉRTICES a COBERTURA DE CONJUNTOS como transformación de código y pruébala con fuerza bruta en todos los grafos de 4 vértices.",
           "Básico: amplía el ejemplo principal de calendario de exámenes a k franjas y encuentra el menor k para el que el resolvedor DPLL encuentra un horario.",
+          "Básico: implementa la reducción HAMILTONIAN-PATH ≤p HAMILTONIAN-CYCLE (agrega un vértice nuevo unido a todos los demás) y comprueba por fuerza bruta en todos los grafos de hasta 5 vértices que conserva las respuestas de sí y no.",
           "Reto: implementa la reducción 3-SAT → 3-COLOREO (un triángulo de paleta, un dispositivo por variable y otro por cláusula) y compruébala con fórmulas pequeñas."
         ]
       },
@@ -84260,12 +84446,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does the definition of P measure time in the length of the input, and what goes wrong with an algorithm that takes N steps on the number N?",
           "What is a certificate, and why does a polynomial-time verifier for a problem put it in NP?",
-          "If someone found a polynomial-time algorithm for 3-colouring, what would follow, and why?"
+          "If someone found a polynomial-time algorithm for 3-colouring, what would follow, and why?",
+          "How can a program that only DECIDES SAT be used to FIND a satisfying assignment, and how many calls does it need?"
         ],
         "es": [
           "¿Por qué la definición de P mide el tiempo en la longitud de la entrada, y qué falla con un algoritmo que tarda N pasos con el número N?",
           "¿Qué es un certificado, y por qué un verificador en tiempo polinomial para un problema lo pone en NP?",
-          "Si alguien encontrara un algoritmo en tiempo polinomial para el 3-coloreo, ¿qué se deduciría y por qué?"
+          "Si alguien encontrara un algoritmo en tiempo polinomial para el 3-coloreo, ¿qué se deduciría y por qué?",
+          "¿Cómo se puede usar un programa que solo DECIDE SAT para ENCONTRAR una asignación que satisfaga la fórmula, y cuántas llamadas necesita?"
         ]
       },
       "definitions": [
@@ -84492,6 +84680,1578 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The chosen edges share no endpoints and any cover needs one endpoint of each, so OPT ≥ #chosen edges and our cover has 2 × #chosen edges ≤ 2·OPT.",
             "es": "Las aristas elegidas no comparten extremos y cualquier cobertura necesita un extremo de cada una, así que OPT ≥ #aristas elegidas y nuestra cobertura tiene 2 × #aristas elegidas ≤ 2·OPT."
+          }
+        },
+        {
+          "question": {
+            "en": "Someone finds a polynomial-time algorithm for one NP-complete problem. What follows?",
+            "es": "Alguien encuentra un algoritmo de tiempo polinomial para un problema NP-completo. ¿Qué se sigue?"
+          },
+          "options": {
+            "en": [
+              "Only that problem becomes easy",
+              "P = NP",
+              "NP = EXPTIME",
+              "Nothing, unless it is SAT"
+            ],
+            "es": [
+              "Solo ese problema se vuelve fácil",
+              "P = NP",
+              "NP = EXPTIME",
+              "Nada, salvo que sea SAT"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every NP problem reduces to it in polynomial time, and composing a polynomial reduction with a polynomial algorithm is still polynomial, so every NP problem would be in P.",
+            "es": "Todo problema de NP se reduce a él en tiempo polinomial, y componer una reducción polinomial con un algoritmo polinomial sigue siendo polinomial, así que todo problema de NP estaría en P."
+          }
+        },
+        {
+          "question": {
+            "en": "Which running time is NOT polynomial in the input size n?",
+            "es": "¿Qué tiempo de ejecución NO es polinomial en el tamaño n de la entrada?"
+          },
+          "options": {
+            "en": [
+              "n¹⁰⁰",
+              "n log n",
+              "1.01ⁿ",
+              "5n³ + 2n"
+            ],
+            "es": [
+              "n¹⁰⁰",
+              "n log n",
+              "1.01ⁿ",
+              "5n³ + 2n"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any exponential cⁿ with c > 1 eventually exceeds every polynomial, however slowly it starts. n log n is bounded by n², and n¹⁰⁰ is polynomial even if impractical.",
+            "es": "Cualquier exponencial cⁿ con c > 1 termina superando a todo polinomio, por lento que empiece. n log n está acotado por n², y n¹⁰⁰ es polinomial aunque sea poco práctico."
+          }
+        }
+      ]
+    },
+    "toc-regular-in-depth": {
+      "minutes": 130,
+      "prerequisites": [
+        "toc-limits-cfg"
+      ],
+      "whyItMatters": {
+        "en": "Regular languages are the one class where almost every question you can ask has an algorithm, and those algorithms run inside tools you use every day. A regex engine that checks whether two patterns are equivalent, a linter that warns that a route pattern can never match, a model checker that searches a product of automata, and a lexer generator that minimises its tables are all applying the constructions in this module. The first module showed how to build and run automata; this one shows how to reason about them. You will decide questions by graph search and get a concrete counterexample when the answer is no, prove closure properties by writing the automaton that witnesses them, and learn the Myhill–Nerode theorem, which explains exactly why a language is or is not regular and how many states its minimal DFA must have. That last point also explains a classic surprise: some non-regular languages pass the pumping lemma, so pumping can never be the only proof tool. Finally, Brzozowski derivatives give a short, elegant way to turn a regular expression into a DFA that is used in modern regex libraries and verified lexers.",
+        "es": "Los lenguajes regulares son la única clase en la que casi cualquier pregunta que hagas tiene un algoritmo, y esos algoritmos corren dentro de herramientas que usas a diario. Un motor de expresiones regulares que revisa si dos patrones son equivalentes, un linter que avisa que un patrón de ruta nunca puede coincidir, un verificador de modelos que recorre un producto de autómatas y un generador de analizadores léxicos que minimiza sus tablas aplican las construcciones de este módulo. El primer módulo mostró cómo construir y ejecutar autómatas; este muestra cómo razonar sobre ellos. Decidirás preguntas con búsquedas en grafos y obtendrás un contraejemplo concreto cuando la respuesta sea no, demostrarás propiedades de clausura escribiendo el autómata que las atestigua y aprenderás el teorema de Myhill–Nerode, que explica exactamente por qué un lenguaje es o no regular y cuántos estados debe tener su AFD mínimo. Eso último explica además una sorpresa clásica: algunos lenguajes no regulares pasan el lema de bombeo, así que el bombeo nunca puede ser la única herramienta de demostración. Por último, las derivadas de Brzozowski dan una forma breve y elegante de convertir una expresión regular en un AFD, que se usa en bibliotecas modernas de expresiones regulares y en analizadores léxicos verificados."
+      },
+      "objectives": {
+        "en": [
+          "Decide emptiness, finiteness, inclusion and equivalence of DFAs by graph search, and produce a shortest counterexample with a breadth-first search over the product automaton.",
+          "Prove that regular languages are closed under reversal, homomorphism, inverse homomorphism and right quotient by constructing the new automaton, and use closure to prove languages non-regular.",
+          "State the Myhill–Nerode theorem, compute equivalence classes of prefixes, and use an infinite set of pairwise distinguishable strings to prove a language non-regular even when the pumping lemma fails.",
+          "Minimise a DFA with Moore's refinement, Hopcroft's O(n log n) worklist algorithm and Brzozowski's double reversal, and explain why all three give the same canonical machine.",
+          "Compute Brzozowski derivatives of regular expressions, match strings with them, and build a DFA whose states are the simplified derivatives."
+        ],
+        "es": [
+          "Decidir vacuidad, finitud, inclusión y equivalencia de AFD mediante búsqueda en grafos, y producir el contraejemplo más corto con una búsqueda en anchura sobre el autómata producto.",
+          "Demostrar que los lenguajes regulares son cerrados bajo reversa, homomorfismo, homomorfismo inverso y cociente por la derecha construyendo el nuevo autómata, y usar la clausura para demostrar que un lenguaje no es regular.",
+          "Enunciar el teorema de Myhill–Nerode, calcular clases de equivalencia de prefijos y usar un conjunto infinito de cadenas distinguibles dos a dos para demostrar que un lenguaje no es regular incluso cuando el lema de bombeo falla.",
+          "Minimizar un AFD con el refinamiento de Moore, el algoritmo con lista de trabajo de Hopcroft en O(n log n) y la doble reversa de Brzozowski, y explicar por qué los tres dan la misma máquina canónica.",
+          "Calcular derivadas de Brzozowski de expresiones regulares, reconocer cadenas con ellas y construir un AFD cuyos estados son las derivadas simplificadas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "DFAs, NFAs, the subset construction and table-filling minimisation (Finite Automata and Regular Languages)",
+          "The pumping lemma for regular languages (Beyond Regular: Context-Free Languages)"
+        ],
+        "es": [
+          "AFD, AFN, la construcción de subconjuntos y la minimización por llenado de tabla (Autómatas finitos y lenguajes regulares)",
+          "El lema de bombeo para lenguajes regulares (Más allá de lo regular: lenguajes libres de contexto)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every basic question about DFAs is a reachability question: L is empty when no accepting state is reachable, infinite when a reachable cycle can still reach acceptance, and L1 ⊆ L2 when no pair (accepting in M1, rejecting in M2) is reachable in the product.",
+          "Closure proofs are constructions: flip edges for reversal, replace edges by paths for homomorphism, jump along h(a) for inverse homomorphism, and change only the accepting set for quotient.",
+          "Myhill–Nerode: L is regular exactly when the relation 'no suffix separates x and y' has finitely many classes, and that number is the size of the minimal DFA. It proves non-regularity for languages the pumping lemma cannot touch.",
+          "The minimal DFA is unique up to renaming states. Moore splits blocks round by round, Hopcroft processes only the smaller half of each split, and Brzozowski reverses and determinises twice; all reach the same machine.",
+          "The derivative of r by a describes what is left to match after reading a. With simplification there are finitely many derivatives, and they are the states of a DFA for r."
+        ],
+        "es": [
+          "Toda pregunta básica sobre AFD es una pregunta de alcanzabilidad: L es vacío cuando ningún estado de aceptación es alcanzable, infinito cuando un ciclo alcanzable todavía puede llegar a aceptar, y L1 ⊆ L2 cuando ningún par (acepta en M1, rechaza en M2) es alcanzable en el producto.",
+          "Las demostraciones de clausura son construcciones: invertir aristas para la reversa, reemplazar aristas por caminos para el homomorfismo, saltar siguiendo h(a) para el homomorfismo inverso y cambiar solo el conjunto de aceptación para el cociente.",
+          "Myhill–Nerode: L es regular exactamente cuando la relación «ningún sufijo separa x de y» tiene una cantidad finita de clases, y ese número es el tamaño del AFD mínimo. Demuestra la no regularidad de lenguajes que el lema de bombeo no puede tocar.",
+          "El AFD mínimo es único salvo por el nombre de los estados. Moore divide bloques ronda por ronda, Hopcroft procesa solo la mitad más pequeña de cada división y Brzozowski invierte y determiniza dos veces; todos llegan a la misma máquina.",
+          "La derivada de r respecto de a describe lo que falta por reconocer después de leer a. Con simplificación hay una cantidad finita de derivadas, y son los estados de un AFD para r."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking equivalence by testing random strings: a product search is exhaustive and returns the shortest counterexample, while sampling can miss a disagreement forever.",
+          "Calling a language infinite because the DFA has a cycle: the cycle must be reachable from the start AND able to reach an accepting state (a cycle in the dead state does not count).",
+          "Believing that passing the pumping lemma proves a language regular: the lemma is only a necessary condition, so use Myhill–Nerode or closure for languages where pumping fails.",
+          "Running Brzozowski or Hopcroft on an NFA or a partial DFA: complete the transition function (add a dead state) and determinise first, or the result is not minimal."
+        ],
+        "es": [
+          "Revisar la equivalencia probando cadenas al azar: una búsqueda en el producto es exhaustiva y devuelve el contraejemplo más corto, mientras que el muestreo puede no encontrar nunca una diferencia.",
+          "Decir que un lenguaje es infinito porque el AFD tiene un ciclo: el ciclo debe ser alcanzable desde el inicio Y poder llegar a un estado de aceptación (un ciclo en el estado muerto no cuenta).",
+          "Creer que pasar el lema de bombeo demuestra que un lenguaje es regular: el lema es solo una condición necesaria, así que usa Myhill–Nerode o la clausura para los lenguajes en los que el bombeo falla.",
+          "Aplicar Brzozowski o Hopcroft a un AFN o a un AFD parcial: completa la función de transición (agrega un estado muerto) y determiniza primero, o el resultado no será mínimo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: build the product DFA for 'even number of 0s' and 'odd number of 1s', mark the accepting pairs for intersection, union and symmetric difference, and list the shortest string in each.",
+          "Core: extend the decision-procedure example with `is_universal(m)` (every string accepted) and use it to show that 'contains 00 or does not contain 1' is not universal, with a shortest counterexample.",
+          "Core: use Myhill–Nerode to prove that {w ∈ {a,b}* : #a(w) = #b(w)} is not regular, then prove it again with closure (intersect with a*b*), and compare the two arguments.",
+          "Core: add a `+` (one or more) and `?` (optional) operator to the derivative engine by expressing them through the existing constructors, and check the DFA sizes for (ab)+ and a?b?.",
+          "Stretch: implement Hopcroft's algorithm with an inverse-transition index so each split costs time proportional to the splitter, and count block splits on the mod-12 DFA for several moduli."
+        ],
+        "es": [
+          "Calentamiento: construye el AFD producto para «número par de 0» y «número impar de 1», marca los pares de aceptación para la intersección, la unión y la diferencia simétrica, y anota la cadena más corta de cada uno.",
+          "Básico: amplía el ejemplo de procedimientos de decisión con `is_universal(m)` (acepta todas las cadenas) y úsalo para mostrar que «contiene 00 o no contiene 1» no es universal, con un contraejemplo de longitud mínima.",
+          "Básico: usa Myhill–Nerode para demostrar que {w ∈ {a,b}* : #a(w) = #b(w)} no es regular, demuéstralo otra vez con clausura (intersecando con a*b*) y compara los dos argumentos.",
+          "Básico: agrega al motor de derivadas los operadores `+` (una o más veces) y `?` (opcional) expresándolos con los constructores que ya existen, y revisa el tamaño de los AFD para (ab)+ y a?b?.",
+          "Reto: implementa el algoritmo de Hopcroft con un índice de transiciones inversas para que cada división cueste un tiempo proporcional al separador, y cuenta las divisiones de bloques del AFD de módulo 12 para varios módulos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a breadth-first search over the product of two DFAs both decide equivalence and return a shortest counterexample?",
+          "Describe the language { a b^n c^n } ∪ { a^k w : k ≠ 1, w ∈ {b,c}* }. Why does it pass the pumping lemma, and how does Myhill–Nerode still show it is not regular?",
+          "In Hopcroft's algorithm, why is it enough to put only the smaller half of a split block on the worklist, and what running time does that give?",
+          "What is the Brzozowski derivative of (ab|b)*a by a, and why do derivatives of one expression produce only finitely many distinct results once they are simplified?"
+        ],
+        "es": [
+          "¿Por qué una búsqueda en anchura sobre el producto de dos AFD decide la equivalencia y además devuelve el contraejemplo más corto?",
+          "Describe el lenguaje { a b^n c^n } ∪ { a^k w : k ≠ 1, w ∈ {b,c}* }. ¿Por qué pasa el lema de bombeo y cómo muestra Myhill–Nerode, de todos modos, que no es regular?",
+          "En el algoritmo de Hopcroft, ¿por qué basta con poner en la lista de trabajo solo la mitad más pequeña de un bloque dividido, y qué tiempo de ejecución da eso?",
+          "¿Cuál es la derivada de Brzozowski de (ab|b)*a respecto de a, y por qué las derivadas de una expresión producen solo una cantidad finita de resultados distintos una vez simplificadas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Decision Procedures and Counterexamples",
+            "es": "Procedimientos de decisión y contraejemplos"
+          },
+          "definition": {
+            "en": "A decision procedure answers a yes/no question about automata for every input. For DFAs, emptiness, finiteness, inclusion and equivalence are decided by reachability in the machine or in a product of two machines; a breadth-first search also returns a shortest string that witnesses a 'no'.",
+            "es": "Un procedimiento de decisión responde una pregunta de sí o no sobre autómatas para cualquier entrada. Para los AFD, la vacuidad, la finitud, la inclusión y la equivalencia se deciden por alcanzabilidad en la máquina o en el producto de dos máquinas; una búsqueda en anchura además devuelve la cadena más corta que atestigua un «no»."
+          }
+        },
+        {
+          "term": {
+            "en": "Closure Under Reversal, Homomorphism and Quotient",
+            "es": "Clausura bajo reversa, homomorfismo y cociente"
+          },
+          "definition": {
+            "en": "A class is closed under an operation when applying it to members always gives a member. Regular languages are closed under reversal (reverse the edges), homomorphism h (replace each symbol a by the string h(a)), inverse homomorphism (read h(a) in one step) and right quotient L/K = { x : xy ∈ L for some y ∈ K }.",
+            "es": "Una clase es cerrada bajo una operación cuando aplicarla a sus miembros siempre da un miembro. Los lenguajes regulares son cerrados bajo reversa (invertir las aristas), homomorfismo h (reemplazar cada símbolo a por la cadena h(a)), homomorfismo inverso (leer h(a) en un solo paso) y cociente por la derecha L/K = { x : xy ∈ L para algún y ∈ K }."
+          }
+        },
+        {
+          "term": {
+            "en": "The Myhill–Nerode Theorem",
+            "es": "El teorema de Myhill–Nerode"
+          },
+          "definition": {
+            "en": "Strings x and y are L-equivalent when, for every z, xz ∈ L exactly when yz ∈ L. The theorem says L is regular if and only if this equivalence has finitely many classes, and the number of classes equals the number of states of the minimal DFA.",
+            "es": "Las cadenas x e y son L-equivalentes cuando, para todo z, xz ∈ L exactamente cuando yz ∈ L. El teorema dice que L es regular si y solo si esta equivalencia tiene una cantidad finita de clases, y el número de clases es igual al número de estados del AFD mínimo."
+          }
+        },
+        {
+          "term": {
+            "en": "Hopcroft's Partition Refinement",
+            "es": "Refinamiento de particiones de Hopcroft"
+          },
+          "definition": {
+            "en": "Hopcroft's algorithm minimises a DFA by starting from the partition {accepting, rejecting} and splitting blocks whose states disagree on which block a symbol leads to, keeping a worklist of splitters and adding only the smaller half of each split. It runs in O(k·n log n).",
+            "es": "El algoritmo de Hopcroft minimiza un AFD partiendo de la partición {aceptan, rechazan} y dividiendo los bloques cuyos estados no coinciden en el bloque al que lleva un símbolo, con una lista de trabajo de separadores en la que solo se agrega la mitad más pequeña de cada división. Corre en O(k·n log n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Brzozowski Derivatives",
+            "es": "Derivadas de Brzozowski"
+          },
+          "definition": {
+            "en": "The derivative of a language L by a symbol a is { w : aw ∈ L }. For regular expressions it is computed by structural rules (for example d(r*) = d(r)·r*), a string w matches r when the derivative of r by all of w accepts ε, and the finitely many simplified derivatives of r form the states of a DFA.",
+            "es": "La derivada de un lenguaje L respecto de un símbolo a es { w : aw ∈ L }. Para expresiones regulares se calcula con reglas estructurales (por ejemplo d(r*) = d(r)·r*), una cadena w coincide con r cuando la derivada de r respecto de toda w acepta ε, y las derivadas simplificadas de r, que son finitas, forman los estados de un AFD."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Models of Computation: regular languages, Myhill–Nerode (fooling sets) and closure properties",
+            "es": "Jeff Erickson, Models of Computation: lenguajes regulares, Myhill–Nerode (conjuntos engañosos) y propiedades de clausura (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/#models"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.404J Theory of Computation (Fall 2020): lecture notes and problem sets",
+            "es": "MIT OpenCourseWare 18.404J Theory of Computation (otoño 2020): apuntes y tareas (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+        },
+        {
+          "label": {
+            "en": "Owens, Reppy and Turon, Regular-expression derivatives re-examined (Journal of Functional Programming)",
+            "es": "Owens, Reppy y Turon, Regular-expression derivatives re-examined (Journal of Functional Programming) (en inglés)"
+          },
+          "url": "https://www.ccs.neu.edu/home/turon/re-deriv.pdf"
+        },
+        {
+          "label": {
+            "en": "Russ Cox, Regular Expression Matching: the Virtual Machine Approach",
+            "es": "Russ Cox, Regular Expression Matching: the Virtual Machine Approach (en inglés)"
+          },
+          "url": "https://swtch.com/~rsc/regexp/regexp2.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two DFAs M1 and M2 have 5 and 7 states. How many state pairs can a product search for equivalence visit at most?",
+            "es": "Dos AFD M1 y M2 tienen 5 y 7 estados. ¿Cuántos pares de estados puede visitar como máximo una búsqueda en el producto para decidir equivalencia?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "35",
+              "2^12",
+              "It depends on the length of the strings tested"
+            ],
+            "es": [
+              "12",
+              "35",
+              "2^12",
+              "Depende de la longitud de las cadenas probadas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each product state is a pair (p, q), so there are at most 5 × 7 = 35 of them. The search is finite no matter how long the strings get, which is why equivalence is decidable.",
+            "es": "Cada estado del producto es un par (p, q), así que hay a lo sumo 5 × 7 = 35. La búsqueda es finita sin importar qué tan largas sean las cadenas, y por eso la equivalencia es decidible."
+          }
+        },
+        {
+          "question": {
+            "en": "A trimmed DFA (every state reachable and able to reach acceptance) has a cycle. What can you conclude about its language?",
+            "es": "Un AFD recortado (todo estado es alcanzable y puede llegar a aceptar) tiene un ciclo. ¿Qué puedes concluir sobre su lenguaje?"
+          },
+          "options": {
+            "en": [
+              "It is empty",
+              "It is infinite",
+              "It is finite",
+              "Nothing: cycles say nothing about the language"
+            ],
+            "es": [
+              "Es vacío",
+              "Es infinito",
+              "Es finito",
+              "Nada: los ciclos no dicen nada del lenguaje"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Go from the start to the cycle, loop any number of times, then continue to an accepting state: each number of loops gives a different accepted string. Without trimming, a cycle in a dead state would prove nothing.",
+            "es": "Ve del inicio al ciclo, recórrelo cualquier número de veces y sigue hasta un estado de aceptación: cada número de vueltas da una cadena aceptada distinta. Sin recortar, un ciclo en un estado muerto no probaría nada."
+          }
+        },
+        {
+          "question": {
+            "en": "How do you build a DFA for h⁻¹(L), where h is a homomorphism and L has DFA (Q, δ, q0, F)?",
+            "es": "¿Cómo construyes un AFD para h⁻¹(L), donde h es un homomorfismo y L tiene el AFD (Q, δ, q0, F)?"
+          },
+          "options": {
+            "en": [
+              "Replace each edge labelled a by a path spelling h(a)",
+              "Keep Q, q0 and F, and set δ'(q, a) = δ*(q, h(a))",
+              "Reverse every edge and determinise",
+              "Complement the accepting set"
+            ],
+            "es": [
+              "Reemplazar cada arista etiquetada a por un camino que deletree h(a)",
+              "Mantener Q, q0 y F, y definir δ'(q, a) = δ*(q, h(a))",
+              "Invertir todas las aristas y determinizar",
+              "Complementar el conjunto de aceptación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "On input w the new machine reaches the state the old one reaches on h(w), so it accepts exactly when h(w) ∈ L. Replacing edges by paths is the construction for the forward image h(L).",
+            "es": "Con la entrada w la nueva máquina llega al estado al que llega la antigua con h(w), así que acepta exactamente cuando h(w) ∈ L. Reemplazar aristas por caminos es la construcción para la imagen directa h(L)."
+          }
+        },
+        {
+          "question": {
+            "en": "The language 'the 3rd symbol from the end is 1' over {0,1} has an NFA with 4 states. How many states does its minimal DFA have?",
+            "es": "El lenguaje «el 3.er símbolo desde el final es 1» sobre {0,1} tiene un AFN de 4 estados. ¿Cuántos estados tiene su AFD mínimo?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "6",
+              "8",
+              "16"
+            ],
+            "es": [
+              "4",
+              "6",
+              "8",
+              "16"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The Myhill–Nerode classes are the 2³ = 8 possible windows of the last three symbols: two different windows differ in some position, and a suffix that shifts that position to third-from-last separates them. So every DFA needs 8 states.",
+            "es": "Las clases de Myhill–Nerode son las 2³ = 8 ventanas posibles de los últimos tres símbolos: dos ventanas distintas difieren en alguna posición, y un sufijo que corre esa posición al tercer lugar desde el final las separa. Así que todo AFD necesita 8 estados."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about the pumping lemma for regular languages is correct?",
+            "es": "¿Qué afirmación sobre el lema de bombeo para lenguajes regulares es correcta?"
+          },
+          "options": {
+            "en": [
+              "If a language satisfies the pumping condition, it is regular",
+              "Every non-regular language fails the pumping condition",
+              "Some non-regular languages satisfy the pumping condition, so it cannot prove every non-regularity",
+              "The pumping lemma and Myhill–Nerode are equivalent"
+            ],
+            "es": [
+              "Si un lenguaje cumple la condición de bombeo, es regular",
+              "Todo lenguaje no regular falla la condición de bombeo",
+              "Algunos lenguajes no regulares cumplen la condición de bombeo, así que no puede demostrar toda no regularidad",
+              "El lema de bombeo y Myhill–Nerode son equivalentes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The lemma gives a necessary condition only. { a b^n c^n } ∪ { a^k w : k ≠ 1 } is a standard example that pumps but is not regular; Myhill–Nerode is an exact characterisation.",
+            "es": "El lema da solo una condición necesaria. { a b^n c^n } ∪ { a^k w : k ≠ 1 } es un ejemplo clásico que se puede bombear pero no es regular; Myhill–Nerode es una caracterización exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "Brzozowski's minimisation algorithm computes which of these?",
+            "es": "¿Qué calcula el algoritmo de minimización de Brzozowski?"
+          },
+          "options": {
+            "en": [
+              "determinise(reverse(determinise(reverse(D))))",
+              "reverse(complement(D))",
+              "The table of distinguishable pairs",
+              "The product of D with itself"
+            ],
+            "es": [
+              "determinise(reverse(determinise(reverse(D))))",
+              "reverse(complement(D))",
+              "La tabla de pares distinguibles",
+              "El producto de D consigo mismo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Determinising the reverse of a DFA whose states are all reachable yields a DFA for the reversed language with no two equivalent states; doing it twice returns to the original language, already minimal. It can be exponential in the worst case but is often fast in practice.",
+            "es": "Determinizar la reversa de un AFD cuyos estados son todos alcanzables produce un AFD para el lenguaje invertido sin dos estados equivalentes; hacerlo dos veces regresa al lenguaje original, ya minimizado. En el peor caso puede ser exponencial, pero en la práctica suele ser rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the Brzozowski derivative of the expression ab* by the symbol b?",
+            "es": "¿Cuál es la derivada de Brzozowski de la expresión ab* respecto del símbolo b?"
+          },
+          "options": {
+            "en": [
+              "b*",
+              "ε",
+              "∅",
+              "ab*"
+            ],
+            "es": [
+              "b*",
+              "ε",
+              "∅",
+              "ab*"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Every string of ab* starts with a, so no string in the language starts with b: the set { w : bw ∈ L } is empty. By the rules, d_b(a) = ∅ and a is not nullable, so d_b(ab*) = ∅·b* = ∅.",
+            "es": "Toda cadena de ab* empieza con a, así que ninguna cadena del lenguaje empieza con b: el conjunto { w : bw ∈ L } es vacío. Según las reglas, d_b(a) = ∅ y a no acepta ε, así que d_b(ab*) = ∅·b* = ∅."
+          }
+        },
+        {
+          "question": {
+            "en": "Moore's algorithm on a DFA with n states stops after how many refinement rounds at most?",
+            "es": "¿Después de cuántas rondas de refinamiento como máximo se detiene el algoritmo de Moore en un AFD con n estados?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "about log n",
+              "about n",
+              "about 2^n"
+            ],
+            "es": [
+              "1",
+              "aproximadamente log n",
+              "aproximadamente n",
+              "aproximadamente 2^n"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each round that changes anything increases the number of blocks by at least one, and there can be at most n blocks, so there are at most about n rounds, each costing O(k·n). Hopcroft's worklist trick improves the total to O(k·n log n).",
+            "es": "Cada ronda que cambia algo aumenta el número de bloques al menos en uno, y puede haber a lo sumo n bloques, así que hay a lo sumo unas n rondas, cada una de costo O(k·n). El truco de la lista de trabajo de Hopcroft mejora el total a O(k·n log n)."
+          }
+        }
+      ]
+    },
+    "toc-context-free-in-depth": {
+      "minutes": 130,
+      "prerequisites": [
+        "toc-regular-in-depth"
+      ],
+      "whyItMatters": {
+        "en": "Context-free grammars are how programming languages, data formats and many protocols are specified, so the algorithms that manipulate grammars sit inside parser generators, IDEs, grammar-based fuzzers and query engines. The first pass on CFGs showed derivations, parse trees, PDAs and CYK; this module turns each of those into a working tool and adds the theory a university course expects. Chomsky normal form is the input format of CYK and of many proofs, so you will implement the full conversion and check that the language does not change. Counting parse trees, not just accepting, is how you find ambiguity in a grammar you inherited. The equivalence of PDAs and CFGs, proved by two constructions you will run, is the reason a stack is exactly the memory a parser needs. Closure properties tell you which combinations of languages stay context-free: intersecting with a regular language is safe (that is how a parser checks a lexical constraint), but intersecting two CFLs is not. Finally you will see which questions about grammars are decidable and meet the deterministic PDAs that LR parsers implement.",
+        "es": "Las gramáticas libres de contexto son la forma de especificar lenguajes de programación, formatos de datos y muchos protocolos, así que los algoritmos que las manipulan viven dentro de generadores de analizadores, IDE, fuzzers basados en gramáticas y motores de consultas. El primer recorrido por las GLC mostró derivaciones, árboles de derivación, autómatas de pila y CYK; este módulo convierte cada uno en una herramienta que funciona y agrega la teoría que espera un curso universitario. La forma normal de Chomsky es el formato de entrada de CYK y de muchas demostraciones, así que implementarás la conversión completa y comprobarás que el lenguaje no cambia. Contar árboles de derivación, y no solo aceptar, es la forma de encontrar la ambigüedad en una gramática que heredaste. La equivalencia entre autómatas de pila y GLC, demostrada con dos construcciones que vas a ejecutar, es la razón por la que una pila es exactamente la memoria que necesita un analizador. Las propiedades de clausura dicen qué combinaciones de lenguajes siguen siendo libres de contexto: intersecar con un lenguaje regular es seguro (así revisa un analizador una restricción léxica), pero intersecar dos LLC no lo es. Por último verás qué preguntas sobre gramáticas son decidibles y conocerás los autómatas de pila deterministas que implementan los analizadores LR."
+      },
+      "objectives": {
+        "en": [
+          "Remove useless variables, ε-rules and unit rules and convert any context-free grammar to Chomsky normal form without changing its language (except possibly ε).",
+          "Extend CYK to count parse trees, extract them, and use the counts to find a shortest ambiguous string such as the dangling else.",
+          "Convert a CFG into a one-state PDA that simulates leftmost derivations, and convert a PDA into a CFG with variables A_pq.",
+          "Prove closure of CFLs under union, concatenation, star and intersection with a regular language, and prove non-closure under intersection and complement.",
+          "Decide emptiness, finiteness and membership for CFGs, distinguish deterministic from nondeterministic PDAs, and name grammar problems that are undecidable."
+        ],
+        "es": [
+          "Eliminar variables inútiles, reglas ε y reglas unitarias, y convertir cualquier gramática libre de contexto a forma normal de Chomsky sin cambiar su lenguaje (salvo quizá ε).",
+          "Ampliar CYK para contar árboles de derivación, extraerlos y usar los conteos para encontrar una cadena ambigua de longitud mínima, como el else colgante.",
+          "Convertir una GLC en un autómata de pila de un solo estado que simula derivaciones por la izquierda, y convertir un autómata de pila en una GLC con variables A_pq.",
+          "Demostrar la clausura de los LLC bajo unión, concatenación, estrella e intersección con un lenguaje regular, y demostrar que no son cerrados bajo intersección ni complemento.",
+          "Decidir vacuidad, finitud y pertenencia para GLC, distinguir autómatas de pila deterministas de no deterministas y nombrar problemas de gramáticas que son indecidibles."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Context-free grammars, parse trees, PDAs and CYK (Beyond Regular: Context-Free Languages)",
+          "Product constructions and closure proofs for automata (Regular Languages in Depth)"
+        ],
+        "es": [
+          "Gramáticas libres de contexto, árboles de derivación, autómatas de pila y CYK (Más allá de lo regular: lenguajes libres de contexto)",
+          "Construcciones producto y demostraciones de clausura para autómatas (Lenguajes regulares a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "CNF conversion runs in a fixed order: new start symbol, remove ε-rules (add every version of a rule with nullable symbols left out), remove unit rules, give terminals their own variables, and split long bodies into binary chains.",
+          "A count above 1 in the CYK cell for the whole string proves ambiguity for that string; the dangling else 'if if x else x' is the shortest example, and E → E+E | E*E | a has a Catalan number of trees.",
+          "PDAs and CFGs are equivalent: a grammar becomes a PDA that expands variables on its stack, and a PDA becomes a grammar whose variable A_pq generates the strings that take the PDA from p to q with the stack unchanged.",
+          "CFLs are closed under union, concatenation, star, homomorphism and intersection with regular languages, but not under intersection or complement: {aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}.",
+          "Emptiness, finiteness and membership are decidable for CFGs; equivalence, universality and ambiguity are not. Deterministic PDAs recognise a proper subclass (w c wᴿ yes, w wᴿ no) that LR parsing exploits."
+        ],
+        "es": [
+          "La conversión a FNC sigue un orden fijo: nuevo símbolo inicial, eliminar reglas ε (agregar cada versión de una regla sin algunos símbolos anulables), eliminar reglas unitarias, dar a los terminales sus propias variables y partir los cuerpos largos en cadenas binarias.",
+          "Un conteo mayor que 1 en la celda de CYK para toda la cadena demuestra ambigüedad para esa cadena; el else colgante «if if x else x» es el ejemplo más corto, y E → E+E | E*E | a tiene un número de Catalan de árboles.",
+          "Los autómatas de pila y las GLC son equivalentes: una gramática se convierte en un autómata que expande variables en su pila, y un autómata de pila se convierte en una gramática cuya variable A_pq genera las cadenas que llevan al autómata de p a q con la pila intacta.",
+          "Los LLC son cerrados bajo unión, concatenación, estrella, homomorfismo e intersección con lenguajes regulares, pero no bajo intersección ni complemento: {aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}.",
+          "La vacuidad, la finitud y la pertenencia son decidibles para GLC; la equivalencia, la universalidad y la ambigüedad no lo son. Los autómatas de pila deterministas reconocen una subclase propia (w c wᴿ sí, w wᴿ no) que aprovecha el análisis LR."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Removing unit rules before ε-rules: deleting ε-rules creates new unit rules (S → ASA gives S → S), so the order of the CNF steps matters.",
+          "Concluding that a language is inherently ambiguous because one grammar for it is ambiguous; often another grammar (like S → (S)S | ε) is unambiguous.",
+          "Trying to intersect two CFLs with a product of PDAs: the product would need two stacks, which is as powerful as a Turing machine; only intersection with a regular language is safe.",
+          "Deciding finiteness by looking for any cycle among variables: unit-rule and ε-rule loops add no letters, so clean the grammar first and look for a cycle that grows the string."
+        ],
+        "es": [
+          "Eliminar las reglas unitarias antes que las reglas ε: quitar reglas ε crea reglas unitarias nuevas (S → ASA da S → S), así que el orden de los pasos de la FNC importa.",
+          "Concluir que un lenguaje es inherentemente ambiguo porque una gramática para él lo es; muchas veces otra gramática (como S → (S)S | ε) no es ambigua.",
+          "Intentar intersecar dos LLC con un producto de autómatas de pila: el producto necesitaría dos pilas, lo que es tan potente como una máquina de Turing; solo es segura la intersección con un lenguaje regular.",
+          "Decidir la finitud buscando cualquier ciclo entre variables: los ciclos de reglas unitarias o ε no agregan letras, así que limpia primero la gramática y busca un ciclo que haga crecer la cadena."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: convert S → aSb | ab | SS to Chomsky normal form by hand, then check your result with the `to_cnf` function and compare the strings of length up to 6.",
+          "Core: count the parse trees of 'iixexex' under the dangling-else grammar, print them, and write an unambiguous grammar with matched and unmatched statements that gives exactly one tree.",
+          "Core: run the PDA → CFG construction on a PDA for palindromes over {a, b} with a centre marker c and list the strings of length at most 7 the resulting grammar generates.",
+          "Core: use the triple construction to intersect the balanced-parentheses grammar with 'contains (((' and report the shortest member, or prove the intersection empty.",
+          "Stretch: implement a DPDA for the LR(0)-style language { aⁿ bⁿ } ∪ { aⁿ c } as a table with at most one move per configuration, and explain why { aⁿbⁿ } ∪ { aⁿb²ⁿ } has no DPDA."
+        ],
+        "es": [
+          "Calentamiento: convierte S → aSb | ab | SS a forma normal de Chomsky a mano, verifica tu resultado con la función `to_cnf` y compara las cadenas de longitud hasta 6.",
+          "Básico: cuenta los árboles de derivación de 'iixexex' en la gramática del else colgante, imprímelos y escribe una gramática no ambigua con sentencias emparejadas y no emparejadas que dé exactamente un árbol.",
+          "Básico: aplica la construcción de autómata de pila a GLC a un autómata para palíndromos sobre {a, b} con marcador central c y lista las cadenas de longitud a lo sumo 7 que genera la gramática resultante.",
+          "Básico: usa la construcción de triples para intersecar la gramática de paréntesis balanceados con «contiene (((» e informa el miembro más corto, o demuestra que la intersección es vacía.",
+          "Reto: implementa un autómata de pila determinista para el lenguaje { aⁿ bⁿ } ∪ { aⁿ c } como una tabla con a lo sumo un movimiento por configuración, y explica por qué { aⁿbⁿ } ∪ { aⁿb²ⁿ } no tiene ningún autómata de pila determinista."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why must ε-rules be removed before unit rules in the CNF conversion, and what happens to the start symbol if ε is in the language?",
+          "In the PDA → CFG construction, what does the variable A_pq generate, and which PDA moves give the rule A_pq → a A_rs b?",
+          "Why is a context-free language intersected with a regular language still context-free, while the intersection of two context-free languages may not be?",
+          "Give an example of a language that a nondeterministic PDA accepts but no deterministic PDA does, and explain intuitively why determinism fails."
+        ],
+        "es": [
+          "¿Por qué hay que eliminar las reglas ε antes que las reglas unitarias en la conversión a FNC, y qué pasa con el símbolo inicial si ε está en el lenguaje?",
+          "En la construcción de autómata de pila a GLC, ¿qué genera la variable A_pq y qué movimientos del autómata dan la regla A_pq → a A_rs b?",
+          "¿Por qué un lenguaje libre de contexto intersecado con un lenguaje regular sigue siendo libre de contexto, mientras que la intersección de dos lenguajes libres de contexto puede no serlo?",
+          "Da un ejemplo de lenguaje que acepta un autómata de pila no determinista pero ningún autómata de pila determinista, y explica intuitivamente por qué falla el determinismo."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Simplifying Grammars and Chomsky Normal Form",
+            "es": "Simplificación de gramáticas y forma normal de Chomsky"
+          },
+          "definition": {
+            "en": "A grammar is in Chomsky normal form (CNF) when every rule is A → BC (two variables, neither the start symbol) or A → a, plus possibly S → ε. Any CFG can be converted by adding a new start symbol, removing ε-rules, removing unit rules, and splitting long or mixed bodies; useless variables can be removed first.",
+            "es": "Una gramática está en forma normal de Chomsky (FNC) cuando toda regla es A → BC (dos variables, ninguna el símbolo inicial) o A → a, y quizá S → ε. Toda GLC se puede convertir agregando un nuevo símbolo inicial, eliminando reglas ε y reglas unitarias, y partiendo cuerpos largos o mixtos; antes se pueden quitar las variables inútiles."
+          }
+        },
+        {
+          "term": {
+            "en": "CYK Parse Forests and Ambiguity",
+            "es": "Bosques de derivación con CYK y ambigüedad"
+          },
+          "definition": {
+            "en": "A parse forest represents all parse trees of a string at once. CYK can store, in each cell, how many trees derive that substring from each variable; a count above 1 for the start symbol on the whole string proves that the grammar is ambiguous.",
+            "es": "Un bosque de derivación representa todos los árboles de derivación de una cadena a la vez. CYK puede guardar en cada celda cuántos árboles derivan esa subcadena desde cada variable; un conteo mayor que 1 para el símbolo inicial en toda la cadena demuestra que la gramática es ambigua."
+          }
+        },
+        {
+          "term": {
+            "en": "From Grammars to PDAs and Back",
+            "es": "De gramáticas a autómatas de pila y de vuelta"
+          },
+          "definition": {
+            "en": "Every CFG has an equivalent PDA (keep the current sentential form's unmatched part on the stack, expanding variables and matching terminals), and every PDA has an equivalent CFG (variables A_pq for computations from p to q that leave the stack unchanged). So PDAs recognise exactly the context-free languages.",
+            "es": "Toda GLC tiene un autómata de pila equivalente (guardar en la pila la parte aún no reconocida de la forma sentencial, expandiendo variables y emparejando terminales), y todo autómata de pila tiene una GLC equivalente (variables A_pq para computaciones de p a q que dejan la pila intacta). Así, los autómatas de pila reconocen exactamente los lenguajes libres de contexto."
+          }
+        },
+        {
+          "term": {
+            "en": "Closure and Non-Closure of Context-Free Languages",
+            "es": "Clausura y no clausura de los lenguajes libres de contexto"
+          },
+          "definition": {
+            "en": "Context-free languages are closed under union, concatenation, Kleene star, homomorphism, reversal and intersection with a regular language, but not under intersection with another CFL or under complement.",
+            "es": "Los lenguajes libres de contexto son cerrados bajo unión, concatenación, estrella de Kleene, homomorfismo, reversa e intersección con un lenguaje regular, pero no bajo intersección con otro LLC ni bajo complemento."
+          }
+        },
+        {
+          "term": {
+            "en": "Decision Problems and Deterministic PDAs",
+            "es": "Problemas de decisión y autómatas de pila deterministas"
+          },
+          "definition": {
+            "en": "For CFGs, membership (CYK), emptiness (is the start symbol generating?) and finiteness (is there a growing cycle among useful variables?) are decidable, while equivalence, universality and ambiguity are undecidable. A deterministic PDA has at most one move in every configuration; DPDAs accept a proper subclass of the CFLs, the deterministic CFLs.",
+            "es": "Para las GLC, la pertenencia (CYK), la vacuidad (¿el símbolo inicial genera algo?) y la finitud (¿hay un ciclo que crece entre las variables útiles?) son decidibles, mientras que la equivalencia, la universalidad y la ambigüedad son indecidibles. Un autómata de pila determinista tiene a lo sumo un movimiento en cada configuración; reconocen una subclase propia de los LLC, los LLC deterministas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Models of Computation: context-free languages and grammars (free lecture notes)",
+            "es": "Jeff Erickson, Models of Computation: lenguajes y gramáticas libres de contexto (apuntes gratuitos, en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/#models"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.404J Theory of Computation (Fall 2020): lectures 4 and 5 on PDAs, CFGs and the CFL pumping lemma",
+            "es": "MIT OpenCourseWare 18.404J Theory of Computation (otoño 2020): clases 4 y 5 sobre autómatas de pila, GLC y el lema de bombeo para LLC (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+        },
+        {
+          "label": {
+            "en": "Stanford CS103 Mathematical Foundations of Computing: course site with notes on CFGs",
+            "es": "Stanford CS103 Mathematical Foundations of Computing: sitio del curso con apuntes sobre GLC (en inglés)"
+          },
+          "url": "https://web.stanford.edu/class/cs103/"
+        },
+        {
+          "label": {
+            "en": "Dick Grune and Ceriel Jacobs, Parsing Techniques: A Practical Guide (first edition, free PDF)",
+            "es": "Dick Grune y Ceriel Jacobs, Parsing Techniques: A Practical Guide (primera edición, PDF gratuito, en inglés)"
+          },
+          "url": "https://dickgrune.com/Books/PTAPG_1st_Edition/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these rules is allowed in Chomsky normal form (S0 is the start symbol)?",
+            "es": "¿Cuál de estas reglas está permitida en forma normal de Chomsky (S0 es el símbolo inicial)?"
+          },
+          "options": {
+            "en": [
+              "A → aB",
+              "A → BCD",
+              "A → BC",
+              "A → B"
+            ],
+            "es": [
+              "A → aB",
+              "A → BCD",
+              "A → BC",
+              "A → B"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "CNF allows only A → BC with two variables, A → a with one terminal, and S0 → ε. A → aB mixes a terminal and a variable, A → BCD is too long, and A → B is a unit rule.",
+            "es": "La FNC solo permite A → BC con dos variables, A → a con un terminal y S0 → ε. A → aB mezcla un terminal y una variable, A → BCD es demasiado larga y A → B es una regla unitaria."
+          }
+        },
+        {
+          "question": {
+            "en": "A grammar in CNF generates a string of length n ≥ 1. How many steps does every derivation of that string have?",
+            "es": "Una gramática en FNC genera una cadena de longitud n ≥ 1. ¿Cuántos pasos tiene toda derivación de esa cadena?"
+          },
+          "options": {
+            "en": [
+              "n",
+              "2n − 1",
+              "n²",
+              "It depends on the derivation"
+            ],
+            "es": [
+              "n",
+              "2n − 1",
+              "n²",
+              "Depende de la derivación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each A → BC step increases the number of symbols by one (n − 1 such steps take one symbol to n), and each A → a step turns one variable into a terminal (n steps). That fixed bound is what makes CNF proofs and CYK work.",
+            "es": "Cada paso A → BC aumenta en uno el número de símbolos (se necesitan n − 1 para pasar de uno a n), y cada paso A → a convierte una variable en terminal (n pasos). Esa cota fija es lo que hace funcionar las demostraciones con FNC y CYK."
+          }
+        },
+        {
+          "question": {
+            "en": "CYK with counts reports 2 trees for 'iixex' (i = if-then, e = else, x = statement). What does that show?",
+            "es": "CYK con conteos informa 2 árboles para 'iixex' (i = if-then, e = else, x = sentencia). ¿Qué muestra eso?"
+          },
+          "options": {
+            "en": [
+              "The string is not in the language",
+              "The grammar is ambiguous",
+              "The language is inherently ambiguous",
+              "The grammar is not in CNF"
+            ],
+            "es": [
+              "La cadena no está en el lenguaje",
+              "La gramática es ambigua",
+              "El lenguaje es inherentemente ambiguo",
+              "La gramática no está en FNC"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Two parse trees for one string means this grammar is ambiguous: the else can attach to either if. The language is not inherently ambiguous, because a grammar with matched and unmatched statements gives one tree.",
+            "es": "Dos árboles para una misma cadena significan que esta gramática es ambigua: el else puede asociarse con cualquiera de los if. El lenguaje no es inherentemente ambiguo, porque una gramática con sentencias emparejadas y no emparejadas da un solo árbol."
+          }
+        },
+        {
+          "question": {
+            "en": "In the CFG → PDA construction, what does the PDA do when the top of its stack is a variable A?",
+            "es": "En la construcción de GLC a autómata de pila, ¿qué hace el autómata cuando el tope de su pila es una variable A?"
+          },
+          "options": {
+            "en": [
+              "Reads the next input symbol",
+              "Pops A and pushes the body of some rule A → w, chosen nondeterministically",
+              "Rejects",
+              "Pushes A again"
+            ],
+            "es": [
+              "Lee el siguiente símbolo de la entrada",
+              "Desapila A y apila el cuerpo de alguna regla A → w, elegida de forma no determinista",
+              "Rechaza",
+              "Vuelve a apilar A"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Variables on the stack are expanded by guessing a rule, without reading input; terminals on top are matched against the input and popped. The stack holds the part of a leftmost sentential form that is not matched yet.",
+            "es": "Las variables en la pila se expanden adivinando una regla, sin leer entrada; los terminales en el tope se comparan con la entrada y se desapilan. La pila guarda la parte de una forma sentencial por la izquierda que aún no se ha reconocido."
+          }
+        },
+        {
+          "question": {
+            "en": "Which operation can take two context-free languages to a language that is not context-free?",
+            "es": "¿Qué operación puede llevar dos lenguajes libres de contexto a un lenguaje que no es libre de contexto?"
+          },
+          "options": {
+            "en": [
+              "Union",
+              "Concatenation",
+              "Intersection",
+              "Kleene star of one of them"
+            ],
+            "es": [
+              "Unión",
+              "Concatenación",
+              "Intersección",
+              "Estrella de Kleene de uno de ellos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "{aⁿbⁿcᵐ} and {aᵐbⁿcⁿ} are both context-free, but their intersection {aⁿbⁿcⁿ} is not. Union, concatenation and star each need only one new rule.",
+            "es": "{aⁿbⁿcᵐ} y {aᵐbⁿcⁿ} son libres de contexto, pero su intersección {aⁿbⁿcⁿ} no lo es. La unión, la concatenación y la estrella necesitan cada una solo una regla nueva."
+          }
+        },
+        {
+          "question": {
+            "en": "The triple construction intersects a CNF grammar with a DFA. What does the variable (p, A, q) generate?",
+            "es": "La construcción de triples interseca una gramática en FNC con un AFD. ¿Qué genera la variable (p, A, q)?"
+          },
+          "options": {
+            "en": [
+              "Strings derived from A that take the DFA from p to q",
+              "Strings of length p to q",
+              "Strings derived from A that the DFA rejects",
+              "All strings the DFA accepts from p"
+            ],
+            "es": [
+              "Cadenas derivadas de A que llevan al AFD de p a q",
+              "Cadenas de longitud entre p y q",
+              "Cadenas derivadas de A que el AFD rechaza",
+              "Todas las cadenas que el AFD acepta desde p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A → BC becomes (p,A,q) → (p,B,r)(r,C,q) for every middle state r, and A → a survives only when the DFA moves from p to q on a. The new start rules use (start, S, f) for accepting f.",
+            "es": "A → BC se convierte en (p,A,q) → (p,B,r)(r,C,q) para todo estado intermedio r, y A → a sobrevive solo si el AFD va de p a q con a. Las nuevas reglas iniciales usan (inicio, S, f) con f de aceptación."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these questions about context-free grammars is decidable?",
+            "es": "¿Cuál de estas preguntas sobre gramáticas libres de contexto es decidible?"
+          },
+          "options": {
+            "en": [
+              "Do G1 and G2 generate the same language?",
+              "Does G generate every string over its alphabet?",
+              "Is G ambiguous?",
+              "Does G generate at least one string?"
+            ],
+            "es": [
+              "¿G1 y G2 generan el mismo lenguaje?",
+              "¿G genera todas las cadenas sobre su alfabeto?",
+              "¿G es ambigua?",
+              "¿G genera al menos una cadena?"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Emptiness is decided by marking generating variables until nothing changes and checking the start symbol. Equivalence, universality and ambiguity are all undecidable (via computation histories and the Post Correspondence Problem).",
+            "es": "La vacuidad se decide marcando las variables que generan algo hasta que nada cambie y revisando el símbolo inicial. La equivalencia, la universalidad y la ambigüedad son indecidibles (mediante historias de computación y el problema de correspondencia de Post)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which language is accepted by a deterministic PDA?",
+            "es": "¿Qué lenguaje acepta un autómata de pila determinista?"
+          },
+          "options": {
+            "en": [
+              "{ w wᴿ : w ∈ {a,b}* }",
+              "{ w c wᴿ : w ∈ {a,b}* }",
+              "{ aⁿbⁿcⁿ }",
+              "{ ww : w ∈ {a,b}* }"
+            ],
+            "es": [
+              "{ w wᴿ : w ∈ {a,b}* }",
+              "{ w c wᴿ : w ∈ {a,b}* }",
+              "{ aⁿbⁿcⁿ }",
+              "{ ww : w ∈ {a,b}* }"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With the marker c the machine knows exactly when to switch from pushing to popping, so one move per step suffices. w wᴿ is context-free but needs a guess; aⁿbⁿcⁿ and ww are not context-free at all.",
+            "es": "Con el marcador c la máquina sabe exactamente cuándo pasar de apilar a desapilar, así que basta un movimiento por paso. w wᴿ es libre de contexto pero necesita adivinar; aⁿbⁿcⁿ y ww ni siquiera son libres de contexto."
+          }
+        }
+      ]
+    },
+    "toc-turing-reductions": {
+      "minutes": 130,
+      "prerequisites": [
+        "toc-computability",
+        "toc-context-free-in-depth"
+      ],
+      "whyItMatters": {
+        "en": "Knowing that the halting problem is undecidable is only the start; the useful skill is recognising undecidability in disguise and knowing exactly how bad a problem is. Questions such as 'is this grammar ambiguous?', 'do these two programs compute the same thing?', 'can this configuration language express every policy?' or 'does this tiny instruction set compute everything?' come up in compilers, program analysis, security and language design, and this module gives you the tools to answer them. Simulations show how little machinery universality needs: two stacks, or two counters, already match a Turing machine, which is why so many accidental systems turn out to be Turing complete. Mapping reductions give a finer classification than decidable versus undecidable, separating problems you can at least confirm (recognisable) from those you can at least refute (co-recognisable) and those you can do neither for. The Post Correspondence Problem and computation histories are the two workhorses for proving that problems about strings and grammars, which have nothing to do with machines on the surface, are undecidable. The recursion theorem finally explains self-reference rigorously: every program can get its own source code, which yields quines, slicker impossibility proofs and the theory behind self-replicating code.",
+        "es": "Saber que el problema de la parada es indecidible es solo el comienzo; la habilidad útil es reconocer la indecidibilidad disfrazada y saber exactamente qué tan difícil es un problema. Preguntas como «¿esta gramática es ambigua?», «¿estos dos programas calculan lo mismo?», «¿este lenguaje de configuración puede expresar cualquier política?» o «¿este conjunto mínimo de instrucciones calcula todo?» aparecen en compiladores, análisis de programas, seguridad y diseño de lenguajes, y este módulo te da las herramientas para responderlas. Las simulaciones muestran qué poca maquinaria necesita la universalidad: dos pilas, o dos contadores, ya igualan a una máquina de Turing, y por eso tantos sistemas resultan ser Turing completos por accidente. Las reducciones de correspondencia dan una clasificación más fina que decidible contra indecidible, y separan los problemas que al menos puedes confirmar (reconocibles) de los que al menos puedes refutar (co-reconocibles) y de aquellos para los que no puedes hacer ninguna de las dos cosas. El problema de correspondencia de Post y las historias de computación son las dos herramientas de trabajo para demostrar que problemas sobre cadenas y gramáticas, que en apariencia no tienen nada que ver con máquinas, son indecidibles. Por último, el teorema de recursión explica con rigor la autorreferencia: todo programa puede obtener su propio código fuente, lo que da quines, demostraciones de imposibilidad más elegantes y la teoría detrás del código que se replica a sí mismo."
+      },
+      "objectives": {
+        "en": [
+          "Simulate a Turing machine tape with two stacks, implement stacks with counters, and explain why two-counter machines are universal.",
+          "Define mapping reducibility, use it to transfer decidability and recognisability, and prove that EQ_TM is neither recognisable nor co-recognisable.",
+          "Search for Post Correspondence Problem solutions, explain why PCP is undecidable, and reduce PCP to ambiguity of context-free grammars.",
+          "Decide acceptance for linear bounded automata by counting configurations, and use computation histories to prove E_LBA and ALL_CFG undecidable.",
+          "State the recursion theorem, write a quine and a fixed-point program, and use self-reference to refute any claimed halting decider."
+        ],
+        "es": [
+          "Simular la cinta de una máquina de Turing con dos pilas, implementar pilas con contadores y explicar por qué las máquinas de dos contadores son universales.",
+          "Definir la reducibilidad de correspondencia, usarla para transferir decidibilidad y reconocibilidad, y demostrar que EQ_TM no es reconocible ni co-reconocible.",
+          "Buscar soluciones del problema de correspondencia de Post, explicar por qué PCP es indecidible y reducir PCP a la ambigüedad de gramáticas libres de contexto.",
+          "Decidir la aceptación de autómatas linealmente acotados contando configuraciones, y usar historias de computación para demostrar que E_LBA y ALL_CFG son indecidibles.",
+          "Enunciar el teorema de recursión, escribir un quine y un programa de punto fijo, y usar la autorreferencia para refutar cualquier supuesto decisor de la parada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Turing machines, decidability, the halting problem and reductions (Turing Machines and Computability)",
+          "CFGs, ambiguity and PDAs (Context-Free Languages in Depth)"
+        ],
+        "es": [
+          "Máquinas de Turing, decidibilidad, el problema de la parada y reducciones (Máquinas de Turing y computabilidad)",
+          "GLC, ambigüedad y autómatas de pila (Lenguajes libres de contexto a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A tape is two stacks (left of the head, and the head plus the right side); a stack of bits is a number; and many counters fit into two as 2^a·3^b·5^c… So machines with two stacks or two counters are as powerful as Turing machines, while one stack is not.",
+          "A ≤m B means a computable f with w ∈ A ⇔ f(w) ∈ B. If B is decidable (or recognisable) so is A; if A is not, neither is B. Also A ≤m B implies Ā ≤m B̄.",
+          "PCP asks whether dominoes can be lined up so the top and bottom strings agree. It is recognisable (search all sequences) but undecidable, and its reduction to grammar ambiguity shows ambiguity is undecidable.",
+          "An LBA on input of length n has at most q·(n+2)·gⁿ configurations, so A_LBA is decidable. But valid accepting computation histories are checkable by an LBA and their complement by a CFG, making E_LBA and ALL_CFG undecidable.",
+          "Recursion theorem: for every computable transformation t of programs there is a program R that behaves like t(R). In practice: a program may assume it has its own source code."
+        ],
+        "es": [
+          "Una cinta son dos pilas (lo que está a la izquierda del cabezal, y el cabezal más el lado derecho); una pila de bits es un número; y muchos contadores caben en dos como 2^a·3^b·5^c… Así, las máquinas con dos pilas o dos contadores son tan potentes como las máquinas de Turing, mientras que una sola pila no lo es.",
+          "A ≤m B significa una f computable con w ∈ A ⇔ f(w) ∈ B. Si B es decidible (o reconocible), A también; si A no lo es, B tampoco. Además, A ≤m B implica Ā ≤m B̄.",
+          "PCP pregunta si se pueden alinear fichas de dominó para que las cadenas de arriba y de abajo coincidan. Es reconocible (buscar todas las secuencias) pero indecidible, y su reducción a la ambigüedad de gramáticas muestra que la ambigüedad es indecidible.",
+          "Un ALA con una entrada de longitud n tiene a lo sumo q·(n+2)·gⁿ configuraciones, así que A_LBA es decidible. Pero las historias de computación de aceptación válidas se pueden revisar con un ALA y su complemento con una GLC, lo que hace indecidibles a E_LBA y ALL_CFG.",
+          "Teorema de recursión: para toda transformación computable t de programas existe un programa R que se comporta como t(R). En la práctica: un programa puede suponer que tiene su propio código fuente."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reducing in the wrong direction: to prove B undecidable you reduce a known undecidable A TO B (A ≤m B), not B to A.",
+          "Forgetting that the reduction itself must always halt: f is computed without running the machine it receives, it only builds a new machine's description.",
+          "Thinking a failed bounded search proves a PCP instance has no solution: it only does when the set of reachable overhangs is exhausted, which cannot be guaranteed in general.",
+          "Confusing 'an LBA cannot loop' with 'an LBA always halts': it can loop, but because its configurations are finite a decider can detect the loop by counting steps."
+        ],
+        "es": [
+          "Reducir en la dirección equivocada: para demostrar que B es indecidible reduces un A indecidible conocido A B (A ≤m B), no B a A.",
+          "Olvidar que la reducción misma siempre debe terminar: f se calcula sin ejecutar la máquina que recibe; solo construye la descripción de una nueva máquina.",
+          "Creer que una búsqueda acotada sin éxito demuestra que una instancia de PCP no tiene solución: solo lo demuestra cuando se agota el conjunto de sobrantes alcanzables, algo que no se puede garantizar en general.",
+          "Confundir «un ALA no puede ciclar» con «un ALA siempre se detiene»: sí puede ciclar, pero como sus configuraciones son finitas, un decisor puede detectar el ciclo contando pasos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a counter-machine program for c = a − b (truncated at 0) and for 'jump to accept if a is even', and trace both on small inputs.",
+          "Core: give mapping reductions showing that REGULAR_TM = {M : L(M) is regular} is undecidable (accept 0ⁿ1ⁿ always, everything else only if M accepts w) and test the construction on a family of machines.",
+          "Core: extend the PCP solver to the modified PCP (the first domino is fixed) and convert an MPCP instance to a PCP instance with the ⋆-padding trick, checking that solutions correspond.",
+          "Core: write the computation history of the binary-increment machine on 0111 with every other configuration reversed, and explain which windows a PDA would check to reject a non-history.",
+          "Stretch: implement the recursion-theorem proof that MIN_TM = {M : no shorter equivalent machine exists} is not recognisable, using a fixed-point program that enumerates candidates and runs the first longer one."
+        ],
+        "es": [
+          "Calentamiento: escribe un programa de máquina de contadores para c = a − b (truncado en 0) y otro para «saltar a aceptar si a es par», y traza ambos con entradas pequeñas.",
+          "Básico: da reducciones de correspondencia que muestren que REGULAR_TM = {M : L(M) es regular} es indecidible (aceptar siempre 0ⁿ1ⁿ y todo lo demás solo si M acepta w) y prueba la construcción con una familia de máquinas.",
+          "Básico: amplía el buscador de PCP al PCP modificado (la primera ficha está fija) y convierte una instancia de MPCP en una de PCP con el truco de relleno con ⋆, comprobando que las soluciones se corresponden.",
+          "Básico: escribe la historia de computación de la máquina de incremento binario con 0111, invirtiendo una configuración de cada dos, y explica qué ventanas revisaría un autómata de pila para rechazar algo que no es una historia.",
+          "Reto: implementa la demostración por el teorema de recursión de que MIN_TM = {M : no existe una máquina equivalente más corta} no es reconocible, con un programa de punto fijo que enumera candidatos y ejecuta el primero más largo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why do two stacks suffice to simulate a Turing machine tape, while a single stack (a PDA) cannot recognise even {aⁿbⁿcⁿ}?",
+          "Explain the two reductions that show EQ_TM is neither recognisable nor co-recognisable.",
+          "How does the reduction from PCP to grammar ambiguity work, and why does a solution give exactly an ambiguous string?",
+          "Why is acceptance decidable for LBAs but emptiness is not?"
+        ],
+        "es": [
+          "¿Por qué bastan dos pilas para simular la cinta de una máquina de Turing, mientras que una sola pila (un autómata de pila) no puede reconocer ni siquiera {aⁿbⁿcⁿ}?",
+          "Explica las dos reducciones que muestran que EQ_TM no es reconocible ni co-reconocible.",
+          "¿Cómo funciona la reducción de PCP a la ambigüedad de gramáticas, y por qué una solución da exactamente una cadena ambigua?",
+          "¿Por qué la aceptación es decidible para los ALA pero la vacuidad no?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Stacks, Queues and Counter Machines",
+            "es": "Pilas, colas y máquinas de contadores"
+          },
+          "definition": {
+            "en": "Restricted machine models that are nevertheless universal: a machine with two stacks simulates a Turing tape, a queue automaton can rotate its queue to reach any cell, and a Minsky counter machine with instructions INC r and DEC r (jump if zero) can simulate any number of counters, and hence a TM, with only two counters.",
+            "es": "Modelos de máquina restringidos que, aun así, son universales: una máquina con dos pilas simula una cinta de Turing, un autómata de cola puede rotar su cola para llegar a cualquier celda, y una máquina de contadores de Minsky con instrucciones INC r y DEC r (saltar si es cero) puede simular cualquier número de contadores, y por lo tanto una MT, con solo dos contadores."
+          }
+        },
+        {
+          "term": {
+            "en": "Mapping Reductions and Recognisability",
+            "es": "Reducciones de correspondencia y reconocibilidad"
+          },
+          "definition": {
+            "en": "A is mapping reducible to B (A ≤m B) if some computable function f satisfies w ∈ A ⇔ f(w) ∈ B for all w. A language is recognisable when some TM accepts exactly its members (possibly looping on the rest) and co-recognisable when its complement is recognisable; it is decidable iff it is both.",
+            "es": "A es reducible por correspondencia a B (A ≤m B) si alguna función computable f cumple w ∈ A ⇔ f(w) ∈ B para toda w. Un lenguaje es reconocible cuando alguna MT acepta exactamente a sus miembros (y puede ciclar con los demás), y co-reconocible cuando su complemento es reconocible; es decidible si y solo si es ambas cosas."
+          }
+        },
+        {
+          "term": {
+            "en": "The Post Correspondence Problem",
+            "es": "El problema de correspondencia de Post"
+          },
+          "definition": {
+            "en": "PCP: given dominoes (t_1, b_1), …, (t_k, b_k) of strings, decide whether some non-empty sequence of indices i_1, …, i_m gives t_{i1}…t_{im} = b_{i1}…b_{im}. It is undecidable (by encoding Turing machine computation histories as dominoes) but recognisable.",
+            "es": "PCP: dadas fichas de dominó (t_1, b_1), …, (t_k, b_k) formadas por cadenas, decidir si alguna secuencia no vacía de índices i_1, …, i_m da t_{i1}…t_{im} = b_{i1}…b_{im}. Es indecidible (codificando historias de computación de máquinas de Turing como fichas) pero reconocible."
+          }
+        },
+        {
+          "term": {
+            "en": "Computation Histories and LBAs",
+            "es": "Historias de computación y ALA"
+          },
+          "definition": {
+            "en": "A computation history of M on w is the sequence of configurations C1#C2#…#Ck of a run. A linear bounded automaton (LBA) is a TM that never leaves the cells holding its input. A_LBA is decidable by counting configurations, but E_LBA and ALL_CFG are undecidable because accepting histories can be checked by an LBA and non-histories generated by a CFG.",
+            "es": "Una historia de computación de M sobre w es la secuencia de configuraciones C1#C2#…#Ck de una ejecución. Un autómata linealmente acotado (ALA) es una MT que nunca sale de las celdas que contienen su entrada. A_LBA es decidible contando configuraciones, pero E_LBA y ALL_CFG son indecidibles porque un ALA puede revisar historias de aceptación y una GLC puede generar lo que no es una historia."
+          }
+        },
+        {
+          "term": {
+            "en": "The Recursion Theorem",
+            "es": "El teorema de recursión"
+          },
+          "definition": {
+            "en": "Kleene's recursion theorem: for every computable function t on program descriptions there is a program R such that R and t(R) compute the same function. Equivalently, a program can obtain its own description and compute with it; quines are the simplest instance.",
+            "es": "Teorema de recursión de Kleene: para toda función computable t sobre descripciones de programas existe un programa R tal que R y t(R) calculan la misma función. De forma equivalente, un programa puede obtener su propia descripción y calcular con ella; los quines son el caso más sencillo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.404J Theory of Computation (Fall 2020): lectures 9–11 on reducibility, computation histories and the recursion theorem",
+            "es": "MIT OpenCourseWare 18.404J Theory of Computation (otoño 2020): clases 9 a 11 sobre reducibilidad, historias de computación y el teorema de recursión (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Models of Computation: Turing machines and undecidability (free lecture notes)",
+            "es": "Jeff Erickson, Models of Computation: máquinas de Turing e indecidibilidad (apuntes gratuitos, en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/#models"
+        },
+        {
+          "label": {
+            "en": "Stanford Encyclopedia of Philosophy: Computability and Complexity",
+            "es": "Stanford Encyclopedia of Philosophy: Computability and Complexity (en inglés)"
+          },
+          "url": "https://plato.stanford.edu/entries/computability/"
+        },
+        {
+          "label": {
+            "en": "Ken Thompson, Reflections on Trusting Trust (self-reproducing programs in practice)",
+            "es": "Ken Thompson, Reflections on Trusting Trust (programas que se reproducen a sí mismos en la práctica, en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A machine has a finite control and two stacks, and can read the input once from left to right. How powerful is it?",
+            "es": "Una máquina tiene un control finito y dos pilas, y puede leer la entrada una vez de izquierda a derecha. ¿Qué tan potente es?"
+          },
+          "options": {
+            "en": [
+              "As powerful as a DFA",
+              "As powerful as a PDA",
+              "As powerful as a Turing machine",
+              "More powerful than a Turing machine"
+            ],
+            "es": [
+              "Tanto como un AFD",
+              "Tanto como un autómata de pila",
+              "Tanto como una máquina de Turing",
+              "Más que una máquina de Turing"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It can copy the input onto one stack and then use the two stacks as the two halves of a tape, simulating any TM. By the Church–Turing thesis nothing reasonable is more powerful.",
+            "es": "Puede copiar la entrada en una pila y luego usar las dos pilas como las dos mitades de una cinta, simulando cualquier MT. Según la tesis de Church–Turing, nada razonable es más potente."
+          }
+        },
+        {
+          "question": {
+            "en": "You know A is undecidable and you show A ≤m B. What follows?",
+            "es": "Sabes que A es indecidible y muestras que A ≤m B. ¿Qué se sigue?"
+          },
+          "options": {
+            "en": [
+              "A is decidable after all",
+              "B is undecidable",
+              "B is decidable",
+              "Nothing, the reduction goes the wrong way"
+            ],
+            "es": [
+              "A en realidad es decidible",
+              "B es indecidible",
+              "B es decidible",
+              "Nada, la reducción va en la dirección equivocada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If B were decidable, deciding f(w) ∈ B would decide w ∈ A. Since A is undecidable, B must be too. This is the direction used in every undecidability proof.",
+            "es": "Si B fuera decidible, decidir f(w) ∈ B decidiría w ∈ A. Como A es indecidible, B también debe serlo. Esta es la dirección que se usa en toda demostración de indecidibilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about A_TM = {⟨M, w⟩ : M accepts w} is correct?",
+            "es": "¿Qué afirmación sobre A_TM = {⟨M, w⟩ : M acepta w} es correcta?"
+          },
+          "options": {
+            "en": [
+              "It is decidable",
+              "It is recognisable but not co-recognisable",
+              "It is co-recognisable but not recognisable",
+              "It is neither"
+            ],
+            "es": [
+              "Es decidible",
+              "Es reconocible pero no co-reconocible",
+              "Es co-reconocible pero no reconocible",
+              "No es ninguna de las dos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Simulating M on w accepts exactly the members, so A_TM is recognisable. If it were also co-recognisable it would be decidable, which it is not.",
+            "es": "Simular M sobre w acepta exactamente a los miembros, así que A_TM es reconocible. Si además fuera co-reconocible, sería decidible, y no lo es."
+          }
+        },
+        {
+          "question": {
+            "en": "The PCP instance [(ab, a), (ba, b)] has every top longer than its bottom. What can you conclude?",
+            "es": "La instancia de PCP [(ab, a), (ba, b)] tiene cada ficha con la parte de arriba más larga que la de abajo. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "It has a solution of length 2",
+              "It has no solution, by a length argument",
+              "Nothing: PCP is undecidable, so no instance can be settled",
+              "A bounded search will eventually find a solution"
+            ],
+            "es": [
+              "Tiene una solución de longitud 2",
+              "No tiene solución, por un argumento de longitudes",
+              "Nada: PCP es indecidible, así que ninguna instancia se puede resolver",
+              "Una búsqueda acotada terminará encontrando una solución"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any sequence makes the top strictly longer than the bottom, so they can never be equal. Undecidability means no single algorithm works for all instances; individual instances can still be settled by a proof.",
+            "es": "Cualquier secuencia hace que la cadena de arriba sea estrictamente más larga que la de abajo, así que nunca pueden ser iguales. La indecidibilidad significa que ningún algoritmo único sirve para todas las instancias; las instancias individuales todavía se pueden resolver con una demostración."
+          }
+        },
+        {
+          "question": {
+            "en": "An LBA has 5 states and tape alphabet of size 3. At most how many configurations can it have on an input of length 4 (counting the two end markers as positions)?",
+            "es": "Un ALA tiene 5 estados y un alfabeto de cinta de tamaño 3. ¿Cuántas configuraciones puede tener como máximo con una entrada de longitud 4 (contando los dos marcadores de los extremos como posiciones)?"
+          },
+          "options": {
+            "en": [
+              "5 · 4 · 3 = 60",
+              "5 · 6 · 3⁴ = 2430",
+              "5 · 3⁶ = 3645",
+              "Infinitely many"
+            ],
+            "es": [
+              "5 · 4 · 3 = 60",
+              "5 · 6 · 3⁴ = 2430",
+              "5 · 3⁶ = 3645",
+              "Infinitas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A configuration is a state (5), a head position (4 + 2 = 6) and the contents of the 4 input cells (3⁴ = 81). So 5 · 6 · 81 = 2430; a run longer than that must repeat a configuration.",
+            "es": "Una configuración es un estado (5), una posición del cabezal (4 + 2 = 6) y el contenido de las 4 celdas de la entrada (3⁴ = 81). Así que 5 · 6 · 81 = 2430; una ejecución más larga tiene que repetir una configuración."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is ALL_CFG = {G : L(G) = Σ*} undecidable?",
+            "es": "¿Por qué es indecidible ALL_CFG = {G : L(G) = Σ*}?"
+          },
+          "options": {
+            "en": [
+              "Because CYK is too slow",
+              "Because a CFG can generate exactly the strings that are NOT accepting computation histories of M on w",
+              "Because CFGs can be ambiguous",
+              "Because the complement of a CFL is never context-free"
+            ],
+            "es": [
+              "Porque CYK es demasiado lento",
+              "Porque una GLC puede generar exactamente las cadenas que NO son historias de computación de aceptación de M sobre w",
+              "Porque las GLC pueden ser ambiguas",
+              "Porque el complemento de un LLC nunca es libre de contexto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With alternate configurations reversed, a PDA can guess where a history breaks a rule and verify it. That grammar generates everything iff M has no accepting history on w, so deciding ALL_CFG would decide whether M accepts w.",
+            "es": "Con una configuración de cada dos invertida, un autómata de pila puede adivinar dónde una historia rompe una regla y verificarlo. Esa gramática genera todo si y solo si M no tiene historia de aceptación sobre w, así que decidir ALL_CFG decidiría si M acepta w."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the recursion theorem let a program do?",
+            "es": "¿Qué le permite hacer el teorema de recursión a un programa?"
+          },
+          "options": {
+            "en": [
+              "Call itself recursively with a smaller input",
+              "Obtain its own description and compute with it",
+              "Decide whether another program halts",
+              "Run forever without using memory"
+            ],
+            "es": [
+              "Llamarse recursivamente con una entrada más pequeña",
+              "Obtener su propia descripción y calcular con ella",
+              "Decidir si otro programa se detiene",
+              "Ejecutarse para siempre sin usar memoria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The theorem is about self-reference, not recursive calls: for any transformation t there is a program R equivalent to t(R), so R may as well use its own code. A quine is the special case 'print my code'.",
+            "es": "El teorema trata de la autorreferencia, no de llamadas recursivas: para cualquier transformación t existe un programa R equivalente a t(R), así que R puede usar su propio código. Un quine es el caso particular «imprime mi código»."
+          }
+        },
+        {
+          "question": {
+            "en": "A Minsky machine has only the instructions INC r and DEC r (jump if zero). How many counters are enough for it to be Turing complete?",
+            "es": "Una máquina de Minsky tiene solo las instrucciones INC r y DEC r (saltar si es cero). ¿Cuántos contadores bastan para que sea Turing completa?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "No number of counters is enough"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "Ninguna cantidad de contadores basta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Two stacks of bits fit in two counters, so a few counters simulate a TM; and any number of counters fits in one as 2^a·3^b·5^c…, manipulated using a second counter as scratch. One counter alone is not enough.",
+            "es": "Dos pilas de bits caben en dos contadores, así que unos pocos contadores simulan una MT; y cualquier número de contadores cabe en uno como 2^a·3^b·5^c…, que se manipula usando un segundo contador como auxiliar. Un solo contador no basta."
+          }
+        }
+      ]
+    },
+    "toc-np-completeness": {
+      "minutes": 135,
+      "prerequisites": [
+        "toc-complexity",
+        "toc-turing-reductions"
+      ],
+      "whyItMatters": {
+        "en": "NP-completeness is the theory you reach for whenever a scheduling, routing, packing, verification or configuration problem refuses to yield to a clever algorithm, and the depth of your understanding decides what you do next. The first complexity module introduced P, NP, reductions and the statement of Cook–Levin; this one makes the central proofs concrete and runnable. You will see the Cook–Levin construction actually produce a CNF formula whose models are accepting computations, which removes the mystery from 'SAT is NP-complete'. Two classic reductions, to SUBSET-SUM and to 3-COLOURING, show the two main proof styles (arithmetic encodings and graph gadgets) and the difference between weak and strong NP-hardness, which tells you when a pseudo-polynomial algorithm is good enough in practice. Approximation theory then explains why some hard problems have excellent guarantees and others provably have none, and fixed-parameter ideas show how to be fast when a parameter is small. Finally, PSPACE, Savitch's theorem and two-player games show that NP is not the top of the map: planning, verification and game playing live higher up. The capstone ties everything together by sending one formula through three different NP-complete problems and back.",
+        "es": "La NP-completitud es la teoría a la que recurres cada vez que un problema de planificación, rutas, empaquetado, verificación o configuración se resiste a un algoritmo ingenioso, y la profundidad de tu comprensión decide qué haces después. El primer módulo de complejidad presentó P, NP, las reducciones y el enunciado de Cook–Levin; este vuelve concretas y ejecutables las demostraciones centrales. Verás la construcción de Cook–Levin producir de verdad una fórmula en FNC cuyos modelos son computaciones que aceptan, lo que quita el misterio de «SAT es NP-completo». Dos reducciones clásicas, a SUBSET-SUM y a 3-COLORACIÓN, muestran los dos estilos principales de demostración (codificaciones aritméticas y gadgets en grafos) y la diferencia entre NP-dificultad débil y fuerte, que te dice cuándo un algoritmo pseudopolinomial basta en la práctica. Luego, la teoría de la aproximación explica por qué algunos problemas difíciles tienen garantías excelentes y otros, de forma demostrable, no tienen ninguna, y las ideas de complejidad parametrizada muestran cómo ser rápido cuando un parámetro es pequeño. Por último, PSPACE, el teorema de Savitch y los juegos de dos jugadores muestran que NP no es la cima del mapa: la planificación, la verificación y los juegos viven más arriba. El proyecto final une todo llevando una fórmula a través de tres problemas NP-completos distintos y de vuelta."
+      },
+      "objectives": {
+        "en": [
+          "Encode 'a nondeterministic machine accepts w within T steps' as a CNF formula of polynomial size, and decode satisfying assignments into accepting computations.",
+          "Reduce 3-SAT to SUBSET-SUM with the digit construction, solve the result with a pseudo-polynomial dynamic program, and explain weak versus strong NP-hardness.",
+          "Reduce 3-SAT to 3-COLOURING with a palette triangle, variable gadgets and OR gadgets, and prove both directions of the reduction.",
+          "Derandomise the 7/8 approximation for MAX-3SAT, use a gap reduction to show general TSP has no constant-factor approximation, and shrink vertex cover to an O(k²) kernel.",
+          "Place coNP, PSPACE and EXPTIME on the complexity map, evaluate TQBF in polynomial space, apply Savitch's theorem, and solve generalized geography by game-tree search."
+        ],
+        "es": [
+          "Codificar «una máquina no determinista acepta w en a lo sumo T pasos» como una fórmula en FNC de tamaño polinomial, y decodificar asignaciones que la satisfacen como computaciones que aceptan.",
+          "Reducir 3-SAT a SUBSET-SUM con la construcción de dígitos, resolver el resultado con programación dinámica pseudopolinomial y explicar la NP-dificultad débil frente a la fuerte.",
+          "Reducir 3-SAT a 3-COLORACIÓN con un triángulo de paleta, gadgets de variable y gadgets OR, y demostrar ambas direcciones de la reducción.",
+          "Desaleatorizar la aproximación de 7/8 para MAX-3SAT, usar una reducción con brecha para mostrar que el TSP general no tiene aproximación de factor constante y reducir la cobertura de vértices a un núcleo O(k²).",
+          "Ubicar coNP, PSPACE y EXPTIME en el mapa de complejidad, evaluar TQBF en espacio polinomial, aplicar el teorema de Savitch y resolver la geografía generalizada con búsqueda en el árbol del juego."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "P, NP, certificates, polynomial reductions and SAT (Complexity Theory)",
+          "Computation histories and reductions between problems (Undecidability in Depth)"
+        ],
+        "es": [
+          "P, NP, certificados, reducciones polinomiales y SAT (Teoría de la complejidad)",
+          "Historias de computación y reducciones entre problemas (La indecidibilidad a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Cook–Levin writes a whole computation as variables (state, head position, every cell, at every time step) and constraints: a legal start, one legal move per step, unchanged cells away from the head, and acceptance by time T. The formula has polynomial size, so SAT is NP-hard.",
+          "In the SUBSET-SUM reduction each digit column is a constraint (pick exactly one of x_i, ¬x_i; each clause gets 1 to 3 true literals plus slack). Its numbers are exponentially large, which is why an O(n·target) DP does not contradict NP-hardness.",
+          "3-COLOURING uses gadgets: a triangle fixes the meaning of the colours, each variable triangle forces x or ¬x to be 'true', and each clause's OR gadget can only output 'true' if some input is true.",
+          "Hardness is not the end: MAX-3SAT gets 7/8 deterministically and no better unless P = NP; general TSP gets no constant factor at all; vertex cover is fast when the cover size k is small, via an O(k²) kernel.",
+          "NP ⊆ PSPACE ⊆ EXPTIME, with TQBF and generalized geography PSPACE-complete. Savitch shows NSPACE(s) ⊆ SPACE(s²), so nondeterminism costs at most a square in space; the hierarchy theorems prove P ≠ EXPTIME."
+        ],
+        "es": [
+          "Cook–Levin escribe una computación completa como variables (estado, posición del cabezal, cada celda, en cada paso de tiempo) y restricciones: un inicio legal, un movimiento legal por paso, celdas sin cambios lejos del cabezal y aceptación antes del tiempo T. La fórmula tiene tamaño polinomial, así que SAT es NP-difícil.",
+          "En la reducción a SUBSET-SUM cada columna de dígitos es una restricción (elegir exactamente uno de x_i, ¬x_i; cada cláusula recibe de 1 a 3 literales verdaderos más holgura). Sus números son exponencialmente grandes, y por eso una programación dinámica en O(n·objetivo) no contradice la NP-dificultad.",
+          "3-COLORACIÓN usa gadgets: un triángulo fija el significado de los colores, cada triángulo de variable obliga a que x o ¬x sea «verdadero», y el gadget OR de cada cláusula solo puede dar «verdadero» si alguna entrada es verdadera.",
+          "La dificultad no es el final: MAX-3SAT obtiene 7/8 de forma determinista y nada mejor salvo que P = NP; el TSP general no admite ningún factor constante; la cobertura de vértices es rápida cuando el tamaño k es pequeño, mediante un núcleo O(k²).",
+          "NP ⊆ PSPACE ⊆ EXPTIME, con TQBF y la geografía generalizada PSPACE-completos. Savitch muestra que NSPACE(s) ⊆ SPACE(s²), así que el no determinismo cuesta a lo sumo un cuadrado en espacio; los teoremas de jerarquía demuestran que P ≠ EXPTIME."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reducing from your problem to SAT and calling it an NP-hardness proof: that only shows the problem is in NP; hardness needs a reduction FROM a known NP-complete problem.",
+          "Proving only one direction of a reduction: you must show yes-instances map to yes-instances AND that a yes-answer for the image gives a yes-answer for the original.",
+          "Calling SUBSET-SUM 'polynomial' because of the DP: its running time is polynomial in the target's value, which is exponential in the number of digits used to write it.",
+          "Treating approximation ratios as interchangeable between problems: reductions preserve exact answers, not ratios, which is why vertex cover has a 2-approximation while independent set has essentially none."
+        ],
+        "es": [
+          "Reducir tu problema a SAT y llamarlo demostración de NP-dificultad: eso solo muestra que el problema está en NP; la dificultad necesita una reducción DESDE un problema NP-completo conocido.",
+          "Demostrar solo una dirección de la reducción: debes mostrar que las instancias de sí van a instancias de sí Y que un sí para la imagen da un sí para la original.",
+          "Llamar «polinomial» a SUBSET-SUM por la programación dinámica: su tiempo es polinomial en el valor del objetivo, que es exponencial en la cantidad de dígitos con que se escribe.",
+          "Tratar las razones de aproximación como intercambiables entre problemas: las reducciones preservan respuestas exactas, no razones, y por eso la cobertura de vértices tiene una 2-aproximación mientras que el conjunto independiente prácticamente no tiene ninguna."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: count the variables and clauses of the Cook–Levin tableau for |w| = n and T = n + 1 as formulas in n, and check them against the numbers printed by the example for n = 4, 6 and 8.",
+          "Core: reduce SUBSET-SUM to PARTITION by adding one carefully chosen number, and test the reduction on the instances produced from a satisfiable and an unsatisfiable formula.",
+          "Core: prove that 3-COLOURING ≤p 4-COLOURING by adding one vertex adjacent to everything, and argue why the same trick cannot show 2-COLOURING is hard.",
+          "Core: implement the bounded search tree for vertex cover (branch on an edge's endpoints) on the Buss kernel and compare the number of calls with brute force over all k-subsets.",
+          "Stretch: capstone extension: add a fourth target, 3-SAT ≤p CLIQUE, to the main program's pipeline, decode a k-clique back into an assignment, and confirm all four answers agree on five random seeded formulas."
+        ],
+        "es": [
+          "Calentamiento: cuenta las variables y cláusulas del tablero de Cook–Levin para |w| = n y T = n + 1 como fórmulas en n, y compáralas con los números que imprime el ejemplo para n = 4, 6 y 8.",
+          "Básico: reduce SUBSET-SUM a PARTITION agregando un número bien elegido, y prueba la reducción con las instancias producidas a partir de una fórmula satisfacible y de una insatisfacible.",
+          "Básico: demuestra que 3-COLORACIÓN ≤p 4-COLORACIÓN agregando un vértice adyacente a todos, y argumenta por qué el mismo truco no puede mostrar que 2-COLORACIÓN es difícil.",
+          "Básico: implementa el árbol de búsqueda acotado para la cobertura de vértices (ramificar en los extremos de una arista) sobre el núcleo de Buss y compara la cantidad de llamadas con la fuerza bruta sobre todos los subconjuntos de tamaño k.",
+          "Reto: ampliación del proyecto final: agrega un cuarto destino, 3-SAT ≤p CLIQUE, a la cadena del programa principal, decodifica una k-clique de vuelta como asignación y confirma que las cuatro respuestas coinciden en cinco fórmulas aleatorias con semilla."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the Cook–Levin tableau, what does the frame axiom say and why is it needed?",
+          "Why do the numbers in the 3-SAT → SUBSET-SUM reduction never produce carries, and why does each clause column need two slack numbers?",
+          "How does the gap reduction from HAM-CYCLE to TSP show that general TSP has no ρ-approximation for any constant ρ, while metric TSP has a 2-approximation?",
+          "Why is TQBF in PSPACE even though the obvious algorithm takes exponential time, and why is it believed not to be in NP?"
+        ],
+        "es": [
+          "En el tablero de Cook–Levin, ¿qué dice el axioma de marco y por qué hace falta?",
+          "¿Por qué los números de la reducción de 3-SAT a SUBSET-SUM nunca producen acarreos, y por qué cada columna de cláusula necesita dos números de holgura?",
+          "¿Cómo muestra la reducción con brecha de HAM-CYCLE a TSP que el TSP general no tiene ρ-aproximación para ninguna constante ρ, mientras que el TSP métrico tiene una 2-aproximación?",
+          "¿Por qué TQBF está en PSPACE aunque el algoritmo obvio tarde un tiempo exponencial, y por qué se cree que no está en NP?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Cook–Levin Tableau",
+            "es": "El tablero de Cook–Levin"
+          },
+          "definition": {
+            "en": "The Cook–Levin construction turns 'nondeterministic machine N accepts w within T steps' into a CNF formula over variables for the state, head position and cell contents at each time step, with clauses for a legal start, exactly one rule application per step, unchanged cells away from the head, and acceptance. Its size is polynomial in |w| when T is, proving SAT is NP-hard.",
+            "es": "La construcción de Cook–Levin convierte «la máquina no determinista N acepta w en a lo sumo T pasos» en una fórmula en FNC sobre variables para el estado, la posición del cabezal y el contenido de las celdas en cada paso, con cláusulas para un inicio legal, exactamente una aplicación de regla por paso, celdas sin cambios lejos del cabezal y aceptación. Su tamaño es polinomial en |w| cuando T lo es, lo que demuestra que SAT es NP-difícil."
+          }
+        },
+        {
+          "term": {
+            "en": "Subset Sum and Weak NP-Hardness",
+            "es": "Subset sum y NP-dificultad débil"
+          },
+          "definition": {
+            "en": "SUBSET-SUM asks whether some subset of given integers sums to a target. It is NP-complete (by reduction from 3-SAT with digit columns) but solvable by dynamic programming in time O(n·target), which is pseudo-polynomial: such problems are weakly NP-hard, unlike strongly NP-hard ones (such as 3-PARTITION or TSP) that stay hard even with small numbers.",
+            "es": "SUBSET-SUM pregunta si algún subconjunto de enteros dados suma un objetivo. Es NP-completo (por reducción desde 3-SAT con columnas de dígitos), pero se resuelve con programación dinámica en tiempo O(n·objetivo), que es pseudopolinomial: esos problemas son débilmente NP-difíciles, a diferencia de los fuertemente NP-difíciles (como 3-PARTITION o TSP), que siguen siendo difíciles incluso con números pequeños."
+          }
+        },
+        {
+          "term": {
+            "en": "Gadget Reductions: 3-Colouring",
+            "es": "Reducciones con gadgets: 3-coloración"
+          },
+          "definition": {
+            "en": "A gadget is a small piece of the target instance that simulates one part of the source instance. The reduction 3-SAT ≤p 3-COLOURING uses a palette triangle (true, false, base), a triangle per variable so exactly one of x, ¬x is coloured true, and an OR gadget per clause whose output can be true only if an input is true.",
+            "es": "Un gadget es una pieza pequeña de la instancia destino que simula una parte de la instancia origen. La reducción 3-SAT ≤p 3-COLORACIÓN usa un triángulo de paleta (verdadero, falso, base), un triángulo por variable para que exactamente uno de x, ¬x tenga el color verdadero, y un gadget OR por cláusula cuya salida solo puede ser verdadera si alguna entrada lo es."
+          }
+        },
+        {
+          "term": {
+            "en": "Approximation, Inapproximability and Kernels",
+            "es": "Aproximación, inaproximabilidad y núcleos"
+          },
+          "definition": {
+            "en": "A ρ-approximation always returns a solution within a factor ρ of optimal. Some NP-hard problems have good ratios (MAX-3SAT 7/8, metric TSP 2), others provably none unless P = NP (general TSP, by a gap reduction). A kernel is a polynomial-time shrinking of an instance to size bounded by a function of a parameter k, the basis of fixed-parameter tractable algorithms.",
+            "es": "Una ρ-aproximación siempre devuelve una solución dentro de un factor ρ del óptimo. Algunos problemas NP-difíciles tienen buenas razones (MAX-3SAT 7/8, TSP métrico 2), y otros, de forma demostrable, ninguna salvo que P = NP (el TSP general, por una reducción con brecha). Un núcleo es una reducción en tiempo polinomial de una instancia a un tamaño acotado por una función de un parámetro k, la base de los algoritmos tratables por parámetro fijo."
+          }
+        },
+        {
+          "term": {
+            "en": "Beyond NP: coNP, PSPACE and Games",
+            "es": "Más allá de NP: coNP, PSPACE y juegos"
+          },
+          "definition": {
+            "en": "coNP contains the complements of NP problems (TAUTOLOGY has short counterexamples, not short proofs). PSPACE is everything decidable in polynomial space; TQBF and generalized geography are PSPACE-complete. Savitch's theorem gives NSPACE(s(n)) ⊆ SPACE(s(n)²), and P ⊆ NP ⊆ PSPACE ⊆ EXPTIME with P ≠ EXPTIME by the time hierarchy theorem.",
+            "es": "coNP contiene los complementos de los problemas de NP (TAUTOLOGY tiene contraejemplos cortos, no demostraciones cortas). PSPACE es todo lo decidible en espacio polinomial; TQBF y la geografía generalizada son PSPACE-completos. El teorema de Savitch da NSPACE(s(n)) ⊆ SPACE(s(n)²), y P ⊆ NP ⊆ PSPACE ⊆ EXPTIME con P ≠ EXPTIME por el teorema de jerarquía temporal."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 18.404J Theory of Computation (Fall 2020): lectures 14–19 on NP-completeness, Cook–Levin, PSPACE and games",
+            "es": "MIT OpenCourseWare 18.404J Theory of Computation (otoño 2020): clases 14 a 19 sobre NP-completitud, Cook–Levin, PSPACE y juegos (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms, chapter 12: NP-Hardness (free textbook)",
+            "es": "Jeff Erickson, Algorithms, capítulo 12: NP-Hardness (libro gratuito, en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+        },
+        {
+          "label": {
+            "en": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach (free draft)",
+            "es": "Sanjeev Arora y Boaz Barak, Computational Complexity: A Modern Approach (borrador gratuito, en inglés)"
+          },
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf"
+        },
+        {
+          "label": {
+            "en": "Williamson and Shmoys, The Design of Approximation Algorithms (free PDF)",
+            "es": "Williamson y Shmoys, The Design of Approximation Algorithms (PDF gratuito, en inglés)"
+          },
+          "url": "https://www.designofapproxalgs.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the Cook–Levin tableau for a machine running T steps on input of length n, roughly how many cell-symbol variables are there?",
+            "es": "En el tablero de Cook–Levin para una máquina que corre T pasos con una entrada de longitud n, ¿aproximadamente cuántas variables de celda y símbolo hay?"
+          },
+          "options": {
+            "en": [
+              "n + T",
+              "T · (n + 1) · |Γ|",
+              "|Γ|^n",
+              "2^T"
+            ],
+            "es": [
+              "n + T",
+              "T · (n + 1) · |Γ|",
+              "|Γ|^n",
+              "2^T"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "One variable per time step, cell and tape symbol. With T polynomial in n this is polynomial, which is the whole point: the formula must be built in polynomial time.",
+            "es": "Una variable por paso de tiempo, celda y símbolo de cinta. Con T polinomial en n esto es polinomial, y ahí está todo el punto: la fórmula debe construirse en tiempo polinomial."
+          }
+        },
+        {
+          "question": {
+            "en": "To prove a new problem X is NP-complete, which pair of facts do you need?",
+            "es": "Para demostrar que un problema nuevo X es NP-completo, ¿qué par de hechos necesitas?"
+          },
+          "options": {
+            "en": [
+              "X ≤p SAT and X is in P",
+              "X is in NP and some NP-complete problem reduces to X",
+              "X reduces to some NP-complete problem and X is in NP",
+              "X has an exponential-time algorithm"
+            ],
+            "es": [
+              "X ≤p SAT y X está en P",
+              "X está en NP y algún problema NP-completo se reduce a X",
+              "X se reduce a algún problema NP-completo y X está en NP",
+              "X tiene un algoritmo de tiempo exponencial"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Membership in NP gives the upper bound; a reduction FROM a known NP-complete problem TO X gives hardness. Reducing X to SAT only shows X is no harder than SAT.",
+            "es": "Estar en NP da la cota superior; una reducción DESDE un problema NP-completo conocido HACIA X da la dificultad. Reducir X a SAT solo muestra que X no es más difícil que SAT."
+          }
+        },
+        {
+          "question": {
+            "en": "SUBSET-SUM has an O(n · t) dynamic program, where t is the target. Why does that not prove P = NP?",
+            "es": "SUBSET-SUM tiene una programación dinámica O(n · t), donde t es el objetivo. ¿Por qué eso no demuestra P = NP?"
+          },
+          "options": {
+            "en": [
+              "The DP is wrong on some inputs",
+              "t can be exponential in the number of bits of the input",
+              "SUBSET-SUM is not in NP",
+              "The DP needs randomness"
+            ],
+            "es": [
+              "La programación dinámica falla en algunas entradas",
+              "t puede ser exponencial en el número de bits de la entrada",
+              "SUBSET-SUM no está en NP",
+              "La programación dinámica necesita aleatoriedad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Input size counts the digits of t, about log t, so O(n · t) is exponential in the input size. The reduction from 3-SAT produces numbers with n + m digits, exactly this case.",
+            "es": "El tamaño de la entrada cuenta los dígitos de t, unos log t, así que O(n · t) es exponencial en el tamaño de la entrada. La reducción desde 3-SAT produce números con n + m dígitos, justo este caso."
+          }
+        },
+        {
+          "question": {
+            "en": "In the 3-SAT → 3-COLOURING reduction, what is the role of the triangle on the nodes T, F and B?",
+            "es": "En la reducción de 3-SAT a 3-COLORACIÓN, ¿cuál es el papel del triángulo con los nodos T, F y B?"
+          },
+          "options": {
+            "en": [
+              "It encodes one clause",
+              "It forces the three colours to be different, giving them the meanings true, false and base",
+              "It makes the graph planar",
+              "It is not needed"
+            ],
+            "es": [
+              "Codifica una cláusula",
+              "Obliga a que los tres colores sean distintos, dándoles los significados verdadero, falso y base",
+              "Hace que el grafo sea planar",
+              "No hace falta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any 3-colouring gives T, F and B three different colours, so 'has T's colour' can be read as 'true'. Variable nodes are joined to B so they are coloured true or false.",
+            "es": "Cualquier 3-coloración da a T, F y B tres colores distintos, así que «tener el color de T» se puede leer como «verdadero». Los nodos de variable se unen a B para que tengan color verdadero o falso."
+          }
+        },
+        {
+          "question": {
+            "en": "A uniformly random assignment satisfies each 3-literal clause (with distinct variables) with what probability?",
+            "es": "¿Con qué probabilidad satisface una asignación uniformemente aleatoria cada cláusula de 3 literales (con variables distintas)?"
+          },
+          "options": {
+            "en": [
+              "1/2",
+              "3/4",
+              "7/8",
+              "1"
+            ],
+            "es": [
+              "1/2",
+              "3/4",
+              "7/8",
+              "1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The clause fails only if all three literals are false, probability 1/8. Linearity of expectation gives 7m/8 satisfied clauses on average, and conditional expectations make it deterministic.",
+            "es": "La cláusula falla solo si los tres literales son falsos, con probabilidad 1/8. La linealidad de la esperanza da 7m/8 cláusulas satisfechas en promedio, y las esperanzas condicionales lo vuelven determinista."
+          }
+        },
+        {
+          "question": {
+            "en": "Buss's kernel for VERTEX-COVER with parameter k uses which rule first?",
+            "es": "¿Qué regla usa primero el núcleo de Buss para VERTEX-COVER con parámetro k?"
+          },
+          "options": {
+            "en": [
+              "Delete every vertex of degree 1",
+              "A vertex of degree greater than k must be in every cover of size at most k",
+              "Colour the graph with k colours",
+              "Pick the vertex of smallest degree"
+            ],
+            "es": [
+              "Borrar todo vértice de grado 1",
+              "Un vértice de grado mayor que k debe estar en toda cobertura de tamaño a lo sumo k",
+              "Colorear el grafo con k colores",
+              "Elegir el vértice de menor grado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If v were left out, all its more than k neighbours would have to be in the cover. After applying the rule, a yes-instance has at most k² edges, a kernel whose size depends only on k.",
+            "es": "Si v quedara fuera, todos sus más de k vecinos tendrían que estar en la cobertura. Después de aplicar la regla, una instancia de sí tiene a lo sumo k² aristas, un núcleo cuyo tamaño depende solo de k."
+          }
+        },
+        {
+          "question": {
+            "en": "Which inclusion is known to be STRICT?",
+            "es": "¿Qué inclusión se sabe que es ESTRICTA?"
+          },
+          "options": {
+            "en": [
+              "P ⊂ NP",
+              "NP ⊂ PSPACE",
+              "P ⊂ EXPTIME",
+              "PSPACE ⊂ EXPTIME"
+            ],
+            "es": [
+              "P ⊂ NP",
+              "NP ⊂ PSPACE",
+              "P ⊂ EXPTIME",
+              "PSPACE ⊂ EXPTIME"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The time hierarchy theorem separates P from EXPTIME by diagonalisation. Each of the other inclusions is believed strict but unproven, so at least one step in P ⊆ NP ⊆ PSPACE ⊆ EXPTIME must be strict.",
+            "es": "El teorema de jerarquía temporal separa P de EXPTIME por diagonalización. Se cree que cada una de las otras inclusiones es estricta, pero no está demostrado, así que al menos un paso en P ⊆ NP ⊆ PSPACE ⊆ EXPTIME debe ser estricto."
+          }
+        },
+        {
+          "question": {
+            "en": "Savitch's theorem tells us what about nondeterministic space?",
+            "es": "¿Qué nos dice el teorema de Savitch sobre el espacio no determinista?"
+          },
+          "options": {
+            "en": [
+              "NSPACE(s) = SPACE(s)",
+              "NSPACE(s) ⊆ SPACE(s²)",
+              "NSPACE(s) ⊆ TIME(s)",
+              "Nondeterminism cannot save space"
+            ],
+            "es": [
+              "NSPACE(s) = SPACE(s)",
+              "NSPACE(s) ⊆ SPACE(s²)",
+              "NSPACE(s) ⊆ TIME(s)",
+              "El no determinismo no puede ahorrar espacio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Reachability in the configuration graph is decided by trying every midpoint recursively, with depth log(#configurations) = O(s) and O(s) space per frame. Hence NPSPACE = PSPACE, in contrast to the open P vs NP question.",
+            "es": "La alcanzabilidad en el grafo de configuraciones se decide probando recursivamente cada punto medio, con profundidad log(#configuraciones) = O(s) y espacio O(s) por marco. Por eso NPSPACE = PSPACE, a diferencia de la pregunta abierta P contra NP."
           }
         }
       ]

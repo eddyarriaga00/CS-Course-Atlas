@@ -305,6 +305,10 @@
   "toc-limits-cfg",
   "toc-computability",
   "toc-complexity",
+  "toc-regular-in-depth",
+  "toc-context-free-in-depth",
+  "toc-turing-reductions",
+  "toc-np-completeness",
   "calc-limits",
   "calc-derivatives",
   "calc-optimisation",
@@ -637,6 +641,10 @@
   "toc-limits-cfg": "theory",
   "toc-computability": "theory",
   "toc-complexity": "theory",
+  "toc-regular-in-depth": "theory",
+  "toc-context-free-in-depth": "theory",
+  "toc-turing-reductions": "theory",
+  "toc-np-completeness": "theory",
   "calc-limits": "calculus",
   "calc-derivatives": "calculus",
   "calc-optimisation": "calculus",
@@ -4924,6 +4932,74 @@
    "es": {
     "title": "Teoría de la complejidad",
     "description": "Qué problemas resolubles se pueden resolver de forma eficiente: la complejidad temporal y la clase P, NP como los problemas con certificados verificables en tiempo polinomial, las reducciones en tiempo polinomial, la NP-completitud desde SAT y la idea de Cook-Levin hasta 3-SAT, el conjunto independiente y el coloreo, y formas prácticas de lidiar con la dificultad (aproximación, poda, búsqueda local) junto con lo que significaría P vs NP."
+   }
+  },
+  {
+   "id": "toc-regular-in-depth",
+   "title": "Regular Languages in Depth: Decisions, Closure and Myhill–Nerode",
+   "description": "Go past the first pass on finite automata: decide emptiness, finiteness, inclusion and equivalence of DFAs with product searches that return shortest counterexamples, prove closure under reversal, homomorphism, inverse homomorphism and quotient by construction, characterise regular languages exactly with the Myhill–Nerode theorem (including a non-regular language that passes the pumping lemma), minimise with Moore, Hopcroft and Brzozowski, and build DFAs straight from regular expressions with Brzozowski derivatives.",
+   "difficulty": "advanced",
+   "topics": [
+    "Decision Procedures and Counterexamples",
+    "Closure Under Reversal, Homomorphism and Quotient",
+    "The Myhill–Nerode Theorem",
+    "Hopcroft's Partition Refinement",
+    "Brzozowski Derivatives"
+   ],
+   "es": {
+    "title": "Lenguajes regulares a fondo: decisiones, clausura y Myhill–Nerode",
+    "description": "Ve más allá del primer recorrido por los autómatas finitos: decide vacuidad, finitud, inclusión y equivalencia de AFD con búsquedas sobre el producto que devuelven el contraejemplo más corto, demuestra la clausura bajo reversa, homomorfismo, homomorfismo inverso y cociente mediante construcciones, caracteriza con exactitud los lenguajes regulares con el teorema de Myhill–Nerode (incluido un lenguaje no regular que pasa el lema de bombeo), minimiza con Moore, Hopcroft y Brzozowski, y construye AFD directamente desde expresiones regulares con las derivadas de Brzozowski."
+   }
+  },
+  {
+   "id": "toc-context-free-in-depth",
+   "title": "Context-Free Languages in Depth: Normal Forms, PDAs and Closure",
+   "description": "Work with context-free grammars the way algorithms do: convert any grammar to Chomsky normal form step by step, count parse trees with CYK to expose ambiguity (dangling else, Catalan numbers), translate grammars into pushdown automata and PDAs back into grammars, intersect a context-free language with a regular one by the triple construction, see why intersection and complement leave the class, and decide emptiness and finiteness while meeting deterministic PDAs.",
+   "difficulty": "advanced",
+   "topics": [
+    "Simplifying Grammars and Chomsky Normal Form",
+    "CYK Parse Forests and Ambiguity",
+    "From Grammars to PDAs and Back",
+    "Closure and Non-Closure of Context-Free Languages",
+    "Decision Problems and Deterministic PDAs"
+   ],
+   "es": {
+    "title": "Lenguajes libres de contexto a fondo: formas normales, autómatas de pila y clausura",
+    "description": "Trabaja con gramáticas libres de contexto como lo hacen los algoritmos: convierte cualquier gramática a forma normal de Chomsky paso a paso, cuenta árboles de derivación con CYK para exponer la ambigüedad (el else colgante, los números de Catalan), traduce gramáticas a autómatas de pila y autómatas de pila de vuelta a gramáticas, interseca un lenguaje libre de contexto con uno regular mediante la construcción de triples, entiende por qué la intersección y el complemento salen de la clase y decide vacuidad y finitud mientras conoces los autómatas de pila deterministas."
+   }
+  },
+  {
+   "id": "toc-turing-reductions",
+   "title": "Undecidability in Depth: Simulations, Reductions and Self-Reference",
+   "description": "Push computability past the halting problem: show that two stacks or two counters already match a Turing machine, use mapping reductions to classify problems as decidable, recognisable, co-recognisable or neither, solve and reason about the Post Correspondence Problem and reduce it to grammar ambiguity, decide acceptance for linear bounded automata while proving their emptiness undecidable with computation histories, and use the recursion theorem to build programs that read their own code.",
+   "difficulty": "advanced",
+   "topics": [
+    "Stacks, Queues and Counter Machines",
+    "Mapping Reductions and Recognisability",
+    "The Post Correspondence Problem",
+    "Computation Histories and LBAs",
+    "The Recursion Theorem"
+   ],
+   "es": {
+    "title": "La indecidibilidad a fondo: simulaciones, reducciones y autorreferencia",
+    "description": "Lleva la computabilidad más allá del problema de la parada: muestra que dos pilas o dos contadores ya igualan a una máquina de Turing, usa reducciones de correspondencia para clasificar problemas como decidibles, reconocibles, co-reconocibles o ninguno de los dos, resuelve y razona sobre el problema de correspondencia de Post y redúcelo a la ambigüedad de gramáticas, decide la aceptación de los autómatas linealmente acotados mientras demuestras que su vacuidad es indecidible con historias de computación, y usa el teorema de recursión para construir programas que leen su propio código."
+   }
+  },
+  {
+   "id": "toc-np-completeness",
+   "title": "NP-Completeness in Depth and Beyond NP",
+   "description": "Finish the course at the level of a university complexity unit: build the Cook–Levin tableau formula for a nondeterministic machine and decode a satisfying assignment into an accepting run, prove SUBSET-SUM and 3-COLOURING NP-complete with digit and gadget reductions, see what approximation can and cannot achieve (MAX-3SAT's 7/8, no approximation for general TSP, kernels for vertex cover), and climb beyond NP to coNP, PSPACE, Savitch's theorem and games, ending with a capstone that sends one formula through three NP-complete problems.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Cook–Levin Tableau",
+    "Subset Sum and Weak NP-Hardness",
+    "Gadget Reductions: 3-Colouring",
+    "Approximation, Inapproximability and Kernels",
+    "Beyond NP: coNP, PSPACE and Games"
+   ],
+   "es": {
+    "title": "La NP-completitud a fondo y más allá de NP",
+    "description": "Termina el curso al nivel de una unidad universitaria de complejidad: construye la fórmula del tablero de Cook–Levin para una máquina no determinista y decodifica una asignación que la satisface como una ejecución que acepta, demuestra que SUBSET-SUM y 3-COLORACIÓN son NP-completos con reducciones de dígitos y de gadgets, ve lo que la aproximación puede y no puede lograr (el 7/8 de MAX-3SAT, la imposibilidad de aproximar el TSP general, núcleos para la cobertura de vértices) y sube más allá de NP hacia coNP, PSPACE, el teorema de Savitch y los juegos, para cerrar con un proyecto final que lleva una fórmula a través de tres problemas NP-completos."
    }
   },
   {
