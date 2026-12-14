@@ -13994,10 +13994,10 @@
      "channel": "MIT OpenCourseWare"
     },
     "Divide and Conquer: Inversions and Closest Pair": {
-     "id": "EzeYI7p9MjU",
+     "id": "kCLGVat2SHk",
      "type": "video",
-     "title": "2. Divide & Conquer: Convex Hull, Median Finding",
-     "channel": "MIT OpenCourseWare"
+     "title": "2.5 - Closest Pair of Points using Divide and Conquer algorithm in O(n log n) time.",
+     "channel": "Algorithms by Sharma Thankachan"
     },
     "Faster Multiplication: Karatsuba and Strassen": {
      "id": "eCaXlAaN2uE",
@@ -14109,6 +14109,146 @@
      "type": "video",
      "title": "18. Complexity: Fixed-Parameter Algorithms",
      "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "alg-divide-conquer": {
+   "series": null,
+   "topics": {
+    "Recursion Trees and the Master Theorem in Depth": {
+     "id": "PvuwfciiH2U",
+     "type": "video",
+     "title": "Lecture 7: Recurrences",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Akra-Bazzi and Changing Variables": {
+     "id": "Kqf0uO0oV6s",
+     "type": "video",
+     "title": "Lec 14 | MIT 6.042J Mathematics for Computer Science, Fall 2010",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Linear-Time Selection: Median of Medians": {
+     "id": "EzeYI7p9MjU",
+     "type": "video",
+     "title": "2. Divide & Conquer: Convex Hull, Median Finding",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Polynomial Multiplication and the FFT": {
+     "id": "iTMn0Kt18tg",
+     "type": "video",
+     "title": "3. Divide & Conquer: FFT",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Adversary Arguments and Lower Bounds": {
+     "id": "GjimDZlQeJM",
+     "type": "video",
+     "title": "Adversary Lower Bound Arguments",
+     "channel": "UC Davis Academics"
+    }
+   }
+  },
+  "alg-randomized-amortized": {
+   "series": null,
+   "topics": {
+    "Indicator Random Variables and Linearity of Expectation": {
+     "id": "LX2q356N2rU",
+     "type": "video",
+     "title": "Lecture 9: Expectation, Indicator Random Variables, Linearity | Statistics 110",
+     "channel": "Harvard University"
+    },
+    "Universal Hashing and Hash Table Analysis": {
+     "id": "z0lJ2k0sl1g",
+     "type": "video",
+     "title": "8. Randomization: Universal & Perfect Hashing",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Karger's Min Cut and Probability Amplification": {
+     "id": "bhryNCk5pn0",
+     "type": "video",
+     "title": "Class 2, Video 2: Karger's Algorithm",
+     "channel": "Mary Wootters"
+    },
+    "Amortized Analysis with Potential Functions": {
+     "id": "B3SpQZaAZP4",
+     "type": "video",
+     "title": "Amortized Analysis - Potential functions",
+     "channel": "profbillbyrne"
+    },
+    "Union-Find with Union by Rank and Path Compression": {
+     "id": "wU6udHRIkcc",
+     "type": "video",
+     "title": "1.12 Disjoint Sets Data Structure - Weighted Union and Collapsing Find",
+     "channel": "Abdul Bari"
+    }
+   }
+  },
+  "alg-advanced-graphs": {
+   "series": null,
+   "topics": {
+    "Shortest-Path Properties and Bellman-Ford Correctness": {
+     "id": "f9cVS_URPc0",
+     "type": "video",
+     "title": "12. Bellman-Ford",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Johnson's Algorithm and Reweighting": {
+     "id": "EmSmaW-ud6A",
+     "type": "video",
+     "title": "14. APSP and Johnson",
+     "channel": "MIT OpenCourseWare"
+    },
+    "MST Proofs: Cut, Cycle and Uniqueness": {
+     "id": "QYdZS4S-FyU",
+     "type": "video",
+     "title": "vid5 the cut property",
+     "channel": "Josh Hug"
+    },
+    "Matchings: Augmenting Paths, Hall and König": {
+     "id": "i5AWE-OoOsY",
+     "type": "video",
+     "title": "2.11.9 Hall's Theorem",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Min-Cost Flow and the Assignment Problem": {
+     "id": "0tjpC0MCwY8",
+     "type": "video",
+     "title": "CSE 550 (2022, Fall): 3.6 The Minimum-Cost-Flow Problem",
+     "channel": "Joshua J. Daymude"
+    }
+   }
+  },
+  "alg-approx-lp": {
+   "series": null,
+   "topics": {
+    "Linear Programming and Its Geometry": {
+     "id": "WwMz2fJwUCg",
+     "type": "video",
+     "title": "15. Linear Programming: LP, reductions, Simplex",
+     "channel": "MIT OpenCourseWare"
+    },
+    "LP Duality and Complementary Slackness": {
+     "id": "oyVZ3rao6M4",
+     "type": "video",
+     "title": "Lecture 13: Duality in Linear Programming",
+     "channel": "MIT OpenCourseWare"
+    },
+    "LP Relaxation and Rounding": {
+     "id": "WT2MtXI35vc",
+     "type": "video",
+     "title": "Rounding LP Solutions: Min-Vertex-Cover || @ CMU || Lecture 18c of CS Theory Toolkit",
+     "channel": "Ryan O'Donnell"
+    },
+    "Approximation Ratios: Scheduling and Christofides": {
+     "id": "fn5HNoiMwHM",
+     "type": "video",
+     "title": "Algorithms for NP-Hard Problems (Section 20.1: Makespan Minimization) [Part 1 of 2]",
+     "channel": "Tim Roughgarden Lectures"
+    },
+    "Online Algorithms and Competitive Analysis": {
+     "id": "c4cj3258FCw",
+     "type": "video",
+     "title": "Beyond Worst-Case Analysis (Lecture 3: Online Paging and Resource Augmentation)",
+     "channel": "Tim Roughgarden Lectures"
     }
    }
   },

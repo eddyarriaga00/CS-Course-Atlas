@@ -2172,6 +2172,28 @@ window.COURSE_CURRICULUM = {
           "alg-graphs-flows",
           "alg-hardness"
         ]
+      },
+      {
+        "id": "alg-techniques",
+        "title": {
+          "en": "Deeper Analysis Techniques",
+          "es": "Técnicas de análisis a fondo"
+        },
+        "modules": [
+          "alg-divide-conquer",
+          "alg-randomized-amortized"
+        ]
+      },
+      {
+        "id": "alg-graphs-lp",
+        "title": {
+          "en": "Advanced Graphs, LP and Online Algorithms",
+          "es": "Grafos avanzados, PL y algoritmos en línea"
+        },
+        "modules": [
+          "alg-advanced-graphs",
+          "alg-approx-lp"
+        ]
       }
     ],
     "database-systems": [
@@ -124799,7 +124821,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "alg-analysis": {
-      "minutes": 125,
+      "minutes": 130,
       "prerequisites": [
         "dynamic-programming",
         "discrete-induction-recursion"
@@ -125153,11 +125175,36 @@ window.COURSE_CURRICULUM = {
             "en": "With the subtracted term the step gives cn² − 2dn + n ≤ cn² − dn when d ≥ 1. A larger c does not help: the leftover + n stays. O(n³) is true but not tight.",
             "es": "Con el término restado el paso da cn² − 2dn + n ≤ cn² − dn cuando d ≥ 1. Una c más grande no ayuda: el + n sobrante se queda. O(n³) es cierto pero no ajustado."
           }
+        },
+        {
+          "question": {
+            "en": "What is Σ_{i=1}^{n} lg i in Θ notation?",
+            "es": "¿Cuánto vale Σ_{i=1}^{n} lg i en notación Θ?"
+          },
+          "options": {
+            "en": [
+              "Θ(n lg n)",
+              "Θ(lg² n)",
+              "Θ(n)",
+              "Θ(n²)"
+            ],
+            "es": [
+              "Θ(n lg n)",
+              "Θ(lg² n)",
+              "Θ(n)",
+              "Θ(n²)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Upper bound: each term is ≤ lg n, so the sum is ≤ n lg n. Lower bound: the largest n/2 terms are each ≥ lg(n/2), so the sum is ≥ (n/2) lg(n/2) = Ω(n lg n). The sum equals lg(n!), which is why comparison sorting needs Ω(n lg n) comparisons.",
+            "es": "Cota superior: cada término es ≤ lg n, así que la suma es ≤ n lg n. Cota inferior: los n/2 términos mayores son cada uno ≥ lg(n/2), así que la suma es ≥ (n/2) lg(n/2) = Ω(n lg n). La suma es igual a lg(n!), y por eso ordenar por comparaciones necesita Ω(n lg n) comparaciones."
+          }
         }
       ]
     },
     "alg-greedy-dp": {
-      "minutes": 130,
+      "minutes": 135,
       "prerequisites": [
         "alg-analysis",
         "greedy-algorithms"
@@ -125511,11 +125558,36 @@ window.COURSE_CURRICULUM = {
             "en": "The parameter k limits which vertices may be used in the middle. The \"at most k edges\" parameter is Bellman-Ford's.",
             "es": "El parámetro k limita qué vértices pueden usarse en medio. El parámetro \"a lo más k aristas\" es el de Bellman-Ford."
           }
+        },
+        {
+          "question": {
+            "en": "In weighted interval scheduling (intervals sorted by finish time, p(j) = the last interval compatible with j), which recurrence is correct?",
+            "es": "En la planificación de intervalos con pesos (intervalos ordenados por tiempo de fin, p(j) = el último intervalo compatible con j), ¿qué recurrencia es correcta?"
+          },
+          "options": {
+            "en": [
+              "OPT(j) = max(OPT(j − 1), wⱼ + OPT(p(j)))",
+              "OPT(j) = wⱼ + OPT(j − 1)",
+              "OPT(j) = max(wⱼ, OPT(j − 1))",
+              "OPT(j) = OPT(p(j)) + OPT(j − 1)"
+            ],
+            "es": [
+              "OPT(j) = max(OPT(j − 1), wⱼ + OPT(p(j)))",
+              "OPT(j) = wⱼ + OPT(j − 1)",
+              "OPT(j) = max(wⱼ, OPT(j − 1))",
+              "OPT(j) = OPT(p(j)) + OPT(j − 1)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Either interval j is not used (OPT(j − 1)) or it is, and then nothing overlapping it can be used, which leaves exactly intervals 1 … p(j). With weights, the greedy earliest-finish rule fails, but this two-way choice gives an O(n lg n) DP after sorting.",
+            "es": "O el intervalo j no se usa (OPT(j − 1)) o sí se usa, y entonces no se puede usar nada que se le superponga, lo que deja exactamente los intervalos 1 … p(j). Con pesos, la regla voraz de fin más temprano falla, pero esta elección doble da una PD de O(n lg n) tras ordenar."
+          }
         }
       ]
     },
     "alg-graphs-flows": {
-      "minutes": 130,
+      "minutes": 135,
       "prerequisites": [
         "alg-greedy-dp",
         "graph-algorithms"
@@ -125869,11 +125941,36 @@ window.COURSE_CURRICULUM = {
             "en": "Capacities of 1000 (10 bits each) can force 2000 augmentations. Choosing shortest paths (Edmonds-Karp) gives a bound independent of capacities.",
             "es": "Capacidades de 1000 (10 bits cada una) pueden forzar 2000 aumentos. Elegir caminos más cortos (Edmonds-Karp) da una cota independiente de las capacidades."
           }
+        },
+        {
+          "question": {
+            "en": "Edmonds-Karp is Ford-Fulkerson that always augments along a shortest path (fewest edges) in the residual graph. What is its running time?",
+            "es": "Edmonds-Karp es Ford-Fulkerson aumentando siempre por un camino más corto (con menos aristas) en el grafo residual. ¿Cuál es su tiempo de ejecución?"
+          },
+          "options": {
+            "en": [
+              "O(VE²), independent of the capacities",
+              "O(E·f*), where f* is the max-flow value",
+              "O(V³) on every graph",
+              "O(E lg V)"
+            ],
+            "es": [
+              "O(VE²), independiente de las capacidades",
+              "O(E·f*), donde f* es el valor del flujo máximo",
+              "O(V³) en todo grafo",
+              "O(E lg V)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With BFS paths the distance from s to every vertex never decreases, and each edge can be the bottleneck only O(V) times, so there are O(VE) augmentations of O(E) each. That makes it strongly polynomial, unlike plain Ford-Fulkerson's O(E·f*).",
+            "es": "Con caminos de BFS la distancia de s a cada vértice nunca disminuye, y cada arista puede ser el cuello de botella solo O(V) veces, así que hay O(VE) aumentos de O(E) cada uno. Eso lo hace fuertemente polinomial, a diferencia del O(E·f*) del Ford-Fulkerson simple."
+          }
         }
       ]
     },
     "alg-hardness": {
-      "minutes": 130,
+      "minutes": 135,
       "prerequisites": [
         "alg-graphs-flows",
         "toc-complexity"
@@ -126226,6 +126323,1555 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The decision tree needs 4! = 24 leaves and 2⁴ = 16 < 24 ≤ 32 = 2⁵, so height ≥ 5; 5 comparisons are also achievable.",
             "es": "El árbol de decisión necesita 4! = 24 hojas y 2⁴ = 16 < 24 ≤ 32 = 2⁵, así que la altura es ≥ 5; además 5 comparaciones son alcanzables."
+          }
+        },
+        {
+          "question": {
+            "en": "Which construction proves Clique NP-hard from Independent Set?",
+            "es": "¿Qué construcción demuestra que Clique es NP-difícil a partir de Conjunto independiente?"
+          },
+          "options": {
+            "en": [
+              "Map (G, k) to (Ḡ, k), where Ḡ is the complement graph",
+              "Map (G, k) to (G, n − k)",
+              "Map (G, k) to (G, k) unchanged",
+              "Map (G, k) to the line graph of G with the same k"
+            ],
+            "es": [
+              "Mandar (G, k) a (Ḡ, k), donde Ḡ es el grafo complemento",
+              "Mandar (G, k) a (G, n − k)",
+              "Mandar (G, k) a (G, k) sin cambios",
+              "Mandar (G, k) al grafo de líneas de G con el mismo k"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "S is independent in G exactly when every pair in S is adjacent in Ḡ, that is, when S is a clique in Ḡ. Building Ḡ takes O(n²), and both directions of the equivalence are immediate. (G, n − k) is the reduction to Vertex Cover, not Clique.",
+            "es": "S es independiente en G exactamente cuando todo par de S es adyacente en Ḡ, es decir, cuando S es una clique en Ḡ. Construir Ḡ toma O(n²), y ambas direcciones de la equivalencia son inmediatas. (G, n − k) es la reducción a Cobertura de vértices, no a Clique."
+          }
+        }
+      ]
+    },
+    "alg-divide-conquer": {
+      "minutes": 140,
+      "prerequisites": [
+        "alg-analysis",
+        "alg-hardness"
+      ],
+      "whyItMatters": {
+        "en": "The first module of this course used the Master theorem as a lookup table. Real algorithms do not always fit it: selection splits a problem into pieces of size n/5 and 7n/10, van Emde Boas trees recurse on √n, and many recurrences sit exactly in the gaps between the three cases. This module teaches you to solve any divide-and-conquer recurrence you will meet, by summing the recursion tree, by Akra-Bazzi or by a change of variables, and to check the answer by substitution. It also covers two algorithms every computer scientist should be able to derive on paper, worst-case linear selection and the FFT (behind fast multiplication, signal processing and convolutions in deep learning), and the adversary technique, which proves that an algorithm is not just fast but exactly optimal.",
+        "es": "El primer módulo de este curso usó el teorema maestro como una tabla de consulta. Los algoritmos reales no siempre encajan en ella: la selección divide un problema en piezas de tamaño n/5 y 7n/10, los árboles de van Emde Boas recursan sobre √n y muchas recurrencias caen justo en los huecos entre los tres casos. Este módulo te enseña a resolver cualquier recurrencia de divide y vencerás que te encuentres, sumando el árbol de recursión, con Akra-Bazzi o con un cambio de variable, y a comprobar la respuesta por sustitución. También cubre dos algoritmos que todo científico de la computación debería poder deducir en papel, la selección lineal en el peor caso y la FFT (detrás de la multiplicación rápida, el procesamiento de señales y las convoluciones en aprendizaje profundo), y la técnica del adversario, que demuestra que un algoritmo no solo es rápido sino exactamente óptimo."
+      },
+      "objectives": {
+        "en": [
+          "Sum a recursion tree level by level, classify the sum as decreasing, constant or increasing, and state the Master theorem's three cases with the regularity condition and the extended case n^(log_b a) lgᵏ n.",
+          "Recognise recurrences that fall into the Master theorem's gaps and solve them by summing the tree, by Akra-Bazzi or by a change of variables such as m = lg n.",
+          "Prove that median-of-medians selection runs in worst-case linear time, including the 3n/10 − 6 counting argument and the substitution proof, and explain why groups of 3 fail.",
+          "Multiply polynomials with the FFT: split into even and odd parts, use the halving property of roots of unity, evaluate, multiply pointwise and interpolate by hand for n = 4.",
+          "Prove exact comparison lower bounds with adversary arguments: n − 1 for the maximum, ⌈3n/2⌉ − 2 for maximum and minimum, and n + ⌈lg n⌉ − 2 for the second largest."
+        ],
+        "es": [
+          "Sumar un árbol de recursión nivel por nivel, clasificar la suma como decreciente, constante o creciente, y enunciar los tres casos del teorema maestro con la condición de regularidad y el caso extendido n^(log_b a) lgᵏ n.",
+          "Reconocer recurrencias que caen en los huecos del teorema maestro y resolverlas sumando el árbol, con Akra-Bazzi o con un cambio de variable como m = lg n.",
+          "Demostrar que la selección por mediana de medianas corre en tiempo lineal en el peor caso, incluido el argumento de conteo 3n/10 − 6 y la demostración por sustitución, y explicar por qué fallan los grupos de 3.",
+          "Multiplicar polinomios con la FFT: separar en partes par e impar, usar la propiedad de reducción a la mitad de las raíces de la unidad, evaluar, multiplicar punto a punto e interpolar a mano para n = 4.",
+          "Demostrar cotas inferiores exactas de comparaciones con argumentos de adversario: n − 1 para el máximo, ⌈3n/2⌉ − 2 para máximo y mínimo, y n + ⌈lg n⌉ − 2 para el segundo mayor."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Recurrences, the basic Master theorem and substitution proofs from Analysis and Divide and Conquer",
+          "Geometric and harmonic sums, logarithm rules and complex numbers in the form a + bi"
+        ],
+        "es": [
+          "Recurrencias, el teorema maestro básico y demostraciones por sustitución de Análisis y divide y vencerás",
+          "Sumas geométricas y armónicas, reglas de logaritmos y números complejos de la forma a + bi"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every divide-and-conquer recurrence is a sum over the recursion tree: level i costs aⁱ f(n/bⁱ). Decreasing levels → root dominates, equal levels → multiply by the depth, increasing levels → leaves dominate.",
+          "Extended case 2: f(n) = Θ(n^(log_b a) lgᵏ n) gives Θ(n^(log_b a) lgᵏ⁺¹ n). Between the cases lie gaps such as 2T(n/2) + n/lg n = Θ(n lg lg n) that only the tree solves.",
+          "Akra-Bazzi: find p with Σ aᵢ bᵢᵖ = 1; then T(n) = Θ(nᵖ(1 + ∫₁ⁿ g(u)/uᵖ⁺¹ du)). If the fractions sum to less than 1 and g(n) = n, the answer is Θ(n).",
+          "Median of medians guarantees ≥ 3n/10 − 6 elements on each side of the pivot, so T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n); with groups of 3 the fractions sum to 1 and the time becomes Θ(n lg n).",
+          "The FFT evaluates at the n complex n-th roots of unity, where A(x) = E(x²) + x·O(x²) and the squares form only n/2 points: T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) for evaluation and for interpolation."
+        ],
+        "es": [
+          "Toda recurrencia de divide y vencerás es una suma sobre el árbol de recursión: el nivel i cuesta aⁱ f(n/bⁱ). Niveles decrecientes → domina la raíz, niveles iguales → multiplica por la profundidad, niveles crecientes → dominan las hojas.",
+          "Caso 2 extendido: f(n) = Θ(n^(log_b a) lgᵏ n) da Θ(n^(log_b a) lgᵏ⁺¹ n). Entre los casos hay huecos como 2T(n/2) + n/lg n = Θ(n lg lg n) que solo resuelve el árbol.",
+          "Akra-Bazzi: encuentra p con Σ aᵢ bᵢᵖ = 1; entonces T(n) = Θ(nᵖ(1 + ∫₁ⁿ g(u)/uᵖ⁺¹ du)). Si las fracciones suman menos de 1 y g(n) = n, la respuesta es Θ(n).",
+          "La mediana de medianas garantiza ≥ 3n/10 − 6 elementos a cada lado del pivote, así que T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n); con grupos de 3 las fracciones suman 1 y el tiempo pasa a Θ(n lg n).",
+          "La FFT evalúa en las n raíces n-ésimas complejas de la unidad, donde A(x) = E(x²) + x·O(x²) y los cuadrados forman solo n/2 puntos: T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) para evaluar y para interpolar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forcing a recurrence into a Master theorem case without checking that f(n) differs from n^(log_b a) by a polynomial factor nᵋ: n lg n versus n is not polynomially larger, and n/lg n versus n is not polynomially smaller.",
+          "Forgetting the regularity condition a·f(n/b) ≤ c·f(n) with c < 1 in case 3, or applying the Master theorem to uneven splits like T(n/5) + T(7n/10).",
+          "Claiming median of medians discards \"half\" the elements: it only guarantees about 3n/10, and the 7n/10 + 6 bound plus the n/5 recursive call is what the proof must use.",
+          "Evaluating at arbitrary real points instead of roots of unity: without the halving property the subproblems do not shrink and the \"FFT\" is still Θ(n²)."
+        ],
+        "es": [
+          "Forzar una recurrencia en un caso del teorema maestro sin comprobar que f(n) difiere de n^(log_b a) por un factor polinomial nᵋ: n lg n frente a n no es polinomialmente mayor, y n/lg n frente a n no es polinomialmente menor.",
+          "Olvidar la condición de regularidad a·f(n/b) ≤ c·f(n) con c < 1 en el caso 3, o aplicar el teorema maestro a divisiones desiguales como T(n/5) + T(7n/10).",
+          "Decir que la mediana de medianas descarta \"la mitad\" de los elementos: solo garantiza unos 3n/10, y la demostración debe usar la cota 7n/10 + 6 junto con la llamada recursiva de tamaño n/5.",
+          "Evaluar en puntos reales arbitrarios en lugar de raíces de la unidad: sin la propiedad de reducción a la mitad los subproblemas no se achican y la \"FFT\" sigue siendo Θ(n²)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Solve by recursion tree, then confirm by substitution: T(n) = 3T(n/3) + n/lg n, T(n) = 4T(n/2) + n² lg n and T(n) = T(n − 1) + lg n. Say which ones the Master theorem covers.",
+          "Use Akra-Bazzi on T(n) = T(n/4) + T(3n/4) + n², T(n) = 2T(n/4) + T(n/2) + n and T(n) = T(n/2) + T(n/3) + T(n/6) + n lg n; find p first in each case.",
+          "Proof writing: show that median of medians with groups of 7 runs in linear time (count the guaranteed elements, write the recurrence, prove T(n) ≤ cn by substitution), and that with groups of 3 the same proof breaks.",
+          "Multiply (1 + x + x²)(1 − x) with a 4-point FFT by hand: evaluate both at 1, i, −1, −i, multiply pointwise, interpolate, and check against the schoolbook product.",
+          "Proof writing: give an adversary argument that merging two sorted lists of n elements each needs 2n − 1 comparisons in the worst case, and one that searching a sorted array needs ⌈lg(n + 1)⌉ comparisons."
+        ],
+        "es": [
+          "Resuelve con el árbol de recursión y confirma por sustitución: T(n) = 3T(n/3) + n/lg n, T(n) = 4T(n/2) + n² lg n y T(n) = T(n − 1) + lg n. Di cuáles cubre el teorema maestro.",
+          "Usa Akra-Bazzi en T(n) = T(n/4) + T(3n/4) + n², T(n) = 2T(n/4) + T(n/2) + n y T(n) = T(n/2) + T(n/3) + T(n/6) + n lg n; encuentra p primero en cada caso.",
+          "Redacción de demostraciones: muestra que la mediana de medianas con grupos de 7 corre en tiempo lineal (cuenta los elementos garantizados, escribe la recurrencia, demuestra T(n) ≤ cn por sustitución) y que con grupos de 3 la misma demostración falla.",
+          "Multiplica (1 + x + x²)(1 − x) con una FFT de 4 puntos a mano: evalúa ambos en 1, i, −1, −i, multiplica punto a punto, interpola y compara con el producto escolar.",
+          "Redacción de demostraciones: da un argumento de adversario de que mezclar dos listas ordenadas de n elementos cada una necesita 2n − 1 comparaciones en el peor caso, y otro de que buscar en un arreglo ordenado necesita ⌈lg(n + 1)⌉ comparaciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the recursion tree for T(n) = 2T(n/2) + n lg n give Θ(n lg² n), even though the Master theorem's basic case 2 needs f(n) = Θ(n)?",
+          "What is the exponent p in Akra-Bazzi, and why does T(n) = T(n/5) + T(7n/10) + n solve to Θ(n)?",
+          "Why does the median of medians have at least 3n/10 − 6 elements on each side, and why is that enough for linear time?",
+          "Why does the FFT evaluate at the complex roots of unity instead of at n arbitrary points?"
+        ],
+        "es": [
+          "¿Por qué el árbol de recursión de T(n) = 2T(n/2) + n lg n da Θ(n lg² n), aunque el caso 2 básico del teorema maestro pide f(n) = Θ(n)?",
+          "¿Qué es el exponente p de Akra-Bazzi, y por qué T(n) = T(n/5) + T(7n/10) + n se resuelve en Θ(n)?",
+          "¿Por qué la mediana de medianas tiene al menos 3n/10 − 6 elementos a cada lado, y por qué eso basta para tiempo lineal?",
+          "¿Por qué la FFT evalúa en las raíces complejas de la unidad en lugar de en n puntos arbitrarios?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Recursion Trees and the Master Theorem in Depth",
+            "es": "Árboles de recursión y el teorema maestro a fondo"
+          },
+          "definition": {
+            "en": "For T(n) = aT(n/b) + f(n), the recursion tree has aⁱ nodes of cost f(n/bⁱ) at depth i and n^(log_b a) leaves. The Master theorem compares f(n) with n^(log_b a): polynomially smaller → Θ(n^(log_b a)); equal up to lgᵏ n → Θ(n^(log_b a) lgᵏ⁺¹ n); polynomially larger with regularity → Θ(f(n)).",
+            "es": "Para T(n) = aT(n/b) + f(n), el árbol de recursión tiene aⁱ nodos de costo f(n/bⁱ) en la profundidad i y n^(log_b a) hojas. El teorema maestro compara f(n) con n^(log_b a): polinomialmente menor → Θ(n^(log_b a)); igual salvo lgᵏ n → Θ(n^(log_b a) lgᵏ⁺¹ n); polinomialmente mayor con regularidad → Θ(f(n))."
+          }
+        },
+        {
+          "term": {
+            "en": "Akra-Bazzi and Changing Variables",
+            "es": "Akra-Bazzi y cambios de variable"
+          },
+          "definition": {
+            "en": "Akra-Bazzi solves T(n) = Σ aᵢT(bᵢn) + g(n): choose p with Σ aᵢbᵢᵖ = 1, then T(n) = Θ(nᵖ(1 + ∫₁ⁿ g(u)/uᵖ⁺¹ du)). A change of variables such as m = lg n turns recurrences on √n into ordinary ones on m/2.",
+            "es": "Akra-Bazzi resuelve T(n) = Σ aᵢT(bᵢn) + g(n): elige p con Σ aᵢbᵢᵖ = 1, y entonces T(n) = Θ(nᵖ(1 + ∫₁ⁿ g(u)/uᵖ⁺¹ du)). Un cambio de variable como m = lg n convierte recurrencias sobre √n en recurrencias comunes sobre m/2."
+          }
+        },
+        {
+          "term": {
+            "en": "Linear-Time Selection: Median of Medians",
+            "es": "Selección en tiempo lineal: mediana de medianas"
+          },
+          "definition": {
+            "en": "A deterministic algorithm for the k-th smallest element: split into groups of 5, take each group's median, recursively find the median x of those medians, partition around x and recurse on one side. x has ≥ 3n/10 − 6 elements on each side, so T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n).",
+            "es": "Un algoritmo determinista para el k-ésimo menor elemento: divide en grupos de 5, toma la mediana de cada grupo, halla recursivamente la mediana x de esas medianas, particiona alrededor de x y recursa en un lado. x tiene ≥ 3n/10 − 6 elementos a cada lado, así que T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Polynomial Multiplication and the FFT",
+            "es": "Multiplicación de polinomios y la FFT"
+          },
+          "definition": {
+            "en": "Multiplying two degree-(n − 1) polynomials by evaluating both at the 2n complex 2n-th roots of unity with the Fast Fourier Transform, multiplying the values pointwise and interpolating with the inverse FFT, all in Θ(n lg n) instead of Θ(n²).",
+            "es": "Multiplicar dos polinomios de grado n − 1 evaluando ambos en las 2n raíces complejas 2n-ésimas de la unidad con la Transformada Rápida de Fourier, multiplicando los valores punto a punto e interpolando con la FFT inversa, todo en Θ(n lg n) en lugar de Θ(n²)."
+          }
+        },
+        {
+          "term": {
+            "en": "Adversary Arguments and Lower Bounds",
+            "es": "Argumentos de adversario y cotas inferiores"
+          },
+          "definition": {
+            "en": "A proof that every algorithm in a model needs some number of operations: an adversary answers each comparison so as to reveal as little as possible while staying consistent with some input, and a counting argument shows that the algorithm cannot know the answer sooner.",
+            "es": "Una demostración de que todo algoritmo de un modelo necesita cierto número de operaciones: un adversario responde cada comparación revelando lo menos posible sin dejar de ser consistente con alguna entrada, y un argumento de conteo muestra que el algoritmo no puede conocer la respuesta antes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Solving Recurrences (recursion trees, Akra-Bazzi, changes of variable)",
+            "es": "Jeff Erickson, notas de clase: Solving Recurrences (árboles de recursión, Akra-Bazzi, cambios de variable; en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/99-recurrences.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 1 Recursion: linear-time selection",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 1 Recursión: selección en tiempo lineal"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Fast Fourier Transforms",
+            "es": "Jeff Erickson, notas de clase: Fast Fourier Transforms (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/A-fft.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Adversary Arguments",
+            "es": "Jeff Erickson, notas de clase: Adversary Arguments (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/13-adversary.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does T(n) = 4T(n/2) + n² lg n solve to?",
+            "es": "¿Cuál es la solución de T(n) = 4T(n/2) + n² lg n?"
+          },
+          "options": {
+            "en": [
+              "Θ(n² lg² n)",
+              "Θ(n² lg n)",
+              "Θ(n³)",
+              "Θ(n²)"
+            ],
+            "es": [
+              "Θ(n² lg² n)",
+              "Θ(n² lg n)",
+              "Θ(n³)",
+              "Θ(n²)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "n^(log₂4) = n² and f(n) = n² lg¹ n, so the extended case 2 applies with k = 1: Θ(n² lg² n). In the tree, level i costs n² lg(n/2ⁱ), and summing lg n − i over lg n levels gives about (lg n)²/2.",
+            "es": "n^(log₂4) = n² y f(n) = n² lg¹ n, así que aplica el caso 2 extendido con k = 1: Θ(n² lg² n). En el árbol, el nivel i cuesta n² lg(n/2ⁱ), y sumar lg n − i sobre lg n niveles da unos (lg n)²/2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which recurrence falls in a gap of the Master theorem (none of its three cases applies)?",
+            "es": "¿Qué recurrencia cae en un hueco del teorema maestro (no aplica ninguno de sus tres casos)?"
+          },
+          "options": {
+            "en": [
+              "T(n) = 2T(n/2) + n/lg n",
+              "T(n) = 2T(n/2) + n",
+              "T(n) = 8T(n/2) + n²",
+              "T(n) = 2T(n/2) + n²"
+            ],
+            "es": [
+              "T(n) = 2T(n/2) + n/lg n",
+              "T(n) = 2T(n/2) + n",
+              "T(n) = 8T(n/2) + n²",
+              "T(n) = 2T(n/2) + n²"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "n/lg n is smaller than n^(log₂2) = n, but not by a polynomial factor n^ε, so case 1 does not apply, and it is not n lgᵏ n with k ≥ 0 either. Summing the tree gives n·(1/1 + 1/2 + … + 1/lg n) = Θ(n lg lg n).",
+            "es": "n/lg n es menor que n^(log₂2) = n, pero no por un factor polinomial n^ε, así que el caso 1 no aplica, y tampoco es n lgᵏ n con k ≥ 0. Sumar el árbol da n·(1/1 + 1/2 + … + 1/lg n) = Θ(n lg lg n)."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the solution of T(n) = T(n/3) + T(2n/3) + n?",
+            "es": "¿Cuál es la solución de T(n) = T(n/3) + T(2n/3) + n?"
+          },
+          "options": {
+            "en": [
+              "Θ(n lg n)",
+              "Θ(n)",
+              "Θ(n^1.5)",
+              "Θ(n²)"
+            ],
+            "es": [
+              "Θ(n lg n)",
+              "Θ(n)",
+              "Θ(n^1.5)",
+              "Θ(n²)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "(1/3)ᵖ + (2/3)ᵖ = 1 at p = 1, and ∫₁ⁿ u/u² du = ln n, so Akra-Bazzi gives Θ(n(1 + ln n)) = Θ(n lg n). In the tree every full level costs n and there are between log₃ n and log_{3/2} n levels.",
+            "es": "(1/3)ᵖ + (2/3)ᵖ = 1 en p = 1, y ∫₁ⁿ u/u² du = ln n, así que Akra-Bazzi da Θ(n(1 + ln n)) = Θ(n lg n). En el árbol cada nivel completo cuesta n y hay entre log₃ n y log_{3/2} n niveles."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does median-of-medians selection use groups of 5 rather than groups of 3?",
+            "es": "¿Por qué la selección por mediana de medianas usa grupos de 5 y no de 3?"
+          },
+          "options": {
+            "en": [
+              "With 3, the recurrence becomes T(n/3) + T(2n/3) + O(n) = Θ(n lg n)",
+              "With 3, the median of a group is not defined",
+              "With 3, the pivot could be the minimum",
+              "Groups of 5 are faster to sort by hardware"
+            ],
+            "es": [
+              "Con 3, la recurrencia queda T(n/3) + T(2n/3) + O(n) = Θ(n lg n)",
+              "Con 3, la mediana de un grupo no está definida",
+              "Con 3, el pivote podría ser el mínimo",
+              "Los grupos de 5 se ordenan más rápido en hardware"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With groups of 3 the pivot is guaranteed only about n/3 elements on each side, so the two recursive calls have sizes n/3 and 2n/3, which sum to n: every level costs Θ(n) and the time is Θ(n lg n). With 5 the sizes n/5 and 7n/10 sum to 9n/10 < n.",
+            "es": "Con grupos de 3 el pivote solo tiene garantizados unos n/3 elementos a cada lado, así que las dos llamadas recursivas tienen tamaños n/3 y 2n/3, que suman n: cada nivel cuesta Θ(n) y el tiempo es Θ(n lg n). Con 5 los tamaños n/5 y 7n/10 suman 9n/10 < n."
+          }
+        },
+        {
+          "question": {
+            "en": "In median of medians on n distinct elements, how many elements are guaranteed to be smaller than the pivot x (up to small additive terms)?",
+            "es": "En la mediana de medianas sobre n elementos distintos, ¿cuántos elementos tienen garantizado ser menores que el pivote x (salvo términos aditivos pequeños)?"
+          },
+          "options": {
+            "en": [
+              "3n/10",
+              "n/2",
+              "n/5",
+              "7n/10"
+            ],
+            "es": [
+              "3n/10",
+              "n/2",
+              "n/5",
+              "7n/10"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Half of the n/5 group medians are ≤ x, and each such group has 3 elements ≤ its median: 3 · n/10 = 3n/10 (minus about 6 for rounding and the groups of x and the leftover group). So the larger side has at most 7n/10 + 6 elements.",
+            "es": "La mitad de las n/5 medianas de grupo son ≤ x, y cada uno de esos grupos tiene 3 elementos ≤ su mediana: 3 · n/10 = 3n/10 (menos unos 6 por redondeo y por los grupos de x y el grupo sobrante). Así que el lado más grande tiene a lo más 7n/10 + 6 elementos."
+          }
+        },
+        {
+          "question": {
+            "en": "What do the squares of the eight complex 8th roots of unity form?",
+            "es": "¿Qué forman los cuadrados de las ocho raíces octavas complejas de la unidad?"
+          },
+          "options": {
+            "en": [
+              "The four 4th roots of unity, each appearing twice",
+              "Eight distinct points on the unit circle",
+              "The two square roots of unity, four times each",
+              "Only the number 1"
+            ],
+            "es": [
+              "Las cuatro raíces cuartas de la unidad, cada una dos veces",
+              "Ocho puntos distintos del círculo unitario",
+              "Las dos raíces cuadradas de la unidad, cuatro veces cada una",
+              "Solo el número 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "This is the halving lemma: (ωᵏ)² = (ω²)ᵏ and ω² is a primitive 4th root, while ωᵏ⁺⁴ = −ωᵏ has the same square. So evaluating E and O at the squares is two problems of size n/2, which is why the FFT recurrence is 2T(n/2) + Θ(n).",
+            "es": "Es el lema de reducción a la mitad: (ωᵏ)² = (ω²)ᵏ y ω² es una raíz cuarta primitiva, mientras que ωᵏ⁺⁴ = −ωᵏ tiene el mismo cuadrado. Así que evaluar E y O en los cuadrados son dos problemas de tamaño n/2, y por eso la recurrencia de la FFT es 2T(n/2) + Θ(n)."
+          }
+        },
+        {
+          "question": {
+            "en": "How many butterfly operations (one complex multiplication each) does a radix-2 FFT of size n = 16 perform?",
+            "es": "¿Cuántas operaciones mariposa (una multiplicación compleja cada una) hace una FFT de base 2 de tamaño n = 16?"
+          },
+          "options": {
+            "en": [
+              "32",
+              "64",
+              "16",
+              "256"
+            ],
+            "es": [
+              "32",
+              "64",
+              "16",
+              "256"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There are lg n = 4 levels and each level combines n/2 = 8 pairs: (n/2) lg n = 8 · 4 = 32. Computing the 16 values directly would take 16² = 256 multiplications.",
+            "es": "Hay lg n = 4 niveles y cada nivel combina n/2 = 8 pares: (n/2) lg n = 8 · 4 = 32. Calcular los 16 valores directamente costaría 16² = 256 multiplicaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the minimum worst-case number of comparisons needed to find both the maximum and the minimum of 10 numbers?",
+            "es": "¿Cuál es el mínimo número de comparaciones en el peor caso para hallar a la vez el máximo y el mínimo de 10 números?"
+          },
+          "options": {
+            "en": [
+              "13",
+              "18",
+              "9",
+              "15"
+            ],
+            "es": [
+              "13",
+              "18",
+              "9",
+              "15"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "⌈3n/2⌉ − 2 = 15 − 2 = 13: compare 5 pairs, find the max of the 5 winners (4) and the min of the 5 losers (4). The adversary argument with 2n − 2 units of information shows no algorithm can do better; 18 = 2(n − 1) is the naive method.",
+            "es": "⌈3n/2⌉ − 2 = 15 − 2 = 13: compara 5 pares, halla el máximo de los 5 ganadores (4) y el mínimo de los 5 perdedores (4). El argumento de adversario con 2n − 2 unidades de información muestra que ningún algoritmo puede hacerlo mejor; 18 = 2(n − 1) es el método ingenuo."
+          }
+        }
+      ]
+    },
+    "alg-randomized-amortized": {
+      "minutes": 140,
+      "prerequisites": [
+        "alg-divide-conquer",
+        "combinatorics-discrete-probability"
+      ],
+      "whyItMatters": {
+        "en": "Hash tables, randomised load balancers, skip lists in databases like Redis and LevelDB, union-find in compilers and image segmentation, dynamic arrays in every standard library: the data structures engineers rely on most are analysed either by expectation over coin flips or by amortisation over a sequence of operations, not by a worst case per operation. Saying \"hashing is O(1)\" or \"append is O(1)\" without these tools is folklore; with them it is a theorem with precise conditions, such as a universal family, a load factor below 1, or a table that shrinks at one quarter rather than one half. This module gives you the tools to state those conditions, prove the bounds, and recognise when an input or an access pattern breaks them.",
+        "es": "Tablas hash, balanceadores de carga aleatorizados, skip lists en bases de datos como Redis y LevelDB, union-find en compiladores y segmentación de imágenes, arreglos dinámicos en toda biblioteca estándar: las estructuras de datos en las que más confían los ingenieros se analizan por esperanza sobre lanzamientos de moneda o por amortización sobre una secuencia de operaciones, no por un peor caso por operación. Decir \"el hashing es O(1)\" o \"agregar es O(1)\" sin estas herramientas es folclor; con ellas es un teorema con condiciones precisas, como una familia universal, un factor de carga menor que 1 o una tabla que se encoge a un cuarto y no a la mitad. Este módulo te da las herramientas para enunciar esas condiciones, demostrar las cotas y reconocer cuándo una entrada o un patrón de acceso las rompe."
+      },
+      "objectives": {
+        "en": [
+          "Write a random count as a sum of indicator variables and compute its expectation with linearity, without assuming independence (hiring problem, fixed points, inversions, collisions).",
+          "Define a universal hash family, prove that chaining gives expected O(1 + α) operations for every input, and use the open-addressing bounds 1/(1 − α) and (1/α) ln(1/(1 − α)).",
+          "Analyse Karger's contraction algorithm, amplify its success probability by independent repetition, and apply Markov's inequality to turn Las Vegas into Monte Carlo.",
+          "Choose a potential function and compute amortized costs for a binary counter, a multipop stack and a table that both expands and contracts.",
+          "Prove that union by rank keeps ranks at most ⌊lg n⌋, trace path compression, and state the O(m log* n) and O(m α(n)) bounds."
+        ],
+        "es": [
+          "Escribir un conteo aleatorio como suma de variables indicadoras y calcular su esperanza con linealidad, sin suponer independencia (problema de contratación, puntos fijos, inversiones, colisiones).",
+          "Definir una familia hash universal, demostrar que el encadenamiento da operaciones en O(1 + α) esperado para toda entrada, y usar las cotas de direccionamiento abierto 1/(1 − α) y (1/α) ln(1/(1 − α)).",
+          "Analizar el algoritmo de contracción de Karger, amplificar su probabilidad de éxito repitiéndolo de forma independiente y aplicar la desigualdad de Markov para convertir Las Vegas en Monte Carlo.",
+          "Elegir una función potencial y calcular costos amortizados para un contador binario, una pila con multipop y una tabla que crece y se encoge.",
+          "Demostrar que la unión por rango mantiene los rangos en a lo más ⌊lg n⌋, trazar la compresión de caminos y enunciar las cotas O(m log* n) y O(m α(n))."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Probability, expectation and indicator variables from Discrete Math (Combinatorics and Discrete Probability)",
+          "Aggregate and accounting amortized analysis from Graph Algorithms and Network Flow"
+        ],
+        "es": [
+          "Probabilidad, esperanza y variables indicadoras de Matemáticas discretas (Combinatoria y probabilidad discreta)",
+          "Análisis amortizado agregado y por contabilidad de Algoritmos en grafos y flujo en redes"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "E[X_A] = Pr[A] for an indicator, and E[Σ Xᵢ] = Σ E[Xᵢ] for any random variables, dependent or not: hiring costs Hₙ, a random permutation has 1 fixed point and n(n − 1)/4 inversions on average.",
+          "A universal family has Pr[h(x) = h(y)] ≤ 1/m for x ≠ y; with chaining every key's chain has expected length < 1 + α for every input set. Open addressing with uniform probing needs ≤ 1/(1 − α) probes for a miss.",
+          "One Karger run finds a given min cut with probability ≥ 2/(n(n − 1)); C(n,2)·ln n independent runs fail with probability ≤ 1/n. Repetition turns a weak success probability into near certainty.",
+          "Amortized cost = actual cost + ΔΦ with Φ ≥ 0 and Φ(start) = 0. Counter: Φ = number of 1s gives 2 per increment; table: Φ = 2·num − size (or size/2 − num) gives ≤ 3 per insert when it doubles at full and halves at one quarter.",
+          "Union by rank: a rank-r root has ≥ 2ʳ nodes, so rank ≤ ⌊lg n⌋; with path compression m operations cost O(m α(n)), effectively linear."
+        ],
+        "es": [
+          "E[X_A] = Pr[A] para una indicadora, y E[Σ Xᵢ] = Σ E[Xᵢ] para cualesquiera variables aleatorias, dependientes o no: contratar cuesta Hₙ, una permutación aleatoria tiene en promedio 1 punto fijo y n(n − 1)/4 inversiones.",
+          "Una familia universal cumple Pr[h(x) = h(y)] ≤ 1/m para x ≠ y; con encadenamiento la cadena de cada clave tiene largo esperado < 1 + α para todo conjunto de entrada. El direccionamiento abierto con sondeo uniforme necesita ≤ 1/(1 − α) sondeos para un fallo.",
+          "Una ejecución de Karger encuentra un corte mínimo dado con probabilidad ≥ 2/(n(n − 1)); C(n,2)·ln n ejecuciones independientes fallan con probabilidad ≤ 1/n. Repetir convierte una probabilidad de éxito débil en casi certeza.",
+          "Costo amortizado = costo real + ΔΦ con Φ ≥ 0 y Φ(inicio) = 0. Contador: Φ = número de unos da 2 por incremento; tabla: Φ = 2·num − tam (o tam/2 − num) da ≤ 3 por inserción cuando duplica al llenarse y se reduce a la mitad en un cuarto.",
+          "Unión por rango: una raíz de rango r tiene ≥ 2ʳ nodos, así que rango ≤ ⌊lg n⌋; con compresión de caminos m operaciones cuestan O(m α(n)), en la práctica lineal."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing E[XY] as E[X]·E[Y] or E[X²] as E[X]² without independence; linearity holds only for sums.",
+          "Claiming O(1) hashing for a single fixed hash function: an adversary who knows h can send keys that all collide. The guarantee is over the random choice of h from a universal family.",
+          "Halving a dynamic table as soon as it is half empty: alternating insert and delete at the boundary then costs Θ(n) per operation. Contract at one quarter.",
+          "Choosing a potential that can go negative or does not start at 0, so that the sum of amortized costs no longer bounds the sum of actual costs."
+        ],
+        "es": [
+          "Calcular E[XY] como E[X]·E[Y] o E[X²] como E[X]² sin independencia; la linealidad solo vale para sumas.",
+          "Afirmar hashing en O(1) para una sola función hash fija: un adversario que conoce h puede enviar claves que colisionen todas. La garantía es sobre la elección aleatoria de h en una familia universal.",
+          "Reducir una tabla dinámica a la mitad apenas queda medio vacía: alternar inserción y borrado en el límite cuesta entonces Θ(n) por operación. Contrae en un cuarto.",
+          "Elegir un potencial que puede volverse negativo o que no empieza en 0, de modo que la suma de costos amortizados ya no acota la suma de costos reales."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Indicators: n balls go into n bins uniformly. Compute the expected number of empty bins and its limit ratio to n, and the expected number of bins with exactly one ball.",
+          "Hashing: prove that the family h_{a,b}(x) = ((ax + b) mod p) mod m is universal (sketch: for x ≠ y the pair (ax + b, ay + b) mod p is uniform over pairs of distinct values), then count how many of the 272 functions with p = 17, m = 6 send 2 and 8 to the same slot.",
+          "Karger: run the contraction algorithm by hand on a 4-cycle with one diagonal, list all outcomes of the first contraction, and compute the exact probability of finding a minimum cut.",
+          "Potential method: analyse a stack with push, pop and multipop(k) and a queue built from two stacks; for each, define Φ, prove Φ ≥ 0 and compute every operation's amortized cost.",
+          "Union-find: perform union by rank and path compression on 16 singletons with unions that build a rank-4 tree, then run Find on its deepest node and draw the tree after compression."
+        ],
+        "es": [
+          "Indicadoras: n bolas caen en n cajas de forma uniforme. Calcula el número esperado de cajas vacías y su razón límite respecto de n, y el número esperado de cajas con exactamente una bola.",
+          "Hashing: demuestra que la familia h_{a,b}(x) = ((ax + b) mod p) mod m es universal (idea: para x ≠ y el par (ax + b, ay + b) mod p es uniforme sobre los pares de valores distintos), y luego cuenta cuántas de las 272 funciones con p = 17, m = 6 mandan 2 y 8 a la misma casilla.",
+          "Karger: ejecuta a mano el algoritmo de contracción en un ciclo de 4 vértices con una diagonal, lista todos los resultados de la primera contracción y calcula la probabilidad exacta de hallar un corte mínimo.",
+          "Método del potencial: analiza una pila con push, pop y multipop(k) y una cola hecha con dos pilas; para cada una define Φ, demuestra que Φ ≥ 0 y calcula el costo amortizado de cada operación.",
+          "Union-find: aplica unión por rango y compresión de caminos sobre 16 conjuntos unitarios con uniones que formen un árbol de rango 4, luego ejecuta Find sobre su nodo más profundo y dibuja el árbol tras la compresión."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The events \"π(i) = i\" for different i are dependent. Why is the expected number of fixed points of a random permutation still exactly 1?",
+          "Why does universal hashing give expected O(1 + α) time per operation for every set of keys, while a single fixed hash function cannot?",
+          "Why does one run of Karger's algorithm find a particular minimum cut with probability at least 2/(n(n − 1)), and how many runs make the failure probability at most 1/n?",
+          "With Φ = 2·num − size, why is the amortized cost of an insert that doubles a full table equal to 3, and why must Φ never be negative?"
+        ],
+        "es": [
+          "Los eventos \"π(i) = i\" para distintos i son dependientes. ¿Por qué el número esperado de puntos fijos de una permutación aleatoria sigue siendo exactamente 1?",
+          "¿Por qué el hashing universal da tiempo esperado O(1 + α) por operación para todo conjunto de claves, mientras que una sola función hash fija no puede?",
+          "¿Por qué una ejecución del algoritmo de Karger encuentra un corte mínimo dado con probabilidad al menos 2/(n(n − 1)), y cuántas ejecuciones hacen que la probabilidad de fallo sea a lo más 1/n?",
+          "Con Φ = 2·num − tam, ¿por qué el costo amortizado de una inserción que duplica una tabla llena es 3, y por qué Φ nunca debe ser negativo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Indicator Random Variables and Linearity of Expectation",
+            "es": "Variables aleatorias indicadoras y linealidad de la esperanza"
+          },
+          "definition": {
+            "en": "An indicator X_A is 1 if event A happens and 0 otherwise, so E[X_A] = Pr[A]. Linearity of expectation, E[X + Y] = E[X] + E[Y], holds for any random variables, which lets you count expected events one indicator at a time.",
+            "es": "Una indicadora X_A vale 1 si ocurre el evento A y 0 si no, así que E[X_A] = Pr[A]. La linealidad de la esperanza, E[X + Y] = E[X] + E[Y], vale para cualesquiera variables aleatorias, lo que permite contar eventos esperados una indicadora a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Universal Hashing and Hash Table Analysis",
+            "es": "Hashing universal y análisis de tablas hash"
+          },
+          "definition": {
+            "en": "A family H of functions from keys to m slots is universal if Pr[h(x) = h(y)] ≤ 1/m for every pair x ≠ y when h is drawn at random from H. It gives expected O(1 + α) chaining operations for every input; perfect hashing adds a second level with no collisions.",
+            "es": "Una familia H de funciones de claves a m casillas es universal si Pr[h(x) = h(y)] ≤ 1/m para todo par x ≠ y cuando h se elige al azar de H. Da operaciones con encadenamiento en O(1 + α) esperado para toda entrada; el hashing perfecto agrega un segundo nivel sin colisiones."
+          }
+        },
+        {
+          "term": {
+            "en": "Karger's Min Cut and Probability Amplification",
+            "es": "El corte mínimo de Karger y la amplificación de probabilidad"
+          },
+          "definition": {
+            "en": "Karger's algorithm contracts uniformly random edges until two vertices remain and outputs the edges between them; it finds a given minimum cut with probability ≥ 2/(n(n − 1)). Amplification repeats an algorithm independently so that the failure probabilities multiply.",
+            "es": "El algoritmo de Karger contrae aristas elegidas al azar uniformemente hasta que quedan dos vértices y devuelve las aristas entre ellos; encuentra un corte mínimo dado con probabilidad ≥ 2/(n(n − 1)). La amplificación repite un algoritmo de forma independiente para que las probabilidades de fallo se multipliquen."
+          }
+        },
+        {
+          "term": {
+            "en": "Amortized Analysis with Potential Functions",
+            "es": "Análisis amortizado con funciones potencial"
+          },
+          "definition": {
+            "en": "A potential Φ maps each state of a data structure to a number ≥ 0 with Φ(initial) = 0. The amortized cost of an operation is its actual cost plus the change in Φ, and the total amortized cost of any sequence bounds its total actual cost.",
+            "es": "Un potencial Φ asigna a cada estado de una estructura de datos un número ≥ 0 con Φ(inicial) = 0. El costo amortizado de una operación es su costo real más el cambio de Φ, y el costo amortizado total de cualquier secuencia acota su costo real total."
+          }
+        },
+        {
+          "term": {
+            "en": "Union-Find with Union by Rank and Path Compression",
+            "es": "Union-find con unión por rango y compresión de caminos"
+          },
+          "definition": {
+            "en": "A disjoint-set forest where Union links the root of smaller rank under the root of larger rank and Find makes every node on its path point directly to the root. m operations on n elements take O(m α(n)) time, where α is the inverse Ackermann function.",
+            "es": "Un bosque de conjuntos disjuntos donde Union cuelga la raíz de menor rango bajo la raíz de mayor rango y Find hace que cada nodo de su camino apunte directamente a la raíz. m operaciones sobre n elementos toman tiempo O(m α(n)), donde α es la inversa de la función de Ackermann."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Hash Tables (universal and perfect hashing)",
+            "es": "Jeff Erickson, notas de clase: Hash Tables (hashing universal y perfecto; en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/05-hashing.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Randomized Minimum Cut",
+            "es": "Jeff Erickson, notas de clase: Randomized Minimum Cut (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/08-mincut.pdf"
+        },
+        {
+          "label": {
+            "en": "Kevin Wayne, slides: Amortized Analysis (potential method, dynamic tables)",
+            "es": "Kevin Wayne, diapositivas: Amortized Analysis (método del potencial, tablas dinámicas; en inglés)"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/AmortizedAnalysis.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Disjoint Sets (union-find analysis)",
+            "es": "Jeff Erickson, notas de clase: Disjoint Sets (análisis de union-find; en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/11-unionfind.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which condition does linearity of expectation, E[X + Y] = E[X] + E[Y], require?",
+            "es": "¿Qué condición requiere la linealidad de la esperanza, E[X + Y] = E[X] + E[Y]?"
+          },
+          "options": {
+            "en": [
+              "None: it holds for any random variables with finite expectations",
+              "X and Y must be independent",
+              "X and Y must be indicators",
+              "X and Y must have the same distribution"
+            ],
+            "es": [
+              "Ninguna: vale para cualesquiera variables aleatorias con esperanza finita",
+              "X e Y deben ser independientes",
+              "X e Y deben ser indicadoras",
+              "X e Y deben tener la misma distribución"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Linearity follows directly from the definition of expectation as a weighted sum, so it never needs independence. That is what makes indicator arguments work even for heavily dependent events like \"π(i) = i\". Independence is needed for E[XY] = E[X]E[Y] and for variances to add.",
+            "es": "La linealidad sale directamente de la definición de esperanza como suma ponderada, así que nunca necesita independencia. Por eso los argumentos con indicadoras funcionan incluso para eventos muy dependientes como \"π(i) = i\". La independencia se necesita para E[XY] = E[X]E[Y] y para que las varianzas se sumen."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the expected number of fixed points of a uniformly random permutation of 100 elements?",
+            "es": "¿Cuál es el número esperado de puntos fijos de una permutación uniformemente aleatoria de 100 elementos?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "1/100",
+              "50",
+              "100/e"
+            ],
+            "es": [
+              "1",
+              "1/100",
+              "50",
+              "100/e"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Xᵢ = 1 if π(i) = i, with Pr = 1/100. By linearity E = 100 · 1/100 = 1, for every n. The probability of no fixed point tends to 1/e, which is a different question.",
+            "es": "Xᵢ = 1 si π(i) = i, con Pr = 1/100. Por linealidad E = 100 · 1/100 = 1, para todo n. La probabilidad de no tener puntos fijos tiende a 1/e, que es otra pregunta."
+          }
+        },
+        {
+          "question": {
+            "en": "A family H of hash functions into m slots is universal when…",
+            "es": "Una familia H de funciones hash en m casillas es universal cuando…"
+          },
+          "options": {
+            "en": [
+              "for every x ≠ y, Pr over h ∈ H of h(x) = h(y) is at most 1/m",
+              "every h ∈ H is a bijection",
+              "for every key x, h(x) is uniform over the slots",
+              "no two keys ever collide"
+            ],
+            "es": [
+              "para todo x ≠ y, la probabilidad sobre h ∈ H de que h(x) = h(y) es a lo más 1/m",
+              "toda h ∈ H es biyectiva",
+              "para toda clave x, h(x) es uniforme sobre las casillas",
+              "nunca colisionan dos claves"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Universality is a statement about pairs and about the random choice of h, not about any single function. It is exactly what the chaining proof needs: the expected number of other keys in x's slot is Σ_{y≠x} Pr[h(x) = h(y)] ≤ (n − 1)/m. Uniform single keys are not enough (constant shifts are uniform but collide constantly).",
+            "es": "La universalidad es una afirmación sobre pares y sobre la elección aleatoria de h, no sobre una función en particular. Es justo lo que necesita la demostración con encadenamiento: el número esperado de otras claves en la casilla de x es Σ_{y≠x} Pr[h(x) = h(y)] ≤ (n − 1)/m. Que cada clave sola sea uniforme no basta (los desplazamientos constantes son uniformes pero colisionan todo el tiempo)."
+          }
+        },
+        {
+          "question": {
+            "en": "An open-addressing table with uniform probing has load factor α = 0.9. What is the bound on the expected number of probes in an unsuccessful search?",
+            "es": "Una tabla con direccionamiento abierto y sondeo uniforme tiene factor de carga α = 0.9. ¿Cuál es la cota del número esperado de sondeos en una búsqueda fallida?"
+          },
+          "options": {
+            "en": [
+              "10",
+              "1.9",
+              "2.56",
+              "9"
+            ],
+            "es": [
+              "10",
+              "1.9",
+              "2.56",
+              "9"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1/(1 − α) = 1/0.1 = 10. Each probe hits an occupied slot with probability at most α, so the number of probes is dominated by a geometric variable. 2.56 ≈ (1/α) ln(1/(1 − α)) is the bound for a successful search.",
+            "es": "1/(1 − α) = 1/0.1 = 10. Cada sondeo cae en una casilla ocupada con probabilidad a lo más α, así que el número de sondeos queda dominado por una variable geométrica. 2.56 ≈ (1/α) ln(1/(1 − α)) es la cota para una búsqueda exitosa."
+          }
+        },
+        {
+          "question": {
+            "en": "With what probability, at least, does one run of Karger's algorithm on an n-vertex graph return a particular minimum cut?",
+            "es": "¿Con qué probabilidad, como mínimo, una ejecución del algoritmo de Karger sobre un grafo de n vértices devuelve un corte mínimo dado?"
+          },
+          "options": {
+            "en": [
+              "2/(n(n − 1))",
+              "1/2",
+              "1/n",
+              "2/n"
+            ],
+            "es": [
+              "2/(n(n − 1))",
+              "1/2",
+              "1/n",
+              "2/n"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With i vertices left, every vertex has degree ≥ k (the cut size), so there are ≥ ik/2 edges and the cut is hit with probability ≤ 2/i. Surviving all steps: Π_{i=3}^{n} (1 − 2/i) = 2/(n(n − 1)). 2/n is only the probability of failing at the first step.",
+            "es": "Con i vértices restantes, todo vértice tiene grado ≥ k (el tamaño del corte), así que hay ≥ ik/2 aristas y se golpea el corte con probabilidad ≤ 2/i. Sobrevivir a todos los pasos: Π_{i=3}^{n} (1 − 2/i) = 2/(n(n − 1)). 2/n es solo la probabilidad de fallar en el primer paso."
+          }
+        },
+        {
+          "question": {
+            "en": "With Φ = number of 1 bits, what is the amortized cost of incrementing a binary counter?",
+            "es": "Con Φ = número de bits en 1, ¿cuál es el costo amortizado de incrementar un contador binario?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "1",
+              "lg n",
+              "It depends on the number of trailing 1s"
+            ],
+            "es": [
+              "2",
+              "1",
+              "lg n",
+              "Depende de cuántos unos haya al final"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An increment that clears t trailing 1s and sets one 0 costs t + 1 and changes Φ by 1 − t, so the amortized cost is (t + 1) + (1 − t) = 2. The actual cost depends on t; the amortized cost does not, which is the point of the potential.",
+            "es": "Un incremento que limpia t unos finales y pone un 0 en 1 cuesta t + 1 y cambia Φ en 1 − t, así que el costo amortizado es (t + 1) + (1 − t) = 2. El costo real depende de t; el amortizado no, y ese es el sentido del potencial."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a dynamic table that doubles when full contract only when it falls below one quarter full, not one half?",
+            "es": "¿Por qué una tabla dinámica que se duplica al llenarse solo se contrae cuando baja de un cuarto de ocupación, y no de la mitad?"
+          },
+          "options": {
+            "en": [
+              "To avoid Θ(n) costs per operation when inserts and deletes alternate at the boundary",
+              "Because halving at one half would waste memory",
+              "Because the potential would become negative at one quarter",
+              "Because copying is cheaper at one quarter"
+            ],
+            "es": [
+              "Para evitar costos Θ(n) por operación cuando inserciones y borrados se alternan en el límite",
+              "Porque reducir a la mitad en un medio desperdiciaría memoria",
+              "Porque el potencial se volvería negativo en un cuarto",
+              "Porque copiar es más barato en un cuarto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If the table halved at one half, an insert at the full point would double it to half full, and a delete would immediately halve it back: every operation copies Θ(n) items. Contracting at one quarter leaves room for Θ(size) cheap operations between resizes, which pay for the copy.",
+            "es": "Si la tabla se redujera a la mitad en un medio, una inserción al llenarse la duplicaría hasta quedar medio llena, y un borrado la reduciría de inmediato: cada operación copia Θ(n) elementos. Contraer en un cuarto deja espacio para Θ(tam) operaciones baratas entre redimensionamientos, que pagan la copia."
+          }
+        },
+        {
+          "question": {
+            "en": "With union by rank (without path compression) on n elements, what bounds the height of every tree?",
+            "es": "Con unión por rango (sin compresión de caminos) sobre n elementos, ¿qué acota la altura de todo árbol?"
+          },
+          "options": {
+            "en": [
+              "⌊lg n⌋",
+              "√n",
+              "log* n",
+              "n − 1"
+            ],
+            "es": [
+              "⌊lg n⌋",
+              "√n",
+              "log* n",
+              "n − 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "By induction a root of rank r has at least 2ʳ nodes (rank only grows when two rank-r trees merge, giving ≥ 2ʳ⁺¹ nodes). So 2ʳ ≤ n and the rank, which equals the height without compression, is at most ⌊lg n⌋. log* n appears only once path compression is added.",
+            "es": "Por inducción una raíz de rango r tiene al menos 2ʳ nodos (el rango solo crece al unir dos árboles de rango r, lo que da ≥ 2ʳ⁺¹ nodos). Así que 2ʳ ≤ n y el rango, que es la altura sin compresión, es a lo más ⌊lg n⌋. log* n aparece solo al agregar compresión de caminos."
+          }
+        }
+      ]
+    },
+    "alg-advanced-graphs": {
+      "minutes": 140,
+      "prerequisites": [
+        "alg-graphs-flows",
+        "alg-randomized-amortized"
+      ],
+      "whyItMatters": {
+        "en": "Graph problems are where algorithms meet real systems: routing with tolls and rebates (negative edges), scheduling with timing constraints, network design, assigning drivers to riders or reviewers to papers at minimum cost. The earlier modules gave the standard algorithms; this one gives the proofs and the structure behind them, which is what lets you adapt an algorithm safely. Knowing why Bellman-Ford needs exactly n − 1 rounds tells you when you can stop early; knowing the reweighting lemma lets you run Dijkstra on graphs with negative edges; König's theorem and LP duality give certificates that a matching or an assignment is optimal, which is how you test such code and how you convince a reviewer.",
+        "es": "Los problemas en grafos son donde los algoritmos se encuentran con sistemas reales: rutas con peajes y reembolsos (aristas negativas), planificación con restricciones de tiempo, diseño de redes, asignar conductores a pasajeros o revisores a artículos a costo mínimo. Los módulos anteriores dieron los algoritmos estándar; este da las demostraciones y la estructura que hay detrás, que es lo que te permite adaptar un algoritmo con seguridad. Saber por qué Bellman-Ford necesita exactamente n − 1 rondas te dice cuándo puedes detenerte antes; conocer el lema de reponderación te deja ejecutar Dijkstra en grafos con aristas negativas; el teorema de König y la dualidad de PL dan certificados de que un emparejamiento o una asignación es óptimo, que es como se prueba ese código y como se convence a un revisor."
+      },
+      "objectives": {
+        "en": [
+          "State and use the triangle inequality, upper-bound and path-relaxation properties to prove Bellman-Ford correct and to justify its negative-cycle test; solve systems of difference constraints with it.",
+          "Prove the reweighting lemma, compute Johnson's potentials h = δ(q, ·), reweight a graph to non-negative weights and translate distances back.",
+          "Prove the cut and cycle properties and uniqueness of the MST under distinct weights, and run Borůvka's algorithm with its O(lg V) bound on rounds.",
+          "Find maximum bipartite matchings by augmenting paths, apply Berge's, Hall's and König's theorems, and build a minimum vertex cover from a maximum matching.",
+          "Formulate min-cost flow and the assignment problem, state the negative-cycle optimality condition, run the Hungarian method on a small matrix and certify the answer with dual potentials."
+        ],
+        "es": [
+          "Enunciar y usar la desigualdad triangular y las propiedades de cota superior y de relajación de caminos para demostrar la corrección de Bellman-Ford y justificar su prueba de ciclo negativo; resolver con él sistemas de restricciones de diferencia.",
+          "Demostrar el lema de reponderación, calcular los potenciales de Johnson h = δ(q, ·), reponderar un grafo a pesos no negativos y traducir las distancias de vuelta.",
+          "Demostrar las propiedades del corte y del ciclo y la unicidad del AEM con pesos distintos, y ejecutar el algoritmo de Borůvka con su cota de O(lg V) rondas.",
+          "Hallar emparejamientos bipartitos máximos por caminos de aumento, aplicar los teoremas de Berge, Hall y König, y construir una cobertura de vértices mínima a partir de un emparejamiento máximo.",
+          "Plantear flujo de costo mínimo y el problema de asignación, enunciar la condición de optimalidad sin ciclos negativos, ejecutar el método húngaro en una matriz pequeña y certificar la respuesta con potenciales duales."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Dijkstra, Bellman-Ford, Floyd-Warshall, MSTs and max flow from the earlier modules of this course",
+          "Exchange arguments and proof by contradiction"
+        ],
+        "es": [
+          "Dijkstra, Bellman-Ford, Floyd-Warshall, AEM y flujo máximo de los módulos anteriores de este curso",
+          "Argumentos de intercambio y demostración por contradicción"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "After i rounds of Bellman-Ford, d[v] ≤ the weight of the best path to v with at most i edges; shortest simple paths have ≤ n − 1 edges, and any improvement in round n proves a reachable negative cycle.",
+          "Difference constraints xⱼ − xᵢ ≤ b become edges vᵢ → vⱼ of weight b plus a source with 0-edges; xᵢ = δ(v₀, vᵢ) is a solution, and a negative cycle means none exists.",
+          "Reweighting with w'(u, v) = w(u, v) + h(u) − h(v) shifts every s-t path by h(s) − h(t); with h = δ(q, ·) all new weights are ≥ 0, so Johnson runs Bellman-Ford once and Dijkstra n times.",
+          "Cut property: the lightest edge across any cut is safe. Cycle property: the unique heaviest edge on a cycle is in no MST. Distinct weights make the MST unique; Borůvka needs ≤ ⌈lg V⌉ rounds.",
+          "Bipartite: maximum matching = minimum vertex cover (König), a perfect matching of L exists iff |N(S)| ≥ |S| for all S (Hall); a flow is min-cost iff its residual graph has no negative cycle."
+        ],
+        "es": [
+          "Tras i rondas de Bellman-Ford, d[v] ≤ el peso del mejor camino a v con a lo más i aristas; los caminos mínimos simples tienen ≤ n − 1 aristas, y cualquier mejora en la ronda n demuestra un ciclo negativo alcanzable.",
+          "Las restricciones de diferencia xⱼ − xᵢ ≤ b se vuelven aristas vᵢ → vⱼ de peso b más una fuente con aristas de peso 0; xᵢ = δ(v₀, vᵢ) es una solución, y un ciclo negativo significa que no hay ninguna.",
+          "Reponderar con w'(u, v) = w(u, v) + h(u) − h(v) desplaza todo camino s-t en h(s) − h(t); con h = δ(q, ·) todos los pesos nuevos son ≥ 0, así que Johnson ejecuta Bellman-Ford una vez y Dijkstra n veces.",
+          "Propiedad del corte: la arista más liviana que cruza cualquier corte es segura. Propiedad del ciclo: la única arista más pesada de un ciclo no está en ningún AEM. Con pesos distintos el AEM es único; Borůvka necesita ≤ ⌈lg V⌉ rondas.",
+          "Bipartito: emparejamiento máximo = cobertura de vértices mínima (König), existe un emparejamiento perfecto de L si y solo si |N(S)| ≥ |S| para todo S (Hall); un flujo es de costo mínimo si y solo si su grafo residual no tiene ciclos negativos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Making weights non-negative by adding the same constant to every edge: paths with more edges gain more, so shortest paths change. Johnson's potentials shift every s-t path by the same amount.",
+          "Stopping Bellman-Ford after n − 1 rounds and reporting distances without the extra round that detects negative cycles reachable from the source.",
+          "Applying König's theorem or Hall's condition to non-bipartite graphs: in a triangle the maximum matching has size 1 but every vertex cover needs 2 vertices.",
+          "Running Dijkstra inside successive shortest paths on the raw residual costs, which include negative reverse edges; use reduced costs with potentials, which stay non-negative."
+        ],
+        "es": [
+          "Volver no negativos los pesos sumando la misma constante a todas las aristas: los caminos con más aristas ganan más, así que cambian los caminos mínimos. Los potenciales de Johnson desplazan todo camino s-t en la misma cantidad.",
+          "Detener Bellman-Ford tras n − 1 rondas y reportar distancias sin la ronda extra que detecta ciclos negativos alcanzables desde la fuente.",
+          "Aplicar el teorema de König o la condición de Hall a grafos no bipartitos: en un triángulo el emparejamiento máximo tiene tamaño 1 pero toda cobertura de vértices necesita 2 vértices.",
+          "Ejecutar Dijkstra dentro de caminos mínimos sucesivos sobre los costos residuales crudos, que incluyen aristas inversas negativas; usa costos reducidos con potenciales, que se mantienen no negativos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Proof writing: prove the path-relaxation property by induction on the number of edges, and use it to show that relaxing the edges of a DAG in topological order gives correct distances in one pass, even with negative weights.",
+          "Model a project schedule as difference constraints (task B starts at least 3 hours after A, C within 2 hours of B, …), solve it with Bellman-Ford, and show that adding one constraint creates a negative cycle.",
+          "Run Johnson's algorithm on a 5-vertex graph with two negative edges: compute h, the reweighted edges and the distance matrix; check one entry with Bellman-Ford directly.",
+          "Proof writing: prove the cycle property and use it to justify the reverse-delete algorithm; then show a graph with repeated weights that has two different MSTs with the same total weight.",
+          "Solve a 4×4 assignment problem with the Hungarian method, give dual potentials u, v that certify optimality, and check complementary slackness on the chosen cells."
+        ],
+        "es": [
+          "Redacción de demostraciones: demuestra la propiedad de relajación de caminos por inducción en el número de aristas, y úsala para mostrar que relajar las aristas de un DAG en orden topológico da distancias correctas en una sola pasada, incluso con pesos negativos.",
+          "Modela un cronograma de proyecto como restricciones de diferencia (la tarea B empieza al menos 3 horas después de A, C dentro de 2 horas de B, …), resuélvelo con Bellman-Ford y muestra que agregar una restricción crea un ciclo negativo.",
+          "Ejecuta el algoritmo de Johnson en un grafo de 5 vértices con dos aristas negativas: calcula h, las aristas reponderadas y la matriz de distancias; comprueba una entrada con Bellman-Ford directamente.",
+          "Redacción de demostraciones: demuestra la propiedad del ciclo y úsala para justificar el algoritmo de borrado inverso; luego muestra un grafo con pesos repetidos que tenga dos AEM distintos con el mismo peso total.",
+          "Resuelve un problema de asignación de 4×4 con el método húngaro, da potenciales duales u, v que certifiquen la optimalidad y comprueba la holgura complementaria en las celdas elegidas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is d[v] correct after n − 1 rounds of Bellman-Ford when there is no negative cycle, and why does an improvement in round n prove one exists?",
+          "Why does Johnson's reweighting keep shortest paths the same, and why are all reweighted edges non-negative when h(v) = δ(q, v)?",
+          "Why does a graph with distinct edge weights have exactly one minimum spanning tree?",
+          "In a bipartite graph, why can no vertex cover be smaller than a matching, and what does König's theorem add?"
+        ],
+        "es": [
+          "¿Por qué d[v] es correcto tras n − 1 rondas de Bellman-Ford cuando no hay ciclo negativo, y por qué una mejora en la ronda n demuestra que existe uno?",
+          "¿Por qué la reponderación de Johnson mantiene los mismos caminos mínimos, y por qué todas las aristas reponderadas son no negativas cuando h(v) = δ(q, v)?",
+          "¿Por qué un grafo con pesos de arista distintos tiene exactamente un árbol de expansión mínima?",
+          "En un grafo bipartito, ¿por qué ninguna cobertura de vértices puede ser menor que un emparejamiento, y qué agrega el teorema de König?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Shortest-Path Properties and Bellman-Ford Correctness",
+            "es": "Propiedades de caminos mínimos y corrección de Bellman-Ford"
+          },
+          "definition": {
+            "en": "The facts every relaxation algorithm relies on: δ(s, v) ≤ δ(s, u) + w(u, v) (triangle inequality), d[v] ≥ δ(s, v) always (upper bound), and relaxing the edges of a shortest path in order makes d exact (path relaxation). Bellman-Ford relaxes every edge n − 1 times and checks once more for negative cycles.",
+            "es": "Los hechos en que se apoya todo algoritmo de relajación: δ(s, v) ≤ δ(s, u) + w(u, v) (desigualdad triangular), d[v] ≥ δ(s, v) siempre (cota superior), y relajar en orden las aristas de un camino mínimo deja d exacto (relajación de caminos). Bellman-Ford relaja todas las aristas n − 1 veces y revisa una vez más si hay ciclos negativos."
+          }
+        },
+        {
+          "term": {
+            "en": "Johnson's Algorithm and Reweighting",
+            "es": "El algoritmo de Johnson y la reponderación"
+          },
+          "definition": {
+            "en": "An all-pairs shortest-path algorithm for sparse graphs with negative edges: add a vertex q with 0-weight edges to all vertices, compute h(v) = δ(q, v) with Bellman-Ford, reweight w'(u, v) = w(u, v) + h(u) − h(v) ≥ 0, run Dijkstra from every vertex and translate back. Time O(VE + V² lg V).",
+            "es": "Un algoritmo de caminos mínimos entre todos los pares para grafos dispersos con aristas negativas: agrega un vértice q con aristas de peso 0 hacia todos, calcula h(v) = δ(q, v) con Bellman-Ford, repondera w'(u, v) = w(u, v) + h(u) − h(v) ≥ 0, ejecuta Dijkstra desde cada vértice y traduce de vuelta. Tiempo O(VE + V² lg V)."
+          }
+        },
+        {
+          "term": {
+            "en": "MST Proofs: Cut, Cycle and Uniqueness",
+            "es": "Demostraciones de AEM: corte, ciclo y unicidad"
+          },
+          "definition": {
+            "en": "The cut property (the lightest edge crossing a cut belongs to some MST), the cycle property (the unique heaviest edge of a cycle belongs to no MST) and the uniqueness theorem (distinct weights give exactly one MST), which together justify Kruskal, Prim, reverse-delete and Borůvka.",
+            "es": "La propiedad del corte (la arista más liviana que cruza un corte pertenece a algún AEM), la propiedad del ciclo (la única arista más pesada de un ciclo no pertenece a ningún AEM) y el teorema de unicidad (pesos distintos dan exactamente un AEM), que juntas justifican Kruskal, Prim, borrado inverso y Borůvka."
+          }
+        },
+        {
+          "term": {
+            "en": "Matchings: Augmenting Paths, Hall and König",
+            "es": "Emparejamientos: caminos de aumento, Hall y König"
+          },
+          "definition": {
+            "en": "A matching is maximum iff it has no augmenting path (Berge). In a bipartite graph, L can be fully matched iff every S ⊆ L has |N(S)| ≥ |S| (Hall), and the maximum matching size equals the minimum vertex cover size (König).",
+            "es": "Un emparejamiento es máximo si y solo si no tiene camino de aumento (Berge). En un grafo bipartito, L puede emparejarse por completo si y solo si todo S ⊆ L cumple |N(S)| ≥ |S| (Hall), y el tamaño del emparejamiento máximo es igual al de la cobertura de vértices mínima (König)."
+          }
+        },
+        {
+          "term": {
+            "en": "Min-Cost Flow and the Assignment Problem",
+            "es": "Flujo de costo mínimo y el problema de asignación"
+          },
+          "definition": {
+            "en": "Send a required amount of flow through a network with capacities and per-unit costs at minimum total cost. A feasible flow is optimal iff its residual graph has no negative-cost cycle. The assignment problem (n workers, n jobs, a cost matrix) is the bipartite unit-capacity case, solved by the Hungarian method.",
+            "es": "Enviar una cantidad requerida de flujo por una red con capacidades y costos por unidad al menor costo total. Un flujo factible es óptimo si y solo si su grafo residual no tiene ciclos de costo negativo. El problema de asignación (n trabajadores, n tareas, una matriz de costos) es el caso bipartito con capacidades unitarias, que resuelve el método húngaro."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 8 Shortest Paths",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 8 Caminos mínimos"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 9 All-Pairs Shortest Paths (Johnson)",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 9 Caminos mínimos entre todos los pares (Johnson)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/09-apsp.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 7 Network Flow II: bipartite matching and Hall's theorem",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 7 Flujo en redes II: emparejamiento bipartito y teorema de Hall"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/07NetworkFlowII.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Minimum-Cost Flows",
+            "es": "Jeff Erickson, notas de clase: Minimum-Cost Flows (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/G-mincostflow.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "After i rounds of Bellman-Ford (every edge relaxed i times), what is guaranteed about d[v]?",
+            "es": "Tras i rondas de Bellman-Ford (cada arista relajada i veces), ¿qué está garantizado sobre d[v]?"
+          },
+          "options": {
+            "en": [
+              "d[v] ≤ the weight of the lightest s-v path with at most i edges",
+              "d[v] = δ(s, v) for the i closest vertices",
+              "d[v] is exact for every vertex within i edges of s by BFS",
+              "Nothing until round n − 1"
+            ],
+            "es": [
+              "d[v] ≤ el peso del camino s-v más liviano con a lo más i aristas",
+              "d[v] = δ(s, v) para los i vértices más cercanos",
+              "d[v] es exacto para todo vértice a i aristas o menos de s según BFS",
+              "Nada hasta la ronda n − 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "By induction: if the best ≤ i-edge path ends with edge (u, v), then after round i − 1 d[u] is at most the weight of its prefix, and relaxing (u, v) in round i finishes the job. Since shortest simple paths have ≤ n − 1 edges, n − 1 rounds suffice.",
+            "es": "Por inducción: si el mejor camino de ≤ i aristas termina con la arista (u, v), tras la ronda i − 1 d[u] es a lo más el peso de su prefijo, y relajar (u, v) en la ronda i completa el trabajo. Como los caminos mínimos simples tienen ≤ n − 1 aristas, bastan n − 1 rondas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can't you remove negative edges by adding the same constant C to every edge weight?",
+            "es": "¿Por qué no se pueden eliminar las aristas negativas sumando la misma constante C a todos los pesos?"
+          },
+          "options": {
+            "en": [
+              "A path with k edges gains kC, so paths with fewer edges are unfairly favoured",
+              "Dijkstra cannot handle large weights",
+              "It would create negative cycles",
+              "The constant would have to be irrational"
+            ],
+            "es": [
+              "Un camino de k aristas gana kC, así que se favorece injustamente a los caminos con menos aristas",
+              "Dijkstra no puede manejar pesos grandes",
+              "Crearía ciclos negativos",
+              "La constante tendría que ser irracional"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The shift depends on the number of edges, so the ranking of paths changes. Johnson's potentials give w'(p) = w(p) + h(s) − h(t), a shift that depends only on the endpoints, so every s-t path moves by the same amount.",
+            "es": "El desplazamiento depende del número de aristas, así que cambia el orden de los caminos. Los potenciales de Johnson dan w'(p) = w(p) + h(s) − h(t), un desplazamiento que depende solo de los extremos, así que todo camino s-t se mueve en la misma cantidad."
+          }
+        },
+        {
+          "question": {
+            "en": "With w'(u, v) = w(u, v) + h(u) − h(v), what is the reweighted length of a cycle?",
+            "es": "Con w'(u, v) = w(u, v) + h(u) − h(v), ¿cuál es el largo reponderado de un ciclo?"
+          },
+          "options": {
+            "en": [
+              "Exactly its original length",
+              "Its original length plus h of its first vertex",
+              "Always 0",
+              "Always non-negative"
+            ],
+            "es": [
+              "Exactamente su largo original",
+              "Su largo original más h de su primer vértice",
+              "Siempre 0",
+              "Siempre no negativo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The h terms telescope to h(start) − h(end), and a cycle starts and ends at the same vertex. So negative cycles stay negative, which is why Johnson must first check for them with Bellman-Ford.",
+            "es": "Los términos h se simplifican en h(inicio) − h(fin), y un ciclo empieza y termina en el mismo vértice. Así que los ciclos negativos siguen siendo negativos, y por eso Johnson primero debe buscarlos con Bellman-Ford."
+          }
+        },
+        {
+          "question": {
+            "en": "Edge e is the unique heaviest edge on some cycle of G. What follows?",
+            "es": "La arista e es la única arista más pesada de algún ciclo de G. ¿Qué se concluye?"
+          },
+          "options": {
+            "en": [
+              "e belongs to no minimum spanning tree",
+              "e belongs to every minimum spanning tree",
+              "G has more than one MST",
+              "Kruskal will consider e first"
+            ],
+            "es": [
+              "e no pertenece a ningún árbol de expansión mínima",
+              "e pertenece a todo árbol de expansión mínima",
+              "G tiene más de un AEM",
+              "Kruskal considerará e primero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cycle property: if an MST T contained e, removing e splits T into two parts; the cycle crosses that cut again with some edge f lighter than e, and T − e + f is a lighter spanning tree. This justifies reverse-delete.",
+            "es": "Propiedad del ciclo: si un AEM T contuviera e, quitar e parte a T en dos; el ciclo vuelve a cruzar ese corte con alguna arista f más liviana que e, y T − e + f es un árbol de expansión más liviano. Esto justifica el borrado inverso."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Borůvka's algorithm need at most ⌈lg V⌉ rounds?",
+            "es": "¿Por qué el algoritmo de Borůvka necesita a lo más ⌈lg V⌉ rondas?"
+          },
+          "options": {
+            "en": [
+              "Every component merges with at least one other each round, so the number of components at least halves",
+              "Each round adds exactly half of the remaining edges",
+              "It sorts the edges in lg V passes",
+              "The MST has depth at most lg V"
+            ],
+            "es": [
+              "Cada componente se une con al menos otra en cada ronda, así que el número de componentes al menos se reduce a la mitad",
+              "Cada ronda agrega exactamente la mitad de las aristas restantes",
+              "Ordena las aristas en lg V pasadas",
+              "El AEM tiene profundidad a lo más lg V"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every component adds its cheapest outgoing edge (safe by the cut property), so each new component contains at least two old ones. From V components, after k rounds at most V/2ᵏ remain. With O(E) work per round the total is O(E lg V).",
+            "es": "Cada componente agrega su arista saliente más barata (segura por la propiedad del corte), así que cada componente nueva contiene al menos dos de las anteriores. Desde V componentes, tras k rondas quedan a lo más V/2ᵏ. Con O(E) de trabajo por ronda el total es O(E lg V)."
+          }
+        },
+        {
+          "question": {
+            "en": "Hall's theorem: a bipartite graph with sides L and R has a matching that covers every vertex of L if and only if…",
+            "es": "Teorema de Hall: un grafo bipartito con lados L y R tiene un emparejamiento que cubre todo vértice de L si y solo si…"
+          },
+          "options": {
+            "en": [
+              "every S ⊆ L has at least |S| neighbours in R",
+              "|L| ≤ |R|",
+              "every vertex of L has degree ≥ 1",
+              "the graph is connected"
+            ],
+            "es": [
+              "todo S ⊆ L tiene al menos |S| vecinos en R",
+              "|L| ≤ |R|",
+              "todo vértice de L tiene grado ≥ 1",
+              "el grafo es conexo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Necessity is clear: S must be matched to |S| distinct neighbours. Sufficiency is the deep part (provable by max-flow min-cut or by König). The other options are necessary for S = L or S = {v} only, not sufficient.",
+            "es": "La necesidad es clara: S debe emparejarse con |S| vecinos distintos. La suficiencia es la parte profunda (se demuestra con flujo máximo y corte mínimo o con König). Las otras opciones son necesarias solo para S = L o S = {v}, no suficientes."
+          }
+        },
+        {
+          "question": {
+            "en": "A bipartite graph has a maximum matching of size 7. What is the size of its minimum vertex cover?",
+            "es": "Un grafo bipartito tiene un emparejamiento máximo de tamaño 7. ¿Cuál es el tamaño de su cobertura de vértices mínima?"
+          },
+          "options": {
+            "en": [
+              "7",
+              "14",
+              "At least 8",
+              "It cannot be determined"
+            ],
+            "es": [
+              "7",
+              "14",
+              "Al menos 8",
+              "No se puede determinar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "König's theorem: in bipartite graphs the two are equal. Any cover needs one endpoint of each matching edge (so ≥ 7), and from a maximum matching one can build a cover of exactly that size. In general graphs the cover can be up to twice as large.",
+            "es": "Teorema de König: en grafos bipartitos ambos son iguales. Toda cobertura necesita un extremo de cada arista del emparejamiento (así que ≥ 7), y a partir de un emparejamiento máximo se puede construir una cobertura de exactamente ese tamaño. En grafos generales la cobertura puede ser hasta el doble."
+          }
+        },
+        {
+          "question": {
+            "en": "When is a feasible flow of a given value a minimum-cost flow?",
+            "es": "¿Cuándo un flujo factible de un valor dado es de costo mínimo?"
+          },
+          "options": {
+            "en": [
+              "When its residual graph contains no negative-cost cycle",
+              "When every edge is saturated",
+              "When it uses only shortest paths from s to t",
+              "When no augmenting path exists"
+            ],
+            "es": [
+              "Cuando su grafo residual no contiene ciclos de costo negativo",
+              "Cuando toda arista está saturada",
+              "Cuando usa solo caminos mínimos de s a t",
+              "Cuando no existe camino de aumento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Pushing flow around a negative residual cycle keeps the value and lowers the cost, so an optimal flow has none; conversely, the difference between two flows of the same value decomposes into residual cycles, so if none is negative no cheaper flow exists. \"No augmenting path\" is the max-flow condition, a different question.",
+            "es": "Empujar flujo alrededor de un ciclo residual negativo mantiene el valor y baja el costo, así que un flujo óptimo no tiene ninguno; a la inversa, la diferencia entre dos flujos del mismo valor se descompone en ciclos residuales, así que si ninguno es negativo no existe un flujo más barato. \"No hay camino de aumento\" es la condición de flujo máximo, otra pregunta."
+          }
+        }
+      ]
+    },
+    "alg-approx-lp": {
+      "minutes": 150,
+      "prerequisites": [
+        "alg-advanced-graphs",
+        "la-systems"
+      ],
+      "whyItMatters": {
+        "en": "Linear programming is the workhorse of operations research: airlines schedule crews, logistics firms route trucks, and cloud providers pack virtual machines by solving LPs with millions of variables. For algorithm designers it is also a theory: duality explains max-flow min-cut and König's theorem as one fact, and LP relaxations give the lower bounds that most approximation proofs need. The second half of the module faces two kinds of uncertainty, problems too hard to solve exactly (approximation ratios) and inputs that arrive over time (competitive ratios), which is the situation of caches, schedulers and autoscalers. The capstone puts all of it together the way a research paper or a design review would: model, hardness, relaxation, algorithm, guarantee, and a check on a real instance.",
+        "es": "La programación lineal es el caballo de batalla de la investigación de operaciones: las aerolíneas planifican tripulaciones, las empresas de logística arman rutas de camiones y los proveedores de nube acomodan máquinas virtuales resolviendo PL con millones de variables. Para quien diseña algoritmos también es una teoría: la dualidad explica el flujo máximo y corte mínimo y el teorema de König como un solo hecho, y las relajaciones de PL dan las cotas inferiores que necesitan la mayoría de las demostraciones de aproximación. La segunda mitad del módulo enfrenta dos tipos de incertidumbre, problemas demasiado difíciles para resolverlos exactamente (razones de aproximación) y entradas que llegan con el tiempo (razones competitivas), que es la situación de cachés, planificadores y autoescaladores. El proyecto final lo junta todo como lo haría un artículo de investigación o una revisión de diseño: modelo, dificultad, relajación, algoritmo, garantía y una comprobación sobre una instancia real."
+      },
+      "objectives": {
+        "en": [
+          "Model problems as linear programs, solve two-variable LPs geometrically by checking vertices, and explain the simplex method, its worst case and the polynomial-time alternatives.",
+          "Write the dual of an LP, prove weak duality, use strong duality and complementary slackness to certify optimality and recover dual solutions.",
+          "Relax integer programs to LPs, round fractional solutions with a proved ratio (vertex cover, set cover with frequency f) and compute integrality gaps.",
+          "Prove approximation ratios from lower bounds on OPT: 2 − 1/m for list scheduling, 4/3 − 1/(3m) for LPT, 3/2 for Christofides, and describe a knapsack FPTAS.",
+          "Define competitive ratio, analyse ski rental (2 − 1/B) and paging (LRU is k-competitive, no deterministic algorithm beats k), and simulate LRU, FIFO and Belady's OPT."
+        ],
+        "es": [
+          "Modelar problemas como programas lineales, resolver geométricamente PL de dos variables revisando vértices, y explicar el método símplex, su peor caso y las alternativas de tiempo polinomial.",
+          "Escribir el dual de un PL, demostrar la dualidad débil, y usar la dualidad fuerte y la holgura complementaria para certificar optimalidad y recuperar soluciones duales.",
+          "Relajar programas enteros a PL, redondear soluciones fraccionarias con una razón demostrada (cobertura de vértices, cobertura de conjuntos con frecuencia f) y calcular brechas de integralidad.",
+          "Demostrar razones de aproximación a partir de cotas inferiores de OPT: 2 − 1/m para list scheduling, 4/3 − 1/(3m) para LPT, 3/2 para Christofides, y describir un FPTAS para la mochila.",
+          "Definir la razón competitiva, analizar el alquiler de esquís (2 − 1/B) y la paginación (LRU es k-competitivo, ningún algoritmo determinista mejora k), y simular LRU, FIFO y el OPT de Belady."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Systems of linear inequalities and matrix notation from Linear Algebra (Systems of Equations)",
+          "Approximation algorithms, NP-hardness and MSTs from the earlier modules of this course"
+        ],
+        "es": [
+          "Sistemas de desigualdades lineales y notación matricial de Álgebra lineal (Sistemas de ecuaciones)",
+          "Algoritmos de aproximación, NP-dificultad y AEM de los módulos anteriores de este curso"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A bounded feasible LP attains its optimum at a vertex of the feasible region; simplex walks between adjacent vertices, exponential in the worst case but fast in practice, while ellipsoid and interior-point methods are polynomial.",
+          "Every feasible dual solution bounds the primal (weak duality), the optima are equal (strong duality), and at optimality a slack constraint has a zero dual price and a positive variable has a tight dual constraint.",
+          "LP* ≤ OPT for minimisation, so rounding with factor ρ gives a ρ-approximation; the integrality gap (2 for vertex cover) limits what any rounding of that LP can prove.",
+          "Ratios come from lower bounds: OPT ≥ max job and ≥ average load for scheduling (2 − 1/m), OPT ≥ MST and OPT ≥ 2·(odd-vertex matching) for Christofides (3/2).",
+          "Competitive ratio compares an online algorithm with the offline optimum on every sequence: break-even ski rental is 2 − 1/B, LRU and FIFO are k-competitive for paging, and k is optimal for deterministic algorithms."
+        ],
+        "es": [
+          "Un PL factible y acotado alcanza su óptimo en un vértice de la región factible; el símplex camina entre vértices adyacentes, exponencial en el peor caso pero rápido en la práctica, mientras que los métodos del elipsoide y de punto interior son polinomiales.",
+          "Toda solución dual factible acota al primal (dualidad débil), los óptimos son iguales (dualidad fuerte), y en el óptimo una restricción con holgura tiene precio dual cero y una variable positiva tiene su restricción dual ajustada.",
+          "PL* ≤ OPT al minimizar, así que redondear con factor ρ da una ρ-aproximación; la brecha de integralidad (2 para cobertura de vértices) limita lo que puede demostrar cualquier redondeo de ese PL.",
+          "Las razones salen de cotas inferiores: OPT ≥ trabajo máximo y ≥ carga promedio al planificar (2 − 1/m), OPT ≥ AEM y OPT ≥ 2·(emparejamiento de vértices impares) para Christofides (3/2).",
+          "La razón competitiva compara un algoritmo en línea con el óptimo fuera de línea en toda secuencia: el alquiler de esquís de punto de equilibrio es 2 − 1/B, LRU y FIFO son k-competitivos para paginación, y k es óptimo para algoritmos deterministas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Rounding an LP solution to the nearest integers without proving feasibility or a ratio; rounding must come with an argument that the result is feasible and how much it can cost.",
+          "Writing the dual with the wrong inequality directions or forgetting the sign constraints: a ≤ constraint in a maximisation gets a dual variable ≥ 0, an equality gets a free one.",
+          "Comparing an approximation algorithm with OPT directly, which is unknown; every ratio proof compares with a computable lower bound (an LP value, an MST, a dual solution, the average load).",
+          "Measuring an online algorithm against the best online algorithm instead of the offline optimum that knows the whole sequence, or assuming a deterministic algorithm can hide its choices from the adversary."
+        ],
+        "es": [
+          "Redondear una solución de PL a los enteros más cercanos sin demostrar factibilidad ni una razón; el redondeo debe venir con un argumento de que el resultado es factible y de cuánto puede costar.",
+          "Escribir el dual con los sentidos de las desigualdades equivocados u olvidar las restricciones de signo: una restricción ≤ en una maximización recibe una variable dual ≥ 0, una igualdad recibe una libre.",
+          "Comparar un algoritmo de aproximación directamente con OPT, que es desconocido; toda demostración de razón compara con una cota inferior calculable (un valor de PL, un AEM, una solución dual, la carga promedio).",
+          "Medir un algoritmo en línea contra el mejor algoritmo en línea en lugar de contra el óptimo fuera de línea que conoce toda la secuencia, o suponer que un algoritmo determinista puede esconder sus decisiones al adversario."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write max flow on a small network as an LP, take its dual, and show that every s-t cut gives a feasible dual solution with value equal to its capacity.",
+          "Solve max 2x + 3y subject to x + y ≤ 5, x + 3y ≤ 9, 2x + y ≤ 8, x, y ≥ 0 by listing vertices; write the dual and find its optimum with complementary slackness.",
+          "Proof writing: show that rounding the set cover LP at 1/f gives an f-approximation, where f is the largest number of sets containing one element, and give an instance where the ratio f is tight.",
+          "Run list scheduling and LPT on 2 machines with jobs 3, 3, 2, 2, 2 (in that order), compare with OPT, and construct an input where list scheduling reaches exactly 2 − 1/m.",
+          "Simulate LRU, FIFO and Belady's OPT with k = 3 on 1 2 3 4 1 2 5 1 2 3 4 5, then repeat with k = 4 and explain Belady's anomaly for FIFO."
+        ],
+        "es": [
+          "Escribe el flujo máximo de una red pequeña como un PL, toma su dual y muestra que todo corte s-t da una solución dual factible con valor igual a su capacidad.",
+          "Resuelve max 2x + 3y sujeto a x + y ≤ 5, x + 3y ≤ 9, 2x + y ≤ 8, x, y ≥ 0 listando vértices; escribe el dual y halla su óptimo con holgura complementaria.",
+          "Redacción de demostraciones: muestra que redondear el PL de cobertura de conjuntos en 1/f da una f-aproximación, donde f es la mayor cantidad de conjuntos que contienen a un elemento, y da una instancia donde la razón f es justa.",
+          "Ejecuta list scheduling y LPT con 2 máquinas y trabajos 3, 3, 2, 2, 2 (en ese orden), compara con OPT y construye una entrada donde list scheduling alcance exactamente 2 − 1/m.",
+          "Simula LRU, FIFO y el OPT de Belady con k = 3 sobre 1 2 3 4 1 2 5 1 2 3 4 5, repite con k = 4 y explica la anomalía de Belady para FIFO."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a linear program with a bounded optimum always have an optimal vertex, and when does the simplex method know it can stop?",
+          "How does weak duality turn any feasible dual solution into a lower bound for a minimisation problem, and how does the pricing method use this?",
+          "Why is {v : x_v ≥ 1/2} a vertex cover whose weight is at most twice the optimum?",
+          "Why is LRU k-competitive for paging, and why can no deterministic algorithm do better than k?"
+        ],
+        "es": [
+          "¿Por qué un programa lineal con óptimo acotado siempre tiene un vértice óptimo, y cuándo sabe el método símplex que puede detenerse?",
+          "¿Cómo convierte la dualidad débil cualquier solución dual factible en una cota inferior para un problema de minimización, y cómo lo aprovecha el método de precios?",
+          "¿Por qué {v : x_v ≥ 1/2} es una cobertura de vértices cuyo peso es a lo más el doble del óptimo?",
+          "¿Por qué LRU es k-competitivo para paginación, y por qué ningún algoritmo determinista puede hacerlo mejor que k?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Linear Programming and Its Geometry",
+            "es": "La programación lineal y su geometría"
+          },
+          "definition": {
+            "en": "Optimising a linear objective cᵀx subject to linear constraints Ax ≤ b, x ≥ 0. The feasible region is a convex polyhedron, and a bounded optimum is attained at one of its vertices, which the simplex method visits by moving along improving edges.",
+            "es": "Optimizar un objetivo lineal cᵀx sujeto a restricciones lineales Ax ≤ b, x ≥ 0. La región factible es un poliedro convexo, y un óptimo acotado se alcanza en uno de sus vértices, que el método símplex visita moviéndose por aristas que mejoran."
+          }
+        },
+        {
+          "term": {
+            "en": "LP Duality and Complementary Slackness",
+            "es": "Dualidad de PL y holgura complementaria"
+          },
+          "definition": {
+            "en": "Every LP max{cᵀx : Ax ≤ b, x ≥ 0} has a dual min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Any feasible dual value bounds the primal (weak duality), the optima coincide (strong duality), and at optimality each positive variable has a tight partner constraint (complementary slackness).",
+            "es": "Todo PL max{cᵀx : Ax ≤ b, x ≥ 0} tiene un dual min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Todo valor dual factible acota al primal (dualidad débil), los óptimos coinciden (dualidad fuerte), y en el óptimo cada variable positiva tiene ajustada su restricción pareja (holgura complementaria)."
+          }
+        },
+        {
+          "term": {
+            "en": "LP Relaxation and Rounding",
+            "es": "Relajación de PL y redondeo"
+          },
+          "definition": {
+            "en": "Replacing integer constraints x ∈ {0, 1} by 0 ≤ x ≤ 1 gives an LP whose optimum bounds the integer optimum; a rounding rule turns the fractional solution into a feasible integer one while losing at most a proved factor. The worst ratio OPT/LP* over instances is the integrality gap.",
+            "es": "Reemplazar las restricciones enteras x ∈ {0, 1} por 0 ≤ x ≤ 1 da un PL cuyo óptimo acota al óptimo entero; una regla de redondeo convierte la solución fraccionaria en una entera factible perdiendo a lo más un factor demostrado. La peor razón OPT/PL* entre instancias es la brecha de integralidad."
+          }
+        },
+        {
+          "term": {
+            "en": "Approximation Ratios: Scheduling and Christofides",
+            "es": "Razones de aproximación: planificación y Christofides"
+          },
+          "definition": {
+            "en": "A ρ-approximation returns a solution within a factor ρ of optimal on every input, proved against a lower bound on OPT. Examples: list scheduling (2 − 1/m), longest processing time first (4/3 − 1/(3m)), Christofides for metric TSP (3/2), and the knapsack FPTAS (1 − ε).",
+            "es": "Una ρ-aproximación devuelve una solución dentro de un factor ρ del óptimo en toda entrada, demostrado contra una cota inferior de OPT. Ejemplos: list scheduling (2 − 1/m), primero el trabajo más largo (4/3 − 1/(3m)), Christofides para TSP métrico (3/2) y el FPTAS de la mochila (1 − ε)."
+          }
+        },
+        {
+          "term": {
+            "en": "Online Algorithms and Competitive Analysis",
+            "es": "Algoritmos en línea y análisis competitivo"
+          },
+          "definition": {
+            "en": "An online algorithm must act on each request without knowing future ones. It is c-competitive if ALG(σ) ≤ c·OPT(σ) + α for every request sequence σ, where OPT is the offline optimum that knows σ in advance.",
+            "es": "Un algoritmo en línea debe actuar ante cada solicitud sin conocer las futuras. Es c-competitivo si ALG(σ) ≤ c·OPT(σ) + α para toda secuencia de solicitudes σ, donde OPT es el óptimo fuera de línea que conoce σ de antemano."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Linear Programming (geometry, duality)",
+            "es": "Jeff Erickson, notas de clase: Linear Programming (geometría, dualidad; en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/H-lp.pdf"
+        },
+        {
+          "label": {
+            "en": "Kevin Wayne, slides: Linear Programming I (standard form, geometry, simplex)",
+            "es": "Kevin Wayne, diapositivas: Linear Programming I (forma estándar, geometría, símplex; en inglés)"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/LinearProgrammingI.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Approximation Algorithms",
+            "es": "Jeff Erickson, notas de clase: Approximation Algorithms (en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/J-approx.pdf"
+        },
+        {
+          "label": {
+            "en": "Williamson and Shmoys, The Design of Approximation Algorithms (free electronic edition)",
+            "es": "Williamson y Shmoys, The Design of Approximation Algorithms (edición electrónica gratuita, en inglés)"
+          },
+          "url": "https://www.designofapproxalgs.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A linear program is feasible and its objective is bounded. Where is an optimal solution guaranteed to be found?",
+            "es": "Un programa lineal es factible y su objetivo está acotado. ¿Dónde se garantiza encontrar una solución óptima?"
+          },
+          "options": {
+            "en": [
+              "At a vertex of the feasible region",
+              "At the centre of the feasible region",
+              "Only in the interior",
+              "Only where all variables are integers"
+            ],
+            "es": [
+              "En un vértice de la región factible",
+              "En el centro de la región factible",
+              "Solo en el interior",
+              "Solo donde todas las variables son enteras"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The region is a convex polyhedron and the objective is linear, so moving along any direction that improves it continues until a constraint stops you; repeating this ends at a vertex. If the optimum is attained on an edge or face, its vertices are optimal too. Vertices need not be integral, which is why relaxations matter.",
+            "es": "La región es un poliedro convexo y el objetivo es lineal, así que avanzar en cualquier dirección que lo mejore sigue hasta que una restricción te detiene; repetirlo termina en un vértice. Si el óptimo se alcanza en una arista o una cara, sus vértices también son óptimos. Los vértices no tienen por qué ser enteros, y por eso importan las relajaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "For a primal maximisation LP and its dual, what does weak duality state?",
+            "es": "Para un PL primal de maximización y su dual, ¿qué afirma la dualidad débil?"
+          },
+          "options": {
+            "en": [
+              "Every primal feasible value ≤ every dual feasible value",
+              "The primal and dual optima are equal",
+              "If the primal is infeasible, so is the dual",
+              "Every dual variable is ≤ 1"
+            ],
+            "es": [
+              "Todo valor primal factible ≤ todo valor dual factible",
+              "Los óptimos primal y dual son iguales",
+              "Si el primal es infactible, el dual también",
+              "Toda variable dual es ≤ 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "cᵀx ≤ (Aᵀy)ᵀx = yᵀ(Ax) ≤ yᵀb for any feasible x and y, using x, y ≥ 0. Equality of the optima is strong duality, a deeper theorem. Weak duality alone is what approximation proofs use: any feasible dual is a bound on OPT.",
+            "es": "cᵀx ≤ (Aᵀy)ᵀx = yᵀ(Ax) ≤ yᵀb para todo x e y factibles, usando x, y ≥ 0. La igualdad de los óptimos es la dualidad fuerte, un teorema más profundo. La dualidad débil sola es lo que usan las demostraciones de aproximación: cualquier dual factible es una cota de OPT."
+          }
+        },
+        {
+          "question": {
+            "en": "At an optimal primal-dual pair, a primal constraint is satisfied with strict inequality (it has slack). What must its dual variable be?",
+            "es": "En un par primal-dual óptimo, una restricción primal se cumple con desigualdad estricta (tiene holgura). ¿Cuánto debe valer su variable dual?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "Positive",
+              "Equal to the slack",
+              "Any value"
+            ],
+            "es": [
+              "0",
+              "Positiva",
+              "Igual a la holgura",
+              "Cualquier valor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Complementary slackness: yᵢ·(bᵢ − aᵢx) = 0 for every i at optimality. A constraint that is not binding has a zero shadow price: relaxing it a little would not change the optimum.",
+            "es": "Holgura complementaria: yᵢ·(bᵢ − aᵢx) = 0 para todo i en el óptimo. Una restricción que no está activa tiene precio sombra cero: relajarla un poco no cambiaría el óptimo."
+          }
+        },
+        {
+          "question": {
+            "en": "What ratio does rounding the vertex cover LP (keep every v with x_v ≥ 1/2) guarantee for weighted vertex cover?",
+            "es": "¿Qué razón garantiza redondear el PL de cobertura de vértices (quedarse con todo v con x_v ≥ 1/2) para la cobertura de vértices con pesos?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3/2",
+              "ln n",
+              "1 (it is exact)"
+            ],
+            "es": [
+              "2",
+              "3/2",
+              "ln n",
+              "1 (es exacto)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each kept vertex has x_v ≥ 1/2, so its weight is ≤ 2·w_v x_v; summing, w(C) ≤ 2·LP* ≤ 2·OPT. Feasibility: x_u + x_v ≥ 1 forces one endpoint to be ≥ 1/2. Unlike the unweighted matching algorithm, this handles weights.",
+            "es": "Cada vértice conservado tiene x_v ≥ 1/2, así que su peso es ≤ 2·w_v x_v; sumando, w(C) ≤ 2·PL* ≤ 2·OPT. Factibilidad: x_u + x_v ≥ 1 obliga a que un extremo sea ≥ 1/2. A diferencia del algoritmo de emparejamiento sin pesos, este maneja pesos."
+          }
+        },
+        {
+          "question": {
+            "en": "On the complete graph Kₙ with unit weights, what are the vertex cover LP optimum and the integer optimum?",
+            "es": "En el grafo completo Kₙ con pesos unitarios, ¿cuánto valen el óptimo del PL de cobertura de vértices y el óptimo entero?"
+          },
+          "options": {
+            "en": [
+              "n/2 and n − 1",
+              "n − 1 and n − 1",
+              "n/2 and n/2",
+              "1 and n − 1"
+            ],
+            "es": [
+              "n/2 y n − 1",
+              "n − 1 y n − 1",
+              "n/2 y n/2",
+              "1 y n − 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All x_v = 1/2 is feasible with value n/2, and summing the constraints over all edges shows nothing smaller works. An integer cover must include all but one vertex. The ratio 2(n − 1)/n tends to 2, so no analysis based only on this LP can prove a ratio below 2.",
+            "es": "Todos los x_v = 1/2 es factible con valor n/2, y sumar las restricciones sobre todas las aristas muestra que nada menor funciona. Una cobertura entera debe incluir todos los vértices menos uno. La razón 2(n − 1)/n tiende a 2, así que ningún análisis basado solo en este PL puede demostrar una razón menor que 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Greedy list scheduling assigns each job, in the given order, to the currently least-loaded of m machines. What is its approximation ratio for makespan?",
+            "es": "List scheduling voraz asigna cada trabajo, en el orden dado, a la máquina menos cargada de las m en ese momento. ¿Cuál es su razón de aproximación para el makespan?"
+          },
+          "options": {
+            "en": [
+              "2 − 1/m",
+              "4/3",
+              "3/2",
+              "m"
+            ],
+            "es": [
+              "2 − 1/m",
+              "4/3",
+              "3/2",
+              "m"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The last job to finish started when its machine was least loaded, so before it the load was ≤ (total − tⱼ)/m. Adding tⱼ ≤ OPT and (total)/m ≤ OPT gives makespan ≤ OPT + (1 − 1/m)tⱼ ≤ (2 − 1/m)·OPT. Sorting jobs longest first (LPT) improves this to 4/3 − 1/(3m).",
+            "es": "El último trabajo en terminar empezó cuando su máquina era la menos cargada, así que antes de él la carga era ≤ (total − tⱼ)/m. Sumar tⱼ ≤ OPT y total/m ≤ OPT da makespan ≤ OPT + (1 − 1/m)tⱼ ≤ (2 − 1/m)·OPT. Ordenar los trabajos de mayor a menor (LPT) lo mejora a 4/3 − 1/(3m)."
+          }
+        },
+        {
+          "question": {
+            "en": "In Christofides' algorithm, why does the minimum perfect matching M on the odd-degree MST vertices weigh at most OPT/2?",
+            "es": "En el algoritmo de Christofides, ¿por qué el emparejamiento perfecto mínimo M sobre los vértices de grado impar del AEM pesa a lo más OPT/2?"
+          },
+          "options": {
+            "en": [
+              "Shortcutting the optimal tour to the odd vertices gives a cycle that splits into two perfect matchings",
+              "Because the MST weighs at most OPT/2",
+              "Because there are at most n/2 odd vertices",
+              "Because matching edges are shorter than tour edges"
+            ],
+            "es": [
+              "Acortar el recorrido óptimo a los vértices impares da un ciclo que se divide en dos emparejamientos perfectos",
+              "Porque el AEM pesa a lo más OPT/2",
+              "Porque hay a lo más n/2 vértices impares",
+              "Porque las aristas del emparejamiento son más cortas que las del recorrido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "By the triangle inequality the shortcut cycle on the odd vertices weighs ≤ OPT. It has an even number of vertices, so its edges alternate into two perfect matchings, one of which weighs ≤ OPT/2, and M is no heavier. With MST ≤ OPT the tour costs ≤ 3/2·OPT.",
+            "es": "Por la desigualdad triangular el ciclo acortado sobre los vértices impares pesa ≤ OPT. Tiene un número par de vértices, así que sus aristas se alternan en dos emparejamientos perfectos, uno de los cuales pesa ≤ OPT/2, y M no pesa más. Con AEM ≤ OPT el recorrido cuesta ≤ 3/2·OPT."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the best competitive ratio a deterministic online paging algorithm with a cache of k pages can achieve?",
+            "es": "¿Cuál es la mejor razón competitiva que puede lograr un algoritmo determinista de paginación en línea con una caché de k páginas?"
+          },
+          "options": {
+            "en": [
+              "k",
+              "2",
+              "lg k",
+              "1"
+            ],
+            "es": [
+              "k",
+              "2",
+              "lg k",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With k + 1 pages, an adversary always requests the one page not in the cache, so the algorithm faults every time, while Belady's OPT faults at most once every k requests. LRU and FIFO achieve k, so k is tight. Randomised marking algorithms reach about 2 ln k against an oblivious adversary.",
+            "es": "Con k + 1 páginas, un adversario siempre pide la única página que no está en la caché, así que el algoritmo falla cada vez, mientras que el OPT de Belady falla a lo más una vez cada k solicitudes. LRU y FIFO logran k, así que k es justo. Los algoritmos aleatorizados de marcado llegan a unos 2 ln k contra un adversario que no ve las monedas."
           }
         }
       ]

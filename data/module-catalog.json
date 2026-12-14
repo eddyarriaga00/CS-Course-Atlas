@@ -417,6 +417,10 @@
   "alg-greedy-dp",
   "alg-graphs-flows",
   "alg-hardness",
+  "alg-divide-conquer",
+  "alg-randomized-amortized",
+  "alg-advanced-graphs",
+  "alg-approx-lp",
   "dbs-storage",
   "dbs-query",
   "dbs-transactions",
@@ -793,6 +797,10 @@
   "alg-greedy-dp": "algorithms",
   "alg-graphs-flows": "algorithms",
   "alg-hardness": "algorithms",
+  "alg-divide-conquer": "algorithms",
+  "alg-randomized-amortized": "algorithms",
+  "alg-advanced-graphs": "algorithms",
+  "alg-approx-lp": "algorithms",
   "dbs-storage": "database-systems",
   "dbs-query": "database-systems",
   "dbs-transactions": "database-systems",
@@ -6940,6 +6948,74 @@
    "es": {
     "title": "Aleatorización, dificultad y aproximación",
     "description": "Qué hacer cuando no se puede tener a la vez determinismo, exactitud y rapidez: algoritmos aleatorizados analizados con variables indicadoras (quicksort, la verificación de Freivalds, Las Vegas frente a Monte Carlo), reducciones en tiempo polinomial demostradas en ambas direcciones (3-SAT a conjunto independiente, cobertura de vértices, cobertura de conjuntos), la receta para demostrar NP-completitud, algoritmos de aproximación con garantías demostradas (cobertura de vértices 2, cobertura de conjuntos voraz ln n, TSP métrico 2), y estrategias y límites: ramificación de parámetro fijo, búsqueda local y la cota inferior Ω(n log n) por árboles de decisión para ordenar."
+   }
+  },
+  {
+   "id": "alg-divide-conquer",
+   "title": "Divide and Conquer in Depth",
+   "description": "The second, rigorous pass at divide and conquer: recursion trees summed level by level, the Master theorem with its extended case, its regularity condition and its gaps, Akra-Bazzi for uneven splits and changes of variables, worst-case linear selection by median of medians with the substitution proof, the FFT for polynomial multiplication worked by hand, and adversary arguments that prove exact comparison lower bounds.",
+   "difficulty": "advanced",
+   "topics": [
+    "Recursion Trees and the Master Theorem in Depth",
+    "Akra-Bazzi and Changing Variables",
+    "Linear-Time Selection: Median of Medians",
+    "Polynomial Multiplication and the FFT",
+    "Adversary Arguments and Lower Bounds"
+   ],
+   "es": {
+    "title": "Divide y vencerás a fondo",
+    "description": "La segunda pasada, rigurosa, por divide y vencerás: árboles de recursión sumados nivel por nivel, el teorema maestro con su caso extendido, su condición de regularidad y sus huecos, Akra-Bazzi para divisiones desiguales y cambios de variable, selección en tiempo lineal en el peor caso con la mediana de medianas y su demostración por sustitución, la FFT para multiplicar polinomios resuelta a mano y argumentos de adversario que demuestran cotas inferiores exactas de comparaciones."
+   }
+  },
+  {
+   "id": "alg-randomized-amortized",
+   "title": "Randomized Algorithms and Amortized Analysis",
+   "description": "Probabilistic and amortized analysis done properly on paper: indicator random variables and linearity of expectation (hiring, fixed points, inversions, collisions), universal and perfect hashing with chaining and open-addressing bounds, Karger's min-cut algorithm with amplification and tail bounds, the potential method for counters and tables that grow and shrink, and union-find with union by rank and path compression, tied together by the analysis of skip lists.",
+   "difficulty": "advanced",
+   "topics": [
+    "Indicator Random Variables and Linearity of Expectation",
+    "Universal Hashing and Hash Table Analysis",
+    "Karger's Min Cut and Probability Amplification",
+    "Amortized Analysis with Potential Functions",
+    "Union-Find with Union by Rank and Path Compression"
+   ],
+   "es": {
+    "title": "Algoritmos aleatorizados y análisis amortizado",
+    "description": "Análisis probabilístico y amortizado hecho como se debe en papel: variables aleatorias indicadoras y linealidad de la esperanza (contratación, puntos fijos, inversiones, colisiones), hashing universal y perfecto con cotas para encadenamiento y direccionamiento abierto, el algoritmo de corte mínimo de Karger con amplificación y cotas de cola, el método del potencial para contadores y tablas que crecen y se encogen, y union-find con unión por rango y compresión de caminos, todo unido por el análisis de las skip lists."
+   }
+  },
+  {
+   "id": "alg-advanced-graphs",
+   "title": "Advanced Graph Algorithms",
+   "description": "Graph algorithms proved, not just run: the shortest-path properties behind Bellman-Ford's correctness and negative-cycle detection, difference constraints, Johnson's reweighting for all pairs with negative edges, MST proofs with the cut and cycle properties, uniqueness and Borůvka's algorithm, matchings through augmenting paths with Hall's and König's theorems, and min-cost flow with the Hungarian method and its dual certificate.",
+   "difficulty": "advanced",
+   "topics": [
+    "Shortest-Path Properties and Bellman-Ford Correctness",
+    "Johnson's Algorithm and Reweighting",
+    "MST Proofs: Cut, Cycle and Uniqueness",
+    "Matchings: Augmenting Paths, Hall and König",
+    "Min-Cost Flow and the Assignment Problem"
+   ],
+   "es": {
+    "title": "Algoritmos avanzados en grafos",
+    "description": "Algoritmos en grafos demostrados, no solo ejecutados: las propiedades de caminos mínimos detrás de la corrección de Bellman-Ford y la detección de ciclos negativos, restricciones de diferencia, la reponderación de Johnson para todos los pares con aristas negativas, demostraciones de AEM con las propiedades del corte y del ciclo, unicidad y el algoritmo de Borůvka, emparejamientos mediante caminos de aumento con los teoremas de Hall y de König, y flujo de costo mínimo con el método húngaro y su certificado dual."
+   }
+  },
+  {
+   "id": "alg-approx-lp",
+   "title": "Linear Programming, Approximation and Online Algorithms",
+   "description": "The course's last level, worked on paper: linear programs and their geometry, the simplex idea, duality with weak and strong duality and complementary slackness, LP relaxation and rounding with integrality gaps, proved approximation ratios for scheduling (list scheduling, LPT) and metric TSP (Christofides), online algorithms with competitive analysis for ski rental and paging, and a capstone that designs and analyses an algorithm from model to guarantee.",
+   "difficulty": "advanced",
+   "topics": [
+    "Linear Programming and Its Geometry",
+    "LP Duality and Complementary Slackness",
+    "LP Relaxation and Rounding",
+    "Approximation Ratios: Scheduling and Christofides",
+    "Online Algorithms and Competitive Analysis"
+   ],
+   "es": {
+    "title": "Programación lineal, aproximación y algoritmos en línea",
+    "description": "El último nivel del curso, resuelto en papel: programas lineales y su geometría, la idea del símplex, dualidad con dualidad débil y fuerte y holgura complementaria, relajación de PL y redondeo con brechas de integralidad, razones de aproximación demostradas para planificación (list scheduling, LPT) y TSP métrico (Christofides), algoritmos en línea con análisis competitivo para el alquiler de esquís y la paginación, y un proyecto final que diseña y analiza un algoritmo desde el modelo hasta la garantía."
    }
   },
   {

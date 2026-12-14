@@ -558,9 +558,9 @@ const ROUTE_PAGES = [
         route: '/algorithms',
         filename: 'algorithms.html',
         title: 'Algorithm Design & Analysis | CS Course Atlas',
-        description: 'The upper-level algorithms course, worked by hand on paper step by step: asymptotic bounds and loop invariants, recurrences and the Master theorem, divide and conquer, Karatsuba and Strassen, greedy algorithms and exchange arguments, minimum spanning trees, dynamic programming, Bellman-Ford and Floyd-Warshall, Dijkstra\'s proof, network flow and max-flow min-cut, matching, amortised analysis, randomised quicksort, NP-completeness reductions and approximation algorithms.',
+        description: 'The upper-level algorithms course, worked by hand on paper step by step: asymptotic bounds and loop invariants, recurrences and the Master theorem, divide and conquer, Karatsuba and Strassen, greedy algorithms and exchange arguments, minimum spanning trees, dynamic programming, Bellman-Ford and Floyd-Warshall, Dijkstra\'s proof, network flow and max-flow min-cut, matching, amortized analysis, randomized quicksort, NP-completeness reductions, approximation algorithms and lower bounds, then recursion trees and Akra-Bazzi, median-of-medians selection, the FFT, adversary arguments, universal hashing, Karger\'s min cut, potential functions, union-find, difference constraints, Johnson\'s algorithm, Hall\'s and König\'s theorems, min-cost flow and the Hungarian method, linear programming and duality, LP rounding, list scheduling and Christofides, online algorithms with competitive analysis, and a capstone design problem.',
         heading: 'Algorithm Design & Analysis',
-        lead: 'Design algorithms and prove them correct and fast, on paper: divide and conquer, greedy, dynamic programming, flows and hardness.',
+        lead: 'Design algorithms and prove them correct and fast, on paper: divide and conquer, greedy, dynamic programming, flows, randomization, hardness, linear programming and approximation.',
         moduleCategory: 'algorithms'
     },
     {

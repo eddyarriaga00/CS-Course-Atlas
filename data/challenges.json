@@ -65661,6 +65661,34 @@
     "en": "= n² + 100n ≤ 2n²  ⟺  100n ≤ n²  ⟺  100 ≤ n   (n > 0)\n---\nAt n = 99: 9801 + 9900 = 19701 > 19602 = 2·99² ✗\nAt n = 100: 10000 + 10000 = 20000 = 2·100² ✓\n∴ n₀ = 100",
     "es": "= n² + 100n ≤ 2n²  ⟺  100n ≤ n²  ⟺  100 ≤ n   (n > 0)\n---\nCon n = 99: 9801 + 9900 = 19701 > 19602 = 2·99² ✗\nCon n = 100: 10000 + 10000 = 20000 = 2·100² ✓\n∴ n₀ = 100"
    }
+  },
+  {
+   "id": "alg-strassen-4x4",
+   "lang": "paper",
+   "title": {
+    "en": "Strassen on 4×4 matrices",
+    "es": "Strassen con matrices de 4×4"
+   },
+   "prompt": {
+    "en": "Strassen's algorithm multiplies two n×n matrices with 7 recursive products of size n/2 instead of 8. Applied recursively all the way down to 1×1 blocks, how many **scalar multiplications** does it use for two **4×4** matrices?",
+    "es": "El algoritmo de Strassen multiplica dos matrices de n×n con 7 productos recursivos de tamaño n/2 en lugar de 8. Aplicado recursivamente hasta bloques de 1×1, ¿cuántas **multiplicaciones escalares** usa para dos matrices de **4×4**?"
+   },
+   "hint": {
+    "en": "M(1) = 1 and M(n) = 7·M(n/2).",
+    "es": "M(1) = 1 y M(n) = 7·M(n/2)."
+   },
+   "answer": [
+    "49"
+   ],
+   "answerLabel": {
+    "en": "Multiplications",
+    "es": "Multiplicaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= M(1) = 1\n= M(2) = 7\n= M(4) = 7·7 = 49\n---\n= in general M(n) = 7^(lg n) = n^(lg 7) ≈ n^2.807\n> The schoolbook method uses 4³ = 64; Strassen trades multiplications for extra additions.\n∴ 49",
+    "es": "= M(1) = 1\n= M(2) = 7\n= M(4) = 7·7 = 49\n---\n= en general M(n) = 7^(lg n) = n^(lg 7) ≈ n^2.807\n> El método escolar usa 4³ = 64; Strassen cambia multiplicaciones por sumas extra.\n∴ 49"
+   }
   }
  ],
  "alg-greedy-dp": [
@@ -65815,6 +65843,34 @@
     "en": "| merge         new node\n| f5 + e9       14\n| c12 + b13     25\n| 14 + d16      30\n| 25 + 30       55\n| a45 + 55      100\n---\nEach merge adds 1 to the depth of every symbol below it, so\n= cost = 14 + 25 + 30 + 55 + 100 = 224\n> Check by depths: a 1, b c d 3, e f 4: 45 + 3(13 + 12 + 16) + 4(9 + 5) = 224 ✓\n∴ 224",
     "es": "| fusión        nodo nuevo\n| f5 + e9       14\n| c12 + b13     25\n| 14 + d16      30\n| 25 + 30       55\n| a45 + 55      100\n---\nCada fusión suma 1 a la profundidad de cada símbolo debajo, así que\n= costo = 14 + 25 + 30 + 55 + 100 = 224\n> Comprueba por profundidades: a 1, b c d 3, e f 4: 45 + 3(13 + 12 + 16) + 4(9 + 5) = 224 ✓\n∴ 224"
    }
+  },
+  {
+   "id": "alg-lcs-length",
+   "lang": "paper",
+   "title": {
+    "en": "Longest common subsequence",
+    "es": "Subsecuencia común más larga"
+   },
+   "prompt": {
+    "en": "What is the length of a **longest common subsequence** of **ABCBDAB** and **BDCABA**?",
+    "es": "¿Cuál es la longitud de una **subsecuencia común más larga** de **ABCBDAB** y **BDCABA**?"
+   },
+   "hint": {
+    "en": "Fill the table L[i][j] = L[i−1][j−1] + 1 if the letters match, else max(L[i−1][j], L[i][j−1]).",
+    "es": "Llena la tabla L[i][j] = L[i−1][j−1] + 1 si las letras coinciden, si no max(L[i−1][j], L[i][j−1])."
+   },
+   "answer": [
+    "4"
+   ],
+   "answerLabel": {
+    "en": "LCS length",
+    "es": "Longitud de la LCS"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Rows: ABCBDAB; columns: BDCABA. Prefix table (row 0 and column 0 are all 0):\n| ·  B D C A B A\n| A  0 0 0 1 1 1\n| B  1 1 1 1 2 2\n| C  1 1 2 2 2 2\n| B  1 1 2 2 3 3\n| D  1 2 2 2 3 3\n| A  1 2 2 3 3 4\n| B  1 2 2 3 4 4\n---\n= L[7][6] = 4, for example BCBA (also BDAB, BCAB)\n∴ 4",
+    "es": "Filas: ABCBDAB; columnas: BDCABA. Tabla de prefijos (la fila 0 y la columna 0 valen 0):\n| ·  B D C A B A\n| A  0 0 0 1 1 1\n| B  1 1 1 1 2 2\n| C  1 1 2 2 2 2\n| B  1 1 2 2 3 3\n| D  1 2 2 2 3 3\n| A  1 2 2 3 3 4\n| B  1 2 2 3 4 4\n---\n= L[7][6] = 4, por ejemplo BCBA (también BDAB, BCAB)\n∴ 4"
+   }
   }
  ],
  "alg-graphs-flows": [
@@ -65966,6 +66022,34 @@
    "solution": {
     "en": "Max flow = c(s→a) + c(s→b) = 1000 (cut {s}).\n---\nPaths alternate s→a→b→t and s→b→a→t; each has bottleneck 1 (the middle edge or its back edge), and a path through the middle exists until the flow reaches 1000.\n∴ 1000 augmentations, against 2 with good choices.",
     "es": "Flujo máximo = c(s→a) + c(s→b) = 1000 (corte {s}).\n---\nLos caminos alternan s→a→b→t y s→b→a→t; cada uno tiene cuello de botella 1 (la arista central o su arista hacia atrás), y existe un camino por el centro hasta que el flujo llega a 1000.\n∴ 1000 aumentos, contra 2 con buenas elecciones."
+   }
+  },
+  {
+   "id": "alg-edge-disjoint-paths",
+   "lang": "paper",
+   "title": {
+    "en": "Edge-disjoint paths and their cut",
+    "es": "Caminos disjuntos en aristas y su corte"
+   },
+   "prompt": {
+    "en": "Directed graph: s→a, s→b, s→c, a→d, b→d, c→d, d→e, d→f, e→t, f→t, e→g, g→t. What is the **maximum number of edge-disjoint s-t paths**?",
+    "es": "Grafo dirigido: s→a, s→b, s→c, a→d, b→d, c→d, d→e, d→f, e→t, f→t, e→g, g→t. ¿Cuál es el **número máximo de caminos s-t disjuntos en aristas**?"
+   },
+   "hint": {
+    "en": "s has 3 outgoing edges and t has 3 incoming ones, but every path passes through d. Look for a small cut.",
+    "es": "s tiene 3 aristas de salida y t tiene 3 de entrada, pero todo camino pasa por d. Busca un corte pequeño."
+   },
+   "answer": [
+    "2"
+   ],
+   "answerLabel": {
+    "en": "Paths",
+    "es": "Caminos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= paths: s→a→d→e→t and s→b→d→f→t\n= cut S = {s, a, b, c, d}: edges leaving S are d→e and d→f, capacity 2\n---\nBy max-flow min-cut (unit capacities), the number of edge-disjoint paths equals the minimum cut, 2.\n∴ 2",
+    "es": "= caminos: s→a→d→e→t y s→b→d→f→t\n= corte S = {s, a, b, c, d}: las aristas que salen de S son d→e y d→f, capacidad 2\n---\nPor flujo máximo y corte mínimo (capacidades unitarias), el número de caminos disjuntos en aristas es igual al corte mínimo, 2.\n∴ 2"
    }
   }
  ],
@@ -66119,6 +66203,863 @@
    "solution": {
     "en": "| AD 2 yes  BC 2 yes\n| AB 3 yes (or CD 3): 3 edges\n= w(MST) = 2 + 2 + 3 = 7\n---\n= bound = 2 · 7 = 14, and OPT ≥ 7\n> The tour A B C D A has length 3 + 2 + 3 + 2 = 10, well inside the bound.\n∴ 14",
     "es": "| AD 2 sí  BC 2 sí\n| AB 3 sí (o CD 3): 3 aristas\n= w(AEM) = 2 + 2 + 3 = 7\n---\n= cota = 2 · 7 = 14, y OPT ≥ 7\n> El recorrido A B C D A mide 3 + 2 + 3 + 2 = 10, muy dentro de la cota.\n∴ 14"
+   }
+  },
+  {
+   "id": "alg-maxcut-local",
+   "lang": "paper",
+   "title": {
+    "en": "A local-search guarantee",
+    "es": "Una garantía de búsqueda local"
+   },
+   "prompt": {
+    "en": "Local search for Max-Cut moves a vertex to the other side whenever that increases the number of cut edges. On a graph with **9 edges**, at least how many edges are cut when it stops?",
+    "es": "La búsqueda local para Max-Cut cambia un vértice de lado cada vez que eso aumenta el número de aristas cortadas. En un grafo con **9 aristas**, ¿al menos cuántas aristas quedan cortadas cuando se detiene?"
+   },
+   "hint": {
+    "en": "At a local optimum every vertex has at least half of its edges cut. Sum over all vertices.",
+    "es": "En un óptimo local cada vértice tiene al menos la mitad de sus aristas cortadas. Suma sobre todos los vértices."
+   },
+   "answer": [
+    "5"
+   ],
+   "answerLabel": {
+    "en": "Cut edges",
+    "es": "Aristas cortadas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= at a local optimum, cut(v) ≥ deg(v)/2 for every v\n= Σ cut(v) = 2·(cut edges), Σ deg(v) = 2·9 = 18\n= 2·cut ≥ 18/2 → cut ≥ 4.5\n---\nThe number of cut edges is an integer, so at least 5.\n> In general ≥ m/2 ≥ OPT/2: local search is a 2-approximation for Max-Cut.\n∴ 5",
+    "es": "= en un óptimo local, cortadas(v) ≥ grado(v)/2 para todo v\n= Σ cortadas(v) = 2·(aristas cortadas), Σ grado(v) = 2·9 = 18\n= 2·corte ≥ 18/2 → corte ≥ 4.5\n---\nEl número de aristas cortadas es entero, así que al menos 5.\n> En general ≥ m/2 ≥ OPT/2: la búsqueda local es una 2-aproximación para Max-Cut.\n∴ 5"
+   }
+  }
+ ],
+ "alg-divide-conquer": [
+  {
+   "id": "dc-exact-nlogn",
+   "lang": "paper",
+   "title": {
+    "en": "An exact recursion-tree sum",
+    "es": "Una suma exacta del árbol de recursión"
+   },
+   "prompt": {
+    "en": "T(1) = 0 and **T(n) = 2T(n/2) + n lg n** for n a power of 2 (lg is log base 2). Compute **T(16)** exactly.",
+    "es": "T(1) = 0 y **T(n) = 2T(n/2) + n lg n** para n potencia de 2 (lg es logaritmo en base 2). Calcula **T(16)** exactamente."
+   },
+   "hint": {
+    "en": "Either unroll T(2), T(4), T(8), T(16), or use the level sums: level i costs n(lg n − i).",
+    "es": "Desenrolla T(2), T(4), T(8), T(16), o usa las sumas por nivel: el nivel i cuesta n(lg n − i)."
+   },
+   "answer": [
+    "160"
+   ],
+   "answerLabel": {
+    "en": "T(16)",
+    "es": "T(16)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= T(2) = 2·0 + 2·1 = 2\n= T(4) = 2·2 + 4·2 = 12\n= T(8) = 2·12 + 8·3 = 48\n= T(16) = 2·48 + 16·4 = 160\n---\n> Level sums: n(4 + 3 + 2 + 1) = 16·10 = 160, and in general n·k(k + 1)/2 = Θ(n lg² n).\n∴ 160",
+    "es": "= T(2) = 2·0 + 2·1 = 2\n= T(4) = 2·2 + 4·2 = 12\n= T(8) = 2·12 + 8·3 = 48\n= T(16) = 2·48 + 16·4 = 160\n---\n> Sumas por nivel: n(4 + 3 + 2 + 1) = 16·10 = 160, y en general n·k(k + 1)/2 = Θ(n lg² n).\n∴ 160"
+   }
+  },
+  {
+   "id": "dc-akra-exponent",
+   "lang": "paper",
+   "title": {
+    "en": "Find the Akra-Bazzi exponent",
+    "es": "Halla el exponente de Akra-Bazzi"
+   },
+   "prompt": {
+    "en": "For **T(n) = T(n/2) + 2T(n/4) + n**, find the Akra-Bazzi exponent **p** (the number with (1/2)ᵖ + 2(1/4)ᵖ = 1).",
+    "es": "Para **T(n) = T(n/2) + 2T(n/4) + n**, encuentra el exponente de Akra-Bazzi **p** (el número con (1/2)ᵖ + 2(1/4)ᵖ = 1)."
+   },
+   "hint": {
+    "en": "Try small integers. What do the fractions sum to when p = 1?",
+    "es": "Prueba enteros pequeños. ¿Cuánto suman las fracciones cuando p = 1?"
+   },
+   "answer": [
+    "1",
+    "p=1",
+    "p = 1"
+   ],
+   "answerLabel": {
+    "en": "p",
+    "es": "p"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= p = 1: 1/2 + 2·(1/4) = 1/2 + 1/2 = 1 ✓\nThe left side decreases as p grows, so p = 1 is the only solution.\n---\n= T(n) = Θ(n(1 + ∫₁ⁿ u/u² du)) = Θ(n(1 + ln n))\n> So T(n) = Θ(n lg n): every full level of the tree costs n.\n∴ 1",
+    "es": "= p = 1: 1/2 + 2·(1/4) = 1/2 + 1/2 = 1 ✓\nEl lado izquierdo decrece al crecer p, así que p = 1 es la única solución.\n---\n= T(n) = Θ(n(1 + ∫₁ⁿ u/u² du)) = Θ(n(1 + ln n))\n> Así que T(n) = Θ(n lg n): cada nivel completo del árbol cuesta n.\n∴ 1"
+   }
+  },
+  {
+   "id": "dc-mom-125",
+   "lang": "paper",
+   "title": {
+    "en": "How big can the recursive call be?",
+    "es": "¿Qué tan grande puede ser la llamada recursiva?"
+   },
+   "prompt": {
+    "en": "Median of medians runs on **n = 125** distinct elements with groups of 5. After partitioning around the pivot x, what is the **largest possible number of elements** on the side it recurses into (not counting x)?",
+    "es": "La mediana de medianas se ejecuta sobre **n = 125** elementos distintos con grupos de 5. Tras particionar alrededor del pivote x, ¿cuál es el **mayor número posible de elementos** en el lado donde recursa (sin contar x)?"
+   },
+   "hint": {
+    "en": "There are 25 groups and x is the 13th smallest median. Count the elements guaranteed to be ≤ x, including x itself.",
+    "es": "Hay 25 grupos y x es la 13.ª mediana menor. Cuenta los elementos garantizados ≤ x, incluido el propio x."
+   },
+   "answer": [
+    "86"
+   ],
+   "answerLabel": {
+    "en": "Elements",
+    "es": "Elementos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 125/5 = 25 groups, x = 13th of 25 medians\n= 13 groups have median ≤ x\n= each has 3 elements ≤ its median: 13·3 = 39 ≤ x (x included)\n---\n= elements > x: at most 125 − 39 = 86\nBy symmetry at most 86 elements are < x, and the bound can be reached.\n> Compare 7n/10 = 87.5.\n∴ 86",
+    "es": "= 125/5 = 25 grupos, x = 13.ª de 25 medianas\n= 13 grupos tienen mediana ≤ x\n= cada uno tiene 3 elementos ≤ su mediana: 13·3 = 39 ≤ x (x incluido)\n---\n= elementos > x: a lo más 125 − 39 = 86\nPor simetría a lo más 86 elementos son < x, y la cota se puede alcanzar.\n> Compara con 7n/10 = 87.5.\n∴ 86"
+   }
+  },
+  {
+   "id": "dc-max-min-100",
+   "lang": "paper",
+   "title": {
+    "en": "Maximum and minimum of 100",
+    "es": "Máximo y mínimo de 100"
+   },
+   "prompt": {
+    "en": "What is the **minimum worst-case number of comparisons** that suffices to find both the maximum and the minimum of **100** distinct numbers?",
+    "es": "¿Cuál es el **mínimo número de comparaciones en el peor caso** que basta para hallar a la vez el máximo y el mínimo de **100** números distintos?"
+   },
+   "hint": {
+    "en": "Compare in pairs first, then search the winners for the max and the losers for the min.",
+    "es": "Compara primero por parejas, luego busca el máximo entre los ganadores y el mínimo entre los perdedores."
+   },
+   "answer": [
+    "148"
+   ],
+   "answerLabel": {
+    "en": "Comparisons",
+    "es": "Comparaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 50 pairs: 50\n= max of 50 winners: 49\n= min of 50 losers: 49\n= total: 148 = ⌈3·100/2⌉ − 2\n---\nThe adversary argument (2n − 2 units, at most 2 per fresh pair, 1 otherwise) shows no algorithm can use fewer.\n∴ 148",
+    "es": "= 50 parejas: 50\n= máx de 50 ganadores: 49\n= mín de 50 perdedores: 49\n= total: 148 = ⌈3·100/2⌉ − 2\n---\nEl argumento de adversario (2n − 2 unidades, a lo más 2 por pareja nueva, 1 en otro caso) muestra que ningún algoritmo puede usar menos.\n∴ 148"
+   }
+  },
+  {
+   "id": "dc-second-largest-64",
+   "lang": "paper",
+   "title": {
+    "en": "The runner-up of a tournament",
+    "es": "El subcampeón de un torneo"
+   },
+   "prompt": {
+    "en": "Using a knockout tournament, how many comparisons in the worst case does it take to find the **second largest** of **64** distinct numbers?",
+    "es": "Con un torneo por eliminación, ¿cuántas comparaciones en el peor caso se necesitan para hallar el **segundo mayor** de **64** números distintos?"
+   },
+   "hint": {
+    "en": "The tournament finds the max with n − 1 comparisons. The runner-up lost only to the max: how many elements did the max beat?",
+    "es": "El torneo halla el máximo con n − 1 comparaciones. El subcampeón solo perdió contra el máximo: ¿a cuántos elementos venció el máximo?"
+   },
+   "answer": [
+    "68"
+   ],
+   "answerLabel": {
+    "en": "Comparisons",
+    "es": "Comparaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= tournament: 64 − 1 = 63\n= the max played lg 64 = 6 games\n= max of those 6 losers: 5\n---\n= 63 + 5 = 68 = n + ⌈lg n⌉ − 2\n∴ 68",
+    "es": "= torneo: 64 − 1 = 63\n= el máximo jugó lg 64 = 6 partidas\n= máx de esos 6 perdedores: 5\n---\n= 63 + 5 = 68 = n + ⌈lg n⌉ − 2\n∴ 68"
+   }
+  },
+  {
+   "id": "dc-sqrt-change",
+   "lang": "paper",
+   "title": {
+    "en": "Recursion on the square root",
+    "es": "Recursión sobre la raíz cuadrada"
+   },
+   "prompt": {
+    "en": "T(2) = 0 and **T(n) = 2T(√n) + lg n** for n = 2^(2ʲ). Compute **T(65536)** exactly (65536 = 2¹⁶).",
+    "es": "T(2) = 0 y **T(n) = 2T(√n) + lg n** para n = 2^(2ʲ). Calcula **T(65536)** exactamente (65536 = 2¹⁶)."
+   },
+   "hint": {
+    "en": "Put m = lg n and S(m) = T(2ᵐ). Then S(1) = 0 and S(m) = 2S(m/2) + m.",
+    "es": "Pon m = lg n y S(m) = T(2ᵐ). Entonces S(1) = 0 y S(m) = 2S(m/2) + m."
+   },
+   "answer": [
+    "64"
+   ],
+   "answerLabel": {
+    "en": "T(65536)",
+    "es": "T(65536)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= m = lg n, S(m) = 2S(m/2) + m, S(1) = 0\n= S(2) = 2, S(4) = 8, S(8) = 24, S(16) = 64\n---\n= T(65536) = S(16) = 64 = m lg m\n> In general T(n) = Θ(lg n · lg lg n).\n∴ 64",
+    "es": "= m = lg n, S(m) = 2S(m/2) + m, S(1) = 0\n= S(2) = 2, S(4) = 8, S(8) = 24, S(16) = 64\n---\n= T(65536) = S(16) = 64 = m lg m\n> En general T(n) = Θ(lg n · lg lg n).\n∴ 64"
+   }
+  },
+  {
+   "id": "dc-max-subarray",
+   "lang": "paper",
+   "title": {
+    "en": "Combine four numbers",
+    "es": "Combina cuatro números"
+   },
+   "prompt": {
+    "en": "Find the **maximum subarray sum** of A = [2, −5, 4, −1, 3, −8, 6, −1, 2] with the divide-and-conquer method: left half A[1..4], right half A[5..9].",
+    "es": "Halla la **suma máxima de un subarreglo** de A = [2, −5, 4, −1, 3, −8, 6, −1, 2] con el método de divide y vencerás: mitad izquierda A[1..4], mitad derecha A[5..9]."
+   },
+   "hint": {
+    "en": "Compute bestL, bestR, the best suffix of the left half and the best prefix of the right half; the answer is the largest of bestL, bestR and their crossing sum.",
+    "es": "Calcula mejorI, mejorD, el mejor sufijo de la mitad izquierda y el mejor prefijo de la derecha; la respuesta es el mayor entre mejorI, mejorD y la suma que cruza."
+   },
+   "answer": [
+    "7"
+   ],
+   "answerLabel": {
+    "en": "Maximum sum",
+    "es": "Suma máxima"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| L = 2 −5 4 −1\n| suffix sums  0 −2  3 −1\n| R = 3 −8 6 −1 2\n| prefix sums  3 −5  1  0  2\n= cross = 3 + 3 = 6  (4 −1 3)\n---\n= bestL = 4  (the block 4)\n= bestR = 7  (the block 6 −1 2)\n= best = max(4, 7, 6) = 7\n∴ 7",
+    "es": "| I = 2 −5 4 −1\n| sufijos      0 −2  3 −1\n| D = 3 −8 6 −1 2\n| prefijos     3 −5  1  0  2\n= cruce = 3 + 3 = 6  (4 −1 3)\n---\n= mejorI = 4  (el bloque 4)\n= mejorD = 7  (el bloque 6 −1 2)\n= mejor = max(4, 7, 6) = 7\n∴ 7"
+   }
+  }
+ ],
+ "alg-randomized-amortized": [
+  {
+   "id": "ra-hiring-5",
+   "lang": "paper",
+   "title": {
+    "en": "Expected hires for five candidates",
+    "es": "Contrataciones esperadas con cinco candidatos"
+   },
+   "prompt": {
+    "en": "Five candidates with distinct scores arrive in uniformly random order. You hire a candidate whenever their score beats everyone seen so far (the first is always hired). What is the **expected number of hires**? Give an exact fraction.",
+    "es": "Cinco candidatos con puntajes distintos llegan en orden uniformemente aleatorio. Contratas a un candidato cada vez que su puntaje supera a todos los vistos hasta ese momento (el primero siempre se contrata). ¿Cuál es el **número esperado de contrataciones**? Da una fracción exacta."
+   },
+   "hint": {
+    "en": "Candidate i is hired exactly when they are the best of the first i, which has probability 1/i.",
+    "es": "El candidato i se contrata exactamente cuando es el mejor de los primeros i, lo que tiene probabilidad 1/i."
+   },
+   "answer": [
+    "137/60",
+    "2 17/60"
+   ],
+   "answerLabel": {
+    "en": "E[hires]",
+    "es": "E[contrataciones]"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= E = 1 + 1/2 + 1/3 + 1/4 + 1/5\n= = 60/60 + 30/60 + 20/60 + 15/60 + 12/60\n---\n= = 137/60 ≈ 2.28 = H₅\n∴ 137/60",
+    "es": "= E = 1 + 1/2 + 1/3 + 1/4 + 1/5\n= = 60/60 + 30/60 + 20/60 + 15/60 + 12/60\n---\n= = 137/60 ≈ 2.28 = H₅\n∴ 137/60"
+   }
+  },
+  {
+   "id": "ra-inversions-8",
+   "lang": "paper",
+   "title": {
+    "en": "Average inversions",
+    "es": "Inversiones promedio"
+   },
+   "prompt": {
+    "en": "What is the **expected number of inversions** in a uniformly random permutation of **8** distinct elements?",
+    "es": "¿Cuál es el **número esperado de inversiones** de una permutación uniformemente aleatoria de **8** elementos distintos?"
+   },
+   "hint": {
+    "en": "Each of the C(8, 2) pairs is out of order with probability 1/2.",
+    "es": "Cada uno de los C(8, 2) pares está desordenado con probabilidad 1/2."
+   },
+   "answer": [
+    "14"
+   ],
+   "answerLabel": {
+    "en": "E[inversions]",
+    "es": "E[inversiones]"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= pairs: C(8, 2) = 28\n= Pr[a given pair is inverted] = 1/2 (swap the two values: a bijection)\n---\n= E = 28 · 1/2 = 14 = n(n − 1)/4\n∴ 14",
+    "es": "= pares: C(8, 2) = 28\n= Pr[un par dado está invertido] = 1/2 (intercambiar los dos valores es una biyección)\n---\n= E = 28 · 1/2 = 14 = n(n − 1)/4\n∴ 14"
+   }
+  },
+  {
+   "id": "ra-colliding-pairs",
+   "lang": "paper",
+   "title": {
+    "en": "Expected colliding pairs",
+    "es": "Pares que colisionan en promedio"
+   },
+   "prompt": {
+    "en": "You hash **20** keys into **100** slots with a universal family (so any two keys collide with probability at most 1/100; assume exactly 1/100). What is the **expected number of colliding pairs**?",
+    "es": "Aplicas hash a **20** claves en **100** casillas con una familia universal (así que dos claves cualesquiera colisionan con probabilidad a lo más 1/100; supón exactamente 1/100). ¿Cuál es el **número esperado de pares que colisionan**?"
+   },
+   "hint": {
+    "en": "One indicator per unordered pair of keys.",
+    "es": "Una indicadora por cada par no ordenado de claves."
+   },
+   "answer": [
+    "19/10",
+    "1.9"
+   ],
+   "answerLabel": {
+    "en": "E[pairs]",
+    "es": "E[pares]"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= pairs: C(20, 2) = 190\n= each collides with probability 1/100\n---\n= E = 190/100 = 1.9\n> So collisions are expected even though the table is only 20% full.\n∴ 1.9",
+    "es": "= pares: C(20, 2) = 190\n= cada uno colisiona con probabilidad 1/100\n---\n= E = 190/100 = 1.9\n> Así que se esperan colisiones aunque la tabla esté llena solo al 20%.\n∴ 1.9"
+   }
+  },
+  {
+   "id": "ra-karger-6",
+   "lang": "paper",
+   "title": {
+    "en": "One run of Karger on six vertices",
+    "es": "Una ejecución de Karger con seis vértices"
+   },
+   "prompt": {
+    "en": "Give the guaranteed lower bound on the probability that **one run** of Karger's contraction algorithm on a **6-vertex** graph returns a particular minimum cut. Give an exact fraction.",
+    "es": "Da la cota inferior garantizada de la probabilidad de que **una ejecución** del algoritmo de contracción de Karger sobre un grafo de **6 vértices** devuelva un corte mínimo dado. Da una fracción exacta."
+   },
+   "hint": {
+    "en": "Multiply (1 − 2/i) for i = 6, 5, 4, 3.",
+    "es": "Multiplica (1 − 2/i) para i = 6, 5, 4, 3."
+   },
+   "answer": [
+    "1/15"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= (4/6)(3/5)(2/4)(1/3)\n= = 24/360\n---\n= = 1/15 = 2/(6·5)\n∴ 1/15",
+    "es": "= (4/6)(3/5)(2/4)(1/3)\n= = 24/360\n---\n= = 1/15 = 2/(6·5)\n∴ 1/15"
+   }
+  },
+  {
+   "id": "ra-open-addressing",
+   "lang": "paper",
+   "title": {
+    "en": "Probes for a miss",
+    "es": "Sondeos para un fallo"
+   },
+   "prompt": {
+    "en": "An open-addressing hash table with uniform probing holds 80 keys in 100 slots. What is the bound on the **expected number of probes** for an **unsuccessful** search?",
+    "es": "Una tabla hash con direccionamiento abierto y sondeo uniforme guarda 80 claves en 100 casillas. ¿Cuál es la cota del **número esperado de sondeos** de una búsqueda **fallida**?"
+   },
+   "hint": {
+    "en": "α = n/m; the bound is 1/(1 − α).",
+    "es": "α = n/m; la cota es 1/(1 − α)."
+   },
+   "answer": [
+    "5"
+   ],
+   "answerLabel": {
+    "en": "Probes",
+    "es": "Sondeos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= α = 80/100 = 0.8\n= 1/(1 − α) = 1/0.2 = 5\n---\n> At α = 0.9 it would be 10, at 0.95 it would be 20: keep α well below 1.\n∴ 5",
+    "es": "= α = 80/100 = 0.8\n= 1/(1 − α) = 1/0.2 = 5\n---\n> Con α = 0.9 serían 10 y con 0.95 serían 20: mantén α bien por debajo de 1.\n∴ 5"
+   }
+  },
+  {
+   "id": "ra-table-amortized",
+   "lang": "paper",
+   "title": {
+    "en": "Amortized cost of a doubling insert",
+    "es": "Costo amortizado de una inserción que duplica"
+   },
+   "prompt": {
+    "en": "A dynamic table of **size 16 holds 16 items**. The next insert doubles it to size 32 (copying 16 items, cost 1 each, plus 1 for the insert). With **Φ = 2·num − size**, what is the **amortized cost** of this insert?",
+    "es": "Una tabla dinámica de **tamaño 16 tiene 16 elementos**. La siguiente inserción la duplica a tamaño 32 (copia 16 elementos, costo 1 cada uno, más 1 por la inserción). Con **Φ = 2·num − tam**, ¿cuál es el **costo amortizado** de esta inserción?"
+   },
+   "hint": {
+    "en": "Compute Φ before (num = 16, size = 16) and after (num = 17, size = 32).",
+    "es": "Calcula Φ antes (num = 16, tam = 16) y después (num = 17, tam = 32)."
+   },
+   "answer": [
+    "3"
+   ],
+   "answerLabel": {
+    "en": "Amortized cost",
+    "es": "Costo amortizado"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= actual cost c = 16 + 1 = 17\n= Φ before = 2·16 − 16 = 16\n= Φ after = 2·17 − 32 = 2\n---\n= ĉ = 17 + 2 − 16 = 3\n> The same 3 for every table size: the potential saved during the cheap inserts pays for the copy.\n∴ 3",
+    "es": "= costo real c = 16 + 1 = 17\n= Φ antes = 2·16 − 16 = 16\n= Φ después = 2·17 − 32 = 2\n---\n= ĉ = 17 + 2 − 16 = 3\n> El mismo 3 para cualquier tamaño de tabla: el potencial ahorrado en las inserciones baratas paga la copia.\n∴ 3"
+   }
+  },
+  {
+   "id": "ra-max-rank-1000",
+   "lang": "paper",
+   "title": {
+    "en": "The largest possible rank",
+    "es": "El mayor rango posible"
+   },
+   "prompt": {
+    "en": "A union-find structure uses union by rank on **1000** elements. What is the **largest rank** any node can ever reach?",
+    "es": "Una estructura union-find usa unión por rango sobre **1000** elementos. ¿Cuál es el **mayor rango** que puede alcanzar un nodo?"
+   },
+   "hint": {
+    "en": "A root of rank r has at least 2ʳ nodes.",
+    "es": "Una raíz de rango r tiene al menos 2ʳ nodos."
+   },
+   "answer": [
+    "9"
+   ],
+   "answerLabel": {
+    "en": "Rank",
+    "es": "Rango"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 2ʳ ≤ 1000  →  r ≤ lg 1000 ≈ 9.97\n= 2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰\n---\nRank 9 is reachable: build a rank-9 tree from 512 elements by repeatedly linking equal-rank trees.\n∴ 9",
+    "es": "= 2ʳ ≤ 1000  →  r ≤ lg 1000 ≈ 9.97\n= 2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰\n---\nEl rango 9 se puede alcanzar: arma un árbol de rango 9 con 512 elementos uniendo una y otra vez árboles de igual rango.\n∴ 9"
+   }
+  }
+ ],
+ "alg-advanced-graphs": [
+  {
+   "id": "ag-bf-negative",
+   "lang": "paper",
+   "title": {
+    "en": "A shortest path through a negative edge",
+    "es": "Un camino mínimo por una arista negativa"
+   },
+   "prompt": {
+    "en": "Directed graph: p→q 2, q→r −3, p→r 4, r→s 1, s→q 5, p→s 3. Run Bellman-Ford from p. What is **δ(p, r)**?",
+    "es": "Grafo dirigido: p→q 2, q→r −3, p→r 4, r→s 1, s→q 5, p→s 3. Ejecuta Bellman-Ford desde p. ¿Cuánto vale **δ(p, r)**?"
+   },
+   "hint": {
+    "en": "Compare the direct edge with the path through q. Check that the cycle q → r → s → q is not negative.",
+    "es": "Compara la arista directa con el camino que pasa por q. Comprueba que el ciclo q → r → s → q no es negativo."
+   },
+   "answer": [
+    "-1",
+    "−1"
+   ],
+   "answerLabel": {
+    "en": "δ(p, r)",
+    "es": "δ(p, r)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= direct: p→r = 4\n= via q: p→q→r = 2 − 3 = −1\n= via s: p→s→q→r = 3 + 5 − 3 = 5\n---\n= cycle q→r→s→q: −3 + 1 + 5 = 3 ≥ 0, so no negative cycle\n∴ −1",
+    "es": "= directo: p→r = 4\n= por q: p→q→r = 2 − 3 = −1\n= por s: p→s→q→r = 3 + 5 − 3 = 5\n---\n= ciclo q→r→s→q: −3 + 1 + 5 = 3 ≥ 0, así que no hay ciclo negativo\n∴ −1"
+   }
+  },
+  {
+   "id": "ag-johnson-reweight",
+   "lang": "paper",
+   "title": {
+    "en": "Reweight one edge",
+    "es": "Repondera una arista"
+   },
+   "prompt": {
+    "en": "Same graph (p→q 2, q→r −3, p→r 4, r→s 1, s→q 5, p→s 3). Johnson adds q₀ with 0-edges to every vertex and computes h(v) = δ(q₀, v). What is the **reweighted weight w'(p, r)** = w(p, r) + h(p) − h(r)?",
+    "es": "Mismo grafo (p→q 2, q→r −3, p→r 4, r→s 1, s→q 5, p→s 3). Johnson agrega q₀ con aristas de peso 0 a cada vértice y calcula h(v) = δ(q₀, v). ¿Cuál es el **peso reponderado w'(p, r)** = w(p, r) + h(p) − h(r)?"
+   },
+   "hint": {
+    "en": "Every h(v) ≤ 0. h(r) is reached via q₀ → q → r.",
+    "es": "Todo h(v) ≤ 0. h(r) se alcanza por q₀ → q → r."
+   },
+   "answer": [
+    "7"
+   ],
+   "answerLabel": {
+    "en": "w'(p, r)",
+    "es": "w'(p, r)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= h(p) = 0, h(q) = 0\n= h(r) = min(0, h(q) − 3) = −3\n= h(s) = min(0, h(r) + 1) = −2\n---\n= w'(p, r) = 4 + 0 − (−3) = 7\n> Check: δ'(p, r) = 2 (p→q→r: 2 + 0) and δ(p, r) = 2 − 0 + (−3) = −1 ✓\n∴ 7",
+    "es": "= h(p) = 0, h(q) = 0\n= h(r) = min(0, h(q) − 3) = −3\n= h(s) = min(0, h(r) + 1) = −2\n---\n= w'(p, r) = 4 + 0 − (−3) = 7\n> Comprobación: δ'(p, r) = 2 (p→q→r: 2 + 0) y δ(p, r) = 2 − 0 + (−3) = −1 ✓\n∴ 7"
+   }
+  },
+  {
+   "id": "ag-difference-constraints",
+   "lang": "paper",
+   "title": {
+    "en": "Solve a timing system",
+    "es": "Resuelve un sistema de tiempos"
+   },
+   "prompt": {
+    "en": "Constraints: x2 − x1 ≤ 3, x3 − x2 ≤ −2, x1 − x3 ≤ 1, x3 − x1 ≤ 0, x4 − x3 ≤ −1, x4 − x1 ≤ 2. Build the constraint graph with a source v₀ (0-edges to all) and set xᵢ = δ(v₀, vᵢ). What is **x4**?",
+    "es": "Restricciones: x2 − x1 ≤ 3, x3 − x2 ≤ −2, x1 − x3 ≤ 1, x3 − x1 ≤ 0, x4 − x3 ≤ −1, x4 − x1 ≤ 2. Construye el grafo de restricciones con una fuente v₀ (aristas de peso 0 a todos) y toma xᵢ = δ(v₀, vᵢ). ¿Cuánto vale **x4**?"
+   },
+   "hint": {
+    "en": "xⱼ − xᵢ ≤ b is the edge vᵢ → vⱼ of weight b. Find δ(v₀, v3) first: v₀ → v2 → v3.",
+    "es": "xⱼ − xᵢ ≤ b es la arista vᵢ → vⱼ de peso b. Halla primero δ(v₀, v3): v₀ → v2 → v3."
+   },
+   "answer": [
+    "-3",
+    "−3"
+   ],
+   "answerLabel": {
+    "en": "x4",
+    "es": "x4"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= edges: v1→v2 3, v2→v3 −2, v3→v1 1, v1→v3 0, v3→v4 −1, v1→v4 2\n= δ(v2) = 0, δ(v3) = 0 − 2 = −2\n= δ(v1) = min(0, δ(v3) + 1) = −1\n= δ(v4) = min(0, δ(v3) − 1, δ(v1) + 2) = −3\n---\n= x = (−1, 0, −2, −3); check x4 − x3 = −1 ≤ −1 ✓, x2 − x1 = 1 ≤ 3 ✓\n∴ −3",
+    "es": "= aristas: v1→v2 3, v2→v3 −2, v3→v1 1, v1→v3 0, v3→v4 −1, v1→v4 2\n= δ(v2) = 0, δ(v3) = 0 − 2 = −2\n= δ(v1) = min(0, δ(v3) + 1) = −1\n= δ(v4) = min(0, δ(v3) − 1, δ(v1) + 2) = −3\n---\n= x = (−1, 0, −2, −3); comprobación x4 − x3 = −1 ≤ −1 ✓, x2 − x1 = 1 ≤ 3 ✓\n∴ −3"
+   }
+  },
+  {
+   "id": "ag-boruvka-rounds",
+   "lang": "paper",
+   "title": {
+    "en": "Rounds of Borůvka",
+    "es": "Rondas de Borůvka"
+   },
+   "prompt": {
+    "en": "What is the **maximum number of rounds** Borůvka's algorithm can need on a connected graph with **1000** vertices and distinct edge weights?",
+    "es": "¿Cuál es el **número máximo de rondas** que puede necesitar el algoritmo de Borůvka en un grafo conexo de **1000** vértices con pesos de arista distintos?"
+   },
+   "hint": {
+    "en": "The number of components at least halves each round, rounding up.",
+    "es": "El número de componentes al menos se reduce a la mitad en cada ronda, redondeando hacia arriba."
+   },
+   "answer": [
+    "10"
+   ],
+   "answerLabel": {
+    "en": "Rounds",
+    "es": "Rondas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Components at least halve each round (rounding up):\n= 1000 → 500 → 250 → 125 → 63 → 32\n= 32 → 16 → 8 → 4 → 2 → 1\nThat is 10 rounds in the worst case.\n---\n= ⌈lg 1000⌉ = 10 (2⁹ = 512 < 1000 ≤ 1024)\n∴ 10",
+    "es": "Las componentes al menos se reducen a la mitad en cada ronda (redondeando hacia arriba):\n= 1000 → 500 → 250 → 125 → 63 → 32\n= 32 → 16 → 8 → 4 → 2 → 1\nSon 10 rondas en el peor caso.\n---\n= ⌈lg 1000⌉ = 10 (2⁹ = 512 < 1000 ≤ 1024)\n∴ 10"
+   }
+  },
+  {
+   "id": "ag-hall-deficiency",
+   "lang": "paper",
+   "title": {
+    "en": "How far from perfect?",
+    "es": "¿Qué tan lejos de perfecto?"
+   },
+   "prompt": {
+    "en": "Bipartite graph with L = {1, 2, 3, 4}, R = {a, b, c, d}: 1–a, 1–b, 2–a, 3–a, 3–c, 3–d, 4–a. What is the size of a **maximum matching**?",
+    "es": "Grafo bipartito con L = {1, 2, 3, 4}, R = {a, b, c, d}: 1–a, 1–b, 2–a, 3–a, 3–c, 3–d, 4–a. ¿Cuál es el tamaño de un **emparejamiento máximo**?"
+   },
+   "hint": {
+    "en": "Look for a set S ⊆ L whose neighbourhood is too small.",
+    "es": "Busca un conjunto S ⊆ L cuya vecindad sea demasiado pequeña."
+   },
+   "answer": [
+    "3"
+   ],
+   "answerLabel": {
+    "en": "Matching size",
+    "es": "Tamaño del emparejamiento"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= S = {2, 4}: N(S) = {a}, deficiency 2 − 1 = 1\n= so max matching ≤ 4 − 1 = 3\n---\n= M = {1b, 2a, 3c} has size 3 ✓\n∴ 3",
+    "es": "= S = {2, 4}: N(S) = {a}, deficiencia 2 − 1 = 1\n= así que emparejamiento máximo ≤ 4 − 1 = 3\n---\n= M = {1b, 2a, 3c} tiene tamaño 3 ✓\n∴ 3"
+   }
+  },
+  {
+   "id": "ag-konig-cover",
+   "lang": "paper",
+   "title": {
+    "en": "Smallest vertex cover",
+    "es": "La cobertura de vértices más pequeña"
+   },
+   "prompt": {
+    "en": "Bipartite graph with L = {1, …, 6}, R = {a, …, e}: 1–a, 1–b, 2–a, 3–b, 4–c, 4–d, 5–c, 6–d, 6–e. What is the size of a **minimum vertex cover**?",
+    "es": "Grafo bipartito con L = {1, …, 6}, R = {a, …, e}: 1–a, 1–b, 2–a, 3–b, 4–c, 4–d, 5–c, 6–d, 6–e. ¿Cuál es el tamaño de una **cobertura de vértices mínima**?"
+   },
+   "hint": {
+    "en": "By König it equals the maximum matching. Find a large matching, and a cover of the same size to prove it.",
+    "es": "Por König es igual al emparejamiento máximo. Encuentra un emparejamiento grande y una cobertura del mismo tamaño para demostrarlo."
+   },
+   "answer": [
+    "5"
+   ],
+   "answerLabel": {
+    "en": "Cover size",
+    "es": "Tamaño de la cobertura"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= matching: 2a, 3b, 5c, 4d, 6e  (size 5)\n= R has only 5 vertices, so no matching is larger\n---\n= cover {a, b, c, d, e} = all of R, size 5, touches every edge ✓\n= cover ≥ matching = 5\n∴ 5",
+    "es": "= emparejamiento: 2a, 3b, 5c, 4d, 6e  (tamaño 5)\n= R tiene solo 5 vértices, así que ningún emparejamiento es mayor\n---\n= cobertura {a, b, c, d, e} = todo R, tamaño 5, toca todas las aristas ✓\n= cobertura ≥ emparejamiento = 5\n∴ 5"
+   }
+  },
+  {
+   "id": "ag-assignment-4",
+   "lang": "paper",
+   "title": {
+    "en": "A 4×4 assignment",
+    "es": "Una asignación de 4×4"
+   },
+   "prompt": {
+    "en": "Cost matrix (rows = workers, columns = jobs):\n\n9 2 7 8\n6 4 3 7\n5 8 1 8\n7 6 9 4\n\nWhat is the **minimum total cost** of assigning each worker to a different job?",
+    "es": "Matriz de costos (filas = trabajadores, columnas = tareas):\n\n9 2 7 8\n6 4 3 7\n5 8 1 8\n7 6 9 4\n\n¿Cuál es el **costo total mínimo** de asignar cada trabajador a una tarea distinta?"
+   },
+   "hint": {
+    "en": "Row-reduce and column-reduce, then look for four independent zeros. Certify with u + v.",
+    "es": "Reduce por filas y por columnas, y luego busca cuatro ceros independientes. Certifica con u + v."
+   },
+   "answer": [
+    "13"
+   ],
+   "answerLabel": {
+    "en": "Minimum cost",
+    "es": "Costo mínimo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= row minima: 2, 3, 1, 4 (sum 10)\n| 7 0 5 6\n| 3 1 0 4\n| 4 7 0 7\n| 3 2 5 0\n= column minima: 3, 0, 0, 0 (sum 3)\n---\n| 4 0 5 6\n| 0 1 0 4\n| 1 7 0 7\n| 0 2 5 0\n= independent zeros: w1–j2, w2–j1, w3–j3, w4–j4\n= cost 2 + 6 + 1 + 4 = 13 = 10 + 3 (the dual sum)\n∴ 13",
+    "es": "= mínimos por fila: 2, 3, 1, 4 (suma 10)\n| 7 0 5 6\n| 3 1 0 4\n| 4 7 0 7\n| 3 2 5 0\n= mínimos por columna: 3, 0, 0, 0 (suma 3)\n---\n| 4 0 5 6\n| 0 1 0 4\n| 1 7 0 7\n| 0 2 5 0\n= ceros independientes: w1–t2, w2–t1, w3–t3, w4–t4\n= costo 2 + 6 + 1 + 4 = 13 = 10 + 3 (la suma dual)\n∴ 13"
+   }
+  }
+ ],
+ "alg-approx-lp": [
+  {
+   "id": "lp-vertex-optimum",
+   "lang": "paper",
+   "title": {
+    "en": "Solve an LP by its vertices",
+    "es": "Resuelve un PL por sus vértices"
+   },
+   "prompt": {
+    "en": "Maximise **5x + 4y** subject to 6x + 4y ≤ 24, x + 2y ≤ 6, −x + y ≤ 1, y ≤ 2, x, y ≥ 0. What is the **optimal value**?",
+    "es": "Maximiza **5x + 4y** sujeto a 6x + 4y ≤ 24, x + 2y ≤ 6, −x + y ≤ 1, y ≤ 2, x, y ≥ 0. ¿Cuál es el **valor óptimo**?"
+   },
+   "hint": {
+    "en": "List the corners: try the intersection of 6x + 4y = 24 with x + 2y = 6.",
+    "es": "Lista las esquinas: prueba la intersección de 6x + 4y = 24 con x + 2y = 6."
+   },
+   "answer": [
+    "21"
+   ],
+   "answerLabel": {
+    "en": "Optimal value",
+    "es": "Valor óptimo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| corner    5x+4y\n| (0, 0)    0\n| (4, 0)    20\n| (3, 1.5)  21\n| (2, 2)    18\n| (1, 2)    13\n| (0, 1)    4\n---\n= (3, 1.5): 6·3 + 4·1.5 = 24 ✓, 3 + 3 = 6 ✓, −1.5 ≤ 1 ✓, 1.5 ≤ 2 ✓\n∴ 21",
+    "es": "| esquina   5x+4y\n| (0, 0)    0\n| (4, 0)    20\n| (3, 1.5)  21\n| (2, 2)    18\n| (1, 2)    13\n| (0, 1)    4\n---\n= (3, 1.5): 6·3 + 4·1.5 = 24 ✓, 3 + 3 = 6 ✓, −1.5 ≤ 1 ✓, 1.5 ≤ 2 ✓\n∴ 21"
+   }
+  },
+  {
+   "id": "lp-dual-price",
+   "lang": "paper",
+   "title": {
+    "en": "A shadow price from complementary slackness",
+    "es": "Un precio sombra por holgura complementaria"
+   },
+   "prompt": {
+    "en": "For the LP of the previous challenge (optimum at x = 3, y = 1.5), let u, v, w, z be the dual variables of 6x + 4y ≤ 24, x + 2y ≤ 6, −x + y ≤ 1 and y ≤ 2. What is the optimal **u**?",
+    "es": "Para el PL del reto anterior (óptimo en x = 3, y = 1.5), sean u, v, w, z las variables duales de 6x + 4y ≤ 24, x + 2y ≤ 6, −x + y ≤ 1 e y ≤ 2. ¿Cuál es el **u** óptimo?"
+   },
+   "hint": {
+    "en": "The last two constraints have slack, so w = z = 0. Since x, y > 0, both dual constraints are tight: 6u + v − w = 5 and 4u + 2v + w + z = 4.",
+    "es": "Las dos últimas restricciones tienen holgura, así que w = z = 0. Como x, y > 0, ambas restricciones duales están ajustadas: 6u + v − w = 5 y 4u + 2v + w + z = 4."
+   },
+   "answer": [
+    "3/4",
+    "0.75"
+   ],
+   "answerLabel": {
+    "en": "u",
+    "es": "u"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= −3 + 1.5 < 1 and 1.5 < 2 → w = z = 0\n= 6u + v = 5,  4u + 2v = 4\n= v = 2 − 2u → 6u + 2 − 2u = 5 → u = 3/4, v = 1/2\n---\n= dual value 24·(3/4) + 6·(1/2) = 18 + 3 = 21 = primal ✓\n∴ 3/4",
+    "es": "= −3 + 1.5 < 1 y 1.5 < 2 → w = z = 0\n= 6u + v = 5,  4u + 2v = 4\n= v = 2 − 2u → 6u + 2 − 2u = 5 → u = 3/4, v = 1/2\n---\n= valor dual 24·(3/4) + 6·(1/2) = 18 + 3 = 21 = primal ✓\n∴ 3/4"
+   }
+  },
+  {
+   "id": "lp-vc-k5",
+   "lang": "paper",
+   "title": {
+    "en": "The LP value on K5",
+    "es": "El valor del PL en K5"
+   },
+   "prompt": {
+    "en": "What is the optimal value of the **vertex cover LP** (minimise Σ x_v, x_u + x_v ≥ 1 for every edge, 0 ≤ x_v ≤ 1) on the complete graph **K₅**? Give an exact fraction.",
+    "es": "¿Cuál es el valor óptimo del **PL de cobertura de vértices** (minimizar Σ x_v, x_u + x_v ≥ 1 para toda arista, 0 ≤ x_v ≤ 1) en el grafo completo **K₅**? Da una fracción exacta."
+   },
+   "hint": {
+    "en": "Try x_v = 1/2 everywhere. To show nothing is smaller, add the 10 edge constraints.",
+    "es": "Prueba x_v = 1/2 en todos. Para mostrar que nada es menor, suma las 10 restricciones de arista."
+   },
+   "answer": [
+    "5/2",
+    "2.5"
+   ],
+   "answerLabel": {
+    "en": "LP optimum",
+    "es": "Óptimo del PL"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= x_v = 1/2 for all v: feasible, value 5/2\n= summing all 10 edge constraints: each vertex appears in 4 → 4·Σx ≥ 10 → Σx ≥ 5/2\n---\n> The integer optimum is 4, so the ratio here is 8/5.\n∴ 5/2",
+    "es": "= x_v = 1/2 para todo v: factible, valor 5/2\n= sumar las 10 restricciones de arista: cada vértice aparece en 4 → 4·Σx ≥ 10 → Σx ≥ 5/2\n---\n> El óptimo entero es 4, así que la razón aquí es 8/5.\n∴ 5/2"
+   }
+  },
+  {
+   "id": "lp-list-scheduling",
+   "lang": "paper",
+   "title": {
+    "en": "Run list scheduling",
+    "es": "Ejecuta list scheduling"
+   },
+   "prompt": {
+    "en": "**Two** machines; jobs arrive in the order **3, 3, 2, 2, 2**. List scheduling puts each job on the currently least-loaded machine (ties go to machine 1). What **makespan** does it produce?",
+    "es": "**Dos** máquinas; los trabajos llegan en el orden **3, 3, 2, 2, 2**. List scheduling pone cada trabajo en la máquina menos cargada en ese momento (los empates van a la máquina 1). ¿Qué **makespan** produce?"
+   },
+   "hint": {
+    "en": "Track the two loads after each job. Then compare with OPT, which can reach 6.",
+    "es": "Sigue las dos cargas tras cada trabajo. Luego compara con OPT, que puede llegar a 6."
+   },
+   "answer": [
+    "7"
+   ],
+   "answerLabel": {
+    "en": "Makespan",
+    "es": "Makespan"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| job  loads\n| 3    3 0\n| 3    3 3\n| 2    5 3\n| 2    5 5\n| 2    7 5\n---\n= makespan 7; OPT = 6 with {3, 3} and {2, 2, 2}\n= 7/6 ≤ 2 − 1/2 = 3/2 ✓  (LPT gets 7 here too)\n∴ 7",
+    "es": "| trab cargas\n| 3    3 0\n| 3    3 3\n| 2    5 3\n| 2    5 5\n| 2    7 5\n---\n= makespan 7; OPT = 6 con {3, 3} y {2, 2, 2}\n= 7/6 ≤ 2 − 1/2 = 3/2 ✓  (LPT también obtiene 7 aquí)\n∴ 7"
+   }
+  },
+  {
+   "id": "lp-lpt-bound",
+   "lang": "paper",
+   "title": {
+    "en": "The LPT guarantee for three machines",
+    "es": "La garantía de LPT con tres máquinas"
+   },
+   "prompt": {
+    "en": "Graham's bound for longest-processing-time-first scheduling is **4/3 − 1/(3m)**. What is it for **m = 3** machines? Give an exact fraction.",
+    "es": "La cota de Graham para planificar primero el trabajo más largo es **4/3 − 1/(3m)**. ¿Cuánto vale para **m = 3** máquinas? Da una fracción exacta."
+   },
+   "hint": {
+    "en": "Put both terms over 9.",
+    "es": "Pon ambos términos con denominador 9."
+   },
+   "answer": [
+    "11/9"
+   ],
+   "answerLabel": {
+    "en": "Ratio",
+    "es": "Razón"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 4/3 − 1/(3·3) = 12/9 − 1/9\n---\n= 11/9 ≈ 1.22, against 2 − 1/3 = 5/3 for unsorted list scheduling\n∴ 11/9",
+    "es": "= 4/3 − 1/(3·3) = 12/9 − 1/9\n---\n= 11/9 ≈ 1.22, frente a 2 − 1/3 = 5/3 para list scheduling sin ordenar\n∴ 11/9"
+   }
+  },
+  {
+   "id": "lp-ski-rental",
+   "lang": "paper",
+   "title": {
+    "en": "Break-even ski rental",
+    "es": "Alquiler de esquís en el punto de equilibrio"
+   },
+   "prompt": {
+    "en": "Skis rent for 1 per day or can be bought for **B = 10**. The break-even strategy rents for 9 days and buys on day 10. What is its **competitive ratio**? Give an exact fraction.",
+    "es": "Los esquís se alquilan a 1 por día o se compran por **B = 10**. La estrategia de punto de equilibrio alquila 9 días y compra el día 10. ¿Cuál es su **razón competitiva**? Da una fracción exacta."
+   },
+   "hint": {
+    "en": "The worst case is a season of exactly 10 days.",
+    "es": "El peor caso es una temporada de exactamente 10 días."
+   },
+   "answer": [
+    "19/10",
+    "1.9"
+   ],
+   "answerLabel": {
+    "en": "Ratio",
+    "es": "Razón"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= season ≤ 9 days: ALG = OPT\n= season ≥ 10 days: ALG = 9 + 10 = 19, OPT = 10\n---\n= ratio = 19/10 = 2 − 1/B\n∴ 19/10",
+    "es": "= temporada ≤ 9 días: ALG = OPT\n= temporada ≥ 10 días: ALG = 9 + 10 = 19, OPT = 10\n---\n= razón = 19/10 = 2 − 1/B\n∴ 19/10"
+   }
+  },
+  {
+   "id": "lp-lru-faults",
+   "lang": "paper",
+   "title": {
+    "en": "Count LRU page faults",
+    "es": "Cuenta los fallos de página de LRU"
+   },
+   "prompt": {
+    "en": "A cache holds **k = 3** pages and starts empty. Using **LRU**, how many page faults occur on the request sequence **7 0 1 2 0 3 0 4 2 3 0 3 2**?",
+    "es": "Una caché guarda **k = 3** páginas y empieza vacía. Con **LRU**, ¿cuántos fallos de página ocurren con la secuencia de solicitudes **7 0 1 2 0 3 0 4 2 3 0 3 2**?"
+   },
+   "hint": {
+    "en": "Keep the cache ordered from least to most recently used; on a fault evict the first.",
+    "es": "Mantén la caché ordenada de la menos a la más recientemente usada; ante un fallo desaloja la primera."
+   },
+   "answer": [
+    "9"
+   ],
+   "answerLabel": {
+    "en": "Faults",
+    "es": "Fallos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| req  cache (old→new)\n| 7    7          F\n| 0    7 0        F\n| 1    7 0 1      F\n| 2    0 1 2      F\n| 0    1 2 0      hit\n| 3    2 0 3      F\n| 0    2 3 0      hit\n---\n| 4    3 0 4      F\n| 2    0 4 2      F\n| 3    4 2 3      F\n| 0    2 3 0      F\n| 3    2 0 3      hit\n| 2    0 3 2      hit\n= 13 requests − 4 hits = 9 faults\n∴ 9",
+    "es": "| sol  caché (vieja→nueva)\n| 7    7          F\n| 0    7 0        F\n| 1    7 0 1      F\n| 2    0 1 2      F\n| 0    1 2 0      acierto\n| 3    2 0 3      F\n| 0    2 3 0      acierto\n---\n| 4    3 0 4      F\n| 2    0 4 2      F\n| 3    4 2 3      F\n| 0    2 3 0      F\n| 3    2 0 3      acierto\n| 2    0 3 2      acierto\n= 13 solicitudes − 4 aciertos = 9 fallos\n∴ 9"
+   }
+  },
+  {
+   "id": "lp-capstone-pricing",
+   "lang": "paper",
+   "title": {
+    "en": "Capstone: price a path",
+    "es": "Proyecto final: pon precios en un camino"
+   },
+   "prompt": {
+    "en": "Weighted vertex cover on the path **a – b – c – d** with weights a = 2, b = 5, c = 3, d = 2. Run the **pricing algorithm** on the edges in the order ab, bc, cd (raise each uncovered edge's price until an endpoint is tight; take all tight vertices). What is the **weight of the cover** it returns?",
+    "es": "Cobertura de vértices con pesos en el camino **a – b – c – d** con pesos a = 2, b = 5, c = 3, d = 2. Ejecuta el **algoritmo de precios** sobre las aristas en el orden ab, bc, cd (sube el precio de cada arista sin cubrir hasta que un extremo quede ajustado; toma todos los vértices ajustados). ¿Cuál es el **peso de la cobertura** que devuelve?"
+   },
+   "hint": {
+    "en": "Edge ab can be priced at min(2, 5); then b has 3 left. Edge bc can then be priced at min(3, 3).",
+    "es": "La arista ab puede valer min(2, 5); entonces a b le quedan 3. Luego la arista bc puede valer min(3, 3)."
+   },
+   "answer": [
+    "10"
+   ],
+   "answerLabel": {
+    "en": "Cover weight",
+    "es": "Peso de la cobertura"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| edge  price  tight\n| ab    2      a\n| bc    3      b, c\n| cd    0      covered by c\n= C = {a, b, c}, weight 2 + 5 + 3 = 10\n---\n= Σ prices = 5 ≤ OPT, and 10 ≤ 2·5 ✓\n> OPT = 5 with {a, c}: here the factor 2 is reached exactly, so the analysis is tight. Removing the redundant b gives 5.\n∴ 10",
+    "es": "| arista precio ajustado\n| ab    2      a\n| bc    3      b, c\n| cd    0      cubierta por c\n= C = {a, b, c}, peso 2 + 5 + 3 = 10\n---\n= Σ precios = 5 ≤ OPT, y 10 ≤ 2·5 ✓\n> OPT = 5 con {a, c}: aquí se alcanza exactamente el factor 2, así que el análisis es justo. Quitar la b sobrante da 5.\n∴ 10"
    }
   }
  ],
