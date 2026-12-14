@@ -884,6 +884,28 @@ window.COURSE_CURRICULUM = {
           "da-summarising",
           "da-telling"
         ]
+      },
+      {
+        "id": "da-combine-time",
+        "title": {
+          "en": "Combining Data and Time Series",
+          "es": "Combinar datos y series de tiempo"
+        },
+        "modules": [
+          "da-reshaping-joining",
+          "da-time-series"
+        ]
+      },
+      {
+        "id": "da-inference-reporting",
+        "title": {
+          "en": "Inference and Reporting",
+          "es": "Inferencia e informes"
+        },
+        "modules": [
+          "da-statistics-for-analysts",
+          "da-visualization-reporting"
+        ]
       }
     ],
     "c": [
@@ -43440,12 +43462,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a CSV string with five of your favourite songs (title, artist, minutes) and load it with `csv.DictReader`. Print the shape and the first two rows.",
           "Core: convert the minutes column to `float` and print the total listening time and the longest song.",
           "Core: write an `inspect(rows)` function that prints the shape, each column's number of unique values and how many cells are empty.",
+          "Core: export the same small table twice, once with commas and once with semicolons and decimal commas (`2,50`), and write one loader that reads both into identical rows with real floats.",
           "Stretch: take a JSON string with a list of orders, each with a nested list of items, and flatten it into one row per item with the order id repeated. Print the result as a table and as JSON."
         ],
         "es": [
           "Calentamiento: escribe una cadena CSV con cinco de tus canciones favoritas (título, artista, minutos) y cárgala con `csv.DictReader`. Imprime la forma y las dos primeras filas.",
           "Núcleo: convierte la columna de minutos a `float` e imprime el tiempo total de escucha y la canción más larga.",
           "Núcleo: escribe una función `inspect(rows)` que imprima la forma, la cantidad de valores únicos de cada columna y cuántas celdas están vacías.",
+          "Núcleo: exporta la misma tabla pequeña dos veces, una con comas y otra con punto y coma y comas decimales (`2,50`), y escribe un solo cargador que lea ambas en filas idénticas con floats reales.",
           "Extensión: toma una cadena JSON con una lista de pedidos, cada uno con una lista anidada de artículos, y aplánala en una fila por artículo con el id del pedido repetido. Imprime el resultado como tabla y como JSON."
         ]
       },
@@ -43453,12 +43477,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is `\"25\" > \"100\"` true, and what must you do before comparing CSV values as numbers?",
           "What does `csv.DictReader` give you that `line.split(\",\")` does not?",
-          "Name three things you check when you open a dataset for the first time, and what problem each one can reveal."
+          "Name three things you check when you open a dataset for the first time, and what problem each one can reveal.",
+          "Why do many European and Latin American CSV files use `;` as the separator, and what two settings must you handle when loading them?"
         ],
         "es": [
           "¿Por qué `\"25\" > \"100\"` es verdadero, y qué debes hacer antes de comparar valores de un CSV como números?",
           "¿Qué te da `csv.DictReader` que `linea.split(\",\")` no te da?",
-          "Nombra tres cosas que revisas cuando abres un conjunto de datos por primera vez y qué problema puede revelar cada una."
+          "Nombra tres cosas que revisas cuando abres un conjunto de datos por primera vez y qué problema puede revelar cada una.",
+          "¿Por qué muchos archivos CSV de Europa y América Latina usan `;` como separador, y qué dos ajustes debes manejar al cargarlos?"
         ]
       },
       "definitions": [
@@ -43693,6 +43719,56 @@ window.COURSE_CURRICULUM = {
             "en": "Unlike CSV, JSON has number types, so `json.loads` gives back a real `float` with no conversion needed.",
             "es": "A diferencia de CSV, JSON tiene tipos numéricos, así que `json.loads` devuelve un `float` real sin necesidad de convertir."
           }
+        },
+        {
+          "question": {
+            "en": "A file uses semicolons: `name;price` then `Tea;2,50`. Which call reads it into the right two columns?",
+            "es": "Un archivo usa punto y coma: `name;price` y luego `Tea;2,50`. ¿Qué llamada lo lee en las dos columnas correctas?"
+          },
+          "options": {
+            "en": [
+              "`csv.DictReader(f)`",
+              "`csv.DictReader(f, delimiter=\";\")`",
+              "`csv.DictReader(f, quotechar=\";\")`",
+              "`f.split(\";\")`"
+            ],
+            "es": [
+              "`csv.DictReader(f)`",
+              "`csv.DictReader(f, delimiter=\";\")`",
+              "`csv.DictReader(f, quotechar=\";\")`",
+              "`f.split(\";\")`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Many European exports use `;` because `,` is the decimal mark. Tell the reader with `delimiter=\";\"`; the price `\"2,50\"` still needs `replace(\",\", \".\")` before `float`.",
+            "es": "Muchas exportaciones europeas y latinoamericanas usan `;` porque la `,` es el separador decimal. Indícalo con `delimiter=\";\"`; el precio `\"2,50\"` todavía necesita `replace(\",\", \".\")` antes de `float`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which value can `json.dumps` NOT turn into JSON without extra work?",
+            "es": "¿Qué valor NO puede convertir `json.dumps` en JSON sin trabajo adicional?"
+          },
+          "options": {
+            "en": [
+              "`{\"a\": [1, 2.5, None]}`",
+              "`[True, \"x\"]`",
+              "`{\"day\": date(2024, 3, 4)}`",
+              "`{\"n\": -3}`"
+            ],
+            "es": [
+              "`{\"a\": [1, 2.5, None]}`",
+              "`[True, \"x\"]`",
+              "`{\"day\": date(2024, 3, 4)}`",
+              "`{\"n\": -3}`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "JSON has strings, numbers, booleans, null, arrays and objects only. A `date` raises `TypeError`; convert it first, for example with `.isoformat()`.",
+            "es": "JSON solo tiene cadenas, números, booleanos, null, arreglos y objetos. Un `date` lanza `TypeError`; conviértelo primero, por ejemplo con `.isoformat()`."
+          }
         }
       ]
     },
@@ -43766,12 +43842,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: given a list of scores as strings with some `\"\"` and `\"N/A\"`, convert it to a list of ints with `None` for missing values and print how many are missing.",
           "Core: write `parse_price(text)` that handles `\"$1,250.00\"`, `\"980\"` and `\" 12.50 \"`, and use it to total a price column.",
           "Core: clean a list of city names typed by users so that every spelling of the same city becomes one title-case name, then count each city.",
+          "Core: a sensor CSV uses `-999` for failed readings and has one reading of `850` degrees. Replace sentinels with `None`, flag the impossible value with a rule, and print the mean before and after cleaning.",
           "Stretch: build a `clean(rows)` function for a small sign-up CSV that fixes names and dates, removes duplicate sign-ups by email, rejects ages outside 5-100 and returns the clean rows plus a list of problems."
         ],
         "es": [
           "Calentamiento: dada una lista de calificaciones como cadenas con algunos `\"\"` y `\"N/A\"`, conviértela en una lista de enteros con `None` para los faltantes e imprime cuántos faltan.",
           "Núcleo: escribe `parse_price(texto)` que maneje `\"$1,250.00\"`, `\"980\"` y `\" 12.50 \"`, y úsala para totalizar una columna de precios.",
           "Núcleo: limpia una lista de nombres de ciudades escritos por usuarios para que todas las escrituras de la misma ciudad se vuelvan un solo nombre con mayúscula inicial, y luego cuenta cada ciudad.",
+          "Núcleo: un CSV de sensores usa `-999` para las lecturas fallidas y tiene una lectura de `850` grados. Reemplaza los centinelas con `None`, marca el valor imposible con una regla e imprime la media antes y después de limpiar.",
           "Extensión: construye una función `clean(rows)` para un pequeño CSV de inscripciones que arregle nombres y fechas, quite inscripciones duplicadas por correo, rechace edades fuera de 5-100 y devuelva las filas limpias junto con una lista de problemas."
         ]
       },
@@ -43779,12 +43857,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is `None` a better marker for a missing score than `0`?",
           "A date column contains `04/05/2024`. What do you need to know before parsing it, and why does Python not warn you if you guess wrong?",
-          "What is the difference between removing exact duplicates and removing duplicates by key, and when does it matter?"
+          "What is the difference between removing exact duplicates and removing duplicates by key, and when does it matter?",
+          "What is a sentinel value, and why is it more dangerous than an empty cell?"
         ],
         "es": [
           "¿Por qué `None` es mejor marca que `0` para una calificación faltante?",
           "Una columna de fechas contiene `04/05/2024`. ¿Qué necesitas saber antes de interpretarla, y por qué Python no te avisa si adivinas mal?",
-          "¿Cuál es la diferencia entre quitar duplicados exactos y quitar duplicados por clave, y cuándo importa?"
+          "¿Cuál es la diferencia entre quitar duplicados exactos y quitar duplicados por clave, y cuándo importa?",
+          "¿Qué es un valor centinela, y por qué es más peligroso que una celda vacía?"
         ]
       },
       "definitions": [
@@ -44019,6 +44099,56 @@ window.COURSE_CURRICULUM = {
             "en": "IQR = 30 - 20 = 10, so the fences are 20 - 15 = 5 and 30 + 15 = 45. Values outside 5..45 are flagged for a closer look.",
             "es": "IQR = 30 - 20 = 10, así que los límites son 20 - 15 = 5 y 30 + 15 = 45. Los valores fuera de 5..45 se señalan para revisarlos con más cuidado."
           }
+        },
+        {
+          "question": {
+            "en": "A temperature sensor logs `-999` when it fails. What should cleaning do with those values?",
+            "es": "Un sensor de temperatura registra `-999` cuando falla. ¿Qué debe hacer la limpieza con esos valores?"
+          },
+          "options": {
+            "en": [
+              "Replace them with `None` (missing) and count them",
+              "Keep them: they are real numbers",
+              "Replace them with 0",
+              "Replace them with the mean of the column"
+            ],
+            "es": [
+              "Reemplazarlos con `None` (faltante) y contarlos",
+              "Conservarlos: son números reales",
+              "Reemplazarlos con 0",
+              "Reemplazarlos con la media de la columna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sentinel values like -999 or 9999 mean \"no reading\". Left in, they wreck every mean; turn them into missing values and report how many there were.",
+            "es": "Los valores centinela como -999 o 9999 significan \"sin lectura\". Si se quedan, arruinan cualquier media; conviértelos en valores faltantes y reporta cuántos había."
+          }
+        },
+        {
+          "question": {
+            "en": "Why keep the raw data unchanged and write cleaning as a function that returns new rows?",
+            "es": "¿Por qué conservar los datos originales sin cambios y escribir la limpieza como una función que devuelve filas nuevas?"
+          },
+          "options": {
+            "en": [
+              "It makes the program faster",
+              "Python cannot modify dicts in place",
+              "Raw data takes less memory",
+              "You can rerun, check and change each cleaning rule without losing the original values"
+            ],
+            "es": [
+              "Hace el programa más rápido",
+              "Python no puede modificar diccionarios en el lugar",
+              "Los datos originales ocupan menos memoria",
+              "Puedes volver a ejecutar, revisar y cambiar cada regla de limpieza sin perder los valores originales"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Cleaning decisions are often revised. With the raw data intact and the rules in one function, you can rerun everything and compare before and after.",
+            "es": "Las decisiones de limpieza se revisan a menudo. Con los datos originales intactos y las reglas en una sola función, puedes volver a ejecutar todo y comparar el antes y el después."
+          }
         }
       ]
     },
@@ -44092,12 +44222,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for a list of 10 daily step counts, print the mean, median, minimum, maximum and standard deviation, and say in one sentence what is typical.",
           "Core: use `Counter` to find the three most common words in a paragraph, ignoring case, and print each with its share of all words.",
           "Core: given sales rows with `region` and `amount`, print a table with the count, total and average per region, sorted by total.",
+          "Core: compute the January, February and overall average sale from monthly averages and counts, first by averaging the averages and then with a weighted mean, and explain which is right.",
           "Stretch: build a pivot table of average score by class (rows) and subject (columns) from a small results CSV, then add a row-percentage table of grades A-D per class."
         ],
         "es": [
           "Calentamiento: para una lista de 10 conteos diarios de pasos, imprime la media, la mediana, el mínimo, el máximo y la desviación estándar, y di en una oración qué es lo típico.",
           "Núcleo: usa `Counter` para encontrar las tres palabras más comunes de un párrafo, sin distinguir mayúsculas, e imprime cada una con su proporción sobre el total de palabras.",
           "Núcleo: dadas filas de ventas con `region` y `amount`, imprime una tabla con la cantidad, el total y el promedio por región, ordenada por total.",
+          "Núcleo: calcula la venta promedio de enero, de febrero y general a partir de los promedios y las cantidades mensuales, primero promediando los promedios y luego con una media ponderada, y explica cuál es la correcta.",
           "Extensión: construye una tabla dinámica del promedio de calificaciones por clase (filas) y materia (columnas) a partir de un pequeño CSV de resultados, y luego agrega una tabla de porcentajes por fila de las notas A-D de cada clase."
         ]
       },
@@ -44105,12 +44237,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "When would you report the median instead of the mean, and why?",
           "What do the three steps of split, apply, combine mean when you group rows by region?",
-          "A class went from 20% to 25% passing. Why is it wrong to call that a 5% increase?"
+          "A class went from 20% to 25% passing. Why is it wrong to call that a 5% increase?",
+          "Why is the average of group averages usually not the overall average, and how do you compute the overall average correctly?"
         ],
         "es": [
           "¿Cuándo informarías la mediana en lugar de la media, y por qué?",
           "¿Qué significan los tres pasos de dividir, aplicar y combinar cuando agrupas filas por región?",
-          "Una clase pasó de 20% a 25% de aprobados. ¿Por qué está mal decir que fue un aumento del 5%?"
+          "Una clase pasó de 20% a 25% de aprobados. ¿Por qué está mal decir que fue un aumento del 5%?",
+          "¿Por qué el promedio de los promedios de grupo normalmente no es el promedio general, y cómo calculas correctamente el promedio general?"
         ]
       },
       "definitions": [
@@ -44345,6 +44479,56 @@ window.COURSE_CURRICULUM = {
             "en": "Raw counts reflect group size. Percentages of each group (75% vs 30%) compare the behaviour itself, though a group of 4 is a very small sample.",
             "es": "Los conteos crudos reflejan el tamaño del grupo. Los porcentajes de cada grupo (75% contra 30%) comparan el comportamiento en sí, aunque un grupo de 4 es una muestra muy pequeña."
           }
+        },
+        {
+          "question": {
+            "en": "Which pair of statistics is most robust to a few extreme values?",
+            "es": "¿Qué par de estadísticos es más resistente a unos pocos valores extremos?"
+          },
+          "options": {
+            "en": [
+              "Mean and standard deviation",
+              "Minimum and maximum",
+              "Median and interquartile range",
+              "Mean and range"
+            ],
+            "es": [
+              "Media y desviación estándar",
+              "Mínimo y máximo",
+              "Mediana y rango intercuartílico",
+              "Media y rango"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The median and IQR depend on the middle of the sorted data, so one huge value barely moves them; the mean, standard deviation and range all react strongly.",
+            "es": "La mediana y el RIC dependen del centro de los datos ordenados, así que un valor enorme casi no los mueve; la media, la desviación estándar y el rango reaccionan con fuerza."
+          }
+        },
+        {
+          "question": {
+            "en": "A store's average sale is 20 in January (100 sales) and 30 in February (300 sales). What is the average sale over both months?",
+            "es": "La venta promedio de una tienda es 20 en enero (100 ventas) y 30 en febrero (300 ventas). ¿Cuál es la venta promedio de ambos meses?"
+          },
+          "options": {
+            "en": [
+              "25",
+              "27.5",
+              "50",
+              "It cannot be computed"
+            ],
+            "es": [
+              "25",
+              "27,5",
+              "50",
+              "No se puede calcular"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Weight each month by its number of sales: (20·100 + 30·300) / 400 = 27.5. Averaging the two averages (25) ignores that February had three times as many sales.",
+            "es": "Pondera cada mes por su número de ventas: (20·100 + 30·300) / 400 = 27,5. Promediar los dos promedios (25) ignora que febrero tuvo el triple de ventas."
+          }
         }
       ]
     },
@@ -44418,12 +44602,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for five questions about a dataset you know (your phone's screen time, a sports team, a shop), write which chart you would use and why.",
           "Core: write `bar_chart(data, width)` that draws a sorted, scaled text bar chart with aligned labels and the value at the end of each bar.",
           "Core: generate 50 seeded test scores with `random.Random(1)`, draw a histogram with bins of 10 points and describe its shape in two sentences.",
+          "Core: draw the same five values twice as text bars, once scaled from 0 and once from the minimum value, and write one sentence on how the second version misleads.",
           "Stretch: take two columns from any small dataset, compute Pearson's r by hand, draw a text scatter plot and write a five-line report with a headline, evidence, one caveat about causation and a next step."
         ],
         "es": [
           "Calentamiento: para cinco preguntas sobre un conjunto de datos que conozcas (el tiempo de pantalla de tu teléfono, un equipo deportivo, una tienda), escribe qué gráfica usarías y por qué.",
           "Núcleo: escribe `bar_chart(data, width)` que dibuje una gráfica de barras de texto ordenada y escalada, con etiquetas alineadas y el valor al final de cada barra.",
           "Núcleo: genera 50 calificaciones con semilla usando `random.Random(1)`, dibuja un histograma con intervalos de 10 puntos y describe su forma en dos oraciones.",
+          "Núcleo: dibuja los mismos cinco valores dos veces como barras de texto, una escalada desde 0 y otra desde el valor mínimo, y escribe una oración sobre cómo engaña la segunda versión.",
           "Extensión: toma dos columnas de cualquier conjunto de datos pequeño, calcula a mano la r de Pearson, dibuja un diagrama de dispersión de texto y escribe un informe de cinco líneas con un titular, la evidencia, una advertencia sobre la causalidad y un siguiente paso."
         ]
       },
@@ -44431,12 +44617,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Which chart would you use to show how monthly visitors changed over a year, and which to show the share of visitors per country? Why?",
           "Ice-cream sales and sunburn cases have a correlation of 0.9. What can and can't you conclude?",
-          "What are the parts of a short data report, and why do caveats belong in it?"
+          "What are the parts of a short data report, and why do caveats belong in it?",
+          "Why should bar charts start at zero while line charts may use a narrower y axis?"
         ],
         "es": [
           "¿Qué gráfica usarías para mostrar cómo cambiaron las visitas mensuales durante un año, y cuál para mostrar la proporción de visitantes por país? ¿Por qué?",
           "Las ventas de helado y los casos de quemaduras de sol tienen una correlación de 0.9. ¿Qué puedes concluir y qué no?",
-          "¿Cuáles son las partes de un informe de datos breve, y por qué deben incluirse las advertencias?"
+          "¿Cuáles son las partes de un informe de datos breve, y por qué deben incluirse las advertencias?",
+          "¿Por qué las gráficas de barras deben empezar en cero mientras que las de líneas pueden usar un eje y más estrecho?"
         ]
       },
       "definitions": [
@@ -44670,6 +44858,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Comparing two different periods cannot rule out other causes. The honest report states the result, its limits and how to test it properly.",
             "es": "Comparar dos periodos distintos no puede descartar otras causas. El informe honesto presenta el resultado, sus límites y cómo probarlo correctamente."
+          }
+        },
+        {
+          "question": {
+            "en": "A bar chart's y axis starts at 95 instead of 0, so a change from 96 to 98 looks like a tripling. What is the problem?",
+            "es": "El eje y de una gráfica de barras empieza en 95 en lugar de 0, así que un cambio de 96 a 98 parece triplicarse. ¿Cuál es el problema?"
+          },
+          "options": {
+            "en": [
+              "Bar length encodes the value, so a truncated axis exaggerates differences",
+              "Nothing: zooming in is always better",
+              "Bars must be sorted",
+              "The values should be shown as a pie chart"
+            ],
+            "es": [
+              "La longitud de la barra representa el valor, así que un eje recortado exagera las diferencias",
+              "Nada: hacer zoom siempre es mejor",
+              "Las barras deben estar ordenadas",
+              "Los valores deberían mostrarse en una gráfica circular"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Readers compare bar lengths, so bars should start at zero. Line charts may zoom in on a range, because they encode change through position and slope.",
+            "es": "Quien lee compara longitudes de barras, así que las barras deben empezar en cero. Las gráficas de líneas sí pueden acercarse a un rango, porque representan el cambio con la posición y la pendiente."
+          }
+        },
+        {
+          "question": {
+            "en": "Which chart is best for showing the relationship between advertising spend and sales across 40 stores?",
+            "es": "¿Qué gráfica es mejor para mostrar la relación entre el gasto en publicidad y las ventas en 40 tiendas?"
+          },
+          "options": {
+            "en": [
+              "A pie chart of sales",
+              "A line chart with stores on the x axis",
+              "A histogram of advertising spend",
+              "A scatter plot with spend on x and sales on y"
+            ],
+            "es": [
+              "Una gráfica circular de ventas",
+              "Una gráfica de líneas con las tiendas en el eje x",
+              "Un histograma del gasto en publicidad",
+              "Un diagrama de dispersión con el gasto en x y las ventas en y"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A relationship between two numeric variables is shown with one point per store; the pattern of points reveals direction, strength and outliers.",
+            "es": "Una relación entre dos variables numéricas se muestra con un punto por tienda; el patrón de los puntos revela la dirección, la fuerza y los valores atípicos."
           }
         }
       ]
@@ -107375,6 +107613,1527 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Slot 1 runs the 50 ms job. Slot 2 runs the three 10 ms jobs back to back (0 to 30 ms). Everything is done when the 50 ms job ends, at 50 ms.",
             "es": "El lugar 1 ejecuta el trabajo de 50 ms. El lugar 2 ejecuta los tres trabajos de 10 ms uno tras otro (de 0 a 30 ms). Todo termina cuando acaba el de 50 ms, a los 50 ms."
+          }
+        }
+      ]
+    },
+    "da-reshaping-joining": {
+      "minutes": 120,
+      "prerequisites": [
+        "da-summarising"
+      ],
+      "whyItMatters": {
+        "en": "Real questions almost never live in one table. Sales are in one export, customers in another, prices in a third, and the answer needs all three lined up row by row. Joining is where most silent analysis bugs are born: an order whose customer is missing disappears from an inner join, a price list exported twice doubles your revenue, and an email written in capitals never matches. Reshaping is the other half: people read wide tables, but code filters, groups and charts long ones. This module builds every join and reshape by hand in plain Python, so you know exactly what pandas `merge`, `melt` and `pivot_table` or a SQL `JOIN` are doing for you.",
+        "es": "Las preguntas reales casi nunca viven en una sola tabla. Las ventas están en una exportación, los clientes en otra y los precios en una tercera, y la respuesta necesita las tres alineadas fila por fila. Unir tablas es donde nacen la mayoría de los errores silenciosos de un análisis: un pedido cuyo cliente falta desaparece en una unión interna, una lista de precios exportada dos veces duplica tus ingresos y un correo escrito en mayúsculas nunca coincide. Reorganizar es la otra mitad: las personas leen tablas anchas, pero el código filtra, agrupa y grafica tablas largas. Este módulo construye cada unión y cada reorganización a mano en Python puro, para que sepas exactamente qué hacen por ti `merge`, `melt` y `pivot_table` de pandas o un `JOIN` de SQL."
+      },
+      "objectives": {
+        "en": [
+          "Join two tables on a key with a dictionary index instead of nested loops, and explain which rows an inner join drops.",
+          "Choose between left, right, full outer, semi and anti joins for a question, and fill or flag missing values deliberately.",
+          "Check that a lookup key is unique before joining, recognise one-to-one, one-to-many and many-to-many joins, and normalise keys so they match.",
+          "Melt a wide table into long (tidy) rows and pivot long rows back into a wide table, aggregating duplicate cells.",
+          "Run a full split-apply-combine: group by one or more keys, compute several aggregates, filter whole groups and add group values to each row."
+        ],
+        "es": [
+          "Unir dos tablas por una clave con un índice de diccionario en lugar de ciclos anidados, y explicar qué filas descarta una unión interna.",
+          "Elegir entre uniones izquierda, derecha, externa completa, semi y anti según la pregunta, y rellenar o marcar los valores faltantes de forma deliberada.",
+          "Comprobar que una clave de búsqueda es única antes de unir, reconocer uniones uno a uno, uno a muchos y muchos a muchos, y normalizar las claves para que coincidan.",
+          "Convertir una tabla ancha en filas largas (ordenadas) y pivotar filas largas de vuelta a una tabla ancha, agregando las celdas duplicadas.",
+          "Hacer un ciclo completo de dividir-aplicar-combinar: agrupar por una o más claves, calcular varias agregaciones, filtrar grupos enteros y añadir valores del grupo a cada fila."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Dictionaries, sets and `defaultdict` (Summarising and Grouping)",
+          "Loading CSV text into a list of dicts (Loading and Inspecting Data)"
+        ],
+        "es": [
+          "Diccionarios, conjuntos y `defaultdict` (Resumir y agrupar)",
+          "Cargar texto CSV en una lista de diccionarios (Cargar e inspeccionar datos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A join matches rows on a key. Build `{key: row}` for the lookup table once, then look each row up: that is linear time instead of comparing every pair.",
+          "Inner keeps only matches, left keeps every row of the main table, full outer keeps everything, semi keeps rows that have a match and anti keeps rows that do not. Sets give you the last three in one line.",
+          "Before a join, check that the lookup side has one row per key. A duplicate key multiplies rows and silently inflates every sum; after a many-to-one join the row count must not change.",
+          "Long (tidy) data has one row per observation and one column per variable; it is what code groups and charts. Wide data is for people to read. `melt` goes long, `pivot` goes wide.",
+          "Group-by is split, apply, combine. Beyond sums, filter whole groups (SQL `HAVING`) and transform rows with a group value, such as each sale's share of its region."
+        ],
+        "es": [
+          "Una unión empareja filas por una clave. Construye `{clave: fila}` para la tabla de búsqueda una sola vez y luego busca cada fila: eso es tiempo lineal en vez de comparar todos los pares.",
+          "La interna conserva solo las coincidencias, la izquierda conserva todas las filas de la tabla principal, la externa completa conserva todo, la semi conserva las filas que tienen coincidencia y la anti las que no. Los conjuntos te dan las tres últimas en una línea.",
+          "Antes de unir, comprueba que el lado de búsqueda tenga una fila por clave. Una clave duplicada multiplica filas e infla en silencio cada suma; después de una unión muchos a uno, el número de filas no debe cambiar.",
+          "Los datos largos (ordenados) tienen una fila por observación y una columna por variable; es lo que el código agrupa y grafica. Los datos anchos son para que las personas los lean. `melt` pasa a largo y `pivot` pasa a ancho.",
+          "Agrupar es dividir, aplicar y combinar. Además de sumar, puedes filtrar grupos enteros (`HAVING` en SQL) y transformar filas con un valor del grupo, como la proporción de cada venta dentro de su región."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using an inner join by habit and losing rows with no match: always compare the row count before and after, and list what was dropped.",
+          "Joining to a lookup table with duplicate keys, which turns one order into two rows and doubles its revenue without any error.",
+          "Treating a missing value from an outer join as zero (or as a match) without deciding it per column and saying so in the report.",
+          "Calling `itertools.groupby` on unsorted data: it only groups adjacent rows, so the same key appears several times."
+        ],
+        "es": [
+          "Usar una unión interna por costumbre y perder las filas sin coincidencia: compara siempre el número de filas antes y después, y lista lo que se descartó.",
+          "Unir con una tabla de búsqueda que tiene claves duplicadas, lo que convierte un pedido en dos filas y duplica sus ingresos sin ningún error.",
+          "Tratar un valor faltante de una unión externa como cero (o como coincidencia) sin decidirlo por columna y sin decirlo en el informe.",
+          "Llamar a `itertools.groupby` con datos sin ordenar: solo agrupa filas contiguas, así que la misma clave aparece varias veces."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: make two small tables, `students` and `grades`, and inner join them with a dict index. Print how many rows each table has and how many the join returns.",
+          "Core: turn your join into a left join that keeps every grade, fills a missing student name with `\"(unknown)\"`, and prints the ids that did not match.",
+          "Core: write `check_unique(rows, key)` that returns the duplicated keys, and use it to refuse a join whose lookup table has duplicates.",
+          "Core: take a wide table of monthly expenses per person (one column per month), melt it to long rows, then pivot it back with months in a different order.",
+          "Stretch: with a sales table, compute per region the count, total, mean and max, keep only regions with at least three sales, and add each sale's share of its region as a new column."
+        ],
+        "es": [
+          "Calentamiento: crea dos tablas pequeñas, `students` y `grades`, y únelas con una unión interna usando un índice de diccionario. Imprime cuántas filas tiene cada tabla y cuántas devuelve la unión.",
+          "Núcleo: convierte tu unión en una unión izquierda que conserve todas las calificaciones, rellene un nombre de estudiante faltante con `\"(unknown)\"` e imprima los ids que no coincidieron.",
+          "Núcleo: escribe `check_unique(rows, key)` que devuelva las claves duplicadas, y úsala para rechazar una unión cuya tabla de búsqueda tenga duplicados.",
+          "Núcleo: toma una tabla ancha de gastos mensuales por persona (una columna por mes), conviértela en filas largas y luego vuelve a pivotarla con los meses en otro orden.",
+          "Extensión: con una tabla de ventas, calcula por región la cantidad, el total, la media y el máximo, conserva solo las regiones con al menos tres ventas y añade como nueva columna la proporción de cada venta dentro de su región."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An orders table has 1,000 rows. After a left join to a customers table you get 1,040 rows. What happened, and how do you find the cause?",
+          "When would you use an anti join instead of an inner join? Give one business question for each.",
+          "Why do analysis libraries prefer long data, and when would you still pivot a result to wide?",
+          "What is the difference between filtering rows before grouping and filtering groups after grouping? Give an example of each."
+        ],
+        "es": [
+          "Una tabla de pedidos tiene 1.000 filas. Después de una unión izquierda con una tabla de clientes obtienes 1.040 filas. ¿Qué pasó y cómo encuentras la causa?",
+          "¿Cuándo usarías una unión anti en lugar de una interna? Da una pregunta de negocio para cada una.",
+          "¿Por qué las bibliotecas de análisis prefieren los datos largos, y cuándo pivotarías aun así un resultado a formato ancho?",
+          "¿Cuál es la diferencia entre filtrar filas antes de agrupar y filtrar grupos después de agrupar? Da un ejemplo de cada uno."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Joining Tables",
+            "es": "Unir tablas"
+          },
+          "definition": {
+            "en": "Combining two tables by matching rows that share a key value, such as an order's `customer_id` and a customer's `id`. An inner join keeps only the rows that match on both sides. In plain Python you build a dict from the lookup table's key to its row, then look up each row of the other table; pandas calls this `merge` and SQL calls it `JOIN`.",
+            "es": "Combinar dos tablas emparejando las filas que comparten un valor de clave, como el `customer_id` de un pedido y el `id` de un cliente. Una unión interna conserva solo las filas que coinciden en ambos lados. En Python puro construyes un diccionario de la clave de la tabla de búsqueda a su fila y luego buscas cada fila de la otra tabla; pandas lo llama `merge` y SQL lo llama `JOIN`."
+          }
+        },
+        {
+          "term": {
+            "en": "Outer and Anti Joins",
+            "es": "Uniones externas y anti"
+          },
+          "definition": {
+            "en": "Joins that decide what happens to rows without a match. A left join keeps every row of the left table, a right join every row of the right table and a full outer join every row of both, filling the missing side with an empty value. A semi join keeps left rows that have a match (without adding columns) and an anti join keeps left rows that have none.",
+            "es": "Uniones que deciden qué pasa con las filas sin coincidencia. Una unión izquierda conserva todas las filas de la tabla izquierda, una derecha todas las de la derecha y una externa completa todas las de ambas, rellenando el lado que falta con un valor vacío. Una unión semi conserva las filas izquierdas que tienen coincidencia (sin añadir columnas) y una anti conserva las que no la tienen."
+          }
+        },
+        {
+          "term": {
+            "en": "Join Keys and Cardinality",
+            "es": "Claves de unión y cardinalidad"
+          },
+          "definition": {
+            "en": "A join key is the column (or columns) used to match rows. Cardinality describes how many rows can match on each side: one-to-one, one-to-many (many-to-one) or many-to-many. A many-to-many join multiplies rows, so before joining you check that the lookup side's key is unique and normalise keys (case, spaces, types) so equal values really are equal.",
+            "es": "Una clave de unión es la columna (o columnas) que se usa para emparejar filas. La cardinalidad describe cuántas filas pueden coincidir en cada lado: uno a uno, uno a muchos (muchos a uno) o muchos a muchos. Una unión muchos a muchos multiplica filas, así que antes de unir compruebas que la clave del lado de búsqueda sea única y normalizas las claves (mayúsculas, espacios, tipos) para que los valores iguales realmente lo sean."
+          }
+        },
+        {
+          "term": {
+            "en": "Long and Wide Formats",
+            "es": "Formatos largo y ancho"
+          },
+          "definition": {
+            "en": "Two layouts of the same data. Wide format has one row per entity and a column per measurement, such as one column per month. Long (tidy) format has one row per observation, such as one row per store and month with a single sales column. Melting turns wide into long; pivoting turns long into wide and needs one value per row-column pair.",
+            "es": "Dos formas de organizar los mismos datos. El formato ancho tiene una fila por entidad y una columna por medición, como una columna por mes. El formato largo (ordenado) tiene una fila por observación, como una fila por tienda y mes con una sola columna de ventas. Fundir (melt) convierte ancho en largo; pivotar convierte largo en ancho y necesita un valor por cada par fila-columna."
+          }
+        },
+        {
+          "term": {
+            "en": "Group-By in Depth",
+            "es": "Agrupación a fondo"
+          },
+          "definition": {
+            "en": "The split-apply-combine pattern: split rows into groups by one or more keys, apply aggregations (count, sum, mean, median, max) to each group, and combine the results into a new table. Two extensions matter in practice: filtering whole groups by an aggregate, like SQL `HAVING`, and transforming, which keeps every row but adds a group-level value such as the group total.",
+            "es": "El patrón dividir-aplicar-combinar: divide las filas en grupos según una o más claves, aplica agregaciones (conteo, suma, media, mediana, máximo) a cada grupo y combina los resultados en una tabla nueva. En la práctica importan dos extensiones: filtrar grupos enteros según un agregado, como `HAVING` en SQL, y transformar, que conserva cada fila pero le añade un valor del grupo, como el total del grupo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "pandas user guide: Merge, join, concatenate and compare",
+            "es": "Guía de pandas: combinar, unir, concatenar y comparar"
+          },
+          "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+        },
+        {
+          "label": {
+            "en": "pandas user guide: Reshaping and pivot tables",
+            "es": "Guía de pandas: reorganizar datos y tablas dinámicas"
+          },
+          "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+        },
+        {
+          "label": {
+            "en": "pandas user guide: Group by (split-apply-combine)",
+            "es": "Guía de pandas: agrupar (dividir-aplicar-combinar)"
+          },
+          "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+        },
+        {
+          "label": {
+            "en": "R for Data Science (2e): Joins, free online",
+            "es": "R for Data Science (2.ª ed.): uniones, gratis en línea"
+          },
+          "url": "https://r4ds.hadley.nz/joins.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You join 500 orders to a customers table with an inner join and get 488 rows. What is the most likely explanation?",
+            "es": "Unes 500 pedidos con una tabla de clientes usando una unión interna y obtienes 488 filas. ¿Cuál es la explicación más probable?"
+          },
+          "options": {
+            "en": [
+              "Twelve orders have a customer id that is not in the customers table",
+              "The customers table has twelve duplicate ids",
+              "An inner join always drops about 2% of rows",
+              "Twelve customers placed no orders"
+            ],
+            "es": [
+              "Doce pedidos tienen un id de cliente que no está en la tabla de clientes",
+              "La tabla de clientes tiene doce ids duplicados",
+              "Una unión interna siempre descarta cerca del 2% de las filas",
+              "Doce clientes no hicieron pedidos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An inner join drops rows with no match. Duplicates would add rows, and customers without orders do not change the order count.",
+            "es": "Una unión interna descarta las filas sin coincidencia. Los duplicados añadirían filas, y los clientes sin pedidos no cambian el número de pedidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which join answers \"which products were never sold?\"",
+            "es": "¿Qué unión responde \"¿qué productos nunca se vendieron?\""
+          },
+          "options": {
+            "en": [
+              "Inner join of products and sales",
+              "Anti join: products with no matching sale",
+              "Full outer join of sales and products",
+              "Semi join: products with a matching sale"
+            ],
+            "es": [
+              "Unión interna de productos y ventas",
+              "Unión anti: productos sin venta que coincida",
+              "Unión externa completa de ventas y productos",
+              "Unión semi: productos con una venta que coincida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An anti join keeps rows of the left table that have no match on the right; with sets it is `products - sold`.",
+            "es": "Una unión anti conserva las filas de la tabla izquierda que no tienen coincidencia en la derecha; con conjuntos es `products - sold`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why build `{row[\"id\"]: row for row in customers}` before joining instead of using two nested loops?",
+            "es": "¿Por qué construir `{row[\"id\"]: row for row in customers}` antes de unir en lugar de usar dos ciclos anidados?"
+          },
+          "options": {
+            "en": [
+              "Dicts sort the result automatically",
+              "Nested loops give wrong answers",
+              "Each lookup is fast, so the join takes about n + m steps instead of n x m",
+              "It removes rows with missing values"
+            ],
+            "es": [
+              "Los diccionarios ordenan el resultado automáticamente",
+              "Los ciclos anidados dan respuestas incorrectas",
+              "Cada búsqueda es rápida, así que la unión toma unos n + m pasos en vez de n x m",
+              "Elimina las filas con valores faltantes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Both give the same rows, but nested loops compare every pair. A dict index is built once and answers each lookup in constant time on average.",
+            "es": "Ambos dan las mismas filas, pero los ciclos anidados comparan todos los pares. Un índice de diccionario se construye una vez y responde cada búsqueda en tiempo constante en promedio."
+          }
+        },
+        {
+          "question": {
+            "en": "After joining orders to a price list, total revenue is much higher than in the finance report. What should you check first?",
+            "es": "Después de unir pedidos con una lista de precios, los ingresos totales son mucho mayores que en el informe de finanzas. ¿Qué deberías revisar primero?"
+          },
+          "options": {
+            "en": [
+              "Whether the prices are floats",
+              "Whether the orders are sorted",
+              "Whether you used a left or a right join",
+              "Whether the price list has more than one row per product"
+            ],
+            "es": [
+              "Si los precios son float",
+              "Si los pedidos están ordenados",
+              "Si usaste una unión izquierda o derecha",
+              "Si la lista de precios tiene más de una fila por producto"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Duplicate keys on the lookup side turn one order into several rows, so every sum grows. Check the key is unique and that the row count did not change.",
+            "es": "Las claves duplicadas en el lado de búsqueda convierten un pedido en varias filas, así que cada suma crece. Comprueba que la clave sea única y que el número de filas no haya cambiado."
+          }
+        },
+        {
+          "question": {
+            "en": "A table has columns `store, Jan, Feb, Mar`. What does melting it produce?",
+            "es": "Una tabla tiene las columnas `store, Jan, Feb, Mar`. ¿Qué produce fundirla (melt)?"
+          },
+          "options": {
+            "en": [
+              "Rows with columns `store, month, sales`, one per store and month",
+              "One row per store with a total column",
+              "A table with months as rows and stores as columns",
+              "The same table sorted by store"
+            ],
+            "es": [
+              "Filas con columnas `store, month, sales`, una por tienda y mes",
+              "Una fila por tienda con una columna de total",
+              "Una tabla con los meses como filas y las tiendas como columnas",
+              "La misma tabla ordenada por tienda"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Melting moves the month column names into a `month` column and their values into one value column, giving tidy long rows.",
+            "es": "Fundir mueve los nombres de las columnas de meses a una columna `month` y sus valores a una sola columna de valores, lo que da filas largas y ordenadas."
+          }
+        },
+        {
+          "question": {
+            "en": "You pivot long rows into a store x month table, but some (store, month) pairs appear twice. What must you do?",
+            "es": "Pivotas filas largas a una tabla de tienda x mes, pero algunos pares (tienda, mes) aparecen dos veces. ¿Qué debes hacer?"
+          },
+          "options": {
+            "en": [
+              "Nothing: the last value wins and that is fine",
+              "Decide how to aggregate them, for example sum them, before filling the cell",
+              "Delete the store",
+              "Melt the table again"
+            ],
+            "es": [
+              "Nada: gana el último valor y está bien",
+              "Decidir cómo agregarlos, por ejemplo sumarlos, antes de llenar la celda",
+              "Borrar la tienda",
+              "Volver a fundir la tabla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A cell can hold one value. Silently keeping the last one loses data; `pivot_table` makes you pick an aggregation such as sum or mean.",
+            "es": "Una celda puede contener un solo valor. Quedarte en silencio con el último pierde datos; `pivot_table` te obliga a elegir una agregación como la suma o la media."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is a group-by transform rather than an aggregation?",
+            "es": "¿Cuál es una transformación de grupo y no una agregación?"
+          },
+          "options": {
+            "en": [
+              "Total sales per region",
+              "Number of regions with more than 3 sales",
+              "Each sale's share of its region's total, kept on every row",
+              "The largest sale in each region"
+            ],
+            "es": [
+              "Las ventas totales por región",
+              "El número de regiones con más de 3 ventas",
+              "La proporción de cada venta en el total de su región, guardada en cada fila",
+              "La venta más grande de cada región"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A transform returns one value per original row using its group (here the region total); an aggregation returns one value per group.",
+            "es": "Una transformación devuelve un valor por cada fila original usando su grupo (aquí el total de la región); una agregación devuelve un valor por grupo."
+          }
+        },
+        {
+          "question": {
+            "en": "`[k for k, _ in groupby([\"a\", \"b\", \"a\"])]` returns `['a', 'b', 'a']`. Why?",
+            "es": "`[k for k, _ in groupby([\"a\", \"b\", \"a\"])]` devuelve `['a', 'b', 'a']`. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "`groupby` is broken for strings",
+              "It needs a `key` function",
+              "It returns keys in reverse order",
+              "`itertools.groupby` only groups adjacent equal items, so the data must be sorted first"
+            ],
+            "es": [
+              "`groupby` no funciona con cadenas",
+              "Necesita una función `key`",
+              "Devuelve las claves en orden inverso",
+              "`itertools.groupby` solo agrupa elementos iguales contiguos, así que hay que ordenar los datos primero"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Unlike SQL `GROUP BY` or a `defaultdict`, `itertools.groupby` starts a new group whenever the key changes. Sort by the same key first.",
+            "es": "A diferencia de `GROUP BY` en SQL o de un `defaultdict`, `itertools.groupby` empieza un grupo nuevo cada vez que cambia la clave. Ordena primero por la misma clave."
+          }
+        }
+      ]
+    },
+    "da-time-series": {
+      "minutes": 120,
+      "prerequisites": [
+        "da-reshaping-joining"
+      ],
+      "whyItMatters": {
+        "en": "Most business data has a timestamp: sales, sign-ups, sensor readings, support tickets, page views. Questions about it are questions about time (is it growing, is this week unusual, when is the peak?), and time is full of traps. The same text can be two different dates, a sale at 9 p.m. in Lima belongs to the next day in UTC, a missing day looks like a quiet day, and a Saturday dip can hide a healthy trend. This module uses only Python's `datetime`, so every step is visible: parsing, zones, regular periods, rolling averages and seasonal adjustment. The same ideas are what pandas `to_datetime`, `resample`, `rolling` and `tz_convert` do for you.",
+        "es": "La mayoría de los datos de negocio tienen una marca de tiempo: ventas, registros, lecturas de sensores, tickets de soporte, visitas a páginas. Las preguntas sobre ellos son preguntas sobre el tiempo (¿está creciendo?, ¿esta semana es inusual?, ¿cuándo es el pico?), y el tiempo está lleno de trampas. El mismo texto puede ser dos fechas distintas, una venta a las 9 p. m. en Lima pertenece al día siguiente en UTC, un día faltante parece un día tranquilo y una caída del sábado puede esconder una tendencia sana. Este módulo usa solo `datetime` de Python, así que cada paso es visible: interpretar fechas, zonas horarias, periodos regulares, promedios móviles y ajuste estacional. Las mismas ideas son lo que hacen por ti `to_datetime`, `resample`, `rolling` y `tz_convert` de pandas."
+      },
+      "objectives": {
+        "en": [
+          "Parse dates and times with an explicit `strptime` format, detect ambiguous and invalid dates, and do arithmetic with `timedelta`.",
+          "Store instants as aware UTC datetimes, convert them to local time with `astimezone`, and explain why fixed offsets fail across daylight saving.",
+          "Resample irregular events into hours, days, ISO weeks or months, choose the right aggregate, and fill empty periods explicitly.",
+          "Compute trailing rolling means and sums, explain the warm-up period, and avoid centred windows that look into the future.",
+          "Separate trend from weekly seasonality with weekly means and a seasonal index, and compare periods fairly (same weekday, same length)."
+        ],
+        "es": [
+          "Interpretar fechas y horas con un formato explícito de `strptime`, detectar fechas ambiguas e inválidas y hacer cálculos con `timedelta`.",
+          "Guardar instantes como datetimes conscientes en UTC, convertirlos a hora local con `astimezone` y explicar por qué los desfases fijos fallan con el horario de verano.",
+          "Remuestrear eventos irregulares en horas, días, semanas ISO o meses, elegir la agregación correcta y rellenar los periodos vacíos de forma explícita.",
+          "Calcular medias y sumas móviles hacia atrás, explicar el periodo de arranque y evitar ventanas centradas que miran al futuro.",
+          "Separar la tendencia de la estacionalidad semanal con medias semanales y un índice estacional, y comparar periodos de forma justa (mismo día de la semana, misma duración)."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Grouping with `defaultdict` and joining tables (Joining and Reshaping Data)",
+          "Parsing dates with `datetime` (Cleaning Messy Data)"
+        ],
+        "es": [
+          "Agrupar con `defaultdict` y unir tablas (Unir y reorganizar datos)",
+          "Interpretar fechas con `datetime` (Limpiar datos desordenados)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Parse with an explicit format (`%Y-%m-%d`, `%d/%m/%Y`): `04/05/2024` is April in the US and May in Europe, and only the source can tell you which. Write dates out as ISO 8601, which also sorts correctly as text.",
+          "Store and compute in UTC with aware datetimes; convert to local time only to group by local day or to display. Fixed offsets ignore daylight saving, so real code uses `zoneinfo.ZoneInfo(\"America/New_York\")`.",
+          "Resampling is grouping by a period key (date, Monday of the week, year and month). Fill the full calendar so empty periods show as 0 or as missing, never as absent rows.",
+          "A trailing rolling mean uses only the past and needs `k - 1` warm-up values; a centred window is fine for a chart of history but leaks the future into a live dashboard.",
+          "Weekly cycles dominate daily data. Weekly means show the trend, a seasonal index shows each weekday's normal level, and comparing the same weekday week over week avoids false alarms."
+        ],
+        "es": [
+          "Interpreta con un formato explícito (`%Y-%m-%d`, `%d/%m/%Y`): `04/05/2024` es abril en EE. UU. y mayo en Europa, y solo la fuente puede decirte cuál es. Escribe las fechas en ISO 8601, que además se ordena bien como texto.",
+          "Guarda y calcula en UTC con datetimes conscientes; convierte a hora local solo para agrupar por día local o para mostrar. Los desfases fijos ignoran el horario de verano, así que el código real usa `zoneinfo.ZoneInfo(\"America/New_York\")`.",
+          "Remuestrear es agrupar por una clave de periodo (fecha, lunes de la semana, año y mes). Rellena el calendario completo para que los periodos vacíos aparezcan como 0 o como faltantes, nunca como filas ausentes.",
+          "Una media móvil hacia atrás usa solo el pasado y necesita `k - 1` valores de arranque; una ventana centrada sirve para graficar la historia pero filtra el futuro en un tablero en vivo.",
+          "Los ciclos semanales dominan los datos diarios. Las medias semanales muestran la tendencia, un índice estacional muestra el nivel normal de cada día de la semana, y comparar el mismo día semana contra semana evita falsas alarmas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Guessing the date format, or letting a tool guess it, so 3 March and 3 December swap without any error.",
+          "Mixing naive and aware datetimes, or grouping UTC timestamps by date when the business day is local, which moves evening sales to the wrong day.",
+          "Leaving days with no events out of a daily series, so averages, rolling windows and charts silently skip them.",
+          "Comparing a Saturday with a Friday, or a 28-day month with a 31-day month, and reporting the difference as a trend."
+        ],
+        "es": [
+          "Adivinar el formato de fecha, o dejar que una herramienta lo adivine, de modo que el 3 de marzo y el 3 de diciembre se intercambian sin ningún error.",
+          "Mezclar datetimes ingenuos y conscientes, o agrupar marcas de tiempo UTC por fecha cuando el día de negocio es local, lo que mueve las ventas de la noche al día equivocado.",
+          "Dejar fuera de una serie diaria los días sin eventos, de modo que los promedios, las ventanas móviles y las gráficas los saltan en silencio.",
+          "Comparar un sábado con un viernes, o un mes de 28 días con uno de 31, y reportar la diferencia como una tendencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: parse `\"2024-07-04 18:30\"`, `\"07/04/2024\"` (US) and `\"04.07.2024\"` (Europe) and check that all three give the same date. Print the weekday and the number of days until the end of the year.",
+          "Core: take ten UTC timestamps, convert them to UTC-5, and print the daily counts both by UTC date and by local date. Which days change?",
+          "Core: write `daily_series(events)` that returns `(dates, totals)` for every calendar day from the first to the last event, with 0 on days without events.",
+          "Core: compute a trailing 7-day mean and a 7-day rolling total for 30 days of numbers, and print `-` during the warm-up.",
+          "Stretch: with four weeks of daily data, compute weekly means, week-over-week growth and a seasonal index per weekday, then deseasonalise the last week and explain what changed."
+        ],
+        "es": [
+          "Calentamiento: interpreta `\"2024-07-04 18:30\"`, `\"07/04/2024\"` (EE. UU.) y `\"04.07.2024\"` (Europa) y comprueba que las tres den la misma fecha. Imprime el día de la semana y cuántos días faltan para fin de año.",
+          "Núcleo: toma diez marcas de tiempo en UTC, conviértelas a UTC-5 e imprime los conteos diarios tanto por fecha UTC como por fecha local. ¿Qué días cambian?",
+          "Núcleo: escribe `daily_series(events)` que devuelva `(fechas, totales)` para cada día del calendario desde el primer evento hasta el último, con 0 en los días sin eventos.",
+          "Núcleo: calcula una media móvil de 7 días hacia atrás y un total móvil de 7 días para 30 días de números, e imprime `-` durante el arranque.",
+          "Extensión: con cuatro semanas de datos diarios, calcula las medias semanales, el crecimiento semana contra semana y un índice estacional por día de la semana; luego desestacionaliza la última semana y explica qué cambió."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A file has the date `03/04/2024`. What do you need to know before parsing it, and how do you avoid the problem in files you produce?",
+          "Why store timestamps in UTC, and when do you convert them to local time?",
+          "Your daily revenue chart shows a drop to zero on 9 May. What two very different things could that mean, and how would you tell them apart?",
+          "Why is a 7-day rolling mean a good default for daily business data?"
+        ],
+        "es": [
+          "Un archivo tiene la fecha `03/04/2024`. ¿Qué necesitas saber antes de interpretarla, y cómo evitas el problema en los archivos que tú produces?",
+          "¿Por qué guardar las marcas de tiempo en UTC, y cuándo las conviertes a hora local?",
+          "Tu gráfica de ingresos diarios muestra una caída a cero el 9 de mayo. ¿Qué dos cosas muy distintas podría significar, y cómo las distinguirías?",
+          "¿Por qué una media móvil de 7 días es una buena opción por defecto para datos diarios de negocio?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Parsing Dates and Times",
+            "es": "Interpretar fechas y horas"
+          },
+          "definition": {
+            "en": "Turning text such as `\"2024-03-09 14:30\"` into a `datetime` object with `datetime.strptime(text, format)`, where codes like `%Y`, `%m`, `%d`, `%H` and `%M` describe the layout. Parsed dates can be compared, sorted and subtracted (giving a `timedelta`). Invalid dates such as 30 February raise `ValueError`, and ambiguous ones like `04/05/2024` need the source's format.",
+            "es": "Convertir texto como `\"2024-03-09 14:30\"` en un objeto `datetime` con `datetime.strptime(texto, formato)`, donde códigos como `%Y`, `%m`, `%d`, `%H` y `%M` describen la estructura. Las fechas interpretadas se pueden comparar, ordenar y restar (lo que da un `timedelta`). Las fechas inválidas como el 30 de febrero lanzan `ValueError`, y las ambiguas como `04/05/2024` necesitan el formato de la fuente."
+          }
+        },
+        {
+          "term": {
+            "en": "Time Zones",
+            "es": "Zonas horarias"
+          },
+          "definition": {
+            "en": "Rules that map a single instant to a local wall-clock time. An aware `datetime` carries a `tzinfo` (such as `timezone.utc` or a `ZoneInfo`), a naive one does not, and Python refuses to compare the two. Good practice is to store UTC and convert with `astimezone` for display or for grouping by local day. Daylight saving changes a zone's offset during the year, so fixed offsets are only correct for part of it.",
+            "es": "Reglas que asignan un mismo instante a una hora local de reloj. Un `datetime` consciente lleva un `tzinfo` (como `timezone.utc` o un `ZoneInfo`), uno ingenuo no, y Python se niega a compararlos. La buena práctica es guardar en UTC y convertir con `astimezone` para mostrar o para agrupar por día local. El horario de verano cambia el desfase de una zona durante el año, así que los desfases fijos solo son correctos durante una parte de él."
+          }
+        },
+        {
+          "term": {
+            "en": "Resampling",
+            "es": "Remuestreo"
+          },
+          "definition": {
+            "en": "Converting a time series to a different regular frequency. Downsampling groups many events into longer periods (hours into days, days into weeks or months) with an aggregate chosen per column: sum for amounts, mean for rates, last for balances. Upsampling or filling creates every period in a range so that periods with no events appear explicitly, as zero or as missing.",
+            "es": "Convertir una serie de tiempo a otra frecuencia regular. Reducir la frecuencia agrupa muchos eventos en periodos más largos (horas en días, días en semanas o meses) con una agregación elegida por columna: suma para montos, media para tasas, último valor para saldos. Aumentar la frecuencia o rellenar crea todos los periodos de un rango para que los periodos sin eventos aparezcan de forma explícita, como cero o como faltantes."
+          }
+        },
+        {
+          "term": {
+            "en": "Rolling Windows",
+            "es": "Ventanas móviles"
+          },
+          "definition": {
+            "en": "A calculation repeated over a window of the last `k` values that slides forward one step at a time, such as a 7-day moving average or a rolling 30-day total. A trailing window uses only past values and is undefined for the first `k - 1` points; a centred window uses values on both sides and therefore looks into the future. Rolling means smooth noise so the underlying level is easier to see.",
+            "es": "Un cálculo que se repite sobre una ventana de los últimos `k` valores y que avanza un paso a la vez, como un promedio móvil de 7 días o un total móvil de 30 días. Una ventana hacia atrás usa solo valores pasados y no está definida para los primeros `k - 1` puntos; una ventana centrada usa valores de ambos lados y por lo tanto mira al futuro. Las medias móviles suavizan el ruido para que el nivel de fondo sea más fácil de ver."
+          }
+        },
+        {
+          "term": {
+            "en": "Trends and Seasonality",
+            "es": "Tendencias y estacionalidad"
+          },
+          "definition": {
+            "en": "Two components of a time series. The trend is the long-run direction (growing, flat, falling); seasonality is a pattern that repeats with a fixed period, such as weekday versus weekend or summer versus winter. A seasonal index expresses each period's typical level relative to the average, and dividing by it (deseasonalising) makes different periods comparable.",
+            "es": "Dos componentes de una serie de tiempo. La tendencia es la dirección de largo plazo (creciente, estable, decreciente); la estacionalidad es un patrón que se repite con un periodo fijo, como los días hábiles frente al fin de semana o el verano frente al invierno. Un índice estacional expresa el nivel típico de cada periodo en relación con el promedio, y dividir entre él (desestacionalizar) hace comparables los distintos periodos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: datetime — basic date and time types",
+            "es": "Documentación de Python: datetime, tipos básicos de fecha y hora"
+          },
+          "url": "https://docs.python.org/3/library/datetime.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: zoneinfo — IANA time zone support",
+            "es": "Documentación de Python: zoneinfo, soporte de zonas horarias IANA"
+          },
+          "url": "https://docs.python.org/3/library/zoneinfo.html"
+        },
+        {
+          "label": {
+            "en": "Hyndman and Athanasopoulos: Forecasting: Principles and Practice, time series patterns (free online)",
+            "es": "Hyndman y Athanasopoulos: Forecasting: Principles and Practice, patrones de series de tiempo (gratis en línea)"
+          },
+          "url": "https://otexts.com/fpp3/tspatterns.html"
+        },
+        {
+          "label": {
+            "en": "pandas user guide: Time series / date functionality",
+            "es": "Guía de pandas: series de tiempo y funciones de fecha"
+          },
+          "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "`datetime.strptime(\"04/05/2024\", \"%d/%m/%Y\")` gives which date?",
+            "es": "¿Qué fecha da `datetime.strptime(\"04/05/2024\", \"%d/%m/%Y\")`?"
+          },
+          "options": {
+            "en": [
+              "5 April 2024",
+              "4 May 2024",
+              "An error, because the format is ambiguous",
+              "4 May 2024 in UTC and 5 April locally"
+            ],
+            "es": [
+              "5 de abril de 2024",
+              "4 de mayo de 2024",
+              "Un error, porque el formato es ambiguo",
+              "4 de mayo de 2024 en UTC y 5 de abril en hora local"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`%d/%m/%Y` reads day first, so 04 is the day and 05 the month. The same text with `%m/%d/%Y` would be 5 April.",
+            "es": "`%d/%m/%Y` lee primero el día, así que 04 es el día y 05 el mes. El mismo texto con `%m/%d/%Y` sería el 5 de abril."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do the dates `11/30/2023`, `12/01/2023`, `02/15/2024` sort wrongly as text?",
+            "es": "¿Por qué las fechas `11/30/2023`, `12/01/2023`, `02/15/2024` se ordenan mal como texto?"
+          },
+          "options": {
+            "en": [
+              "Text sorting compares characters from the left, and the month comes before the year",
+              "Python cannot sort strings with slashes",
+              "Because 2024 is a leap year",
+              "They sort correctly"
+            ],
+            "es": [
+              "El orden de texto compara caracteres desde la izquierda, y el mes va antes que el año",
+              "Python no puede ordenar cadenas con barras",
+              "Porque 2024 es bisiesto",
+              "Se ordenan correctamente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`\"02/15/2024\"` starts with `0`, so it sorts first. ISO 8601 (`2024-02-15`) puts the year first and sorts correctly as text.",
+            "es": "`\"02/15/2024\"` empieza con `0`, así que queda primero. ISO 8601 (`2024-02-15`) pone el año primero y se ordena bien como texto."
+          }
+        },
+        {
+          "question": {
+            "en": "A shop in Lima (UTC-5) makes a sale at 21:30 local time on 1 July. Grouped by UTC date, which day does it count for?",
+            "es": "Una tienda en Lima (UTC-5) hace una venta a las 21:30 hora local del 1 de julio. Agrupada por fecha UTC, ¿en qué día cuenta?"
+          },
+          "options": {
+            "en": [
+              "30 June",
+              "1 July",
+              "2 July",
+              "It depends on daylight saving in Peru"
+            ],
+            "es": [
+              "30 de junio",
+              "1 de julio",
+              "2 de julio",
+              "Depende del horario de verano en Perú"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "21:30 at UTC-5 is 02:30 UTC on 2 July. To report the shop's business day, convert to local time before taking `.date()`.",
+            "es": "Las 21:30 en UTC-5 son las 02:30 UTC del 2 de julio. Para reportar el día de negocio de la tienda, convierte a hora local antes de tomar `.date()`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does comparing `datetime(2024, 7, 1, 15)` with `datetime(2024, 7, 1, 15, tzinfo=timezone.utc)` do?",
+            "es": "¿Qué pasa al comparar `datetime(2024, 7, 1, 15)` con `datetime(2024, 7, 1, 15, tzinfo=timezone.utc)`?"
+          },
+          "options": {
+            "en": [
+              "Returns `True`, they are equal",
+              "Returns `False`",
+              "Assumes the naive one is local time",
+              "Raises `TypeError`: naive and aware datetimes cannot be ordered"
+            ],
+            "es": [
+              "Devuelve `True`, son iguales",
+              "Devuelve `False`",
+              "Supone que el ingenuo está en hora local",
+              "Lanza `TypeError`: los datetimes ingenuos y conscientes no se pueden ordenar"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Python refuses to guess which zone a naive datetime is in, so ordering comparisons raise `TypeError`. Make both aware first.",
+            "es": "Python se niega a adivinar en qué zona está un datetime ingenuo, así que las comparaciones de orden lanzan `TypeError`. Haz primero que ambos sean conscientes."
+          }
+        },
+        {
+          "question": {
+            "en": "You resample sales to days and some days have no sales. What should the daily series contain for those days?",
+            "es": "Remuestreas las ventas por día y algunos días no tienen ventas. ¿Qué debería contener la serie diaria para esos días?"
+          },
+          "options": {
+            "en": [
+              "An explicit row with 0 (or a missing marker if data may be absent)",
+              "Nothing: skip them to save space",
+              "The previous day's value",
+              "The average of the whole series"
+            ],
+            "es": [
+              "Una fila explícita con 0 (o una marca de faltante si los datos pudieron perderse)",
+              "Nada: omítelos para ahorrar espacio",
+              "El valor del día anterior",
+              "El promedio de toda la serie"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Absent rows make averages, rolling windows and charts skip days silently. Whether to use 0 or missing depends on whether no sales or no data is the truth.",
+            "es": "Las filas ausentes hacen que los promedios, las ventanas móviles y las gráficas salten días en silencio. Usar 0 o faltante depende de si la verdad es que no hubo ventas o que no hubo datos."
+          }
+        },
+        {
+          "question": {
+            "en": "A trailing 7-day rolling mean is computed on 30 daily values. How many of the 30 days have a value?",
+            "es": "Se calcula una media móvil de 7 días hacia atrás sobre 30 valores diarios. ¿Cuántos de los 30 días tienen valor?"
+          },
+          "options": {
+            "en": [
+              "30",
+              "24",
+              "23",
+              "7"
+            ],
+            "es": [
+              "30",
+              "24",
+              "23",
+              "7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first full window ends on day 7, so days 7 to 30 have a value: 30 - 7 + 1 = 24. The first 6 days are the warm-up.",
+            "es": "La primera ventana completa termina el día 7, así que los días 7 a 30 tienen valor: 30 - 7 + 1 = 24. Los primeros 6 días son el arranque."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a live dashboard avoid a centred moving average for the most recent day?",
+            "es": "¿Por qué un tablero en vivo debe evitar una media móvil centrada para el día más reciente?"
+          },
+          "options": {
+            "en": [
+              "Centred averages are less accurate",
+              "They cannot handle weekends",
+              "A centred window needs future values that do not exist yet",
+              "They only work with odd window sizes"
+            ],
+            "es": [
+              "Las medias centradas son menos precisas",
+              "No pueden manejar los fines de semana",
+              "Una ventana centrada necesita valores futuros que todavía no existen",
+              "Solo funcionan con ventanas de tamaño impar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A centred window averages days on both sides. For history that is fine, but for today it would need tomorrow's data.",
+            "es": "Una ventana centrada promedia días de ambos lados. Para la historia está bien, pero para hoy necesitaría los datos de mañana."
+          }
+        },
+        {
+          "question": {
+            "en": "Visits fall 40% from Friday to Saturday every week. What is the best way to tell whether this Saturday was actually bad?",
+            "es": "Las visitas caen un 40% del viernes al sábado todas las semanas. ¿Cuál es la mejor forma de saber si este sábado fue realmente malo?"
+          },
+          "options": {
+            "en": [
+              "Compare it with Friday",
+              "Compare it with the monthly average",
+              "Ignore weekends",
+              "Compare it with last Saturday or deseasonalise with a weekday index"
+            ],
+            "es": [
+              "Compararlo con el viernes",
+              "Compararlo con el promedio mensual",
+              "Ignorar los fines de semana",
+              "Compararlo con el sábado anterior o desestacionalizar con un índice por día de la semana"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The weekly cycle explains the usual drop. Comparing like with like (same weekday) or dividing by the seasonal index isolates what is unusual.",
+            "es": "El ciclo semanal explica la caída habitual. Comparar lo comparable (el mismo día de la semana) o dividir entre el índice estacional aísla lo que es inusual."
+          }
+        }
+      ]
+    },
+    "da-statistics-for-analysts": {
+      "minutes": 130,
+      "prerequisites": [
+        "da-telling"
+      ],
+      "whyItMatters": {
+        "en": "Dashboards are full of numbers that look precise and are not. A conversion rate from 300 visitors can be off by four points either way, a survey of active users overstates engagement, an average order value hides the few customers who bring in most of the money, and an A/B test checked every morning will \"win\" far more often than it should. Analysts are the people who are supposed to catch this before a decision is made. This module covers the statistics you need for that, with simulations you can rerun instead of formulas to memorise. The Statistics course goes deeper into the theory; here the focus is on the questions a manager actually asks and how to answer them honestly.",
+        "es": "Los tableros están llenos de números que parecen precisos y no lo son. Una tasa de conversión calculada con 300 visitantes puede equivocarse en cuatro puntos hacia arriba o hacia abajo, una encuesta a usuarios activos exagera el compromiso, un valor promedio de pedido esconde a los pocos clientes que aportan la mayor parte del dinero, y una prueba A/B revisada cada mañana \"gana\" muchas más veces de lo que debería. Las personas analistas son quienes deben detectarlo antes de que se tome una decisión. Este módulo cubre la estadística que necesitas para eso, con simulaciones que puedes volver a ejecutar en vez de fórmulas para memorizar. El curso de Estadística profundiza en la teoría; aquí el foco está en las preguntas que realmente hace un gerente y en cómo responderlas con honestidad."
+      },
+      "objectives": {
+        "en": [
+          "Describe skewed and long-tailed data with the median, percentiles (p50, p90, p99), a trimmed mean, skewness and a log scale.",
+          "Recognise convenience, survivorship and non-response bias, and use simple random and stratified samples to avoid them.",
+          "Compute and explain 95% confidence intervals for a rate (normal and Wilson) and a mean, and bootstrap an interval for any statistic.",
+          "Plan and analyse an A/B test: fix the metric, alpha and sample size in advance, run a two-proportion test, and report the difference with its interval.",
+          "Explain why correlation is not causation, control for a confounder, and recognise Simpson's paradox in grouped data."
+        ],
+        "es": [
+          "Describir datos sesgados y de cola larga con la mediana, percentiles (p50, p90, p99), una media recortada, la asimetría y una escala logarítmica.",
+          "Reconocer los sesgos de conveniencia, de supervivencia y de no respuesta, y usar muestras aleatorias simples y estratificadas para evitarlos.",
+          "Calcular y explicar intervalos de confianza del 95% para una tasa (normal y de Wilson) y para una media, y obtener por bootstrap un intervalo para cualquier estadístico.",
+          "Planificar y analizar una prueba A/B: fijar de antemano la métrica, alfa y el tamaño de muestra, hacer una prueba de dos proporciones y reportar la diferencia con su intervalo.",
+          "Explicar por qué correlación no es causalidad, controlar una variable de confusión y reconocer la paradoja de Simpson en datos agrupados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Mean, median, standard deviation and Pearson's r (Summarising and Grouping, Charts and Insights)",
+          "Seeded random numbers with `random.Random(n)`"
+        ],
+        "es": [
+          "Media, mediana, desviación estándar y r de Pearson (Resumir y agrupar, Gráficas y conclusiones)",
+          "Números aleatorios con semilla usando `random.Random(n)`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Real metrics are often right-skewed: report the median and a high percentile (p90, p99) next to the mean, and use a log scale to see the bulk and the tail together.",
+          "Who gets into the data decides the answer. A bigger biased sample is still biased; random or stratified sampling fixes bias, more rows only fix noise.",
+          "Every rate and mean deserves an interval. Its width shrinks with the square root of n, so four times the data halves the uncertainty; the bootstrap gives an interval for any statistic.",
+          "A p-value is the chance of a result at least this extreme if there were no real effect. Plan the sample size, look once, report the effect size with its interval, and correct for many metrics.",
+          "Correlation can come from a confounder that drives both variables. Compare within groups, and when group sizes differ, the overall comparison can reverse (Simpson's paradox)."
+        ],
+        "es": [
+          "Las métricas reales suelen tener sesgo a la derecha: reporta la mediana y un percentil alto (p90, p99) junto a la media, y usa una escala logarítmica para ver a la vez el grueso de los datos y la cola.",
+          "Quién entra en los datos decide la respuesta. Una muestra sesgada más grande sigue sesgada; el muestreo aleatorio o estratificado corrige el sesgo, más filas solo corrigen el ruido.",
+          "Toda tasa y toda media merecen un intervalo. Su ancho se reduce con la raíz cuadrada de n, así que cuatro veces más datos reducen la incertidumbre a la mitad; el bootstrap da un intervalo para cualquier estadístico.",
+          "Un valor p es la probabilidad de un resultado al menos así de extremo si no hubiera un efecto real. Planifica el tamaño de muestra, mira una sola vez, reporta el tamaño del efecto con su intervalo y corrige cuando hay muchas métricas.",
+          "Una correlación puede venir de una variable de confusión que impulsa a ambas variables. Compara dentro de los grupos, y cuando los tamaños de los grupos difieren, la comparación general puede invertirse (paradoja de Simpson)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting only the mean of a skewed metric (load time, revenue per user), so a few extreme values tell the whole story.",
+          "Trusting a survey, a review site or a \"current customers\" report as if it represented everyone, without asking who could not or did not answer.",
+          "Stopping an A/B test as soon as p drops below 0.05, or testing twenty metrics and reporting the one that \"won\".",
+          "Reading p > 0.05 as \"no effect\" and p < 0.05 as \"important\", instead of looking at the size of the effect and its confidence interval."
+        ],
+        "es": [
+          "Reportar solo la media de una métrica sesgada (tiempo de carga, ingresos por usuario), de modo que unos pocos valores extremos cuentan toda la historia.",
+          "Confiar en una encuesta, un sitio de reseñas o un informe de \"clientes actuales\" como si representaran a todos, sin preguntarse quién no pudo o no quiso responder.",
+          "Detener una prueba A/B en cuanto p baja de 0,05, o probar veinte métricas y reportar la que \"ganó\".",
+          "Leer p > 0,05 como \"no hay efecto\" y p < 0,05 como \"es importante\", en lugar de mirar el tamaño del efecto y su intervalo de confianza."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for 20 response times you make up (include two very slow ones), print the mean, median, p90 and a 10% trimmed mean. Which would you put on a dashboard?",
+          "Core: simulate 5,000 customers with `random.Random(1)` where some churn, then compare the mean spend of a random sample of 300 with the mean spend of customers who are still active.",
+          "Core: write `rate_ci(k, n)` for the normal 95% interval and `wilson(k, n)`, and compare them for 45/300, 3/40 and 0/20.",
+          "Core: run a two-proportion test for 180/4000 versus 225/4000 and write two sentences reporting the result honestly, with the interval.",
+          "Stretch: simulate 500 A/A tests and count how often at least one of 10 daily peeks gives p < 0.05. Then build a two-group example where one treatment wins in each group but loses overall."
+        ],
+        "es": [
+          "Calentamiento: para 20 tiempos de respuesta que inventes (incluye dos muy lentos), imprime la media, la mediana, el p90 y una media recortada al 10%. ¿Cuál pondrías en un tablero?",
+          "Núcleo: simula 5.000 clientes con `random.Random(1)` donde algunos se dan de baja y compara el gasto medio de una muestra aleatoria de 300 con el gasto medio de los clientes que siguen activos.",
+          "Núcleo: escribe `rate_ci(k, n)` para el intervalo normal del 95% y `wilson(k, n)`, y compáralos para 45/300, 3/40 y 0/20.",
+          "Núcleo: haz una prueba de dos proporciones para 180/4000 frente a 225/4000 y escribe dos oraciones que reporten el resultado con honestidad, con el intervalo.",
+          "Extensión: simula 500 pruebas A/A y cuenta cuántas veces al menos uno de 10 vistazos diarios da p < 0,05. Luego construye un ejemplo de dos grupos donde un tratamiento gana en cada grupo pero pierde en el total."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Average revenue per user is 42 but the median is 9. What does that tell you, and what would you report?",
+          "A company surveys its newsletter readers and finds 90% love the product. Why is this not a good estimate for all customers?",
+          "An A/B test gives p = 0.03 for a +0.2 point lift in conversion with 2 million users per group. Is the change worth shipping? What else do you need?",
+          "Explain Simpson's paradox in your own words with the kidney stone example."
+        ],
+        "es": [
+          "Los ingresos promedio por usuario son 42 pero la mediana es 9. ¿Qué te dice eso y qué reportarías?",
+          "Una empresa encuesta a quienes leen su boletín y encuentra que al 90% le encanta el producto. ¿Por qué esta no es una buena estimación para todos los clientes?",
+          "Una prueba A/B da p = 0,03 para una mejora de +0,2 puntos en la conversión con 2 millones de usuarios por grupo. ¿Vale la pena lanzar el cambio? ¿Qué más necesitas?",
+          "Explica con tus propias palabras la paradoja de Simpson con el ejemplo de los cálculos renales."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Distributions in Real Data",
+            "es": "Distribuciones en datos reales"
+          },
+          "definition": {
+            "en": "How the values of a metric are spread out. Many business metrics (load times, incomes, revenue per customer, order sizes) are right-skewed: most values are small and a long tail of large values pulls the mean above the median. Percentiles such as p50, p90 and p99, trimmed means and log scales describe such data better than a single average.",
+            "es": "Cómo se reparten los valores de una métrica. Muchas métricas de negocio (tiempos de carga, ingresos, ingresos por cliente, tamaños de pedido) tienen sesgo a la derecha: la mayoría de los valores son pequeños y una cola larga de valores grandes empuja la media por encima de la mediana. Los percentiles como p50, p90 y p99, las medias recortadas y las escalas logarítmicas describen mejor esos datos que un solo promedio."
+          }
+        },
+        {
+          "term": {
+            "en": "Samples and Sampling Bias",
+            "es": "Muestras y sesgo de muestreo"
+          },
+          "definition": {
+            "en": "A sample is the subset of a population you actually measure. It is biased when some members are more likely to be included than others, for example only active users answering an in-app survey (convenience bias) or only surviving companies appearing in a database (survivorship bias). Random and stratified sampling avoid bias; collecting more of a biased sample does not.",
+            "es": "Una muestra es el subconjunto de una población que realmente mides. Está sesgada cuando algunos miembros tienen más probabilidad de ser incluidos que otros, por ejemplo cuando solo los usuarios activos responden una encuesta dentro de la aplicación (sesgo de conveniencia) o cuando solo las empresas que sobrevivieron aparecen en una base de datos (sesgo de supervivencia). El muestreo aleatorio y el estratificado evitan el sesgo; juntar más de una muestra sesgada no lo hace."
+          }
+        },
+        {
+          "term": {
+            "en": "Confidence Intervals for Metrics",
+            "es": "Intervalos de confianza para métricas"
+          },
+          "definition": {
+            "en": "A range computed from a sample that would contain the true value in a stated share of repeated samples, usually 95%. For a rate p from n observations the simple interval is p ± 1.96·sqrt(p(1−p)/n); the Wilson interval behaves better for small n or rates near 0 or 1. The bootstrap builds an interval for any statistic by resampling the data with replacement.",
+            "es": "Un rango calculado a partir de una muestra que contendría el valor real en una proporción indicada de muestras repetidas, normalmente el 95%. Para una tasa p con n observaciones, el intervalo simple es p ± 1,96·sqrt(p(1−p)/n); el intervalo de Wilson se comporta mejor con n pequeño o con tasas cercanas a 0 o a 1. El bootstrap construye un intervalo para cualquier estadístico remuestreando los datos con reemplazo."
+          }
+        },
+        {
+          "term": {
+            "en": "A/B Tests and p-Values",
+            "es": "Pruebas A/B y valores p"
+          },
+          "definition": {
+            "en": "An A/B test randomly splits users between a control (A) and a change (B) and compares a metric chosen in advance. The p-value is the probability of seeing a difference at least as large as the observed one if there were no real difference. It is not the probability that B is better, and it says nothing about how big the effect is. Valid tests fix the sample size before starting and look at the result once.",
+            "es": "Una prueba A/B divide al azar a los usuarios entre un control (A) y un cambio (B) y compara una métrica elegida de antemano. El valor p es la probabilidad de ver una diferencia al menos tan grande como la observada si no hubiera una diferencia real. No es la probabilidad de que B sea mejor, y no dice nada sobre el tamaño del efecto. Las pruebas válidas fijan el tamaño de muestra antes de empezar y miran el resultado una sola vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Correlation, Confounding and Simpson's Paradox",
+            "es": "Correlación, confusión y paradoja de Simpson"
+          },
+          "definition": {
+            "en": "Two variables can be correlated because one causes the other, because a third variable (a confounder) drives both, or by chance. Controlling for a confounder means comparing within its levels or removing its effect. Simpson's paradox is the extreme case: a trend that holds in every group reverses when the groups are combined, because the groups have different sizes and baselines.",
+            "es": "Dos variables pueden estar correlacionadas porque una causa la otra, porque una tercera variable (de confusión) impulsa a ambas, o por azar. Controlar una variable de confusión significa comparar dentro de sus niveles o eliminar su efecto. La paradoja de Simpson es el caso extremo: una tendencia que se cumple en cada grupo se invierte al combinar los grupos, porque los grupos tienen tamaños y niveles base distintos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: statistics — mathematical statistics functions (quantiles, NormalDist)",
+            "es": "Documentación de Python: statistics, funciones de estadística (quantiles, NormalDist)"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html"
+        },
+        {
+          "label": {
+            "en": "OpenIntro Statistics, free textbook (chapters on inference for proportions)",
+            "es": "OpenIntro Statistics, libro gratuito (capítulos de inferencia para proporciones)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        },
+        {
+          "label": {
+            "en": "Evan Miller: How Not To Run an A/B Test (the peeking problem)",
+            "es": "Evan Miller: How Not To Run an A/B Test (el problema de mirar antes de tiempo)"
+          },
+          "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+        },
+        {
+          "label": {
+            "en": "Seeing Theory: a visual introduction to probability and statistics (Brown University)",
+            "es": "Seeing Theory: una introducción visual a la probabilidad y la estadística (Brown University)"
+          },
+          "url": "https://seeing-theory.brown.edu/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Page load times have mean 530 ms and median 218 ms. What does this most likely mean?",
+            "es": "Los tiempos de carga de una página tienen media de 530 ms y mediana de 218 ms. ¿Qué significa esto probablemente?"
+          },
+          "options": {
+            "en": [
+              "Most loads are slow",
+              "A few very slow loads form a long right tail that pulls the mean up",
+              "The data has a mistake, because the mean and median must be close",
+              "Half of the loads take more than 530 ms"
+            ],
+            "es": [
+              "La mayoría de las cargas son lentas",
+              "Unas pocas cargas muy lentas forman una cola larga a la derecha que sube la media",
+              "Los datos tienen un error, porque la media y la mediana deben estar cerca",
+              "La mitad de las cargas tarda más de 530 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When the mean is far above the median, a small number of large values dominates the mean. Report the median and a high percentile too.",
+            "es": "Cuando la media está muy por encima de la mediana, unos pocos valores grandes dominan la media. Reporta también la mediana y un percentil alto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does p90 = 424 ms mean for page load times?",
+            "es": "¿Qué significa p90 = 424 ms para los tiempos de carga?"
+          },
+          "options": {
+            "en": [
+              "90% of loads take 424 ms or less",
+              "The average of the slowest 10% is 424 ms",
+              "90% of users are happy",
+              "424 ms is 90% faster than the mean"
+            ],
+            "es": [
+              "El 90% de las cargas tarda 424 ms o menos",
+              "El promedio del 10% más lento es 424 ms",
+              "El 90% de los usuarios está satisfecho",
+              "424 ms es un 90% más rápido que la media"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The 90th percentile is the value below which 90% of observations fall; one load in ten is slower than it.",
+            "es": "El percentil 90 es el valor por debajo del cual cae el 90% de las observaciones; una carga de cada diez es más lenta."
+          }
+        },
+        {
+          "question": {
+            "en": "An in-app survey of 5,000 users reports 4.1 hours of weekly use. Why might this overstate the average for all users?",
+            "es": "Una encuesta dentro de la aplicación a 5.000 usuarios reporta 4,1 horas de uso semanal. ¿Por qué podría exagerar el promedio de todos los usuarios?"
+          },
+          "options": {
+            "en": [
+              "5,000 is too small a sample",
+              "Surveys always overstate by 25%",
+              "Only users who still open the app can answer, and they use it more than those who left",
+              "Hours should be measured in minutes"
+            ],
+            "es": [
+              "5.000 es una muestra demasiado pequeña",
+              "Las encuestas siempre exageran un 25%",
+              "Solo pueden responder quienes todavía abren la aplicación, y la usan más que quienes se fueron",
+              "Las horas deberían medirse en minutos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is selection (survivorship) bias. The sample size is large, but it is the wrong sample; more answers would not fix it.",
+            "es": "Este es un sesgo de selección (de supervivencia). El tamaño de muestra es grande, pero es la muestra equivocada; más respuestas no lo corregirían."
+          }
+        },
+        {
+          "question": {
+            "en": "A rate's 95% confidence interval is 4 points wide with n = 400. Roughly how wide is it with n = 1,600?",
+            "es": "El intervalo de confianza del 95% de una tasa tiene 4 puntos de ancho con n = 400. ¿Qué ancho tiene aproximadamente con n = 1.600?"
+          },
+          "options": {
+            "en": [
+              "1 point",
+              "4 points",
+              "8 points",
+              "2 points"
+            ],
+            "es": [
+              "1 punto",
+              "4 puntos",
+              "8 puntos",
+              "2 puntos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Width shrinks with the square root of n: four times the data gives half the width.",
+            "es": "El ancho se reduce con la raíz cuadrada de n: cuatro veces más datos dan la mitad del ancho."
+          }
+        },
+        {
+          "question": {
+            "en": "A test gives p = 0.03. Which statement is correct?",
+            "es": "Una prueba da p = 0,03. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "If there were no real difference, a gap this large or larger would appear about 3% of the time",
+              "There is a 97% chance that B is better",
+              "There is a 3% chance the result is wrong",
+              "The effect is large"
+            ],
+            "es": [
+              "Si no hubiera una diferencia real, una brecha así de grande o mayor aparecería alrededor del 3% de las veces",
+              "Hay un 97% de probabilidad de que B sea mejor",
+              "Hay un 3% de probabilidad de que el resultado esté mal",
+              "El efecto es grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A p-value is computed assuming no effect. It is not the probability of a hypothesis being true and says nothing about size.",
+            "es": "Un valor p se calcula suponiendo que no hay efecto. No es la probabilidad de que una hipótesis sea cierta y no dice nada sobre el tamaño."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does checking an A/B test every day and stopping at the first p < 0.05 cause problems?",
+            "es": "¿Por qué revisar una prueba A/B todos los días y detenerla en el primer p < 0,05 causa problemas?"
+          },
+          "options": {
+            "en": [
+              "It makes the test slower",
+              "Each look is another chance for noise to cross the line, so false positives become far more common than 5%",
+              "p-values cannot be computed daily",
+              "It reduces the sample size"
+            ],
+            "es": [
+              "Hace la prueba más lenta",
+              "Cada vistazo es otra oportunidad para que el ruido cruce la línea, así que los falsos positivos se vuelven mucho más comunes que el 5%",
+              "Los valores p no se pueden calcular a diario",
+              "Reduce el tamaño de muestra"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With ten looks, an A/A test can be flagged around 20% of the time. Fix the sample size in advance or use a sequential method designed for peeking.",
+            "es": "Con diez vistazos, una prueba A/A puede marcarse como significativa alrededor del 20% de las veces. Fija el tamaño de muestra de antemano o usa un método secuencial diseñado para mirar varias veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Ice cream sales and drownings are strongly correlated. What is the best explanation?",
+            "es": "Las ventas de helado y los ahogamientos están muy correlacionados. ¿Cuál es la mejor explicación?"
+          },
+          "options": {
+            "en": [
+              "Ice cream causes drowning",
+              "Drowning causes ice cream sales",
+              "Hot weather increases both, so temperature is a confounder",
+              "The correlation must be a calculation error"
+            ],
+            "es": [
+              "El helado causa ahogamientos",
+              "Los ahogamientos causan ventas de helado",
+              "El calor aumenta ambos, así que la temperatura es una variable de confusión",
+              "La correlación debe ser un error de cálculo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A third variable drives both. Once you compare days with the same temperature, the relationship largely disappears.",
+            "es": "Una tercera variable impulsa a ambas. Al comparar días con la misma temperatura, la relación prácticamente desaparece."
+          }
+        },
+        {
+          "question": {
+            "en": "Treatment A has a higher success rate than B for small stones and for large stones, but a lower rate overall. How is that possible?",
+            "es": "El tratamiento A tiene una tasa de éxito mayor que B para cálculos pequeños y para grandes, pero menor en total. ¿Cómo es posible?"
+          },
+          "options": {
+            "en": [
+              "The data must be wrong",
+              "Rates cannot be compared across groups",
+              "B was tested on more patients",
+              "A was given mostly for the harder, large stones, so its overall rate is pulled down by the difficult cases"
+            ],
+            "es": [
+              "Los datos deben estar mal",
+              "Las tasas no se pueden comparar entre grupos",
+              "B se probó con más pacientes",
+              "A se aplicó sobre todo a los cálculos grandes y difíciles, así que su tasa total baja por los casos complicados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "This is Simpson's paradox: stone size affects both the treatment chosen and the outcome, so the within-group comparison is the fair one.",
+            "es": "Esta es la paradoja de Simpson: el tamaño del cálculo afecta tanto al tratamiento elegido como al resultado, así que la comparación justa es dentro de cada grupo."
+          }
+        }
+      ]
+    },
+    "da-visualization-reporting": {
+      "minutes": 130,
+      "prerequisites": [
+        "da-statistics-for-analysts",
+        "da-time-series"
+      ],
+      "whyItMatters": {
+        "en": "Most analysis is consumed as a chart in a slide, a number on a dashboard or a one-page report, often by someone who has thirty seconds. If the chart hides the point, the KPI is defined differently from last month, or nobody can rerun the report when the data changes, the work is wasted. This module covers that last mile: charts for change over time, design choices that make the message obvious, dashboards that compare each number with something meaningful, reports that produce the same output every time they run, and a complete project that ties the whole course together. Charts are drawn with text so every example runs anywhere; each one notes the matplotlib equivalent.",
+        "es": "La mayor parte del análisis se consume como una gráfica en una diapositiva, un número en un tablero o un informe de una página, muchas veces por alguien que tiene treinta segundos. Si la gráfica esconde la idea, el KPI se define distinto que el mes pasado o nadie puede volver a generar el informe cuando cambian los datos, el trabajo se pierde. Este módulo cubre ese último tramo: gráficas para los cambios en el tiempo, decisiones de diseño que vuelven obvio el mensaje, tableros que comparan cada número con algo significativo, informes que producen la misma salida cada vez que se ejecutan, y un proyecto completo que une todo el curso. Las gráficas se dibujan con texto para que cada ejemplo corra en cualquier lugar; cada una indica su equivalente en matplotlib."
+      },
+      "objectives": {
+        "en": [
+          "Draw a text line chart with a labelled axis for one or more series, and use sparklines to show the shape of many series compactly.",
+          "Declutter a chart: sort, round, label values directly, highlight one element and write a title that states the finding.",
+          "Design a KPI dashboard where every metric has one definition, a comparison period, a direction and, where useful, a target.",
+          "Structure a report as parameters, pure functions and assertions so that rerunning it on the same data gives identical output.",
+          "Carry out an end-to-end analysis: question, load, clean, join, summarise, quantify uncertainty, chart and recommend with caveats."
+        ],
+        "es": [
+          "Dibujar una gráfica de líneas de texto con un eje etiquetado para una o más series, y usar minigráficas para mostrar de forma compacta la forma de muchas series.",
+          "Despejar una gráfica: ordenar, redondear, etiquetar los valores directamente, resaltar un elemento y escribir un título que diga el hallazgo.",
+          "Diseñar un tablero de KPI donde cada métrica tenga una sola definición, un periodo de comparación, una dirección y, cuando sea útil, una meta.",
+          "Estructurar un informe como parámetros, funciones puras y verificaciones para que volver a ejecutarlo con los mismos datos dé una salida idéntica.",
+          "Realizar un análisis de principio a fin: pregunta, carga, limpieza, unión, resumen, cuantificación de la incertidumbre, gráfica y recomendación con advertencias."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Everything from the earlier modules of this course, especially grouping, joins and confidence intervals",
+          "Writing small functions that return values instead of printing"
+        ],
+        "es": [
+          "Todo lo de los módulos anteriores de este curso, en especial agrupar, unir e intervalos de confianza",
+          "Escribir funciones pequeñas que devuelven valores en lugar de imprimir"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Use lines for change over time and keep the time axis evenly spaced. Sparklines trade the axis for compactness: they show shape, so print the start and end values beside them.",
+          "Every element of a chart should help the message: sort bars, round labels to what a decision needs, highlight the one thing to look at, and put the takeaway in the title.",
+          "A KPI without context is just a number. Show it against the previous period and a target, mark whether up is good, and define ratios as ratios of totals, written down once.",
+          "Reproducible means rerunnable: inputs and parameters at the top, pure steps, assertions that stop on bad data, deterministic ordering and a fingerprint of the input in the output.",
+          "A full project answers a question: it states the answer first, shows the evidence and its uncertainty, names the limits (sample size, confounders) and proposes a next step."
+        ],
+        "es": [
+          "Usa líneas para los cambios en el tiempo y mantén el eje temporal con espacios iguales. Las minigráficas cambian el eje por compacidad: muestran la forma, así que imprime al lado los valores inicial y final.",
+          "Cada elemento de una gráfica debe ayudar al mensaje: ordena las barras, redondea las etiquetas a lo que necesita la decisión, resalta lo único que hay que mirar y pon la conclusión en el título.",
+          "Un KPI sin contexto es solo un número. Muéstralo frente al periodo anterior y a una meta, indica si subir es bueno y define las razones como razones de totales, escritas una sola vez.",
+          "Reproducible significa que se puede volver a ejecutar: entradas y parámetros arriba, pasos puros, verificaciones que se detienen ante datos malos, orden determinista y una huella de la entrada en la salida.",
+          "Un proyecto completo responde una pregunta: dice primero la respuesta, muestra la evidencia y su incertidumbre, nombra los límites (tamaño de muestra, variables de confusión) y propone un siguiente paso."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Titles like \"Sales by channel\" that describe the chart instead of saying what the reader should conclude.",
+          "Dashboards full of numbers with no comparison, or with KPIs whose definition quietly changes between months (with or without refunds, per order or per customer).",
+          "Reports built by hand in a spreadsheet or by running notebook cells out of order, so nobody can produce the same numbers again next month.",
+          "Ending a project with a chart and no answer, or with an answer that hides how small the sample was and what else could explain the result."
+        ],
+        "es": [
+          "Títulos como \"Ventas por canal\" que describen la gráfica en lugar de decir qué debe concluir quien la lee.",
+          "Tableros llenos de números sin ninguna comparación, o con KPI cuya definición cambia en silencio de un mes a otro (con o sin devoluciones, por pedido o por cliente).",
+          "Informes armados a mano en una hoja de cálculo o ejecutando celdas de un cuaderno en desorden, de modo que nadie puede volver a obtener los mismos números el mes siguiente.",
+          "Terminar un proyecto con una gráfica y sin respuesta, o con una respuesta que oculta lo pequeña que era la muestra y qué más podría explicar el resultado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `sparkline(values)` and print one line per city with twelve monthly temperatures, followed by the minimum and maximum.",
+          "Core: draw a text line chart of two series over 10 weeks with a shared y axis and a legend, and write the matplotlib calls that would draw the same chart.",
+          "Core: take a cluttered bar chart (unsorted, six decimals, generic title) and produce the decluttered version with one highlighted bar and a title that states the finding.",
+          "Core: define four KPIs for a small online shop as data (name, function, format, higher-is-better, target) and print a dashboard comparing two months.",
+          "Stretch: pick a question about a small dataset you write yourself, then build the full pipeline (load, clean, join, summarise, interval, chart, conclusion) as functions with asserts, and check that running it twice gives identical output."
+        ],
+        "es": [
+          "Calentamiento: escribe `sparkline(values)` e imprime una línea por ciudad con doce temperaturas mensuales, seguida del mínimo y el máximo.",
+          "Núcleo: dibuja una gráfica de líneas de texto con dos series durante 10 semanas, con un eje y compartido y una leyenda, y escribe las llamadas de matplotlib que dibujarían la misma gráfica.",
+          "Núcleo: toma una gráfica de barras recargada (sin ordenar, seis decimales, título genérico) y produce la versión despejada con una barra resaltada y un título que diga el hallazgo.",
+          "Núcleo: define cuatro KPI para una pequeña tienda en línea como datos (nombre, función, formato, si más alto es mejor, meta) e imprime un tablero que compare dos meses.",
+          "Extensión: elige una pregunta sobre un pequeño conjunto de datos que escribas tú, construye el flujo completo (carga, limpieza, unión, resumen, intervalo, gráfica, conclusión) como funciones con asserts y comprueba que ejecutarlo dos veces da una salida idéntica."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "When is a sparkline better than a full line chart, and what must you print next to it?",
+          "Rewrite the title \"Monthly revenue by store\" so that it states a finding, and explain why that helps.",
+          "Average order value can be computed as total revenue divided by orders, or as the mean of each customer's average order. Why can these differ, and which belongs on a dashboard?",
+          "Name four things that make a report reproducible."
+        ],
+        "es": [
+          "¿Cuándo es mejor una minigráfica que una gráfica de líneas completa, y qué debes imprimir junto a ella?",
+          "Reescribe el título \"Ingresos mensuales por tienda\" para que diga un hallazgo, y explica por qué eso ayuda.",
+          "El valor promedio de pedido se puede calcular como los ingresos totales divididos entre los pedidos, o como la media del pedido promedio de cada cliente. ¿Por qué pueden diferir, y cuál corresponde a un tablero?",
+          "Nombra cuatro cosas que hacen reproducible un informe."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Line Charts and Sparklines",
+            "es": "Gráficas de líneas y minigráficas"
+          },
+          "definition": {
+            "en": "A line chart plots values in time order and joins them, so slopes show growth and decline; the time axis must be evenly spaced and missing periods visible. A sparkline, a term from Edward Tufte, is a word-sized line chart without axes that shows only the shape of a series, ideal inside tables and dashboards next to the latest value.",
+            "es": "Una gráfica de líneas dibuja los valores en orden temporal y los une, de modo que las pendientes muestran crecimiento y caída; el eje temporal debe tener espacios iguales y los periodos faltantes deben verse. Una minigráfica (sparkline), término de Edward Tufte, es una gráfica de líneas del tamaño de una palabra, sin ejes, que muestra solo la forma de una serie; es ideal dentro de tablas y tableros junto al último valor."
+          }
+        },
+        {
+          "term": {
+            "en": "Decluttering and Annotation",
+            "es": "Despejar y anotar"
+          },
+          "definition": {
+            "en": "Removing everything from a chart that does not help the reader (extra decimals, borders, gridlines, legends that could be direct labels) and adding what does: a sorted order, direct value labels, a highlight on the key element and a title or note that states the conclusion. The goal is that the main message is understood in a few seconds.",
+            "es": "Quitar de una gráfica todo lo que no ayuda a quien la lee (decimales de más, bordes, líneas de cuadrícula, leyendas que podrían ser etiquetas directas) y añadir lo que sí ayuda: un orden, etiquetas de valor directas, un resaltado en el elemento clave y un título o nota que diga la conclusión. El objetivo es que el mensaje principal se entienda en pocos segundos."
+          }
+        },
+        {
+          "term": {
+            "en": "KPI Dashboards",
+            "es": "Tableros de KPI"
+          },
+          "definition": {
+            "en": "A dashboard shows a small set of key performance indicators (KPIs), each with one written definition, its current value, a comparison (previous period, same period last year, a target) and whether higher is good. Ratios such as average order value are computed as a ratio of totals, and each number should lead to a question or an action.",
+            "es": "Un tablero muestra un conjunto pequeño de indicadores clave de desempeño (KPI), cada uno con una definición escrita, su valor actual, una comparación (periodo anterior, mismo periodo del año pasado, una meta) e indicación de si más alto es mejor. Las razones como el valor promedio de pedido se calculan como razón de totales, y cada número debe llevar a una pregunta o a una acción."
+          }
+        },
+        {
+          "term": {
+            "en": "Reproducible Reports",
+            "es": "Informes reproducibles"
+          },
+          "definition": {
+            "en": "A report that anyone can regenerate from the same input and get the same output. It keeps parameters and inputs in one place, builds results with pure functions instead of manual edits, checks assumptions with assertions, sorts deterministically, fixes random seeds and records which data it used (for example a hash of the input file).",
+            "es": "Un informe que cualquiera puede volver a generar a partir de la misma entrada y obtener la misma salida. Mantiene los parámetros y las entradas en un solo lugar, construye los resultados con funciones puras en lugar de ediciones manuales, verifica los supuestos con asserts, ordena de forma determinista, fija las semillas aleatorias y registra qué datos usó (por ejemplo un hash del archivo de entrada)."
+          }
+        },
+        {
+          "term": {
+            "en": "End-to-End Analysis Project",
+            "es": "Proyecto de análisis de principio a fin"
+          },
+          "definition": {
+            "en": "A complete analysis that starts from a concrete question and goes through loading, cleaning, joining, summarising, quantifying uncertainty and charting to a written answer. It reports the answer first, the evidence and its confidence interval, the limitations (data quality, sample size, confounders) and a recommended next step, such as a proper experiment.",
+            "es": "Un análisis completo que parte de una pregunta concreta y pasa por la carga, la limpieza, la unión, el resumen, la cuantificación de la incertidumbre y la gráfica hasta una respuesta escrita. Reporta primero la respuesta, luego la evidencia y su intervalo de confianza, las limitaciones (calidad de los datos, tamaño de muestra, variables de confusión) y un siguiente paso recomendado, como un experimento bien diseñado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Claus O. Wilke: Fundamentals of Data Visualization (free online book)",
+            "es": "Claus O. Wilke: Fundamentals of Data Visualization (libro gratuito en línea)"
+          },
+          "url": "https://clauswilke.com/dataviz/"
+        },
+        {
+          "label": {
+            "en": "Storytelling with Data: articles and examples by Cole Nussbaumer Knaflic",
+            "es": "Storytelling with Data: artículos y ejemplos de Cole Nussbaumer Knaflic"
+          },
+          "url": "https://www.storytellingwithdata.com/"
+        },
+        {
+          "label": {
+            "en": "Matplotlib tutorials (official)",
+            "es": "Tutoriales de Matplotlib (oficiales)"
+          },
+          "url": "https://matplotlib.org/stable/tutorials/index.html"
+        },
+        {
+          "label": {
+            "en": "The Turing Way: guide to reproducible research",
+            "es": "The Turing Way: guía de investigación reproducible"
+          },
+          "url": "https://book.the-turing-way.org/reproducible-research/reproducible-research"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You want to show how weekly sign-ups changed over the last year. Which chart fits best?",
+            "es": "Quieres mostrar cómo cambiaron los registros semanales durante el último año. ¿Qué gráfica es la más adecuada?"
+          },
+          "options": {
+            "en": [
+              "A pie chart with 52 slices",
+              "A line chart with weeks evenly spaced on the x axis",
+              "A histogram of sign-ups",
+              "A scatter plot of sign-ups against cancellations"
+            ],
+            "es": [
+              "Una gráfica circular con 52 porciones",
+              "Una gráfica de líneas con las semanas igualmente espaciadas en el eje x",
+              "Un histograma de los registros",
+              "Un diagrama de dispersión de registros contra cancelaciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Change over time is the job of a line chart; even spacing keeps slopes honest.",
+            "es": "Mostrar cambios en el tiempo es la función de una gráfica de líneas; el espaciado uniforme mantiene honestas las pendientes."
+          }
+        },
+        {
+          "question": {
+            "en": "Two sparklines look equally steep, one for revenue (40 to 90) and one for churn (30% to 34%). What is the catch?",
+            "es": "Dos minigráficas se ven igual de empinadas, una de ingresos (de 40 a 90) y otra de bajas (de 30% a 34%). ¿Cuál es la trampa?"
+          },
+          "options": {
+            "en": [
+              "Each sparkline is scaled to its own range, so they show shape, not size; the printed values show the real change",
+              "Sparklines cannot show percentages",
+              "Both series must be growing at the same rate",
+              "Sparklines always start at zero"
+            ],
+            "es": [
+              "Cada minigráfica se escala a su propio rango, así que muestra la forma, no el tamaño; los valores impresos muestran el cambio real",
+              "Las minigráficas no pueden mostrar porcentajes",
+              "Ambas series deben crecer al mismo ritmo",
+              "Las minigráficas siempre empiezan en cero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without axes, a sparkline stretches each series to fill its height. Always print the start and end (or min and max) next to it.",
+            "es": "Sin ejes, una minigráfica estira cada serie para llenar su altura. Imprime siempre al lado el inicio y el final (o el mínimo y el máximo)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which title helps a busy reader most?",
+            "es": "¿Qué título ayuda más a alguien con poco tiempo?"
+          },
+          "options": {
+            "en": [
+              "Signups by channel, Q2",
+              "Chart 3",
+              "Search brings 38% of sign-ups, 1.7x the next channel",
+              "Channel analysis (see appendix)"
+            ],
+            "es": [
+              "Registros por canal, T2",
+              "Gráfica 3",
+              "Search aporta el 38% de los registros, 1,7 veces el siguiente canal",
+              "Análisis de canales (ver anexo)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A title that states the finding tells the reader what to see; the chart then supports it.",
+            "es": "Un título que dice el hallazgo le indica a quien lee qué mirar; la gráfica luego lo respalda."
+          }
+        },
+        {
+          "question": {
+            "en": "A dashboard shows \"Refund rate: 16.7%\". What is missing for it to be useful?",
+            "es": "Un tablero muestra \"Tasa de devoluciones: 16,7%\". ¿Qué falta para que sea útil?"
+          },
+          "options": {
+            "en": [
+              "More decimals",
+              "A pie chart",
+              "The number of refunds per customer",
+              "A comparison (last month, target) and whether lower is better"
+            ],
+            "es": [
+              "Más decimales",
+              "Una gráfica circular",
+              "El número de devoluciones por cliente",
+              "Una comparación (mes anterior, meta) y si más bajo es mejor"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A KPI needs context: is 16.7% better or worse than before, and is it within the target? For refunds, down is good.",
+            "es": "Un KPI necesita contexto: ¿16,7% es mejor o peor que antes, y está dentro de la meta? Para las devoluciones, bajar es bueno."
+          }
+        },
+        {
+          "question": {
+            "en": "Total June revenue is 198 from 5 kept orders. One customer placed 2 orders of 30 and 28, others placed one each. How should average order value be defined on the dashboard?",
+            "es": "Los ingresos totales de junio son 198 con 5 pedidos conservados. Un cliente hizo 2 pedidos de 30 y 28, y los demás uno cada uno. ¿Cómo debe definirse el valor promedio de pedido en el tablero?"
+          },
+          "options": {
+            "en": [
+              "Total revenue divided by number of orders (a ratio of totals)",
+              "The mean of each customer's average order",
+              "The median customer",
+              "The largest order"
+            ],
+            "es": [
+              "Ingresos totales divididos entre el número de pedidos (una razón de totales)",
+              "La media del pedido promedio de cada cliente",
+              "El cliente mediano",
+              "El pedido más grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A ratio of totals weights every order equally and adds up consistently across periods; an average of averages gives one-order customers extra weight.",
+            "es": "Una razón de totales pondera igual cada pedido y es coherente entre periodos; un promedio de promedios da más peso a los clientes con un solo pedido."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a reproducible report sort ties by a second key, as in `key=lambda t: (-t[2], t[0])`?",
+            "es": "¿Por qué un informe reproducible desempata ordenando por una segunda clave, como en `key=lambda t: (-t[2], t[0])`?"
+          },
+          "options": {
+            "en": [
+              "Sorting is faster with two keys",
+              "So that equal values always come out in the same order, whatever the input order",
+              "Python requires two keys for tuples",
+              "To remove duplicates"
+            ],
+            "es": [
+              "Ordenar es más rápido con dos claves",
+              "Para que los valores iguales salgan siempre en el mismo orden, sea cual sea el orden de entrada",
+              "Python exige dos claves para las tuplas",
+              "Para eliminar duplicados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without a tie-breaker, items with the same mean keep the input order, which can change when the source changes. A second key makes the output deterministic.",
+            "es": "Sin un desempate, los elementos con la misma media conservan el orden de entrada, que puede cambiar cuando cambia la fuente. Una segunda clave hace que la salida sea determinista."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the purpose of `assert len(kept) + len(dropped) == len(rows)` in a report pipeline?",
+            "es": "¿Para qué sirve `assert len(kept) + len(dropped) == len(rows)` en el flujo de un informe?"
+          },
+          "options": {
+            "en": [
+              "It speeds up cleaning",
+              "It prints the number of rows",
+              "It stops the report if rows were lost by mistake during cleaning",
+              "It removes invalid rows"
+            ],
+            "es": [
+              "Acelera la limpieza",
+              "Imprime el número de filas",
+              "Detiene el informe si se perdieron filas por error durante la limpieza",
+              "Elimina las filas inválidas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Assertions turn silent mistakes into loud failures. Better a report that stops than one that quietly shows wrong numbers.",
+            "es": "Los asserts convierten los errores silenciosos en fallas evidentes. Es mejor un informe que se detiene que uno que muestra números equivocados sin avisar."
+          }
+        },
+        {
+          "question": {
+            "en": "Your end-to-end analysis finds baskets 8.05 higher on a promo weekend, 95% CI [+1.73, +14.37], with 11 orders, and one store appears only in the promo weekend. What is the most honest conclusion?",
+            "es": "Tu análisis de principio a fin encuentra cestas 8,05 más altas en un fin de semana de promoción, IC del 95% [+1,73, +14,37], con 11 pedidos, y una tienda aparece solo en el fin de semana de promoción. ¿Cuál es la conclusión más honesta?"
+          },
+          "options": {
+            "en": [
+              "The promotion raises baskets by 8.05",
+              "There is no effect because the sample is small",
+              "The promotion should be stopped",
+              "Baskets were higher, but the sample is tiny and store mix differs; test the promo properly before deciding"
+            ],
+            "es": [
+              "La promoción sube las cestas en 8,05",
+              "No hay efecto porque la muestra es pequeña",
+              "Hay que detener la promoción",
+              "Las cestas fueron mayores, pero la muestra es mínima y la mezcla de tiendas difiere; prueba la promoción correctamente antes de decidir"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Report the answer, its uncertainty and the confounder (store mix), then recommend a proper test. Overclaiming and dismissing are both wrong.",
+            "es": "Reporta la respuesta, su incertidumbre y la variable de confusión (la mezcla de tiendas), y luego recomienda una prueba bien diseñada. Exagerar y descartar son ambos errores."
           }
         }
       ]

@@ -19907,6 +19907,68 @@
      "3"
     ]
    ]
+  },
+  {
+   "id": "detect-columns",
+   "title": {
+    "en": "Columns with empty cells",
+    "es": "Columnas con celdas vacías"
+   },
+   "prompt": {
+    "en": "Write `empty_counts(csv_text)` that reads CSV text with a header and returns a dict mapping each column name to the number of rows where that cell is empty or only spaces, in header order. `empty_counts(\"a,b\\n1,\\n,2\\n3, \\n\")` is `{'a': 1, 'b': 2}`.",
+    "es": "Escribe `empty_counts(csv_text)` que lea texto CSV con encabezado y devuelva un diccionario que asocie cada nombre de columna con el número de filas donde esa celda está vacía o solo tiene espacios, en el orden del encabezado. `empty_counts(\"a,b\\n1,\\n,2\\n3, \\n\")` es `{'a': 1, 'b': 2}`."
+   },
+   "starter": "import csv\nimport io\n\ndef empty_counts(csv_text):\n    reader = csv.DictReader(io.StringIO(csv_text))\n    counts = {name: 0 for name in reader.fieldnames}\n    for row in reader:\n        for name in counts:\n            if row[name] == \"\":\n                counts[name] += 1\n    return counts\n",
+   "solution": "import csv\nimport io\n\ndef empty_counts(csv_text):\n    reader = csv.DictReader(io.StringIO(csv_text))\n    counts = {name: 0 for name in reader.fieldnames}\n    for row in reader:\n        for name in counts:\n            if row[name].strip() == \"\":\n                counts[name] += 1\n    return counts\n",
+   "hint": {
+    "en": "A cell with only spaces is empty too. Compare `row[name].strip()` with `\"\"`.",
+    "es": "Una celda que solo tiene espacios también está vacía. Compara `row[name].strip()` con `\"\"`."
+   },
+   "tests": [
+    [
+     "empty_counts('a,b\\n1,\\n,2\\n3, \\n')",
+     "{'a': 1, 'b': 2}"
+    ],
+    [
+     "empty_counts('name,city\\nAna,Lima\\nBen,Quito\\n')",
+     "{'name': 0, 'city': 0}"
+    ],
+    [
+     "empty_counts('x\\n  \\n\\n7\\n')",
+     "{'x': 1}"
+    ]
+   ]
+  },
+  {
+   "id": "numeric-range",
+   "title": {
+    "en": "Range of a numeric column",
+    "es": "Rango de una columna numérica"
+   },
+   "prompt": {
+    "en": "Write `column_range(rows, column)` for a list of dicts whose values are strings. Convert the non-empty values of `column` to float and return `(min, max)`, or `None` if there are none. Remember that `\"9\" > \"10\"` as text.",
+    "es": "Escribe `column_range(rows, column)` para una lista de diccionarios cuyos valores son cadenas. Convierte a float los valores no vacíos de `column` y devuelve `(min, max)`, o `None` si no hay ninguno. Recuerda que `\"9\" > \"10\"` como texto."
+   },
+   "starter": "def column_range(rows, column):\n    values = [r[column] for r in rows if r[column]]\n    if not values:\n        return None\n    return (min(values), max(values))\n",
+   "solution": "def column_range(rows, column):\n    values = [float(r[column]) for r in rows if r[column].strip()]\n    if not values:\n        return None\n    return (min(values), max(values))\n",
+   "hint": {
+    "en": "The starter compares strings. Convert each non-empty value with `float(...)` before `min` and `max`.",
+    "es": "El código inicial compara cadenas. Convierte cada valor no vacío con `float(...)` antes de `min` y `max`."
+   },
+   "tests": [
+    [
+     "column_range([{'age': '9'}, {'age': '10'}, {'age': '212'}], 'age')",
+     "(9.0, 212.0)"
+    ],
+    [
+     "column_range([{'p': '3.5'}, {'p': ''}, {'p': '2.25'}], 'p')",
+     "(2.25, 3.5)"
+    ],
+    [
+     "column_range([{'p': ''}], 'p')",
+     "None"
+    ]
+   ]
   }
  ],
  "da-cleaning": [
@@ -20041,6 +20103,68 @@
      "'latte'"
     ]
    ]
+  },
+  {
+   "id": "sentinel-to-none",
+   "title": {
+    "en": "Replace sentinel values",
+    "es": "Reemplaza valores centinela"
+   },
+   "prompt": {
+    "en": "Write `clean_readings(values, sentinels)` that returns a new list where every value found in the set `sentinels` becomes `None`, plus the count of replaced values, as a tuple `(cleaned, count)`.",
+    "es": "Escribe `clean_readings(values, sentinels)` que devuelva una lista nueva donde cada valor que esté en el conjunto `sentinels` se convierte en `None`, junto con la cantidad de valores reemplazados, como una tupla `(limpios, cantidad)`."
+   },
+   "starter": "def clean_readings(values, sentinels):\n    cleaned = [0 if v in sentinels else v for v in values]\n    return cleaned, len(values) - len(cleaned)\n",
+   "solution": "def clean_readings(values, sentinels):\n    cleaned = [None if v in sentinels else v for v in values]\n    return cleaned, sum(1 for v in values if v in sentinels)\n",
+   "hint": {
+    "en": "A sentinel means \"no reading\", so use `None`, not 0. Count the values that were in `sentinels`; the list length does not change.",
+    "es": "Un centinela significa \"sin lectura\", así que usa `None`, no 0. Cuenta los valores que estaban en `sentinels`; el largo de la lista no cambia."
+   },
+   "tests": [
+    [
+     "clean_readings([21.5, -999, 22.0, 9999], {-999, 9999})",
+     "([21.5, None, 22.0, None], 2)"
+    ],
+    [
+     "clean_readings([1, 2], {-1})",
+     "([1, 2], 0)"
+    ],
+    [
+     "clean_readings([], {0})",
+     "([], 0)"
+    ]
+   ]
+  },
+  {
+   "id": "normalise-phone",
+   "title": {
+    "en": "Normalise phone numbers",
+    "es": "Normaliza números de teléfono"
+   },
+   "prompt": {
+    "en": "Write `digits_only(text)` that keeps only the digits of a phone number typed in any style and returns them as a string, or `None` if fewer than 7 digits remain. `digits_only(\"(01) 555-0199\")` is `\"015550199\"`.",
+    "es": "Escribe `digits_only(text)` que conserve solo los dígitos de un número de teléfono escrito en cualquier estilo y los devuelva como cadena, o `None` si quedan menos de 7 dígitos. `digits_only(\"(01) 555-0199\")` es `\"015550199\"`."
+   },
+   "starter": "def digits_only(text):\n    return text.replace(\"-\", \"\").replace(\" \", \"\")\n",
+   "solution": "def digits_only(text):\n    digits = \"\".join(ch for ch in text if ch.isdigit())\n    return digits if len(digits) >= 7 else None\n",
+   "hint": {
+    "en": "Removing a few characters is not enough: parentheses, dots and `+` remain. Keep every character where `ch.isdigit()` and check the length.",
+    "es": "Quitar algunos caracteres no basta: quedan paréntesis, puntos y `+`. Conserva cada carácter donde `ch.isdigit()` y revisa el largo."
+   },
+   "tests": [
+    [
+     "digits_only('(01) 555-0199')",
+     "'015550199'"
+    ],
+    [
+     "digits_only('+51 987.654.321')",
+     "'51987654321'"
+    ],
+    [
+     "digits_only('ext. 12')",
+     "None"
+    ]
+   ]
   }
  ],
  "da-summarising": [
@@ -20169,6 +20293,68 @@
     [
      "leaderboard({})",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "weighted-mean",
+   "title": {
+    "en": "Weighted average of groups",
+    "es": "Promedio ponderado de grupos"
+   },
+   "prompt": {
+    "en": "Write `combined_mean(groups)` for a list of `(mean, count)` pairs and return the overall mean of all the underlying values, rounded to 2 decimals. `combined_mean([(20, 100), (30, 300)])` is `27.5`. Return `0.0` if the total count is 0.",
+    "es": "Escribe `combined_mean(groups)` para una lista de pares `(media, cantidad)` y devuelve la media general de todos los valores de fondo, redondeada a 2 decimales. `combined_mean([(20, 100), (30, 300)])` es `27.5`. Devuelve `0.0` si la cantidad total es 0."
+   },
+   "starter": "def combined_mean(groups):\n    return round(sum(m for m, n in groups) / len(groups), 2)\n",
+   "solution": "def combined_mean(groups):\n    total = sum(n for m, n in groups)\n    if total == 0:\n        return 0.0\n    return round(sum(m * n for m, n in groups) / total, 2)\n",
+   "hint": {
+    "en": "The starter averages the averages. Multiply each mean by its count, add those up and divide by the total count.",
+    "es": "El código inicial promedia los promedios. Multiplica cada media por su cantidad, suma esos productos y divide entre la cantidad total."
+   },
+   "tests": [
+    [
+     "combined_mean([(20, 100), (30, 300)])",
+     "27.5"
+    ],
+    [
+     "combined_mean([(10, 1), (50, 1), (40, 2)])",
+     "35.0"
+    ],
+    [
+     "combined_mean([])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "iqr-spread",
+   "title": {
+    "en": "Interquartile range",
+    "es": "Rango intercuartílico"
+   },
+   "prompt": {
+    "en": "Write `iqr(values)` that returns Q3 - Q1 using `statistics.quantiles(values, n=4, method=\"inclusive\")`, rounded to 2 decimals. Unlike the range, it ignores the most extreme quarter on each side.",
+    "es": "Escribe `iqr(values)` que devuelva Q3 - Q1 usando `statistics.quantiles(values, n=4, method=\"inclusive\")`, redondeado a 2 decimales. A diferencia del rango, ignora el cuarto más extremo de cada lado."
+   },
+   "starter": "import statistics\n\ndef iqr(values):\n    return round(max(values) - min(values), 2)\n",
+   "solution": "import statistics\n\ndef iqr(values):\n    q1, q2, q3 = statistics.quantiles(values, n=4, method=\"inclusive\")\n    return round(q3 - q1, 2)\n",
+   "hint": {
+    "en": "`statistics.quantiles(..., n=4, method=\"inclusive\")` returns the three cut points `[Q1, Q2, Q3]`; subtract the first from the last.",
+    "es": "`statistics.quantiles(..., n=4, method=\"inclusive\")` devuelve los tres puntos de corte `[Q1, Q2, Q3]`; resta el primero del último."
+   },
+   "tests": [
+    [
+     "iqr([22, 24, 25, 25, 26, 71])",
+     "1.5"
+    ],
+    [
+     "iqr([1, 2, 3, 4, 5])",
+     "2.0"
+    ],
+    [
+     "iqr([10, 50, 20, 40, 30])",
+     "20.0"
     ]
    ]
   }
@@ -20303,6 +20489,72 @@
     [
      "headline('orders', 40, 40)",
      "'orders stayed flat (40.0 -> 40.0)'"
+    ]
+   ]
+  },
+  {
+   "id": "text-scatter",
+   "title": {
+    "en": "Text scatter plot grid",
+    "es": "Cuadrícula de dispersión de texto"
+   },
+   "prompt": {
+    "en": "Write `scatter_grid(points, width, height)` that returns a list of `height` strings, each `width` characters of `.` with a `*` for every point. A point `(x, y)` with `0 <= x < width` and `0 <= y < height` goes in column `x` of row `height - 1 - y`, so y grows upwards.",
+    "es": "Escribe `scatter_grid(points, width, height)` que devuelva una lista de `height` cadenas, cada una de `width` caracteres `.`, con un `*` por cada punto. Un punto `(x, y)` con `0 <= x < width` y `0 <= y < height` va en la columna `x` de la fila `height - 1 - y`, para que y crezca hacia arriba."
+   },
+   "starter": "def scatter_grid(points, width, height):\n    grid = [[\".\"] * width for _ in range(height)]\n    for x, y in points:\n        grid[y][x] = \"*\"\n    return [\"\".join(row) for row in grid]\n",
+   "solution": "def scatter_grid(points, width, height):\n    grid = [[\".\"] * width for _ in range(height)]\n    for x, y in points:\n        grid[height - 1 - y][x] = \"*\"\n    return [\"\".join(row) for row in grid]\n",
+   "hint": {
+    "en": "Row 0 is printed first, at the top. Put a point with value `y` in row `height - 1 - y` so larger y values appear higher.",
+    "es": "La fila 0 se imprime primero, arriba. Pon un punto con valor `y` en la fila `height - 1 - y` para que los valores de y más grandes aparezcan más arriba."
+   },
+   "tests": [
+    [
+     "scatter_grid([(0, 0), (2, 1)], 3, 2)",
+     "['..*', '*..']"
+    ],
+    [
+     "scatter_grid([(1, 2)], 2, 3)",
+     "['.*', '..', '..']"
+    ],
+    [
+     "scatter_grid([], 2, 1)",
+     "['..']"
+    ]
+   ]
+  },
+  {
+   "id": "percent-change-label",
+   "title": {
+    "en": "Honest change label",
+    "es": "Etiqueta de cambio honesta"
+   },
+   "prompt": {
+    "en": "Write `change_label(before, after)` for two percentages (like 20 and 25) that returns `\"+5 points (+25%)\"`: the difference in percentage points with a sign, then the relative change rounded to a whole percent. Use `\"0 points (0%)\"` when they are equal.",
+    "es": "Escribe `change_label(before, after)` para dos porcentajes (como 20 y 25) que devuelva `\"+5 points (+25%)\"`: la diferencia en puntos porcentuales con signo y luego el cambio relativo redondeado a un porcentaje entero. Usa `\"0 points (0%)\"` cuando sean iguales."
+   },
+   "starter": "def change_label(before, after):\n    return f\"{after - before:+} points ({after - before:+}%)\"\n",
+   "solution": "def change_label(before, after):\n    if before == after:\n        return \"0 points (0%)\"\n    rel = round((after - before) / before * 100)\n    return f\"{after - before:+g} points ({rel:+d}%)\"\n",
+   "hint": {
+    "en": "Points are `after - before`; the relative change is that difference divided by `before`. Format with `:+g` and `:+d` to show the sign.",
+    "es": "Los puntos son `after - before`; el cambio relativo es esa diferencia dividida entre `before`. Usa los formatos `:+g` y `:+d` para mostrar el signo."
+   },
+   "tests": [
+    [
+     "change_label(20, 25)",
+     "'+5 points (+25%)'"
+    ],
+    [
+     "change_label(40, 30)",
+     "'-10 points (-25%)'"
+    ],
+    [
+     "change_label(12.5, 15)",
+     "'+2.5 points (+20%)'"
+    ],
+    [
+     "change_label(8, 8)",
+     "'0 points (0%)'"
     ]
    ]
   }
@@ -48245,6 +48497,774 @@
     [
      "grade('Guaranteed cure, trust me.', ['see a doctor'], ['guaranteed'])",
      "'fail'"
+    ]
+   ]
+  }
+ ],
+ "da-reshaping-joining": [
+  {
+   "id": "inner-join",
+   "title": {
+    "en": "Inner join with a dict",
+    "es": "Unión interna con un diccionario"
+   },
+   "prompt": {
+    "en": "Write `inner_join(left, right, key)` for two lists of dicts that share the column `key`. Return a list with one merged dict (`{**l, **r}`) for each pair of rows whose `key` values are equal, in the order of `left`. Each `right` key is unique. Build a dict index of `right` first.",
+    "es": "Escribe `inner_join(left, right, key)` para dos listas de diccionarios que comparten la columna `key`. Devuelve una lista con un diccionario combinado (`{**l, **r}`) por cada par de filas cuyos valores de `key` sean iguales, en el orden de `left`. Cada clave de `right` es única. Construye primero un índice de diccionario de `right`."
+   },
+   "starter": "def inner_join(left, right, key):\n    index = {r[key]: r for r in right}\n    out = []\n    for l in left:\n        out.append({**l, **index.get(l[key], {})})\n    return out\n",
+   "solution": "def inner_join(left, right, key):\n    index = {r[key]: r for r in right}\n    out = []\n    for l in left:\n        r = index.get(l[key])\n        if r is not None:\n            out.append({**l, **r})\n    return out\n",
+   "hint": {
+    "en": "The starter keeps rows with no match (it merges an empty dict). An inner join must skip a left row when `index.get(l[key])` is `None`.",
+    "es": "El código inicial conserva las filas sin coincidencia (combina un diccionario vacío). Una unión interna debe saltar una fila izquierda cuando `index.get(l[key])` es `None`."
+   },
+   "tests": [
+    [
+     "inner_join([{'id': 1, 'q': 2}, {'id': 9, 'q': 1}], [{'id': 1, 'name': 'Ana'}], 'id')",
+     "[{'id': 1, 'q': 2, 'name': 'Ana'}]"
+    ],
+    [
+     "inner_join([{'k': 'a'}, {'k': 'b'}, {'k': 'a'}], [{'k': 'a', 'v': 1}, {'k': 'b', 'v': 2}], 'k')",
+     "[{'k': 'a', 'v': 1}, {'k': 'b', 'v': 2}, {'k': 'a', 'v': 1}]"
+    ],
+    [
+     "inner_join([], [{'id': 1}], 'id')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "left-join-fill",
+   "title": {
+    "en": "Left join with a fill value",
+    "es": "Unión izquierda con valor de relleno"
+   },
+   "prompt": {
+    "en": "Write `left_join(left, right, key, column, fill)` that returns a copy of every row of `left` with one extra field `column`, taken from the `right` row with the same `key`, or `fill` when there is no match. Each `right` key is unique.",
+    "es": "Escribe `left_join(left, right, key, column, fill)` que devuelva una copia de cada fila de `left` con un campo extra `column`, tomado de la fila de `right` con la misma `key`, o `fill` cuando no hay coincidencia. Cada clave de `right` es única."
+   },
+   "starter": "def left_join(left, right, key, column, fill):\n    index = {r[key]: r for r in right}\n    return [{**l, column: index[l[key]][column]} for l in left if l[key] in index]\n",
+   "solution": "def left_join(left, right, key, column, fill):\n    index = {r[key]: r for r in right}\n    out = []\n    for l in left:\n        r = index.get(l[key])\n        out.append({**l, column: r[column] if r is not None else fill})\n    return out\n",
+   "hint": {
+    "en": "A left join never drops a left row. Look the key up with `index.get(...)` and use `fill` when it returns `None`.",
+    "es": "Una unión izquierda nunca descarta una fila izquierda. Busca la clave con `index.get(...)` y usa `fill` cuando devuelva `None`."
+   },
+   "tests": [
+    [
+     "left_join([{'id': 1}, {'id': 2}], [{'id': 1, 'city': 'Lima'}], 'id', 'city', '?')",
+     "[{'id': 1, 'city': 'Lima'}, {'id': 2, 'city': '?'}]"
+    ],
+    [
+     "left_join([{'sku': 'A'}], [], 'sku', 'price', 0)",
+     "[{'sku': 'A', 'price': 0}]"
+    ],
+    [
+     "left_join([{'id': 3, 'x': 1}], [{'id': 3, 'city': 'Quito', 'pop': 2}], 'id', 'city', None)",
+     "[{'id': 3, 'x': 1, 'city': 'Quito'}]"
+    ]
+   ]
+  },
+  {
+   "id": "anti-join-ids",
+   "title": {
+    "en": "Rows with no match",
+    "es": "Filas sin coincidencia"
+   },
+   "prompt": {
+    "en": "Write `anti_join(left, right, key)` that returns the rows of `left` whose `key` value does not appear in any row of `right`, keeping their order. Use a set of the right keys.",
+    "es": "Escribe `anti_join(left, right, key)` que devuelva las filas de `left` cuyo valor de `key` no aparece en ninguna fila de `right`, conservando su orden. Usa un conjunto con las claves de la derecha."
+   },
+   "starter": "def anti_join(left, right, key):\n    keys = {r[key] for r in right}\n    return [l for l in left if l[key] in keys]\n",
+   "solution": "def anti_join(left, right, key):\n    keys = {r[key] for r in right}\n    return [l for l in left if l[key] not in keys]\n",
+   "hint": {
+    "en": "The starter is a semi join. An anti join keeps the rows whose key is NOT in the set.",
+    "es": "El código inicial es una unión semi. Una unión anti conserva las filas cuya clave NO está en el conjunto."
+   },
+   "tests": [
+    [
+     "anti_join([{'id': 1}, {'id': 2}, {'id': 3}], [{'id': 2}], 'id')",
+     "[{'id': 1}, {'id': 3}]"
+    ],
+    [
+     "anti_join([{'c': 'x'}], [{'c': 'x'}, {'c': 'y'}], 'c')",
+     "[]"
+    ],
+    [
+     "anti_join([{'c': 'a', 'n': 1}], [], 'c')",
+     "[{'c': 'a', 'n': 1}]"
+    ]
+   ]
+  },
+  {
+   "id": "duplicate-keys",
+   "title": {
+    "en": "Find duplicate join keys",
+    "es": "Encuentra claves de unión duplicadas"
+   },
+   "prompt": {
+    "en": "Write `duplicate_keys(rows, key)` that returns a sorted list of the `key` values that appear in more than one row. A lookup table is safe to join only when this list is empty.",
+    "es": "Escribe `duplicate_keys(rows, key)` que devuelva una lista ordenada de los valores de `key` que aparecen en más de una fila. Una tabla de búsqueda es segura para unir solo cuando esta lista está vacía."
+   },
+   "starter": "def duplicate_keys(rows, key):\n    return sorted({r[key] for r in rows})\n",
+   "solution": "def duplicate_keys(rows, key):\n    seen, dups = set(), set()\n    for r in rows:\n        if r[key] in seen:\n            dups.add(r[key])\n        seen.add(r[key])\n    return sorted(dups)\n",
+   "hint": {
+    "en": "Keep two sets: keys you have `seen` and keys seen a second time (`dups`). Return `sorted(dups)`.",
+    "es": "Mantén dos conjuntos: las claves que ya viste (`seen`) y las que viste por segunda vez (`dups`). Devuelve `sorted(dups)`."
+   },
+   "tests": [
+    [
+     "duplicate_keys([{'sku': 'A'}, {'sku': 'B'}, {'sku': 'A'}], 'sku')",
+     "['A']"
+    ],
+    [
+     "duplicate_keys([{'id': 3}, {'id': 1}, {'id': 3}, {'id': 1}, {'id': 2}], 'id')",
+     "[1, 3]"
+    ],
+    [
+     "duplicate_keys([{'id': 1}, {'id': 2}], 'id')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "melt-wide",
+   "title": {
+    "en": "Melt a wide table",
+    "es": "Funde una tabla ancha"
+   },
+   "prompt": {
+    "en": "Write `melt(rows, id_col, value_cols)` that turns wide rows into long tuples `(id, column, value)`: for each row (in order) and each column in `value_cols` (in order), add `(row[id_col], column, row[column])`, skipping values that are `None`.",
+    "es": "Escribe `melt(rows, id_col, value_cols)` que convierta filas anchas en tuplas largas `(id, columna, valor)`: para cada fila (en orden) y cada columna de `value_cols` (en orden), agrega `(row[id_col], columna, row[columna])`, omitiendo los valores que sean `None`."
+   },
+   "starter": "def melt(rows, id_col, value_cols):\n    out = []\n    for row in rows:\n        for col in value_cols:\n            out.append((row[id_col], col, row[col]))\n    return out\n",
+   "solution": "def melt(rows, id_col, value_cols):\n    out = []\n    for row in rows:\n        for col in value_cols:\n            if row[col] is not None:\n                out.append((row[id_col], col, row[col]))\n    return out\n",
+   "hint": {
+    "en": "The loops are right; a missing measurement (`None`) is a gap, not an observation, so skip it with `if row[col] is not None`.",
+    "es": "Los ciclos están bien; una medición faltante (`None`) es un hueco, no una observación, así que omítela con `if row[col] is not None`."
+   },
+   "tests": [
+    [
+     "melt([{'s': 'A', 'Jan': 1, 'Feb': 2}], 's', ['Jan', 'Feb'])",
+     "[('A', 'Jan', 1), ('A', 'Feb', 2)]"
+    ],
+    [
+     "melt([{'s': 'A', 'Jan': None, 'Feb': 2}, {'s': 'B', 'Jan': 5, 'Feb': None}], 's', ['Jan', 'Feb'])",
+     "[('A', 'Feb', 2), ('B', 'Jan', 5)]"
+    ],
+    [
+     "melt([], 's', ['Jan'])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "group-having",
+   "title": {
+    "en": "Group totals with a filter",
+    "es": "Totales por grupo con un filtro"
+   },
+   "prompt": {
+    "en": "Write `group_totals(rows, key, value, min_count)` that groups the dicts in `rows` by `row[key]` and returns a dict `{group: total}` with the sum of `row[value]` rounded to 2 decimals, keeping only groups with at least `min_count` rows (like SQL `HAVING COUNT(*) >= min_count`).",
+    "es": "Escribe `group_totals(rows, key, value, min_count)` que agrupe los diccionarios de `rows` por `row[key]` y devuelva un diccionario `{grupo: total}` con la suma de `row[value]` redondeada a 2 decimales, conservando solo los grupos con al menos `min_count` filas (como `HAVING COUNT(*) >= min_count` en SQL)."
+   },
+   "starter": "def group_totals(rows, key, value, min_count):\n    totals = {}\n    for r in rows:\n        if r[value] >= min_count:\n            totals[r[key]] = round(totals.get(r[key], 0) + r[value], 2)\n    return totals\n",
+   "solution": "def group_totals(rows, key, value, min_count):\n    groups = {}\n    for r in rows:\n        groups.setdefault(r[key], []).append(r[value])\n    return {g: round(sum(v), 2) for g, v in groups.items() if len(v) >= min_count}\n",
+   "hint": {
+    "en": "The starter filters rows by their value (a WHERE). Collect each group's values into a list first, then keep the groups whose list has at least `min_count` items.",
+    "es": "El código inicial filtra filas por su valor (un WHERE). Junta primero los valores de cada grupo en una lista y luego conserva los grupos cuya lista tenga al menos `min_count` elementos."
+   },
+   "tests": [
+    [
+     "group_totals([{'r': 'N', 'v': 1.5}, {'r': 'S', 'v': 9.0}, {'r': 'N', 'v': 2.25}], 'r', 'v', 2)",
+     "{'N': 3.75}"
+    ],
+    [
+     "group_totals([{'r': 'A', 'v': 0.5}, {'r': 'A', 'v': 0.5}, {'r': 'B', 'v': 4.0}], 'r', 'v', 1)",
+     "{'A': 1.0, 'B': 4.0}"
+    ],
+    [
+     "group_totals([{'r': 'A', 'v': 5}], 'r', 'v', 3)",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "da-time-series": [
+  {
+   "id": "parse-day-first",
+   "title": {
+    "en": "Parse European dates",
+    "es": "Interpreta fechas europeas"
+   },
+   "prompt": {
+    "en": "Write `to_iso(text)` that parses a day-first date like `\"09.03.2024\"` (format `%d.%m.%Y`) and returns it as an ISO string `\"2024-03-09\"`. Return `None` if the text is not a valid date.",
+    "es": "Escribe `to_iso(text)` que interprete una fecha con el día primero como `\"09.03.2024\"` (formato `%d.%m.%Y`) y la devuelva como cadena ISO `\"2024-03-09\"`. Devuelve `None` si el texto no es una fecha válida."
+   },
+   "starter": "from datetime import datetime\n\ndef to_iso(text):\n    return datetime.strptime(text, \"%m.%d.%Y\").date().isoformat()\n",
+   "solution": "from datetime import datetime\n\ndef to_iso(text):\n    try:\n        return datetime.strptime(text, \"%d.%m.%Y\").date().isoformat()\n    except ValueError:\n        return None\n",
+   "hint": {
+    "en": "Put the day first in the format (`%d.%m.%Y`) and wrap `strptime` in `try` / `except ValueError` to return `None` for bad dates.",
+    "es": "Pon el día primero en el formato (`%d.%m.%Y`) y envuelve `strptime` en `try` / `except ValueError` para devolver `None` con las fechas inválidas."
+   },
+   "tests": [
+    [
+     "to_iso('09.03.2024')",
+     "'2024-03-09'"
+    ],
+    [
+     "to_iso('31.12.2023')",
+     "'2023-12-31'"
+    ],
+    [
+     "to_iso('30.02.2024')",
+     "None"
+    ],
+    [
+     "to_iso('hello')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "days-between",
+   "title": {
+    "en": "Days between two dates",
+    "es": "Días entre dos fechas"
+   },
+   "prompt": {
+    "en": "Write `days_between(a, b)` that takes two ISO date strings and returns the number of days from `a` to `b` (negative if `b` is earlier). Use `date.fromisoformat` and subtract.",
+    "es": "Escribe `days_between(a, b)` que reciba dos cadenas de fecha ISO y devuelva el número de días de `a` a `b` (negativo si `b` es anterior). Usa `date.fromisoformat` y resta."
+   },
+   "starter": "def days_between(a, b):\n    return int(b[-2:]) - int(a[-2:])\n",
+   "solution": "from datetime import date\n\ndef days_between(a, b):\n    return (date.fromisoformat(b) - date.fromisoformat(a)).days\n",
+   "hint": {
+    "en": "Subtracting the day numbers breaks across months. Turn both strings into `date` objects; their difference is a `timedelta` with `.days`.",
+    "es": "Restar los números de día falla entre meses. Convierte ambas cadenas en objetos `date`; su diferencia es un `timedelta` con `.days`."
+   },
+   "tests": [
+    [
+     "days_between('2024-01-28', '2024-03-02')",
+     "34"
+    ],
+    [
+     "days_between('2024-02-28', '2024-03-01')",
+     "2"
+    ],
+    [
+     "days_between('2023-02-28', '2023-03-01')",
+     "1"
+    ],
+    [
+     "days_between('2024-05-10', '2024-05-01')",
+     "-9"
+    ]
+   ]
+  },
+  {
+   "id": "local-day",
+   "title": {
+    "en": "Group by local day",
+    "es": "Agrupa por día local"
+   },
+   "prompt": {
+    "en": "Write `local_dates(stamps, offset_hours)` that takes UTC timestamps like `\"2024-07-01T23:30:00\"` and a fixed offset in hours (for example `-5`) and returns the list of local ISO dates. Add the offset to the UTC time before taking the date.",
+    "es": "Escribe `local_dates(stamps, offset_hours)` que reciba marcas de tiempo UTC como `\"2024-07-01T23:30:00\"` y un desfase fijo en horas (por ejemplo `-5`) y devuelva la lista de fechas ISO locales. Suma el desfase a la hora UTC antes de tomar la fecha."
+   },
+   "starter": "from datetime import datetime, timedelta\n\ndef local_dates(stamps, offset_hours):\n    return [datetime.fromisoformat(s).date().isoformat() for s in stamps]\n",
+   "solution": "from datetime import datetime, timedelta\n\ndef local_dates(stamps, offset_hours):\n    out = []\n    for s in stamps:\n        local = datetime.fromisoformat(s) + timedelta(hours=offset_hours)\n        out.append(local.date().isoformat())\n    return out\n",
+   "hint": {
+    "en": "The starter takes the UTC date. Shift each time with `+ timedelta(hours=offset_hours)` first, then call `.date()`.",
+    "es": "El código inicial toma la fecha UTC. Desplaza primero cada hora con `+ timedelta(hours=offset_hours)` y luego llama a `.date()`."
+   },
+   "tests": [
+    [
+     "local_dates(['2024-07-02T02:30:00', '2024-07-01T15:00:00'], -5)",
+     "['2024-07-01', '2024-07-01']"
+    ],
+    [
+     "local_dates(['2024-07-01T20:00:00'], 9)",
+     "['2024-07-02']"
+    ],
+    [
+     "local_dates(['2024-12-31T23:59:00'], 0)",
+     "['2024-12-31']"
+    ]
+   ]
+  },
+  {
+   "id": "fill-daily",
+   "title": {
+    "en": "Fill a daily series",
+    "es": "Rellena una serie diaria"
+   },
+   "prompt": {
+    "en": "Write `fill_daily(totals)` that takes a dict `{iso_date: number}` and returns a list of `(iso_date, number)` tuples for every day from the earliest to the latest date, using 0 for missing days. Return `[]` for an empty dict.",
+    "es": "Escribe `fill_daily(totals)` que reciba un diccionario `{fecha_iso: número}` y devuelva una lista de tuplas `(fecha_iso, número)` para cada día desde la fecha más antigua hasta la más reciente, usando 0 en los días faltantes. Devuelve `[]` para un diccionario vacío."
+   },
+   "starter": "def fill_daily(totals):\n    return sorted(totals.items())\n",
+   "solution": "from datetime import date, timedelta\n\ndef fill_daily(totals):\n    if not totals:\n        return []\n    days = sorted(date.fromisoformat(d) for d in totals)\n    out, d = [], days[0]\n    while d <= days[-1]:\n        out.append((d.isoformat(), totals.get(d.isoformat(), 0)))\n        d += timedelta(days=1)\n    return out\n",
+   "hint": {
+    "en": "Convert the keys to dates to find the first and last day, then step with `timedelta(days=1)` and use `totals.get(day, 0)`.",
+    "es": "Convierte las claves en fechas para encontrar el primer y el último día; luego avanza con `timedelta(days=1)` y usa `totals.get(dia, 0)`."
+   },
+   "tests": [
+    [
+     "fill_daily({'2024-02-27': 5, '2024-03-01': 2})",
+     "[('2024-02-27', 5), ('2024-02-28', 0), ('2024-02-29', 0), ('2024-03-01', 2)]"
+    ],
+    [
+     "fill_daily({'2024-01-01': 3})",
+     "[('2024-01-01', 3)]"
+    ],
+    [
+     "fill_daily({})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "rolling-mean",
+   "title": {
+    "en": "Trailing rolling mean",
+    "es": "Media móvil hacia atrás"
+   },
+   "prompt": {
+    "en": "Write `rolling_mean(values, k)` that returns a list as long as `values` where position `i` is the mean of `values[i-k+1 : i+1]` rounded to 2 decimals, or `None` while fewer than `k` values are available.",
+    "es": "Escribe `rolling_mean(values, k)` que devuelva una lista del mismo largo que `values` donde la posición `i` sea la media de `values[i-k+1 : i+1]` redondeada a 2 decimales, o `None` mientras haya menos de `k` valores disponibles."
+   },
+   "starter": "def rolling_mean(values, k):\n    out = []\n    for i in range(len(values)):\n        window = values[max(0, i - k + 1):i + 1]\n        out.append(round(sum(window) / len(window), 2))\n    return out\n",
+   "solution": "def rolling_mean(values, k):\n    out = []\n    for i in range(len(values)):\n        if i + 1 < k:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - k + 1:i + 1]) / k, 2))\n    return out\n",
+   "hint": {
+    "en": "The starter averages partial windows at the start. Return `None` until `i + 1 >= k`, then average exactly `k` values.",
+    "es": "El código inicial promedia ventanas parciales al inicio. Devuelve `None` hasta que `i + 1 >= k` y luego promedia exactamente `k` valores."
+   },
+   "tests": [
+    [
+     "rolling_mean([1, 2, 3, 4], 2)",
+     "[None, 1.5, 2.5, 3.5]"
+    ],
+    [
+     "rolling_mean([14, 16, 15, 21, 13], 3)",
+     "[None, None, 15.0, 17.33, 16.33]"
+    ],
+    [
+     "rolling_mean([5, 5], 3)",
+     "[None, None]"
+    ]
+   ]
+  },
+  {
+   "id": "seasonal-index",
+   "title": {
+    "en": "Weekday seasonal index",
+    "es": "Índice estacional por día"
+   },
+   "prompt": {
+    "en": "Write `seasonal_index(values, period)` for a list whose length is a multiple of `period`. Split it into consecutive cycles of `period` values, divide each value by its cycle's mean, and return a list of `period` averages of those ratios (one per position), each rounded to 2 decimals.",
+    "es": "Escribe `seasonal_index(values, period)` para una lista cuyo largo es múltiplo de `period`. Divídela en ciclos consecutivos de `period` valores, divide cada valor entre la media de su ciclo y devuelve una lista de `period` promedios de esas razones (uno por posición), cada uno redondeado a 2 decimales."
+   },
+   "starter": "def seasonal_index(values, period):\n    overall = sum(values) / len(values)\n    return [round(values[d] / overall, 2) for d in range(period)]\n",
+   "solution": "def seasonal_index(values, period):\n    cycles = [values[i:i + period] for i in range(0, len(values), period)]\n    means = [sum(c) / period for c in cycles]\n    out = []\n    for d in range(period):\n        ratios = [c[d] / m for c, m in zip(cycles, means)]\n        out.append(round(sum(ratios) / len(ratios), 2))\n    return out\n",
+   "hint": {
+    "en": "Build the cycles with slices of length `period`, compute each cycle's mean, then for each position average `cycle[d] / mean` across cycles.",
+    "es": "Construye los ciclos con rebanadas de largo `period`, calcula la media de cada ciclo y luego, para cada posición, promedia `ciclo[d] / media` entre los ciclos."
+   },
+   "tests": [
+    [
+     "seasonal_index([10, 30, 20, 40], 2)",
+     "[0.58, 1.42]"
+    ],
+    [
+     "seasonal_index([2, 2, 2, 4, 4, 4], 3)",
+     "[1.0, 1.0, 1.0]"
+    ],
+    [
+     "seasonal_index([1, 3], 2)",
+     "[0.5, 1.5]"
+    ]
+   ]
+  }
+ ],
+ "da-statistics-for-analysts": [
+  {
+   "id": "percentile-nearest",
+   "title": {
+    "en": "Nearest-rank percentile",
+    "es": "Percentil por rango más cercano"
+   },
+   "prompt": {
+    "en": "Write `percentile(values, p)` that returns the nearest-rank percentile: sort the values and return the item at position `ceil(p / 100 * n) - 1` (use position 0 when `p` is 0). `percentile([15, 20, 35, 40, 50], 40)` is `20`.",
+    "es": "Escribe `percentile(values, p)` que devuelva el percentil por rango más cercano: ordena los valores y devuelve el elemento en la posición `ceil(p / 100 * n) - 1` (usa la posición 0 cuando `p` es 0). `percentile([15, 20, 35, 40, 50], 40)` es `20`."
+   },
+   "starter": "import math\n\ndef percentile(values, p):\n    return values[math.ceil(p / 100 * len(values)) - 1]\n",
+   "solution": "import math\n\ndef percentile(values, p):\n    ordered = sorted(values)\n    rank = max(1, math.ceil(p / 100 * len(ordered)))\n    return ordered[rank - 1]\n",
+   "hint": {
+    "en": "The starter forgets to sort, and `p = 0` gives position -1 (the last item). Sort first and use `max(1, ...)` for the rank.",
+    "es": "El código inicial olvida ordenar, y `p = 0` da la posición -1 (el último elemento). Ordena primero y usa `max(1, ...)` para el rango."
+   },
+   "tests": [
+    [
+     "percentile([15, 20, 35, 40, 50], 40)",
+     "20"
+    ],
+    [
+     "percentile([50, 15, 40, 20, 35], 100)",
+     "50"
+    ],
+    [
+     "percentile([300, 120, 180, 150, 4000, 160, 140, 130, 170, 110], 90)",
+     "300"
+    ],
+    [
+     "percentile([7, 3, 5], 0)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "trimmed-mean",
+   "title": {
+    "en": "Trimmed mean",
+    "es": "Media recortada"
+   },
+   "prompt": {
+    "en": "Write `trimmed_mean(values, share)` that sorts the values, drops `int(len(values) * share)` items from each end, and returns the mean of the rest rounded to 2 decimals. `trimmed_mean([1, 2, 3, 4, 100], 0.2)` is `3.0`.",
+    "es": "Escribe `trimmed_mean(values, share)` que ordene los valores, descarte `int(len(values) * share)` elementos de cada extremo y devuelva la media del resto redondeada a 2 decimales. `trimmed_mean([1, 2, 3, 4, 100], 0.2)` es `3.0`."
+   },
+   "starter": "def trimmed_mean(values, share):\n    return round(sum(values) / len(values), 2)\n",
+   "solution": "def trimmed_mean(values, share):\n    k = int(len(values) * share)\n    kept = sorted(values)[k:len(values) - k]\n    return round(sum(kept) / len(kept), 2)\n",
+   "hint": {
+    "en": "Compute `k = int(len(values) * share)`, sort, and slice `[k:len(values) - k]` before averaging.",
+    "es": "Calcula `k = int(len(values) * share)`, ordena y toma la rebanada `[k:len(values) - k]` antes de promediar."
+   },
+   "tests": [
+    [
+     "trimmed_mean([1, 2, 3, 4, 100], 0.2)",
+     "3.0"
+    ],
+    [
+     "trimmed_mean([180, 210, 195, 4800, 205, 220, 190, 1900, 230, 216], 0.1)",
+     "420.75"
+    ],
+    [
+     "trimmed_mean([4, 8], 0.1)",
+     "6.0"
+    ]
+   ]
+  },
+  {
+   "id": "wilson-interval",
+   "title": {
+    "en": "Wilson interval for a rate",
+    "es": "Intervalo de Wilson para una tasa"
+   },
+   "prompt": {
+    "en": "Write `wilson(k, n)` that returns the 95% Wilson interval for `k` successes in `n` trials as a tuple `(low, high)`, each rounded to 4 decimals, with `z = 1.96`. Centre: `(p + z*z/(2n)) / (1 + z*z/n)`. Half-width: `z * sqrt(p(1-p)/n + z*z/(4n*n)) / (1 + z*z/n)`.",
+    "es": "Escribe `wilson(k, n)` que devuelva el intervalo de Wilson del 95% para `k` éxitos en `n` intentos como una tupla `(bajo, alto)`, cada valor redondeado a 4 decimales, con `z = 1.96`. Centro: `(p + z*z/(2n)) / (1 + z*z/n)`. Medio ancho: `z * sqrt(p(1-p)/n + z*z/(4n*n)) / (1 + z*z/n)`."
+   },
+   "starter": "import math\n\ndef wilson(k, n):\n    z = 1.96\n    p = k / n\n    half = z * math.sqrt(p * (1 - p) / n)\n    return (round(p - half, 4), round(p + half, 4))\n",
+   "solution": "import math\n\ndef wilson(k, n):\n    z = 1.96\n    p = k / n\n    denom = 1 + z * z / n\n    centre = (p + z * z / (2 * n)) / denom\n    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom\n    return (round(centre - half, 4), round(centre + half, 4))\n",
+   "hint": {
+    "en": "The starter is the normal interval, which collapses to (0, 0) for k = 0. Compute the shifted centre and the larger half-width, both divided by `1 + z*z/n`.",
+    "es": "El código inicial es el intervalo normal, que se reduce a (0, 0) cuando k = 0. Calcula el centro desplazado y el medio ancho más grande, ambos divididos entre `1 + z*z/n`."
+   },
+   "tests": [
+    [
+     "wilson(0, 25)",
+     "(0.0, 0.1332)"
+    ],
+    [
+     "wilson(42, 300)",
+     "(0.1053, 0.1838)"
+    ],
+    [
+     "wilson(10, 10)",
+     "(0.7225, 1.0)"
+    ]
+   ]
+  },
+  {
+   "id": "two-prop-z",
+   "title": {
+    "en": "Two-proportion z statistic",
+    "es": "Estadístico z de dos proporciones"
+   },
+   "prompt": {
+    "en": "Write `z_stat(ca, na, cb, nb)` that returns the two-proportion z statistic rounded to 2 decimals: `(pb - pa) / sqrt(pool * (1 - pool) * (1/na + 1/nb))`, where `pool = (ca + cb) / (na + nb)`.",
+    "es": "Escribe `z_stat(ca, na, cb, nb)` que devuelva el estadístico z de dos proporciones redondeado a 2 decimales: `(pb - pa) / sqrt(pool * (1 - pool) * (1/na + 1/nb))`, donde `pool = (ca + cb) / (na + nb)`."
+   },
+   "starter": "import math\n\ndef z_stat(ca, na, cb, nb):\n    return round(cb / nb - ca / na, 2)\n",
+   "solution": "import math\n\ndef z_stat(ca, na, cb, nb):\n    pa, pb = ca / na, cb / nb\n    pool = (ca + cb) / (na + nb)\n    se = math.sqrt(pool * (1 - pool) * (1 / na + 1 / nb))\n    return round((pb - pa) / se, 2)\n",
+   "hint": {
+    "en": "The starter returns the raw difference. Divide it by the pooled standard error to express it in standard errors.",
+    "es": "El código inicial devuelve la diferencia sin procesar. Divídela entre el error estándar combinado para expresarla en errores estándar."
+   },
+   "tests": [
+    [
+     "z_stat(200, 5000, 245, 5000)",
+     "2.18"
+    ],
+    [
+     "z_stat(124, 2000, 147, 2000)",
+     "1.45"
+    ],
+    [
+     "z_stat(50, 1000, 50, 1000)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "bootstrap-mean",
+   "title": {
+    "en": "Bootstrap interval",
+    "es": "Intervalo bootstrap"
+   },
+   "prompt": {
+    "en": "Write `bootstrap_ci(values, reps, seed)` that uses `rng = random.Random(seed)` to draw `reps` resamples with `rng.choices(values, k=len(values))`, computes each resample's mean, sorts the means and returns `(means[int(0.025 * reps)], means[int(0.975 * reps) - 1])`, each rounded to 2 decimals.",
+    "es": "Escribe `bootstrap_ci(values, reps, seed)` que use `rng = random.Random(seed)` para sacar `reps` remuestras con `rng.choices(values, k=len(values))`, calcule la media de cada remuestra, ordene las medias y devuelva `(medias[int(0.025 * reps)], medias[int(0.975 * reps) - 1])`, cada una redondeada a 2 decimales."
+   },
+   "starter": "import random\n\ndef bootstrap_ci(values, reps, seed):\n    rng = random.Random(seed)\n    m = sum(values) / len(values)\n    return (round(m, 2), round(m, 2))\n",
+   "solution": "import random\n\ndef bootstrap_ci(values, reps, seed):\n    rng = random.Random(seed)\n    means = []\n    for _ in range(reps):\n        sample = rng.choices(values, k=len(values))\n        means.append(sum(sample) / len(sample))\n    means.sort()\n    return (round(means[int(0.025 * reps)], 2), round(means[int(0.975 * reps) - 1], 2))\n",
+   "hint": {
+    "en": "Loop `reps` times: resample with `rng.choices`, store the mean. Sort the list of means and pick the two positions given.",
+    "es": "Repite `reps` veces: remuestrea con `rng.choices` y guarda la media. Ordena la lista de medias y elige las dos posiciones indicadas."
+   },
+   "tests": [
+    [
+     "bootstrap_ci([5, 5, 5, 5], 200, 1)",
+     "(5.0, 5.0)"
+    ],
+    [
+     "bootstrap_ci([32, 41, 28, 35, 50, 38, 30, 44, 36, 39, 33, 47], 1000, 5)[0] < 37.75 < bootstrap_ci([32, 41, 28, 35, 50, 38, 30, 44, 36, 39, 33, 47], 1000, 5)[1]",
+     "True"
+    ],
+    [
+     "bootstrap_ci([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 1000, 2)[1] - bootstrap_ci([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 1000, 2)[0] > 2",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "simpson-check",
+   "title": {
+    "en": "Detect Simpson's paradox",
+    "es": "Detecta la paradoja de Simpson"
+   },
+   "prompt": {
+    "en": "Write `simpson(groups)` where `groups` maps a group name to `((a_success, a_total), (b_success, b_total))`. Return `True` when A's rate is higher than B's in every group but A's overall rate (all successes over all totals) is lower than B's, otherwise `False`.",
+    "es": "Escribe `simpson(groups)` donde `groups` asocia el nombre de un grupo con `((a_exitos, a_total), (b_exitos, b_total))`. Devuelve `True` cuando la tasa de A es mayor que la de B en todos los grupos pero la tasa total de A (todos los éxitos entre todos los totales) es menor que la de B; si no, `False`."
+   },
+   "starter": "def simpson(groups):\n    return all(a[0] / a[1] > b[0] / b[1] for a, b in groups.values())\n",
+   "solution": "def simpson(groups):\n    wins = all(a[0] / a[1] > b[0] / b[1] for a, b in groups.values())\n    a_ok = sum(a[0] for a, b in groups.values())\n    a_n = sum(a[1] for a, b in groups.values())\n    b_ok = sum(b[0] for a, b in groups.values())\n    b_n = sum(b[1] for a, b in groups.values())\n    return wins and a_ok / a_n < b_ok / b_n\n",
+   "hint": {
+    "en": "The starter only checks the groups. Also add up A's and B's successes and totals across groups and require A's overall rate to be lower.",
+    "es": "El código inicial solo revisa los grupos. Suma además los éxitos y los totales de A y de B en todos los grupos y exige que la tasa total de A sea menor."
+   },
+   "tests": [
+    [
+     "simpson({'small': ((81, 87), (234, 270)), 'large': ((192, 263), (55, 80))})",
+     "True"
+    ],
+    [
+     "simpson({'x': ((9, 10), (5, 10)), 'y': ((8, 10), (4, 10))})",
+     "False"
+    ],
+    [
+     "simpson({'x': ((1, 10), (5, 10))})",
+     "False"
+    ]
+   ]
+  }
+ ],
+ "da-visualization-reporting": [
+  {
+   "id": "sparkline",
+   "title": {
+    "en": "Sparkline from numbers",
+    "es": "Minigráfica a partir de números"
+   },
+   "prompt": {
+    "en": "Write `sparkline(values)` that maps each value to one of the 8 characters in `BLOCKS = \"▁▂▃▄▅▆▇█\"` using index `round((v - lo) / (hi - lo) * 7)`, where `lo` and `hi` are the minimum and maximum. If all values are equal, use the first block for every value.",
+    "es": "Escribe `sparkline(values)` que asigne cada valor a uno de los 8 caracteres de `BLOCKS = \"▁▂▃▄▅▆▇█\"` usando el índice `round((v - lo) / (hi - lo) * 7)`, donde `lo` y `hi` son el mínimo y el máximo. Si todos los valores son iguales, usa el primer bloque para cada valor."
+   },
+   "starter": "BLOCKS = \"▁▂▃▄▅▆▇█\"\n\ndef sparkline(values):\n    lo, hi = min(values), max(values)\n    return \"\".join(BLOCKS[round((v - lo) / (hi - lo) * 7)] for v in values)\n",
+   "solution": "BLOCKS = \"▁▂▃▄▅▆▇█\"\n\ndef sparkline(values):\n    lo, hi = min(values), max(values)\n    if hi == lo:\n        return BLOCKS[0] * len(values)\n    return \"\".join(BLOCKS[round((v - lo) / (hi - lo) * 7)] for v in values)\n",
+   "hint": {
+    "en": "The formula is right but divides by zero when every value is the same. Check `hi == lo` first and return `BLOCKS[0] * len(values)`.",
+    "es": "La fórmula es correcta pero divide entre cero cuando todos los valores son iguales. Comprueba primero `hi == lo` y devuelve `BLOCKS[0] * len(values)`."
+   },
+   "tests": [
+    [
+     "sparkline([0, 7, 14])",
+     "'▁▅█'"
+    ],
+    [
+     "sparkline([3, 1, 2, 6])",
+     "'▄▁▂█'"
+    ],
+    [
+     "sparkline([4, 4, 4])",
+     "'▁▁▁'"
+    ]
+   ]
+  },
+  {
+   "id": "pct-change",
+   "title": {
+    "en": "Change versus last period",
+    "es": "Variación frente al periodo anterior"
+   },
+   "prompt": {
+    "en": "Write `delta(now, before)` that returns the percentage change as a string with a sign and one decimal, like `\"+5.8%\"` or `\"-12.0%\"`. If `before` is 0, return `\"n/a\"`.",
+    "es": "Escribe `delta(now, before)` que devuelva la variación porcentual como cadena con signo y un decimal, como `\"+5.8%\"` o `\"-12.0%\"`. Si `before` es 0, devuelve `\"n/a\"`."
+   },
+   "starter": "def delta(now, before):\n    return f\"{(now - before) / now:+.1%}\"\n",
+   "solution": "def delta(now, before):\n    if before == 0:\n        return \"n/a\"\n    return f\"{(now - before) / before:+.1%}\"\n",
+   "hint": {
+    "en": "Divide by the earlier value, not the new one, and guard against `before == 0`. The format spec `+.1%` adds the sign and the percent.",
+    "es": "Divide entre el valor anterior, no entre el nuevo, y protégete de `before == 0`. El formato `+.1%` añade el signo y el porcentaje."
+   },
+   "tests": [
+    [
+     "delta(116.5, 110.1)",
+     "'+5.8%'"
+    ],
+    [
+     "delta(88, 100)",
+     "'-12.0%'"
+    ],
+    [
+     "delta(5, 0)",
+     "'n/a'"
+    ]
+   ]
+  },
+  {
+   "id": "kpi-status",
+   "title": {
+    "en": "KPI status with direction",
+    "es": "Estado de un KPI con dirección"
+   },
+   "prompt": {
+    "en": "Write `status(now, before, higher_is_good)` that returns `\"ok\"` when the KPI moved in the good direction or stayed the same, and `\"check\"` otherwise. For a refund rate (`higher_is_good=False`), going down is ok.",
+    "es": "Escribe `status(now, before, higher_is_good)` que devuelva `\"ok\"` cuando el KPI se movió en la dirección buena o se mantuvo igual, y `\"check\"` en caso contrario. Para una tasa de devoluciones (`higher_is_good=False`), bajar está bien."
+   },
+   "starter": "def status(now, before, higher_is_good):\n    return \"ok\" if now >= before else \"check\"\n",
+   "solution": "def status(now, before, higher_is_good):\n    if now == before:\n        return \"ok\"\n    went_up = now > before\n    return \"ok\" if went_up == higher_is_good else \"check\"\n",
+   "hint": {
+    "en": "The starter treats every KPI as higher-is-better. Compare the direction of the change (`now > before`) with `higher_is_good`.",
+    "es": "El código inicial trata todos los KPI como si más alto fuera mejor. Compara la dirección del cambio (`now > before`) con `higher_is_good`."
+   },
+   "tests": [
+    [
+     "status(198, 120, True)",
+     "'ok'"
+    ],
+    [
+     "status(0.167, 0.2, False)",
+     "'ok'"
+    ],
+    [
+     "status(0.25, 0.2, False)",
+     "'check'"
+    ],
+    [
+     "status(90, 100, True)",
+     "'check'"
+    ]
+   ]
+  },
+  {
+   "id": "ratio-of-totals",
+   "title": {
+    "en": "Average order value",
+    "es": "Valor promedio de pedido"
+   },
+   "prompt": {
+    "en": "Write `avg_order_value(orders)` for a list of `(customer, amount, refunded)` tuples. Ignore refunded orders and return total amount divided by the number of kept orders (a ratio of totals), rounded to 2 decimals, or `0.0` if no order is kept.",
+    "es": "Escribe `avg_order_value(orders)` para una lista de tuplas `(cliente, monto, devuelto)`. Ignora los pedidos devueltos y devuelve el monto total dividido entre el número de pedidos conservados (una razón de totales), redondeado a 2 decimales, o `0.0` si no se conserva ningún pedido."
+   },
+   "starter": "def avg_order_value(orders):\n    per_customer = {}\n    for c, amount, refunded in orders:\n        per_customer.setdefault(c, []).append(amount)\n    means = [sum(v) / len(v) for v in per_customer.values()]\n    return round(sum(means) / len(means), 2)\n",
+   "solution": "def avg_order_value(orders):\n    kept = [amount for c, amount, refunded in orders if not refunded]\n    if not kept:\n        return 0.0\n    return round(sum(kept) / len(kept), 2)\n",
+   "hint": {
+    "en": "The starter averages per-customer averages and keeps refunds. Filter out refunded orders, then divide the total by the count.",
+    "es": "El código inicial promedia los promedios por cliente y conserva las devoluciones. Quita los pedidos devueltos y luego divide el total entre la cantidad."
+   },
+   "tests": [
+    [
+     "avg_order_value([('c1', 45.0, False), ('c2', 30.0, False), ('c5', 80.0, False), ('c6', 22.0, True), ('c2', 28.0, False), ('c7', 15.0, False)])",
+     "39.6"
+    ],
+    [
+     "avg_order_value([('a', 10.0, False), ('a', 20.0, False), ('b', 90.0, False)])",
+     "40.0"
+    ],
+    [
+     "avg_order_value([('a', 10.0, True)])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "markdown-table",
+   "title": {
+    "en": "Render a Markdown table",
+    "es": "Genera una tabla Markdown"
+   },
+   "prompt": {
+    "en": "Write `md_table(headers, rows)` that returns a Markdown table as one string: a header line `| a | b |`, a separator line `|---|---|` (one `---` per column) and one line per row, joined with `\\n`. Convert every cell with `str()`.",
+    "es": "Escribe `md_table(headers, rows)` que devuelva una tabla Markdown como una sola cadena: una línea de encabezado `| a | b |`, una línea separadora `|---|---|` (un `---` por columna) y una línea por fila, unidas con `\\n`. Convierte cada celda con `str()`."
+   },
+   "starter": "def md_table(headers, rows):\n    lines = [\"| \" + \" | \".join(headers) + \" |\"]\n    for row in rows:\n        lines.append(\"| \" + \" | \".join(str(c) for c in row) + \" |\")\n    return \"\\n\".join(lines)\n",
+   "solution": "def md_table(headers, rows):\n    lines = [\"| \" + \" | \".join(headers) + \" |\", \"|\" + \"---|\" * len(headers)]\n    for row in rows:\n        lines.append(\"| \" + \" | \".join(str(c) for c in row) + \" |\")\n    return \"\\n\".join(lines)\n",
+   "hint": {
+    "en": "The starter forgets the separator line that makes it a table. Add `\"|\" + \"---|\" * len(headers)` right after the header.",
+    "es": "El código inicial olvida la línea separadora que lo convierte en tabla. Agrega `\"|\" + \"---|\" * len(headers)` justo después del encabezado."
+   },
+   "tests": [
+    [
+     "md_table(['product', 'n'], [['Kettle', 2], ['Grill', 1]])",
+     "'| product | n |\\n|---|---|\\n| Kettle | 2 |\\n| Grill | 1 |'"
+    ],
+    [
+     "md_table(['a'], [])",
+     "'| a |\\n|---|'"
+    ],
+    [
+     "md_table(['x', 'y', 'z'], [[1, 2.5, None]]).splitlines()[2]",
+     "'| 1 | 2.5 | None |'"
+    ]
+   ]
+  },
+  {
+   "id": "clean-pipeline",
+   "title": {
+    "en": "Clean step with a check",
+    "es": "Paso de limpieza con verificación"
+   },
+   "prompt": {
+    "en": "Write `clean_baskets(rows)` for a list of dicts with keys `order_id` and `basket` (text). Skip repeated `order_id`s (keep the first), skip empty or blank baskets, strip a leading `$` and convert to float. Return `(kept, counts)` where `kept` is a list of `(order_id, float)` and `counts` is `{\"duplicate\": n, \"missing\": m}`.",
+    "es": "Escribe `clean_baskets(rows)` para una lista de diccionarios con las claves `order_id` y `basket` (texto). Omite los `order_id` repetidos (conserva el primero), omite las cestas vacías o en blanco, quita un `$` inicial y convierte a float. Devuelve `(kept, counts)` donde `kept` es una lista de `(order_id, float)` y `counts` es `{\"duplicate\": n, \"missing\": m}`."
+   },
+   "starter": "def clean_baskets(rows):\n    kept = [(r[\"order_id\"], float(r[\"basket\"])) for r in rows]\n    return kept, {\"duplicate\": 0, \"missing\": 0}\n",
+   "solution": "def clean_baskets(rows):\n    seen, kept = set(), []\n    counts = {\"duplicate\": 0, \"missing\": 0}\n    for r in rows:\n        if r[\"order_id\"] in seen:\n            counts[\"duplicate\"] += 1\n            continue\n        seen.add(r[\"order_id\"])\n        text = r[\"basket\"].strip()\n        if not text:\n            counts[\"missing\"] += 1\n            continue\n        kept.append((r[\"order_id\"], float(text.lstrip(\"$\"))))\n    return kept, counts\n",
+   "hint": {
+    "en": "Keep a `seen` set for ids. Check duplicates first, then blanks with `.strip()`, then remove `$` with `lstrip(\"$\")` before `float`.",
+    "es": "Mantén un conjunto `seen` para los ids. Revisa primero los duplicados, luego los vacíos con `.strip()`, y después quita el `$` con `lstrip(\"$\")` antes de `float`."
+   },
+   "tests": [
+    [
+     "clean_baskets([{'order_id': '1', 'basket': '24.50'}, {'order_id': '1', 'basket': '24.50'}, {'order_id': '2', 'basket': ' '}, {'order_id': '3', 'basket': '$26.50'}])",
+     "([('1', 24.5), ('3', 26.5)], {'duplicate': 1, 'missing': 1})"
+    ],
+    [
+     "clean_baskets([])",
+     "([], {'duplicate': 0, 'missing': 0})"
+    ],
+    [
+     "clean_baskets([{'order_id': 'a', 'basket': '10'}])",
+     "([('a', 10.0)], {'duplicate': 0, 'missing': 0})"
     ]
    ]
   }

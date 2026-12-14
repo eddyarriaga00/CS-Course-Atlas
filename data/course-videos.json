@@ -12489,6 +12489,170 @@
      "channel": "IBM Technology"
     }
    }
+  },
+  "da-reshaping-joining": {
+   "series": {
+    "id": "PLNcg_FV9n7qZDdRInCl7wfOO8yZqYX5hO",
+    "type": "playlist",
+    "title": "SQL Course | For Beginners",
+    "channel": "Data with Baraa",
+    "count": ""
+   },
+   "topics": {
+    "Joining Tables": {
+     "id": "TPivN7tpdwc",
+     "type": "video",
+     "title": "Merging DataFrames in Pandas | Python Pandas Tutorials",
+     "channel": "Alex The Analyst"
+    },
+    "Outer and Anti Joins": {
+     "id": "Of2Z6hL0ETE",
+     "type": "video",
+     "title": "Advanced SQL Joins (Visually Explained) | ANTI, CROSS | #SQL Course 9",
+     "channel": "Data with Baraa"
+    },
+    "Join Keys and Cardinality": {
+     "id": "8wUUMOKAK-c",
+     "type": "video",
+     "title": "Database Keys Made Easy - Primary, Foreign, Candidate, Surrogate, & Many More",
+     "channel": "Decomplexify"
+    },
+    "Long and Wide Formats": {
+     "id": "vbN_uN_Bog8",
+     "type": "video",
+     "title": "Pivot Wide to Long, Long to Wide: Python Data Reshaping Tricks with Pandas Melt and Pivot",
+     "channel": "The GRAPH Courses"
+    },
+    "Group-By in Depth": {
+     "id": "Wb2Tp35dZ-I",
+     "type": "video",
+     "title": "Python Pandas Tutorial 7. Group By (Split Apply Combine)",
+     "channel": "codebasics"
+    }
+   }
+  },
+  "da-time-series": {
+   "series": {
+    "id": "PLeo1K3hjS3uuASpe-1LjfG5f14Bnozjwy",
+    "type": "playlist",
+    "title": "Pandas Tutorial (Data Analysis In Python)",
+    "channel": "codebasics",
+    "count": ""
+   },
+   "topics": {
+    "Parsing Dates and Times": {
+     "id": "DwBDHsdX6XQ",
+     "type": "video",
+     "title": "Learn Python DATES & TIMES in 6 minutes! 📅",
+     "channel": "Bro Code"
+    },
+    "Time Zones": {
+     "id": "-5wpm-gesOY",
+     "type": "video",
+     "title": "The Problem with Time & Timezones - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Resampling": {
+     "id": "r0s4slGHwzE",
+     "type": "video",
+     "title": "Pandas Time Series Analysis Part 1: DatetimeIndex and Resample",
+     "channel": "codebasics"
+    },
+    "Rolling Windows": {
+     "id": "GzRyOsQsugk",
+     "type": "video",
+     "title": "Running & Rolling Total | Moving & Rolling Average |  SQL Key Data Analysis Concepts",
+     "channel": "Data with Baraa"
+    },
+    "Trends and Seasonality": {
+     "id": "0ar9extHObg",
+     "type": "video",
+     "title": "What is Time Series Decomposition",
+     "channel": "Aric LaBarr"
+    }
+   }
+  },
+  "da-statistics-for-analysts": {
+   "series": {
+    "id": "PL1328115D3D8A2566",
+    "type": "playlist",
+    "title": "Statistics",
+    "channel": "Khan Academy",
+    "count": ""
+   },
+   "topics": {
+    "Distributions in Real Data": {
+     "id": "IFKQLDmRK0Y",
+     "type": "video",
+     "title": "Quantiles and Percentiles, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Samples and Sampling Bias": {
+     "id": "P9WFpVsRtQg",
+     "type": "video",
+     "title": "Survivorship Bias",
+     "channel": "Eddie Woo"
+    },
+    "Confidence Intervals for Metrics": {
+     "id": "TqOeMYtOc1w",
+     "type": "video",
+     "title": "Confidence Intervals, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "A/B Tests and p-Values": {
+     "id": "vemZtEM63GY",
+     "type": "video",
+     "title": "p-values: What they are and how to interpret them",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Correlation, Confounding and Simpson's Paradox": {
+     "id": "ebEkn-BiW5k",
+     "type": "video",
+     "title": "Simpson's Paradox",
+     "channel": "minutephysics"
+    }
+   }
+  },
+  "da-visualization-reporting": {
+   "series": {
+    "id": "PLYCpMb24GpOC704uO9svUrihl-HY1tTJJ",
+    "type": "playlist",
+    "title": "Reproducible Data Analysis in Jupyter",
+    "channel": "Jake Vanderplas",
+    "count": ""
+   },
+   "topics": {
+    "Line Charts and Sparklines": {
+     "id": "UO98lJQ3QGI",
+     "type": "video",
+     "title": "Matplotlib Tutorial (Part 1): Creating and Customizing Our First Plots",
+     "channel": "Corey Schafer"
+    },
+    "Decluttering and Annotation": {
+     "id": "X79o46W5plI",
+     "type": "video",
+     "title": "How to declutter data visualizations (5 steps)",
+     "channel": "storytelling with data"
+    },
+    "KPI Dashboards": {
+     "id": "t3cAUt7sOQg",
+     "type": "video",
+     "title": "12 Dashboard design tips for better data visualization",
+     "channel": "Geckoboard"
+    },
+    "Reproducible Reports": {
+     "id": "_ZEWDGpM-vM",
+     "type": "video",
+     "title": "Reproducible Data Analysis in Jupyter, Part 1/10: Loading and Visualizing Data",
+     "channel": "Jake Vanderplas"
+    },
+    "End-to-End Analysis Project": {
+     "id": "uL0-6kfiH3g",
+     "type": "video",
+     "title": "End to End Data Analytics Project (Python + SQL)",
+     "channel": "Ankit Bansal"
+    }
+   }
   }
  }
 }

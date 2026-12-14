@@ -306,7 +306,7 @@ const ROUTE_PAGES = [
         route: '/data-analysis',
         filename: 'data-analysis.html',
         title: 'Data Analysis with Python | CS Course Atlas',
-        description: 'Learn data analysis in plain, runnable Python: load CSV and JSON, clean missing values, duplicates and messy text, summarise and group with statistics and Counter, draw text charts, measure correlation and write up your findings.',
+        description: 'Learn data analysis in plain, runnable Python: load CSV and JSON, clean messy data, summarise and group, draw text charts, join and reshape tables, work with dates, time zones, resampling and rolling windows, use confidence intervals and A/B tests honestly, and build KPI dashboards, reproducible reports and an end-to-end project.',
         heading: 'Data Analysis with Python',
         lead: 'From raw rows to a clear conclusion.',
         moduleCategory: 'data-analysis'

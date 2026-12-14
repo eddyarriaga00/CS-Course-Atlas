@@ -188,6 +188,10 @@
   "da-cleaning",
   "da-summarising",
   "da-telling",
+  "da-reshaping-joining",
+  "da-time-series",
+  "da-statistics-for-analysts",
+  "da-visualization-reporting",
   "c-basics",
   "c-arrays-strings",
   "c-pointers",
@@ -685,7 +689,11 @@
   "js-objects-prototypes": "javascript",
   "js-iterators-generators": "javascript",
   "js-modules-errors": "javascript",
-  "js-functional-patterns": "javascript"
+  "js-functional-patterns": "javascript",
+  "da-reshaping-joining": "data-analysis",
+  "da-time-series": "data-analysis",
+  "da-statistics-for-analysts": "data-analysis",
+  "da-visualization-reporting": "data-analysis"
  },
  "modules": [
   {
@@ -2908,6 +2916,74 @@
    "es": {
     "title": "Gráficas y conclusiones",
     "description": "Muestra y explica lo que dicen los datos: elige la gráfica que corresponde a la pregunta, dibuja gráficas de barras e histogramas como texto, lee la forma de una distribución, mide la correlación con la r de Pearson calculada a mano sin confundirla con causalidad, y escribe un informe breve y honesto de tus hallazgos."
+   }
+  },
+  {
+   "id": "da-reshaping-joining",
+   "title": "Joining and Reshaping Data",
+   "description": "Combine and reshape tables the way real analyses need: inner joins with a dictionary index, left, right, full outer, semi and anti joins, checking join keys and cardinality so duplicates never inflate a total, melting wide tables into long tidy rows and pivoting them back, and group-by in depth with several aggregations, group filters and per-row transforms.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Joining Tables",
+    "Outer and Anti Joins",
+    "Join Keys and Cardinality",
+    "Long and Wide Formats",
+    "Group-By in Depth"
+   ],
+   "es": {
+    "title": "Unir y reorganizar datos",
+    "description": "Combina y reorganiza tablas como lo exigen los análisis reales: uniones internas con un índice de diccionario, uniones izquierda, derecha, externa completa, semi y anti, revisión de claves y cardinalidad para que los duplicados nunca inflen un total, convertir tablas anchas en filas largas y ordenadas y volver a pivotarlas, y agrupación a fondo con varias agregaciones, filtros de grupos y transformaciones por fila."
+   }
+  },
+  {
+   "id": "da-time-series",
+   "title": "Dates and Time Series",
+   "description": "Analyse data that happens over time: parse dates and times from any format with `datetime`, store instants in UTC and convert them across time zones (and see why daylight saving needs `zoneinfo`), resample irregular events into days, weeks and months with gaps filled, smooth noise with rolling windows, and separate the trend from weekly seasonality.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Parsing Dates and Times",
+    "Time Zones",
+    "Resampling",
+    "Rolling Windows",
+    "Trends and Seasonality"
+   ],
+   "es": {
+    "title": "Fechas y series de tiempo",
+    "description": "Analiza datos que ocurren en el tiempo: interpreta fechas y horas en cualquier formato con `datetime`, guarda los instantes en UTC y conviértelos entre zonas horarias (y descubre por qué el horario de verano necesita `zoneinfo`), remuestrea eventos irregulares en días, semanas y meses rellenando los huecos, suaviza el ruido con ventanas móviles y separa la tendencia de la estacionalidad semanal."
+   }
+  },
+  {
+   "id": "da-statistics-for-analysts",
+   "title": "Statistics for Analysts",
+   "description": "The statistics an analyst uses every week, done honestly: describing skewed, long-tailed data with percentiles, trimmed means and log scales, spotting sampling and survivorship bias, putting confidence intervals around rates and means (including Wilson and bootstrap intervals), running an A/B test with a planned sample size and reading its p-value correctly, and telling correlation from causation with confounders and Simpson's paradox.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Distributions in Real Data",
+    "Samples and Sampling Bias",
+    "Confidence Intervals for Metrics",
+    "A/B Tests and p-Values",
+    "Correlation, Confounding and Simpson's Paradox"
+   ],
+   "es": {
+    "title": "Estadística para analistas",
+    "description": "La estadística que una persona analista usa cada semana, hecha con honestidad: describir datos sesgados y de cola larga con percentiles, medias recortadas y escalas logarítmicas, detectar sesgos de muestreo y de supervivencia, poner intervalos de confianza alrededor de tasas y medias (incluidos los intervalos de Wilson y bootstrap), hacer una prueba A/B con un tamaño de muestra planificado y leer bien su valor p, y distinguir correlación de causalidad con variables de confusión y la paradoja de Simpson."
+   }
+  },
+  {
+   "id": "da-visualization-reporting",
+   "title": "Dashboards, Reports and a Full Project",
+   "description": "Turn analysis into something people use: line charts and sparklines for change over time, decluttered and annotated charts whose title states the finding, KPI dashboards with clear definitions, deltas and targets, reproducible reports built from parameters, pure steps and checks, and a complete end-to-end project from question to recommendation.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Line Charts and Sparklines",
+    "Decluttering and Annotation",
+    "KPI Dashboards",
+    "Reproducible Reports",
+    "End-to-End Analysis Project"
+   ],
+   "es": {
+    "title": "Tableros, informes y un proyecto completo",
+    "description": "Convierte el análisis en algo que la gente usa: gráficas de líneas y minigráficas para los cambios en el tiempo, gráficas despejadas y anotadas cuyo título dice el hallazgo, tableros de KPI con definiciones claras, variaciones y metas, informes reproducibles construidos con parámetros, pasos puros y verificaciones, y un proyecto completo de principio a fin, desde la pregunta hasta la recomendación."
    }
   },
   {
