@@ -2218,6 +2218,28 @@ window.COURSE_CURRICULUM = {
           "dbs-transactions",
           "dbs-recovery-design"
         ]
+      },
+      {
+        "id": "dbs-engine-depth",
+        "title": {
+          "en": "Indexes and Query Engines in Depth",
+          "es": "Índices y motores de consultas a fondo"
+        },
+        "modules": [
+          "dbs-indexing",
+          "dbs-execution-optimization"
+        ]
+      },
+      {
+        "id": "dbs-modern-systems",
+        "title": {
+          "en": "Concurrency, Distribution and Modern Engines",
+          "es": "Concurrencia, distribución y motores modernos"
+        },
+        "modules": [
+          "dbs-concurrency-control",
+          "dbs-distributed-modern"
+        ]
       }
     ],
     "parallel-programming": [
@@ -127877,7 +127899,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "dbs-storage": {
-      "minutes": 120,
+      "minutes": 130,
       "prerequisites": [
         "sql-design",
         "os-memory-files"
@@ -127949,25 +127971,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: with 8 KB pages, a 32-byte header and 4-byte slots, how many 120-byte records fit per page, and how many pages does a table of 5 million rows need?",
           "Core: run the buffer pool example with 4 frames instead of 3 on both traces and explain which policy changes most and why.",
           "Core: insert 5, 15, 25, 35, 45, 55 into an empty B+ tree with at most 3 keys per node by hand, then check your drawing with the B+ tree example.",
-          "Stretch: add `delete(key)` to the extendible hash example that merges a bucket with its buddy (same bits except the top local bit) when both together fit in one bucket."
+          "Stretch: add `delete(key)` to the extendible hash example that merges a bucket with its buddy (same bits except the top local bit) when both together fit in one bucket.",
+          "Stretch: add LRU-2 to the buffer pool example (evict the page whose second-most-recent access is oldest, treating pages seen once as oldest) and compare it with LRU and MRU on both traces."
         ],
         "es": [
           "Calentamiento: con páginas de 8 KB, un encabezado de 32 bytes y ranuras de 4 bytes, ¿cuántos registros de 120 bytes caben por página y cuántas páginas necesita una tabla de 5 millones de filas?",
           "Núcleo: ejecuta el ejemplo del buffer pool con 4 marcos en lugar de 3 en las dos trazas y explica qué política cambia más y por qué.",
           "Núcleo: inserta 5, 15, 25, 35, 45, 55 en un árbol B+ vacío con a lo sumo 3 claves por nodo a mano y luego compara tu dibujo con el ejemplo del árbol B+.",
-          "Extensión: agrega `delete(key)` al ejemplo de hashing extensible que fusione una cubeta con su compañera (los mismos bits salvo el bit local más alto) cuando juntas caben en una sola cubeta."
+          "Extensión: agrega `delete(key)` al ejemplo de hashing extensible que fusione una cubeta con su compañera (los mismos bits salvo el bit local más alto) cuando juntas caben en una sola cubeta.",
+          "Reto: agrega LRU-2 al ejemplo del buffer pool (desaloja la página cuyo penúltimo acceso es el más antiguo, tratando como más antiguas a las páginas vistas una sola vez) y compáralo con LRU y MRU en las dos trazas."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does a database use its own buffer pool instead of relying only on the operating system's file cache?",
           "A table has 10,000 pages and 1,000,000 rows. A query selects 5% of the rows through an unclustered B+ tree index. Roughly how many page reads might it cost, and when would a full scan be better?",
-          "In extendible hashing, what does it mean when a bucket's local depth is smaller than the global depth, and what happens when that bucket overflows?"
+          "In extendible hashing, what does it mean when a bucket's local depth is smaller than the global depth, and what happens when that bucket overflows?",
+          "Why do keys inserted in increasing order leave most B+ tree leaves half full, and what do real engines do about it?"
         ],
         "es": [
           "¿Por qué una base de datos usa su propio buffer pool en lugar de depender solo de la caché de archivos del sistema operativo?",
           "Una tabla tiene 10,000 páginas y 1,000,000 de filas. Una consulta selecciona el 5% de las filas mediante un índice B+ no agrupado. ¿Aproximadamente cuántas lecturas de páginas podría costar y cuándo sería mejor un recorrido completo?",
-          "En el hashing extensible, ¿qué significa que la profundidad local de una cubeta sea menor que la global y qué pasa cuando esa cubeta se desborda?"
+          "En el hashing extensible, ¿qué significa que la profundidad local de una cubeta sea menor que la global y qué pasa cuando esa cubeta se desborda?",
+          "¿Por qué las claves insertadas en orden creciente dejan la mayoría de las hojas de un árbol B+ a la mitad, y qué hacen los motores reales al respecto?"
         ]
       },
       "definitions": [
@@ -128202,11 +128228,61 @@ window.COURSE_CURRICULUM = {
             "en": "Local depth 1 < global depth 2 means two directory slots share this bucket. Splitting on bit 1 gives each slot its own bucket without growing the directory. Doubling is needed only when local depth equals global depth.",
             "es": "Profundidad local 1 < profundidad global 2 significa que dos entradas del directorio comparten esta cubeta. Dividir usando el bit 1 le da a cada entrada su propia cubeta sin agrandar el directorio. Duplicar solo hace falta cuando la profundidad local es igual a la global."
           }
+        },
+        {
+          "question": {
+            "en": "A table has 100 million rows. B+ tree leaves hold 100 entries and inner nodes have a fan-out of 200. How many levels does the tree have, counting the leaves?",
+            "es": "Una tabla tiene 100 millones de filas. Las hojas del árbol B+ tienen 100 entradas y los nodos internos un abanico de 200. ¿Cuántos niveles tiene el árbol, contando las hojas?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "4",
+              "5",
+              "8"
+            ],
+            "es": [
+              "3",
+              "4",
+              "5",
+              "8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "100,000,000 / 100 = 1,000,000 leaves. One inner level above them has 1,000,000 / 200 = 5,000 nodes, the next 5,000 / 200 = 25, and the root fits all 25 children. Leaves + 3 inner levels = 4 levels, so a lookup reads 4 pages, and the top two levels are almost always in the buffer pool.",
+            "es": "100,000,000 / 100 = 1,000,000 hojas. Un nivel interno encima tiene 1,000,000 / 200 = 5,000 nodos, el siguiente 5,000 / 200 = 25, y la raíz alcanza para los 25 hijos. Hojas + 3 niveles internos = 4 niveles, así que una búsqueda lee 4 páginas, y los dos niveles de arriba casi siempre están en el buffer pool."
+          }
+        },
+        {
+          "question": {
+            "en": "In the clock replacement policy, the hand reaches an unpinned frame whose reference bit is 1. What does it do?",
+            "es": "En la política de reemplazo clock, la manecilla llega a un marco sin pin cuyo bit de referencia es 1. ¿Qué hace?"
+          },
+          "options": {
+            "en": [
+              "Evicts the page immediately",
+              "Writes the page to disk and keeps it",
+              "Clears the bit to 0 and moves on, giving the page a second chance",
+              "Stops and waits for the page to be unpinned"
+            ],
+            "es": [
+              "Desaloja la página de inmediato",
+              "Escribe la página en disco y la conserva",
+              "Pone el bit en 0 y sigue, dándole a la página una segunda oportunidad",
+              "Se detiene y espera a que la página pierda el pin"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Clock approximates LRU without moving pages in a list: every access sets the reference bit, and the sweeping hand clears bits as it passes. A page is evicted only when the hand finds its bit already 0, which means nobody touched it during a whole rotation.",
+            "es": "Clock aproxima LRU sin mover páginas en una lista: cada acceso pone en 1 el bit de referencia, y la manecilla que barre los va poniendo en 0 al pasar. Una página se desaloja solo cuando la manecilla encuentra su bit ya en 0, lo que significa que nadie la tocó durante una vuelta completa."
+          }
         }
       ]
     },
     "dbs-query": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "dbs-storage"
       ],
@@ -128277,12 +128353,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write the relational algebra for `SELECT name FROM student WHERE major = 'CS' AND sid IN (SELECT sid FROM enrolled WHERE course = 'OS')` and check it with the algebra example.",
           "Core: how many passes and page I/Os does external sort need for N = 1,000,000 pages with B = 100 and with B = 1,000? Verify with `predicted_passes`.",
           "Core: in the join example, swap R and S as outer and inner and predict each algorithm's new I/O count before running it.",
+          "Core: for R (M = 400 pages, 40 tuples per page) and S (N = 2,000 pages) with B = 21 buffers, compute block nested loop both ways, Grace hash join and sort-merge join, and decide which plan the optimizer should pick.",
           "Stretch: add a sort-merge join operator to the iterator example (two sorted children, one output stream) and use it in a plan."
         ],
         "es": [
           "Calentamiento: escribe el álgebra relacional de `SELECT name FROM student WHERE major = 'CS' AND sid IN (SELECT sid FROM enrolled WHERE course = 'OS')` y compruébala con el ejemplo de álgebra.",
           "Núcleo: ¿cuántas pasadas y E/S de páginas necesita el ordenamiento externo para N = 1,000,000 páginas con B = 100 y con B = 1,000? Compruébalo con `predicted_passes`.",
           "Núcleo: en el ejemplo de joins, intercambia R y S como exterior e interior y predice el nuevo número de E/S de cada algoritmo antes de ejecutarlo.",
+          "Básico: para R (M = 400 páginas, 40 tuplas por página) y S (N = 2,000 páginas) con B = 21 búferes, calcula el ciclo anidado por bloques en ambos sentidos, el hash join Grace y el sort-merge join, y decide qué plan debería elegir el optimizador.",
           "Extensión: agrega un operador de join por ordenamiento y mezcla al ejemplo de iteradores (dos hijos ordenados, una salida) y úsalo en un plan."
         ]
       },
@@ -128290,12 +128368,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is pushing a selection below a join always correct, and why does it usually reduce cost?",
           "R has 1,000 pages, S has 500 pages and you have 102 buffer pages. Which of block nested loop (R outer), block nested loop (S outer) and Grace hash join is cheapest, and by how much?",
-          "Why do optimisers usually consider only left-deep join trees, and what does the independence assumption do to estimates for correlated predicates such as `city = 'Lima' AND country = 'Peru'`?"
+          "Why do optimisers usually consider only left-deep join trees, and what does the independence assumption do to estimates for correlated predicates such as `city = 'Lima' AND country = 'Peru'`?",
+          "When is a scan through an unclustered index slower than reading the whole table, and how does the optimizer decide between them?"
         ],
         "es": [
           "¿Por qué empujar una selección por debajo de un join siempre es correcto y por qué normalmente reduce el costo?",
           "R tiene 1,000 páginas, S tiene 500 páginas y tienes 102 páginas de búfer. ¿Cuál es más barato entre ciclos anidados por bloques (R afuera), ciclos anidados por bloques (S afuera) y el join hash de Grace, y por cuánto?",
-          "¿Por qué los optimizadores normalmente solo consideran árboles de join de profundidad izquierda y qué le hace la suposición de independencia a las estimaciones de predicados correlacionados como `city = 'Lima' AND country = 'Peru'`?"
+          "¿Por qué los optimizadores normalmente solo consideran árboles de join de profundidad izquierda y qué le hace la suposición de independencia a las estimaciones de predicados correlacionados como `city = 'Lima' AND country = 'Peru'`?",
+          "¿Cuándo es más lento un recorrido por un índice no agrupado que leer toda la tabla, y cómo decide el optimizador entre ambos?"
         ]
       },
       "definitions": [
@@ -128530,11 +128610,61 @@ window.COURSE_CURRICULUM = {
             "en": "Sort is a pipeline breaker: the smallest row could be the last one read. Filter and projection handle one row at a time, and Limit stops pulling once it has enough rows, as the iterator example counts.",
             "es": "El ordenamiento rompe la tubería: la fila más chica podría ser la última que se lee. El filtro y la proyección trabajan de a una fila, y el límite deja de pedir filas en cuanto tiene suficientes, como cuenta el ejemplo de iteradores."
           }
+        },
+        {
+          "question": {
+            "en": "R has 1,000 pages and 100,000 tuples; S has a B+ tree index on the join key, and each probe costs 3 page I/Os. What does index nested-loop join with R as the outer cost?",
+            "es": "R tiene 1,000 páginas y 100,000 tuplas; S tiene un índice B+ sobre la clave del join, y cada búsqueda cuesta 3 E/S de páginas. ¿Cuánto cuesta el join de ciclos anidados con índice con R como exterior?"
+          },
+          "options": {
+            "en": [
+              "1,003",
+              "4,000",
+              "301,000",
+              "300,000,000"
+            ],
+            "es": [
+              "1,003",
+              "4,000",
+              "301,000",
+              "300,000,000"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Index nested loop reads the outer once (1,000 pages) and probes the index once per outer tuple: 100,000 x 3 = 300,000. The total, 301,000, is why it suits small outers: with 50 outer tuples the same plan costs about 1,150 and beats every alternative.",
+            "es": "El ciclo anidado con índice lee una vez la exterior (1,000 páginas) y busca en el índice una vez por tupla exterior: 100,000 x 3 = 300,000. El total, 301,000, explica por qué conviene con exteriores chicas: con 50 tuplas exteriores el mismo plan cuesta unas 1,150 y le gana a todas las alternativas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why might an optimizer pick a sort-merge join that costs slightly more than a hash join?",
+            "es": "¿Por qué un optimizador podría elegir un sort-merge join que cuesta un poco más que un hash join?"
+          },
+          "options": {
+            "en": [
+              "Sort-merge joins never spill to disk",
+              "Its output is sorted on the join key, an interesting order that lets a later ORDER BY, GROUP BY or merge join skip its own sort",
+              "Hash joins are not allowed on integer keys",
+              "Sort-merge always uses fewer buffers"
+            ],
+            "es": [
+              "Los sort-merge joins nunca escriben a disco",
+              "Su salida queda ordenada por la clave del join, un orden interesante que permite que un ORDER BY, GROUP BY o merge join posterior se salte su propio ordenamiento",
+              "Los hash joins no están permitidos con claves enteras",
+              "El sort-merge siempre usa menos búferes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "System R introduced interesting orders: the optimizer keeps the cheapest plan per subset and also the cheapest plan per useful sort order. A slightly dearer sorted result can make the whole plan cheaper once the cost of a later sort is counted.",
+            "es": "System R introdujo los órdenes interesantes: el optimizador conserva el plan más barato por subconjunto y también el más barato por cada orden útil. Un resultado ordenado un poco más caro puede abaratar todo el plan cuando se cuenta el costo de un ordenamiento posterior."
+          }
         }
       ]
     },
     "dbs-transactions": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "dbs-query"
       ],
@@ -128605,12 +128735,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: draw the precedence graph of R1(A) R2(B) W2(A) R3(A) W1(B) W3(B) by hand and decide whether it is conflict serializable; check with the first example.",
           "Core: change the bank example so that all transfers lock accounts in alphabetical order, and confirm that the deadlock disappears.",
           "Core: add a 'read committed with first-updater-wins' level to the isolation example and fill in its row of the anomaly table.",
+          "Core: write a schedule in which T2 reads a value written by T1, T3 reads a value written by T2, and then T1 aborts. List every transaction that must abort, and rewrite the schedule so strict 2PL would have prevented the cascade.",
           "Stretch: extend the MVCC store with separate `write` and `commit` steps, so a transaction can write several keys and abort, and readers never see its versions."
         ],
         "es": [
           "Calentamiento: dibuja a mano el grafo de precedencia de R1(A) R2(B) W2(A) R3(A) W1(B) W3(B) y decide si es serializable por conflictos; compruébalo con el primer ejemplo.",
           "Núcleo: cambia el ejemplo del banco para que todas las transferencias bloqueen las cuentas en orden alfabético y confirma que el interbloqueo desaparece.",
           "Núcleo: agrega un nivel 'read committed en el que gana el primero en actualizar' al ejemplo de aislamiento y completa su fila en la tabla de anomalías.",
+          "Básico: escribe una planificación en la que T2 lee un valor escrito por T1, T3 lee un valor escrito por T2, y luego T1 aborta. Enumera todas las transacciones que deben abortar y reescribe la planificación para que el 2PL estricto hubiera evitado la cascada.",
           "Extensión: amplía el almacén MVCC con pasos separados de `write` y `commit`, para que una transacción pueda escribir varias claves y abortar sin que los lectores vean nunca sus versiones."
         ]
       },
@@ -128618,12 +128750,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does two-phase locking guarantee conflict serializability, and what extra problem does strict 2PL solve?",
           "In wait-die, an old transaction requests a lock held by a young one, and later a young transaction requests a lock held by an old one. What happens in each case, and why can no deadlock form?",
-          "Give a concrete write-skew example and explain why snapshot isolation lets both transactions commit while serializable isolation does not."
+          "Give a concrete write-skew example and explain why snapshot isolation lets both transactions commit while serializable isolation does not.",
+          "What is a cascading abort, and why does holding write locks until commit prevent it?"
         ],
         "es": [
           "¿Por qué el bloqueo en dos fases garantiza la serializabilidad por conflictos y qué problema adicional resuelve el 2PL estricto?",
           "En wait-die, una transacción vieja pide un candado que tiene una joven, y luego una transacción joven pide un candado que tiene una vieja. ¿Qué pasa en cada caso y por qué no se puede formar un interbloqueo?",
-          "Da un ejemplo concreto de sesgo de escritura y explica por qué el aislamiento por instantánea deja confirmar a las dos transacciones y el aislamiento serializable no."
+          "Da un ejemplo concreto de sesgo de escritura y explica por qué el aislamiento por instantánea deja confirmar a las dos transacciones y el aislamiento serializable no.",
+          "¿Qué es un aborto en cascada y por qué mantener los candados de escritura hasta el commit lo evita?"
         ]
       },
       "definitions": [
@@ -128858,11 +128992,61 @@ window.COURSE_CURRICULUM = {
             "en": "A snapshot at ts sees the version with begin <= ts < end. At 6 the row still had its older version, and at 9 the next version (created at 9) is visible instead.",
             "es": "Una instantánea en ts ve la versión con inicio <= ts < fin. En 6 la fila todavía tenía su versión anterior, y en 9 se ve en cambio la versión siguiente (creada en 9)."
           }
+        },
+        {
+          "question": {
+            "en": "Which anomaly does the SQL standard still allow at REPEATABLE READ?",
+            "es": "¿Qué anomalía sigue permitiendo el estándar SQL en REPEATABLE READ?"
+          },
+          "options": {
+            "en": [
+              "Dirty read",
+              "Non-repeatable read",
+              "Phantom read",
+              "Lost update of a committed write"
+            ],
+            "es": [
+              "Lectura sucia",
+              "Lectura no repetible",
+              "Lectura fantasma",
+              "Actualización perdida de una escritura confirmada"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "REPEATABLE READ guarantees that rows you already read do not change, typically by holding read locks on them until commit, but nothing stops another transaction from inserting a new row that matches your WHERE clause, so re-running a range query can return a phantom. Preventing phantoms needs predicate, gap or next-key locks, or SERIALIZABLE.",
+            "es": "REPEATABLE READ garantiza que las filas que ya leíste no cambian, normalmente manteniendo candados de lectura sobre ellas hasta el commit, pero nada impide que otra transacción inserte una fila nueva que cumpla tu WHERE, así que volver a ejecutar una consulta por rango puede devolver un fantasma. Evitar los fantasmas necesita candados de predicado, de hueco o next-key, o SERIALIZABLE."
+          }
+        },
+        {
+          "question": {
+            "en": "T1 and T2 both hold a shared lock on row r and both now ask to upgrade it to exclusive in order to update it. What happens under 2PL?",
+            "es": "T1 y T2 tienen un candado compartido sobre la fila r y ahora ambas piden subirlo a exclusivo para actualizarla. ¿Qué pasa con 2PL?"
+          },
+          "options": {
+            "en": [
+              "Both upgrades succeed",
+              "Each waits for the other to release its shared lock: an upgrade deadlock",
+              "The older one gets X automatically",
+              "The shared locks are converted to intention locks"
+            ],
+            "es": [
+              "Ambas subidas tienen éxito",
+              "Cada una espera a que la otra suelte su candado compartido: un interbloqueo por subida",
+              "La más vieja obtiene X automáticamente",
+              "Los candados compartidos se convierten en candados de intención"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "X is incompatible with S, so T1's upgrade waits for T2's S lock and T2's upgrade waits for T1's: a cycle in the waits-for graph. This read-then-update pattern is the most common deadlock in practice, which is why engines offer update (U) locks or `SELECT ... FOR UPDATE` to take the stronger lock up front.",
+            "es": "X es incompatible con S, así que la subida de T1 espera el candado S de T2 y la subida de T2 espera el de T1: un ciclo en el grafo de espera. Este patrón de leer y luego actualizar es el interbloqueo más común en la práctica, y por eso los motores ofrecen candados de actualización (U) o `SELECT ... FOR UPDATE` para tomar el candado más fuerte desde el principio."
+          }
         }
       ]
     },
     "dbs-recovery-design": {
-      "minutes": 130,
+      "minutes": 140,
       "prerequisites": [
         "dbs-transactions"
       ],
@@ -128933,12 +129117,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: compute {A}+, {B}+ and the candidate keys of R(A, B, C, D) with A -> B, B -> C, CD -> A, and check with the closure example.",
           "Core: in the ARIES example, move the crash before LSN 70 (delete it from the log and set P3's pageLSN to 0) and predict the analysis tables, redo actions and losers before running it.",
           "Core: decompose R(A, B, C, D, E) with A -> B, BC -> D, D -> E into BCNF with the normalisation example and check whether any dependency is lost.",
+          "Core: find every candidate key of R(A, B, C, D, E) with AB -> C, C -> D and D -> A by hand (hint: which attributes never appear on a right-hand side?), then check your answer with the closure example.",
           "Stretch: add a Bloom filter per sorted run to the LSM example and count how many runs a lookup of a missing key still has to search."
         ],
         "es": [
           "Calentamiento: calcula {A}+, {B}+ y las claves candidatas de R(A, B, C, D) con A -> B, B -> C, CD -> A, y compruébalo con el ejemplo de cierres.",
           "Núcleo: en el ejemplo de ARIES, mueve la caída antes de LSN 70 (bórralo del log y pon en 0 el pageLSN de P3) y predice las tablas del análisis, las acciones de rehacer y las perdedoras antes de ejecutarlo.",
           "Núcleo: descompón R(A, B, C, D, E) con A -> B, BC -> D, D -> E en FNBC con el ejemplo de normalización y comprueba si se pierde alguna dependencia.",
+          "Básico: encuentra a mano todas las claves candidatas de R(A, B, C, D, E) con AB -> C, C -> D y D -> A (pista: ¿qué atributos nunca aparecen del lado derecho?) y luego comprueba tu respuesta con el ejemplo de clausuras.",
           "Extensión: agrega un filtro de Bloom por tramo ordenado al ejemplo del LSM y cuenta cuántos tramos todavía tiene que revisar la búsqueda de una clave que no existe."
         ]
       },
@@ -128946,12 +129132,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does a steal/no-force buffer manager need both undo and redo information in the log, and which of the two would a no-steal/force system need?",
           "During ARIES redo, a log record's LSN is 60 and the page's on-disk pageLSN is 70. Why is the record skipped, and why is redo still started from the smallest recLSN instead of the checkpoint?",
-          "R(A, B, C) has FDs AB -> C and C -> A. Is it in BCNF? Is it in 3NF? What does a BCNF decomposition lose?"
+          "R(A, B, C) has FDs AB -> C and C -> A. Is it in BCNF? Is it in 3NF? What does a BCNF decomposition lose?",
+          "The system crashes again in the middle of ARIES recovery. Why is it safe to simply run recovery again from the start?"
         ],
         "es": [
           "¿Por qué un administrador de búferes steal/no-force necesita en el log información tanto para deshacer como para rehacer, y cuál de las dos necesitaría un sistema no-steal/force?",
           "Durante el rehacer de ARIES, el LSN de un registro de log es 60 y el pageLSN de la página en disco es 70. ¿Por qué se salta el registro y por qué el rehacer igual empieza en el menor recLSN y no en el checkpoint?",
-          "R(A, B, C) tiene las DF AB -> C y C -> A. ¿Está en FNBC? ¿Está en 3FN? ¿Qué pierde una descomposición en FNBC?"
+          "R(A, B, C) tiene las DF AB -> C y C -> A. ¿Está en FNBC? ¿Está en 3FN? ¿Qué pierde una descomposición en FNBC?",
+          "El sistema vuelve a caerse en medio de la recuperación de ARIES. ¿Por qué es seguro simplemente ejecutar la recuperación otra vez desde el principio?"
         ]
       },
       "definitions": [
@@ -129185,6 +129373,1587 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "LSM trees (RocksDB, Cassandra, LevelDB) turn many small random writes into large sequential ones, at the cost of extra work on reads and background compaction, which this workload rarely pays.",
             "es": "Los árboles LSM (RocksDB, Cassandra, LevelDB) convierten muchas escrituras aleatorias pequeñas en escrituras secuenciales grandes, a costa de trabajo extra en las lecturas y de compactación en segundo plano, que esta carga casi nunca paga."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property can a BCNF decomposition lose that a 3NF synthesis always keeps?",
+            "es": "¿Qué propiedad puede perder una descomposición en BCNF que una síntesis en 3NF siempre conserva?"
+          },
+          "options": {
+            "en": [
+              "Losslessness",
+              "Dependency preservation: some functional dependencies can no longer be checked inside a single table",
+              "The primary key",
+              "Atomic attribute values"
+            ],
+            "es": [
+              "Que no tenga pérdida",
+              "La preservación de dependencias: algunas dependencias funcionales ya no se pueden comprobar dentro de una sola tabla",
+              "La clave primaria",
+              "Los valores atómicos de los atributos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both BCNF decomposition and 3NF synthesis can be made lossless. But for R(A, B, C) with AB -> C and C -> A, the BCNF split into (C, A) and (B, C) leaves no table containing A, B and C together, so AB -> C can only be enforced with a join or a trigger. 3NF tolerates the redundancy and keeps every dependency checkable locally.",
+            "es": "Tanto la descomposición en BCNF como la síntesis en 3NF se pueden hacer sin pérdida. Pero para R(A, B, C) con AB -> C y C -> A, la división en BCNF en (C, A) y (B, C) no deja ninguna tabla que contenga A, B y C juntos, así que AB -> C solo se puede imponer con un join o un trigger. La 3NF tolera la redundancia y deja cada dependencia comprobable localmente."
+          }
+        },
+        {
+          "question": {
+            "en": "What does an ARIES fuzzy checkpoint write?",
+            "es": "¿Qué escribe un checkpoint difuso (fuzzy) de ARIES?"
+          },
+          "options": {
+            "en": [
+              "Every dirty page in the buffer pool, while new transactions are blocked",
+              "A begin-checkpoint record and an end-checkpoint record holding the active transaction table and the dirty page table, without flushing pages or stopping transactions",
+              "Only the list of committed transactions",
+              "A full copy of the database"
+            ],
+            "es": [
+              "Cada página sucia del buffer pool, mientras se bloquean las transacciones nuevas",
+              "Un registro de inicio de checkpoint y uno de fin de checkpoint con la tabla de transacciones activas y la tabla de páginas sucias, sin escribir páginas ni detener transacciones",
+              "Solo la lista de transacciones confirmadas",
+              "Una copia completa de la base de datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A fuzzy checkpoint only records where recovery should look: analysis starts from it, and redo starts from the smallest recLSN in the dirty page table, which may be earlier than the checkpoint. Because nothing is flushed or paused, checkpoints are cheap enough to take often, which keeps recovery time short.",
+            "es": "Un checkpoint difuso solo registra dónde debe mirar la recuperación: el análisis empieza desde él, y el rehacer empieza desde el recLSN más chico de la tabla de páginas sucias, que puede ser anterior al checkpoint. Como no se escribe ni se pausa nada, los checkpoints son tan baratos que se pueden tomar seguido, y eso mantiene corto el tiempo de recuperación."
+          }
+        }
+      ]
+    },
+    "dbs-indexing": {
+      "minutes": 135,
+      "prerequisites": [
+        "dbs-recovery-design"
+      ],
+      "whyItMatters": {
+        "en": "The first pass through indexes showed how a B+ tree grows and how extendible hashing splits a bucket. Production engines need the rest of the story. Rows are deleted, so a B+ tree must shrink without losing its balance. Write-heavy systems such as RocksDB, Cassandra and the storage layers of CockroachDB and TiDB replace in-place B+ trees with log-structured merge trees, and their speed depends on a compaction policy and on Bloom filters that let a lookup skip files. And every index is used by many threads at once, so the engine needs a protocol, latch crabbing, that keeps the tree consistent without locking the whole thing. This module builds each of these pieces, measures the trade-offs with real numbers and shows why the choice of index is really a choice between write cost, read cost and space.",
+        "es": "La primera vuelta por los índices mostró cómo crece un árbol B+ y cómo el hashing extensible divide una cubeta. Los motores en producción necesitan el resto de la historia. Las filas se borran, así que un árbol B+ tiene que encogerse sin perder el equilibrio. Los sistemas con muchas escrituras, como RocksDB, Cassandra y las capas de almacenamiento de CockroachDB y TiDB, reemplazan los árboles B+ que se actualizan en su lugar por árboles LSM (log-structured merge), y su velocidad depende de una política de compactación y de filtros de Bloom que permiten que una búsqueda se salte archivos. Además, cada índice lo usan muchos hilos a la vez, así que el motor necesita un protocolo, el latch crabbing, que mantenga el árbol consistente sin bloquearlo entero. Este módulo construye cada pieza, mide los compromisos con números reales y muestra por qué elegir un índice es en realidad elegir entre costo de escritura, costo de lectura y espacio."
+      },
+      "objectives": {
+        "en": [
+          "Delete keys from a B+ tree by hand and in code, choosing between borrowing from a sibling and merging, and explain how a merge can cascade up and shrink the tree.",
+          "Trace linear hashing with its level and split pointer, and compare its growth with extendible hashing's directory on uniform and skewed keys.",
+          "Simulate an LSM tree with memtable flushes, tombstones and leveled or tiered compaction, and measure write, read and space amplification.",
+          "Size a Bloom filter from n and a target false-positive rate, pick the number of hash functions, and predict how many SSTable reads it saves.",
+          "Apply pessimistic and optimistic latch crabbing to B+ tree operations and explain why the root latch is the bottleneck they try to avoid."
+        ],
+        "es": [
+          "Borrar claves de un árbol B+ a mano y en código, eligiendo entre pedir prestado a un hermano y fusionar, y explicar cómo una fusión puede propagarse hacia arriba y bajar la altura del árbol.",
+          "Seguir el hashing lineal con su nivel y su puntero de división, y comparar su crecimiento con el directorio del hashing extensible con claves uniformes y sesgadas.",
+          "Simular un árbol LSM con vaciados del memtable, lápidas (tombstones) y compactación por niveles o por escalones, y medir la amplificación de escritura, de lectura y de espacio.",
+          "Dimensionar un filtro de Bloom a partir de n y una tasa objetivo de falsos positivos, elegir la cantidad de funciones hash y predecir cuántas lecturas de SSTables ahorra.",
+          "Aplicar latch crabbing pesimista y optimista a las operaciones de un árbol B+ y explicar por qué el latch de la raíz es el cuello de botella que intentan evitar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "B+ tree search, insertion and leaf/inner splits from Storage and Indexing",
+          "Hash functions, sorting and merging sorted lists from Data Structures & Algorithms",
+          "Mutexes, readers-writer locks and deadlock from Operating Systems"
+        ],
+        "es": [
+          "Búsqueda, inserción y divisiones de hojas y nodos internos en árboles B+ de Almacenamiento e índices",
+          "Funciones hash, ordenamiento y mezcla de listas ordenadas de Estructuras de datos y algoritmos",
+          "Mutex, candados de lectores-escritores e interbloqueo de Sistemas operativos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A B+ tree delete that leaves a node under half full first tries to borrow a key from an adjacent sibling (updating the separator); only if both siblings are at the minimum does it merge, which removes a separator from the parent and can cascade up to shrink the root.",
+          "Linear hashing splits buckets in a fixed round-robin order and uses overflow pages meanwhile, so it needs no directory; extendible hashing splits exactly the full bucket but its directory can explode on skewed hash values.",
+          "An LSM tree turns random writes into sequential ones: writes go to a memtable, flush as sorted runs and are merged later. Leveled compaction keeps one run per level (more rewriting, fewer runs to read); tiered compaction lets runs accumulate (cheaper writes, more reads and space).",
+          "A Bloom filter with m bits and k hashes never gives false negatives; its false-positive rate is about (1 - e^(-kn/m))^k, minimised at k = (m/n) ln 2. About 10 bits per key give 1%, which is why each SSTable carries one.",
+          "Latch crabbing latches a child before releasing its parent and keeps ancestors latched only while a split or merge could reach them. The optimistic variant takes shared latches on the way down and retries pessimistically only when the leaf is unsafe."
+        ],
+        "es": [
+          "Un borrado en un árbol B+ que deja un nodo por debajo de la mitad intenta primero pedir prestada una clave a un hermano adyacente (actualizando el separador); solo si ambos hermanos están en el mínimo se fusiona, lo que quita un separador del padre y puede propagarse hasta bajar la raíz.",
+          "El hashing lineal divide las cubetas en un orden circular fijo y mientras tanto usa páginas de desborde, así que no necesita directorio; el hashing extensible divide exactamente la cubeta llena, pero su directorio puede explotar con valores hash sesgados.",
+          "Un árbol LSM convierte escrituras aleatorias en secuenciales: las escrituras van a un memtable, se vacían como corridas ordenadas y se mezclan después. La compactación por niveles mantiene una corrida por nivel (más reescritura, menos corridas que leer); la compactación por escalones deja que se acumulen (escrituras más baratas, más lecturas y espacio).",
+          "Un filtro de Bloom con m bits y k funciones hash nunca da falsos negativos; su tasa de falsos positivos es aproximadamente (1 - e^(-kn/m))^k, mínima con k = (m/n) ln 2. Unos 10 bits por clave dan 1%, y por eso cada SSTable lleva uno.",
+          "El latch crabbing toma el latch del hijo antes de soltar el del padre y mantiene a los ancestros con latch solo mientras una división o una fusión pueda alcanzarlos. La variante optimista toma latches compartidos al bajar y reintenta de forma pesimista solo cuando la hoja no es segura."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Merging when a borrow would do: merging first makes the tree shrink and grow again under alternating inserts and deletes (thrashing). Borrow when a sibling has spare keys.",
+          "Believing that a deleted key must disappear from inner nodes too. A separator equal to a deleted key still routes searches correctly and is usually left alone.",
+          "Reading an LSM tree as if the newest run were the only one: a key can live in several runs, and a tombstone in a newer run must hide every older version until compaction reaches the bottom level.",
+          "Releasing a parent latch before latching the child, or holding every latch from root to leaf for every operation: the first lets another thread restructure the node in between; the second serialises all writers on the root."
+        ],
+        "es": [
+          "Fusionar cuando bastaba con pedir prestado: fusionar primero hace que el árbol se encoja y vuelva a crecer con inserciones y borrados alternados (thrashing). Pide prestado cuando un hermano tiene claves de sobra.",
+          "Creer que una clave borrada también tiene que desaparecer de los nodos internos. Un separador igual a una clave borrada sigue guiando bien las búsquedas y normalmente se deja como está.",
+          "Leer un árbol LSM como si la corrida más nueva fuera la única: una clave puede estar en varias corridas, y una lápida en una corrida más nueva debe ocultar todas las versiones anteriores hasta que la compactación llegue al último nivel.",
+          "Soltar el latch del padre antes de tomar el del hijo, o mantener todos los latches de la raíz a la hoja en cada operación: lo primero deja que otro hilo reestructure el nodo entre medio; lo segundo pone en fila a todos los escritores en la raíz."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with at most 4 keys per node and at least 2, draw the tree after inserting 1 to 16 in order, then delete 16, 9, 14, 15 and 1 by hand and compare with the B+ tree example.",
+          "Core: run the linear hashing example with CAP = 3 and N0 = 4. How many splits happen for the same keys, and how many overflow pages remain?",
+          "Core: in the LSM example, change T from 3 to 5. Predict how write amplification and runs probed per get move for each policy, then run it and explain the result.",
+          "Core: a table has 50 million keys and you can spend 64 MB on Bloom filters. What false-positive rate do you get with the optimal k, and how many hash functions is that?",
+          "Stretch: extend the latch crabbing example with deletes on a tree where the inner nodes sit at the minimum, and count how often the optimistic protocol restarts compared with inserts."
+        ],
+        "es": [
+          "Calentamiento: con a lo sumo 4 claves por nodo y al menos 2, dibuja el árbol después de insertar del 1 al 16 en orden, luego borra 16, 9, 14, 15 y 1 a mano y compara con el ejemplo del árbol B+.",
+          "Básico: ejecuta el ejemplo de hashing lineal con CAP = 3 y N0 = 4. ¿Cuántas divisiones ocurren con las mismas claves y cuántas páginas de desborde quedan?",
+          "Básico: en el ejemplo del LSM, cambia T de 3 a 5. Predice cómo se mueven la amplificación de escritura y las corridas consultadas por búsqueda en cada política, luego ejecútalo y explica el resultado.",
+          "Básico: una tabla tiene 50 millones de claves y puedes gastar 64 MB en filtros de Bloom. ¿Qué tasa de falsos positivos obtienes con el k óptimo y cuántas funciones hash son?",
+          "Reto: extiende el ejemplo de latch crabbing con borrados sobre un árbol cuyos nodos internos están en el mínimo, y cuenta cada cuánto reinicia el protocolo optimista comparado con las inserciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A leaf underflows after a delete. Its left sibling has exactly the minimum number of keys and its right sibling has one spare key. What does the tree do, and what happens to the separator in the parent?",
+          "Why can linear hashing split a bucket that did not overflow, and why is that acceptable?",
+          "Explain write amplification in an LSM tree and why leveled compaction has more of it than tiered compaction.",
+          "In optimistic latch crabbing, when does an insert have to restart, and why is that still faster on average than the pessimistic protocol?"
+        ],
+        "es": [
+          "Una hoja queda por debajo del mínimo después de un borrado. Su hermano izquierdo tiene exactamente el mínimo de claves y el derecho tiene una clave de sobra. ¿Qué hace el árbol y qué le pasa al separador en el padre?",
+          "¿Por qué el hashing lineal puede dividir una cubeta que no se desbordó, y por qué eso es aceptable?",
+          "Explica la amplificación de escritura en un árbol LSM y por qué la compactación por niveles tiene más que la compactación por escalones.",
+          "En el latch crabbing optimista, ¿cuándo tiene que reiniciar una inserción y por qué aun así es más rápido en promedio que el protocolo pesimista?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "B+ Tree Insertion and Deletion",
+            "es": "Inserción y borrado en árboles B+"
+          },
+          "definition": {
+            "en": "Insertion adds a key to its leaf and splits nodes that overflow; deletion removes a key from its leaf and, if the leaf falls below half full, borrows a key from a sibling or merges with it, removing a separator from the parent. Merges can cascade upward, and when the root is left with one child the tree loses a level.",
+            "es": "La inserción agrega una clave a su hoja y divide los nodos que se desbordan; el borrado quita una clave de su hoja y, si la hoja queda por debajo de la mitad, pide prestada una clave a un hermano o se fusiona con él, quitando un separador del padre. Las fusiones pueden propagarse hacia arriba, y cuando la raíz queda con un solo hijo el árbol pierde un nivel."
+          }
+        },
+        {
+          "term": {
+            "en": "Extendible and Linear Hashing",
+            "es": "Hashing extensible y lineal"
+          },
+          "definition": {
+            "en": "Two dynamic hashing schemes that grow one bucket at a time. Extendible hashing keeps a directory of 2^global_depth pointers and splits the bucket that overflows; linear hashing has no directory, splits buckets in round-robin order using a split pointer and level, and absorbs temporary overflow with overflow pages.",
+            "es": "Dos esquemas de hashing dinámico que crecen de a una cubeta. El hashing extensible mantiene un directorio de 2^profundidad_global punteros y divide la cubeta que se desborda; el hashing lineal no tiene directorio, divide las cubetas en orden circular usando un puntero de división y un nivel, y absorbe el desborde temporal con páginas de desborde."
+          }
+        },
+        {
+          "term": {
+            "en": "LSM Trees and Compaction",
+            "es": "Árboles LSM y compactación"
+          },
+          "definition": {
+            "en": "A log-structured merge tree buffers writes in an in-memory memtable, flushes it as an immutable sorted run (SSTable) and merges runs in the background. Compaction keeps the newest version of each key, drops tombstones at the bottom level and decides how many runs a read must check.",
+            "es": "Un árbol LSM (log-structured merge) acumula las escrituras en un memtable en memoria, lo vacía como una corrida ordenada e inmutable (SSTable) y mezcla corridas en segundo plano. La compactación conserva la versión más nueva de cada clave, descarta las lápidas en el último nivel y decide cuántas corridas debe revisar una lectura."
+          }
+        },
+        {
+          "term": {
+            "en": "Bloom Filters",
+            "es": "Filtros de Bloom"
+          },
+          "definition": {
+            "en": "A bit array with k hash functions that represents a set: adding a key sets k bits, and a lookup answers 'definitely absent' if any of its k bits is 0 and 'maybe present' otherwise. It has no false negatives and a tunable false-positive rate.",
+            "es": "Un arreglo de bits con k funciones hash que representa un conjunto: agregar una clave pone en 1 k bits, y una consulta responde 'seguro que no está' si alguno de sus k bits es 0 y 'quizá está' en otro caso. No tiene falsos negativos y su tasa de falsos positivos se puede ajustar."
+          }
+        },
+        {
+          "term": {
+            "en": "Index Concurrency and Latch Crabbing",
+            "es": "Concurrencia en índices y latch crabbing"
+          },
+          "definition": {
+            "en": "Latches are short-term locks that protect in-memory data structures. Latch crabbing descends a B+ tree latching each child before releasing its parent, and releases all ancestors as soon as the current node is safe, meaning it cannot split (insert) or merge (delete).",
+            "es": "Los latches son candados de corta duración que protegen estructuras de datos en memoria. El latch crabbing baja por un árbol B+ tomando el latch de cada hijo antes de soltar el del padre, y suelta a todos los ancestros en cuanto el nodo actual es seguro, es decir, no puede dividirse (inserción) ni fusionarse (borrado)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645 Intro to Database Systems: tree indexes, hash tables and index concurrency notes",
+            "es": "CMU 15-445/645 Introducción a sistemas de bases de datos: apuntes de índices de árbol, tablas hash y concurrencia en índices (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "RocksDB wiki: Leveled Compaction",
+            "es": "Wiki de RocksDB: compactación por niveles (en inglés)"
+          },
+          "url": "https://github.com/facebook/rocksdb/wiki/Leveled-Compaction"
+        },
+        {
+          "label": {
+            "en": "O'Neil et al.: The Log-Structured Merge-Tree (LSM-Tree), 1996",
+            "es": "O'Neil y otros: The Log-Structured Merge-Tree (LSM-Tree), 1996 (en inglés)"
+          },
+          "url": "https://www.cs.umb.edu/~poneil/lsmtree.pdf"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL source: README for the nbtree (Lehman-Yao B-tree) implementation",
+            "es": "Código de PostgreSQL: README de la implementación nbtree (árbol B de Lehman-Yao) (en inglés)"
+          },
+          "url": "https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/README"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A B+ tree has at least 2 and at most 4 keys per node. Deleting a key leaves a leaf with 1 key; its only sibling (to the right) has 3 keys. What happens?",
+            "es": "Un árbol B+ tiene al menos 2 y a lo sumo 4 claves por nodo. Un borrado deja una hoja con 1 clave; su único hermano (a la derecha) tiene 3 claves. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The leaf merges with the sibling into a node of 4 keys",
+              "The leaf borrows the sibling's smallest key and the parent's separator becomes the sibling's new smallest key",
+              "The parent is split to make room",
+              "Nothing: leaves may hold a single key"
+            ],
+            "es": [
+              "La hoja se fusiona con el hermano en un nodo de 4 claves",
+              "La hoja pide prestada la clave más chica del hermano y el separador del padre pasa a ser la nueva clave más chica del hermano",
+              "Se divide el padre para hacer espacio",
+              "Nada: las hojas pueden tener una sola clave"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The sibling has a spare key (3 > 2), so the tree borrows instead of merging. Moving the sibling's smallest key into the leaf changes where the boundary between them is, so the parent's separator is updated to the sibling's new first key. Merging is used only when both neighbours sit at the minimum.",
+            "es": "El hermano tiene una clave de sobra (3 > 2), así que el árbol pide prestado en lugar de fusionar. Pasar la clave más chica del hermano a la hoja cambia dónde está el límite entre ambos, así que el separador del padre se actualiza con la nueva primera clave del hermano. La fusión se usa solo cuando los dos vecinos están en el mínimo."
+          }
+        },
+        {
+          "question": {
+            "en": "When two inner nodes of a B+ tree merge, what happens to the separator key between them in the parent?",
+            "es": "Cuando se fusionan dos nodos internos de un árbol B+, ¿qué le pasa a la clave separadora que estaba entre ellos en el padre?"
+          },
+          "options": {
+            "en": [
+              "It is deleted",
+              "It is pulled down into the merged node, between the two halves",
+              "It is copied to the leftmost leaf",
+              "It stays in the parent and is duplicated in the child"
+            ],
+            "es": [
+              "Se borra",
+              "Baja al nodo fusionado, entre las dos mitades",
+              "Se copia a la hoja de más a la izquierda",
+              "Se queda en el padre y se duplica en el hijo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An inner node with k keys has k + 1 children. Merging two inner nodes with a and b keys gives a + b + 2 children, so the merged node needs a + b + 1 keys: the separator from the parent comes down to sit between the halves. It is the mirror image of an inner split, which pushes the middle key up.",
+            "es": "Un nodo interno con k claves tiene k + 1 hijos. Fusionar dos nodos internos con a y b claves da a + b + 2 hijos, así que el nodo fusionado necesita a + b + 1 claves: el separador del padre baja para quedar entre las dos mitades. Es la imagen especular de la división interna, que sube la clave del medio."
+          }
+        },
+        {
+          "question": {
+            "en": "Linear hashing with N0 = 4 buckets is at level 1 with split pointer next = 3. To which bucket does key 21 go?",
+            "es": "Un hashing lineal con N0 = 4 cubetas está en el nivel 1 con el puntero de división next = 3. ¿A qué cubeta va la clave 21?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "13",
+              "1",
+              "21 mod 4 = 1, always"
+            ],
+            "es": [
+              "5",
+              "13",
+              "1",
+              "21 mod 4 = 1, siempre"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "At level 1 the base function is h1(k) = k mod 8, which gives 21 mod 8 = 5. Buckets below next = 3 have already been split this round and use h2(k) = k mod 16; bucket 5 is not below 3, so the answer is bucket 5.",
+            "es": "En el nivel 1 la función base es h1(k) = k mod 8, que da 21 mod 8 = 5. Las cubetas por debajo de next = 3 ya se dividieron en esta ronda y usan h2(k) = k mod 16; la cubeta 5 no está por debajo de 3, así que la respuesta es la cubeta 5."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about leveled versus tiered compaction is correct?",
+            "es": "¿Qué afirmación sobre la compactación por niveles y por escalones es correcta?"
+          },
+          "options": {
+            "en": [
+              "Tiered compaction has the highest write amplification",
+              "Leveled compaction rewrites data more often but leaves fewer runs to check per lookup and less obsolete data",
+              "Both keep exactly one run per level",
+              "Compaction policy only affects disk space, never reads"
+            ],
+            "es": [
+              "La compactación por escalones tiene la mayor amplificación de escritura",
+              "La compactación por niveles reescribe los datos más seguido, pero deja menos corridas que revisar por búsqueda y menos datos obsoletos",
+              "Ambas mantienen exactamente una corrida por nivel",
+              "La política de compactación solo afecta al espacio en disco, nunca a las lecturas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Leveled compaction merges every flush into the single sorted run of the next level, rewriting existing data each time (high write amplification) but keeping one run per level (few probes, little space wasted on old versions). Tiered compaction waits until T runs accumulate and merges them once, trading cheaper writes for more runs and more stale versions.",
+            "es": "La compactación por niveles mezcla cada vaciado con la única corrida ordenada del nivel siguiente, reescribiendo datos existentes cada vez (alta amplificación de escritura) pero manteniendo una corrida por nivel (pocas consultas, poco espacio perdido en versiones viejas). La compactación por escalones espera a que se acumulen T corridas y las mezcla una vez, cambiando escrituras más baratas por más corridas y más versiones obsoletas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does an LSM tree write a tombstone instead of simply removing a deleted key?",
+            "es": "¿Por qué un árbol LSM escribe una lápida en lugar de simplemente quitar una clave borrada?"
+          },
+          "options": {
+            "en": [
+              "Older runs on disk are immutable and may still contain the key; the tombstone hides those versions until compaction removes them",
+              "Tombstones make the memtable smaller",
+              "To keep a history for time-travel queries",
+              "Because Bloom filters cannot store deletions"
+            ],
+            "es": [
+              "Las corridas viejas en disco son inmutables y pueden contener la clave; la lápida oculta esas versiones hasta que la compactación las elimina",
+              "Las lápidas achican el memtable",
+              "Para guardar un historial para consultas de viaje en el tiempo",
+              "Porque los filtros de Bloom no pueden guardar borrados"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "SSTables are never modified in place, so an older value of the key may sit in a deeper run. A lookup reads newest to oldest and stops at the first match; finding the tombstone first makes the key look absent. Compaction can drop the tombstone only when it reaches the bottom level, where nothing older remains.",
+            "es": "Las SSTables nunca se modifican en su lugar, así que un valor anterior de la clave puede estar en una corrida más profunda. Una búsqueda lee de la más nueva a la más vieja y se detiene en la primera coincidencia; encontrar primero la lápida hace que la clave parezca ausente. La compactación puede descartar la lápida solo al llegar al último nivel, donde no queda nada más viejo."
+          }
+        },
+        {
+          "question": {
+            "en": "A Bloom filter has m = 10,000 bits for n = 1,000 keys. Roughly which k minimises the false-positive rate, and what rate does it give?",
+            "es": "Un filtro de Bloom tiene m = 10,000 bits para n = 1,000 claves. ¿Aproximadamente qué k minimiza la tasa de falsos positivos y qué tasa da?"
+          },
+          "options": {
+            "en": [
+              "k = 1, about 10%",
+              "k = 7, about 1%",
+              "k = 20, about 0.01%",
+              "k = 10, exactly 0%"
+            ],
+            "es": [
+              "k = 1, alrededor de 10%",
+              "k = 7, alrededor de 1%",
+              "k = 20, alrededor de 0.01%",
+              "k = 10, exactamente 0%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The optimum is k = (m/n) ln 2 = 10 x 0.693 ≈ 6.9, so 7 hash functions. Then (1 - e^(-0.7))^7 ≈ 0.0082, a bit under 1%. More hash functions fill the array too fast and the rate rises again; no Bloom filter reaches 0%.",
+            "es": "El óptimo es k = (m/n) ln 2 = 10 x 0.693 ≈ 6.9, o sea 7 funciones hash. Entonces (1 - e^(-0.7))^7 ≈ 0.0082, un poco menos de 1%. Más funciones hash llenan el arreglo demasiado rápido y la tasa vuelve a subir; ningún filtro de Bloom llega a 0%."
+          }
+        },
+        {
+          "question": {
+            "en": "During a pessimistic insert with latch crabbing, the thread holds write latches on the root and an inner node, then latches a child that has room for one more key. What should it do?",
+            "es": "Durante una inserción pesimista con latch crabbing, el hilo tiene latches de escritura sobre la raíz y un nodo interno, y luego toma el latch de un hijo que tiene espacio para una clave más. ¿Qué debe hacer?"
+          },
+          "options": {
+            "en": [
+              "Keep all three latches until the insert finishes",
+              "Release the latches on the root and the inner node, because a split cannot propagate above a safe child",
+              "Release only the child",
+              "Upgrade the root latch to an exclusive table lock"
+            ],
+            "es": [
+              "Mantener los tres latches hasta que termine la inserción",
+              "Soltar los latches de la raíz y del nodo interno, porque una división no puede propagarse por encima de un hijo seguro",
+              "Soltar solo el hijo",
+              "Subir el latch de la raíz a un candado exclusivo de tabla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A safe node absorbs any change from below: if the leaf splits, the child gets one more key and does not split, so no ancestor above it can change. Releasing those latches early is the whole point of crabbing, because otherwise every writer would hold the root.",
+            "es": "Un nodo seguro absorbe cualquier cambio de abajo: si la hoja se divide, el hijo recibe una clave más y no se divide, así que ningún ancestro por encima puede cambiar. Soltar esos latches temprano es justamente la idea del crabbing, porque si no cada escritor retendría la raíz."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between a lock and a latch in a database?",
+            "es": "¿Cuál es la diferencia entre un candado (lock) y un latch en una base de datos?"
+          },
+          "options": {
+            "en": [
+              "They are the same thing",
+              "Locks protect logical contents (rows, tables) for a whole transaction and support deadlock handling; latches protect in-memory structures for a few instructions and rely on careful ordering instead",
+              "Latches are held until commit",
+              "Locks are only used by B+ trees"
+            ],
+            "es": [
+              "Son lo mismo",
+              "Los candados protegen contenido lógico (filas, tablas) durante toda una transacción y admiten manejo de interbloqueos; los latches protegen estructuras en memoria durante unas pocas instrucciones y dependen de un orden cuidadoso",
+              "Los latches se mantienen hasta el commit",
+              "Los candados solo los usan los árboles B+"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Locks are part of concurrency control: held by transactions, often until commit, recorded in a lock table and subject to deadlock detection. Latches are mutexes or readers-writer locks around pages and nodes, held briefly, and deadlock is avoided by always acquiring them in a fixed order (top-down, left-to-right).",
+            "es": "Los candados son parte del control de concurrencia: los tienen las transacciones, muchas veces hasta el commit, se registran en una tabla de candados y pasan por la detección de interbloqueos. Los latches son mutex o candados de lectores-escritores alrededor de páginas y nodos, se mantienen poco tiempo, y el interbloqueo se evita tomándolos siempre en un orden fijo (de arriba hacia abajo, de izquierda a derecha)."
+          }
+        }
+      ]
+    },
+    "dbs-execution-optimization": {
+      "minutes": 140,
+      "prerequisites": [
+        "dbs-indexing",
+        "dbs-query"
+      ],
+      "whyItMatters": {
+        "en": "The same SQL query can run in a millisecond or an hour depending on the plan, and the plan is chosen by a program that never sees the data: the cost-based optimizer. It estimates how many rows each operator will produce, prices each join algorithm in page I/Os, and searches an exponential space of join orders. When its estimates are wrong, which happens with skew and correlated columns, it picks a terrible plan, and that is the most common reason a query suddenly becomes slow after a data change. Meanwhile the executor itself has changed: analytical engines such as DuckDB, Snowflake and ClickHouse process vectors of values instead of one tuple at a time. This module builds each part from scratch so that `EXPLAIN` output stops being a mystery: you will compute the costs the optimizer computes, see where its estimates break, and understand why it chose the plan it chose.",
+        "es": "La misma consulta SQL puede tardar un milisegundo o una hora según el plan, y el plan lo elige un programa que nunca ve los datos: el optimizador basado en costos. Estima cuántas filas producirá cada operador, pone precio a cada algoritmo de join en E/S de páginas y busca en un espacio exponencial de órdenes de join. Cuando sus estimaciones fallan, cosa que pasa con datos sesgados y columnas correlacionadas, elige un plan pésimo, y esa es la razón más común por la que una consulta de pronto se vuelve lenta después de un cambio en los datos. Mientras tanto, el propio ejecutor cambió: motores analíticos como DuckDB, Snowflake y ClickHouse procesan vectores de valores en lugar de una tupla a la vez. Este módulo construye cada parte desde cero para que la salida de `EXPLAIN` deje de ser un misterio: calcularás los costos que calcula el optimizador, verás dónde fallan sus estimaciones y entenderás por qué eligió el plan que eligió."
+      },
+      "objectives": {
+        "en": [
+          "Compare the iterator, materialization and vectorized processing models by counting operator calls and memory held, and identify pipeline breakers.",
+          "Compute the I/O cost of simple, page, block and index nested-loop joins and of sort-merge joins, including the passes of external sorting, and choose the outer relation.",
+          "Simulate Grace hash join with page counting, recognise when recursive partitioning or a nested-loop fallback is needed, and explain what hybrid hash join saves.",
+          "Estimate selectivities from equi-width and equi-depth histograms and most-common-value lists, and explain why the independence and containment assumptions fail.",
+          "Find the cheapest left-deep join order with System R style dynamic programming and count how fast the plan space grows."
+        ],
+        "es": [
+          "Comparar los modelos de procesamiento de iteradores, materialización y vectorizado contando llamadas a operadores y memoria retenida, e identificar los operadores que rompen el pipeline.",
+          "Calcular el costo en E/S de los joins de ciclos anidados simple, por página, por bloques y con índice, y de los joins sort-merge incluyendo las pasadas del ordenamiento externo, y elegir la relación exterior.",
+          "Simular el hash join Grace contando páginas, reconocer cuándo hace falta particionar de forma recursiva o recurrir a ciclos anidados, y explicar qué ahorra el hash join híbrido.",
+          "Estimar selectividades con histogramas de igual ancho y de igual profundidad y listas de valores más comunes, y explicar por qué fallan los supuestos de independencia y de contención.",
+          "Encontrar el orden de joins left-deep más barato con programación dinámica al estilo System R y contar qué tan rápido crece el espacio de planes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Relational algebra, external sorting and the basic join algorithms from Query Processing and Optimisation",
+          "B+ tree height and page counts from Index Structures in Depth",
+          "Dynamic programming over subsets and basic probability"
+        ],
+        "es": [
+          "Álgebra relacional, ordenamiento externo y los algoritmos básicos de join de Procesamiento y optimización de consultas",
+          "Altura de árboles B+ y conteo de páginas de Estructuras de índices a fondo",
+          "Programación dinámica sobre subconjuntos y probabilidad básica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The iterator model calls next() once per tuple per operator and can stop early for LIMIT; materialization passes whole results and needs memory for them; vectorized execution passes batches, cutting call overhead by the batch size and enabling tight, SIMD-friendly loops.",
+          "Block nested-loop join costs M + ceil(M / (B - 2)) x N; put the smaller relation outside. Sort-merge costs the external sorts plus M + N for the merge, and drops to M + N when both inputs are already sorted, as from an index.",
+          "Grace hash join costs about 3(M + N) when each partition of the build side fits in B - 2 pages, which needs roughly B > sqrt(M). Otherwise it partitions again with a new hash, and a single hot key that no hash can split forces a nested-loop fallback.",
+          "Equi-depth histograms adapt to skew better than equi-width ones, and engines like PostgreSQL store the most common values exactly and build the histogram on the rest. Correlated predicates and joins whose value sets do not overlap break the textbook formulas.",
+          "System R dynamic programming finds the best plan for each subset of relations from the best plans of smaller subsets, avoids cross products and keeps the search far below the n! left-deep or (2n - 2)!/(n - 1)! bushy plans."
+        ],
+        "es": [
+          "El modelo de iteradores llama a next() una vez por tupla y por operador y puede detenerse antes con LIMIT; la materialización pasa resultados completos y necesita memoria para ellos; la ejecución vectorizada pasa lotes, reduce el costo de las llamadas en un factor igual al tamaño del lote y permite ciclos ajustados, aptos para SIMD.",
+          "El join de ciclos anidados por bloques cuesta M + ceil(M / (B - 2)) x N; pon la relación más chica afuera. El sort-merge cuesta los ordenamientos externos más M + N de la mezcla, y baja a M + N cuando ambas entradas ya vienen ordenadas, por ejemplo desde un índice.",
+          "El hash join Grace cuesta unas 3(M + N) cuando cada partición del lado de construcción cabe en B - 2 páginas, lo que pide aproximadamente B > sqrt(M). Si no, vuelve a particionar con otro hash, y una sola clave muy repetida que ningún hash puede separar obliga a recurrir a ciclos anidados.",
+          "Los histogramas de igual profundidad se adaptan al sesgo mejor que los de igual ancho, y motores como PostgreSQL guardan exactos los valores más comunes y arman el histograma con el resto. Los predicados correlacionados y los joins cuyos conjuntos de valores no se superponen rompen las fórmulas de libro.",
+          "La programación dinámica de System R encuentra el mejor plan para cada subconjunto de relaciones a partir de los mejores planes de subconjuntos más chicos, evita los productos cruzados y mantiene la búsqueda muy por debajo de los n! planes left-deep o los (2n - 2)!/(n - 1)! planes arbustivos (bushy)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing join algorithms in tuples instead of pages: a join that touches each tuple once can still read the same page thousands of times.",
+          "Forgetting the cost of writing partitions and sorted runs, or assuming hash join always wins: with a tiny outer relation or pre-sorted inputs, nested loops or merge join are cheaper.",
+          "Multiplying selectivities of correlated predicates as if they were independent (city = 'Lima' AND country = 'Peru'), which can underestimate by orders of magnitude.",
+          "Trusting estimates far down a plan: errors multiply through every join, so the estimate for the fifth join can be off by 1000x even when each step is off by 4x."
+        ],
+        "es": [
+          "Comparar algoritmos de join en tuplas en lugar de páginas: un join que toca cada tupla una vez puede igual leer la misma página miles de veces.",
+          "Olvidar el costo de escribir particiones y corridas ordenadas, o suponer que el hash join siempre gana: con una relación exterior diminuta o entradas ya ordenadas, los ciclos anidados o el merge join son más baratos.",
+          "Multiplicar las selectividades de predicados correlacionados como si fueran independientes (city = 'Lima' AND country = 'Peru'), lo que puede subestimar por varios órdenes de magnitud.",
+          "Confiar en estimaciones muy abajo en un plan: los errores se multiplican en cada join, así que la estimación del quinto join puede estar desviada 1000 veces aunque cada paso esté desviado 4 veces."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with M = 1000, N = 500, pR = 100 and B = 52, compute the cost of block nested-loop join both ways round and of sort-merge join, and check them with the join cost example.",
+          "Core: change the vectorized batch size in the processing models example to 8 and 4096. How do operator calls and memory held change, and why do real engines pick batches of about 1,000-2,000 values?",
+          "Core: in the Grace hash example, find the smallest B for which the uniform case needs only one partitioning pass, by reasoning first and then by running it.",
+          "Core: rebuild the histogram example with 10 buckets instead of 5. Which estimates improve most, and which predicate still needs the most-common-values list?",
+          "Stretch: extend the join ordering example to bushy plans by also splitting each subset into two connected halves, and check whether any bushy plan beats the best left-deep plan."
+        ],
+        "es": [
+          "Calentamiento: con M = 1000, N = 500, pR = 100 y B = 52, calcula el costo del join de ciclos anidados por bloques en ambos sentidos y del sort-merge, y compruébalos con el ejemplo de costos de join.",
+          "Básico: cambia el tamaño de lote del ejemplo de modelos de procesamiento a 8 y a 4096. ¿Cómo cambian las llamadas a operadores y la memoria retenida, y por qué los motores reales eligen lotes de unos 1,000-2,000 valores?",
+          "Básico: en el ejemplo del hash Grace, encuentra el B más chico con el que el caso uniforme necesita una sola pasada de particionado, primero razonando y luego ejecutándolo.",
+          "Básico: reconstruye el ejemplo de histogramas con 10 cubetas en lugar de 5. ¿Qué estimaciones mejoran más y qué predicado sigue necesitando la lista de valores más comunes?",
+          "Reto: extiende el ejemplo de orden de joins a planes arbustivos (bushy) dividiendo también cada subconjunto en dos mitades conectadas, y comprueba si algún plan arbustivo le gana al mejor plan left-deep."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can the iterator model answer `SELECT ... LIMIT 5` after reading a handful of tuples while a materialization engine reads the whole table, and which operators break that advantage?",
+          "R has 1,000 pages and S has 500. With 102 buffer pages, which relation should be the outer one in a block nested-loop join, and what are the two costs?",
+          "Why does Grace hash join need about sqrt(M) buffer pages, and what happens when one join key holds half of the build relation?",
+          "Why do optimizers restrict themselves to left-deep plans and avoid cross products, and what can they miss by doing so?"
+        ],
+        "es": [
+          "¿Por qué el modelo de iteradores puede responder `SELECT ... LIMIT 5` después de leer unas pocas tuplas mientras que un motor de materialización lee toda la tabla, y qué operadores rompen esa ventaja?",
+          "R tiene 1,000 páginas y S tiene 500. Con 102 páginas de búfer, ¿qué relación debería ser la exterior en un join de ciclos anidados por bloques y cuáles son los dos costos?",
+          "¿Por qué el hash join Grace necesita unas sqrt(M) páginas de búfer, y qué pasa cuando una sola clave de join tiene la mitad de la relación de construcción?",
+          "¿Por qué los optimizadores se limitan a planes left-deep y evitan los productos cruzados, y qué pueden perderse al hacerlo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Iterator, Materialization and Vectorized Models",
+            "es": "Modelos de iteradores, materialización y vectorizado"
+          },
+          "definition": {
+            "en": "Processing models define how operators pass data. In the iterator (Volcano) model each next() call returns one tuple; in the materialization model an operator returns its whole output; in the vectorized model next() returns a batch of tuples. Operators that need all their input before producing output, such as sort, hash build and aggregation, are pipeline breakers.",
+            "es": "Los modelos de procesamiento definen cómo se pasan los datos los operadores. En el modelo de iteradores (Volcano) cada llamada a next() devuelve una tupla; en el de materialización un operador devuelve toda su salida; en el vectorizado next() devuelve un lote de tuplas. Los operadores que necesitan toda su entrada antes de producir salida, como el ordenamiento, la construcción del hash y la agregación, rompen el pipeline."
+          }
+        },
+        {
+          "term": {
+            "en": "Nested-Loop and Sort-Merge Join Costs",
+            "es": "Costos de los joins de ciclos anidados y sort-merge"
+          },
+          "definition": {
+            "en": "Cost formulas in page I/Os for joining R (M pages, pR tuples per page) with S (N pages) using B buffers: simple NLJ M + pR x M x N, page NLJ M + M x N, block NLJ M + ceil(M / (B - 2)) x N, index NLJ M + pR x M x C, and sort-merge 2M x passes(R) + 2N x passes(S) + M + N.",
+            "es": "Fórmulas de costo en E/S de páginas para unir R (M páginas, pR tuplas por página) con S (N páginas) usando B búferes: NLJ simple M + pR x M x N, NLJ por página M + M x N, NLJ por bloques M + ceil(M / (B - 2)) x N, NLJ con índice M + pR x M x C, y sort-merge 2M x pasadas(R) + 2N x pasadas(S) + M + N."
+          }
+        },
+        {
+          "term": {
+            "en": "Grace and Hybrid Hash Joins",
+            "es": "Hash joins Grace e híbrido"
+          },
+          "definition": {
+            "en": "Grace hash join partitions both inputs with the same hash into B - 1 buckets on disk, then joins each pair of buckets with an in-memory hash table, for about 3(M + N) I/Os. Hybrid hash join keeps the first bucket of the build side in memory during partitioning and joins it on the fly, saving the write and re-read of that bucket.",
+            "es": "El hash join Grace particiona ambas entradas con el mismo hash en B - 1 cubetas en disco y luego une cada par de cubetas con una tabla hash en memoria, por unas 3(M + N) E/S. El hash join híbrido mantiene en memoria la primera cubeta del lado de construcción durante el particionado y la une sobre la marcha, ahorrando escribir y volver a leer esa cubeta."
+          }
+        },
+        {
+          "term": {
+            "en": "Cardinality Estimation with Histograms",
+            "es": "Estimación de cardinalidad con histogramas"
+          },
+          "definition": {
+            "en": "Predicting how many rows an operator returns from stored statistics: row counts, distinct counts V(R, a), histograms (equi-width buckets of equal range or equi-depth buckets of equal count) and most-common-value lists. Combined predicates usually assume independence, and joins assume containment of value sets: |R ⋈ S| ≈ |R||S| / max(V(R, a), V(S, a)).",
+            "es": "Predecir cuántas filas devuelve un operador a partir de estadísticas guardadas: cantidad de filas, cantidad de valores distintos V(R, a), histogramas (cubetas de igual rango o de igual cantidad de filas) y listas de valores más comunes. Los predicados combinados suelen suponer independencia y los joins suponen contención de los conjuntos de valores: |R ⋈ S| ≈ |R||S| / max(V(R, a), V(S, a))."
+          }
+        },
+        {
+          "term": {
+            "en": "Join Ordering with Dynamic Programming",
+            "es": "Orden de joins con programación dinámica"
+          },
+          "definition": {
+            "en": "The System R (Selinger) algorithm: compute the cheapest plan for every single relation, then for every set of two, three, ... relations by extending the best plan of each subset with one more relation, keeping only the cheapest plan per subset (plus interesting orders). It avoids enumerating all n! orders.",
+            "es": "El algoritmo de System R (Selinger): calcula el plan más barato para cada relación sola, luego para cada conjunto de dos, tres, ... relaciones extendiendo el mejor plan de cada subconjunto con una relación más, y conserva solo el plan más barato por subconjunto (más los órdenes interesantes). Evita enumerar los n! órdenes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645 Intro to Database Systems: query execution and optimization lectures",
+            "es": "CMU 15-445/645 Introducción a sistemas de bases de datos: clases de ejecución y optimización de consultas (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "Selinger et al.: Access Path Selection in a Relational Database Management System (1979)",
+            "es": "Selinger y otros: Access Path Selection in a Relational Database Management System (1979) (en inglés)"
+          },
+          "url": "https://courses.cs.duke.edu/compsci516/cps216/spring03/papers/selinger-etal-1979.pdf"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Row Estimation Examples",
+            "es": "Documentación de PostgreSQL: ejemplos de estimación de filas (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/row-estimation-examples.html"
+        },
+        {
+          "label": {
+            "en": "Leis et al.: How Good Are Query Optimizers, Really? (VLDB 2015)",
+            "es": "Leis y otros: How Good Are Query Optimizers, Really? (VLDB 2015) (en inglés)"
+          },
+          "url": "https://www.vldb.org/pvldb/vol9/p204-leis.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which operator is a pipeline breaker in the iterator model?",
+            "es": "¿Qué operador rompe el pipeline en el modelo de iteradores?"
+          },
+          "options": {
+            "en": [
+              "Filter",
+              "Projection",
+              "The build side of a hash join",
+              "LIMIT"
+            ],
+            "es": [
+              "Filtro",
+              "Proyección",
+              "El lado de construcción de un hash join",
+              "LIMIT"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A hash join must read its entire build input into a hash table before it can emit the first result, so it cannot pass tuples straight through. Filters, projections and LIMIT handle one tuple at a time and keep the pipeline flowing.",
+            "es": "Un hash join debe leer toda su entrada de construcción en una tabla hash antes de poder emitir el primer resultado, así que no puede dejar pasar tuplas directamente. Los filtros, las proyecciones y LIMIT procesan una tupla a la vez y mantienen el pipeline en marcha."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do vectorized engines outperform the tuple-at-a-time iterator model on analytical queries?",
+            "es": "¿Por qué los motores vectorizados superan al modelo de iteradores tupla por tupla en consultas analíticas?"
+          },
+          "options": {
+            "en": [
+              "They read fewer pages from disk",
+              "They amortise the per-call overhead over a batch and run tight loops over arrays that compilers and CPUs optimise well (SIMD, branch prediction, caches)",
+              "They never need hash tables",
+              "They skip the optimizer"
+            ],
+            "es": [
+              "Leen menos páginas del disco",
+              "Reparten el costo de cada llamada entre todo un lote y ejecutan ciclos ajustados sobre arreglos que los compiladores y los procesadores optimizan bien (SIMD, predicción de saltos, cachés)",
+              "Nunca necesitan tablas hash",
+              "Se saltan el optimizador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The data read is the same; what changes is CPU work. With batches of about 1,000 values, the cost of a virtual next() call is paid once per batch instead of once per tuple, and the inner loop over a column vector is predictable and cache-friendly.",
+            "es": "Los datos leídos son los mismos; lo que cambia es el trabajo del procesador. Con lotes de unos 1,000 valores, el costo de una llamada virtual a next() se paga una vez por lote y no una vez por tupla, y el ciclo interno sobre un vector de columna es predecible y amigable con la caché."
+          }
+        },
+        {
+          "question": {
+            "en": "R has M = 1000 pages and S has N = 500. With B = 102 buffers, what does block nested-loop join cost with S as the outer relation?",
+            "es": "R tiene M = 1000 páginas y S tiene N = 500. Con B = 102 búferes, ¿cuánto cuesta el join de ciclos anidados por bloques con S como relación exterior?"
+          },
+          "options": {
+            "en": [
+              "6,000",
+              "5,500",
+              "1,500",
+              "501,000"
+            ],
+            "es": [
+              "6,000",
+              "5,500",
+              "1,500",
+              "501,000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With S outside: 500 + ceil(500 / 100) x 1000 = 500 + 5 x 1000 = 5,500. With R outside it is 1000 + 10 x 500 = 6,000. The smaller relation should be the outer one, because the number of inner scans depends on the outer's size.",
+            "es": "Con S afuera: 500 + ceil(500 / 100) x 1000 = 500 + 5 x 1000 = 5,500. Con R afuera es 1000 + 10 x 500 = 6,000. La relación más chica debería ir afuera, porque la cantidad de recorridos del interior depende del tamaño del exterior."
+          }
+        },
+        {
+          "question": {
+            "en": "When is sort-merge join usually the best choice?",
+            "es": "¿Cuándo suele ser el sort-merge join la mejor opción?"
+          },
+          "options": {
+            "en": [
+              "When both inputs are already sorted on the join key, or the output must be sorted anyway",
+              "When one input has 3 pages",
+              "When the join condition is an inequality on unrelated columns",
+              "Never, hash join always wins"
+            ],
+            "es": [
+              "Cuando ambas entradas ya vienen ordenadas por la clave del join, o la salida igual debe salir ordenada",
+              "Cuando una entrada tiene 3 páginas",
+              "Cuando la condición del join es una desigualdad sobre columnas sin relación",
+              "Nunca, el hash join siempre gana"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If an index or a previous operator delivers sorted inputs, the sorting cost vanishes and the merge costs only M + N, and the result comes out sorted for a later ORDER BY or GROUP BY. With a tiny outer table a nested-loop join is better, and with unsorted large inputs hash join usually is.",
+            "es": "Si un índice o un operador anterior entrega las entradas ordenadas, el costo de ordenar desaparece y la mezcla cuesta solo M + N, y el resultado sale ordenado para un ORDER BY o GROUP BY posterior. Con una tabla exterior diminuta conviene un join de ciclos anidados, y con entradas grandes desordenadas suele convenir el hash join."
+          }
+        },
+        {
+          "question": {
+            "en": "In Grace hash join, the build relation has M = 400 pages and B = 11 buffers. What happens in the build phase?",
+            "es": "En el hash join Grace, la relación de construcción tiene M = 400 páginas y B = 11 búferes. ¿Qué pasa en la fase de construcción?"
+          },
+          "options": {
+            "en": [
+              "Each of the 10 partitions has about 40 pages, more than B - 2 = 9, so the partitions are partitioned again with a different hash",
+              "Everything fits in memory",
+              "The join falls back to a cross product",
+              "Grace hash join needs only 2 buffers, so nothing special"
+            ],
+            "es": [
+              "Cada una de las 10 particiones tiene unas 40 páginas, más que B - 2 = 9, así que las particiones se vuelven a particionar con otro hash",
+              "Todo cabe en memoria",
+              "El join recurre a un producto cruzado",
+              "El hash join Grace necesita solo 2 búferes, así que no pasa nada especial"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Partitioning makes B - 1 = 10 buckets of about 40 pages, but building an in-memory hash table needs a bucket of at most B - 2 = 9 pages. A second pass with a new hash function splits each bucket into 10 more of about 4 pages, at the cost of another read and write of both inputs.",
+            "es": "El particionado crea B - 1 = 10 cubetas de unas 40 páginas, pero construir una tabla hash en memoria necesita una cubeta de a lo sumo B - 2 = 9 páginas. Una segunda pasada con otra función hash divide cada cubeta en 10 más de unas 4 páginas, a costa de otra lectura y escritura de ambas entradas."
+          }
+        },
+        {
+          "question": {
+            "en": "A table has 10,000 rows and an equi-depth histogram with 5 buckets. One bucket covers values 30 to 65. Assuming uniformity inside buckets, how many rows does the bucket contribute to `age >= 60`?",
+            "es": "Una tabla tiene 10,000 filas y un histograma de igual profundidad con 5 cubetas. Una cubeta cubre los valores de 30 a 65. Suponiendo uniformidad dentro de las cubetas, ¿cuántas filas aporta esa cubeta a `age >= 60`?"
+          },
+          "options": {
+            "en": [
+              "About 286",
+              "About 2,000",
+              "About 1,000",
+              "0"
+            ],
+            "es": [
+              "Unas 286",
+              "Unas 2,000",
+              "Unas 1,000",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each equi-depth bucket holds 10,000 / 5 = 2,000 rows. The predicate covers 5 of the bucket's 35 units of width, so the estimate is 2,000 x 5 / 35 ≈ 286. If 65 is actually a spike value, this estimate can be badly off, which is why most-common values are stored separately.",
+            "es": "Cada cubeta de igual profundidad tiene 10,000 / 5 = 2,000 filas. El predicado cubre 5 de las 35 unidades de ancho de la cubeta, así que la estimación es 2,000 x 5 / 35 ≈ 286. Si 65 es en realidad un valor muy repetido, esta estimación puede fallar mucho, y por eso los valores más comunes se guardan aparte."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `make = 'Honda' AND model = 'Accord'` get badly underestimated by a typical optimizer?",
+            "es": "¿Por qué un optimizador típico subestima mucho `make = 'Honda' AND model = 'Accord'`?"
+          },
+          "options": {
+            "en": [
+              "Histograms cannot store strings",
+              "It multiplies the two selectivities as if the columns were independent, but every Accord is a Honda, so the true selectivity equals the model's alone",
+              "AND is evaluated right to left",
+              "The optimizer ignores equality predicates"
+            ],
+            "es": [
+              "Los histogramas no pueden guardar texto",
+              "Multiplica las dos selectividades como si las columnas fueran independientes, pero todo Accord es Honda, así que la selectividad real es solo la del modelo",
+              "AND se evalúa de derecha a izquierda",
+              "El optimizador ignora los predicados de igualdad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Independence gives sel(make) x sel(model), here about 1/4 x 1/8. Because model determines make, the right answer is sel(model) = 1/8, four times larger. Extended statistics (PostgreSQL's `CREATE STATISTICS`) exist precisely to capture such dependencies.",
+            "es": "La independencia da sel(make) x sel(model), aquí aproximadamente 1/4 x 1/8. Como el modelo determina la marca, la respuesta correcta es sel(model) = 1/8, cuatro veces mayor. Las estadísticas extendidas (`CREATE STATISTICS` de PostgreSQL) existen justamente para capturar esas dependencias."
+          }
+        },
+        {
+          "question": {
+            "en": "Dynamic programming for join ordering over 4 relations computes the best plan for which sets?",
+            "es": "La programación dinámica para ordenar joins sobre 4 relaciones calcula el mejor plan para ¿qué conjuntos?"
+          },
+          "options": {
+            "en": [
+              "Only the full set of 4",
+              "Every subset of the relations (that can be joined without a cross product), from size 1 up to 4, reusing smaller results",
+              "All 24 permutations independently",
+              "Only pairs of relations"
+            ],
+            "es": [
+              "Solo el conjunto completo de 4",
+              "Cada subconjunto de las relaciones (que se pueda unir sin producto cruzado), de tamaño 1 hasta 4, reutilizando los resultados más chicos",
+              "Las 24 permutaciones por separado",
+              "Solo pares de relaciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The principle of optimality says the best plan for a set contains the best plan for the subset it extends, so the algorithm fills a table indexed by subsets, smallest first. That is at most 2^n entries instead of n! orders, which is what makes 10-15 way joins tractable.",
+            "es": "El principio de optimalidad dice que el mejor plan para un conjunto contiene el mejor plan del subconjunto que extiende, así que el algoritmo llena una tabla indexada por subconjuntos, de los más chicos a los más grandes. Son a lo sumo 2^n entradas en lugar de n! órdenes, y eso es lo que hace tratables los joins de 10 a 15 tablas."
+          }
+        }
+      ]
+    },
+    "dbs-concurrency-control": {
+      "minutes": 140,
+      "prerequisites": [
+        "dbs-execution-optimization",
+        "dbs-transactions"
+      ],
+      "whyItMatters": {
+        "en": "Every database promises that concurrent transactions behave as if they ran one at a time, but the engines keep that promise in very different ways. MySQL's InnoDB and SQL Server lean on locking, PostgreSQL and Oracle on multi-version snapshots, and in-memory and distributed systems such as Hekaton, Silo and many NewSQL engines use timestamps or optimistic validation. Each protocol fails differently: locking deadlocks and blocks, timestamp ordering and OCC abort under contention, and snapshot isolation silently lets through write skew, the anomaly behind real bugs like double-booked rooms and negative balances. This module implements the theory (precedence graphs, view serializability) and each protocol on the same workloads, so you can predict which one aborts, which one waits and which one returns a wrong answer, and choose isolation levels with your eyes open.",
+        "es": "Toda base de datos promete que las transacciones concurrentes se comportan como si corrieran de a una, pero los motores cumplen esa promesa de maneras muy distintas. InnoDB de MySQL y SQL Server se apoyan en candados, PostgreSQL y Oracle en instantáneas multiversión, y los sistemas en memoria y distribuidos como Hekaton, Silo y muchos motores NewSQL usan marcas de tiempo o validación optimista. Cada protocolo falla de forma distinta: los candados se interbloquean y esperan, el ordenamiento por marcas de tiempo y el OCC abortan cuando hay contención, y el aislamiento por instantáneas deja pasar en silencio el write skew, la anomalía detrás de errores reales como habitaciones reservadas dos veces y saldos negativos. Este módulo implementa la teoría (grafos de precedencia, serializabilidad por vistas) y cada protocolo sobre las mismas cargas, para que puedas predecir cuál aborta, cuál espera y cuál devuelve una respuesta equivocada, y elegir niveles de aislamiento con los ojos abiertos."
+      },
+      "objectives": {
+        "en": [
+          "Build the precedence graph of a schedule, test conflict serializability and list equivalent serial orders, and recognise schedules that are view- but not conflict-serializable.",
+          "Use the IS, IX, S, SIX and X compatibility matrix for multi-granularity locking and trace wait-die, wound-wait and waits-for-graph detection on the same requests.",
+          "Apply the basic timestamp-ordering rules with read and write timestamps, and explain when the Thomas write rule can ignore a write instead of aborting.",
+          "Validate transactions with optimistic concurrency control and measure how the abort rate grows with contention.",
+          "Implement snapshot reads and first-committer-wins over version chains, reproduce write skew, and detect it with the dangerous structure of serializable snapshot isolation."
+        ],
+        "es": [
+          "Construir el grafo de precedencia de una planificación, probar la serializabilidad por conflictos y listar los órdenes seriales equivalentes, y reconocer planificaciones serializables por vistas pero no por conflictos.",
+          "Usar la matriz de compatibilidad de IS, IX, S, SIX y X para candados de granularidad múltiple y seguir wait-die, wound-wait y la detección con grafo de espera sobre las mismas peticiones.",
+          "Aplicar las reglas del ordenamiento por marcas de tiempo básico con marcas de lectura y escritura, y explicar cuándo la regla de escritura de Thomas puede ignorar una escritura en lugar de abortar.",
+          "Validar transacciones con control de concurrencia optimista y medir cómo crece la tasa de abortos con la contención.",
+          "Implementar lecturas por instantánea y la regla de que gana el primero en confirmar sobre cadenas de versiones, reproducir el write skew y detectarlo con la estructura peligrosa del aislamiento serializable por instantáneas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "ACID, conflict serializability, 2PL and isolation levels from Transactions and Concurrency",
+          "Graphs, cycle detection and topological sorting from Data Structures & Algorithms",
+          "Threads, mutexes and deadlock from Operating Systems"
+        ],
+        "es": [
+          "ACID, serializabilidad por conflictos, 2PL y niveles de aislamiento de Transacciones y concurrencia",
+          "Grafos, detección de ciclos y ordenamiento topológico de Estructuras de datos y algoritmos",
+          "Hilos, mutex e interbloqueo de Sistemas operativos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A schedule is conflict-serializable exactly when its precedence graph is acyclic, and every topological order is an equivalent serial order. View serializability also accepts some schedules with blind writes, but testing it is NP-complete, so engines enforce conflict serializability.",
+          "Intention locks (IS, IX, SIX) let a transaction lock a row while others lock the whole table without checking every row. Deadlocks are either detected (waits-for cycle, abort a victim) or prevented with timestamps: wait-die lets only older transactions wait, wound-wait lets older ones abort younger holders.",
+          "Basic timestamp ordering never waits: a read aborts if a younger transaction already wrote the item, a write aborts if a younger one already read or wrote it. The Thomas write rule skips an obsolete write instead of aborting, giving view- but not conflict-serializable schedules.",
+          "OCC runs without locks and validates at commit: a transaction fails if a transaction that committed after it started wrote something it read. It shines with low contention and wastes work under high contention.",
+          "Snapshot isolation reads a consistent snapshot and only rejects write-write conflicts, so two transactions that read overlapping data and write disjoint items can both commit (write skew). SSI tracks read-write antidependencies and aborts a transaction that sits in the middle of two of them."
+        ],
+        "es": [
+          "Una planificación es serializable por conflictos exactamente cuando su grafo de precedencia no tiene ciclos, y cada orden topológico es un orden serial equivalente. La serializabilidad por vistas también acepta algunas planificaciones con escrituras ciegas, pero probarla es NP-completo, así que los motores imponen la serializabilidad por conflictos.",
+          "Los candados de intención (IS, IX, SIX) permiten que una transacción bloquee una fila mientras otras bloquean toda la tabla sin revisar cada fila. Los interbloqueos se detectan (ciclo en el grafo de espera, abortar una víctima) o se previenen con marcas de tiempo: wait-die deja esperar solo a las transacciones más viejas, wound-wait deja que las más viejas aborten a los poseedores más jóvenes.",
+          "El ordenamiento por marcas de tiempo básico nunca espera: una lectura aborta si una transacción más joven ya escribió el ítem, y una escritura aborta si una más joven ya lo leyó o escribió. La regla de escritura de Thomas se salta una escritura obsoleta en lugar de abortar, y da planificaciones serializables por vistas pero no por conflictos.",
+          "El OCC corre sin candados y valida al confirmar: una transacción falla si otra que confirmó después de que ella empezó escribió algo que ella leyó. Brilla con poca contención y desperdicia trabajo con mucha.",
+          "El aislamiento por instantáneas lee una instantánea consistente y solo rechaza conflictos de escritura con escritura, así que dos transacciones que leen datos superpuestos y escriben ítems distintos pueden confirmar ambas (write skew). El SSI rastrea las antidependencias de lectura-escritura y aborta a la transacción que queda en medio de dos de ellas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Drawing precedence edges for read-read pairs: only pairs on the same item where at least one operation is a write conflict.",
+          "Locking a row in X without first taking IX on its table and database: another transaction could then lock the whole table in S and both would believe they are safe.",
+          "Assuming snapshot isolation is serializable because it prevents dirty reads, lost updates and non-repeatable reads. It still allows write skew; Oracle's SERIALIZABLE level is actually snapshot isolation.",
+          "Retrying aborted transactions with a new timestamp in wait-die or wound-wait: the transaction must keep its original timestamp, or it may starve forever."
+        ],
+        "es": [
+          "Dibujar aristas de precedencia para pares de lecturas: solo hay conflicto entre operaciones sobre el mismo ítem donde al menos una es una escritura.",
+          "Bloquear una fila en X sin tomar antes IX sobre su tabla y su base de datos: otra transacción podría entonces bloquear toda la tabla en S y ambas creerían estar seguras.",
+          "Suponer que el aislamiento por instantáneas es serializable porque evita lecturas sucias, actualizaciones perdidas y lecturas no repetibles. Igual permite el write skew; el nivel SERIALIZABLE de Oracle es en realidad aislamiento por instantáneas.",
+          "Reintentar las transacciones abortadas con una marca de tiempo nueva en wait-die o wound-wait: la transacción debe conservar su marca original, o puede quedar sin avanzar para siempre (inanición)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the precedence graph of R1(A) W2(A) R3(B) W1(B) W3(A) by hand, decide whether it is conflict-serializable, and check it by adding it to the serializability example.",
+          "Core: in the lock manager example, add T4 requesting S on the whole table db/acct at the start. Predict what each deadlock policy does with it, then run it.",
+          "Core: give the timestamp-ordering example a schedule where an older transaction reads after a younger one wrote, then rerun it with the timestamps swapped. Explain the difference.",
+          "Core: in the OCC example, shorten each transaction's read phase from 5 ticks to 2 and compare the abort rates. Relate the result to the probability of overlap.",
+          "Stretch: add a third doctor to the write-skew example with the rule \"at least two on call\" and find an interleaving of three transactions that SI allows but SSI rejects."
+        ],
+        "es": [
+          "Calentamiento: dibuja a mano el grafo de precedencia de R1(A) W2(A) R3(B) W1(B) W3(A), decide si es serializable por conflictos y compruébalo agregándolo al ejemplo de serializabilidad.",
+          "Básico: en el ejemplo del gestor de candados, agrega al principio una T4 que pida S sobre toda la tabla db/acct. Predice qué hace cada política de interbloqueo con ella y luego ejecútalo.",
+          "Básico: dale al ejemplo de ordenamiento por marcas de tiempo una planificación donde una transacción más vieja lee después de que escribió una más joven, y vuelve a ejecutarla con las marcas intercambiadas. Explica la diferencia.",
+          "Básico: en el ejemplo de OCC, acorta la fase de lectura de cada transacción de 5 ticks a 2 y compara las tasas de aborto. Relaciona el resultado con la probabilidad de superposición.",
+          "Reto: agrega una tercera doctora al ejemplo de write skew con la regla \"al menos dos de guardia\" y encuentra un intercalado de tres transacciones que el SI permita y el SSI rechace."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is R1(A) W2(A) W1(A) W3(A) view-serializable but not conflict-serializable, and why do databases not bother to accept such schedules?",
+          "In wait-die, T5 (older) requests a lock held by T9 (younger), and T9 later requests a lock held by T5. What happens in each case, and why can no deadlock form?",
+          "How does the Thomas write rule decide that a write is obsolete, and why is ignoring it safe?",
+          "Explain write skew with an example and say which anomaly-detection structure serializable snapshot isolation uses to prevent it."
+        ],
+        "es": [
+          "¿Por qué R1(A) W2(A) W1(A) W3(A) es serializable por vistas pero no por conflictos, y por qué las bases de datos no se molestan en aceptar ese tipo de planificaciones?",
+          "En wait-die, T5 (más vieja) pide un candado que tiene T9 (más joven), y luego T9 pide un candado que tiene T5. ¿Qué pasa en cada caso y por qué no se puede formar un interbloqueo?",
+          "¿Cómo decide la regla de escritura de Thomas que una escritura es obsoleta y por qué ignorarla es seguro?",
+          "Explica el write skew con un ejemplo y di qué estructura de detección usa el aislamiento serializable por instantáneas para evitarlo."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Precedence Graphs and View Serializability",
+            "es": "Grafos de precedencia y serializabilidad por vistas"
+          },
+          "definition": {
+            "en": "A precedence (serialization) graph has a node per transaction and an edge Ti -> Tj when an operation of Ti conflicts with a later operation of Tj on the same item. Acyclic means conflict-serializable. Two schedules are view-equivalent if every read reads from the same write and the final writes are the same; view serializability is broader but NP-complete to test.",
+            "es": "Un grafo de precedencia (de serialización) tiene un nodo por transacción y una arista Ti -> Tj cuando una operación de Ti entra en conflicto con una operación posterior de Tj sobre el mismo ítem. Sin ciclos significa serializable por conflictos. Dos planificaciones son equivalentes por vistas si cada lectura lee de la misma escritura y las escrituras finales son las mismas; la serializabilidad por vistas es más amplia pero probarla es NP-completo."
+          }
+        },
+        {
+          "term": {
+            "en": "Lock Managers, Intention Locks and Deadlock Prevention",
+            "es": "Gestores de candados, candados de intención y prevención de interbloqueos"
+          },
+          "definition": {
+            "en": "A lock manager keeps, per resource, the granted locks and a queue of waiting requests. Multi-granularity locking places intention locks (IS, IX, SIX) on ancestors before locking a node. Deadlocks are handled by detecting cycles in the waits-for graph or by prevention schemes based on transaction age: wait-die and wound-wait.",
+            "es": "Un gestor de candados guarda, por recurso, los candados otorgados y una cola de peticiones en espera. Los candados de granularidad múltiple ponen candados de intención (IS, IX, SIX) en los ancestros antes de bloquear un nodo. Los interbloqueos se manejan detectando ciclos en el grafo de espera o con esquemas de prevención basados en la antigüedad de la transacción: wait-die y wound-wait."
+          }
+        },
+        {
+          "term": {
+            "en": "Timestamp Ordering and the Thomas Write Rule",
+            "es": "Ordenamiento por marcas de tiempo y regla de escritura de Thomas"
+          },
+          "definition": {
+            "en": "Timestamp ordering assigns each transaction a timestamp at start and forces conflicting operations to happen in timestamp order, using the largest read timestamp RTS(X) and write timestamp WTS(X) of each item. A late operation aborts its transaction. The Thomas write rule ignores a write with TS < WTS(X) when TS >= RTS(X), because a newer write has already overwritten it.",
+            "es": "El ordenamiento por marcas de tiempo le asigna a cada transacción una marca al empezar y obliga a que las operaciones en conflicto ocurran en el orden de las marcas, usando la mayor marca de lectura RTS(X) y de escritura WTS(X) de cada ítem. Una operación que llega tarde aborta su transacción. La regla de escritura de Thomas ignora una escritura con TS < WTS(X) cuando TS >= RTS(X), porque una escritura más nueva ya la sobrescribió."
+          }
+        },
+        {
+          "term": {
+            "en": "Optimistic Concurrency Control",
+            "es": "Control de concurrencia optimista"
+          },
+          "definition": {
+            "en": "OCC (Kung and Robinson, 1981) splits a transaction into a read phase that works on a private workspace, a validation phase that checks for conflicts with transactions that committed meanwhile, and a write phase that installs the changes. A failed validation aborts and restarts the transaction.",
+            "es": "El OCC (Kung y Robinson, 1981) divide una transacción en una fase de lectura que trabaja en un espacio privado, una fase de validación que busca conflictos con transacciones que confirmaron mientras tanto, y una fase de escritura que instala los cambios. Una validación fallida aborta y reinicia la transacción."
+          }
+        },
+        {
+          "term": {
+            "en": "MVCC, Write Skew and Serializable Snapshot Isolation",
+            "es": "MVCC, write skew y aislamiento serializable por instantáneas"
+          },
+          "definition": {
+            "en": "MVCC keeps several committed versions of each item so readers see a snapshot without blocking writers. Snapshot isolation adds first-committer-wins for write-write conflicts but allows write skew: two transactions read overlapping data and write different items, breaking an invariant. SSI (Cahill et al., used by PostgreSQL) detects transactions with both an incoming and an outgoing read-write antidependency and aborts one.",
+            "es": "El MVCC guarda varias versiones confirmadas de cada ítem para que los lectores vean una instantánea sin bloquear a los escritores. El aislamiento por instantáneas agrega la regla de que gana el primero en confirmar en los conflictos de escritura con escritura, pero permite el write skew: dos transacciones leen datos superpuestos y escriben ítems distintos, rompiendo una invariante. El SSI (Cahill y otros, usado por PostgreSQL) detecta transacciones con una antidependencia de lectura-escritura entrante y otra saliente y aborta una."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645 Intro to Database Systems: concurrency control lectures (2PL, T/O, OCC, MVCC)",
+            "es": "CMU 15-445/645 Introducción a sistemas de bases de datos: clases de control de concurrencia (2PL, T/O, OCC, MVCC) (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "Kung and Robinson: On Optimistic Methods for Concurrency Control (1981)",
+            "es": "Kung y Robinson: On Optimistic Methods for Concurrency Control (1981) (en inglés)"
+          },
+          "url": "https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf"
+        },
+        {
+          "label": {
+            "en": "Ports and Grittner: Serializable Snapshot Isolation in PostgreSQL (VLDB 2012)",
+            "es": "Ports y Grittner: Serializable Snapshot Isolation in PostgreSQL (VLDB 2012) (en inglés)"
+          },
+          "url": "https://drkp.net/papers/ssi-vldb12.pdf"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Transaction Isolation",
+            "es": "Documentación de PostgreSQL: aislamiento de transacciones"
+          },
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which pair of operations creates an edge in the precedence graph?",
+            "es": "¿Qué par de operaciones crea una arista en el grafo de precedencia?"
+          },
+          "options": {
+            "en": [
+              "R1(A) then R2(A)",
+              "R1(A) then W2(B)",
+              "W1(A) then R2(A)",
+              "W1(A) then W1(B)"
+            ],
+            "es": [
+              "R1(A) y después R2(A)",
+              "R1(A) y después W2(B)",
+              "W1(A) y después R2(A)",
+              "W1(A) y después W1(B)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Two operations conflict when they belong to different transactions, touch the same item and at least one is a write. W1(A) before R2(A) means T2 must come after T1 in any equivalent serial order, giving the edge T1 -> T2. Two reads never conflict, and operations of the same transaction never create edges.",
+            "es": "Dos operaciones están en conflicto cuando pertenecen a transacciones distintas, tocan el mismo ítem y al menos una es una escritura. W1(A) antes de R2(A) significa que T2 debe ir después de T1 en cualquier orden serial equivalente, lo que da la arista T1 -> T2. Dos lecturas nunca están en conflicto, y las operaciones de la misma transacción nunca crean aristas."
+          }
+        },
+        {
+          "question": {
+            "en": "A transaction wants to update one row of a table. Which locks does it request under multi-granularity locking?",
+            "es": "Una transacción quiere actualizar una fila de una tabla. ¿Qué candados pide con candados de granularidad múltiple?"
+          },
+          "options": {
+            "en": [
+              "X on the row only",
+              "IX on the database and the table, then X on the row",
+              "X on the table",
+              "S on the table and X on the row"
+            ],
+            "es": [
+              "X solo sobre la fila",
+              "IX sobre la base de datos y la tabla, y luego X sobre la fila",
+              "X sobre la tabla",
+              "S sobre la tabla y X sobre la fila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Intention locks go on every ancestor, top-down, before the real lock. IX on the table announces that some row below will be locked in X, so a transaction asking for S on the whole table sees the conflict immediately (S is incompatible with IX) without scanning row locks.",
+            "es": "Los candados de intención van en cada ancestro, de arriba hacia abajo, antes del candado real. IX sobre la tabla anuncia que alguna fila de abajo se bloqueará en X, así que una transacción que pide S sobre toda la tabla ve el conflicto de inmediato (S es incompatible con IX) sin revisar los candados de las filas."
+          }
+        },
+        {
+          "question": {
+            "en": "Under wound-wait, an older transaction requests a lock held by a younger one. What happens?",
+            "es": "Con wound-wait, una transacción más vieja pide un candado que tiene una más joven. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The older one waits",
+              "The older one aborts",
+              "The younger holder is aborted (wounded) and the older one gets the lock",
+              "Both abort"
+            ],
+            "es": [
+              "La más vieja espera",
+              "La más vieja aborta",
+              "La poseedora más joven se aborta (es herida) y la más vieja obtiene el candado",
+              "Ambas abortan"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Wound-wait favours old transactions: an older requester wounds a younger holder, while a younger requester waits for an older holder. Wait-die is the mirror image: older requesters wait and younger requesters die. Either way, waits only go in one direction of age, so no cycle can form.",
+            "es": "Wound-wait favorece a las transacciones viejas: una solicitante más vieja hiere a una poseedora más joven, y una solicitante más joven espera a una poseedora más vieja. Wait-die es la imagen especular: las solicitantes viejas esperan y las jóvenes mueren. En ambos casos las esperas van en una sola dirección de antigüedad, así que no se puede formar un ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "In basic timestamp ordering, T with TS = 10 wants to write X, where RTS(X) = 20 and WTS(X) = 5. What happens?",
+            "es": "En el ordenamiento por marcas de tiempo básico, T con TS = 10 quiere escribir X, donde RTS(X) = 20 y WTS(X) = 5. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The write succeeds and WTS(X) becomes 10",
+              "T aborts, because a younger transaction (TS 20) already read the old value",
+              "The write is skipped by the Thomas rule",
+              "T waits until the reader commits"
+            ],
+            "es": [
+              "La escritura tiene éxito y WTS(X) pasa a 10",
+              "T aborta, porque una transacción más joven (TS 20) ya leyó el valor viejo",
+              "La regla de Thomas se salta la escritura",
+              "T espera a que confirme el lector"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In timestamp order, T10's write should come before T20's read. But T20 already read the value without T10's change, so letting the write through would make that read inconsistent with the timestamp order. Basic T/O never waits: T aborts and restarts with a new timestamp. The Thomas rule only applies when TS < WTS and TS >= RTS.",
+            "es": "En el orden de las marcas, la escritura de T10 debería ir antes que la lectura de T20. Pero T20 ya leyó el valor sin el cambio de T10, así que dejar pasar la escritura haría que esa lectura sea inconsistente con el orden de las marcas. El T/O básico nunca espera: T aborta y reinicia con una marca nueva. La regla de Thomas solo se aplica cuando TS < WTS y TS >= RTS."
+          }
+        },
+        {
+          "question": {
+            "en": "When does optimistic concurrency control perform worse than two-phase locking?",
+            "es": "¿Cuándo rinde peor el control de concurrencia optimista que el bloqueo en dos fases?"
+          },
+          "options": {
+            "en": [
+              "When transactions rarely touch the same data",
+              "When contention is high, because conflicting transactions run to the end and then abort, wasting their work",
+              "When all transactions are read-only",
+              "Never, OCC is always faster"
+            ],
+            "es": [
+              "Cuando las transacciones rara vez tocan los mismos datos",
+              "Cuando hay mucha contención, porque las transacciones en conflicto corren hasta el final y luego abortan, desperdiciando su trabajo",
+              "Cuando todas las transacciones son de solo lectura",
+              "Nunca, el OCC siempre es más rápido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "OCC saves the cost of locking and never blocks, which is great when conflicts are rare. Under contention, conflicts are discovered only at validation, after all the work is done, and the aborted transactions must redo it. In the example, the abort rate grows from 7.5% to 55.5% as traffic concentrates on hot keys.",
+            "es": "El OCC se ahorra el costo de los candados y nunca bloquea, lo que es genial cuando los conflictos son raros. Con contención, los conflictos se descubren recién en la validación, después de hacer todo el trabajo, y las transacciones abortadas deben rehacerlo. En el ejemplo, la tasa de aborto sube de 7.5% a 55.5% cuando el tráfico se concentra en claves calientes."
+          }
+        },
+        {
+          "question": {
+            "en": "Which anomaly does snapshot isolation still allow?",
+            "es": "¿Qué anomalía sigue permitiendo el aislamiento por instantáneas?"
+          },
+          "options": {
+            "en": [
+              "Dirty read",
+              "Lost update",
+              "Write skew",
+              "Non-repeatable read"
+            ],
+            "es": [
+              "Lectura sucia",
+              "Actualización perdida",
+              "Write skew",
+              "Lectura no repetible"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Every read in SI comes from one committed snapshot, which rules out dirty and non-repeatable reads, and first-committer-wins rejects concurrent writes to the same item, which rules out lost updates. Two transactions that each read A and B and write different items have no write-write conflict, so both commit, even if together they break a rule like \"at least one doctor on call\".",
+            "es": "Cada lectura en SI sale de una sola instantánea confirmada, lo que descarta las lecturas sucias y no repetibles, y la regla de que gana el primero en confirmar rechaza escrituras concurrentes al mismo ítem, lo que descarta las actualizaciones perdidas. Dos transacciones que leen A y B y escriben ítems distintos no tienen conflicto de escritura con escritura, así que ambas confirman, aunque juntas rompan una regla como \"al menos una doctora de guardia\"."
+          }
+        },
+        {
+          "question": {
+            "en": "Serializable snapshot isolation in PostgreSQL aborts a transaction when it detects...",
+            "es": "El aislamiento serializable por instantáneas de PostgreSQL aborta una transacción cuando detecta..."
+          },
+          "options": {
+            "en": [
+              "Any read-write conflict",
+              "Two consecutive read-write antidependencies (T1 -rw-> T2 -rw-> T3) among concurrent transactions, a dangerous structure that every SI anomaly contains",
+              "A write-write conflict",
+              "A transaction that runs longer than a timeout"
+            ],
+            "es": [
+              "Cualquier conflicto de lectura-escritura",
+              "Dos antidependencias de lectura-escritura consecutivas (T1 -rw-> T2 -rw-> T3) entre transacciones concurrentes, una estructura peligrosa que contiene toda anomalía de SI",
+              "Un conflicto de escritura con escritura",
+              "Una transacción que tarda más que un tiempo límite"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Fekete et al. proved that every non-serializable SI execution has a pivot transaction with an incoming and an outgoing rw-antidependency between concurrent transactions. Checking for this pattern is cheap and conservative: it can abort some transactions that were actually serializable, but it never lets an anomaly through.",
+            "es": "Fekete y otros demostraron que toda ejecución no serializable bajo SI tiene una transacción pivote con una antidependencia rw entrante y otra saliente entre transacciones concurrentes. Buscar este patrón es barato y conservador: puede abortar algunas transacciones que en realidad eran serializables, pero nunca deja pasar una anomalía."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can an MVCC engine not delete an old version as soon as a newer version commits?",
+            "es": "¿Por qué un motor MVCC no puede borrar una versión vieja apenas confirma una más nueva?"
+          },
+          "options": {
+            "en": [
+              "Old versions are needed for crash recovery only",
+              "A running transaction whose snapshot is older than the new version may still need to read it; versions can be garbage-collected only when no active snapshot can see them",
+              "Deleting versions is forbidden by SQL",
+              "New versions are stored in the same slot"
+            ],
+            "es": [
+              "Las versiones viejas solo se necesitan para la recuperación ante caídas",
+              "Una transacción en curso cuya instantánea es anterior a la versión nueva puede necesitar leerla todavía; las versiones solo se pueden recolectar cuando ninguna instantánea activa puede verlas",
+              "SQL prohíbe borrar versiones",
+              "Las versiones nuevas se guardan en la misma ranura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A snapshot sees, for each item, the newest version committed before it started. The garbage collector (PostgreSQL's VACUUM, InnoDB's purge) finds the oldest active snapshot and keeps, per item, the version visible to it plus everything newer. A single long-running transaction can therefore make version chains, and tables, grow without bound.",
+            "es": "Una instantánea ve, para cada ítem, la versión más nueva confirmada antes de que empezara. El recolector de basura (VACUUM de PostgreSQL, purge de InnoDB) busca la instantánea activa más vieja y conserva, por ítem, la versión visible para ella más todas las más nuevas. Por eso una sola transacción larga puede hacer que las cadenas de versiones, y las tablas, crezcan sin límite."
+          }
+        }
+      ]
+    },
+    "dbs-distributed-modern": {
+      "minutes": 150,
+      "prerequisites": [
+        "dbs-concurrency-control",
+        "ds-replication"
+      ],
+      "whyItMatters": {
+        "en": "A single server running a row-oriented engine is still the right answer for most applications, but the largest systems are built differently. Analytical warehouses such as Snowflake, BigQuery, Redshift and ClickHouse store data by column, compress it ten to a hundred times and spread queries across many machines. Operational systems that outgrow one node partition their tables and replicate every partition, either keeping SQL and transactions (Spanner, CockroachDB, YugabyteDB, TiDB) or relaxing them (Cassandra, DynamoDB, MongoDB). The Distributed Systems course covers consensus and consistency in general; this module stays inside the database: how a table is split and moved, how a join runs when its inputs live on different machines, why column stores win analytics and lose transactions, and which trade-off each family makes. It ends with a capstone that ties the whole course together in one small engine.",
+        "es": "Un solo servidor con un motor orientado a filas sigue siendo la respuesta correcta para la mayoría de las aplicaciones, pero los sistemas más grandes se construyen de otra manera. Los almacenes analíticos como Snowflake, BigQuery, Redshift y ClickHouse guardan los datos por columna, los comprimen de diez a cien veces y reparten las consultas entre muchas máquinas. Los sistemas operativos que superan un nodo particionan sus tablas y replican cada partición, ya sea conservando SQL y transacciones (Spanner, CockroachDB, YugabyteDB, TiDB) o relajándolos (Cassandra, DynamoDB, MongoDB). El curso de Sistemas distribuidos cubre el consenso y la consistencia en general; este módulo se queda dentro de la base de datos: cómo se divide y se mueve una tabla, cómo corre un join cuando sus entradas viven en máquinas distintas, por qué los almacenes columnares ganan en análisis y pierden en transacciones, y qué compromiso hace cada familia. Termina con un proyecto final que une todo el curso en un motor pequeño."
+      },
+      "objectives": {
+        "en": [
+          "Choose between hash and range partitioning for a workload, predict hot spots and data movement when nodes are added, and place replicas so a node failure keeps a majority.",
+          "Compute the network cost of shuffle, broadcast and co-partitioned joins, and use partial aggregation and semi-joins to reduce it.",
+          "Compare row and column layouts in pages read, and compress columns with run-length, dictionary, bit-packing, frame-of-reference and delta encoding, querying some of them without decompressing.",
+          "Explain why OLTP and OLAP want different storage, and compare relational, NewSQL, wide-column and document systems by query language, transactions and scale-out.",
+          "Assemble a tiny engine from slotted pages, a buffer pool, an index, iterator operators, row locks and a write-ahead log, and recover it after a crash."
+        ],
+        "es": [
+          "Elegir entre particionado por hash y por rangos para una carga, predecir puntos calientes y movimiento de datos al agregar nodos, y ubicar réplicas para que la caída de un nodo conserve una mayoría.",
+          "Calcular el costo de red de los joins por redistribución, por difusión y coparticionados, y usar agregación parcial y semi-joins para reducirlo.",
+          "Comparar los formatos por filas y por columnas en páginas leídas, y comprimir columnas con longitud de corridas, diccionario, empaquetado de bits, marco de referencia y deltas, consultando algunas sin descomprimir.",
+          "Explicar por qué OLTP y OLAP quieren almacenamientos distintos, y comparar sistemas relacionales, NewSQL, de columnas anchas y de documentos según lenguaje de consulta, transacciones y escalado horizontal.",
+          "Armar un motor pequeño con páginas con ranuras, un buffer pool, un índice, operadores iteradores, candados de fila y un registro de escritura anticipada, y recuperarlo después de una caída."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Every earlier Database Systems module: storage, query processing, transactions, recovery, indexes and concurrency control",
+          "Replication, quorums and consistency models from Distributed Systems",
+          "Bits, integers and binary encodings from How Computers Work"
+        ],
+        "es": [
+          "Todos los módulos anteriores de Sistemas de bases de datos: almacenamiento, procesamiento de consultas, transacciones, recuperación, índices y control de concurrencia",
+          "Replicación, quórums y modelos de consistencia de Sistemas distribuidos",
+          "Bits, enteros y codificaciones binarias de Cómo funcionan las computadoras"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Hash partitioning spreads load and sequential inserts evenly but sends every range query to all nodes; range partitioning keeps ranges on one node but turns time-ordered keys into a hot spot. A fixed number of partitions moved between nodes avoids the ~(n-1)/n data movement of rehashing mod n.",
+          "A distributed join moves data so matching rows meet: co-partitioned inputs move nothing, broadcasting a small table costs |small| x (n - 1), and shuffling costs about (n - 1)/n of both inputs. Aggregating locally before sending turns thousands of rows into one per group.",
+          "Column stores read only the columns a query needs and compress each column with schemes suited to its values; sorted and low-cardinality columns shrink the most, and operators can run on dictionary codes and RLE runs directly.",
+          "OLTP is many small reads and writes of whole rows, which row stores serve in one page; OLAP is few large scans of a few columns, which column stores serve in a fraction of the pages. NewSQL keeps SQL and distributed ACID at the cost of consensus latency; many NoSQL systems relax transactions or joins to scale simply.",
+          "A real engine is the composition of the pieces in this course: pages and a buffer pool under an index and heap, iterators above them, locks for isolation, and a write-ahead log whose redo and undo passes make commits durable and losers disappear after a crash."
+        ],
+        "es": [
+          "El particionado por hash reparte la carga y las inserciones secuenciales de forma pareja, pero manda cada consulta por rango a todos los nodos; el particionado por rangos deja cada rango en un nodo, pero convierte las claves ordenadas por tiempo en un punto caliente. Una cantidad fija de particiones que se mueven entre nodos evita el movimiento de datos de ~(n-1)/n que produce rehacer el hash mod n.",
+          "Un join distribuido mueve datos para que las filas que coinciden se encuentren: las entradas coparticionadas no mueven nada, difundir una tabla chica cuesta |chica| x (n - 1), y redistribuir cuesta cerca de (n - 1)/n de ambas entradas. Agregar localmente antes de enviar convierte miles de filas en una por grupo.",
+          "Los almacenes columnares leen solo las columnas que necesita la consulta y comprimen cada columna con esquemas adecuados a sus valores; las columnas ordenadas y con pocos valores distintos son las que más se achican, y los operadores pueden trabajar directo sobre códigos de diccionario y corridas RLE.",
+          "OLTP son muchas lecturas y escrituras chicas de filas completas, que un almacén por filas resuelve en una página; OLAP son pocos recorridos grandes de pocas columnas, que un almacén columnar resuelve con una fracción de las páginas. NewSQL conserva SQL y ACID distribuido a costa de la latencia del consenso; muchos sistemas NoSQL relajan las transacciones o los joins para escalar de forma simple.",
+          "Un motor real es la composición de las piezas de este curso: páginas y un buffer pool debajo de un índice y un heap, iteradores encima, candados para el aislamiento y un registro de escritura anticipada cuyas pasadas de rehacer y deshacer hacen durables los commits y hacen desaparecer a los perdedores después de una caída."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Partitioning by a key that grows with time (an auto-increment id or a timestamp) with range partitioning: every new insert lands on the last partition, one node does all the writing.",
+          "Shuffling a large table to join it with a small one. If one side is small, broadcasting it is usually far cheaper; if both tables are often joined on the same key, partition them by that key in the first place.",
+          "Using a column store for a workload of single-row inserts and updates: each row touches every column file, and most column stores buffer such writes in a row-format delta store for exactly that reason.",
+          "Denormalising into documents without a plan for updates: data copied into many documents must be updated in all of them, without a transaction spanning them in many systems."
+        ],
+        "es": [
+          "Particionar por rangos con una clave que crece con el tiempo (un id autoincremental o una marca de tiempo): cada inserción nueva cae en la última partición y un solo nodo hace todas las escrituras.",
+          "Redistribuir una tabla grande para unirla con una chica. Si un lado es chico, difundirlo suele ser mucho más barato; si dos tablas se unen seguido por la misma clave, conviene particionarlas por esa clave desde el principio.",
+          "Usar un almacén columnar para una carga de inserciones y actualizaciones de filas sueltas: cada fila toca cada archivo de columna, y la mayoría de los almacenes columnares acumulan esas escrituras en un almacén delta con formato de filas justamente por eso.",
+          "Desnormalizar en documentos sin un plan para las actualizaciones: los datos copiados en muchos documentos deben actualizarse en todos, y en muchos sistemas no hay una transacción que los abarque."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the partitioning example, change the range bounds so the newest signups are spread over all four nodes. What do you lose for range queries on id?",
+          "Core: in the distributed query example, make customers 10 times larger. At what size does shuffle beat broadcast, and does partial aggregation still matter?",
+          "Core: add a `status` column with values 'new', 'paid', 'shipped' to the column store example, sorted within each day, and compare RLE with dictionary encoding for it.",
+          "Core: using the OLTP/OLAP cost model, compute the break-even point when the analytical query touches 4 of the 8 columns instead of 2.",
+          "Stretch: extend the capstone engine with a DELETE that logs the deleted row, and make recovery redo and undo it correctly when the deleting transaction is a loser."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de particionado, cambia los límites de los rangos para que los registros más nuevos se repartan entre los cuatro nodos. ¿Qué pierdes en las consultas por rango sobre id?",
+          "Básico: en el ejemplo de consultas distribuidas, haz la tabla de clientes 10 veces más grande. ¿A partir de qué tamaño la redistribución le gana a la difusión y sigue importando la agregación parcial?",
+          "Básico: agrega al ejemplo del almacén columnar una columna `status` con los valores 'new', 'paid', 'shipped', ordenada dentro de cada día, y compara RLE con codificación por diccionario para ella.",
+          "Básico: con el modelo de costos de OLTP/OLAP, calcula el punto de equilibrio cuando la consulta analítica toca 4 de las 8 columnas en lugar de 2.",
+          "Reto: extiende el motor del proyecto final con un DELETE que registre la fila borrada, y haz que la recuperación lo rehaga y lo deshaga bien cuando la transacción que borra es perdedora."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does adding a fifth node move about 80% of the rows with hash mod n, but only about 20% with 64 fixed partitions?",
+          "Orders (1 TB) and customers (2 GB) live on 10 nodes, partitioned by different keys. Which join strategy would you choose, and how many bytes move?",
+          "Why do column stores compress so much better than row stores, and how can a query run on compressed data without decoding it?",
+          "In the capstone engine, why does recovery have to undo T2's change to row 108 even though T2 never committed and the change is already on disk?"
+        ],
+        "es": [
+          "¿Por qué agregar un quinto nodo mueve cerca del 80% de las filas con hash mod n, pero solo cerca del 20% con 64 particiones fijas?",
+          "Orders (1 TB) y customers (2 GB) viven en 10 nodos, particionadas por claves distintas. ¿Qué estrategia de join elegirías y cuántos bytes se mueven?",
+          "¿Por qué los almacenes columnares comprimen mucho mejor que los almacenes por filas, y cómo puede correr una consulta sobre datos comprimidos sin decodificarlos?",
+          "En el motor del proyecto final, ¿por qué la recuperación tiene que deshacer el cambio de T2 en la fila 108 si T2 nunca confirmó y el cambio ya está en disco?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Partitioning and Replication in Databases",
+            "es": "Particionado y replicación en bases de datos"
+          },
+          "definition": {
+            "en": "Partitioning (sharding) splits a table's rows across nodes by a partition key, using hash or range functions; replication keeps copies of each partition on several nodes, usually with one leader that orders writes and followers that take over if it fails. Many systems use many more partitions than nodes so rebalancing moves whole partitions.",
+            "es": "El particionado (sharding) reparte las filas de una tabla entre nodos según una clave de partición, con funciones de hash o de rangos; la replicación guarda copias de cada partición en varios nodos, normalmente con un líder que ordena las escrituras y seguidores que lo reemplazan si falla. Muchos sistemas usan muchas más particiones que nodos para que el rebalanceo mueva particiones completas."
+          }
+        },
+        {
+          "term": {
+            "en": "Distributed Query Execution",
+            "es": "Ejecución distribuida de consultas"
+          },
+          "definition": {
+            "en": "Running one query over data on many nodes: each node scans and filters its partitions, data is exchanged so that rows to be joined or grouped meet on the same node (shuffle, broadcast, or none if co-partitioned), and partial results are combined. Network bytes replace page I/Os as the dominant cost.",
+            "es": "Ejecutar una consulta sobre datos repartidos en muchos nodos: cada nodo recorre y filtra sus particiones, los datos se intercambian para que las filas que se unen o se agrupan se encuentren en el mismo nodo (redistribución, difusión, o nada si están coparticionadas), y se combinan los resultados parciales. Los bytes por la red reemplazan a la E/S de páginas como costo dominante."
+          }
+        },
+        {
+          "term": {
+            "en": "Column Stores and Compression",
+            "es": "Almacenes columnares y compresión"
+          },
+          "definition": {
+            "en": "A column store keeps each column in its own sequence of pages, so a query reads only the columns it uses. Values of one column are similar, so they compress well with lightweight schemes: run-length encoding, dictionary encoding, bit-packing, frame-of-reference and delta encoding. Zone maps (min/max per block) let scans skip blocks.",
+            "es": "Un almacén columnar guarda cada columna en su propia secuencia de páginas, así que una consulta lee solo las columnas que usa. Los valores de una columna se parecen, así que se comprimen bien con esquemas livianos: codificación por longitud de corridas, por diccionario, empaquetado de bits, marco de referencia y deltas. Los mapas de zonas (mínimo y máximo por bloque) permiten que los recorridos se salten bloques."
+          }
+        },
+        {
+          "term": {
+            "en": "OLTP, OLAP, NewSQL and NoSQL",
+            "es": "OLTP, OLAP, NewSQL y NoSQL"
+          },
+          "definition": {
+            "en": "OLTP (online transaction processing) runs many short transactions touching few rows; OLAP (online analytical processing) runs long read-only queries over many rows and few columns. NewSQL systems offer SQL and ACID transactions on a horizontally scalable, replicated architecture; NoSQL systems (key-value, wide-column, document, graph) trade some of SQL, joins or multi-row transactions for simpler scaling or flexible schemas.",
+            "es": "OLTP (procesamiento de transacciones en línea) ejecuta muchas transacciones cortas que tocan pocas filas; OLAP (procesamiento analítico en línea) ejecuta consultas largas de solo lectura sobre muchas filas y pocas columnas. Los sistemas NewSQL ofrecen SQL y transacciones ACID sobre una arquitectura replicada y escalable horizontalmente; los sistemas NoSQL (clave-valor, columnas anchas, documentos, grafos) cambian parte de SQL, de los joins o de las transacciones de varias filas por un escalado más simple o esquemas flexibles."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Tiny Database Engine",
+            "es": "Proyecto final: un pequeño motor de base de datos"
+          },
+          "definition": {
+            "en": "A minimal end-to-end engine that composes the course's components: slotted heap pages on a simulated disk, an LRU buffer pool, an ordered index, iterator operators for scans and aggregates, strict two-phase row locking, a write-ahead log and ARIES-style recovery that redoes history and undoes uncommitted transactions.",
+            "es": "Un motor mínimo de punta a punta que compone los componentes del curso: páginas heap con ranuras en un disco simulado, un buffer pool LRU, un índice ordenado, operadores iteradores para recorridos y agregados, bloqueo estricto en dos fases por fila, un registro de escritura anticipada y una recuperación al estilo ARIES que rehace la historia y deshace las transacciones sin confirmar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645 Intro to Database Systems: distributed databases and OLAP lectures",
+            "es": "CMU 15-445/645 Introducción a sistemas de bases de datos: clases de bases de datos distribuidas y OLAP (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "Abadi, Boncz, Harizopoulos et al.: The Design and Implementation of Modern Column-Oriented Database Systems",
+            "es": "Abadi, Boncz, Harizopoulos y otros: The Design and Implementation of Modern Column-Oriented Database Systems (en inglés)"
+          },
+          "url": "https://stratos.seas.harvard.edu/files/stratos/files/columnstoresfntdbs.pdf"
+        },
+        {
+          "label": {
+            "en": "Stonebraker and Pavlo: What Goes Around Comes Around... And Around... (2024)",
+            "es": "Stonebraker y Pavlo: What Goes Around Comes Around... And Around... (2024) (en inglés)"
+          },
+          "url": "https://db.cs.cmu.edu/papers/2024/whatgoesaround-sigmodrec2024.pdf"
+        },
+        {
+          "label": {
+            "en": "Corbett et al.: Spanner: Google's Globally-Distributed Database (OSDI 2012)",
+            "es": "Corbett y otros: Spanner: Google's Globally-Distributed Database (OSDI 2012) (en inglés)"
+          },
+          "url": "https://research.google/pubs/spanner-googles-globally-distributed-database-2/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A table is range-partitioned on an auto-increment id across 4 nodes. What happens to the newest inserts?",
+            "es": "Una tabla está particionada por rangos sobre un id autoincremental en 4 nodos. ¿Qué pasa con las inserciones más nuevas?"
+          },
+          "options": {
+            "en": [
+              "They spread evenly over the 4 nodes",
+              "They all land on the node that owns the highest range, which becomes a write hot spot",
+              "They are rejected until a rebalance",
+              "They go to a random node"
+            ],
+            "es": [
+              "Se reparten de forma pareja entre los 4 nodos",
+              "Caen todas en el nodo dueño del rango más alto, que se vuelve un punto caliente de escrituras",
+              "Se rechazan hasta un rebalanceo",
+              "Van a un nodo al azar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "New ids are always larger than existing ones, so they all belong to the last range. Hash partitioning spreads them evenly but gives up efficient range queries; systems like CockroachDB and Spanner recommend avoiding monotonically increasing keys or hashing a prefix for exactly this reason.",
+            "es": "Los ids nuevos siempre son mayores que los existentes, así que todos pertenecen al último rango. El particionado por hash los reparte de forma pareja pero renuncia a consultas por rango eficientes; sistemas como CockroachDB y Spanner recomiendan evitar claves monótonamente crecientes o aplicar hash a un prefijo justamente por eso."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do systems such as Cassandra, CockroachDB and Elasticsearch split data into many more partitions than nodes?",
+            "es": "¿Por qué sistemas como Cassandra, CockroachDB y Elasticsearch dividen los datos en muchas más particiones que nodos?"
+          },
+          "options": {
+            "en": [
+              "To make queries touch more nodes",
+              "So that adding or removing a node moves whole partitions, only about 1/n of the data, instead of rehashing every row",
+              "Because each node can hold only one partition",
+              "To avoid replication"
+            ],
+            "es": [
+              "Para que las consultas toquen más nodos",
+              "Para que agregar o quitar un nodo mueva particiones completas, solo cerca de 1/n de los datos, en lugar de rehacer el hash de cada fila",
+              "Porque cada nodo puede tener una sola partición",
+              "Para evitar la replicación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With hash mod n, changing n remaps almost every key (80% when going from 4 to 5 nodes). With a fixed set of partitions, the key-to-partition mapping never changes; only the partition-to-node assignment does, so a new node just takes some partitions from the others (19% in the example).",
+            "es": "Con hash mod n, cambiar n reasigna casi todas las claves (80% al pasar de 4 a 5 nodos). Con un conjunto fijo de particiones, la asignación de clave a partición nunca cambia; solo cambia la de partición a nodo, así que un nodo nuevo simplemente toma algunas particiones de los demás (19% en el ejemplo)."
+          }
+        },
+        {
+          "question": {
+            "en": "A 100 GB fact table and a 50 MB dimension table, partitioned by different keys on 20 nodes, must be joined. Which strategy is usually best?",
+            "es": "Hay que unir una tabla de hechos de 100 GB y una tabla de dimensión de 50 MB, particionadas por claves distintas en 20 nodos. ¿Qué estrategia suele ser la mejor?"
+          },
+          "options": {
+            "en": [
+              "Shuffle both tables on the join key",
+              "Broadcast the dimension table to every node and join locally",
+              "Send everything to one coordinator",
+              "Repartition the fact table by the dimension's key permanently before every query"
+            ],
+            "es": [
+              "Redistribuir ambas tablas por la clave del join",
+              "Difundir la tabla de dimensión a cada nodo y unir localmente",
+              "Mandar todo a un coordinador",
+              "Reparticionar la tabla de hechos por la clave de la dimensión de forma permanente antes de cada consulta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Broadcasting costs 50 MB x 19 ≈ 1 GB of network traffic, while shuffling moves about 19/20 of 100 GB ≈ 95 GB. When one input is small, broadcast joins win by a wide margin; shuffles are for two large inputs.",
+            "es": "Difundir cuesta 50 MB x 19 ≈ 1 GB de tráfico de red, mientras que redistribuir mueve cerca de 19/20 de 100 GB ≈ 95 GB. Cuando una entrada es chica, los joins por difusión ganan por mucho; la redistribución es para dos entradas grandes."
+          }
+        },
+        {
+          "question": {
+            "en": "What does partial (local) aggregation achieve in a distributed GROUP BY?",
+            "es": "¿Qué logra la agregación parcial (local) en un GROUP BY distribuido?"
+          },
+          "options": {
+            "en": [
+              "It makes the result approximate",
+              "Each node sends one row per group instead of every input row, shrinking network traffic from thousands of rows to a handful",
+              "It removes the need for a final aggregation",
+              "It only works with MIN and MAX"
+            ],
+            "es": [
+              "Vuelve aproximado el resultado",
+              "Cada nodo envía una fila por grupo en lugar de cada fila de entrada, reduciendo el tráfico de red de miles de filas a unas pocas",
+              "Elimina la necesidad de una agregación final",
+              "Solo funciona con MIN y MAX"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SUM, COUNT, MIN and MAX are decomposable: partial results can be combined exactly. AVG is computed as SUM and COUNT. In the example the network cost of the aggregation drops from about 64 KB to 128 bytes, while the final merge still produces the exact answer.",
+            "es": "SUM, COUNT, MIN y MAX son descomponibles: los resultados parciales se pueden combinar de forma exacta. AVG se calcula como SUM y COUNT. En el ejemplo el costo de red de la agregación baja de unos 64 KB a 128 bytes, mientras que la combinación final sigue dando la respuesta exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "A column holds 20,000 order dates loaded in date order, covering 30 distinct days. Which encoding compresses it best?",
+            "es": "Una columna tiene 20,000 fechas de pedidos cargadas en orden de fecha, que cubren 30 días distintos. ¿Qué codificación la comprime mejor?"
+          },
+          "options": {
+            "en": [
+              "Run-length encoding, giving 30 (value, count) pairs",
+              "Dictionary encoding with 5-bit codes",
+              "Storing each date as text",
+              "Delta encoding with 32-bit deltas"
+            ],
+            "es": [
+              "Codificación por longitud de corridas, que da 30 pares (valor, cantidad)",
+              "Codificación por diccionario con códigos de 5 bits",
+              "Guardar cada fecha como texto",
+              "Codificación delta con deltas de 32 bits"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sorted, low-cardinality columns form long runs of the same value, so RLE stores just one pair per run: 30 pairs instead of 20,000 values (333x in the example). Dictionary encoding would still store 20,000 codes. This is why column stores sort data on a frequently filtered column.",
+            "es": "Las columnas ordenadas y con pocos valores distintos forman corridas largas del mismo valor, así que RLE guarda solo un par por corrida: 30 pares en lugar de 20,000 valores (333x en el ejemplo). La codificación por diccionario igual guardaría 20,000 códigos. Por eso los almacenes columnares ordenan los datos por una columna que se filtra seguido."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is a column store slow for an OLTP workload of single-row inserts?",
+            "es": "¿Por qué un almacén columnar es lento para una carga OLTP de inserciones de filas sueltas?"
+          },
+          "options": {
+            "en": [
+              "Column stores cannot store integers",
+              "Each inserted row must be split across every column file, touching one page per column instead of one page in total",
+              "Column stores do not support transactions",
+              "Inserts must decompress the whole table"
+            ],
+            "es": [
+              "Los almacenes columnares no pueden guardar enteros",
+              "Cada fila insertada debe repartirse entre todos los archivos de columna, tocando una página por columna en lugar de una página en total",
+              "Los almacenes columnares no admiten transacciones",
+              "Las inserciones deben descomprimir toda la tabla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With 8 columns, a row store writes 1 page per insert and a column store 8, plus recompression of the affected blocks. That is why systems like Vertica and SQL Server column stores buffer new rows in a row-oriented delta store and merge them into the compressed columns in bulk.",
+            "es": "Con 8 columnas, un almacén por filas escribe 1 página por inserción y uno columnar 8, además de volver a comprimir los bloques afectados. Por eso sistemas como Vertica y los almacenes columnares de SQL Server acumulan las filas nuevas en un almacén delta orientado a filas y las mezclan en bloque con las columnas comprimidas."
+          }
+        },
+        {
+          "question": {
+            "en": "What distinguishes a NewSQL database such as Spanner or CockroachDB from a typical wide-column NoSQL store such as Cassandra?",
+            "es": "¿Qué distingue a una base de datos NewSQL como Spanner o CockroachDB de un almacén NoSQL típico de columnas anchas como Cassandra?"
+          },
+          "options": {
+            "en": [
+              "NewSQL cannot scale horizontally",
+              "NewSQL keeps SQL and serializable multi-row transactions across partitions, paying with consensus round trips on writes; Cassandra offers tunable consistency and limits transactions to a single partition",
+              "Cassandra uses SQL and NewSQL does not",
+              "There is no difference except the license"
+            ],
+            "es": [
+              "NewSQL no puede escalar horizontalmente",
+              "NewSQL conserva SQL y transacciones serializables de varias filas entre particiones, pagando con viajes de consenso en las escrituras; Cassandra ofrece consistencia ajustable y limita las transacciones a una sola partición",
+              "Cassandra usa SQL y NewSQL no",
+              "No hay diferencia salvo la licencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both scale out by partitioning and replication. NewSQL systems run Paxos or Raft per partition and two-phase commit across partitions to keep full ACID; Cassandra favours availability and low latency, with lightweight transactions on single partitions and consistency chosen per query.",
+            "es": "Ambos escalan horizontalmente con particionado y replicación. Los sistemas NewSQL ejecutan Paxos o Raft por partición y commit en dos fases entre particiones para mantener ACID completo; Cassandra prioriza la disponibilidad y la baja latencia, con transacciones livianas sobre una sola partición y consistencia elegida por consulta."
+          }
+        },
+        {
+          "question": {
+            "en": "In the capstone engine, T1 committed but its updated page was never written to disk before the crash. How does recovery restore T1's changes?",
+            "es": "En el motor del proyecto final, T1 confirmó pero su página actualizada nunca se escribió en disco antes de la caída. ¿Cómo restaura la recuperación los cambios de T1?"
+          },
+          "options": {
+            "en": [
+              "It cannot; the changes are lost",
+              "By redoing T1's update records from the write-ahead log, which was forced to disk at commit",
+              "By asking the client to resend the transaction",
+              "By reading the buffer pool after restart"
+            ],
+            "es": [
+              "No puede; los cambios se pierden",
+              "Rehaciendo los registros de actualización de T1 desde el registro de escritura anticipada, que se forzó a disco al confirmar",
+              "Pidiéndole al cliente que reenvíe la transacción",
+              "Leyendo el buffer pool después de reiniciar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under no-force, commit only forces the log, not the data pages. The log records hold the after-images, so the redo pass reapplies every logged update, and the undo pass then rolls back transactions without a commit record. That combination makes both steal and no-force safe.",
+            "es": "Con no-force, el commit solo fuerza el registro, no las páginas de datos. Los registros guardan las imágenes posteriores, así que la pasada de rehacer vuelve a aplicar cada actualización registrada, y luego la pasada de deshacer revierte las transacciones sin registro de commit. Esa combinación hace seguros tanto steal como no-force."
           }
         }
       ]

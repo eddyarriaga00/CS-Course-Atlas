@@ -14388,6 +14388,142 @@
     }
    }
   },
+  "dbs-indexing": {
+   "topics": {
+    "B+ Tree Insertion and Deletion": {
+     "id": "QOcxl70D77k",
+     "type": "video",
+     "title": "DB2 — Chapter #09 — Video #43 — B+Tree deletion, redistribution/merging, deletion examples",
+     "channel": "Database Systems Research Group at U Tübingen"
+    },
+    "Extendible and Linear Hashing": {
+     "id": "ByG1IMM6Ua8",
+     "type": "video",
+     "title": "CMU Database Systems - 06 Hash Tables (Fall 2018)",
+     "channel": "CMU Database Group"
+    },
+    "LSM Trees and Compaction": {
+     "id": "IHtVWGhG0Xg",
+     "type": "video",
+     "title": "#04 - Database Storage: Log-Structured Merge Trees & Tuples (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Bloom Filters": {
+     "id": "V3pzxngeLqw",
+     "type": "video",
+     "title": "Bloom Filters | Algorithms You Should Know #2 | Real-world Examples",
+     "channel": "ByteByteGo"
+    },
+    "Index Concurrency and Latch Crabbing": {
+     "id": "lgUNTj0Q54M",
+     "type": "video",
+     "title": "#10 - Index Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-execution-optimization": {
+   "topics": {
+    "Iterator, Materialization and Vectorized Models": {
+     "id": "I0QdCSu06_o",
+     "type": "video",
+     "title": "12 - Query Execution 1 (CMU Intro to Database Systems / Fall 2022)",
+     "channel": "CMU Database Group"
+    },
+    "Nested-Loop and Sort-Merge Join Costs": {
+     "id": "YIdIaPopfpk",
+     "type": "video",
+     "title": "#12 - Hash Joins, Sort-Merge Joins, Nested Loop Join Algorithms (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Grace and Hybrid Hash Joins": {
+     "id": "GRONctC_Uh0",
+     "type": "video",
+     "title": "Lecture 11 Part 10 Grace Hash Animation",
+     "channel": "CS186Berkeley"
+    },
+    "Cardinality Estimation with Histograms": {
+     "id": "oXPhD8u-wdI",
+     "type": "video",
+     "title": "14 - Query Planning & Optimization II (CMU Intro to Database Systems / Fall 2021)",
+     "channel": "CMU Database Group"
+    },
+    "Join Ordering with Dynamic Programming": {
+     "id": "cJ2fZIRkRVE",
+     "type": "video",
+     "title": "15 - Query Planning & Optimization II (CMU Databases Systems / Fall 2019)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-concurrency-control": {
+   "topics": {
+    "Precedence Graphs and View Serializability": {
+     "id": "h8Xzy6DANzw",
+     "type": "video",
+     "title": "Lec 18 Part 6 Conflict Serializability",
+     "channel": "CS186Berkeley"
+    },
+    "Lock Managers, Intention Locks and Deadlock Prevention": {
+     "id": "4O1-tXw44Yo",
+     "type": "video",
+     "title": "16 - Two-Phase Locking Concurrency Control (CMU Intro to Database Systems / Fall 2021)",
+     "channel": "CMU Database Group"
+    },
+    "Timestamp Ordering and the Thomas Write Rule": {
+     "id": "risHwKeWbBM",
+     "type": "video",
+     "title": "#19 - Timestamp Ordering Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Optimistic Concurrency Control": {
+     "id": "-TA0QIwFUnU",
+     "type": "video",
+     "title": "#18 - Optimistic Concurrency Control ✸ Weaviate Database Talk (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "MVCC, Write Skew and Serializable Snapshot Isolation": {
+     "id": "niLwbfE3V9Q",
+     "type": "video",
+     "title": "#19 - Multi-Version Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-distributed-modern": {
+   "topics": {
+    "Partitioning and Replication in Databases": {
+     "id": "IFLQBWY6dlE",
+     "type": "video",
+     "title": "#23 - Distributed Databases Pt. 1 (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Distributed Query Execution": {
+     "id": "olpOmddAPhM",
+     "type": "video",
+     "title": "F2023 #23 - Distributed Data Warehouse OLAP Databases (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Column Stores and Compression": {
+     "id": "nhlpwmOBEiE",
+     "type": "video",
+     "title": "#05 - Row vs. Column Storage + Compression ✸ StarTree Database Talk (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "OLTP, OLAP, NewSQL and NoSQL": {
+     "id": "8Woy5I511L8",
+     "type": "video",
+     "title": "What Goes Around Comes Around... And Around... - Andy Pavlo (Dijkstra Award 2024)",
+     "channel": "DSDSD - Dutch Seminar on Data Systems Design"
+    },
+    "Capstone: A Tiny Database Engine": {
+     "id": "5Pc18ge9ohI",
+     "type": "video",
+     "title": "Writing My Own Database From Scratch",
+     "channel": "Antonio Sarosi"
+    }
+   }
+  },
   "par-foundations": {
    "series": {
     "id": "PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",

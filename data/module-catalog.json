@@ -425,6 +425,10 @@
   "dbs-query",
   "dbs-transactions",
   "dbs-recovery-design",
+  "dbs-indexing",
+  "dbs-execution-optimization",
+  "dbs-concurrency-control",
+  "dbs-distributed-modern",
   "par-foundations",
   "par-shared-memory",
   "par-patterns",
@@ -805,6 +809,10 @@
   "dbs-query": "database-systems",
   "dbs-transactions": "database-systems",
   "dbs-recovery-design": "database-systems",
+  "dbs-indexing": "database-systems",
+  "dbs-execution-optimization": "database-systems",
+  "dbs-concurrency-control": "database-systems",
+  "dbs-distributed-modern": "database-systems",
   "par-foundations": "parallel-programming",
   "par-shared-memory": "parallel-programming",
   "par-patterns": "parallel-programming",
@@ -7084,6 +7092,74 @@
    "es": {
     "title": "Recuperación, teoría de diseño y más allá",
     "description": "Cómo sobreviven a las caídas los datos confirmados y cómo se deducen buenos esquemas: el registro de escritura anticipada (WAL) con steal y no-force, la recuperación de ARIES al reiniciar (análisis, rehacer y deshacer con registros de compensación), dependencias funcionales, cierre de atributos y claves candidatas, descomposición en FNBC, joins sin pérdida, preservación de dependencias y síntesis en 3FN, y más allá del almacenamiento por filas relacional: árboles LSM, almacenes por columnas y almacenes clave-valor distribuidos con particionamiento por hash."
+   }
+  },
+  {
+   "id": "dbs-indexing",
+   "title": "Index Structures in Depth",
+   "description": "The index structures behind real engines, built and measured in Python: B+ tree deletion with borrowing, merging and shrinking, linear hashing next to extendible hashing, LSM trees with leveled and tiered compaction and their write, read and space amplification, Bloom filters sized from the false-positive formula, and latch crabbing for concurrent B+ tree access.",
+   "difficulty": "advanced",
+   "topics": [
+    "B+ Tree Insertion and Deletion",
+    "Extendible and Linear Hashing",
+    "LSM Trees and Compaction",
+    "Bloom Filters",
+    "Index Concurrency and Latch Crabbing"
+   ],
+   "es": {
+    "title": "Estructuras de índices a fondo",
+    "description": "Las estructuras de índices de los motores reales, construidas y medidas en Python: borrado en árboles B+ con préstamo, fusión y reducción de altura, hashing lineal junto al hashing extensible, árboles LSM con compactación por niveles y por escalones y su amplificación de escritura, lectura y espacio, filtros de Bloom dimensionados con la fórmula de falsos positivos, y latch crabbing para acceder en paralelo a un árbol B+."
+   }
+  },
+  {
+   "id": "dbs-execution-optimization",
+   "title": "Query Execution and Cost-Based Optimization",
+   "description": "How an engine runs a plan and how the optimizer picks it: iterator, materialization and vectorized processing models, full I/O cost formulas for nested-loop, index and sort-merge joins, Grace and hybrid hash joins with recursive partitioning and skew, cardinality estimation with equi-width and equi-depth histograms and most-common values, and System R style join ordering by dynamic programming.",
+   "difficulty": "advanced",
+   "topics": [
+    "Iterator, Materialization and Vectorized Models",
+    "Nested-Loop and Sort-Merge Join Costs",
+    "Grace and Hybrid Hash Joins",
+    "Cardinality Estimation with Histograms",
+    "Join Ordering with Dynamic Programming"
+   ],
+   "es": {
+    "title": "Ejecución de consultas y optimización basada en costos",
+    "description": "Cómo ejecuta un plan el motor y cómo lo elige el optimizador: los modelos de procesamiento de iteradores, materialización y vectorizado, las fórmulas completas de costo en E/S de los joins de ciclos anidados, con índice y sort-merge, los hash joins Grace e híbrido con particionado recursivo y sesgo, la estimación de cardinalidad con histogramas de igual ancho y de igual profundidad y valores más comunes, y el orden de los joins por programación dinámica al estilo System R."
+   }
+  },
+  {
+   "id": "dbs-concurrency-control",
+   "title": "Concurrency Control in Depth",
+   "description": "The protocols that make concurrent transactions look serial, built and compared in Python: precedence graphs and view serializability, a lock manager with intention locks and wait-die, wound-wait and waits-for deadlock handling, basic timestamp ordering with the Thomas write rule, optimistic concurrency control with backward validation, and MVCC with snapshot isolation, write skew and serializable snapshot isolation.",
+   "difficulty": "advanced",
+   "topics": [
+    "Precedence Graphs and View Serializability",
+    "Lock Managers, Intention Locks and Deadlock Prevention",
+    "Timestamp Ordering and the Thomas Write Rule",
+    "Optimistic Concurrency Control",
+    "MVCC, Write Skew and Serializable Snapshot Isolation"
+   ],
+   "es": {
+    "title": "Control de concurrencia a fondo",
+    "description": "Los protocolos que hacen que las transacciones concurrentes parezcan seriales, construidos y comparados en Python: grafos de precedencia y serializabilidad por vistas, un gestor de candados con candados de intención y manejo de interbloqueos con wait-die, wound-wait y grafo de espera, ordenamiento por marcas de tiempo básico con la regla de escritura de Thomas, control de concurrencia optimista con validación hacia atrás, y MVCC con aislamiento por instantáneas, write skew y aislamiento serializable por instantáneas."
+   }
+  },
+  {
+   "id": "dbs-distributed-modern",
+   "title": "Distributed, Analytical and Modern Engines",
+   "description": "Where database engines go beyond one machine and one storage layout: hash and range partitioning, rebalancing and replica failover, distributed joins by shuffle, broadcast and co-location with partial aggregation and semi-joins, column stores with run-length, dictionary, bit-packing and delta compression, OLTP versus OLAP and the NewSQL and NoSQL trade-offs, and a capstone tiny database engine with pages, a buffer pool, an index, iterators, locks, a write-ahead log and crash recovery.",
+   "difficulty": "advanced",
+   "topics": [
+    "Partitioning and Replication in Databases",
+    "Distributed Query Execution",
+    "Column Stores and Compression",
+    "OLTP, OLAP, NewSQL and NoSQL",
+    "Capstone: A Tiny Database Engine"
+   ],
+   "es": {
+    "title": "Motores distribuidos, analíticos y modernos",
+    "description": "Donde los motores de bases de datos van más allá de una máquina y de un solo formato de almacenamiento: particionado por hash y por rangos, rebalanceo y conmutación de réplicas, joins distribuidos por redistribución, difusión y coubicación con agregación parcial y semi-joins, almacenes columnares con compresión por longitud de corridas, diccionario, empaquetado de bits y deltas, OLTP frente a OLAP y los compromisos de NewSQL y NoSQL, y como proyecto final un pequeño motor de base de datos con páginas, buffer pool, índice, iteradores, candados, registro de escritura anticipada y recuperación ante caídas."
    }
   },
   {

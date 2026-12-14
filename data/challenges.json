@@ -67211,6 +67211,80 @@
      "3"
     ]
    ]
+  },
+  {
+   "id": "dbs-clock-misses",
+   "title": {
+    "en": "Buffer pool misses under clock",
+    "es": "Fallos del buffer pool con clock"
+   },
+   "prompt": {
+    "en": "Write `clock_misses(frames, trace)` that simulates the clock policy over the page ids in `trace` and returns the number of misses. Frames start empty and are filled in order. Every access (hit or load) sets the page's reference bit to 1. On a miss with all frames full, the hand starts where it stopped last time: while the frame under the hand has bit 1, clear it and advance; then evict that frame, load the page there with bit 1 and advance the hand one frame.",
+    "es": "Escribe `clock_misses(frames, trace)` que simule la política clock sobre los ids de página de `trace` y devuelva la cantidad de fallos. Los marcos empiezan vacíos y se llenan en orden. Cada acceso (acierto o carga) pone en 1 el bit de referencia de la página. En un fallo con todos los marcos llenos, la manecilla empieza donde se detuvo la última vez: mientras el marco bajo la manecilla tenga el bit en 1, lo pone en 0 y avanza; luego desaloja ese marco, carga ahí la página con bit 1 y avanza la manecilla un marco."
+   },
+   "starter": "def clock_misses(frames, trace):\n    pool, misses = [], 0\n    for p in trace:\n        if p not in pool:\n            misses += 1\n            if len(pool) == frames:\n                pool.pop(0)\n            pool.append(p)\n    return misses\n",
+   "solution": "def clock_misses(frames, trace):\n    pages, ref, hand, misses = [], [], 0, 0\n    for p in trace:\n        if p in pages:\n            ref[pages.index(p)] = 1\n            continue\n        misses += 1\n        if len(pages) < frames:\n            pages.append(p)\n            ref.append(1)\n            continue\n        while ref[hand] == 1:\n            ref[hand] = 0\n            hand = (hand + 1) % frames\n        pages[hand], ref[hand] = p, 1\n        hand = (hand + 1) % frames\n    return misses\n",
+   "hint": {
+    "en": "Keep two parallel lists, `pages` and `ref`, plus an integer `hand`. While the pool is not full, just append. Afterwards sweep: clear bits until you find a 0.",
+    "es": "Guarda dos listas paralelas, `pages` y `ref`, más un entero `hand`. Mientras el pool no esté lleno, solo agrega. Después barre: pon bits en 0 hasta encontrar un 0."
+   },
+   "tests": [
+    [
+     "clock_misses(3, [1, 2, 3, 1, 4, 1, 5])",
+     "6"
+    ],
+    [
+     "clock_misses(3, [1, 2, 3, 4, 2, 5, 2])",
+     "5"
+    ],
+    [
+     "clock_misses(3, [0, 1, 2, 3, 4] * 2)",
+     "10"
+    ],
+    [
+     "clock_misses(2, [1, 1, 1])",
+     "1"
+    ],
+    [
+     "clock_misses(3, [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5])",
+     "9"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-slotted-fit",
+   "title": {
+    "en": "Filling a slotted page",
+    "es": "Llenar una página con ranuras"
+   },
+   "prompt": {
+    "en": "Write `fits(page_size, header, slot, sizes)` that inserts variable-length records of the given `sizes` into an empty slotted page in order and returns how many fit. Each record needs its own bytes plus one slot entry of `slot` bytes; stop at the first record that does not fit.",
+    "es": "Escribe `fits(page_size, header, slot, sizes)` que inserte en orden registros de longitud variable con los tamaños `sizes` en una página con ranuras vacía y devuelva cuántos caben. Cada registro necesita sus propios bytes más una entrada de ranura de `slot` bytes; detente en el primer registro que no quepa."
+   },
+   "starter": "def fits(page_size, header, slot, sizes):\n    used = header\n    n = 0\n    for s in sizes:\n        if used + s > page_size:\n            break\n        used += s\n        n += 1\n    return n\n",
+   "solution": "def fits(page_size, header, slot, sizes):\n    free = page_size - header\n    n = 0\n    for s in sizes:\n        if s + slot > free:\n            break\n        free -= s + slot\n        n += 1\n    return n\n",
+   "hint": {
+    "en": "Track the free bytes: start with `page_size - header` and subtract `size + slot` for each record that fits.",
+    "es": "Lleva la cuenta de los bytes libres: empieza con `page_size - header` y resta `size + slot` por cada registro que quepa."
+   },
+   "tests": [
+    [
+     "fits(100, 20, 4, [30, 30, 30])",
+     "2"
+    ],
+    [
+     "fits(4096, 24, 4, [100] * 50)",
+     "39"
+    ],
+    [
+     "fits(64, 16, 4, [44])",
+     "1"
+    ],
+    [
+     "fits(64, 16, 4, [45, 1])",
+     "0"
+    ]
+   ]
   }
  ],
  "dbs-query": [
@@ -67365,6 +67439,76 @@
      "[]"
     ]
    ]
+  },
+  {
+   "id": "dbs-selectivity",
+   "title": {
+    "en": "Estimating a conjunctive predicate",
+    "es": "Estimar un predicado conjuntivo"
+   },
+   "prompt": {
+    "en": "Write `est_rows(n, preds)` that estimates how many of `n` rows satisfy all the predicates in `preds`, assuming independence. Each predicate is `('eq', distinct)` with selectivity `1 / distinct`, or `('range', lo, hi, min, max)` with selectivity `(hi - lo) / (max - min)` (uniform values). Return the estimate rounded with `round`.",
+    "es": "Escribe `est_rows(n, preds)` que estime cuántas de `n` filas cumplen todos los predicados de `preds`, suponiendo independencia. Cada predicado es `('eq', distinct)` con selectividad `1 / distinct`, o `('range', lo, hi, min, max)` con selectividad `(hi - lo) / (max - min)` (valores uniformes). Devuelve la estimación redondeada con `round`."
+   },
+   "starter": "def est_rows(n, preds):\n    sel = 1.0\n    for p in preds:\n        if p[0] == 'eq':\n            sel = min(sel, 1 / p[1])\n    return round(n * sel)\n",
+   "solution": "def est_rows(n, preds):\n    sel = 1.0\n    for p in preds:\n        if p[0] == 'eq':\n            sel *= 1 / p[1]\n        else:\n            _, lo, hi, mn, mx = p\n            sel *= (hi - lo) / (mx - mn)\n    return round(n * sel)\n",
+   "hint": {
+    "en": "Multiply the selectivities of all predicates, then multiply by `n`.",
+    "es": "Multiplica las selectividades de todos los predicados y luego multiplica por `n`."
+   },
+   "tests": [
+    [
+     "est_rows(10000, [('eq', 50)])",
+     "200"
+    ],
+    [
+     "est_rows(10000, [('eq', 50), ('eq', 4)])",
+     "50"
+    ],
+    [
+     "est_rows(1000, [('range', 20, 30, 0, 100)])",
+     "100"
+    ],
+    [
+     "est_rows(100000, [('eq', 10), ('range', 0, 250, 0, 1000)])",
+     "2500"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-access-path",
+   "title": {
+    "en": "Index scan or sequential scan?",
+    "es": "¿Recorrido por índice o secuencial?"
+   },
+   "prompt": {
+    "en": "Write `access_path(pages, tuples, sel, height, clustered)` that compares a sequential scan (`pages` I/Os) with a B+ tree index scan for a predicate of selectivity `sel`: a clustered index costs `height + ceil(sel * pages)`, an unclustered one `height + ceil(sel * tuples)` (one I/O per matching tuple). Return `('index', cost)` if the index is strictly cheaper, otherwise `('seq', pages)`.",
+    "es": "Escribe `access_path(pages, tuples, sel, height, clustered)` que compare un recorrido secuencial (`pages` E/S) con un recorrido por índice B+ para un predicado de selectividad `sel`: un índice agrupado cuesta `height + ceil(sel * pages)`, uno no agrupado `height + ceil(sel * tuples)` (una E/S por tupla que coincide). Devuelve `('index', cost)` si el índice es estrictamente más barato y si no `('seq', pages)`."
+   },
+   "starter": "def access_path(pages, tuples, sel, height, clustered):\n    import math\n    cost = height + math.ceil(sel * pages)\n    return ('index', cost) if cost < pages else ('seq', pages)\n",
+   "solution": "import math\n\ndef access_path(pages, tuples, sel, height, clustered):\n    matched = math.ceil(sel * (pages if clustered else tuples))\n    cost = height + matched\n    return ('index', cost) if cost < pages else ('seq', pages)\n",
+   "hint": {
+    "en": "The only difference between the two index costs is whether each matching tuple costs a page (unclustered) or the matching tuples share pages (clustered).",
+    "es": "La única diferencia entre los dos costos de índice es si cada tupla que coincide cuesta una página (no agrupado) o si las tuplas que coinciden comparten páginas (agrupado)."
+   },
+   "tests": [
+    [
+     "access_path(10000, 1000000, 0.05, 3, True)",
+     "('index', 503)"
+    ],
+    [
+     "access_path(10000, 1000000, 0.05, 3, False)",
+     "('seq', 10000)"
+    ],
+    [
+     "access_path(10000, 1000000, 0.001, 3, False)",
+     "('index', 1003)"
+    ],
+    [
+     "access_path(100, 5000, 0.5, 2, True)",
+     "('index', 52)"
+    ]
+   ]
   }
  ],
  "dbs-transactions": [
@@ -67517,6 +67661,72 @@
     [
      "visible([(3, 5, 'old')], 6)",
      "None"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-dirty-reads",
+   "title": {
+    "en": "Finding dirty reads",
+    "es": "Encontrar lecturas sucias"
+   },
+   "prompt": {
+    "en": "Write `dirty_reads(schedule)` where `schedule` is a list of `(op, txn, item)` with op `'R'` or `'W'`, or `('C', txn, None)` for a commit. Return the list of `(reader, writer)` pairs, in schedule order, where `reader` reads an item whose latest write was made by a different transaction `writer` that has not committed yet.",
+    "es": "Escribe `dirty_reads(schedule)` donde `schedule` es una lista de `(op, txn, item)` con op `'R'` o `'W'`, o `('C', txn, None)` para un commit. Devuelve la lista de pares `(reader, writer)`, en orden de la planificación, donde `reader` lee un ítem cuya última escritura la hizo otra transacción `writer` que todavía no confirmó."
+   },
+   "starter": "def dirty_reads(schedule):\n    last, out = {}, []\n    for op, t, x in schedule:\n        if op == 'W':\n            last[x] = t\n        elif op == 'R' and x in last and last[x] != t:\n            out.append((t, last[x]))\n    return out\n",
+   "solution": "def dirty_reads(schedule):\n    last, committed, out = {}, set(), []\n    for op, t, x in schedule:\n        if op == 'W':\n            last[x] = t\n        elif op == 'C':\n            committed.add(t)\n        elif x in last and last[x] != t and last[x] not in committed:\n            out.append((t, last[x]))\n    return out\n",
+   "hint": {
+    "en": "Track the last writer of each item and the set of committed transactions; a read is dirty only if the last writer is someone else and not yet committed.",
+    "es": "Lleva el último escritor de cada ítem y el conjunto de transacciones confirmadas; una lectura es sucia solo si el último escritor es otro y todavía no confirmó."
+   },
+   "tests": [
+    [
+     "dirty_reads([('W', 1, 'A'), ('R', 2, 'A'), ('C', 1, None)])",
+     "[(2, 1)]"
+    ],
+    [
+     "dirty_reads([('W', 1, 'A'), ('C', 1, None), ('R', 2, 'A')])",
+     "[]"
+    ],
+    [
+     "dirty_reads([('W', 1, 'A'), ('R', 1, 'A'), ('W', 2, 'B'), ('R', 3, 'B'), ('R', 3, 'A')])",
+     "[(3, 2), (3, 1)]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-cascade",
+   "title": {
+    "en": "Cascading aborts",
+    "es": "Abortos en cascada"
+   },
+   "prompt": {
+    "en": "Write `cascade(aborted, reads_from)` where `aborted` is a transaction that aborts and `reads_from` is a list of `(reader, writer)` pairs of dirty reads. Every transaction that read from an aborting transaction must abort too, transitively. Return the sorted list of all transactions that abort, including `aborted`.",
+    "es": "Escribe `cascade(aborted, reads_from)` donde `aborted` es una transacción que aborta y `reads_from` es una lista de pares `(reader, writer)` de lecturas sucias. Toda transacción que leyó de una transacción que aborta también debe abortar, de forma transitiva. Devuelve la lista ordenada de todas las transacciones que abortan, incluida `aborted`."
+   },
+   "starter": "def cascade(aborted, reads_from):\n    out = {aborted}\n    for r, w in reads_from:\n        if w == aborted:\n            out.add(r)\n    return sorted(out)\n",
+   "solution": "def cascade(aborted, reads_from):\n    out, todo = {aborted}, [aborted]\n    while todo:\n        w = todo.pop()\n        for r, src in reads_from:\n            if src == w and r not in out:\n                out.add(r)\n                todo.append(r)\n    return sorted(out)\n",
+   "hint": {
+    "en": "Use a work list: when a transaction aborts, every reader of it joins the list and is processed in turn.",
+    "es": "Usa una lista de trabajo: cuando una transacción aborta, cada una que leyó de ella entra en la lista y se procesa a su turno."
+   },
+   "tests": [
+    [
+     "cascade(1, [(2, 1), (3, 2)])",
+     "[1, 2, 3]"
+    ],
+    [
+     "cascade(2, [(2, 1), (3, 2)])",
+     "[2, 3]"
+    ],
+    [
+     "cascade(5, [(2, 1)])",
+     "[5]"
+    ],
+    [
+     "cascade(1, [(3, 2), (2, 1), (4, 3), (6, 5)])",
+     "[1, 2, 3, 4]"
     ]
    ]
   }
@@ -67675,6 +67885,952 @@
     [
      "losers([(1, 'T3', 'UPDATE'), (2, 'T1', 'UPDATE'), (3, 'T2', 'UPDATE'), (4, 'T2', 'COMMIT')])",
      "['T1', 'T3']"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-candidate-keys",
+   "title": {
+    "en": "All candidate keys",
+    "es": "Todas las claves candidatas"
+   },
+   "prompt": {
+    "en": "Write `candidate_keys(attrs, fds)` where `attrs` is a string of single-letter attributes and `fds` is a list of `(lhs, rhs)` string pairs. Return every candidate key (a minimal set of attributes whose closure is all of `attrs`) as a string with sorted letters, the list sorted by length and then alphabetically.",
+    "es": "Escribe `candidate_keys(attrs, fds)` donde `attrs` es una cadena de atributos de una letra y `fds` es una lista de pares de cadenas `(lhs, rhs)`. Devuelve cada clave candidata (un conjunto mínimo de atributos cuya clausura es todo `attrs`) como una cadena con letras ordenadas, y la lista ordenada por longitud y luego alfabéticamente."
+   },
+   "starter": "from itertools import combinations\n\ndef closure(xs, fds):\n    out = set(xs)\n    changed = True\n    while changed:\n        changed = False\n        for l, r in fds:\n            if set(l) <= out and not set(r) <= out:\n                out |= set(r)\n                changed = True\n    return out\n\ndef candidate_keys(attrs, fds):\n    keys = []\n    for n in range(1, len(attrs) + 1):\n        for c in combinations(sorted(attrs), n):\n            if closure(c, fds) == set(attrs):\n                keys.append(''.join(c))\n    return keys\n",
+   "solution": "from itertools import combinations\n\ndef closure(xs, fds):\n    out = set(xs)\n    changed = True\n    while changed:\n        changed = False\n        for l, r in fds:\n            if set(l) <= out and not set(r) <= out:\n                out |= set(r)\n                changed = True\n    return out\n\ndef candidate_keys(attrs, fds):\n    keys = []\n    for n in range(1, len(attrs) + 1):\n        for c in combinations(sorted(attrs), n):\n            if closure(c, fds) == set(attrs) and not any(set(k) <= set(c) for k in keys):\n                keys.append(''.join(c))\n    return keys\n",
+   "hint": {
+    "en": "Try attribute sets from smallest to largest. A set is a candidate key if its closure is everything and it does not contain a key you already found (that would make it a superkey, not minimal).",
+    "es": "Prueba conjuntos de atributos del más chico al más grande. Un conjunto es clave candidata si su clausura es todo y no contiene una clave que ya encontraste (eso lo haría una superclave, no mínima)."
+   },
+   "tests": [
+    [
+     "candidate_keys('ABC', [('A', 'B'), ('B', 'C')])",
+     "['A']"
+    ],
+    [
+     "candidate_keys('ABCDE', [('AB', 'C'), ('C', 'D'), ('D', 'A')])",
+     "['ABE', 'BCE', 'BDE']"
+    ],
+    [
+     "candidate_keys('ABC', [('AB', 'C'), ('C', 'A')])",
+     "['AB', 'BC']"
+    ],
+    [
+     "candidate_keys('AB', [])",
+     "['AB']"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-redo-lsns",
+   "title": {
+    "en": "Which records does ARIES redo?",
+    "es": "¿Qué registros rehace ARIES?"
+   },
+   "prompt": {
+    "en": "Write `redo_lsns(log, dpt, page_lsn)` for the ARIES redo pass. `log` is a list of `(lsn, page)` update records in LSN order, `dpt` maps each dirty page to its recLSN, and `page_lsn` maps each page to the pageLSN currently on disk. A record is redone only if its page is in the DPT, its LSN is at least that page's recLSN, and the on-disk pageLSN is smaller than its LSN. Return the LSNs to redo.",
+    "es": "Escribe `redo_lsns(log, dpt, page_lsn)` para la pasada de rehacer de ARIES. `log` es una lista de registros de actualización `(lsn, page)` en orden de LSN, `dpt` asocia cada página sucia con su recLSN, y `page_lsn` asocia cada página con el pageLSN que tiene en disco. Un registro se rehace solo si su página está en la DPT, su LSN es al menos el recLSN de esa página y el pageLSN en disco es menor que su LSN. Devuelve los LSN que hay que rehacer."
+   },
+   "starter": "def redo_lsns(log, dpt, page_lsn):\n    start = min(dpt.values())\n    return [lsn for lsn, page in log if lsn >= start]\n",
+   "solution": "def redo_lsns(log, dpt, page_lsn):\n    out = []\n    for lsn, page in log:\n        if page in dpt and lsn >= dpt[page] and page_lsn.get(page, 0) < lsn:\n            out.append(lsn)\n    return out\n",
+   "hint": {
+    "en": "Apply the three tests in order for each record. Pages missing from the DPT were already flushed after their last change; a pageLSN >= LSN means the change is already on disk.",
+    "es": "Aplica las tres pruebas en orden a cada registro. Las páginas que no están en la DPT ya se escribieron después de su último cambio; un pageLSN >= LSN significa que el cambio ya está en disco."
+   },
+   "tests": [
+    [
+     "redo_lsns([(10, 'P1'), (20, 'P2'), (30, 'P1')], {'P1': 10, 'P2': 20}, {'P1': 0, 'P2': 0})",
+     "[10, 20, 30]"
+    ],
+    [
+     "redo_lsns([(10, 'P1'), (20, 'P2'), (30, 'P1')], {'P1': 30}, {'P1': 0, 'P2': 0})",
+     "[30]"
+    ],
+    [
+     "redo_lsns([(10, 'P1'), (20, 'P2'), (30, 'P1'), (40, 'P2')], {'P1': 10, 'P2': 20}, {'P1': 30, 'P2': 0})",
+     "[20, 40]"
+    ]
+   ]
+  }
+ ],
+ "dbs-indexing": [
+  {
+   "id": "dbs-linear-hash-addr",
+   "title": {
+    "en": "Linear hashing address",
+    "es": "Dirección en hashing lineal"
+   },
+   "prompt": {
+    "en": "Write `lh_bucket(key, n0, level, next)` that returns the bucket of an integer `key` in linear hashing with `n0` initial buckets, the current `level` and split pointer `next`: use `key mod (n0 * 2**level)`, and if that bucket is below `next` (already split this round) use `key mod (n0 * 2**(level + 1))` instead.",
+    "es": "Escribe `lh_bucket(key, n0, level, next)` que devuelva la cubeta de una clave entera `key` en hashing lineal con `n0` cubetas iniciales, el `level` actual y el puntero de división `next`: usa `key mod (n0 * 2**level)`, y si esa cubeta está por debajo de `next` (ya se dividió en esta ronda) usa `key mod (n0 * 2**(level + 1))`."
+   },
+   "starter": "def lh_bucket(key, n0, level, next):\n    # TODO: buckets below next were already split\n    return key % (n0 * 2 ** level)\n",
+   "solution": "def lh_bucket(key, n0, level, next):\n    b = key % (n0 * 2 ** level)\n    if b < next:\n        b = key % (n0 * 2 ** (level + 1))\n    return b\n",
+   "hint": {
+    "en": "Compute the bucket with the current level first; only if it is smaller than `next` recompute it with one more bit.",
+    "es": "Calcula primero la cubeta con el nivel actual; solo si es menor que `next` vuelve a calcularla con un bit más."
+   },
+   "tests": [
+    [
+     "lh_bucket(21, 4, 1, 3)",
+     "5"
+    ],
+    [
+     "lh_bucket(9, 4, 1, 3)",
+     "9"
+    ],
+    [
+     "lh_bucket(17, 4, 1, 3)",
+     "1"
+    ],
+    [
+     "lh_bucket(7, 2, 0, 1)",
+     "1"
+    ],
+    [
+     "lh_bucket(12, 2, 1, 1)",
+     "4"
+    ],
+    [
+     "lh_bucket(100, 4, 2, 0)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-bplus-underflow",
+   "title": {
+    "en": "Repairing an underfull leaf",
+    "es": "Reparar una hoja con pocas claves"
+   },
+   "prompt": {
+    "en": "A leaf just lost a key. Write `repair(left, node, right, min_keys)` that returns what a B+ tree does, given the key counts of the left sibling, the leaf and the right sibling (`None` when that sibling does not exist): `'ok'` if `node >= min_keys`; otherwise `'borrow-right'` if the right sibling has more than `min_keys`, else `'borrow-left'` if the left one has, else `'merge-right'` if there is a right sibling, else `'merge-left'`.",
+    "es": "Una hoja acaba de perder una clave. Escribe `repair(left, node, right, min_keys)` que devuelva lo que hace un árbol B+, dadas las cantidades de claves del hermano izquierdo, la hoja y el hermano derecho (`None` si ese hermano no existe): `'ok'` si `node >= min_keys`; si no, `'borrow-right'` si el hermano derecho tiene más de `min_keys`, si no `'borrow-left'` si lo tiene el izquierdo, si no `'merge-right'` si hay hermano derecho, y si no `'merge-left'`."
+   },
+   "starter": "def repair(left, node, right, min_keys):\n    if node >= min_keys:\n        return 'ok'\n    # TODO: prefer borrowing over merging\n    return 'merge-right' if right is not None else 'merge-left'\n",
+   "solution": "def repair(left, node, right, min_keys):\n    if node >= min_keys:\n        return 'ok'\n    if right is not None and right > min_keys:\n        return 'borrow-right'\n    if left is not None and left > min_keys:\n        return 'borrow-left'\n    return 'merge-right' if right is not None else 'merge-left'\n",
+   "hint": {
+    "en": "Check the cases in order and remember that `None` means the sibling is missing, so compare with `is not None` before using the count.",
+    "es": "Revisa los casos en orden y recuerda que `None` significa que no hay hermano, así que compara con `is not None` antes de usar la cantidad."
+   },
+   "tests": [
+    [
+     "repair(2, 2, 3, 2)",
+     "'ok'"
+    ],
+    [
+     "repair(2, 1, 3, 2)",
+     "'borrow-right'"
+    ],
+    [
+     "repair(3, 1, 2, 2)",
+     "'borrow-left'"
+    ],
+    [
+     "repair(2, 1, 2, 2)",
+     "'merge-right'"
+    ],
+    [
+     "repair(2, 1, None, 2)",
+     "'merge-left'"
+    ],
+    [
+     "repair(None, 0, 2, 1)",
+     "'borrow-right'"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-lsm-get",
+   "title": {
+    "en": "Point lookup in an LSM tree",
+    "es": "Búsqueda puntual en un árbol LSM"
+   },
+   "prompt": {
+    "en": "Write `lsm_get(memtable, runs, key)`. `memtable` is a dict and `runs` is a list of dicts ordered newest first; a value of `None` is a tombstone. Return a tuple `(value, runs_read)`: the newest version of `key` (or `None` if it is deleted or absent) and how many runs were read before the answer was known. A hit in the memtable reads 0 runs.",
+    "es": "Escribe `lsm_get(memtable, runs, key)`. `memtable` es un dict y `runs` es una lista de dicts ordenada de la más nueva a la más vieja; un valor `None` es una lápida. Devuelve una tupla `(value, runs_read)`: la versión más nueva de `key` (o `None` si está borrada o no existe) y cuántas corridas se leyeron antes de conocer la respuesta. Un acierto en el memtable lee 0 corridas."
+   },
+   "starter": "def lsm_get(memtable, runs, key):\n    for i, run in enumerate(reversed(runs)):\n        if key in run:\n            return run[key], i + 1\n    return memtable.get(key), 0\n",
+   "solution": "def lsm_get(memtable, runs, key):\n    if key in memtable:\n        return memtable[key], 0\n    for i, run in enumerate(runs):\n        if key in run:\n            return run[key], i + 1\n    return None, len(runs)\n",
+   "hint": {
+    "en": "Check the memtable first, then the runs in the given order, and stop at the first run that contains the key, even if its value is a tombstone. A miss reads every run.",
+    "es": "Revisa primero el memtable, luego las corridas en el orden dado, y detente en la primera corrida que contenga la clave, aunque su valor sea una lápida. Una clave ausente lee todas las corridas."
+   },
+   "tests": [
+    [
+     "lsm_get({'a': 1}, [{'a': 0}], 'a')",
+     "(1, 0)"
+    ],
+    [
+     "lsm_get({}, [{'b': 2}, {'a': 5}, {'a': 4}], 'a')",
+     "(5, 2)"
+    ],
+    [
+     "lsm_get({}, [{'a': None}, {'a': 4}], 'a')",
+     "(None, 1)"
+    ],
+    [
+     "lsm_get({}, [{'x': 1}, {'y': 2}], 'z')",
+     "(None, 2)"
+    ],
+    [
+     "lsm_get({'k': None}, [{'k': 9}], 'k')",
+     "(None, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-compact-runs",
+   "title": {
+    "en": "Compacting sorted runs",
+    "es": "Compactar corridas ordenadas"
+   },
+   "prompt": {
+    "en": "Write `compact(runs, bottom)` that merges sorted runs into one. Each run is a list of `(key, value)` pairs sorted by key, and `runs` is ordered newest first. Keep only the newest version of every key, return the result sorted by key, and drop tombstones (`value is None`) only when `bottom` is True.",
+    "es": "Escribe `compact(runs, bottom)` que mezcle corridas ordenadas en una sola. Cada corrida es una lista de pares `(key, value)` ordenada por clave, y `runs` está ordenada de la más nueva a la más vieja. Conserva solo la versión más nueva de cada clave, devuelve el resultado ordenado por clave y descarta las lápidas (`value is None`) solo cuando `bottom` es True."
+   },
+   "starter": "def compact(runs, bottom):\n    out = {}\n    for run in runs:\n        for k, v in run:\n            out[k] = v\n    return sorted(out.items())\n",
+   "solution": "def compact(runs, bottom):\n    out = {}\n    for run in reversed(runs):\n        for k, v in run:\n            out[k] = v\n    return [(k, v) for k, v in sorted(out.items()) if not (bottom and v is None)]\n",
+   "hint": {
+    "en": "Apply the runs from oldest to newest so newer values overwrite older ones, then filter tombstones only at the bottom level.",
+    "es": "Aplica las corridas de la más vieja a la más nueva para que los valores nuevos sobrescriban a los viejos, y filtra las lápidas solo en el último nivel."
+   },
+   "tests": [
+    [
+     "compact([[(1, 'b')], [(1, 'a'), (2, 'c')]], False)",
+     "[(1, 'b'), (2, 'c')]"
+    ],
+    [
+     "compact([[(2, None)], [(1, 'a'), (2, 'c')]], False)",
+     "[(1, 'a'), (2, None)]"
+    ],
+    [
+     "compact([[(2, None)], [(1, 'a'), (2, 'c')]], True)",
+     "[(1, 'a')]"
+    ],
+    [
+     "compact([[(3, 'x')], [(1, 'y')], [(3, 'z'), (5, 'w')]], True)",
+     "[(1, 'y'), (3, 'x'), (5, 'w')]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-bloom-bits",
+   "title": {
+    "en": "Sizing a Bloom filter",
+    "es": "Dimensionar un filtro de Bloom"
+   },
+   "prompt": {
+    "en": "Write `bloom_size(n, p)` that returns `(m, k)` for a Bloom filter holding `n` keys with target false-positive rate `p`: `m = ceil(-n * ln(p) / (ln 2)**2)` bits and `k = max(1, round(m / n * ln 2))` hash functions. Use the `math` module.",
+    "es": "Escribe `bloom_size(n, p)` que devuelva `(m, k)` para un filtro de Bloom con `n` claves y una tasa objetivo de falsos positivos `p`: `m = ceil(-n * ln(p) / (ln 2)**2)` bits y `k = max(1, round(m / n * ln 2))` funciones hash. Usa el módulo `math`."
+   },
+   "starter": "import math\n\ndef bloom_size(n, p):\n    m = math.ceil(n * math.log(1 / p))\n    return m, 1\n",
+   "solution": "import math\n\ndef bloom_size(n, p):\n    m = math.ceil(-n * math.log(p) / math.log(2) ** 2)\n    k = max(1, round(m / n * math.log(2)))\n    return m, k\n",
+   "hint": {
+    "en": "`math.log(p)` is negative for p < 1, so `-n * math.log(p)` is positive. Divide by `math.log(2) ** 2` and round up with `math.ceil`.",
+    "es": "`math.log(p)` es negativo para p < 1, así que `-n * math.log(p)` es positivo. Divide entre `math.log(2) ** 2` y redondea hacia arriba con `math.ceil`."
+   },
+   "tests": [
+    [
+     "bloom_size(1000, 0.01)",
+     "(9586, 7)"
+    ],
+    [
+     "bloom_size(1000, 0.1)",
+     "(4793, 3)"
+    ],
+    [
+     "bloom_size(500, 0.001)",
+     "(7189, 10)"
+    ],
+    [
+     "bloom_size(10, 0.5)",
+     "(15, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-crab-held",
+   "title": {
+    "en": "Latches still held at the leaf",
+    "es": "Latches que siguen tomados en la hoja"
+   },
+   "prompt": {
+    "en": "Pessimistic latch crabbing for an insert walks from the root (index 0) to a leaf. Write `held_at_leaf(counts, max_keys)` that receives the key counts of the nodes on that path and returns the list of path indexes still latched when the thread reaches the leaf. A node is safe if `count < max_keys`; when a safe node is latched, every ancestor is released.",
+    "es": "El latch crabbing pesimista para una inserción baja desde la raíz (índice 0) hasta una hoja. Escribe `held_at_leaf(counts, max_keys)` que reciba las cantidades de claves de los nodos de ese camino y devuelva la lista de índices del camino que siguen con latch cuando el hilo llega a la hoja. Un nodo es seguro si `count < max_keys`; cuando se toma el latch de un nodo seguro, se sueltan todos sus ancestros."
+   },
+   "starter": "def held_at_leaf(counts, max_keys):\n    return list(range(len(counts)))\n",
+   "solution": "def held_at_leaf(counts, max_keys):\n    held = []\n    for i, c in enumerate(counts):\n        held.append(i)\n        if c < max_keys:\n            held = [i]\n    return held\n",
+   "hint": {
+    "en": "Walk the path appending each index; whenever the node just latched is safe, keep only that index.",
+    "es": "Recorre el camino agregando cada índice; cada vez que el nodo recién tomado sea seguro, conserva solo ese índice."
+   },
+   "tests": [
+    [
+     "held_at_leaf([2, 3, 1], 4)",
+     "[2]"
+    ],
+    [
+     "held_at_leaf([2, 4, 4], 4)",
+     "[0, 1, 2]"
+    ],
+    [
+     "held_at_leaf([4, 4, 4], 4)",
+     "[0, 1, 2]"
+    ],
+    [
+     "held_at_leaf([1, 2, 4, 4], 4)",
+     "[1, 2, 3]"
+    ],
+    [
+     "held_at_leaf([3], 4)",
+     "[0]"
+    ]
+   ]
+  }
+ ],
+ "dbs-execution-optimization": [
+  {
+   "id": "dbs-smj-cost",
+   "title": {
+    "en": "Sort-merge join cost",
+    "es": "Costo del sort-merge join"
+   },
+   "prompt": {
+    "en": "Write `smj_cost(m, n, b)` that returns the I/O cost of sort-merge join of relations with `m` and `n` pages using `b` buffers: each input is sorted with external merge sort (pass 0 makes `ceil(p / b)` runs, every later pass merges `b - 1` runs; each pass reads and writes all pages), then the merge reads both sorted inputs once.",
+    "es": "Escribe `smj_cost(m, n, b)` que devuelva el costo en E/S del sort-merge join de relaciones con `m` y `n` páginas usando `b` búferes: cada entrada se ordena con ordenamiento externo por mezcla (la pasada 0 crea `ceil(p / b)` corridas y cada pasada siguiente mezcla `b - 1` corridas; cada pasada lee y escribe todas las páginas), y luego la mezcla lee una vez ambas entradas ordenadas."
+   },
+   "starter": "def smj_cost(m, n, b):\n    # TODO: count the external sort passes\n    return 2 * m + 2 * n + m + n\n",
+   "solution": "def passes(p, b):\n    runs, k = -(-p // b), 1\n    while runs > 1:\n        runs, k = -(-runs // (b - 1)), k + 1\n    return k\n\ndef smj_cost(m, n, b):\n    return 2 * m * passes(m, b) + 2 * n * passes(n, b) + m + n\n",
+   "hint": {
+    "en": "Write a helper `passes(p, b)` that starts with `ceil(p / b)` runs and one pass, and keeps merging `b - 1` runs at a time until one run is left.",
+    "es": "Escribe una función auxiliar `passes(p, b)` que empiece con `ceil(p / b)` corridas y una pasada, y siga mezclando de a `b - 1` corridas hasta que quede una sola."
+   },
+   "tests": [
+    [
+     "smj_cost(1000, 500, 102)",
+     "7500"
+    ],
+    [
+     "smj_cost(1000, 500, 3)",
+     "30500"
+    ],
+    [
+     "smj_cost(10, 10, 12)",
+     "60"
+    ],
+    [
+     "smj_cost(108, 20, 5)",
+     "1072"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-grace-levels",
+   "title": {
+    "en": "Grace hash partitioning passes",
+    "es": "Pasadas de particionado del hash Grace"
+   },
+   "prompt": {
+    "en": "Write `grace_cost(m, n, b)` for Grace hash join assuming perfectly uniform hashing. While the build side (the smaller of `m`, `n`, in pages) does not fit in `b - 2` pages, the engine partitions both inputs into `b - 1` buckets, reading and writing every page (`2 * (m + n)` I/Os per pass), and the build size becomes `ceil(size / (b - 1))`. Finally the join phase reads both inputs once more (`m + n`). Return the total.",
+    "es": "Escribe `grace_cost(m, n, b)` para el hash join Grace suponiendo un hash perfectamente uniforme. Mientras el lado de construcción (el menor entre `m` y `n`, en páginas) no quepa en `b - 2` páginas, el motor particiona ambas entradas en `b - 1` cubetas, leyendo y escribiendo cada página (`2 * (m + n)` E/S por pasada), y el tamaño de construcción pasa a ser `ceil(size / (b - 1))`. Al final la fase de join lee ambas entradas una vez más (`m + n`). Devuelve el total."
+   },
+   "starter": "def grace_cost(m, n, b):\n    return 3 * (m + n)\n",
+   "solution": "def grace_cost(m, n, b):\n    size, cost = min(m, n), 0\n    while size > b - 2:\n        cost += 2 * (m + n)\n        size = -(-size // (b - 1))\n    return cost + m + n\n",
+   "hint": {
+    "en": "Loop while `size > b - 2`; each iteration adds one partitioning pass and divides the build size by `b - 1`, rounding up.",
+    "es": "Repite mientras `size > b - 2`; cada iteración agrega una pasada de particionado y divide el tamaño de construcción entre `b - 1`, redondeando hacia arriba."
+   },
+   "tests": [
+    [
+     "grace_cost(60, 150, 20)",
+     "630"
+    ],
+    [
+     "grace_cost(60, 150, 8)",
+     "1050"
+    ],
+    [
+     "grace_cost(400, 1000, 11)",
+     "7000"
+    ],
+    [
+     "grace_cost(5, 100, 10)",
+     "105"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-equidepth",
+   "title": {
+    "en": "Equi-depth histogram boundaries",
+    "es": "Límites de un histograma de igual profundidad"
+   },
+   "prompt": {
+    "en": "Write `equi_depth(values, k)` that sorts `values` and returns the lower boundary of each of `k` buckets of (nearly) equal size: the element at position `i * len(values) // k` of the sorted list, for `i` in `0..k-1`.",
+    "es": "Escribe `equi_depth(values, k)` que ordene `values` y devuelva el límite inferior de cada una de `k` cubetas de tamaño (casi) igual: el elemento en la posición `i * len(values) // k` de la lista ordenada, para `i` en `0..k-1`."
+   },
+   "starter": "def equi_depth(values, k):\n    lo, hi = min(values), max(values)\n    width = (hi - lo) / k\n    return [lo + i * width for i in range(k)]\n",
+   "solution": "def equi_depth(values, k):\n    s = sorted(values)\n    return [s[i * len(s) // k] for i in range(k)]\n",
+   "hint": {
+    "en": "Equi-width boundaries split the range; equi-depth boundaries split the sorted data into groups with the same number of rows.",
+    "es": "Los límites de igual ancho dividen el rango; los de igual profundidad dividen los datos ordenados en grupos con la misma cantidad de filas."
+   },
+   "tests": [
+    [
+     "equi_depth([1, 2, 3, 4, 5, 6, 7, 8], 4)",
+     "[1, 3, 5, 7]"
+    ],
+    [
+     "equi_depth([9, 1, 1, 1, 1, 1, 50, 2], 2)",
+     "[1, 1]"
+    ],
+    [
+     "equi_depth([10, 20, 30, 40, 100, 200], 3)",
+     "[10, 30, 100]"
+    ],
+    [
+     "equi_depth(list(range(100, 0, -1)), 5)",
+     "[1, 21, 41, 61, 81]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-est-width",
+   "title": {
+    "en": "Estimating a range from a histogram",
+    "es": "Estimar un rango con un histograma"
+   },
+   "prompt": {
+    "en": "Write `estimate(counts, lo, width, a, b)` for an equi-width histogram: bucket `i` covers `[lo + i*width, lo + (i+1)*width)` and holds `counts[i]` rows spread uniformly. Return the estimated number of rows with `a <= x < b`, rounded to the nearest integer with `round`.",
+    "es": "Escribe `estimate(counts, lo, width, a, b)` para un histograma de igual ancho: la cubeta `i` cubre `[lo + i*width, lo + (i+1)*width)` y tiene `counts[i]` filas repartidas de forma uniforme. Devuelve la cantidad estimada de filas con `a <= x < b`, redondeada al entero más cercano con `round`."
+   },
+   "starter": "def estimate(counts, lo, width, a, b):\n    total = 0\n    for i, c in enumerate(counts):\n        start = lo + i * width\n        if a <= start < b:\n            total += c\n    return total\n",
+   "solution": "def estimate(counts, lo, width, a, b):\n    total = 0.0\n    for i, c in enumerate(counts):\n        s, e = lo + i * width, lo + (i + 1) * width\n        overlap = max(0, min(b, e) - max(a, s))\n        total += c * overlap / width\n    return round(total)\n",
+   "hint": {
+    "en": "For each bucket compute the overlap `max(0, min(b, end) - max(a, start))` and add `count * overlap / width`.",
+    "es": "Para cada cubeta calcula la superposición `max(0, min(b, end) - max(a, start))` y suma `count * overlap / width`."
+   },
+   "tests": [
+    [
+     "estimate([100, 200, 300], 0, 10, 0, 30)",
+     "600"
+    ],
+    [
+     "estimate([100, 200, 300], 0, 10, 5, 15)",
+     "150"
+    ],
+    [
+     "estimate([100, 200, 300], 0, 10, 25, 100)",
+     "150"
+    ],
+    [
+     "estimate([40, 0, 60], 100, 20, 110, 145)",
+     "35"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-dp-order",
+   "title": {
+    "en": "Best left-deep join order",
+    "es": "Mejor orden de joins left-deep"
+   },
+   "prompt": {
+    "en": "Write `best_order(card, sel)` where `card` maps table names to row counts and `sel` maps frozensets of two names to join selectivities (pairs not in `sel` would be cross products and must not be joined). The size of a set of tables is the product of their cardinalities times the selectivities of the pairs inside it. Return the minimum C_out, the sum of the sizes of every intermediate result after the first table, over all left-deep orders without cross products, rounded to an int with `round`.",
+    "es": "Escribe `best_order(card, sel)` donde `card` asocia nombres de tablas con su cantidad de filas y `sel` asocia frozensets de dos nombres con la selectividad del join (los pares que no están en `sel` serían productos cruzados y no se deben unir). El tamaño de un conjunto de tablas es el producto de sus cardinalidades por las selectividades de los pares que contiene. Devuelve el C_out mínimo, la suma de los tamaños de cada resultado intermedio después de la primera tabla, entre todos los órdenes left-deep sin productos cruzados, redondeado a int con `round`."
+   },
+   "starter": "from itertools import permutations\n\ndef best_order(card, sel):\n    best = None\n    for order in permutations(card):\n        cost, size = 0, card[order[0]]\n        for t in order[1:]:\n            size *= card[t]\n            cost += size\n        if best is None or cost < best:\n            best = cost\n    return int(best)\n",
+   "solution": "from itertools import permutations, combinations\n\ndef size(card, sel, tables):\n    s = 1\n    for t in tables:\n        s *= card[t]\n    for a, b in combinations(tables, 2):\n        s *= sel.get(frozenset([a, b]), 1)\n    return s\n\ndef best_order(card, sel):\n    best = None\n    for order in permutations(card):\n        cost, ok = 0, True\n        for i in range(1, len(order)):\n            if not any(frozenset([order[i], x]) in sel for x in order[:i]):\n                ok = False\n                break\n            cost += size(card, sel, order[:i + 1])\n        if ok and (best is None or cost < best):\n            best = cost\n    return round(best)\n",
+   "hint": {
+    "en": "Enumerating permutations is fine for 3-4 tables. For each prefix, check that the new table has a join predicate with some table already in the prefix, then add the size of the prefix including it.",
+    "es": "Enumerar permutaciones está bien para 3 o 4 tablas. En cada prefijo, comprueba que la tabla nueva tenga un predicado de join con alguna tabla que ya esté en el prefijo, y suma el tamaño del prefijo que la incluye."
+   },
+   "tests": [
+    [
+     "best_order({'a': 10, 'b': 100, 'c': 1000}, {frozenset('ab'): 0.1, frozenset('bc'): 0.01})",
+     "1100"
+    ],
+    [
+     "best_order({'a': 1000, 'b': 10, 'c': 10}, {frozenset('ab'): 0.01, frozenset('ac'): 0.001})",
+     "11"
+    ],
+    [
+     "best_order({'x': 50, 'y': 50}, {frozenset('xy'): 0.02})",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-plan-space",
+   "title": {
+    "en": "How many join plans?",
+    "es": "¿Cuántos planes de join?"
+   },
+   "prompt": {
+    "en": "Write `plan_counts(n)` that returns a tuple `(left_deep, all_trees)` for joining `n` tables: `n!` left-deep orders and `(2n - 2)! / (n - 1)!` binary join trees (bushy included, each leaf a distinct table). Use integer arithmetic.",
+    "es": "Escribe `plan_counts(n)` que devuelva una tupla `(left_deep, all_trees)` para unir `n` tablas: `n!` órdenes left-deep y `(2n - 2)! / (n - 1)!` árboles binarios de join (incluidos los arbustivos, cada hoja una tabla distinta). Usa aritmética entera."
+   },
+   "starter": "def plan_counts(n):\n    left = 1\n    for i in range(2, n + 1):\n        left *= i\n    return left, 2 ** (n - 1) * left\n",
+   "solution": "from math import factorial\n\ndef plan_counts(n):\n    return factorial(n), factorial(2 * n - 2) // factorial(n - 1)\n",
+   "hint": {
+    "en": "`math.factorial` and integer division `//` keep the numbers exact.",
+    "es": "`math.factorial` y la división entera `//` mantienen exactos los números."
+   },
+   "tests": [
+    [
+     "plan_counts(1)",
+     "(1, 1)"
+    ],
+    [
+     "plan_counts(3)",
+     "(6, 12)"
+    ],
+    [
+     "plan_counts(4)",
+     "(24, 120)"
+    ],
+    [
+     "plan_counts(10)",
+     "(3628800, 17643225600)"
+    ]
+   ]
+  }
+ ],
+ "dbs-concurrency-control": [
+  {
+   "id": "dbs-serial-order",
+   "title": {
+    "en": "An equivalent serial order",
+    "es": "Un orden serial equivalente"
+   },
+   "prompt": {
+    "en": "Write `serial_order(schedule)` where `schedule` is a list of strings like `'R1(A)'` or `'W2(B)'` (one-digit transaction ids, one-letter items). Build the precedence graph and return the lexicographically smallest topological order as a list of transaction ids (ints), or `None` if the graph has a cycle.",
+    "es": "Escribe `serial_order(schedule)` donde `schedule` es una lista de cadenas como `'R1(A)'` o `'W2(B)'` (ids de transacción de un dígito, ítems de una letra). Construye el grafo de precedencia y devuelve el orden topológico lexicográficamente más chico como lista de ids de transacción (enteros), o `None` si el grafo tiene un ciclo."
+   },
+   "starter": "def serial_order(schedule):\n    txns = []\n    for op in schedule:\n        t = int(op[1])\n        if t not in txns:\n            txns.append(t)\n    return txns\n",
+   "solution": "def serial_order(schedule):\n    ops = [(s[0], int(s[1]), s[3]) for s in schedule]\n    txns = sorted({t for _, t, _ in ops})\n    edges = set()\n    for i, (o1, t1, x1) in enumerate(ops):\n        for o2, t2, x2 in ops[i + 1:]:\n            if t1 != t2 and x1 == x2 and 'W' in (o1, o2):\n                edges.add((t1, t2))\n    indeg = {t: 0 for t in txns}\n    for a, b in edges:\n        indeg[b] += 1\n    order = []\n    while True:\n        ready = [t for t in txns if indeg[t] == 0 and t not in order]\n        if not ready:\n            break\n        t = min(ready)\n        order.append(t)\n        for a, b in edges:\n            if a == t:\n                indeg[b] -= 1\n    return order if len(order) == len(txns) else None\n",
+   "hint": {
+    "en": "Collect edges (Ti, Tj) for conflicting pairs, then repeatedly take the smallest transaction with no remaining incoming edges (Kahn's algorithm). If some transactions are never ready, there is a cycle.",
+    "es": "Junta las aristas (Ti, Tj) de los pares en conflicto y luego toma repetidamente la transacción más chica sin aristas entrantes pendientes (algoritmo de Kahn). Si algunas transacciones nunca quedan listas, hay un ciclo."
+   },
+   "tests": [
+    [
+     "serial_order(['R2(A)', 'W1(A)', 'R1(B)', 'W2(B)'])",
+     "None"
+    ],
+    [
+     "serial_order(['R2(A)', 'W1(A)', 'R3(B)'])",
+     "[2, 1, 3]"
+    ],
+    [
+     "serial_order(['R1(A)', 'R2(A)', 'R3(A)'])",
+     "[1, 2, 3]"
+    ],
+    [
+     "serial_order(['W3(A)', 'R1(A)', 'W1(B)', 'R2(B)'])",
+     "[3, 1, 2]"
+    ],
+    [
+     "serial_order(['R1(A)', 'W2(A)', 'W1(A)', 'W3(A)'])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-lock-compat",
+   "title": {
+    "en": "Multi-granularity lock compatibility",
+    "es": "Compatibilidad de candados de granularidad múltiple"
+   },
+   "prompt": {
+    "en": "Write `compatible(held, requested)` that returns True if a lock in mode `requested` can be granted while another transaction holds mode `held`, for the modes `'IS'`, `'IX'`, `'S'`, `'SIX'` and `'X'`.",
+    "es": "Escribe `compatible(held, requested)` que devuelva True si se puede otorgar un candado en modo `requested` mientras otra transacción tiene el modo `held`, para los modos `'IS'`, `'IX'`, `'S'`, `'SIX'` y `'X'`."
+   },
+   "starter": "def compatible(held, requested):\n    return held == 'S' and requested == 'S'\n",
+   "solution": "OK = {'IS': {'IS', 'IX', 'S', 'SIX'}, 'IX': {'IS', 'IX'}, 'S': {'IS', 'S'},\n      'SIX': {'IS'}, 'X': set()}\n\ndef compatible(held, requested):\n    return requested in OK[held]\n",
+   "hint": {
+    "en": "Write the matrix as a dict from the held mode to the set of modes it allows. IS conflicts only with X, IX allows only intentions, S allows IS and S, SIX allows only IS, and X allows nothing.",
+    "es": "Escribe la matriz como un dict del modo tomado al conjunto de modos que permite. IS solo choca con X, IX solo permite intenciones, S permite IS y S, SIX solo permite IS, y X no permite nada."
+   },
+   "tests": [
+    [
+     "compatible('IX', 'IX')",
+     "True"
+    ],
+    [
+     "compatible('S', 'IX')",
+     "False"
+    ],
+    [
+     "compatible('IS', 'SIX')",
+     "True"
+    ],
+    [
+     "compatible('SIX', 'IS')",
+     "True"
+    ],
+    [
+     "compatible('SIX', 'S')",
+     "False"
+    ],
+    [
+     "compatible('X', 'IS')",
+     "False"
+    ],
+    [
+     "compatible('S', 'S')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-deadlock-policy",
+   "title": {
+    "en": "Wait-die and wound-wait",
+    "es": "Wait-die y wound-wait"
+   },
+   "prompt": {
+    "en": "Write `resolve(policy, requester, holder)` for a lock conflict, where `requester` and `holder` are start timestamps (smaller = older) and `policy` is `'wait-die'` or `'wound-wait'`. Return `'wait'`, `'abort requester'` or `'abort holder'`.",
+    "es": "Escribe `resolve(policy, requester, holder)` para un conflicto de candados, donde `requester` y `holder` son marcas de inicio (más chica = más vieja) y `policy` es `'wait-die'` o `'wound-wait'`. Devuelve `'wait'`, `'abort requester'` o `'abort holder'`."
+   },
+   "starter": "def resolve(policy, requester, holder):\n    if requester < holder:\n        return 'wait'\n    return 'abort requester'\n",
+   "solution": "def resolve(policy, requester, holder):\n    older = requester < holder\n    if policy == 'wait-die':\n        return 'wait' if older else 'abort requester'\n    return 'abort holder' if older else 'wait'\n",
+   "hint": {
+    "en": "Wait-die: old waits, young dies. Wound-wait: old wounds (aborts the holder), young waits.",
+    "es": "Wait-die: la vieja espera, la joven muere. Wound-wait: la vieja hiere (aborta a la poseedora), la joven espera."
+   },
+   "tests": [
+    [
+     "resolve('wait-die', 5, 9)",
+     "'wait'"
+    ],
+    [
+     "resolve('wait-die', 9, 5)",
+     "'abort requester'"
+    ],
+    [
+     "resolve('wound-wait', 5, 9)",
+     "'abort holder'"
+    ],
+    [
+     "resolve('wound-wait', 9, 5)",
+     "'wait'"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-to-aborts",
+   "title": {
+    "en": "Basic timestamp ordering",
+    "es": "Ordenamiento por marcas de tiempo básico"
+   },
+   "prompt": {
+    "en": "Write `to_aborts(schedule, ts, thomas)` that runs basic timestamp ordering. `schedule` is a list of `(op, txn, item)` with op `'R'` or `'W'`, `ts` maps each txn to its timestamp, and `thomas` enables the Thomas write rule. Skip operations of aborted transactions. Return the sorted list of aborted txns.",
+    "es": "Escribe `to_aborts(schedule, ts, thomas)` que ejecute el ordenamiento por marcas de tiempo básico. `schedule` es una lista de `(op, txn, item)` con op `'R'` o `'W'`, `ts` asocia cada txn con su marca, y `thomas` activa la regla de escritura de Thomas. Ignora las operaciones de transacciones abortadas. Devuelve la lista ordenada de txns abortadas."
+   },
+   "starter": "def to_aborts(schedule, ts, thomas):\n    wts, aborted = {}, set()\n    for op, t, x in schedule:\n        if op == 'W':\n            if ts[t] < wts.get(x, 0):\n                aborted.add(t)\n            else:\n                wts[x] = ts[t]\n    return sorted(aborted)\n",
+   "solution": "def to_aborts(schedule, ts, thomas):\n    rts, wts, aborted = {}, {}, set()\n    for op, t, x in schedule:\n        if t in aborted:\n            continue\n        if op == 'R':\n            if ts[t] < wts.get(x, 0):\n                aborted.add(t)\n            else:\n                rts[x] = max(rts.get(x, 0), ts[t])\n        else:\n            if ts[t] < rts.get(x, 0):\n                aborted.add(t)\n            elif ts[t] < wts.get(x, 0):\n                if not thomas:\n                    aborted.add(t)\n            else:\n                wts[x] = ts[t]\n    return sorted(aborted)\n",
+   "hint": {
+    "en": "Keep RTS and WTS per item. A read aborts if TS < WTS; a write aborts if TS < RTS, and if TS < WTS it aborts or (with Thomas) is skipped.",
+    "es": "Guarda RTS y WTS por ítem. Una lectura aborta si TS < WTS; una escritura aborta si TS < RTS, y si TS < WTS aborta o (con Thomas) se salta."
+   },
+   "tests": [
+    [
+     "to_aborts([('R', 1, 'A'), ('W', 2, 'A'), ('W', 1, 'A')], {1: 10, 2: 20}, False)",
+     "[1]"
+    ],
+    [
+     "to_aborts([('R', 1, 'A'), ('W', 2, 'A'), ('W', 1, 'A')], {1: 10, 2: 20}, True)",
+     "[]"
+    ],
+    [
+     "to_aborts([('R', 2, 'A'), ('W', 1, 'A'), ('W', 1, 'B')], {1: 10, 2: 20}, True)",
+     "[1]"
+    ],
+    [
+     "to_aborts([('W', 2, 'B'), ('R', 1, 'B'), ('R', 3, 'B')], {1: 1, 2: 2, 3: 3}, False)",
+     "[1]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-occ-backward",
+   "title": {
+    "en": "OCC backward validation",
+    "es": "Validación hacia atrás del OCC"
+   },
+   "prompt": {
+    "en": "Write `occ_aborts(txns)` where each txn is `(name, start, commit_time, readset, writeset)` with sets of item names. Validate transactions in order of `commit_time`: a transaction fails if some already committed transaction with a later commit time than its `start` wrote an item in its read set. Failed transactions write nothing. Return the names of the aborted transactions in validation order.",
+    "es": "Escribe `occ_aborts(txns)` donde cada txn es `(name, start, commit_time, readset, writeset)` con conjuntos de nombres de ítems. Valida las transacciones en orden de `commit_time`: una transacción falla si alguna transacción ya confirmada con un tiempo de confirmación posterior a su `start` escribió un ítem de su conjunto de lectura. Las transacciones que fallan no escriben nada. Devuelve los nombres de las transacciones abortadas en orden de validación."
+   },
+   "starter": "def occ_aborts(txns):\n    aborted = []\n    for name, start, end, rs, ws in txns:\n        for other in txns:\n            if other[0] != name and other[4] & rs:\n                aborted.append(name)\n                break\n    return aborted\n",
+   "solution": "def occ_aborts(txns):\n    committed, aborted = [], []\n    for name, start, end, rs, ws in sorted(txns, key=lambda t: t[2]):\n        if any(e > start and w & rs for e, w in committed):\n            aborted.append(name)\n        else:\n            committed.append((end, ws))\n    return aborted\n",
+   "hint": {
+    "en": "Sort by commit time and keep a list of `(commit_time, writeset)` for committed transactions only; compare each newcomer's read set against the ones that committed after it started.",
+    "es": "Ordena por tiempo de confirmación y guarda una lista de `(commit_time, writeset)` solo de las transacciones confirmadas; compara el conjunto de lectura de cada recién llegada con las que confirmaron después de que empezó."
+   },
+   "tests": [
+    [
+     "occ_aborts([('T1', 0, 4, {'A', 'B'}, {'A'}), ('T2', 1, 3, {'B'}, {'B'})])",
+     "['T1']"
+    ],
+    [
+     "occ_aborts([('T1', 0, 2, {'A'}, {'A'}), ('T2', 3, 5, {'A'}, {'A'})])",
+     "[]"
+    ],
+    [
+     "occ_aborts([('T1', 0, 5, {'X'}, {'Y'}), ('T2', 1, 3, {'Y'}, {'X'}), ('T3', 2, 6, {'Y'}, {'Z'})])",
+     "['T1']"
+    ],
+    [
+     "occ_aborts([('T1', 0, 4, {'A'}, {'A'}), ('T2', 1, 3, {'B'}, {'B'}), ('T3', 2, 5, {'B'}, set())])",
+     "['T3']"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-si-fcw",
+   "title": {
+    "en": "First committer wins",
+    "es": "Gana el primero en confirmar"
+   },
+   "prompt": {
+    "en": "Write `si_aborts(txns)` for snapshot isolation. Each txn is `(name, start, commit, writeset)`; process them in order of `commit`. A transaction aborts if an already committed transaction with `commit > start` (it committed after this snapshot was taken) wrote any item in its write set. Return the aborted names in processing order.",
+    "es": "Escribe `si_aborts(txns)` para el aislamiento por instantáneas. Cada txn es `(name, start, commit, writeset)`; procésalas en orden de `commit`. Una transacción aborta si una transacción ya confirmada con `commit > start` (confirmó después de tomada esta instantánea) escribió algún ítem de su conjunto de escritura. Devuelve los nombres abortados en orden de procesamiento."
+   },
+   "starter": "def si_aborts(txns):\n    return []\n",
+   "solution": "def si_aborts(txns):\n    done, aborted = [], []\n    for name, start, commit, ws in sorted(txns, key=lambda t: t[2]):\n        if any(c > start and w & ws for c, w in done):\n            aborted.append(name)\n        else:\n            done.append((commit, ws))\n    return aborted\n",
+   "hint": {
+    "en": "This is OCC with one change: compare write sets with write sets, not read sets with write sets. That single change is why write skew slips through.",
+    "es": "Es el OCC con un cambio: compara conjuntos de escritura con conjuntos de escritura, no de lectura con escritura. Ese único cambio es la razón por la que se cuela el write skew."
+   },
+   "tests": [
+    [
+     "si_aborts([('T1', 0, 2, {'x'}), ('T2', 1, 3, {'x'})])",
+     "['T2']"
+    ],
+    [
+     "si_aborts([('T1', 0, 2, {'alice'}), ('T2', 1, 3, {'bob'})])",
+     "[]"
+    ],
+    [
+     "si_aborts([('T1', 0, 1, {'x'}), ('T2', 1, 3, {'x'})])",
+     "[]"
+    ],
+    [
+     "si_aborts([('A', 0, 5, {'p', 'q'}), ('B', 1, 4, {'q'}), ('C', 2, 6, {'r'})])",
+     "['A']"
+    ]
+   ]
+  }
+ ],
+ "dbs-distributed-modern": [
+  {
+   "id": "dbs-rehash-moves",
+   "title": {
+    "en": "Rows moved by rehashing",
+    "es": "Filas que mueve un rehash"
+   },
+   "prompt": {
+    "en": "Write `moved(keys, old_n, new_n)` that returns how many of the integer `keys` change node when the cluster goes from `old_n` to `new_n` nodes with the placement `key % n`.",
+    "es": "Escribe `moved(keys, old_n, new_n)` que devuelva cuántas de las claves enteras `keys` cambian de nodo cuando el clúster pasa de `old_n` a `new_n` nodos con la ubicación `key % n`."
+   },
+   "starter": "def moved(keys, old_n, new_n):\n    return len(keys) // new_n\n",
+   "solution": "def moved(keys, old_n, new_n):\n    return sum(1 for k in keys if k % old_n != k % new_n)\n",
+   "hint": {
+    "en": "Compare `k % old_n` with `k % new_n` for every key and count the differences.",
+    "es": "Compara `k % old_n` con `k % new_n` para cada clave y cuenta las diferencias."
+   },
+   "tests": [
+    [
+     "moved(list(range(20)), 4, 5)",
+     "16"
+    ],
+    [
+     "moved(list(range(12)), 3, 6)",
+     "6"
+    ],
+    [
+     "moved([0, 1, 2], 4, 8)",
+     "0"
+    ],
+    [
+     "moved(list(range(100)), 10, 11)",
+     "90"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-range-fanout",
+   "title": {
+    "en": "Partitions touched by a range query",
+    "es": "Particiones que toca una consulta por rango"
+   },
+   "prompt": {
+    "en": "A table is range-partitioned: `bounds` is a sorted list of lower bounds of partitions 1, 2, ... (partition 0 holds everything below `bounds[0]`), so the partition of key `k` is the number of bounds `<= k`. Write `touched(bounds, lo, hi)` that returns the sorted list of partitions a query `lo <= key <= hi` must visit.",
+    "es": "Una tabla está particionada por rangos: `bounds` es una lista ordenada de límites inferiores de las particiones 1, 2, ... (la partición 0 tiene todo lo que está por debajo de `bounds[0]`), así que la partición de la clave `k` es la cantidad de límites `<= k`. Escribe `touched(bounds, lo, hi)` que devuelva la lista ordenada de particiones que debe visitar una consulta `lo <= key <= hi`."
+   },
+   "starter": "def touched(bounds, lo, hi):\n    return list(range(len(bounds) + 1))\n",
+   "solution": "from bisect import bisect_right\n\ndef touched(bounds, lo, hi):\n    return list(range(bisect_right(bounds, lo), bisect_right(bounds, hi) + 1))\n",
+   "hint": {
+    "en": "The partitions of `lo` and `hi` are the first and last ones visited, and every partition in between is visited too. `bisect_right(bounds, k)` counts the bounds `<= k`.",
+    "es": "Las particiones de `lo` y de `hi` son la primera y la última visitadas, y también se visitan todas las del medio. `bisect_right(bounds, k)` cuenta los límites `<= k`."
+   },
+   "tests": [
+    [
+     "touched([100, 200, 300], 120, 180)",
+     "[1]"
+    ],
+    [
+     "touched([100, 200, 300], 50, 250)",
+     "[0, 1, 2]"
+    ],
+    [
+     "touched([100, 200, 300], 300, 900)",
+     "[3]"
+    ],
+    [
+     "touched([100, 200, 300], 99, 100)",
+     "[0, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-join-network",
+   "title": {
+    "en": "Cheapest distributed join",
+    "es": "El join distribuido más barato"
+   },
+   "prompt": {
+    "en": "Write `cheapest_join(r, s, n)` where `r` and `s` are the total sizes in bytes of two tables spread evenly over `n` nodes. Broadcasting a table costs `size * (n - 1)`; shuffling both costs `(r + s) * (n - 1) // n`. Return a tuple `(strategy, bytes)` with strategy `'broadcast r'`, `'broadcast s'` or `'shuffle'`, choosing the cheapest and, on ties, in that order of preference.",
+    "es": "Escribe `cheapest_join(r, s, n)` donde `r` y `s` son los tamaños totales en bytes de dos tablas repartidas de forma pareja en `n` nodos. Difundir una tabla cuesta `size * (n - 1)`; redistribuir ambas cuesta `(r + s) * (n - 1) // n`. Devuelve una tupla `(strategy, bytes)` con la estrategia `'broadcast r'`, `'broadcast s'` o `'shuffle'`, eligiendo la más barata y, en caso de empate, en ese orden de preferencia."
+   },
+   "starter": "def cheapest_join(r, s, n):\n    return ('shuffle', (r + s) * (n - 1) // n)\n",
+   "solution": "def cheapest_join(r, s, n):\n    options = [('broadcast r', r * (n - 1)), ('broadcast s', s * (n - 1)),\n               ('shuffle', (r + s) * (n - 1) // n)]\n    best = options[0]\n    for o in options[1:]:\n        if o[1] < best[1]:\n            best = o\n    return best\n",
+   "hint": {
+    "en": "Build the three options in preference order and keep the first one with the strictly smallest cost.",
+    "es": "Arma las tres opciones en orden de preferencia y quédate con la primera que tenga el costo estrictamente menor."
+   },
+   "tests": [
+    [
+     "cheapest_join(1000, 10, 5)",
+     "('broadcast s', 40)"
+    ],
+    [
+     "cheapest_join(500, 600, 3)",
+     "('shuffle', 733)"
+    ],
+    [
+     "cheapest_join(10, 1000, 10)",
+     "('broadcast r', 90)"
+    ],
+    [
+     "cheapest_join(100, 100, 2)",
+     "('broadcast r', 100)"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-rle-encode",
+   "title": {
+    "en": "Run-length encoding",
+    "es": "Codificación por longitud de corridas"
+   },
+   "prompt": {
+    "en": "Write `rle(column)` that returns the run-length encoding of a list as a list of `(value, count)` tuples, one per maximal run of equal consecutive values.",
+    "es": "Escribe `rle(column)` que devuelva la codificación por longitud de corridas de una lista como una lista de tuplas `(value, count)`, una por cada corrida máxima de valores consecutivos iguales."
+   },
+   "starter": "def rle(column):\n    out = []\n    for v in sorted(set(column)):\n        out.append((v, column.count(v)))\n    return out\n",
+   "solution": "def rle(column):\n    out = []\n    for v in column:\n        if out and out[-1][0] == v:\n            out[-1] = (v, out[-1][1] + 1)\n        else:\n            out.append((v, 1))\n    return out\n",
+   "hint": {
+    "en": "Walk the list once; extend the last run when the value repeats, otherwise start a new run. Counting distinct values is not RLE: runs must be consecutive.",
+    "es": "Recorre la lista una vez; extiende la última corrida cuando el valor se repite y si no empieza una nueva. Contar valores distintos no es RLE: las corridas deben ser consecutivas."
+   },
+   "tests": [
+    [
+     "rle([5, 5, 5, 2, 2, 5])",
+     "[(5, 3), (2, 2), (5, 1)]"
+    ],
+    [
+     "rle([])",
+     "[]"
+    ],
+    [
+     "rle(['a'])",
+     "[('a', 1)]"
+    ],
+    [
+     "rle([1, 2, 3])",
+     "[(1, 1), (2, 1), (3, 1)]"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-dict-encode",
+   "title": {
+    "en": "Dictionary encoding",
+    "es": "Codificación por diccionario"
+   },
+   "prompt": {
+    "en": "Write `dict_encode(column)` that returns `(dictionary, codes)`: `dictionary` is the sorted list of distinct values and `codes` replaces each value by its position in the dictionary. A sorted dictionary keeps range predicates working on codes.",
+    "es": "Escribe `dict_encode(column)` que devuelva `(dictionary, codes)`: `dictionary` es la lista ordenada de valores distintos y `codes` reemplaza cada valor por su posición en el diccionario. Un diccionario ordenado permite que los predicados por rango sigan funcionando sobre los códigos."
+   },
+   "starter": "def dict_encode(column):\n    dictionary = list(dict.fromkeys(column))\n    return dictionary, [dictionary.index(v) for v in column]\n",
+   "solution": "def dict_encode(column):\n    dictionary = sorted(set(column))\n    pos = {v: i for i, v in enumerate(dictionary)}\n    return dictionary, [pos[v] for v in column]\n",
+   "hint": {
+    "en": "Sort the distinct values, build a value-to-position dict once, and map the column through it.",
+    "es": "Ordena los valores distintos, arma una sola vez un dict de valor a posición y pasa la columna por él."
+   },
+   "tests": [
+    [
+     "dict_encode(['pe', 'mx', 'pe', 'ar'])",
+     "(['ar', 'mx', 'pe'], [2, 1, 2, 0])"
+    ],
+    [
+     "dict_encode([3, 3, 3])",
+     "([3], [0, 0, 0])"
+    ],
+    [
+     "dict_encode(['b', 'a'])",
+     "(['a', 'b'], [1, 0])"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-for-encode",
+   "title": {
+    "en": "Frame-of-reference encoding",
+    "es": "Codificación por marco de referencia"
+   },
+   "prompt": {
+    "en": "Write `for_encode(column)` for a non-empty list of integers that returns `(base, bits, offsets)`: `base` is the minimum, `offsets` are `value - base`, and `bits` is the number of bits needed for the largest offset (`offset.bit_length()`, but at least 1).",
+    "es": "Escribe `for_encode(column)` para una lista no vacía de enteros que devuelva `(base, bits, offsets)`: `base` es el mínimo, `offsets` son `value - base`, y `bits` es la cantidad de bits que necesita el desplazamiento más grande (`offset.bit_length()`, pero al menos 1)."
+   },
+   "starter": "def for_encode(column):\n    return 0, max(column).bit_length(), list(column)\n",
+   "solution": "def for_encode(column):\n    base = min(column)\n    offsets = [v - base for v in column]\n    return base, max(1, max(offsets).bit_length()), offsets\n",
+   "hint": {
+    "en": "Subtract the minimum from every value; the bit width comes from the largest offset, not the largest value.",
+    "es": "Resta el mínimo a cada valor; el ancho en bits sale del desplazamiento más grande, no del valor más grande."
+   },
+   "tests": [
+    [
+     "for_encode([1000, 1003, 1001])",
+     "(1000, 2, [0, 3, 1])"
+    ],
+    [
+     "for_encode([7, 7])",
+     "(7, 1, [0, 0])"
+    ],
+    [
+     "for_encode([199, 5198, 300])",
+     "(199, 13, [0, 4999, 101])"
+    ],
+    [
+     "for_encode([-5, 5])",
+     "(-5, 4, [0, 10])"
     ]
    ]
   }
