@@ -45903,6 +45903,76 @@
      "True"
     ]
    ]
+  },
+  {
+   "id": "dl-pos-expression",
+   "title": {
+    "en": "Canonical product of sums",
+    "es": "Producto de sumas canónico"
+   },
+   "prompt": {
+    "en": "Write `pos(maxterms, names)` that returns the canonical product of sums as a string: one sum per maxterm in the given order, written in parentheses, where a variable appears as its name when its bit is 0 and as name + `'` when its bit is 1, joined with `\" + \"` inside and nothing between the parentheses. Return `\"1\"` for an empty list. Example: `pos([1, 2], ['A', 'B'])` is `\"(A + B')(A' + B)\"`.",
+    "es": "Escribe `pos(maxterms, names)` que devuelva el producto de sumas canónico como cadena: una suma por maxitérmino en el orden dado, entre paréntesis, donde una variable aparece con su nombre cuando su bit es 0 y como nombre + `'` cuando su bit es 1, unidas con `\" + \"` por dentro y sin nada entre los paréntesis. Devuelve `\"1\"` si la lista está vacía. Ejemplo: `pos([1, 2], ['A', 'B'])` es `\"(A + B')(A' + B)\"`."
+   },
+   "starter": "def pos(maxterms, names):\n    n = len(names)\n    out = ''\n    for m in maxterms:\n        bits = [(m >> (n - 1 - i)) & 1 for i in range(n)]\n        # TODO: in a maxterm a 1 bit gives the COMPLEMENTED variable\n        out += '(' + ' + '.join(v + (\"'\" if b == 0 else '') for v, b in zip(names, bits)) + ')'\n    return out\n",
+   "solution": "def pos(maxterms, names):\n    if not maxterms:\n        return '1'\n    n = len(names)\n    out = ''\n    for m in maxterms:\n        bits = [(m >> (n - 1 - i)) & 1 for i in range(n)]\n        out += '(' + ' + '.join(v + (\"'\" if b == 1 else '') for v, b in zip(names, bits)) + ')'\n    return out\n",
+   "hint": {
+    "en": "A maxterm is the sum that is 0 only on its own row, so each literal must be 0 there: uncomplemented where the bit is 0, complemented where it is 1. That is the opposite rule from minterms.",
+    "es": "Un maxitérmino es la suma que vale 0 solo en su propia fila, así que cada literal debe valer 0 ahí: sin complementar donde el bit es 0 y complementado donde es 1. Es la regla opuesta a la de los minitérminos."
+   },
+   "tests": [
+    [
+     "pos([1, 2], ['A', 'B'])",
+     "\"(A + B')(A' + B)\""
+    ],
+    [
+     "pos([0], ['X', 'Y', 'Z'])",
+     "'(X + Y + Z)'"
+    ],
+    [
+     "pos([7, 5], ['A', 'B', 'C'])",
+     "\"(A' + B' + C')(A' + B + C')\""
+    ],
+    [
+     "pos([], ['A'])",
+     "'1'"
+    ]
+   ]
+  },
+  {
+   "id": "dl-kmap-grid",
+   "title": {
+    "en": "Fill a 4-variable K-map",
+    "es": "Llenar un mapa K de 4 variables"
+   },
+   "prompt": {
+    "en": "Write `kmap(minterms)` for a function of A, B, C, D (A most significant). Return a 4 x 4 list of lists: rows are AB and columns are CD, both in Gray order 00, 01, 11, 10; each cell is 1 if its minterm is in the list, otherwise 0.",
+    "es": "Escribe `kmap(minterms)` para una función de A, B, C, D (A es el más significativo). Devuelve una lista de 4 x 4 listas: las filas son AB y las columnas CD, ambas en orden Gray 00, 01, 11, 10; cada celda vale 1 si su minitérmino está en la lista y 0 si no."
+   },
+   "starter": "def kmap(minterms):\n    order = [0, 1, 2, 3]   # TODO: K-map axes are not in binary order\n    return [[int((r << 2 | c) in minterms) for c in order] for r in order]\n",
+   "solution": "def kmap(minterms):\n    order = [0, 1, 3, 2]\n    return [[int((r << 2 | c) in minterms) for c in order] for r in order]\n",
+   "hint": {
+    "en": "Use the Gray order [0, 1, 3, 2] for both rows and columns; the minterm of row value r and column value c is `r << 2 | c`.",
+    "es": "Usa el orden Gray [0, 1, 3, 2] para filas y columnas; el minitérmino del valor de fila r y valor de columna c es `r << 2 | c`."
+   },
+   "tests": [
+    [
+     "kmap([2])",
+     "[[0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]"
+    ],
+    [
+     "kmap([8, 9, 10, 11])[3]",
+     "[1, 1, 1, 1]"
+    ],
+    [
+     "kmap([3, 7, 15, 11])",
+     "[[0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0]]"
+    ],
+    [
+     "sum(map(sum, kmap(list(range(16)))))",
+     "16"
+    ]
+   ]
   }
  ],
  "dl-combinational": [
@@ -46043,6 +46113,76 @@
     [
      "critical_delay([('c1', 'AND', ['a0', 'b0']), ('c2', 'OR', ['c1', 'a1']), ('c3', 'OR', ['c2', 'a2']), ('s', 'XOR', ['a0', 'b0'])], {'AND': 2, 'OR': 2, 'XOR': 3}, ['a0', 'b0', 'a1', 'a2'])",
      "6"
+    ]
+   ]
+  },
+  {
+   "id": "dl-decoder",
+   "title": {
+    "en": "A decoder with enable",
+    "es": "Un decodificador con habilitación"
+   },
+   "prompt": {
+    "en": "Write `decode(x, n, en)` for an n-to-2^n decoder: return a list of 2^n bits (output 0 first) with a single 1 at position `x` when `en` is 1, and all zeros when `en` is 0.",
+    "es": "Escribe `decode(x, n, en)` para un decodificador de n a 2^n: devuelve una lista de 2^n bits (la salida 0 primero) con un solo 1 en la posición `x` cuando `en` vale 1, y todos ceros cuando `en` vale 0."
+   },
+   "starter": "def decode(x, n, en):\n    # TODO: respect the enable input\n    return [int(i == x) for i in range(2 ** n)]\n",
+   "solution": "def decode(x, n, en):\n    return [int(en == 1 and i == x) for i in range(2 ** n)]\n",
+   "hint": {
+    "en": "Build the list with a comprehension over `range(2 ** n)`; an output is 1 only when it is the selected index AND the decoder is enabled.",
+    "es": "Construye la lista con una comprensión sobre `range(2 ** n)`; una salida vale 1 solo cuando es el índice elegido Y el decodificador está habilitado."
+   },
+   "tests": [
+    [
+     "decode(5, 3, 1)",
+     "[0, 0, 0, 0, 0, 1, 0, 0]"
+    ],
+    [
+     "decode(5, 3, 0)",
+     "[0] * 8"
+    ],
+    [
+     "decode(0, 1, 1)",
+     "[1, 0]"
+    ],
+    [
+     "sum(decode(9, 4, 1))",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "dl-priority-encoder",
+   "title": {
+    "en": "A priority encoder",
+    "es": "Un codificador de prioridad"
+   },
+   "prompt": {
+    "en": "Write `priority(req, n)` for an n-input priority encoder. `req` is an integer whose bit i is request i. Return `(index, valid)`: the index of the highest set bit and 1, or `(0, 0)` when no request is set.",
+    "es": "Escribe `priority(req, n)` para un codificador de prioridad de n entradas. `req` es un entero cuyo bit i es la solicitud i. Devuelve `(índice, válido)`: el índice del bit en 1 más alto y 1, o `(0, 0)` cuando no hay ninguna solicitud."
+   },
+   "starter": "def priority(req, n):\n    # TODO: the HIGHEST request must win\n    for i in range(n):\n        if (req >> i) & 1:\n            return (i, 1)\n    return (0, 0)\n",
+   "solution": "def priority(req, n):\n    for i in range(n - 1, -1, -1):\n        if (req >> i) & 1:\n            return (i, 1)\n    return (0, 0)\n",
+   "hint": {
+    "en": "Scan from bit n-1 down to bit 0 and return at the first 1 you find.",
+    "es": "Recorre desde el bit n-1 hacia el bit 0 y devuelve en el primer 1 que encuentres."
+   },
+   "tests": [
+    [
+     "priority(0b0110, 4)",
+     "(2, 1)"
+    ],
+    [
+     "priority(0b0001, 4)",
+     "(0, 1)"
+    ],
+    [
+     "priority(0, 4)",
+     "(0, 0)"
+    ],
+    [
+     "priority(0b10000001, 8)",
+     "(7, 1)"
     ]
    ]
   }
@@ -46187,6 +46327,68 @@
      "1000.0"
     ]
    ]
+  },
+  {
+   "id": "dl-jk-flipflop",
+   "title": {
+    "en": "JK flip-flop next state",
+    "es": "Siguiente estado de un flip-flop JK"
+   },
+   "prompt": {
+    "en": "Write `jk_next(j, k, q)` returning the JK flip-flop's output after a rising edge: hold when j = k = 0, reset when j = 0, k = 1, set when j = 1, k = 0, toggle when j = k = 1. Then write `jk_run(pairs)` that starts with q = 0, applies each `(j, k)` pair on successive edges and returns the list of q values after each edge.",
+    "es": "Escribe `jk_next(j, k, q)` que devuelva la salida del flip-flop JK después de un flanco de subida: mantiene con j = k = 0, se pone en 0 con j = 0, k = 1, se pone en 1 con j = 1, k = 0 y cambia con j = k = 1. Luego escribe `jk_run(pairs)` que empiece con q = 0, aplique cada par `(j, k)` en flancos sucesivos y devuelva la lista de valores de q después de cada flanco."
+   },
+   "starter": "def jk_next(j, k, q):\n    # TODO: J = K = 1 must toggle\n    if j and not k:\n        return 1\n    if k and not j:\n        return 0\n    return q\n\ndef jk_run(pairs):\n    q, out = 0, []\n    for j, k in pairs:\n        q = jk_next(j, k, q)\n        out.append(q)\n    return out\n",
+   "solution": "def jk_next(j, k, q):\n    return (j & (1 - q)) | ((1 - k) & q)\n\ndef jk_run(pairs):\n    q, out = 0, []\n    for j, k in pairs:\n        q = jk_next(j, k, q)\n        out.append(q)\n    return out\n",
+   "hint": {
+    "en": "The characteristic equation is Q+ = JQ' + K'Q. With 0/1 integers, Q' is `1 - q`.",
+    "es": "La ecuación característica es Q+ = JQ' + K'Q. Con enteros 0/1, Q' es `1 - q`."
+   },
+   "tests": [
+    [
+     "[jk_next(j, k, q) for j in (0, 1) for k in (0, 1) for q in (0, 1)]",
+     "[0, 1, 0, 0, 1, 1, 1, 0]"
+    ],
+    [
+     "jk_run([(1, 1), (1, 1), (1, 1)])",
+     "[1, 0, 1]"
+    ],
+    [
+     "jk_run([(1, 0), (0, 0), (0, 1), (1, 1)])",
+     "[1, 1, 0, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-johnson-counter",
+   "title": {
+    "en": "Johnson counter",
+    "es": "Contador Johnson"
+   },
+   "prompt": {
+    "en": "Write `johnson(n, steps)` for an n-bit Johnson counter that starts at all zeros: on each edge every bit shifts one place to the right and the INVERTED last bit enters on the left. Return the list of `steps` states after each edge, as strings like `'1000'`.",
+    "es": "Escribe `johnson(n, steps)` para un contador Johnson de n bits que empieza en ceros: en cada flanco cada bit se desplaza un lugar a la derecha y el ÚLTIMO bit INVERTIDO entra por la izquierda. Devuelve la lista de los `steps` estados después de cada flanco, como cadenas del tipo `'1000'`."
+   },
+   "starter": "def johnson(n, steps):\n    s, out = '0' * n, []\n    for _ in range(steps):\n        # TODO: feed back the INVERTED last bit\n        s = s[-1] + s[:-1]\n        out.append(s)\n    return out\n",
+   "solution": "def johnson(n, steps):\n    s, out = '0' * n, []\n    for _ in range(steps):\n        s = ('1' if s[-1] == '0' else '0') + s[:-1]\n        out.append(s)\n    return out\n",
+   "hint": {
+    "en": "The new first bit is the complement of the old last bit; the rest is the old string without its last character.",
+    "es": "El nuevo primer bit es el complemento del último bit anterior; el resto es la cadena anterior sin su último carácter."
+   },
+   "tests": [
+    [
+     "johnson(4, 8)",
+     "['1000', '1100', '1110', '1111', '0111', '0011', '0001', '0000']"
+    ],
+    [
+     "johnson(3, 7)[-1]",
+     "'100'"
+    ],
+    [
+     "len(set(johnson(5, 30)))",
+     "10"
+    ]
+   ]
   }
  ],
  "dl-fsm": [
@@ -46327,6 +46529,920 @@
     [
      "[encode(i, 3, 'binary') for i in range(3)]",
      "['00', '01', '10']"
+    ]
+   ]
+  },
+  {
+   "id": "dl-minimize-states",
+   "title": {
+    "en": "Minimise a Moore machine",
+    "es": "Minimizar una máquina de Moore"
+   },
+   "prompt": {
+    "en": "A Moore machine is a dict `state -> (output, next_on_0, next_on_1)`. Write `minimized_count(fsm)` that returns the number of states after merging equivalent states by partition refinement: start with groups of equal output, then repeatedly split groups whose members go to different groups on some input, until nothing changes.",
+    "es": "Una máquina de Moore es un diccionario `estado -> (salida, siguiente_con_0, siguiente_con_1)`. Escribe `minimized_count(fsm)` que devuelva el número de estados después de fusionar los estados equivalentes por refinamiento de particiones: empieza con grupos de igual salida y luego divide repetidamente los grupos cuyos miembros van a grupos distintos con alguna entrada, hasta que nada cambie."
+   },
+   "starter": "def minimized_count(fsm):\n    # TODO: equal outputs are not enough; refine by next states\n    return len({out for out, _, _ in fsm.values()})\n",
+   "solution": "def minimized_count(fsm):\n    group = {s: fsm[s][0] for s in fsm}\n    while True:\n        sig = {s: (group[s], group[fsm[s][1]], group[fsm[s][2]]) for s in fsm}\n        ids = {v: i for i, v in enumerate(sorted(set(sig.values()), key=repr))}\n        new = {s: ids[sig[s]] for s in fsm}\n        if len(set(new.values())) == len(set(group.values())):\n            return len(set(new.values()))\n        group = new\n",
+   "hint": {
+    "en": "Give each state a signature (its group, the group of its 0-successor, the group of its 1-successor). States with equal signatures stay together. Stop when the number of groups stops growing.",
+    "es": "Dale a cada estado una firma (su grupo, el grupo de su sucesor con 0 y el de su sucesor con 1). Los estados con firmas iguales siguen juntos. Detente cuando el número de grupos deje de crecer."
+   },
+   "tests": [
+    [
+     "minimized_count({'A': (0, 'B', 'C'), 'B': (0, 'B', 'C'), 'C': (1, 'A', 'C')})",
+     "2"
+    ],
+    [
+     "minimized_count({'S0': (0, 'S0', 'S1'), 'S1': (0, 'S0', 'S2'), 'S2': (1, 'S0', 'S2')})",
+     "3"
+    ],
+    [
+     "minimized_count({'A': (0, 'B', 'A'), 'B': (0, 'A', 'B')})",
+     "1"
+    ],
+    [
+     "minimized_count({'P': (0, 'Q', 'R'), 'Q': (0, 'P', 'S'), 'R': (1, 'P', 'R'), 'S': (1, 'Q', 'S')})",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "dl-moore-run",
+   "title": {
+    "en": "Run a Moore machine",
+    "es": "Ejecutar una máquina de Moore"
+   },
+   "prompt": {
+    "en": "Using the same format `state -> (output, next_on_0, next_on_1)`, write `moore_run(fsm, start, inputs)` that returns the list of outputs of the states visited AFTER each input bit (one output per input, the output of the new state).",
+    "es": "Usando el mismo formato `estado -> (salida, siguiente_con_0, siguiente_con_1)`, escribe `moore_run(fsm, start, inputs)` que devuelva la lista de salidas de los estados visitados DESPUÉS de cada bit de entrada (una salida por entrada, la salida del estado nuevo)."
+   },
+   "starter": "def moore_run(fsm, start, inputs):\n    s, out = start, []\n    for bit in inputs:\n        # TODO: move first, then read the NEW state's output\n        out.append(fsm[s][0])\n        s = fsm[s][1 + bit]\n    return out\n",
+   "solution": "def moore_run(fsm, start, inputs):\n    s, out = start, []\n    for bit in inputs:\n        s = fsm[s][1 + bit]\n        out.append(fsm[s][0])\n    return out\n",
+   "hint": {
+    "en": "Index 1 of the tuple is the next state on input 0 and index 2 on input 1, so the next state is `fsm[s][1 + bit]`. A Moore output belongs to the state, so read it after moving.",
+    "es": "El índice 1 de la tupla es el siguiente estado con entrada 0 y el índice 2 con entrada 1, así que el siguiente estado es `fsm[s][1 + bit]`. Una salida de Moore pertenece al estado, así que léela después de moverte."
+   },
+   "tests": [
+    [
+     "moore_run({'S0': (0, 'S0', 'S1'), 'S1': (0, 'S0', 'S2'), 'S2': (1, 'S0', 'S2')}, 'S0', [1, 1, 1, 0, 1, 1])",
+     "[0, 1, 1, 0, 0, 1]"
+    ],
+    [
+     "moore_run({'E': (0, 'E', 'O'), 'O': (1, 'O', 'E')}, 'E', [1, 0, 1, 1])",
+     "[1, 1, 0, 1]"
+    ],
+    [
+     "moore_run({'A': (5, 'A', 'A')}, 'A', [])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "dl-minimization": [
+  {
+   "id": "dl-combine-implicants",
+   "title": {
+    "en": "Merge two implicants",
+    "es": "Combinar dos implicantes"
+   },
+   "prompt": {
+    "en": "Implicants are strings of `0`, `1` and `-` of equal length. Write `combine(a, b)` that returns the merged pattern if `a` and `b` differ in exactly one position and neither has a `-` there (put a `-` in that position), and `None` otherwise.",
+    "es": "Los implicantes son cadenas de `0`, `1` y `-` de igual longitud. Escribe `combine(a, b)` que devuelva el patrón combinado si `a` y `b` difieren en exactamente una posición y ninguno tiene `-` ahí (pon un `-` en esa posición), y `None` en otro caso."
+   },
+   "starter": "def combine(a, b):\n    # TODO: this marks every difference, even several or dash mismatches\n    return \"\".join(x if x == y else \"-\" for x, y in zip(a, b))\n",
+   "solution": "def combine(a, b):\n    diff = [i for i in range(len(a)) if a[i] != b[i]]\n    if len(diff) != 1:\n        return None\n    i = diff[0]\n    if a[i] == \"-\" or b[i] == \"-\":\n        return None\n    return a[:i] + \"-\" + a[i + 1:]\n",
+   "hint": {
+    "en": "Collect the positions where the strings differ. Merge only when there is exactly one such position and both characters there are digits.",
+    "es": "Reúne las posiciones donde las cadenas difieren. Combina solo cuando hay exactamente una posición así y ambos caracteres ahí son dígitos."
+   },
+   "tests": [
+    [
+     "combine('0101', '0111')",
+     "'01-1'"
+    ],
+    [
+     "combine('0101', '0110')",
+     "None"
+    ],
+    [
+     "combine('0-01', '0-11')",
+     "'0--1'"
+    ],
+    [
+     "combine('0-01', '00-1')",
+     "None"
+    ],
+    [
+     "combine('-000', '-001')",
+     "'-00-'"
+    ]
+   ]
+  },
+  {
+   "id": "dl-prime-implicants",
+   "title": {
+    "en": "All prime implicants",
+    "es": "Todos los implicantes primos"
+   },
+   "prompt": {
+    "en": "Write `prime_implicants(n, terms)` for a function of `n` variables whose 1s and don't-cares are the integers in `terms`. Return the sorted list of prime implicant patterns (strings of `0`, `1`, `-`, most significant variable first), found with the Quine-McCluskey method.",
+    "es": "Escribe `prime_implicants(n, terms)` para una función de `n` variables cuyos unos e indiferencias son los enteros de `terms`. Devuelve la lista ordenada de patrones de implicantes primos (cadenas de `0`, `1`, `-`, con la variable más significativa primero), encontrados con el método de Quine-McCluskey."
+   },
+   "starter": "def prime_implicants(n, terms):\n    # TODO: merge patterns that differ in one bit, keep the ones that never merge\n    return sorted(format(t, f\"0{n}b\") for t in set(terms))\n",
+   "solution": "def combine(a, b):\n    diff = [i for i in range(len(a)) if a[i] != b[i]]\n    if len(diff) == 1 and '-' not in (a[diff[0]], b[diff[0]]):\n        i = diff[0]\n        return a[:i] + '-' + a[i + 1:]\n    return None\n\ndef prime_implicants(n, terms):\n    column = sorted({format(t, f\"0{n}b\") for t in terms})\n    primes = set()\n    while column:\n        used, nxt = set(), set()\n        for i, a in enumerate(column):\n            for b in column[i + 1:]:\n                c = combine(a, b)\n                if c:\n                    used |= {a, b}\n                    nxt.add(c)\n        primes |= set(column) - used\n        column = sorted(nxt)\n    return sorted(primes)\n",
+   "hint": {
+    "en": "Keep a column of patterns as a set. Merge every pair you can into the next column, mark both as used, and add the unused ones to the primes. Repeat until the column is empty.",
+    "es": "Guarda una columna de patrones como conjunto. Combina cada par que puedas hacia la siguiente columna, marca ambos como usados y agrega los no usados a los primos. Repite hasta que la columna quede vacía."
+   },
+   "tests": [
+    [
+     "prime_implicants(3, [0, 1, 2, 5, 6, 7])",
+     "['-01', '-10', '0-0', '00-', '1-1', '11-']"
+    ],
+    [
+     "prime_implicants(4, [0, 1, 2, 5, 6, 7, 8, 9, 10, 14])",
+     "['--10', '-0-0', '-00-', '0-01', '01-1', '011-']"
+    ],
+    [
+     "prime_implicants(4, list(range(5, 16)))",
+     "['-1-1', '-11-', '1---']"
+    ],
+    [
+     "prime_implicants(2, [0, 1, 2, 3])",
+     "['--']"
+    ]
+   ]
+  },
+  {
+   "id": "dl-essential-primes",
+   "title": {
+    "en": "Essential prime implicants",
+    "es": "Implicantes primos esenciales"
+   },
+   "prompt": {
+    "en": "Given a list of prime implicant patterns and the list of required minterms, write `essential(primes, minterms)` returning the sorted list of primes that are the ONLY prime covering at least one required minterm. A pattern covers minterm m if every non-dash character matches the binary of m.",
+    "es": "Dada una lista de patrones de implicantes primos y la lista de minitérminos obligatorios, escribe `essential(primes, minterms)` que devuelva la lista ordenada de primos que son el ÚNICO primo que cubre al menos un minitérmino obligatorio. Un patrón cubre el minitérmino m si cada carácter que no es guion coincide con el binario de m."
+   },
+   "starter": "def essential(primes, minterms):\n    # TODO: a prime is essential only if some minterm has no other cover\n    return sorted(primes)\n",
+   "solution": "def covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef essential(primes, minterms):\n    ess = set()\n    for m in minterms:\n        who = [p for p in primes if covers(p, m)]\n        if len(who) == 1:\n            ess.add(who[0])\n    return sorted(ess)\n",
+   "hint": {
+    "en": "For each minterm, list the primes that cover it. If the list has length 1, that prime is essential. Use a set so a prime is not added twice.",
+    "es": "Para cada minitérmino, lista los primos que lo cubren. Si la lista tiene longitud 1, ese primo es esencial. Usa un conjunto para no agregar un primo dos veces."
+   },
+   "tests": [
+    [
+     "essential(['--10', '-0-0', '-00-', '0-01', '01-1', '011-'], [0, 1, 2, 5, 6, 7, 8, 9, 10, 14])",
+     "['--10', '-00-']"
+    ],
+    [
+     "essential(['-01', '-10', '0-0', '00-', '1-1', '11-'], [0, 1, 2, 5, 6, 7])",
+     "[]"
+    ],
+    [
+     "essential(['1-', '-1'], [1, 2, 3])",
+     "['-1', '1-']"
+    ]
+   ]
+  },
+  {
+   "id": "dl-min-cover",
+   "title": {
+    "en": "Smallest cover (Petrick)",
+    "es": "Cobertura más pequeña (Petrick)"
+   },
+   "prompt": {
+    "en": "Write `min_cover_size(primes, minterms)` that returns the smallest number of primes from the list whose union covers every minterm. Use Petrick's method or try subsets of increasing size (`itertools.combinations`). Return `None` if even all primes do not cover them.",
+    "es": "Escribe `min_cover_size(primes, minterms)` que devuelva el menor número de primos de la lista cuya unión cubre todos los minitérminos. Usa el método de Petrick o prueba subconjuntos de tamaño creciente (`itertools.combinations`). Devuelve `None` si ni siquiera todos los primos los cubren."
+   },
+   "starter": "from itertools import combinations\n\ndef covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef min_cover_size(primes, minterms):\n    # TODO: greedy is not always minimal; search properly\n    return len(primes)\n",
+   "solution": "from itertools import combinations\n\ndef covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef min_cover_size(primes, minterms):\n    for k in range(0, len(primes) + 1):\n        for subset in combinations(primes, k):\n            if all(any(covers(p, m) for p in subset) for m in minterms):\n                return k\n    return None\n",
+   "hint": {
+    "en": "Loop k = 0, 1, 2, ... and test every subset of k primes; the first k that covers all minterms is the answer. The search is exponential, which is fine for small charts.",
+    "es": "Recorre k = 0, 1, 2, ... y prueba cada subconjunto de k primos; el primer k que cubre todos los minitérminos es la respuesta. La búsqueda es exponencial, lo cual está bien para tablas pequeñas."
+   },
+   "tests": [
+    [
+     "min_cover_size(['-01', '-10', '0-0', '00-', '1-1', '11-'], [0, 1, 2, 5, 6, 7])",
+     "3"
+    ],
+    [
+     "min_cover_size(['--10', '-0-0', '-00-', '0-01', '01-1', '011-'], [0, 1, 2, 5, 6, 7, 8, 9, 10, 14])",
+     "3"
+    ],
+    [
+     "min_cover_size(['1-', '-1'], [3])",
+     "1"
+    ],
+    [
+     "min_cover_size(['11'], [0, 3])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "dl-static-hazards",
+   "title": {
+    "en": "Find static-1 hazards",
+    "es": "Encontrar riesgos estáticos de 1"
+   },
+   "prompt": {
+    "en": "An SOP is a list of patterns over `n` variables. Write `hazard_pairs(sop, n)` returning a sorted list of tuples `(m1, m2)` with `m1 < m2` such that both minterms are 1, they differ in exactly one bit, and no single pattern covers both.",
+    "es": "Una SOP es una lista de patrones sobre `n` variables. Escribe `hazard_pairs(sop, n)` que devuelva una lista ordenada de tuplas `(m1, m2)` con `m1 < m2` tales que ambos minitérminos valen 1, difieren en exactamente un bit y ningún patrón por sí solo cubre a ambos."
+   },
+   "starter": "def covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef hazard_pairs(sop, n):\n    # TODO: also check that no single term covers both minterms\n    ones = [m for m in range(2 ** n) if any(covers(p, m) for p in sop)]\n    return [(a, b) for a in ones for b in ones if a < b and bin(a ^ b).count('1') == 1]\n",
+   "solution": "def covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef hazard_pairs(sop, n):\n    ones = [m for m in range(2 ** n) if any(covers(p, m) for p in sop)]\n    out = []\n    for a in ones:\n        for b in ones:\n            if a < b and bin(a ^ b).count('1') == 1:\n                if not any(covers(p, a) and covers(p, b) for p in sop):\n                    out.append((a, b))\n    return sorted(out)\n",
+   "hint": {
+    "en": "First list the 1-minterms. For each adjacent pair (XOR has a single 1 bit), it is a hazard only if no pattern covers both ends of the transition.",
+    "es": "Primero lista los minitérminos en 1. Para cada par adyacente (el XOR tiene un solo bit en 1), es un riesgo solo si ningún patrón cubre ambos extremos de la transición."
+   },
+   "tests": [
+    [
+     "hazard_pairs(['0--1', '1-0-'], 4)",
+     "[(1, 9), (5, 13)]"
+    ],
+    [
+     "hazard_pairs(['0--1', '1-0-', '--01'], 4)",
+     "[]"
+    ],
+    [
+     "hazard_pairs(['11-', '0-1'], 3)",
+     "[(3, 7)]"
+    ],
+    [
+     "hazard_pairs(['1--'], 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-dont-care-fill",
+   "title": {
+    "en": "What the circuit does with don't-cares",
+    "es": "Qué hace el circuito con las indiferencias"
+   },
+   "prompt": {
+    "en": "A minimised cover (list of patterns) was found using some don't-care inputs. Write `dc_outputs(cover, dontcares)` that returns the sorted list of don't-care minterms for which the finished circuit outputs 1.",
+    "es": "Se encontró una cobertura minimizada (lista de patrones) usando algunas entradas de indiferencia. Escribe `dc_outputs(cover, dontcares)` que devuelva la lista ordenada de minitérminos de indiferencia para los que el circuito terminado produce 1."
+   },
+   "starter": "def dc_outputs(cover, dontcares):\n    # TODO: a don't-care is not 'nothing': evaluate the cover there\n    return []\n",
+   "solution": "def covers(p, m):\n    bits = format(m, f\"0{len(p)}b\")\n    return all(c in ('-', b) for c, b in zip(p, bits))\n\ndef dc_outputs(cover, dontcares):\n    return sorted(m for m in dontcares if any(covers(p, m) for p in cover))\n",
+   "hint": {
+    "en": "Evaluate the SOP at each don't-care minterm: the output is 1 if any pattern covers it.",
+    "es": "Evalúa la SOP en cada minitérmino de indiferencia: la salida vale 1 si algún patrón lo cubre."
+   },
+   "tests": [
+    [
+     "dc_outputs(['1---', '-1-1', '-11-'], [10, 11, 12, 13, 14, 15])",
+     "[10, 11, 12, 13, 14, 15]"
+    ],
+    [
+     "dc_outputs(['--10', '-0-0'], [10, 11, 12, 13, 14, 15])",
+     "[10, 14]"
+    ],
+    [
+     "dc_outputs(['01-1'], [13, 15])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "dl-arithmetic-circuits": [
+  {
+   "id": "dl-cla-carries",
+   "title": {
+    "en": "Carries from generate and propagate",
+    "es": "Acarreos a partir de generación y propagación"
+   },
+   "prompt": {
+    "en": "Write `cla_carries(a, b, c0, n)` that returns the list `[c0, c1, ..., cn]` of carries of an n-bit addition, computed from `g_i = a_i AND b_i` and `p_i = a_i XOR b_i` with `c(i+1) = g_i OR (p_i AND c_i)`.",
+    "es": "Escribe `cla_carries(a, b, c0, n)` que devuelva la lista `[c0, c1, ..., cn]` de los acarreos de una suma de n bits, calculados a partir de `g_i = a_i AND b_i` y `p_i = a_i XOR b_i` con `c(i+1) = g_i OR (p_i AND c_i)`."
+   },
+   "starter": "def cla_carries(a, b, c0, n):\n    carries = [c0]\n    for i in range(n):\n        g = (a >> i) & (b >> i) & 1\n        # TODO: a carry can also be propagated\n        carries.append(g)\n    return carries\n",
+   "solution": "def cla_carries(a, b, c0, n):\n    carries = [c0]\n    for i in range(n):\n        ai, bi = (a >> i) & 1, (b >> i) & 1\n        g, p = ai & bi, ai ^ bi\n        carries.append(g | (p & carries[-1]))\n    return carries\n",
+   "hint": {
+    "en": "Extract bit i of each operand, compute g and p, and append `g | (p & previous_carry)`. The last element is the carry-out.",
+    "es": "Extrae el bit i de cada operando, calcula g y p y agrega `g | (p & acarreo_anterior)`. El último elemento es el acarreo de salida."
+   },
+   "tests": [
+    [
+     "cla_carries(0b1011, 0b0110, 0, 4)",
+     "[0, 0, 1, 1, 1]"
+    ],
+    [
+     "cla_carries(0b1111, 0b0000, 1, 4)",
+     "[1, 1, 1, 1, 1]"
+    ],
+    [
+     "cla_carries(5, 2, 0, 3)",
+     "[0, 0, 0, 0]"
+    ],
+    [
+     "cla_carries(0xFF, 1, 0, 8)[-1]",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "dl-add-flags",
+   "title": {
+    "en": "Sum, carry and overflow flags",
+    "es": "Suma y banderas de acarreo y desbordamiento"
+   },
+   "prompt": {
+    "en": "Write `add_flags(x, y, n)` for n-bit two's complement inputs given as Python ints in range `[-2**(n-1), 2**(n-1))`. Return `(result, C, V)`: the n-bit result as a signed int, the unsigned carry-out C, and the signed overflow flag V (carry into the sign bit XOR carry out).",
+    "es": "Escribe `add_flags(x, y, n)` para entradas en complemento a dos de n bits dadas como enteros de Python en el rango `[-2**(n-1), 2**(n-1))`. Devuelve `(resultado, C, V)`: el resultado de n bits como entero con signo, el acarreo de salida sin signo C y la bandera de desbordamiento con signo V (acarreo que entra al bit de signo XOR el que sale)."
+   },
+   "starter": "def add_flags(x, y, n):\n    # TODO: wrap to n bits and compute the flags\n    return (x + y, 0, 0)\n",
+   "solution": "def add_flags(x, y, n):\n    mask = (1 << n) - 1\n    ux, uy = x & mask, y & mask\n    total = ux + uy\n    c_out = total >> n\n    low = (1 << (n - 1)) - 1\n    c_in = ((ux & low) + (uy & low)) >> (n - 1)\n    r = total & mask\n    if r >> (n - 1):\n        r -= 1 << n\n    return (r, c_out, c_in ^ c_out)\n",
+   "hint": {
+    "en": "Work on the unsigned bit patterns `x & mask`. The carry out is bit n of their sum; the carry into the sign bit comes from adding only the low n-1 bits. Convert the result back to signed at the end.",
+    "es": "Trabaja con los patrones de bits sin signo `x & mask`. El acarreo de salida es el bit n de su suma; el acarreo hacia el bit de signo sale de sumar solo los n-1 bits bajos. Convierte el resultado a con signo al final."
+   },
+   "tests": [
+    [
+     "add_flags(100, 28, 8)",
+     "(-128, 0, 1)"
+    ],
+    [
+     "add_flags(-100, -29, 8)",
+     "(127, 1, 1)"
+    ],
+    [
+     "add_flags(-1, 1, 8)",
+     "(0, 1, 0)"
+    ],
+    [
+     "add_flags(3, 4, 4)",
+     "(7, 0, 0)"
+    ],
+    [
+     "add_flags(-8, -8, 4)",
+     "(0, 1, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-booth-digits",
+   "title": {
+    "en": "Radix-4 Booth digits",
+    "es": "Dígitos de Booth de base 4"
+   },
+   "prompt": {
+    "en": "Write `booth4(q, n)` that recodes the n-bit two's complement pattern `q` (n even, `0 <= q < 2**n`) into radix-4 Booth digits, least significant first: digit j is `-2*q[2j+1] + q[2j] + q[2j-1]`, with `q[-1] = 0`.",
+    "es": "Escribe `booth4(q, n)` que recodifique el patrón en complemento a dos de n bits `q` (n par, `0 <= q < 2**n`) en dígitos de Booth de base 4, el menos significativo primero: el dígito j es `-2*q[2j+1] + q[2j] + q[2j-1]`, con `q[-1] = 0`."
+   },
+   "starter": "def booth4(q, n):\n    # TODO: digits in -2..2, one per pair of bits\n    return [(q >> i) & 3 for i in range(0, n, 2)]\n",
+   "solution": "def booth4(q, n):\n    bit = lambda i: (q >> i) & 1 if i >= 0 else 0\n    return [-2 * bit(i + 1) + bit(i) + bit(i - 1) for i in range(0, n, 2)]\n",
+   "hint": {
+    "en": "Use a helper `bit(i)` that returns 0 for i = -1. Step i through 0, 2, 4, ... and combine bits i+1, i and i-1 with weights -2, 1, 1.",
+    "es": "Usa una función auxiliar `bit(i)` que devuelva 0 para i = -1. Recorre i en 0, 2, 4, ... y combina los bits i+1, i e i-1 con pesos -2, 1, 1."
+   },
+   "tests": [
+    [
+     "booth4(0b00111110, 8)",
+     "[-2, 0, 0, 1]"
+    ],
+    [
+     "booth4(0b11010110, 8)",
+     "[-2, 2, 1, -1]"
+    ],
+    [
+     "booth4(0b0111, 4)",
+     "[-1, 2]"
+    ],
+    [
+     "sum(d * 4 ** k for k, d in enumerate(booth4(0b1000, 4)))",
+     "-8"
+    ]
+   ]
+  },
+  {
+   "id": "dl-booth-multiply",
+   "title": {
+    "en": "Booth's algorithm",
+    "es": "Algoritmo de Booth"
+   },
+   "prompt": {
+    "en": "Write `booth_multiply(m, q, n)` that multiplies two signed n-bit integers with radix-2 Booth: registers A (n+1 bits, a guard bit), Q (n bits) and q_1; for n steps, if (Q0, q_1) is (1, 0) do A -= M, if (0, 1) do A += M, then arithmetic-shift (A, Q, q_1) right by one. Return the signed product held in A:Q.",
+    "es": "Escribe `booth_multiply(m, q, n)` que multiplique dos enteros con signo de n bits con Booth de base 2: registros A (n+1 bits, un bit de guarda), Q (n bits) y q_1; durante n pasos, si (Q0, q_1) es (1, 0) haz A -= M, si es (0, 1) haz A += M, y luego desplaza (A, Q, q_1) un lugar a la derecha de forma aritmética. Devuelve el producto con signo que queda en A:Q."
+   },
+   "starter": "def booth_multiply(m, q, n):\n    # TODO: this treats the operands as unsigned\n    return (m % 2 ** n) * (q % 2 ** n)\n",
+   "solution": "def booth_multiply(m, q, n):\n    w = n + 1\n    mask = (1 << w) - 1\n    A, Q, q_1, M = 0, q & ((1 << n) - 1), 0, m & mask\n    for _ in range(n):\n        pair = (Q & 1, q_1)\n        if pair == (1, 0):\n            A = (A - M) & mask\n        elif pair == (0, 1):\n            A = (A + M) & mask\n        sign = A >> (w - 1)\n        q_1 = Q & 1\n        Q = (Q >> 1) | ((A & 1) << (n - 1))\n        A = (A >> 1) | (sign << (w - 1))\n    p = (A << n) | Q\n    return p - (1 << (w + n)) if p >> (w + n - 1) else p\n",
+   "hint": {
+    "en": "Keep every register masked to its width. In the shift, the bit leaving A enters the top of Q, the bit leaving Q becomes q_1, and A's sign bit is copied into its new top bit. Finally read A:Q as a signed (2n+1)-bit number.",
+    "es": "Mantén cada registro enmascarado a su ancho. En el desplazamiento, el bit que sale de A entra arriba en Q, el que sale de Q pasa a q_1 y el bit de signo de A se copia en su nuevo bit alto. Al final lee A:Q como un número con signo de 2n+1 bits."
+   },
+   "tests": [
+    [
+     "booth_multiply(5, -3, 4)",
+     "-15"
+    ],
+    [
+     "booth_multiply(-8, -8, 4)",
+     "64"
+    ],
+    [
+     "booth_multiply(-8, 7, 4)",
+     "-56"
+    ],
+    [
+     "all(booth_multiply(a, b, 5) == a * b for a in range(-16, 16) for b in range(-16, 16))",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dl-restoring-divide",
+   "title": {
+    "en": "Restoring division",
+    "es": "División con restauración"
+   },
+   "prompt": {
+    "en": "Write `restoring_divide(dividend, divisor, n)` for unsigned n-bit operands (divisor > 0): for n cycles shift (R, Q) left, try `R - D`, keep it and set the new quotient bit to 1 if it is not negative, otherwise restore and set 0. Return `(quotient, remainder)` without using `//`, `%` or `divmod`.",
+    "es": "Escribe `restoring_divide(dividend, divisor, n)` para operandos sin signo de n bits (divisor > 0): durante n ciclos desplaza (R, Q) a la izquierda, intenta `R - D`, consérvalo y pon el nuevo bit de cociente en 1 si no es negativo, si no restaura y pon 0. Devuelve `(cociente, residuo)` sin usar `//`, `%` ni `divmod`."
+   },
+   "starter": "def restoring_divide(dividend, divisor, n):\n    # TODO: one quotient bit per cycle\n    return (0, dividend)\n",
+   "solution": "def restoring_divide(dividend, divisor, n):\n    R, Q = 0, dividend\n    for _ in range(n):\n        R = (R << 1) | ((Q >> (n - 1)) & 1)\n        Q = (Q << 1) & ((1 << n) - 1)\n        if R - divisor >= 0:\n            R -= divisor\n            Q |= 1\n    return (Q, R)\n",
+   "hint": {
+    "en": "The bit shifted out of the top of Q enters the bottom of R. After the trial subtraction, the quotient bit goes into bit 0 of Q.",
+    "es": "El bit que sale por arriba de Q entra por abajo en R. Después de la resta de prueba, el bit de cociente entra en el bit 0 de Q."
+   },
+   "tests": [
+    [
+     "restoring_divide(13, 3, 4)",
+     "(4, 1)"
+    ],
+    [
+     "restoring_divide(200, 7, 8)",
+     "(28, 4)"
+    ],
+    [
+     "restoring_divide(5, 9, 4)",
+     "(0, 5)"
+    ],
+    [
+     "restoring_divide(255, 1, 8)",
+     "(255, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-minifloat",
+   "title": {
+    "en": "Decode a minifloat",
+    "es": "Decodificar un minifloat"
+   },
+   "prompt": {
+    "en": "An 8-bit minifloat has 1 sign bit, 4 exponent bits (bias 7) and 3 fraction bits. Write `decode(byte)` returning a `Fraction` for finite values (normal: `(1 + f/8) * 2**(e-7)`; subnormal when e = 0: `(f/8) * 2**-6`), and the strings `'inf'`, `'-inf'` or `'nan'` when e = 15.",
+    "es": "Un minifloat de 8 bits tiene 1 bit de signo, 4 bits de exponente (sesgo 7) y 3 bits de fracción. Escribe `decode(byte)` que devuelva una `Fraction` para valores finitos (normal: `(1 + f/8) * 2**(e-7)`; subnormal cuando e = 0: `(f/8) * 2**-6`) y las cadenas `'inf'`, `'-inf'` o `'nan'` cuando e = 15."
+   },
+   "starter": "from fractions import Fraction\n\ndef decode(byte):\n    s, e, f = byte >> 7, (byte >> 3) & 15, byte & 7\n    # TODO: subnormals and special values\n    value = (1 + Fraction(f, 8)) * Fraction(2) ** (e - 7)\n    return -value if s else value\n",
+   "solution": "from fractions import Fraction\n\ndef decode(byte):\n    s, e, f = byte >> 7, (byte >> 3) & 15, byte & 7\n    if e == 15:\n        return 'nan' if f else ('-inf' if s else 'inf')\n    if e == 0:\n        value = Fraction(f, 8) * Fraction(1, 64)\n    else:\n        value = (1 + Fraction(f, 8)) * Fraction(2) ** (e - 7)\n    return -value if s else value\n",
+   "hint": {
+    "en": "Split the byte into fields first. Handle e = 15 (infinities and NaN) and e = 0 (subnormals, no hidden 1, exponent fixed at 1 - bias = -6) before the normal case.",
+    "es": "Primero separa el byte en campos. Maneja e = 15 (infinitos y NaN) y e = 0 (subnormales, sin 1 oculto, exponente fijo en 1 - sesgo = -6) antes del caso normal."
+   },
+   "tests": [
+    [
+     "decode(0b00111000)",
+     "Fraction(1)"
+    ],
+    [
+     "decode(0b11000100)",
+     "Fraction(-3)"
+    ],
+    [
+     "decode(0b00000001)",
+     "Fraction(1, 512)"
+    ],
+    [
+     "decode(0b01110111)",
+     "Fraction(240)"
+    ],
+    [
+     "[decode(0b01111000), decode(0b11111000), decode(0b01111010)]",
+     "['inf', '-inf', 'nan']"
+    ]
+   ]
+  }
+ ],
+ "dl-timing-memory": [
+  {
+   "id": "dl-path-delays",
+   "title": {
+    "en": "Longest and shortest path delays",
+    "es": "Retardos de la ruta más larga y más corta"
+   },
+   "prompt": {
+    "en": "A netlist is a list of `(output, cell, inputs)` in topological order, and `delays[cell] = (tpd, tcd)`. Primary inputs arrive at time 0. Write `path_delays(net, delays, out)` returning `(latest, earliest)` arrival times at wire `out`.",
+    "es": "Una netlist es una lista de `(salida, celda, entradas)` en orden topológico, y `delays[celda] = (tpd, tcd)`. Las entradas primarias llegan en el tiempo 0. Escribe `path_delays(net, delays, out)` que devuelva `(más_tardía, más_temprana)` como tiempos de llegada al cable `out`."
+   },
+   "starter": "def path_delays(net, delays, out):\n    late, early = {}, {}\n    for o, cell, ins in net:\n        tpd, tcd = delays[cell]\n        # TODO: the earliest arrival uses the FASTEST input and tcd\n        late[o] = max(late.get(i, 0) for i in ins) + tpd\n        early[o] = late[o]\n    return late[out], early[out]\n",
+   "solution": "def path_delays(net, delays, out):\n    late, early = {}, {}\n    for o, cell, ins in net:\n        tpd, tcd = delays[cell]\n        late[o] = max(late.get(i, 0) for i in ins) + tpd\n        early[o] = min(early.get(i, 0) for i in ins) + tcd\n    return late[out], early[out]\n",
+   "hint": {
+    "en": "Keep two dictionaries. A wire's latest arrival is the max over its inputs plus tpd; its earliest is the min over its inputs plus tcd. Unknown wires are primary inputs at time 0.",
+    "es": "Usa dos diccionarios. La llegada más tardía de un cable es el máximo de sus entradas más tpd; la más temprana es el mínimo de sus entradas más tcd. Los cables desconocidos son entradas primarias en el tiempo 0."
+   },
+   "tests": [
+    [
+     "path_delays([('x', 'XOR', ['a', 'b']), ('y', 'AND', ['x', 'c'])], {'XOR': (90, 45), 'AND': (60, 35)}, 'y')",
+     "(150, 35)"
+    ],
+    [
+     "path_delays([('n', 'NOT', ['a']), ('m', 'NOT', ['n']), ('z', 'OR', ['m', 'a'])], {'NOT': (30, 15), 'OR': (65, 35)}, 'z')",
+     "(125, 35)"
+    ],
+    [
+     "path_delays([('q', 'BUF', ['d'])], {'BUF': (20, 20)}, 'q')",
+     "(20, 20)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-slack",
+   "title": {
+    "en": "Setup and hold slack with skew",
+    "es": "Holgura de setup y hold con desfase"
+   },
+   "prompt": {
+    "en": "Write `slack(tc, tpd, tcd, skew, ff)` where `ff` is a dict with keys `tpcq`, `tccq`, `setup`, `hold`, and `skew` is the capturing clock's arrival minus the launching clock's. Return `(setup_slack, hold_slack)` using `setup = tc + skew - (tpcq + tpd + setup)` and `hold = tccq + tcd - (hold + skew)`.",
+    "es": "Escribe `slack(tc, tpd, tcd, skew, ff)` donde `ff` es un diccionario con las claves `tpcq`, `tccq`, `setup`, `hold`, y `skew` es la llegada del reloj de captura menos la del reloj de lanzamiento. Devuelve `(holgura_setup, holgura_hold)` usando `setup = tc + skew - (tpcq + tpd + setup)` y `hold = tccq + tcd - (hold + skew)`."
+   },
+   "starter": "def slack(tc, tpd, tcd, skew, ff):\n    # TODO: skew is missing, and hold must not depend on tc\n    setup = tc - (ff['tpcq'] + tpd + ff['setup'])\n    hold = tc - (ff['tccq'] + tcd + ff['hold'])\n    return (setup, hold)\n",
+   "solution": "def slack(tc, tpd, tcd, skew, ff):\n    setup = tc + skew - (ff['tpcq'] + tpd + ff['setup'])\n    hold = ff['tccq'] + tcd - (ff['hold'] + skew)\n    return (setup, hold)\n",
+   "hint": {
+    "en": "A later capturing clock (positive skew) adds to the setup budget and subtracts from the hold budget. The clock period appears only in the setup formula.",
+    "es": "Un reloj de captura más tardío (desfase positivo) suma al presupuesto de setup y resta al de hold. El periodo de reloj aparece solo en la fórmula de setup."
+   },
+   "tests": [
+    [
+     "slack(400, 300, 120, 0, {'tpcq': 50, 'tccq': 30, 'setup': 40, 'hold': 25})",
+     "(10, 125)"
+    ],
+    [
+     "slack(400, 0, 0, 10, {'tpcq': 50, 'tccq': 30, 'setup': 40, 'hold': 25})",
+     "(320, -5)"
+    ],
+    [
+     "slack(1000, 0, 0, 10, {'tpcq': 50, 'tccq': 30, 'setup': 40, 'hold': 25})[1]",
+     "-5"
+    ],
+    [
+     "slack(450, 420, 115, -15, {'tpcq': 45, 'tccq': 25, 'setup': 35, 'hold': 30})",
+     "(-65, 125)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-mtbf",
+   "title": {
+    "en": "Synchronizer MTBF",
+    "es": "MTBF de un sincronizador"
+   },
+   "prompt": {
+    "en": "Write `mtbf_years(t_res_ps, tau_ps, t0_ps, f_clk_hz, f_data_hz)` returning the mean time between failures in years (1 year = 3.15e7 s): `MTBF = exp(t_res / tau) / (T0 * f_clk * f_data)` with times converted from picoseconds to seconds.",
+    "es": "Escribe `mtbf_years(t_res_ps, tau_ps, t0_ps, f_clk_hz, f_data_hz)` que devuelva el tiempo medio entre fallas en años (1 año = 3.15e7 s): `MTBF = exp(t_res / tau) / (T0 * f_clk * f_data)` con los tiempos convertidos de picosegundos a segundos."
+   },
+   "starter": "import math\n\ndef mtbf_years(t_res_ps, tau_ps, t0_ps, f_clk_hz, f_data_hz):\n    # TODO: T0 must be in seconds, and the answer in years\n    return math.exp(t_res_ps / tau_ps) / (t0_ps * f_clk_hz * f_data_hz)\n",
+   "solution": "import math\n\ndef mtbf_years(t_res_ps, tau_ps, t0_ps, f_clk_hz, f_data_hz):\n    seconds = math.exp(t_res_ps / tau_ps) / (t0_ps * 1e-12 * f_clk_hz * f_data_hz)\n    return seconds / 3.15e7\n",
+   "hint": {
+    "en": "t_res / tau is a ratio, so its units cancel. T0 must be converted to seconds (multiply by 1e-12) before the division, and the result divided by 3.15e7 to get years.",
+    "es": "t_res / tau es un cociente, así que sus unidades se cancelan. T0 debe convertirse a segundos (multiplicar por 1e-12) antes de dividir, y el resultado dividirse entre 3.15e7 para obtener años."
+   },
+   "tests": [
+    [
+     "round(math.log10(mtbf_years(940, 25, 150, 1e9, 1e7)), 2)",
+     "2.66"
+    ],
+    [
+     "round(math.log10(mtbf_years(140, 25, 150, 1e9, 1e7)), 2)",
+     "-11.24"
+    ],
+    [
+     "mtbf_years(1880, 25, 150, 1e9, 1e7) > 1e18",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dl-register-file",
+   "title": {
+    "en": "A register file with a zero register",
+    "es": "Un banco de registros con registro cero"
+   },
+   "prompt": {
+    "en": "Write a class `RegFile(n)` with `read(a)` (combinational: returns the current value), `write(a, v)` (schedules a write of `v & 0xFF`) and `clock()` (performs the scheduled write, then clears it). Register 0 always reads 0 and ignores writes. Only the last `write` before a `clock` counts.",
+    "es": "Escribe una clase `RegFile(n)` con `read(a)` (combinacional: devuelve el valor actual), `write(a, v)` (programa una escritura de `v & 0xFF`) y `clock()` (realiza la escritura programada y luego la borra). El registro 0 siempre se lee como 0 e ignora las escrituras. Solo cuenta la última `write` antes de un `clock`."
+   },
+   "starter": "class RegFile:\n    def __init__(self, n):\n        self.r = [0] * n\n    def read(self, a):\n        return self.r[a]\n    def write(self, a, v):\n        # TODO: writes must wait for the clock edge, r0 stays 0\n        self.r[a] = v\n    def clock(self):\n        pass\n",
+   "solution": "class RegFile:\n    def __init__(self, n):\n        self.r = [0] * n\n        self.pending = None\n    def read(self, a):\n        return 0 if a == 0 else self.r[a]\n    def write(self, a, v):\n        self.pending = (a, v & 0xFF)\n    def clock(self):\n        if self.pending and self.pending[0] != 0:\n            a, v = self.pending\n            self.r[a] = v\n        self.pending = None\n",
+   "hint": {
+    "en": "Store the pending write as a tuple and apply it only in `clock()`. Mask the value to 8 bits and skip address 0.",
+    "es": "Guarda la escritura pendiente como una tupla y aplícala solo en `clock()`. Enmascara el valor a 8 bits y sáltate la dirección 0."
+   },
+   "tests": [
+    [
+     "(lambda rf: (rf.write(3, 42), rf.read(3), rf.clock(), rf.read(3))[1::2])(RegFile(8))",
+     "(0, 42)"
+    ],
+    [
+     "(lambda rf: (rf.write(0, 7), rf.clock(), rf.read(0))[2])(RegFile(8))",
+     "0"
+    ],
+    [
+     "(lambda rf: (rf.write(5, 300), rf.clock(), rf.read(5))[2])(RegFile(8))",
+     "44"
+    ],
+    [
+     "(lambda rf: (rf.write(2, 1), rf.write(2, 9), rf.clock(), rf.read(2))[3])(RegFile(8))",
+     "9"
+    ]
+   ]
+  },
+  {
+   "id": "dl-dram-row-buffer",
+   "title": {
+    "en": "DRAM row-buffer hits",
+    "es": "Aciertos en el buffer de fila de una DRAM"
+   },
+   "prompt": {
+    "en": "Write `dram_time(addresses, row_bytes, t_hit, t_miss)` that simulates one DRAM bank with an open-row buffer (initially no row open). An access to the open row costs `t_hit`; any other access costs `t_miss` and opens its row. Return `(total_time, hits)`.",
+    "es": "Escribe `dram_time(addresses, row_bytes, t_hit, t_miss)` que simule un banco DRAM con un buffer de fila abierta (al inicio no hay fila abierta). Un acceso a la fila abierta cuesta `t_hit`; cualquier otro cuesta `t_miss` y abre su fila. Devuelve `(tiempo_total, aciertos)`."
+   },
+   "starter": "def dram_time(addresses, row_bytes, t_hit, t_miss):\n    # TODO: track which row is open\n    return (len(addresses) * t_hit, len(addresses))\n",
+   "solution": "def dram_time(addresses, row_bytes, t_hit, t_miss):\n    open_row, total, hits = None, 0, 0\n    for a in addresses:\n        row = a // row_bytes\n        if row == open_row:\n            total += t_hit\n            hits += 1\n        else:\n            total += t_miss\n            open_row = row\n    return (total, hits)\n",
+   "hint": {
+    "en": "The row of an address is `a // row_bytes`. Keep the currently open row in a variable; a different row is a miss that replaces it.",
+    "es": "La fila de una dirección es `a // row_bytes`. Guarda la fila abierta en una variable; una fila distinta es un fallo que la reemplaza."
+   },
+   "tests": [
+    [
+     "dram_time(list(range(0, 4096, 64)), 1024, 15, 45)",
+     "(1080, 60)"
+    ],
+    [
+     "dram_time([i * 4096 for i in range(8)], 1024, 15, 45)",
+     "(360, 0)"
+    ],
+    [
+     "dram_time([0, 2048, 0, 2048], 1024, 15, 45)",
+     "(180, 0)"
+    ],
+    [
+     "dram_time([], 1024, 15, 45)",
+     "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-lut-init",
+   "title": {
+    "en": "FPGA LUT INIT value",
+    "es": "Valor INIT de una LUT de FPGA"
+   },
+   "prompt": {
+    "en": "Write `lut_init(f, k)` that returns the integer whose bit `i` is `f(x0, x1, ..., x(k-1))` where `xj` is bit `j` of `i`. This is the INIT value an FPGA tool stores in a k-input LUT.",
+    "es": "Escribe `lut_init(f, k)` que devuelva el entero cuyo bit `i` es `f(x0, x1, ..., x(k-1))`, donde `xj` es el bit `j` de `i`. Ese es el valor INIT que una herramienta de FPGA guarda en una LUT de k entradas."
+   },
+   "starter": "def lut_init(f, k):\n    # TODO: bit i of the result is the output for input combination i\n    return sum(f(*[(i >> j) & 1 for j in range(k)]) for i in range(2 ** k))\n",
+   "solution": "def lut_init(f, k):\n    value = 0\n    for i in range(2 ** k):\n        bits = [(i >> j) & 1 for j in range(k)]\n        value |= f(*bits) << i\n    return value\n",
+   "hint": {
+    "en": "Loop over every input combination i, split i into its k bits (bit 0 is the first argument), and set bit i of the result to the function's output.",
+    "es": "Recorre cada combinación de entradas i, separa i en sus k bits (el bit 0 es el primer argumento) y pon el bit i del resultado igual a la salida de la función."
+   },
+   "tests": [
+    [
+     "hex(lut_init(lambda a, b, c, d: a ^ b ^ c ^ d, 4))",
+     "'0x6996'"
+    ],
+    [
+     "hex(lut_init(lambda a, b, c, d: int(a + b + c + d >= 3), 4))",
+     "'0xe880'"
+    ],
+    [
+     "lut_init(lambda a, b: a & b, 2)",
+     "8"
+    ],
+    [
+     "lut_init(lambda a, b, c: a, 3)",
+     "0b10101010"
+    ]
+   ]
+  }
+ ],
+ "dl-hdl-design": [
+  {
+   "id": "dl-nonblocking-step",
+   "title": {
+    "en": "One clock edge with non-blocking assignments",
+    "es": "Un flanco de reloj con asignaciones no bloqueantes"
+   },
+   "prompt": {
+    "en": "Registers are a dict such as `{'a': 5, 'b': 9}`. `assigns` is a list of `(name, fn)` where `fn(regs)` computes the new value. Write `posedge(regs, assigns)` that returns a NEW dict after one clock edge with non-blocking semantics: every `fn` sees the values from before the edge. Registers not assigned keep their value; do not modify `regs`.",
+    "es": "Los registros son un diccionario como `{'a': 5, 'b': 9}`. `assigns` es una lista de `(nombre, fn)` donde `fn(regs)` calcula el valor nuevo. Escribe `posedge(regs, assigns)` que devuelva un diccionario NUEVO después de un flanco de reloj con semántica no bloqueante: cada `fn` ve los valores de antes del flanco. Los registros no asignados conservan su valor; no modifiques `regs`."
+   },
+   "starter": "def posedge(regs, assigns):\n    new = dict(regs)\n    for name, fn in assigns:\n        # TODO: this is blocking: later fns see earlier updates\n        new[name] = fn(new)\n    return new\n",
+   "solution": "def posedge(regs, assigns):\n    values = [(name, fn(regs)) for name, fn in assigns]\n    new = dict(regs)\n    for name, v in values:\n        new[name] = v\n    return new\n",
+   "hint": {
+    "en": "Evaluate every function on the ORIGINAL dict first and keep the results in a list; only then copy the dict and write the results into the copy.",
+    "es": "Evalúa primero cada función sobre el diccionario ORIGINAL y guarda los resultados en una lista; solo después copia el diccionario y escribe los resultados en la copia."
+   },
+   "tests": [
+    [
+     "posedge({'a': 5, 'b': 9}, [('a', lambda r: r['b']), ('b', lambda r: r['a'])])",
+     "{'a': 9, 'b': 5}"
+    ],
+    [
+     "posedge({'d': 1, 'q1': 0, 'q2': 0}, [('q1', lambda r: r['d']), ('q2', lambda r: r['q1'])])",
+     "{'d': 1, 'q1': 1, 'q2': 0}"
+    ],
+    [
+     "posedge({'c': 15}, [('c', lambda r: (r['c'] + 1) & 15)])",
+     "{'c': 0}"
+    ],
+    [
+     "(lambda r: (posedge(r, [('x', lambda s: 7)]), r)[1])({'x': 1})",
+     "{'x': 1}"
+    ]
+   ]
+  },
+  {
+   "id": "dl-verilog-concat",
+   "title": {
+    "en": "Verilog concatenation",
+    "es": "Concatenación en Verilog"
+   },
+   "prompt": {
+    "en": "Write `concat(*fields)` modelling Verilog's `{...}`: each field is a `(value, width)` pair, the first field is the most significant, and each value is truncated to its width. Also write `replicate(n, value, width)` for `{n{value}}`, returning an int.",
+    "es": "Escribe `concat(*fields)` que modele el `{...}` de Verilog: cada campo es un par `(valor, ancho)`, el primer campo es el más significativo y cada valor se trunca a su ancho. Escribe también `replicate(n, value, width)` para `{n{value}}`, que devuelva un entero."
+   },
+   "starter": "def concat(*fields):\n    out = 0\n    for v, w in fields:\n        # TODO: values wider than their field must be truncated\n        out = (out << w) | v\n    return out\n\ndef replicate(n, value, width):\n    return value * n\n",
+   "solution": "def concat(*fields):\n    out = 0\n    for v, w in fields:\n        out = (out << w) | (v & ((1 << w) - 1))\n    return out\n\ndef replicate(n, value, width):\n    return concat(*[(value, width)] * n)\n",
+   "hint": {
+    "en": "Shift the accumulated value left by each field's width and OR in the field masked with `(1 << w) - 1`. Replication is concatenation of the same field n times.",
+    "es": "Desplaza el valor acumulado a la izquierda según el ancho de cada campo y haz OR con el campo enmascarado con `(1 << w) - 1`. La replicación es concatenar el mismo campo n veces."
+   },
+   "tests": [
+    [
+     "concat((0b11, 2), (0b0110, 4), (0b01, 2))",
+     "0b11011001"
+    ],
+    [
+     "concat((0x1F, 4), (0, 4))",
+     "0xF0"
+    ],
+    [
+     "replicate(4, 1, 1)",
+     "0b1111"
+    ],
+    [
+     "concat((replicate(4, 1, 1), 4), (0b1010, 4))",
+     "0b11111010"
+    ],
+    [
+     "replicate(3, 0b10, 2)",
+     "0b101010"
+    ]
+   ]
+  },
+  {
+   "id": "dl-asm-ones",
+   "title": {
+    "en": "Simulate the ones-counter ASM",
+    "es": "Simular la ASM del contador de unos"
+   },
+   "prompt": {
+    "en": "Simulate the ASM chart of the ones counter for an 8-bit `data`: start in IDLE with start = 1 on the first cycle only. IDLE (start = 1): A <- data, B <- 0, go COUNT. COUNT: if A == 0 go DONE; else if A[0] = 1 then B <- B + 1; in both else-cases A <- A >> 1 and stay. DONE: finish. Write `ones_counter(data)` returning `(B, cycles)` where cycles counts every cycle including the DONE cycle.",
+    "es": "Simula la carta ASM del contador de unos para un `data` de 8 bits: empieza en IDLE con start = 1 solo en el primer ciclo. IDLE (start = 1): A <- data, B <- 0, ve a COUNT. COUNT: si A == 0 ve a DONE; si no, si A[0] = 1 entonces B <- B + 1; en ambos casos del si-no A <- A >> 1 y quédate. DONE: termina. Escribe `ones_counter(data)` que devuelva `(B, ciclos)` donde ciclos cuenta todos los ciclos, incluido el de DONE."
+   },
+   "starter": "def ones_counter(data):\n    # TODO: simulate the chart cycle by cycle\n    return (bin(data).count('1'), 0)\n",
+   "solution": "def ones_counter(data):\n    state, A, B, cycles = 'IDLE', 0, 0, 0\n    while True:\n        cycles += 1\n        if state == 'IDLE':\n            A, B, state = data, 0, 'COUNT'\n        elif state == 'COUNT':\n            if A == 0:\n                state = 'DONE'\n            else:\n                if A & 1:\n                    B += 1\n                A >>= 1\n        else:\n            return (B, cycles)\n",
+   "hint": {
+    "en": "Count a cycle at the top of each loop iteration. IDLE loads the registers, COUNT either moves to DONE or shifts (and maybe increments), and DONE returns the result.",
+    "es": "Cuenta un ciclo al inicio de cada iteración. IDLE carga los registros, COUNT pasa a DONE o desplaza (y quizá incrementa), y DONE devuelve el resultado."
+   },
+   "tests": [
+    [
+     "ones_counter(0b10110010)",
+     "(4, 11)"
+    ],
+    [
+     "ones_counter(0)",
+     "(0, 3)"
+    ],
+    [
+     "ones_counter(1)",
+     "(1, 4)"
+    ],
+    [
+     "ones_counter(255)",
+     "(8, 11)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-gcd-cycles",
+   "title": {
+    "en": "GCD datapath and controller",
+    "es": "Camino de datos y controlador de MCD"
+   },
+   "prompt": {
+    "en": "Model the GCD unit: cycle 1 loads A = a and B = b. Each following cycle: if A == B the unit finishes (that cycle is counted); else if A < B then B <- B - A, otherwise A <- A - B. Write `gcd_unit(a, b)` for a, b ≥ 1 returning `(gcd, cycles)`, without using `math.gcd` or `%`.",
+    "es": "Modela la unidad de MCD: el ciclo 1 carga A = a y B = b. En cada ciclo siguiente: si A == B la unidad termina (ese ciclo se cuenta); si no, si A < B entonces B <- B - A, de lo contrario A <- A - B. Escribe `gcd_unit(a, b)` para a, b ≥ 1 que devuelva `(mcd, ciclos)`, sin usar `math.gcd` ni `%`."
+   },
+   "starter": "def gcd_unit(a, b):\n    while a != b:\n        if a < b:\n            b -= a\n        else:\n            a -= b\n    # TODO: count the load cycle and one cycle per comparison\n    return (a, 1)\n",
+   "solution": "def gcd_unit(a, b):\n    A, B, cycles = a, b, 1\n    while True:\n        cycles += 1\n        if A == B:\n            return (A, cycles)\n        if A < B:\n            B -= A\n        else:\n            A -= B\n",
+   "hint": {
+    "en": "The load is cycle 1. Then loop: count the cycle, stop when the registers are equal, otherwise subtract the smaller from the larger.",
+    "es": "La carga es el ciclo 1. Luego repite: cuenta el ciclo, detente cuando los registros sean iguales y si no resta el menor del mayor."
+   },
+   "tests": [
+    [
+     "gcd_unit(42, 30)",
+     "(6, 6)"
+    ],
+    [
+     "gcd_unit(7, 7)",
+     "(7, 2)"
+    ],
+    [
+     "gcd_unit(1, 40)",
+     "(1, 41)"
+    ],
+    [
+     "gcd_unit(12, 18)",
+     "(6, 4)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-first-mismatch",
+   "title": {
+    "en": "A self-checking testbench loop",
+    "es": "Un ciclo de banco de pruebas autoverificable"
+   },
+   "prompt": {
+    "en": "Write `first_mismatch(dut, ref, vectors)`: both `dut` and `ref` are functions taking the same arguments; `vectors` is a list of argument tuples. Return the index of the first vector where the outputs differ, or `None` if they always agree.",
+    "es": "Escribe `first_mismatch(dut, ref, vectors)`: `dut` y `ref` son funciones que reciben los mismos argumentos; `vectors` es una lista de tuplas de argumentos. Devuelve el índice del primer vector donde las salidas difieren, o `None` si siempre coinciden."
+   },
+   "starter": "def first_mismatch(dut, ref, vectors):\n    # TODO: compare every vector, not just the first\n    v = vectors[0]\n    return None if dut(*v) == ref(*v) else 0\n",
+   "solution": "def first_mismatch(dut, ref, vectors):\n    for i, v in enumerate(vectors):\n        if dut(*v) != ref(*v):\n            return i\n    return None\n",
+   "hint": {
+    "en": "Loop with `enumerate` and unpack each tuple with `*v`. Return as soon as one comparison fails.",
+    "es": "Recorre con `enumerate` y desempaqueta cada tupla con `*v`. Devuelve en cuanto falle una comparación."
+   },
+   "tests": [
+    [
+     "first_mismatch(lambda a, b: (a + b) & 15, lambda a, b: (a + b) % 16, [(a, b) for a in range(16) for b in range(16)])",
+     "None"
+    ],
+    [
+     "first_mismatch(lambda a, b: (a + b) & 7, lambda a, b: (a + b) % 16, [(a, b) for a in range(16) for b in range(16)])",
+     "8"
+    ],
+    [
+     "first_mismatch(lambda x: x, lambda x: x, [])",
+     "None"
+    ],
+    [
+     "first_mismatch(lambda x: x // 2, lambda x: int(x / 2), [(4,), (-3,), (5,)])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "dl-tiny-cpu",
+   "title": {
+    "en": "Run the tiny CPU ISA",
+    "es": "Ejecutar la ISA de la CPU pequeña"
+   },
+   "prompt": {
+    "en": "Write the reference model `run(ram)` for the capstone ISA. `ram` is a list of 16 bytes; each instruction is `opcode << 4 | arg`. Opcodes: 0 LDI (acc = arg), 1 LDA (acc = ram[arg]), 2 STA (ram[arg] = acc), 3 ADD, 4 SUB (acc = (acc ± ram[arg]) & 0xFF), 5 JMP (pc = arg), 6 JZ (jump if acc == 0), 7 OUT (append acc to the output), 8 HLT. pc starts at 0 and wraps at 16. Return the output list.",
+    "es": "Escribe el modelo de referencia `run(ram)` para la ISA del proyecto final. `ram` es una lista de 16 bytes; cada instrucción es `opcode << 4 | arg`. Códigos: 0 LDI (acc = arg), 1 LDA (acc = ram[arg]), 2 STA (ram[arg] = acc), 3 ADD, 4 SUB (acc = (acc ± ram[arg]) & 0xFF), 5 JMP (pc = arg), 6 JZ (salta si acc == 0), 7 OUT (agrega acc a la salida), 8 HLT. pc empieza en 0 y da la vuelta en 16. Devuelve la lista de salida."
+   },
+   "starter": "def run(ram):\n    ram, pc, acc, out = list(ram), 0, 0, []\n    while True:\n        op, arg = ram[pc] >> 4, ram[pc] & 15\n        pc = (pc + 1) % 16\n        if op == 0: acc = arg\n        elif op == 7: out.append(acc)\n        elif op == 8: return out\n        # TODO: memory, arithmetic and jumps\n",
+   "solution": "def run(ram):\n    ram, pc, acc, out = list(ram), 0, 0, []\n    while True:\n        op, arg = ram[pc] >> 4, ram[pc] & 15\n        pc = (pc + 1) % 16\n        if op == 0: acc = arg\n        elif op == 1: acc = ram[arg]\n        elif op == 2: ram[arg] = acc\n        elif op == 3: acc = (acc + ram[arg]) & 0xFF\n        elif op == 4: acc = (acc - ram[arg]) & 0xFF\n        elif op == 5: pc = arg\n        elif op == 6:\n            if acc == 0: pc = arg\n        elif op == 7: out.append(acc)\n        elif op == 8: return out\n",
+   "hint": {
+    "en": "Fetch, increment pc, then decode the opcode. Arithmetic wraps to 8 bits with `& 0xFF`; jumps simply overwrite pc. Copy `ram` first so STA does not modify the caller's list.",
+    "es": "Busca la instrucción, incrementa pc y luego decodifica el código. La aritmética da la vuelta a 8 bits con `& 0xFF`; los saltos simplemente sobrescriben pc. Copia `ram` primero para que STA no modifique la lista de quien llama."
+   },
+   "tests": [
+    [
+     "run([0x1D, 0x3E, 0x2D, 0x1F, 0x4C, 0x2F, 0x68, 0x50, 0x1D, 0x70, 0x80, 0, 1, 0, 6, 7])",
+     "[42]"
+    ],
+    [
+     "run([0x05, 0x70, 0x4F, 0x65, 0x51, 0x70, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 1])",
+     "[5, 4, 3, 2, 1, 0]"
+    ],
+    [
+     "run([0x0F, 0x3E, 0x70, 0x80] + [0] * 10 + [250, 0])",
+     "[9]"
+    ],
+    [
+     "run([0x80] + [0] * 15)",
+     "[]"
     ]
    ]
   }

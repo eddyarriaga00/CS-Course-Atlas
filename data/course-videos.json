@@ -10555,10 +10555,10 @@
      "channel": "CrashCourse"
     },
     "Sum of Products and Product of Sums": {
-     "id": "FPrcIhqNPVo",
+     "id": "3VFwHl6eHOo",
      "type": "video",
-     "title": "Karnaugh Map (K' Map) - Part 1",
-     "channel": "Neso Academy"
+     "title": "DDCA Ch2 - Part 2: Boolean Equations: SOP and POS Forms",
+     "channel": "Sarah Harris"
     },
     "Karnaugh Maps": {
      "id": "k_gavfON5uA",
@@ -10669,10 +10669,10 @@
      "channel": "Neso Academy"
     },
     "Designing an FSM from a Word Problem": {
-     "id": "BA12Z7gQ4P0",
+     "id": "JLhYdwr7joQ",
      "type": "video",
-     "title": "Using an EEPROM to replace combinational logic",
-     "channel": "Ben Eater"
+     "title": "DDCA Ch3 - Part 9: Moore FSM Example 1",
+     "channel": "Sarah Harris"
     },
     "Sequence Detectors": {
      "id": "HXG_YPVNIsM",
@@ -10691,6 +10691,166 @@
      "type": "video",
      "title": "Introduction to FPGA Part 1 - What is an FPGA? | Digi-Key Electronics",
      "channel": "DigiKey"
+    }
+   }
+  },
+  "dl-minimization": {
+   "series": {
+    "id": "Epsf_CR2ah0",
+    "type": "video",
+    "title": "DDCA Ch2 - Part 11: K-Maps with Don't Cares",
+    "channel": "Sarah Harris"
+   },
+   "topics": {
+    "Don't-Cares and Five-Variable Maps": {
+     "id": "1_cxX2pxf10",
+     "type": "video",
+     "title": "5 variables K' Map",
+     "channel": "Neso Academy"
+    },
+    "Quine-McCluskey Tabulation": {
+     "id": "l1jgq0R5EwQ",
+     "type": "video",
+     "title": "Quine-McCluskey Minimization Technique (Tabular Method)",
+     "channel": "Neso Academy"
+    },
+    "Prime Implicant Charts and Petrick's Method": {
+     "id": "QmGhpJGXrSg",
+     "type": "video",
+     "title": "Combinational 17 Quine Mccluskey with Petrick’s Method",
+     "channel": "Than Lwin"
+    },
+    "Hazard-Free Design": {
+     "id": "pDqIpj4CbAw",
+     "type": "video",
+     "title": "Static Hazards Explained",
+     "channel": "Dr. Shane Oberloier"
+    },
+    "Multi-Level Logic and Bubble Pushing": {
+     "id": "4yrl4FLjWlY",
+     "type": "video",
+     "title": "DDCA Ch2 - Part 8: Bubble Pushing",
+     "channel": "Sarah Harris"
+    }
+   }
+  },
+  "dl-arithmetic-circuits": {
+   "series": {
+    "id": "yj6wo5SCObY",
+    "type": "video",
+    "title": "How do computers add numbers so quickly?",
+    "channel": "Spanning Tree"
+   },
+   "topics": {
+    "Carry-Lookahead Adders": {
+     "id": "aD-qA-jEKV0",
+     "type": "video",
+     "title": "DDCA Ch5: Part 4 - Carry Lookahead Adders",
+     "channel": "Sarah Harris"
+    },
+    "Carry-Select and Prefix Adders": {
+     "id": "S2c7pAFdP84",
+     "type": "video",
+     "title": "8.2.2 Carry-select Adders",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Multipliers and Booth's Algorithm": {
+     "id": "meSn0UXmgac",
+     "type": "video",
+     "title": "The Concept of Booth’s Algorithm",
+     "channel": "Neso Academy"
+    },
+    "Division in Hardware": {
+     "id": "kGYA3rvnWdU",
+     "type": "video",
+     "title": "The Concept of Restoring Division",
+     "channel": "Neso Academy"
+    },
+    "Fixed and Floating Point": {
+     "id": "YbLy6g57N-w",
+     "type": "video",
+     "title": "DDCA Ch5 - Part 10: Floating Point Numbers",
+     "channel": "Sarah Harris"
+    }
+   }
+  },
+  "dl-timing-memory": {
+   "series": {
+    "id": "7J7X7aZvMXQ",
+    "type": "video",
+    "title": "How does Computer Memory Work? 💻🛠",
+    "channel": "Branch Education"
+   },
+   "topics": {
+    "Static Timing Analysis": {
+     "id": "4sEHAmVvfAU",
+     "type": "video",
+     "title": "DDCA Ch3 - Part 17: Timing Analysis",
+     "channel": "Sarah Harris"
+    },
+    "Clock Skew and Hold Time": {
+     "id": "5cfveZV10b8",
+     "type": "video",
+     "title": "DDCA Ch3 - Part 18: Skew",
+     "channel": "Sarah Harris"
+    },
+    "Metastability and Synchronizers": {
+     "id": "UbiDx55VvhI",
+     "type": "video",
+     "title": "DDCA Ch3 - Part 19: Metastability",
+     "channel": "Sarah Harris"
+    },
+    "Register Files and Memory Arrays": {
+     "id": "CqZW44iWwYk",
+     "type": "video",
+     "title": "DDCA Ch5 - Part 14: RAM",
+     "channel": "Sarah Harris"
+    },
+    "ROMs, PLAs and FPGA Look-Up Tables": {
+     "id": "fP-oQ7vz_4c",
+     "type": "video",
+     "title": "DDCA Ch5 - Part 17: Logic Arrays",
+     "channel": "Sarah Harris"
+    }
+   }
+  },
+  "dl-hdl-design": {
+   "series": {
+    "id": "q1QwC3YlHG0",
+    "type": "video",
+    "title": "An Introduction to Verilog",
+    "channel": "CompArchIllinois"
+   },
+   "topics": {
+    "Combinational Verilog": {
+     "id": "sVy31HJj4lA",
+     "type": "video",
+     "title": "DDCA Ch4 - Part 1: SystemVerilog Introduction",
+     "channel": "Sarah Harris"
+    },
+    "Sequential Verilog and Non-Blocking Assignment": {
+     "id": "9bgTIwAdj70",
+     "type": "video",
+     "title": "DDCA Ch4 - Part 4: Sequential Logic in SystemVerilog",
+     "channel": "Sarah Harris"
+    },
+    "ASM Charts": {
+     "id": "HjD5mVbbBK4",
+     "type": "video",
+     "title": "ASM Chart",
+     "channel": "Neso Academy"
+    },
+    "Datapath and Controller Design": {
+     "id": "oi1Jb-dGsWU",
+     "type": "video",
+     "title": "9.2.1 Datapaths and FSMs",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Testbenches and Verification": {
+     "id": "V14aROKd6zU",
+     "type": "video",
+     "title": "DDCA Ch4 - Part 9: Testbenches",
+     "channel": "Sarah Harris"
     }
    }
   },

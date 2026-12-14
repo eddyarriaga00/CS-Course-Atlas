@@ -1620,6 +1620,28 @@ window.COURSE_CURRICULUM = {
           "dl-sequential",
           "dl-fsm"
         ]
+      },
+      {
+        "id": "dl-optimized-arithmetic",
+        "title": {
+          "en": "Optimized Logic and Arithmetic Circuits",
+          "es": "Lógica optimizada y circuitos aritméticos"
+        },
+        "modules": [
+          "dl-minimization",
+          "dl-arithmetic-circuits"
+        ]
+      },
+      {
+        "id": "dl-timing-system-design",
+        "title": {
+          "en": "Timing, Memory and System Design",
+          "es": "Temporización, memoria y diseño de sistemas"
+        },
+        "modules": [
+          "dl-timing-memory",
+          "dl-hdl-design"
+        ]
       }
     ],
     "oop-design": [
@@ -89408,12 +89430,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: print the truth table of `Y = (A XOR B) AND (NOT C)` with `truth_table` and count its minterms.",
           "Core: write the canonical SOP and POS for `F = Σm(1, 3, 4, 6)` and check both against the table.",
           "Core: draw the K-map for `F(A,B,C,D) = Σm(1, 3, 5, 7, 9, 11, 12, 13)`, find a minimal SOP and verify it with `equivalent`.",
+          "Core: write `pos(maxterms, names)` that builds the canonical product of sums, then compare the literal counts of the minimal SOP and minimal POS of `F = Σm(0, 2, 5, 7)` and decide which form is cheaper.",
           "Stretch: build a full adder (sum and carry) from NAND gates only, count the gates and verify it on all 8 inputs."
         ],
         "es": [
           "Calentamiento: imprime la tabla de verdad de `Y = (A XOR B) AND (NOT C)` con `truth_table` y cuenta sus mintérminos.",
           "Núcleo: escribe la SOP y la POS canónicas de `F = Σm(1, 3, 4, 6)` y compara ambas con la tabla.",
           "Núcleo: dibuja el mapa K de `F(A,B,C,D) = Σm(1, 3, 5, 7, 9, 11, 12, 13)`, encuentra una SOP mínima y verifícala con `equivalent`.",
+          "Núcleo: escribe `pos(maxterms, names)` que construya el producto de sumas canónico y luego compara el número de literales de la SOP mínima y la POS mínima de `F = Σm(0, 2, 5, 7)` para decidir qué forma es más barata.",
           "Extensión: construye un sumador completo (suma y acarreo) solo con compuertas NAND, cuenta las compuertas y verifícalo en las 8 entradas."
         ]
       },
@@ -89421,12 +89445,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is checking all 2^n inputs a valid proof that two Boolean expressions are equivalent, and when does it stop being practical?",
           "Why must the rows and columns of a Karnaugh map follow Gray-code order?",
-          "How can a circuit made only of NAND gates compute OR?"
+          "How can a circuit made only of NAND gates compute OR?",
+          "Why must every group in a K-map contain 1, 2, 4, 8 or 16 cells, and why must it be a rectangle (with wrap-around)?"
         ],
         "es": [
           "¿Por qué revisar las 2^n entradas es una demostración válida de que dos expresiones booleanas son equivalentes, y cuándo deja de ser práctico?",
           "¿Por qué las filas y columnas de un mapa de Karnaugh deben seguir el orden de código Gray?",
-          "¿Cómo puede un circuito hecho solo con compuertas NAND calcular OR?"
+          "¿Cómo puede un circuito hecho solo con compuertas NAND calcular OR?",
+          "¿Por qué cada grupo de un mapa K debe tener 1, 2, 4, 8 o 16 celdas, y por qué debe ser un rectángulo (con continuidad en los bordes)?"
         ]
       },
       "definitions": [
@@ -89519,19 +89545,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "4",
-              "8",
               "16",
+              "8",
+              "4",
               "32"
             ],
             "es": [
-              "4",
-              "8",
               "16",
+              "8",
+              "4",
               "32"
             ]
           },
-          "correct": 2,
+          "correct": 0,
           "explanation": {
             "en": "Each input doubles the number of combinations: 2^4 = 16 rows.",
             "es": "Cada entrada duplica el número de combinaciones: 2^4 = 16 filas."
@@ -89545,18 +89571,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A' + B'",
-              "A'B'",
               "AB",
+              "A'B'",
               "(AB)'"
             ],
             "es": [
               "A' + B'",
-              "A'B'",
               "AB",
+              "A'B'",
               "(AB)'"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "NOT over an OR becomes an AND of the complements. A' + B' is the complement of AB instead.",
             "es": "Un NOT sobre un OR se vuelve un AND de los complementos. A' + B' es en cambio el complemento de AB."
@@ -89570,18 +89596,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A'BC",
-              "ABC'",
+              "A'B'C'",
               "AB'C",
-              "A'B'C'"
+              "ABC'"
             ],
             "es": [
               "A'BC",
-              "ABC'",
+              "A'B'C'",
               "AB'C",
-              "A'B'C'"
+              "ABC'"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "6 is 110 in binary: A = 1, B = 1, C = 0, so the minterm is ABC'.",
             "es": "6 es 110 en binario: A = 1, B = 1, C = 0, así que el mintérmino es ABC'."
@@ -89620,18 +89646,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "1",
-              "2",
               "3",
+              "2",
               "4"
             ],
             "es": [
               "1",
-              "2",
               "3",
+              "2",
               "4"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "A group of 2^k cells eliminates k variables: 4 = 2^2 cells remove 2 of the 4 variables, leaving 2 literals.",
             "es": "Un grupo de 2^k celdas elimina k variables: 4 = 2^2 celdas quitan 2 de las 4 variables y quedan 2 literales."
@@ -89644,22 +89670,72 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Connect one input to 0",
               "Connect both inputs to the signal",
+              "Connect one input to 0",
               "Connect one input to the output",
               "It cannot be done with one NAND"
             ],
             "es": [
-              "Conectar una entrada a 0",
               "Conectar ambas entradas a la señal",
+              "Conectar una entrada a 0",
               "Conectar una entrada a la salida",
               "No se puede con una sola NAND"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "NAND(a, a) = (a·a)' = a'. Tying one input to 1 also works; tying it to 0 would always output 1.",
             "es": "NAND(a, a) = (a·a)' = a'. Atar una entrada a 1 también funciona; atarla a 0 daría siempre 1."
+          }
+        },
+        {
+          "question": {
+            "en": "F(A,B,C) = Σm(1, 3, 4, 6). Which product of maxterms describes the same function?",
+            "es": "F(A,B,C) = Σm(1, 3, 4, 6). ¿Qué producto de maxitérminos describe la misma función?"
+          },
+          "options": {
+            "en": [
+              "ΠM(1, 3, 4, 6)",
+              "ΠM(0, 1, 2, 3)",
+              "ΠM(4, 6)",
+              "ΠM(0, 2, 5, 7)"
+            ],
+            "es": [
+              "ΠM(1, 3, 4, 6)",
+              "ΠM(0, 1, 2, 3)",
+              "ΠM(4, 6)",
+              "ΠM(0, 2, 5, 7)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The maxterms are exactly the rows where F is 0, so the list is the complement of the minterm list: {0..7} minus {1, 3, 4, 6} = {0, 2, 5, 7}. SOP lists where the output is 1, POS lists where it is 0.",
+            "es": "Los maxitérminos son exactamente las filas donde F vale 0, así que la lista es el complemento de la lista de minitérminos: {0..7} menos {1, 3, 4, 6} = {0, 2, 5, 7}. La SOP lista dónde la salida vale 1 y la POS dónde vale 0."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the dual of the law A + A'B = A + B?",
+            "es": "¿Cuál es el dual de la ley A + A'B = A + B?"
+          },
+          "options": {
+            "en": [
+              "A + AB = A",
+              "A(A' + B) = AB",
+              "A'(A + B') = A'B'",
+              "(A + B)' = A'B'"
+            ],
+            "es": [
+              "A + AB = A",
+              "A(A' + B) = AB",
+              "A'(A + B') = A'B'",
+              "(A + B)' = A'B'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The dual swaps AND with OR and 0 with 1 but leaves the variables and their complements alone. Every Boolean law has a valid dual, so proving one proves the other; the checker can confirm A(A' + B) = AB on all four inputs.",
+            "es": "El dual intercambia AND con OR y 0 con 1, pero deja en paz las variables y sus complementos. Toda ley booleana tiene un dual válido, así que demostrar una demuestra la otra; el verificador puede confirmar A(A' + B) = AB en las cuatro entradas."
           }
         }
       ]
@@ -89736,12 +89812,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: build an 8:1 multiplexer from two 4:1 muxes and one 2:1 mux and print which input each select value picks.",
           "Core: extend the adder/subtractor to 8 bits and print the internal carries for `01111111 + 00000001`; explain the V flag.",
           "Core: add a 'set if less than' operation to the 4-bit ALU using the subtractor's sign and overflow bits, and verify it on all 256 pairs.",
+          "Core: implement `F = Σm(1, 2, 6, 7)` with a 3-to-8 decoder and one OR gate, then with an 8:1 multiplexer whose data inputs are constants, and verify both against the truth table.",
           "Stretch: build a 4-bit carry-lookahead adder (compute every carry directly from the g and p signals) and compare its critical path with the ripple adder using the timing code."
         ],
         "es": [
           "Calentamiento: construye un multiplexor 8:1 con dos de 4:1 y uno de 2:1 e imprime qué entrada elige cada valor de selección.",
           "Núcleo: amplía el sumador/restador a 8 bits e imprime los acarreos internos de `01111111 + 00000001`; explica la bandera V.",
           "Núcleo: agrega a la ALU de 4 bits una operación 'activar si es menor que' usando los bits de signo y desbordamiento del restador, y verifícala con los 256 pares.",
+          "Núcleo: implementa `F = Σm(1, 2, 6, 7)` con un decodificador de 3 a 8 y una compuerta OR, y luego con un multiplexor de 8 a 1 cuyas entradas de datos son constantes, y verifica ambas contra la tabla de verdad.",
           "Extensión: construye un sumador de 4 bits con acarreo anticipado (calcula cada acarreo directamente a partir de las señales g y p) y compara su ruta crítica con la del sumador en cascada usando el código de tiempos."
         ]
       },
@@ -89749,12 +89827,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "How does a single adder circuit also perform subtraction, and what does the extra hardware cost?",
           "Why does the delay of a ripple-carry adder grow with the number of bits, and why does that matter for the whole CPU?",
-          "Why are glitches usually harmless inside a synchronous (clocked) design?"
+          "Why are glitches usually harmless inside a synchronous (clocked) design?",
+          "Why can a decoder plus one OR gate implement any Boolean function, and why is that rarely the cheapest circuit?"
         ],
         "es": [
           "¿Cómo hace un mismo circuito sumador también la resta, y cuánto cuesta el hardware extra?",
           "¿Por qué el retardo de un sumador de acarreo en cascada crece con el número de bits, y por qué eso importa para toda la CPU?",
-          "¿Por qué los glitches suelen ser inofensivos dentro de un diseño síncrono (con reloj)?"
+          "¿Por qué los glitches suelen ser inofensivos dentro de un diseño síncrono (con reloj)?",
+          "¿Por qué un decodificador más una compuerta OR puede implementar cualquier función booleana, y por qué rara vez es el circuito más barato?"
         ]
       },
       "definitions": [
@@ -89830,6 +89910,13 @@ window.COURSE_CURRICULUM = {
             "es": "MIT OCW 6.004 Estructuras de computación (primavera 2017, en inglés)"
           },
           "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Adder (electronics)",
+            "es": "Wikipedia: Sumador (electrónica)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Adder_(electronics)"
         }
       ],
       "quiz": [
@@ -89890,19 +89977,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "NOT gates on A and carry-in 0",
               "XOR gates on B controlled by 'sub', and carry-in = sub",
+              "NOT gates on A and carry-in 0",
               "A second adder that adds B twice",
               "A right shift of B"
             ],
             "es": [
-              "Compuertas NOT sobre A y acarreo inicial 0",
               "Compuertas XOR sobre B controladas por 'sub', y acarreo inicial = sub",
+              "Compuertas NOT sobre A y acarreo inicial 0",
               "Un segundo sumador que suma B dos veces",
               "Un corrimiento a la derecha de B"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "A - B = A + NOT B + 1. XOR with sub = 1 inverts B, and the carry-in supplies the +1.",
             "es": "A - B = A + NOT B + 1. El XOR con sub = 1 invierte B y el acarreo inicial aporta el +1."
@@ -89916,18 +90003,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Carry only",
-              "Overflow (V) only",
+              "Neither",
               "Both carry and overflow",
-              "Neither"
+              "Overflow (V) only"
             ],
             "es": [
               "Solo acarreo",
-              "Solo desbordamiento (V)",
+              "Ninguna",
               "Acarreo y desbordamiento",
-              "Ninguna"
+              "Solo desbordamiento (V)"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "7 + 1 = 8 does not fit in signed 4 bits, so V = 1 (c3 = 1, c4 = 0). There is no carry out of bit 3, so C = 0.",
             "es": "7 + 1 = 8 no cabe en 4 bits con signo, así que V = 1 (c3 = 1, c4 = 0). No hay acarreo que salga del bit 3, así que C = 0."
@@ -89941,18 +90028,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Leaves it the same",
-              "Adds one gate delay",
               "Doubles it",
+              "Adds one gate delay",
               "Squares it"
             ],
             "es": [
               "Lo deja igual",
-              "Le suma un retardo de compuerta",
               "Lo duplica",
+              "Le suma un retardo de compuerta",
               "Lo eleva al cuadrado"
             ]
           },
-          "correct": 2,
+          "correct": 1,
           "explanation": {
             "en": "The carry must ripple through every bit, so delay grows linearly with width.",
             "es": "El acarreo tiene que pasar por todos los bits, así que el retardo crece de forma lineal con el ancho."
@@ -89981,6 +90068,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "BC is 1 throughout the transition, holding F at 1; by the consensus theorem it does not change the truth table.",
             "es": "BC vale 1 durante toda la transición y mantiene F en 1; por el teorema del consenso no cambia la tabla de verdad."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3-to-8 decoder with enable = 1 receives the input 101. What are its outputs?",
+            "es": "Un decodificador de 3 a 8 con habilitación = 1 recibe la entrada 101. ¿Cuáles son sus salidas?"
+          },
+          "options": {
+            "en": [
+              "y1 and y4 are 1",
+              "y5 is 0 and the others are 1",
+              "Only y5 is 1; the other seven are 0",
+              "All outputs are 1 because enable is 1"
+            ],
+            "es": [
+              "y1 y y4 valen 1",
+              "y5 vale 0 y las demás valen 1",
+              "Solo y5 vale 1; las otras siete valen 0",
+              "Todas las salidas valen 1 porque la habilitación vale 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A decoder turns a binary number into a one-hot output: 101 is 5, so exactly y5 rises. Each output is the minterm of its index (y5 = AB'C), which is why a decoder plus an OR gate can build any function. An active-low decoder would invert all eight outputs.",
+            "es": "Un decodificador convierte un número binario en una salida one-hot: 101 es 5, así que sube exactamente y5. Cada salida es el minitérmino de su índice (y5 = AB'C), por eso un decodificador más una compuerta OR puede construir cualquier función. Un decodificador activo en bajo invertiría las ocho salidas."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4-input priority encoder receives req = 0110. What does it output?",
+            "es": "Un codificador de prioridad de 4 entradas recibe req = 0110. ¿Qué produce?"
+          },
+          "options": {
+            "en": [
+              "index 2, valid 1 (the highest active request wins)",
+              "index 1, valid 1 (the lowest active request wins)",
+              "index 3, valid 0",
+              "An invalid output because two requests are active"
+            ],
+            "es": [
+              "índice 2, válido 1 (gana la solicitud activa más alta)",
+              "índice 1, válido 1 (gana la solicitud activa más baja)",
+              "índice 3, válido 0",
+              "Una salida inválida porque hay dos solicitudes activas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A plain encoder assumes exactly one active input; a priority encoder resolves several by picking the most important, conventionally the highest index. The valid flag distinguishes 'request 0 is active' from 'no request at all', which both give index 0.",
+            "es": "Un codificador simple supone exactamente una entrada activa; uno de prioridad resuelve varias eligiendo la más importante, por convención el índice más alto. La bandera de válido distingue 'la solicitud 0 está activa' de 'no hay ninguna solicitud', que dan ambas índice 0."
           }
         }
       ]
@@ -90057,12 +90194,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the SR latch to NAND gates (active-low S' and R') and print its table for hold, set and reset.",
           "Core: add a parallel-load input to the shift register so it can either load 4 bits at once or shift, and print a timing table.",
           "Core: build a 4-bit down counter (bit i toggles when all lower bits are 0) and a mod-12 counter, and verify them against Python arithmetic.",
+          "Core: build a 4-bit Johnson counter from the shift register code (feed back the inverted last stage), print its 8 states, and decode each state into a one-hot output using only 2-input AND gates.",
           "Stretch: model a 3-stage pipeline with stage delays 400, 250 and 600 ps; compute the clock rate before and after moving 100 ps of logic from stage 3 to stage 2."
         ],
         "es": [
           "Calentamiento: cambia el latch SR a compuertas NAND (S' y R' activas en bajo) e imprime su tabla para mantener, poner en 1 y poner en 0.",
           "Núcleo: agrega al registro de desplazamiento una entrada de carga en paralelo para que pueda cargar 4 bits a la vez o desplazar, e imprime una tabla de tiempos.",
           "Núcleo: construye un contador descendente de 4 bits (el bit i cambia cuando todos los bits inferiores valen 0) y un contador módulo 12, y verifícalos contra la aritmética de Python.",
+          "Núcleo: construye un contador Johnson de 4 bits con el código del registro de corrimiento (realimenta la última etapa invertida), imprime sus 8 estados y decodifica cada estado a una salida one-hot usando solo compuertas AND de 2 entradas.",
           "Extensión: modela una segmentación de 3 etapas con retardos de 400, 250 y 600 ps; calcula la frecuencia de reloj antes y después de mover 100 ps de lógica de la etapa 3 a la etapa 2."
         ]
       },
@@ -90070,12 +90209,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can't a truth table describe an SR latch, and what extra information do you need?",
           "Why do designers use edge-triggered flip-flops instead of latches for registers?",
-          "A design has clock-to-Q 40 ps, setup 20 ps and a critical path of 440 ps. What is the maximum clock frequency, and what would pipelining change?"
+          "A design has clock-to-Q 40 ps, setup 20 ps and a critical path of 440 ps. What is the maximum clock frequency, and what would pipelining change?",
+          "A 4-bit Johnson counter uses only 8 of its 16 possible states. What happens if noise puts it in an unused state such as 0100, and how would you make it self-correcting?"
         ],
         "es": [
           "¿Por qué una tabla de verdad no puede describir un latch SR, y qué información extra se necesita?",
           "¿Por qué los diseñadores usan flip-flops disparados por flanco en lugar de latches para los registros?",
-          "Un diseño tiene reloj a Q de 40 ps, preparación de 20 ps y una ruta crítica de 440 ps. ¿Cuál es la frecuencia máxima de reloj y qué cambiaría al segmentar?"
+          "Un diseño tiene reloj a Q de 40 ps, preparación de 20 ps y una ruta crítica de 440 ps. ¿Cuál es la frecuencia máxima de reloj y qué cambiaría al segmentar?",
+          "Un contador Johnson de 4 bits usa solo 8 de sus 16 estados posibles. ¿Qué pasa si el ruido lo deja en un estado no usado como 0100, y cómo lo harías autocorregible?"
         ]
       },
       "definitions": [
@@ -90169,18 +90310,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "0",
-              "1",
+              "Unknown",
               "It oscillates",
-              "Unknown"
+              "1"
             ],
             "es": [
               "0",
-              "1",
+              "Desconocido",
               "Oscila",
-              "Desconocido"
+              "1"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "S = R = 0 is the hold condition: the feedback keeps the last stored value, here 1.",
             "es": "S = R = 0 es la condición de mantener: la retroalimentación conserva el último valor guardado, aquí 1."
@@ -90294,21 +90435,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A setup violation",
-              "A hold violation",
+              "A slow adder",
               "A critical path that is too long",
-              "A slow adder"
+              "A hold violation"
             ],
             "es": [
               "Una violación de preparación",
-              "Una violación de retención",
+              "Un sumador lento",
               "Una ruta crítica demasiado larga",
-              "Un sumador lento"
+              "Una violación de retención"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Hold violations happen right after the edge because a path is too fast; the clock period does not affect them.",
             "es": "Las violaciones de retención ocurren justo después del flanco porque una ruta es demasiado rápida; el periodo del reloj no las afecta."
+          }
+        },
+        {
+          "question": {
+            "en": "A JK flip-flop has J = 1 and K = 1 at a rising clock edge. What happens to Q?",
+            "es": "Un flip-flop JK tiene J = 1 y K = 1 en un flanco de subida. ¿Qué pasa con Q?"
+          },
+          "options": {
+            "en": [
+              "It toggles",
+              "It is set to 1",
+              "It is reset to 0",
+              "It becomes undefined, like an SR latch with S = R = 1"
+            ],
+            "es": [
+              "Cambia a su complemento (toggle)",
+              "Se pone en 1",
+              "Se pone en 0",
+              "Queda indefinido, como un latch SR con S = R = 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The JK flip-flop's next state is Q+ = JQ' + K'Q. With J = K = 1 this is Q', so it toggles, which fixes the forbidden input of the SR latch and makes JK flops natural for counters (a T flip-flop is a JK with J = K = T).",
+            "es": "El siguiente estado del flip-flop JK es Q+ = JQ' + K'Q. Con J = K = 1 queda Q', así que cambia a su complemento, lo que resuelve la entrada prohibida del latch SR y hace a los JK naturales para contadores (un flip-flop T es un JK con J = K = T)."
+          }
+        },
+        {
+          "question": {
+            "en": "How many distinct states does a 4-bit Johnson (twisted-ring) counter cycle through?",
+            "es": "¿Por cuántos estados distintos pasa un contador Johnson (anillo torcido) de 4 bits?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "4",
+              "8",
+              "15"
+            ],
+            "es": [
+              "16",
+              "4",
+              "8",
+              "15"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A Johnson counter feeds the inverted last bit back into the first, so it fills with 1s and then empties: 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001, 2n = 8 states. A ring counter with one circulating 1 has n = 4; a binary counter has 2^n = 16.",
+            "es": "Un contador Johnson realimenta el último bit invertido hacia el primero, así que se llena de unos y luego se vacía: 0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001, 2n = 8 estados. Un contador en anillo con un solo 1 circulando tiene n = 4; un contador binario tiene 2^n = 16."
           }
         }
       ]
@@ -90385,12 +90576,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: convert the Mealy 1011 detector into a Moore machine (it needs a fifth state) and compare the output timing on the demo stream.",
           "Core: design a vending machine for a 20-cent item that accepts 5, 10 and 25 cent coins and returns change; print its state table and simulate five customers.",
           "Core: build a detector for `110` that does NOT allow overlaps and test it against a brute-force reference.",
+          "Core: write a partition-refinement minimiser for Moore machines (start by grouping states by output, split groups whose members go to different groups, repeat until stable) and use it on a 6-state machine with two redundant states.",
           "Stretch: encode the vending machine in one-hot, write its next-state equations as Python expressions, and check them against the table for every state and coin."
         ],
         "es": [
           "Calentamiento: convierte el detector de Mealy de 1011 en una máquina de Moore (necesita un quinto estado) y compara el momento de las salidas con el flujo de ejemplo.",
           "Núcleo: diseña una máquina expendedora para un producto de 20 centavos que acepte monedas de 5, 10 y 25 centavos y dé cambio; imprime su tabla de estados y simula cinco clientes.",
           "Núcleo: construye un detector de `110` que NO permita traslapes y pruébalo contra una referencia por fuerza bruta.",
+          "Núcleo: escribe un minimizador por refinamiento de particiones para máquinas de Moore (empieza agrupando estados por salida, divide los grupos cuyos miembros van a grupos distintos y repite hasta que se estabilice) y úsalo en una máquina de 6 estados con dos estados redundantes.",
           "Extensión: codifica la máquina expendedora en one-hot, escribe sus ecuaciones de siguiente estado como expresiones de Python y compruébalas contra la tabla para cada estado y moneda."
         ]
       },
@@ -90398,12 +90591,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does a Moore version of a detector usually need more states than the Mealy version, and why might you still prefer it?",
           "In the overlapping 1011 detector, why does a detection lead to state S1 rather than S0?",
-          "When would you choose one-hot encoding over binary encoding?"
+          "When would you choose one-hot encoding over binary encoding?",
+          "How does partition refinement prove that two states are equivalent, and why must it repeat until nothing changes?"
         ],
         "es": [
           "¿Por qué la versión de Moore de un detector suele necesitar más estados que la de Mealy, y por qué podrías preferirla de todos modos?",
           "En el detector de 1011 con traslape, ¿por qué una detección lleva al estado S1 y no a S0?",
-          "¿Cuándo elegirías la codificación one-hot en lugar de la binaria?"
+          "¿Cuándo elegirías la codificación one-hot en lugar de la binaria?",
+          "¿Cómo demuestra el refinamiento de particiones que dos estados son equivalentes, y por qué debe repetirse hasta que nada cambie?"
         ]
       },
       "definitions": [
@@ -90479,6 +90674,13 @@ window.COURSE_CURRICULUM = {
             "es": "MIT OCW 6.111 Laboratorio introductorio de sistemas digitales (en inglés)"
           },
           "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: DFA minimization",
+            "es": "Wikipedia: Minimización de AFD"
+          },
+          "url": "https://en.wikipedia.org/wiki/DFA_minimization"
         }
       ],
       "quiz": [
@@ -90490,18 +90692,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "The current inputs only",
-              "The current state only",
               "The state and the current inputs",
+              "The current state only",
               "The previous outputs"
             ],
             "es": [
               "Solo las entradas actuales",
-              "Solo el estado actual",
               "El estado y las entradas actuales",
+              "Solo el estado actual",
               "Las salidas anteriores"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Moore outputs are a function of the state alone; Mealy outputs also use the current inputs.",
             "es": "Las salidas de Moore son función solo del estado; las de Mealy también usan las entradas actuales."
@@ -90514,19 +90716,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "2",
               "3",
+              "2",
               "4",
               "6"
             ],
             "es": [
-              "2",
               "3",
+              "2",
               "4",
               "6"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Only credits of 0, 5 and 10 cents can be pending; reaching 15 or more dispenses and returns to 0.",
             "es": "Solo pueden quedar pendientes créditos de 0, 5 y 10 centavos; al llegar a 15 o más se entrega el producto y se vuelve a 0."
@@ -90541,17 +90743,17 @@ window.COURSE_CURRICULUM = {
             "en": [
               "0",
               "1",
-              "2",
-              "3"
+              "3",
+              "2"
             ],
             "es": [
               "0",
               "1",
-              "2",
-              "3"
+              "3",
+              "2"
             ]
           },
-          "correct": 2,
+          "correct": 3,
           "explanation": {
             "en": "1011 ends at position 3 and again at position 6 (sharing the middle 1), so it fires twice.",
             "es": "1011 termina en la posición 3 y otra vez en la posición 6 (compartiendo el 1 del medio), así que se activa dos veces."
@@ -90590,18 +90792,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "4 bits of data",
-              "The 16-entry truth table of a 4-input function",
               "A 4-state FSM",
+              "The 16-entry truth table of a 4-input function",
               "Four flip-flops"
             ],
             "es": [
               "4 bits de datos",
-              "La tabla de verdad de 16 entradas de una función de 4 entradas",
               "Una FSM de 4 estados",
+              "La tabla de verdad de 16 entradas de una función de 4 entradas",
               "Cuatro flip-flops"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "A LUT is a 16-bit memory addressed by its 4 inputs; its contents are the output column of the truth table, so it can implement any 4-input function.",
             "es": "Una LUT es una memoria de 16 bits direccionada por sus 4 entradas; su contenido es la columna de salida de la tabla de verdad, así que puede implementar cualquier función de 4 entradas."
@@ -90615,21 +90817,1604 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A loop that runs forever",
-              "A register q that loads q + 1 at every rising clock edge",
+              "A function call executed once",
               "A combinational adder with no memory",
-              "A function call executed once"
+              "A register q that loads q + 1 at every rising clock edge"
             ],
             "es": [
               "Un ciclo que se ejecuta para siempre",
-              "Un registro q que carga q + 1 en cada flanco de subida del reloj",
+              "Una llamada a función que se ejecuta una vez",
               "Un sumador combinacional sin memoria",
-              "Una llamada a función que se ejecuta una vez"
+              "Un registro q que carga q + 1 en cada flanco de subida del reloj"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A clocked always block with non-blocking assignment describes flip-flops; here an adder feeding a register, which is a counter.",
+            "es": "Un bloque always con reloj y asignación no bloqueante describe flip-flops; aquí un sumador que alimenta un registro, o sea, un contador."
+          }
+        },
+        {
+          "question": {
+            "en": "Two states of a Moore machine have the same output, and for every input they go to the same or equivalent next states. What can you do?",
+            "es": "Dos estados de una máquina de Moore tienen la misma salida y, para cada entrada, van a estados siguientes iguales o equivalentes. ¿Qué puedes hacer?"
+          },
+          "options": {
+            "en": [
+              "Nothing; every state in the diagram must be kept",
+              "Merge them into one state; the machine's behaviour does not change",
+              "Make one of them the reset state",
+              "Switch the machine to one-hot encoding"
+            ],
+            "es": [
+              "Nada; hay que conservar cada estado del diagrama",
+              "Fusionarlos en un solo estado; el comportamiento de la máquina no cambia",
+              "Hacer que uno de ellos sea el estado de reset",
+              "Cambiar la máquina a codificación one-hot"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "A clocked always block with non-blocking assignment describes flip-flops; here an adder feeding a register, which is a counter.",
-            "es": "Un bloque always con reloj y asignación no bloqueante describe flip-flops; aquí un sumador que alimenta un registro, o sea, un contador."
+            "en": "Equivalent states produce the same output sequence for every input sequence, so no observer can tell them apart. Merging them is state minimisation; fewer states can mean fewer flip-flops and simpler next-state logic.",
+            "es": "Los estados equivalentes producen la misma secuencia de salidas para cualquier secuencia de entradas, así que ningún observador puede distinguirlos. Fusionarlos es la minimización de estados; menos estados puede significar menos flip-flops y una lógica de siguiente estado más simple."
+          }
+        },
+        {
+          "question": {
+            "en": "An FSM has 6 states and uses binary encoding. How many state codes are unused, and why do they matter?",
+            "es": "Una FSM tiene 6 estados y usa codificación binaria. ¿Cuántos códigos de estado quedan sin usar y por qué importan?"
+          },
+          "options": {
+            "en": [
+              "10; 4 flip-flops give 16 codes",
+              "0; 6 states need exactly 6 codes",
+              "2; after a glitch or bad reset the machine could land in one, so their next state should be defined",
+              "2; but they can never be reached, so they can be ignored"
+            ],
+            "es": [
+              "10; 4 flip-flops dan 16 códigos",
+              "0; 6 estados necesitan exactamente 6 códigos",
+              "2; tras un glitch o un mal reset la máquina podría caer en uno, así que su siguiente estado debe estar definido",
+              "2; pero nunca se alcanzan, así que se pueden ignorar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Six states need ceil(log2 6) = 3 flip-flops, giving 8 codes, so 2 are unused. They can be used as don't-cares to simplify logic, but a safe design makes sure they lead back to a legal state instead of forming a lock-up loop.",
+            "es": "Seis estados necesitan techo(log2 6) = 3 flip-flops, que dan 8 códigos, así que 2 quedan sin usar. Pueden usarse como indiferencias para simplificar la lógica, pero un diseño seguro se asegura de que lleven de vuelta a un estado legal en lugar de formar un ciclo trabado."
+          }
+        }
+      ]
+    },
+    "dl-minimization": {
+      "minutes": 125,
+      "prerequisites": [
+        "dl-boolean",
+        "dl-combinational"
+      ],
+      "whyItMatters": {
+        "en": "Karnaugh maps get you through four variables by eye, but real designs have dozens of inputs, unused input codes, several outputs that could share gates, and timing behaviour that a truth table does not show. This module is the second half of logic minimisation as taught in a university digital design course: using don't-care conditions to shrink circuits, the Quine-McCluskey algorithm that turns map-reading into a procedure a computer can run, Petrick's method for choosing the cheapest set of prime implicants when no choice is forced, the hazards that make a correct circuit glitch, and the multi-level transformations (factoring, sharing, bubble pushing) that synthesis tools apply before mapping to gates. Every step is code you can run, so you can check a hand-minimised answer instead of trusting it, and you will understand what a synthesis report means when it talks about literals, levels and redundant terms.",
+        "es": "Los mapas de Karnaugh te llevan a mano hasta cuatro variables, pero los diseños reales tienen decenas de entradas, códigos de entrada que nunca se usan, varias salidas que podrían compartir compuertas y un comportamiento temporal que la tabla de verdad no muestra. Este módulo es la segunda mitad de la minimización lógica como se enseña en un curso universitario de diseño digital: usar condiciones de indiferencia para achicar circuitos, el algoritmo de Quine-McCluskey que convierte la lectura del mapa en un procedimiento que una computadora puede ejecutar, el método de Petrick para elegir el conjunto más barato de implicantes primos cuando ninguna elección es obligada, los riesgos (hazards) que hacen que un circuito correcto produzca glitches, y las transformaciones multinivel (factorizar, compartir, empujar burbujas) que aplican las herramientas de síntesis antes de mapear a compuertas. Cada paso es código que puedes ejecutar, así que puedes comprobar una respuesta minimizada a mano en lugar de confiar en ella, y entenderás qué significa un reporte de síntesis cuando habla de literales, niveles y términos redundantes."
+      },
+      "objectives": {
+        "en": [
+          "Use don't-care conditions to enlarge K-map groups, and read and group five-variable maps drawn as two four-variable layers.",
+          "Run the Quine-McCluskey method by hand and in code: group minterms by number of ones, merge implicants that differ in one bit, and collect the prime implicants.",
+          "Build a prime implicant chart, extract essential primes, and solve the remaining cover exactly with Petrick's method, including cyclic charts with several minimal answers.",
+          "Detect static-1 hazards in a sum of products from adjacent minterms not covered by a common term, demonstrate the glitch in a unit-delay simulation, and remove it with consensus terms.",
+          "Factor two-level logic into multi-level form, share common sub-expressions between outputs, compare literals, gates and depth, and convert to NAND-only logic by bubble pushing."
+        ],
+        "es": [
+          "Usar condiciones de indiferencia para agrandar grupos en el mapa K, y leer y agrupar mapas de cinco variables dibujados como dos capas de cuatro variables.",
+          "Ejecutar el método de Quine-McCluskey a mano y en código: agrupar minitérminos por número de unos, combinar implicantes que difieren en un bit y reunir los implicantes primos.",
+          "Construir una tabla de implicantes primos, extraer los primos esenciales y resolver la cobertura restante de forma exacta con el método de Petrick, incluso en tablas cíclicas con varias respuestas mínimas.",
+          "Detectar riesgos estáticos de 1 en una suma de productos a partir de minitérminos adyacentes que no cubre un término común, mostrar el glitch en una simulación de retardo unitario y eliminarlo con términos de consenso.",
+          "Factorizar lógica de dos niveles en forma multinivel, compartir subexpresiones comunes entre salidas, comparar literales, compuertas y profundidad, y convertir a lógica solo con NAND empujando burbujas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Sum of products, Karnaugh maps and De Morgan's theorem (Boolean Algebra and Gates)",
+          "Propagation delay and glitches (Combinational Building Blocks)",
+          "Python sets, sorting and string patterns"
+        ],
+        "es": [
+          "Suma de productos, mapas de Karnaugh y el teorema de De Morgan (Álgebra booleana y compuertas)",
+          "Retardo de propagación y glitches (Bloques combinacionales)",
+          "Conjuntos, ordenamiento y patrones de texto en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A don't-care may be treated as 1 or 0, whichever makes bigger groups; the finished circuit still outputs something definite for those inputs, so they must truly never occur (or not matter).",
+          "Quine-McCluskey is exact: merge patterns that differ in one non-dash bit until nothing merges; whatever never merged is a prime implicant. Its cost grows exponentially, which is why large tools use heuristics like Espresso.",
+          "A prime that is the only cover of some minterm is essential and must be used. What remains is a set-cover problem; Petrick's method multiplies out the product of sums of covering primes and picks the cheapest product.",
+          "A static-1 hazard exists when two adjacent 1-cells are not inside one product term; adding the consensus term covers the transition and removes the glitch at the cost of a gate that is logically redundant.",
+          "Two-level logic is fast but can be large; factoring and sharing reduce literals and gates at the cost of depth. AND-OR and OR-AND levels become NAND-NAND by pushing bubbles through De Morgan."
+        ],
+        "es": [
+          "Una indiferencia puede tratarse como 1 o como 0, lo que dé grupos más grandes; el circuito terminado igual produce algo concreto para esas entradas, así que de verdad nunca deben ocurrir (o no deben importar).",
+          "Quine-McCluskey es exacto: combina patrones que difieren en un bit sin guion hasta que nada se combine; lo que nunca se combinó es un implicante primo. Su costo crece exponencialmente, por eso las herramientas grandes usan heurísticas como Espresso.",
+          "Un primo que es la única cobertura de algún minitérmino es esencial y hay que usarlo. Lo que queda es un problema de cobertura de conjuntos; el método de Petrick multiplica el producto de sumas de los primos que cubren y elige el producto más barato.",
+          "Existe un riesgo estático de 1 cuando dos celdas en 1 adyacentes no están dentro de un mismo término producto; agregar el término de consenso cubre la transición y elimina el glitch a costa de una compuerta lógicamente redundante.",
+          "La lógica de dos niveles es rápida pero puede ser grande; factorizar y compartir reduce literales y compuertas a costa de profundidad. Los niveles AND-OR y OR-AND se vuelven NAND-NAND empujando burbujas con De Morgan."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Covering a group made only of don't-cares, or forgetting that don't-cares are optional: they may help a group but never need to be covered.",
+          "Merging implicants whose dashes are in different positions, such as `0-01` with `00-1`; only patterns with dashes in the same places can combine.",
+          "Picking primes greedily from the chart (largest first) and assuming the result is minimal; cyclic charts need Petrick's method or a search.",
+          "Deleting a consensus term because it is 'redundant' after the hazard analysis put it there on purpose; logic minimisers do this unless told to keep hazard covers."
+        ],
+        "es": [
+          "Cubrir un grupo formado solo por indiferencias, u olvidar que las indiferencias son opcionales: pueden ayudar a un grupo pero nunca hace falta cubrirlas.",
+          "Combinar implicantes cuyos guiones están en posiciones distintas, como `0-01` con `00-1`; solo se combinan patrones con los guiones en los mismos lugares.",
+          "Elegir primos de la tabla de forma voraz (el más grande primero) y suponer que el resultado es mínimo; las tablas cíclicas necesitan el método de Petrick o una búsqueda.",
+          "Borrar un término de consenso por 'redundante' cuando el análisis de riesgos lo puso a propósito; los minimizadores lógicos lo hacen si no se les indica conservar las coberturas de riesgos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the K-map of `F = Σm(1, 3, 7, 11, 15) + d(0, 2, 5)` and find the minimal SOP with and without using the don't-cares; check both with an exhaustive comparison on the required rows.",
+          "Core: run the Quine-McCluskey example on `F = Σm(4, 8, 10, 11, 12, 15) + d(9, 14)` and print every column, then list the prime implicants with the minterms each covers.",
+          "Core: build the prime implicant chart for your answer, mark the essential primes and finish the cover with Petrick's method; compare the literal count with the K-map solution.",
+          "Core: write `hazards(sop, n)` for a 4-variable SOP of your choice, add consensus terms until it reports none, and confirm with the unit-delay simulator that the glitch disappears.",
+          "Stretch: take the BCD to 7-segment equations from the main program, find product terms that two or more segments share, and count how many AND gates a PLA with shared terms needs compared with seven separate SOPs."
+        ],
+        "es": [
+          "Calentamiento: dibuja el mapa K de `F = Σm(1, 3, 7, 11, 15) + d(0, 2, 5)` y encuentra la SOP mínima con y sin usar las indiferencias; verifica ambas con una comparación exhaustiva en las filas obligatorias.",
+          "Núcleo: ejecuta el ejemplo de Quine-McCluskey con `F = Σm(4, 8, 10, 11, 12, 15) + d(9, 14)` e imprime cada columna; luego lista los implicantes primos con los minitérminos que cubre cada uno.",
+          "Núcleo: construye la tabla de implicantes primos de tu respuesta, marca los primos esenciales y termina la cobertura con el método de Petrick; compara el número de literales con la solución del mapa K.",
+          "Núcleo: escribe `hazards(sop, n)` para una SOP de 4 variables que elijas, agrega términos de consenso hasta que no reporte ninguno y confirma con el simulador de retardo unitario que el glitch desaparece.",
+          "Reto: toma las ecuaciones de BCD a 7 segmentos del programa principal, encuentra términos producto que compartan dos o más segmentos y cuenta cuántas compuertas AND necesita un PLA con términos compartidos frente a siete SOP separadas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The BCD decoder's segment equations use inputs 10 to 15 as don't-cares. What does the display show if a bug sends code 12, and why is that not a contradiction?",
+          "Why does Quine-McCluskey only compare implicants from neighbouring groups (k ones and k + 1 ones)?",
+          "The cyclic function Σm(0,1,2,5,6,7) has no essential primes. Why can't you just pick the first prime in the chart and continue greedily?",
+          "A static-1 hazard was removed by adding a consensus term that does not change the truth table. Why can a 'redundant' gate change how the circuit behaves?"
+        ],
+        "es": [
+          "Las ecuaciones de los segmentos del decodificador BCD usan las entradas 10 a 15 como indiferencias. ¿Qué muestra el display si un error envía el código 12, y por qué eso no es una contradicción?",
+          "¿Por qué Quine-McCluskey solo compara implicantes de grupos vecinos (k unos y k + 1 unos)?",
+          "La función cíclica Σm(0,1,2,5,6,7) no tiene primos esenciales. ¿Por qué no puedes simplemente tomar el primer primo de la tabla y seguir de forma voraz?",
+          "Un riesgo estático de 1 se eliminó agregando un término de consenso que no cambia la tabla de verdad. ¿Por qué una compuerta 'redundante' puede cambiar el comportamiento del circuito?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Don't-Cares and Five-Variable Maps",
+            "es": "Indiferencias y mapas de cinco variables"
+          },
+          "definition": {
+            "en": "A don't-care (X or d) is an input combination whose output is unspecified, because it never occurs (BCD codes 10-15) or its output is ignored. In a K-map it may be grouped as a 1 or left as a 0. A five-variable map is drawn as two four-variable maps, one for each value of the fifth variable; a cell is also adjacent to the same cell in the other map.",
+            "es": "Una indiferencia (X o d) es una combinación de entradas cuya salida no está especificada, porque nunca ocurre (los códigos BCD 10-15) o porque su salida se ignora. En un mapa K puede agruparse como 1 o dejarse como 0. Un mapa de cinco variables se dibuja como dos mapas de cuatro variables, uno por cada valor de la quinta variable; una celda también es adyacente a la misma celda del otro mapa."
+          }
+        },
+        {
+          "term": {
+            "en": "Quine-McCluskey Tabulation",
+            "es": "Tabulación de Quine-McCluskey"
+          },
+          "definition": {
+            "en": "An exact, mechanical minimisation method: list minterms (and don't-cares) in binary grouped by number of ones, repeatedly merge pairs that differ in exactly one bit (writing a dash there), and keep every implicant that never merges. Those are the prime implicants. It is equivalent to finding all maximal K-map groups, but works for any number of variables.",
+            "es": "Un método de minimización exacto y mecánico: lista los minitérminos (y las indiferencias) en binario agrupados por número de unos, combina repetidamente pares que difieren en exactamente un bit (escribiendo un guion ahí) y conserva cada implicante que nunca se combina. Esos son los implicantes primos. Equivale a encontrar todos los grupos máximos del mapa K, pero funciona con cualquier número de variables."
+          }
+        },
+        {
+          "term": {
+            "en": "Prime Implicant Charts and Petrick's Method",
+            "es": "Tablas de implicantes primos y método de Petrick"
+          },
+          "definition": {
+            "en": "A prime implicant chart has one row per prime and one column per required minterm, with a mark where the prime covers the minterm. A column with a single mark makes that prime essential. Petrick's method solves the rest exactly: write, for each uncovered minterm, the sum of primes that cover it, multiply the sums out, absorb supersets, and choose the cheapest product.",
+            "es": "Una tabla de implicantes primos tiene una fila por primo y una columna por minitérmino obligatorio, con una marca donde el primo cubre el minitérmino. Una columna con una sola marca hace esencial a ese primo. El método de Petrick resuelve el resto de forma exacta: para cada minitérmino sin cubrir escribe la suma de los primos que lo cubren, multiplica las sumas, absorbe los superconjuntos y elige el producto más barato."
+          }
+        },
+        {
+          "term": {
+            "en": "Hazard-Free Design",
+            "es": "Diseño libre de riesgos"
+          },
+          "definition": {
+            "en": "Designing logic whose output does not glitch when a single input changes. A static-1 hazard is a momentary 0 on an output that should stay 1; in a sum of products it occurs when two adjacent 1-minterms are covered by different terms. Adding the consensus term (for AB + A'C it is BC) covers the transition. Static-0 hazards are the dual in products of sums; dynamic hazards (several bounces) arise in multi-level logic.",
+            "es": "Diseñar lógica cuya salida no produzca glitches cuando cambia una sola entrada. Un riesgo estático de 1 es un 0 momentáneo en una salida que debería quedarse en 1; en una suma de productos ocurre cuando dos minitérminos en 1 adyacentes están cubiertos por términos distintos. Agregar el término de consenso (para AB + A'C es BC) cubre la transición. Los riesgos estáticos de 0 son el dual en productos de sumas; los riesgos dinámicos (varios rebotes) aparecen en lógica multinivel."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Level Logic and Bubble Pushing",
+            "es": "Lógica multinivel y empuje de burbujas"
+          },
+          "definition": {
+            "en": "Multi-level logic uses more than two gate levels so that factors can be shared, such as (A + B)(C + D) + E instead of four products; it usually needs fewer literals and gates but has more delay. Bubble pushing applies De Morgan's theorem graphically: moving an inversion bubble through a gate swaps AND and OR, so AND-OR logic becomes NAND-NAND and OR-AND becomes NOR-NOR.",
+            "es": "La lógica multinivel usa más de dos niveles de compuertas para poder compartir factores, como (A + B)(C + D) + E en lugar de cuatro productos; suele necesitar menos literales y compuertas pero tiene más retardo. Empujar burbujas aplica el teorema de De Morgan de forma gráfica: mover una burbuja de inversión a través de una compuerta intercambia AND y OR, así que la lógica AND-OR se vuelve NAND-NAND y la OR-AND se vuelve NOR-NOR."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "All About Circuits: Larger 5 and 6-variable Karnaugh Maps",
+            "es": "All About Circuits: Mapas de Karnaugh de 5 y 6 variables (en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/larger-5-6-variable-karnaugh-maps/"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Quine-McCluskey algorithm",
+            "es": "Wikipedia: Algoritmo de Quine-McCluskey"
+          },
+          "url": "https://en.wikipedia.org/wiki/Quine%E2%80%93McCluskey_algorithm"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Petrick's method",
+            "es": "Wikipedia: Método de Petrick (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Petrick%27s_method"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Hazard (logic)",
+            "es": "Wikipedia: Riesgo (lógica) (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Hazard_(logic)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A K-map has 1s at m5, m7 and don't-cares at m13, m15 (4 variables). What is the best use of the don't-cares?",
+            "es": "Un mapa K tiene 1 en m5, m7 e indiferencias en m13, m15 (4 variables). ¿Cuál es el mejor uso de las indiferencias?"
+          },
+          "options": {
+            "en": [
+              "Treat both as 1s so the group of four gives BD",
+              "Treat both as 0s; don't-cares must never be covered",
+              "Treat m13 as 1 and m15 as 0",
+              "Cover the don't-cares with their own product term"
+            ],
+            "es": [
+              "Tratar ambas como 1 para que el grupo de cuatro dé BD",
+              "Tratar ambas como 0; las indiferencias nunca deben cubrirse",
+              "Tratar m13 como 1 y m15 como 0",
+              "Cubrir las indiferencias con su propio término producto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "m5, m7, m13 and m15 are 01x1 and 11x1: together they form the group B·D with only two literals. Without the don't-cares the best you can do is A'BD (three literals). Don't-cares are used when they help and ignored otherwise; they never need their own term.",
+            "es": "m5, m7, m13 y m15 son 01x1 y 11x1: juntos forman el grupo B·D con solo dos literales. Sin las indiferencias lo mejor es A'BD (tres literales). Las indiferencias se usan cuando ayudan y se ignoran en otro caso; nunca necesitan su propio término."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of implicants can be combined in the Quine-McCluskey method?",
+            "es": "¿Qué par de implicantes se puede combinar en el método de Quine-McCluskey?"
+          },
+          "options": {
+            "en": [
+              "0110 and 1001",
+              "0-10 and 00-0",
+              "0-10 and 0-11",
+              "01-0 and 1-10"
+            ],
+            "es": [
+              "0110 and 1001",
+              "0-10 and 00-0",
+              "0-10 and 0-11",
+              "01-0 and 1-10"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0-10 and 0-11 have their dash in the same place and differ in exactly one fixed bit, so they merge into 0-1-. The other pairs either have dashes in different positions or differ in more than one bit.",
+            "es": "0-10 y 0-11 tienen el guion en el mismo lugar y difieren en exactamente un bit fijo, así que se combinan en 0-1-. Los otros pares tienen guiones en posiciones distintas o difieren en más de un bit."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a prime implicant essential?",
+            "es": "¿Qué hace esencial a un implicante primo?"
+          },
+          "options": {
+            "en": [
+              "It covers at least one don't-care",
+              "It covers the most minterms",
+              "It has the fewest literals",
+              "It is the only prime that covers some required minterm"
+            ],
+            "es": [
+              "Cubre al menos una indiferencia",
+              "Cubre la mayor cantidad de minitérminos",
+              "Tiene la menor cantidad de literales",
+              "Es el único primo que cubre algún minitérmino obligatorio"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If a minterm's column in the chart has a single mark, no cover can avoid that prime. Size and literal count do not matter, and covering don't-cares is irrelevant to essentiality.",
+            "es": "Si la columna de un minitérmino en la tabla tiene una sola marca, ninguna cobertura puede evitar ese primo. El tamaño y el número de literales no importan, y cubrir indiferencias no tiene que ver con ser esencial."
+          }
+        },
+        {
+          "question": {
+            "en": "Petrick's method for the remaining minterms gives (P1 + P2)(P1 + P3)(P2 + P3). What are the cheapest covers?",
+            "es": "El método de Petrick para los minitérminos restantes da (P1 + P2)(P1 + P3)(P2 + P3). ¿Cuáles son las coberturas más baratas?"
+          },
+          "options": {
+            "en": [
+              "Only P1P2P3",
+              "P1P2, P1P3 and P2P3 (any two primes)",
+              "Only P1",
+              "P1 + P2 + P3"
+            ],
+            "es": [
+              "Solo P1P2P3",
+              "P1P2, P1P3 y P2P3 (dos primos cualesquiera)",
+              "Solo P1",
+              "P1 + P2 + P3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Multiplying out gives P1P2 + P1P3 + P2P3 + P1P2P3 and the last product is absorbed. Each two-prime product satisfies every clause, and no single prime does, so all three pairs are minimal.",
+            "es": "Al multiplicar se obtiene P1P2 + P1P3 + P2P3 + P1P2P3 y el último producto queda absorbido. Cada producto de dos primos satisface todas las cláusulas y ningún primo solo lo hace, así que los tres pares son mínimos."
+          }
+        },
+        {
+          "question": {
+            "en": "F = AB + A'C. Which term removes its static-1 hazard?",
+            "es": "F = AB + A'C. ¿Qué término elimina su riesgo estático de 1?"
+          },
+          "options": {
+            "en": [
+              "A'B",
+              "AC",
+              "BC",
+              "AB'C"
+            ],
+            "es": [
+              "A'B",
+              "AC",
+              "BC",
+              "AB'C"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The hazard happens when A changes with B = C = 1: AB turns off while A'C turns on. The consensus of AB and A'C is BC, which stays 1 throughout that transition and holds the output high.",
+            "es": "El riesgo ocurre cuando A cambia con B = C = 1: AB se apaga mientras A'C se enciende. El consenso de AB y A'C es BC, que se mantiene en 1 durante toda esa transición y sostiene la salida en alto."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do synchronous designs usually tolerate combinational hazards?",
+            "es": "¿Por qué los diseños síncronos normalmente toleran los riesgos combinacionales?"
+          },
+          "options": {
+            "en": [
+              "Registers sample only after the clock period, when glitches have settled",
+              "Glitches cannot happen in CMOS",
+              "Hazards only appear in POS circuits",
+              "The clock removes consensus terms automatically"
+            ],
+            "es": [
+              "Los registros muestrean solo al final del periodo de reloj, cuando los glitches ya se asentaron",
+              "En CMOS no pueden ocurrir glitches",
+              "Los riesgos solo aparecen en circuitos POS",
+              "El reloj elimina los términos de consenso automáticamente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A glitch is a transient; if the clock period is longer than the worst-case delay, the flip-flop sees the settled value. Hazards still matter for asynchronous inputs such as clocks, resets, chip selects and anything that drives an edge-sensitive signal.",
+            "es": "Un glitch es transitorio; si el periodo de reloj es mayor que el peor retardo, el flip-flop ve el valor ya asentado. Los riesgos siguen importando en entradas asíncronas como relojes, resets, selecciones de chip y cualquier cosa que maneje una señal sensible a flancos."
+          }
+        },
+        {
+          "question": {
+            "en": "AC + AD + BC + BD + E is factored as (A + B)(C + D) + E. What changes?",
+            "es": "AC + AD + BC + BD + E se factoriza como (A + B)(C + D) + E. ¿Qué cambia?"
+          },
+          "options": {
+            "en": [
+              "Nothing; factoring is only notation",
+              "More literals but less delay",
+              "The function changes for some inputs",
+              "Fewer literals (9 to 5) but one more gate level"
+            ],
+            "es": [
+              "Nada; factorizar es solo notación",
+              "Más literales pero menos retardo",
+              "La función cambia para algunas entradas",
+              "Menos literales (de 9 a 5) pero un nivel más de compuertas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Both forms compute the same function (the example checks all 32 inputs). The factored circuit uses 4 gates and 5 literals instead of 5 gates and 9 literals, but its depth grows from 2 to 3 levels: the classic area/delay trade-off.",
+            "es": "Ambas formas calculan la misma función (el ejemplo comprueba las 32 entradas). El circuito factorizado usa 4 compuertas y 5 literales en lugar de 5 compuertas y 9 literales, pero su profundidad pasa de 2 a 3 niveles: el clásico compromiso entre área y retardo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a five-variable K-map drawn as two 4-variable maps (E = 0 and E = 1), which cells are adjacent to cell ABCD = 0110 with E = 0?",
+            "es": "En un mapa K de cinco variables dibujado como dos mapas de 4 variables (E = 0 y E = 1), ¿qué celdas son adyacentes a la celda ABCD = 0110 con E = 0?"
+          },
+          "options": {
+            "en": [
+              "Only its four neighbours in the same map",
+              "Its four neighbours in the same map plus the cell 0110 in the E = 1 map",
+              "Every cell in the E = 1 map",
+              "The mirror cell 1001 in the E = 1 map"
+            ],
+            "es": [
+              "Solo sus cuatro vecinas en el mismo mapa",
+              "Sus cuatro vecinas en el mismo mapa más la celda 0110 del mapa E = 1",
+              "Todas las celdas del mapa E = 1",
+              "La celda espejo 1001 del mapa E = 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Adjacent means differing in exactly one variable. Changing one of A, B, C, D gives the four neighbours in the same layer (with wrap-around); changing E gives the same position in the other layer. So each cell has five neighbours.",
+            "es": "Adyacente significa que difiere en exactamente una variable. Cambiar una de A, B, C, D da las cuatro vecinas en la misma capa (con continuidad en los bordes); cambiar E da la misma posición en la otra capa. Así que cada celda tiene cinco vecinas."
+          }
+        }
+      ]
+    },
+    "dl-arithmetic-circuits": {
+      "minutes": 130,
+      "prerequisites": [
+        "dl-combinational",
+        "dl-sequential"
+      ],
+      "whyItMatters": {
+        "en": "The ripple-carry adder from the combinational module is correct but slow: its carry has to travel through every bit, so a 64-bit add would take over a hundred gate delays and set the clock speed of the whole processor. Every real CPU, GPU and AI accelerator instead uses adders whose delay grows with the logarithm of the width, multipliers that add many partial products at once or recode them with Booth's trick, dividers that produce one or more quotient bits per cycle, and floating-point units that align, add, normalise and round. Understanding these circuits explains why multiplication is cheap and division is not, why `0.1 + 0.2` is not `0.3`, why fixed-point DSP code needs guard bits and saturation, and how an AI chip's multiply-accumulate array is organised. Every circuit here is a gate-level or register-level model you can run and check against Python's own integers.",
+        "es": "El sumador con acarreo en cascada del módulo combinacional es correcto pero lento: su acarreo tiene que recorrer todos los bits, así que una suma de 64 bits tardaría más de cien retardos de compuerta y fijaría la velocidad de reloj de todo el procesador. Cada CPU, GPU y acelerador de IA real usa en cambio sumadores cuyo retardo crece con el logaritmo del ancho, multiplicadores que suman muchos productos parciales a la vez o los recodifican con el truco de Booth, divisores que producen uno o más bits de cociente por ciclo, y unidades de punto flotante que alinean, suman, normalizan y redondean. Entender estos circuitos explica por qué multiplicar es barato y dividir no, por qué `0.1 + 0.2` no es `0.3`, por qué el código DSP de punto fijo necesita bits de guarda y saturación, y cómo se organiza el arreglo de multiplicación y acumulación de un chip de IA. Cada circuito aquí es un modelo a nivel de compuertas o de registros que puedes ejecutar y comparar con los enteros de Python."
+      },
+      "objectives": {
+        "en": [
+          "Derive carry-lookahead equations from generate and propagate signals, build a 4-bit lookahead block and combine blocks into a 16-bit adder with a second lookahead level.",
+          "Compare ripple, carry-select and Kogge-Stone prefix adders by gate count and critical-path delay, and detect signed overflow from the carries into and out of the sign bit.",
+          "Explain how an array multiplier forms and sums partial products, and run radix-2 and radix-4 Booth multiplication on signed operands, including the guard bit needed for the most negative value.",
+          "Trace restoring and non-restoring division one quotient bit per cycle, and contrast hardware truncation toward zero with Python's floor division.",
+          "Represent numbers in Qm.n fixed point with rounding and saturation, decode IEEE-754 style floating-point fields, and add two floats with alignment, normalisation and round-to-nearest-even."
+        ],
+        "es": [
+          "Deducir las ecuaciones de acarreo anticipado a partir de las señales de generación y propagación, construir un bloque de anticipación de 4 bits y combinar bloques en un sumador de 16 bits con un segundo nivel de anticipación.",
+          "Comparar sumadores en cascada, de selección de acarreo y de prefijos Kogge-Stone por número de compuertas y retardo de la ruta crítica, y detectar el desbordamiento con signo a partir de los acarreos que entran y salen del bit de signo.",
+          "Explicar cómo un multiplicador en arreglo forma y suma los productos parciales, y ejecutar la multiplicación de Booth de base 2 y base 4 con operandos con signo, incluido el bit de guarda que necesita el valor más negativo.",
+          "Seguir la división con y sin restauración, un bit de cociente por ciclo, y contrastar el truncamiento hacia cero del hardware con la división entera de Python, que redondea hacia abajo.",
+          "Representar números en punto fijo Qm.n con redondeo y saturación, decodificar los campos de un formato de punto flotante estilo IEEE-754 y sumar dos flotantes con alineación, normalización y redondeo al par más cercano."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Full adders, ripple-carry adders and two's complement (Combinational Building Blocks)",
+          "Shift registers and clocked register transfers (Sequential Circuits)",
+          "Python integers, bit operators and `fractions.Fraction`"
+        ],
+        "es": [
+          "Sumadores completos, sumadores en cascada y complemento a dos (Bloques combinacionales)",
+          "Registros de corrimiento y transferencias entre registros con reloj (Circuitos secuenciales)",
+          "Enteros de Python, operadores de bits y `fractions.Fraction`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Each bit generates a carry (g = ab) or propagates one (p = a XOR b), so c(i+1) = g(i) + p(i)c(i). Expanding the recurrence lets every carry of a block be computed in two gate levels; blocks export group G and P for the next level.",
+          "Ripple delay grows like n, carry-select like about the square root of n (or n/k with fixed blocks), and prefix adders like log2 n, paid for with more gates and wiring. Signed overflow is the carry into the sign bit XOR the carry out.",
+          "An n x n multiplier adds n shifted partial products. Booth recoding replaces runs of 1s by one subtraction and one addition; radix-4 Booth halves the number of partial products, which is what fast multipliers use.",
+          "Shift-subtract division produces one quotient bit per cycle, so an n-bit divide takes about n steps; non-restoring division avoids the restore by adding back on the next step. Hardware truncates toward zero, Python's `//` floors.",
+          "Fixed point is an integer with an implied binary point: products have twice the fraction bits and must be rounded, shifted and saturated. Floating point stores sign, biased exponent and fraction with a hidden 1; addition aligns exponents, adds, normalises and rounds to nearest even using guard, round and sticky bits."
+        ],
+        "es": [
+          "Cada bit genera un acarreo (g = ab) o propaga uno (p = a XOR b), así que c(i+1) = g(i) + p(i)c(i). Expandir la recurrencia permite calcular cada acarreo de un bloque en dos niveles de compuertas; los bloques exportan G y P de grupo al siguiente nivel.",
+          "El retardo en cascada crece como n, el de selección de acarreo como más o menos la raíz cuadrada de n (o n/k con bloques fijos), y el de los sumadores de prefijos como log2 n, a cambio de más compuertas y cableado. El desbordamiento con signo es el acarreo que entra al bit de signo XOR el que sale.",
+          "Un multiplicador de n x n suma n productos parciales desplazados. La recodificación de Booth reemplaza rachas de unos por una resta y una suma; Booth de base 4 reduce a la mitad los productos parciales, y es lo que usan los multiplicadores rápidos.",
+          "La división por desplazamiento y resta produce un bit de cociente por ciclo, así que una división de n bits tarda unos n pasos; la división sin restauración evita restaurar sumando en el paso siguiente. El hardware trunca hacia cero, el `//` de Python redondea hacia abajo.",
+          "El punto fijo es un entero con un punto binario implícito: los productos tienen el doble de bits de fracción y hay que redondearlos, desplazarlos y saturarlos. El punto flotante guarda signo, exponente con sesgo y fracción con un 1 oculto; la suma alinea exponentes, suma, normaliza y redondea al par más cercano usando los bits guard, round y sticky."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading the unsigned carry-out C as signed overflow; for signed numbers the V flag (carry into the sign bit XOR carry out) is what matters.",
+          "Giving Booth's accumulator only n bits: subtracting the most negative multiplicand (-2^(n-1)) overflows, so 15 of the 256 4-bit products come out wrong.",
+          "Using Python's `//` and `%` to model hardware signed division: they round toward minus infinity, while hardware, C, Java and Verilog truncate toward zero.",
+          "Letting a fixed-point accumulator wrap around instead of adding guard bits or saturating; one overflow flips the sign of the output."
+        ],
+        "es": [
+          "Leer el acarreo de salida sin signo C como desbordamiento con signo; con números con signo lo que importa es la bandera V (acarreo que entra al bit de signo XOR el que sale).",
+          "Darle al acumulador de Booth solo n bits: restar el multiplicando más negativo (-2^(n-1)) se desborda, y 15 de los 256 productos de 4 bits salen mal.",
+          "Usar `//` y `%` de Python para modelar la división con signo del hardware: redondean hacia menos infinito, mientras que el hardware, C, Java y Verilog truncan hacia cero.",
+          "Dejar que un acumulador de punto fijo dé la vuelta en lugar de agregar bits de guarda o saturar; un solo desbordamiento invierte el signo de la salida."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the expanded equation of c3 for a carry-lookahead block and count its gates; check it against `g2 + p2(g1 + p1(g0 + p0 c0))` for all 128 input combinations.",
+          "Core: add a Brent-Kung prefix adder to the comparison table (fewer prefix cells than Kogge-Stone, about 2·log2 n levels) and verify it on the same seeded random operands.",
+          "Core: trace radix-2 Booth by hand for -7 x 6 with 4-bit operands, then check every step against the program's trace output.",
+          "Core: extend the restoring divider to signed operands with truncation toward zero and the remainder taking the dividend's sign; test all pairs of 5-bit signed values except division by zero.",
+          "Stretch: implement minifloat multiplication (1-4-3, bias 7): add exponents, multiply significands, normalise and round to nearest even; compare with exact `Fraction` products rounded to the nearest representable value."
+        ],
+        "es": [
+          "Calentamiento: escribe la ecuación expandida de c3 para un bloque de acarreo anticipado y cuenta sus compuertas; compárala con `g2 + p2(g1 + p1(g0 + p0 c0))` en las 128 combinaciones de entrada.",
+          "Núcleo: agrega un sumador de prefijos Brent-Kung a la tabla de comparación (menos celdas de prefijo que Kogge-Stone, unos 2·log2 n niveles) y verifícalo con los mismos operandos aleatorios con semilla.",
+          "Núcleo: sigue a mano Booth de base 2 para -7 x 6 con operandos de 4 bits y luego compara cada paso con la traza del programa.",
+          "Núcleo: extiende el divisor con restauración a operandos con signo, truncando hacia cero y con el residuo con el signo del dividendo; prueba todos los pares de valores con signo de 5 bits salvo la división entre cero.",
+          "Reto: implementa la multiplicación de minifloats (1-4-3, sesgo 7): suma exponentes, multiplica significandos, normaliza y redondea al par más cercano; compara con productos exactos `Fraction` redondeados al valor representable más cercano."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can a carry-lookahead block compute c4 in about the same time as c1, and what stops you from doing that for all 64 bits at once?",
+          "In 8-bit two's complement, 100 + 28 gives -128. Which flag tells you the result is wrong, and how is it computed from the carries?",
+          "Why does radix-4 Booth recoding make a multiplier faster, and what new partial products does it need that radix-2 does not?",
+          "A 16-bit fixed-point FIR filter gives wildly wrong outputs with the wrong sign for loud inputs but works for quiet ones. What is the most likely cause, and how do you fix it?"
+        ],
+        "es": [
+          "¿Por qué un bloque de acarreo anticipado puede calcular c4 en más o menos el mismo tiempo que c1, y qué impide hacer eso para los 64 bits a la vez?",
+          "En complemento a dos de 8 bits, 100 + 28 da -128. ¿Qué bandera te dice que el resultado está mal y cómo se calcula a partir de los acarreos?",
+          "¿Por qué la recodificación de Booth de base 4 hace más rápido un multiplicador, y qué productos parciales nuevos necesita que la de base 2 no necesita?",
+          "Un filtro FIR de punto fijo de 16 bits da salidas disparatadas con el signo equivocado para entradas fuertes pero funciona con entradas suaves. ¿Cuál es la causa más probable y cómo se corrige?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Carry-Lookahead Adders",
+            "es": "Sumadores con acarreo anticipado"
+          },
+          "definition": {
+            "en": "An adder that computes carries directly from generate (g = a AND b) and propagate (p = a XOR b) signals instead of waiting for them to ripple: c(i+1) = g(i) + p(i)g(i-1) + ... + p(i)...p(0)c(0). A 4-bit block produces all its carries in two gate levels after g and p, plus group signals G and P so blocks can be combined by a second lookahead level.",
+            "es": "Un sumador que calcula los acarreos directamente a partir de las señales de generación (g = a AND b) y propagación (p = a XOR b) en lugar de esperar a que se propaguen en cascada: c(i+1) = g(i) + p(i)g(i-1) + ... + p(i)...p(0)c(0). Un bloque de 4 bits produce todos sus acarreos en dos niveles de compuertas después de g y p, más las señales de grupo G y P para que los bloques se combinen con un segundo nivel de anticipación."
+          }
+        },
+        {
+          "term": {
+            "en": "Carry-Select and Prefix Adders",
+            "es": "Sumadores de selección de acarreo y de prefijos"
+          },
+          "definition": {
+            "en": "A carry-select adder computes each block twice, for carry-in 0 and 1, and a multiplexer picks the right result when the real carry arrives. A parallel-prefix adder (Kogge-Stone, Brent-Kung, Sklansky) combines (G, P) pairs with an associative operator in log2(n) levels, giving the fastest adders used in processors at the cost of many gates and wires.",
+            "es": "Un sumador de selección de acarreo calcula cada bloque dos veces, con acarreo de entrada 0 y 1, y un multiplexor elige el resultado correcto cuando llega el acarreo real. Un sumador de prefijos paralelo (Kogge-Stone, Brent-Kung, Sklansky) combina pares (G, P) con un operador asociativo en log2(n) niveles, lo que da los sumadores más rápidos usados en procesadores a costa de muchas compuertas y cables."
+          }
+        },
+        {
+          "term": {
+            "en": "Multipliers and Booth's Algorithm",
+            "es": "Multiplicadores y algoritmo de Booth"
+          },
+          "definition": {
+            "en": "An array multiplier forms n x n partial-product bits with AND gates and sums the shifted rows with adders. Booth's algorithm multiplies signed numbers by scanning the multiplier bit pairs (q0, q-1): 10 subtracts the multiplicand, 01 adds it, then the accumulator shifts right arithmetically. Radix-4 (modified) Booth recodes pairs of bits into digits -2..2, halving the partial products.",
+            "es": "Un multiplicador en arreglo forma n x n bits de productos parciales con compuertas AND y suma las filas desplazadas con sumadores. El algoritmo de Booth multiplica números con signo recorriendo los pares de bits del multiplicador (q0, q-1): 10 resta el multiplicando, 01 lo suma, y luego el acumulador se desplaza a la derecha de forma aritmética. Booth de base 4 (modificado) recodifica pares de bits en dígitos -2..2 y reduce a la mitad los productos parciales."
+          }
+        },
+        {
+          "term": {
+            "en": "Division in Hardware",
+            "es": "División en hardware"
+          },
+          "definition": {
+            "en": "Sequential dividers shift the partial remainder and dividend left one bit per cycle and try subtracting the divisor: restoring division undoes a negative result and records a 0, non-restoring division keeps it and adds the divisor on the next step instead. An n-bit quotient takes about n cycles; faster dividers (SRT) produce 2 or more bits per step.",
+            "es": "Los divisores secuenciales desplazan a la izquierda el residuo parcial y el dividendo un bit por ciclo e intentan restar el divisor: la división con restauración deshace un resultado negativo y anota un 0, la división sin restauración lo conserva y en el paso siguiente suma el divisor. Un cociente de n bits tarda unos n ciclos; los divisores más rápidos (SRT) producen 2 o más bits por paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Fixed and Floating Point",
+            "es": "Punto fijo y punto flotante"
+          },
+          "definition": {
+            "en": "Fixed point (Qm.n) stores a real number as an integer scaled by 2^n, so arithmetic is integer arithmetic plus shifts, with rounding and saturation. Floating point stores a sign, a biased exponent and a fraction with an implicit leading 1 (IEEE 754 float32: 1, 8 and 23 bits), giving wide range with relative precision; it has subnormals, infinities and NaN, and rounds to nearest even by default.",
+            "es": "El punto fijo (Qm.n) guarda un número real como un entero escalado por 2^n, así que la aritmética es aritmética entera más desplazamientos, con redondeo y saturación. El punto flotante guarda un signo, un exponente con sesgo y una fracción con un 1 inicial implícito (float32 de IEEE 754: 1, 8 y 23 bits), lo que da un rango amplio con precisión relativa; tiene subnormales, infinitos y NaN, y por defecto redondea al par más cercano."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Wikipedia: Carry-lookahead adder",
+            "es": "Wikipedia: Sumador con acarreo anticipado (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Carry-lookahead_adder"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Booth's multiplication algorithm",
+            "es": "Wikipedia: Algoritmo de multiplicación de Booth"
+          },
+          "url": "https://en.wikipedia.org/wiki/Booth%27s_multiplication_algorithm"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Division algorithm (restoring, non-restoring and SRT)",
+            "es": "Wikipedia: Algoritmo de división (con y sin restauración, SRT) (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Division_algorithm"
+        },
+        {
+          "label": {
+            "en": "Python tutorial: Floating-Point Arithmetic, Issues and Limitations",
+            "es": "Tutorial de Python: Aritmética de punto flotante, problemas y limitaciones"
+          },
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For one bit position with a = 1 and b = 0, which carry signals are true?",
+            "es": "En una posición de bit con a = 1 y b = 0, ¿qué señales de acarreo son verdaderas?"
+          },
+          "options": {
+            "en": [
+              "Propagate (p = 1), not generate",
+              "Generate (g = 1), not propagate",
+              "Both generate and propagate",
+              "Neither; the bit is idle"
+            ],
+            "es": [
+              "Propagación (p = 1), no generación",
+              "Generación (g = 1), no propagación",
+              "Generación y propagación",
+              "Ninguna; el bit está inactivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "g = a AND b = 0 and p = a XOR b = 1: the position passes an incoming carry along (1 + 0 + 1 = 10) but cannot create one by itself. A position generates only when both inputs are 1.",
+            "es": "g = a AND b = 0 y p = a XOR b = 1: la posición deja pasar un acarreo que llega (1 + 0 + 1 = 10) pero no puede crear uno por sí sola. Una posición genera solo cuando ambas entradas valen 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Which expression is c2 of a carry-lookahead adder?",
+            "es": "¿Qué expresión es c2 de un sumador con acarreo anticipado?"
+          },
+          "options": {
+            "en": [
+              "g1 p1 + g0 p0",
+              "g1 + g0 + c0",
+              "p1p0c0",
+              "g1 + p1g0 + p1p0c0"
+            ],
+            "es": [
+              "g1 p1 + g0 p0",
+              "g1 + g0 + c0",
+              "p1p0c0",
+              "g1 + p1g0 + p1p0c0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Expand c2 = g1 + p1c1 with c1 = g0 + p0c0: c2 = g1 + p1g0 + p1p0c0. Each term says where the carry is born (g1, g0 or c0) and that every later position propagates it.",
+            "es": "Expande c2 = g1 + p1c1 con c1 = g0 + p0c0: c2 = g1 + p1g0 + p1p0c0. Cada término dice dónde nace el acarreo (g1, g0 o c0) y que cada posición posterior lo propaga."
+          }
+        },
+        {
+          "question": {
+            "en": "A 64-bit adder must be as fast as possible. Which structure has the shortest critical path?",
+            "es": "Un sumador de 64 bits debe ser lo más rápido posible. ¿Qué estructura tiene la ruta crítica más corta?"
+          },
+          "options": {
+            "en": [
+              "A ripple-carry adder",
+              "A Kogge-Stone parallel-prefix adder",
+              "A carry-select adder with 4-bit blocks",
+              "Four 16-bit ripple adders in series"
+            ],
+            "es": [
+              "Un sumador con acarreo en cascada",
+              "Un sumador de prefijos paralelo Kogge-Stone",
+              "Un sumador de selección de acarreo con bloques de 4 bits",
+              "Cuatro sumadores en cascada de 16 bits en serie"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Prefix adders resolve all carries in log2(64) = 6 combining levels: 13 delays in the example versus 24 for carry-select and 129 for ripple. The price is about 3.6 times the gates of a ripple adder and much more wiring.",
+            "es": "Los sumadores de prefijos resuelven todos los acarreos en log2(64) = 6 niveles de combinación: 13 retardos en el ejemplo frente a 24 de selección de acarreo y 129 en cascada. El precio es unas 3.6 veces las compuertas de un sumador en cascada y mucho más cableado."
+          }
+        },
+        {
+          "question": {
+            "en": "In 8-bit two's complement, -100 + (-29) gives 127. What are the carry-out C and overflow V?",
+            "es": "En complemento a dos de 8 bits, -100 + (-29) da 127. ¿Cuánto valen el acarreo de salida C y el desbordamiento V?"
+          },
+          "options": {
+            "en": [
+              "C = 0, V = 1",
+              "C = 1, V = 1",
+              "C = 1, V = 0",
+              "C = 0, V = 0"
+            ],
+            "es": [
+              "C = 0, V = 1",
+              "C = 1, V = 1",
+              "C = 1, V = 0",
+              "C = 0, V = 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The true sum -129 does not fit in [-128, 127], so V = 1: the carry into bit 7 is 0 while the carry out is 1. C = 1 here only reflects the unsigned addition 156 + 227 = 383 > 255.",
+            "es": "La suma verdadera -129 no cabe en [-128, 127], así que V = 1: el acarreo que entra al bit 7 es 0 mientras que el que sale es 1. Aquí C = 1 solo refleja la suma sin signo 156 + 227 = 383 > 255."
+          }
+        },
+        {
+          "question": {
+            "en": "In radix-2 Booth, the multiplier bit pair (q0, q-1) is (1, 0). What happens in that step?",
+            "es": "En Booth de base 2, el par de bits del multiplicador (q0, q-1) es (1, 0). ¿Qué pasa en ese paso?"
+          },
+          "options": {
+            "en": [
+              "Only shift",
+              "Add the multiplicand to A, then shift",
+              "Subtract the multiplicand from A, then shift A, Q, q-1 right arithmetically",
+              "Shift left and add"
+            ],
+            "es": [
+              "Solo desplazar",
+              "Sumar el multiplicando a A y luego desplazar",
+              "Restar el multiplicando de A y luego desplazar A, Q, q-1 a la derecha de forma aritmética",
+              "Desplazar a la izquierda y sumar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "(1, 0) marks the start of a run of 1s (reading from the right), so Booth subtracts M; (0, 1) marks its end and adds M; 00 and 11 only shift. A run 0111110 becomes +1000000 - 0000010: two operations instead of five.",
+            "es": "(1, 0) marca el inicio de una racha de unos (leyendo desde la derecha), así que Booth resta M; (0, 1) marca su final y suma M; 00 y 11 solo desplazan. Una racha 0111110 se vuelve +1000000 - 0000010: dos operaciones en lugar de cinco."
+          }
+        },
+        {
+          "question": {
+            "en": "Hardware signed division computes -7 / 2. What are the quotient and remainder?",
+            "es": "La división con signo del hardware calcula -7 / 2. ¿Cuánto valen el cociente y el residuo?"
+          },
+          "options": {
+            "en": [
+              "-3 and -1 (truncate toward zero)",
+              "-4 and 1 (floor, like Python)",
+              "-3 and 1",
+              "-4 and -1"
+            ],
+            "es": [
+              "-3 y -1 (trunca hacia cero)",
+              "-4 y 1 (piso, como Python)",
+              "-3 y 1",
+              "-4 y -1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Hardware (and C, Java, Verilog) divides the magnitudes, 7 / 2 = 3 r 1, then gives the quotient the sign of the result and the remainder the sign of the dividend: -3 and -1, so -3·2 + -1 = -7. Python's -7 // 2 = -4 with -7 % 2 = 1 satisfies the same identity with floor rounding.",
+            "es": "El hardware (y C, Java, Verilog) divide las magnitudes, 7 / 2 = 3 r 1, y luego le da al cociente el signo del resultado y al residuo el signo del dividendo: -3 y -1, así que -3·2 + -1 = -7. En Python -7 // 2 = -4 con -7 % 2 = 1 cumple la misma identidad redondeando hacia abajo."
+          }
+        },
+        {
+          "question": {
+            "en": "Two Q4.4 fixed-point codes are multiplied as integers. How many fraction bits does the raw product have, and what must happen next?",
+            "es": "Dos códigos de punto fijo Q4.4 se multiplican como enteros. ¿Cuántos bits de fracción tiene el producto crudo y qué debe pasar después?"
+          },
+          "options": {
+            "en": [
+              "16; truncate the top 8 bits",
+              "4; nothing else is needed",
+              "8; shift left by 4",
+              "8; round, shift right by 4 and saturate to the 8-bit range"
+            ],
+            "es": [
+              "16; truncar los 8 bits altos",
+              "4; no hace falta nada más",
+              "8; desplazar 4 a la izquierda",
+              "8; redondear, desplazar 4 a la derecha y saturar al rango de 8 bits"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Scale factors multiply: (a/16)(b/16) = ab/256, so the product has 8 fraction bits. Adding half an LSB and shifting right by 4 returns to Q4.4 with rounding, and clamping to [-128, 127] avoids wrap-around (6.0 x 6.0 saturates to 7.9375).",
+            "es": "Los factores de escala se multiplican: (a/16)(b/16) = ab/256, así que el producto tiene 8 bits de fracción. Sumar medio LSB y desplazar 4 a la derecha regresa a Q4.4 con redondeo, y limitar a [-128, 127] evita la vuelta (6.0 x 6.0 satura en 7.9375)."
+          }
+        },
+        {
+          "question": {
+            "en": "In float32, adding 1.0 to 16777216.0 (2^24) gives 16777216.0. Why?",
+            "es": "En float32, sumar 1.0 a 16777216.0 (2^24) da 16777216.0. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "After aligning exponents, 1.0 is exactly half an ULP and round-to-nearest-even keeps the even significand",
+              "float32 cannot store 16777216",
+              "The hidden bit is lost during addition",
+              "Floating-point addition is not commutative"
+            ],
+            "es": [
+              "Después de alinear exponentes, 1.0 es exactamente medio ULP y el redondeo al par más cercano conserva el significando par",
+              "float32 no puede guardar 16777216",
+              "El bit oculto se pierde al sumar",
+              "La suma de punto flotante no es conmutativa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With a 24-bit significand, the spacing (ULP) at 2^24 is 2, so 16777217 lies exactly halfway between 16777216 and 16777218. The tie goes to the even significand, 16777216. The hardware model in the example reproduces this with its guard, round and sticky bits.",
+            "es": "Con un significando de 24 bits, la separación (ULP) en 2^24 es 2, así que 16777217 queda exactamente a la mitad entre 16777216 y 16777218. El empate va al significando par, 16777216. El modelo de hardware del ejemplo lo reproduce con sus bits guard, round y sticky."
+          }
+        }
+      ]
+    },
+    "dl-timing-memory": {
+      "minutes": 125,
+      "prerequisites": [
+        "dl-sequential",
+        "dl-combinational"
+      ],
+      "whyItMatters": {
+        "en": "A design that is logically correct can still fail on silicon or on an FPGA because a signal arrives too late, too early or at an unpredictable moment. Timing closure, the work of making every path meet its setup and hold constraints, is one of the main jobs of a digital engineer, and every FPGA tool ends with a static timing report you need to be able to read. The same is true of memory: register files, caches and main memory are arrays of cells with decoders, word lines, bit lines and sense amplifiers, and their organisation explains why a register file has a limited number of ports, why DRAM needs refresh and why accessing memory in order is so much faster than jumping around. Finally, programmable logic (ROMs, PLAs and the look-up tables inside every FPGA) shows that any truth table can be stored instead of built from gates. This module connects the gate-level view of earlier modules with the architecture courses that follow.",
+        "es": "Un diseño lógicamente correcto puede fallar en silicio o en una FPGA porque una señal llega demasiado tarde, demasiado pronto o en un momento impredecible. El cierre de tiempos, el trabajo de hacer que cada ruta cumpla sus restricciones de setup y hold, es una de las tareas principales de un ingeniero digital, y toda herramienta de FPGA termina con un reporte de tiempos estático que necesitas saber leer. Lo mismo pasa con la memoria: los bancos de registros, las cachés y la memoria principal son arreglos de celdas con decodificadores, líneas de palabra, líneas de bit y amplificadores de sensado, y su organización explica por qué un banco de registros tiene un número limitado de puertos, por qué la DRAM necesita refresco y por qué acceder a la memoria en orden es mucho más rápido que saltar de un lado a otro. Por último, la lógica programable (ROM, PLA y las tablas de búsqueda dentro de toda FPGA) muestra que cualquier tabla de verdad puede guardarse en lugar de construirse con compuertas. Este módulo conecta la vista a nivel de compuertas de los módulos anteriores con los cursos de arquitectura que siguen."
+      },
+      "objectives": {
+        "en": [
+          "Run static timing analysis on a netlist: compute latest and earliest arrival times, extract the critical path, and derive the minimum clock period and setup and hold slack.",
+          "Include clock skew in the setup and hold constraints, explain why hold violations cannot be fixed by slowing the clock, and fix them by adding delay.",
+          "Explain metastability, compute the MTBF of one-, two- and three-flop synchronizers, and choose Gray code or handshakes for multi-bit clock-domain crossings.",
+          "Build a register file with two read ports and one write port, explain read-during-write behaviour and bypassing, and organise SRAM and DRAM arrays with row and column decoding.",
+          "Implement logic with a ROM, a PLA with shared product terms and FPGA look-up tables, including INIT strings and mapping a 6-input function onto 4-input LUTs."
+        ],
+        "es": [
+          "Hacer análisis estático de tiempos sobre una netlist: calcular los tiempos de llegada más tardíos y más tempranos, extraer la ruta crítica y deducir el periodo de reloj mínimo y la holgura de setup y de hold.",
+          "Incluir el desfase de reloj en las restricciones de setup y hold, explicar por qué las violaciones de hold no se arreglan bajando el reloj y corregirlas agregando retardo.",
+          "Explicar la metaestabilidad, calcular el MTBF de sincronizadores de uno, dos y tres flip-flops, y elegir código Gray o protocolos de saludo (handshake) para cruces de dominio de reloj de varios bits.",
+          "Construir un banco de registros con dos puertos de lectura y uno de escritura, explicar el comportamiento de lectura durante escritura y el bypass, y organizar arreglos SRAM y DRAM con decodificación de filas y columnas.",
+          "Implementar lógica con una ROM, un PLA con términos producto compartidos y tablas de búsqueda de FPGA, incluidas las cadenas INIT y el mapeo de una función de 6 entradas sobre LUT de 4 entradas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Flip-flops, setup and hold, and the clock period formula (Sequential Circuits)",
+          "Propagation delay, critical paths, decoders and multiplexers (Combinational Building Blocks)",
+          "Python dictionaries, classes and the `random` module with a seed"
+        ],
+        "es": [
+          "Flip-flops, setup y hold, y la fórmula del periodo de reloj (Circuitos secuenciales)",
+          "Retardo de propagación, rutas críticas, decodificadores y multiplexores (Bloques combinacionales)",
+          "Diccionarios y clases de Python y el módulo `random` con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Setup: Tc ≥ tpcq + tpd + tsetup (minus skew that delays the capturing clock). Hold: tccq + tcd ≥ thold (plus that skew). STA checks every register-to-register path for both without simulating input values.",
+          "Setup violations are fixed by a slower clock, faster logic or pipelining; hold violations are independent of the clock period and are fixed only by adding delay to short paths (or reducing skew).",
+          "An asynchronous input sampled near a clock edge can go metastable. P(unresolved after t) falls like exp(-t/tau), so each extra synchronizer flop multiplies the MTBF by a huge factor. Multi-bit values cross domains in Gray code or with a handshake, never bit by bit.",
+          "A register file is flip-flops plus a write decoder and one read mux per port; ports are expensive, which is why ISAs limit them. Memory arrays use row decoders, word lines, bit lines and column muxes; DRAM reads a whole row into a row buffer and must refresh every row about every 64 ms.",
+          "A ROM stores the full truth table (2^n words), a PLA stores only the needed product terms and can share them, and an FPGA LUT is a 2^k-bit ROM addressed by its k inputs; bigger functions are split by Shannon expansion over several LUTs."
+        ],
+        "es": [
+          "Setup: Tc ≥ tpcq + tpd + tsetup (menos el desfase que retrasa el reloj de captura). Hold: tccq + tcd ≥ thold (más ese desfase). El STA revisa ambas en cada ruta de registro a registro sin simular valores de entrada.",
+          "Las violaciones de setup se corrigen con un reloj más lento, lógica más rápida o segmentación; las de hold no dependen del periodo de reloj y solo se corrigen agregando retardo a las rutas cortas (o reduciendo el desfase).",
+          "Una entrada asíncrona muestreada cerca de un flanco de reloj puede quedar metaestable. P(sin resolver después de t) cae como exp(-t/tau), así que cada flip-flop extra del sincronizador multiplica el MTBF por un factor enorme. Los valores de varios bits cruzan dominios en código Gray o con un handshake, nunca bit por bit.",
+          "Un banco de registros son flip-flops más un decodificador de escritura y un multiplexor de lectura por puerto; los puertos son caros, por eso las ISA los limitan. Los arreglos de memoria usan decodificadores de fila, líneas de palabra, líneas de bit y multiplexores de columna; la DRAM lee una fila completa a un buffer de fila y debe refrescar cada fila más o menos cada 64 ms.",
+          "Una ROM guarda la tabla de verdad completa (2^n palabras), un PLA guarda solo los términos producto necesarios y puede compartirlos, y una LUT de FPGA es una ROM de 2^k bits direccionada por sus k entradas; las funciones más grandes se dividen con la expansión de Shannon en varias LUT."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking only setup and assuming a slower clock fixes everything; a hold violation fails at every frequency.",
+          "Feeding an asynchronous button, UART line or signal from another clock domain directly into logic without a synchronizer.",
+          "Synchronising a multi-bit binary counter bit by bit across clock domains; the receiver can read a value that never existed.",
+          "Forgetting that a register file write only takes effect at the clock edge, so a read in the same cycle returns the old value unless the design bypasses it."
+        ],
+        "es": [
+          "Revisar solo setup y suponer que un reloj más lento arregla todo; una violación de hold falla a cualquier frecuencia.",
+          "Conectar un botón asíncrono, una línea UART o una señal de otro dominio de reloj directo a la lógica sin un sincronizador.",
+          "Sincronizar bit por bit un contador binario de varios bits entre dominios de reloj; el receptor puede leer un valor que nunca existió.",
+          "Olvidar que la escritura en un banco de registros solo ocurre en el flanco de reloj, así que una lectura en el mismo ciclo devuelve el valor viejo a menos que el diseño haga bypass."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the STA example, change the XOR delay to 120 ps and the AND2 to 40 ps; predict the new critical path before running, then check the minimum period.",
+          "Core: add a 3-stage pipeline (three paths with 380, 260 and 410 ps of logic) to the timing report, find fmax, then move 60 ps of logic from the slowest stage to the fastest and recompute.",
+          "Core: write a synchronizer simulation for a 4-bit counter crossing domains in binary and in Gray code, sampling each bit independently with a seeded random choice when it changes, and count impossible values seen by the receiver.",
+          "Core: extend the register file to two write ports and define what happens when both write the same register in one cycle; test it with a short sequence of operations.",
+          "Stretch: store the 7-segment decoder in 4-input LUTs (one LUT per segment) and print the seven INIT strings; then compute how many LUT4s an 8-input parity function needs with and without a carry-chain trick."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de STA cambia el retardo del XOR a 120 ps y el del AND2 a 40 ps; predice la nueva ruta crítica antes de ejecutar y luego comprueba el periodo mínimo.",
+          "Núcleo: agrega al reporte de tiempos un pipeline de 3 etapas (tres rutas con 380, 260 y 410 ps de lógica), encuentra fmax y luego mueve 60 ps de lógica de la etapa más lenta a la más rápida y recalcula.",
+          "Núcleo: escribe una simulación de sincronizador para un contador de 4 bits que cruza dominios en binario y en código Gray, muestreando cada bit de forma independiente con una elección aleatoria con semilla cuando cambia, y cuenta los valores imposibles que ve el receptor.",
+          "Núcleo: extiende el banco de registros a dos puertos de escritura y define qué pasa cuando ambos escriben el mismo registro en un ciclo; pruébalo con una secuencia corta de operaciones.",
+          "Reto: guarda el decodificador de 7 segmentos en LUT de 4 entradas (una LUT por segmento) e imprime las siete cadenas INIT; luego calcula cuántas LUT4 necesita una función de paridad de 8 entradas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a hold violation remain when you lower the clock frequency, while a setup violation goes away?",
+          "Positive skew (the capturing clock arrives later) helps setup but hurts hold. Explain both effects with the timeline of a single path.",
+          "Why does adding a second flip-flop to a synchronizer increase the MTBF by a factor like e^40 rather than by a factor of 2?",
+          "Why do DRAM chips read a whole row into a row buffer, and what does that imply for the speed of sequential versus random accesses?"
+        ],
+        "es": [
+          "¿Por qué una violación de hold sigue ahí cuando bajas la frecuencia de reloj, mientras que una violación de setup desaparece?",
+          "El desfase positivo (el reloj de captura llega más tarde) ayuda al setup pero perjudica al hold. Explica ambos efectos con la línea de tiempo de una sola ruta.",
+          "¿Por qué agregar un segundo flip-flop a un sincronizador aumenta el MTBF en un factor como e^40 y no en un factor de 2?",
+          "¿Por qué los chips DRAM leen una fila completa a un buffer de fila, y qué implica eso para la velocidad de los accesos secuenciales frente a los aleatorios?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Static Timing Analysis",
+            "es": "Análisis estático de tiempos"
+          },
+          "definition": {
+            "en": "Checking every path between registers using worst-case and best-case delays instead of simulating input values. The latest arrival (propagation delay tpd, plus clock-to-Q tpcq) must meet the setup time before the next edge; the earliest arrival (contamination delay tcd, plus tccq) must not violate the hold time after the current edge. Slack is the margin; negative slack is a violation.",
+            "es": "Revisar cada ruta entre registros usando retardos de peor y mejor caso en lugar de simular valores de entrada. La llegada más tardía (retardo de propagación tpd, más reloj a Q tpcq) debe cumplir el tiempo de setup antes del siguiente flanco; la llegada más temprana (retardo de contaminación tcd, más tccq) no debe violar el tiempo de hold después del flanco actual. La holgura (slack) es el margen; una holgura negativa es una violación."
+          }
+        },
+        {
+          "term": {
+            "en": "Clock Skew and Hold Time",
+            "es": "Desfase de reloj y tiempo de hold"
+          },
+          "definition": {
+            "en": "Skew is the difference in clock arrival time between two flip-flops. If the capturing flop's clock arrives later, setup gains that much time but hold loses it: the new data launched by the same edge can race through a short path before the capturing flop has finished sampling. Hold violations do not depend on the clock period and are fixed by adding delay to the short path.",
+            "es": "El desfase (skew) es la diferencia en el tiempo de llegada del reloj entre dos flip-flops. Si el reloj del flip-flop de captura llega más tarde, el setup gana ese tiempo pero el hold lo pierde: el dato nuevo lanzado por el mismo flanco puede atravesar una ruta corta antes de que el flip-flop de captura termine de muestrear. Las violaciones de hold no dependen del periodo de reloj y se corrigen agregando retardo a la ruta corta."
+          }
+        },
+        {
+          "term": {
+            "en": "Metastability and Synchronizers",
+            "es": "Metaestabilidad y sincronizadores"
+          },
+          "definition": {
+            "en": "When a flip-flop's input changes inside its setup/hold aperture, its output can hang between 0 and 1 for an unbounded time; the probability it is still unresolved after time t decays like exp(-t/tau). A synchronizer (usually two or three flip-flops in series) gives it a full clock period or more to resolve. MTBF = e^(t_res/tau) / (T0 · f_clk · f_data).",
+            "es": "Cuando la entrada de un flip-flop cambia dentro de su ventana de setup/hold, su salida puede quedar entre 0 y 1 por un tiempo no acotado; la probabilidad de que siga sin resolverse después de un tiempo t decae como exp(-t/tau). Un sincronizador (normalmente dos o tres flip-flops en serie) le da un periodo de reloj completo o más para resolverse. MTBF = e^(t_res/tau) / (T0 · f_clk · f_data)."
+          }
+        },
+        {
+          "term": {
+            "en": "Register Files and Memory Arrays",
+            "es": "Bancos de registros y arreglos de memoria"
+          },
+          "definition": {
+            "en": "A register file is a small, fast memory of flip-flops with independent read ports (multiplexers) and write ports (decoder plus enables). Larger memories are 2-D arrays: a row decoder activates one word line, every cell in the row drives its bit line, sense amplifiers read them and a column mux selects the word. SRAM cells are 6-transistor latches; DRAM cells are a transistor and a capacitor that must be refreshed.",
+            "es": "Un banco de registros es una memoria pequeña y rápida de flip-flops con puertos de lectura independientes (multiplexores) y puertos de escritura (decodificador más habilitaciones). Las memorias más grandes son arreglos 2-D: un decodificador de fila activa una línea de palabra, cada celda de la fila maneja su línea de bit, los amplificadores de sensado las leen y un multiplexor de columna elige la palabra. Las celdas SRAM son latches de 6 transistores; las celdas DRAM son un transistor y un capacitor que hay que refrescar."
+          }
+        },
+        {
+          "term": {
+            "en": "ROMs, PLAs and FPGA Look-Up Tables",
+            "es": "ROM, PLA y tablas de búsqueda de FPGA"
+          },
+          "definition": {
+            "en": "Programmable logic implements functions by storing them. A ROM with n address bits stores all 2^n output words of a truth table. A PLA has a programmable AND plane (product terms) and OR plane (sums), so it stores only the product terms needed and can share them between outputs. An FPGA look-up table (LUT) is a small 2^k-bit memory whose k address inputs are the logic inputs, configured by an INIT string.",
+            "es": "La lógica programable implementa funciones guardándolas. Una ROM con n bits de dirección guarda las 2^n palabras de salida de una tabla de verdad. Un PLA tiene un plano AND programable (términos producto) y un plano OR (sumas), así que guarda solo los términos producto necesarios y puede compartirlos entre salidas. Una tabla de búsqueda (LUT) de FPGA es una memoria pequeña de 2^k bits cuyas k entradas de dirección son las entradas lógicas, configurada con una cadena INIT."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Wikipedia: Static timing analysis",
+            "es": "Wikipedia: Análisis estático de tiempos (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Static_timing_analysis"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Metastability (electronics)",
+            "es": "Wikipedia: Metaestabilidad (electrónica)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Metastability_(electronics)"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Dynamic random-access memory",
+            "es": "Wikipedia: Memoria dinámica de acceso aleatorio"
+          },
+          "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Field-programmable gate array",
+            "es": "Wikipedia: Arreglo de compuertas programable en campo (FPGA)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Field-programmable_gate_array"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "tpcq = 50 ps, tsetup = 40 ps, and the slowest logic path is 265 ps. What is the minimum clock period with no skew?",
+            "es": "tpcq = 50 ps, tsetup = 40 ps y la ruta lógica más lenta es de 265 ps. ¿Cuál es el periodo de reloj mínimo sin desfase?"
+          },
+          "options": {
+            "en": [
+              "355 ps",
+              "315 ps",
+              "265 ps",
+              "305 ps"
+            ],
+            "es": [
+              "355 ps",
+              "315 ps",
+              "265 ps",
+              "305 ps"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tc ≥ tpcq + tpd + tsetup = 50 + 265 + 40 = 355 ps, which is the example's 2817 MHz. 315 ps is only the data arrival time; it forgets the setup requirement of the capturing flop.",
+            "es": "Tc ≥ tpcq + tpd + tsetup = 50 + 265 + 40 = 355 ps, que son los 2817 MHz del ejemplo. 315 ps es solo el tiempo de llegada del dato; olvida el requisito de setup del flip-flop de captura."
+          }
+        },
+        {
+          "question": {
+            "en": "Which quantity does the hold check use?",
+            "es": "¿Qué cantidad usa la comprobación de hold?"
+          },
+          "options": {
+            "en": [
+              "The setup time of the launching flop",
+              "The propagation (longest) delay plus tpcq",
+              "The clock period",
+              "The contamination (shortest) delay of the path plus tccq"
+            ],
+            "es": [
+              "El tiempo de setup del flip-flop que lanza",
+              "El retardo de propagación (el más largo) más tpcq",
+              "El periodo de reloj",
+              "El retardo de contaminación (el más corto) de la ruta más tccq"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Hold asks whether new data could arrive too soon after the edge, so it uses the earliest possible change: tccq + tcd ≥ thold (+ skew). The clock period does not appear, which is why slowing the clock never fixes hold.",
+            "es": "El hold pregunta si el dato nuevo podría llegar demasiado pronto después del flanco, así que usa el cambio más temprano posible: tccq + tcd ≥ thold (+ desfase). El periodo de reloj no aparece, por eso bajar el reloj nunca corrige el hold."
+          }
+        },
+        {
+          "question": {
+            "en": "A shift register has no logic between flops: tccq = 30 ps, thold = 25 ps. The capturing clock arrives 10 ps late. What happens?",
+            "es": "Un registro de corrimiento no tiene lógica entre flip-flops: tccq = 30 ps, thold = 25 ps. El reloj de captura llega 10 ps tarde. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Hold is violated by 5 ps; data can skip a stage",
+              "Setup is violated by 5 ps",
+              "Nothing; there is no logic to be slow",
+              "The circuit becomes metastable every cycle"
+            ],
+            "es": [
+              "Se viola el hold por 5 ps; el dato puede saltarse una etapa",
+              "Se viola el setup por 5 ps",
+              "Nada; no hay lógica que sea lenta",
+              "El circuito se vuelve metaestable en cada ciclo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Hold slack = tccq + tcd - (thold + skew) = 30 + 0 - 35 = -5 ps. The example's simulation shows the second flop catching the new value on the same edge. Adding at least 5 ps of buffer delay between the flops fixes it.",
+            "es": "Holgura de hold = tccq + tcd - (thold + desfase) = 30 + 0 - 35 = -5 ps. La simulación del ejemplo muestra al segundo flip-flop capturando el valor nuevo en el mismo flanco. Agregar al menos 5 ps de retardo con buffers entre los flip-flops lo corrige."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is a two-flop synchronizer so much safer than one flop?",
+            "es": "¿Por qué un sincronizador de dos flip-flops es mucho más seguro que uno solo?"
+          },
+          "options": {
+            "en": [
+              "The second flop filters out glitches with a capacitor",
+              "Two flops cannot both be metastable at the same time by definition",
+              "The first flop gets almost a whole clock period to resolve, and failure probability falls exponentially with that time",
+              "It halves the clock frequency"
+            ],
+            "es": [
+              "El segundo flip-flop filtra glitches con un capacitor",
+              "Por definición dos flip-flops no pueden estar metaestables a la vez",
+              "El primer flip-flop tiene casi un periodo de reloj completo para resolverse, y la probabilidad de falla cae exponencialmente con ese tiempo",
+              "Reduce a la mitad la frecuencia de reloj"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "MTBF grows like e^(t_res/tau). With tau = 25 ps, going from 140 ps to 940 ps of resolution time multiplies the MTBF by e^32 ≈ 10^14: from 180 microseconds to about 450 years in the example.",
+            "es": "El MTBF crece como e^(t_res/tau). Con tau = 25 ps, pasar de 140 ps a 940 ps de tiempo de resolución multiplica el MTBF por e^32 ≈ 10^14: de 180 microsegundos a unos 450 años en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3-bit counter crosses from one clock domain to another. Why send it in Gray code?",
+            "es": "Un contador de 3 bits cruza de un dominio de reloj a otro. ¿Por qué enviarlo en código Gray?"
+          },
+          "options": {
+            "en": [
+              "Binary counters cannot be synchronized at all",
+              "Gray code is shorter than binary",
+              "Gray code prevents metastability completely",
+              "Consecutive values differ in one bit, so a sample taken mid-change is either the old or the new value"
+            ],
+            "es": [
+              "Los contadores binarios no pueden sincronizarse de ninguna manera",
+              "El código Gray es más corto que el binario",
+              "El código Gray evita por completo la metaestabilidad",
+              "Los valores consecutivos difieren en un bit, así que una muestra tomada durante el cambio es el valor viejo o el nuevo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "In binary, 011 to 100 changes all three bits, and each may be sampled on either side of the edge, so the receiver can see any of 8 values. In Gray code only one bit changes, so the only possible readings are 3 and 4. Each bit still needs its synchronizer; Gray code makes the combination coherent.",
+            "es": "En binario, de 011 a 100 cambian los tres bits, y cada uno puede muestrearse de cualquier lado del flanco, así que el receptor puede ver cualquiera de 8 valores. En código Gray solo cambia un bit, así que las únicas lecturas posibles son 3 y 4. Cada bit sigue necesitando su sincronizador; el código Gray hace coherente la combinación."
+          }
+        },
+        {
+          "question": {
+            "en": "A register file is read and written to the same register in the same cycle, with no bypass. What does the read return?",
+            "es": "En un banco de registros se lee y se escribe el mismo registro en el mismo ciclo, sin bypass. ¿Qué devuelve la lectura?"
+          },
+          "options": {
+            "en": [
+              "The new value, because writes are instantaneous",
+              "The old value; the write happens at the clock edge",
+              "An undefined mix of both",
+              "Always zero"
+            ],
+            "es": [
+              "El valor nuevo, porque las escrituras son instantáneas",
+              "El valor viejo; la escritura ocurre en el flanco de reloj",
+              "Una mezcla indefinida de ambos",
+              "Siempre cero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Reads are combinational from the flip-flops' current contents; the new value is only captured at the next edge. Pipelined CPUs either write in the first half of the cycle and read in the second, or forward (bypass) the value being written, as the example's `bypass=True` does.",
+            "es": "Las lecturas son combinacionales a partir del contenido actual de los flip-flops; el valor nuevo solo se captura en el siguiente flanco. Las CPU segmentadas escriben en la primera mitad del ciclo y leen en la segunda, o reenvían (bypass) el valor que se está escribiendo, como hace `bypass=True` en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is DRAM read destructive, and how do chips cope?",
+            "es": "¿Por qué la lectura de DRAM es destructiva y cómo lo manejan los chips?"
+          },
+          "options": {
+            "en": [
+              "DRAM erases cells on purpose for security",
+              "The transistor burns out after each read",
+              "Reading shares the cell's tiny charge with the bit line, so the row is latched in a row buffer and written back",
+              "It is not destructive; only writes destroy data"
+            ],
+            "es": [
+              "La DRAM borra las celdas a propósito por seguridad",
+              "El transistor se quema después de cada lectura",
+              "Leer reparte la carga diminuta de la celda con la línea de bit, así que la fila se guarda en un buffer de fila y se vuelve a escribir",
+              "No es destructiva; solo las escrituras destruyen datos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A DRAM bit is a few femtofarads of charge; connecting it to the much larger bit line leaves only a small voltage change for the sense amplifier, and the cell's charge is gone. The sense amplifiers act as the row buffer and restore the row. Later reads to the same row are fast hits.",
+            "es": "Un bit de DRAM son unos pocos femtofaradios de carga; conectarlo a la línea de bit, mucho más grande, deja solo un pequeño cambio de voltaje para el amplificador de sensado, y la carga de la celda se pierde. Los amplificadores de sensado actúan como buffer de fila y restauran la fila. Las lecturas posteriores a la misma fila son aciertos rápidos."
+          }
+        },
+        {
+          "question": {
+            "en": "How many configuration bits does a 6-input FPGA LUT hold?",
+            "es": "¿Cuántos bits de configuración tiene una LUT de FPGA de 6 entradas?"
+          },
+          "options": {
+            "en": [
+              "64",
+              "6",
+              "36",
+              "12"
+            ],
+            "es": [
+              "64",
+              "6",
+              "36",
+              "12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A k-input LUT is a 2^k x 1 memory addressed by its inputs: 2^6 = 64 bits, one output value per input combination. That is why any 6-input function, however complex, costs exactly one LUT6.",
+            "es": "Una LUT de k entradas es una memoria de 2^k x 1 direccionada por sus entradas: 2^6 = 64 bits, un valor de salida por cada combinación de entradas. Por eso cualquier función de 6 entradas, por compleja que sea, cuesta exactamente una LUT6."
+          }
+        }
+      ]
+    },
+    "dl-hdl-design": {
+      "minutes": 135,
+      "prerequisites": [
+        "dl-fsm",
+        "dl-arithmetic-circuits",
+        "dl-timing-memory"
+      ],
+      "whyItMatters": {
+        "en": "Nobody draws gates for a modern chip. Hardware is written in a hardware description language (Verilog, SystemVerilog or VHDL), simulated, verified and then synthesised into gates or FPGA look-up tables. HDL looks like software but means something different: every line describes hardware that exists all the time and runs in parallel, and a small misunderstanding (a missing default that creates a latch, a blocking assignment in a clocked block, a truncated width) produces circuits that simulate one way and behave another. This module teaches the design method that sits on top of the earlier modules: describing combinational and sequential logic precisely, planning an algorithm as an ASM chart, splitting a design into a datapath that computes and a controller that sequences it, and proving it correct with a self-checking testbench, the part of the job that takes most of the time in industry. The capstone puts everything together into a small CPU that runs real programs and is checked against an instruction-level reference model.",
+        "es": "Nadie dibuja compuertas para un chip moderno. El hardware se escribe en un lenguaje de descripción de hardware (Verilog, SystemVerilog o VHDL), se simula, se verifica y luego se sintetiza en compuertas o en tablas de búsqueda de FPGA. Un HDL parece software pero significa otra cosa: cada línea describe hardware que existe todo el tiempo y funciona en paralelo, y un pequeño malentendido (un valor por defecto faltante que crea un latch, una asignación bloqueante en un bloque con reloj, un ancho truncado) produce circuitos que simulan de una forma y se comportan de otra. Este módulo enseña el método de diseño que se apoya en los módulos anteriores: describir con precisión lógica combinacional y secuencial, planear un algoritmo como carta ASM, dividir un diseño en un camino de datos que calcula y un controlador que lo secuencia, y demostrar que es correcto con un banco de pruebas autoverificable, la parte del trabajo que más tiempo consume en la industria. El proyecto final lo junta todo en una CPU pequeña que ejecuta programas reales y se compara con un modelo de referencia a nivel de instrucciones."
+      },
+      "objectives": {
+        "en": [
+          "Read and write combinational Verilog (`assign`, `always @*`, `case`, concatenation, reduction operators) and predict the effect of bit widths and missing defaults.",
+          "Model clocked Verilog with a two-phase evaluate/update kernel, and explain why non-blocking `<=` describes flip-flops while blocking `=` makes the result depend on statement order.",
+          "Draw an ASM chart with state boxes, decision boxes and conditional outputs, simulate it, and derive the controller's state table and control signals.",
+          "Partition a design into datapath and controller, define control words and status signals, and verify a GCD unit against a reference on every input pair in a range.",
+          "Write self-checking testbenches with a golden model, directed and seeded random stimulus and coverage counters, and use one to verify a multi-cycle CPU built from parts."
+        ],
+        "es": [
+          "Leer y escribir Verilog combinacional (`assign`, `always @*`, `case`, concatenación, operadores de reducción) y predecir el efecto de los anchos de bits y de los valores por defecto faltantes.",
+          "Modelar Verilog con reloj con un núcleo de evaluación y actualización en dos fases, y explicar por qué el `<=` no bloqueante describe flip-flops mientras que el `=` bloqueante hace que el resultado dependa del orden de las sentencias.",
+          "Dibujar una carta ASM con cajas de estado, cajas de decisión y salidas condicionales, simularla y deducir la tabla de estados y las señales de control del controlador.",
+          "Dividir un diseño en camino de datos y controlador, definir palabras de control y señales de estado, y verificar una unidad de MCD contra una referencia en cada par de entradas de un rango.",
+          "Escribir bancos de prueba autoverificables con un modelo de referencia, estímulos dirigidos y aleatorios con semilla y contadores de cobertura, y usar uno para verificar una CPU multiciclo construida por partes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Moore and Mealy FSMs, state tables and encoding (Finite State Machines)",
+          "Adders, overflow and register files (Arithmetic Circuits; Timing, Synchronization and Memory)",
+          "Python classes, dictionaries and functions as values"
+        ],
+        "es": [
+          "FSM de Moore y de Mealy, tablas de estados y codificación (Máquinas de estados finitos)",
+          "Sumadores, desbordamiento y bancos de registros (Circuitos aritméticos; Temporización, sincronización y memoria)",
+          "Clases, diccionarios y funciones como valores en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An HDL describes hardware, not steps: `assign` and `always @*` describe combinational logic that is always active, and every output must be assigned on every path or synthesis infers a latch.",
+          "In `always @(posedge clk)` use non-blocking `<=`: all right-hand sides are sampled before any register changes, exactly like flip-flops sharing a clock edge. Blocking `=` there makes behaviour depend on statement order.",
+          "An ASM chart is a flowchart with timing: each state box is one clock cycle, and all register transfers on the exit path happen together at the next edge. It maps directly onto a controller's state table.",
+          "Datapath plus controller: the datapath holds registers, functional units and muxes and reports status bits; the controller is an FSM that turns status into control words. Keeping them separate makes both easy to verify and change.",
+          "Verification compares the design with an independent golden model over directed, exhaustive or seeded random stimulus, and measures coverage, because a passing test that never reached the corner case proves nothing."
+        ],
+        "es": [
+          "Un HDL describe hardware, no pasos: `assign` y `always @*` describen lógica combinacional siempre activa, y cada salida debe asignarse en todos los caminos o la síntesis infiere un latch.",
+          "En `always @(posedge clk)` usa el `<=` no bloqueante: todos los lados derechos se muestrean antes de que cambie cualquier registro, igual que flip-flops que comparten un flanco de reloj. Con el `=` bloqueante el comportamiento depende del orden de las sentencias.",
+          "Una carta ASM es un diagrama de flujo con temporización: cada caja de estado es un ciclo de reloj, y todas las transferencias de registros del camino de salida ocurren juntas en el siguiente flanco. Se traduce directamente a la tabla de estados de un controlador.",
+          "Camino de datos más controlador: el camino de datos tiene registros, unidades funcionales y multiplexores e informa bits de estado; el controlador es una FSM que convierte el estado en palabras de control. Mantenerlos separados facilita verificar y cambiar ambos.",
+          "La verificación compara el diseño con un modelo de referencia independiente sobre estímulos dirigidos, exhaustivos o aleatorios con semilla, y mide la cobertura, porque una prueba que pasa sin haber llegado al caso límite no demuestra nada."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Leaving an output unassigned in some branch of an `always @*` block (no `default`, `if` without `else`), which silently infers a latch.",
+          "Using blocking `=` inside clocked blocks, so a chain of registers collapses into one and simulation no longer matches the synthesised hardware.",
+          "Letting the result of an expression be truncated to a narrow target, such as a 4-bit sum that drops its carry, or comparing values of different signedness.",
+          "Writing the testbench's expected values with the same (possibly wrong) logic as the design, or never checking coverage, so bugs in rare cases pass unnoticed."
+        ],
+        "es": [
+          "Dejar una salida sin asignar en alguna rama de un bloque `always @*` (sin `default`, un `if` sin `else`), lo que infiere un latch sin avisar.",
+          "Usar el `=` bloqueante dentro de bloques con reloj, de modo que una cadena de registros se colapsa en uno y la simulación ya no coincide con el hardware sintetizado.",
+          "Dejar que el resultado de una expresión se trunque a un destino angosto, como una suma de 4 bits que pierde su acarreo, o comparar valores con distinto signo.",
+          "Escribir los valores esperados del banco de pruebas con la misma lógica (posiblemente equivocada) que el diseño, o no revisar nunca la cobertura, de modo que los errores en casos raros pasan sin ser vistos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write Verilog and a Python model for an 8-bit comparator with outputs `lt`, `eq`, `gt` (with `default` assignments) and check it on all 65 536 input pairs.",
+          "Core: rewrite the 3-stage shift register with blocking assignments in reversed order and explain why it now matches the non-blocking version; then explain why relying on that is still bad style.",
+          "Core: draw the ASM chart of a shift-and-add multiplier (registers A, B, P and a counter), simulate it in the same style as the ones counter, and verify every 4-bit x 4-bit product.",
+          "Core: add an 'ADDI' and a 'JN' (jump if negative) instruction to the CPU, update the controller and the reference model, and write a program that computes the absolute value of a number in memory.",
+          "Stretch: write a coverage-driven testbench for the CPU that generates random programs with a seeded `random.Random`, compares the CPU with the reference model, and reports how often each opcode was executed."
+        ],
+        "es": [
+          "Calentamiento: escribe en Verilog y como modelo en Python un comparador de 8 bits con salidas `lt`, `eq`, `gt` (con asignaciones `default`) y compruébalo en los 65 536 pares de entradas.",
+          "Núcleo: reescribe el registro de corrimiento de 3 etapas con asignaciones bloqueantes en orden inverso y explica por qué ahora coincide con la versión no bloqueante; luego explica por qué depender de eso sigue siendo mal estilo.",
+          "Núcleo: dibuja la carta ASM de un multiplicador por desplazamiento y suma (registros A, B, P y un contador), simúlala con el mismo estilo que el contador de unos y verifica cada producto de 4 bits x 4 bits.",
+          "Núcleo: agrega a la CPU las instrucciones 'ADDI' y 'JN' (salta si es negativo), actualiza el controlador y el modelo de referencia, y escribe un programa que calcule el valor absoluto de un número en memoria.",
+          "Reto: escribe un banco de pruebas guiado por cobertura para la CPU que genere programas aleatorios con un `random.Random` con semilla, compare la CPU con el modelo de referencia e informe cuántas veces se ejecutó cada código de operación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a missing `default` in an `always @*` case statement create a latch, even though the designer only wanted combinational logic?",
+          "Three registers are updated with blocking assignments `q1 = d; q2 = q1; q3 = q2;` in a clocked block. What hardware does this describe, and how does the non-blocking version differ?",
+          "In the GCD unit, what is the advantage of having the controller see only the status bits `eq` and `lt` instead of the full register values?",
+          "The FIFO testbench passed its directed test on the buggy design. What does that teach about testing, and what in the testbench revealed the gap?"
+        ],
+        "es": [
+          "¿Por qué un `default` faltante en un `case` dentro de `always @*` crea un latch, aunque el diseñador solo quería lógica combinacional?",
+          "Tres registros se actualizan con asignaciones bloqueantes `q1 = d; q2 = q1; q3 = q2;` en un bloque con reloj. ¿Qué hardware describe esto y en qué se diferencia la versión no bloqueante?",
+          "En la unidad de MCD, ¿qué ventaja tiene que el controlador vea solo los bits de estado `eq` y `lt` en lugar de los valores completos de los registros?",
+          "El banco de pruebas de la FIFO pasó su prueba dirigida con el diseño defectuoso. ¿Qué enseña eso sobre las pruebas y qué parte del banco de pruebas reveló el hueco?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Combinational Verilog",
+            "es": "Verilog combinacional"
+          },
+          "definition": {
+            "en": "Verilog that describes logic without memory: continuous `assign` statements and `always @*` blocks whose outputs are recomputed whenever an input changes. Every variable assigned in an `always @*` block must be assigned on every path (a `default` or an initial assignment), and expression results take the width of their target, so extra bits are silently dropped.",
+            "es": "Verilog que describe lógica sin memoria: sentencias `assign` continuas y bloques `always @*` cuyas salidas se recalculan cada vez que cambia una entrada. Cada variable asignada en un bloque `always @*` debe asignarse en todos los caminos (un `default` o una asignación inicial), y el resultado de una expresión toma el ancho de su destino, así que los bits sobrantes se pierden sin aviso."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequential Verilog and Non-Blocking Assignment",
+            "es": "Verilog secuencial y asignación no bloqueante"
+          },
+          "definition": {
+            "en": "Clocked logic is written in `always @(posedge clk)` blocks. The non-blocking assignment `q <= d` schedules the update: all right-hand sides in the time step are evaluated first, then all registers change together, which is how flip-flops on one clock behave. The blocking `=` updates immediately, so later statements see new values and the order of statements changes the circuit.",
+            "es": "La lógica con reloj se escribe en bloques `always @(posedge clk)`. La asignación no bloqueante `q <= d` programa la actualización: primero se evalúan todos los lados derechos del paso de tiempo y luego todos los registros cambian juntos, que es como se comportan los flip-flops con un mismo reloj. El `=` bloqueante actualiza de inmediato, así que las sentencias posteriores ven valores nuevos y el orden de las sentencias cambia el circuito."
+          }
+        },
+        {
+          "term": {
+            "en": "ASM Charts",
+            "es": "Cartas ASM"
+          },
+          "definition": {
+            "en": "An algorithmic state machine chart describes a sequential algorithm with timing. Rectangular state boxes are clock cycles and list Moore outputs, diamonds test inputs or status bits, and oval conditional boxes list Mealy outputs or register transfers on a particular exit path. All transfers on the chosen path happen at the same clock edge, using values from before the edge.",
+            "es": "Una carta de máquina de estados algorítmica (ASM) describe un algoritmo secuencial con temporización. Las cajas de estado rectangulares son ciclos de reloj y listan salidas de Moore, los rombos prueban entradas o bits de estado, y las cajas condicionales ovaladas listan salidas de Mealy o transferencias de registros en un camino de salida particular. Todas las transferencias del camino elegido ocurren en el mismo flanco de reloj, con los valores de antes del flanco."
+          }
+        },
+        {
+          "term": {
+            "en": "Datapath and Controller Design",
+            "es": "Diseño de camino de datos y controlador"
+          },
+          "definition": {
+            "en": "A design style that splits a digital system into a datapath (registers, ALUs, comparators, multiplexers and buses that hold and transform data) and a controller (an FSM). The datapath sends status signals such as `eq` or `zero` to the controller, and the controller sends control signals (load enables, mux selects, ALU operations) back each cycle; together the control signals of one state form a control word.",
+            "es": "Un estilo de diseño que divide un sistema digital en un camino de datos (registros, ALU, comparadores, multiplexores y buses que guardan y transforman datos) y un controlador (una FSM). El camino de datos envía señales de estado como `eq` o `zero` al controlador, y el controlador devuelve señales de control (habilitaciones de carga, selecciones de multiplexor, operaciones de la ALU) en cada ciclo; juntas, las señales de control de un estado forman una palabra de control."
+          }
+        },
+        {
+          "term": {
+            "en": "Testbenches and Verification",
+            "es": "Bancos de prueba y verificación"
+          },
+          "definition": {
+            "en": "A testbench is code that drives a design under test (DUT) and checks its outputs. A self-checking testbench compares every output with a golden reference model, using directed tests for known corner cases, exhaustive tests when the input space is small, and seeded random stimulus otherwise; coverage counters record which situations were actually exercised.",
+            "es": "Un banco de pruebas (testbench) es código que maneja un diseño bajo prueba (DUT) y comprueba sus salidas. Un banco de pruebas autoverificable compara cada salida con un modelo de referencia, usando pruebas dirigidas para casos límite conocidos, pruebas exhaustivas cuando el espacio de entradas es pequeño y estímulos aleatorios con semilla en otro caso; los contadores de cobertura registran qué situaciones se ejercitaron realmente."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "HDLBits: interactive Verilog exercises",
+            "es": "HDLBits: ejercicios interactivos de Verilog (en inglés)"
+          },
+          "url": "https://hdlbits.01xz.net/wiki/Main_Page"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Algorithmic state machine",
+            "es": "Wikipedia: Máquina de estados algorítmica (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Algorithmic_state_machine"
+        },
+        {
+          "label": {
+            "en": "Icarus Verilog documentation (a free Verilog simulator)",
+            "es": "Documentación de Icarus Verilog (un simulador de Verilog gratuito, en inglés)"
+          },
+          "url": "https://steveicarus.github.io/iverilog/"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris Project 5: Computer Architecture",
+            "es": "Nand2Tetris Proyecto 5: Arquitectura de computadoras (en inglés)"
+          },
+          "url": "https://www.nand2tetris.org/project05"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the 4-bit result of `wire [3:0] s = 4'b1100 + 4'b0110;`?",
+            "es": "¿Cuál es el resultado de 4 bits de `wire [3:0] s = 4'b1100 + 4'b0110;`?"
+          },
+          "options": {
+            "en": [
+              "5'b10010",
+              "4'b0010",
+              "4'b1111",
+              "4'b1010"
+            ],
+            "es": [
+              "5'b10010",
+              "4'b0010",
+              "4'b1111",
+              "4'b1010"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "12 + 6 = 18 = 10010 in binary, but the target is 4 bits wide, so the carry is dropped and s = 0010. Verilog does not warn; declare s as [4:0] if you need the carry.",
+            "es": "12 + 6 = 18 = 10010 en binario, pero el destino tiene 4 bits, así que el acarreo se pierde y s = 0010. Verilog no avisa; declara s como [4:0] si necesitas el acarreo."
+          }
+        },
+        {
+          "question": {
+            "en": "An `always @*` block assigns y when sel is 0 or 1 but not when sel is 2 or 3. What does synthesis build?",
+            "es": "Un bloque `always @*` asigna y cuando sel es 0 o 1 pero no cuando sel es 2 o 3. ¿Qué construye la síntesis?"
+          },
+          "options": {
+            "en": [
+              "A flip-flop clocked by sel",
+              "A plain multiplexer with y = 0 for the missing cases",
+              "A latch, because y must keep its old value for sel = 2 or 3",
+              "Nothing; the block is rejected"
+            ],
+            "es": [
+              "Un flip-flop con sel como reloj",
+              "Un multiplexor simple con y = 0 en los casos faltantes",
+              "Un latch, porque y debe conservar su valor anterior cuando sel = 2 o 3",
+              "Nada; el bloque se rechaza"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Verilog semantics say an unassigned variable keeps its value, and keeping a value requires memory. The example's 'default missing' run shows y depending on the past. Adding `y = 0;` at the top of the block (or a `default`) makes it purely combinational.",
+            "es": "La semántica de Verilog dice que una variable no asignada conserva su valor, y conservar un valor requiere memoria. La corrida 'default missing' del ejemplo muestra a y dependiendo del pasado. Agregar `y = 0;` al inicio del bloque (o un `default`) la vuelve puramente combinacional."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside `always @(posedge clk)`, `a <= b; b <= a;` runs at an edge with a = 5, b = 9. What are a and b afterwards?",
+            "es": "Dentro de `always @(posedge clk)`, `a <= b; b <= a;` se ejecuta en un flanco con a = 5, b = 9. ¿Cuánto valen a y b después?"
+          },
+          "options": {
+            "en": [
+              "a = 9, b = 5 (they swap)",
+              "a = 9, b = 9",
+              "a = 5, b = 5",
+              "a = 5, b = 9 (nothing changes)"
+            ],
+            "es": [
+              "a = 9, b = 5 (se intercambian)",
+              "a = 9, b = 9",
+              "a = 5, b = 5",
+              "a = 5, b = 9 (nada cambia)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Non-blocking assignments sample both right-hand sides (9 and 5) before updating, exactly like two flip-flops wired crosswise. With blocking `=`, a becomes 9 first and then b copies the new a, giving 9 and 9.",
+            "es": "Las asignaciones no bloqueantes muestrean ambos lados derechos (9 y 5) antes de actualizar, igual que dos flip-flops conectados en cruz. Con el `=` bloqueante, a pasa a 9 primero y luego b copia el nuevo a, quedando 9 y 9."
+          }
+        },
+        {
+          "question": {
+            "en": "In an ASM chart, when do the register transfers in a conditional (oval) box take effect?",
+            "es": "En una carta ASM, ¿cuándo toman efecto las transferencias de registros de una caja condicional (ovalada)?"
+          },
+          "options": {
+            "en": [
+              "Only when the chart reaches a state box with no outputs",
+              "Immediately, before the next decision box is evaluated",
+              "One cycle after the next state is entered",
+              "At the clock edge that leaves the current state, together with every other transfer on that path"
+            ],
+            "es": [
+              "Solo cuando la carta llega a una caja de estado sin salidas",
+              "De inmediato, antes de evaluar la siguiente caja de decisión",
+              "Un ciclo después de entrar al siguiente estado",
+              "En el flanco de reloj que sale del estado actual, junto con todas las demás transferencias de ese camino"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A state box plus the decisions and conditional boxes hanging below it form one ASM block, which is one clock cycle. Decisions use the current register values; all transfers on the chosen path happen together at the next edge. That is why the ones counter can test A[0] and shift A in the same cycle.",
+            "es": "Una caja de estado más las decisiones y cajas condicionales que cuelgan de ella forman un bloque ASM, que es un ciclo de reloj. Las decisiones usan los valores actuales de los registros; todas las transferencias del camino elegido ocurren juntas en el siguiente flanco. Por eso el contador de unos puede probar A[0] y desplazar A en el mismo ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a datapath-plus-controller design, which signals go from the datapath to the controller?",
+            "es": "En un diseño de camino de datos más controlador, ¿qué señales van del camino de datos al controlador?"
+          },
+          "options": {
+            "en": [
+              "Load enables and mux selects",
+              "Status signals such as eq, lt or zero",
+              "The clock",
+              "The full contents of every register"
+            ],
+            "es": [
+              "Habilitaciones de carga y selecciones de multiplexor",
+              "Señales de estado como eq, lt o zero",
+              "El reloj",
+              "El contenido completo de cada registro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The controller only needs to know the conditions that affect the next step, so the datapath summarises its state in a few status bits. Load enables, mux selects and ALU operations flow the other way, as the control word of the current state.",
+            "es": "El controlador solo necesita conocer las condiciones que afectan el siguiente paso, así que el camino de datos resume su estado en unos pocos bits de estado. Las habilitaciones de carga, las selecciones de multiplexor y las operaciones de la ALU van en sentido contrario, como palabra de control del estado actual."
+          }
+        },
+        {
+          "question": {
+            "en": "The GCD unit (repeated subtraction) needs 41 cycles for gcd(1, 40). What would most reduce the worst case?",
+            "es": "La unidad de MCD (resta repetida) necesita 41 ciclos para mcd(1, 40). ¿Qué reduciría más el peor caso?"
+          },
+          "options": {
+            "en": [
+              "Adding more states to the controller",
+              "Replacing repeated subtraction by a remainder step (a divider) or the binary GCD algorithm",
+              "Using one-hot state encoding",
+              "Raising the number of bits in the registers"
+            ],
+            "es": [
+              "Agregar más estados al controlador",
+              "Reemplazar la resta repetida por un paso de residuo (un divisor) o por el algoritmo binario del MCD",
+              "Usar codificación de estados one-hot",
+              "Aumentar el número de bits de los registros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The cycle count is set by the algorithm in the datapath: repeated subtraction takes up to max(a, b) steps. A remainder unit makes it logarithmic, and binary GCD uses only shifts and subtraction. State encoding changes the controller's logic, not the number of iterations.",
+            "es": "El número de ciclos lo fija el algoritmo del camino de datos: la resta repetida tarda hasta max(a, b) pasos. Una unidad de residuo lo vuelve logarítmico, y el MCD binario usa solo desplazamientos y restas. La codificación de estados cambia la lógica del controlador, no el número de iteraciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a good testbench use a seeded random generator such as `random.Random(7)` or a fixed `$random` seed?",
+            "es": "¿Por qué un buen banco de pruebas usa un generador aleatorio con semilla como `random.Random(7)` o una semilla fija de `$random`?"
+          },
+          "options": {
+            "en": [
+              "To make the design run faster",
+              "Because unseeded random numbers are not random",
+              "So a failing run can be reproduced exactly while still exploring many unplanned input sequences",
+              "Seeds are required by the Verilog standard"
+            ],
+            "es": [
+              "Para que el diseño corra más rápido",
+              "Porque los números aleatorios sin semilla no son aleatorios",
+              "Para poder reproducir exactamente una corrida que falla y aun así explorar muchas secuencias de entrada no planeadas",
+              "El estándar de Verilog exige semillas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Random stimulus finds bugs nobody thought to test (it filled the FIFO 19 times), but a bug you cannot reproduce cannot be debugged. With a fixed seed, the failing cycle number is the same on every run and on every machine; changing the seed explores new sequences.",
+            "es": "Los estímulos aleatorios encuentran errores que a nadie se le ocurrió probar (llenaron la FIFO 19 veces), pero un error que no se puede reproducir no se puede depurar. Con una semilla fija, el número de ciclo que falla es el mismo en cada corrida y en cada máquina; cambiar la semilla explora secuencias nuevas."
+          }
+        },
+        {
+          "question": {
+            "en": "The capstone CPU takes 4 cycles for LDA but 3 for LDI. Why?",
+            "es": "La CPU del proyecto final tarda 4 ciclos en LDA pero 3 en LDI. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "LDA must first put its address into MAR and only then read memory into ACC; LDI takes its value straight from the instruction register",
+              "LDA is a longer instruction word",
+              "The controller is slower for even opcodes",
+              "LDI skips the fetch"
+            ],
+            "es": [
+              "LDA primero debe poner su dirección en MAR y solo después leer la memoria hacia ACC; LDI toma su valor directo del registro de instrucción",
+              "LDA es una palabra de instrucción más larga",
+              "El controlador es más lento con códigos de operación pares",
+              "LDI se salta la búsqueda"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every instruction spends two cycles on fetch (MAR <- PC, then IR <- RAM and PC + 1). With one shared bus and one memory port, a memory operand needs another cycle to load MAR before the data can move. That is why the multiply program averages a CPI of 3.74.",
+            "es": "Cada instrucción gasta dos ciclos en la búsqueda (MAR <- PC, luego IR <- RAM y PC + 1). Con un solo bus compartido y un solo puerto de memoria, un operando en memoria necesita otro ciclo para cargar MAR antes de que el dato pueda moverse. Por eso el programa de multiplicación promedia un CPI de 3.74."
           }
         }
       ]

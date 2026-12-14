@@ -450,9 +450,9 @@ const ROUTE_PAGES = [
         route: '/digital-logic',
         filename: 'digital-logic.html',
         title: 'Digital Logic Design | CS Course Atlas',
-        description: 'Learn digital logic design with a gate-level Python simulator: logic gates and truth tables, Boolean algebra and De Morgan, sum of products, Karnaugh maps, NAND-only circuits, multiplexers and decoders, ripple-carry adders and two\'s-complement subtraction, comparators and ALUs, propagation delay and critical paths, hazards, latches, flip-flops, registers, shift registers, counters, setup and hold timing, Moore and Mealy state machines, sequence detectors, state encoding, Verilog and FPGAs.',
+        description: 'Learn digital logic design with gate-level and RTL Python simulators: Boolean algebra, Karnaugh maps, NAND-only circuits, multiplexers, adders, ALUs, latches, flip-flops, counters, Moore and Mealy state machines, then Quine-McCluskey minimisation, Petrick\'s method and hazards, carry-lookahead and prefix adders, Booth multipliers, dividers, fixed and floating point, static timing analysis, clock skew, metastability and synchronizers, register files, SRAM, DRAM and FPGA LUTs, Verilog, ASM charts, datapath and controller design, testbenches and a small CPU.',
         heading: 'Digital Logic Design',
-        lead: 'From gates and Boolean algebra to flip-flops and state machines.',
+        lead: 'From gates and Boolean algebra to timing, memory and a CPU of your own.',
         moduleCategory: 'digital-logic'
     },
     {

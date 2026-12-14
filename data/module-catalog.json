@@ -321,6 +321,10 @@
   "dl-combinational",
   "dl-sequential",
   "dl-fsm",
+  "dl-minimization",
+  "dl-arithmetic-circuits",
+  "dl-timing-memory",
+  "dl-hdl-design",
   "ood-modelling",
   "ood-principles",
   "ood-patterns",
@@ -661,6 +665,10 @@
   "dl-combinational": "digital-logic",
   "dl-sequential": "digital-logic",
   "dl-fsm": "digital-logic",
+  "dl-minimization": "digital-logic",
+  "dl-arithmetic-circuits": "digital-logic",
+  "dl-timing-memory": "digital-logic",
+  "dl-hdl-design": "digital-logic",
   "ood-modelling": "oop-design",
   "ood-principles": "oop-design",
   "ood-patterns": "oop-design",
@@ -5212,6 +5220,74 @@
    "es": {
     "title": "Máquinas de estados finitos y diseño",
     "description": "Controladores como máquinas de estados finitos: salidas de Moore contra Mealy, diseñar una FSM a partir de un enunciado (diagrama de estados, tabla de estados, lógica de siguiente estado), detectores de secuencias con traslape, codificación de estados binaria contra one-hot, y el camino de una FSM al hardware con Verilog y tablas de búsqueda de FPGA, todo simulado en Python."
+   }
+  },
+  {
+   "id": "dl-minimization",
+   "title": "Logic Minimization and Hazards",
+   "description": "Minimisation the way tools do it: don't-care conditions and five-variable Karnaugh maps, the Quine-McCluskey tabulation method, prime implicant charts with essential primes and Petrick's method for cyclic cores, finding and removing static hazards with consensus terms, and multi-level logic with factoring, shared sub-expressions and bubble pushing to NAND gates, all programmed and verified exhaustively in Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Don't-Cares and Five-Variable Maps",
+    "Quine-McCluskey Tabulation",
+    "Prime Implicant Charts and Petrick's Method",
+    "Hazard-Free Design",
+    "Multi-Level Logic and Bubble Pushing"
+   ],
+   "es": {
+    "title": "Minimización lógica y riesgos",
+    "description": "La minimización como la hacen las herramientas: condiciones de indiferencia (don't-cares) y mapas de Karnaugh de cinco variables, el método tabular de Quine-McCluskey, tablas de implicantes primos con primos esenciales y el método de Petrick para núcleos cíclicos, cómo encontrar y eliminar riesgos estáticos con términos de consenso, y lógica multinivel con factorización, subexpresiones compartidas y empuje de burbujas hacia compuertas NAND, todo programado y verificado exhaustivamente en Python."
+   }
+  },
+  {
+   "id": "dl-arithmetic-circuits",
+   "title": "Arithmetic Circuits",
+   "description": "How hardware computes fast: carry-lookahead adders with generate and propagate signals, carry-select and Kogge-Stone prefix adders compared by gate count and delay, signed overflow, array multipliers and radix-2 and radix-4 Booth recoding, restoring and non-restoring division, and fixed-point and floating-point arithmetic built from integer operations, ending with a multiply-accumulate unit for a digital filter.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Carry-Lookahead Adders",
+    "Carry-Select and Prefix Adders",
+    "Multipliers and Booth's Algorithm",
+    "Division in Hardware",
+    "Fixed and Floating Point"
+   ],
+   "es": {
+    "title": "Circuitos aritméticos",
+    "description": "Cómo calcula rápido el hardware: sumadores con acarreo anticipado (carry-lookahead) con señales de generación y propagación, sumadores de selección de acarreo y de prefijos Kogge-Stone comparados por número de compuertas y retardo, desbordamiento con signo, multiplicadores en arreglo y recodificación de Booth de base 2 y base 4, división con y sin restauración, y aritmética de punto fijo y punto flotante construida con operaciones enteras, terminando con una unidad de multiplicación y acumulación para un filtro digital."
+   }
+  },
+  {
+   "id": "dl-timing-memory",
+   "title": "Timing, Synchronization and Memory",
+   "description": "What makes a synchronous design work at speed and remember data: static timing analysis with propagation and contamination delays, setup and hold slack under clock skew, metastability, MTBF and multi-flop synchronizers with Gray-coded crossings, register files with read and write ports, SRAM and DRAM array organisation with row buffers and refresh, and programmable logic from ROMs and PLAs to FPGA look-up tables.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Static Timing Analysis",
+    "Clock Skew and Hold Time",
+    "Metastability and Synchronizers",
+    "Register Files and Memory Arrays",
+    "ROMs, PLAs and FPGA Look-Up Tables"
+   ],
+   "es": {
+    "title": "Temporización, sincronización y memoria",
+    "description": "Lo que hace que un diseño síncrono funcione a velocidad y recuerde datos: análisis estático de tiempos con retardos de propagación y de contaminación, holgura de setup y hold con desfase de reloj, metaestabilidad, MTBF y sincronizadores de varios flip-flops con cruces en código Gray, bancos de registros con puertos de lectura y escritura, organización de arreglos SRAM y DRAM con buffers de fila y refresco, y lógica programable desde ROM y PLA hasta las tablas de búsqueda de las FPGA."
+   }
+  },
+  {
+   "id": "dl-hdl-design",
+   "title": "HDL and Digital System Design",
+   "description": "Designing complete digital systems the way engineers do: combinational Verilog with bit widths, concatenation and latch-free always blocks, clocked Verilog and why non-blocking assignment models flip-flops, ASM charts turned into controllers, datapath-plus-controller design of a GCD unit, self-checking testbenches with golden models, seeded random stimulus and coverage, and a capstone multi-cycle CPU built from registers, an ALU, memory and a control FSM.",
+   "difficulty": "advanced",
+   "topics": [
+    "Combinational Verilog",
+    "Sequential Verilog and Non-Blocking Assignment",
+    "ASM Charts",
+    "Datapath and Controller Design",
+    "Testbenches and Verification"
+   ],
+   "es": {
+    "title": "HDL y diseño de sistemas digitales",
+    "description": "Diseñar sistemas digitales completos como lo hacen los ingenieros: Verilog combinacional con anchos de bits, concatenación y bloques always sin latches, Verilog con reloj y por qué la asignación no bloqueante modela flip-flops, cartas ASM convertidas en controladores, diseño de una unidad de MCD como camino de datos más controlador, bancos de prueba autoverificables con modelos de referencia, estímulos aleatorios con semilla y cobertura, y como proyecto final una CPU multiciclo construida con registros, una ALU, memoria y una FSM de control."
    }
   },
   {
