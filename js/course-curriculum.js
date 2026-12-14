@@ -1850,6 +1850,28 @@ window.COURSE_CURRICULUM = {
           "eth-ai-fairness",
           "eth-society"
         ]
+      },
+      {
+        "id": "eth-practice-unit",
+        "title": {
+          "en": "Professional Practice and Data Governance",
+          "es": "Práctica profesional y gobernanza de datos"
+        },
+        "modules": [
+          "eth-professional-responsibility",
+          "eth-data-governance"
+        ]
+      },
+      {
+        "id": "eth-accountability-unit",
+        "title": {
+          "en": "Accountability and Society at Scale",
+          "es": "Rendición de cuentas y sociedad a gran escala"
+        },
+        "modules": [
+          "eth-algorithmic-accountability",
+          "eth-tech-and-society"
+        ]
       }
     ],
     "numerical-computing": [
@@ -103315,12 +103337,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: pick a recent app update you disliked and list three stakeholders it affected, one of them indirect.",
           "Core: extend the frameworks example with a fourth option for the case and check whether the four lenses now agree.",
           "Core: write `risk_table(harms)` that prints each harm with severity, likelihood and their product, sorted from highest risk.",
+          "Core: add a care-ethics lens to the frameworks example that scores each option by its effect on the most vulnerable stakeholder only, and check whether the recommendation changes.",
           "Stretch: apply the decision process from the main program to a case of your own (for example, a school app that tracks attendance by phone location) and write a one-paragraph justification."
         ],
         "es": [
           "Calentamiento: elige una actualización reciente de una app que no te gustó y anota tres partes interesadas afectadas, una de ellas indirecta.",
           "Núcleo: amplía el ejemplo de los marcos con una cuarta opción para el caso y revisa si ahora los cuatro lentes coinciden.",
           "Núcleo: escribe `risk_table(harms)` que imprima cada daño con su gravedad, su probabilidad y su producto, ordenados del mayor riesgo al menor.",
+          "Núcleo: agrega al ejemplo de marcos éticos un enfoque de ética del cuidado que puntúe cada opción solo por su efecto en la parte interesada más vulnerable, y comprueba si cambia la recomendación.",
           "Extensión: aplica el proceso de decisión del programa principal a un caso propio (por ejemplo, una app escolar que registra la asistencia por la ubicación del teléfono) y escribe un párrafo que justifique la decisión."
         ]
       },
@@ -103328,12 +103352,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "The Therac-25 accidents are often summarised as \"a software bug\". Why is that summary incomplete?",
           "Give one reason a consequentialist and a deontologist might disagree about shipping a feature that collects contacts without asking.",
-          "Why does the decision process in this module treat a rights violation as a veto instead of just a large negative score?"
+          "Why does the decision process in this module treat a rights violation as a veto instead of just a large negative score?",
+          "Two engineers apply the same framework to the same case and still disagree. Give two reasons this can happen."
         ],
         "es": [
           "Los accidentes del Therac-25 suelen resumirse como \"un error de software\". ¿Por qué ese resumen es incompleto?",
           "Da una razón por la que un consecuencialista y un deontólogo podrían discrepar sobre lanzar una función que recopila contactos sin preguntar.",
-          "¿Por qué el proceso de decisión de este módulo trata una violación de derechos como un veto y no solo como un puntaje muy negativo?"
+          "¿Por qué el proceso de decisión de este módulo trata una violación de derechos como un veto y no solo como un puntaje muy negativo?",
+          "Dos ingenieras aplican el mismo marco al mismo caso y aun así no están de acuerdo. Da dos razones por las que puede pasar."
         ]
       },
       "definitions": [
@@ -103568,6 +103594,56 @@ window.COURSE_CURRICULUM = {
             "en": "Good decisions often come from widening the option set. A third option frequently keeps most of the benefit with far less harm, and the process then records why it was chosen.",
             "es": "Las buenas decisiones muchas veces salen de ampliar el conjunto de opciones. Una tercera opción con frecuencia conserva casi todo el beneficio con mucho menos daño, y luego el proceso registra por qué se eligió."
           }
+        },
+        {
+          "question": {
+            "en": "Which question best expresses virtue ethics when you evaluate a design decision?",
+            "es": "¿Qué pregunta expresa mejor la ética de la virtud cuando evalúas una decisión de diseño?"
+          },
+          "options": {
+            "en": [
+              "Which option produces the greatest total well-being?",
+              "What would an honest, fair and caring professional do here, and what would doing it make of me?",
+              "Which rule would I accept as a universal law?",
+              "Which option would the parties agree to behind a veil of ignorance?"
+            ],
+            "es": [
+              "¿Qué opción produce el mayor bienestar total?",
+              "¿Qué haría aquí una persona profesional honesta, justa y cuidadosa, y en qué me convertiría hacerlo?",
+              "¿Qué regla aceptaría como ley universal?",
+              "¿Qué opción aceptarían las partes detrás de un velo de ignorancia?"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Virtue ethics, rooted in Aristotle, focuses on character and the habits a choice builds. The other options describe utilitarianism, Kant's categorical imperative and Rawls's contractualism.",
+            "es": "La ética de la virtud, con raíces en Aristóteles, se centra en el carácter y en los hábitos que construye una elección. Las otras opciones describen el utilitarismo, el imperativo categórico de Kant y el contractualismo de Rawls."
+          }
+        },
+        {
+          "question": {
+            "en": "What did the software in the Volkswagen diesel case (revealed in 2015) do?",
+            "es": "¿Qué hacía el software del caso de los diésel de Volkswagen (revelado en 2015)?"
+          },
+          "options": {
+            "en": [
+              "It leaked drivers' location data to advertisers",
+              "It crashed the car's brakes under heavy load",
+              "It detected emissions test conditions and ran the full emissions controls only during the test",
+              "It disabled airbags to save fuel"
+            ],
+            "es": [
+              "Filtraba la ubicación de los conductores a anunciantes",
+              "Hacía fallar los frenos del auto con carga pesada",
+              "Detectaba las condiciones de una prueba de emisiones y activaba los controles completos solo durante la prueba",
+              "Desactivaba las bolsas de aire para ahorrar combustible"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A defeat device behaves differently when it detects it is being tested. On the road, emissions of nitrogen oxides were far above the legal limits. Engineers wrote and maintained that code, which is why the case is taught as an ethics case.",
+            "es": "Un dispositivo de manipulación se comporta distinto cuando detecta que lo están probando. En la calle, las emisiones de óxidos de nitrógeno superaban con creces los límites legales. Ingenieros escribieron y mantuvieron ese código, y por eso el caso se enseña como un caso de ética."
+          }
         }
       ]
     },
@@ -103641,12 +103717,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: describe one information flow in an app you use that respects its context and one that breaks it.",
           "Core: extend the k-anonymity example so it generalises birth year into decades and reports the new k.",
           "Core: run the Laplace mechanism with epsilon 0.1, 1 and 10 over 1,000 seeded trials and print the average absolute error for each.",
+          "Core: generate 1,000 seeded people with random ZIP codes, birth dates and sexes, and compute the share who are unique on (ZIP, birth date, sex) and on (ZIP prefix, birth year, sex).",
           "Stretch: write a checker that takes a form definition (field, purpose, required, default) and prints every minimisation and consent problem with a suggested fix."
         ],
         "es": [
           "Calentamiento: describe un flujo de información de una app que uses que respete su contexto y otro que lo rompa.",
           "Núcleo: amplía el ejemplo de k-anonimato para que generalice el año de nacimiento en décadas y reporte el nuevo k.",
           "Núcleo: ejecuta el mecanismo de Laplace con épsilon 0.1, 1 y 10 en 1,000 pruebas con semilla e imprime el error absoluto promedio de cada uno.",
+          "Núcleo: genera con semilla 1.000 personas con códigos postales, fechas de nacimiento y sexos aleatorios, y calcula la proporción que es única por (código postal, fecha de nacimiento, sexo) y por (prefijo postal, año de nacimiento, sexo).",
           "Extensión: escribe un verificador que reciba la definición de un formulario (campo, propósito, obligatorio, valor por defecto) e imprima cada problema de minimización y consentimiento con una corrección sugerida."
         ]
       },
@@ -103654,12 +103732,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A hospital shares a list of diagnoses with names removed but ZIP code, birth date and sex kept. Why might it still identify people?",
           "What does a smaller epsilon mean in differential privacy, and what do you give up for it?",
-          "A fitness app stores users' heart-rate data. Is it automatically covered by HIPAA? Explain."
+          "A fitness app stores users' heart-rate data. Is it automatically covered by HIPAA? Explain.",
+          "What is the difference between pseudonymised and anonymised data under the GDPR, and why does it matter to an engineer?"
         ],
         "es": [
           "Un hospital comparte una lista de diagnósticos sin nombres, pero conserva el código postal, la fecha de nacimiento y el sexo. ¿Por qué podría identificar personas de todas formas?",
           "¿Qué significa un épsilon más pequeño en privacidad diferencial y qué sacrificas a cambio?",
-          "Una app de ejercicio guarda la frecuencia cardiaca de sus usuarios. ¿Está cubierta automáticamente por la HIPAA? Explica."
+          "Una app de ejercicio guarda la frecuencia cardiaca de sus usuarios. ¿Está cubierta automáticamente por la HIPAA? Explica.",
+          "¿Cuál es la diferencia entre datos seudonimizados y anonimizados según el RGPD, y por qué le importa a un ingeniero?"
         ]
       },
       "definitions": [
@@ -103894,6 +103974,56 @@ window.COURSE_CURRICULUM = {
             "en": "HIPAA's Privacy Rule binds covered entities and business associates. A fitness app you download yourself is usually not one, although other laws (such as FTC rules or state laws) may still apply.",
             "es": "La Regla de Privacidad de la HIPAA obliga a entidades cubiertas y socios comerciales. Una app de ejercicio que descargas por tu cuenta normalmente no lo es, aunque otras leyes (como las reglas de la FTC o leyes estatales) pueden aplicar de todos modos."
           }
+        },
+        {
+          "question": {
+            "en": "What does the data minimisation principle require?",
+            "es": "¿Qué exige el principio de minimización de datos?"
+          },
+          "options": {
+            "en": [
+              "Encrypting all data at rest",
+              "Collecting only data that is adequate, relevant and limited to what the purpose needs",
+              "Deleting all data after 30 days",
+              "Storing data in the smallest possible file format"
+            ],
+            "es": [
+              "Cifrar todos los datos almacenados",
+              "Recoger solo datos adecuados, pertinentes y limitados a lo que la finalidad necesita",
+              "Borrar todos los datos a los 30 días",
+              "Guardar los datos en el formato de archivo más pequeño posible"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Minimisation is about what you collect and keep, not about storage size or encryption. Data you never collect cannot leak or be misused.",
+            "es": "La minimización trata de qué recoges y conservas, no del tamaño del almacenamiento ni del cifrado. Los datos que nunca recoges no se pueden filtrar ni usar mal."
+          }
+        },
+        {
+          "question": {
+            "en": "A release replaces names with salted hashes but keeps exact birth date, ZIP code and sex. Under the GDPR (EU, 2016), how is this best described?",
+            "es": "Una publicación reemplaza los nombres por hashes con sal, pero conserva la fecha de nacimiento exacta, el código postal y el sexo. Según el RGPD (UE, 2016), ¿cómo se describe mejor?"
+          },
+          "options": {
+            "en": [
+              "Encrypted data, exempt from consent rules",
+              "Anonymous data, outside the GDPR",
+              "Pseudonymised data, which is still personal data",
+              "Public data, because hashes cannot be reversed"
+            ],
+            "es": [
+              "Datos cifrados, exentos de las reglas de consentimiento",
+              "Datos anónimos, fuera del RGPD",
+              "Datos seudonimizados, que siguen siendo datos personales",
+              "Datos públicos, porque los hashes no se pueden revertir"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Pseudonymisation reduces risk, but people can still be singled out through the remaining quasi-identifiers, so the data stays within the GDPR. Only data that can no longer identify anyone, by any reasonably likely means, counts as anonymous.",
+            "es": "La seudonimización reduce el riesgo, pero todavía se puede distinguir a las personas por los cuasi-identificadores restantes, así que los datos siguen dentro del RGPD. Solo los datos que ya no pueden identificar a nadie, por ningún medio razonablemente probable, cuentan como anónimos."
+          }
         }
       ]
     },
@@ -103967,12 +104097,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for the main program's data, compute overall accuracy and show that it hides the gap in false positive rates.",
           "Core: change the threshold of group B in the audit until the true positive rates match, and report what happens to the selection rates.",
           "Core: write `counterfactual(weights, x, threshold, feature)` that returns the smallest change in one feature that flips a rejection.",
+          "Core: disaggregate the main program's accuracy by group and by group and true label, as the Gender Shades study did, and report the largest gap you find.",
           "Stretch: extend the feedback-loop simulation with a correction (patrols proportional to reports from residents instead of past arrests) and compare the outcomes."
         ],
         "es": [
           "Calentamiento: con los datos del programa principal, calcula la exactitud general y muestra que oculta la diferencia en las tasas de falsos positivos.",
           "Núcleo: cambia el umbral del grupo B en la auditoría hasta que las tasas de verdaderos positivos coincidan, y reporta qué pasa con las tasas de selección.",
           "Núcleo: escribe `counterfactual(weights, x, threshold, feature)` que devuelva el menor cambio en una variable que revierte un rechazo.",
+          "Núcleo: desagrega la exactitud del programa principal por grupo y por grupo y etiqueta real, como hizo el estudio Gender Shades, e informa la mayor brecha que encuentres.",
           "Extensión: amplía la simulación del ciclo de retroalimentación con una corrección (patrullas proporcionales a los reportes de los vecinos en vez de a los arrestos pasados) y compara los resultados."
         ]
       },
@@ -103980,12 +104112,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Amazon's experimental hiring model was never given applicants' gender. How could it still learn to penalise women?",
           "ProPublica and Northpointe reached opposite conclusions about COMPAS from the same data. How can both be mathematically right?",
-          "What makes human review of an automated decision meaningful rather than a rubber stamp?"
+          "What makes human review of an automated decision meaningful rather than a rubber stamp?",
+          "Why can a single overall accuracy number hide unfair performance, and what should be reported instead?"
         ],
         "es": [
           "El modelo experimental de contratación de Amazon nunca recibió el género de los postulantes. ¿Cómo pudo aprender de todos modos a penalizar a las mujeres?",
           "ProPublica y Northpointe llegaron a conclusiones opuestas sobre COMPAS con los mismos datos. ¿Cómo pueden tener razón matemáticamente los dos?",
-          "¿Qué hace que la revisión humana de una decisión automatizada sea significativa y no un simple sello?"
+          "¿Qué hace que la revisión humana de una decisión automatizada sea significativa y no un simple sello?",
+          "¿Por qué un solo número de exactitud global puede ocultar un desempeño injusto, y qué debería informarse en su lugar?"
         ]
       },
       "definitions": [
@@ -104220,6 +104354,56 @@ window.COURSE_CURRICULUM = {
             "en": "Training-data cases (for example authors, news publishers and image libraries against AI companies) are ongoing with mixed early rulings, so the honest answer is that it is unsettled. The human-authorship requirement in the US is clearer.",
             "es": "Los casos sobre datos de entrenamiento (por ejemplo, autores, editoriales de noticias y bancos de imágenes contra empresas de IA) siguen abiertos con fallos iniciales mixtos, así que la respuesta honesta es que no está resuelto. El requisito de autoría humana en EE. UU. es más claro."
           }
+        },
+        {
+          "question": {
+            "en": "What did the Gender Shades study (Buolamwini and Gebru, 2018) find about commercial gender-classification systems?",
+            "es": "¿Qué encontró el estudio Gender Shades (Buolamwini y Gebru, 2018) sobre los sistemas comerciales de clasificación de género?"
+          },
+          "options": {
+            "en": [
+              "All systems performed equally well across groups",
+              "Error rates were far higher for darker-skinned women than for lighter-skinned men",
+              "The systems were more accurate for women than for men in every group",
+              "The systems could not process photos at all"
+            ],
+            "es": [
+              "Todos los sistemas funcionaban igual de bien en todos los grupos",
+              "Las tasas de error eran mucho más altas para mujeres de piel más oscura que para hombres de piel más clara",
+              "Los sistemas eran más precisos con mujeres que con hombres en todos los grupos",
+              "Los sistemas no podían procesar fotos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Overall accuracy looked high, but disaggregating by skin type and gender showed error rates of up to about 35% for darker-skinned women against under 1% for lighter-skinned men in the worst system. Disaggregated evaluation is now standard practice.",
+            "es": "La exactitud global parecía alta, pero al desagregar por tipo de piel y género aparecieron tasas de error de hasta alrededor del 35% para mujeres de piel más oscura frente a menos del 1% para hombres de piel más clara en el peor sistema. La evaluación desagregada hoy es una práctica estándar."
+          }
+        },
+        {
+          "question": {
+            "en": "A risk score is calibrated within groups. What does that mean?",
+            "es": "Un puntaje de riesgo está calibrado dentro de los grupos. ¿Qué significa eso?"
+          },
+          "options": {
+            "en": [
+              "Every group has the same false positive rate",
+              "Every group receives the same average score",
+              "In each group, among people given a score of, say, 0.7, about 70% turn out positive",
+              "The score never changes after training"
+            ],
+            "es": [
+              "Todos los grupos tienen la misma tasa de falsos positivos",
+              "Todos los grupos reciben el mismo puntaje promedio",
+              "En cada grupo, entre las personas que reciben un puntaje de, por ejemplo, 0,7, alrededor del 70% resulta positivo",
+              "El puntaje nunca cambia después del entrenamiento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Calibration means a score means the same thing whatever your group. It is the property the developer of COMPAS defended, and it generally conflicts with equal error rates when base rates differ.",
+            "es": "La calibración significa que un puntaje significa lo mismo sin importar tu grupo. Es la propiedad que defendió el desarrollador de COMPAS, y en general choca con las tasas de error iguales cuando las tasas base difieren."
+          }
         }
       ]
     },
@@ -104293,12 +104477,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: list the independent safety layers in a car's braking system and say which ones are software.",
           "Core: add LGPL-style \"weak copyleft\" to the licence table, deciding (and explaining) each new row.",
           "Core: re-run the carbon estimate for the same job in a region with 50 g CO2/kWh and one with 700, and report the ratio.",
+          "Core: model triple modular redundancy (three independent channels with majority voting) and compare its failure probability with a single channel for p = 0.1, 0.01 and 0.001.",
           "Stretch: write an escalation planner that, given a concern's severity, urgency and the response so far, suggests the next proportionate step and drafts a short written record."
         ],
         "es": [
           "Calentamiento: anota las capas de seguridad independientes del sistema de frenos de un auto y di cuáles son software.",
           "Núcleo: agrega a la tabla de licencias un copyleft \"débil\" al estilo LGPL, decidiendo (y explicando) cada fila nueva.",
           "Núcleo: vuelve a calcular la estimación de carbono del mismo trabajo en una región con 50 g de CO2/kWh y en otra con 700, y reporta la proporción.",
+          "Núcleo: modela la redundancia modular triple (tres canales independientes con votación por mayoría) y compara su probabilidad de falla con la de un solo canal para p = 0,1, 0,01 y 0,001.",
           "Extensión: escribe un planificador de escalamiento que, dados la gravedad, la urgencia de una preocupación y la respuesta obtenida hasta ahora, sugiera el siguiente paso proporcionado y redacte un registro escrito breve."
         ]
       },
@@ -104306,12 +104492,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "In the Therac-25 race condition, why did a fast operator trigger the fault while a slow one did not?",
           "You may include an MIT-licensed library in a GPL-3.0 application, but not the other way round. Why?",
-          "Before going to a regulator or the press about a concern at work, what steps does the module suggest, and when might skipping them be justified?"
+          "Before going to a regulator or the press about a concern at work, what steps does the module suggest, and when might skipping them be justified?",
+          "Why is redundancy of three identical software copies much weaker protection than redundancy of three identical hardware sensors?"
         ],
         "es": [
           "En la condición de carrera del Therac-25, ¿por qué un operador rápido provocaba la falla y uno lento no?",
           "Puedes incluir una biblioteca con licencia MIT en una aplicación GPL-3.0, pero no al revés. ¿Por qué?",
-          "Antes de acudir a un regulador o a la prensa por una preocupación en el trabajo, ¿qué pasos sugiere el módulo y cuándo podría justificarse saltárselos?"
+          "Antes de acudir a un regulador o a la prensa por una preocupación en el trabajo, ¿qué pasos sugiere el módulo y cuándo podría justificarse saltárselos?",
+          "¿Por qué la redundancia de tres copias idénticas de un software protege mucho menos que la redundancia de tres sensores de hardware idénticos?"
         ]
       },
       "definitions": [
@@ -104545,6 +104733,1579 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Codes such as the ACM and IEEE codes expect professionals to report risks and wrongdoing, usually starting internally with documented facts, and to go further (regulators, then public disclosure) when internal routes fail or the danger is imminent.",
             "es": "Códigos como los de la ACM y el IEEE esperan que los profesionales reporten riesgos e irregularidades, normalmente empezando de forma interna con hechos documentados, y que vayan más allá (reguladores, luego divulgación pública) cuando las vías internas fallan o el peligro es inminente."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a software bill of materials (SBOM)?",
+            "es": "¿Qué es una lista de materiales de software (SBOM)?"
+          },
+          "options": {
+            "en": [
+              "An invoice for cloud computing costs",
+              "A machine-readable inventory of the components in a piece of software, with versions and licences",
+              "A list of the bugs fixed in a release",
+              "The legal contract between a software vendor and a customer"
+            ],
+            "es": [
+              "Una factura de costos de computación en la nube",
+              "Un inventario legible por máquinas de los componentes de un programa, con sus versiones y licencias",
+              "Una lista de los errores corregidos en una versión",
+              "El contrato legal entre un proveedor de software y un cliente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An SBOM, in formats such as SPDX or CycloneDX, lets you answer quickly whether a vulnerable or incompatibly licensed component is inside your product, as many teams had to after Log4Shell in 2021.",
+            "es": "Un SBOM, en formatos como SPDX o CycloneDX, permite responder rápido si un componente vulnerable o con una licencia incompatible está dentro de tu producto, como tuvieron que hacer muchos equipos después de Log4Shell en 2021."
+          }
+        },
+        {
+          "question": {
+            "en": "A vulnerability has a CVSS base score of 7.5. What does that number tell you?",
+            "es": "Una vulnerabilidad tiene un puntaje base CVSS de 7,5. ¿Qué te dice ese número?"
+          },
+          "options": {
+            "en": [
+              "That it must be fixed within 7.5 days by law",
+              "That it has been exploited 7.5 thousand times",
+              "Its technical severity is rated High on a 0-10 scale, not the specific risk to your organisation",
+              "That 75% of computers are affected"
+            ],
+            "es": [
+              "Que por ley debe corregirse en 7,5 días",
+              "Que fue explotada 7,5 mil veces",
+              "Que su severidad técnica se califica como Alta en una escala de 0 a 10, no el riesgo específico para tu organización",
+              "Que el 75% de las computadoras están afectadas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The Common Vulnerability Scoring System rates severity from 0 to 10 (High is 7.0-8.9). Prioritising fixes also needs context: whether the component is exposed, whether exploits exist and what data it touches.",
+            "es": "El Common Vulnerability Scoring System califica la severidad de 0 a 10 (Alta es de 7,0 a 8,9). Priorizar correcciones también necesita contexto: si el componente está expuesto, si existen exploits y qué datos toca."
+          }
+        }
+      ]
+    },
+    "eth-professional-responsibility": {
+      "minutes": 120,
+      "prerequisites": [
+        "eth-society"
+      ],
+      "whyItMatters": {
+        "en": "Earlier modules introduced the codes of ethics and the famous failures. This one goes to the level of a university professional-practice course, where the questions get harder. What exactly does a code require when your employer and the public want different things? How do safety engineers find the failure that will hurt someone before it ships, and why did that process miss what it missed in the Therac-25 and the 737 MAX? When is going over your manager's head the right thing, and when is it reckless? And when a system built by hundreds of people harms someone, who is responsible? You will turn each of these into a small Python model: a clause mapper, an FMEA table and fault tree, a toy MCAS simulation, two philosophical tests for whistleblowing and a responsibility map. The models do not make the decision for you, but they make your reasoning explicit enough for others to check and challenge.",
+        "es": "Los módulos anteriores presentaron los códigos de ética y las fallas famosas. Este llega al nivel de un curso universitario de práctica profesional, donde las preguntas se vuelven más difíciles. ¿Qué exige exactamente un código cuando tu empleador y el público quieren cosas distintas? ¿Cómo encuentran los ingenieros de seguridad la falla que va a lastimar a alguien antes de que salga al mercado, y por qué ese proceso no vio lo que no vio en el Therac-25 y en el 737 MAX? ¿Cuándo es correcto pasar por encima de tu jefe y cuándo es imprudente? Y cuando un sistema construido por cientos de personas daña a alguien, ¿quién responde? Vas a convertir cada pregunta en un pequeño modelo en Python: un mapeador de cláusulas, una tabla AMFE y un árbol de fallas, una simulación de juguete del MCAS, dos pruebas filosóficas para la denuncia de irregularidades y un mapa de responsabilidades. Los modelos no deciden por ti, pero hacen tu razonamiento lo bastante explícito para que otros lo revisen y lo cuestionen."
+      },
+      "objectives": {
+        "en": [
+          "Apply specific clauses of the ACM Code of Ethics (2018), the IEEE Code of Ethics and the ACM/IEEE-CS Software Engineering Code to a case, and explain how each code resolves a conflict between employer and public.",
+          "Run a failure mode and effects analysis (risk priority numbers) and compute top-event probabilities in a fault tree, and explain why an independent hardware interlock changes the result so much.",
+          "Explain the Therac-25 and 737 MAX MCAS accidents as failures of whole systems (single points of failure, removed safeguards, training, oversight and culture), not just as bugs.",
+          "Evaluate a whistleblowing decision with Richard De George's conditions and Michael Davis's complicity theory, and choose a proportionate escalation step.",
+          "Separate backward-looking blame from forward-looking responsibility and recognise Helen Nissenbaum's four barriers to accountability in real statements."
+        ],
+        "es": [
+          "Aplicar cláusulas concretas del Código de Ética de la ACM (2018), del Código de Ética del IEEE y del Código de Ingeniería de Software de ACM/IEEE-CS a un caso, y explicar cómo cada código resuelve un conflicto entre el empleador y el público.",
+          "Realizar un análisis de modos de falla y efectos (números de prioridad de riesgo) y calcular la probabilidad del evento principal en un árbol de fallas, y explicar por qué un bloqueo de hardware independiente cambia tanto el resultado.",
+          "Explicar los accidentes del Therac-25 y del MCAS del 737 MAX como fallas de sistemas completos (puntos únicos de falla, salvaguardas eliminadas, capacitación, supervisión y cultura) y no solo como errores de programación.",
+          "Evaluar una decisión de denunciar irregularidades con las condiciones de Richard De George y la teoría de la complicidad de Michael Davis, y elegir un paso de escalamiento proporcionado.",
+          "Separar la culpa que mira hacia atrás de la responsabilidad que mira hacia adelante y reconocer las cuatro barreras a la rendición de cuentas de Helen Nissenbaum en frases reales."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The frameworks, codes and cases from Thinking Ethically About Technology and Software and Society (eth-foundations, eth-society)",
+          "Python dictionaries, sorting with `key=`, and simple probability (independent events multiply)"
+        ],
+        "es": [
+          "Los marcos, códigos y casos de Pensar éticamente sobre la tecnología y Software y sociedad (eth-foundations, eth-society)",
+          "Diccionarios de Python, ordenar con `key=` y probabilidad básica (los eventos independientes se multiplican)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The ACM, IEEE and Software Engineering codes all put the public first: ACM 3.1, IEEE's first item (hold paramount the safety, health and welfare of the public) and the SE Code's principle 1. Loyalty to an employer is real, but it is bounded by that.",
+          "Hazard analysis is about finding failures before users do. Ranking by RPN alone hides rare catastrophic failures, so treat high severity as blocking, and prefer independent safeguards: in a fault tree, an AND gate with an independent interlock multiplies small probabilities.",
+          "Both Therac-25 and the 737 MAX combined a technical single point of failure with organisational choices: safeguards removed or not analysed, users not told how the system worked, and early warnings not acted on.",
+          "Whistleblowing is a last resort, not a first move, in De George's account; Davis argues the duty comes from not wanting to be complicit. Both agree you need good evidence and a serious harm, and that documented internal reporting comes first when it is safe and possible.",
+          "When many hands build a system, responsibility does not disappear. Ask who caused, who knew and who could have acted, and answer \"who must fix it now?\" separately from \"who is to blame?\"."
+        ],
+        "es": [
+          "Los códigos de la ACM, del IEEE y de Ingeniería de Software ponen al público primero: la 3.1 de la ACM, el primer punto del IEEE (considerar primordiales la seguridad, la salud y el bienestar del público) y el principio 1 del Código de IS. La lealtad al empleador es real, pero tiene ese límite.",
+          "El análisis de peligros busca encontrar las fallas antes que los usuarios. Ordenar solo por RPN esconde fallas raras pero catastróficas, así que una severidad alta debe bloquear el lanzamiento, y conviene preferir salvaguardas independientes: en un árbol de fallas, una compuerta AND con un bloqueo independiente multiplica probabilidades pequeñas.",
+          "Tanto el Therac-25 como el 737 MAX combinaron un punto único de falla técnico con decisiones de la organización: salvaguardas quitadas o no analizadas, usuarios a los que no se les explicó cómo funcionaba el sistema y advertencias tempranas que nadie atendió.",
+          "Para De George, la denuncia pública es el último recurso y no el primer paso; Davis sostiene que el deber nace de no querer ser cómplice. Ambos coinciden en que hace falta buena evidencia y un daño grave, y en que primero va la denuncia interna documentada cuando es seguro y posible.",
+          "Cuando muchas manos construyen un sistema, la responsabilidad no desaparece. Pregunta quién causó, quién sabía y quién pudo actuar, y responde \"¿quién tiene que arreglarlo ahora?\" por separado de \"¿quién tiene la culpa?\"."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Quoting a code as a checklist that settles everything. Codes name duties and priorities; you still have to judge the facts, and a good analysis says which clauses pull in which direction.",
+          "Trusting a single software check for a hazard that could kill someone. Software safeguards share failure causes with the software they guard; an independent hardware or human check is what makes an AND gate truly independent.",
+          "Going public first, or never. Skipping documented internal channels when they are safe can be reckless; staying silent after they have failed can make you complicit.",
+          "Ending an incident review at \"human error\" or \"a bug\". Those are where the analysis starts: ask why the design let the error cause harm and why nobody caught it."
+        ],
+        "es": [
+          "Citar un código como una lista de verificación que lo resuelve todo. Los códigos nombran deberes y prioridades; igual tienes que juzgar los hechos, y un buen análisis dice qué cláusulas empujan hacia qué lado.",
+          "Confiar en una sola verificación de software para un peligro que podría matar a alguien. Las salvaguardas de software comparten causas de falla con el software que vigilan; un control independiente de hardware o humano es lo que hace que una compuerta AND sea realmente independiente.",
+          "Ir a la prensa primero, o nunca. Saltarse los canales internos documentados cuando son seguros puede ser imprudente; quedarse callado después de que fallaron puede volverte cómplice.",
+          "Terminar una revisión de incidente en \"error humano\" o \"un bug\". Ahí es donde el análisis empieza: pregunta por qué el diseño permitió que el error causara daño y por qué nadie lo detectó."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: pick one clause each from the ACM Code (2018) and the Software Engineering Code that would apply to an app you use, and write one sentence on how it applies.",
+          "Core: extend the FMEA example with two failure modes of your own for a medical or automotive feature, rate S, O and D, and justify the severity of each in one line.",
+          "Core: build a fault tree for \"a self-driving shuttle fails to stop for a pedestrian\" with at least one AND and one OR gate, and compute how much an independent emergency brake changes the top-event probability.",
+          "Core: add a fifth design to the MCAS model (two sensors compared, but repeated activation allowed) and explain from the output which change mattered most.",
+          "Stretch: write a two-page incident review of a real, well-documented failure (for example the Therac-25 from Leveson and Turner's 1993 paper): timeline, contributing factors, Nissenbaum's barriers you can spot, and forward-looking actions."
+        ],
+        "es": [
+          "Calentamiento: elige una cláusula del Código de la ACM (2018) y otra del Código de Ingeniería de Software que se apliquen a una aplicación que uses, y escribe una oración sobre cómo se aplica cada una.",
+          "Núcleo: amplía el ejemplo de AMFE con dos modos de falla tuyos para una función médica o automotriz, califica S, O y D, y justifica la severidad de cada uno en una línea.",
+          "Núcleo: construye un árbol de fallas para \"un minibús autónomo no se detiene ante un peatón\" con al menos una compuerta AND y una OR, y calcula cuánto cambia la probabilidad del evento principal un freno de emergencia independiente.",
+          "Núcleo: agrega un quinto diseño al modelo del MCAS (dos sensores comparados, pero con activación repetida permitida) y explica a partir de la salida qué cambio importó más.",
+          "Desafío: escribe una revisión de incidente de dos páginas sobre una falla real y bien documentada (por ejemplo el Therac-25, a partir del artículo de Leveson y Turner de 1993): cronología, factores contribuyentes, las barreras de Nissenbaum que reconozcas y acciones hacia adelante."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your manager asks you to keep a known safety defect out of the release notes. Which clauses of the ACM Code (2018) and the SE Code are engaged, and how do the codes rank them?",
+          "An FMEA ranks a failure with S=10, O=2, D=3 (RPN 60) below one with S=4, O=6, D=5 (RPN 120). Why might that ranking be dangerous, and what rule fixes it?",
+          "Name two design choices and two organisational choices that the MCAS case and the Therac-25 case have in common.",
+          "How do De George's conditions and Davis's complicity theory differ on whether you must first report internally before going public?"
+        ],
+        "es": [
+          "Tu jefe te pide dejar un defecto de seguridad conocido fuera de las notas de la versión. ¿Qué cláusulas del Código de la ACM (2018) y del Código de IS entran en juego y cómo las ordenan los códigos?",
+          "Un AMFE pone una falla con S=10, O=2, D=3 (RPN 60) por debajo de otra con S=4, O=6, D=5 (RPN 120). ¿Por qué ese orden podría ser peligroso y qué regla lo corrige?",
+          "Nombra dos decisiones de diseño y dos decisiones de la organización que el caso del MCAS y el del Therac-25 tienen en común.",
+          "¿En qué se diferencian las condiciones de De George y la teoría de la complicidad de Davis sobre si primero debes denunciar internamente antes de hacerlo en público?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Codes of Ethics in Depth",
+            "es": "Los códigos de ética en profundidad"
+          },
+          "definition": {
+            "en": "Professional codes state the duties of computing professionals. The ACM Code of Ethics and Professional Conduct (2018) has four sections: general ethical principles (1.1-1.7, such as 1.2 avoid harm), professional responsibilities (2.1-2.9), leadership principles (3.1-3.7, starting with keeping the public good central) and compliance (4.1-4.2). The IEEE Code of Ethics begins by holding paramount the safety, health and welfare of the public. The ACM/IEEE-CS Software Engineering Code (1999) has eight principles, starting with PUBLIC.",
+            "es": "Los códigos profesionales establecen los deberes de quienes trabajan en computación. El Código de Ética y Conducta Profesional de la ACM (2018) tiene cuatro secciones: principios éticos generales (1.1-1.7, como 1.2 evitar el daño), responsabilidades profesionales (2.1-2.9), principios de liderazgo (3.1-3.7, empezando por mantener el bien público como preocupación central) y cumplimiento (4.1-4.2). El Código de Ética del IEEE empieza por considerar primordiales la seguridad, la salud y el bienestar del público. El Código de Ingeniería de Software de ACM/IEEE-CS (1999) tiene ocho principios, empezando por PÚBLICO."
+          }
+        },
+        {
+          "term": {
+            "en": "Hazard Analysis for Safety-Critical Software",
+            "es": "Análisis de peligros para software crítico"
+          },
+          "definition": {
+            "en": "Systematic methods for finding how a system could cause harm before it does. Failure mode and effects analysis (FMEA) lists each way a part can fail and rates severity, occurrence and detection, often multiplied into a risk priority number (RPN). Fault tree analysis (FTA) works backwards from a harmful top event through AND and OR gates to basic failures, so their probabilities can be combined. Standards such as IEC 61508 and DO-178C scale the required rigour with the consequences of failure.",
+            "es": "Métodos sistemáticos para descubrir cómo un sistema podría causar daño antes de que ocurra. El análisis de modos de falla y efectos (AMFE, o FMEA en inglés) enumera cada forma en que una parte puede fallar y califica la severidad, la ocurrencia y la detección, a menudo multiplicadas en un número de prioridad de riesgo (RPN). El análisis de árbol de fallas (FTA) va hacia atrás desde un evento principal dañino, por compuertas AND y OR, hasta las fallas básicas, para poder combinar sus probabilidades. Normas como IEC 61508 y DO-178C ajustan el rigor exigido a las consecuencias de la falla."
+          }
+        },
+        {
+          "term": {
+            "en": "Case Studies: Therac-25 and the 737 MAX",
+            "es": "Casos: el Therac-25 y el 737 MAX"
+          },
+          "definition": {
+            "en": "Two of the most studied failures of software in safety-critical systems. The Therac-25 radiation therapy machine overdosed six patients between 1985 and 1987 after hardware interlocks from earlier models were replaced by software with race conditions. The Boeing 737 MAX's MCAS, which relied on a single angle-of-attack sensor and could activate repeatedly, contributed to the Lion Air 610 (2018) and Ethiopian Airlines 302 (2019) crashes, in which 346 people died.",
+            "es": "Dos de las fallas de software en sistemas críticos más estudiadas. La máquina de radioterapia Therac-25 aplicó sobredosis a seis pacientes entre 1985 y 1987, después de que los bloqueos de hardware de modelos anteriores se reemplazaran por software con condiciones de carrera. El MCAS del Boeing 737 MAX, que dependía de un solo sensor de ángulo de ataque y podía activarse repetidamente, contribuyó a los accidentes de Lion Air 610 (2018) y Ethiopian Airlines 302 (2019), en los que murieron 346 personas."
+          }
+        },
+        {
+          "term": {
+            "en": "Whistleblowing and Dissent",
+            "es": "Denuncia de irregularidades y disenso"
+          },
+          "definition": {
+            "en": "Whistleblowing is disclosing wrongdoing or danger to someone who can act on it, inside the organisation (internal) or outside it, such as a regulator or the press (external). Richard De George (1981) proposed conditions under which it is permissible (serious harm, reported to a superior, internal channels exhausted) and obligatory (plus convincing evidence and a good chance it will help). Michael Davis's complicity theory grounds the duty in avoiding complicity in wrongdoing your own work contributes to.",
+            "es": "Denunciar irregularidades es revelar una conducta indebida o un peligro a alguien que puede actuar, dentro de la organización (interna) o fuera de ella, como un regulador o la prensa (externa). Richard De George (1981) propuso condiciones bajo las cuales es permisible (daño grave, aviso al superior, canales internos agotados) y obligatoria (además, evidencia convincente y buenas probabilidades de que sirva). La teoría de la complicidad de Michael Davis basa el deber en no volverse cómplice de una conducta indebida a la que contribuye tu propio trabajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Accountability and the Problem of Many Hands",
+            "es": "La rendición de cuentas y el problema de las muchas manos"
+          },
+          "definition": {
+            "en": "When many people and organisations contribute to a system, it becomes hard to say who is responsible for a harm; this is the problem of many hands. Helen Nissenbaum (1996) named four barriers to accountability in computing: many hands, treating bugs as inevitable, blaming the computer, and ownership without liability. Responsibility can look backwards (who is blameworthy, based on causal role, knowledge and control) or forwards (who must now act to prevent a repeat).",
+            "es": "Cuando muchas personas y organizaciones contribuyen a un sistema, cuesta decir quién responde por un daño; ese es el problema de las muchas manos. Helen Nissenbaum (1996) nombró cuatro barreras a la rendición de cuentas en la computación: las muchas manos, tratar los errores como inevitables, culpar a la computadora y la propiedad sin responsabilidad legal. La responsabilidad puede mirar hacia atrás (quién merece culpa, según su papel causal, lo que sabía y lo que controlaba) o hacia adelante (quién debe actuar ahora para evitar que se repita)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "ACM Code of Ethics and Professional Conduct (2018)",
+            "es": "Código de Ética y Conducta Profesional de la ACM (2018, en inglés)"
+          },
+          "url": "https://www.acm.org/code-of-ethics"
+        },
+        {
+          "label": {
+            "en": "ACM/IEEE-CS Software Engineering Code of Ethics and Professional Practice",
+            "es": "Código de Ética y Práctica Profesional de la Ingeniería de Software de ACM/IEEE-CS (en inglés)"
+          },
+          "url": "https://ethics.acm.org/code-of-ethics/software-engineering-code/"
+        },
+        {
+          "label": {
+            "en": "Nancy Leveson and Clark Turner: An Investigation of the Therac-25 Accidents (1993)",
+            "es": "Nancy Leveson y Clark Turner: An Investigation of the Therac-25 Accidents (1993, en inglés)"
+          },
+          "url": "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_2.html"
+        },
+        {
+          "label": {
+            "en": "US House Committee on Transportation: Final Committee Report on the Boeing 737 MAX (2020)",
+            "es": "Comité de Transporte de la Cámara de Representantes de EE. UU.: informe final sobre el Boeing 737 MAX (2020, en inglés)"
+          },
+          "url": "https://democrats-transportation.house.gov/committee-activity/boeing-737-max-investigation"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which statement about how the ACM Code (2018) and the Software Engineering Code handle a conflict between an employer's wishes and public safety is accurate?",
+            "es": "¿Qué afirmación sobre cómo resuelven el Código de la ACM (2018) y el Código de Ingeniería de Software un conflicto entre los deseos del empleador y la seguridad del público es correcta?"
+          },
+          "options": {
+            "en": [
+              "Both treat the public interest as the central concern, so it takes priority",
+              "Both say the employer decides, because the engineer signed a contract",
+              "Only the IEEE Code mentions the public at all",
+              "They leave it entirely to local law"
+            ],
+            "es": [
+              "Ambos tratan el interés público como la preocupación central, así que tiene prioridad",
+              "Ambos dicen que decide el empleador, porque el ingeniero firmó un contrato",
+              "Solo el Código del IEEE menciona al público",
+              "Lo dejan completamente en manos de la ley local"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "ACM principle 3.1 asks professionals to keep the public good the central concern, and the SE Code says concern for the health, safety and welfare of the public is primary. Duties to employers are real but bounded by that.",
+            "es": "El principio 3.1 de la ACM pide mantener el bien público como preocupación central, y el Código de IS dice que la salud, la seguridad y el bienestar del público son lo primero. Los deberes hacia el empleador son reales, pero tienen ese límite."
+          }
+        },
+        {
+          "question": {
+            "en": "An FMEA line has severity 6, occurrence 5 and detection 4. What is its risk priority number?",
+            "es": "Una línea de un AMFE tiene severidad 6, ocurrencia 5 y detección 4. ¿Cuál es su número de prioridad de riesgo?"
+          },
+          "options": {
+            "en": [
+              "30",
+              "15",
+              "120",
+              "60"
+            ],
+            "es": [
+              "30",
+              "15",
+              "120",
+              "60"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "RPN = S x O x D = 6 x 5 x 4 = 120. Remember that RPN is only a ranking aid; a severity of 9 or 10 usually demands action whatever the product.",
+            "es": "RPN = S x O x D = 6 x 5 x 4 = 120. Recuerda que el RPN es solo una ayuda para ordenar; una severidad de 9 o 10 suele exigir acción sin importar el producto."
+          }
+        },
+        {
+          "question": {
+            "en": "In a fault tree, a top event needs both a software fault (probability 1e-3) AND an independent hardware limiter failure (1e-3). What is the top-event probability?",
+            "es": "En un árbol de fallas, un evento principal necesita una falla de software (probabilidad 1e-3) Y una falla independiente de un limitador de hardware (1e-3). ¿Cuál es la probabilidad del evento principal?"
+          },
+          "options": {
+            "en": [
+              "5e-4",
+              "2e-3",
+              "1e-3",
+              "1e-6"
+            ],
+            "es": [
+              "5e-4",
+              "2e-3",
+              "1e-3",
+              "1e-6"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "For independent events an AND gate multiplies: 1e-3 x 1e-3 = 1e-6. That multiplication is why independent interlocks are so valuable, and why removing them, as the Therac-25 did, is so dangerous.",
+            "es": "Para eventos independientes, una compuerta AND multiplica: 1e-3 x 1e-3 = 1e-6. Esa multiplicación explica por qué los bloqueos independientes valen tanto y por qué quitarlos, como en el Therac-25, es tan peligroso."
+          }
+        },
+        {
+          "question": {
+            "en": "Which design feature of the original MCAS is most often identified by investigators as a critical flaw?",
+            "es": "¿Qué característica de diseño del MCAS original identifican los investigadores con más frecuencia como una falla crítica?"
+          },
+          "options": {
+            "en": [
+              "It was written in an unsafe programming language",
+              "It acted on a single angle-of-attack sensor and could activate repeatedly",
+              "It ran only when the autopilot was engaged",
+              "It required two pilots to confirm each activation"
+            ],
+            "es": [
+              "Estaba escrito en un lenguaje de programación inseguro",
+              "Actuaba con un solo sensor de ángulo de ataque y podía activarse repetidamente",
+              "Solo funcionaba con el piloto automático activado",
+              "Requería que dos pilotos confirmaran cada activación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A single faulty sensor could trigger repeated nose-down trim. The revised design compares both sensors, activates at most once per event and limits its authority so pilots can counter it with the control column.",
+            "es": "Un solo sensor defectuoso podía disparar compensación de nariz abajo una y otra vez. El diseño revisado compara ambos sensores, se activa como máximo una vez por evento y limita su autoridad para que los pilotos puedan contrarrestarlo con la columna de control."
+          }
+        },
+        {
+          "question": {
+            "en": "According to Richard De George's account, what turns permissible whistleblowing into an obligation?",
+            "es": "Según el planteamiento de Richard De George, ¿qué convierte una denuncia permisible en una obligación?"
+          },
+          "options": {
+            "en": [
+              "Any harm to the company's reputation",
+              "Being fired for raising the concern",
+              "Documented evidence that would convince a reasonable observer and good reason to believe going public will prevent the harm",
+              "A request from a journalist"
+            ],
+            "es": [
+              "Cualquier daño a la reputación de la empresa",
+              "Que te despidan por plantear la preocupación",
+              "Evidencia documentada que convencería a un observador razonable y buenas razones para creer que hacerlo público evitará el daño",
+              "Que te lo pida un periodista"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Serious harm, reporting to a superior and exhausting internal channels make it permissible; adding convincing evidence and a reasonable chance of success makes it obligatory. Critics argue these conditions demand too much of the individual.",
+            "es": "El daño grave, el aviso al superior y el agotamiento de los canales internos la vuelven permisible; sumar evidencia convincente y una probabilidad razonable de éxito la vuelve obligatoria. Sus críticos sostienen que estas condiciones le exigen demasiado a la persona."
+          }
+        },
+        {
+          "question": {
+            "en": "A company says after an outage: \"Our terms of service provide the software as is, so we are not liable.\" Which of Nissenbaum's barriers is this?",
+            "es": "Una empresa dice después de una caída: \"Nuestros términos de servicio entregan el software tal cual, así que no somos responsables\". ¿Cuál de las barreras de Nissenbaum es esta?"
+          },
+          "options": {
+            "en": [
+              "Ownership without liability",
+              "The problem of many hands",
+              "The computer as scapegoat",
+              "Bugs as inevitable"
+            ],
+            "es": [
+              "La propiedad sin responsabilidad legal",
+              "El problema de las muchas manos",
+              "La computadora como chivo expiatorio",
+              "Los errores como inevitables"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Nissenbaum noted that software producers claim ownership rights while disclaiming responsibility for harm through licences and terms. That combination weakens accountability.",
+            "es": "Nissenbaum señaló que quienes producen software reclaman derechos de propiedad mientras rechazan la responsabilidad por los daños mediante licencias y términos. Esa combinación debilita la rendición de cuentas."
+          }
+        },
+        {
+          "question": {
+            "en": "What did the Therac-25 lose compared with its predecessor, the Therac-20, that made its software errors deadly?",
+            "es": "¿Qué perdió el Therac-25 respecto de su predecesor, el Therac-20, que volvió mortales sus errores de software?"
+          },
+          "options": {
+            "en": [
+              "Its connection to the hospital network",
+              "A graphical user interface",
+              "The ability to treat more than one patient a day",
+              "Independent hardware interlocks that stopped unsafe beam settings"
+            ],
+            "es": [
+              "Su conexión a la red del hospital",
+              "Una interfaz gráfica",
+              "La capacidad de tratar a más de un paciente por día",
+              "Bloqueos de hardware independientes que impedían configuraciones peligrosas del haz"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Leveson and Turner found that similar software faults existed in the Therac-20, but its hardware interlocks prevented overdoses. The Therac-25 relied on software alone.",
+            "es": "Leveson y Turner encontraron que fallas de software parecidas existían en el Therac-20, pero sus bloqueos de hardware evitaban las sobredosis. El Therac-25 dependía solo del software."
+          }
+        },
+        {
+          "question": {
+            "en": "Which question is forward-looking responsibility rather than backward-looking blame?",
+            "es": "¿Qué pregunta corresponde a la responsabilidad hacia adelante y no a la culpa hacia atrás?"
+          },
+          "options": {
+            "en": [
+              "Who wrote the line of code that failed?",
+              "Who must change the review process so this cannot happen again?",
+              "Who knew about the risk before the release?",
+              "Who should be disciplined for the outage?"
+            ],
+            "es": [
+              "¿Quién escribió la línea de código que falló?",
+              "¿Quién debe cambiar el proceso de revisión para que esto no vuelva a pasar?",
+              "¿Quién sabía del riesgo antes del lanzamiento?",
+              "¿A quién hay que sancionar por la caída?"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Backward-looking questions assign blame for what happened; forward-looking ones assign duties to prevent harm. Blameless postmortems focus on the second so people report problems honestly.",
+            "es": "Las preguntas hacia atrás asignan culpa por lo que pasó; las preguntas hacia adelante asignan deberes para evitar el daño. Los postmortems sin culpa se enfocan en las segundas para que la gente reporte los problemas con honestidad."
+          }
+        }
+      ]
+    },
+    "eth-data-governance": {
+      "minutes": 125,
+      "prerequisites": [
+        "eth-privacy",
+        "eth-professional-responsibility"
+      ],
+      "whyItMatters": {
+        "en": "Privacy and Data explained the ideas: contextual integrity, consent, k-anonymity, the Laplace mechanism and the main laws. Organisations that hold personal data need more than ideas; they need governance, meaning rules that are enforced by the systems themselves. Which uses of a record did this person agree to, today? How much privacy have we already spent on this dataset? Is this release safe against an attacker who knows a neighbour's age and ZIP code, or a few public movie reviews? When must this record be deleted, and what about the copy in last month's backup? And why do regulators and courts treat location history as especially sensitive? This module answers each question with working code: a consent ledger, randomized response and a budget accountant, an l-diversity check and a linkage attack, a retention engine with crypto-shredding, and a location-inference experiment. Privacy engineers, data scientists and backend developers make exactly these decisions every week.",
+        "es": "Privacidad y datos explicó las ideas: integridad contextual, consentimiento, k-anonimato, el mecanismo de Laplace y las principales leyes. Las organizaciones que guardan datos personales necesitan más que ideas; necesitan gobernanza, es decir, reglas que los propios sistemas hacen cumplir. ¿Qué usos de un registro aceptó esta persona, hoy? ¿Cuánta privacidad ya gastamos en este conjunto de datos? ¿Esta publicación es segura frente a un atacante que conoce la edad y el código postal de un vecino, o unas cuantas reseñas públicas de películas? ¿Cuándo hay que borrar este registro, y qué pasa con la copia del respaldo del mes pasado? ¿Y por qué los reguladores y los tribunales tratan el historial de ubicación como algo especialmente sensible? Este módulo responde cada pregunta con código que funciona: un registro de consentimientos, respuesta aleatorizada y un contador de presupuesto, una verificación de l-diversidad y un ataque de vinculación, un motor de retención con borrado criptográfico y un experimento de inferencia de ubicación. Quienes trabajan en ingeniería de privacidad, ciencia de datos y backend toman exactamente estas decisiones cada semana."
+      },
+      "objectives": {
+        "en": [
+          "Enforce purpose limitation in code by replaying a consent ledger at the moment of use, distinguishing consent from other lawful bases such as contract.",
+          "Implement randomized response and the Laplace mechanism with clipping, de-bias the results, and track a privacy budget with sequential composition.",
+          "Measure k-anonymity and l-diversity, demonstrate the homogeneity attack, and re-identify a record in sparse data by linkage.",
+          "Apply a retention schedule with legal holds, and explain how backups and crypto-shredding affect deletion.",
+          "Explain why a few location points identify most people, and describe at a high level how courts and laws in different jurisdictions treat location data and surveillance."
+        ],
+        "es": [
+          "Aplicar la limitación de la finalidad en código, reproduciendo un registro de consentimientos en el momento del uso y distinguiendo el consentimiento de otras bases legales como el contrato.",
+          "Implementar la respuesta aleatorizada y el mecanismo de Laplace con recorte, corregir el sesgo de los resultados y llevar un presupuesto de privacidad con composición secuencial.",
+          "Medir el k-anonimato y la l-diversidad, demostrar el ataque de homogeneidad y reidentificar un registro en datos dispersos por vinculación.",
+          "Aplicar un calendario de retención con retenciones legales, y explicar cómo los respaldos y el borrado criptográfico afectan la eliminación.",
+          "Explicar por qué unos pocos puntos de ubicación identifican a la mayoría de las personas, y describir a grandes rasgos cómo tratan los tribunales y las leyes de distintas jurisdicciones los datos de ubicación y la vigilancia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Contextual integrity, k-anonymity and the Laplace mechanism from Privacy and Data (eth-privacy)",
+          "Python dictionaries, `Counter`, `random.Random` and basic probability"
+        ],
+        "es": [
+          "Integridad contextual, k-anonimato y el mecanismo de Laplace de Privacidad y datos (eth-privacy)",
+          "Diccionarios de Python, `Counter`, `random.Random` y probabilidad básica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Consent is a state that changes over time. Check it when data is used, not only when it is collected, and make withdrawing as easy as giving it, as GDPR (EU, 2016) requires.",
+          "Differential privacy limits what any one person changes in an output. Noise must match the sensitivity, which you often bound by clipping, and every query spends budget: under sequential composition the epsilons add up.",
+          "k-anonymity protects identity but not attributes: a group of k people with the same diagnosis reveals it. l-diversity helps, and sparse, high-dimensional data (ratings, purchases, locations) is almost always unique.",
+          "Deletion is a process, not a button: schedules decide when, legal holds can override, and backups and copies must be covered, for example by deleting per-user encryption keys.",
+          "Location traces reveal homes, workplaces and routines, and a handful of points makes most people unique, which is why many courts and regulators treat them as highly sensitive."
+        ],
+        "es": [
+          "El consentimiento es un estado que cambia con el tiempo. Verifícalo cuando se usan los datos, no solo cuando se recogen, y haz que retirarlo sea tan fácil como darlo, como exige el RGPD (UE, 2016).",
+          "La privacidad diferencial limita lo que una sola persona cambia en un resultado. El ruido debe corresponder a la sensibilidad, que muchas veces se acota recortando los valores, y cada consulta gasta presupuesto: con la composición secuencial, los épsilon se suman.",
+          "El k-anonimato protege la identidad, pero no los atributos: un grupo de k personas con el mismo diagnóstico lo revela. La l-diversidad ayuda, y los datos dispersos y de muchas dimensiones (calificaciones, compras, ubicaciones) son casi siempre únicos.",
+          "Borrar es un proceso, no un botón: los calendarios deciden cuándo, las retenciones legales pueden imponerse, y hay que cubrir respaldos y copias, por ejemplo borrando claves de cifrado por usuario.",
+          "Los rastros de ubicación revelan casas, lugares de trabajo y rutinas, y unos pocos puntos vuelven única a la mayoría de las personas; por eso muchos tribunales y reguladores los tratan como muy sensibles."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking consent once at sign-up and caching \"true\" forever. A withdrawn consent must stop the processing it covered from that moment.",
+          "Adding noise without bounding sensitivity. One extreme value (a 950,000 salary) can make the true sensitivity enormous; clip first, and say so in the documentation.",
+          "Calling a dataset anonymous because each quasi-identifier group has k rows. Check the sensitive values inside each group, and assume attackers have auxiliary data.",
+          "Deleting from the main database and forgetting logs, analytics copies, caches and backups, which then keep the data for years."
+        ],
+        "es": [
+          "Verificar el consentimiento una sola vez al registrarse y guardar \"verdadero\" para siempre. Un consentimiento retirado debe detener desde ese momento el tratamiento que cubría.",
+          "Agregar ruido sin acotar la sensibilidad. Un valor extremo (un sueldo de 950.000) puede volver enorme la sensibilidad real; recorta primero y dilo en la documentación.",
+          "Llamar anónimo a un conjunto de datos porque cada grupo de cuasi-identificadores tiene k filas. Revisa los valores sensibles dentro de cada grupo y supón que los atacantes tienen datos auxiliares.",
+          "Borrar de la base de datos principal y olvidar los registros, las copias de analítica, las cachés y los respaldos, que siguen guardando los datos durante años."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: list every purpose for which an app you use processes your data, and mark which you think rely on consent and which on the contract.",
+          "Core: run randomized response with 200, 2,000 and 20,000 respondents (seeded) and print how far the estimate lands from the true rate each time.",
+          "Core: generalise the homogeneous group in the l-diversity example (for example, widen the age band) until l is at least 2, and report what k and l become.",
+          "Core: add a \"backup expiry\" column to the retention example: a record deleted on day D still exists in backups until D + 35. Print the day each record is truly gone.",
+          "Stretch: write a short data protection impact assessment for a city bike-share app that stores trip start and end points: purposes, lawful bases, minimisation, retention, re-identification risk (use the uniqueness experiment) and safeguards."
+        ],
+        "es": [
+          "Calentamiento: enumera todas las finalidades para las que una aplicación que usas trata tus datos y marca cuáles crees que se basan en el consentimiento y cuáles en el contrato.",
+          "Núcleo: ejecuta la respuesta aleatorizada con 200, 2.000 y 20.000 personas (con semilla) e imprime qué tan lejos cae la estimación de la tasa real en cada caso.",
+          "Núcleo: generaliza el grupo homogéneo del ejemplo de l-diversidad (por ejemplo, ampliando la franja de edad) hasta que l sea al menos 2, e informa cómo quedan k y l.",
+          "Núcleo: agrega una columna de \"vencimiento del respaldo\" al ejemplo de retención: un registro borrado el día D sigue existiendo en los respaldos hasta D + 35. Imprime el día en que cada registro desaparece de verdad.",
+          "Desafío: escribe una breve evaluación de impacto en la protección de datos para una aplicación de bicicletas compartidas de una ciudad que guarda los puntos de inicio y fin de cada viaje: finalidades, bases legales, minimización, retención, riesgo de reidentificación (usa el experimento de unicidad) y salvaguardas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A user gave consent for research on day 1 and withdrew it on day 9. On day 10 an analyst wants to include their data in a new study. What should the system do, and why is checking consent only at sign-up not enough?",
+          "In randomized response with a fair coin, 41% of answers are \"yes\". Estimate the true rate and explain why no single answer reveals the truth.",
+          "A released table is 3-anonymous, but one group of three people all have the same diagnosis. What attack does this allow, and which property would have caught it?",
+          "Why do many privacy engineers use crypto-shredding to honour deletion requests, and what does it not solve?"
+        ],
+        "es": [
+          "Una persona dio su consentimiento para investigación el día 1 y lo retiró el día 9. El día 10 un analista quiere incluir sus datos en un estudio nuevo. ¿Qué debe hacer el sistema y por qué no basta con verificar el consentimiento al registrarse?",
+          "En la respuesta aleatorizada con una moneda justa, el 41% de las respuestas son \"sí\". Estima la tasa real y explica por qué ninguna respuesta individual revela la verdad.",
+          "Una tabla publicada es 3-anónima, pero en un grupo las tres personas tienen el mismo diagnóstico. ¿Qué ataque permite esto y qué propiedad lo habría detectado?",
+          "¿Por qué muchos ingenieros de privacidad usan el borrado criptográfico para cumplir las solicitudes de eliminación, y qué es lo que no resuelve?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Consent and Purpose Limitation",
+            "es": "Consentimiento y limitación de la finalidad"
+          },
+          "definition": {
+            "en": "Purpose limitation means personal data is collected for specified, explicit purposes and not used in ways incompatible with them; it is one of the principles in Article 5 of the GDPR (EU, 2016). Consent is one lawful basis among several (others include contract, legal obligation and legitimate interests); under the GDPR it must be freely given, specific, informed and unambiguous, and withdrawing it must be as easy as giving it.",
+            "es": "La limitación de la finalidad significa que los datos personales se recogen para fines determinados y explícitos, y no se usan de maneras incompatibles con ellos; es uno de los principios del artículo 5 del RGPD (UE, 2016). El consentimiento es una base legal entre varias (otras son el contrato, la obligación legal y el interés legítimo); según el RGPD debe ser libre, específico, informado e inequívoco, y retirarlo debe ser tan fácil como darlo."
+          }
+        },
+        {
+          "term": {
+            "en": "Differential Privacy Mechanisms",
+            "es": "Mecanismos de privacidad diferencial"
+          },
+          "definition": {
+            "en": "A mechanism is epsilon-differentially private if adding or removing one person changes the probability of any output by at most a factor of e^epsilon. Randomized response (Warner, 1965) randomises each answer before it is collected; the Laplace mechanism adds noise with scale sensitivity / epsilon to a query result. Clipping bounds sensitivity, and under sequential composition the epsilons of successive queries add up to a total privacy budget.",
+            "es": "Un mecanismo es épsilon-diferencialmente privado si agregar o quitar a una persona cambia la probabilidad de cualquier resultado como mucho en un factor de e^épsilon. La respuesta aleatorizada (Warner, 1965) aleatoriza cada respuesta antes de recogerla; el mecanismo de Laplace suma ruido con escala sensibilidad / épsilon al resultado de una consulta. El recorte acota la sensibilidad y, con la composición secuencial, los épsilon de consultas sucesivas se suman en un presupuesto total de privacidad."
+          }
+        },
+        {
+          "term": {
+            "en": "k-Anonymity, l-Diversity and Linkage",
+            "es": "k-anonimato, l-diversidad y vinculación"
+          },
+          "definition": {
+            "en": "A table is k-anonymous if every combination of quasi-identifiers is shared by at least k rows (Sweeney, 2002). It is l-diverse if every such group contains at least l distinct sensitive values, which blocks the homogeneity attack. Linkage attacks join a release with outside data; in sparse data such as movie ratings, Narayanan and Shmatikov (2008) showed that a few known ratings with approximate dates identify most records.",
+            "es": "Una tabla es k-anónima si cada combinación de cuasi-identificadores la comparten al menos k filas (Sweeney, 2002). Es l-diversa si cada uno de esos grupos contiene al menos l valores sensibles distintos, lo que bloquea el ataque de homogeneidad. Los ataques de vinculación cruzan una publicación con datos externos; en datos dispersos como las calificaciones de películas, Narayanan y Shmatikov (2008) mostraron que unas pocas calificaciones conocidas con fechas aproximadas identifican la mayoría de los registros."
+          }
+        },
+        {
+          "term": {
+            "en": "Data Retention and Deletion",
+            "es": "Retención y eliminación de datos"
+          },
+          "definition": {
+            "en": "Storage limitation means keeping personal data no longer than its purposes need. A retention schedule sets how long each category is kept and from which event the clock starts; a legal hold suspends deletion when records may be evidence. Deletion must also reach copies such as logs and backups; crypto-shredding encrypts each person's data with its own key and deletes the key, making every copy unreadable.",
+            "es": "La limitación del plazo de conservación significa no guardar datos personales más tiempo del que exigen sus finalidades. Un calendario de retención fija cuánto se guarda cada categoría y desde qué evento empieza a contar el plazo; una retención legal suspende el borrado cuando los registros pueden ser prueba. La eliminación también debe llegar a las copias, como los registros y los respaldos; el borrado criptográfico cifra los datos de cada persona con su propia clave y borra la clave, lo que vuelve ilegibles todas las copias."
+          }
+        },
+        {
+          "term": {
+            "en": "Surveillance, Location Data and the Law",
+            "es": "Vigilancia, datos de ubicación y la ley"
+          },
+          "definition": {
+            "en": "Location data records where a device, and so a person, has been. Because routines are distinctive, de Montjoye et al. (2013) found four spatio-temporal points enough to single out 95% of 1.5 million people. Legal treatment varies by jurisdiction: the GDPR (EU, 2016) treats location data as personal data, and in Carpenter v. United States (US Supreme Court, 2018) the court held that police generally need a warrant to obtain historical cell-site location records.",
+            "es": "Los datos de ubicación registran dónde estuvo un dispositivo y, por lo tanto, una persona. Como las rutinas son distintivas, de Montjoye y sus colegas (2013) encontraron que cuatro puntos de espacio y tiempo bastaban para distinguir al 95% de 1,5 millones de personas. El tratamiento legal cambia según la jurisdicción: el RGPD (UE, 2016) considera los datos de ubicación como datos personales, y en Carpenter v. United States (Corte Suprema de EE. UU., 2018) el tribunal sostuvo que la policía en general necesita una orden judicial para obtener los registros históricos de ubicación por antenas de telefonía."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cynthia Dwork and Aaron Roth: The Algorithmic Foundations of Differential Privacy (free book)",
+            "es": "Cynthia Dwork y Aaron Roth: The Algorithmic Foundations of Differential Privacy (libro gratuito, en inglés)"
+          },
+          "url": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf"
+        },
+        {
+          "label": {
+            "en": "NIST: Guidelines for Evaluating Differential Privacy Guarantees (SP 800-226)",
+            "es": "NIST: pautas para evaluar garantías de privacidad diferencial (SP 800-226, en inglés)"
+          },
+          "url": "https://csrc.nist.gov/pubs/sp/800/226/final"
+        },
+        {
+          "label": {
+            "en": "European Data Protection Board: Guidelines on consent under the GDPR",
+            "es": "Comité Europeo de Protección de Datos: directrices sobre el consentimiento en el RGPD"
+          },
+          "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en"
+        },
+        {
+          "label": {
+            "en": "Arvind Narayanan and Vitaly Shmatikov: How To Break Anonymity of the Netflix Prize Dataset (2006, revised 2008)",
+            "es": "Arvind Narayanan y Vitaly Shmatikov: Robust De-anonymization of Large Sparse Datasets (2008, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/cs/0610105"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Under the GDPR (EU, 2016), which statement about withdrawing consent is accurate?",
+            "es": "Según el RGPD (UE, 2016), ¿qué afirmación sobre retirar el consentimiento es correcta?"
+          },
+          "options": {
+            "en": [
+              "It must be as easy to withdraw consent as to give it, and processing based on it must stop",
+              "Withdrawal only applies to data collected after the withdrawal",
+              "Companies may require a written letter to withdraw",
+              "Once given, consent cannot be withdrawn for research"
+            ],
+            "es": [
+              "Retirar el consentimiento debe ser tan fácil como darlo, y el tratamiento basado en él debe detenerse",
+              "El retiro solo se aplica a los datos recogidos después de retirarlo",
+              "Las empresas pueden exigir una carta escrita para retirarlo",
+              "Una vez dado, el consentimiento para investigación no se puede retirar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Article 7(3) requires withdrawal to be as easy as giving consent. Withdrawal does not make earlier processing unlawful, but processing that relied on consent must stop from then on.",
+            "es": "El artículo 7(3) exige que retirar el consentimiento sea tan fácil como darlo. El retiro no vuelve ilícito el tratamiento anterior, pero el que se basaba en el consentimiento debe detenerse desde ese momento."
+          }
+        },
+        {
+          "question": {
+            "en": "An online shop uses a customer's address to deliver an order the customer placed. Which lawful basis most naturally fits that use?",
+            "es": "Una tienda en línea usa la dirección de un cliente para entregar un pedido que el cliente hizo. ¿Qué base legal encaja más naturalmente con ese uso?"
+          },
+          "options": {
+            "en": [
+              "Legitimate interest in advertising",
+              "Consent to marketing",
+              "Performance of a contract",
+              "Vital interests"
+            ],
+            "es": [
+              "El interés legítimo en la publicidad",
+              "El consentimiento para marketing",
+              "La ejecución de un contrato",
+              "Los intereses vitales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Delivery is necessary to perform the contract the customer entered. Using the same address for advertising is a different purpose that needs its own basis.",
+            "es": "La entrega es necesaria para cumplir el contrato que el cliente celebró. Usar la misma dirección para publicidad es otra finalidad que necesita su propia base."
+          }
+        },
+        {
+          "question": {
+            "en": "In randomized response with fair coins (truth on heads, otherwise a second coin decides), 45% of answers are \"yes\". What is the estimated true rate?",
+            "es": "En la respuesta aleatorizada con monedas justas (verdad si sale cara; si no, decide una segunda moneda), el 45% de las respuestas son \"sí\". ¿Cuál es la tasa real estimada?"
+          },
+          "options": {
+            "en": [
+              "90%",
+              "45%",
+              "20%",
+              "40%"
+            ],
+            "es": [
+              "90%",
+              "45%",
+              "20%",
+              "40%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "P(yes) = 0.5 p + 0.25, so p = 2 (0.45 - 0.25) = 0.40. Each individual answer stays deniable, but the aggregate is still estimable.",
+            "es": "P(sí) = 0,5 p + 0,25, así que p = 2 (0,45 - 0,25) = 0,40. Cada respuesta individual sigue siendo negable, pero el total se puede estimar igual."
+          }
+        },
+        {
+          "question": {
+            "en": "You answer three differentially private queries with epsilon 0.5, 0.3 and 0.4 about the same people. Under basic sequential composition, what is the total privacy loss?",
+            "es": "Respondes tres consultas con privacidad diferencial con épsilon 0,5, 0,3 y 0,4 sobre las mismas personas. Con la composición secuencial básica, ¿cuál es la pérdida total de privacidad?"
+          },
+          "options": {
+            "en": [
+              "0.5",
+              "1.2",
+              "0.4",
+              "0.06"
+            ],
+            "es": [
+              "0,5",
+              "1,2",
+              "0,4",
+              "0,06"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under sequential composition the epsilons add: 0.5 + 0.3 + 0.4 = 1.2. That is why systems keep a budget and refuse queries once it is spent.",
+            "es": "Con la composición secuencial, los épsilon se suman: 0,5 + 0,3 + 0,4 = 1,2. Por eso los sistemas llevan un presupuesto y rechazan consultas cuando se agota."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do we clip salaries to a cap before adding Laplace noise to their sum?",
+            "es": "¿Por qué recortamos los sueldos a un tope antes de sumarles ruido de Laplace?"
+          },
+          "options": {
+            "en": [
+              "Because Laplace noise only works on integers",
+              "To make the answer more accurate for the richest person",
+              "To bound how much one person can change the sum, so the noise scale is finite and known",
+              "To hide the number of people in the dataset"
+            ],
+            "es": [
+              "Porque el ruido de Laplace solo funciona con enteros",
+              "Para que la respuesta sea más precisa para la persona más rica",
+              "Para acotar cuánto puede cambiar la suma una sola persona, de modo que la escala del ruido sea finita y conocida",
+              "Para esconder cuántas personas hay en los datos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Without a cap, one person could change the sum by any amount, so no finite noise protects them. Clipping trades a little bias for a known sensitivity.",
+            "es": "Sin un tope, una persona podría cambiar la suma en cualquier cantidad, así que ningún ruido finito la protegería. El recorte cambia un poco de sesgo por una sensibilidad conocida."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4-anonymous table has one group where all four people share the same sensitive value. What is its l-diversity?",
+            "es": "Una tabla 4-anónima tiene un grupo en el que las cuatro personas comparten el mismo valor sensible. ¿Cuál es su l-diversidad?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "4",
+              "0",
+              "It cannot be computed"
+            ],
+            "es": [
+              "1",
+              "4",
+              "0",
+              "No se puede calcular"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "l is the minimum number of distinct sensitive values over all groups, and that group has only one. Anyone who knows a person is in that group learns their sensitive value.",
+            "es": "l es la cantidad mínima de valores sensibles distintos entre todos los grupos, y ese grupo tiene solo uno. Cualquiera que sepa que una persona está en ese grupo conoce su valor sensible."
+          }
+        },
+        {
+          "question": {
+            "en": "What is crypto-shredding?",
+            "es": "¿Qué es el borrado criptográfico (crypto-shredding)?"
+          },
+          "options": {
+            "en": [
+              "Compressing old records to save space",
+              "Overwriting a hard disk with random data seven times",
+              "Hashing names so they cannot be read",
+              "Encrypting each person's data with its own key and deleting the key to make all copies unreadable"
+            ],
+            "es": [
+              "Comprimir registros viejos para ahorrar espacio",
+              "Sobrescribir un disco duro con datos aleatorios siete veces",
+              "Aplicar hash a los nombres para que no se puedan leer",
+              "Cifrar los datos de cada persona con su propia clave y borrar la clave para que todas las copias queden ilegibles"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Backups are often immutable, so deleting one record inside them is impractical. Destroying the key makes the ciphertext useless everywhere, provided the key itself was never copied elsewhere.",
+            "es": "Los respaldos suelen ser inmutables, así que borrar un registro dentro de ellos no es práctico. Destruir la clave inutiliza el texto cifrado en todas partes, siempre que la clave nunca se haya copiado en otro lugar."
+          }
+        },
+        {
+          "question": {
+            "en": "What did the US Supreme Court hold in Carpenter v. United States (2018)?",
+            "es": "¿Qué sostuvo la Corte Suprema de EE. UU. en Carpenter v. United States (2018)?"
+          },
+          "options": {
+            "en": [
+              "That location data is never personal information",
+              "That obtaining historical cell-site location records is a search that generally requires a warrant",
+              "That phone companies must delete location data after 24 hours",
+              "That all government surveillance programmes are unconstitutional"
+            ],
+            "es": [
+              "Que los datos de ubicación nunca son información personal",
+              "Que obtener registros históricos de ubicación por antenas es un registro que en general requiere una orden judicial",
+              "Que las compañías telefónicas deben borrar los datos de ubicación a las 24 horas",
+              "Que todos los programas de vigilancia del gobierno son inconstitucionales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The court recognised that long-term location records reveal the \"privacies of life\" and limited the third-party doctrine for them. The ruling was narrow and left many other questions open.",
+            "es": "El tribunal reconoció que los registros de ubicación de largo plazo revelan las \"intimidades de la vida\" y limitó para ellos la doctrina de los terceros. El fallo fue acotado y dejó abiertas muchas otras preguntas."
+          }
+        }
+      ]
+    },
+    "eth-algorithmic-accountability": {
+      "minutes": 125,
+      "prerequisites": [
+        "eth-ai-fairness",
+        "eth-data-governance"
+      ],
+      "whyItMatters": {
+        "en": "Algorithms, AI and Fairness showed that bias can enter a model and that fairness metrics can conflict. Accountability asks the next questions: how can outsiders check a system they cannot see inside? How do you explain one decision to the person it affected, honestly and precisely? Which fairness goals are mathematically impossible to meet together, so that choosing between them is a value judgement that someone must own? When a model says no, can the person do anything about it? And before a system is deployed, who decides whether its risks are acceptable? Regulators, journalists, researchers and internal review teams now ask these questions routinely, from bias audits of hiring tools to impact assessments for public-sector systems. In this module you will build the tools they use: a paired audit and a permutation test, exact Shapley explanations, a numerical proof of an impossibility result, a recourse search and an impact assessment, then combine them into one accountability report.",
+        "es": "Algoritmos, IA y equidad mostró que el sesgo puede entrar en un modelo y que las métricas de equidad pueden chocar. La rendición de cuentas plantea las preguntas siguientes: ¿cómo puede alguien de afuera revisar un sistema por dentro del que no puede ver? ¿Cómo se explica una decisión a la persona afectada, con honestidad y precisión? ¿Qué metas de equidad es matemáticamente imposible cumplir juntas, de modo que elegir entre ellas es un juicio de valor que alguien debe asumir? Cuando un modelo dice que no, ¿la persona puede hacer algo al respecto? ¿Y quién decide, antes de desplegar un sistema, si sus riesgos son aceptables? Reguladores, periodistas, investigadores y equipos internos de revisión hacen hoy estas preguntas de forma rutinaria, desde auditorías de sesgo de herramientas de contratación hasta evaluaciones de impacto de sistemas del sector público. En este módulo vas a construir las herramientas que usan: una auditoría pareada y una prueba de permutación, explicaciones de Shapley exactas, una demostración numérica de un resultado de imposibilidad, una búsqueda de recurso y una evaluación de impacto, y luego las vas a combinar en un solo informe de rendición de cuentas."
+      },
+      "objectives": {
+        "en": [
+          "Design an external audit of a black-box system (paired or sock-puppet tests and outcome audits) and judge a disparity with the four-fifths rule and a permutation test.",
+          "Compute exact Shapley values for one decision and permutation importance for a whole model, and explain what each does and does not tell you.",
+          "State the impossibility results of Kleinberg, Mullainathan and Raghavan and of Chouldechova and verify Chouldechova's identity on real numbers.",
+          "Find the cheapest actionable change that would flip a rejection, distinguish actionable from immutable features, and describe what makes a decision contestable.",
+          "Score a system's impact level and required safeguards with an algorithmic impact assessment, and place uses in the EU AI Act's risk tiers at a high level."
+        ],
+        "es": [
+          "Diseñar una auditoría externa de un sistema de caja negra (pruebas pareadas o con cuentas ficticias y auditorías de resultados) y juzgar una disparidad con la regla de los cuatro quintos y una prueba de permutación.",
+          "Calcular valores de Shapley exactos para una decisión y la importancia por permutación para un modelo completo, y explicar qué dice y qué no dice cada uno.",
+          "Enunciar los resultados de imposibilidad de Kleinberg, Mullainathan y Raghavan y de Chouldechova, y verificar la identidad de Chouldechova con números reales.",
+          "Encontrar el cambio accionable más barato que daría vuelta un rechazo, distinguir las características accionables de las inmutables y describir qué hace que una decisión se pueda impugnar.",
+          "Puntuar el nivel de impacto de un sistema y las salvaguardas exigidas con una evaluación de impacto algorítmico, y ubicar usos en los niveles de riesgo de la Ley de IA de la UE a grandes rasgos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Demographic parity, equal opportunity and counterfactual explanations from Algorithms, AI and Fairness (eth-ai-fairness)",
+          "Python functions, `itertools.combinations` and `itertools.product`, and confusion-matrix rates (TPR, FPR, PPV)"
+        ],
+        "es": [
+          "Paridad demográfica, igualdad de oportunidades y explicaciones contrafácticas de Algoritmos, IA y equidad (eth-ai-fairness)",
+          "Funciones de Python, `itertools.combinations` e `itertools.product`, y tasas de la matriz de confusión (TPR, FPR, PPV)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "You can audit a system without its code: change one input at a time to find what the model uses, and compare outcomes across groups. The four-fifths rule flags a disparity; a permutation test tells you whether chance explains it.",
+          "Shapley values split one prediction exactly among the features, relative to a baseline, and they always add up to the difference. Permutation importance tells you what the model relies on overall. Neither proves causation or fairness.",
+          "When base rates differ between groups and prediction is imperfect, a score cannot be calibrated and also have equal false positive and false negative rates. Choosing which property to keep is a value judgement, not a bug to be fixed.",
+          "An explanation is only useful if it points to a change the person can make. Recourse should use actionable features, and a system with no recourse for some people needs human review and a route to contest the decision.",
+          "Impact assessments scale safeguards to risk before deployment. Frameworks such as Canada's directive (2019) and the EU AI Act (2024) differ in detail but share the idea: the higher the stakes, the more testing, transparency and human oversight."
+        ],
+        "es": [
+          "Se puede auditar un sistema sin su código: cambia una entrada a la vez para descubrir qué usa el modelo y compara resultados entre grupos. La regla de los cuatro quintos marca una disparidad; una prueba de permutación dice si el azar la explica.",
+          "Los valores de Shapley reparten exactamente una predicción entre las características, respecto de una referencia, y siempre suman la diferencia. La importancia por permutación dice de qué depende el modelo en general. Ninguno de los dos demuestra causalidad ni equidad.",
+          "Cuando las tasas base difieren entre grupos y la predicción es imperfecta, un puntaje no puede estar calibrado y a la vez tener tasas iguales de falsos positivos y de falsos negativos. Elegir qué propiedad conservar es un juicio de valor, no un error que haya que corregir.",
+          "Una explicación solo sirve si señala un cambio que la persona puede hacer. El recurso debe usar características accionables, y un sistema que no ofrece recurso a algunas personas necesita revisión humana y una vía para impugnar la decisión.",
+          "Las evaluaciones de impacto ajustan las salvaguardas al riesgo antes del despliegue. Marcos como la directiva de Canadá (2019) y la Ley de IA de la UE (2024) difieren en los detalles pero comparten la idea: cuanto más está en juego, más pruebas, transparencia y supervisión humana."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Declaring a model fair because it never sees the protected attribute. Paired audits often find that proxies such as neighbourhood or device carry the same information.",
+          "Reading a large Shapley value as \"this feature causes the outcome\" or as proof the model is fair. Explanations describe the model, not the world, and depend on the baseline chosen.",
+          "Promising to satisfy every fairness metric at once. With different base rates it is impossible; document which metric you chose, why, and who agreed.",
+          "Offering an explanation that points to an immutable feature (\"you are too young\"). It is accurate but gives the person no recourse and may reveal discrimination."
+        ],
+        "es": [
+          "Declarar justo un modelo porque nunca ve el atributo protegido. Las auditorías pareadas suelen encontrar que variables sustitutas como el barrio o el dispositivo llevan la misma información.",
+          "Leer un valor de Shapley grande como \"esta característica causa el resultado\" o como prueba de que el modelo es justo. Las explicaciones describen el modelo, no el mundo, y dependen de la referencia elegida.",
+          "Prometer que se cumplirán todas las métricas de equidad a la vez. Con tasas base distintas es imposible; documenta qué métrica elegiste, por qué y quién estuvo de acuerdo.",
+          "Ofrecer una explicación que apunta a una característica inmutable (\"eres demasiado joven\"). Es exacta, pero no le da recurso a la persona y puede revelar discriminación."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a system that makes decisions about you (a feed, a loan pre-approval, a job board), write down which of Sandvig's audit designs an outsider could use on it and what they would need.",
+          "Core: extend the paired audit with a sweep: vary age from 18 to 80 in steps of 1 and print every point where the price changes. What pattern do you see?",
+          "Core: in the Shapley example, change the baseline to a typical rejected applicant and explain why the contributions change while their sum still equals the score difference.",
+          "Core: in the impossibility example, change group B's bins until its base rate equals A's, and check that equal PPV, FPR and FNR now become possible.",
+          "Stretch: extend the recourse search to allow changes to two features at once with a combined cost, and report the share of rejected people in each group who have any recourse at all."
+        ],
+        "es": [
+          "Calentamiento: para un sistema que toma decisiones sobre ti (un feed, una preaprobación de crédito, una bolsa de trabajo), anota cuál de los diseños de auditoría de Sandvig podría usar alguien de afuera y qué necesitaría.",
+          "Núcleo: amplía la auditoría pareada con un barrido: varía la edad de 18 a 80 de a 1 e imprime cada punto donde cambia el precio. ¿Qué patrón ves?",
+          "Núcleo: en el ejemplo de Shapley, cambia la referencia por un solicitante rechazado típico y explica por qué cambian las contribuciones mientras su suma sigue igual a la diferencia de puntajes.",
+          "Núcleo: en el ejemplo de imposibilidad, cambia los intervalos del grupo B hasta que su tasa base sea igual a la de A, y comprueba que ahora sí es posible tener PPV, FPR y FNR iguales.",
+          "Desafío: amplía la búsqueda de recurso para permitir cambios en dos características a la vez con un costo combinado, e informa qué proporción de personas rechazadas de cada grupo tiene algún recurso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A hiring tool selects 48% of applicants from group A and 30% from group B, 100 each. What is the adverse impact ratio, what does the four-fifths rule say, and what extra check tells you whether chance could explain the gap?",
+          "What property guarantees that Shapley values for one prediction add up to the difference between the prediction and the baseline, and why does the baseline matter?",
+          "Using Chouldechova's identity, explain why a risk score with equal PPV and equal FNR across two groups with different base rates must have different FPRs.",
+          "Two applicants are rejected by the same model. One can qualify by saving more; the other could only qualify by being older. What does each need from the organisation?"
+        ],
+        "es": [
+          "Una herramienta de contratación selecciona al 48% del grupo A y al 30% del grupo B, con 100 solicitantes cada uno. ¿Cuál es el cociente de impacto adverso, qué dice la regla de los cuatro quintos y qué verificación adicional dice si el azar podría explicar la brecha?",
+          "¿Qué propiedad garantiza que los valores de Shapley de una predicción sumen la diferencia entre la predicción y la referencia, y por qué importa la referencia?",
+          "Usando la identidad de Chouldechova, explica por qué un puntaje de riesgo con PPV igual y FNR igual en dos grupos con tasas base distintas tiene que tener FPR distintas.",
+          "Dos solicitantes son rechazados por el mismo modelo. Uno puede calificar ahorrando más; el otro solo calificaría siendo mayor. ¿Qué necesita cada uno de la organización?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Auditing Algorithms",
+            "es": "Auditoría de algoritmos"
+          },
+          "definition": {
+            "en": "Systematic testing of an automated system's behaviour, often from the outside. Sandvig and colleagues (2014) described designs such as code audits, scraping audits, sock-puppet audits with fake matched profiles and crowdsourced audits. Outcome audits compare selection rates; in US employment practice the four-fifths rule (EEOC Uniform Guidelines, 1978) flags an impact ratio below 0.8, and permutation tests check whether chance explains a gap.",
+            "es": "Evaluación sistemática del comportamiento de un sistema automatizado, muchas veces desde afuera. Sandvig y sus colegas (2014) describieron diseños como las auditorías de código, de extracción de datos, con cuentas ficticias de perfiles emparejados y colaborativas. Las auditorías de resultados comparan tasas de selección; en la práctica laboral de EE. UU., la regla de los cuatro quintos (Directrices Uniformes de la EEOC, 1978) marca un cociente de impacto menor que 0,8, y las pruebas de permutación verifican si el azar explica una brecha."
+          }
+        },
+        {
+          "term": {
+            "en": "Explainability Methods",
+            "es": "Métodos de explicabilidad"
+          },
+          "definition": {
+            "en": "Techniques that describe why a model produced an output. Local methods explain one decision: Shapley values (from Shapley's 1953 game theory, popularised for models as SHAP in 2017) split the prediction among features relative to a baseline and add up exactly; counterfactuals state what change would flip it. Global methods such as permutation importance measure how much performance drops when one feature is shuffled.",
+            "es": "Técnicas que describen por qué un modelo produjo un resultado. Los métodos locales explican una decisión: los valores de Shapley (de la teoría de juegos de Shapley de 1953, popularizados para modelos como SHAP en 2017) reparten la predicción entre las características respecto de una referencia y suman exactamente; los contrafácticos dicen qué cambio la daría vuelta. Los métodos globales, como la importancia por permutación, miden cuánto empeora el desempeño cuando se mezcla una característica."
+          }
+        },
+        {
+          "term": {
+            "en": "Impossibility Results in Fairness",
+            "es": "Resultados de imposibilidad en la equidad"
+          },
+          "definition": {
+            "en": "Theorems showing that common fairness criteria conflict. Kleinberg, Mullainathan and Raghavan (2016) proved that, except with equal base rates or perfect prediction, a risk score cannot be calibrated within groups and also balance positive and negative classes across them. Chouldechova (2017) showed FPR = p / (1 - p) x (1 - PPV) / PPV x (1 - FNR), so equal PPV and FNR with different base rates p force unequal FPR.",
+            "es": "Teoremas que muestran que los criterios de equidad comunes chocan. Kleinberg, Mullainathan y Raghavan (2016) demostraron que, salvo con tasas base iguales o predicción perfecta, un puntaje de riesgo no puede estar calibrado dentro de los grupos y a la vez equilibrar las clases positiva y negativa entre ellos. Chouldechova (2017) mostró que FPR = p / (1 - p) x (1 - PPV) / PPV x (1 - FNR), de modo que PPV y FNR iguales con tasas base p distintas obligan a FPR distintas."
+          }
+        },
+        {
+          "term": {
+            "en": "Recourse and Contestability",
+            "es": "Recurso y posibilidad de impugnar"
+          },
+          "definition": {
+            "en": "Recourse is the ability of a person to obtain a better decision by changing actionable features, such as savings, rather than immutable ones, such as age (Ustun, Spangher and Liu, 2019). Contestability is the ability to challenge a decision: be told about it, see the reasons, correct the data and reach a human who can change it. The GDPR (EU, 2016) gives a right to human intervention and to contest certain solely automated decisions.",
+            "es": "El recurso es la capacidad de una persona de obtener una mejor decisión cambiando características accionables, como el ahorro, y no inmutables, como la edad (Ustun, Spangher y Liu, 2019). La posibilidad de impugnar es poder cuestionar una decisión: enterarse de ella, conocer las razones, corregir los datos y llegar a una persona que pueda cambiarla. El RGPD (UE, 2016) da derecho a la intervención humana y a impugnar ciertas decisiones basadas únicamente en el tratamiento automatizado."
+          }
+        },
+        {
+          "term": {
+            "en": "Algorithmic Impact Assessments",
+            "es": "Evaluaciones de impacto algorítmico"
+          },
+          "definition": {
+            "en": "A structured review, before and during deployment, of who an automated system could affect, how badly and how reversibly, and which safeguards are required. Canada's Directive on Automated Decision-Making (2019) uses a questionnaire that assigns impact levels I to IV with increasing requirements. The EU AI Act (EU, 2024) sorts uses into risk tiers: prohibited practices, high-risk systems with strict obligations, limited-risk systems with transparency duties, and minimal risk.",
+            "es": "Una revisión estructurada, antes y durante el despliegue, de a quién podría afectar un sistema automatizado, con qué gravedad y qué tan reversible sería, y qué salvaguardas se exigen. La Directiva sobre la toma de decisiones automatizada de Canadá (2019) usa un cuestionario que asigna niveles de impacto del I al IV con requisitos crecientes. La Ley de IA de la UE (UE, 2024) clasifica los usos en niveles de riesgo: prácticas prohibidas, sistemas de alto riesgo con obligaciones estrictas, sistemas de riesgo limitado con deberes de transparencia y riesgo mínimo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Solon Barocas, Moritz Hardt and Arvind Narayanan: Fairness and Machine Learning (free book)",
+            "es": "Solon Barocas, Moritz Hardt y Arvind Narayanan: Fairness and Machine Learning (libro gratuito, en inglés)"
+          },
+          "url": "https://fairmlbook.org/"
+        },
+        {
+          "label": {
+            "en": "Christoph Molnar: Interpretable Machine Learning (free book)",
+            "es": "Christoph Molnar: Interpretable Machine Learning (libro gratuito, en inglés)"
+          },
+          "url": "https://christophm.github.io/interpretable-ml-book/"
+        },
+        {
+          "label": {
+            "en": "Government of Canada: Algorithmic Impact Assessment tool",
+            "es": "Gobierno de Canadá: herramienta de evaluación de impacto algorítmico"
+          },
+          "url": "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html"
+        },
+        {
+          "label": {
+            "en": "Jon Kleinberg, Sendhil Mullainathan and Manish Raghavan: Inherent Trade-Offs in the Fair Determination of Risk Scores (2016)",
+            "es": "Jon Kleinberg, Sendhil Mullainathan y Manish Raghavan: Inherent Trade-Offs in the Fair Determination of Risk Scores (2016, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1609.05807"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a sock-puppet (paired) audit, what do the matched profiles have in common?",
+            "es": "En una auditoría pareada con cuentas ficticias, ¿qué tienen en común los perfiles emparejados?"
+          },
+          "options": {
+            "en": [
+              "Everything except the one attribute being tested",
+              "They are real users who agreed to share data",
+              "They are generated randomly with no control",
+              "They all belong to the same demographic group"
+            ],
+            "es": [
+              "Todo, excepto el único atributo que se está probando",
+              "Son usuarios reales que aceptaron compartir datos",
+              "Se generan al azar sin ningún control",
+              "Todos pertenecen al mismo grupo demográfico"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Holding everything else fixed isolates the effect of one attribute on the system's output, the same logic as paired testing for housing or hiring discrimination.",
+            "es": "Mantener todo lo demás fijo aísla el efecto de un atributo sobre el resultado del sistema, con la misma lógica que las pruebas pareadas de discriminación en vivienda o empleo."
+          }
+        },
+        {
+          "question": {
+            "en": "Group A's selection rate is 50% and group B's is 35%. Under the four-fifths rule, what is the conclusion?",
+            "es": "La tasa de selección del grupo A es 50% y la del grupo B es 35%. Según la regla de los cuatro quintos, ¿cuál es la conclusión?"
+          },
+          "options": {
+            "en": [
+              "The difference is 15 points, below 20, so there is no concern",
+              "The ratio is 1.43, so group B is favoured",
+              "The ratio is 0.70, below 0.80, so adverse impact is indicated and should be investigated",
+              "The rule only applies when the groups have equal size"
+            ],
+            "es": [
+              "La diferencia es de 15 puntos, menos de 20, así que no hay problema",
+              "El cociente es 1,43, así que el grupo B sale favorecido",
+              "El cociente es 0,70, menor que 0,80, así que hay indicio de impacto adverso que se debe investigar",
+              "La regla solo se aplica cuando los grupos tienen el mismo tamaño"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Divide the lower rate by the higher: 0.35 / 0.50 = 0.70. The rule is a rule of thumb for flagging, not proof of discrimination; sample size and statistical tests matter too.",
+            "es": "Divide la tasa menor entre la mayor: 0,35 / 0,50 = 0,70. La regla es un criterio práctico para marcar casos, no una prueba de discriminación; el tamaño de la muestra y las pruebas estadísticas también importan."
+          }
+        },
+        {
+          "question": {
+            "en": "For a linear model, what is the Shapley value of a feature with weight w, value x and baseline value b (features independent)?",
+            "es": "En un modelo lineal, ¿cuál es el valor de Shapley de una característica con peso w, valor x y valor de referencia b (características independientes)?"
+          },
+          "options": {
+            "en": [
+              "w / (x - b)",
+              "w x x",
+              "x - b",
+              "w x (x - b)"
+            ],
+            "es": [
+              "w / (x - b)",
+              "w x x",
+              "x - b",
+              "w x (x - b)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With no interactions, every coalition sees the same marginal effect w (x - b). Interactions, as in the module's example, make the exact enumeration necessary.",
+            "es": "Sin interacciones, cada coalición ve el mismo efecto marginal w (x - b). Las interacciones, como en el ejemplo del módulo, vuelven necesaria la enumeración exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "What does permutation feature importance measure?",
+            "es": "¿Qué mide la importancia de características por permutación?"
+          },
+          "options": {
+            "en": [
+              "Whether the feature causes the outcome in the real world",
+              "How much the model's performance drops when that feature's values are shuffled across rows",
+              "How many times the feature appears in the training data",
+              "The Shapley value of the feature for one person"
+            ],
+            "es": [
+              "Si la característica causa el resultado en el mundo real",
+              "Cuánto empeora el desempeño del modelo cuando se mezclan los valores de esa característica entre las filas",
+              "Cuántas veces aparece la característica en los datos de entrenamiento",
+              "El valor de Shapley de la característica para una persona"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shuffling breaks the link between the feature and the target while keeping its distribution. A big drop means the model relies on the feature, not that the feature causes anything.",
+            "es": "Mezclar rompe la relación entre la característica y el objetivo, manteniendo su distribución. Una caída grande significa que el modelo depende de la característica, no que esta cause algo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which situation escapes the impossibility result of Kleinberg, Mullainathan and Raghavan?",
+            "es": "¿Qué situación escapa al resultado de imposibilidad de Kleinberg, Mullainathan y Raghavan?"
+          },
+          "options": {
+            "en": [
+              "The training set has more than a million rows",
+              "The model is a neural network",
+              "The groups have equal base rates, or the predictor is perfect",
+              "The protected attribute is removed from the inputs"
+            ],
+            "es": [
+              "El conjunto de entrenamiento tiene más de un millón de filas",
+              "El modelo es una red neuronal",
+              "Los grupos tienen tasas base iguales, o el predictor es perfecto",
+              "Se quita el atributo protegido de las entradas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The theorem holds for any model; only equal base rates or perfect prediction make calibration and balanced error rates compatible. Removing the attribute does not change base rates.",
+            "es": "El teorema vale para cualquier modelo; solo las tasas base iguales o la predicción perfecta vuelven compatibles la calibración y las tasas de error equilibradas. Quitar el atributo no cambia las tasas base."
+          }
+        },
+        {
+          "question": {
+            "en": "With base rate p = 0.5, PPV = 0.75 and FNR = 0.25, what FPR does Chouldechova's identity give?",
+            "es": "Con tasa base p = 0,5, PPV = 0,75 y FNR = 0,25, ¿qué FPR da la identidad de Chouldechova?"
+          },
+          "options": {
+            "en": [
+              "0.25",
+              "0.75",
+              "0.5",
+              "0.125"
+            ],
+            "es": [
+              "0,25",
+              "0,75",
+              "0,5",
+              "0,125"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "FPR = p/(1-p) x (1-PPV)/PPV x (1-FNR) = 1 x (0.25/0.75) x 0.75 = 0.25.",
+            "es": "FPR = p/(1-p) x (1-PPV)/PPV x (1-FNR) = 1 x (0,25/0,75) x 0,75 = 0,25."
+          }
+        },
+        {
+          "question": {
+            "en": "Which explanation offers actionable recourse to a rejected loan applicant?",
+            "es": "¿Qué explicación ofrece un recurso accionable a una persona a la que le rechazaron un préstamo?"
+          },
+          "options": {
+            "en": [
+              "\"Your score was 23.2\"",
+              "\"Applicants of your age are approved less often\"",
+              "\"The model weighed 40 factors\"",
+              "\"Paying off one late account would raise your score above the threshold\""
+            ],
+            "es": [
+              "\"Tu puntaje fue 23,2\"",
+              "\"A las personas de tu edad se les aprueba con menos frecuencia\"",
+              "\"El modelo sopesó 40 factores\"",
+              "\"Saldar una cuenta atrasada subiría tu puntaje por encima del umbral\""
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Recourse points to a feasible change in something the person controls. Age is immutable, and a bare score or a count of factors gives no direction.",
+            "es": "El recurso señala un cambio factible en algo que la persona controla. La edad es inmutable, y un puntaje suelto o la cantidad de factores no indican ningún camino."
+          }
+        },
+        {
+          "question": {
+            "en": "Under the EU AI Act (EU, 2024), where does an AI system used to screen job applications most likely fall?",
+            "es": "Según la Ley de IA de la UE (UE, 2024), ¿dónde cae con más probabilidad un sistema de IA usado para filtrar postulaciones de empleo?"
+          },
+          "options": {
+            "en": [
+              "Prohibited in all cases",
+              "High risk, with obligations such as risk management, data governance and human oversight",
+              "Minimal risk, with no obligations",
+              "Outside the law, because it only applies to chatbots"
+            ],
+            "es": [
+              "Prohibido en todos los casos",
+              "Alto riesgo, con obligaciones como gestión de riesgos, gobernanza de datos y supervisión humana",
+              "Riesgo mínimo, sin obligaciones",
+              "Fuera de la ley, porque solo se aplica a los chatbots"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Employment uses are listed among high-risk areas, alongside education, credit and access to essential services. Details and deadlines are set in the law and phased in over several years.",
+            "es": "Los usos en el empleo figuran entre las áreas de alto riesgo, junto con la educación, el crédito y el acceso a servicios esenciales. Los detalles y los plazos están en la ley y se aplican de forma gradual durante varios años."
+          }
+        }
+      ]
+    },
+    "eth-tech-and-society": {
+      "minutes": 130,
+      "prerequisites": [
+        "eth-society",
+        "eth-algorithmic-accountability"
+      ],
+      "whyItMatters": {
+        "en": "Software and Society introduced licences, carbon, accessibility and automation as responsibilities. In practice each of them becomes a concrete engineering question. Can we ship this product with these 400 dependencies, and what do we owe their authors? Is automation going to remove this job, or change it, and what does a gig worker really earn per hour? Is the carbon of our service in the electricity or in the hardware, and can we move work to cleaner hours? How many posts will our moderation threshold remove wrongly every day, and how many harmful ones will it miss? Can someone who uses only a keyboard finish our checkout? These questions rarely have one right answer, and thoughtful people weigh them differently, so this module presents the main positions with their proponents and lets the numbers sharpen the debate. It ends with a capstone that puts the whole course to work: a structured ethical analysis of a real public system, Australia's Robodebt scheme, from its arithmetic to its accountability.",
+        "es": "Software y sociedad presentó las licencias, el carbono, la accesibilidad y la automatización como responsabilidades. En la práctica, cada una se convierte en una pregunta concreta de ingeniería. ¿Podemos lanzar este producto con estas 400 dependencias, y qué les debemos a sus autores? ¿La automatización va a eliminar este empleo o a cambiarlo, y cuánto gana de verdad por hora una persona que trabaja en una plataforma? ¿El carbono de nuestro servicio está en la electricidad o en el hardware, y podemos mover trabajo a horas más limpias? ¿Cuántas publicaciones va a quitar por error cada día nuestro umbral de moderación, y cuántas dañinas va a dejar pasar? ¿Puede alguien que usa solo el teclado terminar nuestra compra? Estas preguntas casi nunca tienen una sola respuesta correcta, y personas reflexivas las sopesan de forma distinta, así que este módulo presenta las principales posturas con quienes las defienden y deja que los números afinen el debate. Termina con un proyecto integrador que pone a trabajar todo el curso: un análisis ético estructurado de un sistema público real, el esquema Robodebt de Australia, desde su aritmética hasta la rendición de cuentas."
+      },
+      "objectives": {
+        "en": [
+          "Read SPDX licence expressions, choose compatible alternatives for a project's licence and list the obligations that follow, including copyleft and network clauses.",
+          "Compare occupation-level and task-level estimates of automation exposure, and compute the effective hourly pay of platform work after unpaid time and costs.",
+          "Separate embodied from operational carbon, schedule flexible work by grid carbon intensity, and explain the rebound effect.",
+          "Quantify the trade-off between wrongful removals and missed harmful content at different moderation thresholds, and explain how friction changes the spread of content.",
+          "Test a page for keyboard traps, unreachable controls and missing names, explain the ethical and legal case for accessibility, and carry out a structured ethical analysis of a real system."
+        ],
+        "es": [
+          "Leer expresiones de licencia SPDX, elegir alternativas compatibles con la licencia de un proyecto y enumerar las obligaciones que resultan, incluidas las cláusulas de copyleft y de red.",
+          "Comparar estimaciones de exposición a la automatización por ocupación y por tarea, y calcular el pago efectivo por hora del trabajo en plataformas después del tiempo no pagado y los costos.",
+          "Separar el carbono incorporado del operativo, planificar trabajo flexible según la intensidad de carbono de la red y explicar el efecto rebote.",
+          "Cuantificar el dilema entre retiros injustos y contenido dañino no detectado con distintos umbrales de moderación, y explicar cómo la fricción cambia la difusión del contenido.",
+          "Probar una página en busca de trampas de teclado, controles inalcanzables y nombres faltantes, explicar los argumentos éticos y legales a favor de la accesibilidad, y realizar un análisis ético estructurado de un sistema real."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Licences, carbon estimates, accessibility and speaking up from Software and Society (eth-society), and the audit and accountability tools from Algorithmic Accountability (eth-algorithmic-accountability)",
+          "Python dictionaries, string splitting, `random.Random` and simple rates"
+        ],
+        "es": [
+          "Licencias, estimaciones de carbono, accesibilidad y alzar la voz de Software y sociedad (eth-society), y las herramientas de auditoría y rendición de cuentas de Rendición de cuentas algorítmica (eth-algorithmic-accountability)",
+          "Diccionarios de Python, dividir cadenas, `random.Random` y tasas simples"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every dependency comes with a licence and obligations. SPDX expressions make them machine-readable: OR offers a choice, AND adds duties, WITH attaches an exception. Copyleft licences such as the GPL and AGPL require sharing source under conditions that depend on how you distribute or serve the software.",
+          "Estimates of automation depend on the unit of analysis: Frey and Osborne (2013) estimated 47% of US jobs at high risk by occupation, while a task-based OECD study (Arntz, Gregory and Zierahn, 2016) found about 9% across OECD countries. Platform work pay must count unpaid waiting time and costs.",
+          "Computing's footprint has two parts: embodied carbon from making hardware and operational carbon from electricity. Keeping devices longer and moving flexible work to cleaner hours both help, but efficiency gains can be eaten by more use (the rebound or Jevons effect).",
+          "Moderation at scale always makes errors in both directions, and because harmful content is rare, even accurate classifiers remove many legitimate posts. Thresholds, human review, appeals and friction are policy choices on which reasonable people disagree.",
+          "Accessibility is a matter of equal participation for about 1.3 billion disabled people (WHO, 2023), a legal requirement in many jurisdictions, and good design for everyone. A structured analysis (facts, stakeholders, lenses, accountability, recommendations) turns a complex case into a decision others can check."
+        ],
+        "es": [
+          "Cada dependencia trae una licencia y obligaciones. Las expresiones SPDX las vuelven legibles por máquinas: OR ofrece una elección, AND suma deberes y WITH agrega una excepción. Las licencias copyleft como la GPL y la AGPL exigen compartir el código fuente con condiciones que dependen de cómo distribuyes o sirves el software.",
+          "Las estimaciones de automatización dependen de la unidad de análisis: Frey y Osborne (2013) estimaron que el 47% de los empleos de EE. UU. corría alto riesgo por ocupación, mientras que un estudio de la OCDE basado en tareas (Arntz, Gregory y Zierahn, 2016) encontró alrededor del 9% en los países de la OCDE. El pago del trabajo en plataformas debe contar el tiempo de espera no pagado y los costos.",
+          "La huella de la computación tiene dos partes: el carbono incorporado de fabricar el hardware y el carbono operativo de la electricidad. Conservar los dispositivos más tiempo y mover el trabajo flexible a horas más limpias ayuda, pero las ganancias de eficiencia pueden perderse por un mayor uso (el efecto rebote o de Jevons).",
+          "La moderación a gran escala siempre comete errores en ambas direcciones, y como el contenido dañino es raro, incluso clasificadores precisos quitan muchas publicaciones legítimas. Los umbrales, la revisión humana, las apelaciones y la fricción son decisiones de política en las que personas razonables no están de acuerdo.",
+          "La accesibilidad es una cuestión de participación igualitaria para unos 1.300 millones de personas con discapacidad (OMS, 2023), un requisito legal en muchas jurisdicciones y buen diseño para todos. Un análisis estructurado (hechos, partes interesadas, enfoques, rendición de cuentas, recomendaciones) convierte un caso complejo en una decisión que otros pueden revisar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming \"open source\" means \"no obligations\". Permissive licences still require notices, and copyleft can require releasing your own source; check the whole tree, including transitive dependencies.",
+          "Quoting a single headline number for automation (\"half of all jobs\") without saying whether it counts occupations or tasks, or which year and country it describes.",
+          "Counting only electricity when comparing the footprint of devices or servers. For phones and laptops in particular, manufacturing often dominates, so keeping hardware longer matters.",
+          "Treating accessibility as a final checklist instead of a design requirement, or evaluating moderation only by how much harmful content it removes and never by how many people it wrongly silences."
+        ],
+        "es": [
+          "Suponer que \"código abierto\" significa \"sin obligaciones\". Las licencias permisivas igual exigen avisos, y el copyleft puede obligar a publicar tu propio código fuente; revisa el árbol completo, incluidas las dependencias transitivas.",
+          "Citar un solo número llamativo sobre automatización (\"la mitad de los empleos\") sin decir si cuenta ocupaciones o tareas, ni de qué año y país es.",
+          "Contar solo la electricidad al comparar la huella de dispositivos o servidores. Sobre todo en teléfonos y laptops, la fabricación suele dominar, así que conservar el hardware más tiempo importa.",
+          "Tratar la accesibilidad como una lista de verificación final en lugar de un requisito de diseño, o evaluar la moderación solo por cuánto contenido dañino quita y nunca por cuántas personas silencia por error."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: list the direct dependencies of a project you know (for example from `requirements.txt` or `package.json`) and look up the SPDX identifier of each licence.",
+          "Core: add an `LGPL-2.1-only OR MPL-2.0` dependency and a project licensed `GPL-3.0-only` to the licence example, decide the rules you need, and explain each decision.",
+          "Core: re-run the carbon-aware scheduler for a 6-hour job and for a job that must finish by 18:00, and report the savings in each case.",
+          "Core: in the moderation example, find the threshold that keeps wrongful removals under 50,000 per day, and report how many harmful posts it misses and how many moderators the review band needs.",
+          "Stretch (capstone): write a structured ethical analysis of another real, well-documented system (for example the Dutch childcare benefits scandal or a facial-recognition deployment) using the same five steps as the main program, presenting at least two perspectives fairly."
+        ],
+        "es": [
+          "Calentamiento: enumera las dependencias directas de un proyecto que conozcas (por ejemplo, de `requirements.txt` o `package.json`) y busca el identificador SPDX de cada licencia.",
+          "Núcleo: agrega al ejemplo de licencias una dependencia `LGPL-2.1-only OR MPL-2.0` y un proyecto con licencia `GPL-3.0-only`, decide las reglas que necesitas y explica cada decisión.",
+          "Núcleo: vuelve a ejecutar el planificador consciente del carbono para un trabajo de 6 horas y para uno que debe terminar antes de las 18:00, e informa el ahorro en cada caso.",
+          "Núcleo: en el ejemplo de moderación, encuentra el umbral que mantiene los retiros injustos por debajo de 50.000 por día, e informa cuántas publicaciones dañinas deja pasar y cuántos moderadores necesita la franja de revisión.",
+          "Desafío (integrador): escribe un análisis ético estructurado de otro sistema real y bien documentado (por ejemplo, el escándalo de las ayudas para el cuidado infantil en los Países Bajos o un despliegue de reconocimiento facial) con los mismos cinco pasos del programa principal, presentando con justicia al menos dos perspectivas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A dependency is licensed `Apache-2.0 OR GPL-2.0-only`. Which option should a GPL-2.0-only project choose, which should a proprietary app choose, and why?",
+          "Why can occupation-based and task-based studies of automation reach such different numbers, and what does each miss?",
+          "A moderation classifier is 95% accurate, but only 2% of posts violate the rules. Why might most of the posts it removes still be legitimate?",
+          "In the Robodebt capstone, why does averaging yearly income across fortnights create debts for people who were paid correctly, and who should carry the burden of proof?"
+        ],
+        "es": [
+          "Una dependencia tiene licencia `Apache-2.0 OR GPL-2.0-only`. ¿Qué opción debería elegir un proyecto GPL-2.0-only, cuál una aplicación propietaria, y por qué?",
+          "¿Por qué los estudios de automatización por ocupación y por tarea llegan a números tan distintos, y qué se le escapa a cada uno?",
+          "Un clasificador de moderación acierta el 95% de las veces, pero solo el 2% de las publicaciones infringe las reglas. ¿Por qué la mayoría de las publicaciones que quita podrían ser legítimas?",
+          "En el proyecto integrador de Robodebt, ¿por qué promediar el ingreso anual entre quincenas crea deudas para personas a las que se les pagó correctamente, y quién debería cargar con la prueba?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Licences and Software Supply Chains",
+            "es": "Licencias y cadenas de suministro de software"
+          },
+          "definition": {
+            "en": "A software supply chain is everything a product is built from: direct and transitive dependencies, build tools and services. Each component has a licence; SPDX (Software Package Data Exchange, standardised as ISO/IEC 5962:2021) gives licences standard identifiers and expressions such as `MIT OR Apache-2.0`. Permissive licences require notices; copyleft licences such as the GPL require derivative works to be shared under the same terms, and the AGPL extends this to users over a network.",
+            "es": "Una cadena de suministro de software es todo aquello con lo que se construye un producto: dependencias directas y transitivas, herramientas y servicios de compilación. Cada componente tiene una licencia; SPDX (Software Package Data Exchange, normalizado como ISO/IEC 5962:2021) da a las licencias identificadores y expresiones estándar como `MIT OR Apache-2.0`. Las licencias permisivas exigen avisos; las licencias copyleft como la GPL exigen que las obras derivadas se compartan con los mismos términos, y la AGPL lo extiende a quienes usan el software por una red."
+          }
+        },
+        {
+          "term": {
+            "en": "Automation and the Future of Work",
+            "es": "La automatización y el futuro del trabajo"
+          },
+          "definition": {
+            "en": "The study of how technology changes which tasks people do and how they are paid. The task-based view (Autor, Levy and Murnane, 2003) holds that technology substitutes for routine tasks and complements non-routine ones, so most jobs change rather than vanish. Platform or gig work, organised through apps, raises questions about pay for unpaid waiting time, costs borne by workers and whether workers are employees or independent contractors.",
+            "es": "El estudio de cómo la tecnología cambia qué tareas hacen las personas y cómo se les paga. La visión basada en tareas (Autor, Levy y Murnane, 2003) sostiene que la tecnología sustituye las tareas rutinarias y complementa las no rutinarias, así que la mayoría de los empleos cambian en lugar de desaparecer. El trabajo en plataformas, organizado mediante aplicaciones, plantea preguntas sobre el pago del tiempo de espera no remunerado, los costos que asumen los trabajadores y si son empleados o contratistas independientes."
+          }
+        },
+        {
+          "term": {
+            "en": "The Environmental Footprint of Computing",
+            "es": "La huella ambiental de la computación"
+          },
+          "definition": {
+            "en": "The resources and emissions caused by computing over the whole life cycle. Embodied carbon comes from mining, manufacturing and transporting hardware; operational carbon comes from the electricity used, which depends on the grid's carbon intensity (grams of CO2 per kWh). Carbon-aware computing shifts flexible work to times or places with cleaner electricity; the rebound (Jevons) effect is when efficiency makes something cheaper and total use grows.",
+            "es": "Los recursos y las emisiones que causa la computación a lo largo de todo el ciclo de vida. El carbono incorporado proviene de extraer, fabricar y transportar el hardware; el carbono operativo proviene de la electricidad usada, que depende de la intensidad de carbono de la red (gramos de CO2 por kWh). La computación consciente del carbono traslada el trabajo flexible a momentos o lugares con electricidad más limpia; el efecto rebote (de Jevons) ocurre cuando la eficiencia abarata algo y el uso total crece."
+          }
+        },
+        {
+          "term": {
+            "en": "Misinformation and Content Moderation",
+            "es": "Desinformación y moderación de contenido"
+          },
+          "definition": {
+            "en": "Misinformation is false or misleading content shared without intent to deceive; disinformation is shared deliberately. Content moderation is how platforms detect and act on content that breaks their rules, through automated classifiers, human reviewers, labels, reduced distribution, removal and appeals. Every threshold trades wrongful removals against missed harm, and laws such as the EU Digital Services Act (EU, 2022) require large platforms to explain decisions and offer appeals.",
+            "es": "La desinformación involuntaria (misinformation) es contenido falso o engañoso que se comparte sin intención de engañar; la desinformación deliberada (disinformation) se comparte a propósito. La moderación de contenido es la forma en que las plataformas detectan y actúan sobre el contenido que rompe sus reglas, mediante clasificadores automáticos, revisores humanos, etiquetas, menor distribución, retiro y apelaciones. Cada umbral cambia retiros injustos por daño no detectado, y leyes como la Ley de Servicios Digitales de la UE (UE, 2022) exigen a las grandes plataformas explicar sus decisiones y ofrecer apelaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Accessibility as an Ethical Duty",
+            "es": "La accesibilidad como deber ético"
+          },
+          "definition": {
+            "en": "Accessibility means people with disabilities can perceive, understand, navigate and interact with technology on an equal basis. It is grounded in rights (the UN Convention on the Rights of Persons with Disabilities, 2006), in law in many jurisdictions (for example the ADA in the US, 1990, and the European Accessibility Act, EU, 2019), and in technical standards such as WCAG 2.2 (W3C, 2023), whose criteria include operability with a keyboard and no keyboard traps.",
+            "es": "La accesibilidad significa que las personas con discapacidad pueden percibir, entender, navegar e interactuar con la tecnología en igualdad de condiciones. Se basa en derechos (la Convención de la ONU sobre los Derechos de las Personas con Discapacidad, 2006), en leyes de muchas jurisdicciones (por ejemplo la ADA en EE. UU., 1990, y la Ley Europea de Accesibilidad, UE, 2019) y en normas técnicas como WCAG 2.2 (W3C, 2023), cuyos criterios incluyen poder usar todo con el teclado y no tener trampas de teclado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SPDX License List and license expressions",
+            "es": "Lista de licencias SPDX y expresiones de licencia (en inglés)"
+          },
+          "url": "https://spdx.org/licenses/"
+        },
+        {
+          "label": {
+            "en": "Green Software Foundation: Learn green software (principles and carbon awareness)",
+            "es": "Green Software Foundation: principios del software verde y conciencia del carbono (en inglés)"
+          },
+          "url": "https://learn.greensoftware.foundation/"
+        },
+        {
+          "label": {
+            "en": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+            "es": "W3C: Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 (en inglés)"
+          },
+          "url": "https://www.w3.org/TR/WCAG22/"
+        },
+        {
+          "label": {
+            "en": "Royal Commission into the Robodebt Scheme (final report, 2023)",
+            "es": "Comisión Real sobre el esquema Robodebt (informe final, 2023, en inglés)"
+          },
+          "url": "https://robodebt.royalcommission.gov.au/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does the SPDX expression `MIT OR Apache-2.0` mean?",
+            "es": "¿Qué significa la expresión SPDX `MIT OR Apache-2.0`?"
+          },
+          "options": {
+            "en": [
+              "You may choose either licence and follow its terms",
+              "You must follow both licences at once",
+              "The code has no licence",
+              "MIT applies to the source and Apache-2.0 to binaries"
+            ],
+            "es": [
+              "Puedes elegir cualquiera de las dos licencias y cumplir sus términos",
+              "Debes cumplir ambas licencias a la vez",
+              "El código no tiene licencia",
+              "MIT se aplica al código fuente y Apache-2.0 a los binarios"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "OR offers a choice between licences; AND means both apply; WITH attaches an exception such as a runtime library exception.",
+            "es": "OR ofrece una elección entre licencias; AND significa que se aplican ambas; WITH agrega una excepción, como una excepción de biblioteca de tiempo de ejecución."
+          }
+        },
+        {
+          "question": {
+            "en": "A company modifies an AGPL-3.0 library and uses it in a web service that users access over the network, without distributing any software. What does the AGPL require that the GPL-3.0 would not?",
+            "es": "Una empresa modifica una biblioteca AGPL-3.0 y la usa en un servicio web al que los usuarios acceden por la red, sin distribuir ningún software. ¿Qué exige la AGPL que la GPL-3.0 no exigiría?"
+          },
+          "options": {
+            "en": [
+              "Removing the original copyright notices",
+              "Paying a licence fee",
+              "Offering the modified source to the users who interact with it over the network",
+              "Nothing, because the AGPL is a permissive licence"
+            ],
+            "es": [
+              "Quitar los avisos de derechos de autor originales",
+              "Pagar una tarifa de licencia",
+              "Ofrecer el código fuente modificado a los usuarios que interactúan con él por la red",
+              "Nada, porque la AGPL es una licencia permisiva"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The GPL's obligations are triggered by distribution; the AGPL adds a network-use clause so software offered as a service must also make its modified source available to its users.",
+            "es": "Las obligaciones de la GPL se activan con la distribución; la AGPL agrega una cláusula de uso en red para que el software ofrecido como servicio también ponga su código fuente modificado a disposición de sus usuarios."
+          }
+        },
+        {
+          "question": {
+            "en": "Why did Frey and Osborne (2013) and Arntz, Gregory and Zierahn (OECD, 2016) reach such different estimates of jobs at high risk of automation (47% versus about 9%)?",
+            "es": "¿Por qué Frey y Osborne (2013) y Arntz, Gregory y Zierahn (OCDE, 2016) llegaron a estimaciones tan distintas de empleos en alto riesgo de automatización (47% frente a alrededor del 9%)?"
+          },
+          "options": {
+            "en": [
+              "They used different definitions of a job's salary",
+              "The second study only looked at agriculture",
+              "The first study used older computers",
+              "The first assessed whole occupations; the second looked at the tasks individual workers actually do"
+            ],
+            "es": [
+              "Usaron definiciones distintas del salario de un empleo",
+              "El segundo estudio solo miró la agricultura",
+              "El primer estudio usó computadoras más viejas",
+              "El primero evaluó ocupaciones completas; el segundo miró las tareas que realmente hace cada trabajador"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Within one occupation, many workers do non-routine tasks that are hard to automate. Counting tasks lowers the share of jobs that could disappear outright, though many more would change.",
+            "es": "Dentro de una misma ocupación, muchas personas hacen tareas no rutinarias difíciles de automatizar. Contar tareas baja la proporción de empleos que podrían desaparecer por completo, aunque muchos más cambiarían."
+          }
+        },
+        {
+          "question": {
+            "en": "A delivery worker earns 131 in fares over 4 paid hours, waits 2.7 unpaid hours, and spends 29 on fuel and wear. What is the effective pay per logged-in hour after costs?",
+            "es": "Una persona repartidora gana 131 en tarifas en 4 horas pagadas, espera 2,7 horas no pagadas y gasta 29 en combustible y desgaste. ¿Cuál es el pago efectivo por hora conectada después de los costos?"
+          },
+          "options": {
+            "en": [
+              "About 32.8",
+              "About 15.2",
+              "About 19.6",
+              "About 25.5"
+            ],
+            "es": [
+              "Alrededor de 32,8",
+              "Alrededor de 15,2",
+              "Alrededor de 19,6",
+              "Alrededor de 25,5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "(131 - 29) / (4 + 2.7) = 102 / 6.7 = 15.2. The headline \"per engaged hour\" figure, 131 / 4 = 32.8, ignores both waiting time and costs.",
+            "es": "(131 - 29) / (4 + 2,7) = 102 / 6,7 = 15,2. La cifra llamativa \"por hora ocupada\", 131 / 4 = 32,8, ignora tanto el tiempo de espera como los costos."
+          }
+        },
+        {
+          "question": {
+            "en": "For a laptop used on a low-carbon grid, which action usually reduces its lifetime footprint the most?",
+            "es": "Para una laptop que se usa con una red de bajo carbono, ¿qué acción suele reducir más su huella a lo largo de la vida útil?"
+          },
+          "options": {
+            "en": [
+              "Turning off Wi-Fi at night",
+              "Lowering the screen brightness",
+              "Keeping it in use for more years instead of replacing it",
+              "Deleting old emails"
+            ],
+            "es": [
+              "Apagar el Wi-Fi de noche",
+              "Bajar el brillo de la pantalla",
+              "Seguir usándola más años en lugar de reemplazarla",
+              "Borrar correos viejos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "When electricity is clean, manufacturing (embodied carbon) dominates, so spreading it over more years matters more than small savings in use.",
+            "es": "Cuando la electricidad es limpia, la fabricación (carbono incorporado) domina, así que repartirla en más años importa más que pequeños ahorros de uso."
+          }
+        },
+        {
+          "question": {
+            "en": "Only 2% of posts break the rules. A classifier flags 10% of all posts and catches 90% of the violating ones. Roughly what share of flagged posts are actually violating?",
+            "es": "Solo el 2% de las publicaciones rompe las reglas. Un clasificador marca el 10% de todas las publicaciones y detecta el 90% de las que infringen. ¿Qué proporción aproximada de las publicaciones marcadas infringe de verdad?"
+          },
+          "options": {
+            "en": [
+              "About 18%",
+              "About 90%",
+              "About 2%",
+              "About 50%"
+            ],
+            "es": [
+              "Alrededor del 18%",
+              "Alrededor del 90%",
+              "Alrededor del 2%",
+              "Alrededor del 50%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Violating and flagged: 0.9 x 2% = 1.8% of all posts; flagged: 10%. Precision = 1.8 / 10 = 18%. With rare harms, most automated removals can be mistakes, which is why appeals matter.",
+            "es": "Infractoras y marcadas: 0,9 x 2% = 1,8% de todas las publicaciones; marcadas: 10%. Precisión = 1,8 / 10 = 18%. Con daños raros, la mayoría de los retiros automáticos pueden ser errores, y por eso importan las apelaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What does WCAG success criterion 2.1.2 No Keyboard Trap require?",
+            "es": "¿Qué exige el criterio de conformidad 2.1.2 de WCAG, Sin trampas para el foco del teclado?"
+          },
+          "options": {
+            "en": [
+              "Pages must not use iframes",
+              "Every page must have a skip link",
+              "All text must have a contrast ratio of at least 4.5:1",
+              "If keyboard focus can move into a component, it can also move out of it using the keyboard"
+            ],
+            "es": [
+              "Las páginas no deben usar iframes",
+              "Cada página debe tener un enlace para saltar al contenido",
+              "Todo el texto debe tener un contraste de al menos 4,5:1",
+              "Si el foco del teclado puede entrar en un componente, también puede salir de él con el teclado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A trap leaves keyboard-only users stuck, unable to reach the rest of the page. Embedded widgets such as chats and video players are common culprits.",
+            "es": "Una trampa deja atascadas a las personas que usan solo el teclado, sin poder llegar al resto de la página. Los widgets incrustados, como chats y reproductores de video, son culpables frecuentes."
+          }
+        },
+        {
+          "question": {
+            "en": "In the Robodebt scheme (Australia, 2016-2019), what was the core technical flaw identified by courts and the Royal Commission?",
+            "es": "En el esquema Robodebt (Australia, 2016-2019), ¿cuál fue la falla técnica central que identificaron los tribunales y la Comisión Real?"
+          },
+          "options": {
+            "en": [
+              "The database was hacked and records were changed",
+              "Debts were raised by averaging annual income across fortnights, which is wrong for people with irregular earnings",
+              "The software crashed and stopped all payments",
+              "The system paid everyone twice"
+            ],
+            "es": [
+              "Hackearon la base de datos y cambiaron los registros",
+              "Las deudas se generaban promediando el ingreso anual entre quincenas, lo que es incorrecto para personas con ingresos irregulares",
+              "El software se cayó y detuvo todos los pagos",
+              "El sistema les pagó dos veces a todos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Benefits depend on income in each fortnight. Spreading a year's income evenly invents income in fortnights when people earned nothing, creating debts that did not exist; the burden of disproving them was shifted onto recipients.",
+            "es": "Las prestaciones dependen del ingreso de cada quincena. Repartir el ingreso de un año de forma pareja inventa ingresos en quincenas en las que la persona no ganó nada, creando deudas que no existían; la carga de desmentirlas se trasladó a quienes recibían la prestación."
           }
         }
       ]

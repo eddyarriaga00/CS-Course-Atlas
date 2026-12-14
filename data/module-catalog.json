@@ -361,6 +361,10 @@
   "eth-privacy",
   "eth-ai-fairness",
   "eth-society",
+  "eth-professional-responsibility",
+  "eth-data-governance",
+  "eth-algorithmic-accountability",
+  "eth-tech-and-society",
   "nc-floats",
   "nc-roots-interp",
   "nc-linear",
@@ -713,6 +717,10 @@
   "eth-privacy": "ethics",
   "eth-ai-fairness": "ethics",
   "eth-society": "ethics",
+  "eth-professional-responsibility": "ethics",
+  "eth-data-governance": "ethics",
+  "eth-algorithmic-accountability": "ethics",
+  "eth-tech-and-society": "ethics",
   "nc-floats": "numerical-computing",
   "nc-roots-interp": "numerical-computing",
   "nc-linear": "numerical-computing",
@@ -5932,6 +5940,74 @@
    "es": {
     "title": "Software y sociedad",
     "description": "Las responsabilidades más amplias de construir software: los sistemas críticos para la seguridad y lo que enseñan el Therac-25 y el 737 MAX, los deberes de seguridad informática y la divulgación coordinada de vulnerabilidades, los derechos de autor, las patentes y las licencias de código abierto, el costo energético de la computación, la accesibilidad y la brecha digital, y el trabajo, la automatización, la denuncia de irregularidades y alzar la voz."
+   }
+  },
+  {
+   "id": "eth-professional-responsibility",
+   "title": "Professional Responsibility and Safety-Critical Systems",
+   "description": "The duties of a computing professional, in depth: the ACM Code of Ethics (2018), the IEEE Code and the Software Engineering Code clause by clause, hazard analysis with FMEA and fault trees, the Therac-25 and Boeing 737 MAX MCAS cases as system failures, when whistleblowing is permissible or required according to De George and Davis, and accountability when many hands built the system.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Codes of Ethics in Depth",
+    "Hazard Analysis for Safety-Critical Software",
+    "Case Studies: Therac-25 and the 737 MAX",
+    "Whistleblowing and Dissent",
+    "Accountability and the Problem of Many Hands"
+   ],
+   "es": {
+    "title": "Responsabilidad profesional y sistemas críticos para la seguridad",
+    "description": "Los deberes de un profesional de la computación, en profundidad: el Código de Ética de la ACM (2018), el Código del IEEE y el Código de Ingeniería de Software cláusula por cláusula, el análisis de peligros con AMFE y árboles de fallas, los casos del Therac-25 y del MCAS del Boeing 737 MAX como fallas de sistema, cuándo denunciar irregularidades es permisible u obligatorio según De George y Davis, y la rendición de cuentas cuando muchas manos construyeron el sistema."
+   }
+  },
+  {
+   "id": "eth-data-governance",
+   "title": "Data Governance and Privacy Engineering",
+   "description": "Privacy as an engineering discipline: consent and purpose limitation enforced in code, differential privacy with randomized response, clipping and a privacy budget, why k-anonymity fails (homogeneity, l-diversity and sparse-data linkage like the Netflix Prize), retention schedules, legal holds and crypto-shredding, and what location traces reveal, with surveillance law described at a stable, high level.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Consent and Purpose Limitation",
+    "Differential Privacy Mechanisms",
+    "k-Anonymity, l-Diversity and Linkage",
+    "Data Retention and Deletion",
+    "Surveillance, Location Data and the Law"
+   ],
+   "es": {
+    "title": "Gobernanza de datos e ingeniería de la privacidad",
+    "description": "La privacidad como disciplina de ingeniería: consentimiento y limitación de la finalidad aplicados en código, privacidad diferencial con respuesta aleatorizada, recorte y presupuesto de privacidad, por qué falla el k-anonimato (homogeneidad, l-diversidad y vinculación de datos dispersos como en el Premio Netflix), calendarios de retención, retenciones legales y borrado criptográfico, y lo que revelan los rastros de ubicación, con la ley de vigilancia descrita a un nivel general y estable."
+   }
+  },
+  {
+   "id": "eth-algorithmic-accountability",
+   "title": "Algorithmic Accountability",
+   "description": "Holding automated decisions to account: auditing black boxes with paired tests, the four-fifths rule and permutation tests, explaining decisions with exact Shapley values and permutation importance, the impossibility results of Kleinberg et al. and Chouldechova worked in numbers, actionable recourse and contestability, and algorithmic impact assessments in the spirit of Canada's directive (2019) and the EU AI Act (2024).",
+   "difficulty": "intermediate",
+   "topics": [
+    "Auditing Algorithms",
+    "Explainability Methods",
+    "Impossibility Results in Fairness",
+    "Recourse and Contestability",
+    "Algorithmic Impact Assessments"
+   ],
+   "es": {
+    "title": "Rendición de cuentas algorítmica",
+    "description": "Pedirles cuentas a las decisiones automatizadas: auditar cajas negras con pruebas pareadas, la regla de los cuatro quintos y pruebas de permutación, explicar decisiones con valores de Shapley exactos e importancia por permutación, los resultados de imposibilidad de Kleinberg y colegas y de Chouldechova resueltos con números, el recurso accionable y la posibilidad de impugnar, y las evaluaciones de impacto algorítmico en el espíritu de la directiva de Canadá (2019) y la Ley de IA de la UE (2024)."
+   }
+  },
+  {
+   "id": "eth-tech-and-society",
+   "title": "Technology, Society and a Capstone Analysis",
+   "description": "The wider effects of software, one level deeper: licence compliance across a dependency tree with SPDX expressions, automation measured by tasks instead of jobs and the real pay of platform work, embodied versus operational carbon and carbon-aware scheduling, the trade-offs of content moderation at scale, accessibility as an ethical duty tested with a keyboard-only walk, and a capstone: a structured ethical analysis of Australia's Robodebt scheme.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Licences and Software Supply Chains",
+    "Automation and the Future of Work",
+    "The Environmental Footprint of Computing",
+    "Misinformation and Content Moderation",
+    "Accessibility as an Ethical Duty"
+   ],
+   "es": {
+    "title": "Tecnología, sociedad y un análisis integrador",
+    "description": "Los efectos más amplios del software, un nivel más a fondo: cumplimiento de licencias en un árbol de dependencias con expresiones SPDX, la automatización medida por tareas en lugar de empleos y el pago real del trabajo en plataformas, el carbono incorporado frente al operativo y la planificación consciente del carbono, los dilemas de la moderación de contenido a gran escala, la accesibilidad como deber ético puesta a prueba recorriendo una página solo con el teclado, y un proyecto integrador: un análisis ético estructurado del esquema Robodebt de Australia."
    }
   },
   {

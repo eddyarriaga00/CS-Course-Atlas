@@ -495,7 +495,7 @@ const ROUTE_PAGES = [
         route: '/ethics',
         filename: 'ethics.html',
         title: 'Ethics & Society in Computing | CS Course Atlas',
-        description: 'Learn computing ethics with runnable Python: real cases such as Therac-25, the Boeing 737 MAX, Volkswagen, Equifax, Cambridge Analytica and COMPAS, ethical frameworks, the ACM Code of Ethics, stakeholder analysis, contextual integrity, consent and data minimisation, k-anonymity and re-identification, differential privacy, GDPR, CCPA and HIPAA, fairness metrics, explainability, accountability, generative AI, safety-critical software, responsible disclosure, open-source licences, carbon, accessibility and whistleblowing.',
+        description: 'Learn computing ethics with runnable Python: real cases such as Therac-25, the Boeing 737 MAX, Volkswagen, Equifax, Cambridge Analytica, COMPAS and Robodebt, ethical frameworks, the ACM, IEEE and Software Engineering codes, stakeholder analysis, consent, purpose limitation and data minimisation, k-anonymity, l-diversity and linkage attacks, differential privacy and privacy budgets, data retention, location data, GDPR, CCPA and HIPAA, fairness metrics and impossibility results, algorithm audits, Shapley explanations, recourse, algorithmic impact assessments, FMEA and fault trees, whistleblowing, open-source licences and SBOMs, automation and work, carbon, content moderation and accessibility.',
         heading: 'Ethics & Society in Computing',
         lead: 'The questions every engineer faces, made concrete with real cases and runnable code.',
         moduleCategory: 'ethics'

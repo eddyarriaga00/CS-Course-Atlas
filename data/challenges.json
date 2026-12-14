@@ -53771,6 +53771,68 @@
      "'y'"
     ]
    ]
+  },
+  {
+   "id": "eth-weighted-choice",
+   "title": {
+    "en": "Weighted criteria",
+    "es": "Criterios ponderados"
+   },
+   "prompt": {
+    "en": "Write `weighted_choice(options, weights)`. `options` maps an option name to a dict of criterion scores, and `weights` maps each criterion to its weight. Return the option with the highest weighted sum (sum of weight x score); break ties alphabetically by name.",
+    "es": "Escribe `weighted_choice(options, weights)`. `options` asocia el nombre de una opción con un diccionario de puntajes por criterio, y `weights` asocia cada criterio con su peso. Devuelve la opción con la mayor suma ponderada (suma de peso x puntaje); desempata alfabéticamente por nombre."
+   },
+   "starter": "def weighted_choice(options, weights):\n    return max(options, key=lambda o: sum(options[o].values()))\n",
+   "solution": "def weighted_choice(options, weights):\n    def total(name):\n        return sum(weights[c] * s for c, s in options[name].items())\n    return min(options, key=lambda o: (-total(o), o))\n",
+   "hint": {
+    "en": "Compute each option's weighted total, then use `min` with the key `(-total, name)` so the highest total wins and ties go to the alphabetically first name.",
+    "es": "Calcula el total ponderado de cada opción y luego usa `min` con la clave `(-total, nombre)` para que gane el total más alto y los empates vayan al nombre que va primero en orden alfabético."
+   },
+   "tests": [
+    [
+     "weighted_choice({'a': {'safety': 5, 'cost': 1}, 'b': {'safety': 2, 'cost': 5}}, {'safety': 3, 'cost': 1})",
+     "'a'"
+    ],
+    [
+     "weighted_choice({'a': {'safety': 5, 'cost': 1}, 'b': {'safety': 2, 'cost': 5}}, {'safety': 1, 'cost': 2})",
+     "'b'"
+    ],
+    [
+     "weighted_choice({'z': {'x': 1}, 'y': {'x': 1}}, {'x': 2})",
+     "'y'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-stakeholder-grid",
+   "title": {
+    "en": "Power and interest grid",
+    "es": "Matriz de poder e interés"
+   },
+   "prompt": {
+    "en": "Write `stakeholder_grid(stakeholders)` where each stakeholder is `(name, power, interest)` with values from 1 to 5. Return a dict mapping each name to `'manage closely'` (power >= 3 and interest >= 3), `'keep satisfied'` (power >= 3 only), `'keep informed'` (interest >= 3 only) or `'monitor'`.",
+    "es": "Escribe `stakeholder_grid(stakeholders)` donde cada parte interesada es `(nombre, poder, interes)` con valores de 1 a 5. Devuelve un diccionario que asocie cada nombre con `'manage closely'` (poder >= 3 e interés >= 3), `'keep satisfied'` (solo poder >= 3), `'keep informed'` (solo interés >= 3) o `'monitor'`."
+   },
+   "starter": "def stakeholder_grid(stakeholders):\n    return {name: 'monitor' for name, power, interest in stakeholders}\n",
+   "solution": "def stakeholder_grid(stakeholders):\n    out = {}\n    for name, power, interest in stakeholders:\n        if power >= 3 and interest >= 3:\n            out[name] = 'manage closely'\n        elif power >= 3:\n            out[name] = 'keep satisfied'\n        elif interest >= 3:\n            out[name] = 'keep informed'\n        else:\n            out[name] = 'monitor'\n    return out\n",
+   "hint": {
+    "en": "Check the combined condition first, then power alone, then interest alone. Remember that low power does not mean low importance: people affected but powerless often need the most protection.",
+    "es": "Revisa primero la condición combinada, luego solo el poder y después solo el interés. Recuerda que poco poder no significa poca importancia: las personas afectadas pero sin poder muchas veces son las que más protección necesitan."
+   },
+   "tests": [
+    [
+     "stakeholder_grid([('regulator', 5, 4), ('investor', 4, 2)])",
+     "{'regulator': 'manage closely', 'investor': 'keep satisfied'}"
+    ],
+    [
+     "stakeholder_grid([('residents', 1, 5), ('vendor', 2, 1)])",
+     "{'residents': 'keep informed', 'vendor': 'monitor'}"
+    ],
+    [
+     "stakeholder_grid([])",
+     "{}"
+    ]
+   ]
   }
  ],
  "eth-privacy": [
@@ -53913,6 +53975,76 @@
      "2"
     ]
    ]
+  },
+  {
+   "id": "eth-generalise-zip",
+   "title": {
+    "en": "Generalise a ZIP code",
+    "es": "Generalizar un código postal"
+   },
+   "prompt": {
+    "en": "Write `generalise(code, keep)` that keeps the first `keep` characters of `code` and replaces each remaining character with `'*'`, so the result has the same length. If `keep` is at least the length, return the code unchanged.",
+    "es": "Escribe `generalise(code, keep)` que conserve los primeros `keep` caracteres de `code` y reemplace cada carácter restante por `'*'`, de modo que el resultado tenga la misma longitud. Si `keep` es mayor o igual que la longitud, devuelve el código sin cambios."
+   },
+   "starter": "def generalise(code, keep):\n    return code[:keep]\n",
+   "solution": "def generalise(code, keep):\n    return code[:keep] + '*' * max(0, len(code) - keep)\n",
+   "hint": {
+    "en": "Slice the prefix with `code[:keep]` and add `'*' * (len(code) - keep)`, never a negative count.",
+    "es": "Toma el prefijo con `code[:keep]` y agrega `'*' * (len(code) - keep)`, sin que la cantidad sea negativa."
+   },
+   "tests": [
+    [
+     "generalise('02139', 3)",
+     "'021**'"
+    ],
+    [
+     "generalise('02139', 0)",
+     "'*****'"
+    ],
+    [
+     "generalise('02139', 9)",
+     "'02139'"
+    ],
+    [
+     "generalise('SW1A', 2)",
+     "'SW**'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-unique-rows",
+   "title": {
+    "en": "How many people are unique?",
+    "es": "¿Cuántas personas son únicas?"
+   },
+   "prompt": {
+    "en": "Write `unique_share(rows, qi)` where `rows` is a list of dicts and `qi` a list of column names. Return the fraction of rows whose combination of `qi` values appears exactly once, rounded to 3 decimals, or `0.0` for an empty table.",
+    "es": "Escribe `unique_share(rows, qi)` donde `rows` es una lista de diccionarios y `qi` una lista de nombres de columnas. Devuelve la fracción de filas cuya combinación de valores de `qi` aparece exactamente una vez, redondeada a 3 decimales, o `0.0` si la tabla está vacía."
+   },
+   "starter": "def unique_share(rows, qi):\n    keys = {tuple(r[c] for c in qi) for r in rows}\n    return round(len(keys) / len(rows), 3)\n",
+   "solution": "from collections import Counter\n\n\ndef unique_share(rows, qi):\n    if not rows:\n        return 0.0\n    counts = Counter(tuple(r[c] for c in qi) for r in rows)\n    unique = sum(1 for n in counts.values() if n == 1)\n    return round(unique / len(rows), 3)\n",
+   "hint": {
+    "en": "Count each key with `Counter`; a row is unique when its key's count is exactly 1. Counting distinct keys is not the same thing.",
+    "es": "Cuenta cada clave con `Counter`; una fila es única cuando la cuenta de su clave es exactamente 1. Contar claves distintas no es lo mismo."
+   },
+   "tests": [
+    [
+     "unique_share([{'z': 1}, {'z': 1}, {'z': 2}], ['z'])",
+     "0.333"
+    ],
+    [
+     "unique_share([{'z': 1}, {'z': 2}, {'z': 3}], ['z'])",
+     "1.0"
+    ],
+    [
+     "unique_share([{'z': 1, 's': 'F'}, {'z': 1, 's': 'F'}], ['z', 's'])",
+     "0.0"
+    ],
+    [
+     "unique_share([], ['z'])",
+     "0.0"
+    ]
+   ]
   }
  ],
  "eth-ai-fairness": [
@@ -54053,6 +54185,72 @@
     [
      "top_factor({'years': 1.5, 'cards': -0.5}, {'years': 0, 'cards': 4})",
      "'cards'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-accuracy-by-group",
+   "title": {
+    "en": "Disaggregated accuracy",
+    "es": "Exactitud desagregada"
+   },
+   "prompt": {
+    "en": "Write `accuracy_by_group(rows)` where each row is `(group, label, prediction)`. Return a dict mapping each group to its accuracy (share of rows where prediction equals label), rounded to 2 decimals.",
+    "es": "Escribe `accuracy_by_group(rows)` donde cada fila es `(grupo, etiqueta, prediccion)`. Devuelve un diccionario que asocie cada grupo con su exactitud (proporción de filas donde la predicción es igual a la etiqueta), redondeada a 2 decimales."
+   },
+   "starter": "def accuracy_by_group(rows):\n    right = sum(1 for g, y, p in rows if y == p)\n    return {g: round(right / len(rows), 2) for g, y, p in rows}\n",
+   "solution": "def accuracy_by_group(rows):\n    total, right = {}, {}\n    for g, y, p in rows:\n        total[g] = total.get(g, 0) + 1\n        right[g] = right.get(g, 0) + (y == p)\n    return {g: round(right[g] / total[g], 2) for g in total}\n",
+   "hint": {
+    "en": "Keep two counters per group, one for rows and one for correct rows, then divide per group.",
+    "es": "Lleva dos contadores por grupo, uno de filas y otro de filas correctas, y luego divide por grupo."
+   },
+   "tests": [
+    [
+     "accuracy_by_group([('A', 1, 1), ('A', 0, 0), ('B', 1, 0), ('B', 0, 0)])",
+     "{'A': 1.0, 'B': 0.5}"
+    ],
+    [
+     "accuracy_by_group([('A', 1, 0), ('A', 1, 1), ('A', 0, 0)])",
+     "{'A': 0.67}"
+    ],
+    [
+     "accuracy_by_group([])",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "eth-ppv",
+   "title": {
+    "en": "Positive predictive value",
+    "es": "Valor predictivo positivo"
+   },
+   "prompt": {
+    "en": "Write `ppv(labels, preds)` that returns the share of predicted positives (`pred == 1`) whose true label is also 1, rounded to 3 decimals, or `None` if nothing was predicted positive.",
+    "es": "Escribe `ppv(labels, preds)` que devuelva la proporción de predicciones positivas (`pred == 1`) cuya etiqueta real también es 1, redondeada a 3 decimales, o `None` si no hubo ninguna predicción positiva."
+   },
+   "starter": "def ppv(labels, preds):\n    return round(sum(labels) / len(labels), 3)\n",
+   "solution": "def ppv(labels, preds):\n    flagged = [y for y, p in zip(labels, preds) if p == 1]\n    if not flagged:\n        return None\n    return round(sum(flagged) / len(flagged), 3)\n",
+   "hint": {
+    "en": "Keep only the labels where the prediction is 1, then average them. PPV answers: when the model says yes, how often is it right?",
+    "es": "Quédate solo con las etiquetas donde la predicción es 1 y luego promédialas. La PPV responde: cuando el modelo dice que sí, ¿cuántas veces acierta?"
+   },
+   "tests": [
+    [
+     "ppv([1, 0, 1, 1], [1, 1, 1, 0])",
+     "0.667"
+    ],
+    [
+     "ppv([1, 1], [1, 1])",
+     "1.0"
+    ],
+    [
+     "ppv([1, 0], [0, 0])",
+     "None"
+    ],
+    [
+     "ppv([0, 0, 1], [1, 1, 0])",
+     "0.0"
     ]
    ]
   }
@@ -54203,6 +54401,908 @@
     [
      "disclosure_date('2026-03-01', 0)",
      "'2026-03-01'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-cvss-rating",
+   "title": {
+    "en": "CVSS severity rating",
+    "es": "Calificación de severidad CVSS"
+   },
+   "prompt": {
+    "en": "Write `cvss_rating(score)` that maps a CVSS base score to its qualitative rating: `'None'` for 0.0, `'Low'` for 0.1-3.9, `'Medium'` for 4.0-6.9, `'High'` for 7.0-8.9 and `'Critical'` for 9.0-10.0.",
+    "es": "Escribe `cvss_rating(score)` que convierta un puntaje base CVSS en su calificación cualitativa: `'None'` para 0.0, `'Low'` para 0.1-3.9, `'Medium'` para 4.0-6.9, `'High'` para 7.0-8.9 y `'Critical'` para 9.0-10.0."
+   },
+   "starter": "def cvss_rating(score):\n    if score >= 7:\n        return 'High'\n    return 'Low'\n",
+   "solution": "def cvss_rating(score):\n    if score == 0:\n        return 'None'\n    if score < 4.0:\n        return 'Low'\n    if score < 7.0:\n        return 'Medium'\n    if score < 9.0:\n        return 'High'\n    return 'Critical'\n",
+   "hint": {
+    "en": "Check the bands from the bottom up with `<` comparisons, handling exactly 0 first.",
+    "es": "Revisa las franjas de abajo hacia arriba con comparaciones `<`, tratando primero el caso exacto de 0."
+   },
+   "tests": [
+    [
+     "cvss_rating(0.0)",
+     "'None'"
+    ],
+    [
+     "cvss_rating(3.9)",
+     "'Low'"
+    ],
+    [
+     "cvss_rating(4.0)",
+     "'Medium'"
+    ],
+    [
+     "cvss_rating(7.5)",
+     "'High'"
+    ],
+    [
+     "cvss_rating(9.8)",
+     "'Critical'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-tmr",
+   "title": {
+    "en": "Majority voting of three channels",
+    "es": "Votación por mayoría de tres canales"
+   },
+   "prompt": {
+    "en": "With three independent channels that each fail with probability `p`, a majority-voting system fails when at least two channels fail. Write `tmr_failure(p)` returning `3 * p**2 * (1 - p) + p**3`, rounded to 10 decimals.",
+    "es": "Con tres canales independientes que fallan cada uno con probabilidad `p`, un sistema con votación por mayoría falla cuando fallan al menos dos canales. Escribe `tmr_failure(p)` que devuelva `3 * p**2 * (1 - p) + p**3`, redondeado a 10 decimales."
+   },
+   "starter": "def tmr_failure(p):\n    return round(p ** 3, 10)\n",
+   "solution": "def tmr_failure(p):\n    return round(3 * p ** 2 * (1 - p) + p ** 3, 10)\n",
+   "hint": {
+    "en": "Exactly two of three can fail in 3 ways (3 p^2 (1 - p)), and all three fail with p^3. Add them.",
+    "es": "Que fallen exactamente dos de tres puede pasar de 3 formas (3 p^2 (1 - p)), y que fallen los tres tiene probabilidad p^3. Súmalas."
+   },
+   "tests": [
+    [
+     "tmr_failure(0.1)",
+     "0.028"
+    ],
+    [
+     "tmr_failure(0.01)",
+     "0.000298"
+    ],
+    [
+     "tmr_failure(0.0)",
+     "0.0"
+    ],
+    [
+     "tmr_failure(1.0)",
+     "1.0"
+    ]
+   ]
+  }
+ ],
+ "eth-professional-responsibility": [
+  {
+   "id": "eth-fmea-actions",
+   "title": {
+    "en": "FMEA actions",
+    "es": "Acciones de un AMFE"
+   },
+   "prompt": {
+    "en": "Write `fmea_actions(modes)`. `modes` is a list of `(name, severity, occurrence, detection)` tuples. Return a dict mapping each name to `'must fix'` when severity is 9 or more, otherwise `'fix'` when the RPN (S x O x D) is at least 100, otherwise `'monitor'`.",
+    "es": "Escribe `fmea_actions(modes)`. `modes` es una lista de tuplas `(nombre, severidad, ocurrencia, deteccion)`. Devuelve un diccionario que asocie cada nombre con `'must fix'` cuando la severidad es 9 o más, si no con `'fix'` cuando el RPN (S x O x D) es al menos 100, y si no con `'monitor'`."
+   },
+   "starter": "def fmea_actions(modes):\n    result = {}\n    for name, s, o, d in modes:\n        result[name] = 'fix' if s * o * d >= 100 else 'monitor'\n    return result\n",
+   "solution": "def fmea_actions(modes):\n    result = {}\n    for name, s, o, d in modes:\n        if s >= 9:\n            result[name] = 'must fix'\n        elif s * o * d >= 100:\n            result[name] = 'fix'\n        else:\n            result[name] = 'monitor'\n    return result\n",
+   "hint": {
+    "en": "Check severity before the RPN: a rare catastrophic failure must be fixed even if its product is small.",
+    "es": "Revisa la severidad antes que el RPN: una falla catastrófica y rara debe corregirse aunque su producto sea pequeño."
+   },
+   "tests": [
+    [
+     "fmea_actions([('units', 10, 1, 2)])",
+     "{'units': 'must fix'}"
+    ],
+    [
+     "fmea_actions([('alarm', 8, 2, 7)])",
+     "{'alarm': 'fix'}"
+    ],
+    [
+     "fmea_actions([('log', 2, 6, 2), ('round', 6, 5, 3)])",
+     "{'log': 'monitor', 'round': 'monitor'}"
+    ],
+    [
+     "fmea_actions([])",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "eth-fault-tree",
+   "title": {
+    "en": "Evaluate a fault tree",
+    "es": "Evaluar un árbol de fallas"
+   },
+   "prompt": {
+    "en": "Write `evaluate(node)` for a fault tree of independent events. A node is either a probability (a float) or a tuple `('AND', [children])` or `('OR', [children])`. AND multiplies the children's probabilities; OR is 1 minus the product of (1 - p). Nodes can be nested.",
+    "es": "Escribe `evaluate(node)` para un árbol de fallas de eventos independientes. Un nodo es una probabilidad (un float) o una tupla `('AND', [hijos])` u `('OR', [hijos])`. AND multiplica las probabilidades de los hijos; OR es 1 menos el producto de (1 - p). Los nodos pueden anidarse."
+   },
+   "starter": "def evaluate(node):\n    if isinstance(node, float):\n        return node\n    gate, children = node\n    total = 0.0\n    for c in children:\n        total += evaluate(c)\n    return total\n",
+   "solution": "def evaluate(node):\n    if isinstance(node, (int, float)):\n        return float(node)\n    gate, children = node\n    ps = [evaluate(c) for c in children]\n    out = 1.0\n    if gate == 'AND':\n        for p in ps:\n            out *= p\n        return out\n    for p in ps:\n        out *= 1 - p\n    return 1 - out\n",
+   "hint": {
+    "en": "Recurse on each child first. For AND start at 1.0 and multiply; for OR multiply the survival probabilities (1 - p) and subtract the result from 1.",
+    "es": "Primero aplica la recursión a cada hijo. Para AND empieza en 1.0 y multiplica; para OR multiplica las probabilidades de que funcionen (1 - p) y resta el resultado de 1."
+   },
+   "tests": [
+    [
+     "round(evaluate(('AND', [0.1, 0.2])), 10)",
+     "0.02"
+    ],
+    [
+     "round(evaluate(('OR', [0.1, 0.2])), 10)",
+     "0.28"
+    ],
+    [
+     "round(evaluate(('AND', [('OR', [0.5, 0.5]), 0.1])), 10)",
+     "0.075"
+    ],
+    [
+     "evaluate(0.25)",
+     "0.25"
+    ]
+   ]
+  },
+  {
+   "id": "eth-mcas-guard",
+   "title": {
+    "en": "A safer activation rule",
+    "es": "Una regla de activación más segura"
+   },
+   "prompt": {
+    "en": "Write `should_fire(left, right, threshold, fired_before)` for a revised MCAS-like function. Return `False` if the two sensor readings differ by more than 5.5 degrees or if it has already fired in this event; otherwise return `True` only when the lower of the two readings is above `threshold`.",
+    "es": "Escribe `should_fire(left, right, threshold, fired_before)` para una función revisada parecida al MCAS. Devuelve `False` si las dos lecturas difieren en más de 5.5 grados o si ya se activó en este evento; en otro caso devuelve `True` solo cuando la menor de las dos lecturas está por encima de `threshold`."
+   },
+   "starter": "def should_fire(left, right, threshold, fired_before):\n    return left > threshold\n",
+   "solution": "def should_fire(left, right, threshold, fired_before):\n    if abs(left - right) > 5.5 or fired_before:\n        return False\n    return min(left, right) > threshold\n",
+   "hint": {
+    "en": "Check the disagreement with `abs(left - right) > 5.5` and the `fired_before` flag first, then compare `min(left, right)` with the threshold.",
+    "es": "Revisa primero el desacuerdo con `abs(left - right) > 5.5` y la bandera `fired_before`, y luego compara `min(left, right)` con el umbral."
+   },
+   "tests": [
+    [
+     "should_fire(26.0, 5.0, 15.0, False)",
+     "False"
+    ],
+    [
+     "should_fire(18.0, 17.0, 15.0, False)",
+     "True"
+    ],
+    [
+     "should_fire(18.0, 17.0, 15.0, True)",
+     "False"
+    ],
+    [
+     "should_fire(16.0, 14.0, 15.0, False)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "eth-de-george",
+   "title": {
+    "en": "De George's conditions",
+    "es": "Las condiciones de De George"
+   },
+   "prompt": {
+    "en": "Write `de_george(harm, told_boss, exhausted, evidence, will_help)` (all booleans). Return `'not justified'` unless the first three are all true; otherwise return `'obligatory'` if `evidence` and `will_help` are both true, else `'permissible'`.",
+    "es": "Escribe `de_george(harm, told_boss, exhausted, evidence, will_help)` (todos booleanos). Devuelve `'not justified'` salvo que las tres primeras sean verdaderas; en ese caso devuelve `'obligatory'` si `evidence` y `will_help` son ambas verdaderas, y si no `'permissible'`."
+   },
+   "starter": "def de_george(harm, told_boss, exhausted, evidence, will_help):\n    if harm:\n        return 'obligatory'\n    return 'not justified'\n",
+   "solution": "def de_george(harm, told_boss, exhausted, evidence, will_help):\n    if not (harm and told_boss and exhausted):\n        return 'not justified'\n    if evidence and will_help:\n        return 'obligatory'\n    return 'permissible'\n",
+   "hint": {
+    "en": "The first three conditions are all required for permissibility; only then look at the last two.",
+    "es": "Las tres primeras condiciones son todas necesarias para que sea permisible; solo entonces mira las dos últimas."
+   },
+   "tests": [
+    [
+     "de_george(True, True, True, True, True)",
+     "'obligatory'"
+    ],
+    [
+     "de_george(True, True, True, False, True)",
+     "'permissible'"
+    ],
+    [
+     "de_george(True, False, False, True, True)",
+     "'not justified'"
+    ],
+    [
+     "de_george(False, True, True, True, True)",
+     "'not justified'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-nissenbaum",
+   "title": {
+    "en": "Spot Nissenbaum's barriers",
+    "es": "Detectar las barreras de Nissenbaum"
+   },
+   "prompt": {
+    "en": "`CUES` maps each barrier to a list of lowercase phrases. Write `barriers(statement)` that returns the barriers, in the order of `CUES`, for which any cue phrase appears in the statement (ignoring case).",
+    "es": "`CUES` asocia cada barrera con una lista de frases en minúsculas. Escribe `barriers(statement)` que devuelva las barreras, en el orden de `CUES`, para las que alguna frase aparece en la oración (sin distinguir mayúsculas)."
+   },
+   "starter": "CUES = {\n    'many hands': ['everyone', 'no one person'],\n    'bugs are normal': ['just a bug', 'all software has bugs'],\n    'scapegoat': ['the system decided', 'the computer'],\n    'no liability': ['as is', 'not liable'],\n}\n\n\ndef barriers(statement):\n    return [b for b, cues in CUES.items() if statement in cues]\n",
+   "solution": "CUES = {\n    'many hands': ['everyone', 'no one person'],\n    'bugs are normal': ['just a bug', 'all software has bugs'],\n    'scapegoat': ['the system decided', 'the computer'],\n    'no liability': ['as is', 'not liable'],\n}\n\n\ndef barriers(statement):\n    text = statement.lower()\n    return [b for b, cues in CUES.items() if any(c in text for c in cues)]\n",
+   "hint": {
+    "en": "Lower-case the statement once, then for each barrier check `any(c in text for c in cues)`.",
+    "es": "Pasa la oración a minúsculas una vez y luego, para cada barrera, comprueba `any(c in texto for c in cues)`."
+   },
+   "tests": [
+    [
+     "barriers('It was just a bug.')",
+     "['bugs are normal']"
+    ],
+    [
+     "barriers('The System Decided, and everyone agreed')",
+     "['many hands', 'scapegoat']"
+    ],
+    [
+     "barriers('Provided AS IS; we are not liable')",
+     "['no liability']"
+    ],
+    [
+     "barriers('I made a mistake and I will fix it')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-escalation-next",
+   "title": {
+    "en": "Next escalation step",
+    "es": "Siguiente paso de escalamiento"
+   },
+   "prompt": {
+    "en": "Write `next_step(ladder, done)`. `ladder` is an ordered list of step names, from the most local (documenting) to the most public; `done` is a set of steps already taken. Return the first step not yet done, or `'monitor'` if every step is done.",
+    "es": "Escribe `next_step(ladder, done)`. `ladder` es una lista ordenada de nombres de pasos, del más local (documentar) al más público; `done` es un conjunto de pasos ya dados. Devuelve el primer paso que todavía no se dio, o `'monitor'` si ya se dieron todos."
+   },
+   "starter": "def next_step(ladder, done):\n    return ladder[-1]\n",
+   "solution": "def next_step(ladder, done):\n    for step in ladder:\n        if step not in done:\n            return step\n    return 'monitor'\n",
+   "hint": {
+    "en": "Walk the ladder in order and return the first step that is not in `done`; only after the loop return `'monitor'`.",
+    "es": "Recorre la escalera en orden y devuelve el primer paso que no esté en `done`; solo después del ciclo devuelve `'monitor'`."
+   },
+   "tests": [
+    [
+     "next_step(['document', 'lead', 'board', 'regulator'], {'document'})",
+     "'lead'"
+    ],
+    [
+     "next_step(['document', 'lead', 'board', 'regulator'], set())",
+     "'document'"
+    ],
+    [
+     "next_step(['document', 'lead'], {'document', 'lead'})",
+     "'monitor'"
+    ],
+    [
+     "next_step(['document', 'lead', 'board'], {'document', 'board'})",
+     "'lead'"
+    ]
+   ]
+  }
+ ],
+ "eth-data-governance": [
+  {
+   "id": "eth-consent-replay",
+   "title": {
+    "en": "Replay a consent ledger",
+    "es": "Reproducir un registro de consentimientos"
+   },
+   "prompt": {
+    "en": "`ledger` is a list of `(day, user, event, purpose)` tuples in day order, where `event` is `'grant'` or `'withdraw'`. Write `consented(ledger, user, purpose, day)` that returns `True` if, after replaying every event on or before `day` for that user and purpose, the latest one is a grant.",
+    "es": "`ledger` es una lista de tuplas `(dia, usuario, evento, finalidad)` en orden de día, donde `evento` es `'grant'` o `'withdraw'`. Escribe `consented(ledger, user, purpose, day)` que devuelva `True` si, al reproducir cada evento de ese usuario y esa finalidad hasta `day` inclusive, el último es un otorgamiento."
+   },
+   "starter": "def consented(ledger, user, purpose, day):\n    return any(u == user and p == purpose and e == 'grant' for d, u, e, p in ledger)\n",
+   "solution": "def consented(ledger, user, purpose, day):\n    state = False\n    for d, u, e, p in ledger:\n        if d <= day and u == user and p == purpose:\n            state = e == 'grant'\n    return state\n",
+   "hint": {
+    "en": "Start with `False` and loop over the events; for each matching event on or before `day`, set the state to `e == 'grant'`. The last matching event wins.",
+    "es": "Empieza con `False` y recorre los eventos; para cada evento que coincida hasta `day`, pon el estado en `e == 'grant'`. Gana el último evento que coincida."
+   },
+   "tests": [
+    [
+     "consented([(1, 'ana', 'grant', 'r'), (9, 'ana', 'withdraw', 'r')], 'ana', 'r', 5)",
+     "True"
+    ],
+    [
+     "consented([(1, 'ana', 'grant', 'r'), (9, 'ana', 'withdraw', 'r')], 'ana', 'r', 10)",
+     "False"
+    ],
+    [
+     "consented([(1, 'ana', 'grant', 'r')], 'ben', 'r', 5)",
+     "False"
+    ],
+    [
+     "consented([(3, 'ana', 'grant', 'r')], 'ana', 'r', 2)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "eth-rr-estimate",
+   "title": {
+    "en": "De-bias randomized response",
+    "es": "Corregir la respuesta aleatorizada"
+   },
+   "prompt": {
+    "en": "With fair coins, P(yes) = 0.5 p + 0.25. Write `estimate(yes, n)` that returns the estimated true rate `p` from `yes` answers out of `n`, clamped to the range 0 to 1 and rounded to 3 decimals.",
+    "es": "Con monedas justas, P(sí) = 0,5 p + 0,25. Escribe `estimate(yes, n)` que devuelva la tasa real estimada `p` a partir de `yes` respuestas afirmativas de `n`, limitada al rango de 0 a 1 y redondeada a 3 decimales."
+   },
+   "starter": "def estimate(yes, n):\n    return round(yes / n, 3)\n",
+   "solution": "def estimate(yes, n):\n    p = 2 * (yes / n - 0.25)\n    return round(min(1.0, max(0.0, p)), 3)\n",
+   "hint": {
+    "en": "Invert the formula: p = 2 (yes / n - 0.25). Random noise can push it below 0 or above 1, so clamp with `min` and `max`.",
+    "es": "Invierte la fórmula: p = 2 (yes / n - 0,25). El ruido aleatorio puede llevarla por debajo de 0 o por encima de 1, así que limítala con `min` y `max`."
+   },
+   "tests": [
+    [
+     "estimate(45, 100)",
+     "0.4"
+    ],
+    [
+     "estimate(820, 2000)",
+     "0.32"
+    ],
+    [
+     "estimate(20, 100)",
+     "0.0"
+    ],
+    [
+     "estimate(80, 100)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-dp-budget",
+   "title": {
+    "en": "A privacy budget",
+    "es": "Un presupuesto de privacidad"
+   },
+   "prompt": {
+    "en": "Write `run_queries(total, epsilons)` that processes queries in order under sequential composition and returns a list with `'ok'` for each query that fits in the remaining budget (spending it) and `'refused'` for each that does not. Allow a tolerance of `1e-9` for floating-point rounding.",
+    "es": "Escribe `run_queries(total, epsilons)` que procese las consultas en orden con composición secuencial y devuelva una lista con `'ok'` para cada consulta que cabe en el presupuesto restante (gastándolo) y `'refused'` para cada una que no cabe. Admite una tolerancia de `1e-9` por el redondeo de punto flotante."
+   },
+   "starter": "def run_queries(total, epsilons):\n    return ['ok' if e <= total else 'refused' for e in epsilons]\n",
+   "solution": "def run_queries(total, epsilons):\n    left = total\n    out = []\n    for e in epsilons:\n        if e <= left + 1e-9:\n            left -= e\n            out.append('ok')\n        else:\n            out.append('refused')\n    return out\n",
+   "hint": {
+    "en": "Keep a running `left`; subtract each accepted epsilon. A refused query spends nothing, so a later, smaller query may still fit.",
+    "es": "Lleva un `left` acumulado y resta cada épsilon aceptado. Una consulta rechazada no gasta nada, así que una posterior más pequeña todavía puede caber."
+   },
+   "tests": [
+    [
+     "run_queries(1.0, [0.5, 0.4, 0.3])",
+     "['ok', 'ok', 'refused']"
+    ],
+    [
+     "run_queries(1.0, [0.3, 0.3, 0.3, 0.1])",
+     "['ok', 'ok', 'ok', 'ok']"
+    ],
+    [
+     "run_queries(1.0, [0.8, 0.5, 0.2])",
+     "['ok', 'refused', 'ok']"
+    ],
+    [
+     "run_queries(0.5, [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-l-diversity",
+   "title": {
+    "en": "Measure l-diversity",
+    "es": "Medir la l-diversidad"
+   },
+   "prompt": {
+    "en": "Write `l_diversity(rows, qi, sensitive)` where `rows` is a list of dicts, `qi` a list of quasi-identifier columns and `sensitive` a column name. Return the smallest number of distinct sensitive values found in any group of rows that share all `qi` values, or `0` for an empty table.",
+    "es": "Escribe `l_diversity(rows, qi, sensitive)` donde `rows` es una lista de diccionarios, `qi` una lista de columnas cuasi-identificadoras y `sensitive` el nombre de una columna. Devuelve la menor cantidad de valores sensibles distintos en cualquier grupo de filas que comparten todos los valores de `qi`, o `0` si la tabla está vacía."
+   },
+   "starter": "def l_diversity(rows, qi, sensitive):\n    return len({r[sensitive] for r in rows})\n",
+   "solution": "def l_diversity(rows, qi, sensitive):\n    groups = {}\n    for r in rows:\n        key = tuple(r[c] for c in qi)\n        groups.setdefault(key, set()).add(r[sensitive])\n    return min((len(v) for v in groups.values()), default=0)\n",
+   "hint": {
+    "en": "Group rows by `tuple(r[c] for c in qi)` into sets of sensitive values, then take the minimum set size.",
+    "es": "Agrupa las filas por `tuple(r[c] for c in qi)` en conjuntos de valores sensibles y luego toma el tamaño mínimo de esos conjuntos."
+   },
+   "tests": [
+    [
+     "l_diversity([{'a': 1, 'd': 'x'}, {'a': 1, 'd': 'y'}, {'a': 2, 'd': 'x'}, {'a': 2, 'd': 'x'}], ['a'], 'd')",
+     "1"
+    ],
+    [
+     "l_diversity([{'a': 1, 'd': 'x'}, {'a': 1, 'd': 'y'}, {'a': 2, 'd': 'x'}, {'a': 2, 'd': 'z'}], ['a'], 'd')",
+     "2"
+    ],
+    [
+     "l_diversity([], ['a'], 'd')",
+     "0"
+    ],
+    [
+     "l_diversity([{'a': 1, 'b': 1, 'd': 'x'}, {'a': 1, 'b': 2, 'd': 'y'}], ['a'], 'd')",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "eth-retention-due",
+   "title": {
+    "en": "Records due for deletion",
+    "es": "Registros que hay que borrar"
+   },
+   "prompt": {
+    "en": "Write `to_delete(records, schedule, today)`. Each record is `(id, category, start_day, on_hold)`; `schedule` maps a category to the number of days to keep. Return a sorted list of ids whose age (`today - start_day`) is greater than their category's period and that are not on legal hold.",
+    "es": "Escribe `to_delete(records, schedule, today)`. Cada registro es `(id, categoria, dia_inicio, retencion_legal)`; `schedule` asocia una categoría con la cantidad de días que se guarda. Devuelve una lista ordenada de los ids cuya antigüedad (`today - dia_inicio`) es mayor que el plazo de su categoría y que no tienen retención legal."
+   },
+   "starter": "def to_delete(records, schedule, today):\n    return sorted(r[0] for r in records if today - r[2] > schedule[r[1]])\n",
+   "solution": "def to_delete(records, schedule, today):\n    return sorted(rid for rid, cat, start, hold in records\n                  if not hold and today - start > schedule[cat])\n",
+   "hint": {
+    "en": "Unpack each record and keep it only if `not hold` and its age exceeds the period. A legal hold always wins.",
+    "es": "Desarma cada registro y quédate con él solo si `not hold` y su antigüedad supera el plazo. La retención legal siempre gana."
+   },
+   "tests": [
+    [
+     "to_delete([('a', 'log', 0, False), ('b', 'log', 50, False)], {'log': 90}, 100)",
+     "['a']"
+    ],
+    [
+     "to_delete([('a', 'log', 0, True)], {'log': 90}, 100)",
+     "[]"
+    ],
+    [
+     "to_delete([('z', 'chat', 0, False), ('c', 'log', 0, False)], {'log': 90, 'chat': 30}, 100)",
+     "['c', 'z']"
+    ],
+    [
+     "to_delete([('a', 'log', 10, False)], {'log': 90}, 100)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-home-cell",
+   "title": {
+    "en": "Infer a home location",
+    "es": "Inferir la ubicación de la casa"
+   },
+   "prompt": {
+    "en": "`trace` is a list of `(hour, cell)` pings. Write `infer_home(trace)` that returns the most frequent cell among pings with `hour < 6`, breaking ties by the smallest cell number, or `None` if there are no night-time pings.",
+    "es": "`trace` es una lista de registros `(hora, celda)`. Escribe `infer_home(trace)` que devuelva la celda más frecuente entre los registros con `hora < 6`, desempatando por el número de celda más pequeño, o `None` si no hay registros nocturnos."
+   },
+   "starter": "def infer_home(trace):\n    cells = [c for h, c in trace]\n    return max(set(cells), key=cells.count)\n",
+   "solution": "from collections import Counter\n\n\ndef infer_home(trace):\n    night = Counter(c for h, c in trace if h < 6)\n    if not night:\n        return None\n    return min(night, key=lambda c: (-night[c], c))\n",
+   "hint": {
+    "en": "Count only the night pings with `Counter`, then pick the cell with `min(night, key=lambda c: (-night[c], c))` so ties go to the smaller cell.",
+    "es": "Cuenta solo los registros nocturnos con `Counter` y luego elige la celda con `min(night, key=lambda c: (-night[c], c))` para que los empates vayan a la celda menor."
+   },
+   "tests": [
+    [
+     "infer_home([(1, 7), (2, 7), (3, 4), (12, 9), (13, 9), (14, 9)])",
+     "7"
+    ],
+    [
+     "infer_home([(1, 8), (2, 3)])",
+     "3"
+    ],
+    [
+     "infer_home([(10, 5), (12, 5)])",
+     "None"
+    ],
+    [
+     "infer_home([(0, 2), (5, 2), (6, 9), (7, 9), (8, 9)])",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "eth-algorithmic-accountability": [
+  {
+   "id": "eth-impact-ratios",
+   "title": {
+    "en": "Impact ratios",
+    "es": "Cocientes de impacto"
+   },
+   "prompt": {
+    "en": "Write `impact_ratios(rates)` where `rates` maps each group to its selection rate. Return a dict mapping each group to its rate divided by the highest rate, rounded to 2 decimals.",
+    "es": "Escribe `impact_ratios(rates)` donde `rates` asocia cada grupo con su tasa de selección. Devuelve un diccionario que asocie cada grupo con su tasa dividida entre la tasa más alta, redondeada a 2 decimales."
+   },
+   "starter": "def impact_ratios(rates):\n    low = min(rates.values())\n    return {g: round(low / r, 2) for g, r in rates.items()}\n",
+   "solution": "def impact_ratios(rates):\n    top = max(rates.values())\n    return {g: round(r / top, 2) for g, r in rates.items()}\n",
+   "hint": {
+    "en": "Find the highest rate with `max(rates.values())` and divide every rate by it. The best-treated group gets 1.0.",
+    "es": "Encuentra la tasa más alta con `max(rates.values())` y divide cada tasa entre ella. El grupo mejor tratado obtiene 1.0."
+   },
+   "tests": [
+    [
+     "impact_ratios({'A': 0.48, 'B': 0.30})",
+     "{'A': 1.0, 'B': 0.62}"
+    ],
+    [
+     "impact_ratios({'A': 0.5, 'B': 0.5})",
+     "{'A': 1.0, 'B': 1.0}"
+    ],
+    [
+     "impact_ratios({'x': 0.2, 'y': 0.4, 'z': 0.3})",
+     "{'x': 0.5, 'y': 1.0, 'z': 0.75}"
+    ]
+   ]
+  },
+  {
+   "id": "eth-paired-diffs",
+   "title": {
+    "en": "A paired audit",
+    "es": "Una auditoría pareada"
+   },
+   "prompt": {
+    "en": "Write `paired_diffs(model, base, changes)`. `model` is a function from a profile dict to a number, `base` a profile and `changes` a list of `(field, value)` pairs. For each pair, build a copy of `base` with only that field changed and return a list of `model(copy) - model(base)` in order. Do not modify `base`.",
+    "es": "Escribe `paired_diffs(model, base, changes)`. `model` es una función que recibe un diccionario de perfil y devuelve un número, `base` es un perfil y `changes` es una lista de pares `(campo, valor)`. Para cada par, arma una copia de `base` con solo ese campo cambiado y devuelve una lista con `model(copia) - model(base)` en orden. No modifiques `base`."
+   },
+   "starter": "def paired_diffs(model, base, changes):\n    out = []\n    for field, value in changes:\n        base[field] = value\n        out.append(model(base) - model(base))\n    return out\n",
+   "solution": "def paired_diffs(model, base, changes):\n    ref = model(base)\n    return [model(dict(base, **{field: value})) - ref for field, value in changes]\n",
+   "hint": {
+    "en": "Use `dict(base, **{field: value})` to make a changed copy, so each twin differs from the base in exactly one field.",
+    "es": "Usa `dict(base, **{field: value})` para crear una copia modificada, de modo que cada gemelo difiera de la base en exactamente un campo."
+   },
+   "tests": [
+    [
+     "paired_diffs(lambda p: 100 + (18 if p['area'] == 'E' else 0), {'area': 'N', 'age': 30}, [('area', 'E'), ('age', 40)])",
+     "[18, 0]"
+    ],
+    [
+     "paired_diffs(lambda p: p['age'] // 10, {'age': 34}, [('age', 35), ('age', 61)])",
+     "[0, 3]"
+    ],
+    [
+     "paired_diffs(lambda p: 1, {'a': 1}, [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-linear-shap",
+   "title": {
+    "en": "Shapley values of a linear model",
+    "es": "Valores de Shapley de un modelo lineal"
+   },
+   "prompt": {
+    "en": "For a linear model with independent features, the Shapley value of feature f is `w[f] * (x[f] - baseline[f])`. Write `linear_shap(w, x, baseline)` that returns a dict of these values rounded to 4 decimals, with the same keys as `w`.",
+    "es": "En un modelo lineal con características independientes, el valor de Shapley de la característica f es `w[f] * (x[f] - baseline[f])`. Escribe `linear_shap(w, x, baseline)` que devuelva un diccionario con esos valores redondeados a 4 decimales y las mismas claves que `w`."
+   },
+   "starter": "def linear_shap(w, x, baseline):\n    return {f: round(w[f] * x[f], 4) for f in w}\n",
+   "solution": "def linear_shap(w, x, baseline):\n    return {f: round(w[f] * (x[f] - baseline[f]), 4) for f in w}\n",
+   "hint": {
+    "en": "Each contribution is relative to the baseline: multiply the weight by the difference `x[f] - baseline[f]`.",
+    "es": "Cada contribución es relativa a la referencia: multiplica el peso por la diferencia `x[f] - baseline[f]`."
+   },
+   "tests": [
+    [
+     "linear_shap({'a': 0.5, 'b': -6}, {'a': 40, 'b': 2}, {'a': 50, 'b': 0})",
+     "{'a': -5.0, 'b': -12}"
+    ],
+    [
+     "linear_shap({'a': 2}, {'a': 3}, {'a': 3})",
+     "{'a': 0}"
+    ],
+    [
+     "sum(linear_shap({'a': 1, 'b': 2}, {'a': 4, 'b': 5}, {'a': 1, 'b': 1}).values())",
+     "11"
+    ]
+   ]
+  },
+  {
+   "id": "eth-implied-fpr",
+   "title": {
+    "en": "Chouldechova's identity",
+    "es": "La identidad de Chouldechova"
+   },
+   "prompt": {
+    "en": "Write `implied_fpr(p, ppv, fnr)` that returns the false positive rate implied by base rate `p`, positive predictive value `ppv` and false negative rate `fnr`: `p / (1 - p) * (1 - ppv) / ppv * (1 - fnr)`, rounded to 4 decimals.",
+    "es": "Escribe `implied_fpr(p, ppv, fnr)` que devuelva la tasa de falsos positivos implicada por la tasa base `p`, el valor predictivo positivo `ppv` y la tasa de falsos negativos `fnr`: `p / (1 - p) * (1 - ppv) / ppv * (1 - fnr)`, redondeada a 4 decimales."
+   },
+   "starter": "def implied_fpr(p, ppv, fnr):\n    return round(p * (1 - ppv) * (1 - fnr), 4)\n",
+   "solution": "def implied_fpr(p, ppv, fnr):\n    return round(p / (1 - p) * (1 - ppv) / ppv * (1 - fnr), 4)\n",
+   "hint": {
+    "en": "Write the formula exactly: the odds `p / (1 - p)`, times `(1 - ppv) / ppv`, times `(1 - fnr)`.",
+    "es": "Escribe la fórmula tal cual: las probabilidades relativas `p / (1 - p)`, por `(1 - ppv) / ppv`, por `(1 - fnr)`."
+   },
+   "tests": [
+    [
+     "implied_fpr(0.5, 0.75, 0.25)",
+     "0.25"
+    ],
+    [
+     "implied_fpr(0.5, 0.7, 0.16)",
+     "0.36"
+    ],
+    [
+     "implied_fpr(0.3, 0.7, 0.16)",
+     "0.1543"
+    ],
+    [
+     "implied_fpr(0.4, 1.0, 0.1)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-single-change",
+   "title": {
+    "en": "Single-feature recourse",
+    "es": "Recurso con una sola característica"
+   },
+   "prompt": {
+    "en": "A linear score is the sum of `w[f] * x[f]`. Write `single_changes(w, x, threshold, actionable)` that returns `{}` if the score already reaches `threshold`; otherwise a dict mapping each feature in `actionable` with a non-zero weight to the smallest whole-number change that alone reaches the threshold (positive for positive weights, negative for negative weights).",
+    "es": "Un puntaje lineal es la suma de `w[f] * x[f]`. Escribe `single_changes(w, x, threshold, actionable)` que devuelva `{}` si el puntaje ya alcanza `threshold`; si no, un diccionario que asocie cada característica de `actionable` con peso distinto de cero con el menor cambio entero que por sí solo alcanza el umbral (positivo para pesos positivos, negativo para pesos negativos)."
+   },
+   "starter": "def single_changes(w, x, threshold, actionable):\n    score = sum(w[f] * x[f] for f in w)\n    return {f: threshold - score for f in actionable}\n",
+   "solution": "import math\n\n\ndef single_changes(w, x, threshold, actionable):\n    score = math.fsum(w[f] * x[f] for f in w)\n    if score >= threshold:\n        return {}\n    need = threshold - score\n    out = {}\n    for f in actionable:\n        if w[f] > 0:\n            out[f] = math.ceil(need / w[f])\n        elif w[f] < 0:\n            out[f] = -math.ceil(need / -w[f])\n    return out\n",
+   "hint": {
+    "en": "The gap is `threshold - score`. Divide it by the absolute weight and round up with `math.ceil`; flip the sign for negative weights.",
+    "es": "La brecha es `threshold - score`. Divídela entre el valor absoluto del peso y redondea hacia arriba con `math.ceil`; cambia el signo para los pesos negativos."
+   },
+   "tests": [
+    [
+     "single_changes({'inc': 0.5, 'late': -6}, {'inc': 40, 'late': 1}, 20, ['inc', 'late'])",
+     "{'inc': 12, 'late': -1}"
+    ],
+    [
+     "single_changes({'inc': 0.5, 'age': 0.3}, {'inc': 40, 'age': 20}, 30, ['inc'])",
+     "{'inc': 8}"
+    ],
+    [
+     "single_changes({'inc': 1}, {'inc': 50}, 30, ['inc'])",
+     "{}"
+    ],
+    [
+     "single_changes({'inc': 1, 'zero': 0}, {'inc': 10, 'zero': 4}, 13, ['inc', 'zero'])",
+     "{'inc': 3}"
+    ]
+   ]
+  },
+  {
+   "id": "eth-aia-level",
+   "title": {
+    "en": "Impact level from a questionnaire",
+    "es": "Nivel de impacto a partir de un cuestionario"
+   },
+   "prompt": {
+    "en": "Write `impact_level(answers, weights)`. `answers` is a list of booleans and `weights` a list of positive integers of the same length. The score is the sum of the weights answered `True`, as a share of the total weight. Return the level 1 to 4: `int(share * 4) + 1`, but never more than 4.",
+    "es": "Escribe `impact_level(answers, weights)`. `answers` es una lista de booleanos y `weights` una lista de enteros positivos de la misma longitud. El puntaje es la suma de los pesos respondidos con `True`, como proporción del peso total. Devuelve el nivel del 1 al 4: `int(share * 4) + 1`, pero nunca más de 4."
+   },
+   "starter": "def impact_level(answers, weights):\n    return sum(answers)\n",
+   "solution": "def impact_level(answers, weights):\n    raw = sum(w for a, w in zip(answers, weights) if a)\n    share = raw / sum(weights)\n    return min(4, int(share * 4) + 1)\n",
+   "hint": {
+    "en": "Add up the weights where the answer is `True`, divide by `sum(weights)`, and cap the level with `min(4, ...)` so a perfect score is still level 4.",
+    "es": "Suma los pesos donde la respuesta es `True`, divide entre `sum(weights)` y limita el nivel con `min(4, ...)` para que un puntaje perfecto siga siendo nivel 4."
+   },
+   "tests": [
+    [
+     "impact_level([True, True, True], [4, 3, 3])",
+     "4"
+    ],
+    [
+     "impact_level([False, False, True], [4, 3, 3])",
+     "2"
+    ],
+    [
+     "impact_level([False, False, False], [4, 3, 3])",
+     "1"
+    ],
+    [
+     "impact_level([True, False, False], [5, 3, 2])",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "eth-tech-and-society": [
+  {
+   "id": "eth-spdx-options",
+   "title": {
+    "en": "Parse an SPDX expression",
+    "es": "Analizar una expresión SPDX"
+   },
+   "prompt": {
+    "en": "Write `options(expr)` for simple SPDX expressions without nested parentheses. Split on `' OR '` into alternatives, split each alternative on `' AND '`, strip spaces and parentheses from each licence, and return a list of lists. A `WITH` term stays as one licence string.",
+    "es": "Escribe `options(expr)` para expresiones SPDX simples sin paréntesis anidados. Divide por `' OR '` en alternativas, divide cada alternativa por `' AND '`, quita espacios y paréntesis de cada licencia y devuelve una lista de listas. Un término con `WITH` queda como una sola cadena de licencia."
+   },
+   "starter": "def options(expr):\n    return [expr.split(' OR ')]\n",
+   "solution": "def options(expr):\n    return [[part.strip(' ()') for part in alt.split(' AND ')] for alt in expr.split(' OR ')]\n",
+   "hint": {
+    "en": "Two nested splits: first `expr.split(' OR ')`, then `alt.split(' AND ')` for each alternative, with `.strip(' ()')` on every part.",
+    "es": "Dos divisiones anidadas: primero `expr.split(' OR ')` y luego `alt.split(' AND ')` para cada alternativa, con `.strip(' ()')` en cada parte."
+   },
+   "tests": [
+    [
+     "options('MIT')",
+     "[['MIT']]"
+    ],
+    [
+     "options('MIT OR Apache-2.0')",
+     "[['MIT'], ['Apache-2.0']]"
+    ],
+    [
+     "options('ISC AND BSD-3-Clause')",
+     "[['ISC', 'BSD-3-Clause']]"
+    ],
+    [
+     "options('(MIT AND Zlib) OR GPL-3.0-only WITH GCC-exception-3.1')",
+     "[['MIT', 'Zlib'], ['GPL-3.0-only WITH GCC-exception-3.1']]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-effective-pay",
+   "title": {
+    "en": "Effective hourly pay",
+    "es": "Pago efectivo por hora"
+   },
+   "prompt": {
+    "en": "Write `effective_pay(fares, costs, paid_minutes, unpaid_minutes)` that returns the pay per logged-in hour after costs: `(fares - costs)` divided by the total hours (paid plus unpaid minutes over 60), rounded to 2 decimals. Return `0.0` if there are no minutes at all.",
+    "es": "Escribe `effective_pay(fares, costs, paid_minutes, unpaid_minutes)` que devuelva el pago por hora conectada después de los costos: `(fares - costs)` dividido entre las horas totales (minutos pagados más no pagados, sobre 60), redondeado a 2 decimales. Devuelve `0.0` si no hay ningún minuto."
+   },
+   "starter": "def effective_pay(fares, costs, paid_minutes, unpaid_minutes):\n    return round(fares / (paid_minutes / 60), 2)\n",
+   "solution": "def effective_pay(fares, costs, paid_minutes, unpaid_minutes):\n    minutes = paid_minutes + unpaid_minutes\n    if minutes == 0:\n        return 0.0\n    return round((fares - costs) / (minutes / 60), 2)\n",
+   "hint": {
+    "en": "Subtract the costs from the fares and divide by every logged-in hour, paid or not. Guard against dividing by zero.",
+    "es": "Resta los costos de las tarifas y divide entre todas las horas conectadas, pagadas o no. Protégete de la división entre cero."
+   },
+   "tests": [
+    [
+     "effective_pay(120, 20, 240, 60)",
+     "20.0"
+    ],
+    [
+     "effective_pay(131.05, 28.62, 240, 162)",
+     "15.29"
+    ],
+    [
+     "effective_pay(50, 0, 60, 0)",
+     "50.0"
+    ],
+    [
+     "effective_pay(0, 0, 0, 0)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-carbon-window",
+   "title": {
+    "en": "The cleanest window",
+    "es": "La ventana más limpia"
+   },
+   "prompt": {
+    "en": "Write `best_start(intensity, length)` where `intensity` is a list of hourly carbon intensities. Return the start index of the `length`-hour window with the lowest total intensity, choosing the earliest start if several tie. Windows must fit inside the list.",
+    "es": "Escribe `best_start(intensity, length)` donde `intensity` es una lista de intensidades de carbono por hora. Devuelve el índice de inicio de la ventana de `length` horas con la menor intensidad total, eligiendo el inicio más temprano si hay empate. Las ventanas deben caber dentro de la lista."
+   },
+   "starter": "def best_start(intensity, length):\n    return intensity.index(min(intensity))\n",
+   "solution": "def best_start(intensity, length):\n    starts = range(len(intensity) - length + 1)\n    return min(starts, key=lambda s: (sum(intensity[s:s + length]), s))\n",
+   "hint": {
+    "en": "Try every start from 0 to `len(intensity) - length` and compare the sums of the slices; `min` with a key returns the first minimum.",
+    "es": "Prueba cada inicio de 0 a `len(intensity) - length` y compara las sumas de los segmentos; `min` con una clave devuelve el primer mínimo."
+   },
+   "tests": [
+    [
+     "best_start([5, 1, 9, 1, 1], 2)",
+     "3"
+    ],
+    [
+     "best_start([3, 3, 3], 2)",
+     "0"
+    ],
+    [
+     "best_start([9, 1, 1, 9, 0, 0], 2)",
+     "4"
+    ],
+    [
+     "best_start([1, 9, 9, 9, 0], 1)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "eth-moderation-errors",
+   "title": {
+    "en": "Errors at a threshold",
+    "es": "Errores con un umbral"
+   },
+   "prompt": {
+    "en": "`posts` is a list of `(score, violating)` pairs. Write `errors_at(posts, t)` that returns a tuple `(wrongly_removed, missed)`: posts removed (`score >= t`) that are not violating, and violating posts that were not removed.",
+    "es": "`posts` es una lista de pares `(puntaje, infringe)`. Escribe `errors_at(posts, t)` que devuelva una tupla `(retiradas_por_error, no_detectadas)`: las publicaciones retiradas (`puntaje >= t`) que no infringen, y las que infringen pero no se retiraron."
+   },
+   "starter": "def errors_at(posts, t):\n    removed = sum(1 for s, bad in posts if s >= t)\n    return (removed, 0)\n",
+   "solution": "def errors_at(posts, t):\n    wrong = sum(1 for s, bad in posts if s >= t and not bad)\n    missed = sum(1 for s, bad in posts if s < t and bad)\n    return (wrong, missed)\n",
+   "hint": {
+    "en": "Count two things separately: removed and not violating, and kept but violating. A post exactly at the threshold is removed.",
+    "es": "Cuenta dos cosas por separado: retiradas sin infringir, y conservadas que sí infringen. Una publicación justo en el umbral se retira."
+   },
+   "tests": [
+    [
+     "errors_at([(0.9, True), (0.8, False), (0.3, True), (0.1, False)], 0.5)",
+     "(1, 1)"
+    ],
+    [
+     "errors_at([(0.9, True), (0.8, False)], 0.85)",
+     "(0, 0)"
+    ],
+    [
+     "errors_at([(0.5, False), (0.4, True)], 0.5)",
+     "(1, 1)"
+    ],
+    [
+     "errors_at([], 0.5)",
+     "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "eth-keyboard-trap",
+   "title": {
+    "en": "Find a keyboard trap",
+    "es": "Encontrar una trampa de teclado"
+   },
+   "prompt": {
+    "en": "`tab_next` maps each focus stop to the next one when Tab is pressed. Write `find_trap(tab_next, start)` that follows Tab from `start` until a stop repeats. If the repeating cycle contains `start`, return `[]` (focus can go round the whole page); otherwise return the stops in the cycle, sorted.",
+    "es": "`tab_next` asocia cada parada del foco con la siguiente al presionar Tab. Escribe `find_trap(tab_next, start)` que siga Tab desde `start` hasta que una parada se repita. Si el ciclo que se repite contiene `start`, devuelve `[]` (el foco puede recorrer toda la página); si no, devuelve las paradas del ciclo, ordenadas."
+   },
+   "starter": "def find_trap(tab_next, start):\n    return []\n",
+   "solution": "def find_trap(tab_next, start):\n    seen, at = [], start\n    while at not in seen:\n        seen.append(at)\n        at = tab_next[at]\n    cycle = seen[seen.index(at):]\n    return [] if start in cycle else sorted(cycle)\n",
+   "hint": {
+    "en": "Keep a list of visited stops; when the next stop is already in it, the cycle is the part of the list from that stop onwards.",
+    "es": "Guarda una lista de paradas visitadas; cuando la siguiente ya está en ella, el ciclo es la parte de la lista desde esa parada en adelante."
+   },
+   "tests": [
+    [
+     "find_trap({'s': 'a', 'a': 'b', 'b': 's'}, 's')",
+     "[]"
+    ],
+    [
+     "find_trap({'s': 'a', 'a': 'chat', 'chat': 'send', 'send': 'chat'}, 's')",
+     "['chat', 'send']"
+    ],
+    [
+     "find_trap({'s': 'x', 'x': 'x'}, 's')",
+     "['x']"
+    ]
+   ]
+  },
+  {
+   "id": "eth-averaging-debt",
+   "title": {
+    "en": "Capstone: the averaging error",
+    "es": "Integrador: el error del promedio"
+   },
+   "prompt": {
+    "en": "A benefit is `base` per fortnight, reduced by `taper` per unit of income above `free`, never below 0. `actual` lists real fortnightly incomes, and benefits were paid only in fortnights with zero income, at the full `base`. Write `debts(actual, base, free, taper)` returning a tuple `(alleged, true)`: the total overpayment computed from the average income in those fortnights, and the total computed from the actual incomes. Round both to 2 decimals.",
+    "es": "Una prestación es `base` por quincena, reducida en `taper` por cada unidad de ingreso por encima de `free`, sin bajar de 0. `actual` enumera los ingresos reales por quincena, y la prestación se pagó solo en las quincenas con ingreso cero, completa (`base`). Escribe `debts(actual, base, free, taper)` que devuelva una tupla `(alegada, real)`: el pago de más total calculado con el ingreso promedio en esas quincenas, y el calculado con los ingresos reales. Redondea ambos a 2 decimales."
+   },
+   "starter": "def debts(actual, base, free, taper):\n    return (0.0, 0.0)\n",
+   "solution": "def debts(actual, base, free, taper):\n    def benefit(income):\n        return max(0.0, base - taper * max(0, income - free))\n    avg = sum(actual) / len(actual)\n    paid = [base if a == 0 else 0.0 for a in actual]\n    alleged = sum(p - benefit(avg) for p in paid if p > 0)\n    true = sum(p - benefit(a) for p, a in zip(paid, actual) if p > 0)\n    return (round(alleged, 2), round(true, 2))\n",
+   "hint": {
+    "en": "Write a `benefit(income)` helper first. For each fortnight where a benefit was paid, the alleged debt is what was paid minus what the average income would allow; the true debt uses that fortnight's real income.",
+    "es": "Escribe primero una función auxiliar `benefit(ingreso)`. En cada quincena en que se pagó la prestación, la deuda alegada es lo pagado menos lo que permitiría el ingreso promedio; la deuda real usa el ingreso real de esa quincena."
+   },
+   "tests": [
+    [
+     "debts([1300] * 10 + [0] * 16, 600, 300, 0.5)",
+     "(1600.0, 0.0)"
+    ],
+    [
+     "debts([0, 0, 0, 0], 600, 300, 0.5)",
+     "(0.0, 0.0)"
+    ],
+    [
+     "debts([800, 0], 500, 100, 0.5)",
+     "(150.0, 0.0)"
     ]
    ]
   }

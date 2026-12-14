@@ -12204,6 +12204,142 @@
     }
    }
   },
+  "eth-professional-responsibility": {
+   "topics": {
+    "Codes of Ethics in Depth": {
+     "id": "5Gr5jvPtMes",
+     "type": "video",
+     "title": "Leveraging the ACM Code of Ethics Against Ethical Snake Oil and Dodgy Development",
+     "channel": "Association for Computing Machinery (ACM)"
+    },
+    "Hazard Analysis for Safety-Critical Software": {
+     "id": "dmF2Dn6qrd0",
+     "type": "video",
+     "title": "What is Fault Tree Analysis?",
+     "channel": "Gemba Academy"
+    },
+    "Case Studies: Therac-25 and the 737 MAX": {
+     "id": "hhT4M0UjJcg",
+     "type": "video",
+     "title": "The Questionable Engineering of the 737 Max",
+     "channel": "Real Engineering"
+    },
+    "Whistleblowing and Dissent": {
+     "id": "KwV2datnyb0",
+     "type": "video",
+     "title": "Roger Boisjoly at MIT 1989 - Engineering Ethics: Constructive Responses to Difficult Situations",
+     "channel": "MIT Video Productions"
+    },
+    "Accountability and the Problem of Many Hands": {
+     "id": "5-Az_BFolNo",
+     "type": "video",
+     "title": "Diffusion of Responsibility | Ethics Defined",
+     "channel": "McCombs School of Business"
+    }
+   }
+  },
+  "eth-data-governance": {
+   "topics": {
+    "Consent and Purpose Limitation": {
+     "id": "6gteQEZ-IZY",
+     "type": "video",
+     "title": "Data Protection ExPLAINed #2 - Data Minimisation and Purpose Limitation",
+     "channel": "European Data Protection Supervisor"
+    },
+    "Differential Privacy Mechanisms": {
+     "id": "gCjQ-2W9yjs",
+     "type": "video",
+     "title": "Lecture 3A: Randomized Response",
+     "channel": "Gautam Kamath"
+    },
+    "k-Anonymity, l-Diversity and Linkage": {
+     "id": "GNhb3PcmjmA",
+     "type": "video",
+     "title": "L-Diversity explained",
+     "channel": "Security and Privacy Academy"
+    },
+    "Data Retention and Deletion": {
+     "id": "BjCO_aFblHo",
+     "type": "video",
+     "title": "The Right To Be Forgotten",
+     "channel": "Nerdwriter1"
+    },
+    "Surveillance, Location Data and the Law": {
+     "id": "R6ZigVXPjpU",
+     "type": "video",
+     "title": "Location Data, Privacy, and the Dynamics of Place | Dara Seidl | TEDxColorado Mountain College",
+     "channel": "TEDx Talks"
+    }
+   }
+  },
+  "eth-algorithmic-accountability": {
+   "topics": {
+    "Auditing Algorithms": {
+     "id": "_FbVC05vsB4",
+     "type": "video",
+     "title": "Problematic Machine Behavior: A Systematic Literature Review of Algorithm Audits",
+     "channel": "ACM SIGCHI"
+    },
+    "Explainability Methods": {
+     "id": "NBg7YirBTN8",
+     "type": "video",
+     "title": "Shapley Values : Data Science Concepts",
+     "channel": "ritvikmath"
+    },
+    "Impossibility Results in Fairness": {
+     "id": "p5yY2MyTJXA",
+     "type": "video",
+     "title": "Inherent Trade-Offs in Algorithmic Fairness",
+     "channel": "Microsoft Research"
+    },
+    "Recourse and Contestability": {
+     "id": "7smmz4Bj4dk",
+     "type": "video",
+     "title": "The philosophical basis of algorithmic recourse",
+     "channel": "ACM FAccT Conference"
+    },
+    "Algorithmic Impact Assessments": {
+     "id": "q6Pk2-UB8So",
+     "type": "video",
+     "title": "Algorithmic Impact Assessment",
+     "channel": "TBS Canada"
+    }
+   }
+  },
+  "eth-tech-and-society": {
+   "topics": {
+    "Licences and Software Supply Chains": {
+     "id": "HBMFb4Rvcdk",
+     "type": "video",
+     "title": "Role Of SPDX In Open Source Software Supply Chain",
+     "channel": "The Linux Foundation"
+    },
+    "Automation and the Future of Work": {
+     "id": "th3nnEpITz0",
+     "type": "video",
+     "title": "Will automation take away all our jobs? | David Autor",
+     "channel": "TED"
+    },
+    "The Environmental Footprint of Computing": {
+     "id": "PZRr_GJebAw",
+     "type": "video",
+     "title": "What data centers really do to the environment | The Vergecast",
+     "channel": "The Verge"
+    },
+    "Misinformation and Content Moderation": {
+     "id": "OBZoVpmbwPk",
+     "type": "video",
+     "title": "Why Content Moderation Costs Social Media Companies Billions",
+     "channel": "CNBC"
+    },
+    "Accessibility as an Ethical Duty": {
+     "id": "tWKl46pV6Vk",
+     "type": "video",
+     "title": "The Curb Cut Effect | American Experience | PBS",
+     "channel": "American Experience | PBS"
+    }
+   }
+  },
   "nc-floats": {
    "topics": {
     "IEEE 754 Representation": {
