@@ -5104,6 +5104,166 @@
     }
    }
   },
+  "net-link-layer": {
+   "series": {
+    "id": "PLowKtXNTBypH19whXTVoG3oKSuOcw_XeW",
+    "type": "playlist",
+    "title": "Networking tutorial",
+    "channel": "Ben Eater"
+   },
+   "topics": {
+    "Ethernet Frames": {
+     "id": "1XrRT0CmzYw",
+     "type": "video",
+     "title": "Frame formats | Networking tutorial (6 of 13)",
+     "channel": "Ben Eater"
+    },
+    "Error Detection with CRC": {
+     "id": "izG7qT0EpBw",
+     "type": "video",
+     "title": "How do CRCs work?",
+     "channel": "Ben Eater"
+    },
+    "ARP": {
+     "id": "QPi5Nvxaosw",
+     "type": "video",
+     "title": "Address Resolution Protocol (ARP) in less than 5 minutes",
+     "channel": "Practical Networking"
+    },
+    "Switches and VLANs": {
+     "id": "MmwF1oHOvmg",
+     "type": "video",
+     "title": "What are VLANs? -- the simplest explanation",
+     "channel": "Practical Networking"
+    },
+    "Wi-Fi and Media Access": {
+     "id": "iKn0GzF5-IU",
+     "type": "video",
+     "title": "CSMA/CD and CSMA/CA Explained",
+     "channel": "PowerCert Animated Videos"
+    }
+   }
+  },
+  "net-routing": {
+   "series": {
+    "id": "PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx",
+    "type": "playlist",
+    "title": "Computer Networks",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Distance-Vector Routing": {
+     "id": "NdKcjKfJocE",
+     "type": "video",
+     "title": "Distance Vector Algorithm (Bellman Ford) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Count to Infinity": {
+     "id": "jJU2AVX6gpU",
+     "type": "video",
+     "title": "5.2-2 Bellman Ford Distance Vector Routing (updated)",
+     "channel": "JimKurose"
+    },
+    "OSPF and Link-State Flooding": {
+     "id": "pvuaoJ9YzoI",
+     "type": "video",
+     "title": "Free CCNA | OSPF Part 1 | Day 26 | CCNA 200-301 Complete Course",
+     "channel": "Jeremy's IT Lab"
+    },
+    "BGP and Interdomain Routing": {
+     "id": "O6tCoD5c_U0",
+     "type": "video",
+     "title": "BGP: Border Gateway Protocol - Computerphile",
+     "channel": "Computerphile"
+    },
+    "IPv6 in Depth": {
+     "id": "A6WVj82by3Y",
+     "type": "video",
+     "title": "IPv6 and SLAAC - CompTIA Network+ N10-009 - 3.4",
+     "channel": "Professor Messer"
+    }
+   }
+  },
+  "net-tcp-congestion": {
+   "series": {
+    "id": "PLQnljOFTspQX_Zkt_8teMRsdY4sNt4BX6",
+    "type": "playlist",
+    "title": "TCP",
+    "channel": "Hussein Nasser"
+   },
+   "topics": {
+    "Go-Back-N and Selective Repeat": {
+     "id": "LnbvhoxHn8M",
+     "type": "video",
+     "title": "Sliding Window Protocol",
+     "channel": "Neso Academy"
+    },
+    "Flow Control and Window Scaling": {
+     "id": "2PJVHvthrNU",
+     "type": "video",
+     "title": "How TCP Works - Window Scaling",
+     "channel": "Chris Greer"
+    },
+    "RTT Estimation and Timeouts": {
+     "id": "lSSLng0NRsU",
+     "type": "video",
+     "title": "TCP Congestion Control: How to set the TCP timer value",
+     "channel": "Anand Seetharam"
+    },
+    "AIMD and Fairness": {
+     "id": "nKVML4YaBqs",
+     "type": "video",
+     "title": "TCP b : Additive Increase Multiplicative Decrease & 'Slow Start' - Computerphile",
+     "channel": "Computerphile"
+    },
+    "CUBIC, BBR and QUIC": {
+     "id": "HnDsMehSSY4",
+     "type": "video",
+     "title": "HOW QUIC WORKS - Intro to the QUIC Transport Protocol",
+     "channel": "Chris Greer"
+    }
+   }
+  },
+  "net-sockets-apps": {
+   "series": {
+    "id": "PLQnljOFTspQU6zO0drAYHFtkkyfNJw1IO",
+    "type": "playlist",
+    "title": "HTTP",
+    "channel": "Hussein Nasser"
+   },
+   "topics": {
+    "Sockets and Message Framing": {
+     "id": "3QiPPX-KeSc",
+     "type": "video",
+     "title": "Python Socket Programming Tutorial",
+     "channel": "Tech With Tim"
+    },
+    "DNS in Depth": {
+     "id": "3FPaTvCJojQ",
+     "type": "video",
+     "title": "How DNS Works Under the Hood (Packet by Packet)",
+     "channel": "Chris Greer"
+    },
+    "HTTP/2 and HTTP/3": {
+     "id": "a-sBfyiXysI",
+     "type": "video",
+     "title": "HTTP/1 to HTTP/2 to HTTP/3",
+     "channel": "ByteByteGo"
+    },
+    "CDNs and Caching": {
+     "id": "RI9np1LWzqw",
+     "type": "video",
+     "title": "What Is A CDN? How Does It Work?",
+     "channel": "ByteByteGo"
+    },
+    "Measuring Network Performance": {
+     "id": "3JdQOExKtUY",
+     "type": "video",
+     "title": "Percentile Tail Latency Explained (95%, 99%) Monitor Backend performance with this metric",
+     "channel": "Hussein Nasser"
+    }
+   }
+  },
   "js-foundations": {
    "series": {
     "id": "PL4cUxeGkcC9haFPT7J25Q9GRB_ZkFrQAc",

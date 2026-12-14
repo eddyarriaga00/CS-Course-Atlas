@@ -6022,6 +6022,158 @@
      "40239.0"
     ]
    ]
+  },
+  {
+   "id": "header-overhead",
+   "title": {
+    "en": "How much is header?",
+    "es": "¿Cuánto es encabezado?"
+   },
+   "prompt": {
+    "en": "Write `overhead_percent(payload)` that returns the percentage of an Ethernet frame taken by headers, rounded to 1 decimal, when `payload` bytes of TCP data travel with an 18-byte Ethernet header and trailer, a 20-byte IP header and a 20-byte TCP header. Ignore padding.",
+    "es": "Escribe `overhead_percent(payload)` que devuelva el porcentaje de una trama Ethernet ocupado por encabezados, redondeado a 1 decimal, cuando `payload` bytes de datos TCP viajan con 18 bytes de encabezado y cola Ethernet, 20 bytes de encabezado IP y 20 bytes de encabezado TCP. Ignora el relleno."
+   },
+   "starter": "def overhead_percent(payload):\n    return round(58 / payload * 100, 1)\n",
+   "solution": "def overhead_percent(payload):\n    headers = 18 + 20 + 20\n    return round(headers / (headers + payload) * 100, 1)\n",
+   "hint": {
+    "en": "The frame is headers plus payload, so the share is `58 / (58 + payload)`.",
+    "es": "La trama son los encabezados más la carga, así que la proporción es `58 / (58 + payload)`."
+   },
+   "tests": [
+    [
+     "overhead_percent(1460)",
+     "3.8"
+    ],
+    [
+     "overhead_percent(10)",
+     "85.3"
+    ],
+    [
+     "overhead_percent(542)",
+     "9.7"
+    ],
+    [
+     "overhead_percent(0)",
+     "100.0"
+    ]
+   ]
+  },
+  {
+   "id": "propagation-delay",
+   "title": {
+    "en": "Speed of light delay",
+    "es": "El retardo de la velocidad de la luz"
+   },
+   "prompt": {
+    "en": "Write `min_rtt_ms(km)` that returns the minimum round-trip time in milliseconds, rounded to 1 decimal, for a fiber path of `km` kilometres, assuming signals travel at 200,000 km per second and there is no other delay.",
+    "es": "Escribe `min_rtt_ms(km)` que devuelva el tiempo mínimo de ida y vuelta en milisegundos, redondeado a 1 decimal, para una ruta de fibra de `km` kilómetros, suponiendo que las señales viajan a 200,000 km por segundo y que no hay ningún otro retardo."
+   },
+   "starter": "def min_rtt_ms(km):\n    return round(km / 200000 * 1000, 1)\n",
+   "solution": "def min_rtt_ms(km):\n    return round(2 * km / 200000 * 1000, 1)\n",
+   "hint": {
+    "en": "A round trip covers the distance twice: `2 * km / 200000` seconds, then multiply by 1000 for milliseconds.",
+    "es": "Un viaje de ida y vuelta recorre la distancia dos veces: `2 * km / 200000` segundos, y luego multiplica por 1000 para obtener milisegundos."
+   },
+   "tests": [
+    [
+     "min_rtt_ms(6000)",
+     "60.0"
+    ],
+    [
+     "min_rtt_ms(100)",
+     "1.0"
+    ],
+    [
+     "min_rtt_ms(10000)",
+     "100.0"
+    ],
+    [
+     "min_rtt_ms(250)",
+     "2.5"
+    ]
+   ]
+  },
+  {
+   "id": "reassemble",
+   "title": {
+    "en": "Reassemble the packets",
+    "es": "Rearmar los paquetes"
+   },
+   "prompt": {
+    "en": "Packets arrive as `(seq, data)` pairs in any order, where `seq` is the byte offset of `data` in the original message. Write `reassemble(packets)` that returns the original message, or `None` if any bytes are missing (a gap between packets or a message that does not start at 0).",
+    "es": "Los paquetes llegan como pares `(seq, data)` en cualquier orden, donde `seq` es la posición en bytes de `data` en el mensaje original. Escribe `reassemble(packets)` que devuelva el mensaje original, o `None` si faltan bytes (un hueco entre paquetes o un mensaje que no empieza en 0)."
+   },
+   "starter": "def reassemble(packets):\n    return \"\".join(data for seq, data in packets)\n",
+   "solution": "def reassemble(packets):\n    message = \"\"\n    for seq, data in sorted(packets):\n        if seq != len(message):\n            return None\n        message += data\n    return message\n",
+   "hint": {
+    "en": "Sort by sequence number. Each packet must start exactly where the message built so far ends, that is, at `len(message)`.",
+    "es": "Ordena por número de secuencia. Cada paquete debe empezar justo donde termina el mensaje armado hasta ahora, es decir, en `len(message)`."
+   },
+   "tests": [
+    [
+     "reassemble([(6, 'from L'), (0, 'Hello '), (12, 'ima!')])",
+     "'Hello from Lima!'"
+    ],
+    [
+     "reassemble([(0, 'ab'), (4, 'ef')])",
+     "None"
+    ],
+    [
+     "reassemble([(2, 'cd')])",
+     "None"
+    ],
+    [
+     "reassemble([])",
+     "''"
+    ],
+    [
+     "reassemble([(0, 'x')])",
+     "'x'"
+    ]
+   ]
+  },
+  {
+   "id": "layer-of",
+   "title": {
+    "en": "Which layer?",
+    "es": "¿Qué capa?"
+   },
+   "prompt": {
+    "en": "Write `layer_of(protocol)` that returns the TCP/IP layer of a protocol name: `\"application\"` for HTTP, DNS, SMTP and SSH; `\"transport\"` for TCP and UDP; `\"internet\"` for IP, IPv6 and ICMP; `\"link\"` for Ethernet and Wi-Fi. Ignore letter case and return `None` for anything else.",
+    "es": "Escribe `layer_of(protocol)` que devuelva la capa TCP/IP de un nombre de protocolo: `\"application\"` para HTTP, DNS, SMTP y SSH; `\"transport\"` para TCP y UDP; `\"internet\"` para IP, IPv6 e ICMP; `\"link\"` para Ethernet y Wi-Fi. Ignora mayúsculas y minúsculas y devuelve `None` para cualquier otro."
+   },
+   "starter": "def layer_of(protocol):\n    return \"application\"\n",
+   "solution": "LAYERS = {\n    \"application\": [\"http\", \"dns\", \"smtp\", \"ssh\"],\n    \"transport\": [\"tcp\", \"udp\"],\n    \"internet\": [\"ip\", \"ipv6\", \"icmp\"],\n    \"link\": [\"ethernet\", \"wi-fi\"],\n}\n\n\ndef layer_of(protocol):\n    name = protocol.lower()\n    for layer, names in LAYERS.items():\n        if name in names:\n            return layer\n    return None\n",
+   "hint": {
+    "en": "Store the lists in a dictionary keyed by layer and compare against `protocol.lower()`.",
+    "es": "Guarda las listas en un diccionario cuya clave sea la capa y compara con `protocol.lower()`."
+   },
+   "tests": [
+    [
+     "layer_of('HTTP')",
+     "'application'"
+    ],
+    [
+     "layer_of('udp')",
+     "'transport'"
+    ],
+    [
+     "layer_of('ICMP')",
+     "'internet'"
+    ],
+    [
+     "layer_of('Wi-Fi')",
+     "'link'"
+    ],
+    [
+     "layer_of('SSH')",
+     "'application'"
+    ],
+    [
+     "layer_of('FooBar')",
+     "None"
+    ]
+   ]
   }
  ],
  "net-ip": [
@@ -6106,6 +6258,154 @@
      "'printers'"
     ]
    ]
+  },
+  {
+   "id": "subnet-info",
+   "title": {
+    "en": "Subnet facts",
+    "es": "Datos de una subred"
+   },
+   "prompt": {
+    "en": "Write `subnet_info(cidr)` that returns `(network, broadcast, usable_hosts)` for an IPv4 block such as `\"192.168.4.0/27\"`: the network and broadcast addresses as strings and the number of usable host addresses (total minus 2; use 0 for /31 and /32). You may use `ipaddress`.",
+    "es": "Escribe `subnet_info(cidr)` que devuelva `(network, broadcast, usable_hosts)` para un bloque IPv4 como `\"192.168.4.0/27\"`: las direcciones de red y de difusión como textos y la cantidad de direcciones de host utilizables (el total menos 2; usa 0 para /31 y /32). Puedes usar `ipaddress`."
+   },
+   "starter": "import ipaddress\n\n\ndef subnet_info(cidr):\n    net = ipaddress.ip_network(cidr)\n    return (str(net.network_address), str(net.broadcast_address), net.num_addresses)\n",
+   "solution": "import ipaddress\n\n\ndef subnet_info(cidr):\n    net = ipaddress.ip_network(cidr)\n    usable = max(net.num_addresses - 2, 0) if net.prefixlen < 31 else 0\n    return (str(net.network_address), str(net.broadcast_address), usable)\n",
+   "hint": {
+    "en": "`ipaddress.ip_network(cidr)` gives `network_address`, `broadcast_address`, `num_addresses` and `prefixlen`. Subtract 2 for the network and broadcast addresses.",
+    "es": "`ipaddress.ip_network(cidr)` da `network_address`, `broadcast_address`, `num_addresses` y `prefixlen`. Resta 2 por las direcciones de red y de difusión."
+   },
+   "tests": [
+    [
+     "subnet_info('192.168.4.0/27')",
+     "('192.168.4.0', '192.168.4.31', 30)"
+    ],
+    [
+     "subnet_info('10.0.0.0/22')",
+     "('10.0.0.0', '10.0.3.255', 1022)"
+    ],
+    [
+     "subnet_info('192.168.10.64/26')",
+     "('192.168.10.64', '192.168.10.127', 62)"
+    ],
+    [
+     "subnet_info('10.1.1.4/31')",
+     "('10.1.1.4', '10.1.1.5', 0)"
+    ]
+   ]
+  },
+  {
+   "id": "rfc1918",
+   "title": {
+    "en": "Is it a private address?",
+    "es": "¿Es una dirección privada?"
+   },
+   "prompt": {
+    "en": "Write `is_rfc1918(ip)` that returns `True` if a dotted IPv4 address is in one of the RFC 1918 private blocks 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16, and `False` otherwise. Do it with the four numbers of the address, without `ipaddress`.",
+    "es": "Escribe `is_rfc1918(ip)` que devuelva `True` si una dirección IPv4 con puntos está en uno de los bloques privados de RFC 1918, 10.0.0.0/8, 172.16.0.0/12 o 192.168.0.0/16, y `False` en otro caso. Hazlo con los cuatro números de la dirección, sin `ipaddress`."
+   },
+   "starter": "def is_rfc1918(ip):\n    return ip.startswith(\"10.\") or ip.startswith(\"172.\") or ip.startswith(\"192.168.\")\n",
+   "solution": "def is_rfc1918(ip):\n    a, b, c, d = (int(x) for x in ip.split(\".\"))\n    return a == 10 or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168)\n",
+   "hint": {
+    "en": "Split on dots and convert to integers. 172.16.0.0/12 covers second numbers 16 to 31 only.",
+    "es": "Separa por los puntos y convierte a enteros. 172.16.0.0/12 cubre solo segundos números del 16 al 31."
+   },
+   "tests": [
+    [
+     "is_rfc1918('10.200.1.1')",
+     "True"
+    ],
+    [
+     "is_rfc1918('172.31.255.255')",
+     "True"
+    ],
+    [
+     "is_rfc1918('172.32.0.1')",
+     "False"
+    ],
+    [
+     "is_rfc1918('192.168.0.1')",
+     "True"
+    ],
+    [
+     "is_rfc1918('192.169.0.1')",
+     "False"
+    ],
+    [
+     "is_rfc1918('8.8.8.8')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "split-block",
+   "title": {
+    "en": "Split a block into subnets",
+    "es": "Dividir un bloque en subredes"
+   },
+   "prompt": {
+    "en": "Write `split(cidr, new_prefix)` that returns the list of subnets, as CIDR strings in address order, obtained by splitting `cidr` into blocks of length `new_prefix`. Return an empty list if `new_prefix` is shorter than the block's own prefix.",
+    "es": "Escribe `split(cidr, new_prefix)` que devuelva la lista de subredes, como textos CIDR en orden de dirección, que se obtienen al dividir `cidr` en bloques de longitud `new_prefix`. Devuelve una lista vacía si `new_prefix` es más corto que el prefijo del propio bloque."
+   },
+   "starter": "def split(cidr, new_prefix):\n    return [cidr]\n",
+   "solution": "import ipaddress\n\n\ndef split(cidr, new_prefix):\n    net = ipaddress.ip_network(cidr)\n    if new_prefix < net.prefixlen:\n        return []\n    return [str(s) for s in net.subnets(new_prefix=new_prefix)]\n",
+   "hint": {
+    "en": "`ipaddress.ip_network(cidr).subnets(new_prefix=n)` yields the pieces in order; convert each to `str`.",
+    "es": "`ipaddress.ip_network(cidr).subnets(new_prefix=n)` produce las partes en orden; convierte cada una con `str`."
+   },
+   "tests": [
+    [
+     "split('10.0.0.0/24', 26)",
+     "['10.0.0.0/26', '10.0.0.64/26', '10.0.0.128/26', '10.0.0.192/26']"
+    ],
+    [
+     "split('192.168.0.0/23', 24)",
+     "['192.168.0.0/24', '192.168.1.0/24']"
+    ],
+    [
+     "split('10.0.0.0/24', 24)",
+     "['10.0.0.0/24']"
+    ],
+    [
+     "split('10.0.0.0/24', 20)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "nat-table",
+   "title": {
+    "en": "A NAT translation table",
+    "es": "Una tabla de traducción NAT"
+   },
+   "prompt": {
+    "en": "Write `nat(connections, first_port=50000)`. `connections` is a list of `(private_ip, private_port)` pairs in the order they open connections. Give each new pair the next public port starting at `first_port`; a pair seen before reuses its port. Return the list of public ports, one per connection.",
+    "es": "Escribe `nat(connections, first_port=50000)`. `connections` es una lista de pares `(private_ip, private_port)` en el orden en que abren conexiones. Dale a cada par nuevo el siguiente puerto público empezando en `first_port`; un par ya visto reutiliza su puerto. Devuelve la lista de puertos públicos, uno por conexión."
+   },
+   "starter": "def nat(connections, first_port=50000):\n    return [port for ip, port in connections]\n",
+   "solution": "def nat(connections, first_port=50000):\n    table, out = {}, []\n    for pair in connections:\n        if pair not in table:\n            table[pair] = first_port + len(table)\n        out.append(table[pair])\n    return out\n",
+   "hint": {
+    "en": "Keep a dictionary from `(ip, port)` to public port. The next free port is `first_port + len(table)`.",
+    "es": "Mantén un diccionario de `(ip, port)` a puerto público. El siguiente puerto libre es `first_port + len(table)`."
+   },
+   "tests": [
+    [
+     "nat([('192.168.1.20', 51334), ('192.168.1.31', 51334), ('192.168.1.20', 51334)])",
+     "[50000, 50001, 50000]"
+    ],
+    [
+     "nat([('10.0.0.2', 4000), ('10.0.0.2', 4001)], first_port=61000)",
+     "[61000, 61001]"
+    ],
+    [
+     "nat([])",
+     "[]"
+    ],
+    [
+     "nat([('10.0.0.9', 80)] * 3)",
+     "[50000, 50000, 50000]"
+    ]
+   ]
   }
  ],
  "net-transport": [
@@ -6176,6 +6476,162 @@
     [
      "handshake(0, 4294967295)",
      "[('SYN', 0, 0), ('SYN-ACK', 4294967295, 1), ('ACK', 1, 0)]"
+    ]
+   ]
+  },
+  {
+   "id": "internet-checksum",
+   "title": {
+    "en": "The Internet checksum",
+    "es": "La suma de verificación de internet"
+   },
+   "prompt": {
+    "en": "Write `checksum(data)` for a bytes object: add it up as 16-bit big-endian words (pad an odd length with a zero byte), fold any carry above 16 bits back into the low 16 bits, and return the one's complement (`~total & 0xFFFF`). This is the checksum used by IP, UDP and TCP.",
+    "es": "Escribe `checksum(data)` para un objeto bytes: súmalo como palabras de 16 bits en orden de red (rellena una longitud impar con un byte cero), vuelve a sumar en los 16 bits bajos cualquier acarreo por encima de 16 bits y devuelve el complemento a uno (`~total & 0xFFFF`). Es la suma de verificación que usan IP, UDP y TCP."
+   },
+   "starter": "def checksum(data):\n    return sum(data) & 0xFFFF\n",
+   "solution": "def checksum(data):\n    if len(data) % 2:\n        data += b\"\\x00\"\n    total = 0\n    for i in range(0, len(data), 2):\n        total += (data[i] << 8) | data[i + 1]\n        total = (total & 0xFFFF) + (total >> 16)\n    return ~total & 0xFFFF\n",
+   "hint": {
+    "en": "Combine each pair of bytes with `(data[i] << 8) | data[i + 1]`. After each addition fold the carry: `total = (total & 0xFFFF) + (total >> 16)`.",
+    "es": "Combina cada par de bytes con `(data[i] << 8) | data[i + 1]`. Después de cada suma vuelve a sumar el acarreo: `total = (total & 0xFFFF) + (total >> 16)`."
+   },
+   "tests": [
+    [
+     "checksum(b'\\x12\\x34\\x56\\x78')",
+     "38739"
+    ],
+    [
+     "checksum(b'\\x56\\x78\\x12\\x34')",
+     "38739"
+    ],
+    [
+     "checksum(b'\\xff\\xff\\xff\\xff')",
+     "0"
+    ],
+    [
+     "checksum(b'\\x01')",
+     "65279"
+    ],
+    [
+     "checksum(b'')",
+     "65535"
+    ]
+   ]
+  },
+  {
+   "id": "cumulative-ack",
+   "title": {
+    "en": "Cumulative ACKs",
+    "es": "ACK acumulativos"
+   },
+   "prompt": {
+    "en": "Write `acks(segments)` where each segment is `(start, length)` in arrival order and the stream starts at byte 0. After each segment, return the cumulative ACK: the first byte not yet received in order. Return the list of ACKs.",
+    "es": "Escribe `acks(segments)` donde cada segmento es `(start, length)` en orden de llegada y el flujo empieza en el byte 0. Después de cada segmento, devuelve el ACK acumulativo: el primer byte que todavía no se recibió en orden. Devuelve la lista de ACK."
+   },
+   "starter": "def acks(segments):\n    return [start + length for start, length in segments]\n",
+   "solution": "def acks(segments):\n    received, expected, out = set(), 0, []\n    for start, length in segments:\n        received.update(range(start, start + length))\n        while expected in received:\n            expected += 1\n        out.append(expected)\n    return out\n",
+   "hint": {
+    "en": "Remember every byte received in a set; after each segment, advance `expected` while it is in the set.",
+    "es": "Recuerda cada byte recibido en un conjunto; después de cada segmento, avanza `expected` mientras esté en el conjunto."
+   },
+   "tests": [
+    [
+     "acks([(0, 100), (200, 100), (100, 100)])",
+     "[100, 100, 300]"
+    ],
+    [
+     "acks([(0, 10), (10, 10), (20, 10)])",
+     "[10, 20, 30]"
+    ],
+    [
+     "acks([(50, 50)])",
+     "[0]"
+    ],
+    [
+     "acks([(0, 10), (0, 10)])",
+     "[10, 10]"
+    ],
+    [
+     "acks([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "demux",
+   "title": {
+    "en": "Find the right socket",
+    "es": "Encontrar el socket correcto"
+   },
+   "prompt": {
+    "en": "Write `demux(segment, connections, listeners)`. `segment` is `(src_ip, src_port, dst_ip, dst_port)` as it arrives at a server. `connections` maps 4-tuples to connection names, `listeners` maps a port to a listening socket name. Return the connection whose 4-tuple matches exactly, otherwise the listener for `dst_port`, otherwise `\"RST\"`.",
+    "es": "Escribe `demux(segment, connections, listeners)`. `segment` es `(src_ip, src_port, dst_ip, dst_port)` tal como llega a un servidor. `connections` asocia tuplas de cuatro valores con nombres de conexión, y `listeners` asocia un puerto con el nombre de un socket de escucha. Devuelve la conexión cuya tupla coincide exactamente, o si no el socket que escucha en `dst_port`, o si no `\"RST\"`."
+   },
+   "starter": "def demux(segment, connections, listeners):\n    return listeners.get(segment[3], \"RST\")\n",
+   "solution": "def demux(segment, connections, listeners):\n    if segment in connections:\n        return connections[segment]\n    return listeners.get(segment[3], \"RST\")\n",
+   "hint": {
+    "en": "Look the whole tuple up in `connections` first. Only if it is not there, fall back to `listeners.get(dst_port, \"RST\")`.",
+    "es": "Busca primero la tupla completa en `connections`. Solo si no está, usa `listeners.get(dst_port, \"RST\")`."
+   },
+   "tests": [
+    [
+     "demux(('1.2.3.4', 51000, '9.9.9.9', 443), {('1.2.3.4', 51000, '9.9.9.9', 443): 'tab1'}, {443: 'listen443'})",
+     "'tab1'"
+    ],
+    [
+     "demux(('1.2.3.4', 51001, '9.9.9.9', 443), {('1.2.3.4', 51000, '9.9.9.9', 443): 'tab1'}, {443: 'listen443'})",
+     "'listen443'"
+    ],
+    [
+     "demux(('1.2.3.4', 51001, '9.9.9.9', 22), {}, {443: 'listen443'})",
+     "'RST'"
+    ],
+    [
+     "demux(('5.6.7.8', 40000, '9.9.9.9', 443), {('1.2.3.4', 40000, '9.9.9.9', 443): 'tab1'}, {})",
+     "'RST'"
+    ]
+   ]
+  },
+  {
+   "id": "tcp-state",
+   "title": {
+    "en": "TCP state machine",
+    "es": "La máquina de estados de TCP"
+   },
+   "prompt": {
+    "en": "Write `next_state(state, event)` for these TCP transitions and return `\"ERROR\"` for any other pair: CLOSED + active_open -> SYN_SENT; CLOSED + passive_open -> LISTEN; LISTEN + recv_syn -> SYN_RCVD; SYN_SENT + recv_synack -> ESTABLISHED; SYN_RCVD + recv_ack -> ESTABLISHED; ESTABLISHED + close -> FIN_WAIT_1; ESTABLISHED + recv_fin -> CLOSE_WAIT; FIN_WAIT_1 + recv_ack -> FIN_WAIT_2; FIN_WAIT_2 + recv_fin -> TIME_WAIT; CLOSE_WAIT + close -> LAST_ACK; LAST_ACK + recv_ack -> CLOSED; TIME_WAIT + timeout -> CLOSED.",
+    "es": "Escribe `next_state(state, event)` para estas transiciones de TCP y devuelve `\"ERROR\"` para cualquier otro par: CLOSED + active_open -> SYN_SENT; CLOSED + passive_open -> LISTEN; LISTEN + recv_syn -> SYN_RCVD; SYN_SENT + recv_synack -> ESTABLISHED; SYN_RCVD + recv_ack -> ESTABLISHED; ESTABLISHED + close -> FIN_WAIT_1; ESTABLISHED + recv_fin -> CLOSE_WAIT; FIN_WAIT_1 + recv_ack -> FIN_WAIT_2; FIN_WAIT_2 + recv_fin -> TIME_WAIT; CLOSE_WAIT + close -> LAST_ACK; LAST_ACK + recv_ack -> CLOSED; TIME_WAIT + timeout -> CLOSED."
+   },
+   "starter": "def next_state(state, event):\n    if event == \"active_open\":\n        return \"SYN_SENT\"\n    return \"ESTABLISHED\"\n",
+   "solution": "TRANSITIONS = {\n    (\"CLOSED\", \"active_open\"): \"SYN_SENT\",\n    (\"CLOSED\", \"passive_open\"): \"LISTEN\",\n    (\"LISTEN\", \"recv_syn\"): \"SYN_RCVD\",\n    (\"SYN_SENT\", \"recv_synack\"): \"ESTABLISHED\",\n    (\"SYN_RCVD\", \"recv_ack\"): \"ESTABLISHED\",\n    (\"ESTABLISHED\", \"close\"): \"FIN_WAIT_1\",\n    (\"ESTABLISHED\", \"recv_fin\"): \"CLOSE_WAIT\",\n    (\"FIN_WAIT_1\", \"recv_ack\"): \"FIN_WAIT_2\",\n    (\"FIN_WAIT_2\", \"recv_fin\"): \"TIME_WAIT\",\n    (\"CLOSE_WAIT\", \"close\"): \"LAST_ACK\",\n    (\"LAST_ACK\", \"recv_ack\"): \"CLOSED\",\n    (\"TIME_WAIT\", \"timeout\"): \"CLOSED\",\n}\n\n\ndef next_state(state, event):\n    return TRANSITIONS.get((state, event), \"ERROR\")\n",
+   "hint": {
+    "en": "A dictionary keyed by `(state, event)` tuples turns the whole state machine into one `.get(..., \"ERROR\")` call.",
+    "es": "Un diccionario con tuplas `(state, event)` como claves convierte toda la máquina de estados en una sola llamada `.get(..., \"ERROR\")`."
+   },
+   "tests": [
+    [
+     "next_state('CLOSED', 'active_open')",
+     "'SYN_SENT'"
+    ],
+    [
+     "next_state('SYN_SENT', 'recv_synack')",
+     "'ESTABLISHED'"
+    ],
+    [
+     "next_state('ESTABLISHED', 'recv_fin')",
+     "'CLOSE_WAIT'"
+    ],
+    [
+     "next_state('FIN_WAIT_2', 'recv_fin')",
+     "'TIME_WAIT'"
+    ],
+    [
+     "next_state('LISTEN', 'close')",
+     "'ERROR'"
+    ],
+    [
+     "next_state('LAST_ACK', 'recv_ack')",
+     "'CLOSED'"
     ]
    ]
   }
@@ -6252,6 +6708,1122 @@
     [
      "resolve({}, 'missing.org')",
      "None"
+    ]
+   ]
+  },
+  {
+   "id": "split-url",
+   "title": {
+    "en": "Split a URL",
+    "es": "Separar una URL"
+   },
+   "prompt": {
+    "en": "Write `split_url(url)` that returns `(scheme, host, port, path)` for an `http` or `https` URL. Use the explicit port if there is one, otherwise 80 for http and 443 for https. The path includes the query string if present, and is `\"/\"` when empty. You may use `urllib.parse.urlsplit`.",
+    "es": "Escribe `split_url(url)` que devuelva `(scheme, host, port, path)` para una URL `http` o `https`. Usa el puerto explícito si lo hay, o si no 80 para http y 443 para https. La ruta incluye la consulta si existe, y es `\"/\"` cuando está vacía. Puedes usar `urllib.parse.urlsplit`."
+   },
+   "starter": "def split_url(url):\n    scheme, rest = url.split(\"://\")\n    host, _, path = rest.partition(\"/\")\n    return (scheme, host, 80, \"/\" + path)\n",
+   "solution": "from urllib.parse import urlsplit\n\n\ndef split_url(url):\n    parts = urlsplit(url)\n    port = parts.port or (443 if parts.scheme == \"https\" else 80)\n    path = parts.path or \"/\"\n    if parts.query:\n        path += \"?\" + parts.query\n    return (parts.scheme, parts.hostname, port, path)\n",
+   "hint": {
+    "en": "`urlsplit` gives `scheme`, `hostname`, `port` (or `None`), `path` and `query`. Fill in the default port and rebuild the path with `?` and the query.",
+    "es": "`urlsplit` da `scheme`, `hostname`, `port` (o `None`), `path` y `query`. Completa el puerto por defecto y rearma la ruta con `?` y la consulta."
+   },
+   "tests": [
+    [
+     "split_url('https://example.com/a/b?x=1')",
+     "('https', 'example.com', 443, '/a/b?x=1')"
+    ],
+    [
+     "split_url('http://localhost:8000')",
+     "('http', 'localhost', 8000, '/')"
+    ],
+    [
+     "split_url('http://shop.org/cart')",
+     "('http', 'shop.org', 80, '/cart')"
+    ],
+    [
+     "split_url('https://api.example.com:8443/v1/')",
+     "('https', 'api.example.com', 8443, '/v1/')"
+    ]
+   ]
+  },
+  {
+   "id": "build-request",
+   "title": {
+    "en": "Build a raw HTTP request",
+    "es": "Construir una petición HTTP en bruto"
+   },
+   "prompt": {
+    "en": "Write `build_request(method, host, path, body=\"\")` that returns an HTTP/1.1 request as a string with `\\r\\n` line endings: the request line, a `Host` header, a `Content-Length` header only if `body` is not empty, an empty line, then the body.",
+    "es": "Escribe `build_request(method, host, path, body=\"\")` que devuelva una petición HTTP/1.1 como texto con finales de línea `\\r\\n`: la línea de petición, un encabezado `Host`, un encabezado `Content-Length` solo si `body` no está vacío, una línea vacía y luego el cuerpo."
+   },
+   "starter": "def build_request(method, host, path, body=\"\"):\n    return f\"{method} {path} HTTP/1.1\\nHost: {host}\\n\\n{body}\"\n",
+   "solution": "def build_request(method, host, path, body=\"\"):\n    lines = [f\"{method} {path} HTTP/1.1\", f\"Host: {host}\"]\n    if body:\n        lines.append(f\"Content-Length: {len(body.encode())}\")\n    return \"\\r\\n\".join(lines) + \"\\r\\n\\r\\n\" + body\n",
+   "hint": {
+    "en": "Join the request line and headers with `\"\\r\\n\"`, then add `\"\\r\\n\\r\\n\"` to end the headers. Content-Length counts bytes, so use `len(body.encode())`.",
+    "es": "Une la línea de petición y los encabezados con `\"\\r\\n\"`, y luego agrega `\"\\r\\n\\r\\n\"` para terminar los encabezados. Content-Length cuenta bytes, así que usa `len(body.encode())`."
+   },
+   "tests": [
+    [
+     "build_request('GET', 'example.com', '/')",
+     "'GET / HTTP/1.1\\r\\nHost: example.com\\r\\n\\r\\n'"
+    ],
+    [
+     "build_request('POST', 'api.test', '/todos', '{\"t\": 1}')",
+     "'POST /todos HTTP/1.1\\r\\nHost: api.test\\r\\nContent-Length: 8\\r\\n\\r\\n{\"t\": 1}'"
+    ],
+    [
+     "build_request('PUT', 'a.b', '/x', 'ñ')",
+     "'PUT /x HTTP/1.1\\r\\nHost: a.b\\r\\nContent-Length: 2\\r\\n\\r\\nñ'"
+    ]
+   ]
+  },
+  {
+   "id": "status-class",
+   "title": {
+    "en": "Classify a status code",
+    "es": "Clasificar un código de estado"
+   },
+   "prompt": {
+    "en": "Write `status_class(code)` that returns `\"informational\"` (100-199), `\"success\"` (200-299), `\"redirect\"` (300-399), `\"client error\"` (400-499), `\"server error\"` (500-599), or `\"invalid\"` for anything else.",
+    "es": "Escribe `status_class(code)` que devuelva `\"informational\"` (100-199), `\"success\"` (200-299), `\"redirect\"` (300-399), `\"client error\"` (400-499), `\"server error\"` (500-599), o `\"invalid\"` para cualquier otro."
+   },
+   "starter": "def status_class(code):\n    return \"success\" if code == 200 else \"client error\"\n",
+   "solution": "def status_class(code):\n    names = {1: \"informational\", 2: \"success\", 3: \"redirect\", 4: \"client error\", 5: \"server error\"}\n    if 100 <= code <= 599:\n        return names[code // 100]\n    return \"invalid\"\n",
+   "hint": {
+    "en": "The first digit decides the class: `code // 100`. Check the range first so 99 and 600 are invalid.",
+    "es": "El primer dígito decide la clase: `code // 100`. Revisa primero el rango para que 99 y 600 sean inválidos."
+   },
+   "tests": [
+    [
+     "status_class(201)",
+     "'success'"
+    ],
+    [
+     "status_class(304)",
+     "'redirect'"
+    ],
+    [
+     "status_class(404)",
+     "'client error'"
+    ],
+    [
+     "status_class(503)",
+     "'server error'"
+    ],
+    [
+     "status_class(101)",
+     "'informational'"
+    ],
+    [
+     "status_class(600)",
+     "'invalid'"
+    ]
+   ]
+  },
+  {
+   "id": "rest-route",
+   "title": {
+    "en": "Route a REST request",
+    "es": "Enrutar una petición REST"
+   },
+   "prompt": {
+    "en": "Write `route(method, path)` for a todos API. `/todos`: GET -> `\"list\"`, POST -> `\"create\"`. `/todos/<id>` with a numeric id: GET -> `\"get <id>\"`, PUT -> `\"replace <id>\"`, DELETE -> `\"delete <id>\"`. A known path with another method -> `\"405\"`. Anything else -> `\"404\"`.",
+    "es": "Escribe `route(method, path)` para una API de tareas. `/todos`: GET -> `\"list\"`, POST -> `\"create\"`. `/todos/<id>` con un id numérico: GET -> `\"get <id>\"`, PUT -> `\"replace <id>\"`, DELETE -> `\"delete <id>\"`. Una ruta conocida con otro método -> `\"405\"`. Cualquier otra cosa -> `\"404\"`."
+   },
+   "starter": "def route(method, path):\n    if path == \"/todos\":\n        return \"list\"\n    return \"404\"\n",
+   "solution": "def route(method, path):\n    parts = path.strip(\"/\").split(\"/\")\n    if parts == [\"todos\"]:\n        return {\"GET\": \"list\", \"POST\": \"create\"}.get(method, \"405\")\n    if len(parts) == 2 and parts[0] == \"todos\" and parts[1].isdigit():\n        verbs = {\"GET\": \"get\", \"PUT\": \"replace\", \"DELETE\": \"delete\"}\n        return f\"{verbs[method]} {parts[1]}\" if method in verbs else \"405\"\n    return \"404\"\n",
+   "hint": {
+    "en": "Split the path into parts. Handle the collection (`[\"todos\"]`) and the item (`[\"todos\", id]` with `id.isdigit()`) separately, each with a dictionary of allowed methods.",
+    "es": "Separa la ruta en partes. Maneja por separado la colección (`[\"todos\"]`) y el elemento (`[\"todos\", id]` con `id.isdigit()`), cada uno con un diccionario de métodos permitidos."
+   },
+   "tests": [
+    [
+     "route('GET', '/todos')",
+     "'list'"
+    ],
+    [
+     "route('POST', '/todos')",
+     "'create'"
+    ],
+    [
+     "route('GET', '/todos/7')",
+     "'get 7'"
+    ],
+    [
+     "route('DELETE', '/todos/12')",
+     "'delete 12'"
+    ],
+    [
+     "route('PATCH', '/todos/7')",
+     "'405'"
+    ],
+    [
+     "route('DELETE', '/todos')",
+     "'405'"
+    ],
+    [
+     "route('GET', '/todos/abc')",
+     "'404'"
+    ],
+    [
+     "route('GET', '/users')",
+     "'404'"
+    ]
+   ]
+  }
+ ],
+ "net-link-layer": [
+  {
+   "id": "mac-kind",
+   "title": {
+    "en": "What kind of MAC address?",
+    "es": "¿Qué tipo de dirección MAC?"
+   },
+   "prompt": {
+    "en": "Write `mac_kind(mac)` for a MAC address like `\"01:00:5e:00:00:fb\"`. Return `\"broadcast\"` for `ff:ff:ff:ff:ff:ff` (any letter case), `\"multicast\"` if the lowest bit of the first byte is 1, and `\"unicast\"` otherwise.",
+    "es": "Escribe `mac_kind(mac)` para una dirección MAC como `\"01:00:5e:00:00:fb\"`. Devuelve `\"broadcast\"` para `ff:ff:ff:ff:ff:ff` (en mayúsculas o minúsculas), `\"multicast\"` si el bit más bajo del primer byte es 1, y `\"unicast\"` en cualquier otro caso."
+   },
+   "starter": "def mac_kind(mac):\n    if mac == \"ff:ff:ff:ff:ff:ff\":\n        return \"broadcast\"\n    return \"unicast\"\n",
+   "solution": "def mac_kind(mac):\n    mac = mac.lower()\n    if mac == \"ff:ff:ff:ff:ff:ff\":\n        return \"broadcast\"\n    first = int(mac.split(\":\")[0], 16)\n    return \"multicast\" if first & 1 else \"unicast\"\n",
+   "hint": {
+    "en": "Lower-case the address first. Then convert the first part with `int(part, 16)` and test the lowest bit with `& 1`.",
+    "es": "Pasa primero la dirección a minúsculas. Luego convierte la primera parte con `int(part, 16)` y prueba el bit más bajo con `& 1`."
+   },
+   "tests": [
+    [
+     "mac_kind('ff:ff:ff:ff:ff:ff')",
+     "'broadcast'"
+    ],
+    [
+     "mac_kind('FF:FF:FF:FF:FF:FF')",
+     "'broadcast'"
+    ],
+    [
+     "mac_kind('01:00:5e:00:00:fb')",
+     "'multicast'"
+    ],
+    [
+     "mac_kind('33:33:00:00:00:01')",
+     "'multicast'"
+    ],
+    [
+     "mac_kind('3c:22:fb:12:34:56')",
+     "'unicast'"
+    ],
+    [
+     "mac_kind('02:42:ac:11:00:02')",
+     "'unicast'"
+    ]
+   ]
+  },
+  {
+   "id": "frame-size",
+   "title": {
+    "en": "Ethernet frame size",
+    "es": "Tamaño de una trama Ethernet"
+   },
+   "prompt": {
+    "en": "Write `frame_size(payload_len)` that returns the size in bytes of the Ethernet II frame carrying a payload of that length: 14 bytes of header, the payload padded up to at least 46 bytes, and a 4-byte FCS. Return `None` if the payload is larger than the 1500-byte MTU.",
+    "es": "Escribe `frame_size(payload_len)` que devuelva el tamaño en bytes de la trama Ethernet II que lleva una carga de esa longitud: 14 bytes de encabezado, la carga rellenada hasta al menos 46 bytes y un FCS de 4 bytes. Devuelve `None` si la carga supera el MTU de 1500 bytes."
+   },
+   "starter": "def frame_size(payload_len):\n    return 14 + payload_len + 4\n",
+   "solution": "def frame_size(payload_len):\n    if payload_len > 1500:\n        return None\n    return 14 + max(payload_len, 46) + 4\n",
+   "hint": {
+    "en": "Use `max(payload_len, 46)` for the padded payload, and check the MTU first.",
+    "es": "Usa `max(payload_len, 46)` para la carga con relleno, y revisa el MTU primero."
+   },
+   "tests": [
+    [
+     "frame_size(14)",
+     "64"
+    ],
+    [
+     "frame_size(46)",
+     "64"
+    ],
+    [
+     "frame_size(100)",
+     "118"
+    ],
+    [
+     "frame_size(1500)",
+     "1518"
+    ],
+    [
+     "frame_size(1501)",
+     "None"
+    ],
+    [
+     "frame_size(0)",
+     "64"
+    ]
+   ]
+  },
+  {
+   "id": "crc-remainder",
+   "title": {
+    "en": "CRC by long division",
+    "es": "CRC por división larga"
+   },
+   "prompt": {
+    "en": "Write `crc_remainder(data, generator)` where both are strings of `0`/`1`. Append `len(generator) - 1` zeros to the data, divide by the generator with XOR (mod-2) long division, and return the remainder as a string of that many bits.",
+    "es": "Escribe `crc_remainder(data, generator)` donde ambos son textos de `0` y `1`. Agrega `len(generator) - 1` ceros a los datos, divide entre el generador con división larga XOR (módulo 2) y devuelve el residuo como un texto con esa cantidad de bits."
+   },
+   "starter": "def crc_remainder(data, generator):\n    r = len(generator) - 1\n    return \"0\" * r\n",
+   "solution": "def crc_remainder(data, generator):\n    r = len(generator) - 1\n    bits = [int(b) for b in data + \"0\" * r]\n    for i in range(len(data)):\n        if bits[i] == 1:\n            for j, g in enumerate(generator):\n                bits[i + j] ^= int(g)\n    return \"\".join(str(b) for b in bits[-r:])\n",
+   "hint": {
+    "en": "Walk over the original data bits. Whenever the current bit is 1, XOR the generator into the bits starting at that position. What is left in the last `r` positions is the remainder.",
+    "es": "Recorre los bits de datos originales. Cada vez que el bit actual sea 1, aplica XOR del generador sobre los bits desde esa posición. Lo que queda en las últimas `r` posiciones es el residuo."
+   },
+   "tests": [
+    [
+     "crc_remainder('101110', '1001')",
+     "'011'"
+    ],
+    [
+     "crc_remainder('11010011101100', '1011')",
+     "'100'"
+    ],
+    [
+     "crc_remainder('1101', '11')",
+     "'1'"
+    ],
+    [
+     "crc_remainder('0000', '1011')",
+     "'000'"
+    ],
+    [
+     "crc_remainder('1', '1011')",
+     "'011'"
+    ]
+   ]
+  },
+  {
+   "id": "next-hop",
+   "title": {
+    "en": "Direct or through the gateway?",
+    "es": "¿Directo o por la puerta de enlace?"
+   },
+   "prompt": {
+    "en": "Write `next_hop(dst, my_network, gateway)` that returns the IP address a host should ARP for: `dst` itself if it is inside `my_network` (a CIDR string such as `\"192.168.1.0/24\"`), otherwise `gateway`. Use the `ipaddress` module.",
+    "es": "Escribe `next_hop(dst, my_network, gateway)` que devuelva la dirección IP por la que un equipo debe preguntar con ARP: el propio `dst` si está dentro de `my_network` (un texto CIDR como `\"192.168.1.0/24\"`), o `gateway` en otro caso. Usa el módulo `ipaddress`."
+   },
+   "starter": "def next_hop(dst, my_network, gateway):\n    return dst\n",
+   "solution": "import ipaddress\n\n\ndef next_hop(dst, my_network, gateway):\n    if ipaddress.ip_address(dst) in ipaddress.ip_network(my_network):\n        return dst\n    return gateway\n",
+   "hint": {
+    "en": "`ipaddress.ip_address(dst) in ipaddress.ip_network(my_network)` is `True` when the address is on your subnet.",
+    "es": "`ipaddress.ip_address(dst) in ipaddress.ip_network(my_network)` es `True` cuando la dirección está en tu subred."
+   },
+   "tests": [
+    [
+     "next_hop('192.168.1.50', '192.168.1.0/24', '192.168.1.1')",
+     "'192.168.1.50'"
+    ],
+    [
+     "next_hop('8.8.8.8', '192.168.1.0/24', '192.168.1.1')",
+     "'192.168.1.1'"
+    ],
+    [
+     "next_hop('10.0.1.9', '10.0.0.0/23', '10.0.0.1')",
+     "'10.0.1.9'"
+    ],
+    [
+     "next_hop('10.0.2.9', '10.0.0.0/23', '10.0.0.1')",
+     "'10.0.0.1'"
+    ],
+    [
+     "next_hop('172.16.5.200', '172.16.5.128/25', '172.16.5.129')",
+     "'172.16.5.200'"
+    ]
+   ]
+  },
+  {
+   "id": "learning-switch",
+   "title": {
+    "en": "A learning switch",
+    "es": "Un switch que aprende"
+   },
+   "prompt": {
+    "en": "Write `switch(frames, ports)`. `frames` is a list of `(in_port, src, dst)` tuples processed in order and `ports` is the list of port numbers. For each frame, learn that `src` is on `in_port`, then output a sorted list of ports: `[port of dst]` if `dst` is known and is not `\"ff\"`, otherwise every port except `in_port` (flooding). Return the list of outputs. (A frame whose known destination is on its own in_port would be filtered; you may ignore that case.)",
+    "es": "Escribe `switch(frames, ports)`. `frames` es una lista de tuplas `(in_port, src, dst)` que se procesan en orden y `ports` es la lista de números de puerto. Para cada trama, aprende que `src` está en `in_port` y luego genera una lista ordenada de puertos: `[puerto de dst]` si `dst` es conocido y no es `\"ff\"`, o todos los puertos excepto `in_port` (inundación). Devuelve la lista de salidas. (Una trama cuyo destino conocido está en su propio in_port se filtraría; puedes ignorar ese caso.)"
+   },
+   "starter": "def switch(frames, ports):\n    return [[p for p in ports if p != in_port] for in_port, src, dst in frames]\n",
+   "solution": "def switch(frames, ports):\n    table, out = {}, []\n    for in_port, src, dst in frames:\n        table[src] = in_port\n        if dst != \"ff\" and dst in table:\n            out.append([table[dst]])\n        else:\n            out.append(sorted(p for p in ports if p != in_port))\n    return out\n",
+   "hint": {
+    "en": "Keep a dictionary `table[mac] = port`. Update it with the source BEFORE deciding where the frame goes.",
+    "es": "Mantén un diccionario `table[mac] = port`. Actualízalo con el origen ANTES de decidir a dónde va la trama."
+   },
+   "tests": [
+    [
+     "switch([(1, 'A', 'B'), (2, 'B', 'A'), (1, 'A', 'B')], [1, 2, 3])",
+     "[[2, 3], [1], [2]]"
+    ],
+    [
+     "switch([(3, 'C', 'ff')], [1, 2, 3, 4])",
+     "[[1, 2, 4]]"
+    ],
+    [
+     "switch([(1, 'A', 'ff'), (2, 'B', 'A'), (3, 'C', 'B')], [1, 2, 3])",
+     "[[2, 3], [1], [2]]"
+    ],
+    [
+     "switch([(1, 'A', 'B'), (1, 'A', 'B')], [1, 2])",
+     "[[2], [2]]"
+    ],
+    [
+     "switch([], [1, 2])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "vlan-tag",
+   "title": {
+    "en": "Read an 802.1Q tag",
+    "es": "Leer una etiqueta 802.1Q"
+   },
+   "prompt": {
+    "en": "Write `parse_tag(tag)` for 4 bytes taken right after the source MAC. If the first two bytes are `0x81 0x00`, return `(priority, vlan)` from the next 16 bits: priority is the top 3 bits and the VLAN id is the low 12 bits. Otherwise return `None` (the frame is untagged).",
+    "es": "Escribe `parse_tag(tag)` para 4 bytes tomados justo después de la MAC de origen. Si los dos primeros bytes son `0x81 0x00`, devuelve `(priority, vlan)` a partir de los 16 bits siguientes: la prioridad son los 3 bits más altos y el id de VLAN los 12 bits más bajos. En otro caso devuelve `None` (la trama no lleva etiqueta)."
+   },
+   "starter": "def parse_tag(tag):\n    return (0, tag[3])\n",
+   "solution": "def parse_tag(tag):\n    if tag[0] != 0x81 or tag[1] != 0x00:\n        return None\n    tci = (tag[2] << 8) | tag[3]\n    return (tci >> 13, tci & 0x0FFF)\n",
+   "hint": {
+    "en": "Join bytes 2 and 3 into one 16-bit number with `(tag[2] << 8) | tag[3]`. Shift right by 13 for the priority and mask with `0x0FFF` for the VLAN.",
+    "es": "Une los bytes 2 y 3 en un número de 16 bits con `(tag[2] << 8) | tag[3]`. Desplaza 13 a la derecha para la prioridad y aplica la máscara `0x0FFF` para la VLAN."
+   },
+   "tests": [
+    [
+     "parse_tag(bytes([0x81, 0x00, 0xa0, 0x14]))",
+     "(5, 20)"
+    ],
+    [
+     "parse_tag(bytes([0x81, 0x00, 0x00, 0x0a]))",
+     "(0, 10)"
+    ],
+    [
+     "parse_tag(bytes([0x81, 0x00, 0xef, 0xfe]))",
+     "(7, 4094)"
+    ],
+    [
+     "parse_tag(bytes([0x08, 0x00, 0x45, 0x00]))",
+     "None"
+    ],
+    [
+     "parse_tag(bytes([0x81, 0x00, 0x21, 0x2c]))",
+     "(1, 300)"
+    ]
+   ]
+  }
+ ],
+ "net-routing": [
+  {
+   "id": "dv-update",
+   "title": {
+    "en": "One Bellman-Ford update",
+    "es": "Una actualización de Bellman-Ford"
+   },
+   "prompt": {
+    "en": "Write `dv_update(link_cost, neighbour_vectors)`. `link_cost` maps each neighbour to the cost of the direct link, and `neighbour_vectors` maps each neighbour to its distance dictionary. Return a dictionary `{destination: (cost, next_hop)}` with the cheapest option for every destination any neighbour reports. Break cost ties by the alphabetically smaller neighbour.",
+    "es": "Escribe `dv_update(link_cost, neighbour_vectors)`. `link_cost` asocia cada vecino con el costo del enlace directo, y `neighbour_vectors` asocia cada vecino con su diccionario de distancias. Devuelve un diccionario `{destino: (costo, siguiente_salto)}` con la opción más barata para cada destino que informe algún vecino. Desempata por el vecino alfabéticamente menor."
+   },
+   "starter": "def dv_update(link_cost, neighbour_vectors):\n    result = {}\n    for v, vector in neighbour_vectors.items():\n        for dest, d in vector.items():\n            result[dest] = (d, v)\n    return result\n",
+   "solution": "def dv_update(link_cost, neighbour_vectors):\n    result = {}\n    for v in sorted(neighbour_vectors):\n        for dest, d in neighbour_vectors[v].items():\n            total = link_cost[v] + d\n            if dest not in result or total < result[dest][0]:\n                result[dest] = (total, v)\n    return result\n",
+   "hint": {
+    "en": "For each neighbour `v` (in sorted order) and each destination it reports, the candidate cost is `link_cost[v] + d`. Keep it only if it is strictly better than what you have.",
+    "es": "Para cada vecino `v` (en orden) y cada destino que informa, el costo candidato es `link_cost[v] + d`. Guárdalo solo si es estrictamente mejor que lo que tienes."
+   },
+   "tests": [
+    [
+     "dv_update({'Y': 1, 'Z': 4}, {'Y': {'D': 5}, 'Z': {'D': 1}})",
+     "{'D': (5, 'Z')}"
+    ],
+    [
+     "dv_update({'Y': 2, 'Z': 7}, {'Y': {'D': 6, 'Y': 0}, 'Z': {'D': 0, 'Z': 0}})",
+     "{'D': (7, 'Z'), 'Y': (2, 'Y'), 'Z': (7, 'Z')}"
+    ],
+    [
+     "dv_update({'B': 1, 'C': 1}, {'B': {'E': 3}, 'C': {'E': 3}})",
+     "{'E': (4, 'B')}"
+    ],
+    [
+     "dv_update({'B': 3}, {'B': {'B': 0, 'C': 2}})",
+     "{'B': (3, 'B'), 'C': (5, 'B')}"
+    ],
+    [
+     "dv_update({}, {})",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "poisoned-reverse",
+   "title": {
+    "en": "Poisoned reverse advertisement",
+    "es": "Anuncio con reverso envenenado"
+   },
+   "prompt": {
+    "en": "Write `advertise(table, neighbour, infinity=16)`. `table` maps each destination to `(cost, next_hop)`. Return the distance vector `{destination: cost}` this router sends to `neighbour`, using poisoned reverse: destinations whose next hop is that neighbour are advertised as `infinity`.",
+    "es": "Escribe `advertise(table, neighbour, infinity=16)`. `table` asocia cada destino con `(costo, siguiente_salto)`. Devuelve el vector de distancias `{destino: costo}` que este router le envía a `neighbour`, usando reverso envenenado: los destinos cuyo siguiente salto es ese vecino se anuncian como `infinity`."
+   },
+   "starter": "def advertise(table, neighbour, infinity=16):\n    return {dest: cost for dest, (cost, hop) in table.items()}\n",
+   "solution": "def advertise(table, neighbour, infinity=16):\n    return {dest: (infinity if hop == neighbour else cost) for dest, (cost, hop) in table.items()}\n",
+   "hint": {
+    "en": "Loop over `table.items()`, unpack `(cost, hop)`, and replace the cost with `infinity` when `hop == neighbour`.",
+    "es": "Recorre `table.items()`, desempaqueta `(cost, hop)` y reemplaza el costo con `infinity` cuando `hop == neighbour`."
+   },
+   "tests": [
+    [
+     "advertise({'x': (5, 'y'), 'w': (2, 'w')}, 'y')",
+     "{'x': 16, 'w': 2}"
+    ],
+    [
+     "advertise({'x': (5, 'y'), 'w': (2, 'w')}, 'w')",
+     "{'x': 5, 'w': 16}"
+    ],
+    [
+     "advertise({'x': (5, 'y')}, 'q')",
+     "{'x': 5}"
+    ],
+    [
+     "advertise({'a': (1, 'b'), 'c': (3, 'b')}, 'b', infinity=99)",
+     "{'a': 99, 'c': 99}"
+    ],
+    [
+     "advertise({}, 'b')",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "ospf-cost",
+   "title": {
+    "en": "OSPF interface cost",
+    "es": "Costo de interfaz en OSPF"
+   },
+   "prompt": {
+    "en": "Write `ospf_cost(link_mbps, reference_mbps=100)` that returns the OSPF cost of a link: the reference bandwidth divided by the link bandwidth, rounded down, but never less than 1.",
+    "es": "Escribe `ospf_cost(link_mbps, reference_mbps=100)` que devuelva el costo OSPF de un enlace: el ancho de banda de referencia dividido entre el del enlace, redondeado hacia abajo, pero nunca menor que 1."
+   },
+   "starter": "def ospf_cost(link_mbps, reference_mbps=100):\n    return reference_mbps // link_mbps\n",
+   "solution": "def ospf_cost(link_mbps, reference_mbps=100):\n    return max(1, reference_mbps // link_mbps)\n",
+   "hint": {
+    "en": "Integer division `//` rounds down; wrap it in `max(1, ...)` so fast links do not get cost 0.",
+    "es": "La división entera `//` redondea hacia abajo; envuélvela en `max(1, ...)` para que los enlaces rápidos no tengan costo 0."
+   },
+   "tests": [
+    [
+     "ospf_cost(10)",
+     "10"
+    ],
+    [
+     "ospf_cost(100)",
+     "1"
+    ],
+    [
+     "ospf_cost(1000)",
+     "1"
+    ],
+    [
+     "ospf_cost(1000, reference_mbps=100000)",
+     "100"
+    ],
+    [
+     "ospf_cost(3, reference_mbps=100)",
+     "33"
+    ]
+   ]
+  },
+  {
+   "id": "bgp-best",
+   "title": {
+    "en": "Pick the BGP best route",
+    "es": "Elegir la mejor ruta BGP"
+   },
+   "prompt": {
+    "en": "Write `best_route(routes)`. Each route is a dict with `local_pref`, `as_path` (a list of AS numbers) and `neighbor` (an AS number). Return the best route using, in order: highest `local_pref`, then shortest `as_path`, then lowest `neighbor`.",
+    "es": "Escribe `best_route(routes)`. Cada ruta es un diccionario con `local_pref`, `as_path` (una lista de números de AS) y `neighbor` (un número de AS). Devuelve la mejor ruta usando, en orden: mayor `local_pref`, luego `as_path` más corto, luego `neighbor` menor."
+   },
+   "starter": "def best_route(routes):\n    return min(routes, key=lambda r: len(r['as_path']))\n",
+   "solution": "def best_route(routes):\n    return min(routes, key=lambda r: (-r['local_pref'], len(r['as_path']), r['neighbor']))\n",
+   "hint": {
+    "en": "Use `min` with a key tuple. Negate `local_pref` so that the highest preference sorts first.",
+    "es": "Usa `min` con una tupla como clave. Niega `local_pref` para que la preferencia más alta quede primero."
+   },
+   "tests": [
+    [
+     "best_route([{'local_pref': 100, 'as_path': [2], 'neighbor': 2}, {'local_pref': 300, 'as_path': [7, 8, 9, 10], 'neighbor': 7}])['neighbor']",
+     "7"
+    ],
+    [
+     "best_route([{'local_pref': 200, 'as_path': [5, 9], 'neighbor': 5}, {'local_pref': 200, 'as_path': [4, 1, 9], 'neighbor': 4}])['neighbor']",
+     "5"
+    ],
+    [
+     "best_route([{'local_pref': 200, 'as_path': [5, 9], 'neighbor': 5}, {'local_pref': 200, 'as_path': [4, 9], 'neighbor': 4}])['neighbor']",
+     "4"
+    ],
+    [
+     "best_route([{'local_pref': 100, 'as_path': [3], 'neighbor': 3}])['neighbor']",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "export-rule",
+   "title": {
+    "en": "The Gao-Rexford export rule",
+    "es": "La regla de exportación de Gao-Rexford"
+   },
+   "prompt": {
+    "en": "Write `should_export(learned_from, send_to)` where each argument is `\"customer\"`, `\"peer\"` or `\"provider\"` (the relationship of that neighbour to us), or `learned_from` is `None` for our own prefix. Return `True` if the route may be announced: own and customer routes go to everyone; peer and provider routes go only to customers.",
+    "es": "Escribe `should_export(learned_from, send_to)` donde cada argumento es `\"customer\"`, `\"peer\"` o `\"provider\"` (la relación de ese vecino con nosotros), o `learned_from` es `None` para nuestro propio prefijo. Devuelve `True` si la ruta se puede anunciar: las propias y las de clientes van a todos; las de pares y proveedores solo a clientes."
+   },
+   "starter": "def should_export(learned_from, send_to):\n    return True\n",
+   "solution": "def should_export(learned_from, send_to):\n    if learned_from in (None, \"customer\"):\n        return True\n    return send_to == \"customer\"\n",
+   "hint": {
+    "en": "First handle the routes that go everywhere (`None` or `\"customer\"`). For anything else, the answer is simply whether `send_to` is a customer.",
+    "es": "Primero maneja las rutas que van a todas partes (`None` o `\"customer\"`). Para lo demás, la respuesta es simplemente si `send_to` es un cliente."
+   },
+   "tests": [
+    [
+     "should_export('customer', 'provider')",
+     "True"
+    ],
+    [
+     "should_export('peer', 'provider')",
+     "False"
+    ],
+    [
+     "should_export('provider', 'peer')",
+     "False"
+    ],
+    [
+     "should_export('peer', 'customer')",
+     "True"
+    ],
+    [
+     "should_export(None, 'peer')",
+     "True"
+    ],
+    [
+     "should_export('provider', 'customer')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "eui64",
+   "title": {
+    "en": "EUI-64 interface identifier",
+    "es": "Identificador de interfaz EUI-64"
+   },
+   "prompt": {
+    "en": "Write `eui64(mac)` that turns a MAC like `\"3c:22:fb:12:34:56\"` into its EUI-64 interface identifier written as four lowercase groups of 4 hex digits, `\"3e22:fbff:fe12:3456\"`: flip bit `0x02` of the first byte and insert `ff fe` between the third and fourth bytes. Keep leading zeros in each group.",
+    "es": "Escribe `eui64(mac)` que convierta una MAC como `\"3c:22:fb:12:34:56\"` en su identificador de interfaz EUI-64 escrito como cuatro grupos de 4 dígitos hex en minúsculas, `\"3e22:fbff:fe12:3456\"`: invierte el bit `0x02` del primer byte e inserta `ff fe` entre el tercer y el cuarto byte. Conserva los ceros a la izquierda de cada grupo."
+   },
+   "starter": "def eui64(mac):\n    parts = mac.split(\":\")\n    return \":\".join(parts[i] + parts[i + 1] for i in range(0, 6, 2))\n",
+   "solution": "def eui64(mac):\n    b = [int(x, 16) for x in mac.split(\":\")]\n    b[0] ^= 0x02\n    full = b[:3] + [0xFF, 0xFE] + b[3:]\n    return \":\".join(f\"{full[i]:02x}{full[i + 1]:02x}\" for i in range(0, 8, 2))\n",
+   "hint": {
+    "en": "Convert the six parts to integers, XOR the first with `0x02`, build an 8-byte list with `0xFF, 0xFE` in the middle, then format pairs with `f\"{a:02x}{b:02x}\"`.",
+    "es": "Convierte las seis partes en enteros, aplica XOR `0x02` a la primera, arma una lista de 8 bytes con `0xFF, 0xFE` en el medio y luego formatea los pares con `f\"{a:02x}{b:02x}\"`."
+   },
+   "tests": [
+    [
+     "eui64('3c:22:fb:12:34:56')",
+     "'3e22:fbff:fe12:3456'"
+    ],
+    [
+     "eui64('00:1b:a9:00:00:50')",
+     "'021b:a9ff:fe00:0050'"
+    ],
+    [
+     "eui64('02:42:ac:11:00:02')",
+     "'0042:acff:fe11:0002'"
+    ],
+    [
+     "eui64('AA:BB:CC:DD:EE:FF')",
+     "'a8bb:ccff:fedd:eeff'"
+    ]
+   ]
+  }
+ ],
+ "net-tcp-congestion": [
+  {
+   "id": "window-throughput",
+   "title": {
+    "en": "The window limit",
+    "es": "El límite de la ventana"
+   },
+   "prompt": {
+    "en": "Write `max_mbps(window_bytes, rtt_ms)` that returns the highest throughput, in megabits per second rounded to 1 decimal, that a sender with that window can reach: one window per round trip.",
+    "es": "Escribe `max_mbps(window_bytes, rtt_ms)` que devuelva el mayor rendimiento, en megabits por segundo redondeado a 1 decimal, que puede alcanzar un emisor con esa ventana: una ventana por viaje de ida y vuelta."
+   },
+   "starter": "def max_mbps(window_bytes, rtt_ms):\n    return round(window_bytes / rtt_ms, 1)\n",
+   "solution": "def max_mbps(window_bytes, rtt_ms):\n    return round(window_bytes * 8 / (rtt_ms / 1000) / 1_000_000, 1)\n",
+   "hint": {
+    "en": "Convert bytes to bits (`* 8`), milliseconds to seconds (`/ 1000`), and bits per second to megabits (`/ 1_000_000`).",
+    "es": "Convierte bytes a bits (`* 8`), milisegundos a segundos (`/ 1000`) y bits por segundo a megabits (`/ 1_000_000`)."
+   },
+   "tests": [
+    [
+     "max_mbps(65535, 100)",
+     "5.2"
+    ],
+    [
+     "max_mbps(65535, 1)",
+     "524.3"
+    ],
+    [
+     "max_mbps(1000000, 80)",
+     "100.0"
+    ],
+    [
+     "max_mbps(125000, 10)",
+     "100.0"
+    ],
+    [
+     "max_mbps(65535, 250)",
+     "2.1"
+    ]
+   ]
+  },
+  {
+   "id": "window-scale",
+   "title": {
+    "en": "Choose the window scale",
+    "es": "Elegir la escala de ventana"
+   },
+   "prompt": {
+    "en": "Write `scale_shift(bdp_bytes)` that returns the smallest shift `s` (0 to 14) such that `65535 << s` is at least `bdp_bytes`. If even a shift of 14 is not enough, return 14.",
+    "es": "Escribe `scale_shift(bdp_bytes)` que devuelva el desplazamiento `s` más pequeño (de 0 a 14) tal que `65535 << s` sea al menos `bdp_bytes`. Si ni siquiera un desplazamiento de 14 alcanza, devuelve 14."
+   },
+   "starter": "def scale_shift(bdp_bytes):\n    return bdp_bytes // 65535\n",
+   "solution": "def scale_shift(bdp_bytes):\n    shift = 0\n    while shift < 14 and (65535 << shift) < bdp_bytes:\n        shift += 1\n    return shift\n",
+   "hint": {
+    "en": "Start at 0 and keep increasing the shift while `65535 << shift` is still too small, stopping at 14 (the maximum RFC 7323 allows).",
+    "es": "Empieza en 0 y sigue aumentando el desplazamiento mientras `65535 << shift` siga siendo demasiado pequeño, deteniéndote en 14 (el máximo que permite RFC 7323)."
+   },
+   "tests": [
+    [
+     "scale_shift(10000000)",
+     "8"
+    ],
+    [
+     "scale_shift(65535)",
+     "0"
+    ],
+    [
+     "scale_shift(65536)",
+     "1"
+    ],
+    [
+     "scale_shift(10**12)",
+     "14"
+    ],
+    [
+     "scale_shift(1000)",
+     "0"
+    ],
+    [
+     "scale_shift(1048560)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "rto-update",
+   "title": {
+    "en": "Update the RTO",
+    "es": "Actualizar el RTO"
+   },
+   "prompt": {
+    "en": "Write `rto_update(srtt, rttvar, sample)` following RFC 6298 and return `(srtt, rttvar, rto)`. If `srtt` is `None` (first sample): `srtt = sample`, `rttvar = sample / 2`. Otherwise first `rttvar = 0.75 * rttvar + 0.25 * abs(srtt - sample)`, then `srtt = 0.875 * srtt + 0.125 * sample`. Finally `rto = srtt + 4 * rttvar` (no minimum).",
+    "es": "Escribe `rto_update(srtt, rttvar, sample)` siguiendo RFC 6298 y devuelve `(srtt, rttvar, rto)`. Si `srtt` es `None` (primera muestra): `srtt = sample`, `rttvar = sample / 2`. Si no, primero `rttvar = 0.75 * rttvar + 0.25 * abs(srtt - sample)` y luego `srtt = 0.875 * srtt + 0.125 * sample`. Al final `rto = srtt + 4 * rttvar` (sin mínimo)."
+   },
+   "starter": "def rto_update(srtt, rttvar, sample):\n    if srtt is None:\n        srtt, rttvar = sample, sample / 2\n    else:\n        srtt = 0.875 * srtt + 0.125 * sample\n        rttvar = 0.75 * rttvar + 0.25 * abs(srtt - sample)\n    return (srtt, rttvar, srtt + 4 * rttvar)\n",
+   "solution": "def rto_update(srtt, rttvar, sample):\n    if srtt is None:\n        srtt, rttvar = sample, sample / 2\n    else:\n        rttvar = 0.75 * rttvar + 0.25 * abs(srtt - sample)\n        srtt = 0.875 * srtt + 0.125 * sample\n    return (srtt, rttvar, srtt + 4 * rttvar)\n",
+   "hint": {
+    "en": "Order matters: RTTVAR must use the OLD SRTT, so update `rttvar` before `srtt`.",
+    "es": "El orden importa: RTTVAR debe usar el SRTT ANTERIOR, así que actualiza `rttvar` antes que `srtt`."
+   },
+   "tests": [
+    [
+     "rto_update(None, None, 100)",
+     "(100, 50.0, 300.0)"
+    ],
+    [
+     "rto_update(100, 50.0, 104)",
+     "(100.5, 38.5, 254.5)"
+    ],
+    [
+     "rto_update(100.0, 20.0, 100)",
+     "(100.0, 15.0, 160.0)"
+    ],
+    [
+     "rto_update(80.0, 8.0, 160)",
+     "(90.0, 26.0, 194.0)"
+    ]
+   ]
+  },
+  {
+   "id": "reno-step",
+   "title": {
+    "en": "One step of TCP Reno",
+    "es": "Un paso de TCP Reno"
+   },
+   "prompt": {
+    "en": "Write `reno_next(cwnd, ssthresh, event)` returning the new `(cwnd, ssthresh)` in segments, per round trip. `\"ack\"`: if `cwnd < ssthresh`, double cwnd but not above ssthresh; otherwise add 1. `\"dupack3\"`: `ssthresh = max(cwnd // 2, 2)` and `cwnd = ssthresh`. `\"timeout\"`: `ssthresh = max(cwnd // 2, 2)` and `cwnd = 1`.",
+    "es": "Escribe `reno_next(cwnd, ssthresh, event)` que devuelva el nuevo `(cwnd, ssthresh)` en segmentos, por viaje de ida y vuelta. `\"ack\"`: si `cwnd < ssthresh`, duplica cwnd sin pasar de ssthresh; si no, suma 1. `\"dupack3\"`: `ssthresh = max(cwnd // 2, 2)` y `cwnd = ssthresh`. `\"timeout\"`: `ssthresh = max(cwnd // 2, 2)` y `cwnd = 1`."
+   },
+   "starter": "def reno_next(cwnd, ssthresh, event):\n    if event == \"ack\":\n        return (cwnd * 2, ssthresh)\n    return (1, cwnd // 2)\n",
+   "solution": "def reno_next(cwnd, ssthresh, event):\n    if event == \"ack\":\n        if cwnd < ssthresh:\n            return (min(cwnd * 2, ssthresh), ssthresh)\n        return (cwnd + 1, ssthresh)\n    ssthresh = max(cwnd // 2, 2)\n    if event == \"dupack3\":\n        return (ssthresh, ssthresh)\n    return (1, ssthresh)\n",
+   "hint": {
+    "en": "Handle `\"ack\"` with the slow start / congestion avoidance split. Both loss events compute the same new ssthresh; they differ only in the new cwnd.",
+    "es": "Maneja `\"ack\"` separando arranque lento y evitación de congestión. Ambos eventos de pérdida calculan el mismo ssthresh nuevo; solo difieren en el nuevo cwnd."
+   },
+   "tests": [
+    [
+     "reno_next(4, 16, 'ack')",
+     "(8, 16)"
+    ],
+    [
+     "reno_next(12, 16, 'ack')",
+     "(16, 16)"
+    ],
+    [
+     "reno_next(16, 16, 'ack')",
+     "(17, 16)"
+    ],
+    [
+     "reno_next(20, 16, 'dupack3')",
+     "(10, 10)"
+    ],
+    [
+     "reno_next(20, 16, 'timeout')",
+     "(1, 10)"
+    ],
+    [
+     "reno_next(3, 16, 'timeout')",
+     "(1, 2)"
+    ]
+   ]
+  },
+  {
+   "id": "jain-index",
+   "title": {
+    "en": "Jain's fairness index",
+    "es": "El índice de justicia de Jain"
+   },
+   "prompt": {
+    "en": "Write `jain(rates)` that returns Jain's fairness index `(sum of rates)^2 / (n * sum of squares)` rounded to 3 decimals. Return `1.0` for an empty list or when every rate is 0.",
+    "es": "Escribe `jain(rates)` que devuelva el índice de justicia de Jain `(suma de las tasas)^2 / (n * suma de los cuadrados)` redondeado a 3 decimales. Devuelve `1.0` para una lista vacía o cuando todas las tasas son 0."
+   },
+   "starter": "def jain(rates):\n    return round(min(rates) / max(rates), 3)\n",
+   "solution": "def jain(rates):\n    total = squares = 0\n    for r in rates:\n        total += r\n        squares += r * r\n    if squares == 0:\n        return 1.0\n    return round(total * total / (len(rates) * squares), 3)\n",
+   "hint": {
+    "en": "Accumulate the sum and the sum of squares in one loop, guard against dividing by zero, then apply the formula.",
+    "es": "Acumula la suma y la suma de los cuadrados en un solo ciclo, evita dividir entre cero y luego aplica la fórmula."
+   },
+   "tests": [
+    [
+     "jain([50, 50])",
+     "1.0"
+    ],
+    [
+     "jain([80, 10])",
+     "0.623"
+    ],
+    [
+     "jain([100, 0, 0, 0])",
+     "0.25"
+    ],
+    [
+     "jain([10, 20, 30])",
+     "0.857"
+    ],
+    [
+     "jain([])",
+     "1.0"
+    ],
+    [
+     "jain([0, 0])",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "sr-window",
+   "title": {
+    "en": "Is this Selective Repeat window safe?",
+    "es": "¿Es segura esta ventana de Repetición Selectiva?"
+   },
+   "prompt": {
+    "en": "Write `sr_window_ok(window, seq_bits)` that returns `True` if a Selective Repeat window of that size is safe with sequence numbers of `seq_bits` bits, that is, if the window is at least 1 and at most half of the `2 ** seq_bits` sequence numbers.",
+    "es": "Escribe `sr_window_ok(window, seq_bits)` que devuelva `True` si una ventana de Repetición Selectiva de ese tamaño es segura con números de secuencia de `seq_bits` bits, es decir, si la ventana es al menos 1 y como máximo la mitad de los `2 ** seq_bits` números de secuencia."
+   },
+   "starter": "def sr_window_ok(window, seq_bits):\n    return window < 2 ** seq_bits\n",
+   "solution": "def sr_window_ok(window, seq_bits):\n    return 1 <= window <= 2 ** seq_bits // 2\n",
+   "hint": {
+    "en": "The sequence space has `2 ** seq_bits` numbers; the window may use at most half of them.",
+    "es": "El espacio de secuencia tiene `2 ** seq_bits` números; la ventana puede usar como máximo la mitad."
+   },
+   "tests": [
+    [
+     "sr_window_ok(4, 3)",
+     "True"
+    ],
+    [
+     "sr_window_ok(5, 3)",
+     "False"
+    ],
+    [
+     "sr_window_ok(3, 2)",
+     "False"
+    ],
+    [
+     "sr_window_ok(2, 2)",
+     "True"
+    ],
+    [
+     "sr_window_ok(0, 4)",
+     "False"
+    ],
+    [
+     "sr_window_ok(32768, 16)",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "net-sockets-apps": [
+  {
+   "id": "split-frames",
+   "title": {
+    "en": "Split length-prefixed frames",
+    "es": "Separar tramas con prefijo de longitud"
+   },
+   "prompt": {
+    "en": "Write `split_frames(buffer)` for bytes received so far, where each message is a 4-byte big-endian length followed by that many bytes. Return `(messages, leftover)`: a list of the complete message bodies (as bytes) and the bytes of any incomplete message at the end.",
+    "es": "Escribe `split_frames(buffer)` para los bytes recibidos hasta ahora, donde cada mensaje es una longitud de 4 bytes en orden de red seguida de esa cantidad de bytes. Devuelve `(messages, leftover)`: una lista con los cuerpos de los mensajes completos (como bytes) y los bytes de cualquier mensaje incompleto al final."
+   },
+   "starter": "def split_frames(buffer):\n    return [buffer[4:]], b\"\"\n",
+   "solution": "import struct\n\n\ndef split_frames(buffer):\n    messages = []\n    while len(buffer) >= 4:\n        (length,) = struct.unpack(\"!I\", buffer[:4])\n        if len(buffer) < 4 + length:\n            break\n        messages.append(buffer[4:4 + length])\n        buffer = buffer[4 + length:]\n    return messages, buffer\n",
+   "hint": {
+    "en": "Loop while at least 4 bytes remain. Read the length with `struct.unpack(\"!I\", buffer[:4])`; if the body is not all there yet, stop and return the rest as leftover.",
+    "es": "Repite mientras queden al menos 4 bytes. Lee la longitud con `struct.unpack(\"!I\", buffer[:4])`; si el cuerpo todavía no está completo, detente y devuelve el resto como sobrante."
+   },
+   "tests": [
+    [
+     "split_frames(b'\\x00\\x00\\x00\\x02hi\\x00\\x00\\x00\\x03abc')",
+     "([b'hi', b'abc'], b'')"
+    ],
+    [
+     "split_frames(b'\\x00\\x00\\x00\\x05hel')",
+     "([], b'\\x00\\x00\\x00\\x05hel')"
+    ],
+    [
+     "split_frames(b'\\x00\\x00\\x00\\x01x\\x00\\x00')",
+     "([b'x'], b'\\x00\\x00')"
+    ],
+    [
+     "split_frames(b'\\x00\\x00\\x00\\x00')",
+     "([b''], b'')"
+    ],
+    [
+     "split_frames(b'')",
+     "([], b'')"
+    ]
+   ]
+  },
+  {
+   "id": "dns-encode-name",
+   "title": {
+    "en": "Encode a DNS name",
+    "es": "Codificar un nombre DNS"
+   },
+   "prompt": {
+    "en": "Write `encode_name(name)` that returns the DNS wire encoding of a domain name: for each label, one byte with its length followed by the label's ASCII bytes, then a zero byte. A trailing dot (`\"example.com.\"`) means the same name; the root name `\".\"` encodes as `b\"\\x00\"`.",
+    "es": "Escribe `encode_name(name)` que devuelva la codificación DNS de un nombre de dominio: para cada etiqueta, un byte con su longitud seguido de los bytes ASCII de la etiqueta, y luego un byte cero. Un punto final (`\"example.com.\"`) significa el mismo nombre; el nombre raíz `\".\"` se codifica como `b\"\\x00\"`."
+   },
+   "starter": "def encode_name(name):\n    return name.encode() + b\"\\x00\"\n",
+   "solution": "def encode_name(name):\n    out = b\"\"\n    for label in name.rstrip(\".\").split(\".\"):\n        if label:\n            out += bytes([len(label)]) + label.encode()\n    return out + b\"\\x00\"\n",
+   "hint": {
+    "en": "Strip a trailing dot, split on `.`, and for each non-empty label add `bytes([len(label)]) + label.encode()`. Finish with `b\"\\x00\"`.",
+    "es": "Quita un punto final, separa por `.` y para cada etiqueta no vacía agrega `bytes([len(label)]) + label.encode()`. Termina con `b\"\\x00\"`."
+   },
+   "tests": [
+    [
+     "encode_name('www.example.com')",
+     "b'\\x03www\\x07example\\x03com\\x00'"
+    ],
+    [
+     "encode_name('example.com.')",
+     "b'\\x07example\\x03com\\x00'"
+    ],
+    [
+     "encode_name('.')",
+     "b'\\x00'"
+    ],
+    [
+     "len(encode_name('a.b.c'))",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "dns-read-name",
+   "title": {
+    "en": "Read a compressed DNS name",
+    "es": "Leer un nombre DNS comprimido"
+   },
+   "prompt": {
+    "en": "Write `read_name(msg, pos)` that reads a DNS name starting at `pos` in the bytes `msg` and returns `(name, next_pos)`. The name is returned with dots and a final dot, like `\"www.example.com.\"`. A byte with its top two bits set (`>= 0xC0`) starts a 2-byte pointer: the low 14 bits are an offset to continue reading from. `next_pos` is the position right after the name where it first appeared (after the first pointer, if any).",
+    "es": "Escribe `read_name(msg, pos)` que lea un nombre DNS que empieza en `pos` dentro de los bytes `msg` y devuelva `(name, next_pos)`. El nombre se devuelve con puntos y un punto final, como `\"www.example.com.\"`. Un byte con sus dos bits más altos encendidos (`>= 0xC0`) inicia un puntero de 2 bytes: los 14 bits bajos son un desplazamiento desde donde seguir leyendo. `next_pos` es la posición justo después del nombre donde apareció primero (después del primer puntero, si hay alguno)."
+   },
+   "starter": "def read_name(msg, pos):\n    labels = []\n    while msg[pos] != 0:\n        n = msg[pos]\n        labels.append(msg[pos + 1:pos + 1 + n].decode())\n        pos += 1 + n\n    return \".\".join(labels) + \".\", pos + 1\n",
+   "solution": "def read_name(msg, pos):\n    labels, end, jumps = [], None, 0\n    while True:\n        n = msg[pos]\n        if n >= 0xC0:\n            if end is None:\n                end = pos + 2\n            jumps += 1\n            if jumps > 20:\n                raise ValueError(\"pointer loop\")\n            pos = ((n & 0x3F) << 8) | msg[pos + 1]\n        elif n == 0:\n            return \".\".join(labels) + \".\", (end if end is not None else pos + 1)\n        else:\n            labels.append(msg[pos + 1:pos + 1 + n].decode())\n            pos += 1 + n\n",
+   "hint": {
+    "en": "Keep a variable `end` that is set only the first time you meet a pointer (to `pos + 2`). Follow the pointer with `((n & 0x3F) << 8) | msg[pos + 1]`. When you reach the zero byte, return `end` if it was set, otherwise `pos + 1`.",
+    "es": "Guarda una variable `end` que se fija solo la primera vez que encuentras un puntero (en `pos + 2`). Sigue el puntero con `((n & 0x3F) << 8) | msg[pos + 1]`. Cuando llegues al byte cero, devuelve `end` si estaba fijado, o `pos + 1` en otro caso."
+   },
+   "tests": [
+    [
+     "read_name(b'\\x03www\\x07example\\x03com\\x00', 0)",
+     "('www.example.com.', 17)"
+    ],
+    [
+     "read_name(b'\\x03www\\x07example\\x03com\\x00\\xc0\\x00', 17)",
+     "('www.example.com.', 19)"
+    ],
+    [
+     "read_name(b'\\x03www\\x07example\\x03com\\x00\\x04edge\\xc0\\x04', 17)",
+     "('edge.example.com.', 24)"
+    ],
+    [
+     "read_name(b'\\x00', 0)",
+     "('.', 1)"
+    ]
+   ]
+  },
+  {
+   "id": "h2-frame-header",
+   "title": {
+    "en": "Parse an HTTP/2 frame header",
+    "es": "Analizar el encabezado de una trama HTTP/2"
+   },
+   "prompt": {
+    "en": "Write `parse_h2(header)` for the 9-byte header of an HTTP/2 frame and return `(length, type, flags, stream_id)`: a 24-bit big-endian length, one byte of type, one byte of flags, then 4 bytes whose top bit is reserved and must be ignored, leaving a 31-bit stream id.",
+    "es": "Escribe `parse_h2(header)` para el encabezado de 9 bytes de una trama HTTP/2 y devuelve `(length, type, flags, stream_id)`: una longitud de 24 bits en orden de red, un byte de tipo, un byte de banderas y luego 4 bytes cuyo bit más alto está reservado y debe ignorarse, lo que deja un id de flujo de 31 bits."
+   },
+   "starter": "def parse_h2(header):\n    return (header[2], header[3], header[4], header[8])\n",
+   "solution": "def parse_h2(header):\n    length = int.from_bytes(header[0:3], \"big\")\n    stream = int.from_bytes(header[5:9], \"big\") & 0x7FFFFFFF\n    return (length, header[3], header[4], stream)\n",
+   "hint": {
+    "en": "`int.from_bytes(header[0:3], \"big\")` reads the 24-bit length. Read the last four bytes the same way and mask with `0x7FFFFFFF` to drop the reserved bit.",
+    "es": "`int.from_bytes(header[0:3], \"big\")` lee la longitud de 24 bits. Lee los últimos cuatro bytes de la misma forma y aplica la máscara `0x7FFFFFFF` para quitar el bit reservado."
+   },
+   "tests": [
+    [
+     "parse_h2(bytes([0, 0, 100, 0, 0, 0, 0, 0, 1]))",
+     "(100, 0, 0, 1)"
+    ],
+    [
+     "parse_h2(bytes([0, 1, 0, 1, 4, 0, 0, 0, 3]))",
+     "(256, 1, 4, 3)"
+    ],
+    [
+     "parse_h2(bytes([0, 0, 18, 4, 0, 0, 0, 0, 0]))",
+     "(18, 4, 0, 0)"
+    ],
+    [
+     "parse_h2(bytes([1, 0, 0, 0, 1, 128, 0, 1, 1]))",
+     "(65536, 0, 1, 257)"
+    ]
+   ]
+  },
+  {
+   "id": "cache-decision",
+   "title": {
+    "en": "Fresh, revalidate or fetch?",
+    "es": "¿Vigente, revalidar o descargar?"
+   },
+   "prompt": {
+    "en": "Write `cache_decision(age, cache_control)` where `age` is how many seconds ago a copy was stored and `cache_control` is the header value it came with, such as `\"public, max-age=60\"`. Return `\"no-store\"` if the header contains `no-store`; `\"revalidate\"` if it contains `no-cache`, has no `max-age`, or `age >= max-age`; otherwise `\"fresh\"`.",
+    "es": "Escribe `cache_decision(age, cache_control)` donde `age` es hace cuántos segundos se guardó una copia y `cache_control` es el valor del encabezado con el que llegó, como `\"public, max-age=60\"`. Devuelve `\"no-store\"` si el encabezado contiene `no-store`; `\"revalidate\"` si contiene `no-cache`, no tiene `max-age` o `age >= max-age`; y en otro caso `\"fresh\"`."
+   },
+   "starter": "def cache_decision(age, cache_control):\n    return \"fresh\"\n",
+   "solution": "def cache_decision(age, cache_control):\n    directives = [d.strip() for d in cache_control.split(\",\")]\n    if \"no-store\" in directives:\n        return \"no-store\"\n    if \"no-cache\" in directives:\n        return \"revalidate\"\n    for d in directives:\n        if d.startswith(\"max-age=\"):\n            return \"fresh\" if age < int(d.split(\"=\", 1)[1]) else \"revalidate\"\n    return \"revalidate\"\n",
+   "hint": {
+    "en": "Split the header on commas and strip spaces. Check `no-store` first, then `no-cache`, then look for a directive starting with `max-age=` and compare the number with `age`.",
+    "es": "Separa el encabezado por comas y quita los espacios. Revisa primero `no-store`, luego `no-cache`, y luego busca una directiva que empiece con `max-age=` y compara el número con `age`."
+   },
+   "tests": [
+    [
+     "cache_decision(30, 'public, max-age=60')",
+     "'fresh'"
+    ],
+    [
+     "cache_decision(60, 'public, max-age=60')",
+     "'revalidate'"
+    ],
+    [
+     "cache_decision(0, 'no-cache')",
+     "'revalidate'"
+    ],
+    [
+     "cache_decision(0, 'private, no-store')",
+     "'no-store'"
+    ],
+    [
+     "cache_decision(5, 'public')",
+     "'revalidate'"
+    ],
+    [
+     "cache_decision(10, 'max-age=31536000, immutable')",
+     "'fresh'"
+    ]
+   ]
+  },
+  {
+   "id": "percentile",
+   "title": {
+    "en": "Nearest-rank percentile",
+    "es": "Percentil por rango más cercano"
+   },
+   "prompt": {
+    "en": "Write `percentile(values, p)` that returns the nearest-rank p-th percentile of a non-empty list of numbers: sort the values, compute `rank = ceil(p / 100 * n)` (at least 1) and return the value at that 1-based rank. Use integer arithmetic for the rank so that, for example, p = 95 with n = 20 gives rank 19.",
+    "es": "Escribe `percentile(values, p)` que devuelva el percentil p por rango más cercano de una lista no vacía de números: ordena los valores, calcula `rank = ceil(p / 100 * n)` (al menos 1) y devuelve el valor en esa posición contando desde 1. Usa aritmética entera para el rango para que, por ejemplo, p = 95 con n = 20 dé el rango 19."
+   },
+   "starter": "def percentile(values, p):\n    values = sorted(values)\n    return values[len(values) * p // 100]\n",
+   "solution": "def percentile(values, p):\n    values = sorted(values)\n    rank = max(1, -(-len(values) * p // 100))\n    return values[rank - 1]\n",
+   "hint": {
+    "en": "Ceiling division with integers is `-(-a // b)`. Remember that list indexes start at 0, so the value at rank r is `values[r - 1]`.",
+    "es": "La división entera hacia arriba es `-(-a // b)`. Recuerda que los índices de una lista empiezan en 0, así que el valor en el rango r es `values[r - 1]`."
+   },
+   "tests": [
+    [
+     "percentile([15, 20, 35, 40, 50], 50)",
+     "35"
+    ],
+    [
+     "percentile([15, 20, 35, 40, 50], 100)",
+     "50"
+    ],
+    [
+     "percentile([15, 20, 35, 40, 50], 1)",
+     "15"
+    ],
+    [
+     "percentile(list(range(1, 21)), 95)",
+     "19"
+    ],
+    [
+     "percentile([300, 10, 20], 99)",
+     "300"
+    ],
+    [
+     "percentile([7], 50)",
+     "7"
     ]
    ]
   }

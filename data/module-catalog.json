@@ -146,6 +146,10 @@
   "net-ip",
   "net-transport",
   "net-web",
+  "net-link-layer",
+  "net-routing",
+  "net-tcp-congestion",
+  "net-sockets-apps",
   "heaps",
   "tries",
   "discrete-graph-theory",
@@ -469,6 +473,10 @@
   "net-ip": "networks",
   "net-transport": "networks",
   "net-web": "networks",
+  "net-link-layer": "networks",
+  "net-routing": "networks",
+  "net-tcp-congestion": "networks",
+  "net-sockets-apps": "networks",
   "js-foundations": "javascript",
   "js-data": "javascript",
   "js-functions-scope": "javascript",
@@ -2620,6 +2628,74 @@
    "es": {
     "title": "La web y sus protocolos",
     "description": "La capa de aplicación que usas todos los días: DNS convirtiendo nombres en direcciones, peticiones y respuestas HTTP, qué protegen HTTPS y TLS, cada paso de abrir un sitio web, y las API REST que hablan JSON."
+   }
+  },
+  {
+   "id": "net-link-layer",
+   "title": "The Link Layer: Ethernet, Switches and Wi-Fi",
+   "description": "What happens on the last hop: Ethernet frames byte by byte with MAC address bits and the CRC-32 frame check sequence, error detection from parity to CRC polynomial division, ARP caches, gratuitous ARP and spoofing, learning switches with VLANs and 802.1Q tags, and how ALOHA, CSMA/CD and Wi-Fi's CSMA/CA share one channel.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Ethernet Frames",
+    "Error Detection with CRC",
+    "ARP",
+    "Switches and VLANs",
+    "Wi-Fi and Media Access"
+   ],
+   "es": {
+    "title": "La capa de enlace: Ethernet, switches y Wi-Fi",
+    "description": "Lo que pasa en el último salto: tramas Ethernet byte por byte con los bits de la dirección MAC y la secuencia de verificación CRC-32, detección de errores desde la paridad hasta la división polinómica de CRC, cachés ARP, ARP gratuito y suplantación, switches que aprenden con VLAN y etiquetas 802.1Q, y cómo ALOHA, CSMA/CD y el CSMA/CA de Wi-Fi comparten un mismo canal."
+   }
+  },
+  {
+   "id": "net-routing",
+   "title": "Routing Protocols: Distance Vector, OSPF, BGP and IPv6",
+   "description": "How routers build their tables without anyone typing them in: distance-vector routing with Bellman-Ford, count to infinity and poisoned reverse, OSPF costs, LSA flooding and equal-cost multipath, BGP path selection, Gao-Rexford export rules and prefix hijacks, and IPv6 in depth with SLAAC, Neighbor Discovery and path MTU discovery.",
+   "difficulty": "advanced",
+   "topics": [
+    "Distance-Vector Routing",
+    "Count to Infinity",
+    "OSPF and Link-State Flooding",
+    "BGP and Interdomain Routing",
+    "IPv6 in Depth"
+   ],
+   "es": {
+    "title": "Protocolos de enrutamiento: vector de distancias, OSPF, BGP e IPv6",
+    "description": "Cómo construyen los routers sus tablas sin que nadie las escriba a mano: enrutamiento por vector de distancias con Bellman-Ford, la cuenta al infinito y el reverso envenenado, costos de OSPF, inundación de LSA y multitrayecto de igual costo, selección de rutas en BGP, reglas de exportación de Gao-Rexford y secuestro de prefijos, e IPv6 a fondo con SLAAC, Neighbor Discovery y descubrimiento del MTU de la ruta."
+   }
+  },
+  {
+   "id": "net-tcp-congestion",
+   "title": "TCP in Depth: Windows, Timers and Congestion Control",
+   "description": "What really controls the speed of a connection: Go-Back-N and Selective Repeat pipelining, flow control with the bandwidth-delay product, window scaling and zero-window probes, RTT estimation and timeouts with Karn's algorithm, AIMD fairness, the Reno sawtooth and the Mathis formula, and modern CUBIC, BBR and QUIC.",
+   "difficulty": "advanced",
+   "topics": [
+    "Go-Back-N and Selective Repeat",
+    "Flow Control and Window Scaling",
+    "RTT Estimation and Timeouts",
+    "AIMD and Fairness",
+    "CUBIC, BBR and QUIC"
+   ],
+   "es": {
+    "title": "TCP a fondo: ventanas, temporizadores y control de congestión",
+    "description": "Lo que realmente controla la velocidad de una conexión: canalización con Go-Back-N y Repetición Selectiva, control de flujo con el producto ancho de banda por retardo, escalado de ventana y sondas de ventana cero, estimación del RTT y vencimientos con el algoritmo de Karn, la justicia de AIMD, el diente de sierra de Reno y la fórmula de Mathis, y los modernos CUBIC, BBR y QUIC."
+   }
+  },
+  {
+   "id": "net-sockets-apps",
+   "title": "Network Applications: Sockets, DNS, HTTP/2-3 and CDNs",
+   "description": "Building and tuning real network applications: sockets as byte streams with length-prefix and delimiter framing, DNS messages built and parsed byte by byte with name compression, HTTP/2 frames, HPACK and head-of-line blocking versus HTTP/3, CDNs with Cache-Control, ETags, LRU and consistent hashing, performance with queueing, Little's law and percentiles, and a key-value server project on an event loop.",
+   "difficulty": "advanced",
+   "topics": [
+    "Sockets and Message Framing",
+    "DNS in Depth",
+    "HTTP/2 and HTTP/3",
+    "CDNs and Caching",
+    "Measuring Network Performance"
+   ],
+   "es": {
+    "title": "Aplicaciones de red: sockets, DNS, HTTP/2-3 y CDN",
+    "description": "Construir y ajustar aplicaciones de red reales: los sockets como flujos de bytes con delimitación por prefijo de longitud y por separador, mensajes DNS construidos y analizados byte por byte con compresión de nombres, tramas de HTTP/2, HPACK y el bloqueo de cabeza de línea frente a HTTP/3, CDN con Cache-Control, ETag, LRU y hash consistente, rendimiento con colas, la ley de Little y percentiles, y un proyecto de servidor clave-valor sobre un ciclo de eventos."
    }
   },
   {

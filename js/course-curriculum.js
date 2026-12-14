@@ -792,6 +792,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "net-web"
         ]
+      },
+      {
+        "id": "net-links-routing",
+        "title": {
+          "en": "Links and Routing Protocols",
+          "es": "Enlaces y protocolos de enrutamiento"
+        },
+        "modules": [
+          "net-link-layer",
+          "net-routing"
+        ]
+      },
+      {
+        "id": "net-performance-apps",
+        "title": {
+          "en": "Performance and Network Applications",
+          "es": "Rendimiento y aplicaciones de red"
+        },
+        "modules": [
+          "net-tcp-congestion",
+          "net-sockets-apps"
+        ]
       }
     ],
     "javascript": [
@@ -38756,7 +38778,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "net-basics": {
-      "minutes": 75,
+      "minutes": 95,
       "prerequisites": [
         "python-collections"
       ],
@@ -38825,25 +38847,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change `MAX_DATA` in the main example to 4 and to 100, and predict how many packets the message needs before you run it.",
           "Core: write `transfer_ms(size_bytes, mbps, latency_ms)` and use it to find the file size at which a 10 Mbps fiber link beats a 100 Mbps satellite link.",
           "Core: build an Ethernet + IP + TCP header for a 1,460-byte payload and print how many bytes each layer adds and what percentage of the frame is headers.",
-          "Stretch: extend the client–server simulation so the server remembers each client's visit count in a dictionary and answers `GET /stats`."
+          "Stretch: extend the client–server simulation so the server remembers each client's visit count in a dictionary and answers `GET /stats`.",
+          "Core: write `trace(hops)` that prints, for a packet crossing a list of routers, the source and destination MAC and IP addresses on every link, to show which addresses change hop by hop and which stay the same."
         ],
         "es": [
           "Calentamiento: cambia `MAX_DATA` en el ejemplo principal a 4 y a 100, y predice cuántos paquetes necesita el mensaje antes de ejecutarlo.",
           "Núcleo: escribe `transfer_ms(size_bytes, mbps, latency_ms)` y úsala para encontrar el tamaño de archivo a partir del cual un enlace de fibra de 10 Mbps le gana a uno satelital de 100 Mbps.",
           "Núcleo: arma un encabezado Ethernet + IP + TCP para una carga de 1,460 bytes e imprime cuántos bytes agrega cada capa y qué porcentaje de la trama son encabezados.",
-          "Extensión: amplía la simulación cliente-servidor para que el servidor recuerde en un diccionario cuántas visitas hizo cada cliente y responda a `GET /stats`."
+          "Extensión: amplía la simulación cliente-servidor para que el servidor recuerde en un diccionario cuántas visitas hizo cada cliente y responda a `GET /stats`.",
+          "Núcleo: escribe `trace(hops)` que imprima, para un paquete que cruza una lista de routers, las direcciones MAC e IP de origen y destino en cada enlace, para mostrar qué direcciones cambian salto a salto y cuáles se mantienen."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does the internet split data into packets instead of reserving a line for each conversation, like old telephone calls?",
           "A packet goes from your laptop through three routers to a server. Which addresses in it change along the way, and which stay the same?",
-          "Your video call stutters but big downloads are fast. Is the problem more likely bandwidth or latency? Why?"
+          "Your video call stutters but big downloads are fast. Is the problem more likely bandwidth or latency? Why?",
+          "Why is the OSI model still taught when the internet actually runs on the TCP/IP model?"
         ],
         "es": [
           "¿Por qué internet divide los datos en paquetes en lugar de reservar una línea para cada conversación, como las antiguas llamadas telefónicas?",
           "Un paquete va de tu laptop a un servidor pasando por tres enrutadores. ¿Qué direcciones cambian en el camino y cuáles se mantienen?",
-          "Tu videollamada se entrecorta pero las descargas grandes van rápido. ¿Es más probable que el problema sea el ancho de banda o la latencia? ¿Por qué?"
+          "Tu videollamada se entrecorta pero las descargas grandes van rápido. ¿Es más probable que el problema sea el ancho de banda o la latencia? ¿Por qué?",
+          "¿Por qué se sigue enseñando el modelo OSI si internet en realidad funciona con el modelo TCP/IP?"
         ]
       },
       "definitions": [
@@ -38919,6 +38945,13 @@ window.COURSE_CURRICULUM = {
             "es": "Cloudflare Learning: ¿Qué es el modelo OSI?"
           },
           "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+        },
+        {
+          "label": {
+            "en": "Computer Networks: A Systems Approach, Chapter 1: Foundation (free online)",
+            "es": "Computer Networks: A Systems Approach, capítulo 1: fundamentos (gratis en línea)"
+          },
+          "url": "https://book.systemsapproach.org/foundation.html"
         }
       ],
       "quiz": [
@@ -39046,11 +39079,86 @@ window.COURSE_CURRICULUM = {
             "en": "The server program asks the OS to deliver everything that arrives for port 443. Clients connect to that port from their own, usually random, port.",
             "es": "El programa servidor le pide al SO que le entregue todo lo que llegue para el puerto 443. Los clientes se conectan a ese puerto desde un puerto propio, normalmente aleatorio."
           }
+        },
+        {
+          "question": {
+            "en": "A 1,460-byte TCP payload travels in an Ethernet frame. Roughly what share of the frame is headers (Ethernet 18 bytes with FCS, IP 20, TCP 20)?",
+            "es": "Una carga TCP de 1,460 bytes viaja en una trama Ethernet. ¿Más o menos qué parte de la trama son encabezados (Ethernet 18 bytes con FCS, IP 20, TCP 20)?"
+          },
+          "options": {
+            "en": [
+              "About 1%",
+              "About 4%",
+              "About 25%",
+              "About 50%"
+            ],
+            "es": [
+              "Cerca del 1%",
+              "Cerca del 4%",
+              "Cerca del 25%",
+              "Cerca del 50%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "58 bytes of headers out of 1,518 is about 3.8%. For a 10-byte payload the same headers would be over 80% of the frame, which is why tiny packets are inefficient.",
+            "es": "58 bytes de encabezados de 1,518 son cerca del 3.8%. Para una carga de 10 bytes los mismos encabezados serían más del 80% de la trama, por eso los paquetes diminutos son ineficientes."
+          }
+        },
+        {
+          "question": {
+            "en": "Light in fiber travels about 200,000 km per second. What is the minimum round-trip time between two cities 6,000 km apart?",
+            "es": "La luz en la fibra viaja cerca de 200,000 km por segundo. ¿Cuál es el tiempo de ida y vuelta mínimo entre dos ciudades a 6,000 km?"
+          },
+          "options": {
+            "en": [
+              "3 ms",
+              "30 ms",
+              "60 ms",
+              "300 ms"
+            ],
+            "es": [
+              "3 ms",
+              "30 ms",
+              "60 ms",
+              "300 ms"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "One way takes 6,000 / 200,000 = 0.03 s = 30 ms, so a round trip is at least 60 ms before any queueing or processing. No upgrade can beat this.",
+            "es": "Un sentido tarda 6,000 / 200,000 = 0.03 s = 30 ms, así que un viaje de ida y vuelta toma al menos 60 ms antes de cualquier cola o procesamiento. Ninguna mejora puede superar esto."
+          }
+        },
+        {
+          "question": {
+            "en": "Which protocol belongs to the transport layer of the TCP/IP model?",
+            "es": "¿Qué protocolo pertenece a la capa de transporte del modelo TCP/IP?"
+          },
+          "options": {
+            "en": [
+              "HTTP",
+              "IP",
+              "UDP",
+              "Ethernet"
+            ],
+            "es": [
+              "HTTP",
+              "IP",
+              "UDP",
+              "Ethernet"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "UDP and TCP are transport protocols: they connect programs through port numbers. HTTP is application, IP is internet (network) and Ethernet is link.",
+            "es": "UDP y TCP son protocolos de transporte: conectan programas mediante números de puerto. HTTP es de aplicación, IP de internet (red) y Ethernet de enlace."
+          }
         }
       ]
     },
     "net-ip": {
-      "minutes": 90,
+      "minutes": 110,
       "prerequisites": [
         "net-basics"
       ],
@@ -39119,25 +39227,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: convert 10.0.0.1, 172.16.0.0 and 255.255.255.255 to integers and binary by hand, then check with `int(ipaddress.ip_address(...))`.",
           "Core: write `subnet_info(cidr)` that returns the netmask, first host, last host and broadcast address, and test it on /24, /26 and /30 blocks.",
           "Core: add a `/32` host route to the routing table example and predict which route wins for five addresses before running it.",
-          "Stretch: change the Dijkstra example so the forwarding table also records the full path, and print what happens when the link B-C fails as well."
+          "Stretch: change the Dijkstra example so the forwarding table also records the full path, and print what happens when the link B-C fails as well.",
+          "Core: write `plan(cidr, needs)` that carves a block such as 192.168.0.0/22 into the smallest subnets that fit departments needing 300, 100 and 50 hosts (largest first), and prints each subnet with its usable range."
         ],
         "es": [
           "Calentamiento: convierte 10.0.0.1, 172.16.0.0 y 255.255.255.255 a enteros y a binario a mano, y comprueba con `int(ipaddress.ip_address(...))`.",
           "Núcleo: escribe `subnet_info(cidr)` que devuelva la máscara, el primer host, el último host y la dirección de difusión, y pruébala con bloques /24, /26 y /30.",
           "Núcleo: agrega una ruta de host `/32` al ejemplo de tabla de enrutamiento y predice qué ruta gana para cinco direcciones antes de ejecutarlo.",
-          "Extensión: cambia el ejemplo de Dijkstra para que la tabla de reenvío también guarde el camino completo, e imprime qué pasa cuando además falla el enlace B-C."
+          "Extensión: cambia el ejemplo de Dijkstra para que la tabla de reenvío también guarde el camino completo, e imprime qué pasa cuando además falla el enlace B-C.",
+          "Núcleo: escribe `plan(cidr, needs)` que divida un bloque como 192.168.0.0/22 en las subredes más pequeñas que alcancen para departamentos que necesitan 300, 100 y 50 hosts (de mayor a menor), e imprima cada subred con su rango utilizable."
         ]
       },
       "selfCheck": {
         "en": [
           "How many usable host addresses does 192.168.4.0/27 have, and what are the first and last ones?",
           "A router has routes for 10.0.0.0/8, 10.1.0.0/16 and 0.0.0.0/0. Where does it send 10.1.7.7, 10.9.9.9 and 8.8.8.8, and why?",
-          "Your laptop (192.168.1.20) and your phone (192.168.1.31) both load the same website. How does the reply for each one find its way back through your home router?"
+          "Your laptop (192.168.1.20) and your phone (192.168.1.31) both load the same website. How does the reply for each one find its way back through your home router?",
+          "Why did the internet move from fixed address classes (A, B, C) to CIDR?"
         ],
         "es": [
           "¿Cuántas direcciones de host utilizables tiene 192.168.4.0/27, y cuáles son la primera y la última?",
           "Un enrutador tiene rutas para 10.0.0.0/8, 10.1.0.0/16 y 0.0.0.0/0. ¿A dónde envía 10.1.7.7, 10.9.9.9 y 8.8.8.8, y por qué?",
-          "Tu laptop (192.168.1.20) y tu teléfono (192.168.1.31) cargan el mismo sitio web. ¿Cómo encuentra el camino de regreso la respuesta de cada uno a través de tu enrutador doméstico?"
+          "Tu laptop (192.168.1.20) y tu teléfono (192.168.1.31) cargan el mismo sitio web. ¿Cómo encuentra el camino de regreso la respuesta de cada uno a través de tu enrutador doméstico?",
+          "¿Por qué internet pasó de las clases fijas de direcciones (A, B, C) a CIDR?"
         ]
       },
       "definitions": [
@@ -39213,6 +39325,13 @@ window.COURSE_CURRICULUM = {
             "es": "RFC 1918: asignación de direcciones para redes privadas"
           },
           "url": "https://www.rfc-editor.org/rfc/rfc1918.html"
+        },
+        {
+          "label": {
+            "en": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+            "es": "RFC 4632: enrutamiento entre dominios sin clases (CIDR)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
         }
       ],
       "quiz": [
@@ -39340,11 +39459,86 @@ window.COURSE_CURRICULUM = {
             "en": "Thousands of homes use 192.168.1.20, so internet routers have no route for it. Packets reach your router's public address, and NAT drops them unless a device inside started that conversation (or you set up port forwarding).",
             "es": "Miles de casas usan 192.168.1.20, así que los enrutadores de internet no tienen ruta hacia ella. Los paquetes llegan a la dirección pública de tu enrutador, y NAT los descarta salvo que un dispositivo de adentro haya iniciado esa conversación (o configures un reenvío de puertos)."
           }
+        },
+        {
+          "question": {
+            "en": "Which address is a private (RFC 1918) address?",
+            "es": "¿Cuál dirección es privada (RFC 1918)?"
+          },
+          "options": {
+            "en": [
+              "172.32.0.5",
+              "172.20.10.4",
+              "192.169.1.1",
+              "11.0.0.1"
+            ],
+            "es": [
+              "172.32.0.5",
+              "172.20.10.4",
+              "192.169.1.1",
+              "11.0.0.1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The private blocks are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.20.10.4 is inside the /12; 172.32.0.5 is just outside it.",
+            "es": "Los bloques privados son 10.0.0.0/8, 172.16.0.0/12 (de 172.16.0.0 a 172.31.255.255) y 192.168.0.0/16. 172.20.10.4 está dentro del /12; 172.32.0.5 queda justo afuera."
+          }
+        },
+        {
+          "question": {
+            "en": "You split 10.0.0.0/24 into /26 subnets. How many subnets do you get, and how many usable hosts does each have?",
+            "es": "Divides 10.0.0.0/24 en subredes /26. ¿Cuántas subredes obtienes y cuántos hosts utilizables tiene cada una?"
+          },
+          "options": {
+            "en": [
+              "2 subnets of 126 hosts",
+              "4 subnets of 62 hosts",
+              "4 subnets of 64 hosts",
+              "8 subnets of 30 hosts"
+            ],
+            "es": [
+              "2 subredes de 126 hosts",
+              "4 subredes de 62 hosts",
+              "4 subredes de 64 hosts",
+              "8 subredes de 30 hosts"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Two extra prefix bits give 2^2 = 4 subnets of 64 addresses; minus the network and broadcast addresses, 62 are usable in each.",
+            "es": "Dos bits extra de prefijo dan 2^2 = 4 subredes de 64 direcciones; quitando la dirección de red y la de difusión, quedan 62 utilizables en cada una."
+          }
+        },
+        {
+          "question": {
+            "en": "Two laptops behind one home router both open connections to the same website on port 443. How does the router tell the replies apart?",
+            "es": "Dos laptops detrás de un mismo router doméstico abren conexiones al mismo sitio en el puerto 443. ¿Cómo distingue el router las respuestas?"
+          },
+          "options": {
+            "en": [
+              "By the laptops' MAC addresses in the reply",
+              "It gives each connection a different public source port and keeps a translation table",
+              "The website sends each reply to a different public IP",
+              "It cannot, so only one works at a time"
+            ],
+            "es": [
+              "Por las direcciones MAC de las laptops en la respuesta",
+              "Le da a cada conexión un puerto de origen público distinto y mantiene una tabla de traducción",
+              "El sitio envía cada respuesta a una IP pública distinta",
+              "No puede, así que solo una funciona a la vez"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NAT (more precisely NAPT) rewrites each private IP and port to the public IP with a unique port, and uses that port to map replies back.",
+            "es": "NAT (más exactamente NAPT) reescribe cada IP y puerto privados a la IP pública con un puerto único, y usa ese puerto para devolver las respuestas."
+          }
         }
       ]
     },
     "net-transport": {
-      "minutes": 95,
+      "minutes": 115,
       "prerequisites": [
         "net-ip"
       ],
@@ -39413,25 +39607,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the UDP example, change the payload and the ports, and confirm the receiver check is still 0 and becomes nonzero when you flip a byte.",
           "Core: extend the handshake trace with a connection close (FIN, ACK, FIN, ACK) and print the states FIN_WAIT_1, FIN_WAIT_2, TIME_WAIT, CLOSE_WAIT and LAST_ACK in the right places.",
           "Core: change the reliable-delivery example so two different segments are lost, and so the sender retransmits on a timeout when fewer than three duplicate ACKs arrive.",
-          "Stretch: plot (with text bars) cwnd over 30 round trips with losses every 10 round trips, and compare TCP Reno with a version that resets to 1 on every loss."
+          "Stretch: plot (with text bars) cwnd over 30 round trips with losses every 10 round trips, and compare TCP Reno with a version that resets to 1 on every loss.",
+          "Core: write a tiny UDP-style request/response simulation with a 10% seeded loss rate in which the client resends after a timeout and the server ignores duplicate request ids, then print how many sends each of 20 requests needed."
         ],
         "es": [
           "Calentamiento: en el ejemplo de UDP cambia la carga y los puertos, y confirma que la comprobación del receptor sigue en 0 y deja de serlo cuando cambias un byte.",
           "Núcleo: amplía el saludo con el cierre de la conexión (FIN, ACK, FIN, ACK) e imprime los estados FIN_WAIT_1, FIN_WAIT_2, TIME_WAIT, CLOSE_WAIT y LAST_ACK en el lugar correcto.",
           "Núcleo: cambia el ejemplo de entrega confiable para que se pierdan dos segmentos distintos, y para que el emisor retransmita por tiempo agotado cuando lleguen menos de tres ACK duplicados.",
-          "Extensión: grafica (con barras de texto) la cwnd en 30 viajes de ida y vuelta con pérdidas cada 10, y compara TCP Reno con una versión que vuelve a 1 en cada pérdida."
+          "Extensión: grafica (con barras de texto) la cwnd en 30 viajes de ida y vuelta con pérdidas cada 10, y compara TCP Reno con una versión que vuelve a 1 en cada pérdida.",
+          "Núcleo: escribe una pequeña simulación de petición y respuesta estilo UDP con una tasa de pérdida del 10% con semilla, en la que el cliente reenvía tras un vencimiento y el servidor ignora los ids de petición duplicados, y luego imprime cuántos envíos necesitó cada una de 20 peticiones."
         ]
       },
       "selfCheck": {
         "en": [
           "A client sends SYN with seq=1000 and the server answers SYN-ACK with seq=5000. What are the seq and ack numbers of the client's final ACK?",
           "Why does a video call usually use UDP instead of TCP, even though UDP does not resend lost packets?",
-          "Two browser tabs on your laptop are connected to the same server on port 443. How does your laptop know which tab each incoming packet belongs to?"
+          "Two browser tabs on your laptop are connected to the same server on port 443. How does your laptop know which tab each incoming packet belongs to?",
+          "A server restarts and fails with \"address already in use\" on port 8000. What is likely going on, and what is the usual fix?"
         ],
         "es": [
           "Un cliente envía SYN con seq=1000 y el servidor responde SYN-ACK con seq=5000. ¿Cuáles son los números seq y ack del ACK final del cliente?",
           "¿Por qué una videollamada suele usar UDP en lugar de TCP, aunque UDP no reenvíe los paquetes perdidos?",
-          "Dos pestañas del navegador en tu laptop están conectadas al mismo servidor en el puerto 443. ¿Cómo sabe tu laptop a qué pestaña pertenece cada paquete que llega?"
+          "Dos pestañas del navegador en tu laptop están conectadas al mismo servidor en el puerto 443. ¿Cómo sabe tu laptop a qué pestaña pertenece cada paquete que llega?",
+          "Un servidor se reinicia y falla con \"address already in use\" en el puerto 8000. ¿Qué está pasando probablemente y cuál es la solución habitual?"
         ]
       },
       "definitions": [
@@ -39641,11 +39839,86 @@ window.COURSE_CURRICULUM = {
             "en": "Both connections go to the server's port 443, but the operating system gives each one its own local port, so (source IP, source port, destination IP, destination port) is unique for each.",
             "es": "Ambas conexiones van al puerto 443 del servidor, pero el sistema operativo le da a cada una su propio puerto local, así que (IP de origen, puerto de origen, IP de destino, puerto de destino) es único para cada una."
           }
+        },
+        {
+          "question": {
+            "en": "Which statement about UDP is true?",
+            "es": "¿Qué afirmación sobre UDP es verdadera?"
+          },
+          "options": {
+            "en": [
+              "It retransmits lost datagrams after a timeout",
+              "It keeps message boundaries: one sendto() arrives as one datagram or not at all",
+              "It needs a handshake before sending",
+              "It slows down when the network is congested"
+            ],
+            "es": [
+              "Retransmite los datagramas perdidos tras un vencimiento",
+              "Conserva los límites de los mensajes: un sendto() llega como un datagrama o no llega",
+              "Necesita un saludo antes de enviar",
+              "Reduce su velocidad cuando la red está congestionada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "UDP adds only ports, a length and a checksum to IP. Each datagram is delivered whole or dropped, with no ordering, retransmission or congestion control.",
+            "es": "UDP solo agrega a IP puertos, una longitud y una suma de verificación. Cada datagrama se entrega completo o se descarta, sin orden, retransmisión ni control de congestión."
+          }
+        },
+        {
+          "question": {
+            "en": "After closing a connection, which side stays in TIME_WAIT, and why?",
+            "es": "Después de cerrar una conexión, ¿qué lado se queda en TIME_WAIT y por qué?"
+          },
+          "options": {
+            "en": [
+              "The side that received the first FIN, to send more data",
+              "The side that sent the first FIN, so a lost final ACK can be resent and old segments die out",
+              "Both sides, to keep the port reserved forever",
+              "Neither: TIME_WAIT is only for UDP"
+            ],
+            "es": [
+              "El lado que recibió el primer FIN, para enviar más datos",
+              "El lado que envió el primer FIN, para poder reenviar un ACK final perdido y para que mueran los segmentos viejos",
+              "Ambos lados, para reservar el puerto para siempre",
+              "Ninguno: TIME_WAIT es solo para UDP"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The active closer waits about two maximum segment lifetimes so that a lost last ACK can be repeated and delayed segments from this connection cannot confuse a new one on the same ports.",
+            "es": "Quien cierra primero espera cerca de dos tiempos de vida máximos de segmento para poder repetir un último ACK perdido y para que los segmentos retrasados de esta conexión no confundan a una nueva en los mismos puertos."
+          }
+        },
+        {
+          "question": {
+            "en": "A receiver gets segments with bytes 0-99, 200-299 and 100-199, in that order. Which ACK does it send after each?",
+            "es": "Un receptor recibe segmentos con los bytes 0-99, 200-299 y 100-199, en ese orden. ¿Qué ACK envía después de cada uno?"
+          },
+          "options": {
+            "en": [
+              "100, 300, 300",
+              "100, 100, 300",
+              "99, 299, 199",
+              "100, 200, 300"
+            ],
+            "es": [
+              "100, 300, 300",
+              "100, 100, 300",
+              "99, 299, 199",
+              "100, 200, 300"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ACKs are cumulative and name the next byte expected. Byte 100 is still missing after the second segment, so the ACK repeats 100 (a duplicate ACK); the third fills the gap and the ACK jumps to 300.",
+            "es": "Los ACK son acumulativos y nombran el siguiente byte esperado. Después del segundo segmento todavía falta el byte 100, así que el ACK repite 100 (un ACK duplicado); el tercero llena el hueco y el ACK salta a 300."
+          }
         }
       ]
     },
     "net-web": {
-      "minutes": 95,
+      "minutes": 115,
       "prerequisites": [
         "net-transport"
       ],
@@ -39714,25 +39987,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add an `AAAA` record and a second CNAME level to the toy DNS, and predict how many servers are asked before running it.",
           "Core: write `build_request(method, url, headers, body)` that returns a correct raw HTTP/1.1 request, using `urllib.parse.urlsplit` for the host and path.",
           "Core: extend `parse_response` to handle a `301` with a `Location` header by \"following\" the redirect to a second simulated response.",
-          "Stretch: add `PATCH /todos/<id>` (partial update) and `GET /todos?done=true` (filter) to the REST example, with the right status codes for missing items and bad JSON."
+          "Stretch: add `PATCH /todos/<id>` (partial update) and `GET /todos?done=true` (filter) to the REST example, with the right status codes for missing items and bad JSON.",
+          "Core: add `ETag` support to the REST example: every todo gets a version-based ETag, `GET` returns it, and `PUT` with a stale `If-Match` header answers `412 Precondition Failed` instead of overwriting someone else's change."
         ],
         "es": [
           "Calentamiento: agrega un registro `AAAA` y un segundo nivel de CNAME al DNS de juguete, y predice cuántos servidores se consultan antes de ejecutarlo.",
           "Núcleo: escribe `build_request(method, url, headers, body)` que devuelva una petición HTTP/1.1 correcta, usando `urllib.parse.urlsplit` para el host y la ruta.",
           "Núcleo: amplía `parse_response` para manejar un `301` con encabezado `Location` \"siguiendo\" la redirección hacia una segunda respuesta simulada.",
-          "Extensión: agrega `PATCH /todos/<id>` (actualización parcial) y `GET /todos?done=true` (filtro) al ejemplo REST, con los códigos de estado correctos para elementos que no existen y JSON inválido."
+          "Extensión: agrega `PATCH /todos/<id>` (actualización parcial) y `GET /todos?done=true` (filtro) al ejemplo REST, con los códigos de estado correctos para elementos que no existen y JSON inválido.",
+          "Núcleo: agrega soporte de `ETag` al ejemplo REST: cada tarea recibe un ETag basado en su versión, `GET` lo devuelve, y `PUT` con un encabezado `If-Match` desactualizado responde `412 Precondition Failed` en lugar de sobrescribir el cambio de otra persona."
         ]
       },
       "selfCheck": {
         "en": [
           "You change your website's IP address in DNS, but some visitors still reach the old server for an hour. Why?",
           "What separates the headers from the body in an HTTP message, and how does the receiver know where the body ends?",
-          "Starting with no cache, how many round trips happen before the browser receives the first byte of an HTTPS page? Name each one."
+          "Starting with no cache, how many round trips happen before the browser receives the first byte of an HTTPS page? Name each one.",
+          "What does HTTPS protect, and what can someone on your Wi-Fi network still see when you visit a site over HTTPS?"
         ],
         "es": [
           "Cambias la dirección IP de tu sitio en DNS, pero algunos visitantes siguen llegando al servidor viejo durante una hora. ¿Por qué?",
           "¿Qué separa los encabezados del cuerpo en un mensaje HTTP, y cómo sabe el receptor dónde termina el cuerpo?",
-          "Sin nada en caché, ¿cuántos viajes de ida y vuelta ocurren antes de que el navegador reciba el primer byte de una página HTTPS? Nombra cada uno."
+          "Sin nada en caché, ¿cuántos viajes de ida y vuelta ocurren antes de que el navegador reciba el primer byte de una página HTTPS? Nombra cada uno.",
+          "¿Qué protege HTTPS y qué puede seguir viendo alguien en tu red Wi-Fi cuando visitas un sitio por HTTPS?"
         ]
       },
       "definitions": [
@@ -39941,6 +40218,1612 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "201 Created says a new resource exists, usually returned with the new item in the body and its URL in a `Location` header.",
             "es": "201 Created indica que existe un recurso nuevo; normalmente se devuelve con el elemento nuevo en el cuerpo y su URL en el encabezado `Location`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which DNS record type lists the mail servers for a domain?",
+            "es": "¿Qué tipo de registro DNS indica los servidores de correo de un dominio?"
+          },
+          "options": {
+            "en": [
+              "A",
+              "CNAME",
+              "MX",
+              "TXT"
+            ],
+            "es": [
+              "A",
+              "CNAME",
+              "MX",
+              "TXT"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "MX records name mail exchangers with a preference number; A gives an IPv4 address, CNAME an alias and TXT free text (used for SPF, domain verification and more).",
+            "es": "Los registros MX nombran los servidores de correo con un número de preferencia; A da una dirección IPv4, CNAME un alias y TXT texto libre (usado para SPF, verificación de dominio y más)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which HTTP methods are idempotent, meaning repeating the same request has the same effect as sending it once?",
+            "es": "¿Qué métodos HTTP son idempotentes, es decir, repetir la misma petición tiene el mismo efecto que enviarla una vez?"
+          },
+          "options": {
+            "en": [
+              "POST and PATCH",
+              "GET, PUT and DELETE",
+              "Only GET",
+              "All of them"
+            ],
+            "es": [
+              "POST y PATCH",
+              "GET, PUT y DELETE",
+              "Solo GET",
+              "Todos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PUT sets a resource to a given state and DELETE removes it, so repeats change nothing more. POST usually creates something new each time, so clients must not blindly retry it.",
+            "es": "PUT deja un recurso en un estado dado y DELETE lo elimina, así que repetirlos no cambia nada más. POST suele crear algo nuevo cada vez, así que los clientes no deben reintentarlo a ciegas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does HSTS (the Strict-Transport-Security header) protect against?",
+            "es": "¿Contra qué protege HSTS (el encabezado Strict-Transport-Security)?"
+          },
+          "options": {
+            "en": [
+              "Slow DNS lookups",
+              "An attacker downgrading the first visit to plain HTTP",
+              "Expired certificates",
+              "Cross-site scripting"
+            ],
+            "es": [
+              "Búsquedas DNS lentas",
+              "Un atacante que degrada la primera visita a HTTP sin cifrar",
+              "Certificados vencidos",
+              "Cross-site scripting"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "After seeing HSTS once, the browser uses HTTPS for that site for the stated time, even if the user types http:// or clicks an http link, so a network attacker cannot strip TLS.",
+            "es": "Después de ver HSTS una vez, el navegador usa HTTPS para ese sitio durante el tiempo indicado, aunque el usuario escriba http:// o haga clic en un enlace http, así que un atacante en la red no puede quitar TLS."
+          }
+        }
+      ]
+    },
+    "net-link-layer": {
+      "minutes": 115,
+      "prerequisites": [
+        "net-web"
+      ],
+      "whyItMatters": {
+        "en": "Every packet you studied in the first four modules travels its last meters inside an Ethernet or Wi-Fi frame, and most network problems you will meet at work live right here: a duplicate IP that confuses ARP, a switch loop that melts a LAN, a wrong VLAN on a port, a cable that corrupts frames, a crowded Wi-Fi channel. University networks courses spend a full chapter on the link layer because it shows the core ideas of networking in their purest form: framing, error detection, addressing, learning and sharing a medium fairly. In this module you build frames byte by byte, compute the same CRC-32 that your network card computes, run ARP and a learning switch with VLANs, and simulate how Ethernet and Wi-Fi decide who talks next.",
+        "es": "Cada paquete que estudiaste en los primeros cuatro módulos recorre sus últimos metros dentro de una trama Ethernet o Wi-Fi, y la mayoría de los problemas de red que verás en el trabajo viven justo aquí: una IP duplicada que confunde a ARP, un bucle entre switches que tumba una LAN, una VLAN equivocada en un puerto, un cable que corrompe tramas, un canal Wi-Fi saturado. Los cursos universitarios de redes dedican un capítulo entero a la capa de enlace porque muestra las ideas centrales de las redes en su forma más pura: delimitar tramas, detectar errores, direccionar, aprender y compartir un medio con justicia. En este módulo construyes tramas byte por byte, calculas el mismo CRC-32 que calcula tu tarjeta de red, ejecutas ARP y un switch que aprende con VLAN, y simulas cómo Ethernet y Wi-Fi deciden quién habla después."
+      },
+      "objectives": {
+        "en": [
+          "Build and parse an Ethernet II frame, and read the broadcast, multicast and locally-administered bits of a MAC address.",
+          "Compare parity, the Internet checksum and CRC, and compute a CRC remainder by mod-2 long division and CRC-32 bit by bit.",
+          "Explain how ARP resolves a next-hop IP address to a MAC address, why entries expire, and how ARP spoofing works.",
+          "Simulate a learning switch with MAC aging and VLANs, build an 802.1Q tag, and explain why loops need the Spanning Tree Protocol.",
+          "Explain ALOHA efficiency, CSMA/CD with binary exponential backoff, and why Wi-Fi uses CSMA/CA, ACKs and RTS/CTS instead."
+        ],
+        "es": [
+          "Construir y analizar una trama Ethernet II, y leer los bits de difusión, multidifusión y administración local de una dirección MAC.",
+          "Comparar la paridad, la suma de verificación de internet y CRC, y calcular un residuo CRC por división larga módulo 2 y CRC-32 bit a bit.",
+          "Explicar cómo ARP convierte la dirección IP del siguiente salto en una dirección MAC, por qué las entradas vencen y cómo funciona la suplantación ARP.",
+          "Simular un switch que aprende con envejecimiento de MAC y VLAN, construir una etiqueta 802.1Q y explicar por qué los bucles necesitan el Spanning Tree Protocol.",
+          "Explicar la eficiencia de ALOHA, CSMA/CD con retroceso exponencial binario, y por qué Wi-Fi usa en cambio CSMA/CA, ACK y RTS/CTS."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Layers, MAC vs IP addresses and subnets (How the Internet Is Built; IP Addressing and Routing)",
+          "Bytes, hexadecimal and bit operations such as `&`, `|`, `^` and shifts",
+          "Python `struct`, dictionaries and classes"
+        ],
+        "es": [
+          "Capas, direcciones MAC frente a IP y subredes (Cómo está construida internet; Direccionamiento IP y enrutamiento)",
+          "Bytes, hexadecimal y operaciones de bits como `&`, `|`, `^` y desplazamientos",
+          "`struct`, diccionarios y clases de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An Ethernet frame is destination MAC, source MAC, EtherType, a 46-1500 byte payload and a 4-byte CRC-32; anything shorter is padded to the 64-byte minimum.",
+          "CRC treats bits as a polynomial and detects every burst error up to its length; checksums and parity are cheaper but miss whole classes of errors.",
+          "ARP maps a next-hop IP to a MAC with a broadcast question and a unicast answer, cached for a while; it has no authentication, so anyone on the LAN can lie.",
+          "Switches learn which port each source MAC lives on, flood unknown and broadcast frames, and keep VLANs apart; loops must be broken by Spanning Tree because frames have no TTL.",
+          "A shared channel needs rules: Ethernet listened and backed off exponentially after collisions; Wi-Fi avoids collisions, acknowledges every frame and can reserve the air with RTS/CTS."
+        ],
+        "es": [
+          "Una trama Ethernet es MAC de destino, MAC de origen, EtherType, una carga de 46 a 1500 bytes y un CRC-32 de 4 bytes; lo que sea más corto se rellena hasta el mínimo de 64 bytes.",
+          "CRC trata los bits como un polinomio y detecta todo error en ráfaga de hasta su longitud; las sumas de verificación y la paridad son más baratas pero no ven clases enteras de errores.",
+          "ARP asocia la IP del siguiente salto con una MAC mediante una pregunta por difusión y una respuesta unicast, guardada un tiempo; no tiene autenticación, así que cualquiera en la LAN puede mentir.",
+          "Los switches aprenden en qué puerto vive cada MAC de origen, inundan las tramas desconocidas y de difusión, y mantienen separadas las VLAN; los bucles los rompe Spanning Tree porque las tramas no tienen TTL.",
+          "Un canal compartido necesita reglas: Ethernet escuchaba y retrocedía exponencialmente tras las colisiones; Wi-Fi evita colisiones, confirma cada trama y puede reservar el aire con RTS/CTS."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking a switch sends a frame to everyone: once it has learned a MAC it forwards to exactly one port; only unknown, broadcast and multicast frames are flooded.",
+          "Asking ARP for a remote server's MAC: for an address outside your subnet, the host ARPs for the default gateway and puts the router's MAC in the frame.",
+          "Treating a passing checksum as proof that data is correct: the Internet checksum misses reordered 16-bit words, and parity misses any even number of flipped bits.",
+          "Adding a second cable between two switches \"for redundancy\" without Spanning Tree: broadcasts circulate forever and the whole LAN stops."
+        ],
+        "es": [
+          "Pensar que un switch envía la trama a todos: cuando ya aprendió una MAC la reenvía a un solo puerto; solo se inundan las tramas desconocidas, de difusión y de multidifusión.",
+          "Pedirle a ARP la MAC de un servidor remoto: para una dirección fuera de tu subred, el equipo pregunta por la puerta de enlace y pone la MAC del router en la trama.",
+          "Tomar una suma de verificación correcta como prueba de que los datos están bien: la suma de internet no ve palabras de 16 bits reordenadas, y la paridad no ve un número par de bits invertidos.",
+          "Agregar un segundo cable entre dos switches \"por redundancia\" sin Spanning Tree: las difusiones circulan para siempre y toda la LAN se detiene."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the Ethernet example, build a frame with an IPv6 EtherType and a 30-byte payload, predict the padding and total size, then check your answer.",
+          "Core: extend the CRC example to a 2D parity grid (one parity bit per row and per column) and show that it can locate, and therefore correct, a single flipped bit.",
+          "Core: add a second laptop to the ARP example that sends a gratuitous ARP when it boots, and make every host's cache warn when an existing entry changes.",
+          "Core: give the switch example a second switch connected by a trunk, so frames tagged VLAN 20 cross it and still never reach VLAN 10 ports.",
+          "Stretch: run the CSMA/CD simulation with 2, 5 and 10 stations for 200 seeded trials each and print the average number of slots until everyone has sent once."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de Ethernet, construye una trama con EtherType de IPv6 y una carga de 30 bytes, predice el relleno y el tamaño total, y luego comprueba tu respuesta.",
+          "Núcleo: amplía el ejemplo de CRC a una cuadrícula de paridad 2D (un bit de paridad por fila y por columna) y muestra que puede ubicar, y por tanto corregir, un bit invertido.",
+          "Núcleo: agrega al ejemplo de ARP una segunda laptop que envíe un ARP gratuito al arrancar, y haz que la caché de cada equipo avise cuando cambia una entrada existente.",
+          "Núcleo: dale al ejemplo del switch un segundo switch conectado por un troncal, para que las tramas etiquetadas con la VLAN 20 lo crucen y aun así nunca lleguen a puertos de la VLAN 10.",
+          "Reto: ejecuta la simulación de CSMA/CD con 2, 5 y 10 estaciones durante 200 pruebas con semilla cada una e imprime el promedio de ranuras hasta que todos hayan enviado una vez."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your laptop (192.168.1.20/24) sends a packet to 8.8.8.8. Which IP and which MAC are the destination addresses of the frame it puts on the wire, and why?",
+          "Why can CRC-32 catch a burst of 20 corrupted bits that the 16-bit Internet checksum might miss?",
+          "A switch has just been powered on. Describe what happens to the first frame from A to B, and to B's reply.",
+          "Why does Wi-Fi acknowledge every frame at the link layer while wired Ethernet does not?"
+        ],
+        "es": [
+          "Tu laptop (192.168.1.20/24) envía un paquete a 8.8.8.8. ¿Cuáles son la IP y la MAC de destino de la trama que pone en el cable, y por qué?",
+          "¿Por qué CRC-32 puede detectar una ráfaga de 20 bits corruptos que la suma de verificación de internet de 16 bits podría no ver?",
+          "Un switch acaba de encenderse. Describe qué pasa con la primera trama de A hacia B y con la respuesta de B.",
+          "¿Por qué Wi-Fi confirma cada trama en la capa de enlace mientras que Ethernet cableado no lo hace?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Ethernet Frames",
+            "es": "Tramas Ethernet"
+          },
+          "definition": {
+            "en": "The unit Ethernet carries: 6-byte destination and source MAC addresses, a 2-byte EtherType saying what is inside (0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6), a 46-1500 byte payload and a 4-byte CRC-32 frame check sequence. The lowest bit of the first address byte marks multicast, the next bit marks a locally administered address.",
+            "es": "La unidad que transporta Ethernet: direcciones MAC de destino y de origen de 6 bytes, un EtherType de 2 bytes que dice qué va adentro (0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6), una carga de 46 a 1500 bytes y una secuencia de verificación CRC-32 de 4 bytes. El bit más bajo del primer byte de la dirección marca multidifusión y el siguiente marca una dirección administrada localmente."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Detection with CRC",
+            "es": "Detección de errores con CRC"
+          },
+          "definition": {
+            "en": "A cyclic redundancy check treats the frame as a polynomial over bits, divides it by a fixed generator with XOR arithmetic and sends the remainder. The receiver divides again and expects zero. CRC-32 detects all single, double and odd-numbered bit errors and every burst up to 32 bits.",
+            "es": "Una verificación de redundancia cíclica trata la trama como un polinomio de bits, la divide entre un generador fijo con aritmética XOR y envía el residuo. El receptor vuelve a dividir y espera cero. CRC-32 detecta todos los errores de uno, dos o un número impar de bits y toda ráfaga de hasta 32 bits."
+          }
+        },
+        {
+          "term": {
+            "en": "ARP",
+            "es": "ARP"
+          },
+          "definition": {
+            "en": "The Address Resolution Protocol finds the MAC address for an IPv4 address on the same network: a broadcast \"who has 10.0.0.1?\" and a unicast \"10.0.0.1 is at aa:...\". Hosts cache answers for a limited time. ARP has no authentication, which makes ARP spoofing possible.",
+            "es": "El protocolo de resolución de direcciones encuentra la dirección MAC de una dirección IPv4 en la misma red: un \"¿quién tiene 10.0.0.1?\" por difusión y un \"10.0.0.1 está en aa:...\" por unicast. Los equipos guardan las respuestas por un tiempo limitado. ARP no tiene autenticación, lo que hace posible la suplantación ARP."
+          }
+        },
+        {
+          "term": {
+            "en": "Switches and VLANs",
+            "es": "Switches y VLAN"
+          },
+          "definition": {
+            "en": "A switch learns which port each source MAC address is behind and forwards frames only there, flooding unknown or broadcast destinations. VLANs split one switch into separate broadcast domains; trunk links carry several VLANs by adding a 4-byte 802.1Q tag with a 12-bit VLAN id.",
+            "es": "Un switch aprende detrás de qué puerto está cada dirección MAC de origen y reenvía las tramas solo hacia allí, inundando los destinos desconocidos o de difusión. Las VLAN dividen un switch en dominios de difusión separados; los enlaces troncales llevan varias VLAN agregando una etiqueta 802.1Q de 4 bytes con un id de VLAN de 12 bits."
+          }
+        },
+        {
+          "term": {
+            "en": "Wi-Fi and Media Access",
+            "es": "Wi-Fi y acceso al medio"
+          },
+          "definition": {
+            "en": "Rules for sharing one channel. Slotted ALOHA uses at most 1/e of the slots. Classic Ethernet used CSMA/CD: listen, send, and after a collision wait a random number of slots from a range that doubles each time. Wi-Fi uses CSMA/CA: wait for a quiet channel plus a random backoff, acknowledge every frame, and optionally reserve the air with RTS/CTS.",
+            "es": "Reglas para compartir un canal. ALOHA ranurado aprovecha como máximo 1/e de las ranuras. Ethernet clásico usaba CSMA/CD: escuchar, enviar y, tras una colisión, esperar un número aleatorio de ranuras de un rango que se duplica cada vez. Wi-Fi usa CSMA/CA: esperar un canal en silencio más un retroceso aleatorio, confirmar cada trama y, si hace falta, reservar el aire con RTS/CTS."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Computer Networks: A Systems Approach, Chapter 2: Direct Links (free online)",
+            "es": "Computer Networks: A Systems Approach, capítulo 2: enlaces directos (gratis en línea)"
+          },
+          "url": "https://book.systemsapproach.org/direct.html"
+        },
+        {
+          "label": {
+            "en": "RFC 826: An Ethernet Address Resolution Protocol",
+            "es": "RFC 826: protocolo de resolución de direcciones Ethernet"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: zlib, including crc32",
+            "es": "Documentación de Python: zlib, incluido crc32"
+          },
+          "url": "https://docs.python.org/3/library/zlib.html"
+        },
+        {
+          "label": {
+            "en": "Computer Networking: A Top-Down Approach, author videos and resources (Kurose & Ross)",
+            "es": "Computer Networking: A Top-Down Approach, videos y recursos de los autores (Kurose y Ross)"
+          },
+          "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the smallest Ethernet frame, counting headers and the FCS?",
+            "es": "¿Cuál es la trama Ethernet más pequeña, contando encabezados y FCS?"
+          },
+          "options": {
+            "en": [
+              "18 bytes",
+              "46 bytes",
+              "64 bytes",
+              "1518 bytes"
+            ],
+            "es": [
+              "18 bytes",
+              "46 bytes",
+              "64 bytes",
+              "1518 bytes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "14 bytes of header, at least 46 bytes of payload (padded if needed) and a 4-byte FCS make 64 bytes. The minimum let classic Ethernet detect a collision while the frame was still being sent.",
+            "es": "14 bytes de encabezado, al menos 46 bytes de carga (con relleno si hace falta) y un FCS de 4 bytes suman 64 bytes. El mínimo permitía al Ethernet clásico detectar una colisión mientras la trama aún se estaba enviando."
+          }
+        },
+        {
+          "question": {
+            "en": "Which MAC address is a multicast address?",
+            "es": "¿Cuál dirección MAC es de multidifusión?"
+          },
+          "options": {
+            "en": [
+              "`3c:22:fb:12:34:56`",
+              "`01:00:5e:00:00:fb`",
+              "`02:42:ac:11:00:02`",
+              "`00:1b:a9:00:00:50`"
+            ],
+            "es": [
+              "`3c:22:fb:12:34:56`",
+              "`01:00:5e:00:00:fb`",
+              "`02:42:ac:11:00:02`",
+              "`00:1b:a9:00:00:50`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Multicast is marked by the lowest bit of the first byte. `0x01` has it set; `0x02` only sets the locally-administered bit, so it is still unicast.",
+            "es": "La multidifusión se marca con el bit más bajo del primer byte. `0x01` lo tiene encendido; `0x02` solo enciende el bit de administración local, así que sigue siendo unicast."
+          }
+        },
+        {
+          "question": {
+            "en": "Data `101110` is sent with CRC generator `1001`. Which 3-bit remainder is appended?",
+            "es": "Se envían los datos `101110` con el generador CRC `1001`. ¿Qué residuo de 3 bits se agrega?"
+          },
+          "options": {
+            "en": [
+              "`000`",
+              "`011`",
+              "`101`",
+              "`110`"
+            ],
+            "es": [
+              "`000`",
+              "`011`",
+              "`101`",
+              "`110`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Append three zeros (`101110000`) and divide by `1001` with XOR: the remainder is `011`, so `101110011` is sent and divides with remainder zero.",
+            "es": "Agrega tres ceros (`101110000`) y divide entre `1001` con XOR: el residuo es `011`, así que se envía `101110011`, que da residuo cero al dividirlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which error can a single even-parity bit NOT detect?",
+            "es": "¿Qué error NO puede detectar un solo bit de paridad par?"
+          },
+          "options": {
+            "en": [
+              "One flipped bit",
+              "Three flipped bits",
+              "Two flipped bits",
+              "A flipped parity bit"
+            ],
+            "es": [
+              "Un bit invertido",
+              "Tres bits invertidos",
+              "Dos bits invertidos",
+              "El bit de paridad invertido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each flip changes the count of 1s by one, so two flips leave the parity unchanged. Any odd number of flips is caught.",
+            "es": "Cada inversión cambia en uno la cantidad de unos, así que dos inversiones dejan la paridad igual. Cualquier número impar de inversiones se detecta."
+          }
+        },
+        {
+          "question": {
+            "en": "Host 10.0.0.7/24 wants to send to 172.217.3.110. What does it ARP for?",
+            "es": "El equipo 10.0.0.7/24 quiere enviar a 172.217.3.110. ¿Por qué dirección pregunta con ARP?"
+          },
+          "options": {
+            "en": [
+              "172.217.3.110",
+              "Its default gateway's IP address",
+              "The DNS server",
+              "Nothing: ARP is only for servers"
+            ],
+            "es": [
+              "172.217.3.110",
+              "La dirección IP de su puerta de enlace predeterminada",
+              "El servidor DNS",
+              "Nada: ARP es solo para servidores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The destination is outside 10.0.0.0/24, so the next hop is the gateway. The frame carries the router's MAC while the IP header keeps 172.217.3.110.",
+            "es": "El destino está fuera de 10.0.0.0/24, así que el siguiente salto es la puerta de enlace. La trama lleva la MAC del router mientras el encabezado IP conserva 172.217.3.110."
+          }
+        },
+        {
+          "question": {
+            "en": "A switch receives a frame for a MAC address it has never seen. What does it do?",
+            "es": "Un switch recibe una trama para una dirección MAC que nunca ha visto. ¿Qué hace?"
+          },
+          "options": {
+            "en": [
+              "Drops it",
+              "Sends it back out the port it came from",
+              "Floods it out every other port in the same VLAN",
+              "Asks the router"
+            ],
+            "es": [
+              "La descarta",
+              "La devuelve por el puerto por donde llegó",
+              "La inunda por todos los demás puertos de la misma VLAN",
+              "Le pregunta al router"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Unknown unicast is flooded within the VLAN. When the destination answers, the switch learns its port from the reply's source MAC and forwards directly afterwards.",
+            "es": "La unicast desconocida se inunda dentro de la VLAN. Cuando el destino responde, el switch aprende su puerto con la MAC de origen de la respuesta y desde entonces reenvía directo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a network with two switches joined by two cables need the Spanning Tree Protocol?",
+            "es": "¿Por qué una red con dos switches unidos por dos cables necesita el Spanning Tree Protocol?"
+          },
+          "options": {
+            "en": [
+              "To encrypt frames",
+              "Because Ethernet frames have no TTL, so broadcasts would loop forever",
+              "To assign IP addresses",
+              "To speed up the cables"
+            ],
+            "es": [
+              "Para cifrar las tramas",
+              "Porque las tramas Ethernet no tienen TTL, así que las difusiones darían vueltas para siempre",
+              "Para asignar direcciones IP",
+              "Para acelerar los cables"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "IP packets die when their TTL reaches zero, but Ethernet frames do not. STP blocks redundant links so the active topology is a tree, and unblocks them if a link fails.",
+            "es": "Los paquetes IP mueren cuando su TTL llega a cero, pero las tramas Ethernet no. STP bloquea los enlaces redundantes para que la topología activa sea un árbol, y los desbloquea si un enlace falla."
+          }
+        },
+        {
+          "question": {
+            "en": "After its third collision, from which range does a CSMA/CD station pick its random backoff?",
+            "es": "Tras su tercera colisión, ¿de qué rango elige su retroceso aleatorio una estación CSMA/CD?"
+          },
+          "options": {
+            "en": [
+              "0 to 3 slots",
+              "0 to 7 slots",
+              "Always exactly 3 slots",
+              "0 to 1023 slots"
+            ],
+            "es": [
+              "0 a 3 ranuras",
+              "0 a 7 ranuras",
+              "Siempre exactamente 3 ranuras",
+              "0 a 1023 ranuras"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Binary exponential backoff picks from 0 to 2^k - 1 after the k-th collision: 2^3 - 1 = 7. The range stops growing at 1023 after the tenth collision.",
+            "es": "El retroceso exponencial binario elige de 0 a 2^k - 1 tras la k-ésima colisión: 2^3 - 1 = 7. El rango deja de crecer en 1023 tras la décima colisión."
+          }
+        }
+      ]
+    },
+    "net-routing": {
+      "minutes": 125,
+      "prerequisites": [
+        "net-ip",
+        "net-link-layer"
+      ],
+      "whyItMatters": {
+        "en": "IP Addressing and Routing showed one router using a finished table and one run of Dijkstra. Real networks are thousands of routers that must agree on paths, react to failures in under a second and, between companies, follow money and politics as much as distance. This module covers the protocols that do it: distance-vector routing and its famous count-to-infinity flaw, OSPF as it runs inside almost every enterprise and ISP, and BGP, the protocol that glues about 75,000 autonomous systems into one internet and whose mistakes have taken down major services worldwide. It finishes with IPv6 beyond the long addresses, because most mobile and many home networks already run it. These are the topics of the network-layer control plane chapter in a university course, and the core of any network engineering interview.",
+        "es": "Direccionamiento IP y enrutamiento mostró un router usando una tabla terminada y una ejecución de Dijkstra. Las redes reales son miles de routers que deben ponerse de acuerdo en las rutas, reaccionar a fallas en menos de un segundo y, entre empresas, seguir el dinero y la política tanto como la distancia. Este módulo cubre los protocolos que lo hacen: el enrutamiento por vector de distancias y su famoso defecto de la cuenta al infinito, OSPF tal como funciona dentro de casi toda empresa y proveedor de internet, y BGP, el protocolo que une cerca de 75,000 sistemas autónomos en una sola internet y cuyos errores han tumbado servicios importantes en todo el mundo. Termina con IPv6 más allá de las direcciones largas, porque la mayoría de las redes móviles y muchas redes domésticas ya lo usan. Son los temas del capítulo del plano de control de la capa de red en un curso universitario, y el núcleo de cualquier entrevista de ingeniería de redes."
+      },
+      "objectives": {
+        "en": [
+          "Run distance-vector routing round by round with the Bellman-Ford equation and compare its result with Dijkstra.",
+          "Explain count to infinity, trace it on a small topology, and show how poisoned reverse and a maximum metric limit it.",
+          "Compute OSPF costs from bandwidth, simulate reliable LSA flooding with sequence numbers, and find equal-cost multipaths with SPF.",
+          "Apply BGP's decision process (local preference, AS path length, hot-potato routing) and the Gao-Rexford export rules, and explain a prefix hijack and RPKI.",
+          "Build an IPv6 header, derive SLAAC addresses with EUI-64, explain Neighbor Discovery and path MTU discovery, and classify IPv6 address types."
+        ],
+        "es": [
+          "Ejecutar el enrutamiento por vector de distancias ronda por ronda con la ecuación de Bellman-Ford y comparar su resultado con Dijkstra.",
+          "Explicar la cuenta al infinito, seguirla en una topología pequeña y mostrar cómo la limitan el reverso envenenado y una métrica máxima.",
+          "Calcular los costos de OSPF a partir del ancho de banda, simular la inundación confiable de LSA con números de secuencia y encontrar multitrayectos de igual costo con SPF.",
+          "Aplicar el proceso de decisión de BGP (preferencia local, longitud del AS path, enrutamiento de la papa caliente) y las reglas de exportación de Gao-Rexford, y explicar un secuestro de prefijos y RPKI.",
+          "Construir un encabezado IPv6, derivar direcciones SLAAC con EUI-64, explicar Neighbor Discovery y el descubrimiento del MTU de la ruta, y clasificar los tipos de direcciones IPv6."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "CIDR, longest-prefix match and Dijkstra's algorithm (IP Addressing and Routing)",
+          "MAC addresses and ARP (The Link Layer)",
+          "Python dictionaries, sets, `heapq` and the `ipaddress` module"
+        ],
+        "es": [
+          "CIDR, coincidencia del prefijo más largo y el algoritmo de Dijkstra (Direccionamiento IP y enrutamiento)",
+          "Direcciones MAC y ARP (La capa de enlace)",
+          "Diccionarios, conjuntos, `heapq` y el módulo `ipaddress` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Distance vector: each router trusts its neighbours' distances, D_x(y) = min over v of c(x,v) + D_v(y). Simple and cheap, but news travels one hop per round.",
+          "Bad news travels slowly in distance vector: routers can count up through each other (count to infinity). Poisoned reverse fixes two-router loops; a maximum metric bounds the rest.",
+          "Link state (OSPF): every router floods its links to everyone, so all share one map and run Dijkstra locally; it converges fast and supports equal-cost multipath.",
+          "BGP chooses routes by policy first (local preference from business relationships), then AS path length, then the closest exit; export rules keep networks from carrying traffic they are not paid for.",
+          "IPv6 has a fixed 40-byte header, hosts configure their own addresses, Neighbor Discovery replaces ARP, and only the sender fragments, guided by path MTU discovery."
+        ],
+        "es": [
+          "Vector de distancias: cada router confía en las distancias de sus vecinos, D_x(y) = mínimo sobre v de c(x,v) + D_v(y). Simple y barato, pero las noticias avanzan un salto por ronda.",
+          "Las malas noticias viajan lento en vector de distancias: los routers pueden contar hacia arriba apoyándose unos en otros (cuenta al infinito). El reverso envenenado arregla los bucles de dos routers; una métrica máxima acota el resto.",
+          "Estado de enlace (OSPF): cada router inunda sus enlaces a todos, así que todos comparten el mismo mapa y ejecutan Dijkstra localmente; converge rápido y admite multitrayecto de igual costo.",
+          "BGP elige rutas primero por política (preferencia local según las relaciones comerciales), luego por longitud del AS path y luego por la salida más cercana; las reglas de exportación evitan que una red lleve tráfico por el que no le pagan.",
+          "IPv6 tiene un encabezado fijo de 40 bytes, los equipos configuran sus propias direcciones, Neighbor Discovery reemplaza a ARP y solo el emisor fragmenta, guiado por el descubrimiento del MTU de la ruta."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming BGP picks the shortest or fastest path: local preference (money and policy) is checked before AS path length, and BGP knows nothing about link speed or load.",
+          "Thinking poisoned reverse solves every distance-vector loop: loops through three or more routers can still count to infinity.",
+          "Forgetting that a more specific prefix always wins forwarding: announcing a /25 inside someone else's /24 attracts their traffic everywhere it is accepted.",
+          "Blocking all ICMPv6 at a firewall: Neighbor Discovery, router advertisements and \"Packet Too Big\" messages are ICMPv6, and IPv6 breaks without them."
+        ],
+        "es": [
+          "Suponer que BGP elige el camino más corto o más rápido: la preferencia local (dinero y política) se revisa antes que la longitud del AS path, y BGP no sabe nada de la velocidad ni la carga de los enlaces.",
+          "Creer que el reverso envenenado resuelve todos los bucles de vector de distancias: los bucles entre tres o más routers todavía pueden contar al infinito.",
+          "Olvidar que un prefijo más específico siempre gana al reenviar: anunciar un /25 dentro del /24 de otro atrae su tráfico en todas partes donde se acepte.",
+          "Bloquear todo ICMPv6 en un firewall: Neighbor Discovery, los anuncios de router y los mensajes \"Packet Too Big\" son ICMPv6, e IPv6 se rompe sin ellos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the distance-vector example, change the A-B cost from 1 to 6 and predict A's final vector and how many rounds it takes before running it.",
+          "Core: make the count-to-infinity example use a maximum metric of 16 like RIP, and print how many updates happen with and without poisoned reverse.",
+          "Core: in the OSPF example, raise the reference bandwidth to 100,000 Mbps and show how the costs and the chosen paths change, including any new equal-cost paths.",
+          "Core: add a new AS 700 as a customer of both AS 300 and AS 500 to the BGP example and print every AS's route to a prefix that AS 700 originates.",
+          "Stretch: combine the main example with the distance-vector code so the interior costs come from routing rounds, then fail the a1-a2 link and print the new exits."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de vector de distancias, cambia el costo A-B de 1 a 6 y predice el vector final de A y cuántas rondas tarda antes de ejecutarlo.",
+          "Núcleo: haz que el ejemplo de la cuenta al infinito use una métrica máxima de 16 como RIP, e imprime cuántas actualizaciones ocurren con y sin reverso envenenado.",
+          "Núcleo: en el ejemplo de OSPF, sube el ancho de banda de referencia a 100,000 Mbps y muestra cómo cambian los costos y las rutas elegidas, incluidos nuevos caminos de igual costo.",
+          "Núcleo: agrega al ejemplo de BGP un AS 700 nuevo como cliente de AS 300 y de AS 500, e imprime la ruta de cada AS hacia un prefijo que origina AS 700.",
+          "Reto: combina el ejemplo principal con el código de vector de distancias para que los costos internos salgan de rondas de enrutamiento, luego haz fallar el enlace a1-a2 e imprime las nuevas salidas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Router X has neighbours Y (link cost 2) and Z (link cost 7). Y says it reaches D at cost 6 and Z says 0. What does X store for D, and through whom?",
+          "Why does link-state routing not suffer from count to infinity the way distance vector does?",
+          "An AS learns the same prefix from a customer with AS path length 4 and from a provider with length 2. Which route does it normally use, and why?",
+          "Your laptop gets the IPv6 address 2001:db8:1:0:3e22:fbff:fe12:3456 on its own, without DHCP. Where did each half come from?"
+        ],
+        "es": [
+          "El router X tiene como vecinos a Y (costo de enlace 2) y a Z (costo de enlace 7). Y dice que llega a D con costo 6 y Z dice 0. ¿Qué guarda X para D y a través de quién?",
+          "¿Por qué el enrutamiento por estado de enlace no sufre la cuenta al infinito como el vector de distancias?",
+          "Un AS aprende el mismo prefijo de un cliente con un AS path de longitud 4 y de un proveedor con longitud 2. ¿Qué ruta usa normalmente y por qué?",
+          "Tu laptop obtiene sola, sin DHCP, la dirección IPv6 2001:db8:1:0:3e22:fbff:fe12:3456. ¿De dónde salió cada mitad?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Distance-Vector Routing",
+            "es": "Enrutamiento por vector de distancias"
+          },
+          "definition": {
+            "en": "A routing method in which each router periodically sends its whole table of distances to its neighbours and updates its own with the Bellman-Ford equation: the cost to a destination is the minimum, over neighbours, of the link cost plus that neighbour's distance. RIP is the classic example.",
+            "es": "Un método de enrutamiento en el que cada router envía periódicamente a sus vecinos toda su tabla de distancias y actualiza la suya con la ecuación de Bellman-Ford: el costo a un destino es el mínimo, entre los vecinos, del costo del enlace más la distancia de ese vecino. RIP es el ejemplo clásico."
+          }
+        },
+        {
+          "term": {
+            "en": "Count to Infinity",
+            "es": "Cuenta al infinito"
+          },
+          "definition": {
+            "en": "The slow convergence of distance vector after a link fails or gets worse: routers keep believing each other's outdated distances and raise them a little each round, while packets loop. Split horizon and poisoned reverse (advertise infinity back to the neighbour you route through) and a maximum metric such as RIP's 16 limit it.",
+            "es": "La lenta convergencia del vector de distancias cuando un enlace falla o empeora: los routers siguen creyendo las distancias desactualizadas de los otros y las suben un poco en cada ronda, mientras los paquetes dan vueltas. El horizonte dividido y el reverso envenenado (anunciar infinito al vecino por el que enrutas) y una métrica máxima como el 16 de RIP lo limitan."
+          }
+        },
+        {
+          "term": {
+            "en": "OSPF and Link-State Flooding",
+            "es": "OSPF e inundación de estado de enlace"
+          },
+          "definition": {
+            "en": "Open Shortest Path First is a link-state protocol: each router describes its links in a link-state advertisement (LSA) with a sequence number, floods it reliably to every router in the area, and runs Dijkstra (SPF) on the resulting shared map. Costs default to reference bandwidth divided by link bandwidth, and equal-cost paths can share traffic.",
+            "es": "Open Shortest Path First es un protocolo de estado de enlace: cada router describe sus enlaces en un anuncio de estado de enlace (LSA) con número de secuencia, lo inunda de forma confiable a todos los routers del área y ejecuta Dijkstra (SPF) sobre el mapa compartido resultante. Los costos por defecto son el ancho de banda de referencia dividido entre el del enlace, y los caminos de igual costo pueden repartir el tráfico."
+          }
+        },
+        {
+          "term": {
+            "en": "BGP and Interdomain Routing",
+            "es": "BGP y enrutamiento entre dominios"
+          },
+          "definition": {
+            "en": "The Border Gateway Protocol connects autonomous systems. Routes carry the list of ASes they crossed (the AS path), which prevents loops. Each AS chooses among routes by local policy, usually preferring customers over peers over providers, then shorter AS paths, then the nearest exit, and only re-announces routes its relationships allow.",
+            "es": "El Border Gateway Protocol conecta sistemas autónomos. Las rutas llevan la lista de AS que atravesaron (el AS path), lo que evita bucles. Cada AS elige entre rutas según su política local, normalmente prefiriendo clientes antes que pares y pares antes que proveedores, luego AS paths más cortos y luego la salida más cercana, y solo vuelve a anunciar las rutas que sus relaciones permiten."
+          }
+        },
+        {
+          "term": {
+            "en": "IPv6 in Depth",
+            "es": "IPv6 a fondo"
+          },
+          "definition": {
+            "en": "IPv6 uses 128-bit addresses and a fixed 40-byte header with extension headers instead of options. Hosts build addresses themselves from a router-advertised /64 prefix (SLAAC), find neighbours with ICMPv6 Neighbor Discovery instead of ARP, and routers never fragment: senders use path MTU discovery, with 1280 bytes as the guaranteed minimum.",
+            "es": "IPv6 usa direcciones de 128 bits y un encabezado fijo de 40 bytes con encabezados de extensión en lugar de opciones. Los equipos construyen sus direcciones a partir de un prefijo /64 anunciado por el router (SLAAC), encuentran a sus vecinos con Neighbor Discovery de ICMPv6 en lugar de ARP, y los routers nunca fragmentan: los emisores usan el descubrimiento del MTU de la ruta, con 1280 bytes como mínimo garantizado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Computer Networks: A Systems Approach, Chapter 4: Advanced Internetworking (BGP, IPv6; free online)",
+            "es": "Computer Networks: A Systems Approach, capítulo 4: interconexión avanzada (BGP, IPv6; gratis en línea)"
+          },
+          "url": "https://book.systemsapproach.org/scaling.html"
+        },
+        {
+          "label": {
+            "en": "RFC 2328: OSPF Version 2",
+            "es": "RFC 2328: OSPF versión 2"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+        },
+        {
+          "label": {
+            "en": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+            "es": "RFC 4271: Border Gateway Protocol 4 (BGP-4)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc4271.html"
+        },
+        {
+          "label": {
+            "en": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+            "es": "RFC 8200: especificación del protocolo de internet versión 6 (IPv6)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8200.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Router X has neighbours Y (cost 1) and Z (cost 4). Y reports distance 5 to D and Z reports 1. What is X's distance to D?",
+            "es": "El router X tiene vecinos Y (costo 1) y Z (costo 4). Y informa distancia 5 a D y Z informa 1. ¿Cuál es la distancia de X a D?"
+          },
+          "options": {
+            "en": [
+              "5 via Z",
+              "6 via Y",
+              "1 via Z",
+              "4 via Z"
+            ],
+            "es": [
+              "5 vía Z",
+              "6 vía Y",
+              "1 vía Z",
+              "4 vía Z"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Bellman-Ford: min(1 + 5, 4 + 1) = 5, through Z.",
+            "es": "Bellman-Ford: min(1 + 5, 4 + 1) = 5, a través de Z."
+          }
+        },
+        {
+          "question": {
+            "en": "What does poisoned reverse do?",
+            "es": "¿Qué hace el reverso envenenado?"
+          },
+          "options": {
+            "en": [
+              "Encrypts routing updates",
+              "Advertises an infinite distance back to the neighbour a router uses to reach that destination",
+              "Deletes routes older than 30 seconds",
+              "Floods link-state advertisements"
+            ],
+            "es": [
+              "Cifra las actualizaciones de enrutamiento",
+              "Anuncia una distancia infinita al vecino que el router usa para llegar a ese destino",
+              "Borra las rutas de más de 30 segundos",
+              "Inunda anuncios de estado de enlace"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If Z reaches X through Y, Z tells Y \"my distance to X is infinite\", so Y never tries to route back through Z, breaking two-router loops.",
+            "es": "Si Z llega a X a través de Y, Z le dice a Y \"mi distancia a X es infinita\", así que Y nunca intenta volver a enrutar por Z, lo que rompe los bucles de dos routers."
+          }
+        },
+        {
+          "question": {
+            "en": "With an OSPF reference bandwidth of 1000 Mbps, what is the cost of a 100 Mbps link?",
+            "es": "Con un ancho de banda de referencia de OSPF de 1000 Mbps, ¿cuál es el costo de un enlace de 100 Mbps?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "10",
+              "100",
+              "1000"
+            ],
+            "es": [
+              "1",
+              "10",
+              "100",
+              "1000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Cost = reference / bandwidth = 1000 / 100 = 10. Faster links get lower costs, with a minimum of 1.",
+            "es": "Costo = referencia / ancho de banda = 1000 / 100 = 10. Los enlaces más rápidos tienen costos menores, con un mínimo de 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does each OSPF LSA carry a sequence number?",
+            "es": "¿Por qué cada LSA de OSPF lleva un número de secuencia?"
+          },
+          "options": {
+            "en": [
+              "To encrypt it",
+              "So routers keep only the newest version and stop re-flooding copies they already have",
+              "To count hops",
+              "To pick the designated router"
+            ],
+            "es": [
+              "Para cifrarlo",
+              "Para que los routers guarden solo la versión más nueva y dejen de reinundar copias que ya tienen",
+              "Para contar saltos",
+              "Para elegir al router designado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A router passes an LSA on only if it is newer than its stored copy. That ends the flood and guarantees everyone converges on the latest map.",
+            "es": "Un router reenvía un LSA solo si es más nuevo que su copia guardada. Eso termina la inundación y garantiza que todos converjan en el mapa más reciente."
+          }
+        },
+        {
+          "question": {
+            "en": "How does BGP prevent routing loops between ASes?",
+            "es": "¿Cómo evita BGP los bucles de enrutamiento entre AS?"
+          },
+          "options": {
+            "en": [
+              "With a TTL on every route",
+              "An AS rejects any route whose AS path already contains its own AS number",
+              "By running Dijkstra on the whole internet",
+              "Routers ask a central registry"
+            ],
+            "es": [
+              "Con un TTL en cada ruta",
+              "Un AS rechaza cualquier ruta cuyo AS path ya contenga su propio número de AS",
+              "Ejecutando Dijkstra sobre toda internet",
+              "Los routers consultan un registro central"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The AS path is the list of ASes a route has crossed. Seeing yourself in it means the route would loop.",
+            "es": "El AS path es la lista de AS que atravesó una ruta. Verte en ella significa que la ruta formaría un bucle."
+          }
+        },
+        {
+          "question": {
+            "en": "Under the Gao-Rexford rules, a route learned from a peer may be exported to whom?",
+            "es": "Según las reglas de Gao-Rexford, ¿a quién se puede exportar una ruta aprendida de un par?"
+          },
+          "options": {
+            "en": [
+              "Everyone",
+              "Only customers",
+              "Only providers",
+              "Only other peers"
+            ],
+            "es": [
+              "A todos",
+              "Solo a clientes",
+              "Solo a proveedores",
+              "Solo a otros pares"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Carrying a peer's traffic to a provider or another peer would cost money and earn nothing. Customer routes go to everyone; peer and provider routes go only to customers.",
+            "es": "Llevar el tráfico de un par hacia un proveedor u otro par costaría dinero sin ganar nada. Las rutas de clientes van a todos; las de pares y proveedores solo a clientes."
+          }
+        },
+        {
+          "question": {
+            "en": "What does SLAAC with EUI-64 do to the MAC `3c:22:fb:12:34:56` to make an interface identifier?",
+            "es": "¿Qué le hace SLAAC con EUI-64 a la MAC `3c:22:fb:12:34:56` para formar un identificador de interfaz?"
+          },
+          "options": {
+            "en": [
+              "Hashes it with SHA-256",
+              "Flips the universal/local bit and inserts `ff:fe` in the middle: `3e22:fbff:fe12:3456`",
+              "Appends it to the prefix unchanged",
+              "Uses only the last 4 bytes"
+            ],
+            "es": [
+              "Le aplica SHA-256",
+              "Invierte el bit universal/local e inserta `ff:fe` en el medio: `3e22:fbff:fe12:3456`",
+              "La agrega al prefijo sin cambios",
+              "Usa solo los últimos 4 bytes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`3c` becomes `3e` when bit 1 is flipped, and `ff:fe` pads the 48-bit MAC to 64 bits. Many systems now use random identifiers instead for privacy.",
+            "es": "`3c` se convierte en `3e` al invertir el bit 1, y `ff:fe` completa la MAC de 48 bits hasta 64 bits. Muchos sistemas ahora usan identificadores aleatorios por privacidad."
+          }
+        },
+        {
+          "question": {
+            "en": "An IPv6 router receives a 1500-byte packet for a link with a 1280-byte MTU. What happens?",
+            "es": "Un router IPv6 recibe un paquete de 1500 bytes para un enlace con MTU de 1280 bytes. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It fragments the packet",
+              "It drops it and sends an ICMPv6 \"Packet Too Big\" with MTU 1280 to the sender",
+              "It truncates the payload",
+              "It forwards it anyway"
+            ],
+            "es": [
+              "Fragmenta el paquete",
+              "Lo descarta y le envía al emisor un ICMPv6 \"Packet Too Big\" con MTU 1280",
+              "Recorta la carga",
+              "Lo reenvía de todos modos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "IPv6 routers never fragment. The sender learns the path MTU and sends smaller packets (or fragments them itself with an extension header).",
+            "es": "Los routers IPv6 nunca fragmentan. El emisor aprende el MTU de la ruta y envía paquetes más pequeños (o los fragmenta él mismo con un encabezado de extensión)."
+          }
+        }
+      ]
+    },
+    "net-tcp-congestion": {
+      "minutes": 125,
+      "prerequisites": [
+        "net-transport",
+        "net-routing"
+      ],
+      "whyItMatters": {
+        "en": "Transport: TCP and UDP introduced the handshake, ACKs, a lost segment and one run of slow start. This module answers the questions that come next in a university course and in real performance work: why a 1 Gbps link can give you 5 Mbps, how TCP decides how long to wait before resending, why two downloads end up sharing a link fairly, and why Google, Cloudflare and every major browser moved to CUBIC, BBR and QUIC. These ideas explain slow file transfers across continents, laggy video calls on a busy home connection and the design of HTTP/3, and they are favourite topics in systems and backend interviews. Every algorithm here runs as a small deterministic simulation you can change and rerun.",
+        "es": "Transporte: TCP y UDP presentó el saludo, los ACK, un segmento perdido y una ejecución del arranque lento. Este módulo responde las preguntas que siguen en un curso universitario y en el trabajo real de rendimiento: por qué un enlace de 1 Gbps puede darte 5 Mbps, cómo decide TCP cuánto esperar antes de reenviar, por qué dos descargas terminan compartiendo un enlace con justicia, y por qué Google, Cloudflare y todos los navegadores importantes pasaron a CUBIC, BBR y QUIC. Estas ideas explican las transferencias lentas entre continentes, las videollamadas que se traban en una conexión doméstica ocupada y el diseño de HTTP/3, y son temas favoritos en entrevistas de sistemas y backend. Cada algoritmo corre aquí como una pequeña simulación determinista que puedes cambiar y volver a ejecutar."
+      },
+      "objectives": {
+        "en": [
+          "Compare Go-Back-N and Selective Repeat on the same losses, and explain why Selective Repeat's window is limited to half the sequence space.",
+          "Compute the bandwidth-delay product and the throughput limit window / RTT, choose a window scale shift, and explain zero windows and persist probes.",
+          "Apply the RFC 6298 formulas for SRTT, RTTVAR and RTO, and explain Karn's algorithm and exponential backoff.",
+          "Show why AIMD converges to a fair share while AIAD does not, and use the Mathis formula to explain Reno's RTT unfairness.",
+          "Describe how CUBIC, BBR and QUIC differ from Reno: time-based growth, model-based pacing, a combined handshake, streams and connection migration."
+        ],
+        "es": [
+          "Comparar Go-Back-N y Repetición Selectiva con las mismas pérdidas, y explicar por qué la ventana de Repetición Selectiva se limita a la mitad del espacio de secuencia.",
+          "Calcular el producto ancho de banda por retardo y el límite de rendimiento ventana / RTT, elegir un desplazamiento de escala de ventana, y explicar las ventanas cero y las sondas de persistencia.",
+          "Aplicar las fórmulas de RFC 6298 para SRTT, RTTVAR y RTO, y explicar el algoritmo de Karn y el retroceso exponencial.",
+          "Mostrar por qué AIMD converge a un reparto justo y AIAD no, y usar la fórmula de Mathis para explicar la injusticia de Reno según el RTT.",
+          "Describir en qué se diferencian CUBIC, BBR y QUIC de Reno: crecimiento basado en el tiempo, envío regulado por un modelo, un saludo combinado, flujos y migración de conexión."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "TCP sequence numbers, ACKs, cwnd and slow start (Transport: TCP and UDP)",
+          "Bits per second versus bytes, and milliseconds versus seconds",
+          "Python loops, classes and f-string formatting"
+        ],
+        "es": [
+          "Números de secuencia, ACK, cwnd y arranque lento de TCP (Transporte: TCP y UDP)",
+          "Bits por segundo frente a bytes, y milisegundos frente a segundos",
+          "Ciclos, clases y formato con f-strings en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Pipelining keeps many packets in flight. Go-Back-N resends everything after a loss; Selective Repeat resends only what was lost but needs per-packet ACKs and a window of at most half the sequence space.",
+          "Throughput is at most window / RTT. Filling a link needs a window of at least bandwidth x delay, which is why TCP added window scaling.",
+          "TCP sets its timeout from a smoothed RTT plus four times its variation, ignores samples from retransmissions (Karn) and doubles the timeout after each expiry.",
+          "Additive increase, multiplicative decrease makes competing flows converge to equal shares; Reno's throughput falls with RTT and with the square root of the loss rate.",
+          "CUBIC grows the window as a cubic function of time since the last loss, BBR paces at measured bandwidth to keep queues short, and QUIC moves reliable streams into user space over UDP."
+        ],
+        "es": [
+          "La canalización mantiene muchos paquetes en vuelo. Go-Back-N reenvía todo después de una pérdida; Repetición Selectiva reenvía solo lo perdido pero necesita ACK por paquete y una ventana de como máximo la mitad del espacio de secuencia.",
+          "El rendimiento es como máximo ventana / RTT. Llenar un enlace necesita una ventana de al menos ancho de banda x retardo, por eso TCP agregó el escalado de ventana.",
+          "TCP fija su vencimiento a partir de un RTT suavizado más cuatro veces su variación, ignora las muestras de retransmisiones (Karn) y duplica el vencimiento tras cada expiración.",
+          "El aumento aditivo con disminución multiplicativa hace que los flujos que compiten converjan a partes iguales; el rendimiento de Reno baja con el RTT y con la raíz cuadrada de la tasa de pérdida.",
+          "CUBIC hace crecer la ventana como una función cúbica del tiempo desde la última pérdida, BBR regula el envío según el ancho de banda medido para mantener colas cortas, y QUIC lleva los flujos confiables al espacio de usuario sobre UDP."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Blaming bandwidth for a slow long-distance transfer: with a small window the limit is window / RTT, and a faster link changes nothing.",
+          "Setting a fixed, short retransmission timeout: on a path whose RTT varies it fires too early, resends data that was not lost and makes congestion worse.",
+          "Thinking bigger router buffers always help: buffers that stay full add delay to every packet (bufferbloat) without adding throughput.",
+          "Assuming QUIC is \"just UDP\": it is fully reliable and congestion-controlled, it simply implements those features above UDP and encrypts almost everything."
+        ],
+        "es": [
+          "Culpar al ancho de banda de una transferencia lenta a larga distancia: con una ventana pequeña el límite es ventana / RTT, y un enlace más rápido no cambia nada.",
+          "Fijar un vencimiento de retransmisión corto y fijo: en una ruta cuyo RTT varía se dispara antes de tiempo, reenvía datos que no se perdieron y empeora la congestión.",
+          "Creer que buffers más grandes en los routers siempre ayudan: los buffers que permanecen llenos agregan retardo a cada paquete (bufferbloat) sin agregar rendimiento.",
+          "Suponer que QUIC es \"solo UDP\": es totalmente confiable y tiene control de congestión, simplemente implementa esas funciones encima de UDP y cifra casi todo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change `LOST` in the Go-Back-N example so that packet 0 is lost twice, predict both transmission counts, then run it.",
+          "Core: write `needed_window(mbps, rtt_ms)` and print the bandwidth-delay product and the window scale shift for a 100 Mbps link at 10, 50 and 200 ms.",
+          "Core: feed the RTO estimator 30 samples that alternate between 50 and 150 ms and explain why the RTO ends up far above the 100 ms average.",
+          "Core: give the AIMD example a third flow that starts at 0 and print when Jain's fairness index first exceeds 0.99.",
+          "Stretch: add a CUBIC mode to the main simulation using the window formula and compare segments delivered and average RTT with Reno over 80 round trips."
+        ],
+        "es": [
+          "Calentamiento: cambia `LOST` en el ejemplo de Go-Back-N para que el paquete 0 se pierda dos veces, predice ambos conteos de transmisiones y luego ejecútalo.",
+          "Núcleo: escribe `needed_window(mbps, rtt_ms)` e imprime el producto ancho de banda por retardo y el desplazamiento de escala de ventana para un enlace de 100 Mbps a 10, 50 y 200 ms.",
+          "Núcleo: dale al estimador de RTO 30 muestras que alternen entre 50 y 150 ms y explica por qué el RTO termina muy por encima del promedio de 100 ms.",
+          "Núcleo: agrega al ejemplo de AIMD un tercer flujo que empiece en 0 e imprime cuándo el índice de justicia de Jain supera por primera vez 0.99.",
+          "Reto: agrega un modo CUBIC a la simulación principal usando la fórmula de la ventana y compara los segmentos entregados y el RTT promedio con Reno durante 80 viajes de ida y vuelta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A file transfer between Lima and Tokyo (RTT 200 ms) never goes above about 2.6 Mbps on a 1 Gbps line. What is the likely cause, and what fixes it?",
+          "Why does TCP set RTO = SRTT + 4 x RTTVAR instead of simply waiting for, say, twice the average RTT?",
+          "Two Reno flows share a bottleneck, one with a 20 ms RTT and one with 100 ms. Which gets more throughput, and why?",
+          "Name two problems of TCP that QUIC solves and explain how it solves each one."
+        ],
+        "es": [
+          "Una transferencia de archivos entre Lima y Tokio (RTT de 200 ms) nunca supera unos 2.6 Mbps en una línea de 1 Gbps. ¿Cuál es la causa probable y qué la soluciona?",
+          "¿Por qué TCP fija RTO = SRTT + 4 x RTTVAR en lugar de simplemente esperar, por ejemplo, el doble del RTT promedio?",
+          "Dos flujos Reno comparten un cuello de botella, uno con RTT de 20 ms y otro de 100 ms. ¿Cuál obtiene más rendimiento y por qué?",
+          "Nombra dos problemas de TCP que resuelve QUIC y explica cómo resuelve cada uno."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Go-Back-N and Selective Repeat",
+            "es": "Go-Back-N y Repetición Selectiva"
+          },
+          "definition": {
+            "en": "Two sliding-window protocols that keep up to N packets unacknowledged. Go-Back-N's receiver accepts only in-order packets and sends cumulative ACKs, so a loss makes the sender resend the whole window from the lost packet. Selective Repeat buffers out-of-order packets, acknowledges each one and resends only the lost ones, which requires a window no larger than half the sequence number space.",
+            "es": "Dos protocolos de ventana deslizante que mantienen hasta N paquetes sin confirmar. El receptor de Go-Back-N solo acepta paquetes en orden y envía ACK acumulativos, así que una pérdida obliga al emisor a reenviar toda la ventana desde el paquete perdido. Repetición Selectiva guarda los paquetes fuera de orden, confirma cada uno y reenvía solo los perdidos, lo que exige una ventana no mayor que la mitad del espacio de números de secuencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Flow Control and Window Scaling",
+            "es": "Control de flujo y escalado de ventana"
+          },
+          "definition": {
+            "en": "Flow control keeps a fast sender from overflowing a slow receiver: every ACK advertises the receiver's free buffer space (rwnd), and a zero window pauses the sender, which then sends small persist probes. Because throughput is at most window / RTT, the window scale option (RFC 7323) multiplies the 16-bit window field by 2^shift so windows can reach about 1 GB.",
+            "es": "El control de flujo evita que un emisor rápido desborde a un receptor lento: cada ACK anuncia el espacio libre del buffer del receptor (rwnd), y una ventana cero pausa al emisor, que entonces envía pequeñas sondas de persistencia. Como el rendimiento es como máximo ventana / RTT, la opción de escala de ventana (RFC 7323) multiplica el campo de ventana de 16 bits por 2^desplazamiento para que las ventanas lleguen a cerca de 1 GB."
+          }
+        },
+        {
+          "term": {
+            "en": "RTT Estimation and Timeouts",
+            "es": "Estimación del RTT y vencimientos"
+          },
+          "definition": {
+            "en": "TCP keeps a smoothed RTT (SRTT = 7/8 SRTT + 1/8 sample) and a mean deviation (RTTVAR = 3/4 RTTVAR + 1/4 |SRTT - sample|) and sets the retransmission timeout RTO = SRTT + 4 RTTVAR (RFC 6298). Karn's algorithm ignores RTT samples from retransmitted segments, and each timeout doubles the RTO (exponential backoff).",
+            "es": "TCP mantiene un RTT suavizado (SRTT = 7/8 SRTT + 1/8 muestra) y una desviación media (RTTVAR = 3/4 RTTVAR + 1/4 |SRTT - muestra|) y fija el vencimiento de retransmisión RTO = SRTT + 4 RTTVAR (RFC 6298). El algoritmo de Karn ignora las muestras de RTT de segmentos retransmitidos, y cada vencimiento duplica el RTO (retroceso exponencial)."
+          }
+        },
+        {
+          "term": {
+            "en": "AIMD and Fairness",
+            "es": "AIMD y justicia"
+          },
+          "definition": {
+            "en": "Additive increase, multiplicative decrease: grow the congestion window by about one segment per RTT and cut it in half on loss. Repeated halving shrinks the difference between competing flows, so they converge to equal shares of a bottleneck. Reno's average throughput is roughly (MSS / RTT) x 1.22 / sqrt(loss rate), so flows with longer RTTs get less.",
+            "es": "Aumento aditivo, disminución multiplicativa: hacer crecer la ventana de congestión en cerca de un segmento por RTT y cortarla a la mitad ante una pérdida. Las reducciones a la mitad repetidas achican la diferencia entre flujos que compiten, así que convergen a partes iguales de un cuello de botella. El rendimiento promedio de Reno es aproximadamente (MSS / RTT) x 1.22 / raíz(tasa de pérdida), así que los flujos con RTT más largo obtienen menos."
+          }
+        },
+        {
+          "term": {
+            "en": "CUBIC, BBR and QUIC",
+            "es": "CUBIC, BBR y QUIC"
+          },
+          "definition": {
+            "en": "CUBIC (Linux's default) sets the window to C(t - K)^3 + W_max, growing by time since the last loss rather than per RTT. BBR estimates the bottleneck bandwidth and minimum RTT and paces packets to keep about one bandwidth-delay product in flight. QUIC is a transport over UDP that combines its handshake with TLS 1.3, carries independent streams and identifies connections by ID so they survive address changes.",
+            "es": "CUBIC (el predeterminado de Linux) fija la ventana en C(t - K)^3 + W_max, creciendo según el tiempo desde la última pérdida en lugar de por RTT. BBR estima el ancho de banda del cuello de botella y el RTT mínimo y regula los paquetes para mantener cerca de un producto ancho de banda por retardo en vuelo. QUIC es un transporte sobre UDP que combina su saludo con TLS 1.3, lleva flujos independientes e identifica las conexiones por un ID para que sobrevivan a cambios de dirección."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Computer Networks: A Systems Approach, Chapter 6: Congestion Control (free online)",
+            "es": "Computer Networks: A Systems Approach, capítulo 6: control de congestión (gratis en línea)"
+          },
+          "url": "https://book.systemsapproach.org/congestion.html"
+        },
+        {
+          "label": {
+            "en": "RFC 6298: Computing TCP's Retransmission Timer",
+            "es": "RFC 6298: cálculo del temporizador de retransmisión de TCP"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc6298.html"
+        },
+        {
+          "label": {
+            "en": "RFC 9438: CUBIC for Fast and Long-Distance Networks",
+            "es": "RFC 9438: CUBIC para redes rápidas y de larga distancia"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc9438.html"
+        },
+        {
+          "label": {
+            "en": "RFC 9000: QUIC, a UDP-Based Multiplexed and Secure Transport",
+            "es": "RFC 9000: QUIC, un transporte multiplexado y seguro basado en UDP"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc9000.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With Go-Back-N and a window of 4, packet 2 of packets 0-3 is lost. What does the sender resend?",
+            "es": "Con Go-Back-N y una ventana de 4, se pierde el paquete 2 de los paquetes 0 a 3. ¿Qué reenvía el emisor?"
+          },
+          "options": {
+            "en": [
+              "Only packet 2",
+              "Packets 2 and 3 (and continues from there)",
+              "Packets 0 to 3",
+              "Nothing; the receiver fixes it"
+            ],
+            "es": [
+              "Solo el paquete 2",
+              "Los paquetes 2 y 3 (y sigue desde ahí)",
+              "Los paquetes 0 a 3",
+              "Nada; el receptor lo arregla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The receiver discarded packet 3 because it was out of order, so the sender goes back to the first unacknowledged packet and resends from there.",
+            "es": "El receptor descartó el paquete 3 porque llegó fuera de orden, así que el emisor vuelve al primer paquete sin confirmar y reenvía desde ahí."
+          }
+        },
+        {
+          "question": {
+            "en": "With 3-bit sequence numbers (0-7), what is the largest safe Selective Repeat window?",
+            "es": "Con números de secuencia de 3 bits (0 a 7), ¿cuál es la ventana de Repetición Selectiva más grande que es segura?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "4",
+              "7",
+              "8"
+            ],
+            "es": [
+              "2",
+              "4",
+              "7",
+              "8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The window must be at most half the sequence space, 8 / 2 = 4; otherwise a retransmitted old packet can be mistaken for a new one.",
+            "es": "La ventana debe ser como máximo la mitad del espacio de secuencia, 8 / 2 = 4; si no, un paquete viejo retransmitido se puede confundir con uno nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "A connection has a 64 KB window and a 100 ms RTT. About how fast can it go?",
+            "es": "Una conexión tiene una ventana de 64 KB y un RTT de 100 ms. ¿Más o menos qué tan rápido puede ir?"
+          },
+          "options": {
+            "en": [
+              "64 Mbps",
+              "5.2 Mbps",
+              "640 Mbps",
+              "As fast as the link allows"
+            ],
+            "es": [
+              "64 Mbps",
+              "5.2 Mbps",
+              "640 Mbps",
+              "Tan rápido como permita el enlace"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "65,535 bytes x 8 / 0.1 s is about 5.2 Mbps: at most one window per round trip, whatever the link speed.",
+            "es": "65,535 bytes x 8 / 0.1 s es cerca de 5.2 Mbps: como máximo una ventana por viaje de ida y vuelta, sin importar la velocidad del enlace."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens when the receiver advertises a window of 0?",
+            "es": "¿Qué pasa cuando el receptor anuncia una ventana de 0?"
+          },
+          "options": {
+            "en": [
+              "The connection closes",
+              "The sender stops sending data and periodically sends small window probes",
+              "The sender doubles its rate",
+              "The receiver drops all buffered data"
+            ],
+            "es": [
+              "La conexión se cierra",
+              "El emisor deja de enviar datos y envía periódicamente pequeñas sondas de ventana",
+              "El emisor duplica su velocidad",
+              "El receptor descarta todos los datos guardados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The persist timer makes the sender probe so it learns when the window reopens, even if the receiver's window update is lost.",
+            "es": "El temporizador de persistencia hace que el emisor sondee para saber cuándo se reabre la ventana, aunque se pierda la actualización de ventana del receptor."
+          }
+        },
+        {
+          "question": {
+            "en": "SRTT is 100 ms and RTTVAR is 20 ms. What RTO does RFC 6298 give (ignoring the minimum)?",
+            "es": "SRTT es 100 ms y RTTVAR es 20 ms. ¿Qué RTO da RFC 6298 (ignorando el mínimo)?"
+          },
+          "options": {
+            "en": [
+              "120 ms",
+              "140 ms",
+              "180 ms",
+              "200 ms"
+            ],
+            "es": [
+              "120 ms",
+              "140 ms",
+              "180 ms",
+              "200 ms"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "RTO = SRTT + 4 x RTTVAR = 100 + 80 = 180 ms.",
+            "es": "RTO = SRTT + 4 x RTTVAR = 100 + 80 = 180 ms."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Karn's algorithm say?",
+            "es": "¿Qué dice el algoritmo de Karn?"
+          },
+          "options": {
+            "en": [
+              "Double cwnd every RTT",
+              "Do not use RTT samples from retransmitted segments",
+              "Send three duplicate ACKs on loss",
+              "Use a fixed 1-second timeout"
+            ],
+            "es": [
+              "Duplicar cwnd en cada RTT",
+              "No usar muestras de RTT de segmentos retransmitidos",
+              "Enviar tres ACK duplicados ante una pérdida",
+              "Usar un vencimiento fijo de 1 segundo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When a segment was sent twice, the ACK could belong to either copy, so the measured time is ambiguous and is skipped.",
+            "es": "Cuando un segmento se envió dos veces, el ACK podría pertenecer a cualquiera de las copias, así que el tiempo medido es ambiguo y se descarta."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does AIMD converge to fairness when AIAD does not?",
+            "es": "¿Por qué AIMD converge a la justicia y AIAD no?"
+          },
+          "options": {
+            "en": [
+              "AIMD uses bigger increases",
+              "Halving both rates halves the gap between them, while adding or subtracting the same amount leaves the gap unchanged",
+              "AIAD has no losses",
+              "AIMD measures RTT"
+            ],
+            "es": [
+              "AIMD usa aumentos más grandes",
+              "Reducir a la mitad ambas tasas reduce a la mitad la diferencia entre ellas, mientras que sumar o restar lo mismo deja la diferencia igual",
+              "AIAD no tiene pérdidas",
+              "AIMD mide el RTT"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Additive steps move both flows in parallel; only the multiplicative cut shrinks the difference, so repeated cycles drive the flows toward equal shares.",
+            "es": "Los pasos aditivos mueven ambos flujos en paralelo; solo el corte multiplicativo achica la diferencia, así que los ciclos repetidos llevan los flujos hacia partes iguales."
+          }
+        },
+        {
+          "question": {
+            "en": "Which QUIC feature lets a download continue when a phone moves from Wi-Fi to mobile data?",
+            "es": "¿Qué función de QUIC permite que una descarga continúe cuando un teléfono pasa de Wi-Fi a datos móviles?"
+          },
+          "options": {
+            "en": [
+              "0-RTT resumption",
+              "Connection IDs that do not depend on the IP address and port",
+              "HPACK",
+              "Selective ACKs"
+            ],
+            "es": [
+              "La reanudación 0-RTT",
+              "Los ID de conexión que no dependen de la dirección IP ni del puerto",
+              "HPACK",
+              "Los ACK selectivos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "TCP identifies a connection by its 4-tuple, which changes with the network. QUIC packets carry a connection ID, so the server recognises the connection at the new address.",
+            "es": "TCP identifica una conexión por su tupla de cuatro valores, que cambia con la red. Los paquetes QUIC llevan un ID de conexión, así que el servidor reconoce la conexión en la nueva dirección."
+          }
+        }
+      ]
+    },
+    "net-sockets-apps": {
+      "minutes": 130,
+      "prerequisites": [
+        "net-web",
+        "net-tcp-congestion"
+      ],
+      "whyItMatters": {
+        "en": "This is where the course comes back to the programs you write. Every backend, game server, chat app and database client sits on a socket, and the most common networking bugs in real code are framing bugs: assuming one `recv()` returns one message. Above that, DNS, HTTP/2, HTTP/3 and CDNs decide how fast a website feels for users on another continent, and percentiles, queueing and Little's law are how engineers reason about that speed. This module opens each of those layers at the byte level, the way a university networks course does in its application chapter and socket programming assignments, and ends with a small key-value server and its clients sharing one event loop, the same design that powers Node.js, nginx, Redis and Python's asyncio. Real sockets are not available in the browser, so the network is simulated, but the protocol code is exactly what you would put on a real socket.",
+        "es": "Aquí el curso vuelve a los programas que escribes. Todo backend, servidor de juegos, app de chat y cliente de base de datos se apoya en un socket, y los errores de red más comunes en el código real son errores de delimitación: suponer que un `recv()` devuelve un mensaje. Por encima de eso, DNS, HTTP/2, HTTP/3 y las CDN deciden qué tan rápido se siente un sitio para usuarios en otro continente, y los percentiles, las colas y la ley de Little son la forma en que los ingenieros razonan sobre esa velocidad. Este módulo abre cada una de esas capas a nivel de bytes, como lo hace un curso universitario de redes en su capítulo de aplicaciones y en sus tareas de programación con sockets, y termina con un pequeño servidor clave-valor y sus clientes compartiendo un ciclo de eventos, el mismo diseño que impulsa Node.js, nginx, Redis y asyncio de Python. Los sockets reales no están disponibles en el navegador, así que la red se simula, pero el código del protocolo es exactamente el que pondrías sobre un socket real."
+      },
+      "objectives": {
+        "en": [
+          "Explain why TCP is a byte stream and implement length-prefix and delimiter framing that survive messages split or merged in transit.",
+          "Build a DNS query and parse a response at the byte level, including name compression pointers, TTLs and NXDOMAIN.",
+          "Encode and decode HTTP/2 frame headers, explain HPACK and stream multiplexing, and show how HTTP/3 over QUIC removes TCP head-of-line blocking.",
+          "Model a CDN edge: nearest point of presence, Cache-Control freshness, ETag revalidation, LRU hit ratios and consistent hashing.",
+          "Estimate page-load time, queueing delay and percentiles, apply Little's law, and build a multi-client server on an event loop."
+        ],
+        "es": [
+          "Explicar por qué TCP es un flujo de bytes e implementar delimitación por prefijo de longitud y por separador que resista mensajes partidos o unidos en el camino.",
+          "Construir una consulta DNS y analizar una respuesta a nivel de bytes, incluidos los punteros de compresión de nombres, los TTL y NXDOMAIN.",
+          "Codificar y decodificar encabezados de trama de HTTP/2, explicar HPACK y la multiplexación de flujos, y mostrar cómo HTTP/3 sobre QUIC elimina el bloqueo de cabeza de línea de TCP.",
+          "Modelar un nodo de CDN: el punto de presencia más cercano, la vigencia según Cache-Control, la revalidación con ETag, las tasas de acierto de LRU y el hash consistente.",
+          "Estimar el tiempo de carga de una página, el retardo de cola y los percentiles, aplicar la ley de Little y construir un servidor de varios clientes sobre un ciclo de eventos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "DNS, HTTP and TLS basics (The Web and Its Protocols)",
+          "TCP windows, QUIC and congestion control (TCP in Depth)",
+          "Python `struct`, `json`, bytes and classes"
+        ],
+        "es": [
+          "Bases de DNS, HTTP y TLS (La web y sus protocolos)",
+          "Ventanas de TCP, QUIC y control de congestión (TCP a fondo)",
+          "`struct`, `json`, bytes y clases de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "TCP delivers bytes, not messages: one send can arrive in pieces and several can arrive together. Always frame (length prefix or delimiter) and loop until a whole message is buffered.",
+          "A DNS message is a 12-byte header plus questions and resource records; names are length-prefixed labels, and 2-byte pointers compress repeated names.",
+          "HTTP/2 multiplexes binary frames from many streams on one TCP connection and compresses headers with HPACK; HTTP/3 does the same over QUIC so a lost packet delays only its own stream.",
+          "CDNs cut latency by serving from nearby edges; Cache-Control decides how long a copy is fresh, ETags make revalidation cheap, and consistent hashing spreads objects across servers.",
+          "Performance is about tails: queueing delay explodes near full load, Little's law links load, delay and backlog, and p99 latency matters more than the mean when a page makes many calls."
+        ],
+        "es": [
+          "TCP entrega bytes, no mensajes: un envío puede llegar en pedazos y varios pueden llegar juntos. Siempre delimita (prefijo de longitud o separador) y repite hasta tener un mensaje completo en el buffer.",
+          "Un mensaje DNS es un encabezado de 12 bytes más preguntas y registros de recursos; los nombres son etiquetas con prefijo de longitud, y punteros de 2 bytes comprimen los nombres repetidos.",
+          "HTTP/2 multiplexa tramas binarias de muchos flujos en una conexión TCP y comprime los encabezados con HPACK; HTTP/3 hace lo mismo sobre QUIC para que un paquete perdido retrase solo su propio flujo.",
+          "Las CDN reducen la latencia sirviendo desde nodos cercanos; Cache-Control decide cuánto tiempo una copia está vigente, los ETag abaratan la revalidación y el hash consistente reparte los objetos entre servidores.",
+          "El rendimiento se trata de las colas de la distribución: el retardo de cola se dispara cerca de la carga completa, la ley de Little relaciona carga, retardo y acumulación, y la latencia p99 importa más que la media cuando una página hace muchas llamadas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Calling `recv()` once and treating the result as a complete message: it works on localhost in testing and breaks in production on slow or busy networks.",
+          "Using `send()` instead of `sendall()`: `send` may write only part of the buffer and return how much it sent.",
+          "Setting long `max-age` values on files whose names do not change: users keep the stale version until it expires. Put a content hash in the file name instead.",
+          "Reporting only average latency: a 2% tail of very slow requests barely moves the mean but is felt by most users of a page that makes many requests."
+        ],
+        "es": [
+          "Llamar a `recv()` una sola vez y tratar el resultado como un mensaje completo: funciona en localhost durante las pruebas y falla en producción en redes lentas u ocupadas.",
+          "Usar `send()` en lugar de `sendall()`: `send` puede escribir solo una parte del buffer y devolver cuánto envió.",
+          "Poner valores largos de `max-age` a archivos cuyo nombre no cambia: los usuarios conservan la versión vieja hasta que vence. Pon en cambio un hash del contenido en el nombre del archivo.",
+          "Informar solo la latencia promedio: una cola del 2% de peticiones muy lentas casi no mueve la media, pero la sienten la mayoría de los usuarios de una página que hace muchas peticiones."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the framing example, change the chunk sizes to `[1] * 100` (one byte at a time) and confirm the length-prefixed reader still returns both messages.",
+          "Core: extend the DNS parser to print `AAAA` records (16-byte addresses, shown with `ipaddress.IPv6Address`) and build a response that contains one.",
+          "Core: in the HTTP/2 example, add a `SETTINGS` frame on stream 0 at the start of the connection and a `RST_STREAM` (type 3) that cancels stream 5.",
+          "Core: add `stale-while-revalidate=30` support to the CDN example: serve the stale copy immediately for 30 seconds after expiry while noting a background revalidation.",
+          "Stretch: add a `\"incr\"` operation and a per-connection request counter to the key-value server, then run the same server code with real sockets on your own machine using `selectors`."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de delimitación, cambia los tamaños de los pedazos a `[1] * 100` (un byte por vez) y confirma que el lector con prefijo de longitud sigue devolviendo ambos mensajes.",
+          "Núcleo: amplía el analizador de DNS para imprimir registros `AAAA` (direcciones de 16 bytes, mostradas con `ipaddress.IPv6Address`) y construye una respuesta que contenga uno.",
+          "Núcleo: en el ejemplo de HTTP/2, agrega una trama `SETTINGS` en el flujo 0 al inicio de la conexión y un `RST_STREAM` (tipo 3) que cancele el flujo 5.",
+          "Núcleo: agrega soporte para `stale-while-revalidate=30` al ejemplo de la CDN: entrega la copia vencida de inmediato durante 30 segundos después del vencimiento mientras anotas una revalidación en segundo plano.",
+          "Reto: agrega una operación `\"incr\"` y un contador de peticiones por conexión al servidor clave-valor, y luego ejecuta el mismo código del servidor con sockets reales en tu propia máquina usando `selectors`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A chat client sends two messages quickly and the server prints them as one garbled line. What went wrong, and what is the general fix?",
+          "In a DNS response, what does the two-byte value 0xC00C mean where a name is expected?",
+          "Why can HTTP/2 over TCP be slower than HTTP/1.1 on a lossy mobile network, and how does HTTP/3 fix that?",
+          "A page waits for 20 backend calls in parallel, each with a p99 latency of 300 ms. Roughly what fraction of page loads wait at least 300 ms, and why?"
+        ],
+        "es": [
+          "Un cliente de chat envía dos mensajes rápido y el servidor los imprime como una sola línea revuelta. ¿Qué salió mal y cuál es la solución general?",
+          "En una respuesta DNS, ¿qué significa el valor de dos bytes 0xC00C donde se espera un nombre?",
+          "¿Por qué HTTP/2 sobre TCP puede ser más lento que HTTP/1.1 en una red móvil con pérdidas, y cómo lo arregla HTTP/3?",
+          "Una página espera 20 llamadas al backend en paralelo, cada una con latencia p99 de 300 ms. ¿Más o menos qué fracción de las cargas de página espera al menos 300 ms, y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sockets and Message Framing",
+            "es": "Sockets y delimitación de mensajes"
+          },
+          "definition": {
+            "en": "A socket is the program's handle on a network connection. A TCP socket carries a reliable, ordered byte stream with no message boundaries, so applications frame messages themselves, usually with a fixed-size length prefix or a delimiter such as a newline, and read in a loop until a complete message is buffered.",
+            "es": "Un socket es el punto de acceso del programa a una conexión de red. Un socket TCP lleva un flujo de bytes confiable y ordenado sin límites entre mensajes, así que las aplicaciones delimitan los mensajes por su cuenta, normalmente con un prefijo de longitud de tamaño fijo o un separador como el salto de línea, y leen en un ciclo hasta tener un mensaje completo en el buffer."
+          }
+        },
+        {
+          "term": {
+            "en": "DNS in Depth",
+            "es": "DNS a fondo"
+          },
+          "definition": {
+            "en": "On the wire, a DNS message has a 12-byte header (id, flags, counts) followed by questions and answer, authority and additional records. Names are sequences of length-prefixed labels ending in a zero byte, and a two-byte pointer starting with bits 11 can replace a name already present in the message. Answers carry a TTL, and a NXDOMAIN reply is cached too.",
+            "es": "En el cable, un mensaje DNS tiene un encabezado de 12 bytes (id, banderas, conteos) seguido de preguntas y registros de respuesta, de autoridad y adicionales. Los nombres son secuencias de etiquetas con prefijo de longitud que terminan en un byte cero, y un puntero de dos bytes que empieza con los bits 11 puede reemplazar un nombre que ya aparece en el mensaje. Las respuestas llevan un TTL, y una respuesta NXDOMAIN también se guarda en caché."
+          }
+        },
+        {
+          "term": {
+            "en": "HTTP/2 and HTTP/3",
+            "es": "HTTP/2 y HTTP/3"
+          },
+          "definition": {
+            "en": "HTTP/2 sends requests and responses as binary frames (9-byte header: length, type, flags, stream id) interleaved on numbered streams over one TCP connection, with headers compressed by HPACK. HTTP/3 keeps the same model on QUIC streams, so packet loss on one stream does not block the others and setup takes fewer round trips.",
+            "es": "HTTP/2 envía peticiones y respuestas como tramas binarias (encabezado de 9 bytes: longitud, tipo, banderas, id de flujo) intercaladas en flujos numerados sobre una conexión TCP, con los encabezados comprimidos por HPACK. HTTP/3 conserva el mismo modelo sobre flujos de QUIC, así que la pérdida de paquetes en un flujo no bloquea a los demás y el arranque toma menos viajes de ida y vuelta."
+          }
+        },
+        {
+          "term": {
+            "en": "CDNs and Caching",
+            "es": "CDN y caché"
+          },
+          "definition": {
+            "en": "A content delivery network serves copies of content from edge servers close to users, chosen by anycast routing or DNS. Cache-Control headers (max-age, no-cache, no-store) say how long a copy stays fresh; ETags let a cache revalidate with a conditional request that returns 304 Not Modified. Edges evict with policies such as LRU and spread objects across servers with consistent hashing.",
+            "es": "Una red de distribución de contenido entrega copias del contenido desde servidores de borde cercanos a los usuarios, elegidos por enrutamiento anycast o por DNS. Los encabezados Cache-Control (max-age, no-cache, no-store) dicen cuánto tiempo una copia sigue vigente; los ETag permiten que una caché revalide con una petición condicional que devuelve 304 Not Modified. Los nodos de borde desalojan con políticas como LRU y reparten los objetos entre servidores con hash consistente."
+          }
+        },
+        {
+          "term": {
+            "en": "Measuring Network Performance",
+            "es": "Medir el rendimiento de la red"
+          },
+          "definition": {
+            "en": "Latency is time per request, throughput is work per second. Queueing delay grows sharply as utilization approaches 100% (in the M/M/1 model, 1 / (service rate - arrival rate)). Little's law says the average number in a system equals arrival rate times average time in it. Latency is reported as percentiles (p50, p95, p99) because the slow tail, not the mean, shapes user experience.",
+            "es": "La latencia es el tiempo por petición y el rendimiento es el trabajo por segundo. El retardo de cola crece bruscamente cuando el uso se acerca al 100% (en el modelo M/M/1, 1 / (tasa de servicio - tasa de llegada)). La ley de Little dice que la cantidad promedio en un sistema es la tasa de llegada por el tiempo promedio dentro de él. La latencia se informa con percentiles (p50, p95, p99) porque la cola lenta, no la media, define la experiencia del usuario."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Computer Networks: A Systems Approach, Chapter 9: Applications (free online)",
+            "es": "Computer Networks: A Systems Approach, capítulo 9: aplicaciones (gratis en línea)"
+          },
+          "url": "https://book.systemsapproach.org/applications.html"
+        },
+        {
+          "label": {
+            "en": "RFC 1035: Domain Names, Implementation and Specification",
+            "es": "RFC 1035: nombres de dominio, implementación y especificación"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+        },
+        {
+          "label": {
+            "en": "RFC 9113: HTTP/2",
+            "es": "RFC 9113: HTTP/2"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+        },
+        {
+          "label": {
+            "en": "MDN: HTTP caching",
+            "es": "MDN: caché de HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A client calls `sock.send(a)` and then `sock.send(b)` on a TCP socket. What can the server's first `recv(4096)` return?",
+            "es": "Un cliente llama a `sock.send(a)` y luego a `sock.send(b)` en un socket TCP. ¿Qué puede devolver el primer `recv(4096)` del servidor?"
+          },
+          "options": {
+            "en": [
+              "Exactly `a`, always",
+              "Part of `a`, all of `a`, or `a` followed by some or all of `b`",
+              "Exactly `b`",
+              "`a` and `b` as two separate items"
+            ],
+            "es": [
+              "Exactamente `a`, siempre",
+              "Parte de `a`, todo `a`, o `a` seguido de una parte o todo `b`",
+              "Exactamente `b`",
+              "`a` y `b` como dos elementos separados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "TCP keeps the order of bytes but not the boundaries of sends, so the receiver must frame messages itself.",
+            "es": "TCP conserva el orden de los bytes pero no los límites de los envíos, así que el receptor debe delimitar los mensajes por su cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "Why use `sendall()` rather than `send()` on a TCP socket?",
+            "es": "¿Por qué usar `sendall()` en lugar de `send()` en un socket TCP?"
+          },
+          "options": {
+            "en": [
+              "`sendall` encrypts the data",
+              "`send` may transmit only part of the buffer; `sendall` loops until everything is sent",
+              "`sendall` is faster",
+              "`send` only works for UDP"
+            ],
+            "es": [
+              "`sendall` cifra los datos",
+              "`send` puede transmitir solo una parte del buffer; `sendall` repite hasta enviar todo",
+              "`sendall` es más rápido",
+              "`send` solo funciona con UDP"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`send` returns how many bytes the kernel accepted, which can be fewer than you passed when buffers are full.",
+            "es": "`send` devuelve cuántos bytes aceptó el núcleo, que pueden ser menos de los que pasaste cuando los buffers están llenos."
+          }
+        },
+        {
+          "question": {
+            "en": "How is the name `www.example.com` encoded in a DNS message?",
+            "es": "¿Cómo se codifica el nombre `www.example.com` en un mensaje DNS?"
+          },
+          "options": {
+            "en": [
+              "As the ASCII text with dots and a newline",
+              "`3www7example3com0`: each label preceded by its length, ending with a zero byte",
+              "As a 4-byte hash",
+              "Reversed: `com.example.www`"
+            ],
+            "es": [
+              "Como el texto ASCII con puntos y un salto de línea",
+              "`3www7example3com0`: cada etiqueta precedida por su longitud, terminando con un byte cero",
+              "Como un hash de 4 bytes",
+              "Invertido: `com.example.www`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Length-prefixed labels let parsers skip names quickly and allow dots inside the encoding to be unambiguous; the zero byte is the root.",
+            "es": "Las etiquetas con prefijo de longitud permiten a los analizadores saltar nombres rápido y hacen que la codificación no sea ambigua; el byte cero es la raíz."
+          }
+        },
+        {
+          "question": {
+            "en": "A DNS response has flags `0x8183`. What does it say?",
+            "es": "Una respuesta DNS tiene las banderas `0x8183`. ¿Qué dice?"
+          },
+          "options": {
+            "en": [
+              "Success with recursion",
+              "It is a response, recursion was available, and the name does not exist (NXDOMAIN)",
+              "The server failed",
+              "It is a query, not a response"
+            ],
+            "es": [
+              "Éxito con recursión",
+              "Es una respuesta, la recursión estaba disponible y el nombre no existe (NXDOMAIN)",
+              "El servidor falló",
+              "Es una consulta, no una respuesta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The top bit (QR) marks a response, `0x0100` and `0x0080` are recursion desired and available, and the low 4 bits `3` are the NXDOMAIN response code.",
+            "es": "El bit más alto (QR) marca una respuesta, `0x0100` y `0x0080` son recursión deseada y disponible, y los 4 bits bajos `3` son el código de respuesta NXDOMAIN."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the stream identifier in an HTTP/2 frame header allow?",
+            "es": "¿Qué permite el identificador de flujo en el encabezado de una trama HTTP/2?"
+          },
+          "options": {
+            "en": [
+              "Encryption per frame",
+              "Interleaving frames of many requests and responses on one connection",
+              "Choosing a TCP port",
+              "Retransmitting lost frames"
+            ],
+            "es": [
+              "Cifrado por trama",
+              "Intercalar tramas de muchas peticiones y respuestas en una sola conexión",
+              "Elegir un puerto TCP",
+              "Retransmitir tramas perdidas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each request-response pair is a stream; frames carry the stream id so the receiver can reassemble each one even though they are mixed on the wire.",
+            "es": "Cada par de petición y respuesta es un flujo; las tramas llevan el id de flujo para que el receptor pueda rearmar cada uno aunque viajen mezclados en el cable."
+          }
+        },
+        {
+          "question": {
+            "en": "Which response lets a cache reuse its stored copy after revalidating with `If-None-Match`?",
+            "es": "¿Qué respuesta permite a una caché reutilizar su copia guardada tras revalidar con `If-None-Match`?"
+          },
+          "options": {
+            "en": [
+              "200 OK",
+              "304 Not Modified",
+              "404 Not Found",
+              "301 Moved Permanently"
+            ],
+            "es": [
+              "200 OK",
+              "304 Not Modified",
+              "404 Not Found",
+              "301 Moved Permanently"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "304 means the ETag still matches: the origin sends headers only, and the cache refreshes the copy's freshness without downloading the body again.",
+            "es": "304 significa que el ETag sigue coincidiendo: el origen envía solo encabezados y la caché renueva la vigencia de la copia sin volver a descargar el cuerpo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do CDNs use consistent hashing to assign objects to cache servers?",
+            "es": "¿Por qué las CDN usan hash consistente para asignar objetos a los servidores de caché?"
+          },
+          "options": {
+            "en": [
+              "It encrypts the objects",
+              "Adding or removing a server moves only about 1/n of the objects instead of almost all of them",
+              "It makes hashing faster",
+              "It guarantees every server gets the same requests"
+            ],
+            "es": [
+              "Cifra los objetos",
+              "Agregar o quitar un servidor mueve solo cerca de 1/n de los objetos en lugar de casi todos",
+              "Hace más rápido el hash",
+              "Garantiza que cada servidor reciba las mismas peticiones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With `hash % n`, changing n remaps most keys and empties every cache at once; a hash ring only moves keys next to the new server's points.",
+            "es": "Con `hash % n`, cambiar n reasigna la mayoría de las claves y vacía todas las cachés de golpe; un anillo de hash solo mueve las claves vecinas a los puntos del nuevo servidor."
+          }
+        },
+        {
+          "question": {
+            "en": "A server handles 200 requests per second and each spends 50 ms inside it on average. How many requests are inside at a time, on average?",
+            "es": "Un servidor atiende 200 peticiones por segundo y cada una pasa en promedio 50 ms dentro de él. ¿Cuántas peticiones hay adentro a la vez, en promedio?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "10",
+              "40",
+              "250"
+            ],
+            "es": [
+              "4",
+              "10",
+              "40",
+              "250"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Little's law: L = lambda x W = 200 per second x 0.05 seconds = 10.",
+            "es": "Ley de Little: L = lambda x W = 200 por segundo x 0.05 segundos = 10."
           }
         }
       ]

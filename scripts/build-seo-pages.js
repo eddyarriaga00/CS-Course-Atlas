@@ -288,7 +288,7 @@ const ROUTE_PAGES = [
         route: '/networks',
         filename: 'networks.html',
         title: 'Computer Networks | CS Course Atlas',
-        description: 'Learn how the internet works from packets up: IP addresses, subnets and routing, TCP and UDP, DNS, HTTP and HTTPS, and REST APIs, with every idea simulated in runnable Python.',
+        description: 'Learn how the internet works from packets up: IP addresses, subnets and routing, TCP and UDP, DNS, HTTP and HTTPS, REST APIs, Ethernet, ARP, switches and Wi-Fi, distance-vector, OSPF, BGP and IPv6, TCP flow and congestion control with CUBIC, BBR and QUIC, socket programming, HTTP/2 and HTTP/3, CDNs and network performance, with every idea simulated in runnable Python.',
         heading: 'Computer Networks',
         lead: 'From packets to the web.',
         moduleCategory: 'networks'
