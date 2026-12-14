@@ -220,6 +220,10 @@
   "se-debugging",
   "se-design",
   "se-teamwork",
+  "se-requirements-process",
+  "se-refactoring-quality",
+  "se-architecture",
+  "se-delivery-maintenance",
   "dk-containers",
   "dk-dockerfiles",
   "dk-compose",
@@ -521,6 +525,10 @@
   "se-debugging": "software-engineering",
   "se-design": "software-engineering",
   "se-teamwork": "software-engineering",
+  "se-requirements-process": "software-engineering",
+  "se-refactoring-quality": "software-engineering",
+  "se-architecture": "software-engineering",
+  "se-delivery-maintenance": "software-engineering",
   "dk-containers": "docker",
   "dk-dockerfiles": "docker",
   "dk-compose": "docker",
@@ -3484,6 +3492,74 @@
    "es": {
     "title": "Trabajar en equipo",
     "description": "Cómo los equipos profesionales convierten ideas en software publicado: historias de usuario con criterios de aceptación que se vuelven pruebas, un flujo de ramas y pull requests con mensajes de commit claros y versiones semánticas, listas de revisión de código y comentarios amables y accionables, pipelines de integración continua que se detienen en el primer fallo, y estimación con puntos de historia, velocidad y gráficas de burndown."
+   }
+  },
+  {
+   "id": "se-requirements-process",
+   "title": "Requirements, Process and Planning",
+   "description": "Decide what to build and how to get there: functional and measurable quality requirements with traceability, executable Given/When/Then acceptance tests, waterfall, V-model, spiral and iterative process models, Kanban WIP limits and flow metrics with Little's law next to Scrum burndowns, and estimation under uncertainty with PERT, Monte Carlo forecasts and a risk register.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Functional and Quality Requirements",
+    "Acceptance Tests with Given/When/Then",
+    "Process Models: Waterfall to Iterative",
+    "Kanban, Scrum and Flow Metrics",
+    "Estimation Under Uncertainty and Risk"
+   ],
+   "es": {
+    "title": "Requisitos, procesos y planificación",
+    "description": "Decide qué construir y cómo llegar ahí: requisitos funcionales y de calidad medibles con trazabilidad, pruebas de aceptación ejecutables con Dado/Cuando/Entonces, modelos de proceso en cascada, en V, en espiral e iterativos, límites de WIP de Kanban y métricas de flujo con la ley de Little junto a los burndown de Scrum, y estimación con incertidumbre usando PERT, pronósticos de Monte Carlo y un registro de riesgos."
+   }
+  },
+  {
+   "id": "se-refactoring-quality",
+   "title": "Code Quality and Refactoring in Depth",
+   "description": "Measure and improve code you already have: detect code smells with Python's ast module, apply a refactoring catalog (decompose conditional, replace conditional with polymorphism, introduce parameter object, replace temp with query) with behaviour checks, compute cyclomatic complexity and nesting, write a mini linter for real bug patterns, and manage technical debt with a debt register and churn x complexity hotspots.",
+   "difficulty": "advanced",
+   "topics": [
+    "Code Smells",
+    "A Refactoring Catalog",
+    "Complexity Metrics",
+    "Static Analysis and Linting",
+    "Technical Debt"
+   ],
+   "es": {
+    "title": "Calidad de código y refactorización a fondo",
+    "description": "Mide y mejora el código que ya tienes: detecta malos olores con el módulo ast de Python, aplica un catálogo de refactorizaciones (descomponer condicional, reemplazar condicional con polimorfismo, introducir objeto parámetro, reemplazar temporal con consulta) comprobando el comportamiento, calcula la complejidad ciclomática y el anidamiento, escribe un mini linter para patrones de errores reales y gestiona la deuda técnica con un registro de deuda y puntos calientes por cambios x complejidad."
+   }
+  },
+  {
+   "id": "se-architecture",
+   "title": "Software Architecture",
+   "description": "Shape a system so it can keep changing: coupling, cohesion, instability and abstractness metrics with cycle detection, layered architecture enforced by an architecture test, hexagonal ports and adapters that let one use case run from a CLI, HTTP or a test, event-driven designs with idempotent consumers and event sourcing, and monolith versus microservices trade-offs in latency and availability, recorded as Architecture Decision Records.",
+   "difficulty": "advanced",
+   "topics": [
+    "Coupling, Cohesion and Dependency Metrics",
+    "Layered Architecture",
+    "Hexagonal Architecture: Ports and Adapters",
+    "Event-Driven Architecture",
+    "Monoliths, Microservices and ADRs"
+   ],
+   "es": {
+    "title": "Arquitectura de software",
+    "description": "Da forma a un sistema para que pueda seguir cambiando: métricas de acoplamiento, cohesión, inestabilidad y abstracción con detección de ciclos, arquitectura en capas protegida por una prueba de arquitectura, puertos y adaptadores hexagonales que permiten ejecutar un mismo caso de uso desde una CLI, HTTP o una prueba, diseños dirigidos por eventos con consumidores idempotentes y event sourcing, y los compromisos entre monolito y microservicios en latencia y disponibilidad, registrados como Architecture Decision Records."
+   }
+  },
+  {
+   "id": "se-delivery-maintenance",
+   "title": "Delivery, Releases and Maintenance",
+   "description": "Get changes to users safely and keep software alive for years: trunk-based development, GitHub flow and GitFlow with a working three-way merge, CI/CD pipelines as dependency graphs with gates, promotion and rollback, Semantic Versioning 2.0.0 precedence and dependency ranges with changelogs, documentation as code with generated API references and docstring coverage, and legacy code with golden-master tests, seams, the strangler fig and deprecations, ending in a release capstone.",
+   "difficulty": "advanced",
+   "topics": [
+    "Branching Strategies and Merging",
+    "CI/CD Pipelines",
+    "Semantic Versioning and Releases",
+    "Documentation as Code",
+    "Maintaining Legacy Code"
+   ],
+   "es": {
+    "title": "Entrega, versiones y mantenimiento",
+    "description": "Haz llegar los cambios a los usuarios de forma segura y mantén el software vivo durante años: desarrollo basado en trunk, GitHub flow y GitFlow con una fusión de tres vías que funciona, pipelines de CI/CD como grafos de dependencias con compuertas, promoción y reversión, precedencia de Semantic Versioning 2.0.0 y rangos de dependencias con changelogs, documentación como código con referencias de API generadas y cobertura de docstrings, y código heredado con pruebas golden master, costuras, la higuera estranguladora y deprecaciones, terminando con un proyecto final de entrega."
    }
   },
   {

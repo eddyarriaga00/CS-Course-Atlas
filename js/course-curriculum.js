@@ -1068,6 +1068,28 @@ window.COURSE_CURRICULUM = {
           "se-design",
           "se-teamwork"
         ]
+      },
+      {
+        "id": "se-process-quality",
+        "title": {
+          "en": "Process and Quality",
+          "es": "Proceso y calidad"
+        },
+        "modules": [
+          "se-requirements-process",
+          "se-refactoring-quality"
+        ]
+      },
+      {
+        "id": "se-architecture-delivery",
+        "title": {
+          "en": "Architecture and Delivery",
+          "es": "Arquitectura y entrega"
+        },
+        "modules": [
+          "se-architecture",
+          "se-delivery-maintenance"
+        ]
       }
     ],
     "docker": [
@@ -52652,12 +52674,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a `unittest.TestCase` with three tests for a `is_palindrome(text)` function, including an empty string and mixed case, and run it with a custom result so only PASS/FAIL lines are printed.",
           "Core: use TDD to build `parse_duration(\"1h30m\")` that returns minutes. Write one failing test per requirement (`\"45m\"`, `\"2h\"`, `\"1h30m\"`, `\"\"`) before writing the code for it.",
           "Core: list the boundary values for a rule \"tickets are free under 3 years, half price from 3 to 11, full price from 12\" and write a table-driven test that covers every one.",
+          "Core: write a property-style test for your own `sort_scores(list)`: generate 200 random lists with `random.Random(1)` and check three properties every time (same length, same elements, each item <= the next) instead of hand-picked examples.",
           "Stretch: write a `PasswordReset` service that stores a token and emails a link. Test it with a fake token store and a `Mock` mailer, and assert the email was sent exactly once with the right address."
         ],
         "es": [
           "Calentamiento: escribe un `unittest.TestCase` con tres pruebas para una función `is_palindrome(texto)`, incluyendo una cadena vacía y mayúsculas mezcladas, y ejecútalo con un resultado personalizado que imprima solo líneas PASS/FAIL.",
           "Núcleo: usa TDD para construir `parse_duration(\"1h30m\")`, que devuelve minutos. Escribe una prueba que falle por cada requisito (`\"45m\"`, `\"2h\"`, `\"1h30m\"`, `\"\"`) antes de escribir el código correspondiente.",
           "Núcleo: enumera los valores frontera de la regla \"las entradas son gratis para menores de 3 años, mitad de precio de 3 a 11 y precio completo desde los 12\" y escribe una prueba basada en tabla que los cubra todos.",
+          "Núcleo: escribe una prueba basada en propiedades para tu propia `sort_scores(lista)`: genera 200 listas aleatorias con `random.Random(1)` y comprueba tres propiedades en cada una (misma longitud, mismos elementos, cada elemento <= el siguiente) en lugar de ejemplos elegidos a mano.",
           "Extensión: escribe un servicio `PasswordReset` que guarde un token y envíe un enlace por correo. Pruébalo con un almacén de tokens falso y un `Mock` como servicio de correo, y comprueba que el correo se envió exactamente una vez a la dirección correcta."
         ]
       },
@@ -52907,6 +52931,56 @@ window.COURSE_CURRICULUM = {
             "en": "A test double makes the test fast, free, repeatable and able to simulate declines and timeouts. The real API is checked separately in a few integration tests.",
             "es": "Un doble de prueba hace que la prueba sea rápida, gratis, repetible y capaz de simular rechazos y tiempos de espera agotados. La API real se revisa aparte en unas pocas pruebas de integración."
           }
+        },
+        {
+          "question": {
+            "en": "A test suite reaches 100% line coverage. What does that guarantee?",
+            "es": "Un conjunto de pruebas alcanza el 100% de cobertura de líneas. ¿Qué garantiza eso?"
+          },
+          "options": {
+            "en": [
+              "The code has no bugs",
+              "Every line ran at least once during the tests, but not that the results were checked or that every case was tried",
+              "Every possible input was tested",
+              "Every branch and combination of conditions was tested"
+            ],
+            "es": [
+              "Que el código no tiene errores",
+              "Que cada línea se ejecutó al menos una vez durante las pruebas, pero no que se comprobaran los resultados ni que se probara cada caso",
+              "Que se probó cada entrada posible",
+              "Que se probó cada rama y cada combinación de condiciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Coverage shows what code ran, not whether the assertions were meaningful. It is great for finding untested code and weak as a target on its own; branch coverage and good assertions matter more.",
+            "es": "La cobertura muestra qué código se ejecutó, no si las aserciones tenían sentido. Es excelente para encontrar código sin probar y débil como meta por sí sola; importan más la cobertura de ramas y las buenas aserciones."
+          }
+        },
+        {
+          "question": {
+            "en": "A test passes on your laptop but fails about one run in twenty in CI. Which cause is most likely?",
+            "es": "Una prueba pasa en tu computadora pero falla más o menos una de cada veinte veces en la integración continua. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "unittest randomly skips assertions",
+              "The CI server has a slower CPU, so assertions are skipped",
+              "It depends on the real clock, randomness, test order or a shared resource",
+              "The test has too many assertions"
+            ],
+            "es": [
+              "unittest se salta aserciones al azar",
+              "El servidor de integración continua tiene una CPU más lenta, así que se saltan las aserciones",
+              "Depende del reloj real, del azar, del orden de las pruebas o de un recurso compartido",
+              "La prueba tiene demasiadas aserciones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Flaky tests come from hidden nondeterminism. Inject a fake clock, seed random generators, give each test its own data and avoid sleeping for fixed times.",
+            "es": "Las pruebas inestables vienen de un no determinismo escondido. Inyecta un reloj falso, ponle semilla a los generadores aleatorios, dale a cada prueba sus propios datos y evita esperar tiempos fijos."
+          }
         }
       ]
     },
@@ -52980,12 +53054,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a three-function chain where the innermost one does `int(\"abc\")`, run it, and label each line of the traceback: the exception, the frame where it happened and the frame where it started.",
           "Core: take a function with a bug you planted, write a check that reproduces it, then shrink the failing input by halves until it is as small as possible, as in the Debugging Strategies example.",
           "Core: replace the `print` calls in a small script with a `logging` logger that writes `LEVEL name: message` to stdout, and show that switching the level from INFO to DEBUG reveals extra detail.",
+          "Core: take a failing input of 40 lines for one of your parsers and shrink it by hand with delta debugging (remove half, keep the half that still fails, repeat), then write down the smallest input you reached and the bug it reveals.",
           "Stretch: write `load_settings(dict)` that validates types and ranges, raises a custom `SettingsError` with the field name for each problem, and add tests for every rejection."
         ],
         "es": [
           "Calentamiento: escribe una cadena de tres funciones donde la más interna hace `int(\"abc\")`, ejecútala y etiqueta cada línea del traceback: la excepción, el marco donde ocurrió y el marco donde empezó.",
           "Núcleo: toma una función con un error que tú mismo pusiste, escribe una revisión que lo reproduzca y luego reduce la entrada que falla por mitades hasta que sea lo más pequeña posible, como en el ejemplo de Estrategias de depuración.",
           "Núcleo: reemplaza las llamadas a `print` de un script pequeño por un logger de `logging` que escriba `NIVEL nombre: mensaje` en stdout, y muestra que cambiar el nivel de INFO a DEBUG revela más detalle.",
+          "Núcleo: toma una entrada de 40 líneas que hace fallar a uno de tus analizadores y achícala a mano con delta debugging (quita la mitad, quédate con la mitad que sigue fallando y repite), y luego anota la entrada más pequeña a la que llegaste y el error que revela.",
           "Extensión: escribe `load_settings(dict)` que valide tipos y rangos, lance un `SettingsError` personalizado con el nombre del campo para cada problema, y agrega pruebas para cada rechazo."
         ]
       },
@@ -53235,6 +53311,56 @@ window.COURSE_CURRICULUM = {
             "en": "Chaining keeps the low-level cause (for example a `ValueError` from `float()`) attached to your higher-level error, so whoever debugs it sees the whole story.",
             "es": "El encadenamiento mantiene la causa de bajo nivel (por ejemplo, un `ValueError` de `float()`) unida a tu error de más alto nivel, así quien lo depure ve la historia completa."
           }
+        },
+        {
+          "question": {
+            "en": "You suspect the bug is in `parse_dates`. What is the most effective next step?",
+            "es": "Sospechas que el error está en `parse_dates`. ¿Cuál es el siguiente paso más efectivo?"
+          },
+          "options": {
+            "en": [
+              "Rewrite `parse_dates` from scratch",
+              "State a specific hypothesis, then run one small experiment that would prove it wrong",
+              "Add `print` calls to every function in the program",
+              "Change several lines at once and see if the bug goes away"
+            ],
+            "es": [
+              "Reescribir `parse_dates` desde cero",
+              "Plantear una hipótesis concreta y luego hacer un experimento pequeño que podría demostrar que es falsa",
+              "Agregar llamadas a `print` en todas las funciones del programa",
+              "Cambiar varias líneas a la vez y ver si el error desaparece"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Debugging is the scientific method: hypothesis, experiment, observation. One change at a time tells you what actually fixed it; rewriting or shotgun changes hide the cause.",
+            "es": "Depurar es el método científico: hipótesis, experimento, observación. Un cambio a la vez te dice qué lo arregló realmente; reescribir o hacer cambios al azar esconde la causa."
+          }
+        },
+        {
+          "question": {
+            "en": "A bug disappears whenever you add logging or run it in the debugger. What is it usually called, and what usually causes it?",
+            "es": "Un error desaparece cada vez que agregas registros o lo ejecutas en el depurador. ¿Cómo se suele llamar y qué suele causarlo?"
+          },
+          "options": {
+            "en": [
+              "A syntax error, caused by a missing colon",
+              "A regression, caused by a recent commit",
+              "A heisenbug, usually caused by timing, uninitialised state or concurrency",
+              "A boundary bug, caused by `<` instead of `<=`"
+            ],
+            "es": [
+              "Un error de sintaxis, causado por dos puntos que faltan",
+              "Una regresión, causada por un commit reciente",
+              "Un heisenbug, causado normalmente por la temporización, un estado sin inicializar o la concurrencia",
+              "Un error de frontera, causado por `<` en lugar de `<=`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Observing changes the timing or the state, so the bug hides. Record evidence without changing timing (structured logs, recorded inputs) and look for races or uninitialised values.",
+            "es": "Observarlo cambia la temporización o el estado, así que el error se esconde. Registra evidencia sin alterar los tiempos (registros estructurados, entradas grabadas) y busca condiciones de carrera o valores sin inicializar."
+          }
         }
       ]
     },
@@ -53308,12 +53434,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: take a function from one of your old programs, rename every variable to say what it holds and replace each unexplained number with a named constant. Check that it still returns the same results.",
           "Core: write characterization tests for a 30-line function you did not write, then extract at least two smaller functions from it while the tests stay green.",
           "Core: replace an `if method == ...: elif ...:` chain that computes a price with a dict of strategy functions, and add a new method without editing the existing ones.",
+          "Core: find a class in one of your projects that talks directly to a third-party API, put an adapter with a small interface you own in front of it, and swap in a fake adapter in a test.",
           "Stretch: build a small `EventBus` and use it so that placing an order updates stock, sends a (fake) email and records analytics, without the order code knowing about any of them."
         ],
         "es": [
           "Calentamiento: toma una función de uno de tus programas viejos, cambia el nombre de cada variable para que diga qué guarda y reemplaza cada número sin explicación por una constante con nombre. Verifica que siga dando los mismos resultados.",
           "Núcleo: escribe pruebas de caracterización para una función de 30 líneas que no escribiste tú, y luego extrae al menos dos funciones más pequeñas mientras las pruebas siguen en verde.",
           "Núcleo: reemplaza una cadena `if metodo == ...: elif ...:` que calcula un precio por un diccionario de funciones strategy, y agrega un método nuevo sin editar los existentes.",
+          "Núcleo: busca en uno de tus proyectos una clase que hable directamente con una API de terceros, ponle delante un adaptador con una interfaz pequeña que te pertenezca y usa un adaptador falso en una prueba.",
           "Extensión: construye un `EventBus` pequeño y úsalo para que al hacer un pedido se actualice el inventario, se envíe un correo (falso) y se registre una analítica, sin que el código del pedido sepa de ninguno de ellos."
         ]
       },
@@ -53321,12 +53449,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is a characterization test, and why do you write it before refactoring instead of after?",
           "Two functions both check that a value is between 0 and 100. Should you always merge them into one? What would make you keep them separate?",
-          "How does passing a `Notifier` object into `BillingRun` (dependency inversion) make the billing code easier to test?"
+          "How does passing a `Notifier` object into `BillingRun` (dependency inversion) make the billing code easier to test?",
+          "When would you choose inheritance, and when composition? Give one example of each from code you have seen."
         ],
         "es": [
           "¿Qué es una prueba de caracterización y por qué la escribes antes de refactorizar y no después?",
           "Dos funciones revisan que un valor esté entre 0 y 100. ¿Siempre deberías unirlas en una? ¿Qué te haría mantenerlas separadas?",
-          "¿Cómo hace que el código de facturación sea más fácil de probar pasar un objeto `Notifier` a `BillingRun` (inversión de dependencias)?"
+          "¿Cómo hace que el código de facturación sea más fácil de probar pasar un objeto `Notifier` a `BillingRun` (inversión de dependencias)?",
+          "¿Cuándo elegirías la herencia y cuándo la composición? Da un ejemplo de cada una tomado de código que hayas visto."
         ]
       },
       "definitions": [
@@ -53561,6 +53691,56 @@ window.COURSE_CURRICULUM = {
             "en": "You Aren't Gonna Need It: the flexibility serves imagined requirements, and every option is code to test, document and maintain. Add it when a real need appears.",
             "es": "No lo vas a necesitar: esa flexibilidad sirve a requisitos imaginarios, y cada opción es código que hay que probar, documentar y mantener. Agrégala cuando aparezca una necesidad real."
           }
+        },
+        {
+          "question": {
+            "en": "`Square` inherits from `Rectangle`, and `set_width` on a square also changes its height. Code that sets a rectangle's width to 5 and height to 4 now gets an area of 16 instead of 20. Which principle is broken?",
+            "es": "`Square` hereda de `Rectangle`, y `set_width` en un cuadrado también cambia su altura. El código que fija el ancho de un rectángulo en 5 y la altura en 4 ahora obtiene un área de 16 en lugar de 20. ¿Qué principio se rompe?"
+          },
+          "options": {
+            "en": [
+              "The single responsibility principle",
+              "The Liskov substitution principle",
+              "Don't repeat yourself",
+              "The interface segregation principle"
+            ],
+            "es": [
+              "El principio de responsabilidad única",
+              "El principio de sustitución de Liskov",
+              "No te repitas (DRY)",
+              "El principio de segregación de interfaces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A subclass must be usable wherever its parent is expected without surprising the caller. A square is a rectangle in geometry but not in this behaviour, so inheritance is the wrong tool here.",
+            "es": "Una subclase debe poder usarse donde se espera su clase padre sin sorprender a quien la llama. Un cuadrado es un rectángulo en geometría, pero no en este comportamiento, así que aquí la herencia es la herramienta equivocada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is \"favour composition over inheritance\" common design advice?",
+            "es": "¿Por qué \"preferir la composición a la herencia\" es un consejo de diseño común?"
+          },
+          "options": {
+            "en": [
+              "Composition always makes programs run faster",
+              "Inheritance is not supported in Python",
+              "Objects built from small parts can mix behaviours and change them at run time without deep, rigid class hierarchies",
+              "Composition removes the need for tests"
+            ],
+            "es": [
+              "La composición siempre hace más rápidos los programas",
+              "Python no admite la herencia",
+              "Los objetos construidos con partes pequeñas pueden combinar comportamientos y cambiarlos en tiempo de ejecución sin jerarquías de clases profundas y rígidas",
+              "La composición elimina la necesidad de pruebas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inheritance couples a subclass to every detail of its parent and fixes the combination at design time. Holding a strategy or a collaborator lets you swap it, as the strategy pattern in this module does.",
+            "es": "La herencia acopla una subclase a cada detalle de su clase padre y fija la combinación al diseñar. Tener una estrategia o un colaborador como atributo permite cambiarlo, como hace el patrón estrategia de este módulo."
+          }
         }
       ]
     },
@@ -53634,12 +53814,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: rewrite three commit messages from one of your own repositories in Conventional Commits form, and say which version bump each would cause.",
           "Core: write a user story with four Given/When/Then criteria for a feature of an app you use, then write one `unittest` test per criterion against a small function.",
           "Core: extend the CI pipeline example with a \"format\" step and a \"coverage\" step that fails when fewer than 80% of the functions have a test, and check that it stops at the first failure.",
+          "Core: review a pull request from an open-source project you use. Write three comments: one blocking issue with a reason, one suggestion labelled as optional, and one specific thing done well.",
           "Stretch: given the points completed in your last five sprints and a backlog, print the velocity, a best/likely/worst forecast in sprints, and a text burndown for a planned sprint."
         ],
         "es": [
           "Calentamiento: reescribe tres mensajes de commit de uno de tus repositorios con el formato de Conventional Commits, y di qué cambio de versión provocaría cada uno.",
           "Núcleo: escribe una historia de usuario con cuatro criterios Dado/Cuando/Entonces para una función de una app que uses, y luego escribe una prueba de `unittest` por criterio contra una función pequeña.",
           "Núcleo: amplía el ejemplo del pipeline de CI con un paso de \"formato\" y un paso de \"cobertura\" que falle cuando menos del 80% de las funciones tengan prueba, y comprueba que se detiene en el primer fallo.",
+          "Núcleo: revisa un pull request de un proyecto de código abierto que uses. Escribe tres comentarios: un problema que bloquea con su razón, una sugerencia marcada como opcional y algo concreto que esté bien hecho.",
           "Extensión: con los puntos completados en tus últimos cinco sprints y un backlog, imprime la velocidad, un pronóstico optimista/probable/pesimista en sprints y un burndown en texto para un sprint planificado."
         ]
       },
@@ -53888,6 +54070,1576 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Velocity is about 22, so 110 / 22 = 5, but the range of past sprints (20 to 24) gives 5 to 6. Forecasts should be ranges based on measured data, not guarantees.",
             "es": "La velocidad es de unos 22, así que 110 / 22 = 5, pero el rango de los sprints anteriores (20 a 24) da de 5 a 6. Los pronósticos deben ser rangos basados en datos medidos, no garantías."
+          }
+        },
+        {
+          "question": {
+            "en": "Research on code review (for example at Cisco and Google) points to which practice for effective reviews?",
+            "es": "¿A qué práctica apuntan las investigaciones sobre revisión de código (por ejemplo en Cisco y Google) para que las revisiones sean efectivas?"
+          },
+          "options": {
+            "en": [
+              "Review a whole sprint of work in one large pull request",
+              "Keep changes small, roughly a few hundred lines, and review them promptly",
+              "Only review code written by junior developers",
+              "Review as fast as possible, more than 1,000 lines per hour"
+            ],
+            "es": [
+              "Revisar todo el trabajo de un sprint en un solo pull request grande",
+              "Mantener los cambios pequeños, más o menos unos cientos de líneas, y revisarlos pronto",
+              "Revisar solo el código escrito por desarrolladores junior",
+              "Revisar lo más rápido posible, más de 1.000 líneas por hora"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Defect detection drops sharply for large changes and fast reading. Small, focused pull requests get better reviews and get merged sooner, which also keeps branches short.",
+            "es": "La detección de defectos cae bruscamente con los cambios grandes y la lectura rápida. Los pull requests pequeños y enfocados reciben mejores revisiones y se fusionan antes, lo que además mantiene cortas las ramas."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a team's Definition of Done?",
+            "es": "¿Qué es la Definición de Terminado (Definition of Done) de un equipo?"
+          },
+          "options": {
+            "en": [
+              "A list of features the customer wants",
+              "The date when the project ends",
+              "A shared checklist every item must meet before it counts as done, such as tests passing, code reviewed and docs updated",
+              "The moment the developer stops working on an item"
+            ],
+            "es": [
+              "Una lista de funciones que quiere el cliente",
+              "La fecha en que termina el proyecto",
+              "Una lista compartida que cada elemento debe cumplir antes de contar como terminado, por ejemplo pruebas que pasan, código revisado y documentación actualizada",
+              "El momento en que el desarrollador deja de trabajar en un elemento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It applies to every item and makes \"done\" mean the same for everyone, so unfinished work (untested, unreviewed) does not hide in the velocity. Acceptance criteria, by contrast, are specific to one story.",
+            "es": "Se aplica a cada elemento y hace que \"terminado\" signifique lo mismo para todos, así el trabajo inconcluso (sin probar, sin revisar) no se esconde en la velocidad. Los criterios de aceptación, en cambio, son propios de cada historia."
+          }
+        }
+      ]
+    },
+    "se-requirements-process": {
+      "minutes": 115,
+      "prerequisites": [
+        "se-teamwork"
+      ],
+      "whyItMatters": {
+        "en": "Most failed software projects did not fail because the code was bad. They failed because the team built the wrong thing, discovered it too late, or promised a date nobody could meet. The module on teamwork introduced user stories and story points; this one goes a level deeper, to the questions a senior engineer or tech lead is asked every week: is this requirement precise enough to build and test? How do we prove the feature does what the customer meant? Should this project be run in two-week iterations or with a careful plan-driven process? Why is the team busy all the time but finishing little? And when will it be done, honestly, with what confidence? You will answer each of them with numbers and small programs instead of gut feeling.",
+        "es": "La mayoría de los proyectos de software que fracasan no fracasan porque el código fuera malo. Fracasan porque el equipo construyó lo que no era, lo descubrió demasiado tarde o prometió una fecha que nadie podía cumplir. El módulo sobre trabajo en equipo presentó las historias de usuario y los puntos de historia; este baja un nivel más, a las preguntas que le hacen cada semana a una ingeniera sénior o a un líder técnico: ¿este requisito es lo bastante preciso para construirlo y probarlo? ¿Cómo demostramos que la función hace lo que el cliente quiso decir? ¿Conviene llevar este proyecto en iteraciones de dos semanas o con un proceso planificado y cuidadoso? ¿Por qué el equipo está siempre ocupado pero termina poco? Y ¿cuándo estará listo, con honestidad y con qué nivel de confianza? Vas a responder cada una con números y programas pequeños en lugar de corazonadas."
+      },
+      "objectives": {
+        "en": [
+          "Separate functional from quality (non-functional) requirements, rewrite vague ones as measurable targets such as a p95 latency or a monthly availability, and trace every requirement to the tests that verify it.",
+          "Write acceptance criteria as Given/When/Then scenarios, including Scenario Outlines with example tables, and run them as automated acceptance tests.",
+          "Compare waterfall, the V-model, the spiral model and iterative-incremental development by when feedback arrives and what a late change costs, and choose one for a given project.",
+          "Run a Kanban board with WIP limits, measure cycle time, throughput and WIP from its history, apply Little's law, and read a Scrum burndown chart.",
+          "Estimate with three-point (PERT) estimates, forecast a delivery date with a seeded Monte Carlo simulation of past throughput, and rank risks by exposure with a response for each."
+        ],
+        "es": [
+          "Distinguir requisitos funcionales de requisitos de calidad (no funcionales), reescribir los vagos como metas medibles, por ejemplo una latencia p95 o una disponibilidad mensual, y rastrear cada requisito hasta las pruebas que lo verifican.",
+          "Escribir criterios de aceptación como escenarios Dado/Cuando/Entonces, incluidos los Scenario Outline con tablas de ejemplos, y ejecutarlos como pruebas de aceptación automáticas.",
+          "Comparar la cascada, el modelo en V, el modelo en espiral y el desarrollo iterativo e incremental según cuándo llega la retroalimentación y cuánto cuesta un cambio tardío, y elegir uno para un proyecto concreto.",
+          "Manejar un tablero Kanban con límites de WIP, medir el tiempo de ciclo, el rendimiento y el WIP a partir de su historial, aplicar la ley de Little y leer un gráfico burndown de Scrum.",
+          "Estimar con estimaciones de tres puntos (PERT), pronosticar una fecha de entrega con una simulación de Monte Carlo con semilla sobre el rendimiento pasado, y ordenar los riesgos por exposición con una respuesta para cada uno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "User stories, story points and CI from Working on a Team (se-teamwork)",
+          "Python functions, dictionaries, sorting with `key=` and `random.Random`"
+        ],
+        "es": [
+          "Historias de usuario, puntos de historia e integración continua de Trabajo en equipo (se-teamwork)",
+          "Funciones, diccionarios, ordenar con `key=` y `random.Random` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A requirement is only useful if someone can check it. \"Fast\" cannot be tested; \"95% of searches under 300 ms with 10,000 books\" can, and it tells the team when to stop optimising.",
+          "Given/When/Then scenarios are requirements and tests at the same time. Written with the customer and automated, they fail the moment the code and the agreed behaviour drift apart.",
+          "Process models differ mainly in how often you get feedback from working software. The later a misunderstanding is found, the more it costs, so uncertain requirements call for short iterations.",
+          "Little's law (average WIP = throughput x average cycle time) means that starting less work is the cheapest way to finish each item sooner. WIP limits make that a rule instead of a wish.",
+          "An honest forecast is a range with a probability (\"85% chance within 13 weeks\"), built from real data or three-point estimates, and paired with a risk register that names what could make it wrong."
+        ],
+        "es": [
+          "Un requisito solo sirve si alguien puede comprobarlo. \"Rápido\" no se puede probar; \"el 95% de las búsquedas en menos de 300 ms con 10.000 libros\" sí, y además le dice al equipo cuándo dejar de optimizar.",
+          "Los escenarios Dado/Cuando/Entonces son requisitos y pruebas al mismo tiempo. Escritos con el cliente y automatizados, fallan en cuanto el código y el comportamiento acordado se separan.",
+          "Los modelos de proceso se diferencian sobre todo en cada cuánto recibes retroalimentación de software que funciona. Mientras más tarde aparece un malentendido, más cuesta, así que los requisitos inciertos piden iteraciones cortas.",
+          "La ley de Little (WIP promedio = rendimiento x tiempo de ciclo promedio) significa que empezar menos trabajo es la forma más barata de terminar cada elemento antes. Los límites de WIP convierten eso en una regla y no en un deseo.",
+          "Un pronóstico honesto es un rango con una probabilidad (\"85% de probabilidad en 13 semanas o menos\"), construido con datos reales o estimaciones de tres puntos, y acompañado de un registro de riesgos que nombra lo que podría hacerlo fallar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing solutions instead of requirements (\"use a Redis cache\") or vague wishes (\"user-friendly\"). State the need and a measurable target; leave the design to the team.",
+          "Treating a sprint or iteration as a mini-waterfall: two weeks of building, then testing on the last day. Iterative only pays off if every increment is tested and shown to users.",
+          "Measuring utilisation (\"everyone is busy\") instead of flow. Starting more items raises WIP and, by Little's law, makes every item take longer.",
+          "Adding up the most likely estimate of each task. Delays add up but early finishes rarely do, so the sum is almost always too optimistic; use PERT means or a simulation and quote a percentile."
+        ],
+        "es": [
+          "Escribir soluciones en vez de requisitos (\"usar una caché Redis\") o deseos vagos (\"fácil de usar\"). Expresa la necesidad y una meta medible; deja el diseño al equipo.",
+          "Tratar un sprint o una iteración como una minicascada: dos semanas construyendo y las pruebas el último día. Lo iterativo solo vale la pena si cada incremento se prueba y se muestra a los usuarios.",
+          "Medir la ocupación (\"todos están ocupados\") en lugar del flujo. Empezar más elementos sube el WIP y, por la ley de Little, hace que cada elemento tarde más.",
+          "Sumar la estimación más probable de cada tarea. Los retrasos se acumulan, pero los adelantos casi nunca, así que la suma casi siempre es demasiado optimista; usa medias PERT o una simulación y comunica un percentil."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: take five requirements from an app you use (or a class project) and label each functional or quality. Rewrite every vague one with a number, a condition and a way to measure it.",
+          "Core: write a feature file with three scenarios and one Scenario Outline for a \"library holds\" feature, then extend the Gherkin runner from the examples with the step definitions to run it.",
+          "Core: record start and finish days for ten tasks from a real or invented project, then compute cycle times, the 85th percentile, throughput and average WIP, and check Little's law.",
+          "Core: estimate four tasks with optimistic, most likely and pessimistic values, compute the PERT total and standard deviation, and compare it with the sum of the most likely values.",
+          "Stretch: build a Monte Carlo forecast from your last ten weeks of throughput (use `random.Random(seed)`), print the 50/85/95% completion weeks for a 60-item backlog, and write a risk register with at least four risks and responses."
+        ],
+        "es": [
+          "Calentamiento: toma cinco requisitos de una app que uses (o de un proyecto de clase) y marca cada uno como funcional o de calidad. Reescribe cada uno de los vagos con un número, una condición y una forma de medirlo.",
+          "Núcleo: escribe un archivo de feature con tres escenarios y un Scenario Outline para una función de \"reservas en la biblioteca\", y extiende el ejecutor de Gherkin de los ejemplos con las definiciones de pasos para ejecutarlo.",
+          "Núcleo: anota los días de inicio y fin de diez tareas de un proyecto real o inventado, y luego calcula los tiempos de ciclo, el percentil 85, el rendimiento y el WIP promedio, y comprueba la ley de Little.",
+          "Núcleo: estima cuatro tareas con valores optimista, más probable y pesimista, calcula el total PERT y la desviación estándar, y compáralo con la suma de los valores más probables.",
+          "Extensión: construye un pronóstico de Monte Carlo con el rendimiento de tus últimas diez semanas (usa `random.Random(semilla)`), imprime las semanas de terminación al 50, 85 y 95% para un backlog de 60 elementos, y escribe un registro de riesgos con al menos cuatro riesgos y sus respuestas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Rewrite \"The app must be fast and reliable\" as two measurable quality requirements, and say how you would check each one.",
+          "A team has an average of 12 items in progress and finishes 3 items per week. What is the average cycle time, and what two things could the team do to reduce it?",
+          "When would you choose a plan-driven process such as the V-model over short agile iterations, and what would you still borrow from iterative development?",
+          "Your manager asks for one delivery date. Using a Monte Carlo forecast, what do you answer, and why is a single date without a probability misleading?"
+        ],
+        "es": [
+          "Reescribe \"La app debe ser rápida y confiable\" como dos requisitos de calidad medibles, y di cómo comprobarías cada uno.",
+          "Un equipo tiene en promedio 12 elementos en curso y termina 3 por semana. ¿Cuál es el tiempo de ciclo promedio y qué dos cosas podría hacer el equipo para reducirlo?",
+          "¿Cuándo elegirías un proceso planificado como el modelo en V en lugar de iteraciones ágiles cortas, y qué tomarías prestado igualmente del desarrollo iterativo?",
+          "Tu jefa te pide una sola fecha de entrega. Con un pronóstico de Monte Carlo, ¿qué le respondes y por qué una fecha única sin probabilidad es engañosa?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Functional and Quality Requirements",
+            "es": "Requisitos funcionales y de calidad"
+          },
+          "definition": {
+            "en": "Functional requirements say what the system does (\"a member can reserve a book on loan\"). Quality or non-functional requirements say how well it does it: performance, availability, security, usability, maintainability. Good requirements are unambiguous, measurable and traceable to the tests that verify them.",
+            "es": "Los requisitos funcionales dicen qué hace el sistema (\"un socio puede reservar un libro prestado\"). Los requisitos de calidad o no funcionales dicen qué tan bien lo hace: rendimiento, disponibilidad, seguridad, usabilidad, mantenibilidad. Los buenos requisitos son inequívocos, medibles y rastreables hasta las pruebas que los verifican."
+          }
+        },
+        {
+          "term": {
+            "en": "Acceptance Tests with Given/When/Then",
+            "es": "Pruebas de aceptación con Dado/Cuando/Entonces"
+          },
+          "definition": {
+            "en": "An acceptance test checks a requirement from the user's point of view. In behaviour-driven development (BDD) it is written in Gherkin: Given a starting context, When an action happens, Then an observable outcome. Tools such as Cucumber and behave map each step to code, so the scenarios run as tests.",
+            "es": "Una prueba de aceptación comprueba un requisito desde el punto de vista del usuario. En el desarrollo guiado por comportamiento (BDD) se escribe en Gherkin: Dado un contexto inicial, Cuando ocurre una acción, Entonces un resultado observable. Herramientas como Cucumber y behave enlazan cada paso con código, así que los escenarios se ejecutan como pruebas."
+          }
+        },
+        {
+          "term": {
+            "en": "Process Models: Waterfall to Iterative",
+            "es": "Modelos de proceso: de la cascada a lo iterativo"
+          },
+          "definition": {
+            "en": "A software process model orders the activities of building software. Waterfall runs requirements, design, build, test and delivery once, in sequence. The V-model pairs each specification phase with a test level. The spiral model repeats cycles driven by risk analysis. Iterative-incremental processes, including agile ones, deliver working software in short cycles and adjust after each.",
+            "es": "Un modelo de proceso de software ordena las actividades para construir software. La cascada recorre requisitos, diseño, construcción, pruebas y entrega una sola vez, en secuencia. El modelo en V empareja cada fase de especificación con un nivel de prueba. El modelo en espiral repite ciclos guiados por el análisis de riesgos. Los procesos iterativos e incrementales, incluidos los ágiles, entregan software que funciona en ciclos cortos y se ajustan después de cada uno."
+          }
+        },
+        {
+          "term": {
+            "en": "Kanban, Scrum and Flow Metrics",
+            "es": "Kanban, Scrum y métricas de flujo"
+          },
+          "definition": {
+            "en": "Scrum organises work in fixed sprints with roles, a sprint goal and events such as planning, review and retrospective. Kanban visualises work on a board and limits work in progress (WIP) per column so items are pulled only when there is capacity. Flow metrics (cycle time, throughput, WIP) are linked by Little's law: average WIP = throughput x average cycle time.",
+            "es": "Scrum organiza el trabajo en sprints de duración fija con roles, un objetivo de sprint y eventos como la planificación, la revisión y la retrospectiva. Kanban muestra el trabajo en un tablero y limita el trabajo en curso (WIP) de cada columna, así que los elementos se jalan solo cuando hay capacidad. Las métricas de flujo (tiempo de ciclo, rendimiento, WIP) se relacionan por la ley de Little: WIP promedio = rendimiento x tiempo de ciclo promedio."
+          }
+        },
+        {
+          "term": {
+            "en": "Estimation Under Uncertainty and Risk",
+            "es": "Estimación con incertidumbre y riesgo"
+          },
+          "definition": {
+            "en": "Estimates are uncertain, so good ones are ranges. A three-point (PERT) estimate combines optimistic, most likely and pessimistic values: mean (o + 4m + p) / 6, standard deviation (p - o) / 6. A Monte Carlo forecast simulates thousands of possible futures from past data. A risk register lists what could go wrong with its probability, impact, exposure (probability x impact) and response: avoid, mitigate, transfer or accept.",
+            "es": "Las estimaciones son inciertas, así que las buenas son rangos. Una estimación de tres puntos (PERT) combina valores optimista, más probable y pesimista: media (o + 4m + p) / 6, desviación estándar (p - o) / 6. Un pronóstico de Monte Carlo simula miles de futuros posibles a partir de datos pasados. Un registro de riesgos enumera lo que podría salir mal con su probabilidad, su impacto, su exposición (probabilidad x impacto) y su respuesta: evitar, mitigar, transferir o aceptar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SWEBOK Guide V4: Software Requirements (IEEE Computer Society)",
+            "es": "Guía SWEBOK V4: requisitos de software (IEEE Computer Society, en inglés)"
+          },
+          "url": "https://www.computer.org/education/bodies-of-knowledge/software-engineering"
+        },
+        {
+          "label": {
+            "en": "The Scrum Guide (2020)",
+            "es": "La Guía de Scrum (2020)"
+          },
+          "url": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "label": {
+            "en": "behave documentation: Behavior-driven development in Python",
+            "es": "Documentación de behave: desarrollo guiado por comportamiento en Python (en inglés)"
+          },
+          "url": "https://behave.readthedocs.io/en/latest/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Given When Then",
+            "es": "Martin Fowler: Given When Then (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/GivenWhenThen.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these is a well-written quality (non-functional) requirement?",
+            "es": "¿Cuál de estos es un requisito de calidad (no funcional) bien escrito?"
+          },
+          "options": {
+            "en": [
+              "95% of checkout requests complete in under 500 ms at 200 requests per second",
+              "The checkout should be fast and easy to use",
+              "Use a Redis cache for the checkout",
+              "A member can pay with a credit card"
+            ],
+            "es": [
+              "El 95% de las peticiones de pago terminan en menos de 500 ms con 200 peticiones por segundo",
+              "El pago debería ser rápido y fácil de usar",
+              "Usar una caché Redis para el pago",
+              "Un socio puede pagar con tarjeta de crédito"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It names a measurable target, a percentile and the load condition, so it can be tested. \"Fast and easy\" is vague, \"use Redis\" is a design decision, and paying by card is a functional requirement.",
+            "es": "Nombra una meta medible, un percentil y la condición de carga, así que se puede probar. \"Rápido y fácil\" es vago, \"usar Redis\" es una decisión de diseño y pagar con tarjeta es un requisito funcional."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Gherkin scenario, what belongs in the `Then` step?",
+            "es": "En un escenario de Gherkin, ¿qué va en el paso `Then` (Entonces)?"
+          },
+          "options": {
+            "en": [
+              "The setup data the test starts from",
+              "The action the user performs",
+              "An observable outcome the user or system can check",
+              "The name of the function being tested"
+            ],
+            "es": [
+              "Los datos iniciales de los que parte la prueba",
+              "La acción que hace el usuario",
+              "Un resultado observable que el usuario o el sistema puede comprobar",
+              "El nombre de la función que se prueba"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`Given` sets up the context, `When` is the action, and `Then` states the observable result. Scenarios describe behaviour, not implementation details like function names.",
+            "es": "`Given` prepara el contexto, `When` es la acción y `Then` expresa el resultado observable. Los escenarios describen comportamiento, no detalles de implementación como nombres de funciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a Scenario Outline with an Examples table do?",
+            "es": "¿Qué hace un Scenario Outline con una tabla Examples?"
+          },
+          "options": {
+            "en": [
+              "Generates step definitions automatically",
+              "Runs every scenario in the file in random order",
+              "Skips the scenario unless all rows pass",
+              "Runs the same steps once per row, filling in the <placeholders>"
+            ],
+            "es": [
+              "Genera las definiciones de pasos automáticamente",
+              "Ejecuta todos los escenarios del archivo en orden aleatorio",
+              "Omite el escenario salvo que pasen todas las filas",
+              "Ejecuta los mismos pasos una vez por fila, rellenando los <marcadores>"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "An outline is a template: each Examples row becomes its own scenario with the placeholders replaced, which keeps boundary cases like the fee cap in one readable table.",
+            "es": "Un outline es una plantilla: cada fila de Examples se convierte en su propio escenario con los marcadores reemplazados, lo que mantiene casos frontera como el tope de la multa en una sola tabla legible."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do misunderstood requirements usually cost less to fix in an iterative process than in waterfall?",
+            "es": "¿Por qué los requisitos malentendidos suelen costar menos de corregir en un proceso iterativo que en cascada?"
+          },
+          "options": {
+            "en": [
+              "Iterative teams never misunderstand requirements",
+              "Users see working software early, so mistakes are found soon after they are made",
+              "Waterfall forbids fixing bugs",
+              "Iterative projects skip testing"
+            ],
+            "es": [
+              "Los equipos iterativos nunca malentienden los requisitos",
+              "Los usuarios ven software funcionando pronto, así que los errores se encuentran poco después de cometerse",
+              "La cascada prohíbe corregir errores",
+              "Los proyectos iterativos se saltan las pruebas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Everyone misunderstands something. Short cycles with demos shrink the time between a mistake and its discovery, and the cost of change grows with that delay.",
+            "es": "Todos malentienden algo. Los ciclos cortos con demostraciones reducen el tiempo entre un error y su descubrimiento, y el costo del cambio crece con ese retraso."
+          }
+        },
+        {
+          "question": {
+            "en": "A Kanban team averages 8 items in progress and finishes 2 items per day. By Little's law, what is the average cycle time?",
+            "es": "Un equipo Kanban tiene en promedio 8 elementos en curso y termina 2 por día. Según la ley de Little, ¿cuál es el tiempo de ciclo promedio?"
+          },
+          "options": {
+            "en": [
+              "10 days",
+              "16 days",
+              "4 days",
+              "0.25 days"
+            ],
+            "es": [
+              "10 días",
+              "16 días",
+              "4 días",
+              "0,25 días"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Cycle time = WIP / throughput = 8 / 2 = 4 days. Halving WIP to 4 at the same throughput would halve the cycle time to 2 days.",
+            "es": "Tiempo de ciclo = WIP / rendimiento = 8 / 2 = 4 días. Reducir el WIP a la mitad, a 4, con el mismo rendimiento reduciría el tiempo de ciclo a la mitad, a 2 días."
+          }
+        },
+        {
+          "question": {
+            "en": "The \"Doing\" column has a WIP limit of 3 and already holds 3 cards. A developer finishes a review and is free. What should they do?",
+            "es": "La columna \"En curso\" tiene un límite de WIP de 3 y ya tiene 3 tarjetas. Un desarrollador termina una revisión y queda libre. ¿Qué debería hacer?"
+          },
+          "options": {
+            "en": [
+              "Help finish a card already in progress instead of starting a new one",
+              "Start a new card anyway, since they are free",
+              "Raise the limit to 4 permanently",
+              "Move a card back to To Do"
+            ],
+            "es": [
+              "Ayudar a terminar una tarjeta que ya está en curso en lugar de empezar una nueva",
+              "Empezar una tarjeta nueva de todos modos, porque está libre",
+              "Subir el límite a 4 para siempre",
+              "Devolver una tarjeta a Por hacer"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The limit is the point: \"stop starting, start finishing\". Swarming on work in progress lowers cycle time; ignoring the limit hides the bottleneck the board is showing.",
+            "es": "El límite es justamente la idea: \"deja de empezar, empieza a terminar\". Ayudar con el trabajo en curso baja el tiempo de ciclo; ignorar el límite esconde el cuello de botella que muestra el tablero."
+          }
+        },
+        {
+          "question": {
+            "en": "A task is estimated at optimistic 2, most likely 4 and pessimistic 12 days. What is its PERT expected duration?",
+            "es": "Una tarea se estima en 2 días optimista, 4 más probable y 12 pesimista. ¿Cuál es su duración esperada según PERT?"
+          },
+          "options": {
+            "en": [
+              "7 days",
+              "4 days",
+              "6 days",
+              "5 days"
+            ],
+            "es": [
+              "7 días",
+              "4 días",
+              "6 días",
+              "5 días"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "(o + 4m + p) / 6 = (2 + 16 + 12) / 6 = 5. The long pessimistic tail pulls the expected value above the most likely value, which is exactly what real tasks do.",
+            "es": "(o + 4m + p) / 6 = (2 + 16 + 12) / 6 = 5. La cola pesimista larga sube el valor esperado por encima del más probable, que es justo lo que pasa con las tareas reales."
+          }
+        },
+        {
+          "question": {
+            "en": "Which risk should a team address first?",
+            "es": "¿Qué riesgo debería atender primero un equipo?"
+          },
+          "options": {
+            "en": [
+              "Probability 0.05, impact 40 days",
+              "Probability 0.5, impact 10 days",
+              "Probability 0.9, impact 1 day",
+              "Probability 0.2, impact 15 days"
+            ],
+            "es": [
+              "Probabilidad 0,05, impacto de 40 días",
+              "Probabilidad 0,5, impacto de 10 días",
+              "Probabilidad 0,9, impacto de 1 día",
+              "Probabilidad 0,2, impacto de 15 días"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Exposure = probability x impact: 5, 2, 0.9 and 3 days. The highest exposure comes first, although a rare catastrophic risk may still deserve a mitigation plan.",
+            "es": "Exposición = probabilidad x impacto: 5, 2, 0,9 y 3 días. La mayor exposición va primero, aunque un riesgo raro pero catastrófico puede merecer igualmente un plan de mitigación."
+          }
+        }
+      ]
+    },
+    "se-refactoring-quality": {
+      "minutes": 120,
+      "prerequisites": [
+        "se-requirements-process"
+      ],
+      "whyItMatters": {
+        "en": "Clean Code and Design taught you to write readable functions and showed a first refactoring. Real codebases, though, arrive already written: thousands of lines by people who have left, deadlines that won, and features bolted on. Professional engineers spend more time changing existing code than writing new code, so they need a vocabulary for what is wrong (code smells), a catalog of safe moves to fix it (refactorings), numbers to find where it matters (complexity, churn, hotspots), tools that catch mistakes before anyone runs the code (linters and static analysis), and a way to explain to a manager why cleaning up is worth the time (technical debt). This module gives you all five, and you will build small versions of the real tools with Python's own parser so you understand what they can and cannot see.",
+        "es": "Código limpio y diseño te enseñó a escribir funciones legibles y mostró una primera refactorización. Pero los proyectos reales llegan ya escritos: miles de líneas de personas que se fueron, plazos que ganaron y funciones agregadas a la fuerza. Los ingenieros profesionales pasan más tiempo cambiando código existente que escribiendo código nuevo, así que necesitan un vocabulario para lo que está mal (malos olores), un catálogo de movimientos seguros para arreglarlo (refactorizaciones), números para encontrar dónde importa (complejidad, frecuencia de cambios, puntos calientes), herramientas que detectan errores antes de que alguien ejecute el código (linters y análisis estático) y una forma de explicarle a un jefe por qué vale la pena dedicar tiempo a limpiar (deuda técnica). Este módulo te da las cinco cosas, y vas a construir versiones pequeñas de las herramientas reales con el propio analizador de Python para entender qué pueden ver y qué no."
+      },
+      "objectives": {
+        "en": [
+          "Name and recognise common code smells (long function, long parameter list, deep nesting, magic numbers, feature envy, data clumps) and detect several of them automatically with the `ast` module.",
+          "Apply refactorings from Fowler's catalog in small steps, before and after, and prove each one preserved behaviour by comparing old and new code on many inputs.",
+          "Compute cyclomatic complexity and nesting depth, explain what they say about testing effort and readability, and use them to target refactoring.",
+          "Explain what linters and static analysers find (unused imports, mutable defaults, bare `except`, `== None`, shadowed builtins) and what they cannot, and write a rule with `ast.NodeVisitor`.",
+          "Describe technical debt with principal, interest and Fowler's debt quadrant, and prioritise repayment with a debt register and churn x complexity hotspots."
+        ],
+        "es": [
+          "Nombrar y reconocer malos olores comunes del código (función larga, lista de parámetros larga, anidamiento profundo, números mágicos, envidia de funcionalidad, grupos de datos) y detectar varios automáticamente con el módulo `ast`.",
+          "Aplicar refactorizaciones del catálogo de Fowler en pasos pequeños, antes y después, y demostrar que cada una conservó el comportamiento comparando el código viejo y el nuevo con muchas entradas.",
+          "Calcular la complejidad ciclomática y la profundidad de anidamiento, explicar qué dicen sobre el esfuerzo de prueba y la legibilidad, y usarlas para decidir qué refactorizar.",
+          "Explicar qué encuentran los linters y los analizadores estáticos (importaciones sin usar, valores por defecto mutables, `except` vacío, `== None`, nombres que ocultan funciones integradas) y qué no pueden encontrar, y escribir una regla con `ast.NodeVisitor`.",
+          "Describir la deuda técnica con capital, intereses y el cuadrante de deuda de Fowler, y priorizar su pago con un registro de deuda y puntos calientes por cambios x complejidad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Refactoring, DRY and SOLID from Clean Code and Design (se-design), and unit tests from Testing Your Code (se-testing)",
+          "Python classes, dataclasses, recursion and `collections.Counter`"
+        ],
+        "es": [
+          "Refactorización, DRY y SOLID de Código limpio y diseño (se-design), y pruebas unitarias de Probar tu código (se-testing)",
+          "Clases, dataclasses, recursión y `collections.Counter` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A code smell is a hint, not a verdict: it points to code that is likely hard to change. Each named smell has standard refactorings that fix it, which is why the names are worth learning.",
+          "A refactoring changes structure without changing behaviour. Take small steps, run the tests after each one, and compare old and new code on many inputs when tests are missing.",
+          "Cyclomatic complexity counts independent paths: it is roughly the number of tests needed to cover every branch. Functions above about 10 are hard to test and understand; split them.",
+          "Linters find suspicious patterns instantly and for free on every commit, but they cannot know what the code is supposed to do. They complement tests and reviews; they do not replace them.",
+          "Technical debt is fine when taken on deliberately and paid back. Pay first where interest is highest: code that is complex and changes often (hotspots), not the ugliest file nobody touches."
+        ],
+        "es": [
+          "Un mal olor es una pista, no una sentencia: señala código que probablemente es difícil de cambiar. Cada mal olor con nombre tiene refactorizaciones estándar que lo corrigen, por eso vale la pena aprender los nombres.",
+          "Una refactorización cambia la estructura sin cambiar el comportamiento. Da pasos pequeños, ejecuta las pruebas después de cada uno y compara el código viejo con el nuevo en muchas entradas cuando faltan pruebas.",
+          "La complejidad ciclomática cuenta los caminos independientes: es más o menos la cantidad de pruebas necesarias para cubrir cada rama. Las funciones por encima de 10 son difíciles de probar y de entender; divídelas.",
+          "Los linters encuentran patrones sospechosos al instante y gratis en cada commit, pero no pueden saber qué se supone que hace el código. Complementan las pruebas y las revisiones; no las reemplazan.",
+          "La deuda técnica está bien cuando se toma a propósito y se paga. Paga primero donde el interés es más alto: el código complejo que cambia seguido (puntos calientes), no el archivo más feo que nadie toca."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Refactoring and changing behaviour in the same commit. When something breaks, nobody can tell which change caused it; keep refactoring commits separate from feature or fix commits.",
+          "Treating metrics as targets. Splitting a function into five one-line helpers only to lower its complexity score can make the code harder to follow.",
+          "Turning on every linter rule at once on an old codebase and getting 4,000 warnings. Start with the rules that find real bugs, fix or baseline the existing ones, and fail CI only on new problems.",
+          "Asking for a \"refactoring sprint\" with no business reason. Tie debt work to the features it slows down and pay it continuously, a little in every change."
+        ],
+        "es": [
+          "Refactorizar y cambiar el comportamiento en el mismo commit. Cuando algo se rompe, nadie sabe qué cambio lo causó; separa los commits de refactorización de los de funciones o correcciones.",
+          "Tratar las métricas como metas. Dividir una función en cinco ayudantes de una línea solo para bajar su complejidad puede hacer el código más difícil de seguir.",
+          "Activar todas las reglas del linter de golpe en un proyecto viejo y recibir 4.000 advertencias. Empieza por las reglas que encuentran errores reales, corrige o registra como línea base las existentes y haz fallar la integración continua solo con problemas nuevos.",
+          "Pedir un \"sprint de refactorización\" sin una razón de negocio. Relaciona el trabajo de deuda con las funciones que frena y págalo de forma continua, un poco en cada cambio."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: pick a 50-line function from an old project and list every smell you can name in it, with the refactoring you would use for each.",
+          "Core: extend the smell detector from the examples with a \"Long Method\" rule based on statement count instead of lines, and a rule that flags functions with more than three `return` statements.",
+          "Core: refactor a function with an `if`/`elif` chain on a type field into classes (Replace Conditional with Polymorphism), and write an equivalence check that runs old and new on at least 20 inputs.",
+          "Core: add two rules to the mini linter: flag `print` calls left in library code, and flag `except Exception:` blocks whose body is only `pass`.",
+          "Stretch: run `git log --name-only` on a real repository you have, count changes per file, combine them with a complexity score per file, and write a one-page debt proposal for the top hotspot with principal, interest and payback time."
+        ],
+        "es": [
+          "Calentamiento: elige una función de 50 líneas de un proyecto viejo y anota cada mal olor que puedas nombrar en ella, con la refactorización que usarías para cada uno.",
+          "Núcleo: extiende el detector de malos olores de los ejemplos con una regla de \"Método largo\" basada en la cantidad de sentencias en lugar de líneas, y una regla que marque las funciones con más de tres sentencias `return`.",
+          "Núcleo: refactoriza una función con una cadena `if`/`elif` sobre un campo de tipo para convertirla en clases (Reemplazar condicional con polimorfismo), y escribe una comprobación de equivalencia que ejecute la versión vieja y la nueva con al menos 20 entradas.",
+          "Núcleo: agrega dos reglas al mini linter: marcar las llamadas a `print` que quedaron en código de biblioteca, y marcar los bloques `except Exception:` cuyo cuerpo es solo `pass`.",
+          "Extensión: ejecuta `git log --name-only` en un repositorio real que tengas, cuenta los cambios por archivo, combínalos con una puntuación de complejidad por archivo y escribe una propuesta de deuda de una página para el punto caliente principal, con capital, interés y tiempo de recuperación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A function takes `street, city, zip_code, country` and three other functions take the same four parameters. Which smell is this, and which refactoring fixes all four functions at once?",
+          "How do you know that a refactoring did not change behaviour when the code has no tests?",
+          "A function has cyclomatic complexity 14. What does that number tell you, and what would you do about it?",
+          "Your team's worst file is a 3,000-line report generator that was last changed two years ago. Should paying its debt be your top priority? Explain using interest and hotspots."
+        ],
+        "es": [
+          "Una función recibe `street, city, zip_code, country` y otras tres funciones reciben los mismos cuatro parámetros. ¿Qué mal olor es este y qué refactorización arregla las cuatro funciones de una vez?",
+          "¿Cómo sabes que una refactorización no cambió el comportamiento cuando el código no tiene pruebas?",
+          "Una función tiene complejidad ciclomática 14. ¿Qué te dice ese número y qué harías al respecto?",
+          "El peor archivo de tu equipo es un generador de informes de 3.000 líneas que se cambió por última vez hace dos años. ¿Pagar su deuda debería ser tu prioridad principal? Explícalo con el interés y los puntos calientes."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Code Smells",
+            "es": "Malos olores del código"
+          },
+          "definition": {
+            "en": "A code smell is a surface sign in the code that usually points to a deeper design problem, a term popularised by Kent Beck and Martin Fowler. Examples: Long Function, Long Parameter List, Duplicated Code, Feature Envy (a method more interested in another object's data), Data Clumps (values that always travel together) and Primitive Obsession.",
+            "es": "Un mal olor del código es una señal superficial que suele indicar un problema de diseño más profundo, término popularizado por Kent Beck y Martin Fowler. Ejemplos: Función larga, Lista de parámetros larga, Código duplicado, Envidia de funcionalidad (un método más interesado en los datos de otro objeto), Grupos de datos (valores que siempre viajan juntos) y Obsesión por los primitivos."
+          }
+        },
+        {
+          "term": {
+            "en": "A Refactoring Catalog",
+            "es": "Un catálogo de refactorizaciones"
+          },
+          "definition": {
+            "en": "A refactoring is a small, behaviour-preserving change to the structure of code. Fowler's catalog names dozens with step-by-step mechanics, such as Extract Function, Decompose Conditional, Replace Conditional with Polymorphism, Introduce Parameter Object, Replace Temp with Query and Move Function. Each is safe because it is small and checked by tests.",
+            "es": "Una refactorización es un cambio pequeño en la estructura del código que conserva su comportamiento. El catálogo de Fowler nombra decenas, con sus pasos detallados, como Extraer función, Descomponer condicional, Reemplazar condicional con polimorfismo, Introducir objeto parámetro, Reemplazar temporal con consulta y Mover función. Cada una es segura porque es pequeña y se comprueba con pruebas."
+          }
+        },
+        {
+          "term": {
+            "en": "Complexity Metrics",
+            "es": "Métricas de complejidad"
+          },
+          "definition": {
+            "en": "Code metrics put numbers on how hard code is to understand and test. Cyclomatic complexity (McCabe) is 1 plus the number of decision points (if, loops, except, boolean operators): the number of independent paths through a function. Nesting depth, function length and parameter count complement it; tools such as radon and SonarQube report them.",
+            "es": "Las métricas de código ponen números a qué tan difícil es entender y probar el código. La complejidad ciclomática (McCabe) es 1 más la cantidad de puntos de decisión (if, ciclos, except, operadores booleanos): la cantidad de caminos independientes dentro de una función. La profundidad de anidamiento, la longitud de la función y la cantidad de parámetros la complementan; herramientas como radon y SonarQube las reportan."
+          }
+        },
+        {
+          "term": {
+            "en": "Static Analysis and Linting",
+            "es": "Análisis estático y linting"
+          },
+          "definition": {
+            "en": "Static analysis examines source code without running it. Linters such as Ruff, Flake8 and Pylint flag style issues and bug patterns (unused imports F401, bare except E722, mutable default arguments B006); type checkers such as mypy find type errors from annotations. They usually run in the editor, in pre-commit hooks and in CI.",
+            "es": "El análisis estático examina el código fuente sin ejecutarlo. Los linters como Ruff, Flake8 y Pylint marcan problemas de estilo y patrones de errores (importaciones sin usar F401, except vacío E722, argumentos por defecto mutables B006); los verificadores de tipos como mypy encuentran errores de tipos a partir de las anotaciones. Suelen ejecutarse en el editor, en hooks de pre-commit y en la integración continua."
+          }
+        },
+        {
+          "term": {
+            "en": "Technical Debt",
+            "es": "Deuda técnica"
+          },
+          "definition": {
+            "en": "Technical debt (Ward Cunningham's metaphor) is the extra cost of future changes caused by shortcuts or outdated design. The principal is the effort to fix it; the interest is the extra effort every change pays meanwhile. Fowler's quadrant classifies debt as reckless or prudent, deliberate or inadvertent. Hotspots, files that are both complex and frequently changed, show where interest is highest.",
+            "es": "La deuda técnica (metáfora de Ward Cunningham) es el costo extra de los cambios futuros causado por atajos o por un diseño desactualizado. El capital es el esfuerzo para corregirla; el interés es el esfuerzo adicional que paga cada cambio mientras tanto. El cuadrante de Fowler clasifica la deuda como imprudente o prudente, deliberada o inadvertida. Los puntos calientes, archivos que son complejos y cambian con frecuencia, muestran dónde el interés es más alto."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Refactoring.com: the online catalog of refactorings (Martin Fowler)",
+            "es": "Refactoring.com: el catálogo en línea de refactorizaciones (Martin Fowler, en inglés)"
+          },
+          "url": "https://refactoring.com/catalog/"
+        },
+        {
+          "label": {
+            "en": "Python docs: ast — Abstract Syntax Trees",
+            "es": "Documentación de Python: ast, árboles de sintaxis abstracta"
+          },
+          "url": "https://docs.python.org/3/library/ast.html"
+        },
+        {
+          "label": {
+            "en": "Ruff documentation: rules",
+            "es": "Documentación de Ruff: reglas (en inglés)"
+          },
+          "url": "https://docs.astral.sh/ruff/rules/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Technical Debt Quadrant",
+            "es": "Martin Fowler: el cuadrante de la deuda técnica (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/TechnicalDebtQuadrant.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A method in `Order` reads `customer.name`, `customer.address`, `customer.tier` and `customer.credit` but almost nothing of `Order`. Which smell is this?",
+            "es": "Un método de `Order` lee `customer.name`, `customer.address`, `customer.tier` y `customer.credit`, pero casi nada de `Order`. ¿Qué mal olor es este?"
+          },
+          "options": {
+            "en": [
+              "Feature Envy",
+              "Data Clump",
+              "Long Parameter List",
+              "Shotgun Surgery"
+            ],
+            "es": [
+              "Envidia de funcionalidad",
+              "Grupo de datos",
+              "Lista de parámetros larga",
+              "Cirugía de escopeta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The method envies another object's data. The usual fix is Move Function: put the logic on `Customer`, where the data lives.",
+            "es": "El método envidia los datos de otro objeto. La corrección habitual es Mover función: poner la lógica en `Customer`, donde viven los datos."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a change a refactoring rather than a rewrite?",
+            "es": "¿Qué hace que un cambio sea una refactorización y no una reescritura?"
+          },
+          "options": {
+            "en": [
+              "It is done by a senior engineer",
+              "It always makes the code shorter",
+              "It changes the structure in small steps while the observable behaviour stays the same",
+              "It replaces the old code in one large commit"
+            ],
+            "es": [
+              "La hace un ingeniero sénior",
+              "Siempre hace el código más corto",
+              "Cambia la estructura en pasos pequeños mientras el comportamiento observable sigue igual",
+              "Reemplaza el código viejo en un solo commit grande"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Behaviour preservation in small, verified steps is the definition. Code may get longer (for example after Extract Function) and still be a good refactoring.",
+            "es": "La definición es conservar el comportamiento en pasos pequeños y comprobados. El código puede quedar más largo (por ejemplo después de Extraer función) y aun así ser una buena refactorización."
+          }
+        },
+        {
+          "question": {
+            "en": "Which refactoring fits a long `if kind == ...: elif kind == ...:` chain that appears in several functions?",
+            "es": "¿Qué refactorización corresponde a una cadena larga `if kind == ...: elif kind == ...:` que aparece en varias funciones?"
+          },
+          "options": {
+            "en": [
+              "Rename Variable",
+              "Inline Function",
+              "Replace Temp with Query",
+              "Replace Conditional with Polymorphism"
+            ],
+            "es": [
+              "Renombrar variable",
+              "Incorporar función en línea",
+              "Reemplazar temporal con consulta",
+              "Reemplazar condicional con polimorfismo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "One class per kind, each with its own method, removes every copy of the chain; adding a new kind becomes adding a class instead of editing every `elif`.",
+            "es": "Una clase por tipo, cada una con su propio método, elimina todas las copias de la cadena; agregar un tipo nuevo se vuelve agregar una clase en lugar de editar cada `elif`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the cyclomatic complexity of this function?\n`def f(x, y):\n    if x > 0 and y > 0:\n        return 1\n    for i in range(x):\n        if i % 2:\n            return 2\n    return 0`",
+            "es": "¿Cuál es la complejidad ciclomática de esta función?\n`def f(x, y):\n    if x > 0 and y > 0:\n        return 1\n    for i in range(x):\n        if i % 2:\n            return 2\n    return 0`"
+          },
+          "options": {
+            "en": [
+              "3",
+              "5",
+              "4",
+              "6"
+            ],
+            "es": [
+              "3",
+              "5",
+              "4",
+              "6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1 + `if` + `and` + `for` + inner `if` = 5. The `and` counts because it is a separate branch: `y > 0` is evaluated only when `x > 0` is true.",
+            "es": "1 + `if` + `and` + `for` + `if` interno = 5. El `and` cuenta porque es una rama separada: `y > 0` solo se evalúa cuando `x > 0` es verdadero."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a linter warn about `def add(item, items=[]):`?",
+            "es": "¿Por qué un linter advierte sobre `def add(item, items=[]):`?"
+          },
+          "options": {
+            "en": [
+              "It makes the function slower",
+              "Lists cannot be default values in Python",
+              "The list is created once when `def` runs and is shared by every call that uses the default",
+              "Default arguments must come before other arguments"
+            ],
+            "es": [
+              "Hace más lenta la función",
+              "Las listas no pueden ser valores por defecto en Python",
+              "La lista se crea una sola vez cuando se ejecuta `def` y la comparten todas las llamadas que usan el valor por defecto",
+              "Los argumentos por defecto deben ir antes que los demás"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Items from one call leak into the next. Use `items=None` and create a new list inside the function (rule B006 in flake8-bugbear and Ruff).",
+            "es": "Los elementos de una llamada se filtran a la siguiente. Usa `items=None` y crea una lista nueva dentro de la función (regla B006 de flake8-bugbear y Ruff)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which problem can a linter NOT find on its own?",
+            "es": "¿Qué problema NO puede encontrar un linter por sí solo?"
+          },
+          "options": {
+            "en": [
+              "A discount that is applied at 15% when the business rule says 10%",
+              "An import that is never used",
+              "A comparison written as `x == None`",
+              "A bare `except:` block"
+            ],
+            "es": [
+              "Un descuento que se aplica al 15% cuando la regla de negocio dice 10%",
+              "Una importación que nunca se usa",
+              "Una comparación escrita como `x == None`",
+              "Un bloque `except:` vacío"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Linters check patterns in the code, not intent. Only a test or a reviewer who knows the rule can tell that 15% is wrong.",
+            "es": "Los linters revisan patrones en el código, no la intención. Solo una prueba o una persona que revisa y conoce la regla puede saber que el 15% está mal."
+          }
+        },
+        {
+          "question": {
+            "en": "In technical debt terms, what is the \"interest\"?",
+            "es": "En términos de deuda técnica, ¿qué es el \"interés\"?"
+          },
+          "options": {
+            "en": [
+              "The cost of the tools used to measure quality",
+              "The time it takes to fix the debt once",
+              "The number of bugs in the code",
+              "The extra effort every change pays while the debt is not fixed"
+            ],
+            "es": [
+              "El costo de las herramientas usadas para medir la calidad",
+              "El tiempo que toma corregir la deuda una vez",
+              "La cantidad de errores en el código",
+              "El esfuerzo extra que paga cada cambio mientras la deuda no se corrige"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Principal is the one-time fix; interest is the recurring slowdown. Debt with high interest and low principal is the best deal to pay back first.",
+            "es": "El capital es la corrección de una sola vez; el interés es la lentitud recurrente. La deuda con interés alto y capital bajo es la que más conviene pagar primero."
+          }
+        },
+        {
+          "question": {
+            "en": "Which file should be refactored first?",
+            "es": "¿Qué archivo conviene refactorizar primero?"
+          },
+          "options": {
+            "en": [
+              "Complexity 95, changed in 1 of the last 100 commits",
+              "Complexity 50, changed in 40 of the last 100 commits",
+              "Complexity 5, changed in 60 of the last 100 commits",
+              "Complexity 20, changed in 2 of the last 100 commits"
+            ],
+            "es": [
+              "Complejidad 95, cambiado en 1 de los últimos 100 commits",
+              "Complejidad 50, cambiado en 40 de los últimos 100 commits",
+              "Complejidad 5, cambiado en 60 de los últimos 100 commits",
+              "Complejidad 20, cambiado en 2 de los últimos 100 commits"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Churn x complexity: 2000, 95, 300 and 40. The complex file that keeps changing is where every developer pays interest, so cleaning it gives the biggest return.",
+            "es": "Cambios x complejidad: 2000, 95, 300 y 40. El archivo complejo que no deja de cambiar es donde cada desarrollador paga intereses, así que limpiarlo da el mayor beneficio."
+          }
+        }
+      ]
+    },
+    "se-architecture": {
+      "minutes": 125,
+      "prerequisites": [
+        "se-refactoring-quality"
+      ],
+      "whyItMatters": {
+        "en": "Design patterns and SOLID shape classes; architecture shapes the whole system: which parts exist, which may depend on which, and how they communicate. These decisions are the most expensive to change later, because every line of code is written on top of them. A good architecture lets a team swap a database, add a web interface next to a command line, split out a service or test the business rules in milliseconds, without rewriting everything. A bad one turns every feature into a change that ripples through the whole codebase. In this module you will measure dependencies, enforce layers with a test, build a hexagonal core with interchangeable adapters, connect modules with events, and put numbers on the monolith versus microservices debate, then record decisions the way professional teams do.",
+        "es": "Los patrones de diseño y SOLID dan forma a las clases; la arquitectura da forma a todo el sistema: qué partes existen, cuáles pueden depender de cuáles y cómo se comunican. Estas decisiones son las más caras de cambiar después, porque cada línea de código se escribe encima de ellas. Una buena arquitectura permite que un equipo cambie la base de datos, agregue una interfaz web junto a una de línea de comandos, separe un servicio o pruebe las reglas de negocio en milisegundos, sin reescribirlo todo. Una mala convierte cada función nueva en un cambio que se propaga por todo el código. En este módulo vas a medir dependencias, proteger capas con una prueba, construir un núcleo hexagonal con adaptadores intercambiables, conectar módulos con eventos y poner números al debate entre monolito y microservicios, y luego vas a registrar las decisiones como lo hacen los equipos profesionales."
+      },
+      "objectives": {
+        "en": [
+          "Compute afferent and efferent coupling, instability, abstractness and distance from the main sequence for a set of modules, detect dependency cycles, and measure class cohesion with LCOM.",
+          "Organise code in presentation, service and repository layers, explain open versus closed layers, and write an architecture test that fails when a dependency points the wrong way.",
+          "Build a hexagonal core whose use case depends only on ports, and plug in driving adapters (CLI, HTTP) and driven adapters (in-memory, JSON, notifications, test doubles).",
+          "Design modules that communicate through events, make consumers idempotent for at-least-once delivery, and rebuild state by replaying an event log (event sourcing).",
+          "Compare a monolith, a modular monolith and microservices by latency, availability, deployment and team structure, and write Architecture Decision Records with status and supersession."
+        ],
+        "es": [
+          "Calcular el acoplamiento aferente y eferente, la inestabilidad, la abstracción y la distancia a la secuencia principal de un conjunto de módulos, detectar ciclos de dependencias y medir la cohesión de una clase con LCOM.",
+          "Organizar el código en capas de presentación, servicio y repositorio, explicar la diferencia entre capas abiertas y cerradas, y escribir una prueba de arquitectura que falle cuando una dependencia apunta en la dirección equivocada.",
+          "Construir un núcleo hexagonal cuyo caso de uso dependa solo de puertos, y conectar adaptadores de entrada (CLI, HTTP) y de salida (en memoria, JSON, notificaciones, dobles de prueba).",
+          "Diseñar módulos que se comunican con eventos, hacer idempotentes a los consumidores para la entrega al menos una vez, y reconstruir el estado repitiendo un registro de eventos (event sourcing).",
+          "Comparar un monolito, un monolito modular y microservicios según latencia, disponibilidad, despliegue y estructura de equipos, y escribir Architecture Decision Records con estado y reemplazo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "SOLID, dependency inversion and the observer pattern from Clean Code and Design (se-design); refactoring from Code Quality and Refactoring in Depth",
+          "Python classes, `typing.Protocol`, dictionaries of lists and recursion"
+        ],
+        "es": [
+          "SOLID, inversión de dependencias y el patrón observador de Código limpio y diseño (se-design); refactorización de Calidad de código y refactorización a fondo",
+          "Clases de Python, `typing.Protocol`, diccionarios de listas y recursión"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Architecture is mostly about dependencies. Stable, widely used modules should be abstract; concrete, volatile modules should depend on them, never the other way round, and cycles should not exist.",
+          "Layers separate concerns (presentation, business rules, data access), but only an automated architecture test keeps them separate after the hundredth rushed change.",
+          "In a hexagonal architecture the core defines ports and knows nothing about frameworks or databases. Adapters are replaceable, so the same use case runs in production, in a CLI and in a unit test.",
+          "Events decouple publishers from subscribers in time and knowledge, at the cost of eventual consistency and duplicate delivery. Idempotent consumers and an append-only event log make that safe.",
+          "Microservices trade in-process calls for network hops: more latency, lower combined availability and harder operations, in exchange for independent deployment and scaling per team. Most systems should start as a modular monolith, and every such decision belongs in an ADR."
+        ],
+        "es": [
+          "La arquitectura trata sobre todo de dependencias. Los módulos estables y muy usados deberían ser abstractos; los concretos y cambiantes deberían depender de ellos, nunca al revés, y no deberían existir ciclos.",
+          "Las capas separan responsabilidades (presentación, reglas de negocio, acceso a datos), pero solo una prueba de arquitectura automática las mantiene separadas después del centésimo cambio apurado.",
+          "En una arquitectura hexagonal, el núcleo define los puertos y no sabe nada de frameworks ni de bases de datos. Los adaptadores son reemplazables, así que el mismo caso de uso se ejecuta en producción, en una CLI y en una prueba unitaria.",
+          "Los eventos desacoplan a quienes publican de quienes se suscriben, en el tiempo y en el conocimiento, a cambio de consistencia eventual y entregas duplicadas. Los consumidores idempotentes y un registro de eventos de solo agregado lo vuelven seguro.",
+          "Los microservicios cambian llamadas dentro del proceso por saltos de red: más latencia, menor disponibilidad combinada y una operación más difícil, a cambio de despliegue y escalado independientes por equipo. La mayoría de los sistemas deberían empezar como un monolito modular, y cada decisión de este tipo pertenece a un ADR."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Drawing a beautiful architecture diagram that the code does not follow. Without an architecture test in CI, layers erode one shortcut at a time.",
+          "Letting the domain core import a framework, an ORM or an HTTP library \"just for one type\". From then on, the business rules cannot be tested or reused without that technology.",
+          "Assuming each event is delivered exactly once and in order. Real brokers redeliver after timeouts; a consumer that charges a card or sends an email must detect duplicates.",
+          "Splitting into microservices before the module boundaries are understood. A distributed monolith (services that must be deployed together and call each other synchronously) has the costs of both styles and the benefits of neither."
+        ],
+        "es": [
+          "Dibujar un diagrama de arquitectura precioso que el código no sigue. Sin una prueba de arquitectura en la integración continua, las capas se erosionan un atajo a la vez.",
+          "Permitir que el núcleo del dominio importe un framework, un ORM o una biblioteca HTTP \"solo por un tipo\". Desde ese momento, las reglas de negocio no se pueden probar ni reutilizar sin esa tecnología.",
+          "Suponer que cada evento se entrega exactamente una vez y en orden. Los brokers reales vuelven a entregar después de un tiempo de espera; un consumidor que cobra una tarjeta o envía un correo debe detectar los duplicados.",
+          "Dividir en microservicios antes de entender los límites de los módulos. Un monolito distribuido (servicios que se tienen que desplegar juntos y se llaman entre sí de forma síncrona) tiene los costos de ambos estilos y los beneficios de ninguno."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the modules of a project you know as boxes and arrows, compute Ca, Ce and instability for each, and mark any cycle.",
+          "Core: add an `admin` presentation module and a `reports` service to the layered example's `PROJECT`, include one illegal import, and make the architecture test report it.",
+          "Core: add an email notifier and a CSV-text account store as new adapters to the hexagonal example without changing `TransferMoney`, and write two unit tests with the recording notifier.",
+          "Core: make the email consumer in the event-driven example idempotent, then add a `BookReturned` event and a projection that keeps the number of books on loan per member.",
+          "Stretch: write three ADRs for a project of yours (one accepted, one rejected, one that supersedes an earlier one) and a small script that prints the decision log with each record's current status."
+        ],
+        "es": [
+          "Calentamiento: dibuja los módulos de un proyecto que conozcas como cajas y flechas, calcula Ca, Ce y la inestabilidad de cada uno, y marca cualquier ciclo.",
+          "Núcleo: agrega un módulo de presentación `admin` y un servicio `reports` al `PROJECT` del ejemplo de capas, incluye una importación prohibida y haz que la prueba de arquitectura la reporte.",
+          "Núcleo: agrega un notificador por correo y un almacén de cuentas en texto CSV como adaptadores nuevos al ejemplo hexagonal sin cambiar `TransferMoney`, y escribe dos pruebas unitarias con el notificador que registra.",
+          "Núcleo: haz idempotente al consumidor de correos del ejemplo dirigido por eventos, y luego agrega un evento `BookReturned` y una proyección que lleve la cantidad de libros prestados por socio.",
+          "Extensión: escribe tres ADR para un proyecto tuyo (uno aceptado, uno rechazado y uno que reemplace a otro anterior) y un script pequeño que imprima el registro de decisiones con el estado actual de cada uno."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Module `ports` has Ca = 6 and Ce = 0, and module `web` has Ca = 0 and Ce = 5. Which one is stable, which is unstable, and which of them should contain abstractions?",
+          "In a hexagonal architecture, what is the difference between a port and an adapter? Give one driving and one driven example.",
+          "An `OrderPlaced` event can be delivered twice. How do you make the stock consumer safe, and why is that needed even if the broker \"almost never\" redelivers?",
+          "Five services each have 99.9% availability and a checkout needs all of them. What is the availability of checkout, and what does that suggest about splitting a small system into microservices?"
+        ],
+        "es": [
+          "El módulo `ports` tiene Ca = 6 y Ce = 0, y el módulo `web` tiene Ca = 0 y Ce = 5. ¿Cuál es estable, cuál es inestable y cuál de ellos debería contener abstracciones?",
+          "En una arquitectura hexagonal, ¿cuál es la diferencia entre un puerto y un adaptador? Da un ejemplo de entrada y uno de salida.",
+          "Un evento `OrderPlaced` se puede entregar dos veces. ¿Cómo haces seguro al consumidor de inventario y por qué hace falta aunque el broker \"casi nunca\" vuelva a entregar?",
+          "Cinco servicios tienen cada uno 99,9% de disponibilidad y un pago los necesita a todos. ¿Cuál es la disponibilidad del pago y qué sugiere eso sobre dividir un sistema pequeño en microservicios?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Coupling, Cohesion and Dependency Metrics",
+            "es": "Acoplamiento, cohesión y métricas de dependencias"
+          },
+          "definition": {
+            "en": "Coupling is how much a module depends on others; cohesion is how closely the parts inside a module belong together. Robert C. Martin's metrics: afferent coupling Ca (modules that depend on it), efferent coupling Ce (modules it depends on), instability I = Ce / (Ca + Ce), abstractness A and distance from the main sequence D = |A + I - 1|. LCOM measures lack of cohesion inside a class.",
+            "es": "El acoplamiento es cuánto depende un módulo de otros; la cohesión es qué tan relacionadas están las partes dentro de un módulo. Métricas de Robert C. Martin: acoplamiento aferente Ca (módulos que dependen de él), acoplamiento eferente Ce (módulos de los que depende), inestabilidad I = Ce / (Ca + Ce), abstracción A y distancia a la secuencia principal D = |A + I - 1|. LCOM mide la falta de cohesión dentro de una clase."
+          }
+        },
+        {
+          "term": {
+            "en": "Layered Architecture",
+            "es": "Arquitectura en capas"
+          },
+          "definition": {
+            "en": "A layered architecture splits a system into horizontal layers, typically presentation, business (service), persistence (repository) and database, where each layer depends only on layers below it. In closed layers a request must pass through every layer in turn; open layers may be skipped. Architecture tests or fitness functions check the rules automatically.",
+            "es": "Una arquitectura en capas divide un sistema en capas horizontales, normalmente presentación, negocio (servicio), persistencia (repositorio) y base de datos, donde cada capa depende solo de las capas de abajo. En las capas cerradas una petición debe pasar por cada capa en orden; las capas abiertas se pueden saltar. Las pruebas de arquitectura o funciones de aptitud comprueban las reglas automáticamente."
+          }
+        },
+        {
+          "term": {
+            "en": "Hexagonal Architecture: Ports and Adapters",
+            "es": "Arquitectura hexagonal: puertos y adaptadores"
+          },
+          "definition": {
+            "en": "Hexagonal architecture (Alistair Cockburn, 2005) puts the application core at the centre and defines ports: interfaces for what drives the application (use cases) and for what it needs (repositories, notifiers). Adapters implement ports for specific technologies: a web controller or CLI on the driving side, a database or email client on the driven side. Clean and onion architecture are close relatives.",
+            "es": "La arquitectura hexagonal (Alistair Cockburn, 2005) pone el núcleo de la aplicación en el centro y define puertos: interfaces para lo que impulsa la aplicación (casos de uso) y para lo que necesita (repositorios, notificadores). Los adaptadores implementan los puertos para tecnologías concretas: un controlador web o una CLI del lado de entrada, una base de datos o un cliente de correo del lado de salida. La arquitectura limpia y la arquitectura cebolla son parientes cercanas."
+          }
+        },
+        {
+          "term": {
+            "en": "Event-Driven Architecture",
+            "es": "Arquitectura dirigida por eventos"
+          },
+          "definition": {
+            "en": "In an event-driven architecture components communicate by publishing events (facts such as OrderPlaced) to a broker; subscribers react asynchronously, without the publisher knowing them. Delivery is usually at-least-once, so consumers must be idempotent. Event sourcing stores the events themselves as the source of truth and derives current state by replaying them.",
+            "es": "En una arquitectura dirigida por eventos, los componentes se comunican publicando eventos (hechos como OrderPlaced, pedido realizado) en un broker; los suscriptores reaccionan de forma asíncrona, sin que quien publica los conozca. La entrega suele ser al menos una vez, así que los consumidores deben ser idempotentes. El event sourcing guarda los propios eventos como fuente de verdad y deriva el estado actual repitiéndolos."
+          }
+        },
+        {
+          "term": {
+            "en": "Monoliths, Microservices and ADRs",
+            "es": "Monolitos, microservicios y ADR"
+          },
+          "definition": {
+            "en": "A monolith is deployed as one unit; a modular monolith keeps strict module boundaries inside it. Microservices are independently deployable services that communicate over the network, usually owned by separate teams. An Architecture Decision Record (ADR, Michael Nygard) is a short, numbered document with the context, decision, status and consequences of a significant architectural choice.",
+            "es": "Un monolito se despliega como una sola unidad; un monolito modular mantiene límites estrictos entre módulos dentro de él. Los microservicios son servicios que se despliegan de forma independiente y se comunican por la red, normalmente a cargo de equipos distintos. Un Architecture Decision Record (ADR, de Michael Nygard) es un documento corto y numerado con el contexto, la decisión, el estado y las consecuencias de una elección de arquitectura importante."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Alistair Cockburn: Hexagonal Architecture",
+            "es": "Alistair Cockburn: arquitectura hexagonal (en inglés)"
+          },
+          "url": "https://alistair.cockburn.us/hexagonal-architecture/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Microservices (with James Lewis)",
+            "es": "Martin Fowler: microservicios (con James Lewis, en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/microservices.html"
+        },
+        {
+          "label": {
+            "en": "Michael Nygard: Documenting Architecture Decisions",
+            "es": "Michael Nygard: documentar las decisiones de arquitectura (en inglés)"
+          },
+          "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: What do you mean by \"Event-Driven\"?",
+            "es": "Martin Fowler: ¿qué quieres decir con \"dirigido por eventos\"? (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/201701-event-driven.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A module has afferent coupling Ca = 1 and efferent coupling Ce = 3. What is its instability?",
+            "es": "Un módulo tiene acoplamiento aferente Ca = 1 y acoplamiento eferente Ce = 3. ¿Cuál es su inestabilidad?"
+          },
+          "options": {
+            "en": [
+              "0.75",
+              "0.25",
+              "3",
+              "0.33"
+            ],
+            "es": [
+              "0,75",
+              "0,25",
+              "3",
+              "0,33"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "I = Ce / (Ca + Ce) = 3 / 4 = 0.75. It depends on many modules and few depend on it, so it is easy (and likely) to change.",
+            "es": "I = Ce / (Ca + Ce) = 3 / 4 = 0,75. Depende de muchos módulos y pocos dependen de él, así que es fácil (y probable) que cambie."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is a dependency cycle between `orders` and `payments` a problem?",
+            "es": "¿Por qué es un problema un ciclo de dependencias entre `orders` y `payments`?"
+          },
+          "options": {
+            "en": [
+              "Cycles make the code run slower",
+              "Python cannot import modules in a cycle",
+              "Neither can be changed, tested or released without the other, so they behave like one big module",
+              "It breaks the observer pattern"
+            ],
+            "es": [
+              "Los ciclos hacen que el código se ejecute más lento",
+              "Python no puede importar módulos en ciclo",
+              "Ninguno se puede cambiar, probar ni publicar sin el otro, así que se comportan como un solo módulo grande",
+              "Rompe el patrón observador"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A cycle glues modules together. Break it by inverting one dependency, for example by having payments publish an event or depend on an interface owned by orders.",
+            "es": "Un ciclo pega los módulos entre sí. Se rompe invirtiendo una dependencia, por ejemplo haciendo que payments publique un evento o dependa de una interfaz que pertenece a orders."
+          }
+        },
+        {
+          "question": {
+            "en": "In a classic layered architecture, which dependency breaks the rules?",
+            "es": "En una arquitectura en capas clásica, ¿qué dependencia rompe las reglas?"
+          },
+          "options": {
+            "en": [
+              "The repository layer uses the database driver",
+              "The presentation layer calls the service layer",
+              "The service layer calls the repository layer",
+              "The repository layer imports a function from the presentation layer"
+            ],
+            "es": [
+              "La capa de repositorio usa el controlador de la base de datos",
+              "La capa de presentación llama a la capa de servicio",
+              "La capa de servicio llama a la capa de repositorio",
+              "La capa de repositorio importa una función de la capa de presentación"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Dependencies must point downward. A lower layer importing an upper one couples data access to the user interface and usually creates a cycle.",
+            "es": "Las dependencias deben apuntar hacia abajo. Una capa inferior que importa una superior acopla el acceso a datos con la interfaz de usuario y suele crear un ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "In hexagonal architecture, which statement is true?",
+            "es": "En la arquitectura hexagonal, ¿qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "The database schema defines the core's classes",
+              "The core defines the ports; adapters for databases and web frameworks implement or call them",
+              "Adapters contain the business rules",
+              "The core imports the web framework to receive requests"
+            ],
+            "es": [
+              "El esquema de la base de datos define las clases del núcleo",
+              "El núcleo define los puertos; los adaptadores de bases de datos y frameworks web los implementan o los llaman",
+              "Los adaptadores contienen las reglas de negocio",
+              "El núcleo importa el framework web para recibir peticiones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Dependencies point inward: the core owns the interfaces it needs, and technology lives in replaceable adapters around it.",
+            "es": "Las dependencias apuntan hacia adentro: el núcleo es dueño de las interfaces que necesita, y la tecnología vive en adaptadores reemplazables a su alrededor."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean for an event consumer to be idempotent?",
+            "es": "¿Qué significa que un consumidor de eventos sea idempotente?"
+          },
+          "options": {
+            "en": [
+              "It never fails",
+              "It processes events in parallel",
+              "Processing the same event twice has the same effect as processing it once",
+              "It deletes events after reading them"
+            ],
+            "es": [
+              "Nunca falla",
+              "Procesa los eventos en paralelo",
+              "Procesar el mismo evento dos veces tiene el mismo efecto que procesarlo una vez",
+              "Borra los eventos después de leerlos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Brokers deliver at least once, so duplicates happen. Recording processed event ids (or using naturally idempotent operations) makes redelivery harmless.",
+            "es": "Los brokers entregan al menos una vez, así que hay duplicados. Registrar los identificadores de eventos procesados (o usar operaciones idempotentes por naturaleza) vuelve inofensiva la nueva entrega."
+          }
+        },
+        {
+          "question": {
+            "en": "With event sourcing, how do you get an account's current balance?",
+            "es": "Con event sourcing, ¿cómo obtienes el saldo actual de una cuenta?"
+          },
+          "options": {
+            "en": [
+              "Replay the account's events from the start (or from a snapshot) and apply each one",
+              "Read the balance column in the accounts table",
+              "Ask the last service that changed it",
+              "Take the amount of the latest event"
+            ],
+            "es": [
+              "Repetir los eventos de la cuenta desde el principio (o desde una instantánea) y aplicar cada uno",
+              "Leer la columna de saldo en la tabla de cuentas",
+              "Preguntarle al último servicio que lo cambió",
+              "Tomar el monto del último evento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Events are the source of truth; state is derived by folding over them. Snapshots and read models (projections) are optimisations built from the same events.",
+            "es": "Los eventos son la fuente de verdad; el estado se deriva aplicándolos uno tras otro. Las instantáneas y los modelos de lectura (proyecciones) son optimizaciones construidas con los mismos eventos."
+          }
+        },
+        {
+          "question": {
+            "en": "A request passes through four services that are each available 99% of the time, and all are required. What is the availability of the request?",
+            "es": "Una petición pasa por cuatro servicios que están disponibles el 99% del tiempo cada uno, y todos son necesarios. ¿Cuál es la disponibilidad de la petición?"
+          },
+          "options": {
+            "en": [
+              "96% only if they share a database",
+              "99%",
+              "About 99.96%",
+              "About 96%"
+            ],
+            "es": [
+              "96% solo si comparten una base de datos",
+              "99%",
+              "Alrededor del 99,96%",
+              "Alrededor del 96%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Availabilities multiply for components in series: 0.99^4 is about 0.961. Every required network hop lowers the whole, which is why timeouts, retries and fallbacks matter.",
+            "es": "Las disponibilidades se multiplican para componentes en serie: 0,99^4 es alrededor de 0,961. Cada salto de red obligatorio baja el total, por eso importan los tiempos de espera, los reintentos y las alternativas."
+          }
+        },
+        {
+          "question": {
+            "en": "What should an Architecture Decision Record capture?",
+            "es": "¿Qué debería registrar un Architecture Decision Record?"
+          },
+          "options": {
+            "en": [
+              "Only the final diagram of the system",
+              "The context, the decision, its status and its consequences, including the downsides",
+              "Every line of code affected by the decision",
+              "The names of the people who disagreed"
+            ],
+            "es": [
+              "Solo el diagrama final del sistema",
+              "El contexto, la decisión, su estado y sus consecuencias, incluidas las desventajas",
+              "Cada línea de código afectada por la decisión",
+              "Los nombres de las personas que no estaban de acuerdo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ADRs explain why, so future developers do not repeat old debates or undo a choice without understanding it. They are never edited after acceptance; a new ADR supersedes an old one.",
+            "es": "Los ADR explican el porqué, para que los futuros desarrolladores no repitan debates viejos ni deshagan una decisión sin entenderla. No se editan después de aceptarse; un ADR nuevo reemplaza a uno viejo."
+          }
+        }
+      ]
+    },
+    "se-delivery-maintenance": {
+      "minutes": 130,
+      "prerequisites": [
+        "se-architecture"
+      ],
+      "whyItMatters": {
+        "en": "Writing the code is only the middle of a feature's life. Before users see it, it has to be merged with everyone else's work, built, tested and deployed without breaking production; after that, it will be maintained for years, by people who did not write it, while the libraries and platforms under it keep changing. Studies of real systems consistently find that maintenance, not initial development, takes most of the total effort. This last module covers the engineering that makes that sustainable: branching strategies and how merges really work, pipelines that turn every commit into a tested, deployable artifact, version numbers that tell users what changed, documentation that stays true because it is generated and checked, and the techniques for changing legacy code without fear. The capstone puts the whole course together in one release.",
+        "es": "Escribir el código es solo la mitad de la vida de una funcionalidad. Antes de que los usuarios la vean, hay que fusionarla con el trabajo de todos los demás, compilarla, probarla y desplegarla sin romper producción; después, se va a mantener durante años, a cargo de personas que no la escribieron, mientras cambian las bibliotecas y plataformas que tiene debajo. Los estudios de sistemas reales encuentran una y otra vez que el mantenimiento, y no el desarrollo inicial, se lleva la mayor parte del esfuerzo total. Este último módulo cubre la ingeniería que lo vuelve sostenible: estrategias de ramas y cómo funcionan de verdad las fusiones, pipelines que convierten cada commit en un artefacto probado y desplegable, números de versión que les dicen a los usuarios qué cambió, documentación que sigue siendo cierta porque se genera y se comprueba, y las técnicas para cambiar código heredado sin miedo. El proyecto final junta todo el curso en una entrega."
+      },
+      "objectives": {
+        "en": [
+          "Compare trunk-based development, GitHub flow and GitFlow, explain how a three-way merge decides each line and when it reports a conflict, and relate branch lifetime to merge pain.",
+          "Model a CI/CD pipeline as a dependency graph, run its jobs in parallel waves, promote one immutable artifact through environments behind gates, and roll back on a failed health signal.",
+          "Apply Semantic Versioning 2.0.0, including pre-release precedence and build metadata, evaluate caret and tilde dependency ranges, and generate a changelog from Conventional Commits.",
+          "Treat documentation as code: generate an API reference from docstrings and signatures with `inspect`, measure docstring coverage, check a README in CI, and organise docs with Diataxis.",
+          "Change legacy code safely with characterization (golden master) tests, seams for hidden dependencies, the strangler fig pattern and deprecation warnings, and classify maintenance work."
+        ],
+        "es": [
+          "Comparar el desarrollo basado en trunk, GitHub flow y GitFlow, explicar cómo una fusión de tres vías decide cada línea y cuándo reporta un conflicto, y relacionar la duración de una rama con lo doloroso de fusionarla.",
+          "Modelar un pipeline de CI/CD como un grafo de dependencias, ejecutar sus trabajos en oleadas paralelas, promover un único artefacto inmutable por los entornos detrás de compuertas y revertir ante una señal de salud fallida.",
+          "Aplicar Semantic Versioning 2.0.0, incluida la precedencia de las versiones preliminares y los metadatos de compilación, evaluar rangos de dependencias con circunflejo y tilde, y generar un changelog a partir de Conventional Commits.",
+          "Tratar la documentación como código: generar una referencia de API a partir de docstrings y firmas con `inspect`, medir la cobertura de docstrings, comprobar un README en la integración continua y organizar la documentación con Diataxis.",
+          "Cambiar código heredado de forma segura con pruebas de caracterización (golden master), costuras para dependencias ocultas, el patrón de la higuera estranguladora y advertencias de deprecación, y clasificar el trabajo de mantenimiento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Git branches and pull requests (Git course), CI and Conventional Commits from Working on a Team (se-teamwork)",
+          "Python regular expressions, `functools.cmp_to_key`, `inspect` and `warnings`"
+        ],
+        "es": [
+          "Ramas y pull requests de Git (curso de Git), integración continua y Conventional Commits de Trabajo en equipo (se-teamwork)",
+          "Expresiones regulares, `functools.cmp_to_key`, `inspect` y `warnings` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Merge pain grows with branch lifetime: conflicts rise sharply as two branches diverge for days. Integrating small changes at least daily, with feature flags for unfinished work, keeps merges trivial.",
+          "A pipeline is a dependency graph: independent jobs run in parallel, any failure stops everything downstream, and the artifact is built once and promoted unchanged, so what you tested is exactly what you deploy.",
+          "A version number is a promise: MAJOR for breaking changes, MINOR for compatible features, PATCH for fixes. Pre-releases sort before their release, build metadata never counts, and ranges like ^1.4.2 trust that promise.",
+          "Documentation stays correct when it lives next to the code, is generated where possible (API reference) and is checked in CI (coverage, required sections, broken links), like any other build output.",
+          "Legacy code is code without tests. Pin its current behaviour first, open seams to control hidden dependencies, change it in small verified steps, and replace large systems gradually instead of in one big-bang rewrite."
+        ],
+        "es": [
+          "Lo doloroso de una fusión crece con la duración de la rama: los conflictos suben bruscamente cuando dos ramas divergen durante días. Integrar cambios pequeños al menos una vez al día, con banderas de funcionalidad para el trabajo inconcluso, mantiene las fusiones triviales.",
+          "Un pipeline es un grafo de dependencias: los trabajos independientes se ejecutan en paralelo, cualquier falla detiene todo lo que viene después y el artefacto se construye una vez y se promueve sin cambios, así que lo que probaste es exactamente lo que despliegas.",
+          "Un número de versión es una promesa: MAJOR para cambios incompatibles, MINOR para funciones compatibles, PATCH para correcciones. Las versiones preliminares van antes que su versión final, los metadatos de compilación nunca cuentan, y los rangos como ^1.4.2 confían en esa promesa.",
+          "La documentación sigue siendo correcta cuando vive junto al código, se genera donde es posible (la referencia de API) y se comprueba en la integración continua (cobertura, secciones obligatorias, enlaces rotos), como cualquier otro resultado de la compilación.",
+          "El código heredado es código sin pruebas. Fija primero su comportamiento actual, abre costuras para controlar las dependencias ocultas, cámbialo en pasos pequeños y comprobados, y reemplaza los sistemas grandes de forma gradual en lugar de reescribirlos de golpe."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Long-lived feature branches merged at the end of a project. The merge becomes a project of its own, and integration bugs appear all at once, right before the deadline.",
+          "Rebuilding the artifact for each environment. A rebuild can pick up a different dependency version, so production runs something that was never tested.",
+          "Comparing versions as strings or tuples of strings: \"1.10.0\" < \"1.9.0\" as text, and \"beta.11\" < \"beta.2\". Use a real Semantic Versioning parser.",
+          "A big-bang rewrite of a legacy system. It takes years, chases a moving target and loses undocumented behaviour; migrate piece by piece behind a stable interface instead."
+        ],
+        "es": [
+          "Ramas de funcionalidad de larga duración que se fusionan al final del proyecto. La fusión se vuelve un proyecto en sí misma, y los errores de integración aparecen todos juntos, justo antes de la fecha límite.",
+          "Volver a construir el artefacto para cada entorno. Una nueva construcción puede tomar otra versión de una dependencia, así que producción ejecuta algo que nunca se probó.",
+          "Comparar versiones como cadenas o tuplas de cadenas: \"1.10.0\" < \"1.9.0\" como texto, y \"beta.11\" < \"beta.2\". Usa un analizador real de Semantic Versioning.",
+          "Reescribir de golpe un sistema heredado. Toma años, persigue un objetivo que se mueve y pierde comportamiento no documentado; en su lugar, migra pieza por pieza detrás de una interfaz estable."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: create two branches in a scratch Git repository that edit the same line differently, merge them, and compare Git's conflict markers with the output of `merge3` from the examples.",
+          "Core: add a `deploy-production` job that needs `smoke-staging` and a manual approval to the pipeline example, make the security scan fail, and confirm which jobs are skipped.",
+          "Core: extend the semantic version comparator with a `bump(version, part, pre=None)` function that produces `1.5.0-rc.1`, `1.5.0-rc.2` and then `1.5.0`, and test that each result sorts above the previous one.",
+          "Core: generate a Markdown API reference for one of your own modules with `inspect`, add a docstring coverage check that fails below 100%, and run both as a single script.",
+          "Stretch: pick a function from an old project with no tests, record a golden master on at least 50 inputs, refactor it in three committed steps that keep the golden master green, and deprecate the old entry point with `warnings.warn`."
+        ],
+        "es": [
+          "Calentamiento: crea dos ramas en un repositorio de Git de prueba que editen la misma línea de forma distinta, fusiónalas y compara los marcadores de conflicto de Git con la salida de `merge3` de los ejemplos.",
+          "Núcleo: agrega al ejemplo del pipeline un trabajo `deploy-production` que necesite `smoke-staging` y una aprobación manual, haz que falle el análisis de seguridad y confirma qué trabajos se omiten.",
+          "Núcleo: extiende el comparador de versiones semánticas con una función `bump(version, part, pre=None)` que produzca `1.5.0-rc.1`, `1.5.0-rc.2` y luego `1.5.0`, y prueba que cada resultado queda por encima del anterior.",
+          "Núcleo: genera con `inspect` una referencia de API en Markdown para uno de tus propios módulos, agrega una comprobación de cobertura de docstrings que falle por debajo del 100% y ejecuta ambas en un solo script.",
+          "Extensión: elige una función sin pruebas de un proyecto viejo, graba un golden master con al menos 50 entradas, refactorízala en tres pasos con commit que mantengan el golden master en verde y depreca el punto de entrada viejo con `warnings.warn`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Base line: `TIMEOUT = 30`. Your branch changed it to `TIMEOUT = 60`; the other branch left it unchanged. What does a three-way merge produce, and why could a two-way comparison not decide?",
+          "Why should a pipeline build the artifact once and promote that same artifact to staging and production, instead of building it again for each environment?",
+          "Order these versions by precedence: `2.0.0`, `2.0.0-rc.1`, `2.0.0-beta.10`, `2.0.0-beta.9`, `1.9.9`. Would `^1.9.0` accept any of the 2.x versions?",
+          "You must change a 200-line function with no tests that reads the current date inside it. What do you do first, second and third?"
+        ],
+        "es": [
+          "Línea base: `TIMEOUT = 30`. Tu rama la cambió a `TIMEOUT = 60`; la otra rama no la tocó. ¿Qué produce una fusión de tres vías y por qué una comparación de dos vías no podría decidir?",
+          "¿Por qué un pipeline debería construir el artefacto una sola vez y promover ese mismo artefacto a staging y producción, en lugar de construirlo de nuevo para cada entorno?",
+          "Ordena estas versiones por precedencia: `2.0.0`, `2.0.0-rc.1`, `2.0.0-beta.10`, `2.0.0-beta.9`, `1.9.9`. ¿`^1.9.0` aceptaría alguna de las versiones 2.x?",
+          "Tienes que cambiar una función de 200 líneas sin pruebas que lee la fecha actual por dentro. ¿Qué haces primero, segundo y tercero?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Branching Strategies and Merging",
+            "es": "Estrategias de ramas y fusión"
+          },
+          "definition": {
+            "en": "A branching strategy is a team's agreement on how branches are created, reviewed and merged. Trunk-based development merges small changes into main at least daily, often behind feature flags; GitHub flow uses short-lived feature branches and pull requests; GitFlow adds long-lived develop, release and hotfix branches. A three-way merge compares both versions with their common ancestor and reports a conflict only where both changed the same region differently.",
+            "es": "Una estrategia de ramas es el acuerdo de un equipo sobre cómo se crean, revisan y fusionan las ramas. El desarrollo basado en trunk fusiona cambios pequeños en main al menos una vez al día, muchas veces detrás de banderas de funcionalidad; GitHub flow usa ramas de funcionalidad de vida corta y pull requests; GitFlow agrega ramas de larga duración develop, release y hotfix. Una fusión de tres vías compara ambas versiones con su ancestro común y reporta un conflicto solo donde ambas cambiaron la misma región de forma distinta."
+          }
+        },
+        {
+          "term": {
+            "en": "CI/CD Pipelines",
+            "es": "Pipelines de CI/CD"
+          },
+          "definition": {
+            "en": "Continuous integration (CI) builds and tests every change merged to the main line. Continuous delivery (CD) keeps every passing build releasable by promoting one immutable artifact through environments behind automated and manual gates; continuous deployment releases every passing build automatically. A pipeline is a graph of jobs with dependencies, run by tools such as GitHub Actions, GitLab CI or Jenkins.",
+            "es": "La integración continua (CI) compila y prueba cada cambio que se fusiona en la línea principal. La entrega continua (CD) mantiene cada compilación aprobada lista para publicarse, promoviendo un único artefacto inmutable por los entornos detrás de compuertas automáticas y manuales; el despliegue continuo publica automáticamente cada compilación aprobada. Un pipeline es un grafo de trabajos con dependencias, que ejecutan herramientas como GitHub Actions, GitLab CI o Jenkins."
+          }
+        },
+        {
+          "term": {
+            "en": "Semantic Versioning and Releases",
+            "es": "Versionado semántico y entregas"
+          },
+          "definition": {
+            "en": "Semantic Versioning 2.0.0 numbers releases MAJOR.MINOR.PATCH: MAJOR for incompatible API changes, MINOR for backwards-compatible features, PATCH for backwards-compatible fixes. Pre-release labels (-alpha.1, -rc.2) sort before the release; build metadata (+build.7) is ignored for precedence. Package managers use ranges such as ^1.4.2 and ~1.4.2; changelogs list notable changes per version.",
+            "es": "Semantic Versioning 2.0.0 numera las versiones como MAJOR.MINOR.PATCH: MAJOR para cambios incompatibles en la API, MINOR para funciones compatibles con versiones anteriores, PATCH para correcciones compatibles. Las etiquetas de versión preliminar (-alpha.1, -rc.2) van antes que la versión final; los metadatos de compilación (+build.7) se ignoran para la precedencia. Los gestores de paquetes usan rangos como ^1.4.2 y ~1.4.2; los changelogs enumeran los cambios importantes de cada versión."
+          }
+        },
+        {
+          "term": {
+            "en": "Documentation as Code",
+            "es": "Documentación como código"
+          },
+          "definition": {
+            "en": "Docs as code means writing documentation in plain-text formats (Markdown, reStructuredText) in the same repository as the code, reviewing it in pull requests, generating reference parts from the source (docstrings, signatures, OpenAPI) and checking it in CI. The Diataxis framework separates four kinds of documentation: tutorials, how-to guides, reference and explanation.",
+            "es": "La documentación como código significa escribir la documentación en formatos de texto plano (Markdown, reStructuredText) en el mismo repositorio que el código, revisarla en los pull requests, generar las partes de referencia a partir del código fuente (docstrings, firmas, OpenAPI) y comprobarla en la integración continua. El marco Diataxis separa cuatro tipos de documentación: tutoriales, guías prácticas, referencia y explicación."
+          }
+        },
+        {
+          "term": {
+            "en": "Maintaining Legacy Code",
+            "es": "Mantener código heredado"
+          },
+          "definition": {
+            "en": "Legacy code is code you must change but do not fully understand, typically without tests (Michael Feathers). Maintenance is corrective (fixing faults), adaptive (new environments), perfective (improvements) or preventive (reducing future problems), per ISO/IEC 14764. Key techniques: characterization or golden-master tests, seams that let tests replace dependencies, the strangler fig pattern for gradual replacement, and deprecation periods for old APIs.",
+            "es": "El código heredado es código que tienes que cambiar pero que no entiendes del todo, normalmente sin pruebas (Michael Feathers). El mantenimiento es correctivo (corregir fallas), adaptativo (entornos nuevos), perfectivo (mejoras) o preventivo (reducir problemas futuros), según la norma ISO/IEC 14764. Técnicas clave: pruebas de caracterización o golden master, costuras que permiten a las pruebas reemplazar dependencias, el patrón de la higuera estranguladora para reemplazar de forma gradual y periodos de deprecación para las API viejas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Semantic Versioning 2.0.0 specification",
+            "es": "Especificación de Semantic Versioning 2.0.0"
+          },
+          "url": "https://semver.org/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Patterns for Managing Source Code Branches",
+            "es": "Martin Fowler: patrones para gestionar ramas de código fuente (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/branching-patterns.html"
+        },
+        {
+          "label": {
+            "en": "Diátaxis: a systematic approach to technical documentation",
+            "es": "Diátaxis: un enfoque sistemático para la documentación técnica (en inglés)"
+          },
+          "url": "https://diataxis.fr/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Strangler Fig Application",
+            "es": "Martin Fowler: la aplicación higuera estranguladora (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/StranglerFigApplication.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a three-way merge, the base line is `RETRIES = 3`, ours is `RETRIES = 3` and theirs is `RETRIES = 5`. What is the result?",
+            "es": "En una fusión de tres vías, la línea base es `RETRIES = 3`, la nuestra es `RETRIES = 3` y la de ellos es `RETRIES = 5`. ¿Cuál es el resultado?"
+          },
+          "options": {
+            "en": [
+              "`RETRIES = 5`, because only their side changed the line",
+              "A conflict, because the two sides differ",
+              "`RETRIES = 3`, because ours wins",
+              "The line is deleted"
+            ],
+            "es": [
+              "`RETRIES = 5`, porque solo su lado cambió la línea",
+              "Un conflicto, porque los dos lados son distintos",
+              "`RETRIES = 3`, porque gana la nuestra",
+              "Se borra la línea"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Comparing with the common ancestor shows we did not touch the line and they did, so their change is taken. A conflict needs both sides to change the same line differently.",
+            "es": "Comparar con el ancestro común muestra que nosotros no tocamos la línea y ellos sí, así que se toma su cambio. Un conflicto necesita que ambos lados cambien la misma línea de forma distinta."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main idea of trunk-based development?",
+            "es": "¿Cuál es la idea principal del desarrollo basado en trunk?"
+          },
+          "options": {
+            "en": [
+              "Only the release manager may commit to main",
+              "Each feature lives on its own branch until it is completely finished",
+              "Everyone integrates small changes into the main branch at least daily, hiding unfinished work behind feature flags",
+              "Releases happen from a separate long-lived release branch"
+            ],
+            "es": [
+              "Solo el responsable de versiones puede hacer commits en main",
+              "Cada funcionalidad vive en su propia rama hasta estar completamente terminada",
+              "Todos integran cambios pequeños en la rama principal al menos una vez al día, escondiendo el trabajo inconcluso detrás de banderas de funcionalidad",
+              "Las versiones salen de una rama release separada y de larga duración"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Short integration cycles keep branches from diverging, so merges stay small and CI tests the real combined code every day.",
+            "es": "Los ciclos de integración cortos evitan que las ramas diverjan, así que las fusiones siguen siendo pequeñas y la integración continua prueba todos los días el código combinado real."
+          }
+        },
+        {
+          "question": {
+            "en": "In a pipeline, `build` needs `lint` and `unit-tests`, and `integration` and `security-scan` both need `build`. Which jobs can run at the same time?",
+            "es": "En un pipeline, `build` necesita `lint` y `unit-tests`, y `integration` y `security-scan` necesitan `build`. ¿Qué trabajos pueden ejecutarse al mismo tiempo?"
+          },
+          "options": {
+            "en": [
+              "`build` with `lint`",
+              "All five at once",
+              "None: pipelines always run one job at a time",
+              "`lint` with `unit-tests`, and later `integration` with `security-scan`"
+            ],
+            "es": [
+              "`build` con `lint`",
+              "Los cinco a la vez",
+              "Ninguno: los pipelines siempre ejecutan un trabajo a la vez",
+              "`lint` con `unit-tests`, y después `integration` con `security-scan`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Jobs whose dependencies are all satisfied form a wave and run in parallel. `build` must wait for both checks, and the two later jobs wait for `build`.",
+            "es": "Los trabajos cuyas dependencias están todas satisfechas forman una oleada y se ejecutan en paralelo. `build` tiene que esperar ambas comprobaciones, y los dos trabajos posteriores esperan a `build`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between continuous delivery and continuous deployment?",
+            "es": "¿Cuál es la diferencia entre la entrega continua y el despliegue continuo?"
+          },
+          "options": {
+            "en": [
+              "Continuous delivery has no automated tests",
+              "In continuous delivery every passing build can be released with a decision; in continuous deployment it is released automatically",
+              "Continuous deployment only deploys once a month",
+              "There is no difference; they are synonyms"
+            ],
+            "es": [
+              "La entrega continua no tiene pruebas automáticas",
+              "En la entrega continua cada compilación aprobada se puede publicar con una decisión; en el despliegue continuo se publica automáticamente",
+              "El despliegue continuo solo despliega una vez al mes",
+              "No hay diferencia; son sinónimos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both keep main releasable and automate the pipeline. Delivery keeps a manual approval gate before production; deployment removes it.",
+            "es": "Ambas mantienen main lista para publicar y automatizan el pipeline. La entrega mantiene una compuerta de aprobación manual antes de producción; el despliegue la elimina."
+          }
+        },
+        {
+          "question": {
+            "en": "Which ordering is correct under Semantic Versioning 2.0.0?",
+            "es": "¿Qué orden es correcto según Semantic Versioning 2.0.0?"
+          },
+          "options": {
+            "en": [
+              "1.0.0-beta.11 < 1.0.0-beta.2 < 1.0.0-alpha < 1.0.0",
+              "1.0.0 < 1.0.0-alpha < 1.0.0-beta.2 < 1.0.0-beta.11",
+              "1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0",
+              "1.0.0-alpha.1 < 1.0.0-alpha < 1.0.0-beta.11 < 1.0.0-beta.2"
+            ],
+            "es": [
+              "1.0.0-beta.11 < 1.0.0-beta.2 < 1.0.0-alpha < 1.0.0",
+              "1.0.0 < 1.0.0-alpha < 1.0.0-beta.2 < 1.0.0-beta.11",
+              "1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0",
+              "1.0.0-alpha.1 < 1.0.0-alpha < 1.0.0-beta.11 < 1.0.0-beta.2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Pre-releases come before the release; numeric identifiers compare as numbers (2 < 11); and a longer set of identifiers wins when the shorter one is a prefix (alpha < alpha.1).",
+            "es": "Las versiones preliminares van antes que la final; los identificadores numéricos se comparan como números (2 < 11); y un conjunto de identificadores más largo gana cuando el más corto es su prefijo (alpha < alpha.1)."
+          }
+        },
+        {
+          "question": {
+            "en": "A project depends on `^0.4.2` (npm-style caret). Which version is allowed?",
+            "es": "Un proyecto depende de `^0.4.2` (circunflejo al estilo de npm). ¿Qué versión está permitida?"
+          },
+          "options": {
+            "en": [
+              "0.4.9",
+              "0.5.0",
+              "1.0.0",
+              "0.4.1"
+            ],
+            "es": [
+              "0.4.9",
+              "0.5.0",
+              "1.0.0",
+              "0.4.1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For 0.x versions the minor number acts like a major: ^0.4.2 means >=0.4.2 and <0.5.0, because before 1.0.0 any minor release may break the API.",
+            "es": "En las versiones 0.x, el número menor funciona como uno mayor: ^0.4.2 significa >=0.4.2 y <0.5.0, porque antes de 1.0.0 cualquier versión menor puede romper la API."
+          }
+        },
+        {
+          "question": {
+            "en": "Which kind of documentation does an automatically generated list of every function and its parameters belong to in Diataxis?",
+            "es": "¿A qué tipo de documentación de Diataxis pertenece una lista generada automáticamente de cada función y sus parámetros?"
+          },
+          "options": {
+            "en": [
+              "Explanation",
+              "Tutorial",
+              "How-to guide",
+              "Reference"
+            ],
+            "es": [
+              "Explicación",
+              "Tutorial",
+              "Guía práctica",
+              "Referencia"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Reference is accurate, complete information to look things up, which makes it ideal to generate from code. Tutorials teach, how-to guides solve a task, explanations give the why.",
+            "es": "La referencia es información precisa y completa para consultar, por eso es ideal generarla a partir del código. Los tutoriales enseñan, las guías prácticas resuelven una tarea y las explicaciones dan el porqué."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a characterization (golden master) test check?",
+            "es": "¿Qué comprueba una prueba de caracterización (golden master)?"
+          },
+          "options": {
+            "en": [
+              "That the code meets the original specification",
+              "That the code still does what it did when the outputs were recorded, whether or not that was correct",
+              "That the code has no linter warnings",
+              "That the code runs faster than before"
+            ],
+            "es": [
+              "Que el código cumple la especificación original",
+              "Que el código sigue haciendo lo que hacía cuando se grabaron las salidas, fuera correcto o no",
+              "Que el código no tiene advertencias del linter",
+              "Que el código se ejecuta más rápido que antes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It pins current behaviour, bugs included, so a refactoring can be checked for accidental changes. Intentional fixes come later, as separate, visible changes to the recorded outputs.",
+            "es": "Fija el comportamiento actual, con errores incluidos, para comprobar que una refactorización no cambió nada por accidente. Las correcciones intencionales vienen después, como cambios separados y visibles a las salidas grabadas."
           }
         }
       ]

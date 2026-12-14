@@ -24431,6 +24431,76 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "missing-lines-report",
+   "title": {
+    "en": "Report missing coverage",
+    "es": "Informar la cobertura faltante"
+   },
+   "prompt": {
+    "en": "Coverage tools print missing lines as ranges, like `3-5, 9`. Write `coverage_report(total_lines, executed)` that returns a tuple `(percent, missing)`: `percent` is the share of lines 1..`total_lines` that appear in `executed`, rounded to 1 decimal, and `missing` is a string of the lines not executed, with consecutive lines joined as `a-b` and groups separated by `, ` (an empty string when nothing is missing).",
+    "es": "Las herramientas de cobertura muestran las líneas faltantes como rangos, por ejemplo `3-5, 9`. Escribe `coverage_report(total_lines, executed)` que devuelva una tupla `(porcentaje, faltantes)`: `porcentaje` es la proporción de las líneas 1..`total_lines` que aparecen en `executed`, redondeada a 1 decimal, y `faltantes` es una cadena con las líneas que no se ejecutaron, uniendo las consecutivas como `a-b` y separando los grupos con `, ` (una cadena vacía cuando no falta nada)."
+   },
+   "starter": "def coverage_report(total_lines, executed):\n    missing = [n for n in range(1, total_lines + 1) if n not in executed]\n    return (100.0, ', '.join(map(str, missing)))\n",
+   "solution": "def coverage_report(total_lines, executed):\n    missing = [n for n in range(1, total_lines + 1) if n not in executed]\n    percent = round(100 * (total_lines - len(missing)) / total_lines, 1)\n    groups = []\n    for n in missing:\n        if groups and n == groups[-1][1] + 1:\n            groups[-1][1] = n\n        else:\n            groups.append([n, n])\n    text = ', '.join(f'{a}-{b}' if a != b else str(a) for a, b in groups)\n    return (percent, text)\n",
+   "hint": {
+    "en": "Build the list of missing lines, then walk it keeping `[start, end]` groups: extend the last group when `n == end + 1`, otherwise start a new one.",
+    "es": "Arma la lista de líneas faltantes y luego recórrela guardando grupos `[inicio, fin]`: extiende el último grupo cuando `n == fin + 1` y, si no, empieza uno nuevo."
+   },
+   "tests": [
+    [
+     "coverage_report(10, {1, 2, 6, 7, 8, 10})",
+     "(60.0, '3-5, 9')"
+    ],
+    [
+     "coverage_report(4, {1, 2, 3, 4})",
+     "(100.0, '')"
+    ],
+    [
+     "coverage_report(3, set())",
+     "(0.0, '1-3')"
+    ],
+    [
+     "coverage_report(6, {2, 4, 6})",
+     "(50.0, '1, 3, 5')"
+    ]
+   ]
+  },
+  {
+   "id": "fake-clock-session",
+   "title": {
+    "en": "Control time with a fake clock",
+    "es": "Controlar el tiempo con un reloj falso"
+   },
+   "prompt": {
+    "en": "`Session` expires `ttl` seconds after it was created or last touched. It reads time from an injected clock with a `now()` method, so tests never wait. Write `FakeClock(start=0)` with `now()` and `advance(seconds)`, and finish `Session` so that `active()` is `True` while less than `ttl` seconds have passed since the last `touch()` (or creation), and `touch()` restarts the countdown only if the session is still active.",
+    "es": "`Session` vence `ttl` segundos después de crearse o de su último uso. Lee la hora de un reloj inyectado con un método `now()`, así que las pruebas nunca esperan. Escribe `FakeClock(start=0)` con `now()` y `advance(seconds)`, y termina `Session` para que `active()` sea `True` mientras hayan pasado menos de `ttl` segundos desde el último `touch()` (o desde su creación), y que `touch()` reinicie la cuenta solo si la sesión sigue activa."
+   },
+   "starter": "class FakeClock:\n    pass\n\n\nclass Session:\n    def __init__(self, clock, ttl):\n        self.clock, self.ttl = clock, ttl\n        self.last = clock.now()\n\n    def active(self):\n        return True\n\n    def touch(self):\n        self.last = self.clock.now()\n",
+   "solution": "class FakeClock:\n    def __init__(self, start=0):\n        self.t = start\n\n    def now(self):\n        return self.t\n\n    def advance(self, seconds):\n        self.t += seconds\n\n\nclass Session:\n    def __init__(self, clock, ttl):\n        self.clock, self.ttl = clock, ttl\n        self.last = clock.now()\n\n    def active(self):\n        return self.clock.now() - self.last < self.ttl\n\n    def touch(self):\n        if self.active():\n            self.last = self.clock.now()\n",
+   "hint": {
+    "en": "`FakeClock` only stores a number. `active()` compares `clock.now() - last` with `ttl` using `<`, and `touch()` should check `active()` first.",
+    "es": "`FakeClock` solo guarda un número. `active()` compara `clock.now() - last` con `ttl` usando `<`, y `touch()` debería revisar `active()` primero."
+   },
+   "tests": [
+    [
+     "[(c := FakeClock()), (s := Session(c, 30)), c.advance(29), s.active()][3]",
+     "True"
+    ],
+    [
+     "[(c := FakeClock()), (s := Session(c, 30)), c.advance(30), s.active()][3]",
+     "False"
+    ],
+    [
+     "[(c := FakeClock(100)), (s := Session(c, 30)), c.advance(20), s.touch(), c.advance(20), s.active()][5]",
+     "True"
+    ],
+    [
+     "[(c := FakeClock()), (s := Session(c, 10)), c.advance(15), s.touch(), s.active()][4]",
+     "False"
+    ]
+   ]
   }
  ],
  "se-debugging": [
@@ -24583,6 +24653,72 @@
     [
      "InsufficientFunds(12).shortfall",
      "12"
+    ]
+   ]
+  },
+  {
+   "id": "shrink-failing-input",
+   "title": {
+    "en": "Shrink a failing input",
+    "es": "Achicar una entrada que falla"
+   },
+   "prompt": {
+    "en": "Write `shrink(items, fails)` where `fails(list)` returns `True` when the bug happens. Starting from `items` (which fails), repeatedly try removing one element at a time, from left to right; whenever the smaller list still fails, keep it and start over. Stop when no single removal still fails, and return that minimal list.",
+    "es": "Escribe `shrink(items, fails)`, donde `fails(lista)` devuelve `True` cuando ocurre el error. A partir de `items` (que falla), intenta una y otra vez quitar un elemento a la vez, de izquierda a derecha; cada vez que la lista más pequeña siga fallando, quédate con ella y vuelve a empezar. Detente cuando ninguna eliminación individual siga fallando y devuelve esa lista mínima."
+   },
+   "starter": "def shrink(items, fails):\n    return items[:1]\n",
+   "solution": "def shrink(items, fails):\n    current = list(items)\n    changed = True\n    while changed:\n        changed = False\n        for i in range(len(current)):\n            candidate = current[:i] + current[i + 1:]\n            if fails(candidate):\n                current = candidate\n                changed = True\n                break\n    return current\n",
+   "hint": {
+    "en": "Use a `while` loop with a `changed` flag. Inside, try `current[:i] + current[i + 1:]` for each `i`; on the first one that still fails, keep it, set the flag and `break` to start over.",
+    "es": "Usa un ciclo `while` con una bandera `changed`. Adentro, prueba `current[:i] + current[i + 1:]` para cada `i`; con el primero que siga fallando, quédatelo, activa la bandera y usa `break` para volver a empezar."
+   },
+   "tests": [
+    [
+     "shrink([5, 1, 7, 3, 9], lambda xs: 7 in xs)",
+     "[7]"
+    ],
+    [
+     "shrink([4, 0, 8, 2], lambda xs: sum(xs) >= 10)",
+     "[8, 2]"
+    ],
+    [
+     "shrink(list('hello world'), lambda xs: 'o' in xs and 'w' in xs)",
+     "['w', 'o']"
+    ],
+    [
+     "shrink([1, 2, 3], lambda xs: len(xs) >= 3)",
+     "[1, 2, 3]"
+    ]
+   ]
+  },
+  {
+   "id": "parse-traceback",
+   "title": {
+    "en": "Read a traceback with code",
+    "es": "Leer un traceback con código"
+   },
+   "prompt": {
+    "en": "Write `crash_site(text)` that takes a Python traceback as text and returns a tuple `(exception_type, function, line)`: the exception type from the last line (before the first `:`), and the function name and line number from the last `File \"...\", line N, in NAME` line, which is the frame where the exception was raised.",
+    "es": "Escribe `crash_site(text)` que reciba un traceback de Python como texto y devuelva una tupla `(tipo_excepcion, funcion, linea)`: el tipo de excepción de la última línea (antes del primer `:`), y el nombre de la función y el número de línea de la última línea `File \"...\", line N, in NOMBRE`, que es el marco donde se lanzó la excepción."
+   },
+   "starter": "import re\n\n\ndef crash_site(text):\n    frames = re.findall(r'line (\\d+), in (\\w+)', text)\n    line, function = frames[0]\n    return (text.strip().splitlines()[-1], function, int(line))\n",
+   "solution": "import re\n\n\ndef crash_site(text):\n    frames = re.findall(r'line (\\d+), in (\\S+)', text)\n    line, function = frames[-1]\n    last = text.strip().splitlines()[-1]\n    return (last.split(':')[0].strip(), function, int(line))\n",
+   "hint": {
+    "en": "`re.findall(r'line (\\d+), in (\\S+)', text)` returns every frame in order; the raising frame is the last one. The exception type is the last line's text before `:`.",
+    "es": "`re.findall(r'line (\\d+), in (\\S+)', text)` devuelve cada marco en orden; el marco que lanzó la excepción es el último. El tipo de excepción es el texto de la última línea antes de `:`."
+   },
+   "tests": [
+    [
+     "crash_site('Traceback (most recent call last):\\n  File \"app.py\", line 12, in <module>\\n  File \"app.py\", line 8, in total\\n  File \"app.py\", line 3, in parse\\nValueError: invalid literal')",
+     "('ValueError', 'parse', 3)"
+    ],
+    [
+     "crash_site('Traceback (most recent call last):\\n  File \"x.py\", line 40, in main\\nKeyError: \\'cheese\\'')",
+     "('KeyError', 'main', 40)"
+    ],
+    [
+     "crash_site('Traceback (most recent call last):\\n  File \"m.py\", line 2, in <module>\\nZeroDivisionError: division by zero')",
+     "('ZeroDivisionError', '<module>', 2)"
     ]
    ]
   }
@@ -24747,6 +24883,84 @@
      "[20, 1]"
     ]
    ]
+  },
+  {
+   "id": "thermometer-adapter",
+   "title": {
+    "en": "Adapt a legacy class",
+    "es": "Adaptar una clase heredada"
+   },
+   "prompt": {
+    "en": "The app expects sensors with a `celsius()` method. A vendor library provides `LegacyThermometer` with `read_f()` that returns Fahrenheit. Without changing `LegacyThermometer` or `report`, write an adapter class `ThermometerAdapter(legacy)` whose `celsius()` returns the temperature in Celsius rounded to 1 decimal ((F - 32) x 5 / 9).",
+    "es": "La app espera sensores con un método `celsius()`. Una biblioteca de un proveedor ofrece `LegacyThermometer` con `read_f()`, que devuelve grados Fahrenheit. Sin cambiar `LegacyThermometer` ni `report`, escribe una clase adaptadora `ThermometerAdapter(legacy)` cuyo `celsius()` devuelva la temperatura en grados Celsius redondeada a 1 decimal ((F - 32) x 5 / 9)."
+   },
+   "starter": "class LegacyThermometer:\n    def __init__(self, fahrenheit):\n        self.f = fahrenheit\n\n    def read_f(self):\n        return self.f\n\n\ndef report(sensors):\n    return [f\"{s.celsius():.1f} C\" for s in sensors]\n\n\nclass ThermometerAdapter:\n    def __init__(self, legacy):\n        self.legacy = legacy\n",
+   "solution": "class LegacyThermometer:\n    def __init__(self, fahrenheit):\n        self.f = fahrenheit\n\n    def read_f(self):\n        return self.f\n\n\ndef report(sensors):\n    return [f\"{s.celsius():.1f} C\" for s in sensors]\n\n\nclass ThermometerAdapter:\n    def __init__(self, legacy):\n        self.legacy = legacy\n\n    def celsius(self):\n        return round((self.legacy.read_f() - 32) * 5 / 9, 1)\n",
+   "hint": {
+    "en": "The adapter wraps the legacy object and translates the call: `celsius()` calls `self.legacy.read_f()` and converts the result.",
+    "es": "El adaptador envuelve el objeto heredado y traduce la llamada: `celsius()` llama a `self.legacy.read_f()` y convierte el resultado."
+   },
+   "tests": [
+    [
+     "ThermometerAdapter(LegacyThermometer(212)).celsius()",
+     "100.0"
+    ],
+    [
+     "ThermometerAdapter(LegacyThermometer(98.6)).celsius()",
+     "37.0"
+    ],
+    [
+     "report([ThermometerAdapter(LegacyThermometer(32)), ThermometerAdapter(LegacyThermometer(50))])",
+     "['0.0 C', '10.0 C']"
+    ],
+    [
+     "ThermometerAdapter(LegacyThermometer(-40)).celsius()",
+     "-40.0"
+    ]
+   ]
+  },
+  {
+   "id": "guard-clauses",
+   "title": {
+    "en": "Guard clauses, then a new rule",
+    "es": "Cláusulas de guarda y luego una regla nueva"
+   },
+   "prompt": {
+    "en": "`shipping_status(order)` is nested four levels deep, and a new rule must be added: orders with `order['fraud_hold']` set to `True` return `'on hold'`, checked right after the cancelled check. First rewrite the function with guard clauses (return early for each problem, no `if` inside another `if`), then add the rule. Results: `'cancelled'`, then `'on hold'`, `'unpaid'` if not paid, `'no address'` if the address is empty, `'backorder'` if `stock < qty`, otherwise `'ready'`.",
+    "es": "`shipping_status(order)` tiene cuatro niveles de anidamiento, y hay que agregar una regla nueva: los pedidos con `order['fraud_hold']` en `True` devuelven `'on hold'`, comprobado justo después de la comprobación de cancelado. Primero reescribe la función con cláusulas de guarda (regresa pronto por cada problema, sin un `if` dentro de otro `if`) y luego agrega la regla. Resultados: `'cancelled'`, luego `'on hold'`, `'unpaid'` si no está pagado, `'no address'` si la dirección está vacía, `'backorder'` si `stock < qty` y, si no, `'ready'`."
+   },
+   "starter": "def shipping_status(order):\n    if not order['cancelled']:\n        if order['paid']:\n            if order['address']:\n                if order['stock'] >= order['qty']:\n                    return 'ready'\n                else:\n                    return 'backorder'\n            else:\n                return 'no address'\n        else:\n            return 'unpaid'\n    else:\n        return 'cancelled'\n",
+   "solution": "def shipping_status(order):\n    if order['cancelled']:\n        return 'cancelled'\n    if order['fraud_hold']:\n        return 'on hold'\n    if not order['paid']:\n        return 'unpaid'\n    if not order['address']:\n        return 'no address'\n    if order['stock'] < order['qty']:\n        return 'backorder'\n    return 'ready'\n",
+   "hint": {
+    "en": "Invert each condition and return immediately: `if order['cancelled']: return 'cancelled'`, then the next check at the same indentation. With the function flat, the new rule is one more guard in the right place.",
+    "es": "Invierte cada condición y regresa de inmediato: `if order['cancelled']: return 'cancelled'`, y luego la siguiente comprobación con la misma sangría. Con la función plana, la regla nueva es una cláusula de guarda más en el lugar correcto."
+   },
+   "tests": [
+    [
+     "shipping_status({'cancelled': False, 'fraud_hold': False, 'paid': True, 'address': 'X 1', 'stock': 5, 'qty': 2})",
+     "'ready'"
+    ],
+    [
+     "shipping_status({'cancelled': True, 'fraud_hold': True, 'paid': False, 'address': '', 'stock': 0, 'qty': 1})",
+     "'cancelled'"
+    ],
+    [
+     "shipping_status({'cancelled': False, 'fraud_hold': True, 'paid': False, 'address': 'X 1', 'stock': 5, 'qty': 2})",
+     "'on hold'"
+    ],
+    [
+     "shipping_status({'cancelled': False, 'fraud_hold': False, 'paid': False, 'address': 'X 1', 'stock': 5, 'qty': 2})",
+     "'unpaid'"
+    ],
+    [
+     "shipping_status({'cancelled': False, 'fraud_hold': False, 'paid': True, 'address': '', 'stock': 5, 'qty': 2})",
+     "'no address'"
+    ],
+    [
+     "shipping_status({'cancelled': False, 'fraud_hold': False, 'paid': True, 'address': 'X 1', 'stock': 1, 'qty': 2})",
+     "'backorder'"
+    ]
+   ]
   }
  ],
  "se-teamwork": [
@@ -24891,6 +25105,1004 @@
     [
      "diff_stats('')",
      "(0, 0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "pr-size-label",
+   "title": {
+    "en": "Label pull requests by size",
+    "es": "Etiquetar pull requests por tamaño"
+   },
+   "prompt": {
+    "en": "Many teams label pull requests by size to encourage small reviews. Write `size_label(added, removed)` that uses the total changed lines (`added + removed`): under 10 is `'XS'`, under 100 `'S'`, under 400 `'M'`, under 1000 `'L'`, otherwise `'XL'`. Then write `needs_split(prs)` that takes a list of `(title, added, removed)` and returns the titles labelled `'L'` or `'XL'`, in order.",
+    "es": "Muchos equipos etiquetan los pull requests por tamaño para fomentar revisiones pequeñas. Escribe `size_label(added, removed)` que use el total de líneas cambiadas (`added + removed`): menos de 10 es `'XS'`, menos de 100 `'S'`, menos de 400 `'M'`, menos de 1000 `'L'` y, si no, `'XL'`. Luego escribe `needs_split(prs)`, que recibe una lista de `(titulo, added, removed)` y devuelve los títulos etiquetados como `'L'` o `'XL'`, en orden."
+   },
+   "starter": "def size_label(added, removed):\n    return 'S' if added < 100 else 'L'\n\n\ndef needs_split(prs):\n    return []\n",
+   "solution": "def size_label(added, removed):\n    total = added + removed\n    for limit, label in ((10, 'XS'), (100, 'S'), (400, 'M'), (1000, 'L')):\n        if total < limit:\n            return label\n    return 'XL'\n\n\ndef needs_split(prs):\n    return [title for title, a, r in prs if size_label(a, r) in ('L', 'XL')]\n",
+   "hint": {
+    "en": "Add the two numbers first, then walk the limits from small to large and return the first label whose limit is bigger than the total.",
+    "es": "Suma primero los dos números y luego recorre los límites de menor a mayor, devolviendo la primera etiqueta cuyo límite sea mayor que el total."
+   },
+   "tests": [
+    [
+     "size_label(3, 2)",
+     "'XS'"
+    ],
+    [
+     "size_label(60, 39)",
+     "'S'"
+    ],
+    [
+     "size_label(300, 100)",
+     "'L'"
+    ],
+    [
+     "size_label(399, 0)",
+     "'M'"
+    ],
+    [
+     "size_label(900, 200)",
+     "'XL'"
+    ],
+    [
+     "needs_split([('fix typo', 1, 1), ('new checkout', 700, 120), ('refactor', 200, 150)])",
+     "['new checkout']"
+    ]
+   ]
+  },
+  {
+   "id": "codeowners-match",
+   "title": {
+    "en": "Who must review this file?",
+    "es": "¿Quién debe revisar este archivo?"
+   },
+   "prompt": {
+    "en": "A CODEOWNERS file lists `(pattern, owners)` rules. Write `owners_for(path, rules)` that returns the owners of the LAST rule whose pattern matches `path` (later rules win, as on GitHub), or `[]` if none matches. Use `fnmatch.fnmatch(path, pattern)` for matching, and treat a pattern ending in `/` as \"everything under this folder\".",
+    "es": "Un archivo CODEOWNERS enumera reglas `(patron, responsables)`. Escribe `owners_for(path, rules)` que devuelva los responsables de la ÚLTIMA regla cuyo patrón coincida con `path` (las reglas posteriores ganan, como en GitHub), o `[]` si ninguna coincide. Usa `fnmatch.fnmatch(path, patron)` para comparar, y trata un patrón que termina en `/` como \"todo lo que está dentro de esta carpeta\"."
+   },
+   "starter": "import fnmatch\n\n\ndef owners_for(path, rules):\n    for pattern, owners in rules:\n        if fnmatch.fnmatch(path, pattern):\n            return owners\n    return []\n",
+   "solution": "import fnmatch\n\n\ndef owners_for(path, rules):\n    result = []\n    for pattern, owners in rules:\n        if pattern.endswith('/'):\n            pattern += '*'\n        if fnmatch.fnmatch(path, pattern):\n            result = owners\n    return result\n",
+   "hint": {
+    "en": "Do not stop at the first match: loop over all rules and overwrite the result each time one matches. Turn `docs/` into `docs/*` before matching.",
+    "es": "No te detengas en la primera coincidencia: recorre todas las reglas y sobrescribe el resultado cada vez que una coincida. Convierte `docs/` en `docs/*` antes de comparar."
+   },
+   "tests": [
+    [
+     "owners_for('src/app.py', [('*', ['@lead']), ('*.py', ['@python-team'])])",
+     "['@python-team']"
+    ],
+    [
+     "owners_for('docs/setup.md', [('*.md', ['@writers']), ('docs/', ['@docs-team'])])",
+     "['@docs-team']"
+    ],
+    [
+     "owners_for('README.md', [('docs/', ['@docs-team'])])",
+     "[]"
+    ],
+    [
+     "owners_for('src/billing/tax.py', [('src/*', ['@backend']), ('*.js', ['@frontend'])])",
+     "['@backend']"
+    ]
+   ]
+  }
+ ],
+ "se-requirements-process": [
+  {
+   "id": "vague-requirement",
+   "title": {
+    "en": "Flag vague requirements",
+    "es": "Marcar requisitos vagos"
+   },
+   "prompt": {
+    "en": "Write `vague_words(text)` that returns, in the order of the list `VAGUE`, every word or phrase from `VAGUE` that appears in `text`. Matching ignores case and must be whole words: `\"fast\"` matches `\"Fast search\"` but not `\"breakfast\"`.",
+    "es": "Escribe `vague_words(text)` que devuelva, en el orden de la lista `VAGUE`, cada palabra o frase de `VAGUE` que aparezca en `text`. La comparación ignora mayúsculas y debe ser de palabras completas: `\"fast\"` coincide con `\"Fast search\"` pero no con `\"breakfast\"`."
+   },
+   "starter": "import re\n\nVAGUE = [\"fast\", \"easy\", \"user-friendly\", \"as needed\", \"flexible\"]\n\n\ndef vague_words(text):\n    return [w for w in VAGUE if w in text]\n",
+   "solution": "import re\n\nVAGUE = [\"fast\", \"easy\", \"user-friendly\", \"as needed\", \"flexible\"]\n\n\ndef vague_words(text):\n    lower = text.lower()\n    return [w for w in VAGUE if re.search(r\"\\b\" + re.escape(w) + r\"\\b\", lower)]\n",
+   "hint": {
+    "en": "Lower-case the text first, then search for `r\"\\b\" + re.escape(w) + r\"\\b\"` so a match must start and end at a word boundary.",
+    "es": "Primero pasa el texto a minúsculas y luego busca `r\"\\b\" + re.escape(w) + r\"\\b\"`, para que la coincidencia empiece y termine en un límite de palabra."
+   },
+   "tests": [
+    [
+     "vague_words('Fast search and an easy UI')",
+     "['fast', 'easy']"
+    ],
+    [
+     "vague_words('Breakfast menu')",
+     "[]"
+    ],
+    [
+     "vague_words('A User-Friendly export, run as needed')",
+     "['user-friendly', 'as needed']"
+    ],
+    [
+     "vague_words('95% of searches under 300 ms')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "p95-check",
+   "title": {
+    "en": "Does it meet the latency target?",
+    "es": "¿Cumple la meta de latencia?"
+   },
+   "prompt": {
+    "en": "Write `percentile(values, p)` using the nearest-rank method (sort, then take the value at position ceil(p/100 x n), counting from 1) and `meets_target(values, p, limit)` that returns `True` when that percentile is strictly below `limit`. Return `None` from `percentile` for an empty list.",
+    "es": "Escribe `percentile(values, p)` con el método del rango más cercano (ordena y toma el valor en la posición techo(p/100 x n), contando desde 1) y `meets_target(values, p, limit)` que devuelva `True` cuando ese percentil es estrictamente menor que `limit`. `percentile` debe devolver `None` para una lista vacía."
+   },
+   "starter": "def percentile(values, p):\n    ordered = sorted(values)\n    return ordered[len(ordered) * p // 100]\n\n\ndef meets_target(values, p, limit):\n    return percentile(values, p) <= limit\n",
+   "solution": "import math\n\n\ndef percentile(values, p):\n    if not values:\n        return None\n    ordered = sorted(values)\n    rank = math.ceil(p * len(ordered) / 100)\n    return ordered[max(rank, 1) - 1]\n\n\ndef meets_target(values, p, limit):\n    return percentile(values, p) < limit\n",
+   "hint": {
+    "en": "The rank is `math.ceil(p * n / 100)` and lists count from 0, so take `ordered[rank - 1]` (use at least rank 1). The target says under the limit, so use `<`.",
+    "es": "El rango es `math.ceil(p * n / 100)` y las listas cuentan desde 0, así que toma `ordered[rango - 1]` (usa al menos el rango 1). La meta dice por debajo del límite, así que usa `<`."
+   },
+   "tests": [
+    [
+     "percentile([5, 1, 4, 2, 3], 50)",
+     "3"
+    ],
+    [
+     "percentile(list(range(1, 21)), 95)",
+     "19"
+    ],
+    [
+     "percentile([7], 99)",
+     "7"
+    ],
+    [
+     "percentile([], 50)",
+     "None"
+    ],
+    [
+     "meets_target([100, 200, 300, 400], 95, 400)",
+     "False"
+    ],
+    [
+     "meets_target([100, 200, 300, 399], 95, 400)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "expand-outline",
+   "title": {
+    "en": "Expand a Scenario Outline",
+    "es": "Expandir un Scenario Outline"
+   },
+   "prompt": {
+    "en": "Write `expand(steps, table)`. `steps` is a list of step strings with `<placeholders>`; `table` is a list of rows where the first row holds the column names. Return one list of filled-in steps per data row, in order.",
+    "es": "Escribe `expand(steps, table)`. `steps` es una lista de pasos con `<marcadores>`; `table` es una lista de filas donde la primera tiene los nombres de las columnas. Devuelve una lista de pasos rellenados por cada fila de datos, en orden."
+   },
+   "starter": "def expand(steps, table):\n    header = table[0]\n    return [steps for row in table[1:]]\n",
+   "solution": "import re\n\n\ndef expand(steps, table):\n    header, rows = table[0], table[1:]\n    result = []\n    for row in rows:\n        values = dict(zip(header, row))\n        result.append([re.sub(r\"<(\\w+)>\", lambda m: values[m.group(1)], s) for s in steps])\n    return result\n",
+   "hint": {
+    "en": "Zip the header with each row into a dict, then replace each `<name>` with `re.sub(r\"<(\\w+)>\", lambda m: values[m.group(1)], step)`.",
+    "es": "Combina el encabezado con cada fila en un diccionario con `zip` y luego reemplaza cada `<nombre>` con `re.sub(r\"<(\\w+)>\", lambda m: valores[m.group(1)], paso)`."
+   },
+   "tests": [
+    [
+     "expand(['Given a book due on day <due>', 'Then the fee is <fee>'], [['due', 'fee'], ['1', '5.00'], ['3', '0.25']])",
+     "[['Given a book due on day 1', 'Then the fee is 5.00'], ['Given a book due on day 3', 'Then the fee is 0.25']]"
+    ],
+    [
+     "expand(['When <a> plus <a> is <b>'], [['a', 'b'], ['2', '4']])",
+     "[['When 2 plus 2 is 4']]"
+    ],
+    [
+     "expand(['Given nothing'], [['x']])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "flow-metrics",
+   "title": {
+    "en": "Cycle time and Little's law",
+    "es": "Tiempo de ciclo y ley de Little"
+   },
+   "prompt": {
+    "en": "`history` maps item names to `(start_day, done_day)`. Write `flow(history)` that returns a tuple `(average_cycle_time, throughput_per_day, average_wip)`, each rounded to 2 decimals. Cycle time counts both days (`done - start + 1`). The window runs from the earliest start to the latest done day, inclusive; throughput is items divided by window days; average WIP is the total of items in progress on each day of the window divided by its days.",
+    "es": "`history` relaciona nombres de elementos con `(dia_inicio, dia_fin)`. Escribe `flow(history)` que devuelva una tupla `(tiempo_ciclo_promedio, rendimiento_por_dia, wip_promedio)`, cada uno redondeado a 2 decimales. El tiempo de ciclo cuenta ambos días (`fin - inicio + 1`). La ventana va desde el inicio más temprano hasta el fin más tardío, ambos incluidos; el rendimiento es la cantidad de elementos dividida entre los días de la ventana; el WIP promedio es el total de elementos en curso en cada día de la ventana dividido entre sus días."
+   },
+   "starter": "def flow(history):\n    cycles = [d - s for s, d in history.values()]\n    return (round(sum(cycles) / len(cycles), 2), 0, 0)\n",
+   "solution": "def flow(history):\n    cycles = [d - s + 1 for s, d in history.values()]\n    first = min(s for s, _ in history.values())\n    last = max(d for _, d in history.values())\n    days = last - first + 1\n    wip = sum(sum(1 for s, d in history.values() if s <= day <= d) for day in range(first, last + 1))\n    return (round(sum(cycles) / len(cycles), 2), round(len(history) / days, 2), round(wip / days, 2))\n",
+   "hint": {
+    "en": "Loop over every day from the first start to the last done day and count the items with `start <= day <= done`. If you did it right, average WIP divided by throughput equals the average cycle time.",
+    "es": "Recorre cada día desde el primer inicio hasta el último fin y cuenta los elementos con `inicio <= dia <= fin`. Si lo hiciste bien, el WIP promedio dividido entre el rendimiento es igual al tiempo de ciclo promedio."
+   },
+   "tests": [
+    [
+     "flow({'A': (1, 4), 'B': (2, 3)})",
+     "(3.0, 0.5, 1.5)"
+    ],
+    [
+     "flow({'A': (1, 1)})",
+     "(1.0, 1.0, 1.0)"
+    ],
+    [
+     "flow({'A': (1, 4), 'B': (1, 6), 'C': (2, 5), 'D': (3, 11), 'E': (5, 8)})",
+     "(5.4, 0.45, 2.45)"
+    ]
+   ]
+  },
+  {
+   "id": "pert-total",
+   "title": {
+    "en": "PERT for a whole project",
+    "es": "PERT para un proyecto completo"
+   },
+   "prompt": {
+    "en": "Write `pert(tasks)` where `tasks` is a list of `(optimistic, likely, pessimistic)` tuples. Return `(mean, sd)` for the whole project, both rounded to 2 decimals: the mean is the sum of each `(o + 4m + p) / 6`, and the standard deviation is the square root of the sum of each `((p - o) / 6) ** 2`.",
+    "es": "Escribe `pert(tasks)`, donde `tasks` es una lista de tuplas `(optimista, probable, pesimista)`. Devuelve `(media, de)` del proyecto completo, ambos redondeados a 2 decimales: la media es la suma de cada `(o + 4m + p) / 6`, y la desviación estándar es la raíz cuadrada de la suma de cada `((p - o) / 6) ** 2`."
+   },
+   "starter": "def pert(tasks):\n    mean = sum((o + m + p) / 3 for o, m, p in tasks)\n    sd = sum((p - o) / 6 for o, m, p in tasks)\n    return (round(mean, 2), round(sd, 2))\n",
+   "solution": "import math\n\n\ndef pert(tasks):\n    mean = var = 0.0\n    for o, m, p in tasks:\n        mean += (o + 4 * m + p) / 6\n        var += ((p - o) / 6) ** 2\n    return (round(mean, 2), round(math.sqrt(var), 2))\n",
+   "hint": {
+    "en": "Weight the most likely value by 4. Add up variances, not standard deviations, then take `math.sqrt` of the total.",
+    "es": "Multiplica el valor más probable por 4. Suma las varianzas, no las desviaciones estándar, y al final saca `math.sqrt` del total."
+   },
+   "tests": [
+    [
+     "pert([(2, 4, 12)])",
+     "(5.0, 1.67)"
+    ],
+    [
+     "pert([(1, 2, 3), (2, 3, 4)])",
+     "(5.0, 0.47)"
+    ],
+    [
+     "pert([(2, 3, 6), (3, 5, 12), (4, 6, 20), (1, 2, 3)])",
+     "(19.17, 3.15)"
+    ],
+    [
+     "pert([])",
+     "(0.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "risk-ranking",
+   "title": {
+    "en": "Rank the risk register",
+    "es": "Ordenar el registro de riesgos"
+   },
+   "prompt": {
+    "en": "Write `rank_risks(risks)` where each risk is `(name, probability, impact_days)`. Return the names sorted by exposure (probability x impact) from highest to lowest; break ties alphabetically by name. Compare exposures rounded to 6 decimals so that floating-point noise does not break ties.",
+    "es": "Escribe `rank_risks(risks)`, donde cada riesgo es `(nombre, probabilidad, impacto_dias)`. Devuelve los nombres ordenados por exposición (probabilidad x impacto) de mayor a menor; en caso de empate, ordena alfabéticamente por nombre. Compara las exposiciones redondeadas a 6 decimales para que el ruido de punto flotante no rompa los empates."
+   },
+   "starter": "def rank_risks(risks):\n    return [name for name, p, impact in sorted(risks)]\n",
+   "solution": "def rank_risks(risks):\n    ordered = sorted(risks, key=lambda r: (-round(r[1] * r[2], 6), r[0]))\n    return [name for name, _, _ in ordered]\n",
+   "hint": {
+    "en": "Use `sorted(risks, key=lambda r: (-round(r[1] * r[2], 6), r[0]))`: the minus sign sorts exposure from high to low, and the name breaks ties.",
+    "es": "Usa `sorted(risks, key=lambda r: (-round(r[1] * r[2], 6), r[0]))`: el signo menos ordena la exposición de mayor a menor, y el nombre desempata."
+   },
+   "tests": [
+    [
+     "rank_risks([('outage', 0.05, 4), ('rules', 0.6, 8), ('api', 0.3, 10)])",
+     "['rules', 'api', 'outage']"
+    ],
+    [
+     "rank_risks([('b', 0.5, 2), ('a', 0.25, 4), ('c', 0.1, 1)])",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "rank_risks([('x', 0.1, 3), ('y', 0.3, 1)])",
+     "['x', 'y']"
+    ],
+    [
+     "rank_risks([])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "se-refactoring-quality": [
+  {
+   "id": "cyclomatic-count",
+   "title": {
+    "en": "Count cyclomatic complexity",
+    "es": "Contar la complejidad ciclomática"
+   },
+   "prompt": {
+    "en": "Write `complexity(source)` that parses `source` (one function) with `ast` and returns its McCabe cyclomatic complexity: 1, plus 1 for each `If`, `For`, `While`, `ExceptHandler` and `IfExp` node, plus `len(values) - 1` for each `BoolOp` (`and`/`or`).",
+    "es": "Escribe `complexity(source)` que analice `source` (una función) con `ast` y devuelva su complejidad ciclomática de McCabe: 1, más 1 por cada nodo `If`, `For`, `While`, `ExceptHandler` e `IfExp`, más `len(values) - 1` por cada `BoolOp` (`and`/`or`)."
+   },
+   "starter": "import ast\n\n\ndef complexity(source):\n    score = 1\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, ast.If):\n            score += 1\n    return score\n",
+   "solution": "import ast\n\n\ndef complexity(source):\n    score = 1\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, (ast.If, ast.For, ast.While, ast.ExceptHandler, ast.IfExp)):\n            score += 1\n        elif isinstance(node, ast.BoolOp):\n            score += len(node.values) - 1\n    return score\n",
+   "hint": {
+    "en": "Walk every node with `ast.walk`. Use `isinstance(node, (ast.If, ast.For, ...))` for the +1 cases and add `len(node.values) - 1` for an `ast.BoolOp`.",
+    "es": "Recorre cada nodo con `ast.walk`. Usa `isinstance(node, (ast.If, ast.For, ...))` para los casos que suman 1 y agrega `len(node.values) - 1` para un `ast.BoolOp`."
+   },
+   "tests": [
+    [
+     "complexity('def f():\\n    return 1')",
+     "1"
+    ],
+    [
+     "complexity('def f(x):\\n    if x > 0 and x < 9 or x == 20:\\n        return 1\\n    return 0')",
+     "4"
+    ],
+    [
+     "complexity('def f(xs):\\n    for x in xs:\\n        while x:\\n            x -= 1\\n    try:\\n        pass\\n    except ValueError:\\n        pass\\n    return 1 if xs else 0')",
+     "5"
+    ],
+    [
+     "complexity('def g(n):\\n    if n == 1:\\n        return 1\\n    elif n == 2:\\n        return 2\\n    return 3')",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "mutable-defaults",
+   "title": {
+    "en": "Find mutable default arguments",
+    "es": "Encontrar argumentos por defecto mutables"
+   },
+   "prompt": {
+    "en": "Write `mutable_defaults(source)` that returns the sorted names of all functions in `source` that have a list, dict or set literal (`[]`, `{}`, `{1}`) as a default value, including keyword-only defaults.",
+    "es": "Escribe `mutable_defaults(source)` que devuelva, ordenados, los nombres de todas las funciones de `source` que tienen una lista, un diccionario o un conjunto literal (`[]`, `{}`, `{1}`) como valor por defecto, incluidos los valores por defecto de argumentos solo por palabra clave."
+   },
+   "starter": "import ast\n\n\ndef mutable_defaults(source):\n    names = []\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, ast.FunctionDef):\n            if any(isinstance(d, ast.List) for d in node.args.defaults):\n                names.append(node.name)\n    return names\n",
+   "solution": "import ast\n\n\ndef mutable_defaults(source):\n    names = set()\n    for node in ast.walk(ast.parse(source)):\n        if isinstance(node, ast.FunctionDef):\n            defaults = node.args.defaults + [d for d in node.args.kw_defaults if d is not None]\n            if any(isinstance(d, (ast.List, ast.Dict, ast.Set)) for d in defaults):\n                names.add(node.name)\n    return sorted(names)\n",
+   "hint": {
+    "en": "Positional defaults are in `node.args.defaults`; keyword-only defaults are in `node.args.kw_defaults` (which may contain `None` for arguments without a default). Check for `ast.List`, `ast.Dict` and `ast.Set`, and sort the result.",
+    "es": "Los valores por defecto posicionales están en `node.args.defaults`; los de argumentos solo por palabra clave están en `node.args.kw_defaults` (que puede contener `None` para argumentos sin valor por defecto). Busca `ast.List`, `ast.Dict` y `ast.Set`, y ordena el resultado."
+   },
+   "tests": [
+    [
+     "mutable_defaults('def a(x=[]): pass\\ndef b(y=None): pass')",
+     "['a']"
+    ],
+    [
+     "mutable_defaults('def z(m={}): pass\\ndef c(*, tags={1}): pass')",
+     "['c', 'z']"
+    ],
+    [
+     "mutable_defaults('def ok(n=0, s=\"x\", t=()): pass')",
+     "[]"
+    ],
+    [
+     "mutable_defaults('class K:\\n    def m(self, cache={}): pass')",
+     "['m']"
+    ]
+   ]
+  },
+  {
+   "id": "shapes-polymorphism",
+   "title": {
+    "en": "Replace a conditional with polymorphism",
+    "es": "Reemplazar un condicional con polimorfismo"
+   },
+   "prompt": {
+    "en": "`area(shape)` switches on `shape['kind']`. Refactor it into classes `Circle(r)`, `Square(side)` and `Triangle(base, height)`, each with an `area()` method that returns the area rounded to 2 decimals (use `math.pi` for circles). Keep a function `area(shape)` that builds the right object from the dict through a `KINDS` dict and returns its `area()`, so old callers keep working.",
+    "es": "`area(shape)` decide según `shape['kind']`. Refactorízala en las clases `Circle(r)`, `Square(side)` y `Triangle(base, height)`, cada una con un método `area()` que devuelva el área redondeada a 2 decimales (usa `math.pi` para los círculos). Conserva una función `area(shape)` que construya el objeto correcto a partir del diccionario mediante un diccionario `KINDS` y devuelva su `area()`, para que quienes ya la llaman sigan funcionando."
+   },
+   "starter": "import math\n\n\ndef area(shape):\n    if shape[\"kind\"] == \"circle\":\n        return round(math.pi * shape[\"r\"] ** 2, 2)\n    elif shape[\"kind\"] == \"square\":\n        return round(shape[\"side\"] ** 2, 2)\n    elif shape[\"kind\"] == \"triangle\":\n        return round(shape[\"base\"] * shape[\"height\"] / 2, 2)\n",
+   "solution": "import math\n\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return round(math.pi * self.r ** 2, 2)\n\n\nclass Square:\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return round(self.side ** 2, 2)\n\n\nclass Triangle:\n    def __init__(self, base, height):\n        self.base, self.height = base, height\n\n    def area(self):\n        return round(self.base * self.height / 2, 2)\n\n\nKINDS = {\"circle\": Circle, \"square\": Square, \"triangle\": Triangle}\n\n\ndef area(shape):\n    fields = {k: v for k, v in shape.items() if k != \"kind\"}\n    return KINDS[shape[\"kind\"]](**fields).area()\n",
+   "hint": {
+    "en": "Each class stores its own fields in `__init__` and computes its own area. In `area(shape)`, drop the `kind` key and call `KINDS[shape['kind']](**fields).area()`.",
+    "es": "Cada clase guarda sus propios campos en `__init__` y calcula su propia área. En `area(shape)`, quita la clave `kind` y llama a `KINDS[shape['kind']](**campos).area()`."
+   },
+   "tests": [
+    [
+     "Circle(1).area()",
+     "3.14"
+    ],
+    [
+     "Square(3).area()",
+     "9"
+    ],
+    [
+     "Triangle(4, 5).area()",
+     "10.0"
+    ],
+    [
+     "area({'kind': 'circle', 'r': 2})",
+     "12.57"
+    ],
+    [
+     "area({'kind': 'triangle', 'base': 3, 'height': 3})",
+     "4.5"
+    ],
+    [
+     "sorted(KINDS)",
+     "['circle', 'square', 'triangle']"
+    ]
+   ]
+  },
+  {
+   "id": "date-range-object",
+   "title": {
+    "en": "Introduce a parameter object",
+    "es": "Introducir un objeto parámetro"
+   },
+   "prompt": {
+    "en": "Many functions take `start_day, end_day` pairs. Create a frozen dataclass `DayRange(start, end)` with `contains(day)` (inclusive), `length()` (number of days, inclusive) and `overlaps(other)` (True when the two ranges share at least one day). Raise `ValueError` if `end < start`. The helper `rejects` at the bottom is used by the tests; keep it.",
+    "es": "Muchas funciones reciben pares `start_day, end_day`. Crea una dataclass congelada `DayRange(start, end)` con `contains(day)` (inclusivo), `length()` (cantidad de días, inclusiva) y `overlaps(other)` (True cuando los dos rangos comparten al menos un día). Lanza `ValueError` si `end < start`. Las pruebas usan la función auxiliar `rejects` del final; no la borres."
+   },
+   "starter": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass DayRange:\n    start: int\n    end: int\n\n    def contains(self, day):\n        return self.start < day < self.end\n\n\ndef rejects(start, end):  # used by the tests: does DayRange refuse this range?\n    try:\n        DayRange(start, end)\n    except ValueError:\n        return True\n    return False\n",
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass DayRange:\n    start: int\n    end: int\n\n    def __post_init__(self):\n        if self.end < self.start:\n            raise ValueError(\"end before start\")\n\n    def contains(self, day):\n        return self.start <= day <= self.end\n\n    def length(self):\n        return self.end - self.start + 1\n\n    def overlaps(self, other):\n        return self.start <= other.end and other.start <= self.end\n\n\ndef rejects(start, end):  # used by the tests: does DayRange refuse this range?\n    try:\n        DayRange(start, end)\n    except ValueError:\n        return True\n    return False\n",
+   "hint": {
+    "en": "Validate in `__post_init__`. Two inclusive ranges overlap when each one starts no later than the other ends: `self.start <= other.end and other.start <= self.end`.",
+    "es": "Valida en `__post_init__`. Dos rangos inclusivos se superponen cuando cada uno empieza a más tardar cuando termina el otro: `self.start <= other.end and other.start <= self.end`."
+   },
+   "tests": [
+    [
+     "DayRange(3, 7).contains(7)",
+     "True"
+    ],
+    [
+     "DayRange(3, 7).contains(8)",
+     "False"
+    ],
+    [
+     "DayRange(3, 7).length()",
+     "5"
+    ],
+    [
+     "DayRange(1, 5).overlaps(DayRange(5, 9))",
+     "True"
+    ],
+    [
+     "DayRange(1, 4).overlaps(DayRange(5, 9))",
+     "False"
+    ],
+    [
+     "DayRange(2, 9).overlaps(DayRange(4, 5))",
+     "True"
+    ],
+    [
+     "rejects(5, 1)",
+     "True"
+    ],
+    [
+     "rejects(1, 1)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "churn-hotspots",
+   "title": {
+    "en": "Find the hotspots",
+    "es": "Encontrar los puntos calientes"
+   },
+   "prompt": {
+    "en": "Write `hotspots(commits, complexity, top)`. `commits` is a list of lists of file names changed in each commit; `complexity` maps file names to a complexity score. Return the `top` file names with the highest churn x complexity score (churn = number of commits that touch the file), highest first, ties broken by file name. Files missing from `complexity` count as complexity 1.",
+    "es": "Escribe `hotspots(commits, complexity, top)`. `commits` es una lista de listas con los nombres de los archivos cambiados en cada commit; `complexity` relaciona nombres de archivos con una puntuación de complejidad. Devuelve los `top` nombres de archivo con la mayor puntuación de cambios x complejidad (cambios = cantidad de commits que tocan el archivo), de mayor a menor, desempatando por nombre de archivo. Los archivos que no están en `complexity` cuentan con complejidad 1."
+   },
+   "starter": "def hotspots(commits, complexity, top):\n    return sorted(complexity, key=lambda f: -complexity[f])[:top]\n",
+   "solution": "from collections import Counter\n\n\ndef hotspots(commits, complexity, top):\n    churn = Counter(f for commit in commits for f in set(commit))\n    score = {f: churn[f] * complexity.get(f, 1) for f in churn}\n    return sorted(score, key=lambda f: (-score[f], f))[:top]\n",
+   "hint": {
+    "en": "Count each file once per commit with `Counter(f for commit in commits for f in set(commit))`, multiply by `complexity.get(f, 1)`, then sort by `(-score, name)`.",
+    "es": "Cuenta cada archivo una vez por commit con `Counter(f for commit in commits for f in set(commit))`, multiplica por `complexity.get(f, 1)` y luego ordena por `(-puntuacion, nombre)`."
+   },
+   "tests": [
+    [
+     "hotspots([['a.py'], ['a.py', 'b.py'], ['c.py']], {'a.py': 10, 'b.py': 50, 'c.py': 5}, 2)",
+     "['b.py', 'a.py']"
+    ],
+    [
+     "hotspots([['x.py'], ['x.py'], ['y.py']], {'x.py': 3, 'y.py': 6}, 5)",
+     "['x.py', 'y.py']"
+    ],
+    [
+     "hotspots([['new.py', 'new.py']], {}, 1)",
+     "['new.py']"
+    ],
+    [
+     "hotspots([], {'a.py': 99}, 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "debt-payback",
+   "title": {
+    "en": "Prioritise technical debt",
+    "es": "Priorizar la deuda técnica"
+   },
+   "prompt": {
+    "en": "Write `payback_order(items)` where each item is `(name, principal_days, interest_days_per_month)`. Return the names ordered by payback time (principal / interest), shortest first, with ties broken by name. Items with zero interest never pay back: put them last, sorted by name.",
+    "es": "Escribe `payback_order(items)`, donde cada elemento es `(nombre, capital_dias, interes_dias_por_mes)`. Devuelve los nombres ordenados por tiempo de recuperación (capital / interés), del más corto al más largo, desempatando por nombre. Los elementos con interés cero nunca se recuperan: ponlos al final, ordenados por nombre."
+   },
+   "starter": "def payback_order(items):\n    return [n for n, p, i in sorted(items, key=lambda x: x[1])]\n",
+   "solution": "def payback_order(items):\n    def key(item):\n        name, principal, interest = item\n        return (interest == 0, principal / interest if interest else 0, name)\n    return [name for name, _, _ in sorted(items, key=key)]\n",
+   "hint": {
+    "en": "Sort with a key tuple: `(interest == 0, principal / interest if interest else 0, name)`. `False` sorts before `True`, so zero-interest items go last.",
+    "es": "Ordena con una tupla como clave: `(interes == 0, capital / interes if interes else 0, nombre)`. `False` va antes que `True`, así que los elementos con interés cero quedan al final."
+   },
+   "tests": [
+    [
+     "payback_order([('tests', 8, 3.0), ('parsers', 3, 1.5), ('sdk', 5, 0.5)])",
+     "['parsers', 'tests', 'sdk']"
+    ],
+    [
+     "payback_order([('b', 2, 1), ('a', 4, 2)])",
+     "['a', 'b']"
+    ],
+    [
+     "payback_order([('legacy', 20, 0), ('rates', 1, 0.25), ('docs', 2, 0)])",
+     "['rates', 'docs', 'legacy']"
+    ],
+    [
+     "payback_order([])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "se-architecture": [
+  {
+   "id": "instability-metric",
+   "title": {
+    "en": "Compute instability",
+    "es": "Calcular la inestabilidad"
+   },
+   "prompt": {
+    "en": "`deps` maps each module to the list of modules it depends on. Write `instability(deps)` that returns a dict mapping every module to I = Ce / (Ca + Ce) rounded to 2 decimals, where Ce is the number of modules it depends on and Ca the number of modules that depend on it. A module with no dependencies in either direction has I = 0.0.",
+    "es": "`deps` relaciona cada módulo con la lista de módulos de los que depende. Escribe `instability(deps)` que devuelva un diccionario que relacione cada módulo con I = Ce / (Ca + Ce) redondeado a 2 decimales, donde Ce es la cantidad de módulos de los que depende y Ca la cantidad de módulos que dependen de él. Un módulo sin dependencias en ninguna dirección tiene I = 0.0."
+   },
+   "starter": "def instability(deps):\n    return {m: len(d) for m, d in deps.items()}\n",
+   "solution": "def instability(deps):\n    result = {}\n    for module, out in deps.items():\n        ca = sum(module in other for other in deps.values())\n        ce = len(out)\n        result[module] = round(ce / (ca + ce), 2) if ca + ce else 0.0\n    return result\n",
+   "hint": {
+    "en": "Ca for a module is `sum(module in other for other in deps.values())`. Guard against dividing by zero when both counts are 0.",
+    "es": "El Ca de un módulo es `sum(modulo in otro for otro in deps.values())`. Evita dividir entre cero cuando ambos conteos son 0."
+   },
+   "tests": [
+    [
+     "instability({'web': ['core'], 'core': []})",
+     "{'web': 1.0, 'core': 0.0}"
+    ],
+    [
+     "instability({'a': ['b', 'c'], 'b': ['c'], 'c': []})",
+     "{'a': 1.0, 'b': 0.5, 'c': 0.0}"
+    ],
+    [
+     "instability({'solo': []})",
+     "{'solo': 0.0}"
+    ],
+    [
+     "instability({'x': ['y'], 'y': ['z'], 'z': [], 'w': ['y']})",
+     "{'x': 1.0, 'y': 0.33, 'z': 0.0, 'w': 1.0}"
+    ]
+   ]
+  },
+  {
+   "id": "has-cycle",
+   "title": {
+    "en": "Detect a dependency cycle",
+    "es": "Detectar un ciclo de dependencias"
+   },
+   "prompt": {
+    "en": "Write `has_cycle(deps)` that returns `True` if the dependency graph `deps` (module -> list of modules it depends on) contains any cycle, including a module that depends on itself, and `False` otherwise. Modules may appear only as dependencies, without their own key.",
+    "es": "Escribe `has_cycle(deps)` que devuelva `True` si el grafo de dependencias `deps` (módulo -> lista de módulos de los que depende) contiene algún ciclo, incluido un módulo que depende de sí mismo, y `False` en caso contrario. Algunos módulos pueden aparecer solo como dependencias, sin su propia clave."
+   },
+   "starter": "def has_cycle(deps):\n    return any(m in d for m, d in deps.items())\n",
+   "solution": "def has_cycle(deps):\n    state = {}\n\n    def visit(node):\n        state[node] = 'visiting'\n        for nxt in deps.get(node, []):\n            if state.get(nxt) == 'visiting':\n                return True\n            if nxt not in state and visit(nxt):\n                return True\n        state[node] = 'done'\n        return False\n\n    return any(node not in state and visit(node) for node in list(deps))\n",
+   "hint": {
+    "en": "Depth-first search with three states: unvisited, visiting, done. Reaching a node that is still `visiting` means you came back around a cycle. Use `deps.get(node, [])` for modules without a key.",
+    "es": "Búsqueda en profundidad con tres estados: sin visitar, en visita y terminado. Llegar a un nodo que sigue `visiting` significa que volviste por un ciclo. Usa `deps.get(nodo, [])` para los módulos sin clave."
+   },
+   "tests": [
+    [
+     "has_cycle({'a': ['b'], 'b': ['c'], 'c': ['a']})",
+     "True"
+    ],
+    [
+     "has_cycle({'a': ['b'], 'b': ['c'], 'c': []})",
+     "False"
+    ],
+    [
+     "has_cycle({'a': ['a']})",
+     "True"
+    ],
+    [
+     "has_cycle({'a': ['b', 'c'], 'b': ['d'], 'c': ['d']})",
+     "False"
+    ],
+    [
+     "has_cycle({'web': ['orders'], 'orders': ['payments'], 'payments': ['orders']})",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "layer-violations",
+   "title": {
+    "en": "Enforce the layer rule",
+    "es": "Hacer cumplir la regla de capas"
+   },
+   "prompt": {
+    "en": "`layers` lists layer names from top to bottom. `imports` is a list of `(from_layer, to_layer)` pairs. Write `violations(layers, imports, closed=False)` that returns the pairs that break the rules, in their original order: a dependency on a higher layer is always a violation; when `closed` is `True`, skipping a layer (depending on a layer more than one step below) is a violation too. Imports within the same layer are allowed.",
+    "es": "`layers` enumera los nombres de las capas de arriba hacia abajo. `imports` es una lista de pares `(capa_origen, capa_destino)`. Escribe `violations(layers, imports, closed=False)` que devuelva los pares que rompen las reglas, en su orden original: depender de una capa superior siempre es una violación; cuando `closed` es `True`, saltarse una capa (depender de una capa a más de un paso hacia abajo) también lo es. Las importaciones dentro de la misma capa están permitidas."
+   },
+   "starter": "def violations(layers, imports, closed=False):\n    return [(a, b) for a, b in imports if a != b]\n",
+   "solution": "def violations(layers, imports, closed=False):\n    bad = []\n    for a, b in imports:\n        gap = layers.index(b) - layers.index(a)\n        if gap < 0 or (closed and gap > 1):\n            bad.append((a, b))\n    return bad\n",
+   "hint": {
+    "en": "Compute `gap = layers.index(to) - layers.index(frm)`. Negative means upward; greater than 1 means a skipped layer.",
+    "es": "Calcula `gap = layers.index(destino) - layers.index(origen)`. Negativo significa hacia arriba; mayor que 1 significa que se saltó una capa."
+   },
+   "tests": [
+    [
+     "violations(['ui', 'service', 'repo'], [('ui', 'service'), ('repo', 'ui'), ('service', 'repo')])",
+     "[('repo', 'ui')]"
+    ],
+    [
+     "violations(['ui', 'service', 'repo'], [('ui', 'repo'), ('service', 'ui')], closed=True)",
+     "[('ui', 'repo'), ('service', 'ui')]"
+    ],
+    [
+     "violations(['ui', 'service', 'repo'], [('ui', 'repo')])",
+     "[]"
+    ],
+    [
+     "violations(['ui', 'service'], [('service', 'service')], closed=True)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "memory-adapter",
+   "title": {
+    "en": "Write an adapter for a port",
+    "es": "Escribir un adaptador para un puerto"
+   },
+   "prompt": {
+    "en": "The core use case `Rename` needs a store with `get(user_id)` (returns the name, or `None` if unknown) and `put(user_id, name)`. Write the adapter class `MemoryUsers` that implements this port with a dict, starting from an optional dict passed to the constructor (do not share the caller's dict). Do not change `Rename`.",
+    "es": "El caso de uso del núcleo `Rename` necesita un almacén con `get(user_id)` (devuelve el nombre, o `None` si no existe) y `put(user_id, name)`. Escribe la clase adaptadora `MemoryUsers` que implemente este puerto con un diccionario, a partir de un diccionario opcional que se pasa al constructor (no compartas el diccionario de quien la llama). No cambies `Rename`."
+   },
+   "starter": "class Rename:\n    def __init__(self, users):\n        self.users = users\n\n    def __call__(self, user_id, new_name):\n        if self.users.get(user_id) is None:\n            return \"unknown user\"\n        if not new_name.strip():\n            return \"name required\"\n        self.users.put(user_id, new_name.strip())\n        return \"ok\"\n\n\nclass MemoryUsers:\n    pass\n",
+   "solution": "class Rename:\n    def __init__(self, users):\n        self.users = users\n\n    def __call__(self, user_id, new_name):\n        if self.users.get(user_id) is None:\n            return \"unknown user\"\n        if not new_name.strip():\n            return \"name required\"\n        self.users.put(user_id, new_name.strip())\n        return \"ok\"\n\n\nclass MemoryUsers:\n    def __init__(self, initial=None):\n        self.data = dict(initial or {})\n\n    def get(self, user_id):\n        return self.data.get(user_id)\n\n    def put(self, user_id, name):\n        self.data[user_id] = name\n",
+   "hint": {
+    "en": "Copy the initial dict with `dict(initial or {})` so tests that pass a dict do not see it change, then implement `get` with `dict.get` and `put` with assignment.",
+    "es": "Copia el diccionario inicial con `dict(initial or {})` para que las pruebas que pasan un diccionario no lo vean cambiar, y luego implementa `get` con `dict.get` y `put` con una asignación."
+   },
+   "tests": [
+    [
+     "Rename(MemoryUsers({1: 'ana'}))(1, ' Ana M ')",
+     "'ok'"
+    ],
+    [
+     "[(s := MemoryUsers({1: 'ana'})), Rename(s)(1, 'Bea'), s.get(1)][1:]",
+     "['ok', 'Bea']"
+    ],
+    [
+     "Rename(MemoryUsers())(7, 'x')",
+     "'unknown user'"
+    ],
+    [
+     "Rename(MemoryUsers({2: 'lu'}))(2, '   ')",
+     "'name required'"
+    ],
+    [
+     "[(d := {3: 'old'}), Rename(MemoryUsers(d))(3, 'new'), d][2]",
+     "{3: 'old'}"
+    ]
+   ]
+  },
+  {
+   "id": "replay-events",
+   "title": {
+    "en": "Rebuild state from events",
+    "es": "Reconstruir el estado a partir de eventos"
+   },
+   "prompt": {
+    "en": "Write `replay(events)` for a stock level. Each event is `(event_id, kind, qty)` where `kind` is `'received'` (add) or `'sold'` (subtract). Events can be delivered more than once: apply each `event_id` only the first time it appears. Return the final stock, starting from 0.",
+    "es": "Escribe `replay(events)` para un nivel de inventario. Cada evento es `(event_id, kind, qty)`, donde `kind` es `'received'` (sumar) o `'sold'` (restar). Los eventos pueden llegar más de una vez: aplica cada `event_id` solo la primera vez que aparece. Devuelve el inventario final, empezando desde 0."
+   },
+   "starter": "def replay(events):\n    stock = 0\n    for event_id, kind, qty in events:\n        stock += qty if kind == 'received' else -qty\n    return stock\n",
+   "solution": "def replay(events):\n    stock, seen = 0, set()\n    for event_id, kind, qty in events:\n        if event_id in seen:\n            continue\n        seen.add(event_id)\n        stock += qty if kind == 'received' else -qty\n    return stock\n",
+   "hint": {
+    "en": "Keep a `set` of event ids you have already applied and `continue` when you see one again.",
+    "es": "Guarda en un `set` los identificadores de eventos que ya aplicaste y usa `continue` cuando vuelvas a ver uno."
+   },
+   "tests": [
+    [
+     "replay([('e1', 'received', 10), ('e2', 'sold', 3)])",
+     "7"
+    ],
+    [
+     "replay([('e1', 'received', 10), ('e2', 'sold', 3), ('e2', 'sold', 3)])",
+     "7"
+    ],
+    [
+     "replay([])",
+     "0"
+    ],
+    [
+     "replay([('a', 'received', 5), ('b', 'received', 5), ('a', 'received', 5), ('c', 'sold', 8)])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "serial-availability",
+   "title": {
+    "en": "Availability of a call chain",
+    "es": "Disponibilidad de una cadena de llamadas"
+   },
+   "prompt": {
+    "en": "Write `chain_availability(services)` where `services` is a list of availabilities as percentages (for example `99.9`). All services are required, so the combined availability is the product of the individual ones. Return it as a percentage rounded to 2 decimals, and `100.0` for an empty list. Then write `monthly_downtime(percent)` that returns the expected minutes of downtime in a 30-day month, rounded to the nearest whole minute.",
+    "es": "Escribe `chain_availability(services)`, donde `services` es una lista de disponibilidades en porcentaje (por ejemplo `99.9`). Todos los servicios son necesarios, así que la disponibilidad combinada es el producto de las individuales. Devuélvela como porcentaje redondeado a 2 decimales, y `100.0` para una lista vacía. Luego escribe `monthly_downtime(percent)` que devuelva los minutos esperados sin servicio en un mes de 30 días, redondeados al minuto entero más cercano."
+   },
+   "starter": "def chain_availability(services):\n    return min(services) if services else 100.0\n\n\ndef monthly_downtime(percent):\n    return 0\n",
+   "solution": "def chain_availability(services):\n    total = 1.0\n    for a in services:\n        total *= a / 100\n    return round(total * 100, 2)\n\n\ndef monthly_downtime(percent):\n    return round((100 - percent) / 100 * 30 * 24 * 60)\n",
+   "hint": {
+    "en": "Convert each percentage to a fraction, multiply them, and convert back. A 30-day month has 30 x 24 x 60 = 43,200 minutes.",
+    "es": "Convierte cada porcentaje en fracción, multiplícalas y vuelve a convertir. Un mes de 30 días tiene 30 x 24 x 60 = 43.200 minutos."
+   },
+   "tests": [
+    [
+     "chain_availability([99.9] * 5)",
+     "99.5"
+    ],
+    [
+     "chain_availability([99, 99, 99, 99])",
+     "96.06"
+    ],
+    [
+     "chain_availability([])",
+     "100.0"
+    ],
+    [
+     "monthly_downtime(99.9)",
+     "43"
+    ],
+    [
+     "monthly_downtime(chain_availability([99.9] * 5))",
+     "216"
+    ]
+   ]
+  }
+ ],
+ "se-delivery-maintenance": [
+  {
+   "id": "three-way-merge",
+   "title": {
+    "en": "A three-way merge",
+    "es": "Una fusión de tres vías"
+   },
+   "prompt": {
+    "en": "Write `merge3(base, ours, theirs)` for three lists of lines of equal length (edits replace lines in place). For each position: if `ours == theirs` take it; if only one side differs from `base`, take that side; if both changed it differently, add the five lines `'<<<<<<< ours'`, our line, `'======='`, their line, `'>>>>>>> theirs'`. Return the merged list of lines.",
+    "es": "Escribe `merge3(base, ours, theirs)` para tres listas de líneas de igual longitud (las ediciones reemplazan líneas en su lugar). Para cada posición: si `ours == theirs`, tómala; si solo un lado difiere de `base`, toma ese lado; si ambos la cambiaron de forma distinta, agrega las cinco líneas `'<<<<<<< ours'`, nuestra línea, `'======='`, la línea de ellos y `'>>>>>>> theirs'`. Devuelve la lista de líneas fusionada."
+   },
+   "starter": "def merge3(base, ours, theirs):\n    return list(ours)\n",
+   "solution": "def merge3(base, ours, theirs):\n    merged = []\n    for b, o, t in zip(base, ours, theirs):\n        if o == t:\n            merged.append(o)\n        elif o == b:\n            merged.append(t)\n        elif t == b:\n            merged.append(o)\n        else:\n            merged += ['<<<<<<< ours', o, '=======', t, '>>>>>>> theirs']\n    return merged\n",
+   "hint": {
+    "en": "Loop with `zip(base, ours, theirs)`. Check the agreeing case first, then 'only theirs changed' (`o == b`), then 'only ours changed' (`t == b`), and fall through to the conflict.",
+    "es": "Recorre con `zip(base, ours, theirs)`. Revisa primero el caso en que coinciden, luego 'solo cambió la de ellos' (`o == b`), luego 'solo cambió la nuestra' (`t == b`), y si no, es un conflicto."
+   },
+   "tests": [
+    [
+     "merge3(['a', 'b'], ['a', 'B'], ['a', 'b'])",
+     "['a', 'B']"
+    ],
+    [
+     "merge3(['a', 'b'], ['a', 'b'], ['A', 'b'])",
+     "['A', 'b']"
+    ],
+    [
+     "merge3(['x'], ['y'], ['z'])",
+     "['<<<<<<< ours', 'y', '=======', 'z', '>>>>>>> theirs']"
+    ],
+    [
+     "merge3(['x', 'k'], ['y', 'k2'], ['y', 'k'])",
+     "['y', 'k2']"
+    ],
+    [
+     "merge3([], [], [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pipeline-waves",
+   "title": {
+    "en": "Schedule a pipeline",
+    "es": "Organizar un pipeline"
+   },
+   "prompt": {
+    "en": "`jobs` maps each job name to the list of jobs it needs. Write `waves(jobs)` that returns the jobs grouped into waves: each wave is the sorted list of jobs whose needs are all in earlier waves. If some jobs can never run (a cycle), raise `ValueError`.",
+    "es": "`jobs` relaciona el nombre de cada trabajo con la lista de trabajos que necesita. Escribe `waves(jobs)` que devuelva los trabajos agrupados en oleadas: cada oleada es la lista ordenada de los trabajos cuyas dependencias están todas en oleadas anteriores. Si algunos trabajos nunca pueden ejecutarse (un ciclo), lanza `ValueError`."
+   },
+   "starter": "def waves(jobs):\n    return [sorted(jobs)]\n\n\ndef cycle_error(jobs):  # used by the tests\n    try:\n        waves(jobs)\n    except ValueError:\n        return True\n    return False\n",
+   "solution": "def waves(jobs):\n    done, order = set(), []\n    while len(done) < len(jobs):\n        ready = sorted(j for j, needs in jobs.items() if j not in done and all(n in done for n in needs))\n        if not ready:\n            raise ValueError('cycle')\n        order.append(ready)\n        done |= set(ready)\n    return order\n\n\ndef cycle_error(jobs):  # used by the tests\n    try:\n        waves(jobs)\n    except ValueError:\n        return True\n    return False\n",
+   "hint": {
+    "en": "Keep a `done` set. In each round, collect every job not yet done whose needs are all in `done`; if that list is empty while jobs remain, there is a cycle.",
+    "es": "Lleva un conjunto `done`. En cada ronda, reúne todos los trabajos que aún no terminaron y cuyas dependencias están todas en `done`; si esa lista queda vacía mientras quedan trabajos, hay un ciclo."
+   },
+   "tests": [
+    [
+     "waves({'lint': [], 'test': [], 'build': ['lint', 'test'], 'deploy': ['build']})",
+     "[['lint', 'test'], ['build'], ['deploy']]"
+    ],
+    [
+     "waves({'b': ['a'], 'a': [], 'c': ['a']})",
+     "[['a'], ['b', 'c']]"
+    ],
+    [
+     "waves({})",
+     "[]"
+    ],
+    [
+     "cycle_error({'x': ['y'], 'y': ['x']})",
+     "True"
+    ],
+    [
+     "cycle_error({'x': []})",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "semver-compare",
+   "title": {
+    "en": "Compare semantic versions",
+    "es": "Comparar versiones semánticas"
+   },
+   "prompt": {
+    "en": "Write `compare(a, b)` returning -1, 0 or 1 according to Semantic Versioning 2.0.0 precedence. Ignore build metadata (after `+`). A version with a pre-release (after `-`) is lower than the same version without one. Pre-release identifiers (split on `.`) compare left to right: numbers numerically, words in ASCII order, numbers lower than words; if all shared identifiers are equal, the longer list is higher.",
+    "es": "Escribe `compare(a, b)` que devuelva -1, 0 o 1 según la precedencia de Semantic Versioning 2.0.0. Ignora los metadatos de compilación (después de `+`). Una versión con versión preliminar (después de `-`) es menor que la misma versión sin ella. Los identificadores preliminares (separados por `.`) se comparan de izquierda a derecha: los números como números, las palabras en orden ASCII y los números por debajo de las palabras; si todos los identificadores en común son iguales, la lista más larga es mayor."
+   },
+   "starter": "def compare(a, b):\n    return (a > b) - (a < b)\n",
+   "solution": "def compare(a, b):\n    def parse(v):\n        v = v.split('+')[0]\n        core, _, pre = v.partition('-')\n        return [int(x) for x in core.split('.')], pre.split('.') if pre else []\n\n    (ca, pa), (cb, pb) = parse(a), parse(b)\n    if ca != cb:\n        return -1 if ca < cb else 1\n    if pa == pb:\n        return 0\n    if not pa or not pb:\n        return 1 if not pa else -1\n    for x, y in zip(pa, pb):\n        if x == y:\n            continue\n        if x.isdigit() and y.isdigit():\n            return -1 if int(x) < int(y) else 1\n        if x.isdigit() != y.isdigit():\n            return -1 if x.isdigit() else 1\n        return -1 if x < y else 1\n    return -1 if len(pa) < len(pb) else 1\n",
+   "hint": {
+    "en": "Strip `+...` first, split the rest at the first `-`, compare the numeric core as lists of ints, then handle 'no pre-release wins', then walk the identifiers pairwise.",
+    "es": "Quita primero `+...`, separa el resto en el primer `-`, compara el núcleo numérico como listas de enteros, luego resuelve 'gana la que no tiene versión preliminar' y después recorre los identificadores de a pares."
+   },
+   "tests": [
+    [
+     "compare('1.10.0', '1.9.0')",
+     "1"
+    ],
+    [
+     "compare('1.0.0-alpha', '1.0.0')",
+     "-1"
+    ],
+    [
+     "compare('1.0.0-beta.2', '1.0.0-beta.11')",
+     "-1"
+    ],
+    [
+     "compare('1.0.0-alpha', '1.0.0-alpha.1')",
+     "-1"
+    ],
+    [
+     "compare('1.0.0-alpha.beta', '1.0.0-alpha.1')",
+     "1"
+    ],
+    [
+     "compare('2.1.0+build.5', '2.1.0')",
+     "0"
+    ],
+    [
+     "compare('1.0.0-rc.1', '1.0.0-beta.11')",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "caret-tilde",
+   "title": {
+    "en": "Does the version satisfy the range?",
+    "es": "¿La versión cumple el rango?"
+   },
+   "prompt": {
+    "en": "Write `satisfies(version, rng)` for plain versions `MAJOR.MINOR.PATCH` and ranges that start with `^` or `~` (npm style). `~X.Y.Z` allows >=X.Y.Z and <X.(Y+1).0. `^X.Y.Z` allows >=X.Y.Z and below the next change of the left-most non-zero part: <(X+1).0.0 if X > 0, <0.(Y+1).0 if X is 0 and Y > 0, and <0.0.(Z+1) if both are 0.",
+    "es": "Escribe `satisfies(version, rng)` para versiones simples `MAJOR.MINOR.PATCH` y rangos que empiezan con `^` o `~` (estilo npm). `~X.Y.Z` permite >=X.Y.Z y <X.(Y+1).0. `^X.Y.Z` permite >=X.Y.Z y por debajo del siguiente cambio de la parte distinta de cero más a la izquierda: <(X+1).0.0 si X > 0, <0.(Y+1).0 si X es 0 e Y > 0, y <0.0.(Z+1) si ambas son 0."
+   },
+   "starter": "def satisfies(version, rng):\n    return version.split('.')[0] == rng[1:].split('.')[0]\n",
+   "solution": "def satisfies(version, rng):\n    op = rng[0]\n    x, y, z = map(int, rng[1:].split('.'))\n    v = tuple(map(int, version.split('.')))\n    if op == '~':\n        upper = (x, y + 1, 0)\n    elif x > 0:\n        upper = (x + 1, 0, 0)\n    elif y > 0:\n        upper = (0, y + 1, 0)\n    else:\n        upper = (0, 0, z + 1)\n    return (x, y, z) <= v < upper\n",
+   "hint": {
+    "en": "Turn both into tuples of ints and compare tuples: `(x, y, z) <= v < upper`. Work out `upper` from the operator and from which part is the left-most non-zero one.",
+    "es": "Convierte ambos en tuplas de enteros y compara tuplas: `(x, y, z) <= v < upper`. Calcula `upper` a partir del operador y de cuál es la parte distinta de cero más a la izquierda."
+   },
+   "tests": [
+    [
+     "satisfies('1.5.0', '^1.4.2')",
+     "True"
+    ],
+    [
+     "satisfies('2.0.0', '^1.4.2')",
+     "False"
+    ],
+    [
+     "satisfies('1.4.1', '^1.4.2')",
+     "False"
+    ],
+    [
+     "satisfies('1.4.9', '~1.4.2')",
+     "True"
+    ],
+    [
+     "satisfies('1.5.0', '~1.4.2')",
+     "False"
+    ],
+    [
+     "satisfies('0.3.9', '^0.3.1')",
+     "True"
+    ],
+    [
+     "satisfies('0.4.0', '^0.3.1')",
+     "False"
+    ],
+    [
+     "satisfies('0.0.5', '^0.0.4')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "docstring-coverage",
+   "title": {
+    "en": "Measure docstring coverage",
+    "es": "Medir la cobertura de docstrings"
+   },
+   "prompt": {
+    "en": "Write `doc_coverage(source)` that parses `source` with `ast` and returns `(documented, total, missing)`: the number of public functions and methods (names not starting with `_`) that have a docstring, the total number of public ones, and the sorted list of names without a docstring. Use `ast.get_docstring(node)`.",
+    "es": "Escribe `doc_coverage(source)` que analice `source` con `ast` y devuelva `(documentadas, total, faltantes)`: la cantidad de funciones y métodos públicos (nombres que no empiezan con `_`) que tienen docstring, la cantidad total de públicos y la lista ordenada de nombres sin docstring. Usa `ast.get_docstring(node)`."
+   },
+   "starter": "import ast\n\n\ndef doc_coverage(source):\n    names = [n.name for n in ast.walk(ast.parse(source)) if isinstance(n, ast.FunctionDef)]\n    return (len(names), len(names), [])\n",
+   "solution": "import ast\n\n\ndef doc_coverage(source):\n    public = [n for n in ast.walk(ast.parse(source))\n              if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and not n.name.startswith('_')]\n    missing = sorted(n.name for n in public if not ast.get_docstring(n))\n    return (len(public) - len(missing), len(public), missing)\n",
+   "hint": {
+    "en": "Walk the tree, keep `FunctionDef` nodes whose name does not start with `_`, and test each with `ast.get_docstring(node)`, which returns `None` when there is no docstring.",
+    "es": "Recorre el árbol, quédate con los nodos `FunctionDef` cuyo nombre no empieza con `_` y prueba cada uno con `ast.get_docstring(node)`, que devuelve `None` cuando no hay docstring."
+   },
+   "tests": [
+    [
+     "doc_coverage('def a():\\n    \"\"\"Doc.\"\"\"\\n\\ndef b():\\n    pass')",
+     "(1, 2, ['b'])"
+    ],
+    [
+     "doc_coverage('class K:\\n    def m(self):\\n        \"\"\"Doc.\"\"\"\\n    def _private(self):\\n        pass')",
+     "(1, 1, [])"
+    ],
+    [
+     "doc_coverage('def z():\\n    return 1\\n\\ndef y():\\n    return 2')",
+     "(0, 2, ['y', 'z'])"
+    ],
+    [
+     "doc_coverage('x = 1')",
+     "(0, 0, [])"
+    ]
+   ]
+  },
+  {
+   "id": "golden-master",
+   "title": {
+    "en": "Check a refactoring with a golden master",
+    "es": "Comprobar una refactorización con un golden master"
+   },
+   "prompt": {
+    "en": "Write `record(fn, inputs)` that returns a dict mapping each input tuple to `fn(*inputs)`, and `differences(golden, fn)` that returns the sorted list of input tuples where `fn(*args)` no longer equals the recorded value.",
+    "es": "Escribe `record(fn, inputs)` que devuelva un diccionario que relacione cada tupla de entrada con `fn(*entrada)`, y `differences(golden, fn)` que devuelva la lista ordenada de tuplas de entrada donde `fn(*args)` ya no es igual al valor grabado."
+   },
+   "starter": "def record(fn, inputs):\n    return {}\n\n\ndef differences(golden, fn):\n    return []\n",
+   "solution": "def record(fn, inputs):\n    return {args: fn(*args) for args in inputs}\n\n\ndef differences(golden, fn):\n    return sorted(args for args, value in golden.items() if fn(*args) != value)\n",
+   "hint": {
+    "en": "A dict comprehension `{args: fn(*args) for args in inputs}` records everything; `differences` reruns each recorded input and keeps those whose result changed.",
+    "es": "Una comprensión de diccionario `{args: fn(*args) for args in inputs}` lo graba todo; `differences` vuelve a ejecutar cada entrada grabada y se queda con las que cambiaron de resultado."
+   },
+   "tests": [
+    [
+     "record(lambda a, b: a + b, [(1, 2), (3, 4)])",
+     "{(1, 2): 3, (3, 4): 7}"
+    ],
+    [
+     "differences(record(lambda q: q * 3 - (q // 10 * 2 if q > 10 else 0), [(q,) for q in range(25)]), lambda q: q * 3 - (q // 10 * 2 if q >= 10 else 0))",
+     "[(10,)]"
+    ],
+    [
+     "differences({(2,): 4, (3,): 9}, lambda x: x * x)",
+     "[]"
+    ],
+    [
+     "differences({(1, 1): 2, (0, 5): 5, (2, 2): 0}, lambda a, b: a + b)",
+     "[(2, 2)]"
     ]
    ]
   }

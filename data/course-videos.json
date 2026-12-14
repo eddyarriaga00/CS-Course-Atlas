@@ -6868,6 +6868,166 @@
     }
    }
   },
+  "se-requirements-process": {
+   "series": {
+    "id": "PLAwxTw4SYaPkNAtqsKcFkUGpf4j67NBaz",
+    "type": "playlist",
+    "title": "Software Development Process: Part 1 or 3",
+    "channel": "Udacity"
+   },
+   "topics": {
+    "Functional and Quality Requirements": {
+     "id": "zCX-N1H8Vps",
+     "type": "video",
+     "title": "Functional and Nonfunctional Requirements - Georgia Tech - Software Development Process",
+     "channel": "Udacity"
+    },
+    "Acceptance Tests with Given/When/Then": {
+     "id": "JDD5EEJgpHU",
+     "type": "video",
+     "title": "How to Write Acceptance Tests",
+     "channel": "Modern Software Engineering"
+    },
+    "Process Models: Waterfall to Iterative": {
+     "id": "laSrDtYtkXU",
+     "type": "video",
+     "title": "Software Process Model Introduction - Georgia Tech - Software Development Process",
+     "channel": "Udacity"
+    },
+    "Kanban, Scrum and Flow Metrics": {
+     "id": "rIaz-l1Kf8w",
+     "type": "video",
+     "title": "Scrum vs Kanban - What's the Difference?",
+     "channel": "Development That Pays"
+    },
+    "Estimation Under Uncertainty and Risk": {
+     "id": "F507_UiCOyU",
+     "type": "video",
+     "title": "Monte Carlo Simulation Explained",
+     "channel": "Scrum.org"
+    }
+   }
+  },
+  "se-refactoring-quality": {
+   "series": {
+    "id": "PLeMMGxq3FPxhQAtcrOCca-0Oj1NfhM3KI",
+    "type": "playlist",
+    "title": "ESaaS 2e Chapter 9: Maintenance, Refactoring, and Legacy Code",
+    "channel": "saasbook"
+   },
+   "topics": {
+    "Code Smells": {
+     "id": "Kl3_Gmn4Ujg",
+     "type": "video",
+     "title": "Purge These 7 Code Smells From Your Python Code",
+     "channel": "ArjanCodes"
+    },
+    "A Refactoring Catalog": {
+     "id": "immGpH8Sgow",
+     "type": "video",
+     "title": "Raise Code Quality by Following Martin Fowler's Safe Refactoring Steps",
+     "channel": "Emily Bache"
+    },
+    "Complexity Metrics": {
+     "id": "vmyS_j3Kh8g",
+     "type": "video",
+     "title": "Cyclomatic Complexity Explained With Practical Examples",
+     "channel": "Codewrinkles"
+    },
+    "Static Analysis and Linting": {
+     "id": "828S-DMQog8",
+     "type": "video",
+     "title": "Python Tutorial: Ruff - A Fast Linter & Formatter to Replace Multiple Tools and Improve Code Quality",
+     "channel": "Corey Schafer"
+    },
+    "Technical Debt": {
+     "id": "1MBpK_PxEnU",
+     "type": "video",
+     "title": "Types Of Technical Debt And How To Manage Them",
+     "channel": "Modern Software Engineering"
+    }
+   }
+  },
+  "se-architecture": {
+   "series": {
+    "id": "PLAwxTw4SYaPkMTetlG7xKWaI5ZAZFX8fL",
+    "type": "playlist",
+    "title": "Software Architecture & Design | Udacity",
+    "channel": "Udacity"
+   },
+   "topics": {
+    "Coupling, Cohesion and Dependency Metrics": {
+     "id": "YDNR_gfBk0Q",
+     "type": "video",
+     "title": "SOLID Principles? Nope, just Coupling and Cohesion",
+     "channel": "CodeOpinion"
+    },
+    "Layered Architecture": {
+     "id": "Y9bKZCYxFuI",
+     "type": "video",
+     "title": "Lesson 158 - Layered Architecture",
+     "channel": "Software Architecture Monday"
+    },
+    "Hexagonal Architecture: Ports and Adapters": {
+     "id": "bDWApqAUjEI",
+     "type": "video",
+     "title": "Hexagonal Architecture: What You Need To Know - Simple Explanation",
+     "channel": "Alex Hyett"
+    },
+    "Event-Driven Architecture": {
+     "id": "Fb_0UOD2X2I",
+     "type": "video",
+     "title": "Event Driven Architecture EXPLAINED in 15 Minutes",
+     "channel": "Modern Software Engineering"
+    },
+    "Monoliths, Microservices and ADRs": {
+     "id": "NdeTGlZ__Do",
+     "type": "video",
+     "title": "Monolithic vs Microservice Architecture: Which To Use and When?",
+     "channel": "Alex Hyett"
+    }
+   }
+  },
+  "se-delivery-maintenance": {
+   "series": {
+    "id": "PLwLLcwQlnXBxy8H8JEizOcfDh_Vyy6qyv",
+    "type": "playlist",
+    "title": "Continuous Delivery",
+    "channel": "Modern Software Engineering"
+   },
+   "topics": {
+    "Branching Strategies and Merging": {
+     "id": "v4Ijkq6Myfc",
+     "type": "video",
+     "title": "Continuous Integration vs Feature Branch Workflow",
+     "channel": "Modern Software Engineering"
+    },
+    "CI/CD Pipelines": {
+     "id": "tQMrrNo16jo",
+     "type": "video",
+     "title": "Continuous Delivery Explained PERFECTLY In 15 Minutes",
+     "channel": "Modern Software Engineering"
+    },
+    "Semantic Versioning and Releases": {
+     "id": "97i9pOa2EyE",
+     "type": "video",
+     "title": "What is Semantic Versioning? (semver)",
+     "channel": "Syntax"
+    },
+    "Documentation as Code": {
+     "id": "710uQqIqsWk",
+     "type": "video",
+     "title": "Python Docs Community Workshop: Introduction to Diataxis",
+     "channel": "Python Software Foundation"
+    },
+    "Maintaining Legacy Code": {
+     "id": "cKj5cz8uAOM",
+     "type": "video",
+     "title": "How to Test Legacy Code (Emily Bache)",
+     "channel": "Tech Excellence"
+    }
+   }
+  },
   "dk-containers": {
    "series": {
     "id": "PLy7NrYWoggjzfAHlUusx2wuDwfCrmJYcs",

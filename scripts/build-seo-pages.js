@@ -342,9 +342,9 @@ const ROUTE_PAGES = [
         route: '/software-engineering',
         filename: 'software-engineering.html',
         title: 'Software Engineering | CS Course Atlas',
-        description: 'Learn how teams build software that lasts, in runnable Python: unit tests with unittest, test-driven development, edge cases and mocks, reading tracebacks, debugging strategies, logging, defensive programming and error handling, clean code, refactoring, SOLID and design patterns, user stories, commit messages, code review, continuous integration and estimating.',
+        description: 'Learn how teams build software that lasts, in runnable Python: unit tests with unittest, TDD and mocks, debugging, logging and error handling, clean code, SOLID and design patterns, user stories, code review and CI, then measurable requirements, Given/When/Then acceptance tests, Kanban flow metrics and Monte Carlo forecasts, code smells, refactoring, complexity metrics, linting and technical debt, layered, hexagonal and event-driven architecture, ADRs, CI/CD pipelines, semantic versioning, docs as code and legacy code.',
         heading: 'Software Engineering',
-        lead: 'Testing, debugging, clean design and teamwork.',
+        lead: 'Testing, clean design, process, architecture and delivery.',
         moduleCategory: 'software-engineering'
     },
     {
