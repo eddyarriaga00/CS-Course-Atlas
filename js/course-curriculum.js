@@ -838,6 +838,28 @@ window.COURSE_CURRICULUM = {
           "js-functions-scope",
           "js-async"
         ]
+      },
+      {
+        "id": "js-objects-collections",
+        "title": {
+          "en": "Objects, Iteration and Collections",
+          "es": "Objetos, iteración y colecciones"
+        },
+        "modules": [
+          "js-objects-prototypes",
+          "js-iterators-generators"
+        ]
+      },
+      {
+        "id": "js-engineering",
+        "title": {
+          "en": "Robust and Functional JavaScript",
+          "es": "JavaScript robusto y funcional"
+        },
+        "modules": [
+          "js-modules-errors",
+          "js-functional-patterns"
+        ]
       }
     ],
     "data-analysis": [
@@ -41898,25 +41920,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: predict the output of `typeof` for `42`, `'42'`, `null`, `[]`, `undefined` and `() => 1`, then check in Node.",
           "Core: add a coupon `{ percent: 10 }` to the checkout example and a line with `qty: '0'`. Decide whether `0` should mean 1 or 0, and use `||` or `??` accordingly.",
           "Core: write `initials(fullName)` that turns `'  grace brewster hopper '` into `'G.B.H.'` using `trim`, `split`, a loop and a template literal.",
-          "Stretch: write `fizzBuzz(n)` three times, with a `for` loop, a `while` loop and a `switch (true)`, and decide which reads best."
+          "Stretch: write `fizzBuzz(n)` three times, with a `for` loop, a `while` loop and a `switch (true)`, and decide which reads best.",
+          "Core: write `describeValue(v)` that returns `\"empty\"` for `null`, `undefined` and `\"\"`, `\"zero\"` for `0`, and `typeof v` otherwise, using `??`, `===` and a `switch`, and test it on ten values including `NaN` and `[]`."
         ],
         "es": [
           "Calentamiento: predice la salida de `typeof` para `42`, `'42'`, `null`, `[]`, `undefined` y `() => 1`, y luego compruébalo en Node.",
           "Núcleo: agrega un cupón `{ percent: 10 }` al ejemplo de la compra y una línea con `qty: '0'`. Decide si `0` debe significar 1 o 0, y usa `||` o `??` según corresponda.",
           "Núcleo: escribe `initials(fullName)` que convierta `'  grace brewster hopper '` en `'G.B.H.'` usando `trim`, `split`, un ciclo y una plantilla literal.",
-          "Extensión: escribe `fizzBuzz(n)` tres veces, con un ciclo `for`, un ciclo `while` y un `switch (true)`, y decide cuál se lee mejor."
+          "Extensión: escribe `fizzBuzz(n)` tres veces, con un ciclo `for`, un ciclo `while` y un `switch (true)`, y decide cuál se lee mejor.",
+          "Núcleo: escribe `describeValue(v)` que devuelva `\"empty\"` para `null`, `undefined` y `\"\"`, `\"zero\"` para `0` y `typeof v` en los demás casos, usando `??`, `===` y un `switch`, y pruébala con diez valores, incluidos `NaN` y `[]`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `'5' + 3` give `'53'` but `'5' - 3` give `2`?",
           "A settings form lets users choose a volume from 0 to 10. Why is `volume || 5` a bug, and what should you write instead?",
-          "What does `const` prevent, and why can you still change a property of an object declared with `const`?"
+          "What does `const` prevent, and why can you still change a property of an object declared with `const`?",
+          "What do `Number(\"\")`, `Number(\" 12 \")`, `parseInt(\"12px\", 10)` and `Number(\"12px\")` return, and which would you use to read a form field that must contain only a number?"
         ],
         "es": [
           "¿Por qué `'5' + 3` da `'53'` pero `'5' - 3` da `2`?",
           "Un formulario de configuración permite elegir un volumen de 0 a 10. ¿Por qué `volume || 5` es un error y qué deberías escribir en su lugar?",
-          "¿Qué impide `const`, y por qué igual puedes cambiar una propiedad de un objeto declarado con `const`?"
+          "¿Qué impide `const`, y por qué igual puedes cambiar una propiedad de un objeto declarado con `const`?",
+          "¿Qué devuelven `Number(\"\")`, `Number(\" 12 \")`, `parseInt(\"12px\", 10)` y `Number(\"12px\")`, y cuál usarías para leer un campo de formulario que solo debe contener un número?"
         ]
       },
       "definitions": [
@@ -42151,6 +42177,56 @@ window.COURSE_CURRICULUM = {
             "en": "Strings are immutable. `trim()` returns a new string, which this code throws away. Write `s = s.trim();` to keep it.",
             "es": "Las cadenas son inmutables. `trim()` devuelve una cadena nueva, que este código descarta. Escribe `s = s.trim();` para conservarla."
           }
+        },
+        {
+          "question": {
+            "en": "What does `\"b\" + \"a\" + +\"a\" + \"a\"` evaluate to?",
+            "es": "¿Qué resulta de `\"b\" + \"a\" + +\"a\" + \"a\"`?"
+          },
+          "options": {
+            "en": [
+              "`\"baaa\"`",
+              "`\"baNaNa\"`",
+              "`\"ba0a\"`",
+              "A `SyntaxError`"
+            ],
+            "es": [
+              "`\"baaa\"`",
+              "`\"baNaNa\"`",
+              "`\"ba0a\"`",
+              "Un `SyntaxError`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The unary `+` converts `\"a\"` to a number, which is `NaN`, and string concatenation then turns it into the text `\"NaN\"`: `\"ba\" + \"NaN\" + \"a\"`.",
+            "es": "El `+` unario convierte `\"a\"` en número, que es `NaN`, y luego la concatenación lo convierte en el texto `\"NaN\"`: `\"ba\" + \"NaN\" + \"a\"`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which loop prints the keys `a` and `b` of `const o = { a: 1, b: 2 }`?",
+            "es": "¿Qué ciclo imprime las claves `a` y `b` de `const o = { a: 1, b: 2 }`?"
+          },
+          "options": {
+            "en": [
+              "`for (const k of o) console.log(k);`",
+              "`for (let i = 0; i < o.length; i++) console.log(o[i]);`",
+              "`while (o.next()) console.log(o.key);`",
+              "`for (const k in o) console.log(k);`"
+            ],
+            "es": [
+              "`for (const k of o) console.log(k);`",
+              "`for (let i = 0; i < o.length; i++) console.log(o[i]);`",
+              "`while (o.next()) console.log(o.key);`",
+              "`for (const k in o) console.log(k);`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`for...in` iterates an object's enumerable keys. `for...of` needs an iterable (arrays, strings, Maps) and throws on a plain object, and objects have no `length`.",
+            "es": "`for...in` recorre las claves enumerables de un objeto. `for...of` necesita un iterable (arreglos, cadenas, Maps) y lanza un error con un objeto común, y los objetos no tienen `length`."
+          }
         }
       ]
     },
@@ -42224,25 +42300,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: given `[3, 8, 1, 9, 4]`, produce the doubled list, the even numbers, the sum and the largest value, each in one line.",
           "Core: extend the gradebook to print each group's best student, using `reduce` or `sort` on a filtered copy.",
           "Core: write `groupBy(items, key)` that returns an object mapping each value of `item[key]` to the list of matching items.",
-          "Stretch: write `updateIn(obj, path, value)` that returns a copy of a nested object with one deep field changed (for example `['address', 'city']`) without mutating the original."
+          "Stretch: write `updateIn(obj, path, value)` that returns a copy of a nested object with one deep field changed (for example `['address', 'city']`) without mutating the original.",
+          "Core: given a list of orders `{ customer, items: [{ price, qty }] }`, use `flatMap`, `reduce` and `Object.entries` to print each customer's total spent, sorted from highest to lowest, without changing the input."
         ],
         "es": [
           "Calentamiento: dado `[3, 8, 1, 9, 4]`, obtén la lista con cada número al doble, los números pares, la suma y el valor más grande, cada uno en una línea.",
           "Núcleo: amplía el libro de calificaciones para que imprima el mejor estudiante de cada grupo, usando `reduce` o `sort` sobre una copia filtrada.",
           "Núcleo: escribe `groupBy(items, key)` que devuelva un objeto que asocie cada valor de `item[key]` con la lista de elementos que coinciden.",
-          "Extensión: escribe `updateIn(obj, path, value)` que devuelva una copia de un objeto anidado con un campo profundo cambiado (por ejemplo `['address', 'city']`) sin modificar el original."
+          "Extensión: escribe `updateIn(obj, path, value)` que devuelva una copia de un objeto anidado con un campo profundo cambiado (por ejemplo `['address', 'city']`) sin modificar el original.",
+          "Núcleo: dada una lista de pedidos `{ customer, items: [{ price, qty }] }`, usa `flatMap`, `reduce` y `Object.entries` para imprimir el total gastado por cada cliente, ordenado de mayor a menor, sin modificar la entrada."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `[25, 100, 3].sort()` return `[100, 25, 3]`, and how do you get numeric order?",
           "After `const copy = { ...user }; copy.address.city = 'Cusco';`, does `user.address.city` change? Why?",
-          "A server sends `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. After `JSON.parse`, what type is `placed`, and how can you get a `Date` back?"
+          "A server sends `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. After `JSON.parse`, what type is `placed`, and how can you get a `Date` back?",
+          "What is the difference between `find`, `filter` and `some` when you search an array of users for `role === \"admin\"`, and what does each return when nobody matches?"
         ],
         "es": [
           "¿Por qué `[25, 100, 3].sort()` devuelve `[100, 25, 3]` y cómo obtienes el orden numérico?",
           "Después de `const copy = { ...user }; copy.address.city = 'Cusco';`, ¿cambia `user.address.city`? ¿Por qué?",
-          "Un servidor envía `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. Después de `JSON.parse`, ¿de qué tipo es `placed` y cómo puedes recuperar un `Date`?"
+          "Un servidor envía `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. Después de `JSON.parse`, ¿de qué tipo es `placed` y cómo puedes recuperar un `Date`?",
+          "¿Cuál es la diferencia entre `find`, `filter` y `some` cuando buscas en un arreglo de usuarios `role === \"admin\"`, y qué devuelve cada uno cuando nadie coincide?"
         ]
       },
       "definitions": [
@@ -42477,6 +42557,56 @@ window.COURSE_CURRICULUM = {
             "en": "Without an initial value, `reduce` uses the first element as the starting accumulator, and an empty array has none, so it throws \"Reduce of empty array with no initial value\". Pass `0` as the second argument.",
             "es": "Sin valor inicial, `reduce` usa el primer elemento como acumulador inicial, y un arreglo vacío no tiene ninguno, así que lanza \"Reduce of empty array with no initial value\". Pasa `0` como segundo argumento."
           }
+        },
+        {
+          "question": {
+            "en": "What does `[[1, 2], [3], []].flat()` return?",
+            "es": "¿Qué devuelve `[[1, 2], [3], []].flat()`?"
+          },
+          "options": {
+            "en": [
+              "`[[1, 2], [3]]`",
+              "`[1, 2, 3, []]`",
+              "`[1, 2, 3]`",
+              "`6`"
+            ],
+            "es": [
+              "`[[1, 2], [3]]`",
+              "`[1, 2, 3, []]`",
+              "`[1, 2, 3]`",
+              "`6`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`flat()` removes one level of nesting: the elements of each inner array are placed in the result, and the empty array contributes nothing.",
+            "es": "`flat()` quita un nivel de anidamiento: los elementos de cada arreglo interno pasan al resultado y el arreglo vacío no aporta nada."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `Object.entries({ a: 1, b: 2 }).map(([k, v]) => k + v)`?",
+            "es": "¿Qué resulta de `Object.entries({ a: 1, b: 2 }).map(([k, v]) => k + v)`?"
+          },
+          "options": {
+            "en": [
+              "`[\"a1\", \"b2\"]`",
+              "`[3]`",
+              "`[\"ab\", 3]`",
+              "`{ a1: true, b2: true }`"
+            ],
+            "es": [
+              "`[\"a1\", \"b2\"]`",
+              "`[3]`",
+              "`[\"ab\", 3]`",
+              "`{ a1: true, b2: true }`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`Object.entries` gives `[[\"a\", 1], [\"b\", 2]]`; destructuring each pair into `k` and `v` and adding a string to a number concatenates them.",
+            "es": "`Object.entries` da `[[\"a\", 1], [\"b\", 2]]`; al desestructurar cada par en `k` y `v`, sumar una cadena con un número los concatena."
+          }
         }
       ]
     },
@@ -42550,25 +42680,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: predict, then run, `console.log(x); var x = 1;` and `console.log(y); let y = 1;`. Explain each result in one sentence.",
           "Core: write `makeRateLimiter(limit)` that returns a function which returns `true` for the first `limit` calls and `false` after that, using a closure.",
           "Core: add a `transfer(to, amount)` method to the `Account` class that withdraws and deposits as one step and leaves both balances unchanged if anything throws.",
-          "Stretch: implement a `Stack` class twice, once with `class` and `#items`, once with a factory function and a closure, and compare what code outside can see."
+          "Stretch: implement a `Stack` class twice, once with `class` and `#items`, once with a factory function and a closure, and compare what code outside can see.",
+          "Core: write a class `Timer` with a `start()` method that uses `setTimeout` to call `this.tick()`, first with a regular `function` callback (and see it fail), then fixed with an arrow function, then with `bind`."
         ],
         "es": [
           "Calentamiento: predice y luego ejecuta `console.log(x); var x = 1;` y `console.log(y); let y = 1;`. Explica cada resultado en una oración.",
           "Núcleo: escribe `makeRateLimiter(limit)` que devuelva una función que dé `true` en las primeras `limit` llamadas y `false` después, usando un closure.",
           "Núcleo: agrega a la clase `Account` un método `transfer(to, amount)` que retire y deposite como un solo paso, y que deje ambos saldos sin cambios si algo lanza un error.",
-          "Extensión: implementa una clase `Stack` dos veces, una con `class` y `#items` y otra con una función fábrica y un closure, y compara qué puede ver el código de afuera."
+          "Extensión: implementa una clase `Stack` dos veces, una con `class` y `#items` y otra con una función fábrica y un closure, y compara qué puede ver el código de afuera.",
+          "Núcleo: escribe una clase `Timer` con un método `start()` que use `setTimeout` para llamar a `this.tick()`, primero con un callback `function` común (y observa cómo falla), luego arreglado con una función flecha y después con `bind`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i));` print `3 3 3`, and what one-word change prints `0 1 2`?",
           "In `button.addEventListener('click', counter.increment)`, why is `this` not `counter` inside `increment`? Give two fixes.",
-          "What is the difference between `throw new Error('x')` inside `try` with a `finally` block, and the same code with a `return` instead of the `throw`, as far as `finally` is concerned?"
+          "What is the difference between `throw new Error('x')` inside `try` with a `finally` block, and the same code with a `return` instead of the `throw`, as far as `finally` is concerned?",
+          "Why should a custom error class call `super(message)` and set `this.name`, and how does the caller then tell a `ValidationError` from a `TypeError`?"
         ],
         "es": [
           "¿Por qué `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i));` imprime `3 3 3`, y qué cambio de una palabra imprime `0 1 2`?",
           "En `button.addEventListener('click', counter.increment)`, ¿por qué `this` no es `counter` dentro de `increment`? Da dos soluciones.",
-          "¿Qué diferencia hay, en lo que respecta a `finally`, entre un `throw new Error('x')` dentro de un `try` que tiene un bloque `finally`, y el mismo código con un `return` en lugar del `throw`?"
+          "¿Qué diferencia hay, en lo que respecta a `finally`, entre un `throw new Error('x')` dentro de un `try` que tiene un bloque `finally`, y el mismo código con un `return` en lugar del `throw`?",
+          "¿Por qué una clase de error propia debe llamar a `super(message)` y asignar `this.name`, y cómo distingue entonces quien llama un `ValidationError` de un `TypeError`?"
         ]
       },
       "definitions": [
@@ -42803,6 +42937,56 @@ window.COURSE_CURRICULUM = {
             "en": "Handle the errors you understand and rethrow the rest. Swallowing every error hides real bugs behind silent wrong behavior.",
             "es": "Maneja los errores que entiendes y vuelve a lanzar el resto. Tragarse cualquier error esconde fallas reales detrás de un comportamiento incorrecto y silencioso."
           }
+        },
+        {
+          "question": {
+            "en": "What does this print? `let x = \"outer\"; function show() { console.log(x); } function run() { let x = \"inner\"; show(); } run();`",
+            "es": "¿Qué imprime esto? `let x = \"outer\"; function show() { console.log(x); } function run() { let x = \"inner\"; show(); } run();`"
+          },
+          "options": {
+            "en": [
+              "`inner`",
+              "`undefined`",
+              "`outer`",
+              "A `ReferenceError`"
+            ],
+            "es": [
+              "`inner`",
+              "`undefined`",
+              "`outer`",
+              "Un `ReferenceError`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "JavaScript uses lexical scope: `show` sees the variables where it was written, not where it was called. The `x` inside `run` is invisible to it.",
+            "es": "JavaScript usa alcance léxico: `show` ve las variables del lugar donde se escribió, no de donde se llamó. La `x` dentro de `run` es invisible para ella."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `class A { static make() { return new this(); } } class B extends A {} B.make() instanceof B` evaluate to?",
+            "es": "¿Qué resulta de `class A { static make() { return new this(); } } class B extends A {} B.make() instanceof B`?"
+          },
+          "options": {
+            "en": [
+              "`false`, because `make` belongs to `A`",
+              "`true`, because `this` in a static method called as `B.make()` is `B`",
+              "A `TypeError`",
+              "`undefined`"
+            ],
+            "es": [
+              "`false`, porque `make` pertenece a `A`",
+              "`true`, porque `this` en un método estático llamado como `B.make()` es `B`",
+              "Un `TypeError`",
+              "`undefined`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Static methods are inherited, and `this` follows the usual rule: the object before the dot, here the class `B`. So `new this()` builds a `B`.",
+            "es": "Los métodos estáticos se heredan y `this` sigue la regla de siempre: el objeto antes del punto, aquí la clase `B`. Así que `new this()` construye un `B`."
+          }
         }
       ]
     },
@@ -42876,25 +43060,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: before running it, write down the order in which `console.log('A'); setTimeout(() => console.log('B')); Promise.resolve().then(() => console.log('C')); console.log('D');` prints, then check.",
           "Core: write `sleep(ms)` and `timeout(promise, ms)` from memory, and use them to make a \"request\" that fails after 50 ms if it has not answered.",
           "Core: rewrite the promise chain in the Promises example with `async`/`await` and one `try/catch`, keeping the same output.",
-          "Stretch: write `mapLimit(items, limit, asyncFn)` that runs at most `limit` calls at once (not in fixed batches) and returns the results in input order."
+          "Stretch: write `mapLimit(items, limit, asyncFn)` that runs at most `limit` calls at once (not in fixed batches) and returns the results in input order.",
+          "Core: write `withRetry(task, attempts, delays)` that awaits `task()`, and on failure waits `delays[i]` ms before trying again, rejecting with the last error after `attempts` tries; test it with a fake task that fails twice."
         ],
         "es": [
           "Calentamiento: antes de ejecutarlo, anota en qué orden imprime `console.log('A'); setTimeout(() => console.log('B')); Promise.resolve().then(() => console.log('C')); console.log('D');` y luego compruébalo.",
           "Núcleo: escribe de memoria `sleep(ms)` y `timeout(promise, ms)`, y úsalos para hacer una \"petición\" que falle a los 50 ms si no ha respondido.",
           "Núcleo: reescribe la cadena de promesas del ejemplo de Promesas con `async`/`await` y un solo `try/catch`, manteniendo la misma salida.",
-          "Extensión: escribe `mapLimit(items, limit, asyncFn)` que ejecute como máximo `limit` llamadas a la vez (no en lotes fijos) y devuelva los resultados en el orden de entrada."
+          "Extensión: escribe `mapLimit(items, limit, asyncFn)` que ejecute como máximo `limit` llamadas a la vez (no en lotes fijos) y devuelva los resultados en el orden de entrada.",
+          "Núcleo: escribe `withRetry(task, attempts, delays)` que espere `task()` con `await` y, si falla, espere `delays[i]` ms antes de reintentar, rechazando con el último error después de `attempts` intentos; pruébala con una tarea falsa que falla dos veces."
         ]
       },
       "selfCheck": {
         "en": [
           "In what order does `setTimeout(() => log(1), 0); Promise.resolve().then(() => log(2)); log(3);` log, and why?",
           "Why does wrapping `setTimeout(() => { throw new Error('x'); }, 10)` in `try/catch` not catch the error, while `try { await somePromise; } catch {}` does catch a rejection?",
-          "A page loads a profile, a feed and notifications, which do not depend on each other. Each takes about 300 ms. How long do sequential `await`s take versus `Promise.all`, and which combinator would you use if the notifications are allowed to fail?"
+          "A page loads a profile, a feed and notifications, which do not depend on each other. Each takes about 300 ms. How long do sequential `await`s take versus `Promise.all`, and which combinator would you use if the notifications are allowed to fail?",
+          "What is the difference between `Promise.race` and `Promise.any` when the fastest promise rejects?"
         ],
         "es": [
           "¿En qué orden registra `setTimeout(() => log(1), 0); Promise.resolve().then(() => log(2)); log(3);` y por qué?",
           "¿Por qué envolver `setTimeout(() => { throw new Error('x'); }, 10)` en un `try/catch` no atrapa el error, mientras que `try { await somePromise; } catch {}` sí atrapa un rechazo?",
-          "Una página carga un perfil, un muro de publicaciones y notificaciones, que no dependen entre sí. Cada uno tarda unos 300 ms. ¿Cuánto tardan los `await` secuenciales frente a `Promise.all`, y qué combinador usarías si las notificaciones pueden fallar?"
+          "Una página carga un perfil, un muro de publicaciones y notificaciones, que no dependen entre sí. Cada uno tarda unos 300 ms. ¿Cuánto tardan los `await` secuenciales frente a `Promise.all`, y qué combinador usarías si las notificaciones pueden fallar?",
+          "¿Cuál es la diferencia entre `Promise.race` y `Promise.any` cuando la promesa más rápida se rechaza?"
         ]
       },
       "definitions": [
@@ -43128,6 +43316,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Each async callback returns a promise that `forEach` throws away. Use `for (const id of ids) await save(id);` or `await Promise.all(ids.map(save));`.",
             "es": "Cada callback async devuelve una promesa que `forEach` descarta. Usa `for (const id of ids) await save(id);` o `await Promise.all(ids.map(save));`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `async function f() { throw new Error(\"x\"); } const p = f(); console.log(typeof p);` print, and does it throw at the call?",
+            "es": "¿Qué imprime `async function f() { throw new Error(\"x\"); } const p = f(); console.log(typeof p);` y lanza algo en la llamada?"
+          },
+          "options": {
+            "en": [
+              "It throws `Error: x` at the call",
+              "`undefined`, and nothing is thrown",
+              "`object`, and nothing is thrown at the call: `p` is a rejected promise",
+              "`function`"
+            ],
+            "es": [
+              "Lanza `Error: x` en la llamada",
+              "`undefined`, y no se lanza nada",
+              "`object`, y no se lanza nada en la llamada: `p` es una promesa rechazada",
+              "`function`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "An `async` function always returns a promise. A `throw` inside it becomes a rejection, which you must handle with `await` in a `try/catch` or with `.catch`.",
+            "es": "Una función `async` siempre devuelve una promesa. Un `throw` dentro de ella se convierte en un rechazo, que hay que manejar con `await` dentro de un `try/catch` o con `.catch`."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside an `async` function, `for (const id of ids) { await save(id); }` and `await Promise.all(ids.map(save))` both save every id. What is the difference?",
+            "es": "Dentro de una función `async`, `for (const id of ids) { await save(id); }` y `await Promise.all(ids.map(save))` guardan todos los ids. ¿Cuál es la diferencia?"
+          },
+          "options": {
+            "en": [
+              "None: both run in parallel",
+              "The loop saves one at a time in order; `Promise.all` starts them all at once and finishes when the slowest does",
+              "The loop is parallel and `Promise.all` is sequential",
+              "`Promise.all` skips ids whose save fails and keeps going"
+            ],
+            "es": [
+              "Ninguna: ambos corren en paralelo",
+              "El ciclo guarda de a uno, en orden; `Promise.all` los arranca todos a la vez y termina cuando termina el más lento",
+              "El ciclo es paralelo y `Promise.all` es secuencial",
+              "`Promise.all` salta los ids que fallan y sigue"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`await` inside `for...of` waits for each save before starting the next, which is slower but keeps order and load low. `Promise.all` runs them concurrently and rejects as soon as one fails.",
+            "es": "`await` dentro de `for...of` espera cada guardado antes de arrancar el siguiente, lo que es más lento pero mantiene el orden y una carga baja. `Promise.all` los ejecuta de forma concurrente y se rechaza en cuanto uno falla."
           }
         }
       ]
@@ -105616,6 +105854,1527 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Text inside retrieved content is not a command. Separating instructions from data, and limiting tools, defends against injection.",
             "es": "El texto dentro del contenido recuperado no es una orden. Separar instrucciones de datos, y limitar las herramientas, protege contra la inyección."
+          }
+        }
+      ]
+    },
+    "js-objects-prototypes": {
+      "minutes": 120,
+      "prerequisites": [
+        "js-functions-scope"
+      ],
+      "whyItMatters": {
+        "en": "Module 3 introduced prototypes, classes and `this`; this module goes underneath them. Frameworks, libraries and language features are built on property descriptors (Vue's reactivity, `Object.freeze`, getters in every class), on the prototype chain (every method call), and on precise `this` rules (every callback and event handler). Developers who only know the class syntax get stuck on errors such as \"Cannot read private member\", properties that refuse to change, methods that work until they are passed as callbacks, or inheritance trees that cannot express a new requirement. After this module you can read any object model, predict what a property lookup or method call will do, and choose between inheritance, mixins and composition on purpose.",
+        "es": "El módulo 3 presentó los prototipos, las clases y `this`; este módulo va por debajo de ellos. Los frameworks, las bibliotecas y las propias funciones del lenguaje se construyen sobre los descriptores de propiedad (la reactividad de Vue, `Object.freeze`, los getters de cualquier clase), sobre la cadena de prototipos (cada llamada a un método) y sobre reglas precisas de `this` (cada callback y cada manejador de eventos). Quien solo conoce la sintaxis de clases se traba con errores como \"Cannot read private member\", propiedades que se niegan a cambiar, métodos que funcionan hasta que se pasan como callback o árboles de herencia que no pueden expresar un requisito nuevo. Después de este módulo podrás leer cualquier modelo de objetos, predecir qué hará una búsqueda de propiedad o una llamada a método, y elegir a conciencia entre herencia, mixins y composición."
+      },
+      "objectives": {
+        "en": [
+          "Read and set property descriptors, explain what `writable`, `enumerable` and `configurable` control, and build accessor properties with `get`/`set`.",
+          "Trace a property lookup along the prototype chain, explain shadowing and why writes create own properties, and use null-prototype objects safely.",
+          "Write classes with public and private fields and methods, static members and blocks, validating accessors, brand checks and `super` calls.",
+          "Predict `this` for any call using the default, implicit, explicit and `new` rules and their priority, and fix lost `this` in callbacks.",
+          "Share behaviour with object mixins, class-factory mixins, composition and delegation, and choose between them and inheritance."
+        ],
+        "es": [
+          "Leer y definir descriptores de propiedad, explicar qué controlan `writable`, `enumerable` y `configurable`, y construir propiedades accesoras con `get`/`set`.",
+          "Seguir una búsqueda de propiedad a lo largo de la cadena de prototipos, explicar el sombreado y por qué las escrituras crean propiedades propias, y usar con seguridad objetos sin prototipo.",
+          "Escribir clases con campos y métodos públicos y privados, miembros y bloques estáticos, accesores que validan, verificaciones de marca y llamadas a `super`.",
+          "Predecir `this` en cualquier llamada usando las reglas por defecto, implícita, explícita y `new` con su prioridad, y arreglar el `this` perdido en callbacks.",
+          "Compartir comportamiento con mixins de objeto, mixins con fábricas de clases, composición y delegación, y elegir entre ellos y la herencia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Closures, `this` basics, prototypes and classes from module 3",
+          "Arrays, objects, spread and JSON from module 2"
+        ],
+        "es": [
+          "Closures, nociones de `this`, prototipos y clases del módulo 3",
+          "Arreglos, objetos, spread y JSON del módulo 2"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A property is a value plus flags. `defineProperty` defaults omitted flags to `false`; enumerable controls visibility to keys, loops, spread and JSON, not privacy.",
+          "Reads walk the prototype chain until a match or `null`; writes always land on the object itself. `Object.hasOwn` tells own from inherited.",
+          "`#private` members are enforced by the engine and invisible to keys and JSON; `#x in obj` checks the brand; `static` members live on the class.",
+          "`this` priority: `new` > explicit (`call`/`apply`/`bind`) > implicit (`obj.f()`) > default (`undefined` in strict code). Arrows take `this` from their surroundings.",
+          "Prefer composition and small mixins over deep inheritance; with `Object.assign` and stacked mixins, the last definition of a name wins."
+        ],
+        "es": [
+          "Una propiedad es un valor más banderas. `defineProperty` pone en `false` las banderas omitidas; enumerable controla la visibilidad en claves, ciclos, spread y JSON, no la privacidad.",
+          "Las lecturas recorren la cadena de prototipos hasta encontrar la clave o llegar a `null`; las escrituras siempre caen en el objeto mismo. `Object.hasOwn` distingue lo propio de lo heredado.",
+          "Los miembros `#privados` los impone el motor y son invisibles para las claves y JSON; `#x in obj` verifica la marca; los miembros `static` viven en la clase.",
+          "Prioridad de `this`: `new` > explícito (`call`/`apply`/`bind`) > implícito (`obj.f()`) > por defecto (`undefined` en código estricto). Las flechas toman `this` de su entorno.",
+          "Prefiere la composición y los mixins pequeños a la herencia profunda; con `Object.assign` y mixins apilados, gana la última definición de un nombre."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Expecting `Object.defineProperty(obj, \"x\", { value: 1 })` to behave like `obj.x = 1`: the property ends up non-writable, non-enumerable and non-configurable.",
+          "Testing for keys with `key in obj` or `obj[key]` on plain objects: inherited names like `constructor` and `toString` look present.",
+          "Passing a method as a callback (`setTimeout(obj.save, 100)`, `arr.map(obj.format)`) and losing `this`. Wrap it in an arrow or bind it.",
+          "Defining methods as arrow-function properties on object literals (`{ total: () => this.items }`): the arrow ignores the object and `call` cannot fix it."
+        ],
+        "es": [
+          "Esperar que `Object.defineProperty(obj, \"x\", { value: 1 })` se comporte como `obj.x = 1`: la propiedad queda no escribible, no enumerable y no configurable.",
+          "Comprobar claves con `key in obj` u `obj[key]` en objetos comunes: los nombres heredados como `constructor` y `toString` parecen presentes.",
+          "Pasar un método como callback (`setTimeout(obj.save, 100)`, `arr.map(obj.format)`) y perder `this`. Envuélvelo en una flecha o enlázalo.",
+          "Definir métodos como propiedades con función flecha en objetos literales (`{ total: () => this.items }`): la flecha ignora el objeto y `call` no puede arreglarlo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: print the descriptor of `length` on an array and of `name` on a function, and explain each flag you see.",
+          "Core: write `freezeKey(obj, key)` that makes one property read-only and non-configurable but keeps it enumerable, and check it in sloppy and strict functions.",
+          "Core: add a static `fromJSON(text)` factory and a private `#validate()` method to the `Temperature` class, and make the constructor use it.",
+          "Core: write `chainOf(obj)` that returns the list of constructor names on an object's prototype chain, and run it on an array, a class instance, a `Map` and `Object.create(null)`.",
+          "Stretch: model employees, managers and contractors twice, once with a class hierarchy and once with composed capabilities (`payable`, `schedulable`, `reportsTo`), then add \"contractor who manages a team\" to both and compare."
+        ],
+        "es": [
+          "Calentamiento: imprime el descriptor de `length` en un arreglo y de `name` en una función, y explica cada bandera que veas.",
+          "Núcleo: escribe `freezeKey(obj, key)` que haga una propiedad de solo lectura y no configurable pero la mantenga enumerable, y compruébalo en funciones estrictas y no estrictas.",
+          "Núcleo: agrega a la clase `Temperature` una fábrica estática `fromJSON(text)` y un método privado `#validate()`, y haz que el constructor lo use.",
+          "Núcleo: escribe `chainOf(obj)` que devuelva la lista de nombres de constructores en la cadena de prototipos de un objeto, y pruébala con un arreglo, una instancia de clase, un `Map` y `Object.create(null)`.",
+          "Extensión: modela empleados, gerentes y contratistas dos veces, una con una jerarquía de clases y otra con capacidades compuestas (`payable`, `schedulable`, `reportsTo`), luego agrega a ambas \"contratista que dirige un equipo\" y compara."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After `Object.defineProperty(o, \"id\", { value: 7 })`, what happens to `o.id = 8`, `Object.keys(o)` and `delete o.id`, in sloppy and in strict code?",
+          "With `const a = { x: 1 }; const b = Object.create(a); b.x = 2;`, what are `a.x`, `b.x` and `Object.hasOwn(b, \"x\")`, and why?",
+          "Given `const f = obj.method.bind(obj1)`, what is `this` in `f()`, `f.call(obj2)` and `new f()`?",
+          "When would you choose a class-factory mixin over inheritance, and when composition of plain functions over both?"
+        ],
+        "es": [
+          "Después de `Object.defineProperty(o, \"id\", { value: 7 })`, ¿qué pasa con `o.id = 8`, `Object.keys(o)` y `delete o.id`, en código no estricto y en código estricto?",
+          "Con `const a = { x: 1 }; const b = Object.create(a); b.x = 2;`, ¿cuánto valen `a.x`, `b.x` y `Object.hasOwn(b, \"x\")`, y por qué?",
+          "Dado `const f = obj.method.bind(obj1)`, ¿qué es `this` en `f()`, `f.call(obj2)` y `new f()`?",
+          "¿Cuándo elegirías un mixin con fábrica de clases en lugar de herencia, y cuándo la composición de funciones simples en lugar de ambos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Property Descriptors",
+            "es": "Descriptores de propiedad"
+          },
+          "definition": {
+            "en": "The settings behind each property, read with `Object.getOwnPropertyDescriptor` and set with `Object.defineProperty`. A data property has `value`, `writable`, `enumerable` and `configurable`; an accessor property has `get`, `set`, `enumerable` and `configurable`. Flags omitted in `defineProperty` default to `false`.",
+            "es": "La configuración detrás de cada propiedad, que se lee con `Object.getOwnPropertyDescriptor` y se define con `Object.defineProperty`. Una propiedad de datos tiene `value`, `writable`, `enumerable` y `configurable`; una propiedad accesora tiene `get`, `set`, `enumerable` y `configurable`. Las banderas omitidas en `defineProperty` quedan en `false`."
+          }
+        },
+        {
+          "term": {
+            "en": "The Prototype Chain",
+            "es": "La cadena de prototipos"
+          },
+          "definition": {
+            "en": "The linked list of objects that a property lookup follows: the object itself, then `Object.getPrototypeOf(obj)`, then its prototype, until `null`. The first object that owns the key supplies the value. Methods are shared this way, and `Object.create(proto)` makes an object with a chosen prototype.",
+            "es": "La lista enlazada de objetos que sigue la búsqueda de una propiedad: el objeto mismo, luego `Object.getPrototypeOf(obj)`, luego su prototipo, hasta `null`. El primer objeto que tiene la clave aporta el valor. Así se comparten los métodos, y `Object.create(proto)` crea un objeto con el prototipo que elijas."
+          }
+        },
+        {
+          "term": {
+            "en": "Classes in Depth",
+            "es": "Clases a fondo"
+          },
+          "definition": {
+            "en": "Class features beyond constructors and methods: public fields, `#private` fields and methods enforced by the engine, `static` fields, methods and initialization blocks on the class itself, `get`/`set` accessors, `extends` with `super(...)` and `super.method()`, and `#field in obj` brand checks.",
+            "es": "Funciones de las clases más allá de constructores y métodos: campos públicos, campos y métodos `#privados` impuestos por el motor, campos, métodos y bloques de inicialización `static` en la propia clase, accesores `get`/`set`, `extends` con `super(...)` y `super.method()`, y verificaciones de marca `#campo in obj`."
+          }
+        },
+        {
+          "term": {
+            "en": "this Binding Rules",
+            "es": "Reglas de enlace de this"
+          },
+          "definition": {
+            "en": "The four rules that fix `this` at call time, from lowest to highest priority: default (plain call; `undefined` in strict code), implicit (the object before the dot), explicit (`call`, `apply`, `bind`) and `new` (the newly created object). Arrow functions have no `this` of their own and use the enclosing one.",
+            "es": "Las cuatro reglas que fijan `this` en el momento de la llamada, de menor a mayor prioridad: por defecto (llamada simple; `undefined` en código estricto), implícita (el objeto antes del punto), explícita (`call`, `apply`, `bind`) y `new` (el objeto recién creado). Las funciones flecha no tienen `this` propio y usan el del entorno."
+          }
+        },
+        {
+          "term": {
+            "en": "Composition and Mixins",
+            "es": "Composición y mixins"
+          },
+          "definition": {
+            "en": "Ways to reuse behaviour without deep inheritance. An object mixin copies methods onto a prototype with `Object.assign`; a class-factory mixin is a function `(Base) => class extends Base { }`; composition builds objects from small capability functions; delegation forwards work to a helper object the class owns.",
+            "es": "Formas de reutilizar comportamiento sin herencia profunda. Un mixin de objeto copia métodos a un prototipo con `Object.assign`; un mixin con fábrica de clases es una función `(Base) => class extends Base { }`; la composición arma objetos con pequeñas funciones de capacidades; la delegación pasa el trabajo a un objeto auxiliar que la clase posee."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Object.defineProperty and property descriptors",
+            "es": "MDN: Object.defineProperty y los descriptores de propiedad"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+        },
+        {
+          "label": {
+            "en": "MDN: Inheritance and the prototype chain",
+            "es": "MDN: Herencia y la cadena de prototipos"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain"
+        },
+        {
+          "label": {
+            "en": "MDN: Private properties (#fields, #methods and brand checks)",
+            "es": "MDN: Propiedades privadas (#campos, #métodos y verificaciones de marca)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Mixins",
+            "es": "javascript.info: Mixins"
+          },
+          "url": "https://javascript.info/mixins"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `Object.keys(o)` return after `const o = { a: 1 }; Object.defineProperty(o, \"b\", { value: 2 });`?",
+            "es": "¿Qué devuelve `Object.keys(o)` después de `const o = { a: 1 }; Object.defineProperty(o, \"b\", { value: 2 });`?"
+          },
+          "options": {
+            "en": [
+              "`[\"a\", \"b\"]`",
+              "`[\"a\"]`",
+              "`[\"b\"]`",
+              "`[]`"
+            ],
+            "es": [
+              "`[\"a\", \"b\"]`",
+              "`[\"a\"]`",
+              "`[\"b\"]`",
+              "`[]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`defineProperty` sets omitted flags to `false`, so `b` is not enumerable and `Object.keys` skips it. `o.b` is still `2` when read directly.",
+            "es": "`defineProperty` pone en `false` las banderas omitidas, así que `b` no es enumerable y `Object.keys` la omite. `o.b` sigue valiendo `2` si se lee directamente."
+          }
+        },
+        {
+          "question": {
+            "en": "With `const base = { greet() { return \"hi \" + this.name; } }; const p = Object.create(base); p.name = \"Ana\";`, what is `p.greet()`?",
+            "es": "Con `const base = { greet() { return \"hi \" + this.name; } }; const p = Object.create(base); p.name = \"Ana\";`, ¿qué devuelve `p.greet()`?"
+          },
+          "options": {
+            "en": [
+              "`\"hi undefined\"`",
+              "A `TypeError`: `greet` is not on `p`",
+              "`\"hi Ana\"`",
+              "`\"hi base\"`"
+            ],
+            "es": [
+              "`\"hi undefined\"`",
+              "Un `TypeError`: `greet` no está en `p`",
+              "`\"hi Ana\"`",
+              "`\"hi base\"`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`greet` is found on the prototype `base`, but it is called as `p.greet()`, so `this` is `p` and `this.name` is `\"Ana\"`.",
+            "es": "`greet` se encuentra en el prototipo `base`, pero se llama como `p.greet()`, así que `this` es `p` y `this.name` es `\"Ana\"`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `Object.create(null)` a good choice for a dictionary of word counts from user text?",
+            "es": "¿Por qué `Object.create(null)` es una buena opción para un diccionario de conteo de palabras a partir de texto del usuario?"
+          },
+          "options": {
+            "en": [
+              "It is faster than every `Map`",
+              "It has no prototype, so words like `constructor` or `toString` are not already \"present\"",
+              "It makes the object immutable",
+              "It sorts the keys alphabetically"
+            ],
+            "es": [
+              "Es más rápido que cualquier `Map`",
+              "No tiene prototipo, así que palabras como `constructor` o `toString` no están ya \"presentes\"",
+              "Hace que el objeto sea inmutable",
+              "Ordena las claves alfabéticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A plain `{}` inherits from `Object.prototype`, so `counts[\"constructor\"]` is already a function. A null-prototype object starts truly empty. A `Map` is another good option.",
+            "es": "Un `{}` común hereda de `Object.prototype`, así que `counts[\"constructor\"]` ya es una función. Un objeto sin prototipo empieza realmente vacío. Un `Map` es otra buena opción."
+          }
+        },
+        {
+          "question": {
+            "en": "A class has `#count = 0;` and `static isCounter(x) { return #count in x; }`. What is `Counter.isCounter({ count: 0 })`?",
+            "es": "Una clase tiene `#count = 0;` y `static isCounter(x) { return #count in x; }`. ¿Qué devuelve `Counter.isCounter({ count: 0 })`?"
+          },
+          "options": {
+            "en": [
+              "`true`, because the object has a `count` property",
+              "It throws a `SyntaxError`",
+              "`undefined`",
+              "`false`, because only objects built by `Counter` have the private `#count`"
+            ],
+            "es": [
+              "`true`, porque el objeto tiene una propiedad `count`",
+              "Lanza un `SyntaxError`",
+              "`undefined`",
+              "`false`, porque solo los objetos construidos por `Counter` tienen el privado `#count`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Private names are not string keys: `#count in x` is a brand check that is true only for instances that were initialized by the class. A public `count` property is unrelated.",
+            "es": "Los nombres privados no son claves de texto: `#count in x` es una verificación de marca que solo es verdadera para instancias inicializadas por la clase. Una propiedad pública `count` no tiene nada que ver."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `this` inside `f` when calling `new (f.bind(objA))()`?",
+            "es": "¿Qué es `this` dentro de `f` al llamar `new (f.bind(objA))()`?"
+          },
+          "options": {
+            "en": [
+              "A newly created object",
+              "`objA`",
+              "`undefined`",
+              "The global object"
+            ],
+            "es": [
+              "Un objeto recién creado",
+              "`objA`",
+              "`undefined`",
+              "El objeto global"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The `new` rule has the highest priority and overrides even a bound `this`. `bind` still contributes any pre-filled arguments.",
+            "es": "La regla de `new` tiene la máxima prioridad y anula incluso un `this` enlazado. `bind` igual aporta los argumentos prellenados."
+          }
+        },
+        {
+          "question": {
+            "en": "In strict code, `const { save } = repo; save();` throws \"Cannot read properties of undefined\". Which fix keeps `this` correct?",
+            "es": "En código estricto, `const { save } = repo; save();` lanza \"Cannot read properties of undefined\". ¿Qué arreglo mantiene `this` correcto?"
+          },
+          "options": {
+            "en": [
+              "Call `save.call()`",
+              "Declare `save` with `function` instead of a method shorthand",
+              "Use `const save = repo.save.bind(repo)` or call `repo.save()`",
+              "Add `\"use strict\"` inside `save`"
+            ],
+            "es": [
+              "Llamar `save.call()`",
+              "Declarar `save` con `function` en lugar de la forma corta de método",
+              "Usar `const save = repo.save.bind(repo)` o llamar `repo.save()`",
+              "Agregar `\"use strict\"` dentro de `save`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Destructuring detaches the method, so the call is a plain call with `this === undefined`. Binding it, or keeping the object before the dot, restores `this`.",
+            "es": "La desestructuración separa el método, así que la llamada es simple y `this === undefined`. Enlazarlo, o mantener el objeto antes del punto, restaura `this`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `Object.assign({}, { hi() { return 1; } }, { hi() { return 2; } }).hi()` return?",
+            "es": "¿Qué devuelve `Object.assign({}, { hi() { return 1; } }, { hi() { return 2; } }).hi()`?"
+          },
+          "options": {
+            "en": [
+              "`1`",
+              "`2`",
+              "`[1, 2]`",
+              "It throws because of the duplicate name"
+            ],
+            "es": [
+              "`1`",
+              "`2`",
+              "`[1, 2]`",
+              "Lanza un error por el nombre duplicado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`Object.assign` copies sources left to right, so a later source silently overwrites an earlier property with the same name. Mixin order matters.",
+            "es": "`Object.assign` copia las fuentes de izquierda a derecha, así que una fuente posterior sobrescribe en silencio una propiedad anterior con el mismo nombre. El orden de los mixins importa."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about a class field written as `handle = () => this.label;` is true?",
+            "es": "¿Qué afirmación sobre un campo de clase escrito como `handle = () => this.label;` es verdadera?"
+          },
+          "options": {
+            "en": [
+              "It is stored once on the prototype and shared",
+              "It loses `this` when passed as a callback",
+              "It can be rebound with `call`",
+              "Each instance gets its own copy, permanently bound to that instance"
+            ],
+            "es": [
+              "Se guarda una sola vez en el prototipo y se comparte",
+              "Pierde `this` cuando se pasa como callback",
+              "Se puede volver a enlazar con `call`",
+              "Cada instancia tiene su propia copia, enlazada para siempre a esa instancia"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Fields are created per instance in the constructor, and the arrow captures that instance as `this`. That is convenient for callbacks but costs one function per object.",
+            "es": "Los campos se crean en cada instancia dentro del constructor, y la flecha captura esa instancia como `this`. Es cómodo para callbacks, pero cuesta una función por objeto."
+          }
+        }
+      ]
+    },
+    "js-iterators-generators": {
+      "minutes": 115,
+      "prerequisites": [
+        "js-objects-prototypes"
+      ],
+      "whyItMatters": {
+        "en": "`for...of`, spread, destructuring, `Array.from`, `Promise.all` and `new Map(entries)` all run on the same small protocol. Once you know it you can make your own data structures behave like built-in ones, stream large inputs lazily instead of loading everything into arrays, and understand why a loop over a plain object fails while a loop over a Map works. Generators power lazy pipelines, parsers and the async iteration used for streams, and `Map`, `Set` and `WeakMap` are the right tools for dictionaries, uniqueness and caches, where plain objects quietly break on inherited keys and string conversion. These are the features interviewers use to tell people who use JavaScript from people who understand it.",
+        "es": "`for...of`, spread, la desestructuración, `Array.from`, `Promise.all` y `new Map(entries)` funcionan sobre el mismo protocolo pequeño. Cuando lo conoces puedes hacer que tus propias estructuras de datos se comporten como las incorporadas, procesar entradas grandes de forma perezosa en lugar de cargar todo en arreglos, y entender por qué un ciclo sobre un objeto común falla mientras que uno sobre un Map funciona. Los generadores impulsan cadenas perezosas, analizadores y la iteración asíncrona que se usa con los streams, y `Map`, `Set` y `WeakMap` son las herramientas correctas para diccionarios, unicidad y cachés, donde los objetos comunes fallan en silencio por las claves heredadas y la conversión a texto. Son las funciones que usan los entrevistadores para distinguir a quien usa JavaScript de quien lo entiende."
+      },
+      "objectives": {
+        "en": [
+          "Create symbols, use them as collision-free keys, use the global registry, and implement well-known symbols such as `Symbol.toPrimitive` and `Symbol.toStringTag`.",
+          "Write iterators and iterables by hand, explain what every consumer of the protocol does, and use `return()` to clean up on early exit.",
+          "Write generators for lazy and infinite sequences, delegate with `yield*`, send values with `next(value)` and control them with `return()` and `throw()`.",
+          "Choose between objects, `Map`, `Set`, `WeakMap` and `WeakSet`, convert between them and JSON, and implement set operations.",
+          "Use nested destructuring with renaming, holes, lazy defaults, computed keys and rest on any iterable, and predict the effect of spread order and shallow copies."
+        ],
+        "es": [
+          "Crear símbolos, usarlos como claves sin choques, usar el registro global e implementar símbolos conocidos como `Symbol.toPrimitive` y `Symbol.toStringTag`.",
+          "Escribir iteradores e iterables a mano, explicar qué hace cada consumidor del protocolo y usar `return()` para limpiar cuando se sale antes de tiempo.",
+          "Escribir generadores para secuencias perezosas e infinitas, delegar con `yield*`, enviar valores con `next(valor)` y controlarlos con `return()` y `throw()`.",
+          "Elegir entre objetos, `Map`, `Set`, `WeakMap` y `WeakSet`, convertir entre ellos y JSON, e implementar operaciones de conjuntos.",
+          "Usar la desestructuración anidada con cambio de nombre, huecos, valores por defecto perezosos, claves calculadas y rest sobre cualquier iterable, y predecir el efecto del orden en spread y de las copias superficiales."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Objects, prototypes and classes in depth (module 5)",
+          "Array methods, destructuring basics and closures"
+        ],
+        "es": [
+          "Objetos, prototipos y clases a fondo (módulo 5)",
+          "Métodos de arreglo, nociones de desestructuración y closures"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Symbols are unique primitives used as clash-free keys and as hooks (`Symbol.iterator`, `Symbol.toPrimitive`); they are hidden from keys and JSON but not private.",
+          "Iterable = has `[Symbol.iterator]()`; iterator = has `next()` returning `{ value, done }`. Iterators are one-shot; early exits call `return()`.",
+          "Generators pause at `yield`, compute lazily, can be infinite, delegate with `yield*`, receive values through `next(v)` and run `finally` when closed.",
+          "Use `Map` for dictionaries with any keys and guaranteed order, `Set` for uniqueness, and `WeakMap`/`WeakSet` to attach data to objects without keeping them alive.",
+          "Defaults apply only to `undefined` and run lazily; array patterns accept any iterable; later spread properties win; spread copies are shallow."
+        ],
+        "es": [
+          "Los símbolos son primitivos únicos que se usan como claves sin choques y como ganchos (`Symbol.iterator`, `Symbol.toPrimitive`); se ocultan de las claves y de JSON, pero no son privados.",
+          "Iterable = tiene `[Symbol.iterator]()`; iterador = tiene `next()` que devuelve `{ value, done }`. Los iteradores se usan una vez; las salidas anticipadas llaman a `return()`.",
+          "Los generadores se pausan en `yield`, calculan de forma perezosa, pueden ser infinitos, delegan con `yield*`, reciben valores con `next(v)` y ejecutan `finally` al cerrarse.",
+          "Usa `Map` para diccionarios con cualquier clave y orden garantizado, `Set` para la unicidad, y `WeakMap`/`WeakSet` para asociar datos a objetos sin mantenerlos vivos.",
+          "Los valores por defecto solo se aplican a `undefined` y se evalúan de forma perezosa; los patrones de arreglo aceptan cualquier iterable; en spread ganan las propiedades posteriores; las copias con spread son superficiales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Looping a plain object with `for...of` (TypeError: not iterable) instead of `Object.entries(obj)` or a `Map`.",
+          "Iterating the same iterator or generator object twice and getting nothing the second time; ask the iterable for a fresh iterator instead.",
+          "Calling `JSON.stringify` on a `Map` or `Set` and silently getting `{}`; convert with `Object.fromEntries(map)` or `[...set]` first.",
+          "Expecting a destructuring default to replace `null`, or destructuring an optional argument without `= {}` and crashing when it is missing."
+        ],
+        "es": [
+          "Recorrer un objeto común con `for...of` (TypeError: not iterable) en lugar de `Object.entries(obj)` o un `Map`.",
+          "Recorrer dos veces el mismo objeto iterador o generador y no obtener nada la segunda vez; pide al iterable un iterador nuevo.",
+          "Llamar a `JSON.stringify` sobre un `Map` o un `Set` y obtener `{}` en silencio; convierte antes con `Object.fromEntries(map)` o `[...set]`.",
+          "Esperar que un valor por defecto de la desestructuración reemplace `null`, o desestructurar un argumento opcional sin `= {}` y fallar cuando no viene."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: call `next()` by hand on the iterators of a string, a `Set` and `map.entries()`, and write down each `{ value, done }` before running it.",
+          "Core: give the `LinkedList` you would write for a list of tasks a `[Symbol.iterator]` generator method so that spread, `for...of` and destructuring work on it.",
+          "Core: write lazy `filter`, `map`, `take` and `enumerate` generators and use them to print the first 5 prime numbers greater than 1000 without building any array larger than 5.",
+          "Core: rewrite a word-count program that uses a plain object to use a `Map`, then print the 3 most common words with ties broken by first appearance.",
+          "Stretch: write `zip(...iterables)` as a generator that stops at the shortest input and closes the other iterators (call their `return()`), and test it with an infinite generator and a `Range` that logs when it is closed."
+        ],
+        "es": [
+          "Calentamiento: llama a mano a `next()` en los iteradores de una cadena, un `Set` y `map.entries()`, y escribe cada `{ value, done }` antes de ejecutarlo.",
+          "Núcleo: dale a una `LinkedList` para una lista de tareas un método generador `[Symbol.iterator]` para que spread, `for...of` y la desestructuración funcionen con ella.",
+          "Núcleo: escribe generadores perezosos `filter`, `map`, `take` y `enumerate`, y úsalos para imprimir los primeros 5 números primos mayores que 1000 sin construir ningún arreglo de más de 5 elementos.",
+          "Núcleo: reescribe un programa que cuenta palabras con un objeto común para que use un `Map`, y luego imprime las 3 palabras más comunes, desempatando por primera aparición.",
+          "Extensión: escribe `zip(...iterables)` como generador que se detenga en la entrada más corta y cierre los demás iteradores (llamando a su `return()`), y pruébalo con un generador infinito y un `Range` que avise cuando se cierra."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between an iterable and an iterator, and why can you loop over an array twice but not over the same generator object twice?",
+          "Why does `take(fibonacci(), 10)` finish even though `fibonacci` contains `while (true)`?",
+          "You count visits per user object and also want the counts to disappear when a user object is no longer used. Which collection fits, and what can you not do with it?",
+          "Given `const { a = 1, b = 2 } = { a: null }`, what are `a` and `b`, and why?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre un iterable y un iterador, y por qué puedes recorrer dos veces un arreglo pero no dos veces el mismo objeto generador?",
+          "¿Por qué `take(fibonacci(), 10)` termina aunque `fibonacci` contiene `while (true)`?",
+          "Cuentas visitas por objeto de usuario y además quieres que los conteos desaparezcan cuando un objeto de usuario ya no se usa. ¿Qué colección sirve y qué no puedes hacer con ella?",
+          "Dado `const { a = 1, b = 2 } = { a: null }`, ¿cuánto valen `a` y `b`, y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Symbols",
+            "es": "Símbolos"
+          },
+          "definition": {
+            "en": "A primitive type whose every value is unique (`Symbol(description)`). Symbols are used as property keys that cannot clash and are skipped by `Object.keys` and JSON, as shared keys through the `Symbol.for` registry, and as well-known hooks such as `Symbol.iterator` and `Symbol.toPrimitive` that the language calls.",
+            "es": "Un tipo primitivo en el que cada valor es único (`Symbol(descripción)`). Los símbolos se usan como claves de propiedad que no pueden chocar y que `Object.keys` y JSON omiten, como claves compartidas mediante el registro `Symbol.for` y como ganchos conocidos, por ejemplo `Symbol.iterator` y `Symbol.toPrimitive`, que llama el lenguaje."
+          }
+        },
+        {
+          "term": {
+            "en": "The Iteration Protocol",
+            "es": "El protocolo de iteración"
+          },
+          "definition": {
+            "en": "The contract behind `for...of`, spread, `Array.from` and array destructuring: an iterable has a `[Symbol.iterator]()` method returning an iterator, and an iterator has `next()` returning `{ value, done }`, plus an optional `return()` that consumers call when they stop early.",
+            "es": "El contrato detrás de `for...of`, spread, `Array.from` y la desestructuración de arreglos: un iterable tiene un método `[Symbol.iterator]()` que devuelve un iterador, y un iterador tiene `next()` que devuelve `{ value, done }`, más un `return()` opcional que los consumidores llaman cuando se detienen antes de tiempo."
+          }
+        },
+        {
+          "term": {
+            "en": "Generators",
+            "es": "Generadores"
+          },
+          "definition": {
+            "en": "Functions declared with `function*` that return a generator object. Each `next()` runs the body to the next `yield` and pauses, keeping local state. They produce values lazily, can be infinite, delegate with `yield*`, receive values through `next(value)` and can be stopped with `return()` or `throw()`.",
+            "es": "Funciones declaradas con `function*` que devuelven un objeto generador. Cada `next()` ejecuta el cuerpo hasta el siguiente `yield` y se pausa, conservando el estado local. Producen valores de forma perezosa, pueden ser infinitos, delegan con `yield*`, reciben valores con `next(valor)` y se pueden detener con `return()` o `throw()`."
+          }
+        },
+        {
+          "term": {
+            "en": "Map, Set and Weak Collections",
+            "es": "Map, Set y colecciones débiles"
+          },
+          "definition": {
+            "en": "`Map` stores key/value pairs with keys of any type in insertion order; `Set` stores unique values. Both compare with SameValueZero and are iterable. `WeakMap` and `WeakSet` accept only objects, are not iterable and do not prevent their keys from being garbage-collected.",
+            "es": "`Map` guarda pares clave/valor con claves de cualquier tipo en orden de inserción; `Set` guarda valores únicos. Ambos comparan con SameValueZero y son iterables. `WeakMap` y `WeakSet` solo aceptan objetos, no se pueden recorrer y no impiden que sus claves se eliminen de la memoria."
+          }
+        },
+        {
+          "term": {
+            "en": "Destructuring and Spread in Depth",
+            "es": "Desestructuración y spread a fondo"
+          },
+          "definition": {
+            "en": "The full rules of patterns and spreading: object patterns match keys and array patterns match positions of any iterable, both nest and support renaming, holes, computed keys, rest and defaults that apply only to `undefined` and are evaluated lazily. Spread expands iterables and copies own enumerable properties shallowly, later ones winning.",
+            "es": "Las reglas completas de los patrones y de spread: los patrones de objeto coinciden por clave y los de arreglo por posición en cualquier iterable; ambos se anidan y admiten cambio de nombre, huecos, claves calculadas, rest y valores por defecto que solo se aplican a `undefined` y se evalúan de forma perezosa. Spread expande iterables y copia de forma superficial las propiedades propias enumerables, ganando las posteriores."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Iteration protocols",
+            "es": "MDN: Protocolos de iteración"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Generators",
+            "es": "javascript.info: Generadores"
+          },
+          "url": "https://javascript.info/generators"
+        },
+        {
+          "label": {
+            "en": "MDN: Keyed collections (Map, Set, WeakMap, WeakSet)",
+            "es": "MDN: Colecciones con clave (Map, Set, WeakMap, WeakSet)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Symbol type",
+            "es": "javascript.info: El tipo Symbol"
+          },
+          "url": "https://javascript.info/symbol"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `JSON.stringify({ [Symbol(\"id\")]: 1, name: \"Ana\" })` return?",
+            "es": "¿Qué devuelve `JSON.stringify({ [Symbol(\"id\")]: 1, name: \"Ana\" })`?"
+          },
+          "options": {
+            "en": [
+              "`{\"Symbol(id)\":1,\"name\":\"Ana\"}`",
+              "It throws a `TypeError`",
+              "`{\"name\":\"Ana\"}`",
+              "`{\"id\":1,\"name\":\"Ana\"}`"
+            ],
+            "es": [
+              "`{\"Symbol(id)\":1,\"name\":\"Ana\"}`",
+              "Lanza un `TypeError`",
+              "`{\"name\":\"Ana\"}`",
+              "`{\"id\":1,\"name\":\"Ana\"}`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Symbol-keyed properties are skipped by `JSON.stringify`, `Object.keys` and `for...in`. They are still on the object and visible through `Object.getOwnPropertySymbols`.",
+            "es": "Las propiedades con clave símbolo se omiten en `JSON.stringify`, `Object.keys` y `for...in`. Siguen en el objeto y se ven con `Object.getOwnPropertySymbols`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which object makes `for (const x of obj)` work?",
+            "es": "¿Qué objeto hace que funcione `for (const x of obj)`?"
+          },
+          "options": {
+            "en": [
+              "`{ next() { return { done: true }; } }`",
+              "`{ [Symbol.iterator]() { return [1, 2].values(); } }`",
+              "`{ length: 2, 0: \"a\", 1: \"b\" }`",
+              "`{ iterator: [1, 2] }`"
+            ],
+            "es": [
+              "`{ next() { return { done: true }; } }`",
+              "`{ [Symbol.iterator]() { return [1, 2].values(); } }`",
+              "`{ length: 2, 0: \"a\", 1: \"b\" }`",
+              "`{ iterator: [1, 2] }`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`for...of` needs an iterable: an object whose `[Symbol.iterator]()` returns an iterator. An object with only `next()` is an iterator but not iterable, and array-like objects are not iterable either.",
+            "es": "`for...of` necesita un iterable: un objeto cuyo `[Symbol.iterator]()` devuelve un iterador. Un objeto que solo tiene `next()` es un iterador pero no es iterable, y los objetos parecidos a arreglos tampoco son iterables."
+          }
+        },
+        {
+          "question": {
+            "en": "With `function* g() { const x = yield 1; yield x * 10; }` and `const it = g(); it.next();`, what is `it.next(5).value`?",
+            "es": "Con `function* g() { const x = yield 1; yield x * 10; }` y `const it = g(); it.next();`, ¿cuánto vale `it.next(5).value`?"
+          },
+          "options": {
+            "en": [
+              "`10`",
+              "`1`",
+              "`NaN`",
+              "`50`"
+            ],
+            "es": [
+              "`10`",
+              "`1`",
+              "`NaN`",
+              "`50`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The first `next()` runs to `yield 1`. `next(5)` resumes there, making the `yield` expression evaluate to `5`, so `x` is `5` and the next yield produces `50`.",
+            "es": "El primer `next()` avanza hasta `yield 1`. `next(5)` se reanuda ahí y hace que la expresión `yield` valga `5`, así que `x` es `5` y el siguiente yield produce `50`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `[...function* () { yield 1; return 2; }()]` produce?",
+            "es": "¿Qué produce `[...function* () { yield 1; return 2; }()]`?"
+          },
+          "options": {
+            "en": [
+              "`[1]`",
+              "`[1, 2]`",
+              "`[2]`",
+              "`[]`"
+            ],
+            "es": [
+              "`[1]`",
+              "`[1, 2]`",
+              "`[2]`",
+              "`[]`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The `return` value arrives with `done: true`, and spread, like `for...of`, stops at `done` without using that value.",
+            "es": "El valor de `return` llega con `done: true`, y spread, igual que `for...of`, se detiene en `done` sin usar ese valor."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `new Set([1, \"1\", 1, NaN, NaN]).size`?",
+            "es": "¿Cuánto vale `new Set([1, \"1\", 1, NaN, NaN]).size`?"
+          },
+          "options": {
+            "en": [
+              "`5`",
+              "`2`",
+              "`3`",
+              "`4`"
+            ],
+            "es": [
+              "`5`",
+              "`2`",
+              "`3`",
+              "`4`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Sets compare with SameValueZero: `1` and `\"1\"` are different values, the second `1` is a duplicate, and `NaN` matches `NaN`. That leaves `1`, `\"1\"` and `NaN`.",
+            "es": "Los Set comparan con SameValueZero: `1` y `\"1\"` son valores distintos, el segundo `1` es un duplicado y `NaN` coincide con `NaN`. Quedan `1`, `\"1\"` y `NaN`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why would you use a `WeakMap` instead of a `Map` to cache a computed value per DOM node or per request object?",
+            "es": "¿Por qué usarías un `WeakMap` en lugar de un `Map` para guardar en caché un valor calculado por nodo del DOM o por objeto de solicitud?"
+          },
+          "options": {
+            "en": [
+              "A `WeakMap` is iterable and has a `size`",
+              "A `WeakMap` accepts string keys",
+              "A `WeakMap` does not keep its key objects alive, so cached entries do not leak memory",
+              "A `WeakMap` is always faster"
+            ],
+            "es": [
+              "Un `WeakMap` se puede recorrer y tiene `size`",
+              "Un `WeakMap` acepta claves de texto",
+              "Un `WeakMap` no mantiene vivos sus objetos clave, así que las entradas de la caché no filtran memoria",
+              "Un `WeakMap` siempre es más rápido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a normal `Map`, the cache itself would keep every node or request alive forever. A `WeakMap` lets an entry go when nothing else uses its key. The price is no iteration, no `size` and object-only keys.",
+            "es": "Con un `Map` normal, la propia caché mantendría vivos para siempre todos los nodos o solicitudes. Un `WeakMap` deja ir una entrada cuando nada más usa su clave. El precio es no poder recorrerlo, no tener `size` y aceptar solo claves objeto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `function f({ a = 1 } = {}) { return a; }` return for `f()`, `f({})` and `f({ a: null })`?",
+            "es": "¿Qué devuelve `function f({ a = 1 } = {}) { return a; }` para `f()`, `f({})` y `f({ a: null })`?"
+          },
+          "options": {
+            "en": [
+              "`1`, `1`, `null`",
+              "`1`, `1`, `1`",
+              "A `TypeError`, `1`, `null`",
+              "`undefined`, `1`, `null`"
+            ],
+            "es": [
+              "`1`, `1`, `null`",
+              "`1`, `1`, `1`",
+              "Un `TypeError`, `1`, `null`",
+              "`undefined`, `1`, `null`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The `= {}` default makes `f()` destructure an empty object, so `a` defaults to `1`, as in `f({})`. With `{ a: null }`, `a` is present and not `undefined`, so the default does not apply.",
+            "es": "El valor por defecto `= {}` hace que `f()` desestructure un objeto vacío, así que `a` toma `1`, igual que en `f({})`. Con `{ a: null }`, `a` existe y no es `undefined`, así que no se aplica el valor por defecto."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `{ ...{ a: 1, b: 2 }, ...{ b: 3 }, a: 0 }`?",
+            "es": "¿Qué resulta de `{ ...{ a: 1, b: 2 }, ...{ b: 3 }, a: 0 }`?"
+          },
+          "options": {
+            "en": [
+              "`{ a: 1, b: 2 }`",
+              "`{ a: 1, b: 3 }`",
+              "`{ a: 0, b: 2 }`",
+              "`{ a: 0, b: 3 }`"
+            ],
+            "es": [
+              "`{ a: 1, b: 2 }`",
+              "`{ a: 1, b: 3 }`",
+              "`{ a: 0, b: 2 }`",
+              "`{ a: 0, b: 3 }`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Properties are applied left to right and later ones overwrite earlier ones: `b` becomes `3` from the second spread, and the explicit `a: 0` at the end overrides `a: 1`.",
+            "es": "Las propiedades se aplican de izquierda a derecha y las posteriores sobrescriben a las anteriores: `b` pasa a `3` por el segundo spread, y el `a: 0` explícito al final reemplaza a `a: 1`."
+          }
+        }
+      ]
+    },
+    "js-modules-errors": {
+      "minutes": 120,
+      "prerequisites": [
+        "js-iterators-generators"
+      ],
+      "whyItMatters": {
+        "en": "Small scripts can live in one file and crash loudly; real applications cannot. They are split into modules that load in a precise order and share state through live bindings, they meet invalid input, failed requests and their own bugs every day, and they are changed by several people who need confidence that nothing broke. This module gives you the habits that separate code that works on your machine from code that keeps working: understanding how modules evaluate and why cycles bite, a deliberate error-handling policy with typed errors and causes, immutable data that cannot change behind your back, strict mode to surface silent mistakes, and automated tests that check behaviour every time you change something.",
+        "es": "Los scripts pequeños pueden vivir en un solo archivo y fallar de forma ruidosa; las aplicaciones reales no. Se dividen en módulos que se cargan en un orden preciso y comparten estado mediante enlaces vivos, enfrentan todos los días entradas inválidas, solicitudes fallidas y sus propios errores, y las modifican varias personas que necesitan confianza en que nada se rompió. Este módulo te da los hábitos que separan el código que funciona en tu máquina del código que sigue funcionando: entender cómo se evalúan los módulos y por qué los ciclos causan problemas, una política deliberada de manejo de errores con errores tipados y causas, datos inmutables que no cambian a tus espaldas, el modo estricto para hacer visibles los errores silenciosos y pruebas automáticas que comprueban el comportamiento cada vez que cambias algo."
+      },
+      "objectives": {
+        "en": [
+          "Explain how ES modules are evaluated, cached and linked through live read-only bindings, and predict the behaviour of circular imports and dynamic `import()`.",
+          "Design an error-handling policy with an error hierarchy, `cause` chains, rethrowing, `AggregateError` and Result objects.",
+          "Enforce and use immutability with `Object.freeze`, a deep freeze, structural sharing, the ES2023 copying array methods and `structuredClone`.",
+          "List what strict mode changes, enable it correctly, and recognise code that silently misbehaves without it.",
+          "Write assertions and a minimal test runner, and write focused tests that cover normal cases, edge cases and expected failures."
+        ],
+        "es": [
+          "Explicar cómo se evalúan, se guardan en caché y se enlazan los módulos ES mediante enlaces vivos de solo lectura, y predecir el comportamiento de los import circulares y del `import()` dinámico.",
+          "Diseñar una política de manejo de errores con una jerarquía de errores, cadenas de `cause`, relanzamiento, `AggregateError` y objetos Result.",
+          "Imponer y usar la inmutabilidad con `Object.freeze`, un congelado profundo, el compartir estructural, los métodos de arreglo que copian de ES2023 y `structuredClone`.",
+          "Enumerar lo que cambia el modo estricto, activarlo correctamente y reconocer el código que falla en silencio sin él.",
+          "Escribir aserciones y un ejecutor de pruebas mínimo, y escribir pruebas enfocadas que cubran casos normales, casos borde y fallos esperados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Classes, prototypes and `this` rules (module 5)",
+          "Errors with `try/catch` and custom error classes (module 3), and Map, Set and destructuring (module 6)"
+        ],
+        "es": [
+          "Clases, prototipos y reglas de `this` (módulo 5)",
+          "Errores con `try/catch` y clases de error propias (módulo 3), y Map, Set y desestructuración (módulo 6)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A module body runs once; dependencies run first; imports are live, read-only views of the exporting module's variables; `import()` returns a promise.",
+          "Catch only what you can handle, add context with `new Error(msg, { cause })`, rethrow the rest, and use `AggregateError` or Result objects to report many failures.",
+          "`const` is not immutability. `Object.freeze` is shallow; deep-freeze or build from frozen parts, update by copying the changed path, and copy deeply with `structuredClone`.",
+          "Strict mode (automatic in classes and modules) turns accidental globals, bad writes and `this`-in-plain-calls into errors, and forbids `with`, octal literals and duplicate parameters.",
+          "A test calls code and asserts on the result. One behaviour per test, clear names, edge and failure cases, and messages that show expected versus actual."
+        ],
+        "es": [
+          "El cuerpo de un módulo se ejecuta una vez; las dependencias se ejecutan primero; los import son vistas vivas y de solo lectura de las variables del módulo que exporta; `import()` devuelve una promesa.",
+          "Atrapa solo lo que puedes manejar, agrega contexto con `new Error(msg, { cause })`, relanza el resto y usa `AggregateError` u objetos Result para informar muchos fallos.",
+          "`const` no es inmutabilidad. `Object.freeze` es superficial; congela en profundidad o construye con partes congeladas, actualiza copiando el camino que cambia y copia en profundidad con `structuredClone`.",
+          "El modo estricto (automático en clases y módulos) convierte en errores las globales accidentales, las escrituras inválidas y `this` en llamadas simples, y prohíbe `with`, los literales octales y los parámetros duplicados.",
+          "Una prueba llama al código y hace una aserción sobre el resultado. Un comportamiento por prueba, nombres claros, casos borde y de error, y mensajes que muestren lo esperado frente a lo obtenido."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Circular imports that read a `let`/`const` export during evaluation and crash with a `ReferenceError`; move shared code to a third module or read the value later, inside a function.",
+          "Catching every error and logging it (or returning `null`), which hides real bugs; rethrow anything you did not expect.",
+          "Believing `Object.freeze` protects nested objects, or that `const arr` cannot be sorted in place.",
+          "Writing tests that print results instead of asserting them, or one giant test that checks ten things and stops at the first failure."
+        ],
+        "es": [
+          "Import circulares que leen una exportación `let`/`const` durante la evaluación y fallan con un `ReferenceError`; mueve el código compartido a un tercer módulo o lee el valor más tarde, dentro de una función.",
+          "Atrapar todos los errores y registrarlos (o devolver `null`), lo que esconde fallas reales; relanza todo lo que no esperabas.",
+          "Creer que `Object.freeze` protege los objetos anidados, o que un `const arr` no se puede ordenar en su lugar.",
+          "Escribir pruebas que imprimen resultados en lugar de comprobarlos, o una prueba gigante que revisa diez cosas y se detiene en la primera falla."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tiny loader, add a fourth module that imports `counter.js` and predict the evaluation order and the printed lines before running it.",
+          "Core: split a small program of your own into three real ES modules (`.mjs` files in Node), using one default export, named exports and a dynamic `import()`.",
+          "Core: add a `RateLimitError` with a `retryAfter` property to the error hierarchy and make `handle` return a `429` answer for it while still rethrowing unknown errors.",
+          "Core: fix the `parsePrice` bug found by the test suite, add tests for `\"$0.05\"`, `\" 7 \"` and `\"1.234\"`, and make all of them pass.",
+          "Stretch: extend the test runner with `beforeEach`, `test.skip`, async tests (`await fn()`) and a summary that lists only the failures, then use it to test the immutable `toggleTodo` from the challenges."
+        ],
+        "es": [
+          "Calentamiento: en el cargador pequeño, agrega un cuarto módulo que importe `counter.js` y predice el orden de evaluación y las líneas impresas antes de ejecutarlo.",
+          "Núcleo: divide un programa pequeño tuyo en tres módulos ES reales (archivos `.mjs` en Node), usando una exportación por defecto, exportaciones con nombre y un `import()` dinámico.",
+          "Núcleo: agrega a la jerarquía de errores un `RateLimitError` con una propiedad `retryAfter` y haz que `handle` devuelva una respuesta `429` para él, sin dejar de relanzar los errores desconocidos.",
+          "Núcleo: corrige el error de `parsePrice` que encontró la suite de pruebas, agrega pruebas para `\"$0.05\"`, `\" 7 \"` y `\"1.234\"`, y haz que todas pasen.",
+          "Extensión: amplía el ejecutor de pruebas con `beforeEach`, `test.skip`, pruebas asíncronas (`await fn()`) y un resumen que liste solo las fallas, y luego úsalo para probar el `toggleTodo` inmutable de los desafíos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Module `a.js` has `export let count = 0; export function inc() { count++; }`. After `import { count, inc } from \"./a.js\"; inc();`, what is `count` in the importer, and why can the importer not write `count = 5`?",
+          "Why is `catch (err) { return null; }` around a whole request handler a bad idea, and what should it do instead?",
+          "After `const s = Object.freeze({ list: [1] }); s.list.push(2);`, what is `s.list`, and how would you prevent the change?",
+          "Name three things that fail silently in sloppy mode but throw in strict mode, and explain why you rarely need to write `'use strict'` in modern code."
+        ],
+        "es": [
+          "El módulo `a.js` tiene `export let count = 0; export function inc() { count++; }`. Después de `import { count, inc } from \"./a.js\"; inc();`, ¿cuánto vale `count` en quien importa, y por qué no puede escribir `count = 5`?",
+          "¿Por qué es mala idea poner `catch (err) { return null; }` alrededor de todo un manejador de solicitudes, y qué debería hacer en su lugar?",
+          "Después de `const s = Object.freeze({ list: [1] }); s.list.push(2);`, ¿cuánto vale `s.list` y cómo evitarías el cambio?",
+          "Nombra tres cosas que fallan en silencio en modo no estricto pero lanzan un error en modo estricto, y explica por qué rara vez necesitas escribir `'use strict'` en código moderno."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "ES Modules",
+            "es": "Módulos ES"
+          },
+          "definition": {
+            "en": "The standard module system: each file has its own scope and shares values with `export` and `import`. A module is evaluated once, after its dependencies, and cached; imports are live, read-only bindings to the exporter's variables. `import()` loads a module on demand and returns a promise. Modules are always strict.",
+            "es": "El sistema de módulos estándar: cada archivo tiene su propio ámbito y comparte valores con `export` e `import`. Un módulo se evalúa una vez, después de sus dependencias, y queda en caché; los import son enlaces vivos y de solo lectura a las variables de quien exporta. `import()` carga un módulo cuando se necesita y devuelve una promesa. Los módulos siempre son estrictos."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Handling Patterns",
+            "es": "Patrones de manejo de errores"
+          },
+          "definition": {
+            "en": "Deliberate ways to deal with failure: error hierarchies checked with `instanceof`, wrapping low-level errors with `new Error(message, { cause })`, rethrowing unexpected errors, `AggregateError` for several failures at once, Result objects such as `{ ok, value }` or `{ ok, error }`, and never returning from `finally`.",
+            "es": "Formas deliberadas de tratar los fallos: jerarquías de errores que se comprueban con `instanceof`, envolver errores de bajo nivel con `new Error(mensaje, { cause })`, relanzar los errores inesperados, `AggregateError` para varios fallos a la vez, objetos Result como `{ ok, value }` o `{ ok, error }`, y nunca hacer return desde `finally`."
+          }
+        },
+        {
+          "term": {
+            "en": "Immutability",
+            "es": "Inmutabilidad"
+          },
+          "definition": {
+            "en": "Treating values as unchangeable and producing new values for every change. Tools: `Object.freeze` (shallow) and a recursive deep freeze, `Object.seal`, spread-based updates with structural sharing, the copying array methods `toSorted`, `toReversed`, `toSpliced` and `with`, and `structuredClone` for deep copies.",
+            "es": "Tratar los valores como inmutables y producir valores nuevos para cada cambio. Herramientas: `Object.freeze` (superficial) y un congelado profundo recursivo, `Object.seal`, actualizaciones con spread y compartir estructural, los métodos de arreglo que copian `toSorted`, `toReversed`, `toSpliced` y `with`, y `structuredClone` para copias profundas."
+          }
+        },
+        {
+          "term": {
+            "en": "Strict Mode",
+            "es": "Modo estricto"
+          },
+          "definition": {
+            "en": "A restricted variant of JavaScript enabled by `'use strict'` as the first statement of a script or function, and always on in classes and modules. It throws on assignments to undeclared variables and read-only properties, leaves `this` as `undefined` in plain calls, and rejects `with`, legacy octal literals and duplicate parameter names.",
+            "es": "Una variante restringida de JavaScript que se activa con `'use strict'` como primera instrucción de un script o función, y que siempre está activa en clases y módulos. Lanza errores al asignar a variables no declaradas y a propiedades de solo lectura, deja `this` en `undefined` en las llamadas simples y rechaza `with`, los literales octales antiguos y los nombres de parámetro duplicados."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing with Plain Asserts",
+            "es": "Pruebas con aserciones simples"
+          },
+          "definition": {
+            "en": "Automated checks written as code: an assertion throws when a condition fails (`equal`, `deepEqual`, `throws`), and a runner calls each named test, catches failures and reports them with expected and actual values. Frameworks such as `node:test` or Jest add conveniences on top of the same idea.",
+            "es": "Comprobaciones automáticas escritas como código: una aserción lanza un error cuando una condición falla (`equal`, `deepEqual`, `throws`), y un ejecutor llama a cada prueba con nombre, atrapa las fallas y las informa con los valores esperado y obtenido. Los frameworks como `node:test` o Jest agregan comodidades sobre la misma idea."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: JavaScript modules guide",
+            "es": "MDN: Guía de módulos de JavaScript"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+        },
+        {
+          "label": {
+            "en": "MDN: Error.cause and custom error types",
+            "es": "MDN: Error.cause y tipos de error propios"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause"
+        },
+        {
+          "label": {
+            "en": "MDN: Strict mode",
+            "es": "MDN: Modo estricto"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+        },
+        {
+          "label": {
+            "en": "Node.js: Test runner (node:test) and assert",
+            "es": "Node.js: Ejecutor de pruebas (node:test) y assert"
+          },
+          "url": "https://nodejs.org/api/test.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two modules both `import { cart } from \"./cart.js\"`. How many times does the body of `cart.js` run?",
+            "es": "Dos módulos hacen `import { cart } from \"./cart.js\"`. ¿Cuántas veces se ejecuta el cuerpo de `cart.js`?"
+          },
+          "options": {
+            "en": [
+              "Once per importing module",
+              "Once, and both importers share the same bindings",
+              "Every time `cart` is read",
+              "Never, until `cart` is called"
+            ],
+            "es": [
+              "Una vez por cada módulo que lo importa",
+              "Una vez, y ambos comparten los mismos enlaces",
+              "Cada vez que se lee `cart`",
+              "Nunca, hasta que se llama a `cart`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Modules are evaluated once and cached. Every importer gets live bindings to the same module instance, which is why module-level state is shared.",
+            "es": "Los módulos se evalúan una vez y quedan en caché. Cada importador recibe enlaces vivos a la misma instancia del módulo, por eso el estado a nivel de módulo se comparte."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `import(\"./chart.js\")` return?",
+            "es": "¿Qué devuelve `import(\"./chart.js\")`?"
+          },
+          "options": {
+            "en": [
+              "The module namespace object, synchronously",
+              "`undefined`, after loading the file",
+              "A promise that resolves to the module namespace object",
+              "The default export only"
+            ],
+            "es": [
+              "El objeto de espacio de nombres del módulo, de forma síncrona",
+              "`undefined`, después de cargar el archivo",
+              "Una promesa que se resuelve con el objeto de espacio de nombres del módulo",
+              "Solo la exportación por defecto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Dynamic import is asynchronous: it returns a promise for the namespace, so you `await import(...)` or use `.then`. The default export is the `default` property of that namespace.",
+            "es": "La importación dinámica es asíncrona: devuelve una promesa del espacio de nombres, así que se usa `await import(...)` o `.then`. La exportación por defecto es la propiedad `default` de ese espacio de nombres."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line keeps the original error available to whoever catches the new one?",
+            "es": "¿Qué línea mantiene el error original disponible para quien atrape el nuevo?"
+          },
+          "options": {
+            "en": [
+              "`throw new Error(\"config invalid: \" + err)`",
+              "`throw new Error(\"config invalid\", { cause: err })`",
+              "`throw err.message`",
+              "`console.error(err); throw new Error(\"config invalid\")`"
+            ],
+            "es": [
+              "`throw new Error(\"config invalid: \" + err)`",
+              "`throw new Error(\"config invalid\", { cause: err })`",
+              "`throw err.message`",
+              "`console.error(err); throw new Error(\"config invalid\")`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The `cause` option stores the original error object on `newError.cause`, keeping its type, message and stack for logs, while the new message adds context.",
+            "es": "La opción `cause` guarda el objeto de error original en `newError.cause`, conservando su tipo, mensaje y pila para los registros, mientras el mensaje nuevo agrega contexto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `function f() { try { throw new Error(\"x\"); } finally { return \"done\"; } }` do when called?",
+            "es": "¿Qué hace `function f() { try { throw new Error(\"x\"); } finally { return \"done\"; } }` al llamarla?"
+          },
+          "options": {
+            "en": [
+              "Throws `Error: x`",
+              "Throws, then returns `\"done\"`",
+              "Returns `undefined`",
+              "Returns `\"done\"` and the error is lost"
+            ],
+            "es": [
+              "Lanza `Error: x`",
+              "Lanza el error y luego devuelve `\"done\"`",
+              "Devuelve `undefined`",
+              "Devuelve `\"done\"` y el error se pierde"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A `return` in `finally` overrides any pending throw or return from `try`/`catch`. That is why you should never return (or throw) from `finally` unless you mean to replace the outcome.",
+            "es": "Un `return` en `finally` reemplaza cualquier throw o return pendiente de `try`/`catch`. Por eso nunca deberías hacer return (ni throw) desde `finally` salvo que quieras reemplazar el resultado."
+          }
+        },
+        {
+          "question": {
+            "en": "After `const a = Object.freeze([3, 1, 2]);`, which call works and returns `[1, 2, 3]`?",
+            "es": "Después de `const a = Object.freeze([3, 1, 2]);`, ¿qué llamada funciona y devuelve `[1, 2, 3]`?"
+          },
+          "options": {
+            "en": [
+              "`a.toSorted()`",
+              "`a.sort()`",
+              "`a.reverse().sort()`",
+              "`Object.assign(a, [1, 2, 3])`"
+            ],
+            "es": [
+              "`a.toSorted()`",
+              "`a.sort()`",
+              "`a.reverse().sort()`",
+              "`Object.assign(a, [1, 2, 3])`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`toSorted` returns a new sorted array and leaves the frozen one alone. `sort`, `reverse` and `Object.assign` try to modify `a`, which fails (and throws in strict code).",
+            "es": "`toSorted` devuelve un arreglo nuevo ordenado y deja intacto el congelado. `sort`, `reverse` y `Object.assign` intentan modificar `a`, lo que falla (y lanza un error en código estricto)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which copy keeps a `Date` as a `Date` and a nested object independent from the original?",
+            "es": "¿Qué copia conserva un `Date` como `Date` y un objeto anidado independiente del original?"
+          },
+          "options": {
+            "en": [
+              "`{ ...obj }`",
+              "`JSON.parse(JSON.stringify(obj))`",
+              "`structuredClone(obj)`",
+              "`Object.assign({}, obj)`"
+            ],
+            "es": [
+              "`{ ...obj }`",
+              "`JSON.parse(JSON.stringify(obj))`",
+              "`structuredClone(obj)`",
+              "`Object.assign({}, obj)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Spread and `Object.assign` are shallow (nested objects are shared), and JSON turns dates into strings. `structuredClone` copies deeply and keeps dates, Maps, Sets and cycles.",
+            "es": "Spread y `Object.assign` son superficiales (los objetos anidados quedan compartidos), y JSON convierte las fechas en texto. `structuredClone` copia en profundidad y conserva fechas, Maps, Sets y ciclos."
+          }
+        },
+        {
+          "question": {
+            "en": "In a classic script without `'use strict'`, what does `function f() { this.total = 1; } f();` do?",
+            "es": "En un script clásico sin `'use strict'`, ¿qué hace `function f() { this.total = 1; } f();`?"
+          },
+          "options": {
+            "en": [
+              "Throws a `TypeError`",
+              "Creates or overwrites a global variable `total`",
+              "Sets `f.total`",
+              "Nothing"
+            ],
+            "es": [
+              "Lanza un `TypeError`",
+              "Crea o sobrescribe una variable global `total`",
+              "Asigna `f.total`",
+              "Nada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In sloppy mode a plain call sets `this` to the global object, so the function silently writes a global. In strict code `this` would be `undefined` and the line would throw.",
+            "es": "En modo no estricto una llamada simple pone `this` en el objeto global, así que la función escribe una global en silencio. En código estricto `this` sería `undefined` y la línea lanzaría un error."
+          }
+        },
+        {
+          "question": {
+            "en": "A test is `test(\"totals\", () => { const r = total([1, 2]); console.log(r); });`. What is wrong with it?",
+            "es": "Una prueba es `test(\"totals\", () => { const r = total([1, 2]); console.log(r); });`. ¿Qué tiene de malo?"
+          },
+          "options": {
+            "en": [
+              "Nothing: printing is enough",
+              "It should use `var` instead of `const`",
+              "Tests must be async",
+              "It never asserts, so it passes even when `total` is wrong"
+            ],
+            "es": [
+              "Nada: imprimir es suficiente",
+              "Debería usar `var` en lugar de `const`",
+              "Las pruebas deben ser asíncronas",
+              "Nunca hace una aserción, así que pasa aunque `total` esté mal"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A test only fails when something throws. Without an assertion such as `assert.equal(r, 3)`, a wrong result goes unnoticed.",
+            "es": "Una prueba solo falla cuando algo lanza un error. Sin una aserción como `assert.equal(r, 3)`, un resultado incorrecto pasa desapercibido."
+          }
+        }
+      ]
+    },
+    "js-functional-patterns": {
+      "minutes": 130,
+      "prerequisites": [
+        "js-async",
+        "js-modules-errors"
+      ],
+      "whyItMatters": {
+        "en": "Most of the JavaScript you will read in real projects is built from a handful of functional patterns: callbacks and decorators in libraries and middleware, curried and composed helpers in data pipelines, memoized selectors in front-end state, debounced search boxes and throttled scroll handlers in every web app, and queues that keep a backend from opening a thousand connections at once. These patterns are also where subtle bugs hide: a cache with the wrong key, a pipeline that loses `this`, a debounced function recreated on every render, or code that assumes `await` continues immediately. This module turns the closures and event loop you learned earlier into tools you can design with, and finishes with a project that combines them.",
+        "es": "La mayor parte del JavaScript que leerás en proyectos reales se construye con un puñado de patrones funcionales: callbacks y decoradores en bibliotecas y middleware, ayudantes currificados y compuestos en cadenas de datos, selectores memoizados en el estado del front-end, buscadores con debounce y manejadores de desplazamiento con throttle en cualquier aplicación web, y colas que evitan que un backend abra mil conexiones a la vez. Estos patrones también son donde se esconden los errores sutiles: una caché con la clave equivocada, una cadena que pierde `this`, una función con debounce que se recrea en cada renderizado o código que supone que `await` continúa de inmediato. Este módulo convierte los closures y el ciclo de eventos que aprendiste antes en herramientas con las que puedes diseñar, y termina con un proyecto que las combina."
+      },
+      "objectives": {
+        "en": [
+          "Write higher-order functions and decorators that preserve `this` and arguments, and explain callback-signature traps such as `map(parseInt)`.",
+          "Curry and partially apply functions, compose them with `pipe` and `compose`, and design data-last helpers for readable pipelines.",
+          "Memoize pure functions with correct keys, choose `Map` or `WeakMap` caches, bound them with LRU eviction, and deduplicate async calls by caching promises.",
+          "Predict the exact order of synchronous code, `await` steps, promise chains, adopted promises and timers, and recognise microtask starvation.",
+          "Implement debounce, throttle and a concurrency-limited task queue, and test timing logic with a virtual clock."
+        ],
+        "es": [
+          "Escribir funciones de orden superior y decoradores que conserven `this` y los argumentos, y explicar trampas de la firma de los callbacks como `map(parseInt)`.",
+          "Currificar y aplicar parcialmente funciones, componerlas con `pipe` y `compose`, y diseñar ayudantes que reciben los datos al final para cadenas legibles.",
+          "Memoizar funciones puras con claves correctas, elegir cachés con `Map` o `WeakMap`, limitarlas con desalojo LRU y evitar llamadas asíncronas duplicadas guardando promesas.",
+          "Predecir el orden exacto del código síncrono, los pasos de `await`, las cadenas de promesas, las promesas adoptadas y los temporizadores, y reconocer el bloqueo por microtareas.",
+          "Implementar debounce, throttle y una cola de tareas con límite de concurrencia, y probar la lógica de tiempo con un reloj virtual."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Closures and the event loop with promises and async/await (modules 3 and 4)",
+          "Map and WeakMap (module 6) and testing with asserts (module 7)"
+        ],
+        "es": [
+          "Closures y el ciclo de eventos con promesas y async/await (módulos 3 y 4)",
+          "Map y WeakMap (módulo 6) y pruebas con aserciones (módulo 7)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Higher-order functions take or return functions; decorators wrap behaviour and should forward `this` and all arguments with `fn.apply(this, args)`.",
+          "Currying and partial application specialise general functions; `pipe` composes left to right; put configuration first and data last.",
+          "Memoize only pure functions, choose the key deliberately, bound the cache (LRU on a `Map`), and cache promises to share in-flight work.",
+          "One macrotask, then every microtask (including new ones), then the next macrotask. Each `await` or `then` step costs a tick; adopting a promise costs two more.",
+          "Debounce waits for quiet, throttle limits the rate, a queue limits concurrency; a virtual clock makes all of them deterministic to test."
+        ],
+        "es": [
+          "Las funciones de orden superior reciben o devuelven funciones; los decoradores envuelven comportamiento y deben reenviar `this` y todos los argumentos con `fn.apply(this, args)`.",
+          "La currificación y la aplicación parcial especializan funciones generales; `pipe` compone de izquierda a derecha; pon primero la configuración y al final los datos.",
+          "Memoiza solo funciones puras, elige la clave a conciencia, limita la caché (LRU sobre un `Map`) y guarda promesas para compartir el trabajo en curso.",
+          "Una macrotarea, luego todas las microtareas (incluidas las nuevas), luego la siguiente macrotarea. Cada paso de `await` o `then` cuesta un paso; adoptar una promesa cuesta dos más.",
+          "Debounce espera la calma, throttle limita el ritmo, una cola limita la concurrencia; un reloj virtual hace que todos sean deterministas al probarlos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Passing functions with optional parameters directly to `map` (`[\"1\", \"2\"].map(parseInt)`), so the index arrives as a second argument.",
+          "Memoizing with the wrong key (only the first argument, or an object compared by identity) or memoizing an impure function, and serving stale answers.",
+          "Writing a decorator with an arrow function or without `apply`, which drops `this` or extra arguments of the wrapped method.",
+          "Creating a new debounced or throttled function on every call or render, which resets its timer and disables it."
+        ],
+        "es": [
+          "Pasar directamente a `map` funciones con parámetros opcionales (`[\"1\", \"2\"].map(parseInt)`), de modo que el índice llega como segundo argumento.",
+          "Memoizar con la clave equivocada (solo el primer argumento, o un objeto comparado por identidad) o memoizar una función impura, y entregar respuestas desactualizadas.",
+          "Escribir un decorador con una función flecha o sin `apply`, lo que pierde `this` o los argumentos extra del método envuelto.",
+          "Crear una función con debounce o throttle nueva en cada llamada o renderizado, lo que reinicia su temporizador y la desactiva."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict, then run, `[\"10\", \"10\", \"10\"].map(parseInt)` and `[\"1.5\", \"2.5\"].map(Number)`, and explain the difference.",
+          "Core: write `once`, `after(n, fn)` (runs only from the n-th call on) and `throttleCalls(fn, n)` (at most n calls in total) as higher-order functions, with a test for each.",
+          "Core: rewrite a loop that filters, sorts, limits and formats a list of products as a `pipe` of curried helpers, then add a `tap` step to trace one stage.",
+          "Core: before running the Microtasks and Macrotasks example, write down your predicted order of all 21 lines, then compare and explain each difference.",
+          "Stretch: extend the search project so that results for a query that is already outdated (the user kept typing) are ignored when they arrive, and add a test that drives it with the virtual clock."
+        ],
+        "es": [
+          "Calentamiento: predice y luego ejecuta `[\"10\", \"10\", \"10\"].map(parseInt)` y `[\"1.5\", \"2.5\"].map(Number)`, y explica la diferencia.",
+          "Núcleo: escribe `once`, `after(n, fn)` (que se ejecuta solo desde la n-ésima llamada) y `throttleCalls(fn, n)` (como máximo n llamadas en total) como funciones de orden superior, con una prueba para cada una.",
+          "Núcleo: reescribe un ciclo que filtra, ordena, limita y formatea una lista de productos como un `pipe` de ayudantes currificados, y luego agrega un paso `tap` para rastrear una etapa.",
+          "Núcleo: antes de ejecutar el ejemplo de microtareas y macrotareas, escribe el orden que predices para las 21 líneas, luego compáralo y explica cada diferencia.",
+          "Extensión: amplía el proyecto de búsqueda para que se ignoren los resultados de una consulta que ya quedó vieja (la persona siguió escribiendo) cuando llegan, y agrega una prueba que lo maneje con el reloj virtual."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `[\"1\", \"2\", \"3\"].map(parseInt)` return `[1, NaN, NaN]`, and what are two ways to fix it?",
+          "A memoized `price(product, currency)` uses the default key (the first argument). What goes wrong, and how do you fix the key?",
+          "In what order do these run, and why? `setTimeout(() => log(\"T\")); queueMicrotask(() => log(\"M1\")); (async () => { log(\"A\"); await null; log(\"B\"); })(); log(\"S\");`",
+          "For a search box that calls a server, would you debounce or throttle the input handler, and why? What would you use for a progress bar during a file upload?"
+        ],
+        "es": [
+          "¿Por qué `[\"1\", \"2\", \"3\"].map(parseInt)` devuelve `[1, NaN, NaN]` y cuáles son dos formas de arreglarlo?",
+          "Un `price(product, currency)` memoizado usa la clave por defecto (el primer argumento). ¿Qué sale mal y cómo arreglas la clave?",
+          "¿En qué orden se ejecutan estas líneas y por qué? `setTimeout(() => log(\"T\")); queueMicrotask(() => log(\"M1\")); (async () => { log(\"A\"); await null; log(\"B\"); })(); log(\"S\");`",
+          "Para un buscador que llama a un servidor, ¿aplicarías debounce o throttle al manejador de entrada y por qué? ¿Qué usarías para una barra de progreso durante la subida de un archivo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Higher-Order Functions",
+            "es": "Funciones de orden superior"
+          },
+          "definition": {
+            "en": "Functions that take other functions as arguments, return functions, or both. `map`, `filter`, `reduce` and `sort` take callbacks; function builders such as `greaterThan(n)` return them; decorators such as `logged(fn)` or `retry(fn, n)` take a function and return a wrapped version with extra behaviour.",
+            "es": "Funciones que reciben otras funciones como argumentos, devuelven funciones, o ambas cosas. `map`, `filter`, `reduce` y `sort` reciben callbacks; los constructores de funciones como `greaterThan(n)` las devuelven; los decoradores como `logged(fn)` o `retry(fn, n)` reciben una función y devuelven una versión envuelta con comportamiento extra."
+          }
+        },
+        {
+          "term": {
+            "en": "Currying and Composition",
+            "es": "Currificación y composición"
+          },
+          "definition": {
+            "en": "Currying turns `f(a, b, c)` into `f(a)(b)(c)`; partial application fixes some arguments in advance (also with `bind`). Composition combines functions into one: `pipe(f, g)(x)` is `g(f(x))` and `compose(f, g)(x)` is `f(g(x))`. Data-last, curried helpers allow point-free pipelines.",
+            "es": "Currificar convierte `f(a, b, c)` en `f(a)(b)(c)`; la aplicación parcial fija algunos argumentos por adelantado (también con `bind`). La composición combina funciones en una sola: `pipe(f, g)(x)` es `g(f(x))` y `compose(f, g)(x)` es `f(g(x))`. Los ayudantes currificados que reciben los datos al final permiten cadenas sin puntos."
+          }
+        },
+        {
+          "term": {
+            "en": "Memoization",
+            "es": "Memoización"
+          },
+          "definition": {
+            "en": "Caching the results of a pure function by a key built from its arguments, so repeated calls return immediately. Real implementations choose a key function, use a `WeakMap` for object keys, bound the cache size (for example LRU eviction on a `Map`) and cache promises to share in-flight async work.",
+            "es": "Guardar en caché los resultados de una función pura con una clave construida a partir de sus argumentos, para que las llamadas repetidas respondan al instante. Las implementaciones reales eligen una función de clave, usan un `WeakMap` para claves objeto, limitan el tamaño de la caché (por ejemplo con desalojo LRU sobre un `Map`) y guardan promesas para compartir el trabajo asíncrono en curso."
+          }
+        },
+        {
+          "term": {
+            "en": "Microtasks and Macrotasks",
+            "es": "Microtareas y macrotareas"
+          },
+          "definition": {
+            "en": "The two kinds of queued work in the event loop. Macrotasks (tasks) are the script, timer callbacks and events; microtasks are promise reactions, `await` continuations and `queueMicrotask` callbacks. After each macrotask the engine runs every microtask, including newly queued ones, before the next macrotask.",
+            "es": "Los dos tipos de trabajo encolado en el ciclo de eventos. Las macrotareas (tareas) son el script, los callbacks de los temporizadores y los eventos; las microtareas son las reacciones de las promesas, las continuaciones de `await` y los callbacks de `queueMicrotask`. Después de cada macrotarea el motor ejecuta todas las microtareas, incluidas las recién encoladas, antes de la siguiente macrotarea."
+          }
+        },
+        {
+          "term": {
+            "en": "Debounce, Throttle and Task Queues",
+            "es": "Debounce, throttle y colas de tareas"
+          },
+          "definition": {
+            "en": "Rate-control patterns built with closures and timers. Debounce runs a function once after calls have stopped for a set time; throttle runs it at most once per interval; a task queue with a concurrency limit starts async jobs in order while keeping at most N running at once.",
+            "es": "Patrones para controlar el ritmo construidos con closures y temporizadores. Debounce ejecuta una función una vez cuando las llamadas se detuvieron durante un tiempo dado; throttle la ejecuta como máximo una vez por intervalo; una cola de tareas con límite de concurrencia arranca trabajos asíncronos en orden manteniendo como máximo N en ejecución a la vez."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Eloquent JavaScript: Higher-Order Functions",
+            "es": "Eloquent JavaScript: Funciones de orden superior"
+          },
+          "url": "https://eloquentjavascript.net/05_higher_order.html"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Currying",
+            "es": "javascript.info: Currificación"
+          },
+          "url": "https://javascript.info/currying-partials"
+        },
+        {
+          "label": {
+            "en": "MDN: Using microtasks in JavaScript with queueMicrotask()",
+            "es": "MDN: Uso de microtareas en JavaScript con queueMicrotask()"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Decorators and forwarding, call/apply (debounce and throttle)",
+            "es": "javascript.info: Decoradores y reenvío, call/apply (debounce y throttle)"
+          },
+          "url": "https://javascript.info/call-apply-decorators"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `[\"1\", \"2\", \"3\"].map(parseInt)` return?",
+            "es": "¿Qué devuelve `[\"1\", \"2\", \"3\"].map(parseInt)`?"
+          },
+          "options": {
+            "en": [
+              "`[1, 2, 3]`",
+              "`[1, NaN, NaN]`",
+              "`[\"1\", \"2\", \"3\"]`",
+              "`[NaN, NaN, NaN]`"
+            ],
+            "es": [
+              "`[1, 2, 3]`",
+              "`[1, NaN, NaN]`",
+              "`[\"1\", \"2\", \"3\"]`",
+              "`[NaN, NaN, NaN]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`map` passes `(value, index, array)`, and `parseInt` treats the index as the radix: `parseInt(\"2\", 1)` and `parseInt(\"3\", 2)` are `NaN`.",
+            "es": "`map` pasa `(valor, índice, arreglo)`, y `parseInt` toma el índice como base: `parseInt(\"2\", 1)` y `parseInt(\"3\", 2)` dan `NaN`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a good decorator call `fn.apply(this, args)` instead of `fn(...args)`?",
+            "es": "¿Por qué un buen decorador llama a `fn.apply(this, args)` en lugar de `fn(...args)`?"
+          },
+          "options": {
+            "en": [
+              "`apply` is faster",
+              "It forwards the `this` of the call, so decorated methods still see their object",
+              "`fn(...args)` drops arguments",
+              "`apply` catches errors"
+            ],
+            "es": [
+              "`apply` es más rápido",
+              "Reenvía el `this` de la llamada, así que los métodos decorados siguen viendo su objeto",
+              "`fn(...args)` pierde argumentos",
+              "`apply` atrapa los errores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If the wrapper is installed as a method, `this` inside the wrapper is the object. Calling `fn(...args)` would be a plain call and lose it; `apply(this, args)` forwards it.",
+            "es": "Si el envoltorio se instala como método, `this` dentro del envoltorio es el objeto. Llamar a `fn(...args)` sería una llamada simple y lo perdería; `apply(this, args)` lo reenvía."
+          }
+        },
+        {
+          "question": {
+            "en": "With `const add3 = curry((a, b, c) => a + b + c)`, which call does NOT return `6`?",
+            "es": "Con `const add3 = curry((a, b, c) => a + b + c)`, ¿qué llamada NO devuelve `6`?"
+          },
+          "options": {
+            "en": [
+              "`add3(1)(2)(3)`",
+              "`add3(1, 2)(3)`",
+              "`add3(1)(2)`",
+              "`add3(1, 2, 3)`"
+            ],
+            "es": [
+              "`add3(1)(2)(3)`",
+              "`add3(1, 2)(3)`",
+              "`add3(1)(2)`",
+              "`add3(1, 2, 3)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With only two of three arguments the curried function returns another function waiting for `c`, not a number.",
+            "es": "Con solo dos de tres argumentos, la función currificada devuelve otra función que espera `c`, no un número."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `pipe((x) => x + 1, (x) => x * 10)(2)`?",
+            "es": "¿Cuánto vale `pipe((x) => x + 1, (x) => x * 10)(2)`?"
+          },
+          "options": {
+            "en": [
+              "`21`",
+              "`30`",
+              "`12`",
+              "`20`"
+            ],
+            "es": [
+              "`21`",
+              "`30`",
+              "`12`",
+              "`20`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`pipe` applies functions left to right: `2 + 1 = 3`, then `3 * 10 = 30`. `compose` with the same functions would give `2 * 10 + 1 = 21`.",
+            "es": "`pipe` aplica las funciones de izquierda a derecha: `2 + 1 = 3`, luego `3 * 10 = 30`. `compose` con las mismas funciones daría `2 * 10 + 1 = 21`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which function is safe to memoize?",
+            "es": "¿Qué función se puede memoizar sin riesgo?"
+          },
+          "options": {
+            "en": [
+              "`() => Date.now()`",
+              "`(n) => n * Math.random()`",
+              "`(id) => usersArrayThatChanges.find((u) => u.id === id)`",
+              "`(n) => n * n`"
+            ],
+            "es": [
+              "`() => Date.now()`",
+              "`(n) => n * Math.random()`",
+              "`(id) => usersArrayThatChanges.find((u) => u.id === id)`",
+              "`(n) => n * n`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Only a pure function, whose result depends on nothing but its arguments, can return a cached answer safely. The others depend on time, randomness or mutable data.",
+            "es": "Solo una función pura, cuyo resultado no depende de nada más que sus argumentos, puede devolver una respuesta guardada con seguridad. Las otras dependen del tiempo, del azar o de datos que cambian."
+          }
+        },
+        {
+          "question": {
+            "en": "What does this log? `setTimeout(() => log(1)); Promise.resolve().then(() => log(2)).then(() => log(3)); queueMicrotask(() => log(4)); log(5);`",
+            "es": "¿Qué registra esto? `setTimeout(() => log(1)); Promise.resolve().then(() => log(2)).then(() => log(3)); queueMicrotask(() => log(4)); log(5);`"
+          },
+          "options": {
+            "en": [
+              "`5 2 3 4 1`",
+              "`5 2 4 3 1`",
+              "`5 4 2 3 1`",
+              "`2 3 4 5 1`"
+            ],
+            "es": [
+              "`5 2 3 4 1`",
+              "`5 2 4 3 1`",
+              "`5 4 2 3 1`",
+              "`2 3 4 5 1`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Sync `5` first. Then microtasks in queue order: `2` and `4` were queued by the script; running `2` queues `3` behind `4`. The timer `1` is a macrotask and runs last.",
+            "es": "Primero el síncrono `5`. Luego las microtareas en el orden de la cola: el script encoló `2` y `4`; al ejecutar `2` se encola `3` detrás de `4`. El temporizador `1` es una macrotarea y va al final."
+          }
+        },
+        {
+          "question": {
+            "en": "A user types 10 characters, one every 50 ms, then stops. How many times does a 300 ms debounced search run?",
+            "es": "Alguien escribe 10 caracteres, uno cada 50 ms, y se detiene. ¿Cuántas veces se ejecuta una búsqueda con debounce de 300 ms?"
+          },
+          "options": {
+            "en": [
+              "Once, 300 ms after the last keystroke",
+              "10 times",
+              "2 times",
+              "Once, 300 ms after the first keystroke"
+            ],
+            "es": [
+              "Una vez, 300 ms después de la última pulsación",
+              "10 veces",
+              "2 veces",
+              "Una vez, 300 ms después de la primera pulsación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each keystroke restarts the 300 ms timer, and the gaps (50 ms) are shorter than the wait, so it fires only once, after the typing stops, with the final text.",
+            "es": "Cada pulsación reinicia el temporizador de 300 ms y las pausas (50 ms) son más cortas que la espera, así que se dispara una sola vez, cuando se deja de escribir, con el texto final."
+          }
+        },
+        {
+          "question": {
+            "en": "A queue with concurrency 2 receives jobs taking 50, 10, 10 and 10 ms. Started in order as slots free up, when does the last one finish?",
+            "es": "Una cola con concurrencia 2 recibe trabajos que tardan 50, 10, 10 y 10 ms. Si arrancan en orden a medida que se liberan lugares, ¿cuándo termina el último?"
+          },
+          "options": {
+            "en": [
+              "At 80 ms",
+              "At 40 ms",
+              "At 30 ms",
+              "At 50 ms"
+            ],
+            "es": [
+              "A los 80 ms",
+              "A los 40 ms",
+              "A los 30 ms",
+              "A los 50 ms"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Slot 1 runs the 50 ms job. Slot 2 runs the three 10 ms jobs back to back (0 to 30 ms). Everything is done when the 50 ms job ends, at 50 ms.",
+            "es": "El lugar 1 ejecuta el trabajo de 50 ms. El lugar 2 ejecuta los tres trabajos de 10 ms uno tras otro (de 0 a 30 ms). Todo termina cuando acaba el de 50 ms, a los 50 ms."
           }
         }
       ]

@@ -5386,9 +5386,9 @@
   },
   "js-async": {
    "series": {
-    "id": "PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP",
+    "id": "PLlasXeu85E9eWOpw9jxHOQyGMRiBZ60aX",
     "type": "playlist",
-    "title": "Namaste 🙏 JavaScript",
+    "title": "Namaste JavaScript - Season 2",
     "channel": "Akshay Saini"
    },
    "topics": {
@@ -5421,6 +5421,166 @@
      "type": "video",
      "title": "Promise APIs + Interview Questions 🔥 | S.02 Ep.05 - Namaste JavaScript  | all, allSettled, race, any",
      "channel": "Akshay Saini"
+    }
+   }
+  },
+  "js-objects-prototypes": {
+   "series": {
+    "id": "PL0zVEGEvSaeHBZFy6Q8731rcwk0Gtuxub",
+    "type": "playlist",
+    "title": "Object Creation in JavaScript",
+    "channel": "Fun Fun Function"
+   },
+   "topics": {
+    "Property Descriptors": {
+     "id": "LD1tQEWsjz4",
+     "type": "video",
+     "title": "JavaScript Object Property Descriptors",
+     "channel": "Steve Griffith - Prof3ssorSt3v3"
+    },
+    "The Prototype Chain": {
+     "id": "DqGwxR_0d1M",
+     "type": "video",
+     "title": "__proto__ vs prototype - Object Creation in JavaScript P5 - FunFunFunction #52",
+     "channel": "Fun Fun Function"
+    },
+    "Classes in Depth": {
+     "id": "5fmifZZeJJ4",
+     "type": "video",
+     "title": "Javascript Classes Explained | Javascript Factory Functions | es6 private variables properties",
+     "channel": "Dave Gray"
+    },
+    "this Binding Rules": {
+     "id": "gvicrj31JOM",
+     "type": "video",
+     "title": "JavaScript this Keyword",
+     "channel": "Programming with Mosh"
+    },
+    "Composition and Mixins": {
+     "id": "nnwD5Lwwqdo",
+     "type": "video",
+     "title": "Composition Vs Inheritance - Why You Should Stop Using Inheritance",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "js-iterators-generators": {
+   "series": {
+    "id": "PLC3y8-rFHvwhI0V5mE9Vu6Nm-nap8EcjV",
+    "type": "playlist",
+    "title": "ES6 and Typescript Tutorial",
+    "channel": "Codevolution"
+   },
+   "topics": {
+    "Symbols": {
+     "id": "gANDd4l-G5U",
+     "type": "video",
+     "title": "Symbols - Beau teaches JavaScript",
+     "channel": "freeCodeCamp.org"
+    },
+    "The Iteration Protocol": {
+     "id": "W4brAobC2Hc",
+     "type": "video",
+     "title": "Iterators in JavaScript using Quokka.js",
+     "channel": "Fun Fun Function"
+    },
+    "Generators": {
+     "id": "IJ6EgdiI_wU",
+     "type": "video",
+     "title": "Learn JavaScript Generators In 12 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Map, Set and Weak Collections": {
+     "id": "ycohYSx5h9w",
+     "type": "video",
+     "title": "JavaScript ES6 / ES2015 - [08] Set, Map, WeakSet and WeakMap",
+     "channel": "Traversy Media"
+    },
+    "Destructuring and Spread in Depth": {
+     "id": "BQs0gTgFz04",
+     "type": "video",
+     "title": "There's More to Know About This JavaScript Feature - Object Destructuring in Detail",
+     "channel": "dcode"
+    }
+   }
+  },
+  "js-modules-errors": {
+   "series": {
+    "id": "PLWKjhJtqVAbmoiNlqLJg1gxEjEuKHHcn_",
+    "type": "playlist",
+    "title": "Beau teaches JavaScript",
+    "channel": "freeCodeCamp.org"
+   },
+   "topics": {
+    "ES Modules": {
+     "id": "cRHQNNcYf6s",
+     "type": "video",
+     "title": "JavaScript ES6 Modules",
+     "channel": "Web Dev Simplified"
+    },
+    "Error Handling Patterns": {
+     "id": "ovnyeq-Xxrc",
+     "type": "video",
+     "title": "How To Handle Errors Like A Senior Dev",
+     "channel": "Web Dev Simplified"
+    },
+    "Immutability": {
+     "id": "QaQHeF9KYtA",
+     "type": "video",
+     "title": "Learn Immutable Data Structures - JavaScript Object Freeze (In 2 Mins)",
+     "channel": "dcode"
+    },
+    "Strict Mode": {
+     "id": "uqUYNqZx0qY",
+     "type": "video",
+     "title": "Strict Mode — \"use strict\" - Beau teaches JavaScript",
+     "channel": "freeCodeCamp.org"
+    },
+    "Testing with Plain Asserts": {
+     "id": "Jv2uxzhPFl4",
+     "type": "video",
+     "title": "Test-Driven Development // Fun TDD Introduction with JavaScript",
+     "channel": "Fireship"
+    }
+   }
+  },
+  "js-functional-patterns": {
+   "series": {
+    "id": "PL0zVEGEvSaeEd9hlmCXrk5yUyqUag-n84",
+    "type": "playlist",
+    "title": "Functional programming in JavaScript",
+    "channel": "Fun Fun Function"
+   },
+   "topics": {
+    "Higher-Order Functions": {
+     "id": "BMUiFMZr7vk",
+     "type": "video",
+     "title": "Higher-order functions - Part 1 of Functional Programming in JavaScript",
+     "channel": "Fun Fun Function"
+    },
+    "Currying and Composition": {
+     "id": "iZLP4qOwY8I",
+     "type": "video",
+     "title": "Currying - Part 6 of Functional Programming in JavaScript",
+     "channel": "Fun Fun Function"
+    },
+    "Memoization": {
+     "id": "WbwP4w6TpCk",
+     "type": "video",
+     "title": "Memoization And Dynamic Programming Explained",
+     "channel": "Web Dev Simplified"
+    },
+    "Microtasks and Macrotasks": {
+     "id": "cCOL7MC4Pl0",
+     "type": "video",
+     "title": "Jake Archibald on the web browser event loop, setTimeout, micro tasks, requestAnimationFrame, ...",
+     "channel": "JSConf"
+    },
+    "Debounce, Throttle and Task Queues": {
+     "id": "cjIswDCKgu0",
+     "type": "video",
+     "title": "Learn Debounce And Throttle In 16 Minutes",
+     "channel": "Web Dev Simplified"
     }
    }
   },

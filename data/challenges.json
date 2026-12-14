@@ -18267,6 +18267,82 @@
      "[]"
     ]
    ]
+  },
+  {
+   "id": "number-or",
+   "lang": "js",
+   "title": {
+    "en": "Read a number, keep zero",
+    "es": "Leer un número sin perder el cero"
+   },
+   "prompt": {
+    "en": "Write `toNumberOr(text, fallback)` that converts `text` to a number (surrounding spaces allowed). Return `fallback` when the text is empty (or only spaces) or is not a valid number. A valid `\"0\"` must give `0`, not the fallback.",
+    "es": "Escribe `toNumberOr(text, fallback)` que convierta `text` en número (se permiten espacios alrededor). Devuelve `fallback` cuando el texto está vacío (o solo tiene espacios) o no es un número válido. Un `\"0\"` válido debe dar `0`, no el valor de respaldo."
+   },
+   "starter": "function toNumberOr(text, fallback) {\n  return Number(text) || fallback;\n}\n",
+   "solution": "function toNumberOr(text, fallback) {\n  if (text.trim() === '') return fallback;\n  const n = Number(text);\n  return Number.isNaN(n) ? fallback : n;\n}\n",
+   "hint": {
+    "en": "`||` replaces `0` too. Check for an empty trimmed string first, then convert with `Number` and use `Number.isNaN` to decide.",
+    "es": "`||` también reemplaza el `0`. Primero revisa si la cadena sin espacios está vacía, luego convierte con `Number` y usa `Number.isNaN` para decidir."
+   },
+   "tests": [
+    [
+     "toNumberOr('42', 0)",
+     "42"
+    ],
+    [
+     "toNumberOr('  7.5 ', 0)",
+     "7.5"
+    ],
+    [
+     "[toNumberOr('', 3), toNumberOr('   ', 3)]",
+     "[3,3]"
+    ],
+    [
+     "toNumberOr('12px', -1)",
+     "-1"
+    ],
+    [
+     "toNumberOr('0', 9)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "title-case",
+   "lang": "js",
+   "title": {
+    "en": "Title case with small words",
+    "es": "Mayúsculas de título con palabras cortas"
+   },
+   "prompt": {
+    "en": "Write `titleCase(sentence)` that trims the sentence, splits it on runs of spaces, and capitalises the first letter of every word (the rest lowercase), except the small words `a`, `an`, `and`, `in`, `of`, `the` and `to`, which stay lowercase unless they are the first word. Join the words with single spaces.",
+    "es": "Escribe `titleCase(sentence)` que quite los espacios de los extremos, divida la oración por grupos de espacios y ponga en mayúscula la primera letra de cada palabra (el resto en minúscula), salvo las palabras cortas `a`, `an`, `and`, `in`, `of`, `the` y `to`, que quedan en minúscula a menos que sean la primera palabra. Une las palabras con un solo espacio."
+   },
+   "starter": "function titleCase(sentence) {\n  return sentence.toUpperCase();\n}\n",
+   "solution": "function titleCase(sentence) {\n  const small = ['a', 'an', 'and', 'in', 'of', 'the', 'to'];\n  return sentence.trim().split(/\\s+/).map((word, i) => {\n    const w = word.toLowerCase();\n    if (i > 0 && small.includes(w)) return w;\n    return w.charAt(0).toUpperCase() + w.slice(1);\n  }).join(' ');\n}\n",
+   "hint": {
+    "en": "Use `trim()`, `split(/\\s+/)` and `map((word, i) => ...)`. Lowercase each word; if it is a small word and `i > 0`, keep it; otherwise uppercase `charAt(0)` and add `slice(1)`.",
+    "es": "Usa `trim()`, `split(/\\s+/)` y `map((word, i) => ...)`. Pasa cada palabra a minúscula; si es una palabra corta e `i > 0`, déjala así; si no, pon en mayúscula `charAt(0)` y agrega `slice(1)`."
+   },
+   "tests": [
+    [
+     "titleCase('the lord of the rings')",
+     "\"The Lord of the Rings\""
+    ],
+    [
+     "titleCase('  a TALE   of two CITIES ')",
+     "\"A Tale of Two Cities\""
+    ],
+    [
+     "titleCase('war and peace')",
+     "\"War and Peace\""
+    ],
+    [
+     "titleCase('javascript')",
+     "\"Javascript\""
+    ]
+   ]
   }
  ],
  "js-data": [
@@ -18409,6 +18485,70 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "top-scorers",
+   "lang": "js",
+   "title": {
+    "en": "Top scorers without mutation",
+    "es": "Los mejores puntajes sin mutar"
+   },
+   "prompt": {
+    "en": "Write `topScorers(players, n)` that returns the names of the `n` players with the highest `score`, highest first, breaking ties by name in alphabetical order. Do not change the input array or its order.",
+    "es": "Escribe `topScorers(players, n)` que devuelva los nombres de los `n` jugadores con mayor `score`, de mayor a menor, desempatando por nombre en orden alfabético. No modifiques el arreglo de entrada ni su orden."
+   },
+   "starter": "function topScorers(players, n) {\n  return players.sort((a, b) => b.score - a.score).slice(0, n).map((p) => p.name);\n}\n",
+   "solution": "function topScorers(players, n) {\n  return [...players]\n    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))\n    .slice(0, n)\n    .map((p) => p.name);\n}\n",
+   "hint": {
+    "en": "Sort a copy (`[...players]`) with a comparator that returns `b.score - a.score` and, when that is 0, `a.name.localeCompare(b.name)`. Then `slice` and `map`.",
+    "es": "Ordena una copia (`[...players]`) con un comparador que devuelva `b.score - a.score` y, cuando eso sea 0, `a.name.localeCompare(b.name)`. Luego usa `slice` y `map`."
+   },
+   "tests": [
+    [
+     "(() => { const p = [{ name: 'b', score: 5 }, { name: 'a', score: 5 }, { name: 'c', score: 9 }]; const r = topScorers(p, 2); return [r, p[0].name]; })()",
+     "[[\"c\",\"a\"],\"b\"]"
+    ],
+    [
+     "topScorers([{ name: 'Zoe', score: 1 }], 3)",
+     "[\"Zoe\"]"
+    ],
+    [
+     "topScorers([{ name: 'x', score: 2 }, { name: 'y', score: 7 }, { name: 'w', score: 2 }], 3)",
+     "[\"y\",\"w\",\"x\"]"
+    ]
+   ]
+  },
+  {
+   "id": "flatten-keys",
+   "lang": "js",
+   "title": {
+    "en": "Flatten nested keys",
+    "es": "Aplanar claves anidadas"
+   },
+   "prompt": {
+    "en": "Write `flattenKeys(obj)` that turns a nested object into a flat one whose keys are paths joined with dots, for example `{ a: { b: 1 }, c: 2 }` becomes `{ \"a.b\": 1, \"c\": 2 }`. Only plain objects are nested into; arrays and other values are kept as they are.",
+    "es": "Escribe `flattenKeys(obj)` que convierta un objeto anidado en uno plano cuyas claves son rutas unidas con puntos; por ejemplo `{ a: { b: 1 }, c: 2 }` se convierte en `{ \"a.b\": 1, \"c\": 2 }`. Solo se entra en los objetos comunes; los arreglos y los demás valores se conservan tal cual."
+   },
+   "starter": "function flattenKeys(obj) {\n  return { ...obj };\n}\n",
+   "solution": "function flattenKeys(obj, prefix = '', out = {}) {\n  for (const [key, value] of Object.entries(obj)) {\n    const path = prefix ? `${prefix}.${key}` : key;\n    if (value !== null && typeof value === 'object' && !Array.isArray(value)) flattenKeys(value, path, out);\n    else out[path] = value;\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Loop over `Object.entries(obj)`, build the path from a prefix, and recurse when the value is a non-null object that is not an array; otherwise store it under the path.",
+    "es": "Recorre `Object.entries(obj)`, arma la ruta a partir de un prefijo y aplica recursión cuando el valor es un objeto no nulo que no es arreglo; en otro caso guárdalo bajo la ruta."
+   },
+   "tests": [
+    [
+     "flattenKeys({ a: { b: 1, c: { d: 2 } }, e: 3 })",
+     "{\"a.b\":1,\"a.c.d\":2,\"e\":3}"
+    ],
+    [
+     "flattenKeys({ tags: [1, 2], none: null })",
+     "{\"tags\":[1,2],\"none\":null}"
+    ],
+    [
+     "flattenKeys({})",
+     "{}"
+    ]
+   ]
   }
  ],
  "js-functions-scope": [
@@ -18537,6 +18677,70 @@
     [
      "(() => { try { divide(1, 0); return 'no error'; } catch (e) { return e instanceof RangeError ? e.message : 'wrong type'; } })()",
      "\"division by zero\""
+    ]
+   ]
+  },
+  {
+   "id": "id-generator",
+   "lang": "js",
+   "title": {
+    "en": "An id generator with reset",
+    "es": "Un generador de ids con reinicio"
+   },
+   "prompt": {
+    "en": "Write `createIdGenerator(prefix)` that returns an object with two methods sharing a private counter: `next()` returns `prefix` followed by the next number, starting at 1 (`\"u1\"`, `\"u2\"`, ...), and `reset()` sets the counter back so the following `next()` returns number 1 again. Two generators must not share their counters.",
+    "es": "Escribe `createIdGenerator(prefix)` que devuelva un objeto con dos métodos que comparten un contador privado: `next()` devuelve `prefix` seguido del número siguiente, empezando en 1 (`\"u1\"`, `\"u2\"`, ...), y `reset()` reinicia el contador para que el siguiente `next()` vuelva a devolver el número 1. Dos generadores no deben compartir sus contadores."
+   },
+   "starter": "let counter = 0;\nfunction createIdGenerator(prefix) {\n  return {\n    next() { counter++; return prefix + counter; },\n    reset() {},\n  };\n}\n",
+   "solution": "function createIdGenerator(prefix) {\n  let counter = 0;\n  return {\n    next() { counter++; return prefix + counter; },\n    reset() { counter = 0; },\n  };\n}\n",
+   "hint": {
+    "en": "Move `let counter = 0` inside `createIdGenerator`, so each call gets its own variable captured by both methods, and make `reset` set it to 0.",
+    "es": "Mueve `let counter = 0` dentro de `createIdGenerator`, para que cada llamada tenga su propia variable capturada por ambos métodos, y haz que `reset` la ponga en 0."
+   },
+   "tests": [
+    [
+     "(() => { const g = createIdGenerator('u'); g.next(); g.next(); const id = g.next(); g.reset(); return [id, g.next()]; })()",
+     "[\"u3\",\"u1\"]"
+    ],
+    [
+     "(() => { const a = createIdGenerator('a'); const b = createIdGenerator('b'); a.next(); a.next(); return [a.next(), b.next()]; })()",
+     "[\"a3\",\"b1\"]"
+    ],
+    [
+     "Object.keys(createIdGenerator('x')).sort()",
+     "[\"next\",\"reset\"]"
+    ]
+   ]
+  },
+  {
+   "id": "validation-error",
+   "lang": "js",
+   "title": {
+    "en": "A ValidationError with a field",
+    "es": "Un ValidationError con campo"
+   },
+   "prompt": {
+    "en": "Write a class `ValidationError` that extends `Error`, takes `(field, message)`, sets `name` to `\"ValidationError\"` and stores `field`. Then write `parseAge(text)` that returns the age as an integer, or throws `new ValidationError(\"age\", ...)` when the text is not a whole number from 0 to 150.",
+    "es": "Escribe una clase `ValidationError` que extienda `Error`, reciba `(field, message)`, asigne `\"ValidationError\"` a `name` y guarde `field`. Luego escribe `parseAge(text)` que devuelva la edad como entero, o lance `new ValidationError(\"age\", ...)` cuando el texto no sea un número entero de 0 a 150."
+   },
+   "starter": "class ValidationError extends Error {}\nfunction parseAge(text) {\n  return parseInt(text, 10);\n}\n",
+   "solution": "class ValidationError extends Error {\n  constructor(field, message) {\n    super(message);\n    this.name = 'ValidationError';\n    this.field = field;\n  }\n}\nfunction parseAge(text) {\n  const age = Number(text);\n  if (text.trim() === '' || !Number.isInteger(age) || age < 0 || age > 150) {\n    throw new ValidationError('age', `invalid age: ${text}`);\n  }\n  return age;\n}\n",
+   "hint": {
+    "en": "In the constructor call `super(message)` first, then set `this.name` and `this.field`. In `parseAge`, convert with `Number`, and throw unless the text is not blank and `Number.isInteger(age)` holds within the range.",
+    "es": "En el constructor llama primero a `super(message)` y luego asigna `this.name` y `this.field`. En `parseAge`, convierte con `Number` y lanza el error salvo que el texto no esté en blanco y se cumpla `Number.isInteger(age)` dentro del rango."
+   },
+   "tests": [
+    [
+     "parseAge('42')",
+     "42"
+    ],
+    [
+     "(() => { try { parseAge('abc'); return 'no error'; } catch (e) { return [e.name, e.field, e instanceof ValidationError, e instanceof Error]; } })()",
+     "[\"ValidationError\",\"age\",true,true]"
+    ],
+    [
+     "['-5', '12.5', '', '200'].map((t) => { try { parseAge(t); return 'ok'; } catch (e) { return e.name; } })",
+     "[\"ValidationError\",\"ValidationError\",\"ValidationError\",\"ValidationError\"]"
     ]
    ]
   }
@@ -18675,6 +18879,906 @@
     [
      "totalTime([50], 'parallel')",
      "50"
+    ]
+   ]
+  },
+  {
+   "id": "race-or-any",
+   "lang": "js",
+   "title": {
+    "en": "race versus any",
+    "es": "race frente a any"
+   },
+   "prompt": {
+    "en": "Each entry is `{ name, ms, ok }`: a promise that settles after `ms` milliseconds, fulfilled if `ok` is true and rejected otherwise (all `ms` values are different). Write `combinatorResult(entries, mode)` that returns what `Promise.race` (`mode` `\"race\"`) or `Promise.any` (`mode` `\"any\"`) would produce: the name of the winning fulfilled promise, `\"rejected:\" + name` when `race` is won by a rejection, or `\"AggregateError\"` when every promise in `any` rejects.",
+    "es": "Cada entrada es `{ name, ms, ok }`: una promesa que se resuelve después de `ms` milisegundos, cumplida si `ok` es verdadero y rechazada si no (todos los `ms` son distintos). Escribe `combinatorResult(entries, mode)` que devuelva lo que produciría `Promise.race` (`mode` `\"race\"`) o `Promise.any` (`mode` `\"any\"`): el nombre de la promesa cumplida ganadora, `\"rejected:\" + name` cuando `race` lo gana un rechazo, o `\"AggregateError\"` cuando en `any` se rechazan todas."
+   },
+   "starter": "function combinatorResult(entries, mode) {\n  return entries[0].name;\n}\n",
+   "solution": "function combinatorResult(entries, mode) {\n  const byTime = [...entries].sort((a, b) => a.ms - b.ms);\n  if (mode === 'race') {\n    const first = byTime[0];\n    return first.ok ? first.name : 'rejected:' + first.name;\n  }\n  const winner = byTime.find((e) => e.ok);\n  return winner ? winner.name : 'AggregateError';\n}\n",
+   "hint": {
+    "en": "Sort a copy by `ms`. For `race`, only the first entry matters, whatever its outcome. For `any`, find the first entry with `ok`; if there is none, the answer is `\"AggregateError\"`.",
+    "es": "Ordena una copia por `ms`. Para `race`, solo importa la primera entrada, sea cual sea su resultado. Para `any`, busca la primera entrada con `ok`; si no hay ninguna, la respuesta es `\"AggregateError\"`."
+   },
+   "tests": [
+    [
+     "combinatorResult([{ name: 'a', ms: 30, ok: true }, { name: 'b', ms: 10, ok: false }], 'race')",
+     "\"rejected:b\""
+    ],
+    [
+     "combinatorResult([{ name: 'a', ms: 30, ok: true }, { name: 'b', ms: 10, ok: false }], 'any')",
+     "\"a\""
+    ],
+    [
+     "combinatorResult([{ name: 'x', ms: 5, ok: false }, { name: 'y', ms: 8, ok: false }], 'any')",
+     "\"AggregateError\""
+    ],
+    [
+     "combinatorResult([{ name: 'slow', ms: 50, ok: true }, { name: 'fast', ms: 20, ok: true }], 'race')",
+     "\"fast\""
+    ]
+   ]
+  },
+  {
+   "id": "batch-time",
+   "lang": "js",
+   "title": {
+    "en": "Time for fixed batches",
+    "es": "Tiempo con lotes fijos"
+   },
+   "prompt": {
+    "en": "A loader runs jobs in fixed batches: it starts `size` jobs with `Promise.all`, waits for the whole batch, then starts the next `size`. Write `batchTime(durations, size)` that returns the total time in milliseconds (each batch takes as long as its slowest job; 0 for no jobs).",
+    "es": "Un cargador ejecuta trabajos en lotes fijos: arranca `size` trabajos con `Promise.all`, espera a que termine todo el lote y luego arranca los siguientes `size`. Escribe `batchTime(durations, size)` que devuelva el tiempo total en milisegundos (cada lote dura lo que su trabajo más lento; 0 si no hay trabajos)."
+   },
+   "starter": "function batchTime(durations, size) {\n  return durations.reduce((sum, d) => sum + d, 0);\n}\n",
+   "solution": "function batchTime(durations, size) {\n  let total = 0;\n  for (let i = 0; i < durations.length; i += size) {\n    total += Math.max(...durations.slice(i, i + size));\n  }\n  return total;\n}\n",
+   "hint": {
+    "en": "Step through the list `size` items at a time with `slice(i, i + size)`, and add the `Math.max` of each slice.",
+    "es": "Recorre la lista de a `size` elementos con `slice(i, i + size)` y suma el `Math.max` de cada porción."
+   },
+   "tests": [
+    [
+     "batchTime([30, 10, 20, 40, 5], 2)",
+     "75"
+    ],
+    [
+     "batchTime([10, 10, 10], 3)",
+     "10"
+    ],
+    [
+     "batchTime([5, 6, 7], 1)",
+     "18"
+    ],
+    [
+     "batchTime([], 4)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "js-objects-prototypes": [
+  {
+   "id": "read-only-key",
+   "lang": "js",
+   "title": {
+    "en": "A read-only property",
+    "es": "Una propiedad de solo lectura"
+   },
+   "prompt": {
+    "en": "Write `readOnly(obj, key)` that makes the existing property `key` of `obj` non-writable and non-configurable, while keeping its current value and keeping it enumerable (it must still appear in `Object.keys`). Return the same object.",
+    "es": "Escribe `readOnly(obj, key)` que haga que la propiedad existente `key` de `obj` sea no escribible y no configurable, conservando su valor actual y manteniéndola enumerable (debe seguir apareciendo en `Object.keys`). Devuelve el mismo objeto."
+   },
+   "starter": "function readOnly(obj, key) {\n  return obj;\n}\n",
+   "solution": "function readOnly(obj, key) {\n  Object.defineProperty(obj, key, { writable: false, configurable: false, enumerable: true });\n  return obj;\n}\n",
+   "hint": {
+    "en": "Redefine the property with `Object.defineProperty(obj, key, { writable: false, configurable: false, enumerable: true })`. Leaving out `value` keeps the current one.",
+    "es": "Redefine la propiedad con `Object.defineProperty(obj, key, { writable: false, configurable: false, enumerable: true })`. Si omites `value` se conserva el actual."
+   },
+   "tests": [
+    [
+     "(() => { const o = readOnly({ a: 1, b: 2 }, 'a'); try { o.a = 5; } catch (e) {} return [o.a, Object.keys(o)]; })()",
+     "[1,[\"a\",\"b\"]]"
+    ],
+    [
+     "(() => { const o = readOnly({ a: 1 }, 'a'); try { delete o.a; } catch (e) {} return o.a; })()",
+     "1"
+    ],
+    [
+     "(() => { const o = { x: 'keep', y: 0 }; return readOnly(o, 'y') === o && Object.getOwnPropertyDescriptor(o, 'y').writable; })()",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "proto-chain",
+   "lang": "js",
+   "title": {
+    "en": "List the prototype chain",
+    "es": "Lista la cadena de prototipos"
+   },
+   "prompt": {
+    "en": "Write `protoChain(obj)` that walks from `Object.getPrototypeOf(obj)` up to `null` and returns an array with the `constructor.name` of each prototype. For an object with no prototype, return an empty array. For example, `protoChain([])` is `[\"Array\", \"Object\"]`.",
+    "es": "Escribe `protoChain(obj)` que recorra desde `Object.getPrototypeOf(obj)` hasta `null` y devuelva un arreglo con el `constructor.name` de cada prototipo. Para un objeto sin prototipo, devuelve un arreglo vacío. Por ejemplo, `protoChain([])` es `[\"Array\", \"Object\"]`."
+   },
+   "starter": "function protoChain(obj) {\n  return [obj.constructor.name];\n}\n",
+   "solution": "function protoChain(obj) {\n  const names = [];\n  for (let p = Object.getPrototypeOf(obj); p !== null; p = Object.getPrototypeOf(p)) {\n    names.push(p.constructor.name);\n  }\n  return names;\n}\n",
+   "hint": {
+    "en": "Use a loop: start at `Object.getPrototypeOf(obj)`, push `p.constructor.name`, then move to `Object.getPrototypeOf(p)` until it is `null`.",
+    "es": "Usa un ciclo: empieza en `Object.getPrototypeOf(obj)`, agrega `p.constructor.name` y luego pasa a `Object.getPrototypeOf(p)` hasta que sea `null`."
+   },
+   "tests": [
+    [
+     "protoChain([])",
+     "[\"Array\",\"Object\"]"
+    ],
+    [
+     "(() => { class A {} class B extends A {} return protoChain(new B()); })()",
+     "[\"B\",\"A\",\"Object\"]"
+    ],
+    [
+     "protoChain(Object.create(null))",
+     "[]"
+    ],
+    [
+     "protoChain(new Map())",
+     "[\"Map\",\"Object\"]"
+    ]
+   ]
+  },
+  {
+   "id": "temperature-accessors",
+   "lang": "js",
+   "title": {
+    "en": "Validated accessors",
+    "es": "Accesores con validación"
+   },
+   "prompt": {
+    "en": "Write a class `Temperature` whose constructor takes degrees Celsius. Store the value in a private field. Add a `celsius` getter and setter, where the setter throws a `RangeError` for values below `-273.15` (the constructor must validate too), and a `fahrenheit` getter and setter (`F = C * 9 / 5 + 32`). Instances must have no enumerable own properties.",
+    "es": "Escribe una clase `Temperature` cuyo constructor recibe grados Celsius. Guarda el valor en un campo privado. Agrega un getter y un setter `celsius`, donde el setter lanza un `RangeError` para valores menores que `-273.15` (el constructor también debe validar), y un getter y un setter `fahrenheit` (`F = C * 9 / 5 + 32`). Las instancias no deben tener propiedades propias enumerables."
+   },
+   "starter": "class Temperature {\n  constructor(celsius) {\n    this.celsius = celsius;\n  }\n}\n",
+   "solution": "class Temperature {\n  #c = 0;\n  constructor(celsius) {\n    this.celsius = celsius;\n  }\n  get celsius() { return this.#c; }\n  set celsius(value) {\n    if (value < -273.15) throw new RangeError('below absolute zero');\n    this.#c = value;\n  }\n  get fahrenheit() { return this.#c * 9 / 5 + 32; }\n  set fahrenheit(f) { this.celsius = (f - 32) * 5 / 9; }\n}\n",
+   "hint": {
+    "en": "Keep `#c` private, and let the constructor assign through `this.celsius = ...` so the setter validates. The Fahrenheit setter can convert and then reuse the Celsius setter.",
+    "es": "Mantén `#c` privado y haz que el constructor asigne con `this.celsius = ...` para que valide el setter. El setter de Fahrenheit puede convertir y luego reutilizar el setter de Celsius."
+   },
+   "tests": [
+    [
+     "new Temperature(100).fahrenheit",
+     "212"
+    ],
+    [
+     "(() => { const t = new Temperature(0); t.fahrenheit = 50; return t.celsius; })()",
+     "10"
+    ],
+    [
+     "(() => { try { new Temperature(-300); return 'no error'; } catch (e) { return e.name; } })()",
+     "\"RangeError\""
+    ],
+    [
+     "Object.keys(new Temperature(20))",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "wallet-brand",
+   "lang": "js",
+   "title": {
+    "en": "A private wallet with a brand check",
+    "es": "Una billetera privada con verificación de marca"
+   },
+   "prompt": {
+    "en": "Write a class `Wallet` with a private `#coins` field starting at 0, a method `add(n)` that adds `n` coins and returns the wallet (so calls chain), a `coins` getter, and a static method `isWallet(x)` that returns `true` only for objects created by `Wallet` (use `#coins in x`). A wallet must have no public own properties.",
+    "es": "Escribe una clase `Wallet` con un campo privado `#coins` que empieza en 0, un método `add(n)` que suma `n` monedas y devuelve la billetera (para encadenar llamadas), un getter `coins` y un método estático `isWallet(x)` que devuelva `true` solo para objetos creados por `Wallet` (usa `#coins in x`). Una billetera no debe tener propiedades propias públicas."
+   },
+   "starter": "class Wallet {\n  constructor() {\n    this.coins = 0;\n  }\n  add(n) {\n    this.coins += n;\n    return this;\n  }\n  static isWallet(x) {\n    return 'coins' in x;\n  }\n}\n",
+   "solution": "class Wallet {\n  #coins = 0;\n  add(n) {\n    this.#coins += n;\n    return this;\n  }\n  get coins() {\n    return this.#coins;\n  }\n  static isWallet(x) {\n    return #coins in x;\n  }\n}\n",
+   "hint": {
+    "en": "Declare `#coins = 0;` in the class body, read it through `get coins()`, and write the brand check as `return #coins in x;`.",
+    "es": "Declara `#coins = 0;` en el cuerpo de la clase, léelo con `get coins()` y escribe la verificación de marca como `return #coins in x;`."
+   },
+   "tests": [
+    [
+     "new Wallet().add(2).add(3).coins",
+     "5"
+    ],
+    [
+     "[Wallet.isWallet(new Wallet()), Wallet.isWallet({ coins: 0 })]",
+     "[true,false]"
+    ],
+    [
+     "Object.keys(new Wallet().add(1))",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "bind-all",
+   "lang": "js",
+   "title": {
+    "en": "Methods that survive being detached",
+    "es": "Métodos que sobreviven al separarse"
+   },
+   "prompt": {
+    "en": "Write `bindAll(obj, ...names)` that replaces each named method of `obj` with a version permanently bound to `obj`, so it still works when passed around as a plain function. Return `obj`.",
+    "es": "Escribe `bindAll(obj, ...names)` que reemplace cada método nombrado de `obj` por una versión enlazada para siempre a `obj`, de modo que siga funcionando cuando se pase como función suelta. Devuelve `obj`."
+   },
+   "starter": "function bindAll(obj, ...names) {\n  return obj;\n}\n",
+   "solution": "function bindAll(obj, ...names) {\n  for (const name of names) obj[name] = obj[name].bind(obj);\n  return obj;\n}\n",
+   "hint": {
+    "en": "Loop over `names` and assign `obj[name] = obj[name].bind(obj)`.",
+    "es": "Recorre `names` y asigna `obj[name] = obj[name].bind(obj)`."
+   },
+   "tests": [
+    [
+     "(() => { const o = bindAll({ n: 2, double() { return this.n * 2; } }, 'double'); const f = o.double; return f(); })()",
+     "4"
+    ],
+    [
+     "(() => { const c = bindAll({ count: 0, inc() { return ++this.count; } }, 'inc'); [1, 2, 3].forEach(c.inc); return c.count; })()",
+     "3"
+    ],
+    [
+     "(() => { const o = { name: 'A', hi() { return this.name; }, bye() { return 'bye ' + this.name; } }; bindAll(o, 'hi', 'bye'); const { hi, bye } = o; return [hi(), bye(), hi.call({ name: 'B' })]; })()",
+     "[\"A\",\"bye A\",\"A\"]"
+    ]
+   ]
+  },
+  {
+   "id": "history-mixin",
+   "lang": "js",
+   "title": {
+    "en": "An undo mixin",
+    "es": "Un mixin para deshacer"
+   },
+   "prompt": {
+    "en": "Write a class-factory mixin `withHistory(Base)` that returns a subclass of `Base` with: a `history` array (empty at first), a `set(v)` method that pushes the current `this.value` onto `history` and then calls `super.set(v)`, and an `undo()` method that restores the most recent value from `history` (removing it) by calling `super.set`. `undo()` with an empty history does nothing. Both methods return `this`.",
+    "es": "Escribe un mixin con fábrica de clases `withHistory(Base)` que devuelva una subclase de `Base` con: un arreglo `history` (vacío al principio), un método `set(v)` que agregue el `this.value` actual a `history` y luego llame a `super.set(v)`, y un método `undo()` que restaure el valor más reciente de `history` (quitándolo) llamando a `super.set`. `undo()` con el historial vacío no hace nada. Ambos métodos devuelven `this`."
+   },
+   "starter": "const withHistory = (Base) => class extends Base {\n  history = [];\n};\n",
+   "solution": "const withHistory = (Base) => class extends Base {\n  history = [];\n  set(v) {\n    this.history.push(this.value);\n    super.set(v);\n    return this;\n  }\n  undo() {\n    if (this.history.length) super.set(this.history.pop());\n    return this;\n  }\n};\n",
+   "hint": {
+    "en": "Inside the returned class, `super.set(v)` calls the base class method. In `undo`, pop from `history` and pass the value to `super.set`, so the undo itself is not recorded.",
+    "es": "Dentro de la clase devuelta, `super.set(v)` llama al método de la clase base. En `undo`, saca el último elemento de `history` y pásalo a `super.set`, para que el propio deshacer no quede registrado."
+   },
+   "tests": [
+    [
+     "(() => { class Counter { constructor() { this.value = 0; } set(v) { this.value = v; return this; } } const C = withHistory(Counter); const c = new C(); c.set(1); c.set(5); c.undo(); return [c.value, c.history.length]; })()",
+     "[1,1]"
+    ],
+    [
+     "(() => { class Box { constructor() { this.value = 'empty'; } set(v) { this.value = v; } } const B = withHistory(Box); const b = new B(); b.set('a').set('b').undo().undo().undo(); return [b.value, b.history.length, b instanceof Box]; })()",
+     "[\"empty\",0,true]"
+    ],
+    [
+     "(() => { class N { constructor() { this.value = 10; } set(v) { this.value = v; } } const n = new (withHistory(N))(); n.set(20); return n.history; })()",
+     "[10]"
+    ]
+   ]
+  }
+ ],
+ "js-iterators-generators": [
+  {
+   "id": "range-iterable",
+   "lang": "js",
+   "title": {
+    "en": "An iterable Range",
+    "es": "Un Range iterable"
+   },
+   "prompt": {
+    "en": "Write a class `Range` whose constructor takes `start`, `end` and an optional `step` (default 1). Make it iterable so that it produces `start`, `start + step`, ... up to and including `end`. It must be reusable: spreading the same range twice gives the same values. An empty range (start greater than end) produces nothing.",
+    "es": "Escribe una clase `Range` cuyo constructor reciba `start`, `end` y un `step` opcional (por defecto 1). Hazla iterable para que produzca `start`, `start + step`, ... hasta `end` inclusive. Debe poder reutilizarse: hacer spread dos veces del mismo rango da los mismos valores. Un rango vacío (inicio mayor que fin) no produce nada."
+   },
+   "starter": "class Range {\n  constructor(start, end, step = 1) {\n    this.start = start;\n    this.end = end;\n    this.step = step;\n  }\n}\n",
+   "solution": "class Range {\n  constructor(start, end, step = 1) {\n    this.start = start;\n    this.end = end;\n    this.step = step;\n  }\n  *[Symbol.iterator]() {\n    for (let n = this.start; n <= this.end; n += this.step) yield n;\n  }\n}\n",
+   "hint": {
+    "en": "Add a generator method named `[Symbol.iterator]`: `*[Symbol.iterator]() { for (let n = this.start; n <= this.end; n += this.step) yield n; }`. Each call creates a fresh generator, so the range is reusable.",
+    "es": "Agrega un método generador llamado `[Symbol.iterator]`: `*[Symbol.iterator]() { for (let n = this.start; n <= this.end; n += this.step) yield n; }`. Cada llamada crea un generador nuevo, así que el rango se puede reutilizar."
+   },
+   "tests": [
+    [
+     "[...new Range(1, 5)]",
+     "[1,2,3,4,5]"
+    ],
+    [
+     "[...new Range(0, 10, 5)]",
+     "[0,5,10]"
+    ],
+    [
+     "[...new Range(3, 1)]",
+     "[]"
+    ],
+    [
+     "(() => { const r = new Range(1, 3); return [[...r], [...r], Math.max(...r)]; })()",
+     "[[1,2,3],[1,2,3],3]"
+    ]
+   ]
+  },
+  {
+   "id": "chunk-generator",
+   "lang": "js",
+   "title": {
+    "en": "Chunk with a generator",
+    "es": "Trocear con un generador"
+   },
+   "prompt": {
+    "en": "Write a generator function `chunk(iterable, size)` that yields arrays of `size` consecutive items taken from any iterable; the last array may be shorter. It must work lazily on infinite inputs.",
+    "es": "Escribe una función generadora `chunk(iterable, size)` que entregue arreglos de `size` elementos consecutivos tomados de cualquier iterable; el último arreglo puede ser más corto. Debe funcionar de forma perezosa con entradas infinitas."
+   },
+   "starter": "function* chunk(iterable, size) {\n  yield [...iterable];\n}\n",
+   "solution": "function* chunk(iterable, size) {\n  let current = [];\n  for (const item of iterable) {\n    current.push(item);\n    if (current.length === size) {\n      yield current;\n      current = [];\n    }\n  }\n  if (current.length) yield current;\n}\n",
+   "hint": {
+    "en": "Collect items in a `current` array inside `for...of`; when it reaches `size`, `yield` it and start a new one. After the loop, yield what is left if it is not empty.",
+    "es": "Junta elementos en un arreglo `current` dentro de `for...of`; cuando llegue a `size`, entrégalo con `yield` y empieza otro. Después del ciclo, entrega lo que quede si no está vacío."
+   },
+   "tests": [
+    [
+     "[...chunk([1, 2, 3, 4, 5], 2)]",
+     "[[1,2],[3,4],[5]]"
+    ],
+    [
+     "[...chunk('abcdef', 3)]",
+     "[[\"a\",\"b\",\"c\"],[\"d\",\"e\",\"f\"]]"
+    ],
+    [
+     "(() => { const g = chunk((function* () { let i = 0; while (true) yield i++; })(), 3); g.next(); return g.next().value; })()",
+     "[3,4,5]"
+    ],
+    [
+     "[...chunk([], 4)]",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "take-any",
+   "lang": "js",
+   "title": {
+    "en": "Take from any iterable",
+    "es": "Tomar de cualquier iterable"
+   },
+   "prompt": {
+    "en": "Write `take(iterable, n)` that returns an array with the first `n` values of any iterable (array, string, Set, generator, even an infinite one) without reading more values than it needs.",
+    "es": "Escribe `take(iterable, n)` que devuelva un arreglo con los primeros `n` valores de cualquier iterable (arreglo, cadena, Set, generador, incluso uno infinito) sin leer más valores de los necesarios."
+   },
+   "starter": "function take(iterable, n) {\n  return [...iterable].slice(0, n);\n}\n",
+   "solution": "function take(iterable, n) {\n  const out = [];\n  if (n <= 0) return out;\n  for (const x of iterable) {\n    out.push(x);\n    if (out.length === n) break;\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Spreading an infinite generator never ends. Use `for...of`, push each value, and `break` as soon as you have `n` of them.",
+    "es": "Hacer spread de un generador infinito nunca termina. Usa `for...of`, agrega cada valor y haz `break` en cuanto tengas `n`."
+   },
+   "tests": [
+    [
+     "take((function* () { let i = 0; while (true) yield i++; })(), 3)",
+     "[0,1,2]"
+    ],
+    [
+     "take('hello', 2)",
+     "[\"h\",\"e\"]"
+    ],
+    [
+     "take([1], 5)",
+     "[1]"
+    ],
+    [
+     "(() => { let reads = 0; const g = (function* () { while (true) { reads++; yield reads; } })(); take(g, 4); return reads; })()",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "top-words-map",
+   "lang": "js",
+   "title": {
+    "en": "Top words with a Map",
+    "es": "Palabras más comunes con un Map"
+   },
+   "prompt": {
+    "en": "Write `topWords(text, n)` that splits `text` into lowercase words (sequences of letters `a` to `z`), counts them with a `Map`, and returns the `n` most frequent as `[word, count]` pairs, sorted by count (highest first) and, for equal counts, by first appearance in the text.",
+    "es": "Escribe `topWords(text, n)` que divida `text` en palabras en minúsculas (secuencias de letras de la `a` a la `z`), las cuente con un `Map` y devuelva las `n` más frecuentes como pares `[palabra, cantidad]`, ordenadas por cantidad (de mayor a menor) y, a igual cantidad, por primera aparición en el texto."
+   },
+   "starter": "function topWords(text, n) {\n  return text.split(' ').slice(0, n).map((w) => [w, 1]);\n}\n",
+   "solution": "function topWords(text, n) {\n  const counts = new Map();\n  for (const word of text.toLowerCase().match(/[a-z]+/g) ?? []) {\n    counts.set(word, (counts.get(word) ?? 0) + 1);\n  }\n  return [...counts].sort((a, b) => b[1] - a[1]).slice(0, n);\n}\n",
+   "hint": {
+    "en": "A `Map` keeps insertion order, which is first appearance. Spread it into an array of pairs and sort by count with `(a, b) => b[1] - a[1]`; `sort` is stable, so ties keep their order.",
+    "es": "Un `Map` conserva el orden de inserción, que es el de primera aparición. Hazle spread a un arreglo de pares y ordénalo por cantidad con `(a, b) => b[1] - a[1]`; `sort` es estable, así que los empates conservan su orden."
+   },
+   "tests": [
+    [
+     "topWords('the cat and the hat and the bat', 2)",
+     "[[\"the\",3],[\"and\",2]]"
+    ],
+    [
+     "topWords('B a b A c', 3)",
+     "[[\"b\",2],[\"a\",2],[\"c\",1]]"
+    ],
+    [
+     "topWords('Hi! hi, HI? bye.', 5)",
+     "[[\"hi\",3],[\"bye\",1]]"
+    ],
+    [
+     "topWords('', 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "set-ops",
+   "lang": "js",
+   "title": {
+    "en": "Set operations",
+    "es": "Operaciones de conjuntos"
+   },
+   "prompt": {
+    "en": "Write `setOps(a, b)` that takes two arrays and returns `{ union, both, onlyA }`: arrays of unique values in the union, the intersection and the difference `a - b`. Keep the order of first appearance (values from `a` first, then new values from `b`).",
+    "es": "Escribe `setOps(a, b)` que reciba dos arreglos y devuelva `{ union, both, onlyA }`: arreglos de valores únicos con la unión, la intersección y la diferencia `a - b`. Conserva el orden de primera aparición (primero los valores de `a`, luego los nuevos de `b`)."
+   },
+   "starter": "function setOps(a, b) {\n  return { union: [...a, ...b], both: [], onlyA: a };\n}\n",
+   "solution": "function setOps(a, b) {\n  const setA = new Set(a);\n  const setB = new Set(b);\n  return {\n    union: [...new Set([...a, ...b])],\n    both: [...setA].filter((x) => setB.has(x)),\n    onlyA: [...setA].filter((x) => !setB.has(x)),\n  };\n}\n",
+   "hint": {
+    "en": "Build `new Set(a)` and `new Set(b)`. The union is `[...new Set([...a, ...b])]`; filter `[...setA]` with `setB.has(x)` for the intersection and `!setB.has(x)` for the difference.",
+    "es": "Construye `new Set(a)` y `new Set(b)`. La unión es `[...new Set([...a, ...b])]`; filtra `[...setA]` con `setB.has(x)` para la intersección y con `!setB.has(x)` para la diferencia."
+   },
+   "tests": [
+    [
+     "setOps([1, 2, 3, 2], [3, 4, 1])",
+     "{\"union\":[1,2,3,4],\"both\":[1,3],\"onlyA\":[2]}"
+    ],
+    [
+     "setOps(['a'], [])",
+     "{\"union\":[\"a\"],\"both\":[],\"onlyA\":[\"a\"]}"
+    ],
+    [
+     "setOps([], [5, 5])",
+     "{\"union\":[5],\"both\":[],\"onlyA\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "options-destructuring",
+   "lang": "js",
+   "title": {
+    "en": "Options with nested defaults",
+    "es": "Opciones con valores por defecto anidados"
+   },
+   "prompt": {
+    "en": "Write `describeServer(options)` that uses parameter destructuring with defaults (and works with no argument at all) to return `\"host:port tls=on\"` or `\"host:port tls=off\"`. Defaults: `host` is `\"localhost\"`, `port` is `80`, and `tls` is an object whose `enabled` defaults to `false`; `tls` itself may be missing.",
+    "es": "Escribe `describeServer(options)` que use desestructuración de parámetros con valores por defecto (y que funcione sin ningún argumento) para devolver `\"host:port tls=on\"` o `\"host:port tls=off\"`. Valores por defecto: `host` es `\"localhost\"`, `port` es `80`, y `tls` es un objeto cuyo `enabled` vale `false` por defecto; `tls` también puede faltar."
+   },
+   "starter": "function describeServer(options) {\n  return `${options.host}:${options.port} tls=${options.tls.enabled ? 'on' : 'off'}`;\n}\n",
+   "solution": "function describeServer({ host = 'localhost', port = 80, tls: { enabled = false } = {} } = {}) {\n  return `${host}:${port} tls=${enabled ? 'on' : 'off'}`;\n}\n",
+   "hint": {
+    "en": "Nest the pattern and give every level a default: `{ host = 'localhost', port = 80, tls: { enabled = false } = {} } = {}`.",
+    "es": "Anida el patrón y dale un valor por defecto a cada nivel: `{ host = 'localhost', port = 80, tls: { enabled = false } = {} } = {}`."
+   },
+   "tests": [
+    [
+     "describeServer()",
+     "\"localhost:80 tls=off\""
+    ],
+    [
+     "describeServer({ port: 443, tls: { enabled: true } })",
+     "\"localhost:443 tls=on\""
+    ],
+    [
+     "describeServer({ host: 'db', tls: {} })",
+     "\"db:80 tls=off\""
+    ],
+    [
+     "describeServer({ host: 'api' })",
+     "\"api:80 tls=off\""
+    ]
+   ]
+  }
+ ],
+ "js-modules-errors": [
+  {
+   "id": "counter-module",
+   "lang": "js",
+   "title": {
+    "en": "A module with private state",
+    "es": "Un módulo con estado privado"
+   },
+   "prompt": {
+    "en": "Write `createCounterModule()` that works like a module: it keeps a private `count` starting at 0 and returns a frozen public interface with exactly two functions, `increment()` (adds 1) and `value()` (returns the count). Code outside must not be able to change the count or replace the functions.",
+    "es": "Escribe `createCounterModule()` que funcione como un módulo: guarda un `count` privado que empieza en 0 y devuelve una interfaz pública congelada con exactamente dos funciones, `increment()` (suma 1) y `value()` (devuelve el conteo). El código de afuera no debe poder cambiar el conteo ni reemplazar las funciones."
+   },
+   "starter": "function createCounterModule() {\n  return {\n    count: 0,\n    increment() { this.count++; },\n    value() { return this.count; },\n  };\n}\n",
+   "solution": "function createCounterModule() {\n  let count = 0;\n  return Object.freeze({\n    increment() { count++; },\n    value() { return count; },\n  });\n}\n",
+   "hint": {
+    "en": "Keep `count` in a local `let` (the closure is the module scope) and return `Object.freeze({ increment, value })` with functions that use it.",
+    "es": "Guarda `count` en un `let` local (el closure es el ámbito del módulo) y devuelve `Object.freeze({ increment, value })` con funciones que lo usen."
+   },
+   "tests": [
+    [
+     "(() => { const m = createCounterModule(); m.increment(); m.increment(); return m.value(); })()",
+     "2"
+    ],
+    [
+     "(() => { const m = createCounterModule(); try { m.count = 99; m.value = () => 99; } catch (e) {} return m.value(); })()",
+     "0"
+    ],
+    [
+     "Object.keys(createCounterModule()).sort()",
+     "[\"increment\",\"value\"]"
+    ],
+    [
+     "(() => { const a = createCounterModule(); const b = createCounterModule(); a.increment(); return [a.value(), b.value(), Object.isFrozen(a)]; })()",
+     "[1,0,true]"
+    ]
+   ]
+  },
+  {
+   "id": "http-error",
+   "lang": "js",
+   "title": {
+    "en": "An error class with status and cause",
+    "es": "Una clase de error con estado y causa"
+   },
+   "prompt": {
+    "en": "Write a class `HttpError` that extends `Error`. Its constructor takes `(status, message, options)`: pass `message` and `options` to `super` (so `{ cause }` works), store `status`, and set `name` to `\"HttpError\"`. Also write `isClientError(err)` that returns `true` only for an `HttpError` with a status from 400 to 499.",
+    "es": "Escribe una clase `HttpError` que extienda `Error`. Su constructor recibe `(status, message, options)`: pasa `message` y `options` a `super` (para que funcione `{ cause }`), guarda `status` y asigna `\"HttpError\"` a `name`. Escribe también `isClientError(err)` que devuelva `true` solo para un `HttpError` con un estado de 400 a 499."
+   },
+   "starter": "class HttpError extends Error {\n  constructor(status, message) {\n    super(message);\n  }\n}\nfunction isClientError(err) {\n  return err.status >= 400;\n}\n",
+   "solution": "class HttpError extends Error {\n  constructor(status, message, options) {\n    super(message, options);\n    this.name = 'HttpError';\n    this.status = status;\n  }\n}\nfunction isClientError(err) {\n  return err instanceof HttpError && err.status >= 400 && err.status < 500;\n}\n",
+   "hint": {
+    "en": "Call `super(message, options)` first, then set `this.name` and `this.status`. In `isClientError`, check `instanceof HttpError` before the range.",
+    "es": "Llama primero a `super(message, options)` y luego asigna `this.name` y `this.status`. En `isClientError`, comprueba `instanceof HttpError` antes del rango."
+   },
+   "tests": [
+    [
+     "(() => { const e = new HttpError(404, 'not found'); return [e.name, e.status, e.message, e instanceof Error]; })()",
+     "[\"HttpError\",404,\"not found\",true]"
+    ],
+    [
+     "new HttpError(502, 'bad gateway', { cause: 'upstream down' }).cause",
+     "\"upstream down\""
+    ],
+    [
+     "[isClientError(new HttpError(404, 'x')), isClientError(new HttpError(500, 'x')), isClientError({ status: 404 })]",
+     "[true,false,false]"
+    ]
+   ]
+  },
+  {
+   "id": "validate-all",
+   "lang": "js",
+   "title": {
+    "en": "Report every problem with AggregateError",
+    "es": "Informa todos los problemas con AggregateError"
+   },
+   "prompt": {
+    "en": "Write `validateAll(value, rules)`. Each rule is `[message, test]`. Run every test on `value`; if all pass return `\"ok\"`, otherwise throw an `AggregateError` whose `errors` are `Error` objects with the messages of the failing rules (in order) and whose message is `\"N rule(s) failed\"`.",
+    "es": "Escribe `validateAll(value, rules)`. Cada regla es `[mensaje, prueba]`. Ejecuta todas las pruebas sobre `value`; si todas pasan devuelve `\"ok\"`, si no, lanza un `AggregateError` cuyos `errors` sean objetos `Error` con los mensajes de las reglas que fallaron (en orden) y cuyo mensaje sea `\"N rule(s) failed\"`."
+   },
+   "starter": "function validateAll(value, rules) {\n  for (const [message, test] of rules) {\n    if (!test(value)) throw new Error(message);\n  }\n  return 'ok';\n}\n",
+   "solution": "function validateAll(value, rules) {\n  const errors = rules.filter(([, test]) => !test(value)).map(([message]) => new Error(message));\n  if (errors.length) throw new AggregateError(errors, `${errors.length} rule(s) failed`);\n  return 'ok';\n}\n",
+   "hint": {
+    "en": "Collect failures first with `filter` and `map` them to `new Error(message)`. Only if the list is not empty, throw `new AggregateError(errors, text)`, where `text` is built from `errors.length` with a template literal.",
+    "es": "Junta primero las fallas con `filter` y conviértelas con `map` en `new Error(message)`. Solo si la lista no está vacía, lanza `new AggregateError(errors, texto)`, donde `texto` se arma a partir de `errors.length` con una plantilla literal."
+   },
+   "tests": [
+    [
+     "(() => { try { validateAll(5, [['positive', (x) => x > 0], ['even', (x) => x % 2 === 0], ['small', (x) => x < 3]]); return 'no error'; } catch (e) { return [e.name, e.message, e.errors.map((x) => x.message)]; } })()",
+     "[\"AggregateError\",\"2 rule(s) failed\",[\"even\",\"small\"]]"
+    ],
+    [
+     "validateAll(2, [['positive', (x) => x > 0], ['even', (x) => x % 2 === 0]])",
+     "\"ok\""
+    ],
+    [
+     "(() => { try { validateAll('', [['required', (s) => s.length > 0]]); } catch (e) { return [e instanceof AggregateError, e.errors[0] instanceof Error]; } })()",
+     "[true,true]"
+    ]
+   ]
+  },
+  {
+   "id": "deep-freeze",
+   "lang": "js",
+   "title": {
+    "en": "Deep freeze",
+    "es": "Congelado profundo"
+   },
+   "prompt": {
+    "en": "Write `deepFreeze(value)` that freezes an object or array and, recursively, every object or array inside it, then returns `value`. Primitives and `null` are returned unchanged.",
+    "es": "Escribe `deepFreeze(value)` que congele un objeto o arreglo y, de forma recursiva, todos los objetos o arreglos que contiene, y luego devuelva `value`. Los primitivos y `null` se devuelven sin cambios."
+   },
+   "starter": "function deepFreeze(value) {\n  return Object.freeze(value);\n}\n",
+   "solution": "function deepFreeze(value) {\n  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {\n    Object.freeze(value);\n    for (const key of Reflect.ownKeys(value)) deepFreeze(value[key]);\n  }\n  return value;\n}\n",
+   "hint": {
+    "en": "Check `value !== null && typeof value === \"object\"`, freeze it, then call `deepFreeze` on every property value (`Object.values` or `Reflect.ownKeys`).",
+    "es": "Comprueba `value !== null && typeof value === \"object\"`, congélalo y luego llama a `deepFreeze` sobre el valor de cada propiedad (`Object.values` o `Reflect.ownKeys`)."
+   },
+   "tests": [
+    [
+     "(() => { const o = deepFreeze({ a: { b: [1, { c: 2 }] } }); return [Object.isFrozen(o), Object.isFrozen(o.a), Object.isFrozen(o.a.b), Object.isFrozen(o.a.b[1])]; })()",
+     "[true,true,true,true]"
+    ],
+    [
+     "deepFreeze(null)",
+     "null"
+    ],
+    [
+     "(() => { const o = deepFreeze({ list: [1] }); try { o.list.push(2); } catch (e) {} return o.list; })()",
+     "[1]"
+    ],
+    [
+     "deepFreeze('text')",
+     "\"text\""
+    ]
+   ]
+  },
+  {
+   "id": "toggle-todo",
+   "lang": "js",
+   "title": {
+    "en": "An immutable update",
+    "es": "Una actualización inmutable"
+   },
+   "prompt": {
+    "en": "Write `toggleTodo(state, id)` where `state` is `{ todos: [{ id, done }, ...] }`. Return a NEW state in which the todo with that `id` has `done` flipped. Do not change the input, and reuse (do not copy) every todo that did not change. If no todo has that id, return the original `state` object.",
+    "es": "Escribe `toggleTodo(state, id)` donde `state` es `{ todos: [{ id, done }, ...] }`. Devuelve un estado NUEVO en el que la tarea con ese `id` tenga `done` invertido. No cambies la entrada y reutiliza (sin copiar) cada tarea que no cambió. Si ninguna tarea tiene ese id, devuelve el objeto `state` original."
+   },
+   "starter": "function toggleTodo(state, id) {\n  const todo = state.todos.find((t) => t.id === id);\n  if (todo) todo.done = !todo.done;\n  return state;\n}\n",
+   "solution": "function toggleTodo(state, id) {\n  if (!state.todos.some((t) => t.id === id)) return state;\n  return {\n    ...state,\n    todos: state.todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),\n  };\n}\n",
+   "hint": {
+    "en": "Use `map` to build a new list where only the matching todo becomes `{ ...t, done: !t.done }` and the others are returned as they are; wrap it in `{ ...state, todos }`.",
+    "es": "Usa `map` para construir una lista nueva donde solo la tarea que coincide se convierta en `{ ...t, done: !t.done }` y las demás se devuelvan tal cual; envuélvela en `{ ...state, todos }`."
+   },
+   "tests": [
+    [
+     "(() => { const s = { todos: [{ id: 1, done: false }, { id: 2, done: false }] }; const n = toggleTodo(s, 2); return [s.todos[1].done, n.todos[1].done, n.todos[0] === s.todos[0], n !== s]; })()",
+     "[false,true,true,true]"
+    ],
+    [
+     "(() => { const s = { filter: 'all', todos: [{ id: 1, done: true }] }; const n = toggleTodo(s, 1); return [n.filter, n.todos[0].done, s.todos[0].done]; })()",
+     "[\"all\",false,true]"
+    ],
+    [
+     "(() => { const s = { todos: [{ id: 1, done: false }] }; return toggleTodo(s, 9) === s; })()",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "deep-equal",
+   "lang": "js",
+   "title": {
+    "en": "A deepEqual for your tests",
+    "es": "Un deepEqual para tus pruebas"
+   },
+   "prompt": {
+    "en": "Write `deepEqual(a, b)` for plain data: primitives are equal with `Object.is` (so `NaN` equals `NaN`); arrays are equal when both are arrays of the same length with deep-equal items; plain objects are equal when they have the same own keys with deep-equal values. An array is never equal to a non-array.",
+    "es": "Escribe `deepEqual(a, b)` para datos simples: los primitivos son iguales con `Object.is` (así `NaN` es igual a `NaN`); los arreglos son iguales cuando ambos son arreglos de la misma longitud con elementos profundamente iguales; los objetos comunes son iguales cuando tienen las mismas claves propias con valores profundamente iguales. Un arreglo nunca es igual a algo que no sea arreglo."
+   },
+   "starter": "function deepEqual(a, b) {\n  return a === b;\n}\n",
+   "solution": "function deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  const ka = Object.keys(a);\n  const kb = Object.keys(b);\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => Object.hasOwn(b, k) && deepEqual(a[k], b[k]));\n}\n",
+   "hint": {
+    "en": "Start with `Object.is(a, b)`. Then return `false` unless both are non-null objects of the same kind (array or not). Finally compare the key counts and recurse on every key.",
+    "es": "Empieza con `Object.is(a, b)`. Luego devuelve `false` salvo que ambos sean objetos no nulos del mismo tipo (arreglo o no). Por último compara la cantidad de claves y aplica recursión en cada clave."
+   },
+   "tests": [
+    [
+     "deepEqual({ a: [1, { b: 2 }] }, { a: [1, { b: 2 }] })",
+     "true"
+    ],
+    [
+     "[deepEqual([1, 2], [1, 2, 3]), deepEqual({ a: 1 }, { a: \"1\" }), deepEqual([1], { 0: 1 })]",
+     "[false,false,false]"
+    ],
+    [
+     "[deepEqual(NaN, NaN), deepEqual(null, {}), deepEqual({ a: undefined }, { b: undefined })]",
+     "[true,false,false]"
+    ]
+   ]
+  }
+ ],
+ "js-functional-patterns": [
+  {
+   "id": "pipe-compose",
+   "lang": "js",
+   "title": {
+    "en": "pipe and compose",
+    "es": "pipe y compose"
+   },
+   "prompt": {
+    "en": "Write `pipe(...fns)` and `compose(...fns)`. Each returns a function of one argument. `pipe` applies the functions left to right, `compose` right to left. With no functions, both return the input unchanged.",
+    "es": "Escribe `pipe(...fns)` y `compose(...fns)`. Cada una devuelve una función de un argumento. `pipe` aplica las funciones de izquierda a derecha y `compose` de derecha a izquierda. Sin funciones, ambas devuelven la entrada sin cambios."
+   },
+   "starter": "function pipe(...fns) {\n  return (x) => fns[0](x);\n}\nfunction compose(...fns) {\n  return pipe(...fns);\n}\n",
+   "solution": "function pipe(...fns) {\n  return (x) => fns.reduce((acc, fn) => fn(acc), x);\n}\nfunction compose(...fns) {\n  return (x) => fns.reduceRight((acc, fn) => fn(acc), x);\n}\n",
+   "hint": {
+    "en": "`pipe` is `fns.reduce((acc, fn) => fn(acc), x)`; `compose` is the same with `reduceRight`. The starting value `x` handles the empty case.",
+    "es": "`pipe` es `fns.reduce((acc, fn) => fn(acc), x)`; `compose` es lo mismo con `reduceRight`. El valor inicial `x` resuelve el caso vacío."
+   },
+   "tests": [
+    [
+     "pipe((x) => x + 1, (x) => x * 2)(3)",
+     "8"
+    ],
+    [
+     "compose((x) => x + 1, (x) => x * 2)(3)",
+     "7"
+    ],
+    [
+     "[pipe()(5), compose()(5)]",
+     "[5,5]"
+    ],
+    [
+     "pipe((s) => s.trim(), (s) => s.toUpperCase(), (s) => s + '!')('  hi ')",
+     "\"HI!\""
+    ]
+   ]
+  },
+  {
+   "id": "curry-generic",
+   "lang": "js",
+   "title": {
+    "en": "A generic curry",
+    "es": "Un curry genérico"
+   },
+   "prompt": {
+    "en": "Write `curry(fn)` that returns a curried version of `fn`: it collects arguments over one or more calls and calls `fn` as soon as it has at least `fn.length` of them. Each partial call must be independent (reusing a partial result must not mix arguments from different calls).",
+    "es": "Escribe `curry(fn)` que devuelva una versión currificada de `fn`: junta argumentos en una o varias llamadas y llama a `fn` en cuanto tiene al menos `fn.length`. Cada llamada parcial debe ser independiente (reutilizar un resultado parcial no debe mezclar argumentos de llamadas distintas)."
+   },
+   "starter": "function curry(fn) {\n  return (a) => (b) => fn(a, b);\n}\n",
+   "solution": "function curry(fn) {\n  return function curried(...args) {\n    return args.length >= fn.length ? fn(...args) : (...more) => curried(...args, ...more);\n  };\n}\n",
+   "hint": {
+    "en": "Return a named function `curried(...args)`. If `args.length >= fn.length`, call `fn(...args)`; otherwise return `(...more) => curried(...args, ...more)`. Never store arguments in a shared array.",
+    "es": "Devuelve una función con nombre `curried(...args)`. Si `args.length >= fn.length`, llama a `fn(...args)`; si no, devuelve `(...more) => curried(...args, ...more)`. Nunca guardes los argumentos en un arreglo compartido."
+   },
+   "tests": [
+    [
+     "(() => { const v = curry((l, w, h) => l * w * h); return [v(2)(3)(4), v(2, 3)(4), v(2)(3, 4), v(2, 3, 4)]; })()",
+     "[24,24,24,24]"
+    ],
+    [
+     "(() => { const add = curry((a, b, c) => a + b + c); const add1 = add(1); return [add1(2)(3), add1(10)(20)]; })()",
+     "[6,31]"
+    ],
+    [
+     "curry((greeting, name) => greeting + ', ' + name)('Hi')('Ana')",
+     "\"Hi, Ana\""
+    ]
+   ]
+  },
+  {
+   "id": "memoize-args",
+   "lang": "js",
+   "title": {
+    "en": "Memoize with every argument",
+    "es": "Memoizar con todos los argumentos"
+   },
+   "prompt": {
+    "en": "Write `memoize(fn)` that caches results by ALL arguments (use `JSON.stringify(args)` as the key, inside a `Map`). Repeated calls with the same arguments must not call `fn` again; calls with different arguments must.",
+    "es": "Escribe `memoize(fn)` que guarde los resultados según TODOS los argumentos (usa `JSON.stringify(args)` como clave, dentro de un `Map`). Las llamadas repetidas con los mismos argumentos no deben volver a llamar a `fn`; las llamadas con argumentos distintos sí."
+   },
+   "starter": "function memoize(fn) {\n  const cache = new Map();\n  return (first, ...rest) => {\n    if (!cache.has(first)) cache.set(first, fn(first, ...rest));\n    return cache.get(first);\n  };\n}\n",
+   "solution": "function memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (!cache.has(key)) cache.set(key, fn(...args));\n    return cache.get(key);\n  };\n}\n",
+   "hint": {
+    "en": "Collect every argument with `(...args)`, compute `const key = JSON.stringify(args)`, and use `cache.has(key)` before calling `fn(...args)`.",
+    "es": "Junta todos los argumentos con `(...args)`, calcula `const key = JSON.stringify(args)` y usa `cache.has(key)` antes de llamar a `fn(...args)`."
+   },
+   "tests": [
+    [
+     "(() => { let calls = 0; const sq = memoize((n) => { calls++; return n * n; }); return [sq(3), sq(3), sq(4), calls]; })()",
+     "[9,9,16,2]"
+    ],
+    [
+     "(() => { let calls = 0; const add = memoize((a, b) => { calls++; return a + b; }); return [add(1, 2), add(1, 3), add(1, 2), calls]; })()",
+     "[3,4,3,2]"
+    ],
+    [
+     "(() => { let calls = 0; const f = memoize(() => { calls++; return 0; }); f(); f(); return calls; })()",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "debounce-times",
+   "lang": "js",
+   "title": {
+    "en": "When does debounce fire?",
+    "es": "¿Cuándo se dispara debounce?"
+   },
+   "prompt": {
+    "en": "A debounced function waits `wait` ms after each call and runs only if no new call arrives during that time. Write `debounceTimes(calls, wait)` that takes the sorted call times (ms) and returns the times at which the function actually runs.",
+    "es": "Una función con debounce espera `wait` ms después de cada llamada y se ejecuta solo si no llega una llamada nueva en ese tiempo. Escribe `debounceTimes(calls, wait)` que reciba los momentos de las llamadas (en ms, ordenados) y devuelva los momentos en que la función realmente se ejecuta."
+   },
+   "starter": "function debounceTimes(calls, wait) {\n  return calls.map((t) => t + wait);\n}\n",
+   "solution": "function debounceTimes(calls, wait) {\n  const runs = [];\n  for (let i = 0; i < calls.length; i++) {\n    const fire = calls[i] + wait;\n    if (i === calls.length - 1 || calls[i + 1] >= fire) runs.push(fire);\n  }\n  return runs;\n}\n",
+   "hint": {
+    "en": "A call at time `t` fires at `t + wait` unless the next call comes before that moment. Compare each call with the next one; the last call always fires.",
+    "es": "Una llamada en el momento `t` se dispara en `t + wait`, salvo que la siguiente llamada llegue antes de ese momento. Compara cada llamada con la siguiente; la última siempre se dispara."
+   },
+   "tests": [
+    [
+     "debounceTimes([0, 50, 100, 400], 200)",
+     "[300,600]"
+    ],
+    [
+     "debounceTimes([0, 300, 600], 200)",
+     "[200,500,800]"
+    ],
+    [
+     "debounceTimes([], 100)",
+     "[]"
+    ],
+    [
+     "debounceTimes([0, 100, 200, 300], 100)",
+     "[100,200,300,400]"
+    ]
+   ]
+  },
+  {
+   "id": "throttle-times",
+   "lang": "js",
+   "title": {
+    "en": "When does throttle fire?",
+    "es": "¿Cuándo se dispara throttle?"
+   },
+   "prompt": {
+    "en": "A leading-edge throttle runs immediately on a call if at least `wait` ms have passed since the last time it ran (or it has never run), and ignores the call otherwise. Write `throttleTimes(calls, wait)` that takes sorted call times and returns the times at which the function runs.",
+    "es": "Un throttle de flanco inicial se ejecuta de inmediato en una llamada si pasaron al menos `wait` ms desde la última vez que se ejecutó (o si nunca se ejecutó), y en otro caso ignora la llamada. Escribe `throttleTimes(calls, wait)` que reciba los momentos de las llamadas ordenados y devuelva los momentos en que la función se ejecuta."
+   },
+   "starter": "function throttleTimes(calls, wait) {\n  return calls.filter((t, i) => i % 2 === 0);\n}\n",
+   "solution": "function throttleTimes(calls, wait) {\n  const runs = [];\n  let last = -Infinity;\n  for (const t of calls) {\n    if (t - last >= wait) {\n      runs.push(t);\n      last = t;\n    }\n  }\n  return runs;\n}\n",
+   "hint": {
+    "en": "Keep `last = -Infinity`. For each call time `t`, run it (push `t` and set `last = t`) only if `t - last >= wait`.",
+    "es": "Guarda `last = -Infinity`. Para cada momento `t`, ejecútalo (agrega `t` y asigna `last = t`) solo si `t - last >= wait`."
+   },
+   "tests": [
+    [
+     "throttleTimes([0, 50, 250, 300, 460], 200)",
+     "[0,250,460]"
+    ],
+    [
+     "throttleTimes([10, 20, 30], 5)",
+     "[10,20,30]"
+    ],
+    [
+     "throttleTimes([0, 199, 200, 399, 400], 200)",
+     "[0,200,400]"
+    ],
+    [
+     "throttleTimes([], 100)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "queue-finish",
+   "lang": "js",
+   "title": {
+    "en": "Finish time of a limited queue",
+    "es": "Tiempo final de una cola limitada"
+   },
+   "prompt": {
+    "en": "Jobs with the given durations (ms) go through a queue that runs at most `limit` at once. Jobs start in list order, each as soon as a slot is free (all slots are free at time 0). Write `queueFinish(durations, limit)` that returns the time when the last job finishes (0 for no jobs).",
+    "es": "Trabajos con las duraciones dadas (ms) pasan por una cola que ejecuta como máximo `limit` a la vez. Los trabajos arrancan en el orden de la lista, cada uno en cuanto hay un lugar libre (todos los lugares están libres en el momento 0). Escribe `queueFinish(durations, limit)` que devuelva el momento en que termina el último trabajo (0 si no hay trabajos)."
+   },
+   "starter": "function queueFinish(durations, limit) {\n  return Math.max(0, ...durations);\n}\n",
+   "solution": "function queueFinish(durations, limit) {\n  const slots = Array(limit).fill(0);\n  for (const d of durations) {\n    let i = 0;\n    for (let k = 1; k < slots.length; k++) if (slots[k] < slots[i]) i = k;\n    slots[i] += d;\n  }\n  return Math.max(0, ...slots);\n}\n",
+   "hint": {
+    "en": "Keep an array with the time each slot becomes free, all 0 at first. For each job, pick the slot that frees up earliest, add the duration to it, and at the end return the largest value.",
+    "es": "Guarda un arreglo con el momento en que se libera cada lugar, todos en 0 al principio. Para cada trabajo, elige el lugar que se libera antes, súmale la duración y al final devuelve el valor más grande."
+   },
+   "tests": [
+    [
+     "queueFinish([50, 10, 10, 10], 2)",
+     "50"
+    ],
+    [
+     "queueFinish([30, 10, 10, 10], 1)",
+     "60"
+    ],
+    [
+     "queueFinish([20, 20, 20, 20], 2)",
+     "40"
+    ],
+    [
+     "queueFinish([], 3)",
+     "0"
     ]
    ]
   }

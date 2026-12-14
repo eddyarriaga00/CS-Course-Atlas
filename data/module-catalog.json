@@ -180,6 +180,10 @@
   "js-data",
   "js-functions-scope",
   "js-async",
+  "js-objects-prototypes",
+  "js-iterators-generators",
+  "js-modules-errors",
+  "js-functional-patterns",
   "da-loading",
   "da-cleaning",
   "da-summarising",
@@ -677,7 +681,11 @@
   "ai-data-evaluation": "ai",
   "ai-search-games": "ai",
   "ai-vision-generative": "ai",
-  "ai-using-llms-responsibly": "ai"
+  "ai-using-llms-responsibly": "ai",
+  "js-objects-prototypes": "javascript",
+  "js-iterators-generators": "javascript",
+  "js-modules-errors": "javascript",
+  "js-functional-patterns": "javascript"
  },
  "modules": [
   {
@@ -2764,6 +2772,74 @@
    "es": {
     "title": "JavaScript asíncrono",
     "description": "Cómo un solo hilo atiende muchas esperas a la vez: la pila de llamadas, la cola de tareas y la cola de microtareas del ciclo de eventos, los callbacks y temporizadores, las promesas y sus cadenas, async/await con try/catch, y el trabajo en paralelo con Promise.all, allSettled, race y any."
+   }
+  },
+  {
+   "id": "js-objects-prototypes",
+   "title": "Objects, Prototypes and Classes in Depth",
+   "description": "What objects really are under the class syntax: property descriptors and accessors, the prototype chain and how lookup walks it, classes with private and static members, static blocks and brand checks, the four rules that decide `this` and their priority, and sharing behaviour with mixins, composition and delegation instead of deep inheritance.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Property Descriptors",
+    "The Prototype Chain",
+    "Classes in Depth",
+    "this Binding Rules",
+    "Composition and Mixins"
+   ],
+   "es": {
+    "title": "Objetos, prototipos y clases a fondo",
+    "description": "Qué son realmente los objetos debajo de la sintaxis de clases: descriptores de propiedad y accesores, la cadena de prototipos y cómo la recorre la búsqueda, clases con miembros privados y estáticos, bloques estáticos y verificación de marca, las cuatro reglas que deciden `this` y su prioridad, y cómo compartir comportamiento con mixins, composición y delegación en lugar de herencia profunda."
+   }
+  },
+  {
+   "id": "js-iterators-generators",
+   "title": "Iterators, Generators and Collections",
+   "description": "The protocols behind `for...of`, spread and destructuring: symbols and the well-known symbols that hook objects into the language, iterators and iterables written by hand, generators for lazy and infinite sequences with `yield*` and two-way `next`, Map, Set, WeakMap and WeakSet and when each beats a plain object, and destructuring and spread in depth.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Symbols",
+    "The Iteration Protocol",
+    "Generators",
+    "Map, Set and Weak Collections",
+    "Destructuring and Spread in Depth"
+   ],
+   "es": {
+    "title": "Iteradores, generadores y colecciones",
+    "description": "Los protocolos detrás de `for...of`, spread y la desestructuración: los símbolos y los símbolos conocidos que conectan los objetos con el lenguaje, iteradores e iterables escritos a mano, generadores para secuencias perezosas e infinitas con `yield*` y `next` en ambos sentidos, Map, Set, WeakMap y WeakSet y cuándo cada uno supera a un objeto común, y la desestructuración y spread a fondo."
+   }
+  },
+  {
+   "id": "js-modules-errors",
+   "title": "Modules, Errors and Defensive Code",
+   "description": "Writing JavaScript that holds up in a real codebase: how ES modules load, cache and share live bindings (including cycles and dynamic import), error-handling patterns with error hierarchies, causes, AggregateError and Result objects, immutability with freeze, structured cloning and non-mutating array methods, what strict mode changes, and testing with plain asserts and a tiny test runner.",
+   "difficulty": "intermediate",
+   "topics": [
+    "ES Modules",
+    "Error Handling Patterns",
+    "Immutability",
+    "Strict Mode",
+    "Testing with Plain Asserts"
+   ],
+   "es": {
+    "title": "Módulos, errores y código defensivo",
+    "description": "Escribir JavaScript que resista en un proyecto real: cómo los módulos ES se cargan, se guardan en caché y comparten enlaces vivos (incluidos los ciclos y la importación dinámica), patrones de manejo de errores con jerarquías de errores, causas, AggregateError y objetos Result, inmutabilidad con freeze, clonado estructurado y métodos de arreglo que no mutan, qué cambia el modo estricto, y pruebas con aserciones simples y un pequeño ejecutor de pruebas."
+   }
+  },
+  {
+   "id": "js-functional-patterns",
+   "title": "Functional Patterns and the Event Loop in Practice",
+   "description": "Putting functions to work: higher-order functions and decorators, currying, partial application and composition with pipe, memoization with Map, WeakMap, LRU eviction and promise caching, the exact order of microtasks and macrotasks tick by tick, and debounce, throttle and concurrency-limited task queues, ending with a search-as-you-type project built from these pieces.",
+   "difficulty": "advanced",
+   "topics": [
+    "Higher-Order Functions",
+    "Currying and Composition",
+    "Memoization",
+    "Microtasks and Macrotasks",
+    "Debounce, Throttle and Task Queues"
+   ],
+   "es": {
+    "title": "Patrones funcionales y el ciclo de eventos en la práctica",
+    "description": "Poner las funciones a trabajar: funciones de orden superior y decoradores, currificación, aplicación parcial y composición con pipe, memoización con Map, WeakMap, desalojo LRU y caché de promesas, el orden exacto de microtareas y macrotareas paso a paso, y debounce, throttle y colas de tareas con límite de concurrencia, terminando con un proyecto de búsqueda mientras se escribe construido con estas piezas."
    }
   },
   {

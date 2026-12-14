@@ -297,7 +297,7 @@ const ROUTE_PAGES = [
         route: '/javascript',
         filename: 'javascript.html',
         title: 'JavaScript in Depth | CS Course Atlas',
-        description: 'Learn the JavaScript language itself, run with Node: types and equality, arrays, objects and JSON, scope and closures, this and classes, and asynchronous code with the event loop, promises and async/await.',
+        description: 'Learn the JavaScript language itself, run with Node: types and equality, arrays, objects and JSON, scope and closures, this and classes, the event loop with promises and async/await, property descriptors, prototypes and mixins, symbols, iterators, generators, Map and Set, ES modules, error handling, immutability, strict mode, testing, currying, memoization, debounce and task queues.',
         heading: 'JavaScript in Depth',
         lead: 'The language behind the web, from values to async/await.',
         moduleCategory: 'javascript'
