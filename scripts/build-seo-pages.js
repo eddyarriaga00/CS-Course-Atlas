@@ -324,7 +324,7 @@ const ROUTE_PAGES = [
         route: '/cpp',
         filename: 'cpp.html',
         title: 'C++ | CS Course Atlas',
-        description: 'Learn modern C++ after C: iostream and std::string, references, overloading, classes and virtual functions, RAII, unique_ptr and shared_ptr, move semantics, std::vector, std::map, algorithms, lambdas and templates.',
+        description: 'Learn modern C++ after C: std::string and references, classes and virtual functions, RAII and smart pointers, the standard library, templates and C++20 concepts, move semantics, lambdas, optional and variant, ranges, iterator categories and algorithms, comparators, error handling without exceptions and program design.',
         heading: 'C++',
         lead: 'Modern C++, from C to the standard library.',
         moduleCategory: 'cpp'

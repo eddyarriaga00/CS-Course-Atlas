@@ -104,7 +104,8 @@ async function runProgram(language, source, workDir) {
         const file = path.join(workDir, 'main.cpp');
         const binary = path.join(workDir, 'main');
         fs.writeFileSync(file, source);
-        const compiled = await run('g++', ['-std=c++17', '-O1', '-Wall', '-o', binary, file], { cwd: workDir });
+        // C++20: the same standard as the browser Playground (clang/WASM) and verify_challenges.js.
+        const compiled = await run('g++', ['-std=c++20', '-O1', '-Wall', '-o', binary, file], { cwd: workDir });
         if (compiled.code !== 0) return { ...compiled, phase: 'compile' };
         return run(binary, [], { cwd: workDir });
     }

@@ -204,6 +204,10 @@
   "cpp-classes",
   "cpp-memory",
   "cpp-stl",
+  "cpp-templates",
+  "cpp-modern-features",
+  "cpp-stl-algorithms",
+  "cpp-error-design",
   "be-http",
   "be-rest",
   "be-data-auth",
@@ -701,7 +705,11 @@
   "c-dynamic-memory": "c",
   "c-data-structures": "c",
   "c-preprocessor-build": "c",
-  "c-bits-and-io": "c"
+  "c-bits-and-io": "c",
+  "cpp-templates": "cpp",
+  "cpp-modern-features": "cpp",
+  "cpp-stl-algorithms": "cpp",
+  "cpp-error-design": "cpp"
  },
  "modules": [
   {
@@ -3196,6 +3204,74 @@
    "es": {
     "title": "La biblioteca estándar",
     "description": "Las herramientas que hacen productivo a C++: std::vector y cómo crece, los contenedores ordenados std::map y std::set, los iteradores y la biblioteca <algorithm> (sort, find_if, count_if, accumulate, transform), las lambdas con capturas por valor y por referencia, y las plantillas de funciones y de clases que permiten que un mismo código sirva para muchos tipos."
+   }
+  },
+  {
+   "id": "cpp-templates",
+   "title": "Templates and Generic Programming",
+   "description": "Generic C++ the way the standard library is written: how template argument deduction really works, class templates with full and partial specialisation, C++20 concepts that state requirements and select overloads, variadic templates with fold expressions, and a growable container of your own that works with range-for and the standard algorithms.",
+   "difficulty": "advanced",
+   "topics": [
+    "Function Templates and Type Deduction",
+    "Class Templates and Specialization",
+    "Concepts and Constraints",
+    "Variadic Templates and Fold Expressions",
+    "Building a Generic Container"
+   ],
+   "es": {
+    "title": "Plantillas y programación genérica",
+    "description": "C++ genérico como está escrita la biblioteca estándar: cómo funciona de verdad la deducción de argumentos de plantilla, plantillas de clase con especialización total y parcial, conceptos de C++20 que expresan requisitos y eligen sobrecargas, plantillas variádicas con expresiones de plegado, y un contenedor creciente propio que funciona con el for de rango y con los algoritmos estándar."
+   }
+  },
+  {
+   "id": "cpp-modern-features",
+   "title": "Modern C++ Features",
+   "description": "The features that make C++17 and C++20 code look different from older C++: value categories, perfect forwarding and the rule of 0/3/5 in depth, lambdas with init captures and generic parameters, std::optional, std::variant and std::any, structured bindings with constexpr and consteval, and lazy ranges and views.",
+   "difficulty": "advanced",
+   "topics": [
+    "Move Semantics and the Rule of Five",
+    "Lambdas in Depth",
+    "optional, variant and any",
+    "Structured Bindings and constexpr",
+    "Ranges and Views"
+   ],
+   "es": {
+    "title": "Características de C++ moderno",
+    "description": "Las características que hacen que el código de C++17 y C++20 se vea distinto del C++ antiguo: categorías de valor, reenvío perfecto y la regla de 0/3/5 a fondo, lambdas con capturas inicializadas y parámetros genéricos, std::optional, std::variant y std::any, enlaces estructurados con constexpr y consteval, y rangos y vistas perezosas."
+   }
+  },
+  {
+   "id": "cpp-stl-algorithms",
+   "title": "STL Algorithms and Containers in Depth",
+   "description": "Using the standard library like an expert: the iterator categories and what each algorithm demands, a tour of <algorithm> and <numeric> that replaces hand-written loops, comparators that respect strict weak ordering, the complexity guarantees the standard makes and how to observe them, and how to choose the right container for an access pattern.",
+   "difficulty": "advanced",
+   "topics": [
+    "Iterator Categories",
+    "The Algorithms Library",
+    "Comparators and Strict Weak Ordering",
+    "Complexity Guarantees",
+    "Choosing the Right Container"
+   ],
+   "es": {
+    "title": "Algoritmos y contenedores de la STL a fondo",
+    "description": "Usar la biblioteca estándar como un experto: las categorías de iteradores y lo que exige cada algoritmo, un recorrido por <algorithm> y <numeric> que reemplaza los ciclos escritos a mano, comparadores que respetan el orden débil estricto, las garantías de complejidad que da el estándar y cómo observarlas, y cómo elegir el contenedor adecuado para cada patrón de acceso."
+   }
+  },
+  {
+   "id": "cpp-error-design",
+   "title": "Error Handling and Program Design",
+   "description": "Designing C++ programs that fail safely and read well: RAII patterns for any resource (scope guards, custom deleters, commit-or-rollback), error-handling strategies from error codes to optional and Result types (what C++23 std::expected standardises) with exceptions explained, operator overloading that behaves like the built-in types, inheritance versus composition, and a library-loans project that combines them.",
+   "difficulty": "advanced",
+   "topics": [
+    "RAII Patterns",
+    "Error Handling Strategies",
+    "Operator Overloading Done Right",
+    "Inheritance vs Composition",
+    "Project: A Library Loans System"
+   ],
+   "es": {
+    "title": "Manejo de errores y diseño de programas",
+    "description": "Diseñar programas en C++ que fallan de forma segura y se leen bien: patrones RAII para cualquier recurso (guardas de alcance, eliminadores personalizados, confirmar o revertir), estrategias de manejo de errores desde códigos de error hasta optional y tipos Result (lo que estandariza std::expected de C++23) con las excepciones explicadas, sobrecarga de operadores que se comporta como los tipos integrados, herencia frente a composición, y un proyecto de préstamos de biblioteca que lo combina todo."
    }
   },
   {

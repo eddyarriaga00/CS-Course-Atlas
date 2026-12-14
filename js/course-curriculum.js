@@ -976,6 +976,28 @@ window.COURSE_CURRICULUM = {
           "cpp-memory",
           "cpp-stl"
         ]
+      },
+      {
+        "id": "cpp-generic",
+        "title": {
+          "en": "Generic and Modern C++",
+          "es": "C++ genérico y moderno"
+        },
+        "modules": [
+          "cpp-templates",
+          "cpp-modern-features"
+        ]
+      },
+      {
+        "id": "cpp-craft",
+        "title": {
+          "en": "Algorithms and Program Design",
+          "es": "Algoritmos y diseño de programas"
+        },
+        "modules": [
+          "cpp-stl-algorithms",
+          "cpp-error-design"
+        ]
       }
     ],
     "backend": [
@@ -48044,25 +48066,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: rewrite a C program of yours that uses `printf` and `char name[50]` with `std::cout` and `std::string`, and delete every `strcpy` and buffer size.",
           "Write `void normalise(std::string& s)` that trims spaces at both ends and lowercases the text in place, and `std::string initials(const std::string& full)` that returns \"A.T.\" for \"Ana Torres\".",
           "Write overloads `std::string pad(int n, int width = 5)` and `std::string pad(const std::string& s, int width = 5)` that right-align their argument, and test both with and without the width.",
-          "Challenge: put your functions in a `namespace text`, write a `main` that reads nothing and processes a hard-coded vector of names with range-for loops, and make every parameter that is not modified a `const&`."
+          "Challenge: put your functions in a `namespace text`, write a `main` that reads nothing and processes a hard-coded vector of names with range-for loops, and make every parameter that is not modified a `const&`.",
+          "Write `std::string repeat(const std::string& s, int times = 2, const std::string& sep = \"\")` and an overload `std::string repeat(char c, int times = 2)`, put both in `namespace text`, and call them from `main` with every combination of defaults. Predict which overload each call picks before running it."
         ],
         "es": [
           "Calentamiento: reescribe un programa tuyo de C que use `printf` y `char name[50]` con `std::cout` y `std::string`, y borra cada `strcpy` y cada tamaño de búfer.",
           "Escribe `void normalise(std::string& s)` que quite los espacios de ambos extremos y pase el texto a minúsculas en el mismo lugar, y `std::string initials(const std::string& full)` que devuelva \"A.T.\" para \"Ana Torres\".",
           "Escribe las sobrecargas `std::string pad(int n, int width = 5)` y `std::string pad(const std::string& s, int width = 5)` que alineen su argumento a la derecha, y pruébalas con y sin el ancho.",
-          "Reto: pon tus funciones en un `namespace text`, escribe un `main` que no lea nada y procese un vector fijo de nombres con ciclos for de rango, y haz que cada parámetro que no se modifica sea `const&`."
+          "Reto: pon tus funciones en un `namespace text`, escribe un `main` que no lea nada y procese un vector fijo de nombres con ciclos for de rango, y haz que cada parámetro que no se modifica sea `const&`.",
+          "Escribe `std::string repeat(const std::string& s, int times = 2, const std::string& sep = \"\")` y una sobrecarga `std::string repeat(char c, int times = 2)`, ponlas en `namespace text` y llámalas desde `main` con todas las combinaciones de valores por defecto. Predice qué sobrecarga elige cada llamada antes de ejecutarla."
         ]
       },
       "selfCheck": {
         "en": [
           "After `int a = 1; int& r = a; int b = 2; r = b; b = 3;`, what are `a`, `b` and `r`, and why?",
           "Why does `for (auto s : names) s += \"!\";` leave `names` unchanged, and what single change fixes it?",
-          "When would you choose a pointer parameter over a reference parameter in C++?"
+          "When would you choose a pointer parameter over a reference parameter in C++?",
+          "Inside a function that declares a local `int value`, how do you refer to a global `value`, to `a::value` in a namespace, and why is `using namespace std;` discouraged in headers?"
         ],
         "es": [
           "Después de `int a = 1; int& r = a; int b = 2; r = b; b = 3;`, ¿cuánto valen `a`, `b` y `r`, y por qué?",
           "¿Por qué `for (auto s : names) s += \"!\";` deja `names` sin cambios, y qué único cambio lo arregla?",
-          "¿Cuándo elegirías un parámetro puntero en lugar de un parámetro referencia en C++?"
+          "¿Cuándo elegirías un parámetro puntero en lugar de un parámetro referencia en C++?",
+          "Dentro de una función que declara un `int value` local, ¿cómo te refieres a un `value` global, a `a::value` dentro de un espacio de nombres, y por qué se desaconseja `using namespace std;` en los encabezados?"
         ]
       },
       "definitions": [
@@ -48144,7 +48170,7 @@ window.COURSE_CURRICULUM = {
             "en": "C++ Core Guidelines: Functions (parameter passing)",
             "es": "C++ Core Guidelines: Funciones (paso de parámetros, en inglés)"
           },
-          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-functions"
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-functions"
         }
       ],
       "quiz": [
@@ -48297,6 +48323,56 @@ window.COURSE_CURRICULUM = {
             "en": "Through a `const` reference you may only call member functions that promise not to modify the object, the ones marked `const` after the parameter list.",
             "es": "A través de una referencia `const` solo puedes llamar funciones miembro que prometen no modificar el objeto, las marcadas `const` después de la lista de parámetros."
           }
+        },
+        {
+          "question": {
+            "en": "Which function declaration does NOT compile?",
+            "es": "¿Cuál declaración de función NO compila?"
+          },
+          "options": {
+            "en": [
+              "`void f(int a, int b = 2, int c = 3);`",
+              "`void g(int a = 1, int b);`",
+              "`void h(int a = 1);`",
+              "`void k(int a, int b = 0);`"
+            ],
+            "es": [
+              "`void f(int a, int b = 2, int c = 3);`",
+              "`void g(int a = 1, int b);`",
+              "`void h(int a = 1);`",
+              "`void k(int a, int b = 0);`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Default arguments must come at the end of the parameter list: once a parameter has a default, every parameter after it needs one too.",
+            "es": "Los argumentos por defecto deben ir al final de la lista de parámetros: en cuanto un parámetro tiene valor por defecto, todos los que le siguen también necesitan uno."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `const auto& x = v[0];` give you for a `std::vector<std::string> v`?",
+            "es": "¿Qué te da `const auto& x = v[0];` para un `std::vector<std::string> v`?"
+          },
+          "options": {
+            "en": [
+              "A copy of the first string",
+              "A read-only reference to the first string, with no copy",
+              "A pointer to the first string",
+              "A compile error, because `auto` cannot be a reference"
+            ],
+            "es": [
+              "Una copia de la primera cadena",
+              "Una referencia de solo lectura a la primera cadena, sin copia",
+              "Un puntero a la primera cadena",
+              "Un error de compilación, porque `auto` no puede ser referencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`auto` deduces `std::string`, and `const ... &` makes `x` a read-only alias of `v[0]`. Plain `auto x = v[0];` would copy the string.",
+            "es": "`auto` deduce `std::string`, y `const ... &` hace que `x` sea un alias de solo lectura de `v[0]`. Un simple `auto x = v[0];` copiaría la cadena."
+          }
         }
       ]
     },
@@ -48370,25 +48446,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a `class Temperature` with a private `double celsius_`, a constructor, `celsius()` and `fahrenheit()` getters, and a `set_celsius` that rejects values below -273.15.",
           "Write a `Vec2` value type with `+`, `-`, `*` by a number, `==` and `operator<<`, and use it to move a point along a path in a loop.",
           "Model a library: an abstract `Item` with `virtual int loan_days() const = 0` and `virtual std::string label() const`, and `Book` and `Dvd` that override them. Print a list of items through `const Item&`.",
-          "Challenge: extend the bank in the main example with a `Business` account that charges a fee per withdrawal. Add it without changing any existing class, and confirm the month-end loop handles it automatically."
+          "Challenge: extend the bank in the main example with a `Business` account that charges a fee per withdrawal. Add it without changing any existing class, and confirm the month-end loop handles it automatically.",
+          "Add a `static int count_` and a `static int count()` to a class of your own that is incremented in every constructor (including the copy constructor) and decremented in the destructor. Create objects in nested blocks, in a vector and by copying, and print the count after each step."
         ],
         "es": [
           "Calentamiento: escribe una `class Temperature` con un `double celsius_` privado, un constructor, getters `celsius()` y `fahrenheit()`, y un `set_celsius` que rechace valores menores que -273.15.",
           "Escribe un tipo de valor `Vec2` con `+`, `-`, `*` por un número, `==` y `operator<<`, y úsalo para mover un punto por un camino dentro de un ciclo.",
           "Modela una biblioteca: un `Item` abstracto con `virtual int loan_days() const = 0` y `virtual std::string label() const`, y `Book` y `Dvd` que los sobrescriban. Imprime una lista de artículos a través de `const Item&`.",
-          "Reto: extiende el banco del ejemplo principal con una cuenta `Business` que cobre una comisión por retiro. Agrégala sin cambiar ninguna clase existente y confirma que el ciclo de fin de mes la maneja automáticamente."
+          "Reto: extiende el banco del ejemplo principal con una cuenta `Business` que cobre una comisión por retiro. Agrégala sin cambiar ninguna clase existente y confirma que el ciclo de fin de mes la maneja automáticamente.",
+          "Agrega un `static int count_` y un `static int count()` a una clase propia, que se incremente en cada constructor (incluido el de copia) y se decremente en el destructor. Crea objetos en bloques anidados, en un vector y por copia, e imprime la cuenta después de cada paso."
         ]
       },
       "selfCheck": {
         "en": [
           "Why must a `const int` member or a reference member be set in the member initialiser list rather than in the constructor body?",
           "What is a class invariant, and how do `private` data and a validating setter protect it?",
-          "Given `Shape* s = new Rect(2, 3);`, what decides whether `s->area()` runs `Shape::area` or `Rect::area`, and what goes wrong at `delete s;` if `~Shape` is not virtual?"
+          "Given `Shape* s = new Rect(2, 3);`, what decides whether `s->area()` runs `Shape::area` or `Rect::area`, and what goes wrong at `delete s;` if `~Shape` is not virtual?",
+          "In a class `Car : Base` where both have members, in what order are the base, the members and the constructor bodies run when a `Car` is created, and in what order are they destroyed?"
         ],
         "es": [
           "¿Por qué un miembro `const int` o un miembro referencia se debe asignar en la lista de inicialización y no en el cuerpo del constructor?",
           "¿Qué es una invariante de clase, y cómo la protegen los datos `private` y un setter que valida?",
-          "Dado `Shape* s = new Rect(2, 3);`, ¿qué decide si `s->area()` ejecuta `Shape::area` o `Rect::area`, y qué falla en `delete s;` si `~Shape` no es virtual?"
+          "Dado `Shape* s = new Rect(2, 3);`, ¿qué decide si `s->area()` ejecuta `Shape::area` o `Rect::area`, y qué falla en `delete s;` si `~Shape` no es virtual?",
+          "En una clase `Car : Base` donde ambas tienen miembros, ¿en qué orden se ejecutan la base, los miembros y los cuerpos de los constructores cuando se crea un `Car`, y en qué orden se destruyen?"
         ]
       },
       "definitions": [
@@ -48623,6 +48703,56 @@ window.COURSE_CURRICULUM = {
             "en": "A pure virtual function makes the class abstract: it describes an interface that derived classes must complete. You can still have pointers and references to it.",
             "es": "Una función virtual pura hace abstracta a la clase: describe una interfaz que las clases derivadas deben completar. Aun así puedes tener punteros y referencias a ella."
           }
+        },
+        {
+          "question": {
+            "en": "A class has `static int created;`. How many copies of `created` exist when the program has 50 objects of that class?",
+            "es": "Una clase tiene `static int created;`. ¿Cuántas copias de `created` existen cuando el programa tiene 50 objetos de esa clase?"
+          },
+          "options": {
+            "en": [
+              "50, one per object",
+              "One, shared by the class",
+              "None until the first object is created",
+              "Two: one for const objects and one for the others"
+            ],
+            "es": [
+              "50, una por objeto",
+              "Una, compartida por la clase",
+              "Ninguna hasta que se crea el primer objeto",
+              "Dos: una para los objetos const y otra para los demás"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A static data member belongs to the class, not to any object. Since C++17 it can be defined in the class with `static inline int created = 0;`.",
+            "es": "Un miembro de datos estático pertenece a la clase, no a ningún objeto. Desde C++17 se puede definir dentro de la clase con `static inline int created = 0;`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `explicit` on a one-argument constructor `explicit Meters(double m);` prevent?",
+            "es": "¿Qué impide `explicit` en un constructor de un argumento `explicit Meters(double m);`?"
+          },
+          "options": {
+            "en": [
+              "Creating `Meters` objects at all",
+              "Implicit conversions such as `Meters d = 5.0;` or passing `5.0` where a `Meters` is expected",
+              "Copying `Meters` objects",
+              "Calling the constructor with an `int`"
+            ],
+            "es": [
+              "Crear objetos `Meters` en absoluto",
+              "Conversiones implícitas como `Meters d = 5.0;` o pasar `5.0` donde se espera un `Meters`",
+              "Copiar objetos `Meters`",
+              "Llamar al constructor con un `int`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without `explicit`, a single-argument constructor doubles as an implicit conversion. With it you must write `Meters(5.0)` or `Meters{5.0}`, which avoids accidental unit mix-ups.",
+            "es": "Sin `explicit`, un constructor de un solo argumento también sirve como conversión implícita. Con él debes escribir `Meters(5.0)` o `Meters{5.0}`, lo que evita confusiones accidentales de unidades."
+          }
         }
       ]
     },
@@ -48696,13 +48826,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add a constructor and destructor that print to a small class, create objects in nested blocks, in a vector and with `make_unique`, and predict the order of every line before running it.",
           "Rewrite a C-style function that returns a `malloc`ed array so it returns a `std::vector` instead, and another that returns a heap object so it returns a `std::unique_ptr`. Remove every `free` and `delete`.",
           "Write an RAII `Timer` that records the name of a step in its constructor and prints \"done: <name>\" in its destructor, and use it to mark the steps of a function with an early return.",
-          "Challenge: write a `StringList` class that stores `char*` strings in a raw array, implement the rule of 5, test copies and moves under `-fsanitize=address`, then rewrite it with `std::vector<std::string>` and the rule of 0."
+          "Challenge: write a `StringList` class that stores `char*` strings in a raw array, implement the rule of 5, test copies and moves under `-fsanitize=address`, then rewrite it with `std::vector<std::string>` and the rule of 0.",
+          "Model a parent and its children with `std::shared_ptr` for parent-to-child links and `std::weak_ptr` for child-to-parent links. Print `use_count()` as you add and remove children, show that `lock()` returns an empty pointer once the parent is gone, and explain in a comment why two `shared_ptr`s pointing at each other would leak."
         ],
         "es": [
           "Calentamiento: agrega a una clase pequeña un constructor y un destructor que impriman, crea objetos en bloques anidados, en un vector y con `make_unique`, y predice el orden de cada línea antes de ejecutar.",
           "Reescribe una función estilo C que devuelve un arreglo reservado con `malloc` para que devuelva un `std::vector`, y otra que devuelve un objeto del heap para que devuelva un `std::unique_ptr`. Quita cada `free` y cada `delete`.",
           "Escribe un `Timer` RAII que guarde el nombre de un paso en su constructor e imprima \"done: <nombre>\" en su destructor, y úsalo para marcar los pasos de una función con un return temprano.",
-          "Reto: escribe una clase `StringList` que guarde cadenas `char*` en un arreglo simple, implementa la regla de 5, prueba copias y movimientos con `-fsanitize=address`, y luego reescríbela con `std::vector<std::string>` y la regla de 0."
+          "Reto: escribe una clase `StringList` que guarde cadenas `char*` en un arreglo simple, implementa la regla de 5, prueba copias y movimientos con `-fsanitize=address`, y luego reescríbela con `std::vector<std::string>` y la regla de 0.",
+          "Modela un padre y sus hijos con `std::shared_ptr` para los enlaces de padre a hijo y `std::weak_ptr` para los de hijo a padre. Imprime `use_count()` al agregar y quitar hijos, muestra que `lock()` devuelve un puntero vacío cuando el padre ya no existe, y explica en un comentario por qué dos `shared_ptr` que se apuntan entre sí provocarían una fuga."
         ]
       },
       "selfCheck": {
@@ -48798,7 +48930,7 @@ window.COURSE_CURRICULUM = {
             "en": "C++ Core Guidelines: Resource management",
             "es": "C++ Core Guidelines: Gestión de recursos (en inglés)"
           },
-          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource"
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-resource"
         }
       ],
       "quiz": [
@@ -48951,6 +49083,56 @@ window.COURSE_CURRICULUM = {
             "en": "If a move could fail halfway through a reallocation, the vector could not restore its old state, so without `noexcept` it copies instead.",
             "es": "Si un movimiento pudiera fallar a mitad de una reasignación, el vector no podría volver a su estado anterior, así que sin `noexcept` copia en su lugar."
           }
+        },
+        {
+          "question": {
+            "en": "What does `std::weak_ptr::lock()` return when the object has already been destroyed?",
+            "es": "¿Qué devuelve `std::weak_ptr::lock()` cuando el objeto ya se destruyó?"
+          },
+          "options": {
+            "en": [
+              "A dangling raw pointer",
+              "An empty `std::shared_ptr`",
+              "It throws an exception",
+              "A new default-constructed object"
+            ],
+            "es": [
+              "Un puntero crudo colgante",
+              "Un `std::shared_ptr` vacío",
+              "Lanza una excepción",
+              "Un objeto nuevo construido por defecto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`lock()` atomically checks whether the object is alive and, if so, returns a `shared_ptr` that keeps it alive while you use it; otherwise it returns an empty one that tests false.",
+            "es": "`lock()` comprueba de forma atómica si el objeto sigue vivo y, si es así, devuelve un `shared_ptr` que lo mantiene vivo mientras lo usas; si no, devuelve uno vacío que se evalúa como falso."
+          }
+        },
+        {
+          "question": {
+            "en": "A class holds a raw `char*` that it allocates with `new[]`. What happens if you rely on the compiler-generated copy constructor?",
+            "es": "Una clase guarda un `char*` crudo que reserva con `new[]`. ¿Qué pasa si confías en el constructor de copia generado por el compilador?"
+          },
+          "options": {
+            "en": [
+              "The text is copied into a new buffer",
+              "Both objects share the same buffer, and both destructors `delete[]` it: a double free",
+              "The copy fails to compile",
+              "The copy gets a null pointer"
+            ],
+            "es": [
+              "El texto se copia en un búfer nuevo",
+              "Ambos objetos comparten el mismo búfer y ambos destructores le hacen `delete[]`: una doble liberación",
+              "La copia no compila",
+              "La copia recibe un puntero nulo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The generated copy is member-wise, so it copies the pointer, not the characters (a shallow copy). That is why such a class needs the rule of three/five, or better, a `std::string` member (rule of zero).",
+            "es": "La copia generada es miembro a miembro, así que copia el puntero y no los caracteres (una copia superficial). Por eso una clase así necesita la regla de tres/cinco o, mejor, un miembro `std::string` (regla de cero)."
+          }
         }
       ]
     },
@@ -49024,13 +49206,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: given a `std::vector<int>` of exam scores, print the count, average, highest and lowest using only standard algorithms (no hand-written loops).",
           "Count word frequencies in a hard-coded paragraph with a `std::map<std::string, int>`, then print the five most frequent words, breaking ties alphabetically.",
           "Write a function template `template <typename T> std::vector<T> keep_if(const std::vector<T>& v, Pred p)` (with a second template parameter for the predicate) and use it with lambdas on ints and strings.",
-          "Challenge: rewrite the café report from the main example so it also prints revenue per day in day order (Mon to Fri) and the best day, using a `std::map`, `std::max_element` with a lambda, and no raw loops over indexes."
+          "Challenge: rewrite the café report from the main example so it also prints revenue per day in day order (Mon to Fri) and the best day, using a `std::map`, `std::max_element` with a lambda, and no raw loops over indexes.",
+          "Given a `std::vector<std::string>` of log lines, remove every line that starts with \"DEBUG\" three ways: an iterator loop with `it = v.erase(it)`, the erase-remove idiom with `std::remove_if`, and C++20 `std::erase_if`. Print the result each time and note which version is easiest to get right."
         ],
         "es": [
           "Calentamiento: dado un `std::vector<int>` de calificaciones, imprime la cantidad, el promedio, la más alta y la más baja usando solo algoritmos estándar (sin ciclos escritos a mano).",
           "Cuenta la frecuencia de palabras en un párrafo fijo con un `std::map<std::string, int>`, y luego imprime las cinco palabras más frecuentes, desempatando en orden alfabético.",
           "Escribe una plantilla de función `template <typename T> std::vector<T> keep_if(const std::vector<T>& v, Pred p)` (con un segundo parámetro de plantilla para el predicado) y úsala con lambdas sobre ints y cadenas.",
-          "Reto: reescribe el reporte de la cafetería del ejemplo principal para que también imprima los ingresos por día en orden (de lunes a viernes) y el mejor día, usando un `std::map`, `std::max_element` con una lambda y sin ciclos con índices."
+          "Reto: reescribe el reporte de la cafetería del ejemplo principal para que también imprima los ingresos por día en orden (de lunes a viernes) y el mejor día, usando un `std::map`, `std::max_element` con una lambda y sin ciclos con índices.",
+          "Dado un `std::vector<std::string>` de líneas de registro, quita todas las líneas que empiezan con \"DEBUG\" de tres formas: un ciclo con iteradores y `it = v.erase(it)`, el modismo erase-remove con `std::remove_if` y `std::erase_if` de C++20. Imprime el resultado cada vez y anota qué versión es más fácil de escribir bien."
         ]
       },
       "selfCheck": {
@@ -49278,6 +49462,1578 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The compiler instantiates `twice<std::string>`, where `+` concatenates. Any type that supports the operations in the body works.",
             "es": "El compilador instancia `twice<std::string>`, donde `+` concatena. Sirve cualquier tipo que admita las operaciones del cuerpo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `m.insert({\"a\", 2})` do if the `std::map m` already has the key \"a\"?",
+            "es": "¿Qué hace `m.insert({\"a\", 2})` si el `std::map m` ya tiene la clave \"a\"?"
+          },
+          "options": {
+            "en": [
+              "Overwrites the value with 2",
+              "Leaves the existing value unchanged and reports that nothing was inserted",
+              "Adds a second entry for \"a\"",
+              "Removes the key \"a\""
+            ],
+            "es": [
+              "Sobrescribe el valor con 2",
+              "Deja el valor existente sin cambios e informa que no se insertó nada",
+              "Agrega una segunda entrada para \"a\"",
+              "Quita la clave \"a\""
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`insert` returns `{iterator, bool}`; the bool is `false` when the key existed. Use `m[\"a\"] = 2` or `insert_or_assign` to overwrite.",
+            "es": "`insert` devuelve `{iterador, bool}`; el bool es `false` cuando la clave ya existía. Usa `m[\"a\"] = 2` o `insert_or_assign` para sobrescribir."
+          }
+        },
+        {
+          "question": {
+            "en": "Which C++20 call removes every element equal to 0 from a `std::vector<int> v` in one step?",
+            "es": "¿Qué llamada de C++20 quita en un solo paso todos los elementos iguales a 0 de un `std::vector<int> v`?"
+          },
+          "options": {
+            "en": [
+              "`v.remove(0);`",
+              "`std::remove(v.begin(), v.end(), 0);`",
+              "`std::erase(v, 0);`",
+              "`v.erase(0);`"
+            ],
+            "es": [
+              "`v.remove(0);`",
+              "`std::remove(v.begin(), v.end(), 0);`",
+              "`std::erase(v, 0);`",
+              "`v.erase(0);`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`std::erase` and `std::erase_if` (C++20) wrap the erase-remove idiom and return the number removed. `std::remove` alone does not change the size, and `v.erase(0)` does not compile.",
+            "es": "`std::erase` y `std::erase_if` (C++20) envuelven el modismo erase-remove y devuelven la cantidad quitada. `std::remove` por sí solo no cambia el tamaño, y `v.erase(0)` no compila."
+          }
+        }
+      ]
+    },
+    "cpp-templates": {
+      "minutes": 130,
+      "prerequisites": [
+        "cpp-stl"
+      ],
+      "whyItMatters": {
+        "en": "Almost everything you used in the standard-library module, from `std::vector` and `std::map` to `std::sort` and `std::make_unique`, is a template. Templates are how C++ gets code that is generic and still as fast as hand-written code for each type, which is why game engines, numerical libraries, databases and the standard library itself are built on them. Reading library documentation and compiler errors, and writing reusable components of your own, requires knowing how deduction picks types, how specialisation changes behaviour for some types, and how C++20 concepts turn vague requirements into checked interfaces.",
+        "es": "Casi todo lo que usaste en el módulo de la biblioteca estándar, desde `std::vector` y `std::map` hasta `std::sort` y `std::make_unique`, es una plantilla. Las plantillas son la forma en que C++ consigue código genérico que sigue siendo tan rápido como uno escrito a mano para cada tipo, y por eso los motores de videojuegos, las bibliotecas numéricas, las bases de datos y la propia biblioteca estándar están construidos sobre ellas. Leer la documentación de las bibliotecas y los errores del compilador, y escribir componentes reutilizables propios, exige saber cómo la deducción elige tipos, cómo la especialización cambia el comportamiento para algunos tipos y cómo los conceptos de C++20 convierten requisitos vagos en interfaces comprobadas."
+      },
+      "objectives": {
+        "en": [
+          "Predict the template arguments deduced for by-value, `const&` and forwarding-reference parameters, and supply explicit arguments when deduction cannot.",
+          "Write class templates with out-of-class members, use class template argument deduction, and add full and partial specialisations.",
+          "Define concepts with requires-expressions, constrain templates in all three syntaxes and explain how subsumption chooses between overloads.",
+          "Write variadic function and class templates using recursion, fold expressions, `sizeof...` and perfect forwarding of packs.",
+          "Implement a generic container with correct copy, move and growth that works with range-for and standard algorithms."
+        ],
+        "es": [
+          "Predecir los argumentos de plantilla deducidos para parámetros por valor, `const&` y referencias de reenvío, y dar argumentos explícitos cuando la deducción no puede.",
+          "Escribir plantillas de clase con miembros definidos fuera de la clase, usar la deducción de argumentos de plantillas de clase y agregar especializaciones totales y parciales.",
+          "Definir conceptos con expresiones requires, restringir plantillas con las tres sintaxis y explicar cómo la subsunción elige entre sobrecargas.",
+          "Escribir plantillas variádicas de función y de clase con recursión, expresiones de plegado, `sizeof...` y reenvío perfecto de paquetes.",
+          "Implementar un contenedor genérico con copia, movimiento y crecimiento correctos que funcione con el for de rango y los algoritmos estándar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Containers, iterators, lambdas and first templates (module 4)",
+          "RAII, unique_ptr and move semantics (module 3)"
+        ],
+        "es": [
+          "Contenedores, iteradores, lambdas y primeras plantillas (módulo 4)",
+          "RAII, unique_ptr y semántica de movimiento (módulo 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Deduction drops references and top-level `const` for by-value parameters, keeps them for `T&&` with lvalues, and never converts to make two arguments agree.",
+          "Each set of template arguments generates a separate class; specialise fully for one type or partially for a pattern, before the first use.",
+          "Concepts name requirements, give errors at the call site, and let the most constrained overload win.",
+          "Parameter packs keep every argument's type; prefer fold expressions to recursion and forward packs with `std::forward<Args>(args)...`.",
+          "A container needs ownership, growth, copy and move, plus `begin()`/`end()`; then range-for and `<algorithm>` work for free."
+        ],
+        "es": [
+          "La deducción descarta referencias y el `const` de nivel superior en parámetros por valor, los conserva en `T&&` con lvalues, y nunca convierte para poner de acuerdo dos argumentos.",
+          "Cada conjunto de argumentos de plantilla genera una clase distinta; especializa totalmente para un tipo o parcialmente para un patrón, antes del primer uso.",
+          "Los conceptos nombran requisitos, dan errores en el punto de llamada y hacen que gane la sobrecarga más restringida.",
+          "Los paquetes de parámetros conservan el tipo de cada argumento; prefiere las expresiones de plegado a la recursión y reenvía los paquetes con `std::forward<Args>(args)...`.",
+          "Un contenedor necesita propiedad, crecimiento, copia y movimiento, además de `begin()`/`end()`; con eso el for de rango y `<algorithm>` funcionan sin más."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Putting a template's definition in a `.cpp` file: every translation unit that uses the template needs the full body, so you get \"undefined reference\" link errors.",
+          "Expecting `biggest(3, 2.5)` to convert one argument: deduction fails instead; name the type explicitly or use two template parameters.",
+          "Writing `typeid(T).name()` to print types: its text is implementation-defined and differs between compilers.",
+          "Keeping iterators or references into your container across an operation that may reallocate, or copying elements during growth instead of moving them."
+        ],
+        "es": [
+          "Poner la definición de una plantilla en un archivo `.cpp`: cada unidad de traducción que usa la plantilla necesita el cuerpo completo, así que aparecen errores de enlace \"undefined reference\".",
+          "Esperar que `biggest(3, 2.5)` convierta uno de los argumentos: en cambio falla la deducción; indica el tipo explícitamente o usa dos parámetros de plantilla.",
+          "Usar `typeid(T).name()` para imprimir tipos: su texto depende de la implementación y cambia entre compiladores.",
+          "Conservar iteradores o referencias a tu contenedor durante una operación que puede reasignar, o copiar los elementos al crecer en lugar de moverlos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `template <typename T> void show_type(T&& x)` using the `name_of` helper from the examples and predict, then check, the output for an `int`, a `const int`, a temporary and a `std::string` returned from a function.",
+          "Write `template <typename T, std::size_t N> class FixedVec` with `push_back` that returns `false` when full, `operator[]`, `size()` and `begin()`/`end()`, and use it with `std::sort` and range-for for `int` and `std::string`.",
+          "Define a concept `Printable` (the type works with `std::cout << x`) and a concept `Container` (has `begin()`, `end()` and `size()`), then write `print_all(const Container auto& c)` that only accepts containers of printable elements. Note the error message when you pass a container of a struct without `operator<<`.",
+          "Write a variadic `min_of(a, b, rest...)` that works for any number of arguments of the same type, first with recursion and then with a fold expression over a helper lambda, and a `format_row(widths, values...)` that pads each value.",
+          "Challenge: extend `Vec<T>` from the examples with `insert(pos, value)`, `erase(pos)` and `emplace_back(args...)` (using perfect forwarding and placement into the block), test it with a type that counts copies and moves, and confirm that growing never copies when the element's move constructor is `noexcept`."
+        ],
+        "es": [
+          "Calentamiento: escribe `template <typename T> void show_type(T&& x)` con el ayudante `name_of` de los ejemplos y predice, y luego comprueba, la salida para un `int`, un `const int`, un temporal y un `std::string` devuelto por una función.",
+          "Escribe `template <typename T, std::size_t N> class FixedVec` con un `push_back` que devuelva `false` cuando esté lleno, `operator[]`, `size()` y `begin()`/`end()`, y úsalo con `std::sort` y el for de rango para `int` y `std::string`.",
+          "Define un concepto `Printable` (el tipo funciona con `std::cout << x`) y un concepto `Container` (tiene `begin()`, `end()` y `size()`), y luego escribe `print_all(const Container auto& c)` que solo acepte contenedores de elementos imprimibles. Observa el mensaje de error cuando pasas un contenedor de una struct sin `operator<<`.",
+          "Escribe un `min_of(a, b, rest...)` variádico que funcione con cualquier cantidad de argumentos del mismo tipo, primero con recursión y luego con una expresión de plegado sobre una lambda auxiliar, y un `format_row(anchos, valores...)` que rellene cada valor.",
+          "Reto: amplía el `Vec<T>` de los ejemplos con `insert(pos, valor)`, `erase(pos)` y `emplace_back(args...)` (con reenvío perfecto y construcción dentro del bloque), pruébalo con un tipo que cuente copias y movimientos, y confirma que al crecer nunca copia cuando el constructor de movimiento del elemento es `noexcept`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Given `template <typename T> void f(T x)`, `template <typename T> void g(const T& x)` and `template <typename T> void h(T&& x)`, what is `T` in each when called with `const int c = 1;` as the argument?",
+          "What is the difference between a full and a partial specialisation, and why can function templates not be partially specialised?",
+          "With overloads `void k(std::integral auto)` and `void k(std::unsigned_integral auto)`, why is `k(5u)` not ambiguous, and which overload does it call?",
+          "Why does the `Vec<T>` in the examples need a hand-written copy constructor but no destructor, and why should its move constructor be `noexcept`?"
+        ],
+        "es": [
+          "Dadas `template <typename T> void f(T x)`, `template <typename T> void g(const T& x)` y `template <typename T> void h(T&& x)`, ¿qué es `T` en cada una cuando se llaman con `const int c = 1;` como argumento?",
+          "¿Cuál es la diferencia entre una especialización total y una parcial, y por qué las plantillas de función no se pueden especializar parcialmente?",
+          "Con las sobrecargas `void k(std::integral auto)` y `void k(std::unsigned_integral auto)`, ¿por qué `k(5u)` no es ambigua y a cuál sobrecarga llama?",
+          "¿Por qué el `Vec<T>` de los ejemplos necesita un constructor de copia escrito a mano pero no un destructor, y por qué su constructor de movimiento debe ser `noexcept`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Function Templates and Type Deduction",
+            "es": "Plantillas de función y deducción de tipos"
+          },
+          "definition": {
+            "en": "A function template is a pattern the compiler instantiates for each set of template arguments. Deduction works the arguments out from the call: by-value parameters drop references and top-level `const`, `T&&` parameters keep lvalue-ness, and arguments may also be given explicitly as `f<int>(x)`.",
+            "es": "Una plantilla de función es un patrón que el compilador instancia para cada conjunto de argumentos de plantilla. La deducción los obtiene a partir de la llamada: los parámetros por valor descartan referencias y el `const` de nivel superior, los parámetros `T&&` conservan el carácter de lvalue, y los argumentos también pueden darse explícitamente como `f<int>(x)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Class Templates and Specialization",
+            "es": "Plantillas de clase y especialización"
+          },
+          "definition": {
+            "en": "A class template generates a separate class for each set of arguments, each with its own static members. A full specialisation (`template <> class C<bool>`) replaces it for one type; a partial specialisation (`template <typename T> class C<T*>`) replaces it for a pattern. CTAD deduces the arguments from constructor calls.",
+            "es": "Una plantilla de clase genera una clase distinta para cada conjunto de argumentos, cada una con sus propios miembros estáticos. Una especialización total (`template <> class C<bool>`) la reemplaza para un tipo; una parcial (`template <typename T> class C<T*>`) la reemplaza para un patrón. CTAD deduce los argumentos a partir de las llamadas al constructor."
+          }
+        },
+        {
+          "term": {
+            "en": "Concepts and Constraints",
+            "es": "Conceptos y restricciones"
+          },
+          "definition": {
+            "en": "A concept (C++20) is a named compile-time predicate on types, often built from a requires-expression or from standard concepts like `std::integral`. Templates constrained by concepts reject bad types at the call site, and among viable overloads the most constrained one is chosen.",
+            "es": "Un concepto (C++20) es un predicado con nombre sobre tipos que se evalúa al compilar, a menudo armado con una expresión requires o con conceptos estándar como `std::integral`. Las plantillas restringidas por conceptos rechazan los tipos inválidos en el punto de llamada, y entre las sobrecargas viables se elige la más restringida."
+          }
+        },
+        {
+          "term": {
+            "en": "Variadic Templates and Fold Expressions",
+            "es": "Plantillas variádicas y expresiones de plegado"
+          },
+          "definition": {
+            "en": "Templates that take a parameter pack of zero or more types (`typename... Ts`). Packs are expanded with `...`, counted with `sizeof...`, combined with fold expressions such as `(xs + ...)` (C++17) and passed on unchanged with `std::forward<Ts>(xs)...`.",
+            "es": "Plantillas que reciben un paquete de parámetros de cero o más tipos (`typename... Ts`). Los paquetes se expanden con `...`, se cuentan con `sizeof...`, se combinan con expresiones de plegado como `(xs + ...)` (C++17) y se pasan sin cambios con `std::forward<Ts>(xs)...`."
+          }
+        },
+        {
+          "term": {
+            "en": "Building a Generic Container",
+            "es": "Construir un contenedor genérico"
+          },
+          "definition": {
+            "en": "Writing a class template that owns a set of elements: storage and growth (usually doubling), correct copy, move and assignment, and the standard interface (`value_type`, `begin()`, `end()`, `size()`) that lets range-for and `<algorithm>` use it like any standard container.",
+            "es": "Escribir una plantilla de clase que es dueña de un conjunto de elementos: almacenamiento y crecimiento (normalmente duplicando), copia, movimiento y asignación correctos, y la interfaz estándar (`value_type`, `begin()`, `end()`, `size()`) que permite que el for de rango y `<algorithm>` lo usen como cualquier contenedor estándar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Template argument deduction",
+            "es": "cppreference: Deducción de argumentos de plantilla"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/template_argument_deduction"
+        },
+        {
+          "label": {
+            "en": "cppreference: Constraints and concepts",
+            "es": "cppreference: Restricciones y conceptos"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/constraints"
+        },
+        {
+          "label": {
+            "en": "cppreference: Fold expressions",
+            "es": "cppreference: Expresiones de plegado"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/fold"
+        },
+        {
+          "label": {
+            "en": "LearnCpp: Class templates",
+            "es": "LearnCpp: Plantillas de clase (en inglés)"
+          },
+          "url": "https://www.learncpp.com/cpp-tutorial/class-templates/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Given `template <typename T> void f(T x);` and `const int c = 5;`, what is `T` in `f(c)`?",
+            "es": "Dadas `template <typename T> void f(T x);` y `const int c = 5;`, ¿qué es `T` en `f(c)`?"
+          },
+          "options": {
+            "en": [
+              "`const int`",
+              "`int`",
+              "`const int&`",
+              "`int&`"
+            ],
+            "es": [
+              "`const int`",
+              "`int`",
+              "`const int&`",
+              "`int&`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A by-value parameter is a fresh copy, so top-level `const` and references are dropped during deduction: `T` is `int`.",
+            "es": "Un parámetro por valor es una copia nueva, así que la deducción descarta el `const` de nivel superior y las referencias: `T` es `int`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `template <typename T> T biggest(T a, T b);` fail to compile for `biggest(3, 2.5)`?",
+            "es": "¿Por qué `template <typename T> T biggest(T a, T b);` no compila para `biggest(3, 2.5)`?"
+          },
+          "options": {
+            "en": [
+              "`double` cannot be compared with `<`",
+              "Templates cannot take two parameters of the same type",
+              "The two arguments deduce different types for `T` and deduction never converts",
+              "The return type cannot be deduced"
+            ],
+            "es": [
+              "`double` no se puede comparar con `<`",
+              "Las plantillas no pueden recibir dos parámetros del mismo tipo",
+              "Los dos argumentos deducen tipos distintos para `T` y la deducción nunca convierte",
+              "El tipo de retorno no se puede deducir"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`3` says `T = int` and `2.5` says `T = double`. Deduction requires both to agree; `biggest<double>(3, 2.5)` fixes it by naming `T`.",
+            "es": "`3` dice `T = int` y `2.5` dice `T = double`. La deducción exige que coincidan; `biggest<double>(3, 2.5)` lo arregla indicando `T`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which declaration is a partial specialisation?",
+            "es": "¿Cuál declaración es una especialización parcial?"
+          },
+          "options": {
+            "en": [
+              "`template <> struct Box<int> {};`",
+              "`template <typename T> struct Box<T*> {};`",
+              "`template <typename T> struct Box {};`",
+              "`Box<int> b;`"
+            ],
+            "es": [
+              "`template <> struct Box<int> {};`",
+              "`template <typename T> struct Box<T*> {};`",
+              "`template <typename T> struct Box {};`",
+              "`Box<int> b;`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`Box<T*>` still has a template parameter and matches a pattern (any pointer). `template <>` with `Box<int>` is a full specialisation; the third is the primary template; the fourth is an instantiation.",
+            "es": "`Box<T*>` todavía tiene un parámetro de plantilla y coincide con un patrón (cualquier puntero). `template <>` con `Box<int>` es una especialización total; la tercera es la plantilla principal; la cuarta es una instanciación."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `requires(const T& x) { { x.size() } -> std::convertible_to<std::size_t>; }` check?",
+            "es": "¿Qué comprueba `requires(const T& x) { { x.size() } -> std::convertible_to<std::size_t>; }`?"
+          },
+          "options": {
+            "en": [
+              "That calling `x.size()` returns a value greater than zero at run time",
+              "That `T` inherits from a class with a `size` member",
+              "That `x.size()` compiles for a `const T` and its result converts to `std::size_t`",
+              "That `T` is exactly `std::size_t`"
+            ],
+            "es": [
+              "Que llamar `x.size()` devuelva un valor mayor que cero en tiempo de ejecución",
+              "Que `T` herede de una clase con un miembro `size`",
+              "Que `x.size()` compile para un `const T` y su resultado se convierta a `std::size_t`",
+              "Que `T` sea exactamente `std::size_t`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A requires-expression is evaluated at compile time and never runs the code. It is satisfied when each expression is valid and its result meets the stated concept.",
+            "es": "Una expresión requires se evalúa al compilar y nunca ejecuta el código. Se cumple cuando cada expresión es válida y su resultado satisface el concepto indicado."
+          }
+        },
+        {
+          "question": {
+            "en": "With overloads `f(std::integral auto)` and `f(std::signed_integral auto)`, what happens for `f(7)`?",
+            "es": "Con las sobrecargas `f(std::integral auto)` y `f(std::signed_integral auto)`, ¿qué pasa con `f(7)`?"
+          },
+          "options": {
+            "en": [
+              "It is ambiguous and does not compile",
+              "The `integral` overload is called because it was declared first",
+              "The `signed_integral` overload is called because its constraint subsumes `integral`",
+              "Neither matches because `7` is a literal"
+            ],
+            "es": [
+              "Es ambigua y no compila",
+              "Se llama la sobrecarga de `integral` porque se declaró primero",
+              "Se llama la sobrecarga de `signed_integral` porque su restricción subsume a `integral`",
+              "Ninguna coincide porque `7` es un literal"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`std::signed_integral` is defined as `std::integral<T> && std::is_signed_v<T>`, so it is more constrained. When both are viable, the more constrained overload wins.",
+            "es": "`std::signed_integral` está definido como `std::integral<T> && std::is_signed_v<T>`, así que está más restringido. Cuando ambas son viables, gana la sobrecarga más restringida."
+          }
+        },
+        {
+          "question": {
+            "en": "For `template <typename... Ts> int sub(Ts... xs) { return (xs - ...); }`, what is `sub(10, 3, 2)`?",
+            "es": "Para `template <typename... Ts> int sub(Ts... xs) { return (xs - ...); }`, ¿cuánto vale `sub(10, 3, 2)`?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "9",
+              "-5",
+              "15"
+            ],
+            "es": [
+              "5",
+              "9",
+              "-5",
+              "15"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`(xs - ...)` is a unary right fold: `10 - (3 - 2)` = 9. The left fold `(... - xs)` would give `(10 - 3) - 2` = 5.",
+            "es": "`(xs - ...)` es un plegado unario por la derecha: `10 - (3 - 2)` = 9. El plegado por la izquierda `(... - xs)` daría `(10 - 3) - 2` = 5."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the minimum a class must provide so that `for (auto& x : c)` and `std::find(c.begin(), c.end(), v)` work?",
+            "es": "¿Qué es lo mínimo que debe ofrecer una clase para que funcionen `for (auto& x : c)` y `std::find(c.begin(), c.end(), v)`?"
+          },
+          "options": {
+            "en": [
+              "Inherit from `std::vector`",
+              "`begin()` and `end()` returning iterators that support `*`, `++` and `==`",
+              "An `operator[]` and a `size()` member",
+              "A `value_type` alias only"
+            ],
+            "es": [
+              "Heredar de `std::vector`",
+              "`begin()` y `end()` que devuelvan iteradores con `*`, `++` y `==`",
+              "Un `operator[]` y un miembro `size()`",
+              "Solo un alias `value_type`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Range-for and the algorithms only talk to iterators. For contiguous storage a plain pointer is already a random-access iterator; other layouts need a small iterator class with the standard type aliases.",
+            "es": "El for de rango y los algoritmos solo se comunican con iteradores. Para almacenamiento contiguo un puntero simple ya es un iterador de acceso aleatorio; otras disposiciones necesitan una pequeña clase iterador con los alias de tipo estándar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the template `Vec<T>::operator=(Vec other)` written with a by-value parameter and a swap?",
+            "es": "¿Por qué el `Vec<T>::operator=(Vec other)` de la plantilla se escribe con un parámetro por valor y un intercambio?"
+          },
+          "options": {
+            "en": [
+              "To avoid generating any code for assignment",
+              "Because templates cannot have reference parameters",
+              "So one function handles copy and move assignment and is safe for self-assignment",
+              "To make assignment faster than construction"
+            ],
+            "es": [
+              "Para no generar ningún código de asignación",
+              "Porque las plantillas no pueden tener parámetros por referencia",
+              "Para que una sola función resuelva la asignación por copia y por movimiento y sea segura ante la autoasignación",
+              "Para que la asignación sea más rápida que la construcción"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The parameter is copy-constructed from an lvalue or move-constructed from an rvalue; swapping then gives `*this` the new contents and the old ones are destroyed with `other`. This is the copy-and-swap idiom.",
+            "es": "El parámetro se construye por copia desde un lvalue o por movimiento desde un rvalue; luego el intercambio le da a `*this` el contenido nuevo y el viejo se destruye junto con `other`. Este es el modismo de copiar e intercambiar."
+          }
+        }
+      ]
+    },
+    "cpp-modern-features": {
+      "minutes": 130,
+      "prerequisites": [
+        "cpp-templates"
+      ],
+      "whyItMatters": {
+        "en": "Code written since C++17 looks very different from the C++ of twenty years ago: values are moved instead of copied, results that may be missing are `std::optional`, closed sets of alternatives are `std::variant`, tables are computed at compile time, and data flows through range pipelines instead of index loops. Employers, open-source projects and the C++ Core Guidelines all expect this style, because it removes whole classes of bugs (dangling pointers, unchecked error values, forgotten cases) while producing code that is as fast as the hand-written version. This module turns the first look at moves and lambdas from the earlier modules into fluent, idiomatic use.",
+        "es": "El código escrito desde C++17 se ve muy distinto del C++ de hace veinte años: los valores se mueven en vez de copiarse, los resultados que pueden faltar son `std::optional`, los conjuntos cerrados de alternativas son `std::variant`, las tablas se calculan al compilar y los datos fluyen por tuberías de rangos en vez de ciclos con índices. Las empresas, los proyectos de código abierto y las C++ Core Guidelines esperan este estilo, porque elimina clases enteras de errores (punteros colgantes, valores de error sin revisar, casos olvidados) y produce código tan rápido como la versión escrita a mano. Este módulo convierte el primer vistazo a los movimientos y las lambdas de los módulos anteriores en un uso fluido e idiomático."
+      },
+      "objectives": {
+        "en": [
+          "Classify expressions as lvalues or rvalues, explain what `std::move` and `std::forward` do, and apply the rules of zero, three and five.",
+          "Choose between value, reference, init and `this` captures, write generic and mutable lambdas, and store callables in templates or `std::function`.",
+          "Return possibly missing results with `std::optional`, model closed alternatives with `std::variant` and `std::visit`, and know when `std::any` is justified.",
+          "Move computations to compile time with `constexpr`, `consteval` and `static_assert`, and unpack aggregates with structured bindings.",
+          "Write range algorithms with projections and lazy view pipelines, and explain when views evaluate and when to materialise them."
+        ],
+        "es": [
+          "Clasificar expresiones como lvalues o rvalues, explicar qué hacen `std::move` y `std::forward`, y aplicar las reglas de cero, tres y cinco.",
+          "Elegir entre capturas por valor, por referencia, inicializadas y de `this`, escribir lambdas genéricas y mutables, y guardar invocables en plantillas o en `std::function`.",
+          "Devolver resultados que pueden faltar con `std::optional`, modelar alternativas cerradas con `std::variant` y `std::visit`, y saber cuándo se justifica `std::any`.",
+          "Llevar cálculos al tiempo de compilación con `constexpr`, `consteval` y `static_assert`, y desempaquetar agregados con enlaces estructurados.",
+          "Escribir algoritmos de rangos con proyecciones y tuberías de vistas perezosas, y explicar cuándo se evalúan las vistas y cuándo materializarlas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Copy and move semantics, unique_ptr (module 3)",
+          "Templates and type deduction (module 5)"
+        ],
+        "es": [
+          "Semántica de copia y movimiento, unique_ptr (módulo 3)",
+          "Plantillas y deducción de tipos (módulo 5)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`std::move` is only a cast; a moved-from object is valid but unspecified. Forward forwarding references with `std::forward`, and mark move operations `noexcept`.",
+          "A lambda is an object whose captures are members: capture by value anything that must outlive the current scope.",
+          "Use `optional` for \"maybe a value\", `variant` plus `visit` for \"one of these types\", and `any` only when the set of types is truly open.",
+          "`constexpr` allows compile-time evaluation, `consteval` requires it; structured bindings name the parts of structs, tuples, arrays and map entries.",
+          "Range algorithms take whole containers and projections; views are lazy, store nothing and must not outlive their data."
+        ],
+        "es": [
+          "`std::move` es solo una conversión; un objeto del que se movió queda válido pero no especificado. Reenvía las referencias de reenvío con `std::forward` y marca las operaciones de movimiento como `noexcept`.",
+          "Una lambda es un objeto cuyas capturas son miembros: captura por valor todo lo que deba vivir más que el alcance actual.",
+          "Usa `optional` para \"quizá un valor\", `variant` con `visit` para \"uno de estos tipos\", y `any` solo cuando el conjunto de tipos es realmente abierto.",
+          "`constexpr` permite la evaluación al compilar y `consteval` la exige; los enlaces estructurados nombran las partes de structs, tuplas, arreglos y entradas de un map.",
+          "Los algoritmos de rangos reciben contenedores completos y proyecciones; las vistas son perezosas, no guardan nada y no deben vivir más que sus datos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `return std::move(local);`, which blocks copy elision, or using an object's value after moving from it.",
+          "Returning or storing a lambda that captures locals by reference (`[&]`), then calling it after the function has returned.",
+          "Dereferencing an empty `std::optional` with `*` or calling `std::get` with the wrong variant alternative instead of checking first.",
+          "Keeping a view after the container it refers to has been destroyed, or iterating an expensive `transform` view repeatedly instead of materialising it."
+        ],
+        "es": [
+          "Escribir `return std::move(local);`, que bloquea la elisión de copia, o usar el valor de un objeto después de mover desde él.",
+          "Devolver o guardar una lambda que captura variables locales por referencia (`[&]`) y llamarla cuando la función ya terminó.",
+          "Desreferenciar un `std::optional` vacío con `*` o llamar `std::get` con la alternativa equivocada del variant en lugar de comprobar antes.",
+          "Conservar una vista cuando el contenedor al que se refiere ya se destruyó, o recorrer repetidamente una vista `transform` costosa en vez de materializarla."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a type that prints its copies and moves to a `std::vector`, and predict the output of `push_back(x)`, `push_back(std::move(x))`, `push_back(T{...})` and `emplace_back(...)` after a `reserve`, then check it.",
+          "Write a class `Image` that owns a raw `new[]` pixel buffer and implement the rule of five; then replace the buffer with `std::vector<std::uint8_t>` and delete all five functions (rule of zero). Compare the line counts.",
+          "Write `std::optional<Date> parse_date(std::string_view)` for \"YYYY-MM-DD\", and a `using Token = std::variant<int, std::string, char>` tokenizer for expressions like \"x + 42\", printing each token with `std::visit`.",
+          "Build a compile-time lookup table with `constexpr` (for example the first 20 Fibonacci numbers or a CRC table), check two entries with `static_assert`, and use structured bindings to print a `std::map<std::string, std::pair<int, int>>` of scores.",
+          "Challenge: rewrite the transaction log program from this module's main example so that every loop over data is a range algorithm or a view pipeline, and add an `audit` step that reports, per account, the largest single movement using `std::ranges::max` with a projection."
+        ],
+        "es": [
+          "Calentamiento: agrega a un `std::vector` un tipo que imprima sus copias y movimientos, y predice la salida de `push_back(x)`, `push_back(std::move(x))`, `push_back(T{...})` y `emplace_back(...)` después de un `reserve`; luego compruébalo.",
+          "Escribe una clase `Image` que sea dueña de un búfer de píxeles reservado con `new[]` e implementa la regla de cinco; después reemplaza el búfer con `std::vector<std::uint8_t>` y borra las cinco funciones (regla de cero). Compara la cantidad de líneas.",
+          "Escribe `std::optional<Date> parse_date(std::string_view)` para \"AAAA-MM-DD\", y un tokenizador `using Token = std::variant<int, std::string, char>` para expresiones como \"x + 42\" que imprima cada token con `std::visit`.",
+          "Construye una tabla de consulta al compilar con `constexpr` (por ejemplo los primeros 20 números de Fibonacci o una tabla CRC), comprueba dos entradas con `static_assert` y usa enlaces estructurados para imprimir un `std::map<std::string, std::pair<int, int>>` de puntuaciones.",
+          "Reto: reescribe el programa del registro de transacciones del ejemplo principal de este módulo para que cada recorrido de datos sea un algoritmo de rangos o una tubería de vistas, y agrega un paso de `audit` que informe, por cuenta, el movimiento individual más grande usando `std::ranges::max` con una proyección."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What does `std::move(x)` do by itself, and what can you safely do with `x` after `auto y = std::move(x);`?",
+          "A function returns `[&total](int x) { total += x; }` where `total` is a local variable. What goes wrong, and how do you fix it?",
+          "When would you return `std::optional<T>`, and when `std::variant<T, Error>`? What does each tell the caller?",
+          "Why does `views::iota(1) | views::filter(pred) | views::take(3)` finish even though `iota(1)` never ends?"
+        ],
+        "es": [
+          "¿Qué hace `std::move(x)` por sí solo, y qué puedes hacer con seguridad con `x` después de `auto y = std::move(x);`?",
+          "Una función devuelve `[&total](int x) { total += x; }` donde `total` es una variable local. ¿Qué sale mal y cómo se arregla?",
+          "¿Cuándo devolverías `std::optional<T>` y cuándo `std::variant<T, Error>`? ¿Qué le dice cada uno a quien llama?",
+          "¿Por qué `views::iota(1) | views::filter(pred) | views::take(3)` termina aunque `iota(1)` nunca acaba?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Move Semantics and the Rule of Five",
+            "es": "Semántica de movimiento y la regla de cinco"
+          },
+          "definition": {
+            "en": "Transferring an object's resources instead of copying them, triggered when the source is an rvalue (a temporary or a `std::move` cast). The rule of five says that a class defining any of destructor, copy/move constructor or copy/move assignment usually needs all five; the rule of zero avoids them all by using self-managing members.",
+            "es": "Transferir los recursos de un objeto en lugar de copiarlos, lo cual ocurre cuando el origen es un rvalue (un temporal o una conversión con `std::move`). La regla de cinco dice que una clase que define el destructor, el constructor de copia o de movimiento, o la asignación de copia o de movimiento, normalmente necesita los cinco; la regla de cero los evita todos usando miembros que se administran solos."
+          }
+        },
+        {
+          "term": {
+            "en": "Lambdas in Depth",
+            "es": "Lambdas a fondo"
+          },
+          "definition": {
+            "en": "Anonymous function objects whose captures (by value, by reference, init captures, `this` or `*this`) become data members. Lambdas can be `mutable`, generic (`auto` parameters), returned from functions, passed to templates or stored in `std::function`.",
+            "es": "Objetos función anónimos cuyas capturas (por valor, por referencia, inicializadas, `this` o `*this`) se vuelven miembros de datos. Las lambdas pueden ser `mutable`, genéricas (parámetros `auto`), devolverse desde funciones, pasarse a plantillas o guardarse en `std::function`."
+          }
+        },
+        {
+          "term": {
+            "en": "optional, variant and any",
+            "es": "optional, variant y any"
+          },
+          "definition": {
+            "en": "C++17 vocabulary types: `std::optional<T>` holds a `T` or nothing, `std::variant<A, B, ...>` holds exactly one of a fixed set of types and is inspected with `std::visit` or `std::get_if`, and `std::any` holds a value of any copyable type, recovered with `std::any_cast`.",
+            "es": "Tipos de vocabulario de C++17: `std::optional<T>` contiene un `T` o nada, `std::variant<A, B, ...>` contiene exactamente uno de un conjunto fijo de tipos y se inspecciona con `std::visit` o `std::get_if`, y `std::any` contiene un valor de cualquier tipo copiable que se recupera con `std::any_cast`."
+          }
+        },
+        {
+          "term": {
+            "en": "Structured Bindings and constexpr",
+            "es": "Enlaces estructurados y constexpr"
+          },
+          "definition": {
+            "en": "Structured bindings (`auto [a, b] = expr;`) give names to the members of a struct, tuple, pair or array. `constexpr` marks variables and functions that can be evaluated at compile time, `consteval` functions must be, and `static_assert` checks a condition during compilation.",
+            "es": "Los enlaces estructurados (`auto [a, b] = expr;`) dan nombre a los miembros de una struct, tupla, par o arreglo. `constexpr` marca variables y funciones que pueden evaluarse al compilar, las funciones `consteval` deben evaluarse así, y `static_assert` comprueba una condición durante la compilación."
+          }
+        },
+        {
+          "term": {
+            "en": "Ranges and Views",
+            "es": "Rangos y vistas"
+          },
+          "definition": {
+            "en": "The C++20 ranges library: algorithms in `std::ranges` that take whole ranges and optional projections, and lazy views in `std::views` (`filter`, `transform`, `take`, `iota`, `reverse`, `keys` and more) that are composed with `|` and compute elements only when they are iterated.",
+            "es": "La biblioteca de rangos de C++20: algoritmos en `std::ranges` que reciben rangos completos y proyecciones opcionales, y vistas perezosas en `std::views` (`filter`, `transform`, `take`, `iota`, `reverse`, `keys` y más) que se combinan con `|` y calculan los elementos solo cuando se recorren."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Value categories",
+            "es": "cppreference: Categorías de valor"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/value_category"
+        },
+        {
+          "label": {
+            "en": "cppreference: Lambda expressions",
+            "es": "cppreference: Expresiones lambda"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/lambda"
+        },
+        {
+          "label": {
+            "en": "cppreference: std::variant",
+            "es": "cppreference: std::variant"
+          },
+          "url": "https://en.cppreference.com/w/cpp/utility/variant"
+        },
+        {
+          "label": {
+            "en": "cppreference: Ranges library",
+            "es": "cppreference: Biblioteca de rangos"
+          },
+          "url": "https://en.cppreference.com/w/cpp/ranges"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `std::move(x)` do on its own?",
+            "es": "¿Qué hace `std::move(x)` por sí solo?"
+          },
+          "options": {
+            "en": [
+              "Copies `x` into a temporary",
+              "Casts `x` to an rvalue reference so a move overload can be chosen",
+              "Moves `x` to the heap",
+              "Destroys `x` and returns its value"
+            ],
+            "es": [
+              "Copia `x` en un temporal",
+              "Convierte `x` en una referencia rvalue para que se pueda elegir una sobrecarga de movimiento",
+              "Mueve `x` al heap",
+              "Destruye `x` y devuelve su valor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`std::move` is equivalent to `static_cast<T&&>(x)`. Nothing moves until a move constructor or move assignment uses that rvalue.",
+            "es": "`std::move` equivale a `static_cast<T&&>(x)`. Nada se mueve hasta que un constructor o una asignación de movimiento usa ese rvalue."
+          }
+        },
+        {
+          "question": {
+            "en": "In `template <typename T> void relay(T&& a) { use(std::forward<T>(a)); }`, what does `std::forward` achieve?",
+            "es": "En `template <typename T> void relay(T&& a) { use(std::forward<T>(a)); }`, ¿qué logra `std::forward`?"
+          },
+          "options": {
+            "en": [
+              "It always moves `a`",
+              "It always copies `a`",
+              "It passes `a` on as an lvalue if the caller passed an lvalue, and as an rvalue if the caller passed an rvalue",
+              "It makes `a` const"
+            ],
+            "es": [
+              "Siempre mueve `a`",
+              "Siempre copia `a`",
+              "Pasa `a` como lvalue si quien llama pasó un lvalue, y como rvalue si pasó un rvalue",
+              "Hace que `a` sea const"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inside the function `a` has a name, so it is an lvalue. `std::forward<T>` restores the original value category recorded in `T`. This is perfect forwarding.",
+            "es": "Dentro de la función `a` tiene nombre, así que es un lvalue. `std::forward<T>` restaura la categoría de valor original registrada en `T`. Esto es el reenvío perfecto."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a move constructor be marked `noexcept`?",
+            "es": "¿Por qué un constructor de movimiento debe marcarse como `noexcept`?"
+          },
+          "options": {
+            "en": [
+              "So that `std::vector` moves elements instead of copying them when it reallocates",
+              "Because otherwise it will not compile",
+              "So that the object cannot be copied",
+              "It makes the destructor run faster"
+            ],
+            "es": [
+              "Para que `std::vector` mueva los elementos en vez de copiarlos al reasignar",
+              "Porque si no, no compila",
+              "Para que el objeto no se pueda copiar",
+              "Hace que el destructor se ejecute más rápido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With exceptions enabled, `std::vector` uses `std::move_if_noexcept` during growth to keep its strong exception guarantee. A move that might throw makes it fall back to copying.",
+            "es": "Con las excepciones activadas, `std::vector` usa `std::move_if_noexcept` al crecer para mantener su garantía fuerte ante excepciones. Un movimiento que podría lanzar hace que vuelva a copiar."
+          }
+        },
+        {
+          "question": {
+            "en": "After `int n = 1; auto f = [n]() mutable { return ++n; }; f(); f();`, what are `f()` (a third call) and `n`?",
+            "es": "Después de `int n = 1; auto f = [n]() mutable { return ++n; }; f(); f();`, ¿cuánto valen `f()` (una tercera llamada) y `n`?"
+          },
+          "options": {
+            "en": [
+              "4 and 1",
+              "4 and 4",
+              "2 and 1",
+              "3 and 3"
+            ],
+            "es": [
+              "4 y 1",
+              "4 y 4",
+              "2 y 1",
+              "3 y 3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The lambda has its own copy of `n`, starting at 1. Each call increments that copy: 2, 3, 4. The outer `n` is never touched and stays 1.",
+            "es": "La lambda tiene su propia copia de `n`, que empieza en 1. Cada llamada incrementa esa copia: 2, 3, 4. La `n` externa nunca se toca y se queda en 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Which call never fails, whatever alternative the variant `v` holds?",
+            "es": "¿Cuál llamada nunca falla, sin importar qué alternativa contenga el variant `v`?"
+          },
+          "options": {
+            "en": [
+              "`std::get<int>(v)`",
+              "`std::get<0>(v)`",
+              "`std::get_if<int>(&v)`",
+              "`*std::get_if<int>(&v)`"
+            ],
+            "es": [
+              "`std::get<int>(v)`",
+              "`std::get<0>(v)`",
+              "`std::get_if<int>(&v)`",
+              "`*std::get_if<int>(&v)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`get_if` returns a pointer, or `nullptr` when `v` holds another alternative. `std::get` throws `std::bad_variant_access` on a mismatch, and dereferencing a null result is undefined behaviour.",
+            "es": "`get_if` devuelve un puntero, o `nullptr` cuando `v` contiene otra alternativa. `std::get` lanza `std::bad_variant_access` si no coincide, y desreferenciar un resultado nulo es comportamiento indefinido."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between `constexpr` and `consteval` on a function?",
+            "es": "¿Cuál es la diferencia entre `constexpr` y `consteval` en una función?"
+          },
+          "options": {
+            "en": [
+              "There is none",
+              "`constexpr` functions may run at compile time or run time; `consteval` functions must run at compile time",
+              "`consteval` functions may only be called from `main`",
+              "`constexpr` functions cannot contain loops"
+            ],
+            "es": [
+              "No hay ninguna",
+              "Las funciones `constexpr` pueden ejecutarse al compilar o en tiempo de ejecución; las `consteval` deben ejecutarse al compilar",
+              "Las funciones `consteval` solo pueden llamarse desde `main`",
+              "Las funciones `constexpr` no pueden tener ciclos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A `constexpr` function called with run-time arguments simply runs at run time. Every call to a `consteval` function (an \"immediate function\") must produce a compile-time constant.",
+            "es": "Una función `constexpr` llamada con argumentos de tiempo de ejecución simplemente se ejecuta en ese momento. Cada llamada a una función `consteval` (una \"función inmediata\") debe producir una constante de compilación."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `std::pair<int, int> p{1, 2}; auto [a, b] = p; a = 9;`, what is `p.first`?",
+            "es": "Dado `std::pair<int, int> p{1, 2}; auto [a, b] = p; a = 9;`, ¿cuánto vale `p.first`?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "1",
+              "2",
+              "It does not compile"
+            ],
+            "es": [
+              "9",
+              "1",
+              "2",
+              "No compila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without `&`, the structured binding refers to a hidden copy of `p`, so changing `a` does not affect `p`. `auto& [a, b] = p;` would bind into `p` itself.",
+            "es": "Sin `&`, el enlace estructurado se refiere a una copia oculta de `p`, así que cambiar `a` no afecta a `p`. `auto& [a, b] = p;` enlazaría directamente a `p`."
+          }
+        },
+        {
+          "question": {
+            "en": "When does the lambda inside `auto v = data | std::views::transform(f);` run?",
+            "es": "¿Cuándo se ejecuta la lambda dentro de `auto v = data | std::views::transform(f);`?"
+          },
+          "options": {
+            "en": [
+              "Once for every element, when `v` is created",
+              "Never; views cannot call functions",
+              "Each time an element of `v` is read while iterating",
+              "Only when `v` is copied into a vector"
+            ],
+            "es": [
+              "Una vez por elemento, cuando se crea `v`",
+              "Nunca; las vistas no pueden llamar funciones",
+              "Cada vez que se lee un elemento de `v` al recorrerla",
+              "Solo cuando `v` se copia a un vector"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Views are lazy. Creating `v` stores only a reference to `data` and the function; `f` runs on each dereference, and again if you iterate a second time.",
+            "es": "Las vistas son perezosas. Crear `v` solo guarda una referencia a `data` y a la función; `f` se ejecuta en cada desreferencia, y otra vez si recorres la vista una segunda vez."
+          }
+        }
+      ]
+    },
+    "cpp-stl-algorithms": {
+      "minutes": 125,
+      "prerequisites": [
+        "cpp-modern-features"
+      ],
+      "whyItMatters": {
+        "en": "Most performance problems and many subtle bugs in C++ programs come from the wrong container or a hand-written loop that gets an edge case wrong. Sean Parent's famous advice, \"no raw loops\", is about this: the standard algorithms are correct, optimised and named, so code built from them is shorter and easier to review. Interviews, competitive programming and production code reviews all expect you to know which algorithm solves a problem in one line, what it costs, and why a comparator written with `<=` can crash a sort. This module goes beyond the first look at containers and algorithms to the rules that make them safe and fast.",
+        "es": "La mayoría de los problemas de rendimiento y muchos errores sutiles en programas de C++ vienen de elegir mal el contenedor o de un ciclo escrito a mano que falla en un caso límite. El famoso consejo de Sean Parent, \"nada de ciclos crudos\", va de esto: los algoritmos estándar son correctos, están optimizados y tienen nombre, así que el código construido con ellos es más corto y más fácil de revisar. Las entrevistas, la programación competitiva y las revisiones de código en producción esperan que sepas qué algoritmo resuelve un problema en una línea, cuánto cuesta y por qué un comparador escrito con `<=` puede hacer fallar un ordenamiento. Este módulo va más allá del primer vistazo a contenedores y algoritmos, hacia las reglas que los hacen seguros y rápidos."
+      },
+      "objectives": {
+        "en": [
+          "Identify the iterator category of each standard container and explain which algorithms and operations each category allows and what they cost.",
+          "Replace hand-written loops with the right non-modifying, modifying, partitioning, sorting, binary-search and numeric algorithms.",
+          "Write comparators that are strict weak orderings, including multi-key comparators with `std::tie`, and explain equivalence in sets and maps.",
+          "State the complexity guarantees of common algorithms and container operations and verify them by counting operations.",
+          "Choose between vector, deque, list, map, set, unordered containers, priority_queue and a sorted vector for a given access pattern."
+        ],
+        "es": [
+          "Identificar la categoría de iterador de cada contenedor estándar y explicar qué algoritmos y operaciones permite cada categoría y cuánto cuestan.",
+          "Reemplazar ciclos escritos a mano con los algoritmos adecuados que no modifican, que modifican, de partición, de ordenamiento, de búsqueda binaria y numéricos.",
+          "Escribir comparadores que sean órdenes débiles estrictos, incluidos comparadores multiclave con `std::tie`, y explicar la equivalencia en sets y maps.",
+          "Enunciar las garantías de complejidad de los algoritmos y operaciones de contenedores comunes y verificarlas contando operaciones.",
+          "Elegir entre vector, deque, list, map, set, contenedores no ordenados, priority_queue y un vector ordenado para un patrón de acceso dado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "vector, map, set, iterators and lambdas (module 4)",
+          "Ranges, projections and lambdas in depth (module 6)"
+        ],
+        "es": [
+          "vector, map, set, iteradores y lambdas (módulo 4)",
+          "Rangos, proyecciones y lambdas a fondo (módulo 6)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Algorithms are written against iterator categories: `std::sort` needs random access, `list` sorts itself, and `erase` returns the next valid iterator.",
+          "Prefer a named algorithm to a raw loop; remember that `unique` and `remove` do not shrink containers and binary searches need sorted data.",
+          "A comparator must be a strict weak ordering: use `<`, never `<=`, and `std::tie` for several keys. Sets and maps compare by equivalence, not `==`.",
+          "Know the guarantees: find O(n), sort O(n log n), binary search and tree operations O(log n), hash operations O(1) on average.",
+          "Default to `std::vector`; switch only when the access pattern needs keys, ordering, both-end insertion or priorities, and never rely on unordered iteration order."
+        ],
+        "es": [
+          "Los algoritmos se escriben contra categorías de iteradores: `std::sort` necesita acceso aleatorio, `list` se ordena sola y `erase` devuelve el siguiente iterador válido.",
+          "Prefiere un algoritmo con nombre a un ciclo crudo; recuerda que `unique` y `remove` no encogen los contenedores y que las búsquedas binarias necesitan datos ordenados.",
+          "Un comparador debe ser un orden débil estricto: usa `<`, nunca `<=`, y `std::tie` para varias claves. Los sets y maps comparan por equivalencia, no con `==`.",
+          "Conoce las garantías: find O(n), sort O(n log n), búsqueda binaria y operaciones de árbol O(log n), operaciones hash O(1) en promedio.",
+          "Usa `std::vector` por defecto; cambia solo cuando el patrón de acceso necesite claves, orden, inserción en ambos extremos o prioridades, y nunca dependas del orden de recorrido de los contenedores no ordenados."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using an iterator after `erase` or after a `push_back` that reallocated, instead of continuing from the iterator `erase` returns.",
+          "Calling `std::remove` or `std::unique` without the following `erase`, and then wondering why the size did not change.",
+          "Writing a comparator with `<=` or one that is inconsistent between calls, which breaks sorting and ordered containers (undefined behaviour).",
+          "Printing an `unordered_map` directly, or using the free `std::find` on a `std::set` (O(n)) instead of its member `find` (O(log n))."
+        ],
+        "es": [
+          "Usar un iterador después de `erase` o después de un `push_back` que reasignó, en lugar de continuar desde el iterador que devuelve `erase`.",
+          "Llamar `std::remove` o `std::unique` sin el `erase` que sigue, y luego preguntarse por qué no cambió el tamaño.",
+          "Escribir un comparador con `<=` o uno que no es consistente entre llamadas, lo cual rompe el ordenamiento y los contenedores ordenados (comportamiento indefinido).",
+          "Imprimir directamente un `unordered_map`, o usar el `std::find` libre sobre un `std::set` (O(n)) en lugar de su miembro `find` (O(log n))."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: take five loops from your own C++ code (or the earlier modules) and replace each with a single standard algorithm call. Name the algorithm and its complexity in a comment.",
+          "Given a `std::vector<Employee>` with name, department and salary, print each department's employees sorted by salary descending and then by name, using one `std::sort` with `std::tie` and `std::equal_range` per department.",
+          "Write a `std::set<std::string, Comparator>` that orders words by length and then alphabetically, and explain in a comment what would go wrong if the comparator compared only lengths.",
+          "Count the comparisons that `std::sort`, `std::stable_sort` and `std::partial_sort` (k = 10) make on 10,000 scrambled values with a counting comparator, and check each against its documented bound instead of printing raw counts.",
+          "Challenge: implement an LRU cache with `get(key)` and `put(key, value)` in O(1) average time using `std::list` for recency and `std::unordered_map` from key to list iterator, and test it with a fixed sequence of operations whose output does not depend on hash order."
+        ],
+        "es": [
+          "Calentamiento: toma cinco ciclos de tu propio código C++ (o de los módulos anteriores) y reemplaza cada uno con una sola llamada a un algoritmo estándar. Escribe en un comentario el nombre del algoritmo y su complejidad.",
+          "Dado un `std::vector<Employee>` con nombre, departamento y salario, imprime los empleados de cada departamento ordenados por salario descendente y luego por nombre, usando un solo `std::sort` con `std::tie` y un `std::equal_range` por departamento.",
+          "Escribe un `std::set<std::string, Comparator>` que ordene palabras por longitud y luego alfabéticamente, y explica en un comentario qué fallaría si el comparador solo comparara longitudes.",
+          "Cuenta las comparaciones que hacen `std::sort`, `std::stable_sort` y `std::partial_sort` (k = 10) sobre 10,000 valores revueltos con un comparador contador, y compara cada una con su cota documentada en lugar de imprimir las cuentas crudas.",
+          "Reto: implementa una caché LRU con `get(clave)` y `put(clave, valor)` en tiempo O(1) promedio usando `std::list` para el orden de uso y `std::unordered_map` de clave a iterador de la lista, y pruébala con una secuencia fija de operaciones cuya salida no dependa del orden hash."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `std::sort(myList.begin(), myList.end())` fail to compile for a `std::list`, and what should you use instead?",
+          "After `auto e = std::remove(v.begin(), v.end(), 0);`, what is `v.size()`, which elements are meaningful, and what single call completes the job?",
+          "A comparator returns `a.score <= b.score`. Which rule of strict weak ordering does it break, and what can happen when it is passed to `std::sort`?",
+          "You need a table that maps product codes to prices, built once at start-up and then queried millions of times, and printed in code order for reports. Which container would you choose and why?"
+        ],
+        "es": [
+          "¿Por qué `std::sort(myList.begin(), myList.end())` no compila para una `std::list`, y qué deberías usar en su lugar?",
+          "Después de `auto e = std::remove(v.begin(), v.end(), 0);`, ¿cuánto vale `v.size()`, qué elementos tienen sentido y qué llamada completa el trabajo?",
+          "Un comparador devuelve `a.score <= b.score`. ¿Qué regla del orden débil estricto rompe y qué puede pasar cuando se pasa a `std::sort`?",
+          "Necesitas una tabla que asocie códigos de producto con precios, construida una vez al arrancar y consultada después millones de veces, y que además se imprima en orden de código para informes. ¿Qué contenedor elegirías y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Iterator Categories",
+            "es": "Categorías de iteradores"
+          },
+          "definition": {
+            "en": "The capability levels of iterators: input (single pass, read), forward (multi-pass), bidirectional (adds `--`), random access (adds `+ n`, `[]` and `<` in O(1)) and contiguous (elements adjacent in memory). Each algorithm requires a minimum category, expressed in C++20 as concepts such as `std::random_access_iterator`.",
+            "es": "Los niveles de capacidad de los iteradores: de entrada (una pasada, lectura), de avance (varias pasadas), bidireccional (agrega `--`), de acceso aleatorio (agrega `+ n`, `[]` y `<` en O(1)) y contiguo (elementos adyacentes en memoria). Cada algoritmo exige una categoría mínima, expresada en C++20 con conceptos como `std::random_access_iterator`."
+          }
+        },
+        {
+          "term": {
+            "en": "The Algorithms Library",
+            "es": "La biblioteca de algoritmos"
+          },
+          "definition": {
+            "en": "The function templates in `<algorithm>` and `<numeric>` that operate on iterator ranges: searching and counting, copying and transforming, removing and de-duplicating, partitioning, sorting and partial sorting, binary search on sorted ranges, and numeric reductions such as `accumulate` and `partial_sum`.",
+            "es": "Las plantillas de función de `<algorithm>` y `<numeric>` que operan sobre rangos de iteradores: buscar y contar, copiar y transformar, quitar y eliminar duplicados, particionar, ordenar y ordenar parcialmente, búsqueda binaria en rangos ordenados, y reducciones numéricas como `accumulate` y `partial_sum`."
+          }
+        },
+        {
+          "term": {
+            "en": "Comparators and Strict Weak Ordering",
+            "es": "Comparadores y orden débil estricto"
+          },
+          "definition": {
+            "en": "A comparator is a function or object answering \"does `a` come before `b`?\". It must be a strict weak ordering (irreflexive, asymmetric, transitive, with transitive equivalence). Ordered containers treat keys as equal when neither is less than the other; violating the rules is undefined behaviour.",
+            "es": "Un comparador es una función u objeto que responde \"¿va `a` antes que `b`?\". Debe ser un orden débil estricto (irreflexivo, asimétrico, transitivo y con equivalencia transitiva). Los contenedores ordenados consideran iguales dos claves cuando ninguna es menor que la otra; violar las reglas es comportamiento indefinido."
+          }
+        },
+        {
+          "term": {
+            "en": "Complexity Guarantees",
+            "es": "Garantías de complejidad"
+          },
+          "definition": {
+            "en": "Upper bounds on work that the C++ standard requires of each algorithm and container operation, such as O(n) for `find`, O(n log n) comparisons for `sort`, O(log n) for `lower_bound` and tree operations, and amortised O(1) for `vector::push_back`. Exact counts are implementation details.",
+            "es": "Cotas superiores de trabajo que el estándar de C++ exige a cada algoritmo y operación de contenedor, como O(n) para `find`, O(n log n) comparaciones para `sort`, O(log n) para `lower_bound` y las operaciones de árbol, y O(1) amortizado para `vector::push_back`. Las cuentas exactas son detalles de implementación."
+          }
+        },
+        {
+          "term": {
+            "en": "Choosing the Right Container",
+            "es": "Elegir el contenedor adecuado"
+          },
+          "definition": {
+            "en": "Matching a container to the operations a program performs most: `vector` by default, `deque` for both ends, `map`/`set` for sorted keys, `unordered_map`/`unordered_set` for fast lookup without order, `priority_queue` for repeatedly taking the largest item, and a sorted `vector` for read-mostly lookup tables.",
+            "es": "Hacer coincidir un contenedor con las operaciones que más realiza un programa: `vector` por defecto, `deque` para ambos extremos, `map`/`set` para claves ordenadas, `unordered_map`/`unordered_set` para búsquedas rápidas sin orden, `priority_queue` para tomar repetidamente el elemento mayor, y un `vector` ordenado para tablas de consulta de mayormente lectura."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Iterator library",
+            "es": "cppreference: Biblioteca de iteradores"
+          },
+          "url": "https://en.cppreference.com/w/cpp/iterator"
+        },
+        {
+          "label": {
+            "en": "cppreference: Algorithms library",
+            "es": "cppreference: Biblioteca de algoritmos"
+          },
+          "url": "https://en.cppreference.com/w/cpp/algorithm"
+        },
+        {
+          "label": {
+            "en": "cppreference: Compare (named requirement)",
+            "es": "cppreference: Compare (requisito con nombre)"
+          },
+          "url": "https://en.cppreference.com/w/cpp/named_req/Compare"
+        },
+        {
+          "label": {
+            "en": "C++ Core Guidelines: SL.con (containers)",
+            "es": "C++ Core Guidelines: SL.con (contenedores, en inglés)"
+          },
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-containers"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which container's iterators are bidirectional but not random access?",
+            "es": "¿Los iteradores de qué contenedor son bidireccionales pero no de acceso aleatorio?"
+          },
+          "options": {
+            "en": [
+              "`std::vector`",
+              "`std::deque`",
+              "`std::map`",
+              "`std::array`"
+            ],
+            "es": [
+              "`std::vector`",
+              "`std::deque`",
+              "`std::map`",
+              "`std::array`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Tree-based containers (`map`, `set`) and `list` can step forward and back one element at a time. `vector`, `array` and `deque` iterators support O(1) jumps.",
+            "es": "Los contenedores basados en árboles (`map`, `set`) y `list` pueden avanzar y retroceder de un elemento en un elemento. Los iteradores de `vector`, `array` y `deque` permiten saltos en O(1)."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `for (auto it = v.begin(); it != v.end(); ++it) if (*it < 0) v.erase(it);`?",
+            "es": "¿Qué está mal en `for (auto it = v.begin(); it != v.end(); ++it) if (*it < 0) v.erase(it);`?"
+          },
+          "options": {
+            "en": [
+              "Nothing; it removes every negative number",
+              "`erase` invalidates `it`, so `++it` uses an invalid iterator",
+              "It only works for `std::list`",
+              "`erase` cannot be called inside a loop"
+            ],
+            "es": [
+              "Nada; quita todos los números negativos",
+              "`erase` invalida `it`, así que `++it` usa un iterador inválido",
+              "Solo funciona con `std::list`",
+              "No se puede llamar `erase` dentro de un ciclo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "After `erase(it)`, `it` is invalid. Write `it = v.erase(it);` and only increment in the else branch, or use `std::erase_if(v, pred)`.",
+            "es": "Después de `erase(it)`, `it` es inválido. Escribe `it = v.erase(it);` e incrementa solo en la rama else, o usa `std::erase_if(v, pred)`."
+          }
+        },
+        {
+          "question": {
+            "en": "After sorting, how do you remove all duplicates from a vector `v`?",
+            "es": "Después de ordenar, ¿cómo quitas todos los duplicados de un vector `v`?"
+          },
+          "options": {
+            "en": [
+              "`std::unique(v.begin(), v.end());`",
+              "`v.erase(std::unique(v.begin(), v.end()), v.end());`",
+              "`v.unique();`",
+              "`std::remove(v.begin(), v.end(), v[0]);`"
+            ],
+            "es": [
+              "`std::unique(v.begin(), v.end());`",
+              "`v.erase(std::unique(v.begin(), v.end()), v.end());`",
+              "`v.unique();`",
+              "`std::remove(v.begin(), v.end(), v[0]);`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`unique` collapses adjacent duplicates and returns the new logical end; `erase` then shrinks the vector. Vectors have no `unique` member (lists do).",
+            "es": "`unique` colapsa los duplicados adyacentes y devuelve el nuevo final lógico; luego `erase` encoge el vector. Los vectores no tienen un miembro `unique` (las listas sí)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which algorithm finds the median of a vector in O(n) on average without sorting all of it?",
+            "es": "¿Qué algoritmo encuentra la mediana de un vector en O(n) en promedio sin ordenarlo completo?"
+          },
+          "options": {
+            "en": [
+              "`std::partial_sort`",
+              "`std::nth_element`",
+              "`std::stable_partition`",
+              "`std::lower_bound`"
+            ],
+            "es": [
+              "`std::partial_sort`",
+              "`std::nth_element`",
+              "`std::stable_partition`",
+              "`std::lower_bound`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`nth_element` places the element that would be at position n after sorting, with smaller ones before and larger ones after, in no particular order.",
+            "es": "`nth_element` coloca el elemento que quedaría en la posición n después de ordenar, con los menores antes y los mayores después, sin un orden particular."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `[](int a, int b) { return a <= b; }` an invalid comparator for `std::sort`?",
+            "es": "¿Por qué `[](int a, int b) { return a <= b; }` es un comparador inválido para `std::sort`?"
+          },
+          "options": {
+            "en": [
+              "It sorts in descending order",
+              "It returns `true` for equal elements, so it is not a strict weak ordering",
+              "Lambdas cannot be comparators",
+              "It is too slow"
+            ],
+            "es": [
+              "Ordena de forma descendente",
+              "Devuelve `true` para elementos iguales, así que no es un orden débil estricto",
+              "Las lambdas no pueden ser comparadores",
+              "Es demasiado lento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A comparator must have `comp(a, a) == false`. Violating that is undefined behaviour; real implementations can read past the end of the range.",
+            "es": "Un comparador debe cumplir `comp(a, a) == false`. Violarlo es comportamiento indefinido; las implementaciones reales pueden leer más allá del final del rango."
+          }
+        },
+        {
+          "question": {
+            "en": "A `std::set<std::string, NoCase>` (case-insensitive) already contains \"Apple\". What does `insert(\"APPLE\")` do?",
+            "es": "Un `std::set<std::string, NoCase>` (sin distinguir mayúsculas) ya contiene \"Apple\". ¿Qué hace `insert(\"APPLE\")`?"
+          },
+          "options": {
+            "en": [
+              "Adds \"APPLE\" as a second element",
+              "Replaces \"Apple\" with \"APPLE\"",
+              "Does nothing, because the keys are equivalent under the comparator",
+              "Fails to compile"
+            ],
+            "es": [
+              "Agrega \"APPLE\" como un segundo elemento",
+              "Reemplaza \"Apple\" con \"APPLE\"",
+              "No hace nada, porque las claves son equivalentes según el comparador",
+              "No compila"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Ordered containers use equivalence: neither `NoCase{}(\"Apple\", \"APPLE\")` nor the reverse is true, so the key already exists and `insert` returns `{iterator to \"Apple\", false}`.",
+            "es": "Los contenedores ordenados usan la equivalencia: ni `NoCase{}(\"Apple\", \"APPLE\")` ni lo inverso es verdadero, así que la clave ya existe e `insert` devuelve `{iterador a \"Apple\", false}`."
+          }
+        },
+        {
+          "question": {
+            "en": "How many comparisons does `std::lower_bound` need, at most, on a sorted vector of about 1,000,000 elements?",
+            "es": "¿Cuántas comparaciones necesita como máximo `std::lower_bound` en un vector ordenado de alrededor de 1,000,000 de elementos?"
+          },
+          "options": {
+            "en": [
+              "About 20",
+              "About 1,000",
+              "About 500,000",
+              "About 1,000,000"
+            ],
+            "es": [
+              "Unas 20",
+              "Unas 1,000",
+              "Unas 500,000",
+              "Unas 1,000,000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Binary search halves the range each step: log2(1,000,000) is about 20, and the standard guarantees at most log2(n) + O(1) comparisons.",
+            "es": "La búsqueda binaria divide el rango a la mitad en cada paso: log2(1,000,000) es aproximadamente 20, y el estándar garantiza como máximo log2(n) + O(1) comparaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Which container fits a sliding window that adds at the back and removes from the front, both in O(1)?",
+            "es": "¿Qué contenedor encaja con una ventana deslizante que agrega al final y quita del frente, ambas en O(1)?"
+          },
+          "options": {
+            "en": [
+              "`std::vector`",
+              "`std::deque`",
+              "`std::set`",
+              "`std::priority_queue`"
+            ],
+            "es": [
+              "`std::vector`",
+              "`std::deque`",
+              "`std::set`",
+              "`std::priority_queue`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`std::deque` supports `push_back`, `pop_front` and indexing in constant time. Removing the first element of a vector shifts all the others (O(n)).",
+            "es": "`std::deque` permite `push_back`, `pop_front` e indexar en tiempo constante. Quitar el primer elemento de un vector desplaza todos los demás (O(n))."
+          }
+        }
+      ]
+    },
+    "cpp-error-design": {
+      "minutes": 130,
+      "prerequisites": [
+        "cpp-stl-algorithms"
+      ],
+      "whyItMatters": {
+        "en": "Knowing the language is not the same as designing programs that stay correct when things go wrong. Real systems spend much of their code on failure: files that do not open, input that does not parse, payments that are declined halfway through an order. The C++ Core Guidelines, Google's and many game studios' style guides make different choices about exceptions, but all of them rely on RAII, on value types that cannot be misused, and on small classes composed together instead of deep hierarchies. This module teaches those design decisions explicitly, compares the error-handling strategies you will meet in real codebases, and ends with a project that applies them together.",
+        "es": "Conocer el lenguaje no es lo mismo que diseñar programas que siguen siendo correctos cuando algo sale mal. Los sistemas reales dedican gran parte de su código a los fallos: archivos que no se abren, entradas que no se pueden interpretar, pagos rechazados a mitad de un pedido. Las C++ Core Guidelines y las guías de estilo de Google y de muchos estudios de videojuegos toman decisiones distintas sobre las excepciones, pero todas dependen de RAII, de tipos valor que no se pueden usar mal y de clases pequeñas compuestas entre sí en vez de jerarquías profundas. Este módulo enseña esas decisiones de diseño de forma explícita, compara las estrategias de manejo de errores que encontrarás en código real y termina con un proyecto que las aplica juntas."
+      },
+      "objectives": {
+        "en": [
+          "Apply RAII to non-memory resources with scope guards, `unique_ptr` custom deleters and commit-or-rollback objects that give the strong guarantee.",
+          "Compare error codes, `std::optional`, Result/expected types, `std::from_chars`, assertions and exceptions, and choose one per layer of a program.",
+          "Overload arithmetic, comparison and stream operators for a value type idiomatically, using compound operators, hidden friends, `<=>` and explicit conversions.",
+          "Decide between inheritance, composition and `std::variant`, avoiding slicing and fragile hierarchies.",
+          "Design and implement a small multi-class system that validates before mutating, reports errors as values and keeps policies swappable."
+        ],
+        "es": [
+          "Aplicar RAII a recursos que no son memoria con guardas de alcance, eliminadores personalizados de `unique_ptr` y objetos de confirmar o revertir que dan la garantía fuerte.",
+          "Comparar códigos de error, `std::optional`, tipos Result/expected, `std::from_chars`, aserciones y excepciones, y elegir una estrategia por capa del programa.",
+          "Sobrecargar operadores aritméticos, de comparación y de flujo para un tipo valor de forma idiomática, usando operadores compuestos, amigos ocultos, `<=>` y conversiones explícitas.",
+          "Decidir entre herencia, composición y `std::variant`, evitando el rebanado y las jerarquías frágiles.",
+          "Diseñar e implementar un sistema pequeño de varias clases que valide antes de modificar, informe los errores como valores y mantenga las políticas intercambiables."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Classes, virtual functions and operator basics (module 2)",
+          "RAII, smart pointers, optional and variant (modules 3 and 6)",
+          "Containers and algorithms (module 7)"
+        ],
+        "es": [
+          "Clases, funciones virtuales y operadores básicos (módulo 2)",
+          "RAII, punteros inteligentes, optional y variant (módulos 3 y 6)",
+          "Contenedores y algoritmos (módulo 7)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "If something must be undone, give it to an object whose destructor undoes it; destructors run on every exit path, including exceptions.",
+          "Choose the error strategy by who handles the failure: Result/expected or optional for expected failures, `assert` for bugs, exceptions for rare errors that cross layers.",
+          "\"Do as the ints do\": compound operators as members, binary operators from them as hidden friends, one `<=>`, and explicit conversions.",
+          "Inherit to share an interface (with a virtual destructor), compose to share behaviour, and use `std::variant` for a closed set of types.",
+          "Validate everything before changing state, keep time and policies as inputs, and make every operation report success or failure."
+        ],
+        "es": [
+          "Si algo debe deshacerse, dáselo a un objeto cuyo destructor lo deshaga; los destructores se ejecutan en todos los caminos de salida, incluidas las excepciones.",
+          "Elige la estrategia de errores según quién maneja el fallo: Result/expected u optional para fallos esperados, `assert` para errores de programación, excepciones para errores raros que cruzan capas.",
+          "\"Haz lo que hacen los int\": operadores compuestos como miembros, operadores binarios construidos a partir de ellos como amigos ocultos, un solo `<=>` y conversiones explícitas.",
+          "Hereda para compartir una interfaz (con destructor virtual), compón para compartir comportamiento y usa `std::variant` para un conjunto cerrado de tipos.",
+          "Valida todo antes de cambiar el estado, recibe el tiempo y las políticas como entradas, y haz que cada operación informe su éxito o su fallo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Releasing a resource \"at the end of the function\", so that every early return or exception added later leaks it.",
+          "Ignoring returned error codes or results (mark such functions and types `[[nodiscard]]`), or using `assert` to validate user input.",
+          "Operators with surprising semantics, implicit conversions that change values (a `double` silently becoming `0`), or `==` and `<` that disagree.",
+          "Passing polymorphic objects by value (slicing), deleting through a base pointer without a virtual destructor, or inheriting just to reuse code."
+        ],
+        "es": [
+          "Liberar un recurso \"al final de la función\", de modo que cada return temprano o excepción que se agregue después provoca una fuga.",
+          "Ignorar los códigos de error o resultados devueltos (marca esas funciones y tipos con `[[nodiscard]]`), o usar `assert` para validar la entrada del usuario.",
+          "Operadores con semántica sorprendente, conversiones implícitas que cambian valores (un `double` que se vuelve `0` en silencio), o `==` y `<` que no concuerdan.",
+          "Pasar objetos polimórficos por valor (rebanado), borrar mediante un puntero a la base sin destructor virtual, o heredar solo para reutilizar código."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a `ScopedTimer`-style guard that prints \"enter <name>\" and \"leave <name>\" with an indentation level restored on exit, and use it in three nested functions that each have an early return.",
+          "Wrap a C-style API of your choice (for example `std::fopen`/`std::fclose` on a file you create and then remove) in `std::unique_ptr` with a custom deleter, and show that the file is closed on every return path.",
+          "Write `Result<Config> load_config(std::string_view text)` that parses \"key=value\" lines with `std::from_chars` for numbers, reports the line number and reason for each error, and chains a validation step with `then`.",
+          "Implement a `Money` or `Vec2` value type with `+=`, `-=`, `*` by a scalar, hidden-friend binary operators, defaulted `<=>`, `operator<<` and an `explicit` constructor where implicit conversion would be dangerous; test that `1 + v` and `v + 1` behave as you intend.",
+          "Challenge: extend the library-loans project with reservations (a queue per book), renewals that fail when someone has reserved the book, and a second fee policy, keeping every operation as validate-then-commit and adding an audit test that runs a fixed script of operations."
+        ],
+        "es": [
+          "Calentamiento: escribe una guarda al estilo `ScopedTimer` que imprima \"enter <nombre>\" y \"leave <nombre>\" con un nivel de sangría que se restaura al salir, y úsala en tres funciones anidadas que tengan cada una un return temprano.",
+          "Envuelve una API al estilo C de tu elección (por ejemplo `std::fopen`/`std::fclose` sobre un archivo que creas y después borras) en `std::unique_ptr` con un eliminador personalizado, y muestra que el archivo se cierra en todos los caminos de retorno.",
+          "Escribe `Result<Config> load_config(std::string_view texto)` que interprete líneas \"clave=valor\" usando `std::from_chars` para los números, informe el número de línea y el motivo de cada error y encadene un paso de validación con `then`.",
+          "Implementa un tipo valor `Money` o `Vec2` con `+=`, `-=`, `*` por un escalar, operadores binarios como amigos ocultos, `<=>` por defecto, `operator<<` y un constructor `explicit` donde una conversión implícita sería peligrosa; prueba que `1 + v` y `v + 1` se comporten como quieres.",
+          "Reto: amplía el proyecto de préstamos con reservas (una cola por libro), renovaciones que fallan cuando alguien reservó el libro y una segunda política de multas, manteniendo cada operación como validar y luego confirmar, y agrega una prueba de auditoría que ejecute un guion fijo de operaciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A function locks a mutex, does three steps that can each fail, and unlocks at the end. Why is this fragile, and how does an RAII object (like `std::lock_guard`) fix it?",
+          "When would you choose `std::optional<T>`, a Result/`std::expected<T, E>` type, `assert` or an exception to report a problem? Give one example of each.",
+          "Why are binary operators like `operator+` usually written as non-member (friend) functions, while `operator+=` is a member?",
+          "What is object slicing, when does it happen, and how do you avoid it?"
+        ],
+        "es": [
+          "Una función bloquea un mutex, hace tres pasos que pueden fallar cada uno y desbloquea al final. ¿Por qué es frágil y cómo lo arregla un objeto RAII (como `std::lock_guard`)?",
+          "¿Cuándo elegirías `std::optional<T>`, un tipo Result/`std::expected<T, E>`, `assert` o una excepción para informar un problema? Da un ejemplo de cada uno.",
+          "¿Por qué los operadores binarios como `operator+` normalmente se escriben como funciones no miembro (friend), mientras que `operator+=` es un miembro?",
+          "¿Qué es el rebanado de objetos, cuándo ocurre y cómo se evita?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "RAII Patterns",
+            "es": "Patrones RAII"
+          },
+          "definition": {
+            "en": "Ways of binding any resource to an object's lifetime so it is released automatically: scope guards that run a function at scope exit, `std::unique_ptr` with a custom deleter for C-style handles, lock guards, and transaction objects that roll back unless committed.",
+            "es": "Formas de atar cualquier recurso a la vida de un objeto para que se libere automáticamente: guardas de alcance que ejecutan una función al salir del alcance, `std::unique_ptr` con un eliminador personalizado para manejadores al estilo C, guardas de bloqueo y objetos de transacción que revierten salvo que se confirmen."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Handling Strategies",
+            "es": "Estrategias de manejo de errores"
+          },
+          "definition": {
+            "en": "The ways a C++ function can report failure: error codes, `std::optional`, Result or `std::expected` types that carry a value or an error, `std::errc` from functions like `std::from_chars`, assertions for programmer errors, and exceptions that propagate until caught.",
+            "es": "Las formas en que una función de C++ puede informar un fallo: códigos de error, `std::optional`, tipos Result o `std::expected` que llevan un valor o un error, `std::errc` de funciones como `std::from_chars`, aserciones para errores de programación y excepciones que se propagan hasta ser atrapadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Operator Overloading Done Right",
+            "es": "Sobrecarga de operadores bien hecha"
+          },
+          "definition": {
+            "en": "Defining operators for a user type so they behave like the built-in ones: compound assignment as members returning `*this`, binary operators implemented from them as non-member hidden friends, comparisons from `==` and `<=>`, stream output as a free function, and explicit conversions.",
+            "es": "Definir operadores para un tipo propio de modo que se comporten como los integrados: la asignación compuesta como miembros que devuelven `*this`, los operadores binarios implementados a partir de ellos como amigos ocultos no miembro, las comparaciones a partir de `==` y `<=>`, la salida a flujos como función libre y conversiones explícitas."
+          }
+        },
+        {
+          "term": {
+            "en": "Inheritance vs Composition",
+            "es": "Herencia frente a composición"
+          },
+          "definition": {
+            "en": "The design choice between deriving a class from a base (an \"is-a\" relationship that shares an interface and enables virtual dispatch) and holding other objects as members (a \"has-a\" relationship that combines behaviours and can change them at run time). `std::variant` is a third option for closed sets of types.",
+            "es": "La decisión de diseño entre derivar una clase de una base (una relación \"es-un\" que comparte una interfaz y permite el despacho virtual) y guardar otros objetos como miembros (una relación \"tiene-un\" que combina comportamientos y puede cambiarlos en tiempo de ejecución). `std::variant` es una tercera opción para conjuntos cerrados de tipos."
+          }
+        },
+        {
+          "term": {
+            "en": "Project: A Library Loans System",
+            "es": "Proyecto: un sistema de préstamos de biblioteca"
+          },
+          "definition": {
+            "en": "A capstone program for the course: books, members and loans managed through value types, Result-returning operations that validate before committing, an RAII audit log, and a composed late-fee policy, with deterministic inputs so its behaviour can be tested.",
+            "es": "Un programa integrador del curso: libros, socios y préstamos administrados con tipos valor, operaciones que devuelven Result y validan antes de confirmar, un registro de auditoría RAII y una política de multas compuesta, con entradas deterministas para que su comportamiento se pueda probar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "C++ Core Guidelines: E (error handling)",
+            "es": "C++ Core Guidelines: E (manejo de errores, en inglés)"
+          },
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-errors"
+        },
+        {
+          "label": {
+            "en": "cppreference: std::expected (C++23)",
+            "es": "cppreference: std::expected (C++23)"
+          },
+          "url": "https://en.cppreference.com/w/cpp/utility/expected"
+        },
+        {
+          "label": {
+            "en": "cppreference: Default comparisons (operator<=>)",
+            "es": "cppreference: Comparaciones por defecto (operator<=>)"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/default_comparisons"
+        },
+        {
+          "label": {
+            "en": "C++ Core Guidelines: C.hier (class hierarchies)",
+            "es": "C++ Core Guidelines: C.hier (jerarquías de clases, en inglés)"
+          },
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-hier"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Three scope guards `a`, `b`, `c` are created in that order in one block, and `b` is dismissed. What runs at the end of the block?",
+            "es": "Se crean tres guardas de alcance `a`, `b`, `c` en ese orden en un bloque, y `b` se descarta. ¿Qué se ejecuta al final del bloque?"
+          },
+          "options": {
+            "en": [
+              "a, then c",
+              "c, then a",
+              "a, b, c",
+              "Nothing, because one guard was dismissed"
+            ],
+            "es": [
+              "a y luego c",
+              "c y luego a",
+              "a, b, c",
+              "Nada, porque se descartó una guarda"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Local objects are destroyed in reverse order of construction. `c`'s cleanup runs first, `b` does nothing because it was dismissed, then `a` runs.",
+            "es": "Los objetos locales se destruyen en orden inverso a su construcción. Primero se ejecuta la limpieza de `c`, `b` no hace nada porque se descartó y luego se ejecuta `a`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `std::unique_ptr<FILE, Closer>` with `Closer` calling `std::fclose` give you?",
+            "es": "¿Qué te da `std::unique_ptr<FILE, Closer>` con un `Closer` que llama a `std::fclose`?"
+          },
+          "options": {
+            "en": [
+              "A file that can be shared by several owners",
+              "Automatic `fclose` when the pointer goes out of scope, on every path",
+              "Faster file reads",
+              "A file that is deleted from disk when closed"
+            ],
+            "es": [
+              "Un archivo que pueden compartir varios dueños",
+              "Un `fclose` automático cuando el puntero sale de alcance, en todos los caminos",
+              "Lecturas de archivo más rápidas",
+              "Un archivo que se borra del disco al cerrarse"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The deleter replaces `delete`. The handle has exactly one owner and is closed when that owner is destroyed, including early returns and exceptions.",
+            "es": "El eliminador reemplaza a `delete`. El manejador tiene exactamente un dueño y se cierra cuando ese dueño se destruye, incluidos los returns tempranos y las excepciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `[[nodiscard]]` on a function do?",
+            "es": "¿Qué hace `[[nodiscard]]` en una función?"
+          },
+          "options": {
+            "en": [
+              "Prevents the function from being called twice",
+              "Makes the compiler warn when a caller ignores the return value",
+              "Throws an exception if the result is not used",
+              "Makes the result const"
+            ],
+            "es": [
+              "Impide que la función se llame dos veces",
+              "Hace que el compilador advierta cuando quien llama ignora el valor de retorno",
+              "Lanza una excepción si no se usa el resultado",
+              "Hace que el resultado sea const"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is a compile-time hint, most useful on functions that report errors through their return value, so a forgotten check becomes a warning.",
+            "es": "Es una indicación en tiempo de compilación, muy útil en funciones que informan errores con su valor de retorno, para que una revisión olvidada se vuelva una advertencia."
+          }
+        },
+        {
+          "question": {
+            "en": "Which C++ standard library type holds either a value of type T or an error of type E, and in which standard was it added?",
+            "es": "¿Qué tipo de la biblioteca estándar de C++ contiene un valor de tipo T o un error de tipo E, y en qué estándar se agregó?"
+          },
+          "options": {
+            "en": [
+              "`std::optional<T>`, C++17",
+              "`std::expected<T, E>`, C++23",
+              "`std::variant<T>`, C++11",
+              "`std::error_code`, C++20"
+            ],
+            "es": [
+              "`std::optional<T>`, C++17",
+              "`std::expected<T, E>`, C++23",
+              "`std::variant<T>`, C++11",
+              "`std::error_code`, C++20"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`std::expected` arrived in C++23 with monadic helpers such as `and_then` and `transform`. In C++20 code a `std::variant<T, E>` wrapper, like this module's `Result`, plays the same role.",
+            "es": "`std::expected` llegó en C++23 con ayudantes monádicos como `and_then` y `transform`. En código C++20, un envoltorio de `std::variant<T, E>`, como el `Result` de este módulo, cumple el mismo papel."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `operator+` for a `Fraction` best written as a hidden friend taking `(Fraction a, const Fraction& b)`?",
+            "es": "¿Por qué conviene escribir el `operator+` de una `Fraction` como amigo oculto que recibe `(Fraction a, const Fraction& b)`?"
+          },
+          "options": {
+            "en": [
+              "Because members cannot return values",
+              "So both `1 + f` and `f + 1` compile and the code can reuse `+=` on the copy `a`",
+              "Because friends run faster than members",
+              "So that `+` can modify its left operand"
+            ],
+            "es": [
+              "Porque los miembros no pueden devolver valores",
+              "Para que compilen tanto `1 + f` como `f + 1` y el código pueda reutilizar `+=` sobre la copia `a`",
+              "Porque los amigos son más rápidos que los miembros",
+              "Para que `+` pueda modificar su operando izquierdo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "As a non-member, conversions apply to either operand. Taking the left side by value gives a copy to accumulate into with `+=`, which is then returned.",
+            "es": "Como no miembro, las conversiones se aplican a cualquiera de los operandos. Recibir el lado izquierdo por valor da una copia sobre la cual acumular con `+=`, que luego se devuelve."
+          }
+        },
+        {
+          "question": {
+            "en": "With `friend auto operator<=>(const T&, const T&) = default;` in a class, which comparisons can you use?",
+            "es": "Con `friend auto operator<=>(const T&, const T&) = default;` en una clase, ¿qué comparaciones puedes usar?"
+          },
+          "options": {
+            "en": [
+              "Only `<=>`",
+              "`<`, `<=`, `>`, `>=`, and also `==` and `!=`",
+              "Only `==` and `!=`",
+              "`<` and `>` only"
+            ],
+            "es": [
+              "Solo `<=>`",
+              "`<`, `<=`, `>`, `>=`, y también `==` y `!=`",
+              "Solo `==` y `!=`",
+              "Solo `<` y `>`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The relational operators are rewritten in terms of `<=>`. A defaulted `<=>` also implicitly declares a defaulted `==`, from which `!=` is derived.",
+            "es": "Los operadores relacionales se reescriben a partir de `<=>`. Un `<=>` por defecto también declara implícitamente un `==` por defecto, del cual se obtiene `!=`."
+          }
+        },
+        {
+          "question": {
+            "en": "`void show(Animal a) { std::cout << a.sound(); }` is called with a `Dog`. `sound` is virtual. What is printed?",
+            "es": "Se llama `void show(Animal a) { std::cout << a.sound(); }` con un `Dog`. `sound` es virtual. ¿Qué se imprime?"
+          },
+          "options": {
+            "en": [
+              "The `Dog` version, because `sound` is virtual",
+              "The `Animal` version, because the parameter is a sliced copy",
+              "Nothing; it does not compile",
+              "It depends on the compiler"
+            ],
+            "es": [
+              "La versión de `Dog`, porque `sound` es virtual",
+              "La versión de `Animal`, porque el parámetro es una copia rebanada",
+              "Nada; no compila",
+              "Depende del compilador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Passing by value constructs a new `Animal` from the `Dog`, keeping only the base part. Its dynamic type is `Animal`, so virtual dispatch finds `Animal::sound`. Pass `const Animal&` instead.",
+            "es": "Pasar por valor construye un nuevo `Animal` a partir del `Dog`, conservando solo la parte base. Su tipo dinámico es `Animal`, así que el despacho virtual encuentra `Animal::sound`. Pasa `const Animal&` en su lugar."
+          }
+        },
+        {
+          "question": {
+            "en": "A report can be written as CSV or JSON, to the console or to a file. Why is composition a better design than inheritance here?",
+            "es": "Un informe puede escribirse como CSV o JSON, en la consola o en un archivo. ¿Por qué aquí la composición es mejor diseño que la herencia?"
+          },
+          "options": {
+            "en": [
+              "Composition is always faster",
+              "Inheritance cannot use virtual functions",
+              "With composition any format combines with any output without a class per combination, and parts can be swapped at run time",
+              "Composition removes the need for constructors"
+            ],
+            "es": [
+              "La composición siempre es más rápida",
+              "La herencia no puede usar funciones virtuales",
+              "Con composición cualquier formato se combina con cualquier salida sin una clase por combinación, y las partes se pueden cambiar en tiempo de ejecución",
+              "La composición elimina la necesidad de constructores"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inheriting along two independent axes multiplies classes (formats × outputs). Holding a formatter and a sink as members keeps each axis separate and replaceable.",
+            "es": "Heredar a lo largo de dos ejes independientes multiplica las clases (formatos × salidas). Guardar un formateador y un destino como miembros mantiene cada eje separado y reemplazable."
           }
         }
       ]

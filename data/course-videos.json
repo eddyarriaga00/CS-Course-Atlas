@@ -6228,6 +6228,166 @@
     }
    }
   },
+  "cpp-templates": {
+   "series": {
+    "id": "PLCgD3ws8aVdqxRtKN_skFumh9fV83WEaA",
+    "type": "playlist",
+    "title": "Stanford CS 106L Winter 2020 Lectures",
+    "channel": "Avery Wang"
+   },
+   "topics": {
+    "Function Templates and Type Deduction": {
+     "id": "wQxj20X-tIU",
+     "type": "video",
+     "title": "CppCon 2014: Scott Meyers \"Type Deduction and Why You Care\"",
+     "channel": "CppCon"
+    },
+    "Class Templates and Specialization": {
+     "id": "1uuLUmEOzjU",
+     "type": "video",
+     "title": "Template Specialization in C++",
+     "channel": "KDAB"
+    },
+    "Concepts and Constraints": {
+     "id": "jzwqTi7n-rg",
+     "type": "video",
+     "title": "Back to Basics: Concepts in C++ - Nicolai Josuttis - CppCon 2024",
+     "channel": "CppCon"
+    },
+    "Variadic Templates and Fold Expressions": {
+     "id": "o1EvPhz6UNE",
+     "type": "video",
+     "title": "C++ Weekly - Ep 6 Intro To Variadic Templates",
+     "channel": "C++ Weekly With Jason Turner"
+    },
+    "Building a Generic Container": {
+     "id": "F9eDv-YIOQ0",
+     "type": "video",
+     "title": "Writing an ITERATOR in C++",
+     "channel": "The Cherno"
+    }
+   }
+  },
+  "cpp-modern-features": {
+   "series": {
+    "id": "PLs3KjaCtOwSbcWD1LlHS7w5AVM0tCAD86",
+    "type": "playlist",
+    "title": "C++ Weekly C++17",
+    "channel": "C++ Weekly With Jason Turner"
+   },
+   "topics": {
+    "Move Semantics and the Rule of Five": {
+     "id": "St0MNEU5b0o",
+     "type": "video",
+     "title": "Back to Basics: Move Semantics (part 1 of 2) -  Klaus Iglberger - CppCon 2019",
+     "channel": "CppCon"
+    },
+    "Lambdas in Depth": {
+     "id": "3jCOwajNch0",
+     "type": "video",
+     "title": "Back to Basics: Lambdas from Scratch - Arthur O'Dwyer - CppCon 2019",
+     "channel": "CppCon"
+    },
+    "optional, variant and any": {
+     "id": "0yJk5yfdih0",
+     "type": "video",
+     "title": "C++ Weekly - Ep 421 - You're Using optional, variant, pair, tuple, any, and expected Wrong!",
+     "channel": "C++ Weekly With Jason Turner"
+    },
+    "Structured Bindings and constexpr": {
+     "id": "eUsTO5BO3WI",
+     "type": "video",
+     "title": "STRUCTURED BINDINGS in C++",
+     "channel": "The Cherno"
+    },
+    "Ranges and Views": {
+     "id": "sZy9XcGHmI4",
+     "type": "video",
+     "title": "C++ Weekly - Ep 342 - C++20's Ranges: A Quick Start",
+     "channel": "C++ Weekly With Jason Turner"
+    }
+   }
+  },
+  "cpp-stl-algorithms": {
+   "series": {
+    "id": "PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb",
+    "type": "playlist",
+    "title": "C++",
+    "channel": "The Cherno"
+   },
+   "topics": {
+    "Iterator Categories": {
+     "id": "26aW6aBVpk0",
+     "type": "video",
+     "title": "Back to Basics: Iterators in C++ - Nicolai Josuttis - CppCon 2023",
+     "channel": "CppCon"
+    },
+    "The Algorithms Library": {
+     "id": "2olsGf6JIkU",
+     "type": "video",
+     "title": "CppCon 2018: Jonathan Boccara “105 STL Algorithms in Less Than an Hour”",
+     "channel": "CppCon"
+    },
+    "Comparators and Strict Weak Ordering": {
+     "id": "sbiF1HDcG7U",
+     "type": "video",
+     "title": "C++ Weekly - Ep 93 - Custom Comparators for Containers",
+     "channel": "C++ Weekly With Jason Turner"
+    },
+    "Complexity Guarantees": {
+     "id": "AY2FqpDCBGs",
+     "type": "video",
+     "title": "Back to Basics: Algorithmic Complexity - Amir Kirsh & Adam Segoli Schubert - CppCon 2021",
+     "channel": "CppCon"
+    },
+    "Choosing the Right Container": {
+     "id": "6OoSgY6NVVk",
+     "type": "video",
+     "title": "Back To Basics: C++ Containers",
+     "channel": "javidx9"
+    }
+   }
+  },
+  "cpp-error-design": {
+   "series": {
+    "id": "PLvv0ScY6vfd9wBflF0f6ynlDQuaeKYzyc",
+    "type": "playlist",
+    "title": "C++ Software Design and Design Patterns",
+    "channel": "Mike Shah"
+   },
+   "topics": {
+    "RAII Patterns": {
+     "id": "7Qgd9B1KuMQ",
+     "type": "video",
+     "title": "Back to Basics: RAII and the Rule of Zero - Arthur O'Dwyer - CppCon 2019",
+     "channel": "CppCon"
+    },
+    "Error Handling Strategies": {
+     "id": "4-YLCSGEoUk",
+     "type": "video",
+     "title": "How to Handle Errors in C++",
+     "channel": "The Cherno"
+    },
+    "Operator Overloading Done Right": {
+     "id": "zh4EgO13Etg",
+     "type": "video",
+     "title": "CppCon 2018: Ben Deane “Operator Overloading: History, Principles and Practice”",
+     "channel": "CppCon"
+    },
+    "Inheritance vs Composition": {
+     "id": "hxGOiiR9ZKg",
+     "type": "video",
+     "title": "The Flaws of Inheritance",
+     "channel": "CodeAesthetic"
+    },
+    "Project: A Library Loans System": {
+     "id": "zL-vn_pGGgY",
+     "type": "video",
+     "title": "Back to Basics: C++ API Design - Jason Turner - CppCon 2022",
+     "channel": "CppCon"
+    }
+   }
+  },
   "be-http": {
    "series": {
     "id": "PLQnljOFTspQU6zO0drAYHFtkkyfNJw1IO",
