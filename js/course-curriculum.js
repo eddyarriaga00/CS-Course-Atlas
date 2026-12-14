@@ -1252,6 +1252,28 @@ window.COURSE_CURRICULUM = {
           "os-concurrency",
           "os-memory-files"
         ]
+      },
+      {
+        "id": "os-sync-memory",
+        "title": {
+          "en": "Synchronization and Virtual Memory in Depth",
+          "es": "Sincronización y memoria virtual a fondo"
+        },
+        "modules": [
+          "os-synchronization",
+          "os-virtual-memory"
+        ]
+      },
+      {
+        "id": "os-storage-systems",
+        "title": {
+          "en": "Storage, Devices, Protection and Virtualization",
+          "es": "Almacenamiento, dispositivos, protección y virtualización"
+        },
+        "modules": [
+          "os-file-systems",
+          "os-io-security-virtualization"
+        ]
       }
     ],
     "architecture": [
@@ -64914,12 +64936,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run `strace -c ls` (or read the s1 example) and list the five most frequent system calls. Say which ones need the kernel and why.",
           "Core: extend the PCB example with a `nice` command that changes a process's priority, and print the table before and after.",
           "Core: in the fork/exec/wait simulator, make bash run three commands in a row and check that the table never contains more than one zombie at a time.",
+          "Core: run `strace -f -e trace=process,pipe2,dup2,execve sh -c 'ls | wc -l'` on Linux and match each line to the fork/exec/wait and pipe simulators: which process creates the pipe, who calls dup2, and who waits for whom?",
           "Stretch: add a SIGCHLD signal to the main kernel so a parent is notified when a child exits and calls wait() only then, instead of blocking."
         ],
         "es": [
           "Calentamiento: ejecuta `strace -c ls` (o lee el ejemplo s1) y anota las cinco llamadas al sistema más frecuentes. Di cuáles necesitan al kernel y por qué.",
           "Núcleo: amplía el ejemplo del PCB con un comando `nice` que cambie la prioridad de un proceso, e imprime la tabla antes y después.",
           "Núcleo: en el simulador de fork/exec/wait, haz que bash ejecute tres comandos seguidos y comprueba que la tabla nunca tenga más de un zombi a la vez.",
+          "Núcleo: ejecuta `strace -f -e trace=process,pipe2,dup2,execve sh -c 'ls | wc -l'` en Linux y relaciona cada línea con los simuladores de fork/exec/wait y de tuberías: ¿qué proceso crea la tubería, quién llama a dup2 y quién espera a quién?",
           "Reto: agrega una señal SIGCHLD al kernel principal para que el padre reciba un aviso cuando un hijo termina y solo entonces llame a wait(), en lugar de bloquearse."
         ]
       },
@@ -65160,6 +65184,56 @@ window.COURSE_CURRICULUM = {
             "en": "SIGKILL (and SIGSTOP) are handled by the kernel itself so an administrator can always stop a process. That is why `kill -9` is the last resort: the program gets no chance to clean up.",
             "es": "SIGKILL (y SIGSTOP) las maneja el propio kernel para que un administrador siempre pueda detener un proceso. Por eso `kill -9` es el último recurso: el programa no tiene oportunidad de limpiar nada."
           }
+        },
+        {
+          "question": {
+            "en": "What does a successful call to `execve()` return to the calling program?",
+            "es": "¿Qué le devuelve a quien la llama una llamada exitosa a `execve()`?"
+          },
+          "options": {
+            "en": [
+              "The pid of the new program",
+              "0, like fork() in the child",
+              "Nothing: it never returns, because the calling program has been replaced",
+              "The exit status of the new program"
+            ],
+            "es": [
+              "El pid del programa nuevo",
+              "0, como fork() en el hijo",
+              "Nada: nunca retorna, porque el programa que la llamó fue reemplazado",
+              "El estado de salida del programa nuevo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "exec replaces the code, data and stack of the current process while keeping its pid and open file descriptors. Code after a successful exec never runs; if exec returns at all, it failed (it returns -1 and sets errno).",
+            "es": "exec reemplaza el código, los datos y la pila del proceso actual, conservando su pid y sus descriptores de archivo abiertos. El código que sigue a un exec exitoso nunca se ejecuta; si exec retorna, es que falló (devuelve -1 y fija errno)."
+          }
+        },
+        {
+          "question": {
+            "en": "A process writes to a pipe whose read end every reader has already closed. What happens?",
+            "es": "Un proceso escribe en una tubería cuyo extremo de lectura ya cerraron todos los lectores. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "write() blocks until a reader appears",
+              "write() returns 0",
+              "The kernel sends SIGPIPE, which kills the writer by default (or write fails with EPIPE if the signal is ignored)",
+              "The data is kept in the pipe buffer forever"
+            ],
+            "es": [
+              "write() se bloquea hasta que aparezca un lector",
+              "write() devuelve 0",
+              "El kernel envía SIGPIPE, que por defecto mata al escritor (o write falla con EPIPE si se ignora la señal)",
+              "Los datos quedan en el búfer de la tubería para siempre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Nobody can ever read the data, so the kernel tells the writer to stop. This is why `yes | head -1` ends: head exits, and yes dies of SIGPIPE on its next write.",
+            "es": "Nadie podrá leer nunca esos datos, así que el kernel le avisa al escritor que se detenga. Por eso `yes | head -1` termina: head sale, y yes muere por SIGPIPE en su siguiente escritura."
+          }
         }
       ]
     },
@@ -65233,12 +65307,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: draw the FCFS Gantt chart for jobs (0, 5), (1, 3), (2, 8), (3, 6) by hand and compute the average waiting time. Check it with the main example.",
           "Core: add a preemptive priority policy to the main simulator and compare its average response time with non-preemptive priority.",
           "Core: in the round-robin example, change SWITCH_COST to 0 and to 1 and explain how the best quantum moves.",
+          "Core: by hand, compute the exponential-average predictions for bursts 6, 4, 6, 4, 13, 13, 13 with alpha = 1/2 and an initial guess of 10, then check them with the `predictions` challenge and explain how quickly the estimate follows the jump to 13.",
           "Stretch: give the MLFQ example a priority boost that moves every job back to level 0 every 20 time units, and show that a CPU-bound job can no longer be starved by many interactive ones."
         ],
         "es": [
           "Calentamiento: dibuja a mano el diagrama de Gantt de FCFS para los trabajos (0, 5), (1, 3), (2, 8), (3, 6) y calcula la espera promedio. Compruébalo con el ejemplo principal.",
           "Núcleo: agrega una política de prioridad con desalojo al simulador principal y compara su tiempo de respuesta promedio con el de prioridad sin desalojo.",
           "Núcleo: en el ejemplo de round robin, cambia SWITCH_COST a 0 y a 1 y explica cómo se mueve el mejor quantum.",
+          "Núcleo: calcula a mano las predicciones del promedio exponencial para las ráfagas 6, 4, 6, 4, 13, 13, 13 con alfa = 1/2 y una estimación inicial de 10, verifícalas con el desafío `predictions` y explica qué tan rápido sigue la estimación el salto a 13.",
           "Reto: dale al ejemplo de MLFQ un impulso de prioridad que devuelva todos los trabajos al nivel 0 cada 20 unidades de tiempo, y muestra que un trabajo intensivo en CPU ya no puede quedar sin CPU por culpa de muchos interactivos."
         ]
       },
@@ -65479,6 +65555,56 @@ window.COURSE_CURRICULUM = {
             "en": "Each task's vruntime advances by real runtime divided by its weight, and the scheduler picks the smallest vruntime. Heavier tasks age slowly, so they get proportionally more CPU.",
             "es": "El vruntime de cada tarea avanza según el tiempo real dividido por su peso, y el planificador elige el vruntime más pequeño. Las tareas más pesadas envejecen más despacio, así que reciben proporcionalmente más CPU."
           }
+        },
+        {
+          "question": {
+            "en": "With alpha = 0.5, the predicted next burst was 10 ms and the actual burst was 6 ms. What is the next prediction?",
+            "es": "Con alfa = 0,5, la ráfaga predicha era de 10 ms y la real fue de 6 ms. ¿Cuál es la siguiente predicción?"
+          },
+          "options": {
+            "en": [
+              "6 ms",
+              "8 ms",
+              "10 ms",
+              "16 ms"
+            ],
+            "es": [
+              "6 ms",
+              "8 ms",
+              "10 ms",
+              "16 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "tau(n+1) = alpha * t(n) + (1 - alpha) * tau(n) = 0.5 * 6 + 0.5 * 10 = 8. A larger alpha trusts the most recent burst more; alpha = 0 ignores history updates entirely.",
+            "es": "tau(n+1) = alfa * t(n) + (1 - alfa) * tau(n) = 0,5 * 6 + 0,5 * 10 = 8. Un alfa mayor confía más en la ráfaga más reciente; alfa = 0 nunca actualiza la estimación."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do interactive systems care more about response time than about turnaround time?",
+            "es": "¿Por qué a los sistemas interactivos les importa más el tiempo de respuesta que el tiempo de retorno?"
+          },
+          "options": {
+            "en": [
+              "Because turnaround cannot be measured",
+              "Because a user notices how long it takes until something happens, not when a long job finally ends",
+              "Because response time is always shorter",
+              "Because interactive jobs never finish"
+            ],
+            "es": [
+              "Porque el tiempo de retorno no se puede medir",
+              "Porque una persona nota cuánto tarda en pasar algo, no cuándo termina por fin un trabajo largo",
+              "Porque el tiempo de respuesta siempre es más corto",
+              "Porque los trabajos interactivos nunca terminan"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Round robin can make average turnaround worse than FCFS, yet it feels faster because every job starts running quickly. Batch systems optimise turnaround and throughput; desktops and servers optimise response time.",
+            "es": "Round robin puede empeorar el tiempo de retorno promedio respecto de FCFS y, aun así, se siente más rápido porque todos los trabajos empiezan a ejecutarse enseguida. Los sistemas por lotes optimizan el tiempo de retorno y el rendimiento; los escritorios y servidores optimizan el tiempo de respuesta."
+          }
         }
       ]
     },
@@ -65554,12 +65680,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the race-condition example, find by hand one more schedule that ends with count = 1 and check it in code.",
           "Core: change the main example to three threads depositing 10, 20 and 30, enumerate all interleavings (C(9;3,3,3) = 1680) and count the distinct wrong balances with and without the lock.",
           "Core: rewrite the producer so it calls `wait(mutex)` before `wait(empty)` and find a seed where the simulation never finishes. Explain the cycle.",
+          "Core: work out how many interleavings two threads with 3 and 4 atomic steps have, using the formula C(a + b, a), then confirm it by enumerating them as in the race-condition example.",
           "Stretch: extend the Banker's algorithm to several resource types (vectors instead of numbers) and test it on the classic five-process example from your textbook."
         ],
         "es": [
           "Calentamiento: en el ejemplo de condición de carrera, encuentra a mano otra planificación que termine con count = 1 y compruébala en el código.",
           "Núcleo: cambia el ejemplo principal a tres hilos que depositan 10, 20 y 30, recorre todos los entrelazados (C(9;3,3,3) = 1680) y cuenta los saldos incorrectos distintos con y sin candado.",
           "Núcleo: reescribe el productor para que llame a `wait(mutex)` antes de `wait(empty)` y encuentra una semilla en la que la simulación nunca termine. Explica el ciclo.",
+          "Núcleo: calcula cuántas intercalaciones tienen dos hilos con 3 y 4 pasos atómicos usando la fórmula C(a + b, a), y confírmalo enumerándolas como en el ejemplo de la condición de carrera.",
           "Reto: extiende el algoritmo del banquero a varios tipos de recurso (vectores en lugar de números) y pruébalo con el ejemplo clásico de cinco procesos de tu libro."
         ]
       },
@@ -65807,6 +65935,56 @@ window.COURSE_CURRICULUM = {
             "en": "Banker's avoids unsafe states: after a hypothetical grant it searches for a sequence in which each process can get its maximum need and finish. If none exists, the request waits.",
             "es": "El banquero evita los estados inseguros: tras una concesión hipotética busca una secuencia en la que cada proceso pueda obtener su necesidad máxima y terminar. Si no existe, la petición espera."
           }
+        },
+        {
+          "question": {
+            "en": "What is the key difference between a mutex and a binary semaphore?",
+            "es": "¿Cuál es la diferencia clave entre un mutex y un semáforo binario?"
+          },
+          "options": {
+            "en": [
+              "A semaphore cannot block",
+              "A mutex has an owner: only the thread that locked it may unlock it, while any thread may signal a semaphore",
+              "A mutex can count above 1",
+              "There is no difference"
+            ],
+            "es": [
+              "Un semáforo no puede bloquear",
+              "Un mutex tiene dueño: solo el hilo que lo bloqueó puede desbloquearlo, mientras que cualquier hilo puede hacer signal sobre un semáforo",
+              "Un mutex puede contar por encima de 1",
+              "No hay ninguna diferencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ownership lets mutex implementations detect errors, support priority inheritance and recursive locking. Semaphores are signalling tools: one thread waits and a different one posts, as in producer-consumer.",
+            "es": "La propiedad permite que las implementaciones de mutex detecten errores y soporten herencia de prioridad y bloqueo recursivo. Los semáforos son herramientas de señalización: un hilo espera y otro distinto hace post, como en productor-consumidor."
+          }
+        },
+        {
+          "question": {
+            "en": "With user-level threads mapped many-to-one onto a single kernel thread, what happens when one thread makes a blocking system call such as read() on a slow file?",
+            "es": "Con hilos de usuario asignados muchos a uno sobre un único hilo del kernel, ¿qué pasa cuando un hilo hace una llamada al sistema bloqueante, como read() sobre un archivo lento?"
+          },
+          "options": {
+            "en": [
+              "Only that thread blocks",
+              "The whole process blocks, because the kernel sees only one thread",
+              "The other threads move to another core",
+              "The call is converted to non-blocking automatically"
+            ],
+            "es": [
+              "Solo ese hilo se bloquea",
+              "Todo el proceso se bloquea, porque el kernel ve un único hilo",
+              "Los otros hilos pasan a otro núcleo",
+              "La llamada se convierte automáticamente en no bloqueante"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The kernel schedules kernel threads; it does not know about the user-level threads inside. This, and the inability to use several cores, is why Linux uses one kernel thread per user thread (one-to-one).",
+            "es": "El kernel planifica hilos del kernel; no conoce los hilos de usuario que hay adentro. Por eso, y porque no se pueden usar varios núcleos, Linux usa un hilo del kernel por cada hilo de usuario (uno a uno)."
+          }
         }
       ]
     },
@@ -65882,12 +66060,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: with 4 KiB pages, split 0x3A7F2 into page number and offset by hand, then check it with the paging example.",
           "Core: run the page-replacement example on the full 20-reference textbook string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 and 4 frames and tabulate the faults.",
           "Core: add a `mkdir` and a second directory to the toy file system so paths like `docs/notes.txt` resolve through two directory lookups.",
+          "Core: on your own machine, write a small Python script that writes 1000 short lines to a file twice, once calling `os.fsync()` after every line and once only at the end, time both runs, and explain the difference using the buffer cache example.",
           "Stretch: implement the clock (second-chance) algorithm, which Linux-like systems use to approximate LRU, and compare its fault count with LRU and FIFO."
         ],
         "es": [
           "Calentamiento: con páginas de 4 KiB, separa a mano 0x3A7F2 en número de página y desplazamiento, y compruébalo con el ejemplo de paginación.",
           "Núcleo: ejecuta el ejemplo de reemplazo de páginas con la cadena completa de 20 referencias del libro 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 con 3 y 4 marcos, y haz una tabla de los fallos.",
           "Núcleo: agrega un `mkdir` y un segundo directorio al sistema de archivos de juguete para que rutas como `docs/notes.txt` se resuelvan con dos búsquedas en directorios.",
+          "Núcleo: en tu propia máquina, escribe un pequeño script de Python que escriba 1000 líneas cortas en un archivo dos veces, una llamando a `os.fsync()` después de cada línea y otra solo al final; mide el tiempo de ambas ejecuciones y explica la diferencia usando el ejemplo de la caché de búfer.",
           "Reto: implementa el algoritmo del reloj (segunda oportunidad), que usan sistemas como Linux para aproximar LRU, y compara sus fallos con LRU y FIFO."
         ]
       },
@@ -66134,6 +66314,1577 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A committed transaction is complete in the log, so it is replayed. Transactions without a commit record are discarded, so the file system sees either all of an update or none of it.",
             "es": "Una transacción confirmada está completa en el registro, así que se vuelve a aplicar. Las transacciones sin registro de confirmación se descartan, así que el sistema de archivos ve una actualización completa o nada de ella."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the dirty (modified) bit in a page-table entry tell the kernel?",
+            "es": "¿Qué le indica al kernel el bit de modificación (dirty) de una entrada de la tabla de páginas?"
+          },
+          "options": {
+            "en": [
+              "That the page is invalid",
+              "That the page was written since it was loaded, so it must be written back before its frame is reused",
+              "That the page belongs to the kernel",
+              "That the page was recently read"
+            ],
+            "es": [
+              "Que la página es inválida",
+              "Que la página fue escrita desde que se cargó, así que hay que guardarla antes de reutilizar su marco",
+              "Que la página pertenece al kernel",
+              "Que la página se leyó recientemente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The MMU sets it on every write. A clean page can simply be dropped (its copy on disk is still valid); a dirty page costs an extra disk write when evicted.",
+            "es": "La MMU lo enciende en cada escritura. Una página limpia puede descartarse sin más (su copia en disco sigue siendo válida); una página sucia cuesta una escritura extra en disco al expulsarla."
+          }
+        },
+        {
+          "question": {
+            "en": "A database's write() call has returned. Why must it still call fsync() before telling the client the transaction is committed?",
+            "es": "La llamada write() de una base de datos ya retornó. ¿Por qué todavía debe llamar a fsync() antes de decirle al cliente que la transacción está confirmada?"
+          },
+          "options": {
+            "en": [
+              "write() only checks permissions",
+              "write() usually just copies the data into the kernel's page cache; fsync() forces it (and the needed metadata) onto stable storage",
+              "fsync() makes the next write faster",
+              "Without fsync() other processes cannot read the data"
+            ],
+            "es": [
+              "write() solo verifica permisos",
+              "write() normalmente solo copia los datos a la caché de páginas del kernel; fsync() los obliga (junto con los metadatos necesarios) a llegar al almacenamiento estable",
+              "fsync() hace más rápida la siguiente escritura",
+              "Sin fsync() otros procesos no pueden leer los datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Other processes see the data immediately through the page cache, but a power cut would lose it. Durability requires waiting until the device confirms the write, which is exactly what fsync() does.",
+            "es": "Otros procesos ven los datos de inmediato a través de la caché de páginas, pero un corte de luz los perdería. La durabilidad exige esperar a que el dispositivo confirme la escritura, y eso es exactamente lo que hace fsync()."
+          }
+        }
+      ]
+    },
+    "os-synchronization": {
+      "minutes": 125,
+      "prerequisites": [
+        "os-concurrency"
+      ],
+      "whyItMatters": {
+        "en": "Concurrency bugs are the hardest bugs you will ever chase: they depend on timing, vanish when you add a print statement and show up once a week in production. The previous module gave you locks, semaphores and the idea of deadlock. This one teaches you to reason about synchronization the way kernel and database engineers do: by asking what every possible interleaving can do, by knowing what the hardware actually guarantees, and by using the classic problems as templates. A web server's connection pool is producer-consumer, a cache with many readers is readers-writers, two services locking two rows in opposite order are the dining philosophers, and a cluster scheduler that refuses a job is running a Banker-style safety check.",
+        "es": "Los errores de concurrencia son los más difíciles de perseguir: dependen del momento exacto, desaparecen cuando agregas un print y aparecen una vez por semana en producción. El módulo anterior te dio candados, semáforos y la idea de interbloqueo. Este te enseña a razonar sobre la sincronización como lo hacen quienes escriben kernels y bases de datos: preguntando qué puede hacer cada intercalación posible, sabiendo qué garantiza realmente el hardware y usando los problemas clásicos como plantillas. El pool de conexiones de un servidor web es productor-consumidor, una caché con muchos lectores es lectores-escritores, dos servicios que bloquean dos filas en orden opuesto son los filósofos comensales, y un planificador de clúster que rechaza un trabajo está haciendo un chequeo de seguridad al estilo del banquero."
+      },
+      "objectives": {
+        "en": [
+          "Check a two-thread locking algorithm by exploring all of its interleavings, and explain why Peterson's algorithm needs a memory fence on x86 and ARM.",
+          "Implement test-and-set and ticket locks and compare their fairness under contention.",
+          "Write a monitor with a lock and condition variables, using while loops under Mesa semantics, and choose correctly between signal and broadcast.",
+          "Solve the readers-writers and dining philosophers problems in more than one way and explain the trade-off each solution makes between safety, liveness and fairness.",
+          "Detect deadlock with several resource types, choose a recovery victim, and decide with the Banker's algorithm whether a request may be granted."
+        ],
+        "es": [
+          "Verificar un algoritmo de exclusión mutua para dos hilos explorando todas sus intercalaciones, y explicar por qué el algoritmo de Peterson necesita una barrera de memoria en x86 y ARM.",
+          "Implementar candados test-and-set y de tickets, y comparar su equidad cuando hay competencia.",
+          "Escribir un monitor con un candado y variables de condición, usando bucles while bajo la semántica Mesa, y elegir correctamente entre signal y broadcast.",
+          "Resolver los problemas de lectores-escritores y de los filósofos comensales de más de una forma, y explicar qué sacrifica cada solución entre seguridad, vivacidad y equidad.",
+          "Detectar interbloqueos con varios tipos de recursos, elegir una víctima para recuperarse y decidir con el algoritmo del banquero si una solicitud puede concederse."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Race conditions, mutexes, semaphores and the four deadlock conditions (Threads, Locks and Deadlock)",
+          "Reading Python generators and classes (Python: Functions and Classes)"
+        ],
+        "es": [
+          "Condiciones de carrera, mutex, semáforos y las cuatro condiciones de interbloqueo (Hilos, candados e interbloqueo)",
+          "Leer generadores y clases de Python (Python: funciones y clases)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Peterson's algorithm is correct on sequentially consistent memory, but store buffers let both threads into the critical section; real locks rely on atomic instructions (test-and-set, compare-and-swap) that also act as fences.",
+          "A test-and-set spinlock is not fair: the thread that just released the lock tends to win it again. A ticket lock serves threads in arrival order.",
+          "Under Mesa semantics a woken thread only gets a hint, so it must re-check its condition in a `while` loop. Use separate condition variables per condition, or `broadcast` if one variable serves several conditions.",
+          "Readers-writers solutions choose who may starve: reader preference starves writers, writer preference delays readers, and a FIFO policy bounds everyone's wait at some cost in parallelism.",
+          "Deadlock detection repeatedly finishes any process whose request fits in the free resources; whoever is left is deadlocked. The Banker's algorithm runs the same test on the state after a hypothetical grant and refuses unsafe requests."
+        ],
+        "es": [
+          "El algoritmo de Peterson es correcto con memoria secuencialmente consistente, pero los búferes de escritura dejan entrar a ambos hilos a la sección crítica; los candados reales usan instrucciones atómicas (test-and-set, compare-and-swap) que además actúan como barreras.",
+          "Un spinlock test-and-set no es justo: el hilo que acaba de soltar el candado suele volver a ganarlo. Un candado de tickets atiende a los hilos en orden de llegada.",
+          "Con la semántica Mesa, un hilo despertado solo recibe una pista, así que debe volver a revisar su condición en un bucle `while`. Usa una variable de condición por cada condición, o `broadcast` si una sola variable atiende varias condiciones.",
+          "Las soluciones de lectores-escritores eligen quién puede sufrir inanición: la preferencia por lectores hace esperar indefinidamente a los escritores, la preferencia por escritores retrasa a los lectores, y una política FIFO acota la espera de todos a cambio de algo de paralelismo.",
+          "La detección de interbloqueos termina una y otra vez a cualquier proceso cuya solicitud cabe en los recursos libres; quienes quedan están interbloqueados. El algoritmo del banquero aplica la misma prueba al estado que resultaría de conceder la solicitud y rechaza las que son inseguras."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `if (!condition) wait(cv)` instead of `while`. Another thread can run between the signal and the moment the woken thread re-acquires the lock, so the condition may be false again.",
+          "Assuming that plain loads and stores happen in program order. Without atomics or fences, the compiler and the CPU's store buffer can reorder them, and hand-written flag protocols break.",
+          "Using one condition variable for producers and consumers together with `signal`: a producer can wake another producer, and everyone ends up asleep.",
+          "Calling a state unsafe a deadlock. An unsafe state only means deadlock is possible; a deadlocked state already has a set of processes that can never proceed."
+        ],
+        "es": [
+          "Escribir `if (!condicion) wait(cv)` en lugar de `while`. Otro hilo puede ejecutarse entre el signal y el momento en que el hilo despertado recupera el candado, así que la condición puede volver a ser falsa.",
+          "Suponer que las lecturas y escrituras comunes ocurren en el orden del programa. Sin operaciones atómicas ni barreras, el compilador y el búfer de escritura de la CPU pueden reordenarlas, y los protocolos caseros con banderas fallan.",
+          "Usar una sola variable de condición para productores y consumidores junto con `signal`: un productor puede despertar a otro productor y todos terminan dormidos.",
+          "Llamar interbloqueo a un estado inseguro. Un estado inseguro solo significa que el interbloqueo es posible; en un estado interbloqueado ya hay un conjunto de procesos que nunca podrá avanzar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the Peterson example, swap the order of `flag[i] = 1` and `turn = j` in the model and run the exploration again. Does mutual exclusion still hold? Explain the state it finds.",
+          "Core: add a `broadcast`-only variant with two condition variables to the monitor example and compare its wake-ups per run with the `signal` variant.",
+          "Core: change the readers-writers simulation so that writers take 6 ticks and readers arrive every tick. Which policy now has the worst reader wait, and why?",
+          "Core: give the dining philosophers a sixth philosopher and check that the ordered and waiter strategies still never deadlock across 300 seeds.",
+          "Stretch: extend the Banker's example with a `release(p, vector)` operation and replay a sequence of requests and releases, printing the safe sequence after every grant."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de Peterson, intercambia el orden de `flag[i] = 1` y `turn = j` en el modelo y vuelve a correr la exploración. ¿Se mantiene la exclusión mutua? Explica el estado que encuentra.",
+          "Núcleo: agrega al ejemplo del monitor una variante que use solo `broadcast` con dos variables de condición y compara sus despertares por ejecución con la variante de `signal`.",
+          "Núcleo: cambia la simulación de lectores-escritores para que los escritores tarden 6 ticks y los lectores lleguen en cada tick. ¿Qué política tiene ahora la peor espera de lectores y por qué?",
+          "Núcleo: agrega un sexto filósofo y comprueba que las estrategias ordenada y del camarero siguen sin interbloquearse en 300 semillas.",
+          "Reto: amplía el ejemplo del banquero con una operación `release(p, vector)` y reproduce una secuencia de solicitudes y liberaciones, imprimiendo la secuencia segura después de cada concesión."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Peterson's algorithm passes the exhaustive check on sequentially consistent memory but fails on TSO. What exactly goes wrong, and what instruction fixes it?",
+          "Why must a thread re-check its condition after `wait()` returns under Mesa semantics?",
+          "In the dining philosophers, why does making every philosopher pick up the lower-numbered fork first prevent deadlock?",
+          "A state is unsafe according to the Banker's algorithm. Does that mean the processes are deadlocked?"
+        ],
+        "es": [
+          "El algoritmo de Peterson pasa la verificación exhaustiva con memoria secuencialmente consistente, pero falla con TSO. ¿Qué sale mal exactamente y qué instrucción lo arregla?",
+          "¿Por qué un hilo debe volver a revisar su condición cuando `wait()` retorna bajo la semántica Mesa?",
+          "En los filósofos comensales, ¿por qué hacer que cada filósofo tome primero el tenedor de número menor evita el interbloqueo?",
+          "Según el algoritmo del banquero, un estado es inseguro. ¿Significa eso que los procesos están interbloqueados?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Peterson, Atomics and Spinlocks",
+            "es": "Peterson, atomics y spinlocks"
+          },
+          "definition": {
+            "en": "Peterson's algorithm achieves mutual exclusion for two threads with two flags and a turn variable, assuming sequentially consistent memory. Real hardware reorders memory operations, so practical locks use atomic read-modify-write instructions such as test-and-set or compare-and-swap; a spinlock busy-waits on one of them, and a ticket lock adds FIFO fairness.",
+            "es": "El algoritmo de Peterson logra exclusión mutua para dos hilos con dos banderas y una variable de turno, suponiendo memoria secuencialmente consistente. El hardware real reordena las operaciones de memoria, por eso los candados prácticos usan instrucciones atómicas de lectura-modificación-escritura como test-and-set o compare-and-swap; un spinlock espera activamente sobre una de ellas, y un candado de tickets agrega equidad FIFO."
+          }
+        },
+        {
+          "term": {
+            "en": "Monitors and Condition Variables",
+            "es": "Monitores y variables de condición"
+          },
+          "definition": {
+            "en": "A monitor groups shared data with the lock that protects it and one or more condition variables. A thread calls wait(cv) to release the lock and sleep until another thread calls signal (wake one) or broadcast (wake all). Under Mesa semantics, used by POSIX and Java, the woken thread must re-acquire the lock and re-check its condition.",
+            "es": "Un monitor agrupa los datos compartidos con el candado que los protege y una o más variables de condición. Un hilo llama a wait(cv) para soltar el candado y dormir hasta que otro hilo llame a signal (despierta a uno) o broadcast (despierta a todos). Con la semántica Mesa, la que usan POSIX y Java, el hilo despertado debe recuperar el candado y volver a revisar su condición."
+          }
+        },
+        {
+          "term": {
+            "en": "The Readers-Writers Problem",
+            "es": "El problema de lectores-escritores"
+          },
+          "definition": {
+            "en": "Many readers may access shared data at the same time, but a writer needs exclusive access. Solutions differ in who is preferred when both wait: reader preference maximises parallelism but can starve writers, writer preference stops new readers once a writer waits, and FIFO policies bound waiting for both.",
+            "es": "Muchos lectores pueden acceder a los datos compartidos al mismo tiempo, pero un escritor necesita acceso exclusivo. Las soluciones se diferencian en a quién prefieren cuando ambos esperan: la preferencia por lectores maximiza el paralelismo pero puede dejar sin turno a los escritores, la preferencia por escritores frena a los lectores nuevos apenas espera un escritor, y las políticas FIFO acotan la espera de ambos."
+          }
+        },
+        {
+          "term": {
+            "en": "The Dining Philosophers",
+            "es": "Los filósofos comensales"
+          },
+          "definition": {
+            "en": "Five philosophers share five forks, one between each pair, and need both neighbouring forks to eat. If each picks up the left fork first, all can hold one fork and wait forever: a circular wait. Fixes break one deadlock condition: a global order on forks, limiting how many may try at once, or taking both forks atomically inside a monitor.",
+            "es": "Cinco filósofos comparten cinco tenedores, uno entre cada par, y necesitan los dos tenedores vecinos para comer. Si todos toman primero el tenedor izquierdo, cada uno puede quedarse con uno y esperar para siempre: una espera circular. Las soluciones rompen una condición del interbloqueo: un orden global de los tenedores, limitar cuántos pueden intentarlo a la vez o tomar ambos tenedores de forma atómica dentro de un monitor."
+          }
+        },
+        {
+          "term": {
+            "en": "Deadlock Detection and the Banker's Algorithm",
+            "es": "Detección de interbloqueos y algoritmo del banquero"
+          },
+          "definition": {
+            "en": "With several resource types and instances, deadlock detection uses Available, Allocation and Request matrices: it repeatedly lets a process whose request fits finish and return its allocation; processes left over are deadlocked. The Banker's algorithm (Dijkstra) uses Max and Need instead and grants a request only if the resulting state is safe, meaning some order lets every process finish.",
+            "es": "Con varios tipos de recursos y varias instancias, la detección de interbloqueos usa las matrices Disponible, Asignación y Solicitud: deja terminar una y otra vez a un proceso cuya solicitud cabe y le devuelve lo asignado; los procesos que sobran están interbloqueados. El algoritmo del banquero (Dijkstra) usa en cambio Máximo y Necesidad, y concede una solicitud solo si el estado resultante es seguro, es decir, si existe un orden en que todos los procesos pueden terminar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Locks (Peterson, test-and-set, ticket locks)",
+            "es": "OSTEP: candados (Peterson, test-and-set, candados de tickets)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Condition Variables",
+            "es": "OSTEP: variables de condición"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Semaphores (readers-writers, dining philosophers)",
+            "es": "OSTEP: semáforos (lectores-escritores, filósofos comensales)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+        },
+        {
+          "label": {
+            "en": "POSIX pthread_cond_wait manual page",
+            "es": "Página del manual POSIX de pthread_cond_wait"
+          },
+          "url": "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Peterson's algorithm is proven correct, yet two threads using it on an x86 laptop sometimes both enter the critical section. Why?",
+            "es": "El algoritmo de Peterson está demostrado, pero dos hilos que lo usan en una laptop x86 a veces entran ambos a la sección crítica. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The proof assumes more than two threads",
+              "Each CPU's store buffer lets a later load see stale values, so the stores to flag and turn are not yet visible",
+              "x86 does not have atomic loads",
+              "The turn variable overflows"
+            ],
+            "es": [
+              "La demostración supone más de dos hilos",
+              "El búfer de escritura de cada CPU permite que una lectura posterior vea valores viejos, así que las escrituras a flag y turn todavía no son visibles",
+              "x86 no tiene lecturas atómicas",
+              "La variable turn se desborda"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The proof assumes sequential consistency. x86-TSO lets a load bypass the thread's own pending stores, which the exploration in the examples finds as 20 bad states. A fence between the stores and the loads fixes it.",
+            "es": "La demostración supone consistencia secuencial. x86-TSO deja que una lectura se adelante a las escrituras pendientes del propio hilo, y la exploración de los ejemplos lo encuentra como 20 estados malos. Una barrera entre las escrituras y las lecturas lo arregla."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a ticket lock guarantee that a plain test-and-set spinlock does not?",
+            "es": "¿Qué garantiza un candado de tickets que un spinlock test-and-set común no garantiza?"
+          },
+          "options": {
+            "en": [
+              "Mutual exclusion",
+              "That waiting threads do not use the CPU",
+              "First-come, first-served order among waiting threads",
+              "That it works without atomic instructions"
+            ],
+            "es": [
+              "Exclusión mutua",
+              "Que los hilos que esperan no usen la CPU",
+              "Orden de llegada entre los hilos que esperan",
+              "Que funcione sin instrucciones atómicas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Both give mutual exclusion and both spin. The ticket lock hands out increasing numbers with fetch-and-add and serves them in order, so no thread can overtake another; test-and-set lets whoever swaps first win.",
+            "es": "Ambos dan exclusión mutua y ambos esperan activamente. El candado de tickets reparte números crecientes con fetch-and-add y los atiende en orden, así que ningún hilo puede adelantarse a otro; con test-and-set gana el que hace el intercambio primero."
+          }
+        },
+        {
+          "question": {
+            "en": "A consumer runs `if (count == 0) wait(not_empty, m); item = take();` and sometimes takes from an empty buffer. What is the fix?",
+            "es": "Un consumidor ejecuta `if (count == 0) wait(not_empty, m); item = take();` y a veces toma de un búfer vacío. ¿Cuál es la solución?"
+          },
+          "options": {
+            "en": [
+              "Replace `if` with `while`",
+              "Call `signal` twice",
+              "Remove the mutex",
+              "Make the buffer bigger"
+            ],
+            "es": [
+              "Reemplazar `if` por `while`",
+              "Llamar a `signal` dos veces",
+              "Quitar el mutex",
+              "Agrandar el búfer"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Between the signal and the moment the consumer re-acquires the lock, another consumer may take the item. Re-checking in a loop handles that and spurious wake-ups; a bigger buffer only makes the bug rarer.",
+            "es": "Entre el signal y el momento en que el consumidor recupera el candado, otro consumidor puede llevarse el elemento. Volver a revisar en un bucle resuelve eso y los despertares espurios; un búfer más grande solo hace que el error sea más raro."
+          }
+        },
+        {
+          "question": {
+            "en": "Producers and consumers share ONE condition variable and use `signal`. What can go wrong even with `while` loops?",
+            "es": "Productores y consumidores comparten UNA sola variable de condición y usan `signal`. ¿Qué puede salir mal incluso con bucles `while`?"
+          },
+          "options": {
+            "en": [
+              "Two consumers take the same item",
+              "A producer wakes another producer instead of a consumer, and eventually every thread is asleep",
+              "The buffer overflows",
+              "Nothing, while loops make it correct"
+            ],
+            "es": [
+              "Dos consumidores toman el mismo elemento",
+              "Un productor despierta a otro productor en lugar de a un consumidor y al final todos los hilos quedan dormidos",
+              "El búfer se desborda",
+              "Nada, los bucles while lo vuelven correcto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Safety holds, but liveness does not: the one wake-up can go to the wrong kind of thread, which re-checks, goes back to sleep and wakes nobody. Use two condition variables or `broadcast`.",
+            "es": "La seguridad se mantiene, pero la vivacidad no: el único despertar puede ir al tipo equivocado de hilo, que vuelve a revisar, se duerme otra vez y no despierta a nadie. Usa dos variables de condición o `broadcast`."
+          }
+        },
+        {
+          "question": {
+            "en": "Under a reader-preference readers-writers lock, readers arrive continuously and always overlap. What happens to a writer?",
+            "es": "Con un candado de lectores-escritores con preferencia por lectores, los lectores llegan sin parar y siempre se superponen. ¿Qué le pasa a un escritor?"
+          },
+          "options": {
+            "en": [
+              "It writes as soon as the current reader finishes",
+              "It may wait forever (starvation)",
+              "It is merged with the readers",
+              "It deadlocks with the readers"
+            ],
+            "es": [
+              "Escribe apenas termina el lector actual",
+              "Puede esperar para siempre (inanición)",
+              "Se fusiona con los lectores",
+              "Queda interbloqueado con los lectores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "New readers may join while any reader is active, so the reader count never reaches zero. In the example both writers waited 30 ticks, until the stream of readers stopped. That is starvation, not deadlock: the system keeps making progress.",
+            "es": "Los lectores nuevos pueden entrar mientras haya algún lector activo, así que el contador de lectores nunca llega a cero. En el ejemplo ambos escritores esperaron 30 ticks, hasta que se cortó el flujo de lectores. Eso es inanición, no interbloqueo: el sistema sigue avanzando."
+          }
+        },
+        {
+          "question": {
+            "en": "Which dining-philosophers change does NOT prevent deadlock?",
+            "es": "¿Qué cambio en los filósofos comensales NO evita el interbloqueo?"
+          },
+          "options": {
+            "en": [
+              "Every philosopher picks up the lower-numbered fork first",
+              "At most four philosophers may sit at the table at once",
+              "Philosophers take both forks or none inside a monitor",
+              "Every philosopher picks up the right fork first instead of the left"
+            ],
+            "es": [
+              "Cada filósofo toma primero el tenedor de número menor",
+              "Como máximo cuatro filósofos pueden sentarse a la mesa a la vez",
+              "Los filósofos toman ambos tenedores o ninguno dentro de un monitor",
+              "Cada filósofo toma primero el tenedor derecho en lugar del izquierdo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If everyone switches to right-first, the circle is just reversed: all five can still hold one fork and wait for the next. The other three break circular wait or hold-and-wait.",
+            "es": "Si todos cambian a tomar primero el derecho, el círculo solo se invierte: los cinco todavía pueden tener un tenedor y esperar el siguiente. Las otras tres opciones rompen la espera circular o la retención con espera."
+          }
+        },
+        {
+          "question": {
+            "en": "Available = (0,0,0). P0 holds (0,1,0) and requests nothing; P1 holds (2,0,0) and requests (2,0,2). Can P1 finish according to deadlock detection?",
+            "es": "Disponible = (0,0,0). P0 tiene (0,1,0) y no pide nada; P1 tiene (2,0,0) y pide (2,0,2). ¿Puede terminar P1 según la detección de interbloqueos?"
+          },
+          "options": {
+            "en": [
+              "Yes, immediately",
+              "Only after P0 finishes, and only if P0's release covers (2,0,2)",
+              "No, P0's release of (0,1,0) does not cover (2,0,2), so P1 waits for others",
+              "Detection does not look at requests"
+            ],
+            "es": [
+              "Sí, de inmediato",
+              "Solo después de que termine P0, y solo si lo que libera P0 cubre (2,0,2)",
+              "No, lo que libera P0, (0,1,0), no cubre (2,0,2), así que P1 depende de otros",
+              "La detección no mira las solicitudes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "P0 can finish because its request (0,0,0) fits; Work becomes (0,1,0). P1's request still does not fit, so P1 can only finish if some other process releases enough A and C. If none can, P1 is deadlocked.",
+            "es": "P0 puede terminar porque su solicitud (0,0,0) cabe; Work pasa a ser (0,1,0). La solicitud de P1 sigue sin caber, así que P1 solo podrá terminar si otro proceso libera suficientes A y C. Si ninguno puede, P1 está interbloqueado."
+          }
+        },
+        {
+          "question": {
+            "en": "The Banker's algorithm refuses P0's request for (0,2,0) although (2,3,0) is free. Why?",
+            "es": "El algoritmo del banquero rechaza la solicitud de P0 por (0,2,0) aunque hay (2,3,0) libres. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "P0 asked for more than its declared maximum",
+              "After granting it, no order exists in which every process can finish with its remaining needs",
+              "Requests must be granted in pid order",
+              "The banker never grants requests for B"
+            ],
+            "es": [
+              "P0 pidió más que su máximo declarado",
+              "Después de concederla, no existe un orden en que todos los procesos puedan terminar con lo que les falta",
+              "Las solicitudes deben concederse en orden de pid",
+              "El banquero nunca concede solicitudes de B"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The request is legal and fits, but the trial state is unsafe: the remaining (2,1,0) satisfies nobody's need. Granting it could lead to deadlock if processes then ask for their maximums, so P0 waits.",
+            "es": "La solicitud es válida y cabe, pero el estado de prueba es inseguro: lo que queda, (2,1,0), no cubre la necesidad de nadie. Concederla podría llevar a un interbloqueo si después los procesos piden su máximo, así que P0 espera."
+          }
+        }
+      ]
+    },
+    "os-virtual-memory": {
+      "minutes": 120,
+      "prerequisites": [
+        "os-memory-files"
+      ],
+      "whyItMatters": {
+        "en": "Virtual memory is the reason a 64-bit process can have a huge, private address space while dozens of programs share a few gigabytes of RAM, and it is behind performance effects that surprise even experienced developers: a loop that becomes ten times slower when the stride changes, a server that stalls when it starts swapping, a `fork()` of a 10 GB process that returns in microseconds, or a database that asks for huge pages. In the previous module you translated addresses with a single-level page table and counted LRU faults. Here you build the real machinery, from the four-level walk the hardware performs on every TLB miss to the policies the kernel uses when memory runs out.",
+        "es": "La memoria virtual es la razón por la que un proceso de 64 bits puede tener un espacio de direcciones enorme y privado mientras decenas de programas comparten unos pocos gigabytes de RAM, y está detrás de efectos de rendimiento que sorprenden incluso a desarrolladores con experiencia: un bucle que se vuelve diez veces más lento cuando cambia el salto entre accesos, un servidor que se traba cuando empieza a usar swap, un `fork()` de un proceso de 10 GB que retorna en microsegundos o una base de datos que pide páginas enormes. En el módulo anterior tradujiste direcciones con una tabla de páginas de un solo nivel y contaste fallos con LRU. Aquí construyes la maquinaria real, desde el recorrido de cuatro niveles que hace el hardware en cada fallo de TLB hasta las políticas que usa el kernel cuando se acaba la memoria."
+      },
+      "objectives": {
+        "en": [
+          "Split an x86-64 virtual address into four 9-bit indexes and an offset, perform a multi-level walk, and compute the page-table memory of a sparse address space.",
+          "Compute TLB hit rates for different access patterns, the resulting effective access time, and TLB reach with and without huge pages.",
+          "Classify page faults as major, minor, protection or invalid, and trace copy-on-write after fork() with frame reference counts.",
+          "Simulate FIFO, clock, enhanced clock, aging, LRU and OPT replacement and count both faults and dirty write-backs.",
+          "Compute a working set W(t, delta), explain why too many processes cause thrashing, and describe working-set and page-fault-frequency control."
+        ],
+        "es": [
+          "Dividir una dirección virtual de x86-64 en cuatro índices de 9 bits y un desplazamiento, hacer un recorrido de varios niveles y calcular la memoria de tablas de páginas de un espacio de direcciones disperso.",
+          "Calcular tasas de acierto de la TLB para distintos patrones de acceso, el tiempo efectivo de acceso resultante y el alcance de la TLB con y sin páginas enormes.",
+          "Clasificar los fallos de página como mayores, menores, de protección o inválidos, y seguir la copia en escritura después de fork() con contadores de referencias de marcos.",
+          "Simular los reemplazos FIFO, reloj, reloj mejorado, envejecimiento, LRU y OPT, contando tanto los fallos como las escrituras de páginas sucias.",
+          "Calcular un conjunto de trabajo W(t, delta), explicar por qué demasiados procesos causan hiperpaginación y describir el control por conjunto de trabajo y por frecuencia de fallos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Page numbers, offsets, single-level page tables, the TLB and LRU replacement (Memory and File Systems)",
+          "Binary, hexadecimal and bit shifts (How Computers Work)"
+        ],
+        "es": [
+          "Números de página, desplazamientos, tablas de páginas de un nivel, la TLB y el reemplazo LRU (Memoria y sistemas de archivos)",
+          "Binario, hexadecimal y desplazamientos de bits (Cómo funcionan las computadoras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "x86-64 uses a radix tree of 4 KiB tables with 512 entries each: 9 + 9 + 9 + 9 index bits plus a 12-bit offset. Only the parts of the tree that are in use exist, so a 74 MiB process needs about 168 KiB of tables instead of a 512 GiB flat table.",
+          "A TLB miss costs a walk of one memory read per level. Effective access time is h * (TLB + mem) + (1 - h) * (TLB + (levels + 1) * mem), so hit rates must be around 99% or better; ASIDs avoid flushes on context switches and huge pages multiply TLB reach.",
+          "The page-fault handler decides from the VMA and the PTE: unmapped address means SIGSEGV, wrong permission means SIGSEGV unless it is copy-on-write, first touch of a file page is a major fault and of anonymous memory a minor zero-fill fault.",
+          "Real kernels approximate LRU with reference bits: clock gives each page a second chance, enhanced clock also prefers clean pages to avoid write-backs, aging keeps a short history. OPT is the unreachable lower bound used to judge them.",
+          "If the sum of the processes' working sets exceeds physical memory, every process keeps faulting and the CPU waits on the disk: thrashing. The cure is fewer runnable processes (swap some out entirely), not more of them."
+        ],
+        "es": [
+          "x86-64 usa un árbol de tablas de 4 KiB con 512 entradas cada una: 9 + 9 + 9 + 9 bits de índice más 12 bits de desplazamiento. Solo existen las partes del árbol que se usan, así que un proceso de 74 MiB necesita unos 168 KiB de tablas en lugar de una tabla plana de 512 GiB.",
+          "Un fallo de TLB cuesta un recorrido de una lectura de memoria por nivel. El tiempo efectivo de acceso es h * (TLB + mem) + (1 - h) * (TLB + (niveles + 1) * mem), así que las tasas de acierto deben rondar el 99% o más; los ASID evitan vaciar la TLB en los cambios de contexto y las páginas enormes multiplican su alcance.",
+          "El manejador de fallos de página decide con la VMA y la PTE: una dirección sin mapear es SIGSEGV, un permiso incorrecto es SIGSEGV salvo que sea copia en escritura, el primer acceso a una página de archivo es un fallo mayor y el de memoria anónima un fallo menor que entrega una página en cero.",
+          "Los kernels reales aproximan LRU con bits de referencia: el reloj le da a cada página una segunda oportunidad, el reloj mejorado además prefiere páginas limpias para evitar escrituras, y el envejecimiento guarda una historia corta. OPT es el límite inferior inalcanzable que sirve para juzgarlos.",
+          "Si la suma de los conjuntos de trabajo de los procesos supera la memoria física, todos los procesos fallan sin parar y la CPU espera al disco: hiperpaginación. La cura es tener menos procesos ejecutables (sacar algunos por completo a swap), no más."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing page-table size as if every table level were fully populated. Count only the tables that cover addresses actually in use.",
+          "Forgetting that a TLB miss on x86-64 costs four extra memory reads, or that a context switch without ASIDs throws away every cached translation.",
+          "Counting only page faults when comparing policies. Evicting a dirty page costs an extra disk write, which is why enhanced clock prefers clean victims.",
+          "Adding processes to raise CPU utilisation when the system is already paging heavily. Utilisation falls further because every process now has fewer frames."
+        ],
+        "es": [
+          "Calcular el tamaño de las tablas de páginas como si todos los niveles estuvieran completos. Cuenta solo las tablas que cubren direcciones que realmente se usan.",
+          "Olvidar que un fallo de TLB en x86-64 cuesta cuatro lecturas de memoria extra, o que un cambio de contexto sin ASID descarta todas las traducciones guardadas.",
+          "Contar solo los fallos de página al comparar políticas. Expulsar una página sucia cuesta una escritura extra en disco, y por eso el reloj mejorado prefiere víctimas limpias.",
+          "Agregar procesos para subir el uso de la CPU cuando el sistema ya pagina mucho. El uso baja todavía más porque ahora cada proceso tiene menos marcos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, split 0x7F12_3456_7ABC into its PML4, PDPT, PD and PT indexes and offset, then check your answer with `split` from the first example.",
+          "Core: add a fifth level (57-bit addresses) to the multi-level example and recompute the table memory for the same three regions. How much does the extra level cost?",
+          "Core: in the TLB example, measure the hit rate of a column-wise traversal of a 1024 x 1024 matrix of 4-byte ints stored row by row, and explain the result.",
+          "Core: extend the copy-on-write example so the child calls exec(): drop all its mappings, decrement the frame reference counts, and show which frames become private to the parent again.",
+          "Stretch: implement page-fault-frequency control in the thrashing example: give a process more frames when its fault rate is above an upper threshold and take frames away below a lower one, and compare utilisation with the working-set rule."
+        ],
+        "es": [
+          "Calentamiento: divide a mano 0x7F12_3456_7ABC en sus índices PML4, PDPT, PD y PT y su desplazamiento, y verifica tu respuesta con `split` del primer ejemplo.",
+          "Núcleo: agrega un quinto nivel (direcciones de 57 bits) al ejemplo de varios niveles y vuelve a calcular la memoria de tablas para las mismas tres regiones. ¿Cuánto cuesta el nivel extra?",
+          "Núcleo: en el ejemplo de la TLB, mide la tasa de acierto de recorrer por columnas una matriz de 1024 x 1024 enteros de 4 bytes guardada por filas, y explica el resultado.",
+          "Núcleo: amplía el ejemplo de copia en escritura para que el hijo llame a exec(): elimina todos sus mapeos, decrementa los contadores de referencias de los marcos y muestra qué marcos vuelven a ser privados del padre.",
+          "Reto: implementa el control por frecuencia de fallos en el ejemplo de hiperpaginación: dale más marcos a un proceso cuando su tasa de fallos supera un umbral superior y quítale marcos por debajo de uno inferior, y compara el uso de la CPU con la regla del conjunto de trabajo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a four-level page table use less memory than a single-level table for a typical process, even though a TLB miss now needs four memory reads?",
+          "A TLB has 99% hits, memory takes 100 ns, the TLB 1 ns and a walk has 4 levels. What is the effective access time?",
+          "After fork(), the parent writes to a page and the child never touches it. How many copies of that page are made, and why?",
+          "Why can adding a fifth process to a busy machine make total throughput drop instead of rise?"
+        ],
+        "es": [
+          "¿Por qué una tabla de páginas de cuatro niveles usa menos memoria que una de un solo nivel para un proceso típico, aunque ahora un fallo de TLB necesite cuatro lecturas de memoria?",
+          "Una TLB tiene 99% de aciertos, la memoria tarda 100 ns, la TLB 1 ns y el recorrido tiene 4 niveles. ¿Cuál es el tiempo efectivo de acceso?",
+          "Después de fork(), el padre escribe en una página y el hijo nunca la toca. ¿Cuántas copias de esa página se hacen y por qué?",
+          "¿Por qué agregar un quinto proceso a una máquina ocupada puede hacer que el rendimiento total baje en lugar de subir?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Multi-Level Page Tables",
+            "es": "Tablas de páginas de varios niveles"
+          },
+          "definition": {
+            "en": "A page table organised as a tree: the top bits of a virtual address index a root table whose entry points to the next-level table, and so on, until the last level gives the physical frame. x86-64 uses four levels of 512 entries (PML4, PDPT, PD, PT); missing entries stand for unused regions, so sparse address spaces need little table memory.",
+            "es": "Una tabla de páginas organizada como árbol: los bits altos de una dirección virtual indexan una tabla raíz cuya entrada apunta a la tabla del siguiente nivel, y así hasta que el último nivel da el marco físico. x86-64 usa cuatro niveles de 512 entradas (PML4, PDPT, PD, PT); las entradas ausentes representan regiones sin usar, así que los espacios de direcciones dispersos necesitan poca memoria de tablas."
+          }
+        },
+        {
+          "term": {
+            "en": "TLBs and Effective Access Time",
+            "es": "TLB y tiempo efectivo de acceso"
+          },
+          "definition": {
+            "en": "The translation lookaside buffer is a small cache of recent virtual-to-physical translations inside the MMU. Effective access time averages hits and misses: a hit costs the TLB lookup plus one memory access, a miss adds a page-table walk. Address-space identifiers (ASIDs/PCIDs) let entries of several processes coexist; TLB reach is entries times page size.",
+            "es": "La TLB (translation lookaside buffer) es una caché pequeña de traducciones recientes de virtual a física dentro de la MMU. El tiempo efectivo de acceso promedia aciertos y fallos: un acierto cuesta la búsqueda en la TLB más un acceso a memoria, y un fallo suma un recorrido de la tabla de páginas. Los identificadores de espacio de direcciones (ASID/PCID) permiten que convivan entradas de varios procesos; el alcance de la TLB es la cantidad de entradas por el tamaño de página."
+          }
+        },
+        {
+          "term": {
+            "en": "Page Faults, Demand Paging and Copy-on-Write",
+            "es": "Fallos de página, paginación por demanda y copia en escritura"
+          },
+          "definition": {
+            "en": "A page fault is the trap the MMU raises when a translation is missing or forbidden. With demand paging, pages are loaded only when first touched: from a file (major fault, disk I/O) or as a zeroed frame (minor fault). Copy-on-write shares frames read-only after fork() and copies a page only when one process writes to it.",
+            "es": "Un fallo de página es la trampa que genera la MMU cuando falta una traducción o no está permitida. Con paginación por demanda, las páginas se cargan solo al tocarlas por primera vez: desde un archivo (fallo mayor, con E/S de disco) o como un marco en cero (fallo menor). La copia en escritura comparte marcos en solo lectura después de fork() y copia una página solo cuando un proceso escribe en ella."
+          }
+        },
+        {
+          "term": {
+            "en": "Replacement: FIFO, LRU, Clock and OPT",
+            "es": "Reemplazo: FIFO, LRU, reloj y OPT"
+          },
+          "definition": {
+            "en": "When no frame is free, the kernel must choose a victim. FIFO evicts the oldest page, LRU the least recently used, OPT the one used furthest in the future (optimal but needs the future). Clock approximates LRU with a reference bit and a circular hand; enhanced clock also uses the dirty bit to prefer pages that need no write-back.",
+            "es": "Cuando no hay marcos libres, el kernel debe elegir una víctima. FIFO expulsa la página más vieja, LRU la usada hace más tiempo y OPT la que se usará más adelante en el futuro (óptima, pero necesita conocer el futuro). El reloj aproxima LRU con un bit de referencia y una manecilla circular; el reloj mejorado también usa el bit de modificación para preferir páginas que no hace falta escribir."
+          }
+        },
+        {
+          "term": {
+            "en": "Thrashing and Working Sets",
+            "es": "Hiperpaginación y conjuntos de trabajo"
+          },
+          "definition": {
+            "en": "The working set W(t, delta) is the set of pages a process referenced in its last delta references. Thrashing happens when the total working sets exceed physical memory: processes fault constantly and the CPU mostly waits for the disk. The working-set model and page-fault-frequency control keep only as many processes active as fit.",
+            "es": "El conjunto de trabajo W(t, delta) es el conjunto de páginas que un proceso referenció en sus últimas delta referencias. La hiperpaginación ocurre cuando la suma de los conjuntos de trabajo supera la memoria física: los procesos fallan sin parar y la CPU pasa casi todo el tiempo esperando al disco. El modelo del conjunto de trabajo y el control por frecuencia de fallos mantienen activos solo los procesos que caben."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Paging: Smaller Tables (multi-level page tables)",
+            "es": "OSTEP: paginación con tablas más pequeñas (tablas de varios niveles)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Paging: Faster Translations (TLBs)",
+            "es": "OSTEP: traducciones más rápidas (TLB)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Beyond Physical Memory: Policies",
+            "es": "OSTEP: más allá de la memoria física: políticas"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+        },
+        {
+          "label": {
+            "en": "Linux kernel docs: Memory management concepts",
+            "es": "Documentación del kernel Linux: conceptos de gestión de memoria"
+          },
+          "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "On x86-64 with 4 KiB pages, how many bits of a 48-bit virtual address index each page-table level?",
+            "es": "En x86-64 con páginas de 4 KiB, ¿cuántos bits de una dirección virtual de 48 bits indexan cada nivel de la tabla de páginas?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "9",
+              "10",
+              "16"
+            ],
+            "es": [
+              "12",
+              "9",
+              "10",
+              "16"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each table is one 4 KiB page of 8-byte entries, so it has 512 = 2^9 entries. Four levels use 36 bits and the remaining 12 bits are the offset inside the page.",
+            "es": "Cada tabla es una página de 4 KiB con entradas de 8 bytes, así que tiene 512 = 2^9 entradas. Cuatro niveles usan 36 bits y los 12 bits restantes son el desplazamiento dentro de la página."
+          }
+        },
+        {
+          "question": {
+            "en": "A process uses only a few megabytes at the bottom and top of its address space. Why is its four-level page table small?",
+            "es": "Un proceso usa solo algunos megabytes al principio y al final de su espacio de direcciones. ¿Por qué su tabla de páginas de cuatro niveles es pequeña?"
+          },
+          "options": {
+            "en": [
+              "Because the TLB stores the rest",
+              "Because lower-level tables exist only below upper-level entries that are in use",
+              "Because the kernel compresses page tables",
+              "Because unused pages are swapped out"
+            ],
+            "es": [
+              "Porque la TLB guarda el resto",
+              "Porque las tablas de los niveles inferiores existen solo debajo de entradas superiores en uso",
+              "Porque el kernel comprime las tablas de páginas",
+              "Porque las páginas sin usar van a swap"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An empty PML4 or PD entry covers 512 GiB or 1 GiB of unused space with no table below it. Only the branches that lead to used pages are allocated.",
+            "es": "Una entrada vacía de PML4 o de PD cubre 512 GiB o 1 GiB de espacio sin usar sin ninguna tabla debajo. Solo se reservan las ramas que llevan a páginas en uso."
+          }
+        },
+        {
+          "question": {
+            "en": "Memory takes 100 ns, the TLB 1 ns, and the page walk has 4 levels. With a 95% hit rate, what is the effective access time?",
+            "es": "La memoria tarda 100 ns, la TLB 1 ns y el recorrido tiene 4 niveles. Con 95% de aciertos, ¿cuál es el tiempo efectivo de acceso?"
+          },
+          "options": {
+            "en": [
+              "101 ns",
+              "121 ns",
+              "105 ns",
+              "501 ns"
+            ],
+            "es": [
+              "101 ns",
+              "121 ns",
+              "105 ns",
+              "501 ns"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0.95 * 101 + 0.05 * (1 + 5 * 100) = 95.95 + 25.05 = 121 ns. A 5% miss rate already makes memory 20% slower than ideal.",
+            "es": "0,95 * 101 + 0,05 * (1 + 5 * 100) = 95,95 + 25,05 = 121 ns. Un 5% de fallos ya hace la memoria un 20% más lenta que lo ideal."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do processors tag TLB entries with an address-space ID (PCID on x86)?",
+            "es": "¿Por qué los procesadores etiquetan las entradas de la TLB con un identificador de espacio de direcciones (PCID en x86)?"
+          },
+          "options": {
+            "en": [
+              "To make entries bigger",
+              "So that a context switch does not require flushing the whole TLB",
+              "To store the page's dirty bit",
+              "To translate physical addresses back to virtual ones"
+            ],
+            "es": [
+              "Para que las entradas sean más grandes",
+              "Para que un cambio de contexto no obligue a vaciar toda la TLB",
+              "Para guardar el bit de modificación de la página",
+              "Para traducir direcciones físicas de vuelta a virtuales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without tags, the same virtual page number means different things in different processes, so the TLB must be flushed on every switch. In the example, tagging raised the hit rate from 36% to 97%.",
+            "es": "Sin etiquetas, el mismo número de página virtual significa cosas distintas en procesos distintos, así que hay que vaciar la TLB en cada cambio. En el ejemplo, etiquetar subió la tasa de aciertos del 36% al 97%."
+          }
+        },
+        {
+          "question": {
+            "en": "A process touches a heap page for the first time. What kind of fault is it?",
+            "es": "Un proceso toca por primera vez una página del heap. ¿Qué tipo de fallo es?"
+          },
+          "options": {
+            "en": [
+              "A segmentation fault",
+              "A major fault that reads the page from disk",
+              "A minor fault: the kernel maps a zero-filled frame",
+              "No fault, heap pages are mapped at exec()"
+            ],
+            "es": [
+              "Un fallo de segmentación",
+              "Un fallo mayor que lee la página del disco",
+              "Un fallo menor: el kernel asigna un marco lleno de ceros",
+              "Ningún fallo, las páginas del heap se mapean en exec()"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Anonymous memory has no file behind it. The address is inside a valid VMA, so the kernel allocates a frame, zeroes it and maps it, without any disk I/O.",
+            "es": "La memoria anónima no tiene un archivo detrás. La dirección está dentro de una VMA válida, así que el kernel reserva un marco, lo llena de ceros y lo mapea, sin E/S de disco."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is fork() fast even for a process using 10 GB of memory?",
+            "es": "¿Por qué fork() es rápido incluso para un proceso que usa 10 GB de memoria?"
+          },
+          "options": {
+            "en": [
+              "It copies memory with DMA",
+              "It only copies the page tables and marks pages read-only for copy-on-write",
+              "It does not create a new address space",
+              "It swaps the parent out first"
+            ],
+            "es": [
+              "Copia la memoria con DMA",
+              "Solo copia las tablas de páginas y marca las páginas en solo lectura para copiarlas al escribir",
+              "No crea un nuevo espacio de direcciones",
+              "Primero manda al padre a swap"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The data is shared until someone writes. Each write to a shared page causes one copy-on-write fault and copies just that page.",
+            "es": "Los datos se comparten hasta que alguien escribe. Cada escritura en una página compartida provoca un fallo de copia en escritura y copia solo esa página."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the enhanced clock algorithm prefer to evict first?",
+            "es": "¿Qué prefiere expulsar primero el algoritmo del reloj mejorado?"
+          },
+          "options": {
+            "en": [
+              "A page that is referenced and dirty",
+              "A page that is not referenced and clean",
+              "The page loaded first",
+              "The page with the highest number"
+            ],
+            "es": [
+              "Una página referenciada y sucia",
+              "Una página no referenciada y limpia",
+              "La página cargada primero",
+              "La página con el número más alto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Class (0,0) is not recently used and needs no write-back, so evicting it costs the least. Dirty victims come next because they cost an extra disk write.",
+            "es": "La clase (0,0) no se usó recientemente y no hace falta escribirla, así que expulsarla es lo más barato. Las víctimas sucias vienen después porque cuestan una escritura extra en disco."
+          }
+        },
+        {
+          "question": {
+            "en": "A machine is thrashing. Which action helps most?",
+            "es": "Una máquina está en hiperpaginación. ¿Qué acción ayuda más?"
+          },
+          "options": {
+            "en": [
+              "Start more processes to use the idle CPU",
+              "Use a faster CPU",
+              "Suspend (swap out) some processes so the rest get their working sets",
+              "Switch from LRU to FIFO"
+            ],
+            "es": [
+              "Iniciar más procesos para aprovechar la CPU ociosa",
+              "Usar una CPU más rápida",
+              "Suspender (mandar a swap) algunos procesos para que el resto tenga su conjunto de trabajo",
+              "Cambiar de LRU a FIFO"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The CPU is idle because processes wait for the disk, not because there is too little work. Reducing the degree of multiprogramming lets the remaining working sets fit; the example's working-set rule keeps utilisation near its peak.",
+            "es": "La CPU está ociosa porque los procesos esperan al disco, no porque falte trabajo. Reducir el grado de multiprogramación permite que entren los conjuntos de trabajo restantes; la regla del conjunto de trabajo del ejemplo mantiene el uso cerca de su máximo."
+          }
+        }
+      ]
+    },
+    "os-file-systems": {
+      "minutes": 125,
+      "prerequisites": [
+        "os-memory-files"
+      ],
+      "whyItMatters": {
+        "en": "Every program that saves anything depends on a file system to put bytes on a device and get them back after a crash or a power cut. Knowing how that works explains questions you will meet in practice: why a disk can report \"no space left\" with gigabytes free (no inodes left), why `rm` on a huge file is instant but writing it took minutes, why a USB stick formatted as FAT is slow at random access, why databases call `fsync` and what journaling actually protects, and which RAID level to choose for a server. In the previous module you met inodes, links and a journal at a high level. Here you build the on-disk structures yourself and break them on purpose with simulated crashes.",
+        "es": "Todo programa que guarda algo depende de un sistema de archivos que ponga bytes en un dispositivo y los recupere después de una caída o un corte de luz. Saber cómo funciona explica preguntas que vas a encontrar en la práctica: por qué un disco puede decir \"no queda espacio\" con gigabytes libres (se acabaron los inodos), por qué `rm` de un archivo enorme es instantáneo pero escribirlo tardó minutos, por qué un pendrive formateado en FAT es lento en el acceso aleatorio, por qué las bases de datos llaman a `fsync` y qué protege realmente el journaling, y qué nivel de RAID elegir para un servidor. En el módulo anterior viste inodos, enlaces y un journal a alto nivel. Aquí construyes tú las estructuras en disco y las rompes a propósito con caídas simuladas."
+      },
+      "objectives": {
+        "en": [
+          "Lay out a disk into superblock, bitmaps, inode table and data region, locate inode n on disk, and compute the maximum file size of a direct and indirect pointer scheme.",
+          "Resolve a path one component at a time, counting disk reads, checking search permission, following symlinks with a loop limit and using a dentry cache.",
+          "Compare contiguous allocation, a FAT and extents on fragmentation, growth and random access cost.",
+          "Enumerate the crash states of a multi-block update, explain what fsck can and cannot repair, and trace recovery under data and ordered journaling.",
+          "Compute head movement for FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK, and compare RAID levels on capacity, fault tolerance and small-write cost, including a parity rebuild."
+        ],
+        "es": [
+          "Distribuir un disco en superbloque, mapas de bits, tabla de inodos y región de datos, ubicar el inodo n en el disco y calcular el tamaño máximo de archivo de un esquema de punteros directos e indirectos.",
+          "Resolver una ruta componente por componente, contando lecturas de disco, verificando el permiso de búsqueda, siguiendo enlaces simbólicos con un límite de saltos y usando una caché de dentries.",
+          "Comparar la asignación contigua, una FAT y los extents en fragmentación, crecimiento y costo del acceso aleatorio.",
+          "Enumerar los estados posibles tras una caída en una actualización de varios bloques, explicar qué puede reparar fsck y qué no, y seguir la recuperación con journaling de datos y ordenado.",
+          "Calcular el movimiento del cabezal con FCFS, SSTF, SCAN, C-SCAN, LOOK y C-LOOK, y comparar niveles de RAID en capacidad, tolerancia a fallas y costo de las escrituras pequeñas, incluida una reconstrucción por paridad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Inodes, directories, hard and soft links and the idea of a journal (Memory and File Systems)",
+          "Python dictionaries and lists, and the XOR operator (Python fundamentals)"
+        ],
+        "es": [
+          "Inodos, directorios, enlaces duros y simbólicos y la idea de un journal (Memoria y sistemas de archivos)",
+          "Diccionarios y listas de Python, y el operador XOR (Fundamentos de Python)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An ext-style disk is a superblock, an inode bitmap, a data bitmap, an inode table and data blocks. Inode n sits at a computable block and offset; with 12 direct, one single, one double and one triple indirect pointer and 4 KiB blocks, a file can reach about 4 TiB.",
+          "Path lookup reads a directory inode and a directory block for every component, needs execute permission on each directory, restarts on symlinks (with a hop limit, ELOOP) and is made fast by the dentry cache.",
+          "Contiguous allocation is fast but suffers external fragmentation and cannot grow files in place; a FAT links blocks in a table, so random access walks a chain; extents store (start, length) runs, giving both compact metadata and fast access.",
+          "One logical update is several block writes that can reach the disk in any subset. fsck repairs bitmap and pointer disagreements by scanning everything, but cannot detect garbage data. A journal writes the update to a log, commits it with one block, then checkpoints; recovery replays committed transactions only.",
+          "Disk schedulers trade fairness for seek time (SSTF can starve far requests; SCAN and LOOK sweep). RAID 5 survives one disk failure with one disk of parity, rebuilds by XOR and pays four I/Os per small write; RAID 6 survives two."
+        ],
+        "es": [
+          "Un disco al estilo ext es un superbloque, un mapa de bits de inodos, uno de datos, una tabla de inodos y bloques de datos. El inodo n está en un bloque y desplazamiento calculables; con 12 punteros directos, uno indirecto simple, uno doble y uno triple y bloques de 4 KiB, un archivo puede llegar a unos 4 TiB.",
+          "Resolver una ruta lee un inodo de directorio y un bloque de directorio por cada componente, necesita permiso de ejecución en cada directorio, vuelve a empezar con los enlaces simbólicos (con un límite de saltos, ELOOP) y se acelera con la caché de dentries.",
+          "La asignación contigua es rápida pero sufre fragmentación externa y no puede hacer crecer los archivos en su lugar; una FAT enlaza los bloques en una tabla, así que el acceso aleatorio recorre una cadena; los extents guardan tramos (inicio, longitud), con metadatos compactos y acceso rápido a la vez.",
+          "Una actualización lógica son varias escrituras de bloques que pueden llegar al disco en cualquier subconjunto. fsck repara desacuerdos entre mapas de bits y punteros revisando todo, pero no puede detectar datos basura. Un journal escribe la actualización en un registro, la confirma con un bloque y luego la aplica; la recuperación solo repite las transacciones confirmadas.",
+          "Los planificadores de disco cambian equidad por tiempo de búsqueda (SSTF puede dejar esperando para siempre a las solicitudes lejanas; SCAN y LOOK barren). RAID 5 sobrevive a la falla de un disco con un disco de paridad, reconstruye con XOR y paga cuatro E/S por escritura pequeña; RAID 6 sobrevive a dos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming a file's name lives in its inode. Names live in directory entries; the inode has a link count, and data is freed only when it drops to zero and no process has the file open.",
+          "Believing that a successful `write()` means the data is on disk. It is in the page cache; only `fsync` (and a journal commit) makes it durable.",
+          "Expecting ordered journaling to protect file contents. It protects metadata consistency; after a crash, a file can still contain old data in blocks that were being overwritten.",
+          "Treating RAID as a backup. RAID survives disk failures, but a deleted file, ransomware or a controller bug is faithfully replicated to every disk."
+        ],
+        "es": [
+          "Suponer que el nombre de un archivo vive en su inodo. Los nombres viven en las entradas de directorio; el inodo tiene un contador de enlaces, y los datos se liberan solo cuando llega a cero y ningún proceso tiene el archivo abierto.",
+          "Creer que un `write()` exitoso significa que los datos están en el disco. Están en la caché de páginas; solo `fsync` (y una confirmación del journal) los hace durables.",
+          "Esperar que el journaling ordenado proteja el contenido de los archivos. Protege la consistencia de los metadatos; después de una caída, un archivo todavía puede tener datos viejos en bloques que se estaban sobrescribiendo.",
+          "Tratar a RAID como un respaldo. RAID sobrevive a fallas de disco, pero un archivo borrado, un ransomware o un error de la controladora se copian fielmente en todos los discos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with 1 KiB blocks and 4-byte pointers, compute by hand the maximum file size with 12 direct, one single and one double indirect pointer, then check it with the first example by changing BLOCK.",
+          "Core: add `unlink(path)` to the tiny file system in the main program: remove the directory entry, decrement the link count and free the inode and its blocks when it reaches zero, all in one journaled transaction. Check with fsck.",
+          "Core: give the path-lookup example negative dentries (cache \"not found\" too) and show how many disk reads a repeated failing lookup saves.",
+          "Core: add best-fit to the contiguous allocator and find an operation sequence where best-fit succeeds and first-fit fails.",
+          "Stretch: simulate RAID 5 with 4 disks storing 12 data blocks, kill one disk, serve reads of every block (rebuilding on the fly with XOR) and count how many disk reads the degraded mode needs compared with normal mode."
+        ],
+        "es": [
+          "Calentamiento: con bloques de 1 KiB y punteros de 4 bytes, calcula a mano el tamaño máximo de archivo con 12 punteros directos, uno indirecto simple y uno doble, y verifícalo con el primer ejemplo cambiando BLOCK.",
+          "Núcleo: agrega `unlink(path)` al sistema de archivos del programa principal: elimina la entrada de directorio, decrementa el contador de enlaces y libera el inodo y sus bloques cuando llegue a cero, todo en una sola transacción del journal. Verifica con fsck.",
+          "Núcleo: agrega dentries negativas al ejemplo de resolución de rutas (guarda también el \"no encontrado\") y muestra cuántas lecturas de disco ahorra repetir una búsqueda que falla.",
+          "Núcleo: agrega best-fit al asignador contiguo y encuentra una secuencia de operaciones en la que best-fit funciona y first-fit falla.",
+          "Reto: simula RAID 5 con 4 discos que guardan 12 bloques de datos, haz fallar un disco, atiende lecturas de todos los bloques (reconstruyendo al vuelo con XOR) y cuenta cuántas lecturas de disco necesita el modo degradado frente al modo normal."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Where does the kernel find inode 17 on an ext2-style disk, and what information is NOT stored in it?",
+          "Why does reading block 1000 of a file stored with a FAT take much longer than with extents?",
+          "The inode and the bitmap of an append reached the disk but the data block did not. Can fsck notice, and what does the user see?",
+          "Why does a small write on RAID 5 cost four disk I/Os?"
+        ],
+        "es": [
+          "¿Dónde encuentra el kernel el inodo 17 en un disco al estilo ext2, y qué información NO se guarda en él?",
+          "¿Por qué leer el bloque 1000 de un archivo guardado con FAT tarda mucho más que con extents?",
+          "El inodo y el mapa de bits de un agregado llegaron al disco, pero el bloque de datos no. ¿Puede notarlo fsck, y qué ve el usuario?",
+          "¿Por qué una escritura pequeña en RAID 5 cuesta cuatro E/S de disco?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "On-Disk Layout and Inodes",
+            "es": "Distribución en disco e inodos"
+          },
+          "definition": {
+            "en": "An ext-style file system divides the disk into a superblock (sizes and locations), an inode bitmap and a data bitmap (which items are free), an inode table and data blocks. Each inode stores a file's metadata and block pointers: some direct ones, plus single, double and triple indirect blocks that hold further pointers.",
+            "es": "Un sistema de archivos al estilo ext divide el disco en un superbloque (tamaños y ubicaciones), un mapa de bits de inodos y uno de datos (qué elementos están libres), una tabla de inodos y bloques de datos. Cada inodo guarda los metadatos de un archivo y sus punteros a bloques: algunos directos, más bloques indirectos simple, doble y triple que contienen más punteros."
+          }
+        },
+        {
+          "term": {
+            "en": "Directories and Path Lookup",
+            "es": "Directorios y resolución de rutas"
+          },
+          "definition": {
+            "en": "A directory is a file whose data is a list of (name, inode number) entries, including . and .. for itself and its parent. Path lookup walks one component at a time from the root or the current directory, needs execute (search) permission on every directory, follows symbolic links up to a limit, and caches results in the dentry cache.",
+            "es": "Un directorio es un archivo cuyos datos son una lista de entradas (nombre, número de inodo), incluidas . y .. para sí mismo y su padre. Resolver una ruta recorre un componente a la vez desde la raíz o el directorio actual, necesita permiso de ejecución (búsqueda) en cada directorio, sigue enlaces simbólicos hasta un límite y guarda los resultados en la caché de dentries."
+          }
+        },
+        {
+          "term": {
+            "en": "Allocation: Contiguous, FAT and Extents",
+            "es": "Asignación: contigua, FAT y extents"
+          },
+          "definition": {
+            "en": "Allocation decides which blocks hold a file. Contiguous allocation stores (start, length) and is fast but fragments and cannot grow in place. A File Allocation Table keeps a next-block pointer for every block, a linked list in a table. Extents, used by ext4, NTFS and XFS, store a short list of contiguous runs.",
+            "es": "La asignación decide qué bloques contienen un archivo. La asignación contigua guarda (inicio, longitud) y es rápida, pero se fragmenta y no puede crecer en su lugar. Una tabla de asignación de archivos (FAT) guarda un puntero al siguiente bloque para cada bloque: una lista enlazada dentro de una tabla. Los extents, que usan ext4, NTFS y XFS, guardan una lista corta de tramos contiguos."
+          }
+        },
+        {
+          "term": {
+            "en": "Crash Consistency and Journaling",
+            "es": "Consistencia ante caídas y journaling"
+          },
+          "definition": {
+            "en": "Crash consistency is keeping on-disk structures valid when power fails between the several writes of one update. fsck scans the whole disk after a crash to repair metadata. Journaling first writes the update to a log ending in a commit block, then writes it in place (checkpoint); recovery replays committed transactions and discards the rest. Ordered mode journals only metadata and writes data first.",
+            "es": "La consistencia ante caídas consiste en mantener válidas las estructuras en disco cuando se corta la luz entre las varias escrituras de una actualización. fsck revisa todo el disco después de una caída para reparar los metadatos. El journaling primero escribe la actualización en un registro que termina con un bloque de confirmación y después la escribe en su lugar (checkpoint); la recuperación repite las transacciones confirmadas y descarta el resto. El modo ordenado registra solo metadatos y escribe primero los datos."
+          }
+        },
+        {
+          "term": {
+            "en": "Disk Scheduling and RAID",
+            "es": "Planificación de disco y RAID"
+          },
+          "definition": {
+            "en": "Disk scheduling orders pending requests to reduce head movement: FCFS, SSTF (nearest first), SCAN and LOOK (elevator sweeps) and their circular versions. RAID combines disks: level 0 stripes, 1 mirrors, 4 and 5 add one parity block per stripe (5 rotates it), 6 adds two. Parity is the XOR of the data blocks, so any single lost block can be rebuilt.",
+            "es": "La planificación de disco ordena las solicitudes pendientes para reducir el movimiento del cabezal: FCFS, SSTF (la más cercana primero), SCAN y LOOK (barridos de ascensor) y sus versiones circulares. RAID combina discos: el nivel 0 reparte en franjas, el 1 duplica, el 4 y el 5 agregan un bloque de paridad por franja (el 5 lo rota) y el 6 agrega dos. La paridad es el XOR de los bloques de datos, así que cualquier bloque perdido puede reconstruirse."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: File System Implementation",
+            "es": "OSTEP: implementación de sistemas de archivos"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Crash Consistency: FSCK and Journaling",
+            "es": "OSTEP: consistencia ante caídas: fsck y journaling"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Redundant Arrays of Inexpensive Disks (RAID)",
+            "es": "OSTEP: arreglos redundantes de discos económicos (RAID)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf"
+        },
+        {
+          "label": {
+            "en": "Linux kernel docs: ext4 data structures and algorithms",
+            "es": "Documentación del kernel Linux: estructuras y algoritmos de ext4"
+          },
+          "url": "https://docs.kernel.org/filesystems/ext4/index.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A disk shows plenty of free space, yet creating a new empty file fails with \"No space left on device\". What is the most likely cause?",
+            "es": "Un disco muestra mucho espacio libre, pero crear un archivo vacío falla con \"No space left on device\". ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "The superblock is corrupted",
+              "All inodes are in use, for example because of millions of tiny files",
+              "The data bitmap is full of 1s",
+              "The journal is too small"
+            ],
+            "es": [
+              "El superbloque está dañado",
+              "Todos los inodos están en uso, por ejemplo por millones de archivos diminutos",
+              "El mapa de bits de datos está lleno de unos",
+              "El journal es demasiado chico"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ext file systems create a fixed number of inodes at format time. Every file needs one even if it has no data, so many tiny files can exhaust inodes while blocks remain free (`df -i` shows it).",
+            "es": "Los sistemas de archivos ext crean una cantidad fija de inodos al formatear. Cada archivo necesita uno aunque no tenga datos, así que muchos archivos diminutos pueden agotar los inodos mientras quedan bloques libres (`df -i` lo muestra)."
+          }
+        },
+        {
+          "question": {
+            "en": "With 4 KiB blocks and 4-byte block pointers, how much data does one single indirect block add to the maximum file size?",
+            "es": "Con bloques de 4 KiB y punteros de 4 bytes, ¿cuántos datos agrega un bloque indirecto simple al tamaño máximo de archivo?"
+          },
+          "options": {
+            "en": [
+              "4 KiB",
+              "48 KiB",
+              "4 MiB",
+              "4 GiB"
+            ],
+            "es": [
+              "4 KiB",
+              "48 KiB",
+              "4 MiB",
+              "4 GiB"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The indirect block holds 4096 / 4 = 1024 pointers, each to a 4 KiB data block: 1024 * 4 KiB = 4 MiB. A double indirect block adds 1024 times more, 4 GiB.",
+            "es": "El bloque indirecto contiene 4096 / 4 = 1024 punteros, cada uno a un bloque de datos de 4 KiB: 1024 * 4 KiB = 4 MiB. Un bloque indirecto doble agrega 1024 veces más, 4 GiB."
+          }
+        },
+        {
+          "question": {
+            "en": "A user can read `/srv/data/report.txt` (mode 644) but gets EACCES. Directory `/srv/data` has mode 750 and belongs to another user and group. Why?",
+            "es": "Un usuario podría leer `/srv/data/report.txt` (modo 644) pero recibe EACCES. El directorio `/srv/data` tiene modo 750 y pertenece a otro usuario y otro grupo. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The file needs mode 666",
+              "The user lacks execute (search) permission on /srv/data, so the lookup cannot pass through it",
+              "Directories cannot be opened by other users",
+              "The dentry cache is stale"
+            ],
+            "es": [
+              "El archivo necesita modo 666",
+              "El usuario no tiene permiso de ejecución (búsqueda) en /srv/data, así que la resolución no puede pasar por él",
+              "Los directorios no pueden ser abiertos por otros usuarios",
+              "La caché de dentries está desactualizada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For \"others\" mode 750 gives no permissions at all. Path lookup checks the x bit of every directory it walks through, so the file's own 644 is never reached.",
+            "es": "Para \"otros\", el modo 750 no da ningún permiso. La resolución de rutas revisa el bit x de cada directorio que atraviesa, así que nunca se llega al 644 del propio archivo."
+          }
+        },
+        {
+          "question": {
+            "en": "Two symbolic links point at each other: `/tmp/a -> /tmp/b` and `/tmp/b -> /tmp/a`. What does `open(\"/tmp/a\")` return?",
+            "es": "Dos enlaces simbólicos se apuntan entre sí: `/tmp/a -> /tmp/b` y `/tmp/b -> /tmp/a`. ¿Qué devuelve `open(\"/tmp/a\")`?"
+          },
+          "options": {
+            "en": [
+              "It hangs forever",
+              "ENOENT",
+              "ELOOP, after the kernel's limit on followed links",
+              "The inode of /tmp"
+            ],
+            "es": [
+              "Se cuelga para siempre",
+              "ENOENT",
+              "ELOOP, después del límite de enlaces seguidos del kernel",
+              "El inodo de /tmp"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The kernel counts how many symlinks it has followed during one lookup (40 on Linux) and fails with ELOOP when the limit is reached.",
+            "es": "El kernel cuenta cuántos enlaces simbólicos siguió durante una resolución (40 en Linux) y falla con ELOOP al llegar al límite."
+          }
+        },
+        {
+          "question": {
+            "en": "Which allocation method makes reading the middle of a large file slowest?",
+            "es": "¿Qué método de asignación hace más lenta la lectura del medio de un archivo grande?"
+          },
+          "options": {
+            "en": [
+              "Contiguous",
+              "Extents",
+              "FAT (linked allocation)",
+              "They are all the same"
+            ],
+            "es": [
+              "Contigua",
+              "Extents",
+              "FAT (asignación enlazada)",
+              "Todos son iguales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a FAT the only way to find block k is to follow k next pointers from the first block. Contiguous allocation computes start + k, and extents find it after scanning a few runs.",
+            "es": "Con una FAT, la única forma de encontrar el bloque k es seguir k punteros desde el primer bloque. La asignación contigua calcula inicio + k, y los extents lo encuentran después de revisar unos pocos tramos."
+          }
+        },
+        {
+          "question": {
+            "en": "During an append, only the inode reaches the disk before a crash (not the bitmap, not the data). What is the state?",
+            "es": "Durante un agregado, solo el inodo llega al disco antes de una caída (ni el mapa de bits ni los datos). ¿En qué estado queda?"
+          },
+          "options": {
+            "en": [
+              "Consistent, as if nothing happened",
+              "Inconsistent: the inode points to a block the bitmap says is free, and the block holds garbage",
+              "A space leak only",
+              "Consistent, the append happened"
+            ],
+            "es": [
+              "Consistente, como si nada hubiera pasado",
+              "Inconsistente: el inodo apunta a un bloque que el mapa de bits marca como libre, y el bloque tiene basura",
+              "Solo una pérdida de espacio",
+              "Consistente, el agregado ocurrió"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "fsck can mark the block used again, but cannot know that its contents are garbage; the block could also be handed to another file later, which is worse.",
+            "es": "fsck puede volver a marcar el bloque como usado, pero no puede saber que su contenido es basura; además, el bloque podría entregarse después a otro archivo, lo que es peor."
+          }
+        },
+        {
+          "question": {
+            "en": "In ordered-mode journaling, the system crashes after the data block was written in place and the journal holds TxB and the metadata but no commit record. What does recovery do?",
+            "es": "En el journaling en modo ordenado, el sistema se cae después de escribir el bloque de datos en su lugar, con TxB y los metadatos en el journal pero sin registro de confirmación. ¿Qué hace la recuperación?"
+          },
+          "options": {
+            "en": [
+              "Replays the transaction",
+              "Discards the transaction; the data block is simply unreachable, and the file system is consistent",
+              "Runs a full fsck",
+              "Marks the data block as used"
+            ],
+            "es": [
+              "Repite la transacción",
+              "Descarta la transacción; el bloque de datos simplemente queda inaccesible y el sistema de archivos es consistente",
+              "Ejecuta un fsck completo",
+              "Marca el bloque de datos como usado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without a commit block the transaction never happened. Because the data was written to a free block before any metadata pointed to it, nothing refers to it and nothing is inconsistent.",
+            "es": "Sin bloque de confirmación, la transacción nunca ocurrió. Como los datos se escribieron en un bloque libre antes de que algún metadato apuntara a él, nada lo referencia y nada queda inconsistente."
+          }
+        },
+        {
+          "question": {
+            "en": "Head at cylinder 53, queue 98, 183, 37, 122, 14, 124, 65, 67. Which policy serves 65 first and can leave a request at the far end waiting indefinitely if nearby requests keep arriving?",
+            "es": "Cabezal en el cilindro 53, cola 98, 183, 37, 122, 14, 124, 65, 67. ¿Qué política atiende primero el 65 y puede dejar esperando indefinidamente una solicitud del extremo si siguen llegando solicitudes cercanas?"
+          },
+          "options": {
+            "en": [
+              "FCFS",
+              "SSTF",
+              "C-SCAN",
+              "LOOK"
+            ],
+            "es": [
+              "FCFS",
+              "SSTF",
+              "C-SCAN",
+              "LOOK"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SSTF always picks the closest request (65 is 12 away, 37 is 16). It is greedy like shortest-job-first and can starve distant requests; elevator algorithms bound the wait by sweeping.",
+            "es": "SSTF siempre elige la solicitud más cercana (65 está a 12, 37 a 16). Es codiciosa como shortest-job-first y puede dejar sin atender a las solicitudes lejanas; los algoritmos de ascensor acotan la espera barriendo."
+          }
+        }
+      ]
+    },
+    "os-io-security-virtualization": {
+      "minutes": 130,
+      "prerequisites": [
+        "os-virtual-memory",
+        "os-file-systems"
+      ],
+      "whyItMatters": {
+        "en": "Everything a program does outside its own memory, from reading a file to sending a packet, goes through device drivers and the I/O stack, and everything it is allowed to do is decided by the kernel's protection checks. Cloud computing adds one more layer: most servers you will ever deploy to are virtual machines sharing a physical host through a hypervisor. Understanding these pieces explains practical questions: why NVMe drivers poll, why a misconfigured setuid binary is a security hole, why `chmod 777` is never the fix, why VMs used to be slow and are now nearly native, and why a container is not a VM. The capstone then shows every module of the course cooperating inside one small kernel.",
+        "es": "Todo lo que un programa hace fuera de su propia memoria, desde leer un archivo hasta enviar un paquete, pasa por los drivers de dispositivo y la pila de E/S, y todo lo que tiene permitido hacer lo deciden las verificaciones de protección del kernel. La computación en la nube agrega una capa más: la mayoría de los servidores en los que vas a desplegar son máquinas virtuales que comparten un equipo físico mediante un hipervisor. Entender estas piezas explica preguntas prácticas: por qué los drivers de NVMe hacen sondeo, por qué un binario setuid mal configurado es un agujero de seguridad, por qué `chmod 777` nunca es la solución, por qué las VM antes eran lentas y ahora son casi nativas, y por qué un contenedor no es una VM. Luego, el proyecto final muestra a todos los módulos del curso cooperando dentro de un kernel pequeño."
+      },
+      "objectives": {
+        "en": [
+          "Compare polling, interrupt-driven I/O and DMA in CPU cycles and latency, and explain when polling and interrupt coalescing are the better choice.",
+          "Trace a request from a device file through the block layer's merging, a driver's descriptor ring and an interrupt's top and bottom halves.",
+          "Represent permissions as an access matrix, ACLs or capability lists, evaluate Unix permission checks including setuid, and apply least privilege.",
+          "Explain trap-and-emulate virtualization, why classic x86 violated the Popek-Goldberg requirement, and the costs of shadow page tables and nested paging.",
+          "Build and extend a small OS simulator that combines processes, scheduling, system calls, interrupts, DMA, files and protection."
+        ],
+        "es": [
+          "Comparar el sondeo, la E/S por interrupciones y el DMA en ciclos de CPU y latencia, y explicar cuándo conviene el sondeo y cuándo agrupar interrupciones.",
+          "Seguir una solicitud desde un archivo de dispositivo a través de la fusión de la capa de bloques, el anillo de descriptores de un driver y las mitades superior e inferior de una interrupción.",
+          "Representar permisos como matriz de acceso, ACL o listas de capacidades, evaluar las verificaciones de permisos de Unix incluido setuid y aplicar el mínimo privilegio.",
+          "Explicar la virtualización por atrapar y emular, por qué el x86 clásico no cumplía el requisito de Popek y Goldberg, y los costos de las tablas de páginas sombra y de la paginación anidada.",
+          "Construir y ampliar un simulador de un sistema operativo pequeño que combina procesos, planificación, llamadas al sistema, interrupciones, DMA, archivos y protección."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Processes, system calls, scheduling and page tables (earlier modules of this course)",
+          "Unix users, groups and `chmod` permission bits (Command Line & Linux)"
+        ],
+        "es": [
+          "Procesos, llamadas al sistema, planificación y tablas de páginas (módulos anteriores de este curso)",
+          "Usuarios, grupos y bits de permiso de `chmod` en Unix (Línea de comandos y Linux)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Polling wastes the CPU on slow devices; interrupts free the CPU but cost thousands of cycles each; DMA moves whole buffers so the CPU only starts the transfer and handles one completion interrupt. For very fast devices, polling or coalesced interrupts can win on latency or overhead.",
+          "A device file's major number selects the driver. The block layer plugs, sorts and merges requests, the driver posts descriptors into a ring shared with the device, and an interrupt's top half only acknowledges the device while a bottom half finishes the work later.",
+          "An access matrix stored by column is a set of ACLs (easy to review and revoke per object); stored by row it is a set of capabilities (easy to delegate, hard to revoke). Unix checks exactly one class (owner, group or other), and setuid programs run with their file owner's effective uid.",
+          "Trap-and-emulate needs every sensitive instruction to be privileged (Popek and Goldberg). Classic x86 had instructions like POPF that silently misbehaved, solved first by binary translation and paravirtualization and then by VT-x/AMD-V. Nested paging removes page-table traps but makes a TLB miss cost up to 24 memory references.",
+          "A whole OS is these mechanisms cooperating: a trap enters the kernel, the scheduler picks who runs, drivers start DMA and block the caller, interrupts wake it, and every access is checked against the caller's identity."
+        ],
+        "es": [
+          "El sondeo desperdicia la CPU con dispositivos lentos; las interrupciones liberan la CPU pero cuestan miles de ciclos cada una; el DMA mueve búferes completos, así que la CPU solo inicia la transferencia y atiende una interrupción de finalización. Con dispositivos muy rápidos, el sondeo o las interrupciones agrupadas pueden ganar en latencia o en sobrecarga.",
+          "El número mayor de un archivo de dispositivo elige el driver. La capa de bloques retiene, ordena y fusiona solicitudes, el driver publica descriptores en un anillo compartido con el dispositivo, y la mitad superior de una interrupción solo reconoce al dispositivo mientras una mitad inferior termina el trabajo después.",
+          "Una matriz de acceso guardada por columnas es un conjunto de ACL (fáciles de revisar y revocar por objeto); guardada por filas es un conjunto de capacidades (fáciles de delegar, difíciles de revocar). Unix verifica exactamente una clase (dueño, grupo u otros), y los programas setuid se ejecutan con el uid efectivo del dueño del archivo.",
+          "Atrapar y emular necesita que toda instrucción sensible sea privilegiada (Popek y Goldberg). El x86 clásico tenía instrucciones como POPF que se comportaban mal en silencio, algo que se resolvió primero con traducción binaria y paravirtualización y después con VT-x/AMD-V. La paginación anidada elimina las trampas por tablas de páginas, pero hace que un fallo de TLB cueste hasta 24 referencias a memoria.",
+          "Un sistema operativo completo es la cooperación de estos mecanismos: una trampa entra al kernel, el planificador elige quién se ejecuta, los drivers inician el DMA y bloquean a quien llamó, las interrupciones lo despiertan y cada acceso se verifica contra la identidad de quien lo pide."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Doing slow work in an interrupt handler. While it runs, other interrupts may be masked; acknowledge the device and defer the rest to a bottom half (softirq, tasklet or workqueue).",
+          "Fixing a permission error with `chmod 777` or by running the program as root. Grant the narrowest permission to the narrowest identity instead (least privilege).",
+          "Writing a setuid-root program that trusts its environment, arguments or relative paths. It runs with root's power on behalf of an untrusted user.",
+          "Assuming containers isolate as strongly as VMs. Containers share the host kernel, so one kernel bug can break all of them; VMs put a hypervisor and a separate kernel in between."
+        ],
+        "es": [
+          "Hacer trabajo lento en un manejador de interrupciones. Mientras se ejecuta, otras interrupciones pueden estar enmascaradas; reconoce al dispositivo y deja el resto para una mitad inferior (softirq, tasklet o workqueue).",
+          "Arreglar un error de permisos con `chmod 777` o ejecutando el programa como root. En cambio, da el permiso más acotado a la identidad más acotada (mínimo privilegio).",
+          "Escribir un programa setuid root que confía en su entorno, sus argumentos o rutas relativas. Se ejecuta con el poder de root en nombre de un usuario no confiable.",
+          "Suponer que los contenedores aíslan tan fuerte como las VM. Los contenedores comparten el kernel del host, así que un solo error del kernel puede romperlos a todos; las VM ponen un hipervisor y un kernel separado entre medio."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on a Linux machine, run `ls -l /dev/null /dev/sda* /dev/tty1` and `cat /proc/interrupts`, then match major numbers to drivers and find which device raises the most interrupts.",
+          "Core: add a 64 KiB transfer to the polling/interrupt/DMA example and explain how the gap between per-block interrupts and DMA changes with transfer size.",
+          "Core: add a sticky-bit check to the Unix permission example: in a directory with mode 1777, only a file's owner (or root) may delete it.",
+          "Core: give the tiny OS a second disk request queue policy (shortest request first) and a `kill` system call that only works when the caller's uid matches the target's or is 0.",
+          "Stretch: add simple virtual memory to the tiny OS: each process gets a page table, an access to an unmapped page raises a page fault that the kernel serves from the disk device with DMA, blocking the process until the interrupt."
+        ],
+        "es": [
+          "Calentamiento: en una máquina Linux, ejecuta `ls -l /dev/null /dev/sda* /dev/tty1` y `cat /proc/interrupts`, relaciona los números mayores con los drivers y encuentra qué dispositivo genera más interrupciones.",
+          "Núcleo: agrega una transferencia de 64 KiB al ejemplo de sondeo, interrupciones y DMA, y explica cómo cambia con el tamaño la diferencia entre interrupciones por bloque y DMA.",
+          "Núcleo: agrega al ejemplo de permisos de Unix la verificación del bit sticky: en un directorio con modo 1777, solo el dueño de un archivo (o root) puede borrarlo.",
+          "Núcleo: dale al sistema operativo diminuto una segunda política para la cola del disco (primero la solicitud más corta) y una llamada al sistema `kill` que solo funcione cuando el uid de quien llama coincide con el del destino o es 0.",
+          "Reto: agrega memoria virtual simple al sistema operativo diminuto: cada proceso recibe una tabla de páginas, y un acceso a una página sin mapear genera un fallo de página que el kernel atiende desde el disco con DMA, bloqueando al proceso hasta la interrupción."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can polling beat interrupts for an NVMe SSD, even though it wastes CPU cycles?",
+          "What should an interrupt handler's top half do, and what should it leave for the bottom half?",
+          "Mode 077 on a file owned by ana in her group: why can ana not read it while other group members can?",
+          "Why could classic x86 not be virtualized with pure trap-and-emulate, and what fixed it?"
+        ],
+        "es": [
+          "¿Por qué el sondeo puede ganarle a las interrupciones con un SSD NVMe, aunque desperdicie ciclos de CPU?",
+          "¿Qué debe hacer la mitad superior de un manejador de interrupciones y qué debe dejar para la mitad inferior?",
+          "Un archivo de ana en su propio grupo tiene modo 077: ¿por qué ana no puede leerlo mientras otros miembros del grupo sí pueden?",
+          "¿Por qué el x86 clásico no podía virtualizarse solo con atrapar y emular, y qué lo arregló?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Polling, Interrupts and DMA",
+            "es": "Sondeo, interrupciones y DMA"
+          },
+          "definition": {
+            "en": "Three ways for the CPU to deal with a device. With polling (programmed I/O) the CPU repeatedly reads a status register; with interrupts the device signals completion and the CPU runs a handler; with direct memory access (DMA) a controller copies a whole buffer between the device and memory and interrupts once at the end.",
+            "es": "Tres formas en que la CPU trata con un dispositivo. Con sondeo (E/S programada), la CPU lee una y otra vez un registro de estado; con interrupciones, el dispositivo avisa que terminó y la CPU ejecuta un manejador; con acceso directo a memoria (DMA), un controlador copia un búfer completo entre el dispositivo y la memoria e interrumpe una sola vez al final."
+          }
+        },
+        {
+          "term": {
+            "en": "Device Drivers and the I/O Stack",
+            "es": "Drivers de dispositivo y la pila de E/S"
+          },
+          "definition": {
+            "en": "A device driver is kernel code that knows one kind of hardware. Above it, Linux exposes character and block devices through device files identified by major and minor numbers, and the block layer queues, merges and schedules requests. Drivers usually exchange descriptors with the device through ring buffers and split interrupt handling into a top half and a bottom half.",
+            "es": "Un driver de dispositivo es código del kernel que conoce un tipo de hardware. Encima de él, Linux expone dispositivos de caracteres y de bloques mediante archivos de dispositivo identificados por números mayor y menor, y la capa de bloques encola, fusiona y planifica las solicitudes. Los drivers suelen intercambiar descriptores con el dispositivo mediante búferes circulares y dividen el manejo de interrupciones en una mitad superior y una inferior."
+          }
+        },
+        {
+          "term": {
+            "en": "Protection and Access Control",
+            "es": "Protección y control de acceso"
+          },
+          "definition": {
+            "en": "Protection decides which subject (user, process, domain) may perform which operation on which object. The access matrix states it completely; real systems store it as access control lists on objects or as capability lists held by subjects. Unix uses owner/group/other permission bits, root, and setuid programs that run with their owner's privileges.",
+            "es": "La protección decide qué sujeto (usuario, proceso, dominio) puede hacer qué operación sobre qué objeto. La matriz de acceso lo expresa por completo; los sistemas reales la guardan como listas de control de acceso en los objetos o como listas de capacidades en poder de los sujetos. Unix usa bits de permiso para dueño, grupo y otros, root y programas setuid que se ejecutan con los privilegios de su dueño."
+          }
+        },
+        {
+          "term": {
+            "en": "Virtual Machines and Hypervisors",
+            "es": "Máquinas virtuales e hipervisores"
+          },
+          "definition": {
+            "en": "A hypervisor (virtual machine monitor) runs several guest operating systems on one machine. Type 1 hypervisors run on the hardware, type 2 inside a host OS. Classic virtualization deprivileges the guest kernel and traps and emulates its sensitive instructions; hardware support (VT-x, AMD-V) and nested page tables (EPT, NPT) make this efficient.",
+            "es": "Un hipervisor (monitor de máquinas virtuales) ejecuta varios sistemas operativos invitados en una sola máquina. Los hipervisores de tipo 1 corren directamente sobre el hardware, los de tipo 2 dentro de un sistema operativo anfitrión. La virtualización clásica quita los privilegios al kernel invitado y atrapa y emula sus instrucciones sensibles; el soporte de hardware (VT-x, AMD-V) y las tablas de páginas anidadas (EPT, NPT) lo vuelven eficiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Tiny OS Simulator",
+            "es": "Proyecto final: un simulador de un sistema operativo diminuto"
+          },
+          "definition": {
+            "en": "The capstone combines the course's mechanisms in one program: processes with owners and states, a round-robin scheduler driven by a timer interrupt, system calls entered by a trap, permission checks on files, a disk driver that uses DMA and a completion interrupt, and a trap that stops privileged instructions in user mode.",
+            "es": "El proyecto final combina los mecanismos del curso en un solo programa: procesos con dueño y estado, un planificador round robin impulsado por una interrupción del temporizador, llamadas al sistema que entran mediante una trampa, verificación de permisos en los archivos, un driver de disco que usa DMA y una interrupción de finalización, y una trampa que detiene las instrucciones privilegiadas en modo usuario."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: I/O Devices (polling, interrupts, DMA, drivers)",
+            "es": "OSTEP: dispositivos de E/S (sondeo, interrupciones, DMA, drivers)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Access Control",
+            "es": "OSTEP: control de acceso"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/security-access.pdf"
+        },
+        {
+          "label": {
+            "en": "OSTEP: Virtual Machine Monitors",
+            "es": "OSTEP: monitores de máquinas virtuales"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf"
+        },
+        {
+          "label": {
+            "en": "Linux credentials(7): real, effective and saved user IDs",
+            "es": "credentials(7) de Linux: ID de usuario real, efectivo y guardado"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/credentials.7.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A keyboard delivers a few bytes per second. Which I/O method wastes the most CPU time?",
+            "es": "Un teclado entrega unos pocos bytes por segundo. ¿Qué método de E/S desperdicia más tiempo de CPU?"
+          },
+          "options": {
+            "en": [
+              "Interrupt-driven I/O",
+              "DMA",
+              "Polling (busy-waiting on the status register)",
+              "They all cost the same"
+            ],
+            "es": [
+              "E/S por interrupciones",
+              "DMA",
+              "Sondeo (espera activa sobre el registro de estado)",
+              "Todos cuestan lo mismo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Polling spins for the whole time the human takes to type: 150 million cycles for one key in the example, against about 2000 for an interrupt.",
+            "es": "El sondeo espera activamente todo el tiempo que tarda la persona en escribir: 150 millones de ciclos por una tecla en el ejemplo, contra unos 2000 de una interrupción."
+          }
+        },
+        {
+          "question": {
+            "en": "What does DMA change compared with interrupt-driven I/O for a 4 KiB transfer?",
+            "es": "¿Qué cambia el DMA respecto de la E/S por interrupciones en una transferencia de 4 KiB?"
+          },
+          "options": {
+            "en": [
+              "The CPU no longer needs a driver",
+              "A controller copies the whole buffer to memory and the CPU takes a single completion interrupt",
+              "The device becomes faster",
+              "Interrupts are no longer used at all"
+            ],
+            "es": [
+              "La CPU ya no necesita un driver",
+              "Un controlador copia todo el búfer a memoria y la CPU atiende una sola interrupción de finalización",
+              "El dispositivo se vuelve más rápido",
+              "Ya no se usan interrupciones en absoluto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The CPU programs the DMA engine with an address and a length, does other work, and handles one interrupt when the transfer is done. The device itself is not faster.",
+            "es": "La CPU programa el motor de DMA con una dirección y una longitud, hace otro trabajo y atiende una interrupción cuando termina la transferencia. El dispositivo en sí no se vuelve más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "A network card raises one interrupt per packet at 1 million packets per second. What is interrupt coalescing?",
+            "es": "Una placa de red genera una interrupción por paquete a 1 millón de paquetes por segundo. ¿Qué es la agrupación de interrupciones?"
+          },
+          "options": {
+            "en": [
+              "Merging two network cards into one",
+              "Raising one interrupt for a batch of packets, trading a little latency for much less CPU overhead",
+              "Disabling interrupts permanently",
+              "Sending packets in larger frames"
+            ],
+            "es": [
+              "Unir dos placas de red en una",
+              "Generar una interrupción por cada lote de paquetes, cambiando un poco de latencia por mucha menos sobrecarga de CPU",
+              "Desactivar las interrupciones para siempre",
+              "Enviar paquetes en tramas más grandes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example, batching 8 packets cuts interrupt overhead from 67% of a core to 8%, while the first packet of a batch waits up to 7 microseconds.",
+            "es": "En el ejemplo, agrupar 8 paquetes baja la sobrecarga de interrupciones del 67% de un núcleo al 8%, mientras que el primer paquete de cada lote espera hasta 7 microsegundos."
+          }
+        },
+        {
+          "question": {
+            "en": "`/dev/sda2` is a block device with numbers 8, 2. What does the 8 identify?",
+            "es": "`/dev/sda2` es un dispositivo de bloques con números 8, 2. ¿Qué identifica el 8?"
+          },
+          "options": {
+            "en": [
+              "The partition",
+              "The driver (major number) that handles the device",
+              "The size in GiB",
+              "The owner's uid"
+            ],
+            "es": [
+              "La partición",
+              "El driver (número mayor) que maneja el dispositivo",
+              "El tamaño en GiB",
+              "El uid del dueño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The major number selects the driver (8 is the SCSI/SATA disk driver) and the minor number, 2, tells that driver which device or partition is meant.",
+            "es": "El número mayor elige el driver (8 es el driver de discos SCSI/SATA) y el menor, 2, le indica a ese driver de qué dispositivo o partición se trata."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about ACLs and capabilities is correct?",
+            "es": "¿Qué afirmación sobre ACL y capacidades es correcta?"
+          },
+          "options": {
+            "en": [
+              "ACLs are stored with subjects and capabilities with objects",
+              "With ACLs it is easy to list who can access an object and to revoke access; capabilities are easy to pass along but hard to revoke",
+              "Capabilities cannot be used on Unix",
+              "ACLs cannot express read-only access"
+            ],
+            "es": [
+              "Las ACL se guardan con los sujetos y las capacidades con los objetos",
+              "Con ACL es fácil saber quién puede acceder a un objeto y revocar el acceso; las capacidades son fáciles de delegar pero difíciles de revocar",
+              "Las capacidades no pueden usarse en Unix",
+              "Las ACL no pueden expresar acceso de solo lectura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An ACL is a column of the access matrix kept with the object; a capability list is a row kept with the subject. File descriptors are a Unix example of capabilities.",
+            "es": "Una ACL es una columna de la matriz de acceso guardada con el objeto; una lista de capacidades es una fila guardada con el sujeto. Los descriptores de archivo son un ejemplo de capacidades en Unix."
+          }
+        },
+        {
+          "question": {
+            "en": "`passwd` is owned by root and has the setuid bit. When ana runs it, what are its real and effective user IDs?",
+            "es": "`passwd` pertenece a root y tiene el bit setuid. Cuando ana lo ejecuta, ¿cuáles son sus ID de usuario real y efectivo?"
+          },
+          "options": {
+            "en": [
+              "Real ana, effective ana",
+              "Real root, effective ana",
+              "Real ana, effective root",
+              "Real root, effective root"
+            ],
+            "es": [
+              "Real ana, efectivo ana",
+              "Real root, efectivo ana",
+              "Real ana, efectivo root",
+              "Real root, efectivo root"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The effective uid, used for permission checks, becomes the file's owner, so passwd can write /etc/shadow. The real uid stays ana, which passwd uses to decide whose password she may change.",
+            "es": "El uid efectivo, que se usa para las verificaciones de permisos, pasa a ser el dueño del archivo, así que passwd puede escribir /etc/shadow. El uid real sigue siendo ana, y passwd lo usa para decidir de quién puede cambiar la contraseña."
+          }
+        },
+        {
+          "question": {
+            "en": "According to Popek and Goldberg, what must hold for an architecture to be virtualizable with trap-and-emulate?",
+            "es": "Según Popek y Goldberg, ¿qué debe cumplirse para que una arquitectura pueda virtualizarse con atrapar y emular?"
+          },
+          "options": {
+            "en": [
+              "Every instruction must be privileged",
+              "Every sensitive instruction must be privileged, so it traps when the guest kernel runs it deprivileged",
+              "The CPU must have at least four rings",
+              "The hypervisor must run in user mode"
+            ],
+            "es": [
+              "Toda instrucción debe ser privilegiada",
+              "Toda instrucción sensible debe ser privilegiada, para que atrape cuando el kernel invitado la ejecuta sin privilegios",
+              "La CPU debe tener al menos cuatro anillos",
+              "El hipervisor debe ejecutarse en modo usuario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ordinary instructions should run directly at full speed; only those that read or change machine state must trap. x86's POPF broke this rule until VT-x and AMD-V.",
+            "es": "Las instrucciones comunes deben ejecutarse directamente a máxima velocidad; solo las que leen o cambian el estado de la máquina deben atrapar. POPF de x86 rompía esta regla hasta la llegada de VT-x y AMD-V."
+          }
+        },
+        {
+          "question": {
+            "en": "With nested paging, a guest uses 4-level page tables and the host also uses 4 levels. How many memory references can one TLB miss need?",
+            "es": "Con paginación anidada, un invitado usa tablas de páginas de 4 niveles y el anfitrión también. ¿Cuántas referencias a memoria puede necesitar un fallo de TLB?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "8",
+              "16",
+              "24"
+            ],
+            "es": [
+              "4",
+              "8",
+              "16",
+              "24"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each of the 4 guest page-table reads, and the final guest physical address, must itself be translated by a 4-level host walk: (4 + 1) * (4 + 1) - 1 = 24. This is why huge pages and large TLBs matter even more inside VMs.",
+            "es": "Cada una de las 4 lecturas de la tabla del invitado, y la dirección física final del invitado, deben a su vez traducirse con un recorrido de 4 niveles del anfitrión: (4 + 1) * (4 + 1) - 1 = 24. Por eso las páginas enormes y las TLB grandes importan todavía más dentro de las VM."
           }
         }
       ]

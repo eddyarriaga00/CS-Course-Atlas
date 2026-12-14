@@ -378,9 +378,9 @@ const ROUTE_PAGES = [
         route: '/operating-systems',
         filename: 'operating-systems.html',
         title: 'Operating Systems | CS Course Atlas',
-        description: 'Learn how operating systems work through runnable Python simulators: kernel and user mode, system calls, processes and the PCB, fork, exec and wait, pipes and signals, CPU scheduling (FCFS, SJF, SRTF, round robin, priority, MLFQ, CFS), threads, race conditions, mutexes, semaphores, deadlock and the Banker\'s algorithm, virtual memory, paging, the TLB, page replacement, inodes, links and journaling.',
+        description: 'Learn how operating systems work through runnable Python simulators: kernel and user mode, system calls, processes and the PCB, fork, exec and wait, pipes and signals, CPU scheduling (FCFS, SJF, SRTF, round robin, priority, MLFQ, CFS), threads, race conditions, mutexes, semaphores, deadlock and the Banker\'s algorithm, virtual memory, paging, the TLB, page replacement, inodes, links and journaling, then Peterson\'s algorithm and memory fences, ticket locks, monitors and condition variables, readers-writers, dining philosophers, deadlock detection, multi-level page tables, TLBs, copy-on-write, clock replacement, working sets and thrashing, file system layout, extents and FAT, crash consistency, disk scheduling, RAID, interrupts and DMA, device drivers, access control, setuid, virtual machines and a tiny OS simulator.',
         heading: 'Operating Systems',
-        lead: 'What the kernel does, one simulator at a time.',
+        lead: 'What the kernel does, one simulator at a time, from processes to hypervisors.',
         moduleCategory: 'os'
     },
     {

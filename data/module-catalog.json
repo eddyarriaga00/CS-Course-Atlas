@@ -252,6 +252,10 @@
   "os-scheduling",
   "os-concurrency",
   "os-memory-files",
+  "os-synchronization",
+  "os-virtual-memory",
+  "os-file-systems",
+  "os-io-security-virtualization",
   "arch-isa",
   "arch-datapath",
   "arch-memory",
@@ -565,6 +569,10 @@
   "os-scheduling": "os",
   "os-concurrency": "os",
   "os-memory-files": "os",
+  "os-synchronization": "os",
+  "os-virtual-memory": "os",
+  "os-file-systems": "os",
+  "os-io-security-virtualization": "os",
   "arch-isa": "architecture",
   "arch-datapath": "architecture",
   "arch-memory": "architecture",
@@ -4060,6 +4068,74 @@
    "es": {
     "title": "Memoria y sistemas de archivos",
     "description": "Cómo le da el sistema operativo a cada proceso su propia memoria y mantiene seguros los archivos en el disco: espacios de direcciones y base y límite, paginación con tablas de páginas, tablas multinivel y la TLB, fallos de página y políticas de reemplazo (FIFO, LRU, óptima y la anomalía de Belady), sistemas de archivos hechos de inodos, directorios, un mapa de bits de bloques, enlaces duros y simbólicos, y la caché de páginas, el búfer con escritura diferida y el journaling que hacen la E/S rápida y resistente a caídas."
+   }
+  },
+  {
+   "id": "os-synchronization",
+   "title": "Synchronization in Depth",
+   "description": "Go past the first lock and semaphore: prove (by exploring every interleaving) why Peterson's algorithm works and why it breaks on real hardware without a memory fence, build fair ticket locks, write monitors with condition variables the right way (Mesa semantics, while loops, signal versus broadcast), solve readers-writers with three different fairness policies and the dining philosophers four ways, and handle deadlock with several resource types through detection, recovery and the Banker's algorithm.",
+   "difficulty": "advanced",
+   "topics": [
+    "Peterson, Atomics and Spinlocks",
+    "Monitors and Condition Variables",
+    "The Readers-Writers Problem",
+    "The Dining Philosophers",
+    "Deadlock Detection and the Banker's Algorithm"
+   ],
+   "es": {
+    "title": "Sincronización a fondo",
+    "description": "Ve más allá del primer candado y del primer semáforo: demuestra (explorando todas las intercalaciones) por qué funciona el algoritmo de Peterson y por qué falla en el hardware real sin una barrera de memoria, construye candados de tickets justos, escribe monitores con variables de condición como corresponde (semántica Mesa, bucles while, signal frente a broadcast), resuelve lectores-escritores con tres políticas de equidad y los filósofos comensales de cuatro maneras, y maneja el interbloqueo con varios tipos de recursos mediante detección, recuperación y el algoritmo del banquero."
+   }
+  },
+  {
+   "id": "os-virtual-memory",
+   "title": "Virtual Memory in Depth",
+   "description": "How the kernel and the MMU really share the work: four-level x86-64 page tables and why a tree beats a flat table, TLB hit rates, effective access time, ASIDs and huge pages, the page-fault handler (major and minor faults, demand paging, copy-on-write after fork), replacement with FIFO, clock, enhanced clock, aging, LRU and OPT including dirty write-backs, and how working sets explain and prevent thrashing.",
+   "difficulty": "advanced",
+   "topics": [
+    "Multi-Level Page Tables",
+    "TLBs and Effective Access Time",
+    "Page Faults, Demand Paging and Copy-on-Write",
+    "Replacement: FIFO, LRU, Clock and OPT",
+    "Thrashing and Working Sets"
+   ],
+   "es": {
+    "title": "Memoria virtual a fondo",
+    "description": "Cómo se reparten realmente el trabajo el kernel y la MMU: tablas de páginas de cuatro niveles de x86-64 y por qué un árbol le gana a una tabla plana, tasas de acierto de la TLB, tiempo efectivo de acceso, ASID y páginas enormes, el manejador de fallos de página (fallos mayores y menores, paginación por demanda, copia en escritura después de fork), el reemplazo con FIFO, reloj, reloj mejorado, envejecimiento, LRU y OPT incluyendo las escrituras de páginas sucias, y cómo los conjuntos de trabajo explican y evitan la hiperpaginación."
+   }
+  },
+  {
+   "id": "os-file-systems",
+   "title": "File Systems and Storage",
+   "description": "Build a file system from the disk up: the ext2-style on-disk layout with superblock, bitmaps and inode table, direct and indirect pointers and the maximum file size they allow, path lookup with permissions, symlinks and the dentry cache, contiguous, FAT and extent-based allocation, crash consistency with fsck and data versus ordered journaling, disk scheduling from FCFS to C-LOOK, and RAID 0, 1, 4, 5 and 6 with XOR parity rebuilds.",
+   "difficulty": "advanced",
+   "topics": [
+    "On-Disk Layout and Inodes",
+    "Directories and Path Lookup",
+    "Allocation: Contiguous, FAT and Extents",
+    "Crash Consistency and Journaling",
+    "Disk Scheduling and RAID"
+   ],
+   "es": {
+    "title": "Sistemas de archivos y almacenamiento",
+    "description": "Construye un sistema de archivos desde el disco hacia arriba: la distribución en disco al estilo ext2 con superbloque, mapas de bits y tabla de inodos, los punteros directos e indirectos y el tamaño máximo de archivo que permiten, la resolución de rutas con permisos, enlaces simbólicos y la caché de dentries, la asignación contigua, con FAT y por extents, la consistencia ante caídas con fsck y el journaling de datos frente al ordenado, la planificación de disco de FCFS a C-LOOK, y RAID 0, 1, 4, 5 y 6 con reconstrucción por paridad XOR."
+   }
+  },
+  {
+   "id": "os-io-security-virtualization",
+   "title": "I/O, Protection and Virtualization",
+   "description": "The last layers of the kernel and a capstone that ties the course together: polling, interrupts and DMA with their CPU and latency costs, interrupt coalescing, device numbers, the block layer, descriptor rings and top and bottom halves, the access matrix as ACLs or capabilities, Unix permission checks and setuid, trap-and-emulate virtualization and the Popek-Goldberg rule, nested paging versus shadow page tables, and a tiny operating system simulator with processes, a scheduler, system calls, a DMA disk and protection.",
+   "difficulty": "advanced",
+   "topics": [
+    "Polling, Interrupts and DMA",
+    "Device Drivers and the I/O Stack",
+    "Protection and Access Control",
+    "Virtual Machines and Hypervisors",
+    "Capstone: A Tiny OS Simulator"
+   ],
+   "es": {
+    "title": "E/S, protección y virtualización",
+    "description": "Las últimas capas del kernel y un proyecto final que une todo el curso: sondeo, interrupciones y DMA con sus costos de CPU y de latencia, agrupación de interrupciones, números de dispositivo, la capa de bloques, anillos de descriptores y mitades superior e inferior, la matriz de acceso como ACL o capacidades, las verificaciones de permisos de Unix y setuid, la virtualización por atrapar y emular y la regla de Popek y Goldberg, la paginación anidada frente a las tablas sombra, y un simulador de un sistema operativo diminuto con procesos, planificador, llamadas al sistema, un disco con DMA y protección."
    }
   },
   {

@@ -8148,6 +8148,166 @@
     }
    }
   },
+  "os-synchronization": {
+   "series": {
+    "id": "PL9vTTBa7QaQPdvEuMTqS9McY-ieaweU8M",
+    "type": "playlist",
+    "title": "Operating Systems Theory",
+    "channel": "Core Dumped"
+   },
+   "topics": {
+    "Peterson, Atomics and Spinlocks": {
+     "id": "5oZYS5dTrmk",
+     "type": "video",
+     "title": "Test and Set Lock",
+     "channel": "Neso Academy"
+    },
+    "Monitors and Condition Variables": {
+     "id": "rMpOfbaP2PQ",
+     "type": "video",
+     "title": "Operating Systems Lecture 14: Condition variables",
+     "channel": "Mythili Vutukuru"
+    },
+    "The Readers-Writers Problem": {
+     "id": "p2XDhW5INOo",
+     "type": "video",
+     "title": "The Readers Writers Problem",
+     "channel": "Neso Academy"
+    },
+    "The Dining Philosophers": {
+     "id": "FYUi-u7UWgw",
+     "type": "video",
+     "title": "The Dining Philosophers Problem",
+     "channel": "Neso Academy"
+    },
+    "Deadlock Detection and the Banker's Algorithm": {
+     "id": "2-7JGoy52Qo",
+     "type": "video",
+     "title": "Lec25 Deadlock Detection and Recovery : Wait-for Graph and Banker's algorithm | Operating System",
+     "channel": "Jenny's Lectures CS IT"
+    }
+   }
+  },
+  "os-virtual-memory": {
+   "series": {
+    "id": "PLiwt1iVUib9s2Uo5BeYmwkDFUh70fJPxX",
+    "type": "playlist",
+    "title": "Virtual Memory",
+    "channel": "David Black-Schaffer"
+   },
+   "topics": {
+    "Multi-Level Page Tables": {
+     "id": "Z4kSOv49GNc",
+     "type": "video",
+     "title": "Virtual Memory: 12 Multi-level Page Tables",
+     "channel": "David Black-Schaffer"
+    },
+    "TLBs and Effective Access Time": {
+     "id": "uyrSn3qbZ8U",
+     "type": "video",
+     "title": "Virtual Memory: 10 Making Virtual Memory Fast",
+     "channel": "David Black-Schaffer"
+    },
+    "Page Faults, Demand Paging and Copy-on-Write": {
+     "id": "bShqyf-hDfg",
+     "type": "video",
+     "title": "Virtual Memory: 8 Page Faults",
+     "channel": "David Black-Schaffer"
+    },
+    "Replacement: FIFO, LRU, Clock and OPT": {
+     "id": "P1icI9X3sR4",
+     "type": "video",
+     "title": "2nd Chance Algorithm Example",
+     "channel": "Casey Cole"
+    },
+    "Thrashing and Working Sets": {
+     "id": "vtyXZWp9Fsk",
+     "type": "video",
+     "title": "Thrashing (OS)",
+     "channel": "Casey Cole"
+    }
+   }
+  },
+  "os-file-systems": {
+   "series": {
+    "id": "PLDW872573QAb4bj0URobvQTD41IV6gRkx",
+    "type": "playlist",
+    "title": "Operating Systems (OS) Lectures",
+    "channel": "Mythili Vutukuru"
+   },
+   "topics": {
+    "On-Disk Layout and Inodes": {
+     "id": "tMVj22EWg6A",
+     "type": "video",
+     "title": "Inode Structure",
+     "channel": "Udacity"
+    },
+    "Directories and Path Lookup": {
+     "id": "Fq0ks85G6-o",
+     "type": "video",
+     "title": "VFS | How your system knows where files are",
+     "channel": "Maple Circuit"
+    },
+    "Allocation: Contiguous, FAT and Extents": {
+     "id": "B1_er2nGKao",
+     "type": "video",
+     "title": "Allocation Methods (OS)",
+     "channel": "Casey Cole"
+    },
+    "Crash Consistency and Journaling": {
+     "id": "jey0BEqCEkM",
+     "type": "video",
+     "title": "Journaling",
+     "channel": "Udacity"
+    },
+    "Disk Scheduling and RAID": {
+     "id": "ZKUBSqnwJjQ",
+     "type": "video",
+     "title": "Disk Scheduling",
+     "channel": "Casey Cole"
+    }
+   }
+  },
+  "os-io-security-virtualization": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Polling, Interrupts and DMA": {
+     "id": "tadUeiNe5-g",
+     "type": "video",
+     "title": "How CPUs Interact with So Many Different Devices",
+     "channel": "Core Dumped"
+    },
+    "Device Drivers and the I/O Stack": {
+     "id": "E57_9fid9u4",
+     "type": "video",
+     "title": "Linux device drivers explained - Animated",
+     "channel": "Bit Byte Talks"
+    },
+    "Protection and Access Control": {
+     "id": "O_WbprDZMDw",
+     "type": "video",
+     "title": "Protection in Operating System",
+     "channel": "TutorialsPoint"
+    },
+    "Virtual Machines and Hypervisors": {
+     "id": "GIdVRB5yNsk",
+     "type": "video",
+     "title": "Virtual Machines Power the Cloud - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Capstone: A Tiny OS Simulator": {
+     "id": "ZmPIxfCggFw",
+     "type": "video",
+     "title": "The Question Nobody Ever Explains: Where Does the Kernel End?",
+     "channel": "Core Dumped"
+    }
+   }
+  },
   "arch-isa": {
    "series": {
     "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
