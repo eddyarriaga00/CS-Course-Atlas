@@ -8357,10 +8357,10 @@
    },
    "topics": {
     "The ALU and Condition Flags": {
-     "id": "Q3B4uZ74p8Y",
+     "id": "7eaTT8PekE0",
      "type": "video",
-     "title": "MIT 6.004 L09: Programmable Machines",
-     "channel": "Silvina Hanono Wachman"
+     "title": "Ep 083: Introduction to the Flags Register",
+     "channel": "Intermation"
     },
     "The Single-Cycle Datapath": {
      "id": "zNol8duWrro",
@@ -8369,10 +8369,10 @@
      "channel": "Silvina Hanono Wachman"
     },
     "Control Signals": {
-     "id": "WdbCaCoOgVY",
+     "id": "wM85LGWD54U",
      "type": "video",
-     "title": "MIT 6.004 L18: Implementing Pipelined Processors",
-     "channel": "Silvina Hanono Wachman"
+     "title": "[CS61C FA20] Lecture 20.2 - Single-Cycle CPU Control: Datapath Control",
+     "channel": "CS 61C Departmental"
     },
     "Pipelining: Throughput and Latency": {
      "id": "5NQkhqZe8_8",
@@ -8465,6 +8465,166 @@
      "type": "video",
      "title": "Understanding Parallel Computing: Amdahl's Law",
      "channel": "LinuxMagazine"
+    }
+   }
+  },
+  "arch-pipelining": {
+   "series": {
+    "id": "PLAwxTw4SYaPmqpjgrmf4-DGlaeV0om4iP",
+    "type": "playlist",
+    "title": "High Performance Computer Architecture: Part 1",
+    "channel": "Udacity"
+   },
+   "topics": {
+    "Pipeline Registers and Stage Timing": {
+     "id": "0SVAcqgMzJc",
+     "type": "video",
+     "title": "L7 5 mips pipeline walkthrough",
+     "channel": "David Black-Schaffer"
+    },
+    "Forwarding and the Hazard Detection Unit": {
+     "id": "7n5VY1k8a4o",
+     "type": "video",
+     "title": "L8 4 forwarding",
+     "channel": "David Black-Schaffer"
+    },
+    "Structural Hazards and Multicycle Operations": {
+     "id": "8yxrT1isnpE",
+     "type": "video",
+     "title": "1 3 4 Structural Hazards&Data Hazards",
+     "channel": "Prof. Dr. Ben H. Juurlink"
+    },
+    "Control Hazards and Branch Resolution": {
+     "id": "JNvVlygiLcg",
+     "type": "video",
+     "title": "L8 5 control hazards",
+     "channel": "David Black-Schaffer"
+    },
+    "Correlating Predictors and the BTB": {
+     "id": "d4SSiWvNnpM",
+     "type": "video",
+     "title": "Digital Design and Computer Arch. - L16: Advanced Branch Prediction (Spring 2025)",
+     "channel": "Onur Mutlu Lectures"
+    }
+   }
+  },
+  "arch-ilp-superscalar": {
+   "series": {
+    "id": "PLAwxTw4SYaPkNw98-MFodLzKgi6bYGjZs",
+    "type": "playlist",
+    "title": "High Performance Computer Architecture: Part 2",
+    "channel": "Udacity"
+   },
+   "topics": {
+    "Dependences and Static Scheduling": {
+     "id": "hsQj7n-8Q3A",
+     "type": "video",
+     "title": "Loop Unrolling - Georgia Tech - HPCA: Part 3",
+     "channel": "Udacity"
+    },
+    "Register Renaming": {
+     "id": "_fIho0oeDhc",
+     "type": "video",
+     "title": "Register Renaming - Georgia Tech - HPCA: Part 2",
+     "channel": "Udacity"
+    },
+    "Tomasulo's Algorithm": {
+     "id": "EzEKGlO9w4Y",
+     "type": "video",
+     "title": "Out-of-Order Execution (Tomasulo's Algorithm)",
+     "channel": "BitLemon"
+    },
+    "The Reorder Buffer and Speculation": {
+     "id": "9yo3yhUijQs",
+     "type": "video",
+     "title": "Design of Digital Circuits - Lecture 15a: Reorder Buffer (ETH Zürich, Spring 2019)",
+     "channel": "Onur Mutlu Lectures"
+    },
+    "Superscalar and VLIW Issue": {
+     "id": "XIVPdSkLbT4",
+     "type": "video",
+     "title": "Comp. Arch. - Lecture 27: VLIW Architectures (Fall 2025)",
+     "channel": "Onur Mutlu Lectures"
+    }
+   }
+  },
+  "arch-cache-design": {
+   "series": {
+    "id": "PLAwxTw4SYaPnhRXZ6wuHnnclMLfg_yjHs",
+    "type": "playlist",
+    "title": "High Performance Computer Architecture: Part 3",
+    "channel": "Udacity"
+   },
+   "topics": {
+    "Cache Organization and Address Breakdown": {
+     "id": "WWPjRHipVEE",
+     "type": "video",
+     "title": "Cache Organization - Georgia Tech - HPCA: Part 3",
+     "channel": "Udacity"
+    },
+    "Associativity, Replacement and the Three Cs": {
+     "id": "JYyW4yQZu_8",
+     "type": "video",
+     "title": "Video 69: Capacity, Conflict, Compulsory Misses, CS/ECE 3810 Computer Organization",
+     "channel": "Rajeev Balasubramonian"
+    },
+    "Write Policies and Write Buffers": {
+     "id": "eo_nSNOTJUY",
+     "type": "video",
+     "title": "Write Back Caches - Georgia Tech HPCA Part 3",
+     "channel": "Udacity"
+    },
+    "Multi-Level Caches and AMAT": {
+     "id": "7uwwEfpiMXk",
+     "type": "video",
+     "title": "AMAT With Cache Hierarchies - Georgia Tech - HPCA: Part 4",
+     "channel": "Udacity"
+    },
+    "Coherence: MSI, MESI and False Sharing": {
+     "id": "-p9tfMMu1PE",
+     "type": "video",
+     "title": "MESI Cache Coherence Protocol | Vasileios Trigonakis",
+     "channel": "Wandida, EPFL"
+    }
+   }
+  },
+  "arch-parallel-gpus": {
+   "series": {
+    "id": "PL5Q2soXY2Zi9xidyIgBxUz7xRPS-wisBN",
+    "type": "playlist",
+    "title": "Computer Architecture - ETH Zürich - Fall 2020",
+    "channel": "Onur Mutlu Lectures"
+   },
+   "topics": {
+    "Memory Consistency Models": {
+     "id": "Suy09mzTbiQ",
+     "type": "video",
+     "title": "Computer Architecture - Lecture 20: Memory Ordering (Memory Consistency) (ETH Zürich, Fall 2020)",
+     "channel": "Onur Mutlu Lectures"
+    },
+    "SIMD and Vector Processors": {
+     "id": "gkMaO3yJMz0",
+     "type": "video",
+     "title": "Digital Design and Comp. Arch. - Lecture 19: SIMD Architectures (Vector and Array Processors) (S23)",
+     "channel": "Onur Mutlu Lectures"
+    },
+    "GPU Architecture and SIMT": {
+     "id": "UFD8K-lprbQ",
+     "type": "video",
+     "title": "Digital Design and Comp. Arch. - Lecture 20: GPU Architectures (Graphics Processing Units) (S23)",
+     "channel": "Onur Mutlu Lectures"
+    },
+    "Scaling Laws and the Roofline": {
+     "id": "IrkNZG8MJ64",
+     "type": "video",
+     "title": "A very short intro to the Roofline model",
+     "channel": "NHR@FAU"
+    },
+    "Capstone: CPI Stacks and Design Trade-offs": {
+     "id": "AgpW0SDtqC8",
+     "type": "video",
+     "title": "Iron Law of Performance - Georgia Tech - HPCA: Part 1",
+     "channel": "Udacity"
     }
    }
   },

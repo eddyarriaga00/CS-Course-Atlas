@@ -387,9 +387,9 @@ const ROUTE_PAGES = [
         route: '/computer-architecture',
         filename: 'computer-architecture.html',
         title: 'Computer Architecture | CS Course Atlas',
-        description: 'Learn computer architecture through runnable Python simulators: instruction set architecture, RISC vs CISC, RISC-V instruction encoding, calls and stack frames, the performance equation, the ALU and flags, single-cycle datapath and control, 5-stage pipelining with hazards, forwarding and stalls, caches (direct-mapped, set-associative, LRU, write-back, AMAT), virtual memory and the TLB, branch prediction, out-of-order execution, MESI cache coherence, SIMD and GPUs, and Amdahl\'s law.',
+        description: 'Learn computer architecture through runnable Python simulators: instruction set architecture, RISC vs CISC, RISC-V instruction encoding, calls and stack frames, the performance equation, the ALU and flags, single-cycle datapath and control, 5-stage pipelining with hazards, forwarding and stalls, caches (direct-mapped, set-associative, LRU, write-back, AMAT), virtual memory and the TLB, branch prediction, out-of-order execution, MESI cache coherence, SIMD and GPUs, and Amdahl\'s law, then pipeline registers, forwarding and hazard detection units, structural hazards, correlating and gshare predictors, branch target buffers, loop unrolling, register renaming, Tomasulo\'s algorithm, reorder buffers and speculation, superscalar and VLIW issue, cache geometry and VIPT, replacement policies and the three Cs, write policies, multi-level AMAT, MSI, MESI and directories, memory consistency models, vector processors, GPU SIMT and coalescing, the roofline model and a pipelined CPU capstone.',
         heading: 'Computer Architecture',
-        lead: 'How hardware runs your code, one simulator at a time.',
+        lead: 'How hardware runs your code, one simulator at a time, from the ISA to GPUs.',
         moduleCategory: 'architecture'
     },
     {

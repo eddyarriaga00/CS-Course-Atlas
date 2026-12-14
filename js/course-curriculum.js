@@ -1298,6 +1298,28 @@ window.COURSE_CURRICULUM = {
           "arch-memory",
           "arch-performance"
         ]
+      },
+      {
+        "id": "arch-pipelines-ilp",
+        "title": {
+          "en": "Pipelines and Instruction-Level Parallelism in Depth",
+          "es": "Pipelines y paralelismo a nivel de instrucción a fondo"
+        },
+        "modules": [
+          "arch-pipelining",
+          "arch-ilp-superscalar"
+        ]
+      },
+      {
+        "id": "arch-caches-parallel",
+        "title": {
+          "en": "Caches, Multicore and GPUs",
+          "es": "Cachés, multinúcleo y GPU"
+        },
+        "modules": [
+          "arch-cache-design",
+          "arch-parallel-gpus"
+        ]
       }
     ],
     "linear-algebra": [
@@ -67962,12 +67984,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: encode `sub x10, x11, x12` and `addi x1, x0, 100` by hand, then check your hex with the encoder in the Instruction Formats example.",
           "Core: add the `and`, `or` and `beq` instructions to the main program's assembler and decoder, and write a loop that counts how many array elements are odd.",
           "Core: change the CPI table in the main program to model a machine where loads take 2 cycles, and recompute CPI and CPU time for the same program.",
+          "Core: hand-encode `sw x5, -8(x2)` as an S-type word (split the immediate into imm[11:5] and imm[4:0]), then check your answer with the `encode_sw` challenge and decode it again with the main program's decoder.",
           "Stretch: compile `int sum(int *a, int n)` with `gcc -O1 -S` for x86-64 (or use Compiler Explorer with a RISC-V target) and match each instruction to a line of the C code."
         ],
         "es": [
           "Calentamiento: codifica a mano `sub x10, x11, x12` y `addi x1, x0, 100`, y luego comprueba tu hexadecimal con el codificador del ejemplo de formatos de instrucción.",
           "Núcleo: agrega las instrucciones `and`, `or` y `beq` al ensamblador y al decodificador del programa principal, y escribe un ciclo que cuente cuántos elementos del arreglo son impares.",
           "Núcleo: cambia la tabla de CPI del programa principal para modelar una máquina en la que las cargas tardan 2 ciclos, y recalcula el CPI y el tiempo de CPU para el mismo programa.",
+          "Núcleo: codifica a mano `sw x5, -8(x2)` como palabra de tipo S (divide el inmediato en imm[11:5] e imm[4:0]), comprueba tu respuesta con el desafío `encode_sw` y vuelve a decodificarla con el decodificador del programa principal.",
           "Reto: compila `int sum(int *a, int n)` con `gcc -O1 -S` para x86-64 (o usa Compiler Explorer con destino RISC-V) y relaciona cada instrucción con una línea del código en C."
         ]
       },
@@ -67975,12 +67999,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can two processors from different companies run the same compiled RISC-V binary, even though their circuits are completely different?",
           "In RISC-V, why does `lw x5, 2048(x6)` not exist as a single instruction, and what does a compiler emit instead?",
-          "A new design halves the clock period but raises CPI from 1.2 to 2.0 on the same program. Is it faster?"
+          "A new design halves the clock period but raises CPI from 1.2 to 2.0 on the same program. Is it faster?",
+          "Why do all RISC-V formats keep rs1, rs2 and rd in the same bit positions, even though that forces the S-type and B-type immediates to be split into pieces?"
         ],
         "es": [
           "¿Por qué dos procesadores de empresas distintas pueden ejecutar el mismo binario RISC-V compilado, aunque sus circuitos sean completamente diferentes?",
           "En RISC-V, ¿por qué no existe `lw x5, 2048(x6)` como una sola instrucción y qué emite un compilador en su lugar?",
-          "Un diseño nuevo reduce a la mitad el periodo de reloj pero sube el CPI de 1.2 a 2.0 en el mismo programa. ¿Es más rápido?"
+          "Un diseño nuevo reduce a la mitad el periodo de reloj pero sube el CPI de 1.2 a 2.0 en el mismo programa. ¿Es más rápido?",
+          "¿Por qué todos los formatos de RISC-V mantienen rs1, rs2 y rd en las mismas posiciones de bits, aunque eso obligue a dividir en partes los inmediatos de los tipos S y B?"
         ]
       },
       "definitions": [
@@ -68215,6 +68241,56 @@ window.COURSE_CURRICULUM = {
             "en": "Time = IC x CPI / clock rate = 2e9 x 1.5 / 3e9 = 1.0 second.",
             "es": "Tiempo = IC x CPI / frecuencia = 2e9 x 1.5 / 3e9 = 1.0 segundo."
           }
+        },
+        {
+          "question": {
+            "en": "A little-endian RISC-V machine stores the word 0x12345678 at address 0x100. Which byte is at address 0x100?",
+            "es": "Una máquina RISC-V little-endian guarda la palabra 0x12345678 en la dirección 0x100. ¿Qué byte queda en la dirección 0x100?"
+          },
+          "options": {
+            "en": [
+              "0x12",
+              "0x78",
+              "0x34",
+              "0x56"
+            ],
+            "es": [
+              "0x12",
+              "0x78",
+              "0x34",
+              "0x56"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Little-endian puts the least significant byte at the lowest address: 0x78 at 0x100, 0x56 at 0x101, 0x34 at 0x102 and 0x12 at 0x103. RISC-V and x86 are little-endian.",
+            "es": "Little-endian pone el byte menos significativo en la dirección más baja: 0x78 en 0x100, 0x56 en 0x101, 0x34 en 0x102 y 0x12 en 0x103. RISC-V y x86 son little-endian."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the 12-bit immediate of a RISC-V store (S-type) split into two fields?",
+            "es": "¿Por qué el inmediato de 12 bits de un store de RISC-V (tipo S) está dividido en dos campos?"
+          },
+          "options": {
+            "en": [
+              "To make the instruction harder to reverse-engineer",
+              "So rs1 and rs2 stay in the same bit positions as in every other format, letting register reads start before decoding finishes",
+              "Because stores need a 24-bit immediate",
+              "To leave room for a third source register"
+            ],
+            "es": [
+              "Para que la instrucción sea más difícil de analizar",
+              "Para que rs1 y rs2 queden en las mismas posiciones de bits que en todos los demás formatos, y la lectura de registros empiece antes de terminar de decodificar",
+              "Porque los stores necesitan un inmediato de 24 bits",
+              "Para dejar lugar a un tercer registro fuente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A store has no rd, so bits 11-7 hold imm[4:0] and bits 31-25 hold imm[11:5], while rs1 and rs2 stay where R-type puts them. Regular register fields simplify and speed up decode.",
+            "es": "Un store no tiene rd, así que los bits 11-7 guardan imm[4:0] y los bits 31-25 guardan imm[11:5], mientras rs1 y rs2 quedan donde los pone el tipo R. Los campos de registro regulares simplifican y aceleran la decodificación."
+          }
         }
       ]
     },
@@ -68290,12 +68366,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, compute the flags for 8-bit 0x7F + 0x01 and 0x00 - 0x01, then check them with the ALU example.",
           "Core: add an `slt` (set if less than) operation to the ALU that returns 1 when N != V after a subtraction, and test it on signed edge cases.",
           "Core: in the hazards example, add a `predict-taken` mode where taken branches cost 1 cycle instead of 2, and compare total cycles.",
+          "Core: list the components on the critical path of `add`, `lw`, `sw` and `beq` in the single-cycle datapath, give each a delay (for example instruction memory 200 ps, register read 100, ALU 150, data memory 200, register write 50), and check which instruction sets the clock with the `critical_path` challenge.",
           "Stretch: extend the main program's scheduler with a branch that resolves in ID (penalty 1) and measure the new CPI for the loop."
         ],
         "es": [
           "Calentamiento: calcula a mano las banderas de 0x7F + 0x01 y de 0x00 - 0x01 en 8 bits, y compruébalas con el ejemplo de la ALU.",
           "Núcleo: agrega a la ALU una operación `slt` (poner a 1 si es menor) que devuelva 1 cuando N != V después de una resta, y pruébala con casos límite con signo.",
           "Núcleo: en el ejemplo de riesgos, agrega un modo `predict-taken` donde los saltos tomados cuesten 1 ciclo en vez de 2, y compara el total de ciclos.",
+          "Núcleo: enumera los componentes del camino crítico de `add`, `lw`, `sw` y `beq` en la ruta de datos de un solo ciclo, dale un retardo a cada uno (por ejemplo memoria de instrucciones 200 ps, lectura de registros 100, ALU 150, memoria de datos 200, escritura de registros 50) y comprueba con el desafío `critical_path` qué instrucción fija el reloj.",
           "Reto: amplía el planificador del programa principal con un salto que se resuelve en ID (penalización 1) y mide el nuevo CPI del ciclo."
         ]
       },
@@ -68303,12 +68381,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is the single-cycle clock set by `lw` even if most instructions in a program are `add`?",
           "A 5-stage pipeline has stage times 200, 100, 200, 200 and 100 ps plus 20 ps of register overhead. Why is the speedup over single-cycle about 3.6 and not 5?",
-          "With forwarding, why does `lw x1, 0(x2)` followed by `add x3, x1, x4` still stall, while `add x1, x2, x5` followed by the same `add` does not?"
+          "With forwarding, why does `lw x1, 0(x2)` followed by `add x3, x1, x4` still stall, while `add x1, x2, x5` followed by the same `add` does not?",
+          "In 8-bit arithmetic, 0x7F + 0x01 sets V but not C, while 0xFF + 0x01 sets C but not V. Why are two different flags needed?"
         ],
         "es": [
           "¿Por qué el reloj de un diseño de un solo ciclo lo fija `lw` aunque la mayoría de las instrucciones del programa sean `add`?",
           "Un pipeline de 5 etapas tiene tiempos de 200, 100, 200, 200 y 100 ps más 20 ps de costo de registros. ¿Por qué la aceleración frente al diseño de un solo ciclo es de unas 3.6 veces y no de 5?",
-          "Con adelantamiento, ¿por qué `lw x1, 0(x2)` seguida de `add x3, x1, x4` igual se detiene, mientras que `add x1, x2, x5` seguida de la misma `add` no?"
+          "Con adelantamiento, ¿por qué `lw x1, 0(x2)` seguida de `add x3, x1, x4` igual se detiene, mientras que `add x1, x2, x5` seguida de la misma `add` no?",
+          "En aritmética de 8 bits, 0x7F + 0x01 enciende V pero no C, mientras que 0xFF + 0x01 enciende C pero no V. ¿Por qué hacen falta dos banderas distintas?"
         ]
       },
       "definitions": [
@@ -68384,6 +68464,13 @@ window.COURSE_CURRICULUM = {
             "es": "CS 61C Great Ideas in Computer Architecture, UC Berkeley (en inglés)"
           },
           "url": "https://cs61c.org/"
+        },
+        {
+          "label": {
+            "en": "Classic RISC pipeline (Wikipedia): the five stages, hazards and forwarding",
+            "es": "Pipeline RISC clásico (Wikipedia, en inglés): las cinco etapas, los riesgos y el adelantamiento"
+          },
+          "url": "https://en.wikipedia.org/wiki/Classic_RISC_pipeline"
         }
       ],
       "quiz": [
@@ -68536,6 +68623,56 @@ window.COURSE_CURRICULUM = {
             "en": "By the time the branch reaches EX, the next two sequential instructions are already in IF and ID. They are the wrong path, so they are turned into bubbles and fetching restarts at the target: a 2-cycle penalty.",
             "es": "Cuando el salto llega a EX, las dos instrucciones secuenciales siguientes ya están en IF e ID. Son el camino equivocado, así que se convierten en burbujas y la búsqueda vuelve a empezar en el destino: una penalización de 2 ciclos."
           }
+        },
+        {
+          "question": {
+            "en": "In 32-bit two's complement, 0x7FFFFFFF + 1 is computed by the ALU. Which flags are set?",
+            "es": "En complemento a dos de 32 bits, la ALU calcula 0x7FFFFFFF + 1. ¿Qué banderas se encienden?"
+          },
+          "options": {
+            "en": [
+              "Only C",
+              "N and V",
+              "Z and C",
+              "None"
+            ],
+            "es": [
+              "Solo C",
+              "N y V",
+              "Z y C",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The result 0x80000000 has its top bit set (N = 1). Two positive numbers produced a negative result, which is signed overflow (V = 1). There is no carry out of bit 31, so C = 0, and the result is not zero.",
+            "es": "El resultado 0x80000000 tiene el bit más alto encendido (N = 1). Dos números positivos dieron un resultado negativo, que es desbordamiento con signo (V = 1). No hay acarreo desde el bit 31, así que C = 0, y el resultado no es cero."
+          }
+        },
+        {
+          "question": {
+            "en": "In a single-cycle processor, what sets the clock period?",
+            "es": "En un procesador de un solo ciclo, ¿qué fija el período de reloj?"
+          },
+          "options": {
+            "en": [
+              "The average delay of all instructions",
+              "The delay of the slowest instruction's path, usually a load",
+              "The delay of the ALU alone",
+              "The number of registers"
+            ],
+            "es": [
+              "El retardo promedio de todas las instrucciones",
+              "El retardo del camino de la instrucción más lenta, normalmente una carga",
+              "El retardo de la ALU sola",
+              "La cantidad de registros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every instruction gets one clock, so the clock must fit the longest path: instruction memory, register read, ALU, data memory and register write for `lw`. Faster instructions waste the rest of the cycle, which is the motivation for pipelining.",
+            "es": "Cada instrucción recibe un ciclo, así que el reloj debe alcanzar para el camino más largo: memoria de instrucciones, lectura de registros, ALU, memoria de datos y escritura de registros en `lw`. Las instrucciones más rápidas desperdician el resto del ciclo, y esa es la motivación para segmentar."
+          }
         }
       ]
     },
@@ -68611,12 +68748,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for a 32 KiB, 8-way cache with 64-byte blocks and 32-bit addresses, compute the number of sets and the tag, index and offset widths.",
           "Core: run the main simulator with a 64x64 matrix and a 4 KiB cache; predict the row-major and column-major hit rates before running it.",
           "Core: add a miss classifier to the associativity example that labels each miss compulsory, capacity or conflict by also simulating a fully associative cache of the same size.",
+          "Core: compute the TLB reach of a 64-entry TLB with 4 KiB pages and with 2 MiB huge pages, then use the `tlb_reach` challenge to find how many 4 KiB pages a 1 GiB array spans and what fraction of them the TLB can map at once.",
           "Stretch: in C, time summing a 4096x4096 int matrix row by row and column by column (with `clock()`), and explain the ratio with the cache model."
         ],
         "es": [
           "Calentamiento: para una caché de 32 KiB, de 8 vías, con bloques de 64 bytes y direcciones de 32 bits, calcula la cantidad de conjuntos y el ancho de la etiqueta, del índice y del desplazamiento.",
           "Núcleo: ejecuta el simulador principal con una matriz de 64x64 y una caché de 4 KiB; predice las tasas de aciertos por filas y por columnas antes de ejecutarlo.",
           "Núcleo: agrega al ejemplo de asociatividad un clasificador que etiquete cada fallo como obligatorio, de capacidad o de conflicto, simulando también una caché totalmente asociativa del mismo tamaño.",
+          "Núcleo: calcula el alcance de una TLB de 64 entradas con páginas de 4 KiB y con páginas enormes de 2 MiB, y luego usa el desafío `tlb_reach` para averiguar cuántas páginas de 4 KiB abarca un arreglo de 1 GiB y qué fracción de ellas puede mapear la TLB a la vez.",
           "Reto: en C, mide con `clock()` cuánto tarda sumar una matriz de int de 4096x4096 por filas y por columnas, y explica la proporción con el modelo de caché."
         ]
       },
@@ -68624,12 +68763,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A loop reads each element of a large int array exactly once, in order. Why can it still hit the cache 15 out of 16 times with 64-byte blocks?",
           "Two arrays are placed exactly one cache size apart and a loop alternates between `a[k]` and `b[k]`. Why does a direct-mapped cache miss every time, and what is the smallest change to the cache that fixes it?",
-          "L1 hits in 1 ns with a 5% miss rate, L2 hits in 4 ns with a 20% local miss rate, and memory takes 80 ns. What is the AMAT, and which number would you improve first?"
+          "L1 hits in 1 ns with a 5% miss rate, L2 hits in 4 ns with a 20% local miss rate, and memory takes 80 ns. What is the AMAT, and which number would you improve first?",
+          "A program walks a 2D array of ints column by column. Why does it touch a new cache block on almost every access, and how many blocks does one column of a 1024 x 1024 int array touch with 64-byte blocks?"
         ],
         "es": [
           "Un ciclo lee una sola vez y en orden cada elemento de un arreglo grande de int. ¿Por qué igual puede acertar en la caché 15 de cada 16 veces con bloques de 64 bytes?",
           "Dos arreglos están ubicados exactamente a un tamaño de caché de distancia y un ciclo alterna entre `a[k]` y `b[k]`. ¿Por qué una caché de correspondencia directa falla siempre y cuál es el cambio más pequeño en la caché que lo arregla?",
-          "L1 acierta en 1 ns con 5% de fallos, L2 acierta en 4 ns con 20% de fallos locales y la memoria tarda 80 ns. ¿Cuál es el AMAT y qué número mejorarías primero?"
+          "L1 acierta en 1 ns con 5% de fallos, L2 acierta en 4 ns con 20% de fallos locales y la memoria tarda 80 ns. ¿Cuál es el AMAT y qué número mejorarías primero?",
+          "Un programa recorre una matriz de ints columna por columna. ¿Por qué toca un bloque de caché nuevo en casi cada acceso, y cuántos bloques toca una columna de una matriz de ints de 1024 x 1024 con bloques de 64 bytes?"
         ]
       },
       "definitions": [
@@ -68705,6 +68846,13 @@ window.COURSE_CURRICULUM = {
             "es": "MIT 6.004 Computation Structures, primavera 2017 (OpenCourseWare, en inglés)"
           },
           "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        },
+        {
+          "label": {
+            "en": "Translation lookaside buffer (Wikipedia): TLB organization, misses and reach",
+            "es": "TLB (Wikipedia, en inglés): organización, fallos y alcance de la TLB"
+          },
+          "url": "https://en.wikipedia.org/wiki/Translation_lookaside_buffer"
         }
       ],
       "quiz": [
@@ -68857,6 +69005,56 @@ window.COURSE_CURRICULUM = {
             "en": "4 KiB = 2^12, so the low 12 bits (three hex digits, 0xA7F) are the offset and the rest (0x3) is the virtual page number.",
             "es": "4 KiB = 2^12, así que los 12 bits bajos (tres dígitos hexadecimales, 0xA7F) son el desplazamiento y el resto (0x3) es el número de página virtual."
           }
+        },
+        {
+          "question": {
+            "en": "A TLB has 64 entries. What is its reach with 4 KiB pages, and with 2 MiB pages?",
+            "es": "Una TLB tiene 64 entradas. ¿Cuál es su alcance con páginas de 4 KiB y con páginas de 2 MiB?"
+          },
+          "options": {
+            "en": [
+              "64 KiB and 64 MiB",
+              "256 KiB and 128 MiB",
+              "4 KiB and 2 MiB",
+              "256 KiB and 2 MiB"
+            ],
+            "es": [
+              "64 KiB y 64 MiB",
+              "256 KiB y 128 MiB",
+              "4 KiB y 2 MiB",
+              "256 KiB y 2 MiB"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Reach = entries x page size: 64 x 4 KiB = 256 KiB, and 64 x 2 MiB = 128 MiB. That is why databases and virtual machines use huge pages: far fewer TLB misses on large working sets.",
+            "es": "Alcance = entradas x tamaño de página: 64 x 4 KiB = 256 KiB, y 64 x 2 MiB = 128 MiB. Por eso las bases de datos y las máquinas virtuales usan páginas enormes: muchos menos fallos de TLB con conjuntos de trabajo grandes."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop reads every 16th int (64 bytes apart) of a large array once. What fraction of its accesses miss a cache with 64-byte blocks?",
+            "es": "Un ciclo lee una vez cada 16.º int (separados por 64 bytes) de un arreglo grande. ¿Qué fracción de sus accesos falla en una caché con bloques de 64 bytes?"
+          },
+          "options": {
+            "en": [
+              "1/16",
+              "1/4",
+              "All of them",
+              "None, thanks to locality"
+            ],
+            "es": [
+              "1/16",
+              "1/4",
+              "Todos",
+              "Ninguno, gracias a la localidad"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a 64-byte stride every access lands in a new block, so spatial locality gives nothing: each access is a compulsory miss. A stride of 1 int would miss only once per 16 accesses.",
+            "es": "Con un paso de 64 bytes cada acceso cae en un bloque nuevo, así que la localidad espacial no aporta nada: cada acceso es un fallo obligatorio. Con un paso de 1 int fallaría solo una vez cada 16 accesos."
+          }
         }
       ]
     },
@@ -68932,12 +69130,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: by hand, run a 2-bit counter starting at 'weakly taken' (2) on the trace T N N T T N and count the mispredictions.",
           "Core: add a 2-bit predictor with a 2-bit global history (four counters, chosen by the last two outcomes) to the branch example and test it on the alternating T N trace.",
           "Core: in the ILP example, rename the registers so the second half of the code reuses r1 and r2, add the resulting false dependencies, and see how in-order and out-of-order machines react.",
+          "Core: a function takes 60% of a program's time. Use the `required_speedup` challenge to find how much faster it must become for a 2x overall speedup, and show by hand why a 3x overall speedup is impossible.",
           "Stretch: in C, sum the elements greater than 128 in a random byte array, then sort the array first and time both versions; explain the difference with branch prediction."
         ],
         "es": [
           "Calentamiento: ejecuta a mano un contador de 2 bits que empieza en 'débilmente tomado' (2) sobre la traza T N N T T N y cuenta las predicciones fallidas.",
           "Núcleo: agrega al ejemplo de saltos un predictor de 2 bits con historia global de 2 bits (cuatro contadores, elegidos según los dos últimos resultados) y pruébalo con la traza alternada T N.",
           "Núcleo: en el ejemplo de ILP, renombra los registros para que la segunda mitad del código reutilice r1 y r2, agrega las dependencias falsas que resultan y mira cómo reaccionan las máquinas en orden y fuera de orden.",
+          "Núcleo: una función ocupa el 60% del tiempo de un programa. Usa el desafío `required_speedup` para averiguar cuánto más rápida debe volverse para lograr una aceleración total de 2 veces, y muestra a mano por qué una aceleración total de 3 veces es imposible.",
           "Reto: en C, suma los elementos mayores que 128 de un arreglo de bytes aleatorios, luego ordena el arreglo antes y mide ambas versiones; explica la diferencia con la predicción de saltos."
         ]
       },
@@ -68945,12 +69145,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does a 1-bit predictor mispredict twice per execution of an inner loop, while a 2-bit counter mispredicts only once?",
           "Two threads each increment their own counter in `int counts[2]`, and the program gets slower with two cores than with one. What is happening?",
-          "A program is 90% parallel. What is the most speedup you can get from 16 cores, and from unlimited cores, according to Amdahl's law?"
+          "A program is 90% parallel. What is the most speedup you can get from 16 cores, and from unlimited cores, according to Amdahl's law?",
+          "Benchmark A gets 2x faster and benchmark B gets 2x slower. Why is the geometric mean of the two speedups 1, while the arithmetic mean says the suite got faster?"
         ],
         "es": [
           "¿Por qué un predictor de 1 bit falla dos veces por cada ejecución de un ciclo interno, mientras que un contador de 2 bits falla solo una?",
           "Dos hilos incrementan cada uno su propio contador en `int counts[2]`, y el programa se vuelve más lento con dos núcleos que con uno. ¿Qué está pasando?",
-          "Un programa es 90% paralelo. Según la ley de Amdahl, ¿cuál es la máxima aceleración que puedes obtener con 16 núcleos y con núcleos ilimitados?"
+          "Un programa es 90% paralelo. Según la ley de Amdahl, ¿cuál es la máxima aceleración que puedes obtener con 16 núcleos y con núcleos ilimitados?",
+          "El benchmark A se vuelve 2 veces más rápido y el B 2 veces más lento. ¿Por qué la media geométrica de las dos aceleraciones es 1, mientras que la media aritmética dice que el conjunto se volvió más rápido?"
         ]
       },
       "definitions": [
@@ -69184,6 +69386,1584 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Amdahl: 1 / (0.6 + 0.4 / 10) = 1 / 0.64 = 1.5625. The untouched 60% dominates; even an infinitely fast function gives only 1 / 0.6, about 1.67x.",
             "es": "Amdahl: 1 / (0.6 + 0.4 / 10) = 1 / 0.64 = 1.5625. El 60% que no se tocó domina; incluso una función infinitamente rápida daría solo 1 / 0.6, unas 1.67 veces."
+          }
+        },
+        {
+          "question": {
+            "en": "A program is 90% parallel and the problem size grows with the machine. What scaled speedup does Gustafson's law predict on 16 processors?",
+            "es": "Un programa es 90% paralelo y el tamaño del problema crece con la máquina. ¿Qué aceleración escalada predice la ley de Gustafson con 16 procesadores?"
+          },
+          "options": {
+            "en": [
+              "6.4",
+              "10",
+              "14.5",
+              "16"
+            ],
+            "es": [
+              "6.4",
+              "10",
+              "14.5",
+              "16"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Gustafson: (1 - p) + p x n = 0.1 + 0.9 x 16 = 14.5. Amdahl's 6.4 assumes the problem size stays fixed; both are correct for their own kind of workload.",
+            "es": "Gustafson: (1 - p) + p x n = 0.1 + 0.9 x 16 = 14.5. El 6.4 de Amdahl supone que el tamaño del problema queda fijo; ambos son correctos para su tipo de carga."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should speedups across a benchmark suite be summarized with the geometric mean?",
+            "es": "¿Por qué las aceleraciones de un conjunto de benchmarks deben resumirse con la media geométrica?"
+          },
+          "options": {
+            "en": [
+              "It is always larger, which looks better",
+              "It is the only mean that gives the same ranking whichever machine is used as the reference",
+              "It ignores outliers completely",
+              "It is easier to compute"
+            ],
+            "es": [
+              "Siempre es mayor, y eso se ve mejor",
+              "Es la única media que da el mismo orden sin importar qué máquina se use como referencia",
+              "Ignora por completo los valores atípicos",
+              "Es más fácil de calcular"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ratios multiply. The geometric mean of ratios equals the ratio of geometric means, so normalizing to a different reference machine cannot change the conclusion; the arithmetic mean of ratios can.",
+            "es": "Las proporciones se multiplican. La media geométrica de las proporciones es igual a la proporción de las medias geométricas, así que normalizar con otra máquina de referencia no puede cambiar la conclusión; la media aritmética de proporciones sí."
+          }
+        }
+      ]
+    },
+    "arch-pipelining": {
+      "minutes": 125,
+      "prerequisites": [
+        "arch-performance"
+      ],
+      "whyItMatters": {
+        "en": "The Processor module drew pipeline diagrams; this one builds the hardware that makes them true. Every modern core, from a microcontroller to a phone or server chip, is a pipeline whose real speed is decided by hazards: a load followed by its use, a divide that blocks the next one, a branch the front end guessed wrong. The forwarding and hazard-detection conditions you will write are the same few lines of logic found in every RISC-V teaching core, and the branch predictors scale directly to the TAGE-style predictors in current CPUs, which are right more than 95% of the time because a 20-stage pipeline cannot afford to be wrong. Knowing these mechanisms lets you read a performance counter report, explain why sorting data speeds up a loop with an `if`, and see why compilers schedule loads early.",
+        "es": "El módulo El procesador dibujaba diagramas de pipeline; este construye el hardware que los hace realidad. Todo núcleo moderno, desde un microcontrolador hasta el chip de un teléfono o de un servidor, es un pipeline cuya velocidad real la deciden los riesgos: una carga seguida de su uso, una división que bloquea a la siguiente, un salto que la etapa de búsqueda adivinó mal. Las condiciones de adelantamiento y de detección de riesgos que vas a escribir son las mismas pocas líneas de lógica que hay en cualquier núcleo RISC-V de enseñanza, y los predictores de saltos escalan directamente a los predictores tipo TAGE de las CPU actuales, que aciertan más del 95% de las veces porque un pipeline de 20 etapas no puede darse el lujo de equivocarse. Conocer estos mecanismos te permite leer un informe de contadores de rendimiento, explicar por qué ordenar los datos acelera un ciclo con un `if` y entender por qué los compiladores adelantan las cargas."
+      },
+      "objectives": {
+        "en": [
+          "Trace an instruction through the IF/ID, ID/EX, EX/MEM and MEM/WB registers and compute clock period, latency and speedup from stage delays.",
+          "Implement the forwarding-unit and hazard-detection conditions, including the double data hazard and the x0 exception.",
+          "Find structural hazards caused by shared memory ports, unpipelined functional units and register-file write ports.",
+          "Compare stall, static and dynamic branch strategies by mispredictions and CPI, and explain predictor aliasing.",
+          "Simulate correlating, gshare and tournament predictors, a branch target buffer and a return address stack."
+        ],
+        "es": [
+          "Seguir una instrucción a través de los registros IF/ID, ID/EX, EX/MEM y MEM/WB y calcular el período de reloj, la latencia y la aceleración a partir de los retardos de las etapas.",
+          "Implementar las condiciones de la unidad de adelantamiento y de la unidad de detección de riesgos, incluido el doble riesgo de datos y la excepción de x0.",
+          "Encontrar riesgos estructurales causados por puertos de memoria compartidos, unidades funcionales no segmentadas y puertos de escritura del banco de registros.",
+          "Comparar estrategias de saltos con parada, estáticas y dinámicas según sus fallos de predicción y su CPI, y explicar el aliasing de los predictores.",
+          "Simular predictores correlacionados, gshare y de torneo, un búfer de destino de saltos y una pila de direcciones de retorno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The five-stage pipeline and hazard diagrams (The Processor)",
+          "1-bit and 2-bit branch predictors (Performance and Parallelism)",
+          "Python loops, dictionaries and functions"
+        ],
+        "es": [
+          "El pipeline de cinco etapas y los diagramas de riesgos (El procesador)",
+          "Predictores de saltos de 1 y 2 bits (Rendimiento y paralelismo)",
+          "Ciclos, diccionarios y funciones en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Pipeline registers hold each instruction's operands and control bits between stages; the clock period is the slowest stage plus latch overhead, so speedup is below the stage count and latency grows.",
+          "The forwarding unit picks the newest producer (EX/MEM before MEM/WB) and never forwards x0; the hazard detection unit inserts one bubble when a load's result is needed by the very next instruction.",
+          "Structural hazards come from shared resources: one memory port, an unpipelined divider, a single register write port. Split caches, pipelined units and extra ports remove them at a cost in area.",
+          "A branch costs (wrong-path slots) x (mispredictions); resolving earlier shrinks the penalty, prediction shrinks the count. Small PC-indexed tables suffer aliasing between unrelated branches.",
+          "Global history lets a predictor learn patterns and correlations between branches (correlating, gshare, tournament); a BTB supplies targets at fetch, and a return address stack predicts returns perfectly until it overflows."
+        ],
+        "es": [
+          "Los registros de segmentación guardan los operandos y bits de control de cada instrucción entre etapas; el período de reloj es la etapa más lenta más el costo de los latches, así que la aceleración queda por debajo del número de etapas y la latencia crece.",
+          "La unidad de adelantamiento elige al productor más reciente (EX/MEM antes que MEM/WB) y nunca adelanta x0; la unidad de detección de riesgos inserta una burbuja cuando la instrucción siguiente necesita el resultado de una carga.",
+          "Los riesgos estructurales vienen de recursos compartidos: un solo puerto de memoria, un divisor no segmentado, un único puerto de escritura de registros. Las cachés separadas, las unidades segmentadas y los puertos extra los eliminan a cambio de área.",
+          "Un salto cuesta (ranuras del camino equivocado) x (fallos de predicción); resolver antes achica la penalización y predecir achica la cantidad. Las tablas pequeñas indexadas por PC sufren aliasing entre saltos no relacionados.",
+          "La historia global permite que un predictor aprenda patrones y correlaciones entre saltos (correlacionado, gshare, torneo); un BTB entrega los destinos en la búsqueda, y una pila de direcciones de retorno predice los retornos a la perfección hasta que se desborda."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming a 5-stage pipeline is 5 times faster. Unbalanced stages and latch overhead set the clock, so the 1000 ps design in the example only reaches 3.12x.",
+          "Forwarding from MEM/WB when EX/MEM also matches. In a sequence of writes to the same register, the youngest producer (EX/MEM) has the correct value.",
+          "Thinking forwarding removes every stall. A load's data exists only after MEM, so a load followed immediately by its use still needs one bubble, unless the compiler schedules something in between.",
+          "Measuring a predictor on one branch. Small tables alias, history needs warm-up, and returns need a return address stack; judge predictors on whole traces."
+        ],
+        "es": [
+          "Suponer que un pipeline de 5 etapas es 5 veces más rápido. Las etapas desbalanceadas y el costo de los latches fijan el reloj, así que el diseño de 1000 ps del ejemplo solo llega a 3.12 veces.",
+          "Adelantar desde MEM/WB cuando EX/MEM también coincide. En una secuencia de escrituras al mismo registro, el productor más joven (EX/MEM) tiene el valor correcto.",
+          "Creer que el adelantamiento elimina todas las paradas. El dato de una carga existe recién después de MEM, así que una carga seguida inmediatamente de su uso sigue necesitando una burbuja, salvo que el compilador ubique otra instrucción entre medio.",
+          "Medir un predictor con un solo salto. Las tablas pequeñas sufren aliasing, la historia necesita calentarse y los retornos necesitan una pila de direcciones de retorno; juzga los predictores con trazas completas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with stage delays 200, 180, 220, 250 and 150 ps and a 15 ps latch, compute the pipelined clock, the latency of one instruction and the speedup for 1000 instructions, then check them with the `pipeline_time` challenge.",
+          "Core: in the forwarding example add a case `lw x1, 0(x2)` followed by `sw x1, 4(x3)` and decide whether the store really needs to stall; then extend `must_stall` so a store that only uses the loaded value as data does not stall (MEM-to-MEM forwarding).",
+          "Core: change the structural-hazard example so the divider is pipelined with an initiation interval of 2, and predict the new issue cycles before running it.",
+          "Core: add a 'predict taken only for backward branches whose loop has run before' policy to the control-hazard example and compare it with BTFN and the 2-bit table.",
+          "Stretch: implement a tournament predictor that chooses between the (2,2) correlating predictor and gshare per branch, and find a trace on which it beats both."
+        ],
+        "es": [
+          "Calentamiento: con retardos de etapa de 200, 180, 220, 250 y 150 ps y un latch de 15 ps, calcula el reloj segmentado, la latencia de una instrucción y la aceleración para 1000 instrucciones, y compruébalos con el desafío `pipeline_time`.",
+          "Núcleo: en el ejemplo de adelantamiento agrega el caso `lw x1, 0(x2)` seguido de `sw x1, 4(x3)` y decide si el store realmente necesita parar; luego extiende `must_stall` para que un store que solo usa el valor cargado como dato no se detenga (adelantamiento de MEM a MEM).",
+          "Núcleo: cambia el ejemplo de riesgos estructurales para que el divisor esté segmentado con un intervalo de iniciación de 2, y predice los nuevos ciclos de emisión antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de riesgos de control una política que prediga tomado solo para los saltos hacia atrás cuyo ciclo ya se ejecutó antes, y compárala con BTFN y con la tabla de 2 bits.",
+          "Reto: implementa un predictor de torneo que elija por salto entre el predictor correlacionado (2,2) y gshare, y encuentra una traza en la que les gane a ambos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the pipelined design in the timing example have a longer latency per instruction than the single-cycle design, yet run long programs about 3 times faster?",
+          "Three consecutive instructions all write x1 and each reads x1. Which forwarding path feeds the third instruction, and why?",
+          "Why does a single unified memory port cause stalls in a pipeline, and how many did it cause in the example?",
+          "In the correlating-predictor example, why does branch b3 become more predictable once the predictor sees the outcomes of b1 and b2?"
+        ],
+        "es": [
+          "¿Por qué el diseño segmentado del ejemplo de tiempos tiene más latencia por instrucción que el diseño de un solo ciclo y aun así ejecuta los programas largos unas 3 veces más rápido?",
+          "Tres instrucciones consecutivas escriben x1 y cada una lee x1. ¿Qué camino de adelantamiento alimenta a la tercera instrucción y por qué?",
+          "¿Por qué un único puerto de memoria unificado causa paradas en un pipeline, y cuántas causó en el ejemplo?",
+          "En el ejemplo del predictor correlacionado, ¿por qué el salto b3 se vuelve más predecible cuando el predictor ve los resultados de b1 y b2?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Pipeline Registers and Stage Timing",
+            "es": "Registros de segmentación y tiempos de etapa"
+          },
+          "definition": {
+            "en": "Pipeline registers (IF/ID, ID/EX, EX/MEM, MEM/WB) are the latches between stages. On each clock edge they capture everything an instruction needs later: its operands, immediate, destination register and control signals. The clock period is the delay of the slowest stage plus the latch overhead, which bounds the speedup over a single-cycle design.",
+            "es": "Los registros de segmentación (IF/ID, ID/EX, EX/MEM, MEM/WB) son los latches entre etapas. En cada flanco de reloj capturan todo lo que una instrucción necesitará después: sus operandos, el inmediato, el registro destino y las señales de control. El período de reloj es el retardo de la etapa más lenta más el costo del latch, lo que acota la aceleración frente a un diseño de un solo ciclo."
+          }
+        },
+        {
+          "term": {
+            "en": "Forwarding and the Hazard Detection Unit",
+            "es": "Adelantamiento y unidad de detección de riesgos"
+          },
+          "definition": {
+            "en": "The forwarding unit compares the source registers of the instruction in EX with the destinations in EX/MEM and MEM/WB and selects the newest matching value for each ALU input (never x0). The hazard detection unit, in ID, stalls one cycle when the instruction in EX is a load whose destination is a source of the instruction in ID.",
+            "es": "La unidad de adelantamiento compara los registros fuente de la instrucción en EX con los destinos en EX/MEM y MEM/WB y elige, para cada entrada de la ALU, el valor coincidente más reciente (nunca x0). La unidad de detección de riesgos, en ID, detiene un ciclo cuando la instrucción en EX es una carga cuyo destino es una fuente de la instrucción en ID."
+          }
+        },
+        {
+          "term": {
+            "en": "Structural Hazards and Multicycle Operations",
+            "es": "Riesgos estructurales y operaciones multiciclo"
+          },
+          "definition": {
+            "en": "A structural hazard occurs when two instructions need the same hardware resource in the same cycle, such as a single memory port, an unpipelined functional unit or one register-file write port. Multicycle units are described by their latency and initiation interval; a fully pipelined unit accepts a new operation every cycle.",
+            "es": "Un riesgo estructural ocurre cuando dos instrucciones necesitan el mismo recurso de hardware en el mismo ciclo, como un único puerto de memoria, una unidad funcional no segmentada o un solo puerto de escritura del banco de registros. Las unidades multiciclo se describen por su latencia y su intervalo de iniciación; una unidad totalmente segmentada acepta una operación nueva en cada ciclo."
+          }
+        },
+        {
+          "term": {
+            "en": "Control Hazards and Branch Resolution",
+            "es": "Riesgos de control y resolución de saltos"
+          },
+          "definition": {
+            "en": "A control hazard exists because the next PC is unknown until a branch is resolved. The pipeline can stall, predict statically (not taken, or backward taken and forward not taken) or predict dynamically with tables of counters indexed by the PC. Each misprediction flushes the wrong-path instructions; resolving in ID instead of EX halves the penalty in a 5-stage pipeline.",
+            "es": "Un riesgo de control existe porque el PC siguiente no se conoce hasta que se resuelve un salto. El pipeline puede detenerse, predecir de forma estática (no tomado, o tomado hacia atrás y no tomado hacia adelante) o predecir de forma dinámica con tablas de contadores indexadas por el PC. Cada fallo descarta las instrucciones del camino equivocado; resolver en ID en lugar de EX reduce a la mitad la penalización en un pipeline de 5 etapas."
+          }
+        },
+        {
+          "term": {
+            "en": "Correlating Predictors and the BTB",
+            "es": "Predictores correlacionados y BTB"
+          },
+          "definition": {
+            "en": "A correlating predictor chooses among several counters per branch using the outcomes of the most recent branches (global history); gshare XORs the history with the PC to index one shared table, and a tournament predictor picks the better of two predictors per branch. A branch target buffer caches each branch's target so fetch can redirect immediately, and a return address stack predicts function returns.",
+            "es": "Un predictor correlacionado elige entre varios contadores por salto usando los resultados de los saltos más recientes (historia global); gshare combina con XOR la historia y el PC para indexar una sola tabla compartida, y un predictor de torneo elige por salto el mejor de dos predictores. Un búfer de destino de saltos guarda el destino de cada salto para que la búsqueda pueda redirigirse de inmediato, y una pila de direcciones de retorno predice los retornos de funciones."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Classic RISC pipeline (Wikipedia): stages, hazards and forwarding",
+            "es": "Pipeline RISC clásico (Wikipedia, en inglés): etapas, riesgos y adelantamiento"
+          },
+          "url": "https://en.wikipedia.org/wiki/Classic_RISC_pipeline"
+        },
+        {
+          "label": {
+            "en": "Agner Fog: The microarchitecture of Intel, AMD and VIA CPUs (pipelines and branch prediction)",
+            "es": "Agner Fog: The microarchitecture of Intel, AMD and VIA CPUs (pipelines y predicción de saltos, en inglés)"
+          },
+          "url": "https://www.agner.org/optimize/microarchitecture.pdf"
+        },
+        {
+          "label": {
+            "en": "Branch predictor (Wikipedia): two-level, gshare, tournament and BTB",
+            "es": "Predictor de saltos (Wikipedia, en inglés): dos niveles, gshare, torneo y BTB"
+          },
+          "url": "https://en.wikipedia.org/wiki/Branch_predictor"
+        },
+        {
+          "label": {
+            "en": "CS 61C, UC Berkeley: Great Ideas in Computer Architecture (pipelining lectures)",
+            "es": "CS 61C, UC Berkeley: Great Ideas in Computer Architecture (clases de segmentación, en inglés)"
+          },
+          "url": "https://cs61c.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Stage delays are IF 200, ID 150, EX 250, MEM 300 and WB 100 ps, and each pipeline register adds 20 ps. What is the clock period of the 5-stage pipeline?",
+            "es": "Los retardos de las etapas son IF 200, ID 150, EX 250, MEM 300 y WB 100 ps, y cada registro de segmentación agrega 20 ps. ¿Cuál es el período de reloj del pipeline de 5 etapas?"
+          },
+          "options": {
+            "en": [
+              "200 ps, the average stage delay",
+              "320 ps",
+              "1000 ps, the sum of the stages",
+              "220 ps"
+            ],
+            "es": [
+              "200 ps, el retardo promedio de las etapas",
+              "320 ps",
+              "1000 ps, la suma de las etapas",
+              "220 ps"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every stage must finish within one clock, so the slowest stage (MEM, 300 ps) sets the period, plus 20 ps for the latch: 320 ps. The faster stages simply wait for the clock edge.",
+            "es": "Cada etapa debe terminar dentro de un ciclo, así que la etapa más lenta (MEM, 300 ps) fija el período, más 20 ps del latch: 320 ps. Las etapas más rápidas simplemente esperan el flanco del reloj."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the ID/EX register store control signals such as MemRead and RegWrite?",
+            "es": "¿Por qué el registro ID/EX guarda señales de control como MemRead y RegWrite?"
+          },
+          "options": {
+            "en": [
+              "So the control unit can be turned off to save power",
+              "Because each instruction needs its own control bits in later stages, while ID is already decoding a different instruction",
+              "To let the ALU choose the operation at random",
+              "Only for debugging; the hardware ignores them"
+            ],
+            "es": [
+              "Para poder apagar la unidad de control y ahorrar energía",
+              "Porque cada instrucción necesita sus propios bits de control en etapas posteriores, mientras ID ya está decodificando otra instrucción",
+              "Para que la ALU elija la operación al azar",
+              "Solo para depuración; el hardware las ignora"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Control is decoded once, in ID, and then travels with the instruction. By the time a load reaches MEM, ID holds an instruction three places younger, so the load's MemRead must come from its own pipeline register.",
+            "es": "El control se decodifica una sola vez, en ID, y luego viaja con la instrucción. Cuando una carga llega a MEM, ID tiene una instrucción tres lugares más joven, así que el MemRead de la carga debe venir de su propio registro de segmentación."
+          }
+        },
+        {
+          "question": {
+            "en": "`add x1,x1,x2`, `add x1,x1,x3`, `add x1,x1,x4` run back to back. Where does the third add get its x1 input?",
+            "es": "Se ejecutan seguidas `add x1,x1,x2`, `add x1,x1,x3`, `add x1,x1,x4`. ¿De dónde obtiene la tercera suma su entrada x1?"
+          },
+          "options": {
+            "en": [
+              "From the register file",
+              "From MEM/WB, the first add",
+              "From EX/MEM, the second add",
+              "It must stall until the first add writes back"
+            ],
+            "es": [
+              "Del banco de registros",
+              "De MEM/WB, la primera suma",
+              "De EX/MEM, la segunda suma",
+              "Debe detenerse hasta que la primera suma escriba"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Both EX/MEM and MEM/WB hold a result for x1. The forwarding unit gives EX/MEM priority because it is the most recent write, which is the value the third instruction must see.",
+            "es": "Tanto EX/MEM como MEM/WB tienen un resultado para x1. La unidad de adelantamiento le da prioridad a EX/MEM porque es la escritura más reciente, que es el valor que debe ver la tercera instrucción."
+          }
+        },
+        {
+          "question": {
+            "en": "With full forwarding, why does `lw x1, 0(x2)` followed immediately by `add x3, x1, x4` still stall for one cycle?",
+            "es": "Con adelantamiento completo, ¿por qué `lw x1, 0(x2)` seguida de inmediato por `add x3, x1, x4` sigue deteniéndose un ciclo?"
+          },
+          "options": {
+            "en": [
+              "The register file cannot be read and written in the same cycle",
+              "The loaded value only exists at the end of MEM, but the add needs it at the start of EX in that same cycle",
+              "Loads always take two cycles in EX",
+              "Forwarding does not work for the add instruction"
+            ],
+            "es": [
+              "El banco de registros no se puede leer y escribir en el mismo ciclo",
+              "El valor cargado existe recién al final de MEM, pero la suma lo necesita al comienzo de EX en ese mismo ciclo",
+              "Las cargas siempre ocupan dos ciclos en EX",
+              "El adelantamiento no funciona con la instrucción add"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Data cannot travel backward in time: when the add would be in EX, the load is still reading memory. One bubble later, the value is in MEM/WB and can be forwarded. A compiler can hide the bubble by moving an independent instruction between them.",
+            "es": "Los datos no pueden viajar hacia atrás en el tiempo: cuando la suma estaría en EX, la carga todavía está leyendo la memoria. Una burbuja después, el valor está en MEM/WB y se puede adelantar. Un compilador puede ocultar la burbuja moviendo una instrucción independiente entre ambas."
+          }
+        },
+        {
+          "question": {
+            "en": "A pipeline has one memory port shared by instruction fetch and data accesses. What kind of hazard is this, and what is the usual fix?",
+            "es": "Un pipeline tiene un solo puerto de memoria compartido entre la búsqueda de instrucciones y los accesos a datos. ¿Qué tipo de riesgo es y cuál es la solución habitual?"
+          },
+          "options": {
+            "en": [
+              "A data hazard, fixed by forwarding",
+              "A control hazard, fixed by branch prediction",
+              "A structural hazard, fixed by separate instruction and data caches",
+              "A WAR hazard, fixed by register renaming"
+            ],
+            "es": [
+              "Un riesgo de datos, que se resuelve con adelantamiento",
+              "Un riesgo de control, que se resuelve con predicción de saltos",
+              "Un riesgo estructural, que se resuelve con cachés separadas de instrucciones y datos",
+              "Un riesgo WAR, que se resuelve con renombrado de registros"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Two instructions want the same hardware in the same cycle, which is the definition of a structural hazard. Split L1 instruction and data caches give each stage its own port.",
+            "es": "Dos instrucciones quieren el mismo hardware en el mismo ciclo, que es la definición de riesgo estructural. Las cachés L1 separadas de instrucciones y datos le dan a cada etapa su propio puerto."
+          }
+        },
+        {
+          "question": {
+            "en": "20% of instructions are branches and 60% of them are taken. Branches resolve in EX (2 wrong-path slots) and the pipeline predicts not taken. What is the CPI if it is otherwise 1?",
+            "es": "El 20% de las instrucciones son saltos y el 60% de ellos se toman. Los saltos se resuelven en EX (2 ranuras del camino equivocado) y el pipeline predice no tomado. ¿Cuál es el CPI si por lo demás es 1?"
+          },
+          "options": {
+            "en": [
+              "1.12",
+              "1.24",
+              "1.40",
+              "1.60"
+            ],
+            "es": [
+              "1.12",
+              "1.24",
+              "1.40",
+              "1.60"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only taken branches are mispredicted: 0.20 x 0.60 = 0.12 mispredictions per instruction, each costing 2 cycles, so CPI = 1 + 0.24 = 1.24.",
+            "es": "Solo se predicen mal los saltos tomados: 0.20 x 0.60 = 0.12 fallos por instrucción, cada uno cuesta 2 ciclos, así que CPI = 1 + 0.24 = 1.24."
+          }
+        },
+        {
+          "question": {
+            "en": "Two frequently executed branches map to the same entry of a small 2-bit prediction table. One is almost always taken, the other almost never. What happens?",
+            "es": "Dos saltos que se ejecutan a menudo caen en la misma entrada de una tabla pequeña de contadores de 2 bits. Uno casi siempre se toma y el otro casi nunca. ¿Qué ocurre?"
+          },
+          "options": {
+            "en": [
+              "Nothing, each branch keeps its own counter",
+              "Destructive aliasing: they push the shared counter in opposite directions and both mispredict more",
+              "The table automatically grows",
+              "Both branches become perfectly predicted"
+            ],
+            "es": [
+              "Nada, cada salto conserva su propio contador",
+              "Aliasing destructivo: empujan el contador compartido en direcciones opuestas y ambos fallan más",
+              "La tabla crece automáticamente",
+              "Ambos saltos pasan a predecirse a la perfección"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The table is indexed only by a few PC bits, so the two branches share state. In the example, shrinking the table from 64 to 8 entries made 0x20 and 0x40 collide and the misses doubled from 326 to 662.",
+            "es": "La tabla se indexa solo con algunos bits del PC, así que los dos saltos comparten estado. En el ejemplo, achicar la tabla de 64 a 8 entradas hizo chocar a 0x20 y 0x40 y los fallos se duplicaron de 326 a 662."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do processors predict return instructions with a return address stack instead of the BTB?",
+            "es": "¿Por qué los procesadores predicen las instrucciones de retorno con una pila de direcciones de retorno en lugar del BTB?"
+          },
+          "options": {
+            "en": [
+              "Returns are rare, so they do not need prediction",
+              "A function returns to whichever site called it, which changes from call to call; the stack mirrors the call nesting",
+              "The BTB cannot store addresses",
+              "Returns are always predicted not taken"
+            ],
+            "es": [
+              "Los retornos son raros, así que no necesitan predicción",
+              "Una función vuelve al lugar que la llamó, que cambia de una llamada a otra; la pila refleja el anidamiento de las llamadas",
+              "El BTB no puede guardar direcciones",
+              "Los retornos siempre se predicen como no tomados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A BTB remembers the last target of the return, which is wrong whenever the caller changes (7 of 8 returns in the example). Each call pushes its return address and each return pops it, so the stack is right every time until it overflows.",
+            "es": "Un BTB recuerda el último destino del retorno, que es incorrecto cada vez que cambia quien llama (7 de 8 retornos en el ejemplo). Cada llamada apila su dirección de retorno y cada retorno la desapila, así que la pila acierta siempre hasta que se desborda."
+          }
+        }
+      ]
+    },
+    "arch-ilp-superscalar": {
+      "minutes": 130,
+      "prerequisites": [
+        "arch-pipelining"
+      ],
+      "whyItMatters": {
+        "en": "A modern laptop core keeps several hundred instructions in flight and retires four to eight per cycle from code that was written as one instruction after another. It does that with the mechanisms in this module: it renames registers to remove false dependences, holds waiting instructions in reservation stations until their operands arrive, executes whatever is ready, and uses a reorder buffer so that a wrong branch guess or a page fault can be undone as if nothing had happened. These ideas explain everyday performance facts: why a loop with one long dependency chain runs slowly on any CPU, why unrolling and multiple accumulators help, why a cache miss costs less on a big core than on a small one, and why speculative execution led to Spectre. They also explain why VLIW, which asks the compiler to do this work, succeeded in DSPs and GPUs but not in general-purpose CPUs.",
+        "es": "Un núcleo moderno de computadora portátil mantiene varios cientos de instrucciones en vuelo y retira de cuatro a ocho por ciclo de un código que se escribió como una instrucción tras otra. Lo logra con los mecanismos de este módulo: renombra registros para eliminar dependencias falsas, mantiene las instrucciones en espera en estaciones de reserva hasta que llegan sus operandos, ejecuta lo que esté listo y usa un búfer de reordenamiento para que una predicción de salto errónea o un fallo de página se puedan deshacer como si nada hubiera pasado. Estas ideas explican hechos cotidianos de rendimiento: por qué un ciclo con una sola cadena larga de dependencias es lento en cualquier CPU, por qué ayudan el desenrollado y los acumuladores múltiples, por qué un fallo de caché cuesta menos en un núcleo grande que en uno pequeño y por qué la ejecución especulativa llevó a Spectre. También explican por qué VLIW, que le pide al compilador hacer este trabajo, triunfó en DSP y GPU pero no en las CPU de propósito general."
+      },
+      "objectives": {
+        "en": [
+          "Classify RAW, WAR and WAW dependences and schedule and unroll a loop for a pipeline with given latencies.",
+          "Rename a code sequence with a register alias table and a free list, and size the physical register file.",
+          "Trace Tomasulo's algorithm cycle by cycle: issue, operand capture through tags, execution and CDB broadcast.",
+          "Explain how a reorder buffer commits in order, squashes wrong-path instructions and keeps exceptions precise.",
+          "Compare in-order, out-of-order and VLIW machines by IPC, and explain what limits each."
+        ],
+        "es": [
+          "Clasificar dependencias RAW, WAR y WAW, y planificar y desenrollar un ciclo para un pipeline con latencias dadas.",
+          "Renombrar una secuencia de código con una tabla de alias de registros y una lista libre, y dimensionar el banco de registros físicos.",
+          "Seguir el algoritmo de Tomasulo ciclo a ciclo: emisión, captura de operandos mediante etiquetas, ejecución y difusión por el CDB.",
+          "Explicar cómo un búfer de reordenamiento confirma en orden, descarta instrucciones del camino equivocado y mantiene precisas las excepciones.",
+          "Comparar máquinas en orden, fuera de orden y VLIW según su IPC, y explicar qué limita a cada una."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pipeline hazards, forwarding and branch prediction (Pipelining in Depth)",
+          "Reading RISC-V instructions (Instruction Set Architecture)",
+          "Python lists, dictionaries and loops"
+        ],
+        "es": [
+          "Riesgos del pipeline, adelantamiento y predicción de saltos (Segmentación a fondo)",
+          "Leer instrucciones RISC-V (Arquitectura del conjunto de instrucciones)",
+          "Listas, diccionarios y ciclos en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Only RAW dependences carry data; WAR and WAW come from reusing register names. Unrolling with fresh registers plus scheduling took the example loop from 9 to 3.5 cycles per element.",
+          "Renaming gives every result a new physical register, so only true dependences remain; the old mapping is freed when the overwriting instruction commits, which sizes the physical register file.",
+          "Tomasulo's algorithm issues in order to reservation stations, captures operands as values or producer tags, executes when operands arrive and broadcasts results on a common data bus, so WAR and WAW hazards disappear.",
+          "The reorder buffer holds results until they reach the head; commit in program order makes branch mispredictions and exceptions recoverable, and stores write memory only at commit.",
+          "Superscalar hardware finds parallelism at run time and tolerates surprises such as cache misses; VLIW relies on the compiler, wastes slots on nops and stalls everything on a miss. In both, the dependence graph's critical path is the final limit."
+        ],
+        "es": [
+          "Solo las dependencias RAW transportan datos; WAR y WAW vienen de reutilizar nombres de registros. Desenrollar con registros nuevos y planificar llevó el ciclo del ejemplo de 9 a 3.5 ciclos por elemento.",
+          "El renombrado le da a cada resultado un registro físico nuevo, así que solo quedan las dependencias verdaderas; la asignación vieja se libera cuando confirma la instrucción que la sobrescribe, y eso dimensiona el banco de registros físicos.",
+          "El algoritmo de Tomasulo emite en orden hacia estaciones de reserva, captura los operandos como valores o como etiquetas del productor, ejecuta cuando llegan los operandos y difunde los resultados por un bus común de datos, así que desaparecen los riesgos WAR y WAW.",
+          "El búfer de reordenamiento guarda los resultados hasta que llegan a la cabeza; confirmar en el orden del programa hace recuperables los fallos de predicción y las excepciones, y los stores escriben la memoria recién al confirmar.",
+          "El hardware superescalar encuentra el paralelismo en tiempo de ejecución y tolera sorpresas como los fallos de caché; VLIW depende del compilador, desperdicia ranuras en nops y detiene todo ante un fallo. En ambos, el camino crítico del grafo de dependencias es el límite final."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating WAR and WAW as unavoidable. They are naming artifacts: renaming in hardware, or fresh registers when unrolling, removes them.",
+          "Forgetting to read the source registers before remapping the destination when renaming `add r1, r1, r2`: the source must use the old mapping of r1.",
+          "Believing out-of-order execution means out-of-order results. Execution is out of order, but commit is in order, so the program sees exactly the sequential semantics.",
+          "Expecting a wider core to fix a long dependency chain. Width and window size help only while independent work exists; the critical path sets a hard floor."
+        ],
+        "es": [
+          "Tratar WAR y WAW como inevitables. Son efectos de los nombres: el renombrado en hardware, o registros nuevos al desenrollar, los elimina.",
+          "Olvidar leer los registros fuente antes de reasignar el destino al renombrar `add r1, r1, r2`: la fuente debe usar la asignación vieja de r1.",
+          "Creer que ejecución fuera de orden significa resultados fuera de orden. La ejecución es desordenada, pero la confirmación es en orden, así que el programa ve exactamente la semántica secuencial.",
+          "Esperar que un núcleo más ancho arregle una cadena larga de dependencias. El ancho y el tamaño de la ventana solo ayudan mientras haya trabajo independiente; el camino crítico fija un piso infranqueable."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: list every RAW, WAR and WAW dependence in `mul r1,r2,r3; add r4,r1,r5; sub r1,r6,r7; sw r1,0(r4)` by hand, then check with the `hazards` challenge.",
+          "Core: in the scheduling example unroll the loop 8 times instead of 4 and schedule it by hand; how many cycles per element do you get, and how many floating-point registers did you need?",
+          "Core: change the Tomasulo example to have only one Add reservation station and predict which instruction now waits at issue and how many cycles the program takes.",
+          "Core: in the main simulator set the retire width to 2 and rerun the ROB sweep; explain why a big ROB no longer hides the miss.",
+          "Stretch: add a load-store queue to the main simulator so that a load may not issue before an older store to the same address, and measure the cost on a loop that reads what the previous iteration wrote."
+        ],
+        "es": [
+          "Calentamiento: enumera a mano todas las dependencias RAW, WAR y WAW de `mul r1,r2,r3; add r4,r1,r5; sub r1,r6,r7; sw r1,0(r4)`, y compruébalas con el desafío `hazards`.",
+          "Núcleo: en el ejemplo de planificación desenrolla el ciclo 8 veces en lugar de 4 y planifícalo a mano; ¿cuántos ciclos por elemento obtienes y cuántos registros de punto flotante necesitaste?",
+          "Núcleo: cambia el ejemplo de Tomasulo para que haya una sola estación de reserva Add y predice qué instrucción espera ahora en la emisión y cuántos ciclos tarda el programa.",
+          "Núcleo: en el simulador principal pon el ancho de retiro en 2 y vuelve a ejecutar el barrido del ROB; explica por qué un ROB grande ya no oculta el fallo.",
+          "Reto: agrega una cola de cargas y stores al simulador principal para que una carga no pueda emitirse antes que un store más viejo a la misma dirección, y mide el costo en un ciclo que lee lo que escribió la iteración anterior."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does unrolling the loop without renaming registers fail to help, even though it removes branch instructions?",
+          "In the Tomasulo trace the `fadd.d` writes f6 at cycle 11, long before the `fdiv.d` that reads f6 starts at cycle 17. Why does the divide still get the correct, older f6?",
+          "After the branch misprediction in the ROB example, the wrong-path `fadd.d` had already finished. Why is no register or memory location changed by it?",
+          "In the superscalar example, why does going from width 2 to width 4 barely help the out-of-order machine?"
+        ],
+        "es": [
+          "¿Por qué desenrollar el ciclo sin renombrar registros no ayuda, aunque elimina instrucciones de salto?",
+          "En la traza de Tomasulo el `fadd.d` escribe f6 en el ciclo 11, mucho antes de que empiece en el ciclo 17 el `fdiv.d` que lee f6. ¿Por qué la división igual obtiene el f6 correcto, el más viejo?",
+          "Después del fallo de predicción en el ejemplo del ROB, el `fadd.d` del camino equivocado ya había terminado. ¿Por qué no cambia ningún registro ni ninguna posición de memoria?",
+          "En el ejemplo superescalar, ¿por qué pasar de ancho 2 a ancho 4 casi no ayuda a la máquina fuera de orden?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Dependences and Static Scheduling",
+            "es": "Dependencias y planificación estática"
+          },
+          "definition": {
+            "en": "A true (RAW) dependence exists when an instruction reads a value an earlier one writes; anti (WAR) and output (WAW) dependences only reuse a register name. Static scheduling reorders instructions at compile time to fill stall cycles, and loop unrolling replicates the loop body with fresh registers to expose more independent instructions and remove loop overhead.",
+            "es": "Una dependencia verdadera (RAW) existe cuando una instrucción lee un valor que escribe otra anterior; las antidependencias (WAR) y las dependencias de salida (WAW) solo reutilizan el nombre de un registro. La planificación estática reordena las instrucciones en tiempo de compilación para llenar los ciclos de parada, y el desenrollado de ciclos replica el cuerpo con registros nuevos para exponer más instrucciones independientes y quitar el costo del control del ciclo."
+          }
+        },
+        {
+          "term": {
+            "en": "Register Renaming",
+            "es": "Renombrado de registros"
+          },
+          "definition": {
+            "en": "Register renaming maps each architectural register to a physical register through a register alias table (RAT). Every instruction that writes a register gets a free physical register, and later readers use the new mapping. The previous mapping returns to the free list when the overwriting instruction commits. Renaming removes WAR and WAW hazards, leaving only true dependences.",
+            "es": "El renombrado de registros asigna cada registro arquitectónico a un registro físico mediante una tabla de alias de registros (RAT). Cada instrucción que escribe un registro recibe un registro físico libre, y los lectores posteriores usan la nueva asignación. La asignación anterior vuelve a la lista libre cuando confirma la instrucción que la sobrescribe. El renombrado elimina los riesgos WAR y WAW y deja solo las dependencias verdaderas."
+          }
+        },
+        {
+          "term": {
+            "en": "Tomasulo's Algorithm",
+            "es": "Algoritmo de Tomasulo"
+          },
+          "definition": {
+            "en": "Tomasulo's algorithm (IBM 360/91, 1967) issues instructions in order to reservation stations. Each operand is held as a value (Vj, Vk) or as the tag of the station that will produce it (Qj, Qk); a register status table records which station will write each register. Results are broadcast on a common data bus to every waiting station and the register file.",
+            "es": "El algoritmo de Tomasulo (IBM 360/91, 1967) emite instrucciones en orden hacia estaciones de reserva. Cada operando se guarda como valor (Vj, Vk) o como la etiqueta de la estación que lo producirá (Qj, Qk); una tabla de estado de registros indica qué estación escribirá cada registro. Los resultados se difunden por un bus común de datos a todas las estaciones en espera y al banco de registros."
+          }
+        },
+        {
+          "term": {
+            "en": "The Reorder Buffer and Speculation",
+            "es": "El búfer de reordenamiento y la especulación"
+          },
+          "definition": {
+            "en": "The reorder buffer (ROB) is a circular queue holding instructions in program order from dispatch until commit. Instructions execute out of order and write results into their ROB entries; the head commits when finished, updating registers or memory. A mispredicted branch or an exception at the head flushes all younger entries, which makes speculation safe and exceptions precise.",
+            "es": "El búfer de reordenamiento (ROB) es una cola circular que guarda las instrucciones en el orden del programa desde el despacho hasta la confirmación. Las instrucciones se ejecutan desordenadas y escriben sus resultados en sus entradas del ROB; la cabeza confirma cuando terminó, actualizando registros o memoria. Un salto mal predicho o una excepción en la cabeza descarta todas las entradas más jóvenes, lo que hace segura la especulación y precisas las excepciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Superscalar and VLIW Issue",
+            "es": "Emisión superescalar y VLIW"
+          },
+          "definition": {
+            "en": "A superscalar processor fetches, issues and commits several instructions per cycle and checks dependences in hardware. A VLIW (very long instruction word) processor issues one wide bundle per cycle whose slots were filled by the compiler, which must find the independent operations and pad unused slots with nops. IPC (instructions per cycle) measures how much parallelism either one extracts.",
+            "es": "Un procesador superescalar busca, emite y confirma varias instrucciones por ciclo y revisa las dependencias en hardware. Un procesador VLIW (palabra de instrucción muy larga) emite por ciclo un paquete ancho cuyas ranuras llenó el compilador, que debe encontrar las operaciones independientes y rellenar con nops las ranuras sin usar. El IPC (instrucciones por ciclo) mide cuánto paralelismo extrae cada uno."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Tomasulo's algorithm (Wikipedia): reservation stations, CDB and an example",
+            "es": "Algoritmo de Tomasulo (Wikipedia, en inglés): estaciones de reserva, CDB y un ejemplo"
+          },
+          "url": "https://en.wikipedia.org/wiki/Tomasulo%27s_algorithm"
+        },
+        {
+          "label": {
+            "en": "Re-order buffer (Wikipedia): in-order commit and precise exceptions",
+            "es": "Búfer de reordenamiento (Wikipedia, en inglés): confirmación en orden y excepciones precisas"
+          },
+          "url": "https://en.wikipedia.org/wiki/Re-order_buffer"
+        },
+        {
+          "label": {
+            "en": "Henry Wong: Measuring Reorder Buffer Capacity on real CPUs",
+            "es": "Henry Wong: midiendo la capacidad del búfer de reordenamiento en CPU reales (en inglés)"
+          },
+          "url": "https://blog.stuffedcow.net/2013/05/measuring-rob-capacity/"
+        },
+        {
+          "label": {
+            "en": "Agner Fog: The microarchitecture of Intel, AMD and VIA CPUs (renaming and out-of-order cores)",
+            "es": "Agner Fog: The microarchitecture of Intel, AMD and VIA CPUs (renombrado y núcleos fuera de orden, en inglés)"
+          },
+          "url": "https://www.agner.org/optimize/microarchitecture.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "`fadd.d f4, f0, f2` is followed by `fsd f4, 0(x1)`. What kind of dependence links them?",
+            "es": "`fadd.d f4, f0, f2` va seguida de `fsd f4, 0(x1)`. ¿Qué tipo de dependencia las une?"
+          },
+          "options": {
+            "en": [
+              "WAR (anti)",
+              "WAW (output)",
+              "RAW (true): the store reads the value the add produces",
+              "None, they use different units"
+            ],
+            "es": [
+              "WAR (antidependencia)",
+              "WAW (de salida)",
+              "RAW (verdadera): el store lee el valor que produce la suma",
+              "Ninguna, usan unidades distintas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The store needs f4, which the add writes, so data flows from one to the other. That is the only kind of dependence renaming cannot remove.",
+            "es": "El store necesita f4, que escribe la suma, así que los datos fluyen de una a la otra. Es el único tipo de dependencia que el renombrado no puede eliminar."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is NOT a benefit of unrolling a loop four times with fresh registers?",
+            "es": "¿Cuál NO es un beneficio de desenrollar un ciclo cuatro veces con registros nuevos?"
+          },
+          "options": {
+            "en": [
+              "Fewer branch and counter instructions per element",
+              "More independent instructions for the scheduler to interleave",
+              "Smaller code size",
+              "Load latencies can be hidden behind other copies' work"
+            ],
+            "es": [
+              "Menos instrucciones de salto y de contador por elemento",
+              "Más instrucciones independientes para que el planificador las intercale",
+              "Código más pequeño",
+              "Las latencias de las cargas se pueden ocultar detrás del trabajo de otras copias"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Unrolling makes code bigger and uses more registers; that is its cost. In exchange it removes loop overhead and exposes parallelism, which took the example from 9 to 3.5 cycles per element.",
+            "es": "Desenrollar agranda el código y usa más registros; ese es su costo. A cambio quita el costo del control del ciclo y expone paralelismo, lo que llevó el ejemplo de 9 a 3.5 ciclos por elemento."
+          }
+        },
+        {
+          "question": {
+            "en": "Which hazards does register renaming eliminate?",
+            "es": "¿Qué riesgos elimina el renombrado de registros?"
+          },
+          "options": {
+            "en": [
+              "RAW only",
+              "WAR and WAW",
+              "RAW, WAR and WAW",
+              "Control hazards"
+            ],
+            "es": [
+              "Solo RAW",
+              "WAR y WAW",
+              "RAW, WAR y WAW",
+              "Los riesgos de control"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "WAR and WAW exist only because two instructions use the same register name. Giving each result its own physical register removes them; a RAW dependence is real data flow and remains.",
+            "es": "WAR y WAW existen solo porque dos instrucciones usan el mismo nombre de registro. Darle a cada resultado su propio registro físico los elimina; una dependencia RAW es un flujo real de datos y permanece."
+          }
+        },
+        {
+          "question": {
+            "en": "In Tomasulo's algorithm, a reservation station shows `Qj = Mult1`. What does that mean?",
+            "es": "En el algoritmo de Tomasulo, una estación de reserva muestra `Qj = Mult1`. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The first operand is the value stored in register Mult1",
+              "The first operand is not ready yet; it will arrive on the CDB from the instruction in station Mult1",
+              "The instruction must execute on the Mult1 unit",
+              "Mult1 is waiting for this station"
+            ],
+            "es": [
+              "El primer operando es el valor guardado en el registro Mult1",
+              "El primer operando todavía no está listo; llegará por el CDB desde la instrucción de la estación Mult1",
+              "La instrucción debe ejecutarse en la unidad Mult1",
+              "Mult1 está esperando a esta estación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Q fields hold the tag of the producing station. When Mult1 broadcasts its result, every station whose Q matches copies the value into V and clears Q.",
+            "es": "Los campos Q guardan la etiqueta de la estación productora. Cuando Mult1 difunde su resultado, cada estación cuyo Q coincide copia el valor en V y borra Q."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can the common data bus become a bottleneck in Tomasulo's design?",
+            "es": "¿Por qué el bus común de datos puede convertirse en un cuello de botella en el diseño de Tomasulo?"
+          },
+          "options": {
+            "en": [
+              "It is slower than main memory",
+              "Only one result can be broadcast per cycle, so instructions that finish together must take turns writing",
+              "It can only carry integer values",
+              "Every instruction must use it twice"
+            ],
+            "es": [
+              "Es más lento que la memoria principal",
+              "Solo se puede difundir un resultado por ciclo, así que las instrucciones que terminan juntas deben turnarse para escribir",
+              "Solo puede transportar valores enteros",
+              "Cada instrucción debe usarlo dos veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A single CDB serializes write-backs. Wide modern cores have several result buses and much larger wakeup logic for exactly this reason.",
+            "es": "Un único CDB serializa las escrituras de resultados. Por eso mismo los núcleos anchos modernos tienen varios buses de resultados y una lógica de despertar mucho más grande."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main job of the reorder buffer?",
+            "es": "¿Cuál es la tarea principal del búfer de reordenamiento?"
+          },
+          "options": {
+            "en": [
+              "To reorder instructions so they execute faster",
+              "To let instructions finish out of order while committing their results in program order",
+              "To store the branch predictor's history",
+              "To hold cache lines that were evicted"
+            ],
+            "es": [
+              "Reordenar las instrucciones para que se ejecuten más rápido",
+              "Permitir que las instrucciones terminen desordenadas mientras sus resultados se confirman en el orden del programa",
+              "Guardar la historia del predictor de saltos",
+              "Guardar las líneas de caché desalojadas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Despite its name, the ROB puts things back IN order. In-order commit is what makes mispredictions recoverable and exceptions precise.",
+            "es": "A pesar de su nombre, el ROB vuelve a poner las cosas EN orden. La confirmación en orden es lo que hace recuperables los fallos de predicción y precisas las excepciones."
+          }
+        },
+        {
+          "question": {
+            "en": "On a speculative out-of-order core, when does a store instruction actually write memory?",
+            "es": "En un núcleo fuera de orden especulativo, ¿cuándo escribe realmente la memoria una instrucción store?"
+          },
+          "options": {
+            "en": [
+              "As soon as its address and data are known",
+              "When it commits at the head of the ROB",
+              "When the next load executes",
+              "At the end of the program"
+            ],
+            "es": [
+              "Apenas se conocen su dirección y su dato",
+              "Cuando confirma en la cabeza del ROB",
+              "Cuando se ejecuta la siguiente carga",
+              "Al final del programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A store on a wrong path or after a faulting instruction must leave no trace. It waits in the ROB (and a store buffer) and writes memory only once it is no longer speculative.",
+            "es": "Un store en un camino equivocado o después de una instrucción que falla no debe dejar rastro. Espera en el ROB (y en un búfer de stores) y escribe la memoria recién cuando ya no es especulativo."
+          }
+        },
+        {
+          "question": {
+            "en": "Compared with a superscalar core, what is a typical weakness of a VLIW processor?",
+            "es": "Comparado con un núcleo superescalar, ¿cuál es una debilidad típica de un procesador VLIW?"
+          },
+          "options": {
+            "en": [
+              "It cannot execute more than one operation per cycle",
+              "Unfilled slots become nops that bloat the code, and an unexpected cache miss stalls the whole bundle",
+              "It needs a reorder buffer twice as large",
+              "It cannot run loops"
+            ],
+            "es": [
+              "No puede ejecutar más de una operación por ciclo",
+              "Las ranuras sin llenar se vuelven nops que inflan el código, y un fallo de caché inesperado detiene el paquete entero",
+              "Necesita un búfer de reordenamiento del doble de tamaño",
+              "No puede ejecutar ciclos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The compiler schedules with assumed latencies. In the example 23 operations filled only 51% of 45 slots, and real latencies (such as misses) are not known at compile time.",
+            "es": "El compilador planifica con latencias supuestas. En el ejemplo, 23 operaciones llenaron solo el 51% de 45 ranuras, y las latencias reales (como los fallos) no se conocen en tiempo de compilación."
+          }
+        }
+      ]
+    },
+    "arch-cache-design": {
+      "minutes": 125,
+      "prerequisites": [
+        "arch-ilp-superscalar"
+      ],
+      "whyItMatters": {
+        "en": "A DRAM access costs a few hundred cycles while an out-of-order core can issue four instructions per cycle, so the cache hierarchy decides most real-world performance. The Memory Hierarchy module introduced direct-mapped and set-associative caches; this one is about the choices behind a real design and their consequences for your code. Associativity and replacement decide whether two arrays that happen to be 4 KiB apart fight over the same set. Write policies decide how much memory bandwidth a loop that only writes really consumes. Multi-level hierarchies explain why an L2 that misses half the time is still worth having. Coherence protocols explain why a lock-free counter shared by 16 threads can be slower than one thread, and why padding a struct to 64 bytes can make a parallel program several times faster. The same reasoning drives blocking in BLAS libraries, database buffer pools and GPU shared memory.",
+        "es": "Un acceso a DRAM cuesta unos cientos de ciclos mientras un núcleo fuera de orden puede emitir cuatro instrucciones por ciclo, así que la jerarquía de cachés decide la mayor parte del rendimiento real. El módulo La jerarquía de memoria presentó las cachés de correspondencia directa y asociativas por conjuntos; este trata de las decisiones detrás de un diseño real y de sus consecuencias para tu código. La asociatividad y el reemplazo deciden si dos arreglos que quedaron a 4 KiB de distancia se pelean por el mismo conjunto. Las políticas de escritura deciden cuánto ancho de banda de memoria consume de verdad un ciclo que solo escribe. Las jerarquías de varios niveles explican por qué vale la pena una L2 que falla la mitad de las veces. Los protocolos de coherencia explican por qué un contador sin candados compartido por 16 hilos puede ser más lento que un solo hilo, y por qué rellenar una estructura hasta 64 bytes puede hacer varias veces más rápido un programa paralelo. El mismo razonamiento guía el particionado en bloques de las bibliotecas BLAS, los buffer pools de las bases de datos y la memoria compartida de las GPU."
+      },
+      "objectives": {
+        "en": [
+          "Derive sets, offset, index and tag bits and metadata overhead for any cache geometry, and check the VIPT constraint.",
+          "Simulate LRU, FIFO, random, pseudo-LRU and optimal replacement and classify misses as compulsory, capacity or conflict.",
+          "Count the memory traffic of write-back and write-through caches with and without write-allocate, and size a write buffer.",
+          "Compute local and global miss rates and AMAT for a two-level hierarchy, and reason about inclusive and exclusive designs.",
+          "Count the bus transactions of MSI and MESI, compare snooping with a directory, and detect and fix false sharing."
+        ],
+        "es": [
+          "Deducir conjuntos, bits de desplazamiento, índice y etiqueta y el costo de metadatos de cualquier geometría de caché, y verificar la restricción VIPT.",
+          "Simular los reemplazos LRU, FIFO, aleatorio, pseudo-LRU y óptimo, y clasificar los fallos como obligatorios, de capacidad o de conflicto.",
+          "Contar el tráfico a memoria de cachés con escritura diferida e inmediata, con y sin asignación en escritura, y dimensionar un búfer de escritura.",
+          "Calcular tasas de fallo locales y globales y el AMAT de una jerarquía de dos niveles, y razonar sobre diseños inclusivos y exclusivos.",
+          "Contar las transacciones de bus de MSI y MESI, comparar el fisgoneo con un directorio, y detectar y corregir el falso compartimiento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Direct-mapped and set-associative caches, AMAT (The Memory Hierarchy)",
+          "MESI basics and false sharing (Performance and Parallelism)",
+          "Python classes, lists and integer division"
+        ],
+        "es": [
+          "Cachés de correspondencia directa y asociativas por conjuntos, AMAT (La jerarquía de memoria)",
+          "Nociones de MESI y falso compartimiento (Rendimiento y paralelismo)",
+          "Clases, listas y división entera en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "sets = size / (block x ways); offset = log2(block), index = log2(sets), tag = address bits minus both. Keeping index plus offset within the page offset lets L1 be indexed while the TLB translates.",
+          "Higher associativity removes conflict misses; replacement decides what stays. LRU is good but pathological on loops just larger than the cache, OPT is the unreachable lower bound, and pseudo-LRU approximates LRU cheaply.",
+          "Write-back with write-allocate keeps repeated writes on chip; write-through sends every store to the next level, which a write buffer can absorb only up to memory's sustained rate.",
+          "Local miss rate is misses over accesses that reach a level; global miss rate is misses over all CPU accesses. AMAT = hit1 + miss1 x (hit2 + local miss2 x memory), and the best L2 balances hit time against miss rate.",
+          "Snooping protocols broadcast; MESI's Exclusive state saves a bus transaction for private data, and directories scale by contacting only sharers. False sharing makes independent variables in one line ping-pong between cores."
+        ],
+        "es": [
+          "conjuntos = tamaño / (bloque x vías); desplazamiento = log2(bloque), índice = log2(conjuntos), etiqueta = bits de dirección menos ambos. Mantener índice más desplazamiento dentro del desplazamiento de página permite indexar la L1 mientras la TLB traduce.",
+          "Más asociatividad elimina fallos de conflicto; el reemplazo decide qué se queda. LRU es bueno pero patológico en ciclos apenas más grandes que la caché, OPT es la cota inferior inalcanzable y el pseudo-LRU aproxima a LRU a bajo costo.",
+          "La escritura diferida con asignación en escritura mantiene en el chip las escrituras repetidas; la escritura inmediata envía cada store al nivel siguiente, y un búfer de escritura solo puede absorberlo hasta la tasa sostenida de la memoria.",
+          "La tasa de fallo local es fallos sobre accesos que llegan a un nivel; la global es fallos sobre todos los accesos de la CPU. AMAT = acierto1 + fallo1 x (acierto2 + fallo local2 x memoria), y la mejor L2 equilibra tiempo de acierto y tasa de fallos.",
+          "Los protocolos de fisgoneo difunden; el estado Exclusivo de MESI ahorra una transacción de bus en datos privados, y los directorios escalan contactando solo a quienes comparten. El falso compartimiento hace que variables independientes de una misma línea reboten entre núcleos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting associativity when computing the index: a 32 KiB, 8-way cache with 64-byte blocks has 64 sets (6 index bits), not 512.",
+          "Assuming LRU is always best. On a cyclic access pattern slightly larger than the cache, LRU misses every time while random keeps some blocks.",
+          "Adding the L2 global miss rate into the AMAT formula where the local rate belongs, which counts the L1 miss rate twice.",
+          "Padding only the first counter. Every per-thread variable written in a hot loop needs its own 64-byte line (for example `alignas(64)` in C++), or the lines still bounce."
+        ],
+        "es": [
+          "Olvidar la asociatividad al calcular el índice: una caché de 32 KiB, 8 vías y bloques de 64 bytes tiene 64 conjuntos (6 bits de índice), no 512.",
+          "Suponer que LRU siempre es lo mejor. En un patrón cíclico apenas más grande que la caché, LRU falla siempre mientras que el reemplazo aleatorio conserva algunos bloques.",
+          "Poner en la fórmula del AMAT la tasa de fallo global de la L2 donde va la local, lo que cuenta dos veces la tasa de fallos de la L1.",
+          "Rellenar solo el primer contador. Cada variable por hilo que se escribe en un ciclo caliente necesita su propia línea de 64 bytes (por ejemplo `alignas(64)` en C++), o las líneas siguen rebotando."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a 48 KiB, 12-way L1 with 64-byte blocks and 48-bit addresses, compute sets, offset, index and tag bits by hand, then check with the `fields` challenge.",
+          "Core: in the replacement example add phase 3, a loop over blocks 0 to 8 repeated four times, and explain why LRU now misses on every access in the fully associative cache while random does not.",
+          "Core: extend the write-policy example with a 'write-back + no-allocate' policy and decide which workload it suits.",
+          "Core: in the main cache lab change L1 to 4-way and rerun all loop orders; which order benefits most and why?",
+          "Stretch: add a simple next-line prefetcher to the two-level example (on an L1 miss to block b, also bring b + 1 into L1) and measure the change in miss rate and in traffic."
+        ],
+        "es": [
+          "Calentamiento: para una L1 de 48 KiB, 12 vías, bloques de 64 bytes y direcciones de 48 bits, calcula a mano los conjuntos y los bits de desplazamiento, índice y etiqueta, y compruébalos con el desafío `fields`.",
+          "Núcleo: en el ejemplo de reemplazo agrega una fase 3, un ciclo sobre los bloques 0 a 8 repetido cuatro veces, y explica por qué ahora LRU falla en cada acceso en la caché totalmente asociativa mientras que el aleatorio no.",
+          "Núcleo: extiende el ejemplo de políticas de escritura con una política 'escritura diferida sin asignación' y decide para qué carga de trabajo conviene.",
+          "Núcleo: en el laboratorio de cachés principal cambia la L1 a 4 vías y vuelve a ejecutar todos los órdenes de ciclo; ¿cuál se beneficia más y por qué?",
+          "Reto: agrega un precargador simple de línea siguiente al ejemplo de dos niveles (ante un fallo de L1 en el bloque b, trae también b + 1 a la L1) y mide el cambio en la tasa de fallos y en el tráfico."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can a 32 KiB, 8-way L1 cache be virtually indexed and physically tagged with 4 KiB pages, while a 64 KiB, 8-way one cannot without extra care?",
+          "In the three-Cs table, the direct-mapped cache has 19 conflict misses and the 4-way cache has none. Where do those 19 misses come from?",
+          "Why did write-through send 6400 bytes to memory for the counters workload while write-back sent only 64?",
+          "In the cache lab, why is the ijk loop order so much worse than ikj, even though both perform exactly the same arithmetic?"
+        ],
+        "es": [
+          "¿Por qué una caché L1 de 32 KiB y 8 vías puede indexarse virtualmente con etiquetas físicas usando páginas de 4 KiB, mientras que una de 64 KiB y 8 vías no puede sin cuidados extra?",
+          "En la tabla de las tres C, la caché de correspondencia directa tiene 19 fallos de conflicto y la de 4 vías ninguno. ¿De dónde salen esos 19 fallos?",
+          "¿Por qué la escritura inmediata envió 6400 bytes a la memoria en la carga de los contadores mientras la diferida envió solo 64?",
+          "En el laboratorio de cachés, ¿por qué el orden ijk es mucho peor que ikj, aunque ambos hacen exactamente la misma aritmética?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Cache Organization and Address Breakdown",
+            "es": "Organización de la caché y desglose de la dirección"
+          },
+          "definition": {
+            "en": "A cache of S bytes with B-byte blocks and W ways has S / (B x W) sets. An address splits into a tag, an index that selects the set (log2 of the number of sets) and a block offset (log2 B). Each line also stores metadata such as the tag, valid and dirty bits, and each set stores replacement state.",
+            "es": "Una caché de S bytes con bloques de B bytes y W vías tiene S / (B x W) conjuntos. Una dirección se divide en una etiqueta, un índice que elige el conjunto (log2 de la cantidad de conjuntos) y un desplazamiento dentro del bloque (log2 B). Cada línea guarda además metadatos como la etiqueta y los bits de válido y sucio, y cada conjunto guarda el estado de reemplazo."
+          }
+        },
+        {
+          "term": {
+            "en": "Associativity, Replacement and the Three Cs",
+            "es": "Asociatividad, reemplazo y las tres C"
+          },
+          "definition": {
+            "en": "Associativity is the number of lines a block may occupy within its set. When a set is full, a replacement policy (LRU, FIFO, random, tree pseudo-LRU) picks the victim; Belady's OPT, which evicts the block used furthest in the future, is the theoretical best. Misses are compulsory (first touch), capacity (the working set does not fit) or conflict (too many blocks map to one set).",
+            "es": "La asociatividad es la cantidad de líneas que puede ocupar un bloque dentro de su conjunto. Cuando un conjunto está lleno, una política de reemplazo (LRU, FIFO, aleatoria, pseudo-LRU en árbol) elige la víctima; el OPT de Belady, que desaloja el bloque que se usará más lejos en el futuro, es el óptimo teórico. Los fallos son obligatorios (primer acceso), de capacidad (el conjunto de trabajo no cabe) o de conflicto (demasiados bloques caen en un mismo conjunto)."
+          }
+        },
+        {
+          "term": {
+            "en": "Write Policies and Write Buffers",
+            "es": "Políticas de escritura y búferes de escritura"
+          },
+          "definition": {
+            "en": "On a write hit, write-through updates the next level immediately while write-back only marks the line dirty and writes it when evicted. On a write miss, write-allocate fetches the block into the cache and no-write-allocate sends the write around it. A write buffer queues outgoing writes so the processor continues unless the buffer is full.",
+            "es": "Ante un acierto de escritura, la escritura inmediata actualiza enseguida el nivel siguiente, mientras que la diferida solo marca la línea como sucia y la escribe al desalojarla. Ante un fallo de escritura, la asignación en escritura trae el bloque a la caché y la no asignación envía la escritura por fuera de ella. Un búfer de escritura encola las escrituras salientes para que el procesador siga adelante salvo que el búfer esté lleno."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Level Caches and AMAT",
+            "es": "Cachés multinivel y AMAT"
+          },
+          "definition": {
+            "en": "A hierarchy places small, fast caches in front of larger, slower ones. The local miss rate of a level is its misses divided by the accesses that reach it; the global miss rate divides by all processor accesses. Average memory access time is AMAT = hit time L1 + miss rate L1 x (hit time L2 + local miss rate L2 x memory time). Inclusive hierarchies keep copies of upper levels; exclusive ones do not.",
+            "es": "Una jerarquía pone cachés pequeñas y rápidas delante de otras más grandes y lentas. La tasa de fallo local de un nivel es su cantidad de fallos dividida por los accesos que le llegan; la tasa global divide por todos los accesos del procesador. El tiempo medio de acceso a memoria es AMAT = tiempo de acierto L1 + tasa de fallo L1 x (tiempo de acierto L2 + tasa de fallo local L2 x tiempo de memoria). Las jerarquías inclusivas guardan copias de los niveles superiores; las exclusivas no."
+          }
+        },
+        {
+          "term": {
+            "en": "Coherence: MSI, MESI and False Sharing",
+            "es": "Coherencia: MSI, MESI y falso compartimiento"
+          },
+          "definition": {
+            "en": "A coherence protocol keeps private caches consistent. In MSI each line is Modified, Shared or Invalid; MESI adds Exclusive (the only clean copy), so a later write needs no bus transaction. Snooping caches watch a shared bus; directory protocols track sharers per line and send invalidations only to them. False sharing is coherence traffic caused by different data in the same line.",
+            "es": "Un protocolo de coherencia mantiene consistentes las cachés privadas. En MSI cada línea está Modificada, Compartida o Inválida; MESI agrega Exclusiva (la única copia limpia), así que una escritura posterior no necesita transacción de bus. Las cachés con fisgoneo observan un bus compartido; los protocolos de directorio registran quién comparte cada línea y envían invalidaciones solo a ellos. El falso compartimiento es tráfico de coherencia causado por datos distintos en la misma línea."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ulrich Drepper: What Every Programmer Should Know About Memory",
+            "es": "Ulrich Drepper: What Every Programmer Should Know About Memory (en inglés)"
+          },
+          "url": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf"
+        },
+        {
+          "label": {
+            "en": "CPU cache (Wikipedia): associativity, write policies and inclusion",
+            "es": "Caché de CPU (Wikipedia, en inglés): asociatividad, políticas de escritura e inclusión"
+          },
+          "url": "https://en.wikipedia.org/wiki/CPU_cache"
+        },
+        {
+          "label": {
+            "en": "MESI protocol (Wikipedia): states, transitions and bus messages",
+            "es": "Protocolo MESI (Wikipedia, en inglés): estados, transiciones y mensajes de bus"
+          },
+          "url": "https://en.wikipedia.org/wiki/MESI_protocol"
+        },
+        {
+          "label": {
+            "en": "Igor Ostrovsky: Gallery of Processor Cache Effects",
+            "es": "Igor Ostrovsky: Gallery of Processor Cache Effects (en inglés)"
+          },
+          "url": "https://igoro.com/archive/gallery-of-processor-cache-effects/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A 32 KiB, 8-way cache has 64-byte blocks and 48-bit addresses. How many index and tag bits does it use?",
+            "es": "Una caché de 32 KiB y 8 vías tiene bloques de 64 bytes y direcciones de 48 bits. ¿Cuántos bits de índice y de etiqueta usa?"
+          },
+          "options": {
+            "en": [
+              "9 index bits, 33 tag bits",
+              "6 index bits, 36 tag bits",
+              "8 index bits, 34 tag bits",
+              "6 index bits, 42 tag bits"
+            ],
+            "es": [
+              "9 bits de índice, 33 de etiqueta",
+              "6 bits de índice, 36 de etiqueta",
+              "8 bits de índice, 34 de etiqueta",
+              "6 bits de índice, 42 de etiqueta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "sets = 32768 / (64 x 8) = 64, so the index is 6 bits; the offset is log2(64) = 6 bits; the tag is 48 - 6 - 6 = 36 bits. Forgetting the ways gives 512 sets and 9 index bits.",
+            "es": "conjuntos = 32768 / (64 x 8) = 64, así que el índice tiene 6 bits; el desplazamiento es log2(64) = 6 bits; la etiqueta es 48 - 6 - 6 = 36 bits. Olvidar las vías da 512 conjuntos y 9 bits de índice."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do many CPUs grow L1 capacity by adding ways (32 KiB 8-way, 48 KiB 12-way) rather than sets?",
+            "es": "¿Por qué muchas CPU agrandan la L1 agregando vías (32 KiB con 8 vías, 48 KiB con 12) en lugar de conjuntos?"
+          },
+          "options": {
+            "en": [
+              "More ways always lower the hit time",
+              "To keep index plus offset within the 4 KiB page offset, so the cache can be indexed in parallel with TLB translation",
+              "Because sets cannot be a power of two",
+              "To reduce compulsory misses"
+            ],
+            "es": [
+              "Más vías siempre bajan el tiempo de acierto",
+              "Para mantener índice más desplazamiento dentro de los 4 KiB del desplazamiento de página, y así indexar la caché en paralelo con la traducción de la TLB",
+              "Porque los conjuntos no pueden ser potencia de dos",
+              "Para reducir los fallos obligatorios"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With 64 sets of 64-byte blocks, set selection uses only the 12 untranslated bits. Adding sets would need a bit from the page number and create possible synonyms in a VIPT cache.",
+            "es": "Con 64 conjuntos de bloques de 64 bytes, la elección del conjunto usa solo los 12 bits que no se traducen. Agregar conjuntos necesitaría un bit del número de página y crearía posibles sinónimos en una caché VIPT."
+          }
+        },
+        {
+          "question": {
+            "en": "A program loops over 9 blocks again and again in a fully associative cache that holds 8. What happens with LRU replacement?",
+            "es": "Un programa recorre una y otra vez 9 bloques en una caché totalmente asociativa que guarda 8. ¿Qué pasa con el reemplazo LRU?"
+          },
+          "options": {
+            "en": [
+              "It hits 8 of every 9 accesses",
+              "It misses on every access: each block is evicted just before it is needed again",
+              "It behaves exactly like OPT",
+              "Only the first pass misses"
+            ],
+            "es": [
+              "Acierta 8 de cada 9 accesos",
+              "Falla en cada acceso: cada bloque se desaloja justo antes de volver a necesitarse",
+              "Se comporta exactamente como OPT",
+              "Solo falla la primera pasada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "LRU always evicts the block that will be used soonest in a cyclic pattern. Random or OPT keep several blocks resident; this pathology is why some caches mix in random or adaptive policies.",
+            "es": "En un patrón cíclico LRU siempre desaloja el bloque que se usará más pronto. El aleatorio o el OPT mantienen varios bloques residentes; esta patología es la razón por la que algunas cachés mezclan políticas aleatorias o adaptativas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which kind of miss disappears when a cache is made fully associative while keeping its size?",
+            "es": "¿Qué tipo de fallo desaparece cuando una caché se vuelve totalmente asociativa sin cambiar su tamaño?"
+          },
+          "options": {
+            "en": [
+              "Compulsory misses",
+              "Capacity misses",
+              "Conflict misses",
+              "Coherence misses"
+            ],
+            "es": [
+              "Los fallos obligatorios",
+              "Los fallos de capacidad",
+              "Los fallos de conflicto",
+              "Los fallos de coherencia"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Conflict misses are defined as the misses a fully associative cache of the same size would not have. Compulsory misses need a first touch, and capacity misses remain because the data still does not fit.",
+            "es": "Los fallos de conflicto se definen como los fallos que no tendría una caché totalmente asociativa del mismo tamaño. Los obligatorios necesitan un primer acceso, y los de capacidad siguen porque los datos igual no caben."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is write-back usually paired with write-allocate?",
+            "es": "¿Por qué la escritura diferida suele combinarse con la asignación en escritura?"
+          },
+          "options": {
+            "en": [
+              "Write-back cannot work otherwise",
+              "Allocating the block on a write miss lets later writes and reads to it hit in the cache and be combined into one write-back",
+              "It reduces compulsory misses to zero",
+              "It removes the need for a dirty bit"
+            ],
+            "es": [
+              "La escritura diferida no funciona de otro modo",
+              "Asignar el bloque ante un fallo de escritura hace que las escrituras y lecturas posteriores acierten en la caché y se combinen en una sola escritura diferida",
+              "Reduce a cero los fallos obligatorios",
+              "Elimina la necesidad del bit de sucio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Data written once is often written or read again soon. Bringing the block in turns those accesses into hits, and the dirty block goes to memory once. Streaming writes that are never reused are the exception, where no-allocate saves the useless fetch.",
+            "es": "Los datos que se escriben una vez suelen volver a escribirse o leerse pronto. Traer el bloque convierte esos accesos en aciertos, y el bloque sucio va a memoria una sola vez. Las escrituras en flujo que nunca se reutilizan son la excepción, donde la no asignación ahorra la lectura inútil."
+          }
+        },
+        {
+          "question": {
+            "en": "L1 misses 5% of accesses. Of the accesses that reach L2, 40% miss. What is the L2 global miss rate?",
+            "es": "La L1 falla en el 5% de los accesos. De los accesos que llegan a la L2, el 40% falla. ¿Cuál es la tasa de fallo global de la L2?"
+          },
+          "options": {
+            "en": [
+              "40%",
+              "45%",
+              "2%",
+              "8%"
+            ],
+            "es": [
+              "40%",
+              "45%",
+              "2%",
+              "8%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Global = L1 miss rate x L2 local miss rate = 0.05 x 0.40 = 0.02: only 2% of all CPU accesses go to memory, even though the L2 looks bad on its own.",
+            "es": "Global = tasa de fallo de L1 x tasa de fallo local de L2 = 0.05 x 0.40 = 0.02: solo el 2% de todos los accesos de la CPU van a memoria, aunque la L2 por sí sola parezca mala."
+          }
+        },
+        {
+          "question": {
+            "en": "With hit times of 1 cycle (L1) and 10 cycles (L2), memory at 100 cycles, an L1 miss rate of 5% and an L2 local miss rate of 40%, what is the AMAT?",
+            "es": "Con tiempos de acierto de 1 ciclo (L1) y 10 ciclos (L2), memoria a 100 ciclos, una tasa de fallo de L1 del 5% y una tasa de fallo local de L2 del 40%, ¿cuál es el AMAT?"
+          },
+          "options": {
+            "en": [
+              "3.5 cycles",
+              "6.0 cycles",
+              "2.5 cycles",
+              "41 cycles"
+            ],
+            "es": [
+              "3.5 ciclos",
+              "6.0 ciclos",
+              "2.5 ciclos",
+              "41 ciclos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "AMAT = 1 + 0.05 x (10 + 0.40 x 100) = 1 + 0.05 x 50 = 3.5 cycles. Without the L2 it would be 1 + 0.05 x 100 = 6 cycles.",
+            "es": "AMAT = 1 + 0.05 x (10 + 0.40 x 100) = 1 + 0.05 x 50 = 3.5 ciclos. Sin la L2 sería 1 + 0.05 x 100 = 6 ciclos."
+          }
+        },
+        {
+          "question": {
+            "en": "A core reads a line no other cache holds and then writes it. How many bus transactions does that take under MSI and under MESI?",
+            "es": "Un núcleo lee una línea que ninguna otra caché tiene y luego la escribe. ¿Cuántas transacciones de bus cuesta con MSI y con MESI?"
+          },
+          "options": {
+            "en": [
+              "1 and 1",
+              "2 and 1",
+              "1 and 2",
+              "2 and 2"
+            ],
+            "es": [
+              "1 y 1",
+              "2 y 1",
+              "1 y 2",
+              "2 y 2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "MSI loads the line as Shared (BusRd) and must then send a BusUpgr to write. MESI loads it as Exclusive because nobody else has it, and the write changes E to M silently. That halved the traffic for private data in the example.",
+            "es": "MSI carga la línea como Compartida (BusRd) y después debe enviar un BusUpgr para escribir. MESI la carga como Exclusiva porque nadie más la tiene, y la escritura pasa de E a M en silencio. Eso redujo a la mitad el tráfico de los datos privados en el ejemplo."
+          }
+        }
+      ]
+    },
+    "arch-parallel-gpus": {
+      "minutes": 130,
+      "prerequisites": [
+        "arch-cache-design"
+      ],
+      "whyItMatters": {
+        "en": "Single-thread performance now grows slowly, so almost every gain comes from parallel hardware: more cores, wider vector units and GPUs with tens of thousands of threads. Each one breaks an assumption sequential programmers rely on. Multicore memory is not sequentially consistent, so a flag-based handoff that works on x86 can fail on an ARM phone. Vector units and GPUs only pay off when data is laid out for them: one uncoalesced access pattern can waste 97% of the memory bandwidth, and one divergent branch can halve a warp's throughput. Scaling laws and the roofline tell you, before writing any code, whether a kernel is limited by the serial fraction, by compute or by memory bandwidth. The capstone ties the whole course together: a CPI stack is how architects decide which mechanism to improve next, and the pipelined CPU you run at the end uses the ISA, datapath, hazards, prediction and caches from every earlier module.",
+        "es": "El rendimiento de un solo hilo ahora crece lentamente, así que casi toda mejora viene del hardware paralelo: más núcleos, unidades vectoriales más anchas y GPU con decenas de miles de hilos. Cada uno rompe un supuesto en el que confían quienes programan de forma secuencial. La memoria multinúcleo no es secuencialmente consistente, así que un traspaso con banderas que funciona en x86 puede fallar en un teléfono ARM. Las unidades vectoriales y las GPU solo rinden cuando los datos están organizados para ellas: un patrón de acceso no coalescido puede desperdiciar el 97% del ancho de banda de memoria, y un salto divergente puede reducir a la mitad el rendimiento de un warp. Las leyes de escalado y el roofline te dicen, antes de escribir código, si un kernel está limitado por la fracción serial, por el cómputo o por el ancho de banda de memoria. El proyecto final une todo el curso: una pila de CPI es la forma en que los arquitectos deciden qué mecanismo mejorar después, y la CPU segmentada que ejecutas al final usa el ISA, la ruta de datos, los riesgos, la predicción y las cachés de todos los módulos anteriores."
+      },
+      "objectives": {
+        "en": [
+          "Enumerate the outcomes of litmus tests under SC, TSO and PSO and place fences where they are needed.",
+          "Strip-mine a loop for a maximum vector length, use masks for conditionals and estimate the effect of lanes and chaining.",
+          "Measure SIMT efficiency under divergence, count coalesced memory transactions and compute GPU occupancy and the warps needed to hide latency.",
+          "Apply Amdahl, Gustafson and Hill-Marty models and place kernels on a roofline as memory-bound or compute-bound.",
+          "Build a CPI stack, find the best pipeline depth, and verify a cycle-accurate pipelined CPU against a reference interpreter."
+        ],
+        "es": [
+          "Enumerar los resultados de pruebas litmus bajo SC, TSO y PSO y poner barreras donde hacen falta.",
+          "Aplicar strip mining a un ciclo según una longitud vectorial máxima, usar máscaras para los condicionales y estimar el efecto de los carriles y del encadenamiento.",
+          "Medir la eficiencia SIMT con divergencia, contar transacciones de memoria coalescidas y calcular la ocupación de una GPU y los warps necesarios para ocultar la latencia.",
+          "Aplicar los modelos de Amdahl, Gustafson y Hill-Marty y ubicar kernels en un roofline como limitados por memoria o por cómputo.",
+          "Armar una pila de CPI, encontrar la mejor profundidad de pipeline y verificar una CPU segmentada con precisión de ciclo contra un intérprete de referencia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Cache coherence and MESI (Cache Design in Depth)",
+          "Pipelines, forwarding and branch prediction (Pipelining in Depth)",
+          "Python recursion, sets and lists"
+        ],
+        "es": [
+          "Coherencia de caché y MESI (Diseño de cachés a fondo)",
+          "Pipelines, adelantamiento y predicción de saltos (Segmentación a fondo)",
+          "Recursión, conjuntos y listas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Coherence orders writes to one address; consistency orders accesses to different addresses. x86-TSO lets a load pass an older store (store buffering), weaker models also reorder stores, and fences or acquire/release operations restore the order a program needs.",
+          "Vector instructions amortize fetch and decode over many elements: strip mining handles any length, masks handle conditionals, more lanes shorten each instruction and chaining overlaps dependent ones.",
+          "A GPU runs warps in SIMT fashion: divergent branches serialize paths with lanes masked off, uncoalesced accesses multiply memory transactions, and occupancy (limited by registers, shared memory and warps) decides how much latency can be hidden.",
+          "Amdahl caps fixed-size speedup at 1 / serial fraction, Gustafson describes problems that grow with the machine, Hill and Marty show asymmetric chips win, and the roofline says a kernel below the ridge point is limited by memory bandwidth, not compute.",
+          "time = instructions x CPI x cycle time ties everything together: a CPI stack shows which mechanism costs the most, and the best pipeline depth balances clock speed against branch and load-use penalties."
+        ],
+        "es": [
+          "La coherencia ordena las escrituras a una misma dirección; la consistencia ordena los accesos a direcciones distintas. x86-TSO deja que una carga pase a un store anterior (búfer de stores), los modelos más débiles también reordenan stores, y las barreras o las operaciones acquire/release restauran el orden que necesita el programa.",
+          "Las instrucciones vectoriales reparten la búsqueda y la decodificación entre muchos elementos: el strip mining maneja cualquier longitud, las máscaras manejan los condicionales, más carriles acortan cada instrucción y el encadenamiento superpone las dependientes.",
+          "Una GPU ejecuta warps al estilo SIMT: los saltos divergentes serializan los caminos con carriles enmascarados, los accesos no coalescidos multiplican las transacciones de memoria y la ocupación (limitada por registros, memoria compartida y warps) decide cuánta latencia se puede ocultar.",
+          "Amdahl limita la aceleración de tamaño fijo a 1 / fracción serial, Gustafson describe problemas que crecen con la máquina, Hill y Marty muestran que ganan los chips asimétricos, y el roofline dice que un kernel por debajo del punto de quiebre está limitado por el ancho de banda de memoria, no por el cómputo.",
+          "tiempo = instrucciones x CPI x tiempo de ciclo une todo: una pila de CPI muestra qué mecanismo cuesta más, y la mejor profundidad de pipeline equilibra la velocidad del reloj con las penalizaciones de saltos y de carga-uso."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming cache coherence implies sequential consistency. Coherent caches still allow a load to pass an older store to another address; use the language's atomics with the right ordering.",
+          "Testing lock-free code only on x86. TSO hides reorderings that ARM and RISC-V allow, so the message-passing bug appears only on other hardware.",
+          "Organizing GPU data as an array of structs and indexing it by thread, which turns one 128-byte transaction into many. Lay out data so consecutive threads read consecutive addresses.",
+          "Optimizing the arithmetic of a memory-bound kernel. Below the roofline's ridge point only more reuse (tiling, caching) or more bandwidth makes it faster."
+        ],
+        "es": [
+          "Suponer que la coherencia de caché implica consistencia secuencial. Las cachés coherentes igual permiten que una carga pase a un store anterior a otra dirección; usa las operaciones atómicas del lenguaje con el ordenamiento correcto.",
+          "Probar código sin candados solo en x86. TSO oculta reordenamientos que ARM y RISC-V permiten, así que el error de paso de mensajes aparece solo en otro hardware.",
+          "Organizar los datos de una GPU como arreglo de estructuras e indexarlo por hilo, lo que convierte una transacción de 128 bytes en muchas. Organiza los datos para que hilos consecutivos lean direcciones consecutivas.",
+          "Optimizar la aritmética de un kernel limitado por memoria. Por debajo del punto de quiebre del roofline solo lo aceleran más reutilización (particionado en bloques, caché) o más ancho de banda."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: list by hand the four possible outcomes of the store-buffering test and mark which ones SC and TSO allow, then check them with the `sc_results` challenge.",
+          "Core: add the 'load buffering' litmus test (each thread loads one variable, then stores 1 to the other) to the consistency explorer and explain why no model in it allows r1 = r2 = 1.",
+          "Core: in the GPU example, rewrite the kernel so the even/odd test happens per warp instead of per thread (for example `if (tid / 32) % 2 == 0`) and recompute the SIMD efficiency.",
+          "Core: put the kernels of the roofline example on a machine with HBM (1000 GB/s, same peak) and say which ones change from memory-bound to compute-bound.",
+          "Stretch: extend the capstone CPU with a `mul` instruction that takes 3 cycles in a pipelined multiplier, and make the hazard unit stall the instruction that needs its result."
+        ],
+        "es": [
+          "Calentamiento: enumera a mano los cuatro resultados posibles de la prueba de búfer de stores y marca cuáles permiten SC y TSO, y compruébalos con el desafío `sc_results`.",
+          "Núcleo: agrega al explorador de consistencia la prueba litmus 'load buffering' (cada hilo carga una variable y luego guarda 1 en la otra) y explica por qué ningún modelo del explorador permite r1 = r2 = 1.",
+          "Núcleo: en el ejemplo de GPU, reescribe el kernel para que la prueba par/impar se haga por warp en lugar de por hilo (por ejemplo `if (tid / 32) % 2 == 0`) y recalcula la eficiencia SIMD.",
+          "Núcleo: pon los kernels del ejemplo del roofline en una máquina con HBM (1000 GB/s, mismo pico) y di cuáles pasan de estar limitados por memoria a estarlo por cómputo.",
+          "Reto: extiende la CPU del proyecto final con una instrucción `mul` que tarde 3 ciclos en un multiplicador segmentado, y haz que la unidad de riesgos detenga a la instrucción que necesita su resultado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the store-buffering test, how can both loads return 0 on x86 when each thread stores before it loads?",
+          "In the vector example, why do 64 elements take 203 cycles with one lane and chaining but 289 without chaining?",
+          "Why does the column-walk access pattern `a[32 * tid]` move 4096 bytes for 128 useful bytes, and how would you fix it?",
+          "In the capstone, adding forwarding cut the cycles from 352 to 265. Which stalls did it remove, and which ones are left?"
+        ],
+        "es": [
+          "En la prueba de búfer de stores, ¿cómo pueden ambas cargas devolver 0 en x86 si cada hilo hace su store antes de su carga?",
+          "En el ejemplo vectorial, ¿por qué 64 elementos tardan 203 ciclos con un carril y encadenamiento, pero 289 sin encadenamiento?",
+          "¿Por qué el patrón de acceso por columnas `a[32 * tid]` mueve 4096 bytes para 128 bytes útiles, y cómo lo arreglarías?",
+          "En el proyecto final, agregar adelantamiento bajó los ciclos de 352 a 265. ¿Qué paradas eliminó y cuáles quedan?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Memory Consistency Models",
+            "es": "Modelos de consistencia de memoria"
+          },
+          "definition": {
+            "en": "A memory consistency model defines which orders of loads and stores to different addresses other cores may observe. Sequential consistency requires one global interleaving that respects every program's order. x86 uses total store order (TSO), where a load may complete before an older store; ARM and RISC-V are weaker and also reorder stores and loads, so programs use fences or acquire/release atomics.",
+            "es": "Un modelo de consistencia de memoria define qué órdenes de cargas y stores a direcciones distintas pueden observar los demás núcleos. La consistencia secuencial exige una única intercalación global que respete el orden de cada programa. x86 usa orden total de stores (TSO), en el que una carga puede terminar antes que un store anterior; ARM y RISC-V son más débiles y también reordenan stores y cargas, así que los programas usan barreras u operaciones atómicas acquire/release."
+          }
+        },
+        {
+          "term": {
+            "en": "SIMD and Vector Processors",
+            "es": "SIMD y procesadores vectoriales"
+          },
+          "definition": {
+            "en": "A vector processor operates on vector registers whose length is set at run time up to a maximum vector length (MVL). Loops longer than MVL are strip-mined; conditionals use mask registers; multiple lanes process several elements per cycle; and chaining lets a dependent vector instruction start as soon as the first result element is ready. SIMD extensions such as AVX use fixed-width registers.",
+            "es": "Un procesador vectorial opera sobre registros vectoriales cuya longitud se fija en tiempo de ejecución hasta una longitud vectorial máxima (MVL). Los ciclos más largos que la MVL se dividen con strip mining; los condicionales usan registros de máscara; varios carriles procesan varios elementos por ciclo; y el encadenamiento permite que una instrucción vectorial dependiente empiece apenas está listo el primer elemento del resultado. Las extensiones SIMD como AVX usan registros de ancho fijo."
+          }
+        },
+        {
+          "term": {
+            "en": "GPU Architecture and SIMT",
+            "es": "Arquitectura de GPU y SIMT"
+          },
+          "definition": {
+            "en": "A GPU contains streaming multiprocessors that run many warps (groups of 32 threads) sharing one instruction stream: single instruction, multiple threads (SIMT). Divergent branches execute each path with inactive lanes masked. Memory accesses of a warp are coalesced into as few 128-byte transactions as possible, and the scheduler hides latency by switching among resident warps, whose number (occupancy) is limited by registers, shared memory and hardware slots.",
+            "es": "Una GPU contiene multiprocesadores de flujo que ejecutan muchos warps (grupos de 32 hilos) que comparten un único flujo de instrucciones: una instrucción, múltiples hilos (SIMT). Los saltos divergentes ejecutan cada camino con los carriles inactivos enmascarados. Los accesos a memoria de un warp se coalescen en la menor cantidad posible de transacciones de 128 bytes, y el planificador oculta la latencia alternando entre los warps residentes, cuya cantidad (ocupación) la limitan los registros, la memoria compartida y las ranuras de hardware."
+          }
+        },
+        {
+          "term": {
+            "en": "Scaling Laws and the Roofline",
+            "es": "Leyes de escalado y el roofline"
+          },
+          "definition": {
+            "en": "Amdahl's law gives the speedup of a fixed workload, 1 / ((1 - p) + p / n); Gustafson's law gives the scaled speedup (1 - p) + p n when the problem grows with n processors. Hill and Marty extend Amdahl to chips built from cores of different sizes. The roofline model bounds attainable performance by min(peak FLOP/s, arithmetic intensity x memory bandwidth).",
+            "es": "La ley de Amdahl da la aceleración de una carga fija, 1 / ((1 - p) + p / n); la ley de Gustafson da la aceleración escalada (1 - p) + p n cuando el problema crece con n procesadores. Hill y Marty extienden Amdahl a chips construidos con núcleos de distintos tamaños. El modelo roofline acota el rendimiento alcanzable por min(FLOP/s pico, intensidad aritmética x ancho de banda de memoria)."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: CPI Stacks and Design Trade-offs",
+            "es": "Proyecto final: pilas de CPI y compromisos de diseño"
+          },
+          "definition": {
+            "en": "A CPI stack splits cycles per instruction into a base of 1 plus the stall cycles each mechanism adds (load-use, branch mispredictions, instruction and data cache misses). Combined with the clock period, it predicts execution time, shows which component to attack first, and explains design trade-offs such as the optimal pipeline depth, where a faster clock is offset by larger penalties.",
+            "es": "Una pila de CPI divide los ciclos por instrucción en una base de 1 más los ciclos de parada que agrega cada mecanismo (carga-uso, fallos de predicción de saltos, fallos de las cachés de instrucciones y de datos). Combinada con el período de reloj, predice el tiempo de ejecución, muestra qué componente atacar primero y explica compromisos de diseño como la profundidad óptima del pipeline, donde un reloj más rápido se compensa con penalizaciones más grandes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Sewell et al.: x86-TSO, a rigorous and usable programmer's model (CACM)",
+            "es": "Sewell y otros: x86-TSO, un modelo riguroso y usable para programadores (CACM, en inglés)"
+          },
+          "url": "https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf"
+        },
+        {
+          "label": {
+            "en": "NVIDIA CUDA Programming Guide: SIMT architecture and memory coalescing",
+            "es": "Guía de programación CUDA de NVIDIA: arquitectura SIMT y accesos coalescidos (en inglés)"
+          },
+          "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/"
+        },
+        {
+          "label": {
+            "en": "Hill and Marty: Amdahl's Law in the Multicore Era",
+            "es": "Hill y Marty: Amdahl's Law in the Multicore Era (en inglés)"
+          },
+          "url": "https://research.cs.wisc.edu/multifacet/papers/ieeecomputer08_amdahl_multicore.pdf"
+        },
+        {
+          "label": {
+            "en": "Roofline model (Wikipedia): arithmetic intensity, ridge point and ceilings",
+            "es": "Modelo roofline (Wikipedia, en inglés): intensidad aritmética, punto de quiebre y techos"
+          },
+          "url": "https://en.wikipedia.org/wiki/Roofline_model"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Thread 0 runs `x = 1; r1 = y` and thread 1 runs `y = 1; r2 = x`, with x = y = 0 at the start. Which outcome is possible on x86 but impossible under sequential consistency?",
+            "es": "El hilo 0 ejecuta `x = 1; r1 = y` y el hilo 1 ejecuta `y = 1; r2 = x`, con x = y = 0 al inicio. ¿Qué resultado es posible en x86 pero imposible con consistencia secuencial?"
+          },
+          "options": {
+            "en": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 0",
+              "r1 = 1, r2 = 0",
+              "r1 = 0, r2 = 1"
+            ],
+            "es": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 0",
+              "r1 = 1, r2 = 0",
+              "r1 = 0, r2 = 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under SC, whichever store happens first is seen by the other thread's later load, so at least one register is 1. Under TSO both stores can wait in store buffers while both loads read the old zeros.",
+            "es": "Con SC, el store que ocurra primero lo ve la carga posterior del otro hilo, así que al menos un registro vale 1. Con TSO ambos stores pueden esperar en los búferes mientras ambas cargas leen los ceros viejos."
+          }
+        },
+        {
+          "question": {
+            "en": "A producer writes `data = 42` and then `flag = 1`; a consumer waits for `flag == 1` and then reads `data`. On ARM, what makes this safe?",
+            "es": "Un productor escribe `data = 42` y luego `flag = 1`; un consumidor espera `flag == 1` y luego lee `data`. En ARM, ¿qué lo hace seguro?"
+          },
+          "options": {
+            "en": [
+              "Nothing is needed; caches are coherent",
+              "A release store of flag and an acquire load of it (or fences on both sides)",
+              "Making data volatile in C",
+              "Running both threads on the same core"
+            ],
+            "es": [
+              "No hace falta nada; las cachés son coherentes",
+              "Un store con release de flag y una carga con acquire de flag (o barreras de ambos lados)",
+              "Declarar data como volatile en C",
+              "Ejecutar ambos hilos en el mismo núcleo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ARM may reorder the two stores and the two loads. Release keeps earlier writes before the flag store; acquire keeps later reads after the flag load. Coherence alone only orders accesses to one address, and volatile does not add hardware ordering.",
+            "es": "ARM puede reordenar los dos stores y las dos cargas. Release mantiene las escrituras anteriores antes del store de la bandera; acquire mantiene las lecturas posteriores después de la carga de la bandera. La coherencia sola ordena solo accesos a una dirección, y volatile no agrega orden en el hardware."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop of 100 elements runs on a vector machine with a maximum vector length of 32. How many strips does strip mining produce, and how long is the last one?",
+            "es": "Un ciclo de 100 elementos se ejecuta en una máquina vectorial con longitud vectorial máxima de 32. ¿Cuántos tramos produce el strip mining y qué longitud tiene el último?"
+          },
+          "options": {
+            "en": [
+              "3 strips, the last of 32",
+              "4 strips, the last of 4",
+              "4 strips, all of 25",
+              "100 strips of 1"
+            ],
+            "es": [
+              "3 tramos, el último de 32",
+              "4 tramos, el último de 4",
+              "4 tramos, todos de 25",
+              "100 tramos de 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each pass sets vl = min(remaining, 32): 32, 32, 32 and then 4. RISC-V `vsetvli` does exactly this, so the same binary works for any vector length the hardware has.",
+            "es": "Cada pasada fija vl = min(restantes, 32): 32, 32, 32 y luego 4. `vsetvli` de RISC-V hace exactamente esto, así que el mismo binario funciona con cualquier longitud vectorial que tenga el hardware."
+          }
+        },
+        {
+          "question": {
+            "en": "What does chaining do in a vector processor?",
+            "es": "¿Qué hace el encadenamiento en un procesador vectorial?"
+          },
+          "options": {
+            "en": [
+              "It links vector registers into one longer register",
+              "It lets a dependent vector instruction start as soon as the first element of its input is produced",
+              "It runs scalar and vector code on the same unit",
+              "It removes the need for masks"
+            ],
+            "es": [
+              "Une registros vectoriales en uno más largo",
+              "Permite que una instrucción vectorial dependiente empiece apenas se produce el primer elemento de su entrada",
+              "Ejecuta código escalar y vectorial en la misma unidad",
+              "Elimina la necesidad de máscaras"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Chaining is forwarding for vectors: elements flow from one functional unit into the next, so dependent instructions overlap instead of waiting for whole vectors (203 instead of 289 cycles in the example).",
+            "es": "El encadenamiento es el adelantamiento de los vectores: los elementos fluyen de una unidad funcional a la siguiente, así que las instrucciones dependientes se superponen en lugar de esperar vectores completos (203 en lugar de 289 ciclos en el ejemplo)."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 32-thread warp, half the threads take the `if` side (10 instructions) and half the `else` side (10 instructions). What is the SIMD efficiency of that branch?",
+            "es": "En un warp de 32 hilos, la mitad toma el lado `if` (10 instrucciones) y la otra mitad el lado `else` (10 instrucciones). ¿Cuál es la eficiencia SIMD de ese salto?"
+          },
+          "options": {
+            "en": [
+              "100%",
+              "50%",
+              "25%",
+              "3%"
+            ],
+            "es": [
+              "100%",
+              "50%",
+              "25%",
+              "3%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The warp executes both sides one after the other, 20 instruction slots for 32 lanes, but each lane does useful work in only 10 of them: 50%. Divergence across warps costs nothing; only divergence inside a warp does.",
+            "es": "El warp ejecuta los dos lados uno detrás del otro, 20 ranuras de instrucción para 32 carriles, pero cada carril hace trabajo útil solo en 10 de ellas: 50%. La divergencia entre warps no cuesta nada; solo cuesta la divergencia dentro de un warp."
+          }
+        },
+        {
+          "question": {
+            "en": "Each thread `tid` of a warp loads the 4-byte element `a[32 * tid]`. How many 128-byte memory transactions does the warp need?",
+            "es": "Cada hilo `tid` de un warp carga el elemento de 4 bytes `a[32 * tid]`. ¿Cuántas transacciones de memoria de 128 bytes necesita el warp?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "4",
+              "32"
+            ],
+            "es": [
+              "1",
+              "2",
+              "4",
+              "32"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The addresses are 128 bytes apart, so each falls in its own segment: 32 transactions to deliver 128 useful bytes. `a[tid]` would need one.",
+            "es": "Las direcciones están separadas por 128 bytes, así que cada una cae en su propio segmento: 32 transacciones para entregar 128 bytes útiles. `a[tid]` necesitaría una."
+          }
+        },
+        {
+          "question": {
+            "en": "A kernel does 0.25 FLOP per byte on a chip with a 2000 GFLOP/s peak and 200 GB/s of memory bandwidth. What does the roofline predict?",
+            "es": "Un kernel hace 0.25 FLOP por byte en un chip con un pico de 2000 GFLOP/s y 200 GB/s de ancho de banda de memoria. ¿Qué predice el roofline?"
+          },
+          "options": {
+            "en": [
+              "2000 GFLOP/s, compute-bound",
+              "50 GFLOP/s, memory-bound",
+              "800 GFLOP/s, compute-bound",
+              "500 GFLOP/s, memory-bound"
+            ],
+            "es": [
+              "2000 GFLOP/s, limitado por cómputo",
+              "50 GFLOP/s, limitado por memoria",
+              "800 GFLOP/s, limitado por cómputo",
+              "500 GFLOP/s, limitado por memoria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Attainable = min(2000, 0.25 x 200) = 50 GFLOP/s. The ridge point is 2000 / 200 = 10 FLOP/byte, far to the right, so only more data reuse or bandwidth would help.",
+            "es": "Alcanzable = min(2000, 0.25 x 200) = 50 GFLOP/s. El punto de quiebre está en 2000 / 200 = 10 FLOP/byte, muy a la derecha, así que solo ayudaría más reutilización de datos o más ancho de banda."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does making a pipeline deeper eventually make programs slower even though the clock keeps getting faster?",
+            "es": "¿Por qué hacer un pipeline más profundo termina haciendo más lentos los programas aunque el reloj siga acelerándose?"
+          },
+          "options": {
+            "en": [
+              "Deeper pipelines cannot use caches",
+              "Latch overhead stops the clock from improving much, while branch and load-use penalties keep growing with depth",
+              "The instruction count grows with depth",
+              "Deeper pipelines need more registers"
+            ],
+            "es": [
+              "Los pipelines profundos no pueden usar cachés",
+              "El costo de los latches impide que el reloj mejore mucho, mientras las penalizaciones de saltos y de carga-uso siguen creciendo con la profundidad",
+              "La cantidad de instrucciones crece con la profundidad",
+              "Los pipelines profundos necesitan más registros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Clock period approaches the latch overhead, but the misprediction penalty is roughly the depth and load results arrive later. In the depth sweep, time fell until 20 stages and rose after that.",
+            "es": "El período de reloj se acerca al costo del latch, pero la penalización por fallo de predicción es aproximadamente la profundidad y los resultados de las cargas llegan más tarde. En el barrido de profundidad, el tiempo bajó hasta 20 etapas y subió después."
           }
         }
       ]

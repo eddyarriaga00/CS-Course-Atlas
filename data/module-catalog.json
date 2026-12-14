@@ -260,6 +260,10 @@
   "arch-datapath",
   "arch-memory",
   "arch-performance",
+  "arch-pipelining",
+  "arch-ilp-superscalar",
+  "arch-cache-design",
+  "arch-parallel-gpus",
   "assembly-registers-memory",
   "assembly-control-flow-procedures",
   "assembly-addressing-modes",
@@ -577,6 +581,10 @@
   "arch-datapath": "architecture",
   "arch-memory": "architecture",
   "arch-performance": "architecture",
+  "arch-pipelining": "architecture",
+  "arch-ilp-superscalar": "architecture",
+  "arch-cache-design": "architecture",
+  "arch-parallel-gpus": "architecture",
   "la-vectors": "linear-algebra",
   "la-matrices": "linear-algebra",
   "la-systems": "linear-algebra",
@@ -4204,6 +4212,74 @@
    "es": {
     "title": "Rendimiento y paralelismo",
     "description": "Cómo van los procesadores modernos más allá de una instrucción por ciclo y cómo medir el resultado con honestidad: predicción de saltos con contadores saturados de 1 y 2 bits y el costo de una predicción fallida, paralelismo a nivel de instrucción con emisión superescalar y la idea de la ejecución fuera de orden, procesadores multinúcleo con coherencia de caché MESI y falso compartimiento, instrucciones vectoriales SIMD y warps de GPU con divergencia de saltos, y la medición del rendimiento con benchmarks, medias geométricas y las leyes de Amdahl y Gustafson, todo con modelos deterministas en Python."
+   }
+  },
+  {
+   "id": "arch-pipelining",
+   "title": "Pipelining in Depth: Hazards and Branch Prediction",
+   "description": "Take the five-stage pipeline apart: the pipeline registers that carry each instruction and its control bits, why the clock is set by the slowest stage plus latch overhead, the exact conditions a forwarding unit and a hazard detection unit check, structural hazards from a shared memory port and unpipelined dividers, what each branch strategy (stall, static, 1-bit and 2-bit tables) costs in CPI, and how correlating predictors, gshare, tournaments, branch target buffers and return address stacks keep a deep pipeline fed, all as deterministic Python simulators.",
+   "difficulty": "advanced",
+   "topics": [
+    "Pipeline Registers and Stage Timing",
+    "Forwarding and the Hazard Detection Unit",
+    "Structural Hazards and Multicycle Operations",
+    "Control Hazards and Branch Resolution",
+    "Correlating Predictors and the BTB"
+   ],
+   "es": {
+    "title": "Segmentación a fondo: riesgos y predicción de saltos",
+    "description": "Desarma el pipeline de cinco etapas: los registros de segmentación que llevan cada instrucción con sus bits de control, por qué el reloj lo fija la etapa más lenta más el costo de los latches, las condiciones exactas que revisan la unidad de adelantamiento y la de detección de riesgos, los riesgos estructurales por un puerto de memoria compartido y divisores no segmentados, cuánto cuesta en CPI cada estrategia de saltos (parar, estática, tablas de 1 y 2 bits), y cómo los predictores correlacionados, gshare, los torneos, los búferes de destino de saltos y las pilas de direcciones de retorno mantienen alimentado un pipeline profundo, todo con simuladores deterministas en Python."
+   }
+  },
+  {
+   "id": "arch-ilp-superscalar",
+   "title": "Instruction-Level Parallelism: Out-of-Order and Superscalar",
+   "description": "How a core finds independent work in a sequential program: true and name dependences, static scheduling and loop unrolling, register renaming with an alias table and free list, Tomasulo's algorithm with reservation stations and a common data bus traced cycle by cycle, the reorder buffer that makes speculation and exceptions precise, and superscalar versus VLIW issue, ending with a 2-wide out-of-order core simulator that hides a cache miss, all in deterministic Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Dependences and Static Scheduling",
+    "Register Renaming",
+    "Tomasulo's Algorithm",
+    "The Reorder Buffer and Speculation",
+    "Superscalar and VLIW Issue"
+   ],
+   "es": {
+    "title": "Paralelismo a nivel de instrucción: fuera de orden y superescalar",
+    "description": "Cómo encuentra un núcleo trabajo independiente en un programa secuencial: dependencias verdaderas y de nombre, planificación estática y desenrollado de ciclos, renombrado de registros con una tabla de alias y una lista libre, el algoritmo de Tomasulo con estaciones de reserva y un bus común de datos seguido ciclo a ciclo, el búfer de reordenamiento que hace precisas la especulación y las excepciones, y la emisión superescalar frente a VLIW, para terminar con un simulador de un núcleo fuera de orden de ancho 2 que oculta un fallo de caché, todo en Python determinista."
+   }
+  },
+  {
+   "id": "arch-cache-design",
+   "title": "Cache Design in Depth",
+   "description": "Design caches the way architects do: derive sets, index, tag and metadata overhead from capacity, block size and associativity and see why L1 caches are 32 or 48 KiB with 8 or 12 ways, compare LRU, FIFO, random, tree pseudo-LRU and Belady's optimal replacement and split misses into compulsory, capacity and conflict, measure the memory traffic of write-back, write-through and write-allocate policies and what write buffers hide, compute local and global miss rates and AMAT for multi-level hierarchies, and count the bus traffic of MSI, MESI, directories and false sharing, ending with loop tiling for matrix multiply.",
+   "difficulty": "advanced",
+   "topics": [
+    "Cache Organization and Address Breakdown",
+    "Associativity, Replacement and the Three Cs",
+    "Write Policies and Write Buffers",
+    "Multi-Level Caches and AMAT",
+    "Coherence: MSI, MESI and False Sharing"
+   ],
+   "es": {
+    "title": "Diseño de cachés a fondo",
+    "description": "Diseña cachés como lo hacen los arquitectos: deduce conjuntos, índice, etiqueta y costo de metadatos a partir de la capacidad, el tamaño de bloque y la asociatividad, y entiende por qué las cachés L1 tienen 32 o 48 KiB con 8 o 12 vías; compara los reemplazos LRU, FIFO, aleatorio, pseudo-LRU en árbol y el óptimo de Belady, y separa los fallos en obligatorios, de capacidad y de conflicto; mide el tráfico a memoria de las políticas de escritura diferida, inmediata y con asignación y lo que ocultan los búferes de escritura; calcula tasas de fallo locales y globales y el AMAT de jerarquías de varios niveles; y cuenta el tráfico de bus de MSI, MESI, los directorios y el falso compartimiento, para terminar con el particionado en bloques de la multiplicación de matrices."
+   }
+  },
+  {
+   "id": "arch-parallel-gpus",
+   "title": "Multicore, Vector and GPU Architecture",
+   "description": "Finish the course where performance comes from today: memory consistency models checked by exploring every execution of litmus tests under SC, x86-TSO and weaker ordering, vector processors with strip mining, masks, chaining and lanes, GPU architecture with SIMT divergence, memory coalescing, occupancy and latency hiding, scaling laws from Amdahl and Gustafson to Hill and Marty's multicore model and the roofline, and a capstone that builds CPI stacks, finds the best pipeline depth and runs a real program on a cycle-accurate pipelined RISC-V CPU with forwarding, a BTB and a data cache.",
+   "difficulty": "advanced",
+   "topics": [
+    "Memory Consistency Models",
+    "SIMD and Vector Processors",
+    "GPU Architecture and SIMT",
+    "Scaling Laws and the Roofline",
+    "Capstone: CPI Stacks and Design Trade-offs"
+   ],
+   "es": {
+    "title": "Arquitectura multinúcleo, vectorial y de GPU",
+    "description": "Termina el curso donde hoy nace el rendimiento: modelos de consistencia de memoria verificados explorando todas las ejecuciones de pruebas litmus bajo SC, x86-TSO y ordenamientos más débiles; procesadores vectoriales con strip mining, máscaras, encadenamiento y carriles; arquitectura de GPU con divergencia SIMT, accesos coalescidos, ocupación y ocultamiento de latencia; leyes de escalado desde Amdahl y Gustafson hasta el modelo multinúcleo de Hill y Marty y el roofline; y un proyecto final que arma pilas de CPI, encuentra la profundidad de pipeline óptima y ejecuta un programa real en una CPU RISC-V segmentada con precisión de ciclo, con adelantamiento, un BTB y una caché de datos."
    }
   },
   {
