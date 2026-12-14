@@ -40643,6 +40643,88 @@
      "(0, [])"
     ]
    ]
+  },
+  {
+   "id": "ds-fanout-tail",
+   "title": {
+    "en": "Tail latency under fan-out",
+    "es": "Latencia de cola con abanico de llamadas"
+   },
+   "prompt": {
+    "en": "Each of `n` parallel calls is slow with probability `p`, independently, and the request waits for all of them. Write `slow_fraction(n, p)` that returns the probability that the request is slow, rounded to 4 decimals, and `max_fanout(p, target)` that returns the largest `n` for which that probability stays at or below `target` (use the unrounded value).",
+    "es": "Cada una de `n` llamadas en paralelo es lenta con probabilidad `p`, de forma independiente, y la petición espera a todas. Escribe `slow_fraction(n, p)` que devuelva la probabilidad de que la petición sea lenta, redondeada a 4 decimales, y `max_fanout(p, target)` que devuelva el mayor `n` para el cual esa probabilidad se mantiene en `target` o menos (usa el valor sin redondear)."
+   },
+   "starter": "def slow_fraction(n, p):\n    return round(p, 4)          # TODO: the request waits for ALL calls\n\ndef max_fanout(p, target):\n    return int(target / p)\n",
+   "solution": "def slow_fraction(n, p):\n    return round(1 - (1 - p) ** n, 4)\n\ndef max_fanout(p, target):\n    n = 0\n    while 1 - (1 - p) ** (n + 1) <= target:\n        n += 1\n    return n\n",
+   "hint": {
+    "en": "The request is fast only if every call is fast: `(1 - p)^n`. The complement is the slow fraction; grow `n` while it stays within the target.",
+    "es": "La petición es rápida solo si todas las llamadas lo son: `(1 - p)^n`. El complemento es la fracción lenta; aumenta `n` mientras se mantenga dentro del objetivo."
+   },
+   "tests": [
+    [
+     "slow_fraction(100, 0.01)",
+     "0.634"
+    ],
+    [
+     "slow_fraction(1, 0.01)",
+     "0.01"
+    ],
+    [
+     "slow_fraction(10, 0.05)",
+     "0.4013"
+    ],
+    [
+     "max_fanout(0.01, 0.1)",
+     "10"
+    ],
+    [
+     "max_fanout(0.001, 0.05)",
+     "51"
+    ]
+   ]
+  },
+  {
+   "id": "ds-capped-backoff",
+   "title": {
+    "en": "Capped exponential backoff with full jitter",
+    "es": "Espera exponencial con tope y variación completa"
+   },
+   "prompt": {
+    "en": "Write `backoff_caps(base, cap, attempts)` that returns the list of maximum waits for attempts 0..attempts-1: `min(cap, base * 2**i)`. Then write `full_jitter(base, cap, attempts, seed)` that returns the actual waits, each drawn with `random.Random(seed).randint(0, max_wait)` from ONE generator created once.",
+    "es": "Escribe `backoff_caps(base, cap, attempts)` que devuelva la lista de esperas máximas para los intentos 0..attempts-1: `min(cap, base * 2**i)`. Luego escribe `full_jitter(base, cap, attempts, seed)` que devuelva las esperas reales, cada una tomada con `randint(0, max_wait)` de UN solo generador `random.Random(seed)` creado una vez."
+   },
+   "starter": "import random\n\ndef backoff_caps(base, cap, attempts):\n    # TODO: no cap, so waits grow without bound\n    return [base * 2 ** i for i in range(attempts)]\n\ndef full_jitter(base, cap, attempts, seed):\n    return [random.Random(seed).randint(0, m) for m in backoff_caps(base, cap, attempts)]\n",
+   "solution": "import random\n\ndef backoff_caps(base, cap, attempts):\n    return [min(cap, base * 2 ** i) for i in range(attempts)]\n\ndef full_jitter(base, cap, attempts, seed):\n    rng = random.Random(seed)\n    return [rng.randint(0, m) for m in backoff_caps(base, cap, attempts)]\n",
+   "hint": {
+    "en": "Cap each exponential step with `min`. For jitter, create the generator once outside the loop; re-seeding it for every attempt would give correlated draws.",
+    "es": "Limita cada paso exponencial con `min`. Para la variación, crea el generador una sola vez fuera del bucle; volver a sembrarlo en cada intento daría valores correlacionados."
+   },
+   "tests": [
+    [
+     "backoff_caps(100, 1000, 6)",
+     "[100, 200, 400, 800, 1000, 1000]"
+    ],
+    [
+     "backoff_caps(1, 5, 4)",
+     "[1, 2, 4, 5]"
+    ],
+    [
+     "len(full_jitter(100, 1000, 6, 1))",
+     "6"
+    ],
+    [
+     "all(0 <= w <= m for w, m in zip(full_jitter(100, 1000, 8, 7), backoff_caps(100, 1000, 8)))",
+     "True"
+    ],
+    [
+     "full_jitter(100, 1000, 3, 5) == [r.randint(0, m) for r in [random.Random(5)] for m in (100, 200, 400)]",
+     "True"
+    ],
+    [
+     "len(set(full_jitter(1000, 10000, 6, 3))) > 1",
+     "True"
+    ]
+   ]
   }
  ],
  "ds-replication": [
@@ -40801,6 +40883,76 @@
      "'leader'"
     ]
    ]
+  },
+  {
+   "id": "ds-lww-merge",
+   "title": {
+    "en": "Merge last-writer-wins registers",
+    "es": "Fusiona registros LWW"
+   },
+   "prompt": {
+    "en": "An LWW-register state is a tuple `(timestamp, node_id, value)`. Write `lww_merge(*states)` that returns the winning state: the one with the highest timestamp, ties broken by the higher `node_id`, so that every replica picks the same winner in any merge order.",
+    "es": "El estado de un registro LWW es una tupla `(timestamp, node_id, value)`. Escribe `lww_merge(*states)` que devuelva el estado ganador: el de mayor marca de tiempo, con los empates resueltos por el `node_id` mayor, para que todas las réplicas elijan el mismo ganador en cualquier orden de fusión."
+   },
+   "starter": "def lww_merge(*states):\n    # TODO: ties are won by whichever state comes first\n    best = states[0]\n    for s in states[1:]:\n        if s[0] > best[0]:\n            best = s\n    return best\n",
+   "solution": "def lww_merge(*states):\n    return max(states, key=lambda s: (s[0], s[1]))\n",
+   "hint": {
+    "en": "Compare by the pair `(timestamp, node_id)`. Without the tie-break, two replicas that see the same states in different orders can pick different winners and never converge.",
+    "es": "Compara por el par `(timestamp, node_id)`. Sin el desempate, dos réplicas que ven los mismos estados en distinto orden pueden elegir ganadores distintos y nunca converger."
+   },
+   "tests": [
+    [
+     "lww_merge((5, 'a', 'x'), (7, 'b', 'y'))",
+     "(7, 'b', 'y')"
+    ],
+    [
+     "lww_merge((5, 'a', 'x'), (5, 'b', 'y'))",
+     "(5, 'b', 'y')"
+    ],
+    [
+     "lww_merge((5, 'b', 'y'), (5, 'a', 'x'))",
+     "(5, 'b', 'y')"
+    ],
+    [
+     "lww_merge((1, 'c', 'p'), (3, 'a', 'q'), (3, 'b', 'r'))",
+     "(3, 'b', 'r')"
+    ]
+   ]
+  },
+  {
+   "id": "ds-pick-replica",
+   "title": {
+    "en": "Pick a replica for monotonic reads",
+    "es": "Elige una réplica para lecturas monótonas"
+   },
+   "prompt": {
+    "en": "`replicas` maps replica names to the log position each has applied, and `floor` is the highest position this session has already seen. Write `pick(replicas, floor)` that returns the name of the eligible replica (applied >= floor) with the SMALLEST applied position (to spread load away from the leader), ties broken by name, or `None` if no replica is eligible.",
+    "es": "`replicas` asocia nombres de réplicas con la posición del registro que cada una aplicó, y `floor` es la posición más alta que esta sesión ya vio. Escribe `pick(replicas, floor)` que devuelva el nombre de la réplica elegible (aplicada >= floor) con la MENOR posición aplicada (para alejar la carga del líder), con los empates resueltos por nombre, o `None` si ninguna es elegible."
+   },
+   "starter": "def pick(replicas, floor):\n    # TODO: always picks the most up-to-date replica, i.e. the leader\n    return max(replicas, key=lambda r: replicas[r])\n",
+   "solution": "def pick(replicas, floor):\n    ok = sorted((pos, name) for name, pos in replicas.items() if pos >= floor)\n    return ok[0][1] if ok else None\n",
+   "hint": {
+    "en": "Filter the replicas that have caught up to the session's floor; among them take the least advanced one so that the leader is not the only replica serving reads.",
+    "es": "Filtra las réplicas que llegaron al piso de la sesión; entre ellas toma la menos avanzada para que el líder no sea la única réplica que atiende lecturas."
+   },
+   "tests": [
+    [
+     "pick({'r1': 9, 'r2': 6, 'r3': 2}, 5)",
+     "'r2'"
+    ],
+    [
+     "pick({'r1': 9, 'r2': 6, 'r3': 2}, 7)",
+     "'r1'"
+    ],
+    [
+     "pick({'r1': 9, 'r2': 6}, 10)",
+     "None"
+    ],
+    [
+     "pick({'b': 4, 'a': 4}, 0)",
+     "'a'"
+    ]
+   ]
   }
  ],
  "ds-consensus": [
@@ -40951,6 +41103,84 @@
      "[]"
     ]
    ]
+  },
+  {
+   "id": "ds-raft-grant-vote",
+   "title": {
+    "en": "Should a Raft node grant its vote?",
+    "es": "¿Debe un nodo de Raft conceder su voto?"
+   },
+   "prompt": {
+    "en": "Write `grant_vote(term, voted_for, last_term, last_index, c_term, c_id, c_last_term, c_last_index)`. The node is in `term` and has voted for `voted_for` (or `None`); its last entry is `(last_term, last_index)`. Grant the vote (return `True`) only if `c_term >= term`, the node has not voted for someone else in `c_term` (if `c_term > term` its old vote does not count), and the candidate's `(c_last_term, c_last_index)` is at least `(last_term, last_index)` compared as a pair.",
+    "es": "Escribe `grant_vote(term, voted_for, last_term, last_index, c_term, c_id, c_last_term, c_last_index)`. El nodo está en `term` y votó por `voted_for` (o `None`); su última entrada es `(last_term, last_index)`. Concede el voto (devuelve `True`) solo si `c_term >= term`, el nodo no votó por otro en `c_term` (si `c_term > term` su voto viejo no cuenta), y el `(c_last_term, c_last_index)` del candidato es al menos `(last_term, last_index)` comparados como par."
+   },
+   "starter": "def grant_vote(term, voted_for, last_term, last_index, c_term, c_id, c_last_term, c_last_index):\n    # TODO: ignores the up-to-date check\n    if c_term < term:\n        return False\n    return voted_for in (None, c_id) or c_term > term\n",
+   "solution": "def grant_vote(term, voted_for, last_term, last_index, c_term, c_id, c_last_term, c_last_index):\n    if c_term < term:\n        return False\n    if c_term > term:\n        voted_for = None\n    if voted_for not in (None, c_id):\n        return False\n    return (c_last_term, c_last_index) >= (last_term, last_index)\n",
+   "hint": {
+    "en": "Check the term first; a newer term resets `voted_for`. Then compare logs as tuples: a higher last term wins regardless of length, and with equal last terms the longer log wins.",
+    "es": "Revisa primero el término; un término más nuevo reinicia `voted_for`. Luego compara los registros como tuplas: un último término mayor gana sin importar el largo, y con últimos términos iguales gana el registro más largo."
+   },
+   "tests": [
+    [
+     "grant_vote(4, None, 3, 9, 4, 'n2', 3, 7)",
+     "False"
+    ],
+    [
+     "grant_vote(4, None, 3, 9, 4, 'n2', 4, 2)",
+     "True"
+    ],
+    [
+     "grant_vote(4, 'n3', 3, 9, 4, 'n2', 3, 9)",
+     "False"
+    ],
+    [
+     "grant_vote(4, 'n3', 3, 9, 5, 'n2', 3, 9)",
+     "True"
+    ],
+    [
+     "grant_vote(5, None, 1, 1, 4, 'n2', 9, 9)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "ds-first-conflict",
+   "title": {
+    "en": "Find where a follower diverges",
+    "es": "Encuentra dónde diverge un seguidor"
+   },
+   "prompt": {
+    "en": "Logs are lists of entry terms (index 1 is element 0). Write `first_conflict(leader, follower)` that returns the 1-based index of the first entry where the follower's term differs from the leader's or is missing; if the follower matches the whole leader log, return `len(leader) + 1`. Then write `repaired(leader, follower)` that returns the follower's log after Raft overwrites everything from that index with the leader's entries.",
+    "es": "Los registros son listas de términos de entradas (el índice 1 es el elemento 0). Escribe `first_conflict(leader, follower)` que devuelva el índice (desde 1) de la primera entrada donde el término del seguidor difiere del líder o falta; si el seguidor coincide con todo el registro del líder, devuelve `len(leader) + 1`. Luego escribe `repaired(leader, follower)` que devuelva el registro del seguidor después de que Raft sobrescribe todo desde ese índice con las entradas del líder."
+   },
+   "starter": "def first_conflict(leader, follower):\n    # TODO: only compares lengths\n    return min(len(leader), len(follower)) + 1\n\ndef repaired(leader, follower):\n    return follower + leader[len(follower):]\n",
+   "solution": "def first_conflict(leader, follower):\n    for i, t in enumerate(leader):\n        if i >= len(follower) or follower[i] != t:\n            return i + 1\n    return len(leader) + 1\n\ndef repaired(leader, follower):\n    k = first_conflict(leader, follower)\n    return follower[:k - 1] + leader[k - 1:]\n",
+   "hint": {
+    "en": "Walk both logs from the start until the terms differ or the follower runs out. Raft keeps the matching prefix and replaces the rest, including any extra entries the follower had.",
+    "es": "Recorre ambos registros desde el principio hasta que los términos difieran o el seguidor se acabe. Raft conserva el prefijo que coincide y reemplaza el resto, incluidas las entradas de más que tuviera el seguidor."
+   },
+   "tests": [
+    [
+     "first_conflict([1, 1, 2, 3], [1, 1, 2, 2, 2])",
+     "4"
+    ],
+    [
+     "repaired([1, 1, 2, 3], [1, 1, 2, 2, 2])",
+     "[1, 1, 2, 3]"
+    ],
+    [
+     "first_conflict([1, 2, 2], [1])",
+     "2"
+    ],
+    [
+     "first_conflict([1, 1], [1, 1])",
+     "3"
+    ],
+    [
+     "repaired([1, 2], [1, 1, 1])",
+     "[1, 2]"
+    ]
+   ]
   }
  ],
  "ds-scale": [
@@ -41099,6 +41329,956 @@
     [
      "consume([])",
      "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "ds-rendezvous",
+   "title": {
+    "en": "Rendezvous (highest random weight) hashing",
+    "es": "Hashing de encuentro (mayor peso aleatorio)"
+   },
+   "prompt": {
+    "en": "Write `owner(key, nodes)` for rendezvous hashing: for each node compute the weight `int(hashlib.md5((node + ':' + key).encode()).hexdigest(), 16)` and return the node with the highest weight. Then write `moved(keys, before, after)` that returns how many keys change owner between two node lists.",
+    "es": "Escribe `owner(key, nodes)` para hashing de encuentro: para cada nodo calcula el peso `int(hashlib.md5((node + ':' + key).encode()).hexdigest(), 16)` y devuelve el nodo con mayor peso. Luego escribe `moved(keys, before, after)` que devuelva cuántas claves cambian de dueño entre dos listas de nodos."
+   },
+   "starter": "import hashlib\n\ndef owner(key, nodes):\n    # TODO: this is hash mod N in disguise\n    h = int(hashlib.md5(key.encode()).hexdigest(), 16)\n    return nodes[h % len(nodes)]\n\ndef moved(keys, before, after):\n    return sum(1 for k in keys if owner(k, before) != owner(k, after))\n",
+   "solution": "import hashlib\n\ndef owner(key, nodes):\n    return max(nodes, key=lambda n: int(hashlib.md5((n + ':' + key).encode()).hexdigest(), 16))\n\ndef moved(keys, before, after):\n    return sum(1 for k in keys if owner(k, before) != owner(k, after))\n",
+   "hint": {
+    "en": "Score every (node, key) pair and take the maximum. Adding a node only steals the keys for which the new node scores highest, about 1/N of them; nothing moves between old nodes.",
+    "es": "Puntúa cada par (nodo, clave) y toma el máximo. Agregar un nodo solo le quita las claves en que el nodo nuevo obtiene el puntaje más alto, cerca de 1/N de ellas; nada se mueve entre nodos viejos."
+   },
+   "tests": [
+    [
+     "owner('user:1', ['a', 'b', 'c']) in ['a', 'b', 'c']",
+     "True"
+    ],
+    [
+     "owner('user:1', ['a', 'b', 'c']) == owner('user:1', ['c', 'b', 'a'])",
+     "True"
+    ],
+    [
+     "moved([f'k{i}' for i in range(1000)], ['a', 'b', 'c', 'd'], ['a', 'b', 'c', 'd', 'e']) < 300",
+     "True"
+    ],
+    [
+     "all(owner(k, ['a', 'b', 'c', 'd', 'e']) in (owner(k, ['a', 'b', 'c', 'd']), 'e') for k in [f'k{i}' for i in range(500)])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ds-consumer-lag",
+   "title": {
+    "en": "Consumer lag per partition",
+    "es": "Atraso del consumidor por partición"
+   },
+   "prompt": {
+    "en": "`end` maps each partition to its log-end offset (the offset the NEXT message will get) and `committed` maps partitions to the consumer group's committed offset (the next message it will read; missing means 0). Write `lag(end, committed)` that returns a dict partition -> lag and `total_lag(end, committed)` that returns the sum.",
+    "es": "`end` asocia cada partición con su offset de fin de registro (el offset que recibirá el PRÓXIMO mensaje) y `committed` asocia particiones con el offset confirmado del grupo de consumidores (el próximo mensaje que leerá; si falta, vale 0). Escribe `lag(end, committed)` que devuelva un diccionario partición -> atraso y `total_lag(end, committed)` que devuelva la suma."
+   },
+   "starter": "def lag(end, committed):\n    # TODO: off by one, and ignores partitions with no commit yet\n    return {p: end[p] - committed[p] - 1 for p in committed}\n\ndef total_lag(end, committed):\n    return sum(lag(end, committed).values())\n",
+   "solution": "def lag(end, committed):\n    return {p: end[p] - committed.get(p, 0) for p in end}\n\ndef total_lag(end, committed):\n    return sum(lag(end, committed).values())\n",
+   "hint": {
+    "en": "Both offsets point at the NEXT message, so their difference is exactly the number of unread messages. A partition with no committed offset has lag equal to its whole length.",
+    "es": "Ambos offsets apuntan al PRÓXIMO mensaje, así que su diferencia es exactamente la cantidad de mensajes sin leer. Una partición sin offset confirmado tiene un atraso igual a todo su largo."
+   },
+   "tests": [
+    [
+     "lag({0: 120, 1: 80}, {0: 100, 1: 80})",
+     "{0: 20, 1: 0}"
+    ],
+    [
+     "total_lag({0: 120, 1: 80, 2: 5}, {0: 100, 1: 80})",
+     "25"
+    ],
+    [
+     "lag({0: 0}, {})",
+     "{0: 0}"
+    ],
+    [
+     "total_lag({0: 10, 1: 10}, {0: 3})",
+     "17"
+    ]
+   ]
+  }
+ ],
+ "ds-time-ordering": [
+  {
+   "id": "ds-ntp-offset",
+   "title": {
+    "en": "NTP offset and delay",
+    "es": "Desfase y retardo de NTP"
+   },
+   "prompt": {
+    "en": "Write `ntp_estimate(t1, t2, t3, t4)` that returns `(offset, delay, bound)`: the estimated offset `((t2 - t1) + (t3 - t4)) / 2`, the round-trip delay `(t4 - t1) - (t3 - t2)` and the error bound `delay / 2`. `t1` and `t4` are on the client's clock, `t2` and `t3` on the server's. Example: `ntp_estimate(100, 160, 161, 121)` gives `(50.0, 20, 10.0)`.",
+    "es": "Escribe `ntp_estimate(t1, t2, t3, t4)` que devuelva `(offset, delay, bound)`: el desfase estimado `((t2 - t1) + (t3 - t4)) / 2`, el retardo de ida y vuelta `(t4 - t1) - (t3 - t2)` y la cota de error `delay / 2`. `t1` y `t4` están en el reloj del cliente, `t2` y `t3` en el del servidor. Ejemplo: `ntp_estimate(100, 160, 161, 121)` da `(50.0, 20, 10.0)`."
+   },
+   "starter": "def ntp_estimate(t1, t2, t3, t4):\n    # TODO: this ignores the server's processing time and the reply direction\n    delay = t4 - t1\n    offset = t2 - t1 - delay / 2\n    return (offset, delay, delay / 2)\n",
+   "solution": "def ntp_estimate(t1, t2, t3, t4):\n    offset = ((t2 - t1) + (t3 - t4)) / 2\n    delay = (t4 - t1) - (t3 - t2)\n    return (offset, delay, delay / 2)\n",
+   "hint": {
+    "en": "`t2 - t1` is offset plus the request delay and `t3 - t4` is offset minus the reply delay; averaging cancels the delays when they are equal. The delay excludes the time the server spent between `t2` and `t3`.",
+    "es": "`t2 - t1` es el desfase más el retardo de la petición y `t3 - t4` es el desfase menos el retardo de la respuesta; promediarlos cancela los retardos cuando son iguales. El retardo excluye el tiempo que el servidor pasó entre `t2` y `t3`."
+   },
+   "tests": [
+    [
+     "ntp_estimate(100, 160, 161, 121)",
+     "(50.0, 20, 10.0)"
+    ],
+    [
+     "ntp_estimate(0, 5, 6, 11)",
+     "(0.0, 10, 5.0)"
+    ],
+    [
+     "ntp_estimate(1000, 950, 952, 1012)",
+     "(-55.0, 10, 5.0)"
+    ],
+    [
+     "ntp_estimate(10, 40, 50, 30)",
+     "(25.0, 10, 5.0)"
+    ]
+   ]
+  },
+  {
+   "id": "ds-total-order",
+   "title": {
+    "en": "A total order from Lamport timestamps",
+    "es": "Un orden total a partir de marcas de Lamport"
+   },
+   "prompt": {
+    "en": "Events are tuples `(timestamp, pid, name)`. Write `total_order(events)` that returns the list of names in Lamport's total order: by timestamp, ties broken by the smaller `pid`.",
+    "es": "Los eventos son tuplas `(timestamp, pid, name)`. Escribe `total_order(events)` que devuelva la lista de nombres en el orden total de Lamport: por marca, con los empates resueltos por el `pid` menor."
+   },
+   "starter": "def total_order(events):\n    # TODO: ties are left in arrival order\n    return [name for ts, pid, name in sorted(events, key=lambda e: e[0])]\n",
+   "solution": "def total_order(events):\n    return [name for ts, pid, name in sorted(events, key=lambda e: (e[0], e[1]))]\n",
+   "hint": {
+    "en": "Sort by the pair `(timestamp, pid)`; the name is only the payload. Python's sort is stable, so sorting by the timestamp alone leaves ties in input order, which differs between processes.",
+    "es": "Ordena por el par `(timestamp, pid)`; el nombre es solo la carga útil. El ordenamiento de Python es estable, así que ordenar solo por la marca deja los empates en el orden de entrada, que es distinto en cada proceso."
+   },
+   "tests": [
+    [
+     "total_order([(5, 3, 'c'), (5, 1, 'a'), (2, 2, 'b')])",
+     "['b', 'a', 'c']"
+    ],
+    [
+     "total_order([(1, 2, 'x'), (1, 0, 'y'), (1, 1, 'z')])",
+     "['y', 'z', 'x']"
+    ],
+    [
+     "total_order([(3, 1, 'p'), (4, 0, 'q')])",
+     "['p', 'q']"
+    ],
+    [
+     "total_order([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ds-hlc-receive",
+   "title": {
+    "en": "Hybrid logical clock receive rule",
+    "es": "Regla de recepción del reloj lógico híbrido"
+   },
+   "prompt": {
+    "en": "Write `hlc_receive(l, c, pt, ml, mc)` that returns the new `(l, c)` of a hybrid logical clock with state `(l, c)` and physical time `pt` that receives a message stamped `(ml, mc)`. New `l` is `max(l, ml, pt)`; then `c` is `max(c, mc) + 1` if the new `l` equals both `l` and `ml`, `c + 1` if it equals only the old `l`, `mc + 1` if it equals only `ml`, and `0` otherwise.",
+    "es": "Escribe `hlc_receive(l, c, pt, ml, mc)` que devuelva el nuevo `(l, c)` de un reloj lógico híbrido con estado `(l, c)` y tiempo físico `pt` que recibe un mensaje con marca `(ml, mc)`. El nuevo `l` es `max(l, ml, pt)`; luego `c` es `max(c, mc) + 1` si el nuevo `l` es igual al `l` viejo y a `ml`, `c + 1` si es igual solo al `l` viejo, `mc + 1` si es igual solo a `ml`, y `0` en otro caso."
+   },
+   "starter": "def hlc_receive(l, c, pt, ml, mc):\n    # TODO: treats the clock like a plain Lamport counter\n    new_l = max(l, ml, pt)\n    return (new_l, c + 1)\n",
+   "solution": "def hlc_receive(l, c, pt, ml, mc):\n    new_l = max(l, ml, pt)\n    if new_l == l and new_l == ml:\n        new_c = max(c, mc) + 1\n    elif new_l == l:\n        new_c = c + 1\n    elif new_l == ml:\n        new_c = mc + 1\n    else:\n        new_c = 0\n    return (new_l, new_c)\n",
+   "hint": {
+    "en": "Work out where the new `l` came from. If the physical clock is the strict maximum, the counter restarts at 0; otherwise continue the counter of whichever source (or both) supplied `l`.",
+    "es": "Averigua de dónde salió el nuevo `l`. Si el reloj físico es el máximo estricto, el contador vuelve a 0; si no, continúa el contador de la fuente (o de ambas) que aportó `l`."
+   },
+   "tests": [
+    [
+     "hlc_receive(500, 2, 480, 510, 4)",
+     "(510, 5)"
+    ],
+    [
+     "hlc_receive(500, 2, 480, 490, 7)",
+     "(500, 3)"
+    ],
+    [
+     "hlc_receive(500, 2, 480, 500, 7)",
+     "(500, 8)"
+    ],
+    [
+     "hlc_receive(500, 2, 600, 510, 4)",
+     "(600, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "ds-causal-deliver",
+   "title": {
+    "en": "Causal delivery condition",
+    "es": "Condición de entrega causal"
+   },
+   "prompt": {
+    "en": "Write `can_deliver(vc, sender, delivered)` for causal broadcast. `vc` is the vector clock attached to a message from process `sender` and `delivered[k]` counts the messages from process `k` already delivered locally. Return `True` when the message is the next one from its sender and every other entry of `vc` is at most `delivered`.",
+    "es": "Escribe `can_deliver(vc, sender, delivered)` para difusión causal. `vc` es el reloj vectorial que acompaña a un mensaje del proceso `sender` y `delivered[k]` cuenta los mensajes del proceso `k` ya entregados localmente. Devuelve `True` cuando el mensaje es el siguiente de su emisor y cada otra entrada de `vc` es a lo sumo la de `delivered`."
+   },
+   "starter": "def can_deliver(vc, sender, delivered):\n    # TODO: only checks the sender's own entry\n    return vc[sender] == delivered[sender] + 1\n",
+   "solution": "def can_deliver(vc, sender, delivered):\n    if vc[sender] != delivered[sender] + 1:\n        return False\n    return all(vc[k] <= delivered[k] for k in range(len(vc)) if k != sender)\n",
+   "hint": {
+    "en": "Two checks: the sender's entry must be exactly one more than what you delivered from it (no gaps, no duplicates), and for every other process the sender must not have seen more than you have.",
+    "es": "Dos verificaciones: la entrada del emisor debe ser exactamente uno más que lo que ya entregaste de él (sin huecos ni duplicados), y para cada otro proceso el emisor no debe haber visto más que tú."
+   },
+   "tests": [
+    [
+     "can_deliver([1, 1, 0], 1, [0, 0, 0])",
+     "False"
+    ],
+    [
+     "can_deliver([1, 1, 0], 1, [1, 0, 0])",
+     "True"
+    ],
+    [
+     "can_deliver([0, 2, 0], 1, [0, 0, 0])",
+     "False"
+    ],
+    [
+     "can_deliver([2, 0, 1], 0, [1, 0, 1])",
+     "True"
+    ],
+    [
+     "can_deliver([1, 0, 0], 0, [1, 0, 0])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "ds-channel-state",
+   "title": {
+    "en": "Recording a channel in a snapshot",
+    "es": "Registrar un canal en una instantánea"
+   },
+   "prompt": {
+    "en": "For one incoming channel, `events` lists in order what happened at the receiver: numbers are money arriving on the channel, `'SNAP'` is when the receiver recorded its own state (it may be missing if the marker came first) and `'MARKER'` is the marker arriving on this channel. Write `in_flight(events)` that returns the total money recorded as the channel's state.",
+    "es": "Para un canal de entrada, `events` enumera en orden lo que ocurrió en el receptor: los números son dinero que llega por el canal, `'SNAP'` es cuando el receptor registró su propio estado (puede faltar si el marcador llegó primero) y `'MARKER'` es la llegada del marcador por este canal. Escribe `in_flight(events)` que devuelva el dinero total registrado como estado del canal."
+   },
+   "starter": "def in_flight(events):\n    # TODO: counts everything before the marker\n    total = 0\n    for e in events:\n        if e == 'MARKER':\n            break\n        if e != 'SNAP':\n            total += e\n    return total\n",
+   "solution": "def in_flight(events):\n    total, recording = 0, False\n    for e in events:\n        if e == 'SNAP':\n            recording = True\n        elif e == 'MARKER':\n            break\n        elif recording:\n            total += e\n    return total\n",
+   "hint": {
+    "en": "Only messages that arrive after the receiver's own snapshot AND before this channel's marker are in flight. If the marker arrives before any `'SNAP'`, the receiver snapshots on that marker and the channel is empty.",
+    "es": "Solo están en tránsito los mensajes que llegan después de la instantánea propia del receptor Y antes del marcador de este canal. Si el marcador llega antes de cualquier `'SNAP'`, el receptor toma su instantánea con ese marcador y el canal queda vacío."
+   },
+   "tests": [
+    [
+     "in_flight([5, 'SNAP', 4, 11, 'MARKER', 7])",
+     "15"
+    ],
+    [
+     "in_flight([3, 'MARKER', 9])",
+     "0"
+    ],
+    [
+     "in_flight(['SNAP', 'MARKER'])",
+     "0"
+    ],
+    [
+     "in_flight([1, 2, 'SNAP', 3, 'MARKER'])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ds-concurrent-pairs",
+   "title": {
+    "en": "Find the concurrent events",
+    "es": "Encuentra los eventos concurrentes"
+   },
+   "prompt": {
+    "en": "`clocks` maps event names to vector clocks (lists of equal length). Write `concurrent_pairs(clocks)` that returns a sorted list of pairs `(a, b)` with `a < b` alphabetically for which neither event happened before the other.",
+    "es": "`clocks` asocia nombres de eventos con relojes vectoriales (listas de igual largo). Escribe `concurrent_pairs(clocks)` que devuelva una lista ordenada de pares `(a, b)` con `a < b` alfabéticamente para los cuales ningún evento ocurrió antes que el otro."
+   },
+   "starter": "def concurrent_pairs(clocks):\n    names = sorted(clocks)\n    out = []\n    for i, a in enumerate(names):\n        for b in names[i + 1:]:\n            # TODO: compares only the sums of the vectors\n            if sum(clocks[a]) == sum(clocks[b]):\n                out.append((a, b))\n    return out\n",
+   "solution": "def concurrent_pairs(clocks):\n    def before(x, y):\n        return all(p <= q for p, q in zip(x, y)) and x != y\n    names = sorted(clocks)\n    out = []\n    for i, a in enumerate(names):\n        for b in names[i + 1:]:\n            if not before(clocks[a], clocks[b]) and not before(clocks[b], clocks[a]):\n                out.append((a, b))\n    return out\n",
+   "hint": {
+    "en": "`x` happened before `y` when every entry of `x` is at most the matching entry of `y` and the vectors differ. Two events are concurrent when neither happened before the other.",
+    "es": "`x` ocurrió antes que `y` cuando cada entrada de `x` es a lo sumo la entrada correspondiente de `y` y los vectores son distintos. Dos eventos son concurrentes cuando ninguno ocurrió antes que el otro."
+   },
+   "tests": [
+    [
+     "concurrent_pairs({'a': [1, 0], 'b': [0, 1], 'c': [1, 2]})",
+     "[('a', 'b')]"
+    ],
+    [
+     "concurrent_pairs({'x': [2, 1, 0], 'y': [1, 2, 0], 'z': [2, 2, 1]})",
+     "[('x', 'y')]"
+    ],
+    [
+     "concurrent_pairs({'p': [1, 0, 0], 'q': [2, 0, 0]})",
+     "[]"
+    ],
+    [
+     "concurrent_pairs({'a': [3, 0], 'b': [1, 1], 'c': [0, 2]})",
+     "[('a', 'b'), ('a', 'c'), ('b', 'c')]"
+    ]
+   ]
+  }
+ ],
+ "ds-consistency-models": [
+  {
+   "id": "ds-linearizable-check",
+   "title": {
+    "en": "Check a register history for linearizability",
+    "es": "Verifica la linealizabilidad de una historia de un registro"
+   },
+   "prompt": {
+    "en": "Operations are tuples `(kind, value, start, end)` with `kind` either `'w'` or `'r'` (a read's `value` is what it returned); the register starts at 0. Write `linearizable(ops)` that returns `True` if some order of the operations respects real time (an operation that ends before another starts comes first) and is a legal register history.",
+    "es": "Las operaciones son tuplas `(kind, value, start, end)` con `kind` igual a `'w'` o `'r'` (el `value` de una lectura es lo que devolvió); el registro empieza en 0. Escribe `linearizable(ops)` que devuelva `True` si algún orden de las operaciones respeta el tiempo real (una operación que termina antes de que empiece otra va primero) y es una historia válida del registro."
+   },
+   "starter": "def linearizable(ops):\n    # TODO: ignores real time, only checks each read saw SOME written value\n    written = {0} | {v for k, v, s, e in ops if k == 'w'}\n    return all(v in written for k, v, s, e in ops if k == 'r')\n",
+   "solution": "def linearizable(ops):\n    def search(left, value):\n        if not left:\n            return True\n        for op in left:\n            kind, v, s, e = op\n            if any(o[3] < s for o in left if o is not op):\n                continue\n            if kind == 'r' and v != value:\n                continue\n            rest = [o for o in left if o is not op]\n            if search(rest, v if kind == 'w' else value):\n                return True\n        return False\n    return search(list(ops), 0)\n",
+   "hint": {
+    "en": "Search recursively: an operation may go next only if no other remaining operation ended before it started. A read must return the current value; a write changes it. Backtrack when no candidate works.",
+    "es": "Busca de forma recursiva: una operación puede ir a continuación solo si ninguna otra operación restante terminó antes de que ella empezara. Una lectura debe devolver el valor actual; una escritura lo cambia. Retrocede cuando ningún candidato funciona."
+   },
+   "tests": [
+    [
+     "linearizable([('w', 1, 0, 10), ('r', 1, 3, 6), ('r', 0, 4, 8)])",
+     "True"
+    ],
+    [
+     "linearizable([('w', 1, 0, 10), ('r', 1, 2, 4), ('r', 0, 6, 9)])",
+     "False"
+    ],
+    [
+     "linearizable([('w', 1, 0, 4), ('r', 0, 6, 9)])",
+     "False"
+    ],
+    [
+     "linearizable([('w', 1, 0, 6), ('w', 2, 1, 7), ('r', 2, 8, 10), ('r', 1, 11, 13)])",
+     "False"
+    ],
+    [
+     "linearizable([('w', 1, 0, 6), ('w', 2, 1, 7), ('r', 1, 8, 10), ('r', 1, 11, 13)])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ds-quorum-props",
+   "title": {
+    "en": "Quorum properties",
+    "es": "Propiedades de un quórum"
+   },
+   "prompt": {
+    "en": "Write `quorum_props(n, r, w)` that returns a tuple `(overlap, single_writer, write_failures)`: `overlap` is `True` when every read quorum intersects every write quorum (`r + w > n`); `single_writer` is `True` when two write quorums always intersect (`2 * w > n`); `write_failures` is how many replicas can be down while writes still succeed (`n - w`).",
+    "es": "Escribe `quorum_props(n, r, w)` que devuelva una tupla `(overlap, single_writer, write_failures)`: `overlap` es `True` cuando todo quórum de lectura intersecta a todo quórum de escritura (`r + w > n`); `single_writer` es `True` cuando dos quórums de escritura siempre se intersectan (`2 * w > n`); `write_failures` es cuántas réplicas pueden estar caídas y aun así las escrituras funcionan (`n - w`)."
+   },
+   "starter": "def quorum_props(n, r, w):\n    # TODO: >= instead of > and the wrong failure count\n    return (r + w >= n, 2 * w >= n, n - r)\n",
+   "solution": "def quorum_props(n, r, w):\n    return (r + w > n, 2 * w > n, n - w)\n",
+   "hint": {
+    "en": "Two sets of sizes `a` and `b` drawn from `n` elements must intersect exactly when `a + b > n` (pigeonhole). Writes need `w` live replicas, so `n - w` may fail.",
+    "es": "Dos conjuntos de tamaños `a` y `b` tomados de `n` elementos se intersectan siempre exactamente cuando `a + b > n` (principio del palomar). Las escrituras necesitan `w` réplicas vivas, así que pueden fallar `n - w`."
+   },
+   "tests": [
+    [
+     "quorum_props(3, 2, 2)",
+     "(True, True, 1)"
+    ],
+    [
+     "quorum_props(3, 1, 2)",
+     "(False, True, 1)"
+    ],
+    [
+     "quorum_props(5, 3, 3)",
+     "(True, True, 2)"
+    ],
+    [
+     "quorum_props(4, 2, 2)",
+     "(False, False, 2)"
+    ],
+    [
+     "quorum_props(5, 1, 5)",
+     "(True, True, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "ds-monotonic-reads",
+   "title": {
+    "en": "Detect a monotonic-reads violation",
+    "es": "Detecta una violación de lecturas monótonas"
+   },
+   "prompt": {
+    "en": "`reads` is the list of versions a session saw, in order. Write `first_violation(reads)` that returns the index of the first read that is OLDER than some earlier read in the same session, or `-1` if there is none.",
+    "es": "`reads` es la lista de versiones que vio una sesión, en orden. Escribe `first_violation(reads)` que devuelva el índice de la primera lectura que es MÁS VIEJA que alguna lectura anterior de la misma sesión, o `-1` si no hay ninguna."
+   },
+   "starter": "def first_violation(reads):\n    # TODO: only compares with the previous read\n    for i in range(1, len(reads)):\n        if reads[i] < reads[i - 1] - 1:\n            return i\n    return -1\n",
+   "solution": "def first_violation(reads):\n    highest = None\n    for i, v in enumerate(reads):\n        if highest is not None and v < highest:\n            return i\n        highest = v if highest is None else max(highest, v)\n    return -1\n",
+   "hint": {
+    "en": "Keep the highest version seen so far; the first read below it breaks monotonic reads. Comparing only with the previous read misses a slow decline.",
+    "es": "Guarda la versión más alta vista hasta el momento; la primera lectura por debajo de ella rompe las lecturas monótonas. Comparar solo con la lectura anterior no detecta un descenso gradual."
+   },
+   "tests": [
+    [
+     "first_violation([1, 2, 2, 3])",
+     "-1"
+    ],
+    [
+     "first_violation([1, 3, 2])",
+     "2"
+    ],
+    [
+     "first_violation([5, 4])",
+     "1"
+    ],
+    [
+     "first_violation([])",
+     "-1"
+    ],
+    [
+     "first_violation([2, 4, 4, 3, 1])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ds-orset-value",
+   "title": {
+    "en": "Value of an OR-Set",
+    "es": "Valor de un OR-Set"
+   },
+   "prompt": {
+    "en": "An OR-Set state is a set `adds` of pairs `(element, tag)` and a set `removed` of removed pairs. Write `orset_value(adds, removed)` that returns the sorted list of distinct elements that still have at least one tag not in `removed`.",
+    "es": "El estado de un OR-Set es un conjunto `adds` de pares `(element, tag)` y un conjunto `removed` de pares eliminados. Escribe `orset_value(adds, removed)` que devuelva la lista ordenada de elementos distintos que todavía tienen al menos una etiqueta que no está en `removed`."
+   },
+   "starter": "def orset_value(adds, removed):\n    # TODO: a removed element disappears even if it has a newer tag\n    gone = {e for e, t in removed}\n    return sorted({e for e, t in adds if e not in gone})\n",
+   "solution": "def orset_value(adds, removed):\n    return sorted({e for e, t in adds - removed})\n",
+   "hint": {
+    "en": "Subtract the removed (element, tag) pairs from the added ones, then keep the distinct elements of what is left. Removing by element instead of by tag turns it into a 2P-set.",
+    "es": "Resta los pares (elemento, etiqueta) eliminados de los agregados y luego quédate con los elementos distintos de lo que queda. Eliminar por elemento en lugar de por etiqueta lo convierte en un 2P-set."
+   },
+   "tests": [
+    [
+     "orset_value({('milk', 'a1'), ('eggs', 'a2'), ('milk', 'a3')}, {('milk', 'a1')})",
+     "['eggs', 'milk']"
+    ],
+    [
+     "orset_value({('milk', 'a1')}, {('milk', 'a1')})",
+     "[]"
+    ],
+    [
+     "orset_value({('x', 't1'), ('y', 't2')}, set())",
+     "['x', 'y']"
+    ],
+    [
+     "orset_value({('x', 't1'), ('x', 't2')}, {('x', 't1'), ('x', 't2')})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ds-pn-merge",
+   "title": {
+    "en": "Merge two PN-counters",
+    "es": "Fusiona dos contadores PN"
+   },
+   "prompt": {
+    "en": "A PN-counter state is a dict `replica -> (p, n)` with that replica's increments and decrements. Write `pn_merge(a, b)` that returns the merged dict (every replica in either input, each slot the maximum of the two) and `pn_value(s)` that returns the total of `p - n`.",
+    "es": "El estado de un contador PN es un diccionario `replica -> (p, n)` con los incrementos y decrementos de esa réplica. Escribe `pn_merge(a, b)` que devuelva el diccionario fusionado (cada réplica de cualquiera de las dos entradas, cada casilla con el máximo de ambas) y `pn_value(s)` que devuelva el total de `p - n`."
+   },
+   "starter": "def pn_merge(a, b):\n    # TODO: adding is not idempotent\n    out = dict(a)\n    for r, (p, n) in b.items():\n        q, m = out.get(r, (0, 0))\n        out[r] = (p + q, n + m)\n    return out\n\ndef pn_value(s):\n    return sum(p - n for p, n in s.values())\n",
+   "solution": "def pn_merge(a, b):\n    out = {}\n    for r in set(a) | set(b):\n        p1, n1 = a.get(r, (0, 0))\n        p2, n2 = b.get(r, (0, 0))\n        out[r] = (max(p1, p2), max(n1, n2))\n    return out\n\ndef pn_value(s):\n    return sum(p - n for p, n in s.values())\n",
+   "hint": {
+    "en": "Each slot only ever grows on its own replica, so the larger number is the newer one: take the maximum per replica and per slot. Merging a state with itself must give the same state.",
+    "es": "Cada casilla solo crece en su propia réplica, así que el número mayor es el más nuevo: toma el máximo por réplica y por casilla. Fusionar un estado consigo mismo debe dar el mismo estado."
+   },
+   "tests": [
+    [
+     "pn_value(pn_merge({'a': (3, 1)}, {'b': (2, 0)}))",
+     "4"
+    ],
+    [
+     "pn_merge({'a': (3, 1)}, {'a': (2, 2)})",
+     "{'a': (3, 2)}"
+    ],
+    [
+     "pn_merge({'a': (5, 0)}, {'a': (5, 0)})",
+     "{'a': (5, 0)}"
+    ],
+    [
+     "pn_value(pn_merge({'a': (4, 1), 'b': (1, 0)}, {'a': (2, 3), 'c': (0, 2)}))",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "ds-stale-reads",
+   "title": {
+    "en": "Count stale reads in a history",
+    "es": "Cuenta las lecturas viejas de una historia"
+   },
+   "prompt": {
+    "en": "Operations are `(kind, value, start, end)`; writes use increasing values. Write `stale_reads(ops)` that counts the reads whose value is smaller than the value of some write that ENDED before the read STARTED.",
+    "es": "Las operaciones son `(kind, value, start, end)`; las escrituras usan valores crecientes. Escribe `stale_reads(ops)` que cuente las lecturas cuyo valor es menor que el valor de alguna escritura que TERMINÓ antes de que la lectura EMPEZARA."
+   },
+   "starter": "def stale_reads(ops):\n    # TODO: also counts writes that were still in progress\n    count = 0\n    for k, v, s, e in ops:\n        if k == 'r' and any(k2 == 'w' and v2 > v and s2 < s for k2, v2, s2, e2 in ops):\n            count += 1\n    return count\n",
+   "solution": "def stale_reads(ops):\n    count = 0\n    for k, v, s, e in ops:\n        if k == 'r' and any(k2 == 'w' and v2 > v and e2 < s for k2, v2, s2, e2 in ops):\n            count += 1\n    return count\n",
+   "hint": {
+    "en": "A read may legitimately miss a write that overlaps it; it is stale only if a newer write had already COMPLETED (its end is before the read's start).",
+    "es": "Una lectura puede no ver legítimamente una escritura que se superpone con ella; solo es vieja si una escritura más nueva ya había TERMINADO (su fin es anterior al inicio de la lectura)."
+   },
+   "tests": [
+    [
+     "stale_reads([('w', 1, 0, 5), ('r', 0, 6, 8)])",
+     "1"
+    ],
+    [
+     "stale_reads([('w', 1, 0, 5), ('r', 0, 3, 8)])",
+     "0"
+    ],
+    [
+     "stale_reads([('w', 1, 0, 2), ('w', 2, 3, 4), ('r', 1, 5, 6), ('r', 2, 7, 9)])",
+     "1"
+    ],
+    [
+     "stale_reads([('r', 0, 0, 1)])",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "ds-transactions": [
+  {
+   "id": "ds-2pc-recover",
+   "title": {
+    "en": "Recover a participant after a 2PC crash",
+    "es": "Recupera a un participante tras una caída del 2PC"
+   },
+   "prompt": {
+    "en": "Write `recover(coord_log, part_log)` for presumed-abort 2PC. `coord_log` and `part_log` are lists of records (`'PREPARED'`, `'COMMIT'`, `'ABORT'`, `'END'`). Return the participant's final outcome: `'commit'` if its own log or the coordinator's log has `'COMMIT'`, `'abort'` if the participant never prepared or the coordinator's log has no `'COMMIT'`.",
+    "es": "Escribe `recover(coord_log, part_log)` para un 2PC con aborto presunto. `coord_log` y `part_log` son listas de registros (`'PREPARED'`, `'COMMIT'`, `'ABORT'`, `'END'`). Devuelve el resultado final del participante: `'commit'` si su propio registro o el del coordinador tiene `'COMMIT'`, `'abort'` si el participante nunca se preparó o si el registro del coordinador no tiene `'COMMIT'`."
+   },
+   "starter": "def recover(coord_log, part_log):\n    # TODO: a prepared participant assumes commit\n    if 'PREPARED' in part_log or 'COMMIT' in part_log:\n        return 'commit'\n    return 'abort'\n",
+   "solution": "def recover(coord_log, part_log):\n    if 'COMMIT' in part_log or 'COMMIT' in coord_log:\n        return 'commit'\n    return 'abort'\n",
+   "hint": {
+    "en": "Being prepared only means the participant CAN commit. The decision lives in the coordinator's log; with presumed abort, a missing COMMIT record means abort.",
+    "es": "Estar preparado solo significa que el participante PUEDE confirmar. La decisión está en el registro del coordinador; con aborto presunto, la falta de un registro COMMIT significa abortar."
+   },
+   "tests": [
+    [
+     "recover([], ['PREPARED'])",
+     "'abort'"
+    ],
+    [
+     "recover(['COMMIT'], ['PREPARED'])",
+     "'commit'"
+    ],
+    [
+     "recover(['ABORT'], ['PREPARED'])",
+     "'abort'"
+    ],
+    [
+     "recover(['COMMIT', 'END'], ['PREPARED', 'COMMIT'])",
+     "'commit'"
+    ],
+    [
+     "recover([], [])",
+     "'abort'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-3pc-terminate",
+   "title": {
+    "en": "Three-phase commit termination rule",
+    "es": "Regla de terminación del commit en tres fases"
+   },
+   "prompt": {
+    "en": "Write `terminate(states)` for the survivors of a three-phase commit after the coordinator crashed. `states` is a list of states among `'init'`, `'prepared'`, `'aborted'`, `'precommitted'`, `'committed'`. Return `'commit'` if anyone is pre-committed or committed, otherwise `'abort'`.",
+    "es": "Escribe `terminate(states)` para los sobrevivientes de un commit en tres fases después de que cayó el coordinador. `states` es una lista de estados entre `'init'`, `'prepared'`, `'aborted'`, `'precommitted'` y `'committed'`. Devuelve `'commit'` si alguno está en precommit o confirmado, y `'abort'` en otro caso."
+   },
+   "starter": "def terminate(states):\n    # TODO: waits for unanimity, like 2PC\n    if all(s == 'precommitted' for s in states):\n        return 'commit'\n    return 'abort'\n",
+   "solution": "def terminate(states):\n    if any(s in ('precommitted', 'committed') for s in states):\n        return 'commit'\n    return 'abort'\n",
+   "hint": {
+    "en": "A pre-commit is only ever sent after everyone voted yes, so one pre-committed survivor proves the decision was commit. If none is pre-committed, nobody can have committed yet, so abort is safe.",
+    "es": "Un precommit solo se envía después de que todos votaron que sí, así que un sobreviviente en precommit demuestra que la decisión era confirmar. Si ninguno está en precommit, nadie puede haber confirmado todavía, así que abortar es seguro."
+   },
+   "tests": [
+    [
+     "terminate(['prepared', 'prepared'])",
+     "'abort'"
+    ],
+    [
+     "terminate(['precommitted', 'prepared'])",
+     "'commit'"
+    ],
+    [
+     "terminate(['committed', 'precommitted'])",
+     "'commit'"
+    ],
+    [
+     "terminate(['aborted', 'prepared'])",
+     "'abort'"
+    ],
+    [
+     "terminate(['precommitted', 'precommitted'])",
+     "'commit'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-saga-plan",
+   "title": {
+    "en": "Plan the compensations of a saga",
+    "es": "Planifica las compensaciones de una saga"
+   },
+   "prompt": {
+    "en": "`steps` is a list of step names in execution order and `failed` is the name of the step that failed. Write `compensations(steps, failed)` that returns the list of compensations to run, as `'undo ' + step`, for the steps that completed before the failure, newest first.",
+    "es": "`steps` es una lista de nombres de pasos en orden de ejecución y `failed` es el nombre del paso que falló. Escribe `compensations(steps, failed)` que devuelva la lista de compensaciones a ejecutar, como `'undo ' + paso`, para los pasos que terminaron antes del fallo, del más reciente al más antiguo."
+   },
+   "starter": "def compensations(steps, failed):\n    # TODO: wrong order, and it also undoes the failed step\n    done = steps[:steps.index(failed) + 1]\n    return ['undo ' + s for s in done]\n",
+   "solution": "def compensations(steps, failed):\n    done = steps[:steps.index(failed)]\n    return ['undo ' + s for s in reversed(done)]\n",
+   "hint": {
+    "en": "The failed step did not commit, so it needs no compensation. The ones before it are undone in reverse, like unwinding a stack.",
+    "es": "El paso fallido no se confirmó, así que no necesita compensación. Los anteriores se deshacen al revés, como al desapilar una pila."
+   },
+   "tests": [
+    [
+     "compensations(['charge', 'flight', 'hotel', 'car'], 'car')",
+     "['undo hotel', 'undo flight', 'undo charge']"
+    ],
+    [
+     "compensations(['charge', 'flight'], 'charge')",
+     "[]"
+    ],
+    [
+     "compensations(['a', 'b', 'c'], 'b')",
+     "['undo a']"
+    ]
+   ]
+  },
+  {
+   "id": "ds-global-deadlock",
+   "title": {
+    "en": "Find a deadlock across shards",
+    "es": "Encuentra un interbloqueo entre fragmentos"
+   },
+   "prompt": {
+    "en": "Each shard reports its local wait-for edges as `(waiter, holder)` pairs. Write `global_deadlock(shards)` where `shards` is a list of edge lists; return `True` if the union of all edges contains a cycle.",
+    "es": "Cada fragmento informa sus aristas de espera locales como pares `(waiter, holder)`. Escribe `global_deadlock(shards)` donde `shards` es una lista de listas de aristas; devuelve `True` si la unión de todas las aristas contiene un ciclo."
+   },
+   "starter": "def global_deadlock(shards):\n    # TODO: only looks for cycles inside each shard\n    for edges in shards:\n        for a, b in edges:\n            if (b, a) in edges:\n                return True\n    return False\n",
+   "solution": "def global_deadlock(shards):\n    graph = {}\n    for edges in shards:\n        for a, b in edges:\n            graph.setdefault(a, set()).add(b)\n    def reaches(start, node, seen):\n        for nxt in graph.get(node, ()):\n            if nxt == start:\n                return True\n            if nxt not in seen and reaches(start, nxt, seen | {nxt}):\n                return True\n        return False\n    return any(reaches(n, n, {n}) for n in graph)\n",
+   "hint": {
+    "en": "Merge every shard's edges into one graph, then check whether any transaction can reach itself by following waits-for edges (a depth-first search with a visited set).",
+    "es": "Junta las aristas de todos los fragmentos en un solo grafo y luego verifica si alguna transacción puede llegar a sí misma siguiendo las aristas de espera (una búsqueda en profundidad con un conjunto de visitados)."
+   },
+   "tests": [
+    [
+     "global_deadlock([[('T2', 'T1')], [('T1', 'T2')]])",
+     "True"
+    ],
+    [
+     "global_deadlock([[('T1', 'T2')], [('T2', 'T3')]])",
+     "False"
+    ],
+    [
+     "global_deadlock([[('A', 'B')], [('B', 'C')], [('C', 'A')]])",
+     "True"
+    ],
+    [
+     "global_deadlock([[], []])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "ds-mvcc-read",
+   "title": {
+    "en": "A snapshot read with MVCC",
+    "es": "Una lectura de instantánea con MVCC"
+   },
+   "prompt": {
+    "en": "`versions` is a list of `(commit_ts, value)` pairs for one key, in any order. Write `read_at(versions, ts)` that returns the value of the newest version with `commit_ts <= ts`, or `None` if there is none.",
+    "es": "`versions` es una lista de pares `(commit_ts, value)` de una clave, en cualquier orden. Escribe `read_at(versions, ts)` que devuelva el valor de la versión más nueva con `commit_ts <= ts`, o `None` si no hay ninguna."
+   },
+   "starter": "def read_at(versions, ts):\n    # TODO: returns the latest version, ignoring ts\n    return max(versions)[1] if versions else None\n",
+   "solution": "def read_at(versions, ts):\n    visible = [v for v in versions if v[0] <= ts]\n    return max(visible)[1] if visible else None\n",
+   "hint": {
+    "en": "Filter out versions committed after the snapshot timestamp, then take the one with the largest commit timestamp.",
+    "es": "Descarta las versiones confirmadas después de la marca de la instantánea y luego toma la de mayor marca de commit."
+   },
+   "tests": [
+    [
+     "read_at([(0, 100), (10, 70)], 9)",
+     "100"
+    ],
+    [
+     "read_at([(10, 70), (0, 100)], 10)",
+     "70"
+    ],
+    [
+     "read_at([(5, 'x')], 4)",
+     "None"
+    ],
+    [
+     "read_at([(1, 'a'), (7, 'c'), (3, 'b')], 6)",
+     "'b'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-commit-wait",
+   "title": {
+    "en": "TrueTime commit wait",
+    "es": "Espera de commit con TrueTime"
+   },
+   "prompt": {
+    "en": "A server's TrueTime interval at local time `t` is `[t - eps, t + eps]` (integer milliseconds). Write `commit_wait(now, eps)` that returns `(ts, release)`: the commit timestamp `ts` (the latest end of the interval at `now`) and the first integer local time `release` at which the earliest end of the interval is strictly greater than `ts`.",
+    "es": "El intervalo de TrueTime de un servidor en el tiempo local `t` es `[t - eps, t + eps]` (milisegundos enteros). Escribe `commit_wait(now, eps)` que devuelva `(ts, release)`: la marca de commit `ts` (el extremo superior del intervalo en `now`) y el primer tiempo local entero `release` en que el extremo inferior del intervalo es estrictamente mayor que `ts`."
+   },
+   "starter": "def commit_wait(now, eps):\n    # TODO: uses the earliest time and does not wait\n    return (now - eps, now)\n",
+   "solution": "def commit_wait(now, eps):\n    ts = now + eps\n    release = now\n    while release - eps <= ts:\n        release += 1\n    return (ts, release)\n",
+   "hint": {
+    "en": "The timestamp is `now + eps`. You need `release - eps > now + eps`, so the first integer is `now + 2 * eps + 1`; a loop or the formula both work.",
+    "es": "La marca es `now + eps`. Se necesita `release - eps > now + eps`, así que el primer entero es `now + 2 * eps + 1`; sirve tanto un bucle como la fórmula."
+   },
+   "tests": [
+    [
+     "commit_wait(100, 7)",
+     "(107, 115)"
+    ],
+    [
+     "commit_wait(0, 0)",
+     "(0, 1)"
+    ],
+    [
+     "commit_wait(50, 3)",
+     "(53, 57)"
+    ],
+    [
+     "commit_wait(1000, 10)",
+     "(1010, 1021)"
+    ]
+   ]
+  }
+ ],
+ "ds-fault-tolerance": [
+  {
+   "id": "ds-phi-value",
+   "title": {
+    "en": "Compute phi",
+    "es": "Calcula phi"
+   },
+   "prompt": {
+    "en": "Write `phi(elapsed, mean, sd)` for a phi accrual detector that models heartbeat gaps as normal with the given mean and standard deviation: `p = 0.5 * erfc((elapsed - mean) / (sd * sqrt(2)))` is the probability that a gap is at least `elapsed`, and `phi = -log10(p)`. Return phi rounded to 2 decimals.",
+    "es": "Escribe `phi(elapsed, mean, sd)` para un detector phi accrual que modela los intervalos entre latidos como normales con la media y la desviación estándar dadas: `p = 0.5 * erfc((elapsed - mean) / (sd * sqrt(2)))` es la probabilidad de que un intervalo sea al menos `elapsed`, y `phi = -log10(p)`. Devuelve phi redondeado a 2 decimales."
+   },
+   "starter": "import math\n\ndef phi(elapsed, mean, sd):\n    # TODO: this is just 'how many gaps late', not a probability\n    return round(elapsed / mean, 2)\n",
+   "solution": "import math\n\ndef phi(elapsed, mean, sd):\n    p = 0.5 * math.erfc((elapsed - mean) / (sd * math.sqrt(2)))\n    return round(-math.log10(p), 2)\n",
+   "hint": {
+    "en": "Use `math.erfc` for the upper tail of the normal distribution and `math.log10` for the logarithm. At `elapsed == mean` the tail probability is 0.5, so phi is about 0.3.",
+    "es": "Usa `math.erfc` para la cola superior de la distribución normal y `math.log10` para el logaritmo. Con `elapsed == mean` la probabilidad de la cola es 0.5, así que phi vale cerca de 0.3."
+   },
+   "tests": [
+    [
+     "phi(100, 100, 15)",
+     "0.3"
+    ],
+    [
+     "phi(150, 100, 15)",
+     "3.37"
+    ],
+    [
+     "phi(130, 100, 15)",
+     "1.64"
+    ],
+    [
+     "phi(1000, 1000, 150)",
+     "0.3"
+    ]
+   ]
+  },
+  {
+   "id": "ds-bft-sizes",
+   "title": {
+    "en": "Byzantine fault tolerance sizes",
+    "es": "Tamaños para tolerar fallos bizantinos"
+   },
+   "prompt": {
+    "en": "Write `bft(n)` that returns `(f, quorum)` for a PBFT cluster of `n` replicas: the largest number of Byzantine replicas `f` it tolerates (`n >= 3f + 1`) and the quorum size `2f + 1`.",
+    "es": "Escribe `bft(n)` que devuelva `(f, quorum)` para un clúster PBFT de `n` réplicas: la mayor cantidad de réplicas bizantinas `f` que tolera (`n >= 3f + 1`) y el tamaño de quórum `2f + 1`."
+   },
+   "starter": "def bft(n):\n    # TODO: these are the crash-fault (Raft) numbers\n    f = (n - 1) // 2\n    return (f, f + 1)\n",
+   "solution": "def bft(n):\n    f = (n - 1) // 3\n    return (f, 2 * f + 1)\n",
+   "hint": {
+    "en": "Solve `n >= 3f + 1` for the largest integer `f`, which is `(n - 1) // 3`. Note that 5 or 6 replicas tolerate no more traitors than 4 do.",
+    "es": "Despeja el mayor entero `f` de `n >= 3f + 1`, que es `(n - 1) // 3`. Observa que 5 o 6 réplicas no toleran más traidores que 4."
+   },
+   "tests": [
+    [
+     "bft(4)",
+     "(1, 3)"
+    ],
+    [
+     "bft(7)",
+     "(2, 5)"
+    ],
+    [
+     "bft(6)",
+     "(1, 3)"
+    ],
+    [
+     "bft(3)",
+     "(0, 1)"
+    ],
+    [
+     "bft(10)",
+     "(3, 7)"
+    ]
+   ]
+  },
+  {
+   "id": "ds-quorum-overlap-min",
+   "title": {
+    "en": "Smallest overlap of two quorums",
+    "es": "La menor superposición de dos quórums"
+   },
+   "prompt": {
+    "en": "Write `min_overlap(n, q)` that returns the smallest possible number of nodes shared by two quorums of size `q` drawn from `n` nodes (never negative), and `honest_overlap(n, q, f)` that returns `True` when that overlap is guaranteed to contain an honest node despite `f` Byzantine ones.",
+    "es": "Escribe `min_overlap(n, q)` que devuelva la menor cantidad posible de nodos compartidos por dos quórums de tamaño `q` tomados de `n` nodos (nunca negativa), y `honest_overlap(n, q, f)` que devuelva `True` cuando esa superposición contiene con seguridad un nodo honesto a pesar de `f` bizantinos."
+   },
+   "starter": "def min_overlap(n, q):\n    # TODO: ignores that the two quorums may share few nodes\n    return q\n\ndef honest_overlap(n, q, f):\n    return min_overlap(n, q) >= f\n",
+   "solution": "def min_overlap(n, q):\n    return max(0, 2 * q - n)\n\ndef honest_overlap(n, q, f):\n    return min_overlap(n, q) > f\n",
+   "hint": {
+    "en": "Two sets of `q` nodes out of `n` share at least `2q - n` nodes (they cannot both fit in `n` otherwise). An honest node is guaranteed only if the overlap is strictly larger than `f`.",
+    "es": "Dos conjuntos de `q` nodos sobre `n` comparten al menos `2q - n` nodos (si no, no cabrían ambos en `n`). Un nodo honesto está garantizado solo si la superposición es estrictamente mayor que `f`."
+   },
+   "tests": [
+    [
+     "min_overlap(4, 3)",
+     "2"
+    ],
+    [
+     "min_overlap(3, 2)",
+     "1"
+    ],
+    [
+     "honest_overlap(4, 3, 1)",
+     "True"
+    ],
+    [
+     "honest_overlap(3, 2, 1)",
+     "False"
+    ],
+    [
+     "min_overlap(10, 4)",
+     "0"
+    ],
+    [
+     "honest_overlap(7, 5, 2)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ds-heartbeat-merge",
+   "title": {
+    "en": "Merge gossiped heartbeat tables",
+    "es": "Fusiona tablas de latidos propagadas"
+   },
+   "prompt": {
+    "en": "A membership table maps node -> `(counter, last_update)`. Write `merge(mine, theirs, now)` that returns a new table: for every node in either table keep my entry unless theirs has a HIGHER counter, in which case store `(their_counter, now)`. Nodes only they know about are added with `now`.",
+    "es": "Una tabla de membresía asocia nodo -> `(counter, last_update)`. Escribe `merge(mine, theirs, now)` que devuelva una tabla nueva: para cada nodo de cualquiera de las dos tablas conserva mi entrada salvo que la suya tenga un contador MAYOR, y en ese caso guarda `(su_contador, now)`. Los nodos que solo conocen ellos se agregan con `now`."
+   },
+   "starter": "def merge(mine, theirs, now):\n    # TODO: copies their timestamps instead of using now\n    out = dict(mine)\n    for node, (c, t) in theirs.items():\n        if node not in out or c > out[node][0]:\n            out[node] = (c, t)\n    return out\n",
+   "solution": "def merge(mine, theirs, now):\n    out = dict(mine)\n    for node, (c, t) in theirs.items():\n        if node not in out or c > out[node][0]:\n            out[node] = (c, now)\n    return out\n",
+   "hint": {
+    "en": "The counter says whether there is news; the update time must be MY local time of hearing it, because the failure timeout is measured on my clock. Equal or lower counters change nothing.",
+    "es": "El contador dice si hay novedades; el tiempo de actualización debe ser MI hora local al enterarme, porque el límite de fallo se mide con mi reloj. Los contadores iguales o menores no cambian nada."
+   },
+   "tests": [
+    [
+     "merge({'a': (5, 10)}, {'a': (7, 3)}, 20)",
+     "{'a': (7, 20)}"
+    ],
+    [
+     "merge({'a': (5, 10)}, {'a': (5, 18)}, 20)",
+     "{'a': (5, 10)}"
+    ],
+    [
+     "merge({'a': (1, 1)}, {'b': (4, 2)}, 9)",
+     "{'a': (1, 1), 'b': (4, 9)}"
+    ],
+    [
+     "merge({'a': (9, 4), 'b': (2, 4)}, {'a': (3, 1), 'b': (6, 1)}, 8)",
+     "{'a': (9, 4), 'b': (6, 8)}"
+    ]
+   ]
+  },
+  {
+   "id": "ds-shrink-faults",
+   "title": {
+    "en": "Shrink a failing fault schedule",
+    "es": "Reduce un plan de fallos que falla"
+   },
+   "prompt": {
+    "en": "`fails(schedule)` is a deterministic function that returns `True` when the system fails under a list of faults. Write `shrink(schedule, fails)` that starts from a failing schedule and, going through the original faults in order, removes each one whose removal still makes `fails` return `True`. Return the resulting list.",
+    "es": "`fails(schedule)` es una función determinista que devuelve `True` cuando el sistema falla con una lista de fallos. Escribe `shrink(schedule, fails)` que parta de un plan que falla y, recorriendo los fallos originales en orden, quite cada uno cuya eliminación siga haciendo que `fails` devuelva `True`. Devuelve la lista resultante."
+   },
+   "starter": "def shrink(schedule, fails):\n    # TODO: keeps only the first fault without checking\n    return schedule[:1]\n",
+   "solution": "def shrink(schedule, fails):\n    current = list(schedule)\n    for fault in schedule:\n        trial = [x for x in current if x != fault]\n        if fails(trial):\n            current = trial\n    return current\n",
+   "hint": {
+    "en": "Try removing one fault at a time from the CURRENT schedule; keep the removal only if the failure still happens. This greedy pass is a simple form of delta debugging.",
+    "es": "Prueba a quitar un fallo por vez del plan ACTUAL; conserva la eliminación solo si el fallo sigue ocurriendo. Esta pasada voraz es una forma simple de depuración delta."
+   },
+   "tests": [
+    [
+     "shrink([4, 17, 18], lambda s: 4 in s)",
+     "[4]"
+    ],
+    [
+     "shrink([1, 2, 3, 4], lambda s: 2 in s and 4 in s)",
+     "[2, 4]"
+    ],
+    [
+     "shrink([5, 9], lambda s: len(s) >= 1)",
+     "[9]"
+    ],
+    [
+     "shrink([3], lambda s: 3 in s)",
+     "[3]"
+    ]
+   ]
+  },
+  {
+   "id": "ds-history-check",
+   "title": {
+    "en": "Check a store history against its final log",
+    "es": "Verifica la historia de un almacén contra su registro final"
+   },
+   "prompt": {
+    "en": "`history` is a list of `(step, op, key, value, ok)` with `op` `'put'` or `'get'`; `final` is the surviving log as a list of `(key, value, step)`. Write `check(history, final)` that returns `(lost, stale)`: `lost` lists the values of successful puts missing from `final`; `stale` lists the steps of successful gets whose value differs from the last value written to that key in `final` at an earlier step (or `None` if there is none).",
+    "es": "`history` es una lista de `(step, op, key, value, ok)` con `op` igual a `'put'` o `'get'`; `final` es el registro que sobrevive, como lista de `(key, value, step)`. Escribe `check(history, final)` que devuelva `(lost, stale)`: `lost` enumera los valores de los put exitosos que faltan en `final`; `stale` enumera los pasos de los get exitosos cuyo valor difiere del último valor escrito en esa clave en `final` en un paso anterior (o `None` si no hay ninguno)."
+   },
+   "starter": "def check(history, final):\n    # TODO: ignores whether operations succeeded, and never finds stale reads\n    values = {v for k, v, s in final}\n    lost = [v for st, op, k, v, ok in history if op == 'put' and v not in values]\n    return (lost, [])\n",
+   "solution": "def check(history, final):\n    values = {v for k, v, s in final}\n    lost = [v for st, op, k, v, ok in history if op == 'put' and ok and v not in values]\n    stale = []\n    for st, op, k, v, ok in history:\n        if op == 'get' and ok:\n            before = [val for key, val, s in final if key == k and s < st]\n            if v != (before[-1] if before else None):\n                stale.append(st)\n    return (lost, stale)\n",
+   "hint": {
+    "en": "Only operations with `ok == True` count: a failed put may legitimately be missing. For a get at step `st`, the expected value is the last entry for that key in `final` with an earlier step.",
+    "es": "Solo cuentan las operaciones con `ok == True`: un put fallido puede faltar legítimamente. Para un get en el paso `st`, el valor esperado es la última entrada de esa clave en `final` con un paso anterior."
+   },
+   "tests": [
+    [
+     "check([(1, 'put', 'x', 'v1', True), (2, 'get', 'x', 'v1', True)], [('x', 'v1', 1)])",
+     "([], [])"
+    ],
+    [
+     "check([(1, 'put', 'x', 'v1', True), (2, 'put', 'x', 'v2', False)], [('x', 'v1', 1)])",
+     "([], [])"
+    ],
+    [
+     "check([(1, 'put', 'x', 'v1', True), (3, 'get', 'x', 'v1', True)], [])",
+     "(['v1'], [3])"
+    ],
+    [
+     "check([(5, 'get', 'y', None, True), (6, 'get', 'y', 'v1', True)], [('y', 'v1', 2)])",
+     "([], [5])"
     ]
    ]
   }

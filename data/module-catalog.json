@@ -297,6 +297,10 @@
   "ds-replication",
   "ds-consensus",
   "ds-scale",
+  "ds-time-ordering",
+  "ds-consistency-models",
+  "ds-transactions",
+  "ds-fault-tolerance",
   "toc-automata",
   "toc-limits-cfg",
   "toc-computability",
@@ -625,6 +629,10 @@
   "ds-replication": "distributed-systems",
   "ds-consensus": "distributed-systems",
   "ds-scale": "distributed-systems",
+  "ds-time-ordering": "distributed-systems",
+  "ds-consistency-models": "distributed-systems",
+  "ds-transactions": "distributed-systems",
+  "ds-fault-tolerance": "distributed-systems",
   "toc-automata": "theory",
   "toc-limits-cfg": "theory",
   "toc-computability": "theory",
@@ -4780,6 +4788,74 @@
    "es": {
     "title": "Construir a gran escala",
     "description": "Reparte datos y trabajo entre muchas máquinas: particionamiento por hash y por rangos, hashing consistente con nodos virtuales y rebalanceo medido, balanceo de carga con round robin, menos conexiones y el poder de dos opciones, colas de mensajes con entrega al menos una vez y deduplicación, y casos de estudio de Dynamo, Kafka y MapReduce."
+   }
+  },
+  {
+   "id": "ds-time-ordering",
+   "title": "Time, Order and Global Snapshots",
+   "description": "How machines agree on \"when\" and \"in what order\": NTP-style clock synchronisation with offset, delay and its error bound, stepping versus slewing, Lamport timestamps turned into a total order for mutual exclusion, hybrid logical clocks that respect causality and stay near real time, causal and total order broadcast with hold-back queues and sequencers, and Chandy-Lamport snapshots that capture a consistent global state, all as deterministic Python simulations.",
+   "difficulty": "advanced",
+   "topics": [
+    "Clock Synchronization and Skew",
+    "Lamport Clocks and Total Order",
+    "Hybrid Logical Clocks",
+    "Causal and Total Order Broadcast",
+    "Distributed Snapshots"
+   ],
+   "es": {
+    "title": "Tiempo, orden e instantáneas globales",
+    "description": "Cómo se ponen de acuerdo las máquinas sobre \"cuándo\" y \"en qué orden\": sincronización de relojes al estilo NTP con desfase, retardo y su cota de error, ajuste brusco frente a ajuste gradual, marcas de Lamport convertidas en un orden total para la exclusión mutua, relojes lógicos híbridos que respetan la causalidad y se mantienen cerca del tiempo real, difusión causal y de orden total con colas de retención y secuenciadores, e instantáneas de Chandy-Lamport que capturan un estado global consistente, todo como simulaciones deterministas en Python."
+   }
+  },
+  {
+   "id": "ds-consistency-models",
+   "title": "Consistency Models in Depth",
+   "description": "What exactly a replicated store promises, and how to check it: linearizability with a brute-force history checker, sequential and causal consistency on small histories, session guarantees on an eventually consistent store, quorums beyond R + W > N (read repair, sloppy quorums and the latency cost behind PACELC), and CRDTs such as the OR-Set and PN-counter with their merge laws verified, ending with a Jepsen-style comparison of three replication configurations.",
+   "difficulty": "advanced",
+   "topics": [
+    "Linearizability and Checking Histories",
+    "Sequential and Causal Consistency",
+    "Session Guarantees and Eventual Consistency",
+    "Quorums, Latency and PACELC",
+    "CRDTs in Depth"
+   ],
+   "es": {
+    "title": "Modelos de consistencia en profundidad",
+    "description": "Qué promete exactamente un almacén replicado y cómo comprobarlo: linealizabilidad con un verificador de historias por fuerza bruta, consistencia secuencial y causal en historias pequeñas, garantías de sesión sobre un almacén con consistencia eventual, quórums más allá de R + W > N (reparación en lectura, quórums laxos y el costo en latencia detrás de PACELC), y CRDT como el OR-Set y el contador PN con sus leyes de fusión verificadas, para terminar con una comparación al estilo de Jepsen de tres configuraciones de replicación."
+   }
+  },
+  {
+   "id": "ds-transactions",
+   "title": "Distributed Transactions",
+   "description": "Make several machines change data together: two-phase commit with write-ahead logs and presumed-abort recovery checked at every crash point, three-phase commit and why it breaks under partitions, sagas with compensating actions and their missing isolation, isolation across shards with MVCC snapshots and global deadlock detection, and Spanner-style commit timestamps with TrueTime and commit wait, ending with a sharded bank that survives a coordinator crash.",
+   "difficulty": "advanced",
+   "topics": [
+    "Atomic Commit and Recovery",
+    "Three-Phase Commit",
+    "Sagas and Compensation",
+    "Isolation Across Shards",
+    "Spanner and TrueTime"
+   ],
+   "es": {
+    "title": "Transacciones distribuidas",
+    "description": "Logra que varias máquinas cambien datos juntas: commit en dos fases con registros de escritura anticipada y recuperación con aborto presunto verificada en cada punto de caída, commit en tres fases y por qué falla con particiones, sagas con acciones compensatorias y su falta de aislamiento, aislamiento entre fragmentos con instantáneas MVCC y detección global de interbloqueos, y marcas de commit al estilo de Spanner con TrueTime y espera de commit, para terminar con un banco fragmentado que sobrevive a la caída del coordinador."
+   }
+  },
+  {
+   "id": "ds-fault-tolerance",
+   "title": "Fault Tolerance, Byzantine Faults and Testing",
+   "description": "Keep a system correct when parts of it fail or lie, and prove it with tests: phi accrual failure detectors compared with fixed timeouts, gossip dissemination and heartbeat-based membership, Byzantine faults with PBFT quorums of 2f + 1 out of 3f + 1, deterministic simulation testing with seeded fault injection, replay and shrinking, and a capstone that runs a replicated key-value store under network partitions and checks every history it produces.",
+   "difficulty": "advanced",
+   "topics": [
+    "Failure Detectors in Depth",
+    "Gossip and Membership",
+    "Byzantine Faults and PBFT",
+    "Chaos Testing and Fault Injection",
+    "Capstone: A Replicated Store Under Partitions"
+   ],
+   "es": {
+    "title": "Tolerancia a fallos, fallos bizantinos y pruebas",
+    "description": "Mantén un sistema correcto cuando sus partes fallan o mienten, y demuéstralo con pruebas: detectores de fallos phi accrual frente a tiempos de espera fijos, difusión por rumores y membresía basada en latidos, fallos bizantinos con quórums de PBFT de 2f + 1 sobre 3f + 1, pruebas de simulación determinista con inyección de fallos con semilla, reproducción y reducción, y un proyecto final que ejecuta un almacén clave-valor replicado bajo particiones de red y verifica cada historia que produce."
    }
   },
   {

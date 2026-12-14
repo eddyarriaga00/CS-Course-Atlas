@@ -423,9 +423,9 @@ const ROUTE_PAGES = [
         route: '/distributed-systems',
         filename: 'distributed-systems.html',
         title: 'Distributed Systems | CS Course Atlas',
-        description: 'Learn distributed systems with deterministic, runnable Python simulations: partial failure, RPC timeouts, retries and idempotency keys, Lamport and vector clocks, leader-follower replication, consistency models, quorums, CAP and PACELC, CRDTs, failure detection, Raft leader election and log replication, two-phase commit, leases and fencing tokens, sharding, consistent hashing, load balancing, message queues, Dynamo, Kafka and MapReduce.',
+        description: 'Learn distributed systems with deterministic, runnable Python simulations: partial failure, retries and idempotency, Lamport, vector and hybrid logical clocks, causal broadcast and Chandy-Lamport snapshots, replication, quorums, CAP and PACELC, linearizability checking and CRDTs, Raft, two-phase and three-phase commit, sagas and Spanner TrueTime, consistent hashing and queues, failure detectors, gossip, PBFT and deterministic simulation testing.',
         heading: 'Distributed Systems',
-        lead: 'Many machines acting as one, simulated step by step.',
+        lead: 'Many machines acting as one, simulated step by step, from clocks and consensus to transactions and fault injection.',
         moduleCategory: 'distributed-systems'
     },
     {

@@ -9683,10 +9683,10 @@
      "channel": "Martin Kleppmann"
     },
     "Locks, Leases and Fencing Tokens": {
-     "id": "y8f7ZG_UnGI",
+     "id": "1At8wV8fwp8",
      "type": "video",
-     "title": "Distributed Systems 2.3: System models",
-     "channel": "Martin Kleppmann"
+     "title": "Google SWE teaches systems design | EP11: Fencing Tokens",
+     "channel": "Jordan has no life"
     }
    }
   },
@@ -9727,6 +9727,166 @@
      "type": "video",
      "title": "MapReduce - Computerphile",
      "channel": "Computerphile"
+    }
+   }
+  },
+  "ds-time-ordering": {
+   "series": {
+    "id": "3J9lqpMjA2I",
+    "type": "video",
+    "title": "CSE138 (Distributed Systems) L2: time and clocks, causality and happens-before, network models",
+    "channel": "Lindsey Kuper"
+   },
+   "topics": {
+    "Clock Synchronization and Skew": {
+     "id": "mAyW-4LeXZo",
+     "type": "video",
+     "title": "Distributed Systems 3.2: Clock synchronisation",
+     "channel": "Martin Kleppmann"
+    },
+    "Lamport Clocks and Total Order": {
+     "id": "OKHIdpOAxto",
+     "type": "video",
+     "title": "Distributed Systems 3.3: Causality and happens-before",
+     "channel": "Martin Kleppmann"
+    },
+    "Hybrid Logical Clocks": {
+     "id": "YqNGbvFHoKM",
+     "type": "video",
+     "title": "\"How to Have your Causality and Wall Clocks, Too\" by Jon Moore",
+     "channel": "Strange Loop Conference"
+    },
+    "Causal and Total Order Broadcast": {
+     "id": "A8oamrHf_cQ",
+     "type": "video",
+     "title": "Distributed Systems 4.2: Broadcast ordering",
+     "channel": "Martin Kleppmann"
+    },
+    "Distributed Snapshots": {
+     "id": "x1BCZ351dJk",
+     "type": "video",
+     "title": "CSE138 (Distributed Systems) L8: Chandy-Lamport snapshot algorithm",
+     "channel": "Lindsey Kuper"
+    }
+   }
+  },
+  "ds-consistency-models": {
+   "series": {
+    "id": "2dGJXEGTbGQ",
+    "type": "video",
+    "title": "CSE138 (Distributed Systems) L12: replication; total order vs. determinism; consistency models ...",
+    "channel": "Lindsey Kuper"
+   },
+   "topics": {
+    "Linearizability and Checking Histories": {
+     "id": "QdkS6ZjeR7Q",
+     "type": "video",
+     "title": "\"Jepsen II: Linearizable Boogaloo\" by Kyle Kingsbury",
+     "channel": "Strange Loop Conference"
+    },
+    "Sequential and Causal Consistency": {
+     "id": "fR_NB714EAI",
+     "type": "video",
+     "title": "Lecture 17: COPS, Causal Consistency",
+     "channel": "MIT 6.824: Distributed Systems"
+    },
+    "Session Guarantees and Eventual Consistency": {
+     "id": "9uCP3qHNbWw",
+     "type": "video",
+     "title": "Distributed Systems 7.3: Eventual consistency",
+     "channel": "Martin Kleppmann"
+    },
+    "Quorums, Latency and PACELC": {
+     "id": "2edhMsGlwng",
+     "type": "video",
+     "title": "CSE138 (Distributed Systems) L19: more about quorum consistency; introduction to sharding; ...",
+     "channel": "Lindsey Kuper"
+    },
+    "CRDTs in Depth": {
+     "id": "x7drE24geUw",
+     "type": "video",
+     "title": "CRDTs: The Hard Parts",
+     "channel": "Martin Kleppmann"
+    }
+   }
+  },
+  "ds-transactions": {
+   "series": {
+    "id": "aDp99WDIM_4",
+    "type": "video",
+    "title": "Lecture 12: Distributed Transactions",
+    "channel": "MIT 6.824: Distributed Systems"
+   },
+   "topics": {
+    "Atomic Commit and Recovery": {
+     "id": "n4TEdXZ86E4",
+     "type": "video",
+     "title": "22 - Distributed OLTP Databases (CMU Intro to Database Systems / Fall 2021)",
+     "channel": "CMU Database Group"
+    },
+    "Three-Phase Commit": {
+     "id": "75k4QNjWJvo",
+     "type": "video",
+     "title": "Why 3-Phase Commit Failed | Distributed Transactions | Microservices",
+     "channel": "Lazy Programmer"
+    },
+    "Sagas and Compensation": {
+     "id": "YPbGW3Fnmbc",
+     "type": "video",
+     "title": "Using sagas to maintain data consistency in a microservice architecture by Chris Richardson",
+     "channel": "Devoxx"
+    },
+    "Isolation Across Shards": {
+     "id": "iqWQy-VEs7Q",
+     "type": "video",
+     "title": "23 - Distributed OLTP Databases (CMU Databases Systems / Fall 2019)",
+     "channel": "CMU Database Group"
+    },
+    "Spanner and TrueTime": {
+     "id": "4eW5SWBi7vs",
+     "type": "video",
+     "title": "Lecture 13: Spanner",
+     "channel": "MIT 6.824: Distributed Systems"
+    }
+   }
+  },
+  "ds-fault-tolerance": {
+   "series": {
+    "id": "4hMkMpfKJkA",
+    "type": "video",
+    "title": "CSE138 (Distributed Systems) L8: forms of fault tolerance, reliable delivery, reliable broadcast",
+    "channel": "Lindsey Kuper"
+   },
+   "topics": {
+    "Failure Detectors in Depth": {
+     "id": "XfTmMlqerWk",
+     "type": "video",
+     "title": "Lecture 4. Unit 1. Failure detectors",
+     "channel": "Seif Haridi"
+    },
+    "Gossip and Membership": {
+     "id": "0bAJ4iNnf5M",
+     "type": "video",
+     "title": "SWIM - Protocol to Build a Cluster SWIM gossip protocol, its implementation, and improvements",
+     "channel": "FOSDEM"
+    },
+    "Byzantine Faults and PBFT": {
+     "id": "IafgKJN3nwU",
+     "type": "video",
+     "title": "[CS198.2x Week 1] Practical Byzantine Fault Tolerance",
+     "channel": "Blockchain at BerkeleyX"
+    },
+    "Chaos Testing and Fault Injection": {
+     "id": "4fFDFbi3toc",
+     "type": "video",
+     "title": "\"Testing Distributed Systems w/ Deterministic Simulation\" by Will Wilson",
+     "channel": "Strange Loop Conference"
+    },
+    "Capstone: A Replicated Store Under Partitions": {
+     "id": "I6fD3FhwDio",
+     "type": "video",
+     "title": "Philly ETE 2014 #27 - Call Me Maybe: Distributed Databases and Linearizability - Kyle Kingsbury",
+     "channel": "ChariotSolutions"
     }
    }
   },

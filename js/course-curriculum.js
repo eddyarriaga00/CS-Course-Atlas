@@ -1482,6 +1482,28 @@ window.COURSE_CURRICULUM = {
           "ds-consensus",
           "ds-scale"
         ]
+      },
+      {
+        "id": "ds-unit-order",
+        "title": {
+          "en": "Time, Order and Consistency",
+          "es": "Tiempo, orden y consistencia"
+        },
+        "modules": [
+          "ds-time-ordering",
+          "ds-consistency-models"
+        ]
+      },
+      {
+        "id": "ds-unit-resilience",
+        "title": {
+          "en": "Transactions and Fault Tolerance",
+          "es": "Transacciones y tolerancia a fallos"
+        },
+        "modules": [
+          "ds-transactions",
+          "ds-fault-tolerance"
+        ]
       }
     ],
     "theory": [
@@ -80205,12 +80227,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the seed and drop rate in the main simulation and predict, before running, how many attempts the client will need.",
           "Core: add a maximum total deadline to the retrying client so it gives up after 50 simulated time units, whatever the attempt count.",
           "Core: extend the Lamport example so every log line also shows a vector clock, and mark the pairs of events that are concurrent.",
+          "Core: simulate a page that fans out to 1, 10 and 100 backend calls whose latencies are 10 ms with probability 0.99 and 1,000 ms otherwise; measure the page's p50 and p99 over 10,000 seeded page loads and compare with `1 - 0.99^n`.",
           "Stretch: make the server forget idempotency keys older than 30 time units and find a seed where a very late retry is applied twice."
         ],
         "es": [
           "Calentamiento: cambia la semilla y la tasa de pérdida en la simulación principal y predice, antes de ejecutar, cuántos intentos necesitará el cliente.",
           "Básico: agrega al cliente que reintenta un plazo total máximo para que se rinda después de 50 unidades de tiempo simulado, sin importar el número de intentos.",
           "Básico: amplía el ejemplo de Lamport para que cada línea muestre también un reloj vectorial, y marca los pares de eventos que son concurrentes.",
+          "Núcleo: simula una página que hace 1, 10 y 100 llamadas internas cuyas latencias son 10 ms con probabilidad 0.99 y 1,000 ms en otro caso; mide el p50 y el p99 de la página en 10,000 cargas con semilla y compáralos con `1 - 0.99^n`.",
           "Reto: haz que el servidor olvide las claves de idempotencia con más de 30 unidades de tiempo y encuentra una semilla en la que un reintento muy tardío se aplique dos veces."
         ]
       },
@@ -80218,12 +80242,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Your request to a remote service times out. List the possible explanations and say what you can safely conclude.",
           "Why is it safe to retry a request that carries an idempotency key, and what must the server store to make it so?",
-          "Two events have vector clocks [2,1,0] and [1,2,0]. How are they related, and what would Lamport clocks alone have told you?"
+          "Two events have vector clocks [2,1,0] and [1,2,0]. How are they related, and what would Lamport clocks alone have told you?",
+          "Why does fanning a request out to many servers make the slow tail of each server matter far more than its average latency?"
         ],
         "es": [
           "Tu solicitud a un servicio remoto agota el tiempo de espera. Enumera las posibles explicaciones y di qué puedes concluir con seguridad.",
           "¿Por qué es seguro reintentar una solicitud que lleva una clave de idempotencia, y qué debe guardar el servidor para que lo sea?",
-          "Dos eventos tienen relojes vectoriales [2,1,0] y [1,2,0]. ¿Qué relación tienen y qué te habrían dicho solo los relojes de Lamport?"
+          "Dos eventos tienen relojes vectoriales [2,1,0] y [1,2,0]. ¿Qué relación tienen y qué te habrían dicho solo los relojes de Lamport?",
+          "¿Por qué repartir una petición entre muchos servidores hace que la cola lenta de cada servidor importe mucho más que su latencia promedio?"
         ]
       },
       "definitions": [
@@ -80299,6 +80325,13 @@ window.COURSE_CURRICULUM = {
             "es": "Documentación de Stripe: solicitudes idempotentes (en inglés)"
           },
           "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "label": {
+            "en": "Jeffrey Dean and Luiz André Barroso: The Tail at Scale (Communications of the ACM)",
+            "es": "Jeffrey Dean y Luiz André Barroso: The Tail at Scale (Communications of the ACM, en inglés)"
+          },
+          "url": "https://research.google/pubs/the-tail-at-scale/"
         }
       ],
       "quiz": [
@@ -80451,6 +80484,56 @@ window.COURSE_CURRICULUM = {
             "en": "If the second writer's clock runs behind, its newer write gets a smaller timestamp and loses. Clocks can even jump backwards after synchronisation.",
             "es": "Si el reloj del segundo escritor va atrasado, su escritura más nueva recibe una marca menor y pierde. Los relojes incluso pueden saltar hacia atrás al sincronizarse."
           }
+        },
+        {
+          "question": {
+            "en": "A page fans out to 100 backend calls in parallel and waits for all of them. Each call independently takes over 1 s with probability 1%. Roughly what fraction of page loads take over 1 s?",
+            "es": "Una página hace 100 llamadas en paralelo a servicios internos y espera todas. Cada llamada tarda más de 1 s con probabilidad 1%, de forma independiente. ¿Aproximadamente qué fracción de las cargas de página tarda más de 1 s?"
+          },
+          "options": {
+            "en": [
+              "About 1%",
+              "About 63%",
+              "About 10%",
+              "100%"
+            ],
+            "es": [
+              "Cerca del 1%",
+              "Cerca del 63%",
+              "Cerca del 10%",
+              "100%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The page is fast only if all 100 calls are fast: `0.99^100 ≈ 0.366`, so about 63% of pages are slow. Fan-out turns a rare tail latency into the common case, which is why large systems hedge requests and track p99 rather than averages.",
+            "es": "La página es rápida solo si las 100 llamadas son rápidas: `0.99^100 ≈ 0.366`, así que cerca del 63% de las páginas son lentas. El abanico de llamadas convierte una latencia de cola rara en el caso común, y por eso los sistemas grandes duplican peticiones de forma preventiva y siguen el p99 en vez de los promedios."
+          }
+        },
+        {
+          "question": {
+            "en": "An RPC framework retries a call until it gets a reply and the server does not deduplicate. Which delivery semantics does the operation get?",
+            "es": "Un framework de RPC reintenta una llamada hasta obtener respuesta y el servidor no deduplica. ¿Qué semántica de entrega tiene la operación?"
+          },
+          "options": {
+            "en": [
+              "At-most-once: it may not run at all",
+              "Exactly-once",
+              "At-least-once: it may run more than once",
+              "Linearizable"
+            ],
+            "es": [
+              "Como máximo una vez: puede no ejecutarse",
+              "Exactamente una vez",
+              "Al menos una vez: puede ejecutarse más de una vez",
+              "Linealizable"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Retrying until a reply arrives guarantees the operation ran at least once, but a lost reply makes the client retry an operation that already ran. Exactly-once EFFECT needs at-least-once delivery plus idempotency or deduplication on the server.",
+            "es": "Reintentar hasta recibir respuesta garantiza que la operación se ejecutó al menos una vez, pero una respuesta perdida hace que el cliente reintente una operación que ya se ejecutó. Un EFECTO de exactamente una vez necesita entrega al menos una vez más idempotencia o deduplicación en el servidor."
+          }
         }
       ]
     },
@@ -80526,12 +80609,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the follower lags in the main simulation so that both followers are slow, and predict which reads return stale data.",
           "Core: add monotonic reads to the main client by remembering the highest log position it has read and never reading from a replica behind it.",
           "Core: extend the quorum example to N = 5 and list every (R, W) pair that tolerates two failed nodes for both reads and writes.",
+          "Core: write an LWW-register whose state is `(timestamp, node_id, value)` and merge three replicas in every order; then give one node a clock 50 ms fast and show which of two causally ordered writes survives.",
           "Stretch: implement a PN-counter (two G-counters, one for increments and one for decrements) and show that it converges under any merge order."
         ],
         "es": [
           "Calentamiento: cambia los retrasos de los seguidores en la simulación principal para que ambos sean lentos, y predice qué lecturas devuelven datos obsoletos.",
           "Básico: agrega lecturas monótonas al cliente principal recordando la posición más alta del registro que ya leyó y sin leer nunca de una réplica que esté por detrás.",
           "Básico: amplía el ejemplo de quórum a N = 5 y enumera cada par (R, W) que tolera dos nodos caídos tanto en lecturas como en escrituras.",
+          "Núcleo: escribe un registro LWW cuyo estado sea `(timestamp, node_id, value)` y fusiona tres réplicas en todos los órdenes; luego dale a un nodo un reloj adelantado 50 ms y muestra cuál de dos escrituras ordenadas causalmente sobrevive.",
           "Reto: implementa un PN-counter (dos G-counters, uno para incrementos y otro para decrementos) y muestra que converge con cualquier orden de combinación."
         ]
       },
@@ -80539,12 +80624,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A user updates their profile and immediately reloads the page, but sees the old version. Explain why, and give two ways to fix it.",
           "With N = 3, why does W = 2 and R = 2 guarantee that a read sees the latest acknowledged write, while W = 1 and R = 1 does not?",
-          "Why does a G-counter keep one slot per replica instead of a single shared number?"
+          "Why does a G-counter keep one slot per replica instead of a single shared number?",
+          "What do you gain and lose with N = 3, W = 3, R = 1 compared with W = 2, R = 2?"
         ],
         "es": [
           "Un usuario actualiza su perfil y recarga la página de inmediato, pero ve la versión vieja. Explica por qué y da dos formas de arreglarlo.",
           "Con N = 3, ¿por qué W = 2 y R = 2 garantiza que una lectura vea la última escritura confirmada, mientras que W = 1 y R = 1 no?",
-          "¿Por qué un G-counter guarda un espacio por réplica en lugar de un solo número compartido?"
+          "¿Por qué un G-counter guarda un espacio por réplica en lugar de un solo número compartido?",
+          "¿Qué ganas y qué pierdes con N = 3, W = 3, R = 1 frente a W = 2, R = 2?"
         ]
       },
       "definitions": [
@@ -80620,6 +80707,13 @@ window.COURSE_CURRICULUM = {
             "es": "crdt.tech: recursos y artículos sobre CRDT (en inglés)"
           },
           "url": "https://crdt.tech/"
+        },
+        {
+          "label": {
+            "en": "Werner Vogels: Eventually Consistent, Revisited",
+            "es": "Werner Vogels: Eventually Consistent, Revisited (en inglés)"
+          },
+          "url": "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html"
         }
       ],
       "quiz": [
@@ -80772,6 +80866,56 @@ window.COURSE_CURRICULUM = {
             "en": "Merge takes the max per slot: {A: 4, B: 3}. The value is the sum, 4 + 3 = 7.",
             "es": "La combinación toma el máximo por espacio: {A: 4, B: 3}. El valor es la suma, 4 + 3 = 7."
           }
+        },
+        {
+          "question": {
+            "en": "N = 3, W = 3, R = 1. One replica crashes. What happens?",
+            "es": "N = 3, W = 3, R = 1. Se cae una réplica. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Reads and writes both keep working",
+              "Reads still work, but writes fail until the replica is back or replaced",
+              "Reads fail but writes keep working",
+              "The system becomes eventually consistent"
+            ],
+            "es": [
+              "Las lecturas y las escrituras siguen funcionando",
+              "Las lecturas siguen funcionando, pero las escrituras fallan hasta que la réplica vuelve o se reemplaza",
+              "Las lecturas fallan pero las escrituras siguen funcionando",
+              "El sistema pasa a ser eventualmente consistente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every write needs all 3 acknowledgements, so a single failure blocks writes; reads need only 1 replica. R = 1, W = N gives fast reads at the price of write availability. R + W > N still holds, so reads overlap every completed write.",
+            "es": "Cada escritura necesita las 3 confirmaciones, así que una sola falla bloquea las escrituras; las lecturas necesitan solo 1 réplica. R = 1, W = N da lecturas rápidas a costa de la disponibilidad de las escrituras. R + W > N se sigue cumpliendo, así que las lecturas se superponen con toda escritura terminada."
+          }
+        },
+        {
+          "question": {
+            "en": "Two data centres each accept writes for the same keys (multi-leader replication). What new problem appears that single-leader replication does not have?",
+            "es": "Dos centros de datos aceptan escrituras para las mismas claves (replicación multilíder). ¿Qué problema nuevo aparece que la replicación con un solo líder no tiene?"
+          },
+          "options": {
+            "en": [
+              "Reads can be stale",
+              "Followers can lag behind",
+              "Concurrent writes to the same key in both data centres conflict and must be resolved",
+              "A leader can crash"
+            ],
+            "es": [
+              "Las lecturas pueden ser viejas",
+              "Los seguidores pueden quedar atrasados",
+              "Las escrituras concurrentes a la misma clave en ambos centros entran en conflicto y hay que resolverlas",
+              "Un líder puede caerse"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With one leader every write is ordered by that leader. With two, each side accepts a write before hearing about the other, so the system needs conflict resolution: last-writer-wins, CRDTs or application-level merging. Lag, stale reads and leader crashes exist with one leader too.",
+            "es": "Con un solo líder, ese líder ordena todas las escrituras. Con dos, cada lado acepta una escritura antes de enterarse de la otra, así que el sistema necesita resolver conflictos: 'gana el último en escribir', CRDT o fusión a nivel de aplicación. El atraso, las lecturas viejas y las caídas del líder también existen con un solo líder."
+          }
         }
       ]
     },
@@ -80847,12 +80991,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the seed of the Raft simulation until you find a split vote, and follow how the next randomized timeout resolves it.",
           "Core: crash a follower instead of the leader in the main program and check that commits continue with 4 of 5 nodes, then crash a second one and see them stop.",
           "Core: add a phi-accrual style detector to the failure-detection example that suspects a node based on how unusual the current gap is compared with past gaps.",
+          "Core: write a function that decides whether a Raft node grants a vote (term, votedFor and the up-to-date check) and test it on the five cases of a whiteboard exercise, including a candidate with a higher last term but a shorter log.",
           "Stretch: add a 'recovery' step to the two-phase commit example where participants ask each other for the outcome, and find the case where they still cannot decide."
         ],
         "es": [
           "Calentamiento: cambia la semilla de la simulación de Raft hasta encontrar un voto dividido, y sigue cómo lo resuelve el siguiente tiempo de espera aleatorio.",
           "Básico: en el programa principal haz caer a un seguidor en lugar del líder y comprueba que los commits siguen con 4 de 5 nodos; luego haz caer a un segundo y observa cómo se detienen.",
           "Básico: agrega al ejemplo de detección de fallos un detector al estilo phi-accrual que sospeche de un nodo según qué tan inusual es el intervalo actual comparado con los anteriores.",
+          "Núcleo: escribe una función que decida si un nodo de Raft concede un voto (término, votedFor y la verificación de registro actualizado) y pruébala con los cinco casos de un ejercicio de pizarra, incluido un candidato con un último término mayor pero un registro más corto.",
           "Reto: agrega al ejemplo de commit en dos fases un paso de 'recuperación' en el que los participantes se preguntan entre sí el resultado, y encuentra el caso en que aun así no pueden decidir."
         ]
       },
@@ -80860,12 +81006,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can a Raft cluster of 5 nodes keep working with 2 nodes down but not with 3, and why can two leaders never exist in the same term?",
           "In two-phase commit, a participant has voted yes and then hears nothing from the coordinator. Why can it neither commit nor abort on its own?",
-          "A client holds a lock with a 10-second lease and pauses for 15 seconds. What can go wrong, and how does a fencing token prevent it?"
+          "A client holds a lock with a 10-second lease and pauses for 15 seconds. What can go wrong, and how does a fencing token prevent it?",
+          "Why does Raft refuse to vote for a candidate whose log is less up to date, and how does that protect committed entries?"
         ],
         "es": [
           "¿Por qué un clúster Raft de 5 nodos puede seguir funcionando con 2 nodos caídos pero no con 3, y por qué nunca pueden existir dos líderes en el mismo término?",
           "En el commit en dos fases, un participante votó que sí y después no sabe nada del coordinador. ¿Por qué no puede ni confirmar ni abortar por su cuenta?",
-          "Un cliente tiene un candado con un arrendamiento de 10 segundos y se pausa 15 segundos. ¿Qué puede salir mal y cómo lo evita un token de cercado?"
+          "Un cliente tiene un candado con un arrendamiento de 10 segundos y se pausa 15 segundos. ¿Qué puede salir mal y cómo lo evita un token de cercado?",
+          "¿Por qué Raft se niega a votar por un candidato cuyo registro está menos actualizado, y cómo protege eso a las entradas confirmadas?"
         ]
       },
       "definitions": [
@@ -81100,6 +81248,56 @@ window.COURSE_CURRICULUM = {
             "en": "Tokens increase with every grant, so 33 belongs to a holder whose lease was superseded. Rejecting it is the whole point of fencing.",
             "es": "Los tokens crecen con cada concesión, así que el 33 pertenece a un poseedor cuyo arrendamiento fue reemplazado. Rechazarlo es justamente el propósito del cercado."
           }
+        },
+        {
+          "question": {
+            "en": "A Raft follower in term 4 receives a vote request for term 4. It has not voted yet; its last log entry is (term 3, index 9) and the candidate's is (term 3, index 7). Does it grant the vote?",
+            "es": "Un seguidor de Raft en el término 4 recibe una solicitud de voto para el término 4. Todavía no votó; su última entrada es (término 3, índice 9) y la del candidato es (término 3, índice 7). ¿Concede el voto?"
+          },
+          "options": {
+            "en": [
+              "Yes: it has not voted in this term",
+              "No: the candidate's log is less up to date than its own",
+              "Yes: the terms of the last entries are equal",
+              "No: only the leader can grant votes"
+            ],
+            "es": [
+              "Sí: todavía no votó en este término",
+              "No: el registro del candidato está menos actualizado que el suyo",
+              "Sí: los términos de las últimas entradas son iguales",
+              "No: solo el líder puede conceder votos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Raft's election restriction compares (last term, last index): with equal last terms the longer log wins, so 7 < 9 and the vote is refused. This guarantees that a new leader holds every committed entry.",
+            "es": "La restricción de elección de Raft compara (último término, último índice): con últimos términos iguales gana el registro más largo, así que 7 < 9 y el voto se rechaza. Así se garantiza que un nuevo líder tenga todas las entradas confirmadas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the FLP impossibility result say?",
+            "es": "¿Qué dice el resultado de imposibilidad FLP?"
+          },
+          "options": {
+            "en": [
+              "Byzantine consensus needs 3f + 1 nodes",
+              "Consensus is impossible with more than half of the nodes down",
+              "In an asynchronous system with even one crash-prone process, no deterministic consensus algorithm can guarantee it always terminates",
+              "No system can be consistent, available and partition tolerant at once"
+            ],
+            "es": [
+              "El consenso bizantino necesita 3f + 1 nodos",
+              "El consenso es imposible con más de la mitad de los nodos caídos",
+              "En un sistema asíncrono con aunque sea un proceso que puede caerse, ningún algoritmo de consenso determinista puede garantizar que siempre termina",
+              "Ningún sistema puede ser consistente, disponible y tolerante a particiones a la vez"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Fischer, Lynch and Paterson (1985) showed that some execution can delay a decision forever. Raft and Paxos keep safety always and rely on timeouts and randomisation for liveness in practice. The other options are the majority bound, the BFT bound and CAP.",
+            "es": "Fischer, Lynch y Paterson (1985) mostraron que alguna ejecución puede postergar una decisión para siempre. Raft y Paxos mantienen siempre la seguridad y dependen de tiempos de espera y aleatoriedad para avanzar en la práctica. Las otras opciones son la cota de mayoría, la cota de BFT y CAP."
+          }
         }
       ]
     },
@@ -81175,12 +81373,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the main program, take down a different node and predict which keys can still be written with W = 2.",
           "Core: add hinted handoff to the main store: when a preferred replica is down, write to the next node on the ring with a hint, and hand the value back on recovery.",
           "Core: give the servers in the load-balancing example different speeds and check which strategy copes best with one slow server.",
+          "Core: give one key 30% of all requests in the partitioning example and measure the load of the hottest shard; then split that key into 8 salted sub-keys and measure again, including the cost of reading it back.",
           "Stretch: add a combiner to the MapReduce example that sums counts inside each map task, and measure how many intermediate pairs it saves."
         ],
         "es": [
           "Calentamiento: en el programa principal, haz caer un nodo distinto y predice qué claves todavía se pueden escribir con W = 2.",
           "Básico: agrega 'hinted handoff' al almacén principal: cuando una réplica preferida está caída, escribe en el siguiente nodo del anillo con una pista y devuelve el valor cuando se recupere.",
           "Básico: dales velocidades distintas a los servidores del ejemplo de balanceo de carga y comprueba qué estrategia se adapta mejor a un servidor lento.",
+          "Núcleo: dale a una clave el 30% de todas las peticiones en el ejemplo de particionamiento y mide la carga del fragmento más cargado; luego divide esa clave en 8 subclaves con sufijo y vuelve a medir, incluido el costo de volver a leerla.",
           "Reto: agrega un combinador al ejemplo de MapReduce que sume las cuentas dentro de cada tarea map, y mide cuántos pares intermedios ahorra."
         ]
       },
@@ -81188,12 +81388,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does adding a fifth server move about 80% of keys with hash mod N but only about 20% with consistent hashing?",
           "What problem do virtual nodes solve in a consistent-hash ring, and what do they cost?",
-          "A message queue promises at-least-once delivery. How do you make the overall effect of processing each message happen exactly once?"
+          "A message queue promises at-least-once delivery. How do you make the overall effect of processing each message happen exactly once?",
+          "Why doesn't adding shards help with a single hot key, and what can you do instead?"
         ],
         "es": [
           "¿Por qué agregar un quinto servidor mueve cerca del 80% de las claves con hash mod N pero solo cerca del 20% con hashing consistente?",
           "¿Qué problema resuelven los nodos virtuales en un anillo de hashing consistente y qué cuestan?",
-          "Una cola de mensajes promete entrega al menos una vez. ¿Cómo logras que el efecto total de procesar cada mensaje ocurra exactamente una vez?"
+          "Una cola de mensajes promete entrega al menos una vez. ¿Cómo logras que el efecto total de procesar cada mensaje ocurra exactamente una vez?",
+          "¿Por qué agregar fragmentos no ayuda con una sola clave caliente, y qué se puede hacer en su lugar?"
         ]
       },
       "definitions": [
@@ -81427,6 +81629,1584 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The same input always produces the same output, so running a task twice is harmless; the coordinator just uses one complete result.",
             "es": "La misma entrada siempre produce la misma salida, así que ejecutar una tarea dos veces es inofensivo; el coordinador solo usa un resultado completo."
+          }
+        },
+        {
+          "question": {
+            "en": "A celebrity's posts all hash to one partition key, and that shard is overloaded while others are idle. Which fix addresses the hot key itself?",
+            "es": "Todas las publicaciones de una celebridad caen por hash en una misma clave de partición, y ese fragmento está sobrecargado mientras los demás están ociosos. ¿Qué arreglo ataca la clave caliente en sí?"
+          },
+          "options": {
+            "en": [
+              "Add more shards; hashing will spread the key",
+              "Split the key by adding a small random or sequence suffix, and read from all the sub-keys",
+              "Switch from hash to range partitioning",
+              "Increase the replication factor"
+            ],
+            "es": [
+              "Agregar más fragmentos; el hash repartirá la clave",
+              "Dividir la clave agregando un pequeño sufijo aleatorio o de secuencia, y leer de todas las subclaves",
+              "Cambiar de particionamiento por hash a particionamiento por rangos",
+              "Aumentar el factor de replicación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any partitioning scheme maps one key to one place, so more shards do not help a single hot key. Splitting it into, say, `user:42#0..#9` spreads writes over 10 partitions at the cost of reading all 10. Extra replicas help reads only if reads may go to replicas.",
+            "es": "Cualquier esquema de particionamiento manda una clave a un solo lugar, así que más fragmentos no ayudan con una sola clave caliente. Dividirla en, por ejemplo, `user:42#0..#9` reparte las escrituras en 10 particiones a costa de leer las 10. Más réplicas solo ayudan a las lecturas si las lecturas pueden ir a las réplicas."
+          }
+        },
+        {
+          "question": {
+            "en": "Producers write to a queue faster than consumers can process. Which response is backpressure?",
+            "es": "Los productores escriben en una cola más rápido de lo que los consumidores pueden procesar. ¿Qué respuesta es contrapresión?"
+          },
+          "options": {
+            "en": [
+              "Drop the oldest messages silently",
+              "Let the queue grow without limit on disk",
+              "Bound the queue and make producers slow down or get an error when it is full",
+              "Add a second identical queue"
+            ],
+            "es": [
+              "Descartar en silencio los mensajes más viejos",
+              "Dejar que la cola crezca sin límite en disco",
+              "Limitar la cola y hacer que los productores bajen el ritmo o reciban un error cuando está llena",
+              "Agregar una segunda cola idéntica"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Backpressure propagates 'slow down' upstream so load matches capacity. An unbounded queue only hides the problem until memory, disk or latency explodes; silently dropping loses data; a second queue doubles the backlog.",
+            "es": "La contrapresión propaga 'baja el ritmo' hacia atrás para que la carga coincida con la capacidad. Una cola sin límite solo esconde el problema hasta que explotan la memoria, el disco o la latencia; descartar en silencio pierde datos; una segunda cola duplica el atraso."
+          }
+        }
+      ]
+    },
+    "ds-time-ordering": {
+      "minutes": 125,
+      "prerequisites": [
+        "ds-scale"
+      ],
+      "whyItMatters": {
+        "en": "The first module introduced clock skew, Lamport clocks and vector clocks as ideas. Real systems have to go further: databases such as CockroachDB and Spanner stamp every transaction with a time that must respect causality, replicated logs need every replica to apply updates in the same order, chat and collaboration tools must never show a reply before its question, and operators need a consistent picture of a running system (for checkpoints, debugging or detecting deadlock) without stopping it. This module is the second half of the classic 'time and order' unit of a university distributed systems course: how NTP actually estimates offsets and how wrong it can be, how Lamport's total order solves mutual exclusion without a coordinator, why hybrid logical clocks became the industry default, how causal and total order broadcast are implemented, and how the Chandy-Lamport algorithm records a global state that never existed at any single instant yet is still consistent.",
+        "es": "El primer módulo presentó el desfase de relojes, los relojes de Lamport y los vectoriales como ideas. Los sistemas reales tienen que ir más allá: bases de datos como CockroachDB y Spanner marcan cada transacción con un tiempo que debe respetar la causalidad, los registros replicados necesitan que todas las réplicas apliquen las actualizaciones en el mismo orden, las herramientas de chat y colaboración nunca deben mostrar una respuesta antes de su pregunta, y los operadores necesitan una imagen consistente de un sistema en marcha (para puntos de control, depuración o detectar interbloqueos) sin detenerlo. Este módulo es la segunda mitad de la unidad clásica de 'tiempo y orden' de un curso universitario de sistemas distribuidos: cómo estima NTP el desfase y cuánto se puede equivocar, cómo el orden total de Lamport resuelve la exclusión mutua sin coordinador, por qué los relojes lógicos híbridos se volvieron el estándar de la industria, cómo se implementan la difusión causal y la de orden total, y cómo el algoritmo de Chandy-Lamport registra un estado global que nunca existió en un solo instante y aun así es consistente."
+      },
+      "objectives": {
+        "en": [
+          "Compute NTP's offset and round-trip delay from four timestamps, bound the error by half the delay, and choose between stepping and slewing a clock.",
+          "Turn Lamport timestamps into a total order with process-id tie-breaks and trace Lamport's distributed mutual exclusion algorithm with its 3(N - 1) messages.",
+          "Apply the hybrid logical clock update rules and explain why HLC timestamps respect causality while staying within the clock skew of physical time.",
+          "Implement causal broadcast with vector clocks and a hold-back queue, and total order broadcast with a sequencer, and say what each guarantees.",
+          "Run the Chandy-Lamport snapshot algorithm, record channel states between marker events, and check that the snapshot is a consistent cut."
+        ],
+        "es": [
+          "Calcular el desfase y el retardo de ida y vuelta de NTP a partir de cuatro marcas de tiempo, acotar el error por la mitad del retardo y elegir entre ajustar un reloj de golpe o de forma gradual.",
+          "Convertir marcas de Lamport en un orden total desempatando por id de proceso y seguir paso a paso el algoritmo de exclusión mutua distribuida de Lamport con sus 3(N - 1) mensajes.",
+          "Aplicar las reglas de actualización del reloj lógico híbrido y explicar por qué sus marcas respetan la causalidad y a la vez se mantienen dentro del desfase de los relojes físicos.",
+          "Implementar difusión causal con relojes vectoriales y una cola de retención, y difusión de orden total con un secuenciador, y decir qué garantiza cada una.",
+          "Ejecutar el algoritmo de instantáneas de Chandy-Lamport, registrar el estado de los canales entre marcadores y comprobar que la instantánea es un corte consistente."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lamport clocks, vector clocks and the happens-before relation (Why Distributed Systems Are Hard)",
+          "Leader-based replication and failure detection (Replication and Consistency; Consensus and Coordination)",
+          "Python classes, `heapq` event queues and seeded `random.Random`"
+        ],
+        "es": [
+          "Relojes de Lamport, relojes vectoriales y la relación 'ocurre antes' (Por qué los sistemas distribuidos son difíciles)",
+          "Replicación con líder y detección de fallos (Replicación y consistencia; Consenso y coordinación)",
+          "Clases de Python, colas de eventos con `heapq` y `random.Random` con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "NTP estimates `offset = ((t2 - t1) + (t3 - t4)) / 2` and `delay = (t4 - t1) - (t3 - t2)`. Asymmetric paths make the true offset anywhere within ±delay/2, so the lowest-delay sample is the most trustworthy.",
+          "Ordering events by `(Lamport timestamp, process id)` gives a total order that every process computes alone and that never contradicts causality, although it may contradict real time.",
+          "A hybrid logical clock `(l, c)` takes the maximum of its own wall clock and every timestamp it hears, adding a counter for ties: causality is respected and `l` never runs ahead of real time by more than the skew.",
+          "Causal broadcast delays a message until everything that happened before it has been delivered; total order broadcast makes every replica deliver every message in the same order, even concurrent ones.",
+          "Chandy-Lamport records each process's state when it first sees a marker and each channel's messages that arrive between the receiver's snapshot and the marker on that channel; FIFO channels make the result consistent."
+        ],
+        "es": [
+          "NTP estima `desfase = ((t2 - t1) + (t3 - t4)) / 2` y `retardo = (t4 - t1) - (t3 - t2)`. Los caminos asimétricos dejan el desfase real en cualquier punto dentro de ±retardo/2, así que la muestra con menor retardo es la más confiable.",
+          "Ordenar eventos por `(marca de Lamport, id de proceso)` da un orden total que cada proceso calcula por su cuenta y que nunca contradice la causalidad, aunque sí puede contradecir el tiempo real.",
+          "Un reloj lógico híbrido `(l, c)` toma el máximo entre su reloj de pared y cada marca que recibe, con un contador para los empates: se respeta la causalidad y `l` nunca se adelanta al tiempo real más que el desfase.",
+          "La difusión causal retiene un mensaje hasta haber entregado todo lo que ocurrió antes que él; la difusión de orden total hace que todas las réplicas entreguen todos los mensajes en el mismo orden, incluso los concurrentes.",
+          "Chandy-Lamport registra el estado de cada proceso cuando ve su primer marcador, y en cada canal los mensajes que llegan entre la instantánea del receptor y el marcador de ese canal; los canales FIFO hacen que el resultado sea consistente."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Measuring durations or timeouts with the wall clock. NTP can step it backwards; use a monotonic clock for elapsed time and the wall clock only for timestamps people read.",
+          "Assuming a Lamport or HLC order matches real time. It matches causality; two unrelated events can be ordered either way, so 'earlier timestamp' does not mean 'happened first'.",
+          "Delivering broadcast messages in arrival order. A slow link lets a reply arrive before its question; without a hold-back queue every replica may show a different history.",
+          "Taking a 'snapshot' by asking every node for its state at the same wall-clock time. Clocks differ, and money or messages in transit are not on any node, so totals come out wrong."
+        ],
+        "es": [
+          "Medir duraciones o tiempos de espera con el reloj de pared. NTP puede hacerlo retroceder de golpe; usa un reloj monótono para el tiempo transcurrido y el reloj de pared solo para marcas que leen personas.",
+          "Suponer que el orden de Lamport o de HLC coincide con el tiempo real. Coincide con la causalidad; dos eventos sin relación pueden quedar en cualquier orden, así que 'marca más temprana' no significa 'ocurrió primero'.",
+          "Entregar los mensajes difundidos en el orden en que llegan. Un enlace lento deja que una respuesta llegue antes que su pregunta; sin cola de retención cada réplica puede mostrar una historia distinta.",
+          "Tomar una 'instantánea' pidiendo a cada nodo su estado a la misma hora de reloj. Los relojes difieren y el dinero o los mensajes en tránsito no están en ningún nodo, así que los totales salen mal."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the clock-synchronisation example, make the request and response delays equal in every exchange and predict the error of each offset estimate before running it.",
+          "Core: extend the Lamport mutual exclusion example to five processes with random request times and count the messages per critical-section entry; compare with 3(N - 1).",
+          "Core: in the main program, change the skews to +40 and -40 ms and report how far the HLC wall part runs ahead of true time and how many receive-before-send violations physical timestamps now produce.",
+          "Core: add FIFO broadcast (per-sender sequence numbers) to the broadcast example and build a scenario that FIFO delivers in an order that causal broadcast would forbid.",
+          "Stretch: start the Chandy-Lamport snapshot from two branches at the same moment (two initiators) and check that the recorded total is still 300; explain why the algorithm allows it."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de sincronización de relojes, haz iguales los retardos de ida y de vuelta en cada intercambio y predice el error de cada estimación del desfase antes de ejecutarlo.",
+          "Núcleo: extiende el ejemplo de exclusión mutua de Lamport a cinco procesos con tiempos de solicitud al azar y cuenta los mensajes por cada entrada a la sección crítica; compáralo con 3(N - 1).",
+          "Núcleo: en el programa principal, cambia los desfases a +40 y -40 ms e informa cuánto se adelanta la parte de pared del HLC al tiempo real y cuántas violaciones de 'recibido antes de enviado' producen ahora las marcas físicas.",
+          "Núcleo: agrega difusión FIFO (números de secuencia por emisor) al ejemplo de difusión y arma un escenario que FIFO entregue en un orden que la difusión causal prohibiría.",
+          "Extensión: inicia la instantánea de Chandy-Lamport desde dos sucursales a la vez (dos iniciadores) y comprueba que el total registrado sigue siendo 300; explica por qué el algoritmo lo permite."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An NTP exchange measures a round-trip delay of 40 ms. Why can the true offset be up to 20 ms away from the estimate, and how does NTP reduce that error?",
+          "Lamport's mutual exclusion grants the lock to the smallest `(timestamp, pid)` request. Why must a process also wait until it has heard from every other process with a later timestamp?",
+          "Why do hybrid logical clocks keep a counter `c` next to the wall-clock part `l`, and when does `c` go back to 0?",
+          "In the Chandy-Lamport algorithm, which messages are recorded as the state of the channel from P to Q, and why are FIFO channels required?"
+        ],
+        "es": [
+          "Un intercambio NTP mide un retardo de ida y vuelta de 40 ms. ¿Por qué el desfase real puede estar hasta 20 ms lejos de la estimación, y cómo reduce NTP ese error?",
+          "La exclusión mutua de Lamport le da el candado a la solicitud con el menor `(marca, pid)`. ¿Por qué un proceso además debe esperar hasta haber oído a todos los demás procesos con una marca posterior?",
+          "¿Por qué los relojes lógicos híbridos guardan un contador `c` junto a la parte de reloj de pared `l`, y cuándo vuelve `c` a 0?",
+          "En el algoritmo de Chandy-Lamport, ¿qué mensajes se registran como el estado del canal de P a Q, y por qué se necesitan canales FIFO?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Clock Synchronization and Skew",
+            "es": "Sincronización de relojes y desfase"
+          },
+          "definition": {
+            "en": "Physical clocks drift (typically tens of parts per million) and start with different offsets, so two machines disagree on the time by some skew. Protocols such as NTP estimate the offset to a reference server from four timestamps of a request and its reply; the estimate is exact only if both directions take equally long, so its error is bounded by half the round-trip delay. A clock is corrected by stepping (jumping, possibly backwards) or slewing (running slightly fast or slow until the error is gone).",
+            "es": "Los relojes físicos derivan (típicamente decenas de partes por millón) y parten con desfases distintos, así que dos máquinas discrepan sobre la hora en cierto margen. Protocolos como NTP estiman el desfase respecto de un servidor de referencia con cuatro marcas de tiempo de una petición y su respuesta; la estimación solo es exacta si ambos sentidos tardan lo mismo, así que su error está acotado por la mitad del retardo de ida y vuelta. Un reloj se corrige de golpe (saltando, quizá hacia atrás) o de forma gradual (avanzando un poco más rápido o más lento hasta eliminar el error)."
+          }
+        },
+        {
+          "term": {
+            "en": "Lamport Clocks and Total Order",
+            "es": "Relojes de Lamport y orden total"
+          },
+          "definition": {
+            "en": "Lamport clocks give every event a counter that increases along every causal chain: tick before each event, and on receive take `max(local, received) + 1`. Breaking ties with the process id turns the timestamps into a total order `(ts, pid)` that every process can compute independently and that is consistent with happens-before. Lamport used it to build distributed mutual exclusion: requests are queued in that order and each process enters the critical section when its request heads the queue and it has heard a later timestamp from everyone.",
+            "es": "Los relojes de Lamport le dan a cada evento un contador que crece a lo largo de toda cadena causal: se incrementa antes de cada evento y, al recibir, se toma `max(local, recibido) + 1`. Desempatar con el id de proceso convierte las marcas en un orden total `(marca, pid)` que cada proceso puede calcular por su cuenta y que es compatible con 'ocurre antes'. Lamport lo usó para construir exclusión mutua distribuida: las solicitudes se encolan en ese orden y cada proceso entra a la sección crítica cuando su solicitud encabeza la cola y ya oyó una marca posterior de todos los demás."
+          }
+        },
+        {
+          "term": {
+            "en": "Hybrid Logical Clocks",
+            "es": "Relojes lógicos híbridos"
+          },
+          "definition": {
+            "en": "A hybrid logical clock (HLC) timestamp is a pair `(l, c)`: `l` is the largest physical time the node has seen (its own clock or any received timestamp) and `c` is a counter that orders events sharing the same `l`. HLC timestamps respect causality like Lamport clocks, fit in 64 bits, and stay within the maximum clock skew of real time, so they can be compared with wall-clock times. CockroachDB, YugabyteDB and MongoDB use them to order transactions.",
+            "es": "Una marca de reloj lógico híbrido (HLC) es un par `(l, c)`: `l` es el mayor tiempo físico que el nodo ha visto (su propio reloj o cualquier marca recibida) y `c` es un contador que ordena los eventos que comparten el mismo `l`. Las marcas HLC respetan la causalidad como los relojes de Lamport, caben en 64 bits y se mantienen dentro del desfase máximo respecto del tiempo real, así que se pueden comparar con horas de reloj. CockroachDB, YugabyteDB y MongoDB las usan para ordenar transacciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Causal and Total Order Broadcast",
+            "es": "Difusión causal y de orden total"
+          },
+          "definition": {
+            "en": "Broadcast protocols decide in which order each node delivers the messages sent to the whole group. FIFO broadcast keeps each sender's order; causal broadcast also delivers a message only after every message that causally precedes it (checked with vector clocks and a hold-back queue); total order broadcast makes all nodes deliver all messages in one identical order, for example by routing them through a sequencer or by consensus. Total order broadcast is equivalent to consensus and is the basis of state machine replication.",
+            "es": "Los protocolos de difusión deciden en qué orden entrega cada nodo los mensajes enviados a todo el grupo. La difusión FIFO conserva el orden de cada emisor; la difusión causal además entrega un mensaje solo después de todos los mensajes que lo preceden causalmente (verificado con relojes vectoriales y una cola de retención); la difusión de orden total hace que todos los nodos entreguen todos los mensajes en un mismo orden idéntico, por ejemplo pasándolos por un secuenciador o por consenso. La difusión de orden total equivale al consenso y es la base de la replicación de máquinas de estado."
+          }
+        },
+        {
+          "term": {
+            "en": "Distributed Snapshots",
+            "es": "Instantáneas distribuidas"
+          },
+          "definition": {
+            "en": "A distributed snapshot records a consistent global state of a running system: the local state of every process plus the messages in transit on every channel, such that no recorded message is received without also being recorded as sent. The Chandy-Lamport algorithm achieves it on FIFO channels with marker messages: a process records its state when it starts the snapshot or first receives a marker, sends markers on all outgoing channels, and records each incoming channel's messages until that channel's marker arrives.",
+            "es": "Una instantánea distribuida registra un estado global consistente de un sistema en marcha: el estado local de cada proceso más los mensajes en tránsito en cada canal, de modo que ningún mensaje registrado como recibido falte como enviado. El algoritmo de Chandy-Lamport lo logra sobre canales FIFO con mensajes marcadores: un proceso registra su estado cuando inicia la instantánea o recibe su primer marcador, envía marcadores por todos sus canales de salida y registra los mensajes de cada canal de entrada hasta que llega el marcador de ese canal."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Leslie Lamport: Time, Clocks, and the Ordering of Events in a Distributed System (1978)",
+            "es": "Leslie Lamport: Time, Clocks, and the Ordering of Events in a Distributed System (1978, en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+        },
+        {
+          "label": {
+            "en": "K. Mani Chandy and Leslie Lamport: Distributed Snapshots: Determining Global States of Distributed Systems (1985)",
+            "es": "K. Mani Chandy y Leslie Lamport: Distributed Snapshots: Determining Global States of Distributed Systems (1985, en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/pubs/chandy.pdf"
+        },
+        {
+          "label": {
+            "en": "Kulkarni et al.: Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases (the HLC paper)",
+            "es": "Kulkarni y otros: Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases (el artículo de HLC, en inglés)"
+          },
+          "url": "https://cse.buffalo.edu/tech-reports/2014-04.pdf"
+        },
+        {
+          "label": {
+            "en": "Martin Kleppmann: Distributed Systems lecture notes (Cambridge), sections on time and broadcast",
+            "es": "Martin Kleppmann: apuntes de Distributed Systems (Cambridge), secciones sobre tiempo y difusión (en inglés)"
+          },
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An NTP exchange gives t1 = 100, t2 = 160, t3 = 161, t4 = 121 (ms; t1 and t4 on the client clock, t2 and t3 on the server). What are the estimated offset and delay?",
+            "es": "Un intercambio NTP da t1 = 100, t2 = 160, t3 = 161, t4 = 121 (ms; t1 y t4 en el reloj del cliente, t2 y t3 en el del servidor). ¿Cuáles son el desfase y el retardo estimados?"
+          },
+          "options": {
+            "en": [
+              "Offset +50 ms, delay 20 ms",
+              "Offset +60 ms, delay 21 ms",
+              "Offset +40 ms, delay 20 ms",
+              "Offset +50 ms, delay 40 ms"
+            ],
+            "es": [
+              "Desfase +50 ms, retardo 20 ms",
+              "Desfase +60 ms, retardo 21 ms",
+              "Desfase +40 ms, retardo 20 ms",
+              "Desfase +50 ms, retardo 40 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`offset = ((160 - 100) + (161 - 121)) / 2 = (60 + 40) / 2 = 50` and `delay = (121 - 100) - (161 - 160) = 20`. The server is about 50 ms ahead, give or take 10 ms (half the delay) if the two directions took different times.",
+            "es": "`desfase = ((160 - 100) + (161 - 121)) / 2 = (60 + 40) / 2 = 50` y `retardo = (121 - 100) - (161 - 160) = 20`. El servidor va unos 50 ms adelantado, con un margen de 10 ms (la mitad del retardo) si los dos sentidos tardaron distinto."
+          }
+        },
+        {
+          "question": {
+            "en": "A server's clock is found to be 2 seconds ahead. Why do NTP daemons usually slew it instead of setting it back at once?",
+            "es": "Se descubre que el reloj de un servidor va 2 segundos adelantado. ¿Por qué los demonios de NTP suelen ajustarlo de forma gradual en vez de atrasarlo de golpe?"
+          },
+          "options": {
+            "en": [
+              "Stepping requires a reboot",
+              "Slewing is more accurate in the long run",
+              "Stepping back makes time repeat, which can break timeouts, log order and anything assuming time never decreases",
+              "The kernel cannot move the clock backwards"
+            ],
+            "es": [
+              "Ajustarlo de golpe requiere reiniciar",
+              "El ajuste gradual es más preciso a largo plazo",
+              "Atrasarlo de golpe hace que el tiempo se repita, lo que puede romper tiempos de espera, el orden de los registros y todo lo que suponga que el tiempo nunca retrocede",
+              "El núcleo no puede mover el reloj hacia atrás"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A backward step makes the same wall-clock second happen twice, so durations come out negative and events logged later get earlier timestamps. Slewing runs the clock slightly slow until it is correct, so time stays monotonic. Kernels can step backwards; NTP usually does so only for large errors.",
+            "es": "Un salto hacia atrás hace que el mismo segundo de reloj ocurra dos veces, así que las duraciones salen negativas y los eventos registrados después reciben marcas anteriores. El ajuste gradual hace que el reloj avance un poco más lento hasta quedar correcto, así que el tiempo sigue siendo monótono. Los núcleos sí pueden saltar hacia atrás; NTP suele hacerlo solo con errores grandes."
+          }
+        },
+        {
+          "question": {
+            "en": "Two requests for a lock carry Lamport timestamps (5, P3) and (5, P1). In Lamport's mutual exclusion, which is granted first?",
+            "es": "Dos solicitudes de un candado llevan las marcas de Lamport (5, P3) y (5, P1). En la exclusión mutua de Lamport, ¿cuál se concede primero?"
+          },
+          "options": {
+            "en": [
+              "Neither: equal timestamps cause a deadlock",
+              "(5, P3), because it was sent first in real time",
+              "Whichever arrives first at each process",
+              "(5, P1), because ties are broken by the smaller process id"
+            ],
+            "es": [
+              "Ninguna: las marcas iguales provocan un interbloqueo",
+              "(5, P3), porque se envió primero en tiempo real",
+              "La que llegue primero a cada proceso",
+              "(5, P1), porque los empates se rompen con el menor id de proceso"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Every process sorts requests by the pair `(timestamp, pid)`, so all of them agree that (5, P1) < (5, P3) without exchanging any more messages. Using arrival order would let different processes disagree and grant the lock twice.",
+            "es": "Cada proceso ordena las solicitudes por el par `(marca, pid)`, así que todos coinciden en que (5, P1) < (5, P3) sin intercambiar más mensajes. Usar el orden de llegada dejaría que procesos distintos discreparan y concedieran el candado dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "A node's HLC is (l = 500, c = 2) and its physical clock reads 480. It receives a message stamped (510, 4). What is its new HLC?",
+            "es": "El HLC de un nodo es (l = 500, c = 2) y su reloj físico marca 480. Recibe un mensaje con la marca (510, 4). ¿Cuál es su nuevo HLC?"
+          },
+          "options": {
+            "en": [
+              "(510, 0)",
+              "(510, 5)",
+              "(500, 3)",
+              "(480, 0)"
+            ],
+            "es": [
+              "(510, 0)",
+              "(510, 5)",
+              "(500, 3)",
+              "(480, 0)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`l` becomes `max(500, 510, 480) = 510`, which came from the message, so `c = 4 + 1 = 5`. The counter only resets to 0 when the node's own physical clock is the strict maximum.",
+            "es": "`l` pasa a ser `max(500, 510, 480) = 510`, que vino del mensaje, así que `c = 4 + 1 = 5`. El contador solo vuelve a 0 cuando el reloj físico propio del nodo es el máximo estricto."
+          }
+        },
+        {
+          "question": {
+            "en": "Under causal broadcast, node C receives a reply with vector clock [1, 1, 0] from node B but has delivered nothing yet (its vector is [0, 0, 0]). What does C do?",
+            "es": "Con difusión causal, el nodo C recibe una respuesta con reloj vectorial [1, 1, 0] del nodo B, pero todavía no ha entregado nada (su vector es [0, 0, 0]). ¿Qué hace C?"
+          },
+          "options": {
+            "en": [
+              "Discards it as a duplicate",
+              "Delivers it, because it is B's first message",
+              "Holds the reply back until it has delivered A's first message",
+              "Asks B to resend it later"
+            ],
+            "es": [
+              "La descarta como duplicada",
+              "La entrega, porque es el primer mensaje de B",
+              "Retiene la respuesta hasta haber entregado el primer mensaje de A",
+              "Le pide a B que la reenvíe después"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The entry for A is 1, so B had delivered one message from A before replying. C may deliver B's message only when `vc[B] = delivered[B] + 1` and every other entry is at most what C has delivered; A's entry fails, so the reply waits in the hold-back queue.",
+            "es": "La entrada de A vale 1, así que B había entregado un mensaje de A antes de responder. C puede entregar el mensaje de B solo cuando `vc[B] = entregados[B] + 1` y cada otra entrada es a lo sumo lo que C ya entregó; la entrada de A no lo cumple, así que la respuesta espera en la cola de retención."
+          }
+        },
+        {
+          "question": {
+            "en": "Which guarantee does causal broadcast NOT provide?",
+            "es": "¿Qué garantía NO da la difusión causal?"
+          },
+          "options": {
+            "en": [
+              "That two concurrent messages are delivered in the same order everywhere",
+              "That a reply is never delivered before its question",
+              "That each sender's messages arrive in the order sent",
+              "That every message is eventually delivered to every correct node"
+            ],
+            "es": [
+              "Que dos mensajes concurrentes se entreguen en el mismo orden en todas partes",
+              "Que una respuesta nunca se entregue antes que su pregunta",
+              "Que los mensajes de cada emisor lleguen en el orden en que se enviaron",
+              "Que todo mensaje se entregue tarde o temprano a todo nodo correcto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Concurrent messages have no causal relation, so causal broadcast lets nodes deliver them in either order; two replicas applying `set color=red` and `set color=blue` can then diverge. Agreeing on that order is what total order broadcast adds.",
+            "es": "Los mensajes concurrentes no tienen relación causal, así que la difusión causal deja que los nodos los entreguen en cualquier orden; dos réplicas que aplican `set color=red` y `set color=blue` pueden entonces divergir. Acordar ese orden es lo que agrega la difusión de orden total."
+          }
+        },
+        {
+          "question": {
+            "en": "During a Chandy-Lamport snapshot, Q has already recorded its state and then receives a transfer of $10 from P before P's marker arrives. What happens to the $10?",
+            "es": "Durante una instantánea de Chandy-Lamport, Q ya registró su estado y luego recibe una transferencia de $10 de P antes de que llegue el marcador de P. ¿Qué pasa con los $10?"
+          },
+          "options": {
+            "en": [
+              "The snapshot is aborted and restarted",
+              "It is ignored, because Q's state is already saved",
+              "It is added to Q's recorded state",
+              "It is recorded as in transit on the channel P -> Q"
+            ],
+            "es": [
+              "La instantánea se aborta y se reinicia",
+              "Se ignora, porque el estado de Q ya está guardado",
+              "Se suma al estado registrado de Q",
+              "Se registra como en tránsito en el canal P -> Q"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "P sent the $10 before its own snapshot (the marker comes after it on the FIFO channel), so P's recorded balance no longer has it, and Q's recorded balance does not have it yet. Recording it as channel state is exactly what keeps the total correct.",
+            "es": "P envió los $10 antes de su propia instantánea (el marcador viene detrás en el canal FIFO), así que el saldo registrado de P ya no los tiene, y el saldo registrado de Q todavía no. Registrarlos como estado del canal es justamente lo que mantiene correcto el total."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can't you get a consistent global snapshot by asking every node to record its state at exactly 12:00:00 by its own clock?",
+            "es": "¿Por qué no se obtiene una instantánea global consistente pidiendo a cada nodo que registre su estado exactamente a las 12:00:00 según su propio reloj?"
+          },
+          "options": {
+            "en": [
+              "Nodes cannot store their state while running",
+              "Clocks are skewed, so a message can be recorded as received but not as sent, and in-flight messages are missed",
+              "It works, as long as clocks are synchronised with NTP",
+              "It would take too many messages"
+            ],
+            "es": [
+              "Los nodos no pueden guardar su estado mientras funcionan",
+              "Los relojes tienen desfase, así que un mensaje puede quedar registrado como recibido pero no como enviado, y se pierden los mensajes en tránsito",
+              "Funciona, siempre que los relojes estén sincronizados con NTP",
+              "Requeriría demasiados mensajes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Even with NTP, clocks differ by milliseconds, enough for a message sent after the sender's 12:00 to be received before the receiver's 12:00: an inconsistent cut. And money in transit at 12:00 sits on no node. Markers solve both without any clock.",
+            "es": "Incluso con NTP los relojes difieren en milisegundos, suficiente para que un mensaje enviado después de las 12:00 del emisor se reciba antes de las 12:00 del receptor: un corte inconsistente. Y el dinero en tránsito a las 12:00 no está en ningún nodo. Los marcadores resuelven ambas cosas sin usar relojes."
+          }
+        }
+      ]
+    },
+    "ds-consistency-models": {
+      "minutes": 130,
+      "prerequisites": [
+        "ds-time-ordering"
+      ],
+      "whyItMatters": {
+        "en": "Database documentation is full of words like 'strongly consistent', 'causal', 'read-your-writes' and 'eventually consistent', and they are routinely misused: Jepsen's analyses have found that many real databases did not deliver the consistency they advertised. The Replication module introduced linearizable versus eventual reads, quorums and CAP. This module makes those ideas precise enough to test. A consistency model is a set of allowed histories, so you can write a checker that decides whether an observed history is allowed, and that is exactly how Jepsen and Knossos find bugs. You will build such checkers, see the hierarchy from linearizable to sequential to causal to eventual on concrete counterexamples, learn the session guarantees that make eventual consistency usable, discover why R + W > N alone is not linearizable, measure what stronger consistency costs in latency even without partitions (the ELC half of PACELC), and prove on many states that CRDT merges converge.",
+        "es": "La documentación de las bases de datos está llena de palabras como 'fuertemente consistente', 'causal', 'lee tus escrituras' y 'eventualmente consistente', y se usan mal con frecuencia: los análisis de Jepsen han encontrado que muchas bases de datos reales no daban la consistencia que anunciaban. El módulo de Replicación presentó las lecturas linealizables frente a las eventuales, los quórums y CAP. Este módulo vuelve esas ideas lo bastante precisas para probarlas. Un modelo de consistencia es un conjunto de historias permitidas, así que se puede escribir un verificador que decida si una historia observada está permitida, y así es justamente como Jepsen y Knossos encuentran errores. Construirás esos verificadores, verás la jerarquía de linealizable a secuencial, a causal y a eventual con contraejemplos concretos, aprenderás las garantías de sesión que vuelven usable la consistencia eventual, descubrirás por qué R + W > N por sí solo no es linealizable, medirás lo que cuesta en latencia una consistencia más fuerte incluso sin particiones (la mitad ELC de PACELC) y demostrarás sobre muchos estados que las fusiones de los CRDT convergen."
+      },
+      "objectives": {
+        "en": [
+          "Define linearizability precisely and decide, with a brute-force checker, whether a register history is linearizable.",
+          "Distinguish sequential and causal consistency from linearizability and from each other, using small histories that separate them.",
+          "Explain the four session guarantees and enforce read-your-writes and monotonic reads with a session token.",
+          "Show why R + W > N is not enough for linearizability, how read repair and sloppy quorums change the picture, and quantify the latency cost of larger quorums.",
+          "Implement an OR-Set and a PN-counter and verify that a merge function is commutative, associative and idempotent."
+        ],
+        "es": [
+          "Definir con precisión la linealizabilidad y decidir, con un verificador por fuerza bruta, si una historia de un registro es linealizable.",
+          "Distinguir la consistencia secuencial y la causal de la linealizabilidad y entre sí, usando historias pequeñas que las separan.",
+          "Explicar las cuatro garantías de sesión e imponer 'lee tus escrituras' y lecturas monótonas con un token de sesión.",
+          "Mostrar por qué R + W > N no alcanza para la linealizabilidad, cómo cambian el panorama la reparación en lectura y los quórums laxos, y cuantificar el costo en latencia de quórums más grandes.",
+          "Implementar un OR-Set y un contador PN y verificar que una función de fusión es conmutativa, asociativa e idempotente."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Quorums, CAP and the G-counter (Replication and Consistency)",
+          "Vector clocks and causal order (Why Distributed Systems Are Hard; Time, Order and Global Snapshots)",
+          "Recursion and backtracking search in Python"
+        ],
+        "es": [
+          "Quórums, CAP y el G-counter (Replicación y consistencia)",
+          "Relojes vectoriales y orden causal (Por qué los sistemas distribuidos son difíciles; Tiempo, orden e instantáneas globales)",
+          "Recursión y búsqueda con vuelta atrás en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A history is linearizable if every operation can be placed at one instant between its start and end so that the resulting sequence is a legal sequential history. Checking it is a search over orders that respect real time.",
+          "Sequential consistency keeps one global order and each process's program order but ignores real time; causal consistency only requires every process to see causally related writes in the same order.",
+          "Session guarantees (read-your-writes, monotonic reads, monotonic writes, writes-follow-reads) give one client a consistent view on top of an eventually consistent store, usually with a version token.",
+          "R + W > N makes read and write quorums overlap, but without read repair a reader can still see new-then-old during a write, sloppy quorums break the overlap, and every extra reply waited for raises tail latency.",
+          "A state-based CRDT converges because its merge is commutative, associative and idempotent (a join on a semilattice). The OR-Set tags each add so that a remove only cancels the adds it has seen."
+        ],
+        "es": [
+          "Una historia es linealizable si cada operación se puede ubicar en un instante entre su inicio y su fin de modo que la secuencia resultante sea una historia secuencial válida. Verificarlo es una búsqueda entre órdenes que respetan el tiempo real.",
+          "La consistencia secuencial mantiene un orden global y el orden de programa de cada proceso, pero ignora el tiempo real; la consistencia causal solo exige que cada proceso vea en el mismo orden las escrituras relacionadas causalmente.",
+          "Las garantías de sesión (lee tus escrituras, lecturas monótonas, escrituras monótonas, escrituras después de lecturas) le dan a un cliente una vista consistente sobre un almacén eventualmente consistente, normalmente con un token de versión.",
+          "R + W > N hace que los quórums de lectura y escritura se superpongan, pero sin reparación en lectura un lector todavía puede ver nuevo y luego viejo durante una escritura, los quórums laxos rompen la superposición y cada respuesta extra que se espera sube la latencia de cola.",
+          "Un CRDT basado en estado converge porque su fusión es conmutativa, asociativa e idempotente (un supremo en un semirretículo). El OR-Set etiqueta cada inserción para que una eliminación solo anule las inserciones que ya vio."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Calling a quorum store 'strongly consistent' because R + W > N. Concurrent reads during a write can observe new-then-old unless readers write back what they read.",
+          "Confusing serializability (a property of transactions) with linearizability (a real-time property of single objects). A serializable database can return stale reads; strict serializability means both.",
+          "Testing consistency with a handful of hand-written cases. Violations appear under concurrency and faults; generate many histories and check them automatically, as Jepsen does.",
+          "Merging replica state with an operation that is not idempotent, such as adding counters. Redelivered or gossiped state is then counted twice and replicas never agree."
+        ],
+        "es": [
+          "Llamar 'fuertemente consistente' a un almacén con quórums porque R + W > N. Las lecturas concurrentes durante una escritura pueden observar nuevo y luego viejo, salvo que los lectores reescriban lo que leen.",
+          "Confundir la serializabilidad (una propiedad de las transacciones) con la linealizabilidad (una propiedad de tiempo real de objetos individuales). Una base serializable puede devolver lecturas viejas; la serializabilidad estricta significa ambas cosas.",
+          "Probar la consistencia con un puñado de casos escritos a mano. Las violaciones aparecen con concurrencia y fallos; genera muchas historias y verifícalas automáticamente, como hace Jepsen.",
+          "Fusionar el estado de las réplicas con una operación que no es idempotente, como sumar contadores. El estado reenviado o propagado por rumores se cuenta entonces dos veces y las réplicas nunca coinciden."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write two new register histories by hand, one linearizable and one not, predict the checker's answer, and run it on both.",
+          "Core: add read repair to the W=2, R=2 configuration of the main program (a reader writes the newest value it saw back to the replicas it contacted) and measure how many runs remain non-linearizable.",
+          "Core: extend the session example with monotonic writes: a client's second write must not be applied on a replica that has not applied its first. Build a case that breaks it without the token.",
+          "Core: in the quorum example, change the slow-replica probability from 3% to 10% and redraw the latency table; explain which R values are most affected and why.",
+          "Stretch: implement an LWW-element-set and compare it with the OR-Set on the concurrent remove and re-add scenario; then show a case where LWW loses an add because of clock skew."
+        ],
+        "es": [
+          "Calentamiento: escribe a mano dos historias nuevas de un registro, una linealizable y otra no, predice la respuesta del verificador y ejecútalo sobre ambas.",
+          "Núcleo: agrega reparación en lectura a la configuración W=2, R=2 del programa principal (un lector reescribe el valor más nuevo que vio en las réplicas que consultó) y mide cuántas ejecuciones siguen sin ser linealizables.",
+          "Núcleo: extiende el ejemplo de sesiones con escrituras monótonas: la segunda escritura de un cliente no debe aplicarse en una réplica que no aplicó la primera. Arma un caso que la rompa sin el token.",
+          "Núcleo: en el ejemplo de quórums, cambia la probabilidad de réplica lenta de 3% a 10% y vuelve a generar la tabla de latencias; explica qué valores de R se afectan más y por qué.",
+          "Extensión: implementa un LWW-element-set y compáralo con el OR-Set en el escenario de eliminación y reinserción concurrentes; luego muestra un caso en que LWW pierde una inserción por el desfase de los relojes."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A write of x = 1 runs from t = 0 to t = 10. Reader B reads 1 during [2, 4] and reader C reads 0 during [6, 9]. Why is this history not linearizable, even though both reads overlap the write?",
+          "Give a history that is sequentially consistent but not linearizable, and explain which requirement linearizability adds.",
+          "A user posts a comment, refreshes and does not see it. Which session guarantee was violated, and how does a session token fix it without making every read go to the leader?",
+          "Why does an OR-Set let a concurrently re-added element survive a remove, while a 2P-set never lets a removed element come back?"
+        ],
+        "es": [
+          "Una escritura de x = 1 va de t = 0 a t = 10. El lector B lee 1 durante [2, 4] y el lector C lee 0 durante [6, 9]. ¿Por qué esta historia no es linealizable, aunque ambas lecturas se superponen con la escritura?",
+          "Da una historia que sea secuencialmente consistente pero no linealizable, y explica qué requisito agrega la linealizabilidad.",
+          "Un usuario publica un comentario, recarga la página y no lo ve. ¿Qué garantía de sesión se violó, y cómo la arregla un token de sesión sin obligar a que todas las lecturas vayan al líder?",
+          "¿Por qué un OR-Set deja que un elemento reinsertado de forma concurrente sobreviva a una eliminación, mientras que un 2P-set nunca deja volver a un elemento eliminado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Linearizability and Checking Histories",
+            "es": "Linealizabilidad y verificación de historias"
+          },
+          "definition": {
+            "en": "Linearizability (atomic consistency) requires that every operation appears to take effect at a single instant between its invocation and its response, so the whole history matches some legal sequential execution that also respects real-time order. A checker searches for such an order (the Wing and Gong algorithm, used by Knossos and Porcupine); the search is NP-complete in general but fast for the small histories produced by tests.",
+            "es": "La linealizabilidad (consistencia atómica) exige que cada operación parezca tener efecto en un único instante entre su invocación y su respuesta, de modo que la historia completa coincida con alguna ejecución secuencial válida que además respete el orden de tiempo real. Un verificador busca ese orden (el algoritmo de Wing y Gong, que usan Knossos y Porcupine); la búsqueda es NP-completa en general, pero rápida para las historias pequeñas que producen las pruebas."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequential and Causal Consistency",
+            "es": "Consistencia secuencial y causal"
+          },
+          "definition": {
+            "en": "Sequential consistency (Lamport, 1979) requires that all processes agree on one interleaving of all operations that preserves each process's program order, without any real-time constraint. Causal consistency is weaker: writes related by happens-before (program order and reads-from) must be seen in that order by everyone, but concurrent writes may be seen in different orders by different processes. Causal consistency is the strongest model that remains available during network partitions.",
+            "es": "La consistencia secuencial (Lamport, 1979) exige que todos los procesos coincidan en un único entrelazado de todas las operaciones que conserve el orden de programa de cada proceso, sin ninguna restricción de tiempo real. La consistencia causal es más débil: todos deben ver en ese orden las escrituras relacionadas por 'ocurre antes' (orden de programa y lectura de un valor escrito), pero distintos procesos pueden ver las escrituras concurrentes en órdenes distintos. La consistencia causal es el modelo más fuerte que sigue disponible durante particiones de red."
+          }
+        },
+        {
+          "term": {
+            "en": "Session Guarantees and Eventual Consistency",
+            "es": "Garantías de sesión y consistencia eventual"
+          },
+          "definition": {
+            "en": "Eventual consistency only promises that replicas converge once updates stop. Session guarantees (Terry et al., 1994) strengthen what one client sees: read-your-writes (you see your own updates), monotonic reads (you never see older data after newer), monotonic writes (your writes apply in the order you made them) and writes-follow-reads (a write is ordered after the data you read). They are usually implemented by attaching a version or log position to the session and only using replicas that have caught up to it.",
+            "es": "La consistencia eventual solo promete que las réplicas convergen cuando cesan las actualizaciones. Las garantías de sesión (Terry y otros, 1994) refuerzan lo que ve un cliente: lee tus escrituras (ves tus propias actualizaciones), lecturas monótonas (nunca ves datos más viejos después de otros más nuevos), escrituras monótonas (tus escrituras se aplican en el orden en que las hiciste) y escrituras después de lecturas (una escritura queda ordenada después de los datos que leíste). Se implementan normalmente asociando a la sesión una versión o posición del registro y usando solo réplicas que ya llegaron a ella."
+          }
+        },
+        {
+          "term": {
+            "en": "Quorums, Latency and PACELC",
+            "es": "Quórums, latencia y PACELC"
+          },
+          "definition": {
+            "en": "With N replicas, writes acknowledged by W and reads that consult R overlap whenever R + W > N, so a read sees at least one copy of every completed write. That alone does not give linearizability (a reader may see a write in progress that a later reader misses) unless reads repair stale replicas before returning, as in the ABD algorithm. Sloppy quorums accept writes on stand-in nodes during failures and lose the overlap. PACELC adds that, even without partitions, waiting for more replicas trades latency for consistency.",
+            "es": "Con N réplicas, las escrituras confirmadas por W y las lecturas que consultan R se superponen siempre que R + W > N, así que una lectura ve al menos una copia de cada escritura terminada. Eso solo no da linealizabilidad (un lector puede ver una escritura en curso que un lector posterior no ve) salvo que las lecturas reparen las réplicas atrasadas antes de responder, como en el algoritmo ABD. Los quórums laxos aceptan escrituras en nodos suplentes durante fallos y pierden la superposición. PACELC agrega que, incluso sin particiones, esperar más réplicas cambia latencia por consistencia."
+          }
+        },
+        {
+          "term": {
+            "en": "CRDTs in Depth",
+            "es": "CRDT en profundidad"
+          },
+          "definition": {
+            "en": "Conflict-free replicated data types are data structures whose replicas can be updated independently and always converge. State-based CRDTs (CvRDTs) merge states with a join that is commutative, associative and idempotent, so any gossip order, duplication or delay gives the same result; operation-based CRDTs (CmRDTs) broadcast commutative operations over causal delivery. Examples: G-counter and PN-counter, LWW-register, OR-Set (observed-remove set with unique tags), sequence CRDTs for collaborative text.",
+            "es": "Los tipos de datos replicados libres de conflictos son estructuras cuyas réplicas se pueden actualizar de forma independiente y siempre convergen. Los CRDT basados en estado (CvRDT) fusionan estados con un supremo que es conmutativo, asociativo e idempotente, así que cualquier orden de propagación, duplicación o retraso da el mismo resultado; los CRDT basados en operaciones (CmRDT) difunden operaciones conmutativas sobre entrega causal. Ejemplos: G-counter y contador PN, registro LWW, OR-Set (conjunto de eliminación observada con etiquetas únicas) y CRDT de secuencias para texto colaborativo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jepsen: Consistency Models, a map of the hierarchy with definitions",
+            "es": "Jepsen: Consistency Models, un mapa de la jerarquía con definiciones (en inglés)"
+          },
+          "url": "https://jepsen.io/consistency"
+        },
+        {
+          "label": {
+            "en": "Herlihy and Wing: Linearizability: A Correctness Condition for Concurrent Objects (1990)",
+            "es": "Herlihy y Wing: Linearizability: A Correctness Condition for Concurrent Objects (1990, en inglés)"
+          },
+          "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf"
+        },
+        {
+          "label": {
+            "en": "Shapiro et al.: A comprehensive study of Convergent and Commutative Replicated Data Types",
+            "es": "Shapiro y otros: A comprehensive study of Convergent and Commutative Replicated Data Types (en inglés)"
+          },
+          "url": "https://inria.hal.science/inria-00555588"
+        },
+        {
+          "label": {
+            "en": "Daniel Abadi: Consistency Tradeoffs in Modern Distributed Database System Design (PACELC)",
+            "es": "Daniel Abadi: Consistency Tradeoffs in Modern Distributed Database System Design (PACELC, en inglés)"
+          },
+          "url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A write x = 1 takes [0, 10]. Read A returns 1 during [3, 6] and read B returns 0 during [4, 8]. Is the history linearizable?",
+            "es": "Una escritura x = 1 ocupa [0, 10]. La lectura A devuelve 1 durante [3, 6] y la lectura B devuelve 0 durante [4, 8]. ¿Es linealizable la historia?"
+          },
+          "options": {
+            "en": [
+              "Yes: B can take effect before the write and A after it, since A and B overlap",
+              "No: once any read returns 1, every later read must too",
+              "No: reads that overlap a write must return the new value",
+              "Only if A and B ran on the same replica"
+            ],
+            "es": [
+              "Sí: B puede tener efecto antes de la escritura y A después, porque A y B se superponen",
+              "No: en cuanto una lectura devuelve 1, todas las posteriores también deben hacerlo",
+              "No: las lecturas que se superponen con una escritura deben devolver el valor nuevo",
+              "Solo si A y B corrieron en la misma réplica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Linearization points can be chosen anywhere inside each interval: B at 4.5, the write at 5, A at 5.5. 'Later reads must see it' applies only to reads that START after another read FINISHED; here A and B overlap, so either order is allowed.",
+            "es": "Los puntos de linealización se pueden elegir en cualquier lugar dentro de cada intervalo: B en 4.5, la escritura en 5, A en 5.5. 'Las lecturas posteriores deben verlo' solo se aplica a lecturas que EMPIEZAN después de que otra lectura TERMINÓ; aquí A y B se superponen, así que cualquier orden es válido."
+          }
+        },
+        {
+          "question": {
+            "en": "Which history is sequentially consistent but NOT linearizable?",
+            "es": "¿Qué historia es secuencialmente consistente pero NO linealizable?"
+          },
+          "options": {
+            "en": [
+              "P1 and P2 see two concurrent writes in different orders",
+              "P1 writes x = 1; P2 reads 1 and then 0",
+              "P2 reads 2, but no process ever wrote 2",
+              "P1 writes x = 1 and finishes; afterwards P2 starts a read and gets 0"
+            ],
+            "es": [
+              "P1 y P2 ven dos escrituras concurrentes en órdenes distintos",
+              "P1 escribe x = 1; P2 lee 1 y luego 0",
+              "P2 lee 2, pero ningún proceso escribió nunca 2",
+              "P1 escribe x = 1 y termina; después P2 empieza una lectura y obtiene 0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Sequential consistency may place P2's read before P1's write in the global order, because it ignores real time; linearizability forbids it, since the write finished before the read began. Reading 1 then 0 breaks both, 'reads 2' breaks every model, and different orders for concurrent writes is causal but not sequential.",
+            "es": "La consistencia secuencial puede ubicar la lectura de P2 antes de la escritura de P1 en el orden global, porque ignora el tiempo real; la linealizabilidad lo prohíbe, ya que la escritura terminó antes de que empezara la lectura. Leer 1 y luego 0 rompe ambos, 'lee 2' rompe todos los modelos, y órdenes distintos para escrituras concurrentes es causal pero no secuencial."
+          }
+        },
+        {
+          "question": {
+            "en": "P1 writes post = 1. P2 reads post = 1, then writes reply = 1. P3 reads reply = 1 and then post = 0. Which model is violated?",
+            "es": "P1 escribe post = 1. P2 lee post = 1 y luego escribe reply = 1. P3 lee reply = 1 y luego post = 0. ¿Qué modelo se viola?"
+          },
+          "options": {
+            "en": [
+              "Only linearizability",
+              "Causal consistency (and therefore sequential consistency and linearizability)",
+              "Only eventual consistency",
+              "None: the operations touch different keys"
+            ],
+            "es": [
+              "Solo la linealizabilidad",
+              "La consistencia causal (y por lo tanto la secuencial y la linealizabilidad)",
+              "Solo la consistencia eventual",
+              "Ninguno: las operaciones tocan claves distintas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The reply causally depends on the post (P2 read it before writing), so anyone who sees the reply must also see the post. P3 sees the effect without its cause. Every model stronger than causal is violated too; eventual consistency alone allows it.",
+            "es": "La respuesta depende causalmente de la publicación (P2 la leyó antes de escribir), así que quien vea la respuesta también debe ver la publicación. P3 ve el efecto sin su causa. Todos los modelos más fuertes que el causal también se violan; la consistencia eventual por sí sola lo permite."
+          }
+        },
+        {
+          "question": {
+            "en": "A client reads its balance from replica A (up to date) and then from replica B (lagging) and sees an older balance. Which session guarantee is broken?",
+            "es": "Un cliente lee su saldo en la réplica A (al día) y luego en la réplica B (atrasada) y ve un saldo más viejo. ¿Qué garantía de sesión se rompe?"
+          },
+          "options": {
+            "en": [
+              "Monotonic writes",
+              "Monotonic reads",
+              "Writes-follow-reads",
+              "None, as long as B eventually catches up"
+            ],
+            "es": [
+              "Escrituras monótonas",
+              "Lecturas monótonas",
+              "Escrituras después de lecturas",
+              "Ninguna, mientras B se ponga al día tarde o temprano"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Monotonic reads forbids seeing older data after newer data in the same session. Remembering the highest version read and skipping replicas behind it (or pinning the session to one replica) fixes it. Eventual convergence says nothing about what one client sees meanwhile.",
+            "es": "Las lecturas monótonas prohíben ver datos más viejos después de otros más nuevos en la misma sesión. Recordar la versión más alta leída y saltarse las réplicas atrasadas respecto de ella (o fijar la sesión a una réplica) lo arregla. La convergencia eventual no dice nada sobre lo que ve un cliente mientras tanto."
+          }
+        },
+        {
+          "question": {
+            "en": "N = 3, W = 2, R = 2, no read repair. A write of x = 2 has reached only replica 1. Reader A asks replicas 1 and 2, then reader B (starting after A finished) asks replicas 2 and 3. What can happen?",
+            "es": "N = 3, W = 2, R = 2, sin reparación en lectura. Una escritura de x = 2 llegó solo a la réplica 1. El lector A consulta las réplicas 1 y 2, y luego el lector B (que empieza después de que A terminó) consulta las réplicas 2 y 3. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "Both must return the old value until the write completes",
+              "Both must return 2 because R + W > N",
+              "A returns 2 and B returns the old value: not linearizable",
+              "B blocks until the write completes"
+            ],
+            "es": [
+              "Ambos deben devolver el valor viejo hasta que termine la escritura",
+              "Ambos deben devolver 2 porque R + W > N",
+              "A devuelve 2 y B devuelve el valor viejo: no es linealizable",
+              "B se bloquea hasta que termina la escritura"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "R + W > N only guarantees overlap with COMPLETED writes. While the write is in progress, A may see it and B may not. ABD-style read repair (A writes 2 to a quorum before returning) closes the gap.",
+            "es": "R + W > N solo garantiza superposición con escrituras TERMINADAS. Mientras la escritura está en curso, A puede verla y B no. La reparación en lectura al estilo ABD (A escribe 2 en un quórum antes de responder) cierra el hueco."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a sloppy quorum weaken the guarantee of R + W > N?",
+            "es": "¿Por qué un quórum laxo debilita la garantía de R + W > N?"
+          },
+          "options": {
+            "en": [
+              "Writes may be acknowledged by stand-in nodes outside the key's home replicas, so a later read quorum of home replicas may miss them",
+              "It makes W larger than N",
+              "It disables hinted handoff",
+              "It requires all replicas to be up"
+            ],
+            "es": [
+              "Las escrituras pueden ser confirmadas por nodos suplentes fuera de las réplicas propias de la clave, así que un quórum de lectura posterior entre las réplicas propias puede no verlas",
+              "Hace que W sea mayor que N",
+              "Desactiva la entrega con pista",
+              "Exige que todas las réplicas estén activas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The overlap argument assumes both quorums come from the same N nodes. A sloppy quorum trades that for availability during failures; hinted handoff later copies the value home, so the store is only eventually consistent meanwhile.",
+            "es": "El argumento de la superposición supone que ambos quórums salen de los mismos N nodos. Un quórum laxo cambia eso por disponibilidad durante los fallos; la entrega con pista copia después el valor a su lugar, así que mientras tanto el almacén es solo eventualmente consistente."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these is a valid state-based CRDT merge for a grow-only set?",
+            "es": "¿Cuál de estas es una fusión válida de CRDT basado en estado para un conjunto que solo crece?"
+          },
+          "options": {
+            "en": [
+              "Take the set from the replica with the newest timestamp",
+              "Keep the larger of the two sets",
+              "Concatenate the two lists of elements",
+              "Set union"
+            ],
+            "es": [
+              "Tomar el conjunto de la réplica con la marca más reciente",
+              "Quedarse con el mayor de los dos conjuntos",
+              "Concatenar las dos listas de elementos",
+              "La unión de conjuntos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Union is commutative, associative and idempotent, so replicas converge whatever the merge order or duplication. Concatenation is not idempotent (duplicates grow), and 'larger set' or 'newest timestamp' can throw away elements added elsewhere.",
+            "es": "La unión es conmutativa, asociativa e idempotente, así que las réplicas convergen sea cual sea el orden de fusión o la duplicación. La concatenación no es idempotente (los duplicados crecen), y 'el conjunto mayor' o 'la marca más reciente' pueden descartar elementos agregados en otra parte."
+          }
+        },
+        {
+          "question": {
+            "en": "In an OR-Set, replica B removes 'milk' while replica A concurrently adds 'milk' again. After both merge, what is the result and why?",
+            "es": "En un OR-Set, la réplica B elimina 'milk' mientras la réplica A vuelve a agregar 'milk' de forma concurrente. Después de que ambas se fusionan, ¿cuál es el resultado y por qué?"
+          },
+          "options": {
+            "en": [
+              "'milk' is present: B's remove only cancels the add tags it had observed, not A's new tag",
+              "'milk' is absent: removes always win",
+              "It depends on which replica merges first",
+              "The set becomes inconsistent and must be repaired"
+            ],
+            "es": [
+              "'milk' está presente: la eliminación de B solo anula las etiquetas de inserción que había observado, no la etiqueta nueva de A",
+              "'milk' no está: las eliminaciones siempre ganan",
+              "Depende de qué réplica fusiona primero",
+              "El conjunto queda inconsistente y hay que repararlo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each add creates a unique tag; a remove records the tags it saw. A's new add has a tag B never saw, so it survives the merge on both replicas: add-wins semantics, the same on every replica regardless of merge order.",
+            "es": "Cada inserción crea una etiqueta única; una eliminación registra las etiquetas que vio. La nueva inserción de A tiene una etiqueta que B nunca vio, así que sobrevive a la fusión en ambas réplicas: semántica de 'gana la inserción', la misma en todas las réplicas sin importar el orden de fusión."
+          }
+        }
+      ]
+    },
+    "ds-transactions": {
+      "minutes": 130,
+      "prerequisites": [
+        "ds-consistency-models"
+      ],
+      "whyItMatters": {
+        "en": "As soon as data is partitioned across machines or split across microservices, one business action touches several of them: move money between accounts on different shards, reserve stock and charge a card, update an order and its invoice. Either all of it happens or none of it should, and concurrent actions must not see each other's half-finished state. The Consensus module showed two-phase commit and its blocking problem in one picture. This module is the full treatment a university course gives distributed transactions: what the coordinator and the participants must write to disk and how they recover, what three-phase commit fixes and what it breaks, why microservices often use sagas instead and what that costs, how isolation is kept when each shard has its own locks and versions, and how Google Spanner uses tightly bounded clock uncertainty to give globally consistent snapshots. These are the mechanisms inside Spanner, CockroachDB, YugabyteDB, Vitess and every payment workflow you will build.",
+        "es": "En cuanto los datos se reparten entre máquinas o se dividen entre microservicios, una sola acción de negocio toca varios de ellos: mover dinero entre cuentas de fragmentos distintos, reservar inventario y cobrar una tarjeta, actualizar un pedido y su factura. O ocurre todo o no debería ocurrir nada, y las acciones concurrentes no deben ver el estado a medio terminar de las otras. El módulo de Consenso mostró el commit en dos fases y su problema de bloqueo en una sola imagen. Este módulo es el tratamiento completo que da un curso universitario a las transacciones distribuidas: qué deben escribir en disco el coordinador y los participantes y cómo se recuperan, qué arregla el commit en tres fases y qué rompe, por qué los microservicios suelen usar sagas en su lugar y lo que eso cuesta, cómo se mantiene el aislamiento cuando cada fragmento tiene sus propios candados y versiones, y cómo Google Spanner usa una incertidumbre de reloj muy acotada para dar instantáneas consistentes a escala global. Son los mecanismos dentro de Spanner, CockroachDB, YugabyteDB, Vitess y de cada flujo de pagos que vas a construir."
+      },
+      "objectives": {
+        "en": [
+          "Trace two-phase commit with forced log writes, identify the commit point, and recover coordinator and participants after a crash at any step using presumed abort.",
+          "Explain how three-phase commit avoids blocking after a coordinator crash and construct the partition scenario in which it violates atomicity.",
+          "Design a saga with compensating actions, order its steps sensibly, and explain the isolation anomalies it allows and how to mitigate them.",
+          "Use multi-version snapshots at a global timestamp to avoid read skew across shards, and detect a distributed deadlock from local wait-for graphs.",
+          "Explain TrueTime intervals and commit wait, and show why commit wait makes timestamp order agree with real-time order (external consistency)."
+        ],
+        "es": [
+          "Seguir paso a paso el commit en dos fases con escrituras forzadas en el registro, identificar el punto de commit y recuperar al coordinador y a los participantes después de una caída en cualquier paso con aborto presunto.",
+          "Explicar cómo el commit en tres fases evita el bloqueo tras la caída del coordinador y construir el escenario de partición en que viola la atomicidad.",
+          "Diseñar una saga con acciones compensatorias, ordenar sus pasos con sentido y explicar las anomalías de aislamiento que permite y cómo mitigarlas.",
+          "Usar instantáneas multiversión en una marca global para evitar la lectura sesgada entre fragmentos, y detectar un interbloqueo distribuido a partir de grafos de espera locales.",
+          "Explicar los intervalos de TrueTime y la espera de commit, y mostrar por qué la espera de commit hace que el orden de las marcas coincida con el orden en tiempo real (consistencia externa)."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Two-phase commit and its blocking problem (Consensus and Coordination)",
+          "ACID, two-phase locking, isolation levels and MVCC on one machine (Database Systems, or SQL & Databases)",
+          "Hybrid logical clocks and snapshots (Time, Order and Global Snapshots)"
+        ],
+        "es": [
+          "El commit en dos fases y su problema de bloqueo (Consenso y coordinación)",
+          "ACID, bloqueo en dos fases, niveles de aislamiento y MVCC en una sola máquina (Sistemas de bases de datos, o SQL y bases de datos)",
+          "Relojes lógicos híbridos e instantáneas (Tiempo, orden e instantáneas globales)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In 2PC a participant must force its PREPARED record to disk before voting yes, and the coordinator's COMMIT record is the commit point. Under presumed abort, no commit record means abort, which keeps recovery simple.",
+          "3PC inserts a pre-commit round so survivors can finish without the coordinator, but it assumes bounded delays: a partition can make one side commit and the other abort. Production systems replicate the coordinator with consensus instead.",
+          "A saga is a sequence of local transactions with compensations run in reverse on failure. It is atomic in the end but not isolated: others see intermediate states, so steps and compensations must be idempotent and risky steps go last.",
+          "Each shard enforcing its own isolation is not enough: reads need one snapshot timestamp across shards, and deadlocks can span shards without any local cycle.",
+          "TrueTime returns an interval guaranteed to contain real time; a transaction picks `ts = latest` and waits until `earliest > ts` before committing visibly, so any transaction that starts later gets a larger timestamp."
+        ],
+        "es": [
+          "En el 2PC un participante debe forzar a disco su registro PREPARED antes de votar que sí, y el registro COMMIT del coordinador es el punto de commit. Con aborto presunto, la ausencia de registro de commit significa abortar, lo que mantiene simple la recuperación.",
+          "El 3PC inserta una ronda de precommit para que los sobrevivientes terminen sin el coordinador, pero supone retardos acotados: una partición puede hacer que un lado confirme y el otro aborte. Los sistemas en producción replican el coordinador con consenso en su lugar.",
+          "Una saga es una secuencia de transacciones locales con compensaciones que se ejecutan al revés ante un fallo. Es atómica al final pero no aislada: otros ven estados intermedios, así que los pasos y las compensaciones deben ser idempotentes y los pasos riesgosos van al final.",
+          "Que cada fragmento imponga su propio aislamiento no alcanza: las lecturas necesitan una sola marca de instantánea entre fragmentos, y los interbloqueos pueden abarcar fragmentos sin ningún ciclo local.",
+          "TrueTime devuelve un intervalo que con certeza contiene el tiempo real; una transacción elige `ts = latest` y espera hasta que `earliest > ts` antes de confirmar de forma visible, así que cualquier transacción que empiece después recibe una marca mayor."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting a participant vote yes before its changes and the PREPARED record are durable. After a crash it could not keep its promise to commit, and atomicity breaks.",
+          "Treating 3PC as the fix for 2PC blocking in real networks. Its termination rule assumes that a silent node has crashed; under a partition that assumption is false.",
+          "Writing compensations that can fail or that assume the forward step ran exactly once. Compensations are retried until they succeed, so they must be idempotent and always possible (a refund, not an 'undo charge if still pending').",
+          "Reading 'the latest value' on each shard for a report or an audit. Without a common snapshot timestamp the totals can include half of a transfer."
+        ],
+        "es": [
+          "Dejar que un participante vote que sí antes de que sus cambios y el registro PREPARED sean durables. Después de una caída no podría cumplir su promesa de confirmar, y se rompe la atomicidad.",
+          "Tratar el 3PC como la solución al bloqueo del 2PC en redes reales. Su regla de terminación supone que un nodo en silencio se cayó; con una partición esa suposición es falsa.",
+          "Escribir compensaciones que pueden fallar o que suponen que el paso original se ejecutó exactamente una vez. Las compensaciones se reintentan hasta que funcionan, así que deben ser idempotentes y siempre posibles (un reembolso, no 'deshacer el cobro si sigue pendiente').",
+          "Leer 'el valor más reciente' en cada fragmento para un informe o una auditoría. Sin una marca de instantánea común, los totales pueden incluir la mitad de una transferencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the 2PC recovery example, make p1 vote no and list, for every crash point, what each participant's log contains after recovery.",
+          "Core: add cooperative termination to the main program: a shard left in doubt asks the other participant shards, and decides if any of them knows the outcome. Find the case where it still has to wait.",
+          "Core: extend the saga example with a semantic lock: reservations are first written as PENDING and only become CONFIRMED when the saga completes; show what the mid-saga reader sees now.",
+          "Core: in the shards example, add a third transaction and a third shard so that the global wait-for graph has a cycle of length three, and resolve it with wait-die instead of wound-wait.",
+          "Stretch: in the TrueTime example, vary eps from 1 to 20 ms and plot (as a text table) the commit-wait time and the throughput limit of a single row that is updated by back-to-back transactions."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de recuperación del 2PC, haz que p1 vote que no y enumera, para cada punto de caída, qué contiene el registro de cada participante después de la recuperación.",
+          "Núcleo: agrega terminación cooperativa al programa principal: un fragmento que queda en duda pregunta a los otros fragmentos participantes y decide si alguno conoce el resultado. Encuentra el caso en que todavía debe esperar.",
+          "Núcleo: extiende el ejemplo de la saga con un candado semántico: las reservas se escriben primero como PENDING y solo pasan a CONFIRMED cuando la saga termina; muestra qué ve ahora el lector a mitad de la saga.",
+          "Núcleo: en el ejemplo de fragmentos, agrega una tercera transacción y un tercer fragmento para que el grafo de espera global tenga un ciclo de largo tres, y resuélvelo con wait-die en lugar de wound-wait.",
+          "Extensión: en el ejemplo de TrueTime, varía eps de 1 a 20 ms y muestra (como tabla de texto) el tiempo de espera de commit y el límite de rendimiento de una fila que se actualiza con transacciones seguidas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In two-phase commit, which single log record is the commit point, and what does recovery do if the coordinator crashed just before it versus just after it?",
+          "Three-phase commit never blocks when only crashes happen. Describe a network partition that makes it commit on one side and abort on the other.",
+          "A saga books a flight, a hotel and a car, then the car fails. Why is the result atomic in the end but not isolated, and name two ways to reduce the damage.",
+          "Why does Spanner wait until `TT.now().earliest > ts` before reporting a commit, and what would go wrong without that wait?"
+        ],
+        "es": [
+          "En el commit en dos fases, ¿qué único registro es el punto de commit, y qué hace la recuperación si el coordinador cayó justo antes de él frente a justo después?",
+          "El commit en tres fases nunca se bloquea cuando solo hay caídas. Describe una partición de red que lo haga confirmar en un lado y abortar en el otro.",
+          "Una saga reserva un vuelo, un hotel y un auto, y luego falla el auto. ¿Por qué el resultado es atómico al final pero no aislado?, y nombra dos formas de reducir el daño.",
+          "¿Por qué Spanner espera hasta que `TT.now().earliest > ts` antes de informar un commit, y qué saldría mal sin esa espera?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Atomic Commit and Recovery",
+            "es": "Commit atómico y recuperación"
+          },
+          "definition": {
+            "en": "Atomic commit makes all participants of a distributed transaction commit or all abort. In two-phase commit each participant forces a PREPARED record (with its changes) to its log before voting yes; the coordinator forces COMMIT or ABORT, which is the decision point, then informs everyone and finally writes END. After a crash, logs are replayed: a prepared participant asks the coordinator, and under presumed abort a transaction with no COMMIT record is treated as aborted. Prepared participants that cannot reach the coordinator are in doubt and keep their locks.",
+            "es": "El commit atómico hace que todos los participantes de una transacción distribuida confirmen o que todos aborten. En el commit en dos fases cada participante fuerza a su registro un PREPARED (con sus cambios) antes de votar que sí; el coordinador fuerza COMMIT o ABORT, que es el punto de decisión, luego avisa a todos y por último escribe END. Después de una caída se reproducen los registros: un participante preparado le pregunta al coordinador, y con aborto presunto una transacción sin registro COMMIT se trata como abortada. Los participantes preparados que no pueden contactar al coordinador quedan en duda y mantienen sus candados."
+          }
+        },
+        {
+          "term": {
+            "en": "Three-Phase Commit",
+            "es": "Commit en tres fases"
+          },
+          "definition": {
+            "en": "Three-phase commit (Skeen, 1981) adds a pre-commit phase between voting and committing, so that no participant can commit while another is still merely prepared. If the coordinator crashes, the survivors run a termination protocol: if anyone is pre-committed they commit, otherwise they abort. It is non-blocking under crash failures with bounded message delays, but not safe under network partitions or unbounded delays, which is why it is rarely used in practice.",
+            "es": "El commit en tres fases (Skeen, 1981) agrega una fase de precommit entre la votación y la confirmación, de modo que ningún participante pueda confirmar mientras otro sigue solo preparado. Si el coordinador se cae, los sobrevivientes ejecutan un protocolo de terminación: si alguno está en precommit confirman, y si no, abortan. No se bloquea ante caídas con retardos de mensajes acotados, pero no es seguro ante particiones de red ni retardos sin cota, y por eso casi no se usa en la práctica."
+          }
+        },
+        {
+          "term": {
+            "en": "Sagas and Compensation",
+            "es": "Sagas y compensación"
+          },
+          "definition": {
+            "en": "A saga (Garcia-Molina and Salem, 1987) splits a long transaction into a sequence of local transactions T1..Tn, each with a compensating transaction C1..Cn that semantically undoes it. If Tk fails, the saga runs Ck-1..C1 in reverse. Sagas are coordinated by an orchestrator or by events (choreography); they give eventual atomicity without distributed locks but no isolation, so designs add semantic locks, commutative updates, careful step ordering and idempotency.",
+            "es": "Una saga (Garcia-Molina y Salem, 1987) divide una transacción larga en una secuencia de transacciones locales T1..Tn, cada una con una transacción compensatoria C1..Cn que la deshace en lo semántico. Si Tk falla, la saga ejecuta Ck-1..C1 en orden inverso. Las sagas se coordinan con un orquestador o con eventos (coreografía); dan atomicidad eventual sin candados distribuidos, pero no dan aislamiento, así que los diseños agregan candados semánticos, actualizaciones conmutativas, un orden cuidadoso de los pasos e idempotencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Isolation Across Shards",
+            "es": "Aislamiento entre fragmentos"
+          },
+          "definition": {
+            "en": "When a transaction touches several shards, isolation must hold globally. Distributed two-phase locking keeps locks on every shard until commit and needs global deadlock handling (merging wait-for graphs, or prevention with wound-wait and wait-die). Multi-version concurrency control gives each committed version a timestamp from a common clock, so a read-only transaction can read every shard as of one snapshot timestamp and never sees half of another transaction (read skew).",
+            "es": "Cuando una transacción toca varios fragmentos, el aislamiento debe cumplirse de forma global. El bloqueo en dos fases distribuido mantiene candados en cada fragmento hasta el commit y necesita manejar interbloqueos globales (fusionando grafos de espera, o previniéndolos con wound-wait y wait-die). El control de concurrencia multiversión le da a cada versión confirmada una marca de un reloj común, así que una transacción de solo lectura puede leer todos los fragmentos según una misma marca de instantánea y nunca ve la mitad de otra transacción (lectura sesgada)."
+          }
+        },
+        {
+          "term": {
+            "en": "Spanner and TrueTime",
+            "es": "Spanner y TrueTime"
+          },
+          "definition": {
+            "en": "Spanner is Google's globally distributed database. Its TrueTime API returns an interval `[earliest, latest]` that is guaranteed to contain the true time, with an uncertainty `eps` of a few milliseconds kept small by GPS receivers and atomic clocks. A read-write transaction takes its commit timestamp `s = TT.now().latest` and performs commit wait: it does not release locks or acknowledge until `TT.now().earliest > s`. This makes timestamp order consistent with real-time order (external consistency) and enables lock-free snapshot reads at any timestamp.",
+            "es": "Spanner es la base de datos distribuida a escala global de Google. Su API TrueTime devuelve un intervalo `[earliest, latest]` que con certeza contiene el tiempo real, con una incertidumbre `eps` de pocos milisegundos que se mantiene baja gracias a receptores GPS y relojes atómicos. Una transacción de lectura y escritura toma como marca de commit `s = TT.now().latest` y hace la espera de commit: no libera candados ni confirma hasta que `TT.now().earliest > s`. Así el orden de las marcas coincide con el orden en tiempo real (consistencia externa) y se pueden hacer lecturas de instantánea sin candados en cualquier marca."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Corbett et al.: Spanner: Google's Globally-Distributed Database (OSDI 2012)",
+            "es": "Corbett y otros: Spanner: Google's Globally-Distributed Database (OSDI 2012, en inglés)"
+          },
+          "url": "https://research.google/pubs/spanner-googles-globally-distributed-database-2/"
+        },
+        {
+          "label": {
+            "en": "Garcia-Molina and Salem: Sagas (1987)",
+            "es": "Garcia-Molina y Salem: Sagas (1987, en inglés)"
+          },
+          "url": "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf"
+        },
+        {
+          "label": {
+            "en": "microservices.io: Pattern: Saga (orchestration and choreography)",
+            "es": "microservices.io: el patrón Saga (orquestación y coreografía, en inglés)"
+          },
+          "url": "https://microservices.io/patterns/data/saga.html"
+        },
+        {
+          "label": {
+            "en": "MIT 6.5840 (formerly 6.824) Distributed Systems: lecture notes and papers",
+            "es": "MIT 6.5840 (antes 6.824) Distributed Systems: apuntes de clase y artículos (en inglés)"
+          },
+          "url": "https://pdos.csail.mit.edu/6.824/schedule.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In two-phase commit, when exactly is a transaction committed?",
+            "es": "En el commit en dos fases, ¿en qué momento exacto queda confirmada una transacción?"
+          },
+          "options": {
+            "en": [
+              "When the coordinator's COMMIT record is durable in its log",
+              "When the first participant votes yes",
+              "When every participant has applied the changes",
+              "When the coordinator writes END"
+            ],
+            "es": [
+              "Cuando el registro COMMIT del coordinador es durable en su registro",
+              "Cuando el primer participante vota que sí",
+              "Cuando todos los participantes aplicaron los cambios",
+              "Cuando el coordinador escribe END"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "After the COMMIT record is forced, recovery will always finish the commit, even if the coordinator crashes before telling anyone. Before it, recovery under presumed abort aborts. END only lets the coordinator forget the transaction.",
+            "es": "Una vez forzado el registro COMMIT, la recuperación siempre terminará el commit, aunque el coordinador se caiga antes de avisarle a nadie. Antes de él, la recuperación con aborto presunto aborta. END solo le permite al coordinador olvidar la transacción."
+          }
+        },
+        {
+          "question": {
+            "en": "A participant voted yes and then lost contact with the coordinator. Under plain 2PC, what may it do?",
+            "es": "Un participante votó que sí y luego perdió el contacto con el coordinador. En el 2PC simple, ¿qué puede hacer?"
+          },
+          "options": {
+            "en": [
+              "Ask the client to decide",
+              "Abort after a timeout",
+              "Commit after a timeout",
+              "Nothing on its own: keep its locks and keep asking the coordinator (or peers that know the outcome)"
+            ],
+            "es": [
+              "Pedirle al cliente que decida",
+              "Abortar después de un tiempo de espera",
+              "Confirmar después de un tiempo de espera",
+              "Nada por su cuenta: mantener sus candados y seguir preguntando al coordinador (o a pares que conozcan el resultado)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Having voted yes, it promised to commit if told to, so it cannot abort; it does not know whether everyone voted yes, so it cannot commit. It is in doubt. Only a participant that has NOT voted yet may abort unilaterally.",
+            "es": "Al votar que sí prometió confirmar si se lo piden, así que no puede abortar; no sabe si todos votaron que sí, así que no puede confirmar. Está en duda. Solo un participante que TODAVÍA no votó puede abortar por su cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "What assumption makes three-phase commit unsafe in real networks?",
+            "es": "¿Qué suposición hace que el commit en tres fases no sea seguro en redes reales?"
+          },
+          "options": {
+            "en": [
+              "That a node that does not answer within a bound has crashed, which is false during a partition",
+              "That disks never fail",
+              "That there are at most three participants",
+              "That clocks are synchronised"
+            ],
+            "es": [
+              "Que un nodo que no responde dentro de una cota se cayó, lo cual es falso durante una partición",
+              "Que los discos nunca fallan",
+              "Que hay como máximo tres participantes",
+              "Que los relojes están sincronizados"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The termination rule lets survivors decide without the missing nodes. If those nodes are alive on the other side of a partition, both sides decide independently: one with a pre-committed member commits, the other aborts.",
+            "es": "La regla de terminación deja que los sobrevivientes decidan sin los nodos ausentes. Si esos nodos están vivos al otro lado de una partición, ambos lados deciden por separado: el que tiene un miembro en precommit confirma y el otro aborta."
+          }
+        },
+        {
+          "question": {
+            "en": "A saga has steps charge card, reserve seat, issue ticket. Issuing the ticket fails. What should the orchestrator do?",
+            "es": "Una saga tiene los pasos cobrar tarjeta, reservar asiento y emitir boleto. Emitir el boleto falla. ¿Qué debe hacer el orquestador?"
+          },
+          "options": {
+            "en": [
+              "Refund the card and keep the seat",
+              "Roll back with the database's ROLLBACK",
+              "Run the compensations in reverse: release the seat, then refund the card",
+              "Retry the whole saga from the start without compensating"
+            ],
+            "es": [
+              "Reembolsar la tarjeta y conservar el asiento",
+              "Deshacer con el ROLLBACK de la base de datos",
+              "Ejecutar las compensaciones al revés: liberar el asiento y luego reembolsar la tarjeta",
+              "Reintentar toda la saga desde el principio sin compensar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each earlier step already committed in its own service, so there is nothing to roll back; the saga issues new transactions that undo their effects, newest first. Retrying from scratch without compensating would double charge.",
+            "es": "Cada paso anterior ya se confirmó en su propio servicio, así que no hay nada que deshacer con rollback; la saga emite transacciones nuevas que deshacen sus efectos, empezando por la más reciente. Reintentar desde cero sin compensar cobraría dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Which isolation problem do sagas NOT prevent?",
+            "es": "¿Qué problema de aislamiento NO previenen las sagas?"
+          },
+          "options": {
+            "en": [
+              "Lost updates within a single local transaction",
+              "Two sagas deadlocking on distributed locks",
+              "A failed step leaving earlier steps applied forever",
+              "Other transactions can see and act on the intermediate state of an unfinished saga"
+            ],
+            "es": [
+              "Actualizaciones perdidas dentro de una sola transacción local",
+              "Dos sagas que se interbloquean en candados distribuidos",
+              "Un paso fallido que deja aplicados para siempre los pasos anteriores",
+              "Otras transacciones pueden ver el estado intermedio de una saga sin terminar y actuar según él"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each local transaction commits immediately, so its effects are visible at once (dirty reads at the saga level). Sagas hold no distributed locks, so they cannot deadlock on them; compensations handle failed steps; each local transaction is still ACID.",
+            "es": "Cada transacción local se confirma de inmediato, así que sus efectos se ven en seguida (lecturas sucias a nivel de saga). Las sagas no mantienen candados distribuidos, así que no pueden interbloquearse con ellos; las compensaciones manejan los pasos fallidos; cada transacción local sigue siendo ACID."
+          }
+        },
+        {
+          "question": {
+            "en": "A transfer commits on shard 1 slightly before shard 2. An audit reads the latest value on each shard in between. What anomaly is this, and what prevents it?",
+            "es": "Una transferencia se confirma en el fragmento 1 un poco antes que en el 2. Una auditoría lee el valor más reciente de cada fragmento en ese intervalo. ¿Qué anomalía es, y qué la evita?"
+          },
+          "options": {
+            "en": [
+              "A lost update; two-phase locking on the audit",
+              "Read skew; reading all shards at one snapshot timestamp with MVCC",
+              "A dirty write; a larger replication factor",
+              "Write skew; serializable isolation on each shard separately"
+            ],
+            "es": [
+              "Una actualización perdida; bloqueo en dos fases en la auditoría",
+              "Lectura sesgada; leer todos los fragmentos en una misma marca de instantánea con MVCC",
+              "Una escritura sucia; un factor de replicación mayor",
+              "Sesgo de escritura; aislamiento serializable en cada fragmento por separado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The audit sees the debit but not the credit, so the total is wrong: read skew. If every version carries the transaction's commit timestamp, the audit can read every shard as of one timestamp and sees either the whole transfer or none of it.",
+            "es": "La auditoría ve el débito pero no el crédito, así que el total sale mal: lectura sesgada. Si cada versión lleva la marca de commit de su transacción, la auditoría puede leer todos los fragmentos según una misma marca y ve la transferencia completa o nada de ella."
+          }
+        },
+        {
+          "question": {
+            "en": "T1 holds a lock on shard A and waits for shard B; T2 holds B and waits for A. Each shard's local wait-for graph has one edge. What is true?",
+            "es": "T1 tiene un candado en el fragmento A y espera al fragmento B; T2 tiene B y espera a A. El grafo de espera local de cada fragmento tiene una arista. ¿Qué es verdad?"
+          },
+          "options": {
+            "en": [
+              "Shard A will detect it and abort T2",
+              "There is no deadlock because neither local graph has a cycle",
+              "There is a global deadlock that no single shard can see",
+              "Two-phase locking makes this impossible"
+            ],
+            "es": [
+              "El fragmento A lo detectará y abortará a T2",
+              "No hay interbloqueo porque ningún grafo local tiene un ciclo",
+              "Hay un interbloqueo global que ningún fragmento puede ver por sí solo",
+              "El bloqueo en dos fases lo hace imposible"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The cycle T1 -> T2 -> T1 only exists in the union of the graphs. Systems either collect and merge the graphs, use timeouts, or prevent cycles with timestamp rules such as wound-wait (an older transaction aborts a younger lock holder).",
+            "es": "El ciclo T1 -> T2 -> T1 solo existe en la unión de los grafos. Los sistemas recolectan y fusionan los grafos, usan tiempos de espera o previenen los ciclos con reglas de marcas como wound-wait (una transacción más vieja aborta a una más joven que tiene el candado)."
+          }
+        },
+        {
+          "question": {
+            "en": "TrueTime's uncertainty is eps = 5 ms. Roughly how long does a Spanner read-write transaction wait during commit wait?",
+            "es": "La incertidumbre de TrueTime es eps = 5 ms. ¿Aproximadamente cuánto espera una transacción de lectura y escritura de Spanner durante la espera de commit?"
+          },
+          "options": {
+            "en": [
+              "About 2 x eps = 10 ms",
+              "About eps / 2 = 2.5 ms",
+              "Nothing, because the timestamp already includes eps",
+              "One network round trip to every replica"
+            ],
+            "es": [
+              "Cerca de 2 x eps = 10 ms",
+              "Cerca de eps / 2 = 2.5 ms",
+              "Nada, porque la marca ya incluye eps",
+              "Un viaje de ida y vuelta a cada réplica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The timestamp is `latest = now + eps`, and the wait ends when `earliest = now' - eps` exceeds it, so `now'` must pass `now + 2 eps`. Spanner overlaps the wait with Paxos replication, but the bound is why it invests in small eps.",
+            "es": "La marca es `latest = now + eps`, y la espera termina cuando `earliest = now' - eps` la supera, así que `now'` debe pasar de `now + 2 eps`. Spanner superpone la espera con la replicación de Paxos, pero esa cota es la razón por la que invierte en un eps pequeño."
+          }
+        }
+      ]
+    },
+    "ds-fault-tolerance": {
+      "minutes": 135,
+      "prerequisites": [
+        "ds-transactions"
+      ],
+      "whyItMatters": {
+        "en": "Every earlier module assumed some fault model: nodes crash and stay silent, messages are delayed or lost, clocks drift. This final module looks at the fault model itself and at how engineers gain confidence that a system really tolerates it. You will measure the false-alarm and detection-time trade-off that every failure detector makes and see how phi accrual adapts it; spread information through thousands of nodes with gossip in a logarithmic number of rounds, which is how Cassandra, Consul and Serf track membership; meet Byzantine faults, where a node may lie, and the 3f + 1 bound behind PBFT and blockchain consensus; and adopt the testing practice of FoundationDB, TigerBeetle and Jepsen: run the whole system in a deterministic simulator, inject faults from a seed, check invariants, replay any failure exactly and shrink it. The capstone ties the course together with a replicated key-value store, a partition nemesis and a history checker.",
+        "es": "Todos los módulos anteriores suponían algún modelo de fallos: los nodos caen y quedan en silencio, los mensajes se retrasan o se pierden, los relojes derivan. Este módulo final mira el modelo de fallos en sí y cómo los ingenieros ganan confianza en que un sistema de verdad lo tolera. Medirás el compromiso entre falsas alarmas y tiempo de detección que hace todo detector de fallos y verás cómo lo adapta phi accrual; difundirás información por miles de nodos con rumores en una cantidad logarítmica de rondas, que es como Cassandra, Consul y Serf siguen la membresía; conocerás los fallos bizantinos, donde un nodo puede mentir, y la cota 3f + 1 detrás de PBFT y del consenso de las cadenas de bloques; y adoptarás la práctica de pruebas de FoundationDB, TigerBeetle y Jepsen: ejecutar el sistema completo en un simulador determinista, inyectar fallos a partir de una semilla, verificar invariantes, reproducir cualquier fallo con exactitud y reducirlo. El proyecto final une el curso con un almacén clave-valor replicado, un saboteador que particiona la red y un verificador de historias."
+      },
+      "objectives": {
+        "en": [
+          "Compare fixed-timeout and phi accrual failure detectors by false suspicions and detection time, and explain completeness and accuracy.",
+          "Simulate push and push-pull gossip, relate the number of rounds to log N, and build heartbeat-counter membership that suspects a crashed node without a central monitor.",
+          "Explain the Byzantine fault model, why 3f + 1 replicas and quorums of 2f + 1 are needed, and trace PBFT's pre-prepare, prepare and commit phases with an equivocating primary.",
+          "Write a deterministic simulation test with seeded fault injection, use it to find a failing seed, replay it exactly and shrink its fault schedule.",
+          "Build and test a replicated key-value store under partitions, checking lost acknowledged writes and stale reads, and explain the availability it gives up for safety."
+        ],
+        "es": [
+          "Comparar detectores de fallos de tiempo de espera fijo y phi accrual según sus falsas sospechas y su tiempo de detección, y explicar la completitud y la exactitud.",
+          "Simular rumores de tipo push y push-pull, relacionar la cantidad de rondas con log N, y construir una membresía con contadores de latidos que sospecha de un nodo caído sin un monitor central.",
+          "Explicar el modelo de fallos bizantinos, por qué se necesitan 3f + 1 réplicas y quórums de 2f + 1, y seguir las fases pre-prepare, prepare y commit de PBFT con un primario que dice cosas distintas a cada uno.",
+          "Escribir una prueba de simulación determinista con inyección de fallos con semilla, usarla para encontrar una semilla que falla, reproducirla con exactitud y reducir su plan de fallos.",
+          "Construir y probar un almacén clave-valor replicado bajo particiones, verificando escrituras confirmadas perdidas y lecturas viejas, y explicar la disponibilidad que cede a cambio de seguridad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Raft, heartbeats and leader election (Consensus and Coordination)",
+          "Consistency models and history checking (Consistency Models in Depth)",
+          "Seeded `random.Random` simulations and basic probability"
+        ],
+        "es": [
+          "Raft, latidos y elección de líder (Consenso y coordinación)",
+          "Modelos de consistencia y verificación de historias (Modelos de consistencia en profundidad)",
+          "Simulaciones con `random.Random` con semilla y probabilidad básica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every failure detector trades false suspicions against detection time. Phi accrual turns 'how long since the last heartbeat' into a confidence level based on the observed gaps, so one threshold works across networks and heartbeat rates.",
+          "Gossip reaches all N nodes in O(log N) rounds with each node contacting one peer per round; heartbeat counters gossiped with the membership list let every node detect failures without a central monitor.",
+          "With Byzantine faults a node may say different things to different peers. Tolerating f of them needs n >= 3f + 1 and quorums of 2f + 1, so any two quorums share an honest node; PBFT uses this in its prepare and commit phases.",
+          "Deterministic simulation runs the real logic with simulated time, network and faults all drawn from one seed, so a failure found among thousands of seeds can be replayed exactly and shrunk to its essential faults.",
+          "A replicated store that refuses operations without a majority and fences old leaders with epochs never loses acknowledged writes under partitions; one that keeps serving on the minority side stays available and silently loses data."
+        ],
+        "es": [
+          "Todo detector de fallos cambia falsas sospechas por tiempo de detección. Phi accrual convierte 'cuánto pasó desde el último latido' en un nivel de confianza basado en los intervalos observados, así que un mismo umbral sirve para distintas redes y ritmos de latido.",
+          "Los rumores llegan a los N nodos en O(log N) rondas con cada nodo contactando a un par por ronda; los contadores de latidos propagados junto con la lista de miembros permiten a cada nodo detectar fallos sin un monitor central.",
+          "Con fallos bizantinos un nodo puede decir cosas distintas a distintos pares. Tolerar f de ellos requiere n >= 3f + 1 y quórums de 2f + 1, para que dos quórums cualesquiera compartan un nodo honesto; PBFT lo usa en sus fases de prepare y commit.",
+          "La simulación determinista ejecuta la lógica real con tiempo, red y fallos simulados que salen todos de una semilla, así que un fallo encontrado entre miles de semillas se puede reproducir con exactitud y reducir a sus fallos esenciales.",
+          "Un almacén replicado que rechaza operaciones sin mayoría y cerca a los líderes viejos con épocas nunca pierde escrituras confirmadas ante particiones; uno que sigue atendiendo en el lado minoritario sigue disponible y pierde datos en silencio."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating a suspected node as certainly dead, for example by reassigning its leases immediately. Failure detectors are wrong sometimes; correctness must come from quorums and fencing, the detector only affects speed.",
+          "Assuming Byzantine tolerance is needed (or sufficient) everywhere. Inside one organisation crash-fault protocols like Raft are standard; BFT costs 3f + 1 replicas and many more messages, and it does not help if all replicas share the same bug.",
+          "Writing simulation tests that call `time.time()`, use threads or iterate over sets and dicts with unstable order. Any source of nondeterminism outside the seed makes failures impossible to replay.",
+          "Checking only that the system 'did not crash' under chaos. The valuable checks are on the history: no acknowledged write lost, no read older than a completed write, invariants such as conserved money."
+        ],
+        "es": [
+          "Tratar a un nodo sospechoso como muerto con certeza, por ejemplo reasignando sus arrendamientos de inmediato. Los detectores de fallos a veces se equivocan; la corrección debe venir de los quórums y del cercado, y el detector solo afecta la velocidad.",
+          "Suponer que la tolerancia bizantina es necesaria (o suficiente) en todas partes. Dentro de una organización lo estándar son protocolos de fallos por caída como Raft; BFT cuesta 3f + 1 réplicas y muchos más mensajes, y no ayuda si todas las réplicas comparten el mismo error.",
+          "Escribir pruebas de simulación que llaman a `time.time()`, usan hilos o recorren conjuntos y diccionarios con un orden inestable. Cualquier fuente de no determinismo fuera de la semilla vuelve imposible reproducir los fallos.",
+          "Verificar solo que el sistema 'no se cayó' durante el caos. Las verificaciones valiosas son sobre la historia: ninguna escritura confirmada perdida, ninguna lectura más vieja que una escritura terminada, invariantes como la conservación del dinero."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the failure-detector example, add a 'timeout 250 ms' row for the 100 ms trace and place it on the trade-off between phi 3 and phi 8.",
+          "Core: add SWIM-style indirect probing to the gossip membership example: before suspecting a node, ask two random peers to ping it, and measure how many false suspicions this removes when 10% of messages are lost.",
+          "Core: in the PBFT example, make a backup replica (not the primary) Byzantine with n = 4 and show that the honest replicas still commit the same value; then try two traitors and explain what breaks.",
+          "Core: introduce a second bug into the chaos-testing example (a restarted node does not copy the leader's log) and check how many seeds now fail, and whether shrinking finds a single fault.",
+          "Stretch: in the capstone, add follower reads to safe mode (gets served by any node on the majority side without asking the leader) and use the checker to show which guarantee breaks and in how many runs."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del detector de fallos, agrega una fila 'timeout 250 ms' para la traza de 100 ms y ubícala en el compromiso entre phi 3 y phi 8.",
+          "Núcleo: agrega sondeo indirecto al estilo SWIM al ejemplo de membresía por rumores: antes de sospechar de un nodo, pide a dos pares al azar que le hagan ping, y mide cuántas falsas sospechas elimina cuando se pierde el 10% de los mensajes.",
+          "Núcleo: en el ejemplo de PBFT, haz bizantina a una réplica de respaldo (no al primario) con n = 4 y muestra que las réplicas honestas igual confirman el mismo valor; luego prueba con dos traidores y explica qué se rompe.",
+          "Núcleo: introduce un segundo error en el ejemplo de pruebas de caos (un nodo reiniciado no copia el registro del líder) y verifica cuántas semillas fallan ahora y si la reducción encuentra un único fallo.",
+          "Extensión: en el proyecto final, agrega al modo seguro lecturas desde seguidores (get atendidos por cualquier nodo del lado mayoritario sin consultar al líder) y usa el verificador para mostrar qué garantía se rompe y en cuántas ejecuciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can no failure detector in an asynchronous network be both complete (every crash is eventually suspected) and accurate (no live node is ever suspected), and what does phi accrual change about the trade-off?",
+          "Gossip informs 1,000 nodes in about 18 rounds of push. Why does the number of rounds grow like log N, and what does push-pull improve?",
+          "Why does PBFT need 3f + 1 replicas to tolerate f Byzantine ones, when Raft needs only 2f + 1 to tolerate f crashes?",
+          "In deterministic simulation testing, what must come from the seed, and why does that make a rare failure easy to debug?"
+        ],
+        "es": [
+          "¿Por qué ningún detector de fallos en una red asíncrona puede ser a la vez completo (toda caída termina siendo sospechada) y exacto (nunca se sospecha de un nodo vivo), y qué cambia phi accrual en ese compromiso?",
+          "Los rumores informan a 1,000 nodos en unas 18 rondas de push. ¿Por qué la cantidad de rondas crece como log N, y qué mejora push-pull?",
+          "¿Por qué PBFT necesita 3f + 1 réplicas para tolerar f bizantinas, cuando Raft solo necesita 2f + 1 para tolerar f caídas?",
+          "En las pruebas de simulación determinista, ¿qué debe salir de la semilla, y por qué eso facilita depurar un fallo raro?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Failure Detectors in Depth",
+            "es": "Detectores de fallos en profundidad"
+          },
+          "definition": {
+            "en": "A failure detector is a local module that outputs the set of processes it currently suspects. It is characterised by completeness (crashed processes are eventually suspected) and accuracy (correct processes are not suspected); in an asynchronous system perfect accuracy is impossible, so practical detectors are 'eventually perfect' at best. The phi accrual detector outputs a continuous suspicion level `phi = -log10 P(gap >= elapsed)`, computed from the distribution of recent heartbeat gaps, and the application picks a threshold.",
+            "es": "Un detector de fallos es un módulo local que entrega el conjunto de procesos de los que sospecha en ese momento. Se caracteriza por la completitud (los procesos caídos terminan siendo sospechados) y la exactitud (no se sospecha de los procesos correctos); en un sistema asíncrono la exactitud perfecta es imposible, así que los detectores prácticos son a lo sumo 'finalmente perfectos'. El detector phi accrual entrega un nivel continuo de sospecha `phi = -log10 P(intervalo >= transcurrido)`, calculado a partir de la distribución de los intervalos recientes entre latidos, y la aplicación elige un umbral."
+          }
+        },
+        {
+          "term": {
+            "en": "Gossip and Membership",
+            "es": "Rumores y membresía"
+          },
+          "definition": {
+            "en": "Gossip (epidemic) protocols spread information by having every node periodically exchange state with a few random peers. A rumour reaches all N nodes in O(log N) rounds with high probability, with low and evenly spread load and no single point of failure. Membership protocols use gossip to agree on which nodes are in the cluster: nodes gossip tables of heartbeat counters (as in Cassandra) or, as in SWIM, probe peers directly and indirectly and disseminate suspicions and incarnation numbers.",
+            "es": "Los protocolos de rumores (epidémicos) difunden información haciendo que cada nodo intercambie periódicamente su estado con unos pocos pares al azar. Un rumor llega a los N nodos en O(log N) rondas con alta probabilidad, con una carga baja y bien repartida y sin un punto único de falla. Los protocolos de membresía usan rumores para acordar qué nodos forman el clúster: los nodos propagan tablas de contadores de latidos (como en Cassandra) o, como en SWIM, sondean a los pares de forma directa e indirecta y difunden sospechas y números de encarnación."
+          }
+        },
+        {
+          "term": {
+            "en": "Byzantine Faults and PBFT",
+            "es": "Fallos bizantinos y PBFT"
+          },
+          "definition": {
+            "en": "A Byzantine fault is arbitrary behaviour: a faulty node may crash, lie, send conflicting messages to different peers or collude. Tolerating f such nodes requires at least 3f + 1 replicas. Practical Byzantine Fault Tolerance (Castro and Liskov, 1999) orders requests with a primary through three phases (pre-prepare, prepare, commit), each needing matching messages from a quorum of 2f + 1 replicas, and replaces a faulty primary with a view change. Its descendants (Tendermint, HotStuff) run many blockchains.",
+            "es": "Un fallo bizantino es un comportamiento arbitrario: un nodo defectuoso puede caerse, mentir, enviar mensajes contradictorios a distintos pares o confabularse. Tolerar f nodos así requiere al menos 3f + 1 réplicas. Practical Byzantine Fault Tolerance (Castro y Liskov, 1999) ordena las peticiones con un primario en tres fases (pre-prepare, prepare y commit), cada una con mensajes coincidentes de un quórum de 2f + 1 réplicas, y reemplaza a un primario defectuoso con un cambio de vista. Sus descendientes (Tendermint, HotStuff) hacen funcionar muchas cadenas de bloques."
+          }
+        },
+        {
+          "term": {
+            "en": "Chaos Testing and Fault Injection",
+            "es": "Pruebas de caos e inyección de fallos"
+          },
+          "definition": {
+            "en": "Fault injection deliberately crashes nodes, partitions networks, delays or drops messages and skews clocks to check that a system keeps its guarantees. Chaos engineering does it in production-like environments (Netflix's Chaos Monkey); Jepsen does it against real databases while recording client histories for a checker; deterministic simulation testing (FoundationDB, TigerBeetle) runs the system's real logic inside a simulator whose time, network and faults come from one seed, so every failure is reproducible and can be minimised.",
+            "es": "La inyección de fallos hace caer nodos, particiona redes, retrasa o descarta mensajes y desfasa relojes a propósito para verificar que un sistema mantiene sus garantías. La ingeniería del caos lo hace en entornos parecidos a producción (el Chaos Monkey de Netflix); Jepsen lo hace contra bases de datos reales mientras registra las historias de los clientes para un verificador; las pruebas de simulación determinista (FoundationDB, TigerBeetle) ejecutan la lógica real del sistema dentro de un simulador cuyo tiempo, red y fallos salen de una semilla, así que cada fallo es reproducible y se puede minimizar."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Replicated Store Under Partitions",
+            "es": "Proyecto final: un almacén replicado bajo particiones"
+          },
+          "definition": {
+            "en": "The capstone combines the course: a key-value store replicated on five nodes with a leader, majority acknowledgements and epochs that fence old leaders, clients on both sides of a network partition, and a checker that compares the clients' history with the surviving log to find lost acknowledged writes and stale reads. Running it in safe and unsafe modes over hundreds of seeded partitions makes the CAP trade-off measurable: availability lost on one side, correctness lost on the other.",
+            "es": "El proyecto final combina el curso: un almacén clave-valor replicado en cinco nodos con un líder, confirmaciones de mayoría y épocas que cercan a los líderes viejos, clientes a ambos lados de una partición de red, y un verificador que compara la historia de los clientes con el registro que sobrevive para encontrar escrituras confirmadas perdidas y lecturas viejas. Ejecutarlo en modo seguro y no seguro sobre cientos de particiones con semilla vuelve medible el compromiso de CAP: disponibilidad perdida de un lado, corrección perdida del otro."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Castro and Liskov: Practical Byzantine Fault Tolerance (OSDI 1999)",
+            "es": "Castro y Liskov: Practical Byzantine Fault Tolerance (OSDI 1999, en inglés)"
+          },
+          "url": "https://pdos.csail.mit.edu/6.824/papers/castro-practicalbft.pdf"
+        },
+        {
+          "label": {
+            "en": "Das, Gupta and Motivala: SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol",
+            "es": "Das, Gupta y Motivala: SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol (en inglés)"
+          },
+          "url": "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf"
+        },
+        {
+          "label": {
+            "en": "Jepsen: analyses of real databases under partitions, with the Elle and Knossos checkers",
+            "es": "Jepsen: análisis de bases de datos reales bajo particiones, con los verificadores Elle y Knossos (en inglés)"
+          },
+          "url": "https://jepsen.io/analyses"
+        },
+        {
+          "label": {
+            "en": "TigerBeetle: a tour of its deterministic simulation testing (VOPR)",
+            "es": "TigerBeetle: un recorrido por sus pruebas de simulación determinista (VOPR, en inglés)"
+          },
+          "url": "https://docs.tigerbeetle.com/concepts/safety/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Heartbeats normally arrive every 100 ms with little jitter, then the network becomes noisy. What does a phi accrual detector do that a fixed 150 ms timeout does not?",
+            "es": "Los latidos llegan normalmente cada 100 ms con poca variación, y luego la red se vuelve ruidosa. ¿Qué hace un detector phi accrual que un tiempo de espera fijo de 150 ms no hace?"
+          },
+          "options": {
+            "en": [
+              "It never suspects a live node",
+              "It learns the larger gaps from its window and becomes slower to suspect, avoiding a burst of false alarms",
+              "It detects crashes faster in every situation",
+              "It sends extra heartbeats to compensate"
+            ],
+            "es": [
+              "Nunca sospecha de un nodo vivo",
+              "Aprende los intervalos más grandes en su ventana y tarda más en sospechar, evitando una ráfaga de falsas alarmas",
+              "Detecta las caídas más rápido en cualquier situación",
+              "Envía latidos extra para compensar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Phi is computed from the recent distribution of gaps, so its effective timeout stretches when the network is jittery and shrinks when it is calm. A fixed timeout keeps firing on every slow heartbeat. No detector can avoid all false suspicions.",
+            "es": "Phi se calcula a partir de la distribución reciente de los intervalos, así que su tiempo de espera efectivo se alarga cuando la red varía mucho y se acorta cuando está tranquila. Un tiempo de espera fijo sigue disparando con cada latido lento. Ningún detector puede evitar todas las falsas sospechas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a phi value of 3 mean in a phi accrual failure detector?",
+            "es": "¿Qué significa un valor de phi igual a 3 en un detector de fallos phi accrual?"
+          },
+          "options": {
+            "en": [
+              "The node is 3 times slower than average",
+              "The node has missed exactly 3 heartbeats",
+              "Given past gaps, the chance that a live node would be this late is about 1 in 1,000",
+              "3 seconds have passed since the last heartbeat"
+            ],
+            "es": [
+              "El nodo es 3 veces más lento que el promedio",
+              "El nodo perdió exactamente 3 latidos",
+              "Dados los intervalos pasados, la probabilidad de que un nodo vivo se retrase tanto es de cerca de 1 en 1,000",
+              "Pasaron 3 segundos desde el último latido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`phi = -log10 P(gap >= elapsed)`, so phi = 3 means that probability is 10^-3. Suspecting at phi = 3 means roughly one false suspicion per thousand heartbeats if the gap model is right; phi = 8 means one in 10^8.",
+            "es": "`phi = -log10 P(intervalo >= transcurrido)`, así que phi = 3 significa que esa probabilidad es 10^-3. Sospechar con phi = 3 significa aproximadamente una falsa sospecha cada mil latidos si el modelo de los intervalos es correcto; phi = 8 significa una en 10^8."
+          }
+        },
+        {
+          "question": {
+            "en": "In push gossip each informed node tells one random peer per round. Roughly how does the number of rounds to reach every node grow with N?",
+            "es": "En los rumores de tipo push cada nodo informado le cuenta a un par al azar por ronda. ¿Aproximadamente cómo crece con N la cantidad de rondas para llegar a todos los nodos?"
+          },
+          "options": {
+            "en": [
+              "Logarithmically: about log2 N + ln N",
+              "Linearly with N",
+              "With the square root of N",
+              "It is constant"
+            ],
+            "es": [
+              "De forma logarítmica: cerca de log2 N + ln N",
+              "De forma lineal con N",
+              "Con la raíz cuadrada de N",
+              "Es constante"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "While few nodes know, the informed set roughly doubles each round (log2 N rounds); the last stragglers take about ln N more rounds, because a random push rarely hits the few uninformed nodes. Push-pull speeds up that tail since uninformed nodes also ask.",
+            "es": "Mientras pocos nodos saben, el conjunto informado casi se duplica en cada ronda (log2 N rondas); los últimos rezagados tardan unas ln N rondas más, porque un envío al azar rara vez cae en los pocos nodos sin informar. Push-pull acelera esa cola porque los nodos sin informar también preguntan."
+          }
+        },
+        {
+          "question": {
+            "en": "In heartbeat-counter gossip membership, how does a node decide that a peer has failed?",
+            "es": "En la membresía por rumores con contadores de latidos, ¿cómo decide un nodo que un par falló?"
+          },
+          "options": {
+            "en": [
+              "The peer's counter reaches a maximum value",
+              "The peer stops answering a central monitor",
+              "A majority votes the peer out",
+              "The peer's heartbeat counter in its table has not increased for longer than a timeout"
+            ],
+            "es": [
+              "El contador del par llega a un valor máximo",
+              "El par deja de responder a un monitor central",
+              "Una mayoría vota para excluir al par",
+              "El contador de latidos del par en su tabla no aumentó durante más tiempo que un límite"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each node increments its own counter and gossips its whole table; tables are merged by keeping the higher counter. A live node's counter keeps rising somewhere in the cluster and spreads; a crashed node's counter freezes, and after the timeout everyone suspects it.",
+            "es": "Cada nodo incrementa su propio contador y propaga toda su tabla; las tablas se fusionan quedándose con el contador mayor. El contador de un nodo vivo sigue subiendo en alguna parte del clúster y se propaga; el de un nodo caído se congela, y pasado el límite todos sospechan de él."
+          }
+        },
+        {
+          "question": {
+            "en": "How many replicas does PBFT need to tolerate 2 Byzantine replicas, and how large is each quorum?",
+            "es": "¿Cuántas réplicas necesita PBFT para tolerar 2 réplicas bizantinas, y de qué tamaño es cada quórum?"
+          },
+          "options": {
+            "en": [
+              "5 replicas, quorums of 3",
+              "7 replicas, quorums of 5",
+              "4 replicas, quorums of 3",
+              "6 replicas, quorums of 4"
+            ],
+            "es": [
+              "5 réplicas, quórums de 3",
+              "7 réplicas, quórums de 5",
+              "4 réplicas, quórums de 3",
+              "6 réplicas, quórums de 4"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "n = 3f + 1 = 7 and quorums of 2f + 1 = 5. Two quorums of 5 out of 7 share at least 3 replicas, more than the 2 traitors, so at least one honest replica is in both and it never votes for two different values.",
+            "es": "n = 3f + 1 = 7 y quórums de 2f + 1 = 5. Dos quórums de 5 sobre 7 comparten al menos 3 réplicas, más que los 2 traidores, así que al menos una réplica honesta está en ambos y nunca vota por dos valores distintos."
+          }
+        },
+        {
+          "question": {
+            "en": "In PBFT with n = 4, the Byzantine primary sends request A to replicas 1 and 2 and request B to replica 3. What happens?",
+            "es": "En PBFT con n = 4, el primario bizantino envía la petición A a las réplicas 1 y 2 y la petición B a la réplica 3. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Replicas commit A and B in different orders",
+              "Replicas 1 and 2 can gather 3 matching votes for A and commit it; replica 3 cannot commit B and eventually triggers a view change",
+              "All replicas commit B",
+              "Nothing can be committed until the primary is repaired by hand"
+            ],
+            "es": [
+              "Las réplicas confirman A y B en órdenes distintos",
+              "Las réplicas 1 y 2 pueden reunir 3 votos coincidentes para A y confirmarla; la réplica 3 no puede confirmar B y termina provocando un cambio de vista",
+              "Todas las réplicas confirman B",
+              "No se puede confirmar nada hasta que se repare el primario a mano"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A gets votes from replicas 1, 2 and the lying primary: a quorum of 3. B can get at most replica 3 plus the primary: 2 votes, short of a quorum. Honest replicas never commit different values; the stuck replica's timer leads to a new view with a new primary.",
+            "es": "A recibe votos de las réplicas 1, 2 y del primario mentiroso: un quórum de 3. B puede recibir a lo sumo los de la réplica 3 y el primario: 2 votos, sin llegar al quórum. Las réplicas honestas nunca confirman valores distintos; el temporizador de la réplica atascada lleva a una nueva vista con un nuevo primario."
+          }
+        },
+        {
+          "question": {
+            "en": "A deterministic simulation test finds that seed 2 loses an acknowledged write. What makes this far more useful than a flaky integration test failure?",
+            "es": "Una prueba de simulación determinista descubre que la semilla 2 pierde una escritura confirmada. ¿Qué la hace mucho más útil que el fallo intermitente de una prueba de integración?"
+          },
+          "options": {
+            "en": [
+              "It proves the system correct for all other seeds",
+              "Simulations never have false positives",
+              "Rerunning seed 2 reproduces exactly the same interleaving and faults, so the bug can be stepped through and the fault schedule shrunk",
+              "It runs on real hardware with real timing"
+            ],
+            "es": [
+              "Demuestra que el sistema es correcto para todas las demás semillas",
+              "Las simulaciones nunca tienen falsos positivos",
+              "Volver a ejecutar la semilla 2 reproduce exactamente el mismo entrelazado y los mismos fallos, así que se puede seguir el error paso a paso y reducir el plan de fallos",
+              "Se ejecuta en hardware real con tiempos reales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Because time, message delivery and faults all come from the seed, the run is a pure function of it. You can add logging, replay, and remove faults one by one while it still fails. Passing seeds are evidence, not proof.",
+            "es": "Como el tiempo, la entrega de mensajes y los fallos salen todos de la semilla, la ejecución es una función pura de ella. Se puede agregar registro, reproducir y quitar fallos de a uno mientras siga fallando. Las semillas que pasan son evidencia, no una demostración."
+          }
+        },
+        {
+          "question": {
+            "en": "In the capstone, the old leader ends up on the 2-node minority side of a partition. What does safe mode do with a write sent to it?",
+            "es": "En el proyecto final, el líder viejo queda en el lado minoritario de 2 nodos de una partición. ¿Qué hace el modo seguro con una escritura que le llega?"
+          },
+          "options": {
+            "en": [
+              "Rejects it (no majority can acknowledge it), so the client knows it did not happen",
+              "Acknowledges it and replicates it after the partition heals",
+              "Forwards it to the new leader across the partition",
+              "Acknowledges it if the client retries twice"
+            ],
+            "es": [
+              "La rechaza (ninguna mayoría puede confirmarla), así que el cliente sabe que no ocurrió",
+              "La confirma y la replica cuando se cura la partición",
+              "La reenvía al nuevo líder a través de la partición",
+              "La confirma si el cliente reintenta dos veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only 2 of 5 nodes can store it, so it cannot be acknowledged without risking loss: the majority side may elect a new leader whose log lacks it. Rejecting costs availability on that side and keeps every acknowledged write safe. Messages cannot cross the partition.",
+            "es": "Solo 2 de 5 nodos pueden guardarla, así que no se puede confirmar sin arriesgar perderla: el lado mayoritario puede elegir un nuevo líder cuyo registro no la tenga. Rechazarla cuesta disponibilidad de ese lado y mantiene a salvo toda escritura confirmada. Los mensajes no pueden cruzar la partición."
           }
         }
       ]
