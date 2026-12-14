@@ -22663,6 +22663,78 @@
      "{}"
     ]
    ]
+  },
+  {
+   "id": "build-url",
+   "lang": "js",
+   "title": {
+    "en": "Build a URL with encoded query parameters",
+    "es": "Construye una URL con parámetros de consulta codificados"
+   },
+   "prompt": {
+    "en": "Write `buildUrl(base, path, params)` that joins `base` (no trailing slash) and `path` (starting with `/`) and appends the query string. Encode keys and values with `encodeURIComponent`, skip parameters whose value is `undefined` or `null`, repeat a key once per element when the value is an array, keep the order of `params`, and add no `?` when there are no parameters left.",
+    "es": "Escribe `buildUrl(base, path, params)` que una `base` (sin barra final) y `path` (que empieza con `/`) y agregue la cadena de consulta. Codifica claves y valores con `encodeURIComponent`, omite los parámetros cuyo valor sea `undefined` o `null`, repite la clave una vez por elemento cuando el valor es un arreglo, conserva el orden de `params` y no agregues `?` cuando no quedan parámetros."
+   },
+   "starter": "function buildUrl(base, path, params) {\n  const qs = Object.entries(params).map(([k, v]) => k + '=' + v).join('&');\n  return base + path + '?' + qs;\n}\n",
+   "solution": "function buildUrl(base, path, params) {\n  const parts = [];\n  for (const [k, v] of Object.entries(params || {})) {\n    if (v === undefined || v === null) continue;\n    for (const item of [].concat(v)) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(item));\n  }\n  return base + path + (parts.length ? '?' + parts.join('&') : '');\n}\n",
+   "hint": {
+    "en": "`[].concat(v)` turns a single value into a one-element array and leaves arrays as they are, so one loop handles both.",
+    "es": "`[].concat(v)` convierte un valor suelto en un arreglo de un elemento y deja los arreglos como están, así un solo ciclo maneja ambos casos."
+   },
+   "tests": [
+    [
+     "buildUrl('https://api.example', '/search', { q: 'rock & roll #1', page: 2 })",
+     "\"https://api.example/search?q=rock%20%26%20roll%20%231&page=2\""
+    ],
+    [
+     "buildUrl('https://api.example', '/books', { tag: ['sci-fi', 'classic'], limit: 5 })",
+     "\"https://api.example/books?tag=sci-fi&tag=classic&limit=5\""
+    ],
+    [
+     "buildUrl('https://api.example', '/books', { sort: undefined, author: null })",
+     "\"https://api.example/books\""
+    ],
+    [
+     "buildUrl('http://x', '/p', { 'café': 'é', zero: 0 })",
+     "\"http://x/p?caf%C3%A9=%C3%A9&zero=0\""
+    ]
+   ]
+  },
+  {
+   "id": "negotiate",
+   "lang": "js",
+   "title": {
+    "en": "Content negotiation with q weights",
+    "es": "Negociación de contenido con pesos q"
+   },
+   "prompt": {
+    "en": "Write `negotiate(accept, available)`. `accept` is an Accept header such as `\"text/csv;q=0.9, application/json\"`; each entry has a media type and an optional `q` weight (default 1). `*/*` matches anything. Return the `available` type the client prefers most (highest weight; on a tie, the one listed first in `accept`; for `*/*` use the first available type not otherwise ranked). Entries with `q=0` are refused. Return `null` if nothing matches. An empty or missing header means `*/*`.",
+    "es": "Escribe `negotiate(accept, available)`. `accept` es un encabezado Accept como `\"text/csv;q=0.9, application/json\"`; cada entrada tiene un tipo de medio y un peso `q` opcional (por defecto 1). `*/*` acepta cualquier cosa. Devuelve el tipo de `available` que el cliente prefiere más (el de mayor peso; si empatan, el que aparece primero en `accept`; para `*/*` usa el primer tipo disponible que no tenga otro rango). Las entradas con `q=0` se rechazan. Devuelve `null` si nada coincide. Un encabezado vacío o ausente significa `*/*`."
+   },
+   "starter": "function negotiate(accept, available) {\n  const first = accept.split(',')[0].trim();\n  return available.includes(first) ? first : null;\n}\n",
+   "solution": "function negotiate(accept, available) {\n  const entries = (accept && accept.trim() ? accept : '*/*').split(',').map((part, i) => {\n    const [type, ...params] = part.split(';').map((s) => s.trim());\n    const qp = params.find((p) => p.startsWith('q='));\n    return { type: type.toLowerCase(), q: qp ? Number(qp.slice(2)) : 1, i };\n  });\n  const refused = new Set(entries.filter((e) => e.q === 0).map((e) => e.type));\n  const ranked = entries.filter((e) => e.q > 0).sort((a, b) => b.q - a.q || a.i - b.i);\n  for (const e of ranked) {\n    if (e.type === '*/*') {\n      const any = available.find((t) => !refused.has(t) && !entries.some((x) => x.type === t));\n      if (any) return any;\n    } else if (available.includes(e.type)) return e.type;\n  }\n  return null;\n}\n",
+   "hint": {
+    "en": "Parse each entry into `{ type, q, index }`, drop `q=0`, sort by weight descending then index, and return the first entry the server can produce.",
+    "es": "Convierte cada entrada en `{ type, q, índice }`, descarta las de `q=0`, ordena por peso descendente y luego por índice, y devuelve la primera entrada que el servidor puede producir."
+   },
+   "tests": [
+    [
+     "negotiate('text/csv;q=0.9, application/json', ['application/json', 'text/csv'])",
+     "\"application/json\""
+    ],
+    [
+     "negotiate('text/html, text/csv;q=0.8', ['application/json', 'text/csv'])",
+     "\"text/csv\""
+    ],
+    [
+     "negotiate('image/png', ['application/json'])",
+     "null"
+    ],
+    [
+     "[negotiate('', ['application/json', 'text/csv']), negotiate('application/json;q=0, */*;q=0.1', ['application/json', 'text/csv'])]",
+     "[\"application/json\",\"text/csv\"]"
+    ]
+   ]
   }
  ],
  "be-rest": [
@@ -22823,6 +22895,78 @@
     [
      "(() => { const list = [{n:2},{n:1}]; sortBy(list, 'n'); return list.map((m) => m.n); })()",
      "[2,1]"
+    ]
+   ]
+  },
+  {
+   "id": "merge-patch",
+   "lang": "js",
+   "title": {
+    "en": "Apply a JSON Merge Patch",
+    "es": "Aplica un JSON Merge Patch"
+   },
+   "prompt": {
+    "en": "Write `mergePatch(target, patch)` following RFC 7396. If `patch` is not a plain object (an array, string, number, boolean or null), the result is `patch` itself. Otherwise start from a copy of `target` (or `{}` if `target` is not a plain object); for each key, a `null` value removes the key, and any other value replaces it with `mergePatch(target[key], value)`. Do not modify the inputs.",
+    "es": "Escribe `mergePatch(target, patch)` siguiendo RFC 7396. Si `patch` no es un objeto simple (un arreglo, cadena, número, booleano o null), el resultado es el propio `patch`. Si no, parte de una copia de `target` (o de `{}` si `target` no es un objeto simple); para cada clave, un valor `null` elimina la clave, y cualquier otro valor la reemplaza por `mergePatch(target[key], valor)`. No modifiques las entradas."
+   },
+   "starter": "function mergePatch(target, patch) {\n  return Object.assign(target, patch);\n}\n",
+   "solution": "function mergePatch(target, patch) {\n  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\n  if (!isObj(patch)) return patch;\n  const out = isObj(target) ? { ...target } : {};\n  for (const [k, v] of Object.entries(patch)) {\n    if (v === null) delete out[k];\n    else out[k] = mergePatch(out[k], v);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Write a small `isObj` helper that excludes `null` and arrays. Arrays are replaced whole, never merged element by element.",
+    "es": "Escribe un pequeño auxiliar `isObj` que excluya `null` y los arreglos. Los arreglos se reemplazan completos, nunca se combinan elemento por elemento."
+   },
+   "tests": [
+    [
+     "mergePatch({ title: 'Dune', author: { first: 'Frank', last: 'H' }, tags: ['a'] }, { author: { last: 'Herbert' }, tags: ['b', 'c'] })",
+     "{\"title\":\"Dune\",\"author\":{\"first\":\"Frank\",\"last\":\"Herbert\"},\"tags\":[\"b\",\"c\"]}"
+    ],
+    [
+     "mergePatch({ title: 'Dune', nickname: 'D' }, { nickname: null, year: 1965 })",
+     "{\"title\":\"Dune\",\"year\":1965}"
+    ],
+    [
+     "[mergePatch({ a: 1 }, 'x'), mergePatch('old', { a: { b: null, c: 1 } })]",
+     "[\"x\",{\"a\":{\"c\":1}}]"
+    ],
+    [
+     "(() => { const t = { a: { b: 1 } }; mergePatch(t, { a: { b: 2 } }); return t.a.b; })()",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "filter-range",
+   "lang": "js",
+   "title": {
+    "en": "Filter a list from query parameters",
+    "es": "Filtra una lista con parámetros de consulta"
+   },
+   "prompt": {
+    "en": "Write `filterItems(items, query)` for `GET /products`. `query` holds strings from the URL. Support `category` (exact match), `minPrice` and `maxPrice` (inclusive, compared with `Number`), and `inStock` (`\"true\"` keeps items with `stock > 0`, `\"false\"` keeps items with `stock === 0`). Ignore unknown parameters. If `minPrice` or `maxPrice` is not a number, return `{ error: \"<name> must be a number\" }`. Otherwise return the matching items in their original order.",
+    "es": "Escribe `filterItems(items, query)` para `GET /products`. `query` contiene cadenas de la URL. Soporta `category` (coincidencia exacta), `minPrice` y `maxPrice` (inclusivos, comparados con `Number`) e `inStock` (`\"true\"` deja los productos con `stock > 0`, `\"false\"` los que tienen `stock === 0`). Ignora los parámetros desconocidos. Si `minPrice` o `maxPrice` no es un número, devuelve `{ error: \"<nombre> must be a number\" }`. Si no, devuelve los productos que coinciden en su orden original."
+   },
+   "starter": "function filterItems(items, query) {\n  return items.filter((i) => i.price >= query.minPrice && i.category === query.category);\n}\n",
+   "solution": "function filterItems(items, query) {\n  const bounds = {};\n  for (const name of ['minPrice', 'maxPrice']) {\n    if (query[name] === undefined) continue;\n    const n = Number(query[name]);\n    if (query[name] === '' || Number.isNaN(n)) return { error: name + ' must be a number' };\n    bounds[name] = n;\n  }\n  return items.filter((i) =>\n    (query.category === undefined || i.category === query.category) &&\n    (bounds.minPrice === undefined || i.price >= bounds.minPrice) &&\n    (bounds.maxPrice === undefined || i.price <= bounds.maxPrice) &&\n    (query.inStock === undefined || (query.inStock === 'true' ? i.stock > 0 : query.inStock === 'false' ? i.stock === 0 : true))\n  );\n}\n",
+   "hint": {
+    "en": "Validate and convert the numeric parameters first, then apply each filter only when its parameter is present (`=== undefined` means \"no filter\").",
+    "es": "Valida y convierte primero los parámetros numéricos, y luego aplica cada filtro solo cuando su parámetro está presente (`=== undefined` significa \"sin filtro\")."
+   },
+   "tests": [
+    [
+     "filterItems([{ id: 1, category: 'mug', price: 12, stock: 3 }, { id: 2, category: 'tea', price: 6, stock: 0 }, { id: 3, category: 'mug', price: 30, stock: 0 }], { category: 'mug', maxPrice: '20' }).map((i) => i.id)",
+     "[1]"
+    ],
+    [
+     "filterItems([{ id: 1, category: 'mug', price: 12, stock: 3 }, { id: 2, category: 'tea', price: 6, stock: 0 }, { id: 3, category: 'mug', price: 30, stock: 0 }], { inStock: 'false', minPrice: '6' }).map((i) => i.id)",
+     "[2,3]"
+    ],
+    [
+     "filterItems([{ id: 1, category: 'mug', price: 12, stock: 3 }], { minPrice: 'cheap' })",
+     "{\"error\":\"minPrice must be a number\"}"
+    ],
+    [
+     "filterItems([{ id: 1, category: 'mug', price: 12, stock: 3 }], { sort: 'price', page: '2' }).length",
+     "1"
     ]
    ]
   }
@@ -22991,6 +23135,78 @@
      "{\"Ana\":0}"
     ]
    ]
+  },
+  {
+   "id": "parse-cookies",
+   "lang": "js",
+   "title": {
+    "en": "Parse a Cookie header",
+    "es": "Analiza un encabezado Cookie"
+   },
+   "prompt": {
+    "en": "Write `parseCookies(header)` that turns a `Cookie` request header such as `\"sid=abc123; theme=dark\"` into an object. Split on `;`, trim each pair, split it at the first `=`, decode the value with `decodeURIComponent`, ignore pairs without `=` or with an empty name, and keep the FIRST value when a name repeats. A missing or empty header gives `{}`.",
+    "es": "Escribe `parseCookies(header)` que convierta un encabezado de petición `Cookie` como `\"sid=abc123; theme=dark\"` en un objeto. Divide por `;`, recorta cada par, divídelo en el primer `=`, decodifica el valor con `decodeURIComponent`, ignora los pares sin `=` o con nombre vacío, y conserva el PRIMER valor cuando un nombre se repite. Un encabezado ausente o vacío da `{}`."
+   },
+   "starter": "function parseCookies(header) {\n  return Object.fromEntries(header.split('; ').map((p) => p.split('=')));\n}\n",
+   "solution": "function parseCookies(header) {\n  const out = {};\n  for (const part of (header || '').split(';')) {\n    const pair = part.trim();\n    const i = pair.indexOf('=');\n    if (i <= 0) continue;\n    const name = pair.slice(0, i).trim();\n    if (name in out) continue;\n    out[name] = decodeURIComponent(pair.slice(i + 1).trim());\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Use `indexOf('=')` so values that contain `=` (base64 often does) stay whole, and skip names you have already seen.",
+    "es": "Usa `indexOf('=')` para que los valores que contienen `=` (el base64 suele tenerlo) queden completos, y salta los nombres que ya viste."
+   },
+   "tests": [
+    [
+     "parseCookies('sid=abc123; theme=dark')",
+     "{\"sid\":\"abc123\",\"theme\":\"dark\"}"
+    ],
+    [
+     "parseCookies('token=eyJ0eXAi==; name=Jos%C3%A9')",
+     "{\"token\":\"eyJ0eXAi==\",\"name\":\"José\"}"
+    ],
+    [
+     "parseCookies('a=1; a=2;  ; flag; =x; b=')",
+     "{\"a\":\"1\",\"b\":\"\"}"
+    ],
+    [
+     "[parseCookies(''), parseCookies(undefined)]",
+     "[{},{}]"
+    ]
+   ]
+  },
+  {
+   "id": "session-store",
+   "lang": "js",
+   "title": {
+    "en": "Sessions with idle and absolute timeouts",
+    "es": "Sesiones con tiempo de inactividad y tiempo absoluto"
+   },
+   "prompt": {
+    "en": "Write `createSessions({ idleMs, absoluteMs, now })` returning `{ create, check, destroy }`. `create(userId)` returns a new session id `\"s1\"`, `\"s2\"`... and records the creation time and last-seen time. `check(id)` returns the user id if the session exists, was seen less than `idleMs` ago and was created less than `absoluteMs` ago, and then updates its last-seen time; otherwise it deletes the session (if any) and returns `null`. `destroy(id)` deletes the session.",
+    "es": "Escribe `createSessions({ idleMs, absoluteMs, now })` que devuelva `{ create, check, destroy }`. `create(userId)` devuelve un id de sesión nuevo `\"s1\"`, `\"s2\"`... y registra la hora de creación y la de último uso. `check(id)` devuelve el id del usuario si la sesión existe, se usó hace menos de `idleMs` y se creó hace menos de `absoluteMs`, y entonces actualiza su hora de último uso; si no, borra la sesión (si existe) y devuelve `null`. `destroy(id)` borra la sesión."
+   },
+   "starter": "function createSessions({ idleMs, absoluteMs, now }) {\n  const sessions = new Map(); let n = 0;\n  return {\n    create(userId) { const id = 's' + ++n; sessions.set(id, userId); return id; },\n    check(id) { return sessions.get(id) ?? null; },\n    destroy(id) {}\n  };\n}\n",
+   "solution": "function createSessions({ idleMs, absoluteMs, now }) {\n  const sessions = new Map(); let n = 0;\n  return {\n    create(userId) { const id = 's' + ++n; const t = now(); sessions.set(id, { userId, created: t, seen: t }); return id; },\n    check(id) {\n      const s = sessions.get(id);\n      const t = now();\n      if (!s || t - s.seen >= idleMs || t - s.created >= absoluteMs) { sessions.delete(id); return null; }\n      s.seen = t;\n      return s.userId;\n    },\n    destroy(id) { sessions.delete(id); }\n  };\n}\n",
+   "hint": {
+    "en": "Store `{ userId, created, seen }`. The idle timeout slides with every successful check; the absolute one never moves.",
+    "es": "Guarda `{ userId, created, seen }`. El tiempo de inactividad se desliza con cada verificación exitosa; el absoluto nunca se mueve."
+   },
+   "tests": [
+    [
+     "(() => { let t = 0; const s = createSessions({ idleMs: 100, absoluteMs: 1000, now: () => t }); const id = s.create(7); t = 99; const a = s.check(id); t = 198; return [id, a, s.check(id)]; })()",
+     "[\"s1\",7,7]"
+    ],
+    [
+     "(() => { let t = 0; const s = createSessions({ idleMs: 100, absoluteMs: 1000, now: () => t }); const id = s.create(7); t = 100; const a = s.check(id); t = 101; return [a, s.check(id)]; })()",
+     "[null,null]"
+    ],
+    [
+     "(() => { let t = 0; const s = createSessions({ idleMs: 100, absoluteMs: 250, now: () => t }); const id = s.create(7); const r = []; for (t = 90; t <= 270; t += 90) r.push(s.check(id)); return r; })()",
+     "[7,7,null]"
+    ],
+    [
+     "(() => { const s = createSessions({ idleMs: 100, absoluteMs: 1000, now: () => 0 }); const a = s.create(1); const b = s.create(2); s.destroy(a); return [s.check(a), s.check(b), b]; })()",
+     "[null,2,\"s2\"]"
+    ]
+   ]
   }
  ],
  "be-production": [
@@ -23139,6 +23355,922 @@
     [
      "loadConfig({ PORT: '8080' })",
      "{\"errors\":[\"DATABASE_URL is required\"]}"
+    ]
+   ]
+  },
+  {
+   "id": "token-bucket",
+   "lang": "js",
+   "title": {
+    "en": "A token bucket with an injected clock",
+    "es": "Una cubeta de fichas con reloj inyectado"
+   },
+   "prompt": {
+    "en": "Write `createTokenBucket({ capacity, refillPerSec, now })` returning `take()`. The bucket starts full. Before each `take`, add `(elapsed ms / 1000) * refillPerSec` tokens since the last refill, never exceeding `capacity`. If at least 1 token is available, remove one and return `true`; otherwise return `false`. Tokens can be fractional.",
+    "es": "Escribe `createTokenBucket({ capacity, refillPerSec, now })` que devuelva `take()`. La cubeta empieza llena. Antes de cada `take`, agrega `(ms transcurridos / 1000) * refillPerSec` fichas desde la última recarga, sin pasar nunca de `capacity`. Si hay al menos 1 ficha, quita una y devuelve `true`; si no, devuelve `false`. Las fichas pueden ser fraccionarias."
+   },
+   "starter": "function createTokenBucket({ capacity, refillPerSec, now }) {\n  let tokens = capacity;\n  return function take() {\n    tokens--;\n    return tokens >= 0;\n  };\n}\n",
+   "solution": "function createTokenBucket({ capacity, refillPerSec, now }) {\n  let tokens = capacity, last = now();\n  return function take() {\n    const t = now();\n    tokens = Math.min(capacity, tokens + ((t - last) / 1000) * refillPerSec);\n    last = t;\n    if (tokens < 1) return false;\n    tokens -= 1;\n    return true;\n  };\n}\n",
+   "hint": {
+    "en": "Remember the time of the last refill. On each call, add tokens for the elapsed time, cap with `Math.min`, then try to take one.",
+    "es": "Recuerda la hora de la última recarga. En cada llamada agrega fichas por el tiempo transcurrido, limita con `Math.min` y luego intenta tomar una."
+   },
+   "tests": [
+    [
+     "(() => { let t = 0; const take = createTokenBucket({ capacity: 3, refillPerSec: 1, now: () => t }); return [take(), take(), take(), take()]; })()",
+     "[true,true,true,false]"
+    ],
+    [
+     "(() => { let t = 0; const take = createTokenBucket({ capacity: 2, refillPerSec: 1, now: () => t }); take(); take(); t = 500; const a = take(); t = 1000; return [a, take(), take()]; })()",
+     "[false,true,false]"
+    ],
+    [
+     "(() => { let t = 0; const take = createTokenBucket({ capacity: 2, refillPerSec: 10, now: () => t }); take(); take(); t = 60000; return [take(), take(), take()]; })()",
+     "[true,true,false]"
+    ]
+   ]
+  },
+  {
+   "id": "if-none-match",
+   "lang": "js",
+   "title": {
+    "en": "Answer a conditional GET",
+    "es": "Responde un GET condicional"
+   },
+   "prompt": {
+    "en": "Write `conditionalGet(ifNoneMatch, currentEtag, body)`. `ifNoneMatch` is the request header (or `undefined`): a comma-separated list of ETags such as `\"\\\"a1\\\", W/\\\"b2\\\"\"`, or `*`. Compare weakly: ignore a leading `W/` on either side. If any listed tag matches `currentEtag`, or the header is `*`, return `{ status: 304, headers: { etag: currentEtag } }` with no body. Otherwise return `{ status: 200, headers: { etag: currentEtag }, body }`.",
+    "es": "Escribe `conditionalGet(ifNoneMatch, currentEtag, body)`. `ifNoneMatch` es el encabezado de la petición (o `undefined`): una lista de ETags separadas por comas como `\"\\\"a1\\\", W/\\\"b2\\\"\"`, o `*`. Compara de forma débil: ignora un `W/` inicial de cualquiera de los dos lados. Si alguna etiqueta de la lista coincide con `currentEtag`, o el encabezado es `*`, devuelve `{ status: 304, headers: { etag: currentEtag } }` sin cuerpo. Si no, devuelve `{ status: 200, headers: { etag: currentEtag }, body }`."
+   },
+   "starter": "function conditionalGet(ifNoneMatch, currentEtag, body) {\n  if (ifNoneMatch === currentEtag) return { status: 304, headers: { etag: currentEtag } };\n  return { status: 200, headers: { etag: currentEtag }, body };\n}\n",
+   "solution": "function conditionalGet(ifNoneMatch, currentEtag, body) {\n  const strip = (tag) => tag.trim().replace(/^W\\//, '');\n  const header = (ifNoneMatch || '').trim();\n  const match = header === '*' || (header !== '' && header.split(',').some((tag) => strip(tag) === strip(currentEtag)));\n  if (match) return { status: 304, headers: { etag: currentEtag } };\n  return { status: 200, headers: { etag: currentEtag }, body };\n}\n",
+   "hint": {
+    "en": "Split the header on commas, trim each tag, remove a leading `W/` with a regular expression, and compare with the stripped current ETag.",
+    "es": "Divide el encabezado por comas, recorta cada etiqueta, quita un `W/` inicial con una expresión regular y compárala con el ETag actual también sin prefijo."
+   },
+   "tests": [
+    [
+     "conditionalGet('\"a1\"', '\"a1\"', 'data')",
+     "{\"status\":304,\"headers\":{\"etag\":\"\\\"a1\\\"\"}}"
+    ],
+    [
+     "conditionalGet('\"x9\", W/\"a1\"', '\"a1\"', 'data').status",
+     "304"
+    ],
+    [
+     "conditionalGet('\"old\"', 'W/\"new\"', 'fresh')",
+     "{\"status\":200,\"headers\":{\"etag\":\"W/\\\"new\\\"\"},\"body\":\"fresh\"}"
+    ],
+    [
+     "[conditionalGet('*', '\"a\"', 'b').status, conditionalGet(undefined, '\"a\"', 'b').status]",
+     "[304,200]"
+    ]
+   ]
+  }
+ ],
+ "be-databases-orm": [
+  {
+   "id": "validate-row",
+   "lang": "js",
+   "title": {
+    "en": "Enforce table constraints",
+    "es": "Haz cumplir las restricciones de una tabla"
+   },
+   "prompt": {
+    "en": "Write `validateRow(columns, rows, row)` that returns an array of violation messages (empty if valid). `columns` maps a column name to rules `{ notNull, unique, check }` where `check` is a function. Report, in column order, `\"<col> is required\"` when `notNull` and the value is `null` or `undefined`, `\"<col> must be unique\"` when another row in `rows` has the same value, and `\"<col> failed check\"` when `check(value)` is false. Skip `unique` and `check` for a missing value.",
+    "es": "Escribe `validateRow(columns, rows, row)` que devuelva un arreglo de mensajes de violación (vacío si es válida). `columns` asocia el nombre de cada columna con reglas `{ notNull, unique, check }`, donde `check` es una función. Reporta, en el orden de las columnas, `\"<col> is required\"` cuando hay `notNull` y el valor es `null` o `undefined`, `\"<col> must be unique\"` cuando otra fila de `rows` tiene el mismo valor, y `\"<col> failed check\"` cuando `check(value)` es falso. Omite `unique` y `check` si falta el valor."
+   },
+   "starter": "function validateRow(columns, rows, row) {\n  const errors = [];\n  for (const col of Object.keys(columns)) {\n    if (!row[col]) errors.push(col + ' is required');\n  }\n  return errors;\n}\n",
+   "solution": "function validateRow(columns, rows, row) {\n  const errors = [];\n  for (const [col, rule] of Object.entries(columns)) {\n    const v = row[col];\n    if (v === null || v === undefined) {\n      if (rule.notNull) errors.push(col + ' is required');\n      continue;\n    }\n    if (rule.unique && rows.some((r) => r[col] === v)) errors.push(col + ' must be unique');\n    if (rule.check && !rule.check(v)) errors.push(col + ' failed check');\n  }\n  return errors;\n}\n",
+   "hint": {
+    "en": "Treat only `null` and `undefined` as missing (`0` and `\"\"` are values). After a missing value, `continue` to the next column.",
+    "es": "Trata como faltantes solo `null` y `undefined` (`0` y `\"\"` son valores). Después de un valor faltante, usa `continue` para pasar a la siguiente columna."
+   },
+   "tests": [
+    [
+     "validateRow({ email: { notNull: true, unique: true } }, [{ email: 'a@x' }], { email: 'b@x' })",
+     "[]"
+    ],
+    [
+     "validateRow({ email: { notNull: true, unique: true } }, [{ email: 'a@x' }], { email: 'a@x' })",
+     "[\"email must be unique\"]"
+    ],
+    [
+     "validateRow({ name: { notNull: true }, stock: { check: (v) => v >= 0 } }, [], { stock: -2 })",
+     "[\"name is required\",\"stock failed check\"]"
+    ],
+    [
+     "validateRow({ stock: { notNull: true, check: (v) => v >= 0 } }, [], { stock: 0 })",
+     "[]"
+    ],
+    [
+     "validateRow({ nick: { unique: true, check: (v) => v.length > 2 } }, [{ nick: null }], { nick: null })",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pending-migrations",
+   "lang": "js",
+   "title": {
+    "en": "Which migrations still need to run?",
+    "es": "¿Qué migraciones faltan por ejecutar?"
+   },
+   "prompt": {
+    "en": "Write `pendingMigrations(files, history)`. `files` is an array of `{ version, checksum }` in any order; `history` is an array of `{ version, checksum }` already applied. If any applied version has a different checksum in `files`, return `{ error: \"migration <version> was modified\" }` for the lowest such version. Otherwise return `{ pending: [...] }` with the versions not yet applied, sorted ascending.",
+    "es": "Escribe `pendingMigrations(files, history)`. `files` es un arreglo de `{ version, checksum }` en cualquier orden; `history` es un arreglo de `{ version, checksum }` ya aplicados. Si alguna versión aplicada tiene otro checksum en `files`, devuelve `{ error: \"migration <version> was modified\" }` para la versión más baja en esa situación. Si no, devuelve `{ pending: [...] }` con las versiones aún no aplicadas, en orden ascendente."
+   },
+   "starter": "function pendingMigrations(files, history) {\n  return { pending: files.map((f) => f.version) };\n}\n",
+   "solution": "function pendingMigrations(files, history) {\n  const sorted = [...files].sort((a, b) => a.version - b.version);\n  const applied = new Map(history.map((h) => [h.version, h.checksum]));\n  for (const f of sorted) {\n    if (applied.has(f.version) && applied.get(f.version) !== f.checksum) return { error: 'migration ' + f.version + ' was modified' };\n  }\n  return { pending: sorted.filter((f) => !applied.has(f.version)).map((f) => f.version) };\n}\n",
+   "hint": {
+    "en": "Sort a copy of `files` by version, put the history in a `Map` from version to checksum, check for modified files first, then filter out the applied ones.",
+    "es": "Ordena una copia de `files` por versión, pon el historial en un `Map` de versión a checksum, revisa primero los archivos modificados y luego filtra los ya aplicados."
+   },
+   "tests": [
+    [
+     "pendingMigrations([{ version: 3, checksum: 'c' }, { version: 1, checksum: 'a' }, { version: 2, checksum: 'b' }], [{ version: 1, checksum: 'a' }])",
+     "{\"pending\":[2,3]}"
+    ],
+    [
+     "pendingMigrations([{ version: 1, checksum: 'a' }], [{ version: 1, checksum: 'a' }])",
+     "{\"pending\":[]}"
+    ],
+    [
+     "pendingMigrations([{ version: 2, checksum: 'x' }, { version: 1, checksum: 'z' }], [{ version: 1, checksum: 'a' }, { version: 2, checksum: 'b' }])",
+     "{\"error\":\"migration 1 was modified\"}"
+    ],
+    [
+     "pendingMigrations([], [])",
+     "{\"pending\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "optimistic-update",
+   "lang": "js",
+   "title": {
+    "en": "Optimistic locking with a version column",
+    "es": "Bloqueo optimista con columna de versión"
+   },
+   "prompt": {
+    "en": "Write `updateIfVersion(table, id, expectedVersion, changes)` for `table`, a `Map` from id to row objects with a `version` field. If the row is missing return `\"not found\"`. If its version differs from `expectedVersion` return `\"conflict\"` and change nothing. Otherwise store a NEW object with the changes applied and `version` increased by 1, and return `\"ok\"`. Callers may not change `version` through `changes`.",
+    "es": "Escribe `updateIfVersion(table, id, expectedVersion, changes)` para `table`, un `Map` de id a objetos fila con un campo `version`. Si la fila no existe devuelve `\"not found\"`. Si su versión difiere de `expectedVersion` devuelve `\"conflict\"` y no cambies nada. Si no, guarda un objeto NUEVO con los cambios aplicados y `version` aumentada en 1, y devuelve `\"ok\"`. Quien llama no puede cambiar `version` mediante `changes`."
+   },
+   "starter": "function updateIfVersion(table, id, expectedVersion, changes) {\n  const row = table.get(id);\n  Object.assign(row, changes);\n  return 'ok';\n}\n",
+   "solution": "function updateIfVersion(table, id, expectedVersion, changes) {\n  const row = table.get(id);\n  if (!row) return 'not found';\n  if (row.version !== expectedVersion) return 'conflict';\n  table.set(id, { ...row, ...changes, version: row.version + 1 });\n  return 'ok';\n}\n",
+   "hint": {
+    "en": "Spread the old row, then `changes`, then set `version` last so it cannot be overridden: `{ ...row, ...changes, version: row.version + 1 }`.",
+    "es": "Expande la fila vieja, luego `changes` y al final asigna `version` para que no se pueda sobrescribir: `{ ...row, ...changes, version: row.version + 1 }`."
+   },
+   "tests": [
+    [
+     "(() => { const t = new Map([[1, { stock: 5, version: 1 }]]); return [updateIfVersion(t, 1, 1, { stock: 2 }), t.get(1)]; })()",
+     "[\"ok\",{\"stock\":2,\"version\":2}]"
+    ],
+    [
+     "(() => { const t = new Map([[1, { stock: 5, version: 1 }]]); updateIfVersion(t, 1, 1, { stock: 2 }); return [updateIfVersion(t, 1, 1, { stock: 0 }), t.get(1).stock]; })()",
+     "[\"conflict\",2]"
+    ],
+    [
+     "updateIfVersion(new Map(), 9, 1, {})",
+     "\"not found\""
+    ],
+    [
+     "(() => { const t = new Map([[1, { stock: 5, version: 3 }]]); updateIfVersion(t, 1, 3, { version: 100 }); return t.get(1).version; })()",
+     "4"
+    ],
+    [
+     "(() => { const old = { stock: 5, version: 1 }; const t = new Map([[1, old]]); updateIfVersion(t, 1, 1, { stock: 4 }); return [old.stock, t.get(1) !== old]; })()",
+     "[5,true]"
+    ]
+   ]
+  },
+  {
+   "id": "batch-load",
+   "lang": "js",
+   "title": {
+    "en": "Replace N+1 with one batched lookup",
+    "es": "Reemplaza el N+1 por una búsqueda agrupada"
+   },
+   "prompt": {
+    "en": "Write `attachAuthors(posts, fetchAuthors)`. `fetchAuthors(ids)` takes an array of ids and returns the matching author objects `{ id, name }` in any order (it counts as one query). Call it exactly once (or not at all when `posts` is empty) with the unique `authorId` values in first-seen order, and return new post objects with an `author` field (`null` if no author matched). Do not mutate the input posts.",
+    "es": "Escribe `attachAuthors(posts, fetchAuthors)`. `fetchAuthors(ids)` recibe un arreglo de ids y devuelve los objetos autor `{ id, name }` que coinciden, en cualquier orden (cuenta como una consulta). Llámala exactamente una vez (o ninguna si `posts` está vacío) con los valores únicos de `authorId` en el orden en que aparecen, y devuelve objetos publicación nuevos con un campo `author` (`null` si ningún autor coincide). No modifiques las publicaciones de entrada."
+   },
+   "starter": "function attachAuthors(posts, fetchAuthors) {\n  return posts.map((p) => ({ ...p, author: fetchAuthors([p.authorId])[0] }));\n}\n",
+   "solution": "function attachAuthors(posts, fetchAuthors) {\n  if (posts.length === 0) return [];\n  const ids = [...new Set(posts.map((p) => p.authorId))];\n  const byId = new Map(fetchAuthors(ids).map((a) => [a.id, a]));\n  return posts.map((p) => ({ ...p, author: byId.get(p.authorId) || null }));\n}\n",
+   "hint": {
+    "en": "A `Set` removes duplicate ids and keeps insertion order. Index the fetched authors in a `Map` so each post finds its author without another query.",
+    "es": "Un `Set` quita los ids duplicados y conserva el orden de inserción. Indexa los autores obtenidos en un `Map` para que cada publicación encuentre a su autor sin otra consulta."
+   },
+   "tests": [
+    [
+     "(() => { const calls = []; const f = (ids) => { calls.push(ids); return [{ id: 2, name: 'Leo' }, { id: 1, name: 'Ana' }]; }; const r = attachAuthors([{ id: 10, authorId: 1 }, { id: 11, authorId: 2 }, { id: 12, authorId: 1 }], f); return [calls, r.map((p) => p.author.name)]; })()",
+     "[[[1,2]],[\"Ana\",\"Leo\",\"Ana\"]]"
+    ],
+    [
+     "(() => { let n = 0; attachAuthors([], () => { n++; return []; }); return n; })()",
+     "0"
+    ],
+    [
+     "attachAuthors([{ id: 1, authorId: 7 }], () => [])",
+     "[{\"id\":1,\"authorId\":7,\"author\":null}]"
+    ],
+    [
+     "(() => { const p = { id: 1, authorId: 1 }; attachAuthors([p], () => [{ id: 1, name: 'Ana' }]); return 'author' in p; })()",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "pool-acquire",
+   "lang": "js",
+   "title": {
+    "en": "A connection pool with a waiting line",
+    "es": "Un pool de conexiones con fila de espera"
+   },
+   "prompt": {
+    "en": "Write `createPool(size)` returning `{ acquire, release, stats }`. `acquire(name)` gives the requester a connection id (`\"c1\"`, `\"c2\"`... up to `size`, lowest free id first) and returns it, or returns `null` and puts `name` in a FIFO waiting line when none is free. `release(conn)` frees `conn`; if someone is waiting, the connection goes straight to the first waiter and `release` returns `{ to: name, conn }`, otherwise it returns `null`. `stats()` returns `{ free, waiting }` as counts.",
+    "es": "Escribe `createPool(size)` que devuelva `{ acquire, release, stats }`. `acquire(name)` entrega al solicitante un id de conexión (`\"c1\"`, `\"c2\"`... hasta `size`, primero el id libre más bajo) y lo devuelve, o devuelve `null` y pone a `name` en una fila de espera FIFO cuando no hay ninguna libre. `release(conn)` libera `conn`; si alguien espera, la conexión pasa directo al primero de la fila y `release` devuelve `{ to: name, conn }`, si no devuelve `null`. `stats()` devuelve `{ free, waiting }` como cantidades."
+   },
+   "starter": "function createPool(size) {\n  let next = 1;\n  return {\n    acquire(name) { return 'c' + next++; },\n    release(conn) { return null; },\n    stats() { return { free: size, waiting: 0 }; }\n  };\n}\n",
+   "solution": "function createPool(size) {\n  const free = Array.from({ length: size }, (_, i) => i + 1);\n  const waiting = [];\n  return {\n    acquire(name) {\n      if (!free.length) { waiting.push(name); return null; }\n      free.sort((a, b) => a - b);\n      return 'c' + free.shift();\n    },\n    release(conn) {\n      if (waiting.length) return { to: waiting.shift(), conn };\n      free.push(Number(conn.slice(1)));\n      return null;\n    },\n    stats() { return { free: free.length, waiting: waiting.length }; }\n  };\n}\n",
+   "hint": {
+    "en": "Keep an array of free numbers and an array of waiting names. On release, hand the connection to `waiting.shift()` before putting it back in the free list.",
+    "es": "Guarda un arreglo de números libres y otro de nombres en espera. Al liberar, entrega la conexión a `waiting.shift()` antes de devolverla a la lista de libres."
+   },
+   "tests": [
+    [
+     "(() => { const p = createPool(2); return [p.acquire('a'), p.acquire('b'), p.acquire('c'), p.stats()]; })()",
+     "[\"c1\",\"c2\",null,{\"free\":0,\"waiting\":1}]"
+    ],
+    [
+     "(() => { const p = createPool(1); p.acquire('a'); p.acquire('b'); p.acquire('c'); return [p.release('c1'), p.release('c1'), p.stats()]; })()",
+     "[{\"to\":\"b\",\"conn\":\"c1\"},{\"to\":\"c\",\"conn\":\"c1\"},{\"free\":0,\"waiting\":0}]"
+    ],
+    [
+     "(() => { const p = createPool(3); p.acquire('a'); p.acquire('b'); p.release('c1'); return [p.release('c2'), p.acquire('x'), p.stats()]; })()",
+     "[null,\"c1\",{\"free\":2,\"waiting\":0}]"
+    ]
+   ]
+  },
+  {
+   "id": "build-where",
+   "lang": "js",
+   "title": {
+    "en": "A parameterised WHERE clause",
+    "es": "Una cláusula WHERE con parámetros"
+   },
+   "prompt": {
+    "en": "Write `buildWhere(filters)` for a query builder. `filters` is an object such as `{ status: \"open\", minTotal: 50 }`. Supported keys: `status` becomes `status = $n`, `minTotal` becomes `total >= $n`, `search` becomes `title ILIKE $n` with the value wrapped in `%...%`. Ignore unknown keys and `undefined` values, number placeholders from `$1` in the order the keys appear, and return `{ text, values }` where `text` is `\"\"` when there are no conditions or `\"WHERE \"` followed by the conditions joined with `\" AND \"`. Never put a value in `text`.",
+    "es": "Escribe `buildWhere(filters)` para un constructor de consultas. `filters` es un objeto como `{ status: \"open\", minTotal: 50 }`. Claves soportadas: `status` se vuelve `status = $n`, `minTotal` se vuelve `total >= $n`, `search` se vuelve `title ILIKE $n` con el valor envuelto en `%...%`. Ignora las claves desconocidas y los valores `undefined`, numera los marcadores desde `$1` en el orden en que aparecen las claves, y devuelve `{ text, values }`, donde `text` es `\"\"` si no hay condiciones o `\"WHERE \"` seguido de las condiciones unidas con `\" AND \"`. Nunca pongas un valor dentro de `text`."
+   },
+   "starter": "function buildWhere(filters) {\n  const parts = Object.entries(filters).map(([k, v]) => k + \" = '\" + v + \"'\");\n  return { text: 'WHERE ' + parts.join(' AND '), values: [] };\n}\n",
+   "solution": "function buildWhere(filters) {\n  const templates = { status: 'status = ', minTotal: 'total >= ', search: 'title ILIKE ' };\n  const parts = [], values = [];\n  for (const [k, v] of Object.entries(filters)) {\n    if (!(k in templates) || v === undefined) continue;\n    values.push(k === 'search' ? '%' + v + '%' : v);\n    parts.push(templates[k] + '$' + values.length);\n  }\n  return { text: parts.length ? 'WHERE ' + parts.join(' AND ') : '', values };\n}\n",
+   "hint": {
+    "en": "Push the value first, then use `values.length` as the placeholder number. Keep a small map from filter key to the SQL fragment before the placeholder.",
+    "es": "Agrega primero el valor y luego usa `values.length` como número del marcador. Ten un pequeño mapa de clave de filtro al fragmento SQL que va antes del marcador."
+   },
+   "tests": [
+    [
+     "buildWhere({ status: 'open', minTotal: 50 })",
+     "{\"text\":\"WHERE status = $1 AND total >= $2\",\"values\":[\"open\",50]}"
+    ],
+    [
+     "buildWhere({})",
+     "{\"text\":\"\",\"values\":[]}"
+    ],
+    [
+     "buildWhere({ search: \"x' OR '1'='1\", hacker: 'DROP', status: undefined })",
+     "{\"text\":\"WHERE title ILIKE $1\",\"values\":[\"%x' OR '1'='1%\"]}"
+    ],
+    [
+     "buildWhere({ minTotal: 0, search: 'mug' })",
+     "{\"text\":\"WHERE total >= $1 AND title ILIKE $2\",\"values\":[0,\"%mug%\"]}"
+    ]
+   ]
+  }
+ ],
+ "be-caching-queues": [
+  {
+   "id": "cache-aside",
+   "lang": "js",
+   "title": {
+    "en": "Cache-aside with TTL and invalidation",
+    "es": "Cache-aside con TTL e invalidación"
+   },
+   "prompt": {
+    "en": "Write `createCachedReader(load, ttlMs, now)` returning `{ get, invalidate }`. `get(key)` returns the cached value if it was stored less than `ttlMs` milliseconds ago (by `now()`), otherwise calls `load(key)`, stores the result with the current time and returns it. `invalidate(key)` removes the entry so the next `get` loads again.",
+    "es": "Escribe `createCachedReader(load, ttlMs, now)` que devuelva `{ get, invalidate }`. `get(key)` devuelve el valor en caché si se guardó hace menos de `ttlMs` milisegundos (según `now()`); si no, llama a `load(key)`, guarda el resultado con la hora actual y lo devuelve. `invalidate(key)` elimina la entrada para que el siguiente `get` vuelva a cargar."
+   },
+   "starter": "function createCachedReader(load, ttlMs, now) {\n  const cache = new Map();\n  return {\n    get(key) {\n      if (cache.has(key)) return cache.get(key);\n      const v = load(key);\n      cache.set(key, v);\n      return v;\n    },\n    invalidate(key) {}\n  };\n}\n",
+   "solution": "function createCachedReader(load, ttlMs, now) {\n  const cache = new Map();\n  return {\n    get(key) {\n      const e = cache.get(key);\n      if (e && now() - e.at < ttlMs) return e.value;\n      const value = load(key);\n      cache.set(key, { value, at: now() });\n      return value;\n    },\n    invalidate(key) { cache.delete(key); }\n  };\n}\n",
+   "hint": {
+    "en": "Store `{ value, at }` and compare `now() - at < ttlMs`. `invalidate` is just `cache.delete(key)`.",
+    "es": "Guarda `{ value, at }` y compara `now() - at < ttlMs`. `invalidate` es simplemente `cache.delete(key)`."
+   },
+   "tests": [
+    [
+     "(() => { let t = 0, n = 0; const r = createCachedReader((k) => k + (++n), 1000, () => t); return [r.get('a'), r.get('a'), n]; })()",
+     "[\"a1\",\"a1\",1]"
+    ],
+    [
+     "(() => { let t = 0, n = 0; const r = createCachedReader((k) => k + (++n), 1000, () => t); r.get('a'); t = 999; const x = r.get('a'); t = 1000; return [x, r.get('a')]; })()",
+     "[\"a1\",\"a2\"]"
+    ],
+    [
+     "(() => { let t = 0, n = 0; const r = createCachedReader((k) => k + (++n), 1000, () => t); r.get('a'); r.invalidate('a'); return r.get('a'); })()",
+     "\"a2\""
+    ],
+    [
+     "(() => { let n = 0; const r = createCachedReader((k) => ++n, 50, () => 0); r.get('x'); r.get('y'); r.get('x'); return n; })()",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "negative-cache",
+   "lang": "js",
+   "title": {
+    "en": "Negative caching and a hit counter",
+    "es": "Caché negativa y un contador de aciertos"
+   },
+   "prompt": {
+    "en": "Write `createUserCache(load, now)` returning `{ get, stats }`. `get(id)` returns the user from the cache or calls `load(id)`, which returns the user or `undefined` when it does not exist. Cache found users for 60000 ms and missing ones as `null` for only 5000 ms (by `now()`); `get` returns `null` for a missing user. `stats()` returns `{ hits, misses }`, where a miss is every call that had to use `load`.",
+    "es": "Escribe `createUserCache(load, now)` que devuelva `{ get, stats }`. `get(id)` devuelve el usuario desde la caché o llama a `load(id)`, que devuelve el usuario o `undefined` si no existe. Guarda los usuarios encontrados durante 60000 ms y los inexistentes como `null` solo durante 5000 ms (según `now()`); `get` devuelve `null` para un usuario inexistente. `stats()` devuelve `{ hits, misses }`, donde un fallo es cada llamada que tuvo que usar `load`."
+   },
+   "starter": "function createUserCache(load, now) {\n  const cache = new Map();\n  return {\n    get(id) {\n      if (cache.get(id)) return cache.get(id);\n      const u = load(id);\n      cache.set(id, u);\n      return u;\n    },\n    stats() { return { hits: 0, misses: 0 }; }\n  };\n}\n",
+   "solution": "function createUserCache(load, now) {\n  const cache = new Map();\n  let hits = 0, misses = 0;\n  return {\n    get(id) {\n      const e = cache.get(id);\n      if (e && e.expires > now()) { hits++; return e.value; }\n      misses++;\n      const found = load(id);\n      const value = found === undefined ? null : found;\n      cache.set(id, { value, expires: now() + (value === null ? 5000 : 60000) });\n      return value;\n    },\n    stats() { return { hits, misses }; }\n  };\n}\n",
+   "hint": {
+    "en": "Store `{ value, expires }` so that a cached `null` still counts as a hit; checking `if (cache.get(id))` would treat it as missing.",
+    "es": "Guarda `{ value, expires }` para que un `null` en caché cuente como acierto; revisar `if (cache.get(id))` lo trataría como ausente."
+   },
+   "tests": [
+    [
+     "(() => { let n = 0; const c = createUserCache((id) => { n++; return id === 1 ? 'Ana' : undefined; }, () => 0); return [c.get(1), c.get(1), c.get(9), c.get(9), n, c.stats()]; })()",
+     "[\"Ana\",\"Ana\",null,null,2,{\"hits\":2,\"misses\":2}]"
+    ],
+    [
+     "(() => { let t = 0, n = 0; const c = createUserCache(() => { n++; return undefined; }, () => t); c.get(9); t = 4999; c.get(9); t = 5000; c.get(9); return n; })()",
+     "2"
+    ],
+    [
+     "(() => { let t = 0, n = 0; const c = createUserCache(() => { n++; return 'Leo'; }, () => t); c.get(2); t = 59999; c.get(2); t = 60000; c.get(2); return [n, c.stats()]; })()",
+     "[2,{\"hits\":1,\"misses\":2}]"
+    ]
+   ]
+  },
+  {
+   "id": "sliding-window-counter",
+   "lang": "js",
+   "title": {
+    "en": "A sliding-window counter limiter",
+    "es": "Un limitador con contador de ventana deslizante"
+   },
+   "prompt": {
+    "en": "Write `createSlidingLimiter(limit, windowMs)` returning `allow(key, t)` where `t` is the time in ms. Let `w = Math.floor(t / windowMs)` and `elapsed = (t % windowMs) / windowMs`. The estimate is `prev * (1 - elapsed) + curr`, where `prev` and `curr` are the counts of `key` in windows `w - 1` and `w`. If `estimate + 1 > limit` return `false` without counting; otherwise count the request in window `w` and return `true`.",
+    "es": "Escribe `createSlidingLimiter(limit, windowMs)` que devuelva `allow(key, t)`, donde `t` es el tiempo en ms. Sea `w = Math.floor(t / windowMs)` y `elapsed = (t % windowMs) / windowMs`. La estimación es `prev * (1 - elapsed) + curr`, donde `prev` y `curr` son las cuentas de `key` en las ventanas `w - 1` y `w`. Si `estimate + 1 > limit` devuelve `false` sin contar; si no, cuenta la petición en la ventana `w` y devuelve `true`."
+   },
+   "starter": "function createSlidingLimiter(limit, windowMs) {\n  const counts = new Map();\n  return function allow(key, t) {\n    const k = key + ':' + Math.floor(t / windowMs);\n    counts.set(k, (counts.get(k) || 0) + 1);\n    return counts.get(k) <= limit;\n  };\n}\n",
+   "solution": "function createSlidingLimiter(limit, windowMs) {\n  const counts = new Map();\n  const get = (key, w) => counts.get(key + ':' + w) || 0;\n  return function allow(key, t) {\n    const w = Math.floor(t / windowMs);\n    const elapsed = (t % windowMs) / windowMs;\n    const estimate = get(key, w - 1) * (1 - elapsed) + get(key, w);\n    if (estimate + 1 > limit) return false;\n    counts.set(key + ':' + w, get(key, w) + 1);\n    return true;\n  };\n}\n",
+   "hint": {
+    "en": "Store counts under `key + ':' + window`. Compute the estimate before counting, and only count allowed requests.",
+    "es": "Guarda las cuentas bajo `key + ':' + ventana`. Calcula la estimación antes de contar, y cuenta solo las peticiones permitidas."
+   },
+   "tests": [
+    [
+     "(() => { const a = createSlidingLimiter(2, 1000); return [a('u', 100), a('u', 200), a('u', 300)]; })()",
+     "[true,true,false]"
+    ],
+    [
+     "(() => { const a = createSlidingLimiter(4, 1000); return [950, 960, 970, 980, 1010, 1020].map((t) => a('u', t)); })()",
+     "[true,true,true,true,false,false]"
+    ],
+    [
+     "(() => { const a = createSlidingLimiter(4, 1000); [100, 200, 300, 400].forEach((t) => a('u', t)); return [a('u', 1500), a('u', 1600), a('u', 1700)]; })()",
+     "[true,true,false]"
+    ],
+    [
+     "(() => { const a = createSlidingLimiter(1, 1000); return [a('a', 0), a('b', 0), a('a', 10)]; })()",
+     "[true,true,false]"
+    ]
+   ]
+  },
+  {
+   "id": "visibility-queue",
+   "lang": "js",
+   "title": {
+    "en": "Receive, ack and redeliver",
+    "es": "Recibir, confirmar y reentregar"
+   },
+   "prompt": {
+    "en": "Write `createQueue(visibilityMs)` returning `{ send, receive, ack, size }` with times passed in explicitly. `send(body)` stores a message with ids `1, 2, 3...`. `receive(t)` returns the first message (in send order) that is visible at time `t` as `{ id, body, receives }`, hides it until `t + visibilityMs` and increments its receive count; it returns `null` if none is visible. `ack(id)` deletes the message. `size()` counts messages not yet acked.",
+    "es": "Escribe `createQueue(visibilityMs)` que devuelva `{ send, receive, ack, size }`, con los tiempos pasados explícitamente. `send(body)` guarda un mensaje con ids `1, 2, 3...`. `receive(t)` devuelve el primer mensaje (en orden de envío) visible en el tiempo `t` como `{ id, body, receives }`, lo oculta hasta `t + visibilityMs` y aumenta su cuenta de recepciones; devuelve `null` si no hay ninguno visible. `ack(id)` borra el mensaje. `size()` cuenta los mensajes aún sin confirmar."
+   },
+   "starter": "function createQueue(visibilityMs) {\n  const msgs = [];\n  return {\n    send(body) { msgs.push(body); },\n    receive(t) { const b = msgs.shift(); return b === undefined ? null : { id: 1, body: b, receives: 1 }; },\n    ack(id) {},\n    size() { return msgs.length; }\n  };\n}\n",
+   "solution": "function createQueue(visibilityMs) {\n  let msgs = [], seq = 0;\n  return {\n    send(body) { msgs.push({ id: ++seq, body, receives: 0, visibleAt: 0 }); },\n    receive(t) {\n      const m = msgs.find((x) => x.visibleAt <= t);\n      if (!m) return null;\n      m.receives++;\n      m.visibleAt = t + visibilityMs;\n      return { id: m.id, body: m.body, receives: m.receives };\n    },\n    ack(id) { msgs = msgs.filter((x) => x.id !== id); },\n    size() { return msgs.length; }\n  };\n}\n",
+   "hint": {
+    "en": "Keep `visibleAt` on each message. `receive` finds the first with `visibleAt <= t`; `ack` filters the message out by id.",
+    "es": "Guarda `visibleAt` en cada mensaje. `receive` busca el primero con `visibleAt <= t`; `ack` lo quita filtrando por id."
+   },
+   "tests": [
+    [
+     "(() => { const q = createQueue(30); q.send('a'); q.send('b'); return [q.receive(0), q.receive(0), q.receive(0)]; })()",
+     "[{\"id\":1,\"body\":\"a\",\"receives\":1},{\"id\":2,\"body\":\"b\",\"receives\":1},null]"
+    ],
+    [
+     "(() => { const q = createQueue(30); q.send('a'); q.receive(0); return [q.receive(29), q.receive(30)]; })()",
+     "[null,{\"id\":1,\"body\":\"a\",\"receives\":2}]"
+    ],
+    [
+     "(() => { const q = createQueue(30); q.send('a'); q.send('b'); const m = q.receive(0); q.ack(m.id); return [q.size(), q.receive(100).body]; })()",
+     "[1,\"b\"]"
+    ]
+   ]
+  },
+  {
+   "id": "idempotent-post",
+   "lang": "js",
+   "title": {
+    "en": "An idempotency-key store",
+    "es": "Un almacén de claves de idempotencia"
+   },
+   "prompt": {
+    "en": "Write `createIdempotentHandler(handler)` returning `handle(key, body)`. Without a key, call `handler(body)` every time. With a key seen for the first time, call `handler(body)`, remember the key, the body (compare with `JSON.stringify`) and the result, and return the result. With a known key and the same body, return the stored result with `replayed: true` added (a new object). With a known key and a different body, return `{ status: 422 }`.",
+    "es": "Escribe `createIdempotentHandler(handler)` que devuelva `handle(key, body)`. Sin clave, llama a `handler(body)` cada vez. Con una clave vista por primera vez, llama a `handler(body)`, recuerda la clave, el cuerpo (compáralo con `JSON.stringify`) y el resultado, y devuelve el resultado. Con una clave conocida y el mismo cuerpo, devuelve el resultado guardado agregando `replayed: true` (en un objeto nuevo). Con una clave conocida y otro cuerpo, devuelve `{ status: 422 }`."
+   },
+   "starter": "function createIdempotentHandler(handler) {\n  return (key, body) => handler(body);\n}\n",
+   "solution": "function createIdempotentHandler(handler) {\n  const seen = new Map();\n  return (key, body) => {\n    if (!key) return handler(body);\n    const fp = JSON.stringify(body);\n    const prev = seen.get(key);\n    if (prev) return prev.fp === fp ? { ...prev.result, replayed: true } : { status: 422 };\n    const result = handler(body);\n    seen.set(key, { fp, result });\n    return result;\n  };\n}\n",
+   "hint": {
+    "en": "Store `{ fp, result }` per key in a `Map`, where `fp` is `JSON.stringify(body)`. Return `{ ...result, replayed: true }` for a repeat.",
+    "es": "Guarda `{ fp, result }` por clave en un `Map`, donde `fp` es `JSON.stringify(body)`. Devuelve `{ ...result, replayed: true }` en una repetición."
+   },
+   "tests": [
+    [
+     "(() => { let n = 0; const h = createIdempotentHandler((b) => ({ status: 201, id: ++n })); return [h('k', { a: 1 }), h('k', { a: 1 }), n]; })()",
+     "[{\"status\":201,\"id\":1},{\"status\":201,\"id\":1,\"replayed\":true},1]"
+    ],
+    [
+     "(() => { let n = 0; const h = createIdempotentHandler((b) => ({ status: 201, id: ++n })); h('k', { a: 1 }); return [h('k', { a: 2 }), n]; })()",
+     "[{\"status\":422},1]"
+    ],
+    [
+     "(() => { let n = 0; const h = createIdempotentHandler((b) => ({ status: 201, id: ++n })); h(undefined, {}); h(undefined, {}); h('x', {}); return n; })()",
+     "3"
+    ],
+    [
+     "(() => { const h = createIdempotentHandler(() => ({ status: 201 })); const first = h('k', {}); h('k', {}); return 'replayed' in first; })()",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "backoff-schedule",
+   "lang": "js",
+   "title": {
+    "en": "Capped exponential backoff with jitter",
+    "es": "Retroceso exponencial con tope y variación"
+   },
+   "prompt": {
+    "en": "Write `backoffDelays(attempts, base, cap, random)` returning an array of `attempts` delays in ms. Attempt `n` (starting at 0) has a ceiling of `Math.min(cap, base * 2 ** n)`; with full jitter the delay is `Math.floor(random() * ceiling)`. If `random` is not given, return the ceilings themselves (no jitter).",
+    "es": "Escribe `backoffDelays(attempts, base, cap, random)` que devuelva un arreglo de `attempts` retrasos en ms. El intento `n` (desde 0) tiene un techo de `Math.min(cap, base * 2 ** n)`; con variación completa, el retraso es `Math.floor(random() * techo)`. Si no se pasa `random`, devuelve los techos mismos (sin variación)."
+   },
+   "starter": "function backoffDelays(attempts, base, cap, random) {\n  return Array.from({ length: attempts }, (_, n) => base * (n + 1));\n}\n",
+   "solution": "function backoffDelays(attempts, base, cap, random) {\n  return Array.from({ length: attempts }, (_, n) => {\n    const ceiling = Math.min(cap, base * 2 ** n);\n    return random ? Math.floor(random() * ceiling) : ceiling;\n  });\n}\n",
+   "hint": {
+    "en": "`2 ** n` doubles each time; `Math.min` applies the cap; multiply by `random()` only when it was passed in.",
+    "es": "`2 ** n` se duplica cada vez; `Math.min` aplica el tope; multiplica por `random()` solo si se pasó."
+   },
+   "tests": [
+    [
+     "backoffDelays(5, 100, 1000)",
+     "[100,200,400,800,1000]"
+    ],
+    [
+     "backoffDelays(3, 100, 1000, () => 0.5)",
+     "[50,100,200]"
+    ],
+    [
+     "backoffDelays(4, 250, 600, () => 0.999)",
+     "[249,499,599,599]"
+    ],
+    [
+     "backoffDelays(0, 100, 1000)",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "be-api-design": [
+  {
+   "id": "breaking-changes",
+   "lang": "js",
+   "title": {
+    "en": "Find breaking changes",
+    "es": "Encuentra los cambios que rompen"
+   },
+   "prompt": {
+    "en": "Write `breakingChanges(before, after)` for flat schemas mapping field names to type strings such as `\"string\"` or `\"integer\"`. Return an array, in the order of `before`'s fields, with `\"removed <field>\"` for fields missing from `after` and `\"<field>: <old> -> <new>\"` for fields whose type changed. Fields only in `after` are safe and not reported.",
+    "es": "Escribe `breakingChanges(before, after)` para esquemas planos que asocian nombres de campo con cadenas de tipo como `\"string\"` o `\"integer\"`. Devuelve un arreglo, en el orden de los campos de `before`, con `\"removed <campo>\"` para los campos que faltan en `after` y `\"<campo>: <viejo> -> <nuevo>\"` para los campos cuyo tipo cambió. Los campos que solo están en `after` son seguros y no se reportan."
+   },
+   "starter": "function breakingChanges(before, after) {\n  return Object.keys(after).filter((k) => !(k in before)).map((k) => 'added ' + k);\n}\n",
+   "solution": "function breakingChanges(before, after) {\n  const out = [];\n  for (const [field, type] of Object.entries(before)) {\n    if (!(field in after)) out.push('removed ' + field);\n    else if (after[field] !== type) out.push(field + ': ' + type + ' -> ' + after[field]);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Loop over `Object.entries(before)`: additions never break tolerant clients, so `after`-only fields can be ignored.",
+    "es": "Recorre `Object.entries(before)`: agregar nunca rompe a los clientes tolerantes, así que los campos que solo están en `after` se pueden ignorar."
+   },
+   "tests": [
+    [
+     "breakingChanges({ id: 'integer', name: 'string' }, { id: 'integer', name: 'string', avatar: 'string' })",
+     "[]"
+    ],
+    [
+     "breakingChanges({ id: 'integer', name: 'string', email: 'string' }, { id: 'string', fullName: 'string', email: 'string' })",
+     "[\"id: integer -> string\",\"removed name\"]"
+    ],
+    [
+     "breakingChanges({ a: 'string' }, {})",
+     "[\"removed a\"]"
+    ]
+   ]
+  },
+  {
+   "id": "tolerant-reader",
+   "lang": "js",
+   "title": {
+    "en": "A tolerant reader",
+    "es": "Un lector tolerante"
+   },
+   "prompt": {
+    "en": "Write `readUser(body)` for a client of a users API. Return `{ id, name, status }` taken from `body`, ignoring any other fields. `name` falls back to `body.fullName` (a newer field) when `name` is missing. `status` must be `\"active\"` or `\"banned\"`; any other value (including future ones) becomes `\"unknown\"`. A missing `id` makes it return `null`.",
+    "es": "Escribe `readUser(body)` para un cliente de una API de usuarios. Devuelve `{ id, name, status }` tomados de `body`, ignorando cualquier otro campo. `name` usa `body.fullName` (un campo más nuevo) cuando falta `name`. `status` debe ser `\"active\"` o `\"banned\"`; cualquier otro valor (incluidos los futuros) se vuelve `\"unknown\"`. Si falta `id`, devuelve `null`."
+   },
+   "starter": "function readUser(body) {\n  for (const k of Object.keys(body)) if (!['id', 'name', 'status'].includes(k)) throw new Error('unexpected ' + k);\n  return body;\n}\n",
+   "solution": "function readUser(body) {\n  if (body.id === undefined || body.id === null) return null;\n  const status = ['active', 'banned'].includes(body.status) ? body.status : 'unknown';\n  return { id: body.id, name: body.name ?? body.fullName, status };\n}\n",
+   "hint": {
+    "en": "Pick only the fields you need instead of validating the whole object, use `??` for the fallback name, and map unexpected enum values to a default.",
+    "es": "Toma solo los campos que necesitas en vez de validar todo el objeto, usa `??` para el nombre alternativo, y lleva los valores de enum inesperados a un valor por defecto."
+   },
+   "tests": [
+    [
+     "readUser({ id: 7, name: 'Ana', status: 'active', avatarUrl: '/a.png' })",
+     "{\"id\":7,\"name\":\"Ana\",\"status\":\"active\"}"
+    ],
+    [
+     "readUser({ id: 8, fullName: 'Leo Paz', status: 'pending' })",
+     "{\"id\":8,\"name\":\"Leo Paz\",\"status\":\"unknown\"}"
+    ],
+    [
+     "readUser({ name: 'x' })",
+     "null"
+    ],
+    [
+     "readUser({ id: 0, name: 'Zero', status: 'banned' })",
+     "{\"id\":0,\"name\":\"Zero\",\"status\":\"banned\"}"
+    ]
+   ]
+  },
+  {
+   "id": "keyset-page",
+   "lang": "js",
+   "title": {
+    "en": "Keyset pagination with an opaque cursor",
+    "es": "Paginación por clave con cursor opaco"
+   },
+   "prompt": {
+    "en": "Write `keysetPage(items, cursor, limit)`. `items` have numeric `createdAt` and unique numeric `id`; order them newest first (`createdAt` descending, then `id` descending). The cursor is `null` for the first page, otherwise the string `\"<createdAt>:<id>\"` of the last item already seen; return only items strictly after it in that order. Return `{ ids, next }` where `ids` are the page's ids and `next` is the cursor string of the page's last item, or `null` when no items remain after it.",
+    "es": "Escribe `keysetPage(items, cursor, limit)`. Los `items` tienen `createdAt` numérico e `id` numérico único; ordénalos del más nuevo al más viejo (`createdAt` descendente y luego `id` descendente). El cursor es `null` para la primera página; si no, es la cadena `\"<createdAt>:<id>\"` del último elemento ya visto, y se devuelven solo los elementos estrictamente posteriores en ese orden. Devuelve `{ ids, next }`, donde `ids` son los ids de la página y `next` es la cadena cursor del último elemento de la página, o `null` cuando no quedan elementos después."
+   },
+   "starter": "function keysetPage(items, cursor, limit) {\n  const page = Number(cursor || 0);\n  const ids = items.slice(page * limit, page * limit + limit).map((i) => i.id);\n  return { ids, next: String(page + 1) };\n}\n",
+   "solution": "function keysetPage(items, cursor, limit) {\n  let list = [...items].sort((a, b) => b.createdAt - a.createdAt || b.id - a.id);\n  if (cursor) {\n    const [t, id] = cursor.split(':').map(Number);\n    list = list.filter((x) => x.createdAt < t || (x.createdAt === t && x.id < id));\n  }\n  const page = list.slice(0, limit);\n  const last = page[page.length - 1];\n  return { ids: page.map((x) => x.id), next: list.length > limit ? last.createdAt + ':' + last.id : null };\n}\n",
+   "hint": {
+    "en": "Sort a copy, filter with `createdAt < t || (createdAt === t && id < id0)`, take `limit` items, and there is a next page only if more than `limit` items passed the filter.",
+    "es": "Ordena una copia, filtra con `createdAt < t || (createdAt === t && id < id0)`, toma `limit` elementos, y hay página siguiente solo si más de `limit` elementos pasaron el filtro."
+   },
+   "tests": [
+    [
+     "keysetPage([{ id: 1, createdAt: 10 }, { id: 2, createdAt: 10 }, { id: 3, createdAt: 11 }, { id: 4, createdAt: 12 }], null, 2)",
+     "{\"ids\":[4,3],\"next\":\"11:3\"}"
+    ],
+    [
+     "keysetPage([{ id: 1, createdAt: 10 }, { id: 2, createdAt: 10 }, { id: 3, createdAt: 11 }, { id: 4, createdAt: 12 }], '11:3', 2)",
+     "{\"ids\":[2,1],\"next\":null}"
+    ],
+    [
+     "keysetPage([{ id: 1, createdAt: 10 }, { id: 2, createdAt: 10 }, { id: 3, createdAt: 10 }], '10:3', 1)",
+     "{\"ids\":[2],\"next\":\"10:2\"}"
+    ],
+    [
+     "keysetPage([{ id: 5, createdAt: 9 }, { id: 9, createdAt: 20 }, { id: 1, createdAt: 10 }], '10:1', 5)",
+     "{\"ids\":[5],\"next\":null}"
+    ]
+   ]
+  },
+  {
+   "id": "problem-details",
+   "lang": "js",
+   "title": {
+    "en": "Build a problem-details response",
+    "es": "Construye una respuesta de detalles de problemas"
+   },
+   "prompt": {
+    "en": "Write `toProblem(err, instance)`. Known errors have `err.code` among `\"not_found\"` (404, \"Not Found\"), `\"validation\"` (422, \"Validation Failed\") and `\"conflict\"` (409, \"Conflict\"). Return `{ status, headers, body }` with `headers` `{ \"content-type\": \"application/problem+json\" }` and `body` `{ type, title, status, detail, instance }`, where `type` is `\"https://api.example/problems/\" + code` and `detail` is `err.message`. Add `errors: err.errors` to the body when present. Any other error becomes a 500 with code `\"internal\"`, title `\"Internal Server Error\"` and detail `\"Unexpected error\"`, never the original message.",
+    "es": "Escribe `toProblem(err, instance)`. Los errores conocidos tienen `err.code` entre `\"not_found\"` (404, \"Not Found\"), `\"validation\"` (422, \"Validation Failed\") y `\"conflict\"` (409, \"Conflict\"). Devuelve `{ status, headers, body }` con `headers` igual a `{ \"content-type\": \"application/problem+json\" }` y `body` igual a `{ type, title, status, detail, instance }`, donde `type` es `\"https://api.example/problems/\" + code` y `detail` es `err.message`. Agrega `errors: err.errors` al cuerpo si existe. Cualquier otro error se vuelve un 500 con código `\"internal\"`, título `\"Internal Server Error\"` y detalle `\"Unexpected error\"`, nunca el mensaje original."
+   },
+   "starter": "function toProblem(err, instance) {\n  return { status: 500, headers: {}, body: { error: err.message } };\n}\n",
+   "solution": "function toProblem(err, instance) {\n  const known = { not_found: [404, 'Not Found'], validation: [422, 'Validation Failed'], conflict: [409, 'Conflict'] };\n  const k = known[err && err.code];\n  const code = k ? err.code : 'internal';\n  const [status, title] = k || [500, 'Internal Server Error'];\n  const body = { type: 'https://api.example/problems/' + code, title, status, detail: k ? err.message : 'Unexpected error', instance };\n  if (k && err.errors) body.errors = err.errors;\n  return { status, headers: { 'content-type': 'application/problem+json' }, body };\n}\n",
+   "hint": {
+    "en": "Keep a lookup table from code to `[status, title]`, fall back to the 500 entry, and choose `detail` from the error only when the code is known.",
+    "es": "Ten una tabla de código a `[status, title]`, usa la entrada 500 por defecto, y toma `detail` del error solo cuando el código es conocido."
+   },
+   "tests": [
+    [
+     "toProblem(Object.assign(new Error('Book 9 not found'), { code: 'not_found' }), '/books/9')",
+     "{\"status\":404,\"headers\":{\"content-type\":\"application/problem+json\"},\"body\":{\"type\":\"https://api.example/problems/not_found\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"Book 9 not found\",\"instance\":\"/books/9\"}}"
+    ],
+    [
+     "toProblem(Object.assign(new Error('1 invalid field'), { code: 'validation', errors: [{ field: 'year' }] }), '/books').body.errors",
+     "[{\"field\":\"year\"}]"
+    ],
+    [
+     "toProblem(new Error('db password is hunter2'), '/books').body",
+     "{\"type\":\"https://api.example/problems/internal\",\"title\":\"Internal Server Error\",\"status\":500,\"detail\":\"Unexpected error\",\"instance\":\"/books\"}"
+    ]
+   ]
+  },
+  {
+   "id": "validate-schema",
+   "lang": "js",
+   "title": {
+    "en": "A tiny JSON Schema validator",
+    "es": "Un pequeño validador de JSON Schema"
+   },
+   "prompt": {
+    "en": "Write `validate(schema, value, path = \"body\")` returning an array of error strings. Support `type` (`\"object\"`, `\"string\"`, `\"integer\"`, `\"array\"`; when it does not match return only `\"<path> must be <type>\"`), `required` and `properties` for objects (`\"<path>.<key> is required\"`, then validate each present known property at `<path>.<key>`), `minLength` for strings (`\"<path> is too short\"`), `minimum` for integers (`\"<path> must be >= <minimum>\"`) and `items` for arrays (validate each item at `<path>[<i>]`). Treat only `Number.isInteger` values as integers and arrays as `\"array\"`, not `\"object\"`.",
+    "es": "Escribe `validate(schema, value, path = \"body\")` que devuelva un arreglo de cadenas de error. Soporta `type` (`\"object\"`, `\"string\"`, `\"integer\"`, `\"array\"`; si no coincide devuelve solo `\"<path> must be <type>\"`), `required` y `properties` para objetos (`\"<path>.<key> is required\"`, y luego valida cada propiedad conocida presente en `<path>.<key>`), `minLength` para cadenas (`\"<path> is too short\"`), `minimum` para enteros (`\"<path> must be >= <minimum>\"`) e `items` para arreglos (valida cada elemento en `<path>[<i>]`). Considera enteros solo los valores que cumplen `Number.isInteger`, y los arreglos como `\"array\"`, no `\"object\"`."
+   },
+   "starter": "function validate(schema, value, path = 'body') {\n  return typeof value === schema.type ? [] : [path + ' must be ' + schema.type];\n}\n",
+   "solution": "function validate(schema, value, path = 'body') {\n  const t = Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : value === null ? 'null' : typeof value;\n  if (schema.type && schema.type !== t) return [path + ' must be ' + schema.type];\n  const errs = [];\n  if (t === 'string' && schema.minLength !== undefined && value.length < schema.minLength) errs.push(path + ' is too short');\n  if (t === 'integer' && schema.minimum !== undefined && value < schema.minimum) errs.push(path + ' must be >= ' + schema.minimum);\n  if (t === 'array' && schema.items) value.forEach((v, i) => errs.push(...validate(schema.items, v, path + '[' + i + ']')));\n  if (t === 'object') {\n    for (const r of schema.required || []) if (!(r in value)) errs.push(path + '.' + r + ' is required');\n    for (const [k, s] of Object.entries(schema.properties || {})) if (k in value) errs.push(...validate(s, value[k], path + '.' + k));\n  }\n  return errs;\n}\n",
+   "hint": {
+    "en": "Compute the JSON type first (`array`, `integer`, then `typeof`), return early on a type mismatch, and recurse with a longer path for properties and items.",
+    "es": "Calcula primero el tipo JSON (`array`, `integer` y luego `typeof`), termina antes si el tipo no coincide, y usa recursión con una ruta más larga para propiedades y elementos."
+   },
+   "tests": [
+    [
+     "validate({ type: 'object', required: ['title'], properties: { title: { type: 'string', minLength: 1 } } }, { title: 'Docs' })",
+     "[]"
+    ],
+    [
+     "validate({ type: 'object', required: ['title', 'priority'], properties: { title: { type: 'string', minLength: 1 }, priority: { type: 'integer', minimum: 1 } } }, { title: '', priority: 0 })",
+     "[\"body.title is too short\",\"body.priority must be >= 1\"]"
+    ],
+    [
+     "validate({ type: 'object', required: ['title'], properties: { tags: { type: 'array', items: { type: 'string' } } } }, { tags: ['a', 2, 'b'] })",
+     "[\"body.title is required\",\"body.tags[1] must be string\"]"
+    ],
+    [
+     "[validate({ type: 'integer' }, 2.5), validate({ type: 'object' }, [1])]",
+     "[[\"body must be integer\"],[\"body must be object\"]]"
+    ]
+   ]
+  },
+  {
+   "id": "sse-frames",
+   "lang": "js",
+   "title": {
+    "en": "Server-Sent Events with resume",
+    "es": "Server-Sent Events con reanudación"
+   },
+   "prompt": {
+    "en": "Write `sseStream(events, lastEventId)`. `events` is an array of `{ id, type, data }` in id order, where `data` is any JSON value. Return the text the server would send: for every event with `id` greater than `lastEventId` (treat a missing value as 0), the lines `id: <id>`, `event: <type>`, `data: <JSON of data>` followed by an empty line, each line ending with `\\n`. Return `\"\"` when nothing is missed.",
+    "es": "Escribe `sseStream(events, lastEventId)`. `events` es un arreglo de `{ id, type, data }` en orden de id, donde `data` es cualquier valor JSON. Devuelve el texto que enviaría el servidor: para cada evento con `id` mayor que `lastEventId` (trata un valor ausente como 0), las líneas `id: <id>`, `event: <type>`, `data: <JSON de data>` seguidas de una línea vacía, cada línea terminada en `\\n`. Devuelve `\"\"` cuando no se perdió nada."
+   },
+   "starter": "function sseStream(events, lastEventId) {\n  return events.map((e) => 'data: ' + e.data + '\\n').join('');\n}\n",
+   "solution": "function sseStream(events, lastEventId) {\n  const after = Number(lastEventId) || 0;\n  return events\n    .filter((e) => e.id > after)\n    .map((e) => 'id: ' + e.id + '\\nevent: ' + e.type + '\\ndata: ' + JSON.stringify(e.data) + '\\n\\n')\n    .join('');\n}\n",
+   "hint": {
+    "en": "Each frame is `id: ...\\nevent: ...\\ndata: ...\\n\\n`; the extra `\\n` is the blank line that ends the event. `Number(undefined) || 0` gives 0.",
+    "es": "Cada trama es `id: ...\\nevent: ...\\ndata: ...\\n\\n`; el `\\n` extra es la línea en blanco que termina el evento. `Number(undefined) || 0` da 0."
+   },
+   "tests": [
+    [
+     "sseStream([{ id: 1, type: 'status', data: { s: 'paid' } }], undefined)",
+     "\"id: 1\\nevent: status\\ndata: {\\\"s\\\":\\\"paid\\\"}\\n\\n\""
+    ],
+    [
+     "sseStream([{ id: 1, type: 'a', data: 1 }, { id: 2, type: 'b', data: 'x' }, { id: 3, type: 'c', data: null }], '1')",
+     "\"id: 2\\nevent: b\\ndata: \\\"x\\\"\\n\\nid: 3\\nevent: c\\ndata: null\\n\\n\""
+    ],
+    [
+     "sseStream([{ id: 1, type: 'a', data: 1 }], 1)",
+     "\"\""
+    ]
+   ]
+  }
+ ],
+ "be-testing-observability": [
+  {
+   "id": "spy-mailer",
+   "lang": "js",
+   "title": {
+    "en": "A spy that records calls",
+    "es": "Un espía que registra llamadas"
+   },
+   "prompt": {
+    "en": "Write `createSpy(returnValue)` returning a function `spy(...args)` that records each call's arguments and returns `returnValue`. The spy also has `spy.calls` (an array of argument arrays), `spy.callCount()` and `spy.calledWith(...args)`, which is `true` if any call had exactly those arguments (compare with `JSON.stringify`).",
+    "es": "Escribe `createSpy(returnValue)` que devuelva una función `spy(...args)` que registre los argumentos de cada llamada y devuelva `returnValue`. El espía también tiene `spy.calls` (un arreglo de arreglos de argumentos), `spy.callCount()` y `spy.calledWith(...args)`, que es `true` si alguna llamada tuvo exactamente esos argumentos (compara con `JSON.stringify`)."
+   },
+   "starter": "function createSpy(returnValue) {\n  const spy = () => returnValue;\n  spy.calls = [];\n  spy.callCount = () => 0;\n  spy.calledWith = () => false;\n  return spy;\n}\n",
+   "solution": "function createSpy(returnValue) {\n  const spy = (...args) => { spy.calls.push(args); return returnValue; };\n  spy.calls = [];\n  spy.callCount = () => spy.calls.length;\n  spy.calledWith = (...args) => spy.calls.some((c) => JSON.stringify(c) === JSON.stringify(args));\n  return spy;\n}\n",
+   "hint": {
+    "en": "Functions are objects, so you can attach `calls` and helper methods to the spy itself. Push `args` (a rest parameter) on every call.",
+    "es": "Las funciones son objetos, así que puedes agregarle `calls` y métodos auxiliares al propio espía. Agrega `args` (un parámetro rest) en cada llamada."
+   },
+   "tests": [
+    [
+     "(() => { const s = createSpy('ok'); return [s('ana@x', 'Welcome'), s.callCount(), s.calls]; })()",
+     "[\"ok\",1,[[\"ana@x\",\"Welcome\"]]]"
+    ],
+    [
+     "(() => { const s = createSpy(); s(1, 2); s(3); return [s.calledWith(3), s.calledWith(1), s.calledWith(1, 2), s.callCount()]; })()",
+     "[true,false,true,2]"
+    ],
+    [
+     "(() => { const s = createSpy(5); return [s.callCount(), s.calledWith()]; })()",
+     "[0,false]"
+    ]
+   ]
+  },
+  {
+   "id": "mini-runner",
+   "lang": "js",
+   "title": {
+    "en": "A test runner with isolation",
+    "es": "Un ejecutor de pruebas con aislamiento"
+   },
+   "prompt": {
+    "en": "Write `runTests(tests, beforeEach)`. `tests` is an array of `{ name, fn }`. For each test call `beforeEach()` (if given) to get a fresh context, then `fn(context)`. A test passes if `fn` does not throw. Return `{ passed, failed }` where `failed` is an array of `\"<name>: <error message>\"` strings in order. One failing test must not stop the others.",
+    "es": "Escribe `runTests(tests, beforeEach)`. `tests` es un arreglo de `{ name, fn }`. Para cada prueba llama a `beforeEach()` (si se da) para obtener un contexto nuevo, y luego a `fn(context)`. Una prueba pasa si `fn` no lanza un error. Devuelve `{ passed, failed }`, donde `failed` es un arreglo de cadenas `\"<nombre>: <mensaje del error>\"` en orden. Una prueba que falla no debe detener a las demás."
+   },
+   "starter": "function runTests(tests, beforeEach) {\n  const ctx = beforeEach ? beforeEach() : undefined;\n  tests.forEach((t) => t.fn(ctx));\n  return { passed: tests.length, failed: [] };\n}\n",
+   "solution": "function runTests(tests, beforeEach) {\n  let passed = 0;\n  const failed = [];\n  for (const t of tests) {\n    try {\n      const ctx = beforeEach ? beforeEach() : undefined;\n      t.fn(ctx);\n      passed++;\n    } catch (err) {\n      failed.push(t.name + ': ' + (err && err.message));\n    }\n  }\n  return { passed, failed };\n}\n",
+   "hint": {
+    "en": "Call `beforeEach` inside the loop so each test gets its own context, and wrap each test in its own `try/catch`.",
+    "es": "Llama a `beforeEach` dentro del ciclo para que cada prueba tenga su propio contexto, y envuelve cada prueba en su propio `try/catch`."
+   },
+   "tests": [
+    [
+     "runTests([{ name: 'a', fn: () => {} }, { name: 'b', fn: () => { throw new Error('boom'); } }, { name: 'c', fn: () => {} }])",
+     "{\"passed\":2,\"failed\":[\"b: boom\"]}"
+    ],
+    [
+     "runTests([{ name: 'first', fn: (db) => { db.push(1); if (db.length !== 1) throw new Error('len ' + db.length); } }, { name: 'second', fn: (db) => { db.push(2); if (db.length !== 1) throw new Error('len ' + db.length); } }], () => [])",
+     "{\"passed\":2,\"failed\":[]}"
+    ],
+    [
+     "runTests([])",
+     "{\"passed\":0,\"failed\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "contract-match",
+   "lang": "js",
+   "title": {
+    "en": "Match a response against a contract",
+    "es": "Compara una respuesta con un contrato"
+   },
+   "prompt": {
+    "en": "Write `matchShape(expected, actual, path = \"body\")` returning an array of problems. `expected` is a plain value, an object (each key must exist in `actual` and match recursively at `<path>.<key>`, extra keys in `actual` are fine), or a matcher: `{ $like: example }` matches any value with the same `typeof` as the example, and `{ $eachLike: shape }` needs a non-empty array whose every item matches `shape` at `<path>[<i>]`. Messages: `\"<path> is missing\"`, `\"<path> should be a <type>\"`, `\"<path> should be a non-empty array\"`, `\"<path> should equal <JSON>\"`.",
+    "es": "Escribe `matchShape(expected, actual, path = \"body\")` que devuelva un arreglo de problemas. `expected` es un valor simple, un objeto (cada clave debe existir en `actual` y coincidir de forma recursiva en `<path>.<clave>`; las claves extra en `actual` están bien), o un comparador: `{ $like: ejemplo }` acepta cualquier valor con el mismo `typeof` que el ejemplo, y `{ $eachLike: forma }` exige un arreglo no vacío cuyos elementos coincidan todos con `forma` en `<path>[<i>]`. Mensajes: `\"<path> is missing\"`, `\"<path> should be a <tipo>\"`, `\"<path> should be a non-empty array\"`, `\"<path> should equal <JSON>\"`."
+   },
+   "starter": "function matchShape(expected, actual, path = 'body') {\n  return JSON.stringify(expected) === JSON.stringify(actual) ? [] : [path + ' differs'];\n}\n",
+   "solution": "function matchShape(expected, actual, path = 'body') {\n  if (expected && typeof expected === 'object' && '$like' in expected) {\n    return typeof actual === typeof expected.$like ? [] : [path + ' should be a ' + typeof expected.$like];\n  }\n  if (expected && typeof expected === 'object' && '$eachLike' in expected) {\n    if (!Array.isArray(actual) || actual.length === 0) return [path + ' should be a non-empty array'];\n    return actual.flatMap((item, i) => matchShape(expected.$eachLike, item, path + '[' + i + ']'));\n  }\n  if (expected && typeof expected === 'object') {\n    if (!actual || typeof actual !== 'object') return [path + ' should be an object'];\n    return Object.entries(expected).flatMap(([k, v]) => (k in actual ? matchShape(v, actual[k], path + '.' + k) : [path + '.' + k + ' is missing']));\n  }\n  return expected === actual ? [] : [path + ' should equal ' + JSON.stringify(expected)];\n}\n",
+   "hint": {
+    "en": "Check the matchers first (`$like`, `$eachLike`), then plain objects key by key with recursion, and finally compare plain values with `===`.",
+    "es": "Revisa primero los comparadores (`$like`, `$eachLike`), luego los objetos simples clave por clave con recursión, y al final compara los valores simples con `===`."
+   },
+   "tests": [
+    [
+     "matchShape({ orders: { $eachLike: { id: { $like: 1 }, total: { $like: 1.5 } } } }, { orders: [{ id: 3, total: 42, currency: 'EUR' }] })",
+     "[]"
+    ],
+    [
+     "matchShape({ orders: { $eachLike: { id: { $like: 1 }, total: { $like: 1.5 } } } }, { orders: [{ id: '3', amount: 42 }] })",
+     "[\"body.orders[0].id should be a number\",\"body.orders[0].total is missing\"]"
+    ],
+    [
+     "matchShape({ orders: { $eachLike: { id: { $like: 1 } } } }, { orders: [] })",
+     "[\"body.orders should be a non-empty array\"]"
+    ],
+    [
+     "matchShape({ status: 'paid', n: { $like: 'x' } }, { status: 'open', n: 'y' })",
+     "[\"body.status should equal \\\"paid\\\"\"]"
+    ]
+   ]
+  },
+  {
+   "id": "redact-log",
+   "lang": "js",
+   "title": {
+    "en": "Redact secrets before logging",
+    "es": "Oculta los secretos antes de registrar"
+   },
+   "prompt": {
+    "en": "Write `redact(value)` that returns a deep copy of `value` in which every object property whose key contains `password`, `token`, `secret` or `authorization` (any letter case) has its value replaced by `\"[REDACTED]\"`. Arrays and nested objects are processed recursively; other values are copied unchanged. Do not modify the input.",
+    "es": "Escribe `redact(value)` que devuelva una copia profunda de `value` en la que toda propiedad de objeto cuya clave contenga `password`, `token`, `secret` o `authorization` (con cualquier combinación de mayúsculas) tenga su valor reemplazado por `\"[REDACTED]\"`. Los arreglos y los objetos anidados se procesan de forma recursiva; los demás valores se copian sin cambios. No modifiques la entrada."
+   },
+   "starter": "function redact(value) {\n  if (value && value.password) value.password = '[REDACTED]';\n  return value;\n}\n",
+   "solution": "function redact(value) {\n  if (Array.isArray(value)) return value.map(redact);\n  if (value && typeof value === 'object') {\n    const out = {};\n    for (const [k, v] of Object.entries(value)) out[k] = /password|token|secret|authorization/i.test(k) ? '[REDACTED]' : redact(v);\n    return out;\n  }\n  return value;\n}\n",
+   "hint": {
+    "en": "Recurse: arrays map over `redact`, objects build a new object key by key, testing each key with a case-insensitive regular expression.",
+    "es": "Usa recursión: los arreglos aplican `redact` con map, los objetos construyen un objeto nuevo clave por clave, probando cada clave con una expresión regular sin distinción de mayúsculas."
+   },
+   "tests": [
+    [
+     "redact({ user: 'ana', password: 'hunter2' })",
+     "{\"user\":\"ana\",\"password\":\"[REDACTED]\"}"
+    ],
+    [
+     "redact({ headers: { Authorization: 'Bearer x', accept: 'json' }, items: [{ apiToken: 't', n: 1 }] })",
+     "{\"headers\":{\"Authorization\":\"[REDACTED]\",\"accept\":\"json\"},\"items\":[{\"apiToken\":\"[REDACTED]\",\"n\":1}]}"
+    ],
+    [
+     "(() => { const input = { clientSecret: 's' }; redact(input); return input.clientSecret; })()",
+     "\"s\""
+    ],
+    [
+     "[redact('text'), redact(5), redact(null)]",
+     "[\"text\",5,null]"
+    ]
+   ]
+  },
+  {
+   "id": "percentile",
+   "lang": "js",
+   "title": {
+    "en": "Nearest-rank percentiles",
+    "es": "Percentiles por rango más cercano"
+   },
+   "prompt": {
+    "en": "Write `percentiles(values, ps)` returning an object that maps each `p` in `ps` to its nearest-rank percentile: sort a copy of `values` ascending and take the element at position `Math.ceil(p / 100 * n) - 1` (use index 0 when that is below 0). Keys are `\"p\" + p`. Return `null` for every key when `values` is empty.",
+    "es": "Escribe `percentiles(values, ps)` que devuelva un objeto que asocie cada `p` de `ps` con su percentil por rango más cercano: ordena una copia de `values` en forma ascendente y toma el elemento en la posición `Math.ceil(p / 100 * n) - 1` (usa el índice 0 si eso queda por debajo de 0). Las claves son `\"p\" + p`. Devuelve `null` en todas las claves cuando `values` está vacío."
+   },
+   "starter": "function percentiles(values, ps) {\n  const mean = values.reduce((a, b) => a + b, 0) / values.length;\n  return Object.fromEntries(ps.map((p) => ['p' + p, mean]));\n}\n",
+   "solution": "function percentiles(values, ps) {\n  const sorted = [...values].sort((a, b) => a - b);\n  return Object.fromEntries(ps.map((p) => {\n    if (!sorted.length) return ['p' + p, null];\n    const i = Math.max(0, Math.ceil((p / 100) * sorted.length) - 1);\n    return ['p' + p, sorted[i]];\n  }));\n}\n",
+   "hint": {
+    "en": "Sort numerically with `(a, b) => a - b` (the default sort compares strings), then index with the nearest-rank formula.",
+    "es": "Ordena numéricamente con `(a, b) => a - b` (el orden por defecto compara cadenas), y luego indexa con la fórmula del rango más cercano."
+   },
+   "tests": [
+    [
+     "percentiles([12, 15, 11, 14, 230, 13, 16, 12, 18, 950], [50, 90, 99])",
+     "{\"p50\":14,\"p90\":230,\"p99\":950}"
+    ],
+    [
+     "percentiles([5, 100, 20], [0, 100])",
+     "{\"p0\":5,\"p100\":100}"
+    ],
+    [
+     "percentiles([], [50])",
+     "{\"p50\":null}"
+    ],
+    [
+     "(() => { const v = [3, 1, 2]; percentiles(v, [50]); return v; })()",
+     "[3,1,2]"
+    ]
+   ]
+  },
+  {
+   "id": "canary-decision",
+   "lang": "js",
+   "title": {
+    "en": "Decide a canary step",
+    "es": "Decide un paso del canario"
+   },
+   "prompt": {
+    "en": "Write `canaryDecision(stable, canary, { minRequests, maxExtraErrorRate })` where `stable` and `canary` are `{ total, errors }`. Return `\"wait\"` if `canary.total < minRequests`; `\"rollback\"` if the canary error rate is greater than the stable error rate plus `maxExtraErrorRate` (rates as fractions; a total of 0 counts as rate 0); otherwise `\"promote\"`.",
+    "es": "Escribe `canaryDecision(stable, canary, { minRequests, maxExtraErrorRate })`, donde `stable` y `canary` son `{ total, errors }`. Devuelve `\"wait\"` si `canary.total < minRequests`; `\"rollback\"` si la tasa de errores del canario es mayor que la tasa de errores estable más `maxExtraErrorRate` (tasas como fracciones; un total de 0 cuenta como tasa 0); si no, `\"promote\"`."
+   },
+   "starter": "function canaryDecision(stable, canary, opts) {\n  return canary.errors > stable.errors ? 'rollback' : 'promote';\n}\n",
+   "solution": "function canaryDecision(stable, canary, { minRequests, maxExtraErrorRate }) {\n  if (canary.total < minRequests) return 'wait';\n  const rate = (x) => (x.total ? x.errors / x.total : 0);\n  return rate(canary) > rate(stable) + maxExtraErrorRate ? 'rollback' : 'promote';\n}\n",
+   "hint": {
+    "en": "Compare rates, not raw counts: the stable version serves far more traffic. Check the minimum sample size first.",
+    "es": "Compara tasas, no conteos brutos: la versión estable atiende mucho más tráfico. Revisa primero el tamaño mínimo de la muestra."
+   },
+   "tests": [
+    [
+     "canaryDecision({ total: 900, errors: 9 }, { total: 50, errors: 5 }, { minRequests: 100, maxExtraErrorRate: 0.02 })",
+     "\"wait\""
+    ],
+    [
+     "canaryDecision({ total: 900, errors: 9 }, { total: 100, errors: 7 }, { minRequests: 100, maxExtraErrorRate: 0.02 })",
+     "\"rollback\""
+    ],
+    [
+     "canaryDecision({ total: 9000, errors: 90 }, { total: 1000, errors: 12 }, { minRequests: 100, maxExtraErrorRate: 0.02 })",
+     "\"promote\""
+    ],
+    [
+     "canaryDecision({ total: 0, errors: 0 }, { total: 200, errors: 0 }, { minRequests: 100, maxExtraErrorRate: 0 })",
+     "\"promote\""
     ]
    ]
   }

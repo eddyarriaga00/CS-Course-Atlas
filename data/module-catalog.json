@@ -212,6 +212,10 @@
   "be-rest",
   "be-data-auth",
   "be-production",
+  "be-databases-orm",
+  "be-caching-queues",
+  "be-api-design",
+  "be-testing-observability",
   "se-testing",
   "se-debugging",
   "se-design",
@@ -709,7 +713,11 @@
   "cpp-templates": "cpp",
   "cpp-modern-features": "cpp",
   "cpp-stl-algorithms": "cpp",
-  "cpp-error-design": "cpp"
+  "cpp-error-design": "cpp",
+  "be-databases-orm": "backend",
+  "be-caching-queues": "backend",
+  "be-api-design": "backend",
+  "be-testing-observability": "backend"
  },
  "modules": [
   {
@@ -3340,6 +3348,74 @@
    "es": {
     "title": "Preparar para producción",
     "description": "Lo que convierte una API que funciona en una que puedes poner frente a usuarios reales: middleware para registros, autenticación y manejo de errores, limitación de peticiones con ventanas fijas y cubetas de fichas, caché con ETags y una caché con TTL, pruebas automáticas que llaman a tus manejadores, y despliegue con variables de entorno, validación de la configuración y chequeos de salud."
+   }
+  },
+  {
+   "id": "be-databases-orm",
+   "title": "Databases from the Application Side",
+   "description": "What a backend developer must know about the database behind an API: schema design and constraints, versioned migrations and zero-downtime column changes, transactions, isolation levels and locking, N+1 queries and batching, connection pools, and choosing between an ORM, a query builder and raw SQL, all simulated in runnable JavaScript.",
+   "difficulty": "advanced",
+   "topics": [
+    "Schema Design and Constraints",
+    "Migrations",
+    "Transactions and Isolation",
+    "N+1 Queries and Batching",
+    "Connection Pools and ORMs"
+   ],
+   "es": {
+    "title": "Bases de datos desde la aplicación",
+    "description": "Lo que un desarrollador backend debe saber de la base de datos detrás de una API: diseño de esquemas y restricciones, migraciones versionadas y cambios de columnas sin tiempo de inactividad, transacciones, niveles de aislamiento y bloqueos, consultas N+1 y agrupación en lotes, pools de conexiones, y cómo elegir entre un ORM, un constructor de consultas y SQL puro, todo simulado en JavaScript ejecutable."
+   }
+  },
+  {
+   "id": "be-caching-queues",
+   "title": "Caching, Queues and Background Work",
+   "description": "The tools that keep an API fast and reliable under load: cache-aside with invalidation, stampede protection and TTL jitter, Redis data types and the patterns built on them, rate limiting shared across instances, message queues with acknowledgements, retries and dead letters, and idempotency keys with exponential backoff, all simulated on a virtual clock in runnable JavaScript.",
+   "difficulty": "advanced",
+   "topics": [
+    "Cache-Aside and Invalidation",
+    "Redis Data Structures",
+    "Distributed Rate Limiting",
+    "Message Queues and Background Jobs",
+    "Idempotency and Retries"
+   ],
+   "es": {
+    "title": "Caché, colas y trabajo en segundo plano",
+    "description": "Las herramientas que mantienen una API rápida y confiable bajo carga: cache-aside con invalidación, protección contra estampidas y TTL con variación aleatoria, los tipos de datos de Redis y los patrones construidos sobre ellos, limitación de peticiones compartida entre instancias, colas de mensajes con confirmaciones, reintentos y mensajes muertos, y claves de idempotencia con retroceso exponencial, todo simulado sobre un reloj virtual en JavaScript ejecutable."
+   }
+  },
+  {
+   "id": "be-api-design",
+   "title": "API Design and Evolution",
+   "description": "Designing APIs that other teams can build on for years: versioning, breaking versus safe changes and deprecation headers, cursor pagination and RFC 9457 problem details, OpenAPI as a contract that drives docs and validation, GraphQL compared with REST, and pushing events with signed webhooks, Server-Sent Events and WebSockets, all simulated in runnable JavaScript.",
+   "difficulty": "advanced",
+   "topics": [
+    "Versioning and Evolution",
+    "Cursor Pagination and Error Formats",
+    "OpenAPI and Schemas",
+    "GraphQL vs REST",
+    "Webhooks and Real-Time Updates"
+   ],
+   "es": {
+    "title": "Diseño y evolución de APIs",
+    "description": "Diseñar APIs sobre las que otros equipos puedan construir durante años: versionado, cambios que rompen frente a cambios seguros y encabezados de obsolescencia, paginación con cursores y detalles de problemas según RFC 9457, OpenAPI como contrato que genera documentación y validación, GraphQL comparado con REST, y envío de eventos con webhooks firmados, Server-Sent Events y WebSockets, todo simulado en JavaScript ejecutable."
+   }
+  },
+  {
+   "id": "be-testing-observability",
+   "title": "Testing, Observability and Delivery",
+   "description": "Shipping a backend with confidence and running it in the open: unit and integration tests with fakes, stubs and spies, consumer-driven contract tests, structured logs and metrics with percentiles, distributed tracing with W3C traceparent, and deployment strategies from rolling and blue-green to canaries and feature flags, ending with a capstone bookmarks API that brings the whole course together.",
+   "difficulty": "advanced",
+   "topics": [
+    "Unit and Integration Tests",
+    "Contract Tests",
+    "Structured Logs and Metrics",
+    "Distributed Tracing",
+    "Deployment Strategies"
+   ],
+   "es": {
+    "title": "Pruebas, observabilidad y entrega",
+    "description": "Publicar un backend con confianza y operarlo a la vista: pruebas unitarias y de integración con fakes, stubs y espías, pruebas de contrato guiadas por el consumidor, registros estructurados y métricas con percentiles, trazado distribuido con traceparent de W3C, y estrategias de despliegue desde el despliegue gradual y blue-green hasta los canarios y las banderas de funcionalidad, terminando con un proyecto final de una API de marcadores que reúne todo el curso."
    }
   },
   {

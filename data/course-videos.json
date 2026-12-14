@@ -6415,10 +6415,10 @@
      "channel": "ByteByteGo"
     },
     "Headers and Content Types": {
-     "id": "0OrmKCB0UrQ",
+     "id": "fFHl7psnvz0",
      "type": "video",
-     "title": "Hyper Text Transfer Protocol Crash Course - HTTP 1.0, 1.1, HTTP/2, HTTP/3",
-     "channel": "Hussein Nasser"
+     "title": "Supercharge Your REST API with These Essential HTTP Headers",
+     "channel": "ByteMonk"
     },
     "URLs and Query Strings": {
      "id": "r9IZnuZstXM",
@@ -6545,6 +6545,166 @@
      "type": "video",
      "title": "Every Developer NEEDS To Know 12-Factor App Principles",
      "channel": "Travis Media"
+    }
+   }
+  },
+  "be-databases-orm": {
+   "series": {
+    "id": "PLQnljOFTspQXjD0HOzN7P2tgzu7scWpl2",
+    "type": "playlist",
+    "title": "Database Engineering",
+    "channel": "Hussein Nasser"
+   },
+   "topics": {
+    "Schema Design and Constraints": {
+     "id": "GFQaEYEc8_8",
+     "type": "video",
+     "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+     "channel": "Decomplexify"
+    },
+    "Migrations": {
+     "id": "cw5K2O4AHJc",
+     "type": "video",
+     "title": "How do software projects achieve zero downtime database migrations?",
+     "channel": "Web Dev Cody"
+    },
+    "Transactions and Isolation": {
+     "id": "pomxJOFVcQs",
+     "type": "video",
+     "title": "Relational Database ACID Transactions (Explained by Example)",
+     "channel": "Hussein Nasser"
+    },
+    "N+1 Queries and Batching": {
+     "id": "uCbFMZYQbxE",
+     "type": "video",
+     "title": "GraphQL N+1 Problem",
+     "channel": "Ben Awad"
+    },
+    "Connection Pools and ORMs": {
+     "id": "GTeCtIoV2Tw",
+     "type": "video",
+     "title": "Connection Pooling in PostgresSQL with NodeJS (Performance Numbers)",
+     "channel": "Hussein Nasser"
+    }
+   }
+  },
+  "be-caching-queues": {
+   "series": {
+    "id": "PL4cUxeGkcC9h3V2eqhi8rRdIDJshP-b4P",
+    "type": "playlist",
+    "title": "Redis for Beginners",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Cache-Aside and Invalidation": {
+     "id": "wh98s0XhMmQ",
+     "type": "video",
+     "title": "Caching Pitfalls Every Developer Should Know",
+     "channel": "ByteByteGo"
+    },
+    "Redis Data Structures": {
+     "id": "jgpVdJB2sKQ",
+     "type": "video",
+     "title": "Redis Crash Course",
+     "channel": "Web Dev Simplified"
+    },
+    "Distributed Rate Limiting": {
+     "id": "Wvm_u0IR69M",
+     "type": "video",
+     "title": "Sliding Window Counter Rate Limiter (Redis & Java)",
+     "channel": "Redis"
+    },
+    "Message Queues and Background Jobs": {
+     "id": "xErwDaOc-Gs",
+     "type": "video",
+     "title": "What is a Message Queue?",
+     "channel": "IBM Technology"
+    },
+    "Idempotency and Retries": {
+     "id": "J2IcD9FZvZU",
+     "type": "video",
+     "title": "Designing Idempotent API Endpoints for Payments at Stripe",
+     "channel": "Arpit Bhayani"
+    }
+   }
+  },
+  "be-api-design": {
+   "series": {
+    "id": "PLCRMIe5FDPsd0gVs500xeOewfySTsmEjf",
+    "type": "playlist",
+    "title": "System Design Fundamentals",
+    "channel": "ByteByteGo"
+   },
+   "topics": {
+    "Versioning and Evolution": {
+     "id": "vsb4ZkUytrU",
+     "type": "video",
+     "title": "What is API Versioning? Two Strategies for Designing Better APIs",
+     "channel": "Erik Wilde"
+    },
+    "Cursor Pagination and Error Formats": {
+     "id": "14K_a2kKTxU",
+     "type": "video",
+     "title": "API Pagination: Making Billions of Products Scrolling Possible",
+     "channel": "ByteByteGo"
+    },
+    "OpenAPI and Schemas": {
+     "id": "pRS9LRBgjYg",
+     "type": "video",
+     "title": "REST API and OpenAPI: It’s Not an Either/Or Question",
+     "channel": "IBM Technology"
+    },
+    "GraphQL vs REST": {
+     "id": "yWzKJPw_VzM",
+     "type": "video",
+     "title": "What Is GraphQL? REST vs. GraphQL",
+     "channel": "ByteByteGo"
+    },
+    "Webhooks and Real-Time Updates": {
+     "id": "x_jjhcDrISk",
+     "type": "video",
+     "title": "Top 3 Things You Should Know About Webhooks!",
+     "channel": "ByteByteGo"
+    }
+   }
+  },
+  "be-testing-observability": {
+   "series": {
+    "id": "PLDGkOdUX1Ujo27m6qiTPPCpFHVfyKq9jT",
+    "type": "playlist",
+    "title": "Grafana for Beginners",
+    "channel": "Grafana"
+   },
+   "topics": {
+    "Unit and Integration Tests": {
+     "id": "YaXJeUkBe4Y",
+     "type": "video",
+     "title": "5 Types of Testing Software Every Developer Needs to Know!",
+     "channel": "Alex Hyett"
+    },
+    "Contract Tests": {
+     "id": "IetyhDr48RI",
+     "type": "video",
+     "title": "[Introduction to contract testing - Part 2] Contract testing and how Pact works",
+     "channel": "PactFlow"
+    },
+    "Structured Logs and Metrics": {
+     "id": "I2mWnh66Bkg",
+     "type": "video",
+     "title": "12 Logging BEST Practices in 12 minutes",
+     "channel": "Better Stack"
+    },
+    "Distributed Tracing": {
+     "id": "XYvQHjWJJTE",
+     "type": "video",
+     "title": "Distributed Tracing in Microservices | System Design",
+     "channel": "ByteMonk"
+    },
+    "Deployment Strategies": {
+     "id": "AWVTKBUnoIg",
+     "type": "video",
+     "title": "Top 5 Most-Used Deployment Strategies",
+     "channel": "ByteByteGo"
     }
    }
   },

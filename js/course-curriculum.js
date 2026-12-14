@@ -1022,6 +1022,28 @@ window.COURSE_CURRICULUM = {
           "be-data-auth",
           "be-production"
         ]
+      },
+      {
+        "id": "be-data-scale",
+        "title": {
+          "en": "Data and Scale",
+          "es": "Datos y escala"
+        },
+        "modules": [
+          "be-databases-orm",
+          "be-caching-queues"
+        ]
+      },
+      {
+        "id": "be-design-ops",
+        "title": {
+          "en": "API Design and Operations",
+          "es": "Diseño de APIs y operación"
+        },
+        "modules": [
+          "be-api-design",
+          "be-testing-observability"
+        ]
       }
     ],
     "software-engineering": [
@@ -51108,25 +51130,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: open your browser's developer tools, Network tab, reload any site and find one request's method, status, `Content-Type` and `Content-Length`.",
           "Core: add `PUT /books/:id` and `DELETE /books/:id` to the main example's `app` function, with 404 for unknown ids and 204 for a successful delete.",
           "Core: make `parseRequest` in the main example reject a request whose `Content-Length` does not match the body's byte length with a 400.",
-          "Stretch: write `negotiate(acceptHeader, available)` that honours `q=` weights, so `text/csv;q=0.9, application/json` picks JSON."
+          "Stretch: write `negotiate(acceptHeader, available)` that honours `q=` weights, so `text/csv;q=0.9, application/json` picks JSON.",
+          "Core: write `toWireResponse(res)` that turns `{ status, headers, body }` into the exact response text (status line with the reason phrase, headers, a blank line, the body) and adds a correct `Content-Length` in bytes, then check it against a real response in your browser's Network tab."
         ],
         "es": [
           "Calentamiento: abre las herramientas de desarrollo de tu navegador, pestaña Red, recarga cualquier sitio y encuentra el método, el estado, el `Content-Type` y el `Content-Length` de una petición.",
           "Núcleo: agrega `PUT /books/:id` y `DELETE /books/:id` a la función `app` del ejemplo principal, con 404 para ids desconocidos y 204 para un borrado exitoso.",
           "Núcleo: haz que `parseRequest` del ejemplo principal rechace con 400 una petición cuyo `Content-Length` no coincida con la cantidad de bytes del cuerpo.",
-          "Extensión: escribe `negotiate(acceptHeader, available)` que respete los pesos `q=`, de modo que `text/csv;q=0.9, application/json` elija JSON."
+          "Extensión: escribe `negotiate(acceptHeader, available)` que respete los pesos `q=`, de modo que `text/csv;q=0.9, application/json` elija JSON.",
+          "Núcleo: escribe `toWireResponse(res)` que convierta `{ status, headers, body }` en el texto exacto de la respuesta (línea de estado con la frase de motivo, encabezados, una línea en blanco y el cuerpo) y agregue un `Content-Length` correcto en bytes; luego compáralo con una respuesta real en la pestaña Red de tu navegador."
         ]
       },
       "selfCheck": {
         "en": [
           "A payment request times out and the client does not know whether it reached the server. Why is it risky to retry a `POST /payments`, and what makes `PUT` or `DELETE` safe to retry?",
           "What is the difference between answering 400, 422 and 409 to a `POST /users` request? Give one example of each.",
-          "Your handler reads `req.query.page` and computes `page + 1`, getting `'21'` for page 2. What happened and how do you fix it?"
+          "Your handler reads `req.query.page` and computes `page + 1`, getting `'21'` for page 2. What happened and how do you fix it?",
+          "A `fetch` call to your API resolves, but the page shows nothing. The server answered 500 with a JSON error body. Why did `fetch` not throw, and how should the client code handle it?"
         ],
         "es": [
           "Una petición de pago se demora demasiado y el cliente no sabe si llegó al servidor. ¿Por qué es riesgoso reintentar un `POST /payments`, y qué hace que reintentar `PUT` o `DELETE` sea seguro?",
           "¿Qué diferencia hay entre responder 400, 422 y 409 a una petición `POST /users`? Da un ejemplo de cada uno.",
-          "Tu manejador lee `req.query.page` y calcula `page + 1`, y obtiene `'21'` para la página 2. ¿Qué pasó y cómo lo corriges?"
+          "Tu manejador lee `req.query.page` y calcula `page + 1`, y obtiene `'21'` para la página 2. ¿Qué pasó y cómo lo corriges?",
+          "Una llamada `fetch` a tu API se resuelve, pero la página no muestra nada. El servidor respondió 500 con un cuerpo de error en JSON. ¿Por qué `fetch` no lanzó un error, y cómo debe manejarlo el código del cliente?"
         ]
       },
       "definitions": [
@@ -51361,6 +51387,56 @@ window.COURSE_CURRICULUM = {
             "en": "The fragment after `#` is handled by the browser (for example to scroll to an element). The host, path and query string all reach the server.",
             "es": "El fragmento después de `#` lo maneja el navegador (por ejemplo, para desplazarse a un elemento). El host, la ruta y la cadena de consulta sí llegan al servidor."
           }
+        },
+        {
+          "question": {
+            "en": "A `DELETE /notes/7` succeeds and the server has nothing to send back. Which response fits best?",
+            "es": "Un `DELETE /notes/7` tiene éxito y el servidor no tiene nada que devolver. ¿Qué respuesta encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "200 OK with an empty JSON object",
+              "204 No Content with no body",
+              "201 Created",
+              "304 Not Modified"
+            ],
+            "es": [
+              "200 OK con un objeto JSON vacío",
+              "204 No Content sin cuerpo",
+              "201 Created",
+              "304 Not Modified"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "204 says the action succeeded and there is intentionally no body. 201 is for creating, and 304 answers a conditional GET.",
+            "es": "204 indica que la acción tuvo éxito y que no hay cuerpo a propósito. 201 es para crear, y 304 responde a un GET condicional."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean that HTTP is stateless?",
+            "es": "¿Qué significa que HTTP no guarda estado?"
+          },
+          "options": {
+            "en": [
+              "Servers cannot store data in a database",
+              "Each request carries everything the server needs; the protocol itself does not remember earlier requests",
+              "Responses can never be cached",
+              "Connections are closed after every request"
+            ],
+            "es": [
+              "Los servidores no pueden guardar datos en una base de datos",
+              "Cada petición lleva todo lo que el servidor necesita; el protocolo en sí no recuerda peticiones anteriores",
+              "Las respuestas nunca se pueden guardar en caché",
+              "Las conexiones se cierran tras cada petición"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "State such as a login lives in cookies, tokens or the database, and is sent or looked up on every request. Connections can still be reused with keep-alive.",
+            "es": "El estado, como una sesión iniciada, vive en cookies, tokens o la base de datos, y se envía o se consulta en cada petición. Las conexiones igual pueden reutilizarse con keep-alive."
+          }
         }
       ]
     },
@@ -51434,25 +51510,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write the REST routes (method and path) for a blog with posts, comments on posts, and likes on comments.",
           "Core: add `PATCH /books/:id` to the main example, validating only the fields that are sent and returning 404 for unknown ids.",
           "Core: add `GET /members/:member/loans` to the main example, returning that member's open loans with the book titles.",
-          "Stretch: replace page/limit in the pagination example with a cursor (`?after=7&limit=3`) and return `nextCursor` in the response."
+          "Stretch: replace page/limit in the pagination example with a cursor (`?after=7&limit=3`) and return `nextCursor` in the response.",
+          "Core: implement JSON Merge Patch (`Content-Type: application/merge-patch+json`) for `PATCH /books/:id` in the main example: fields set to `null` are removed, nested objects are merged, and the result is validated with the same schema as `PUT`."
         ],
         "es": [
           "Calentamiento: escribe las rutas REST (método y ruta) para un blog con publicaciones, comentarios en las publicaciones y \"me gusta\" en los comentarios.",
           "Núcleo: agrega `PATCH /books/:id` al ejemplo principal, validando solo los campos enviados y devolviendo 404 para ids desconocidos.",
           "Núcleo: agrega `GET /members/:member/loans` al ejemplo principal, devolviendo los préstamos abiertos de ese socio con los títulos de los libros.",
-          "Extensión: reemplaza page/limit en el ejemplo de paginación por un cursor (`?after=7&limit=3`) y devuelve `nextCursor` en la respuesta."
+          "Extensión: reemplaza page/limit en el ejemplo de paginación por un cursor (`?after=7&limit=3`) y devuelve `nextCursor` en la respuesta.",
+          "Núcleo: implementa JSON Merge Patch (`Content-Type: application/merge-patch+json`) para `PATCH /books/:id` en el ejemplo principal: los campos en `null` se eliminan, los objetos anidados se combinan, y el resultado se valida con el mismo esquema que `PUT`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why is `POST /books/3/loans` better REST design than `POST /lendBook?id=3`?",
           "A client sends `PUT /todos/2` with only `{ \"title\": \"x\" }`. What happens to the `done` field, and how would `PATCH` differ?",
-          "Why must pagination happen after filtering and sorting, and what goes wrong if sorting has no tie-breaker?"
+          "Why must pagination happen after filtering and sorting, and what goes wrong if sorting has no tie-breaker?",
+          "When should an API return 201 with a `Location` header, and what should the body of that response contain?"
         ],
         "es": [
           "¿Por qué `POST /books/3/loans` es un mejor diseño REST que `POST /lendBook?id=3`?",
           "Un cliente envía `PUT /todos/2` solo con `{ \"title\": \"x\" }`. ¿Qué pasa con el campo `done`, y en qué se diferenciaría `PATCH`?",
-          "¿Por qué la paginación debe hacerse después de filtrar y ordenar, y qué sale mal si el ordenamiento no tiene desempate?"
+          "¿Por qué la paginación debe hacerse después de filtrar y ordenar, y qué sale mal si el ordenamiento no tiene desempate?",
+          "¿Cuándo debe una API devolver 201 con un encabezado `Location`, y qué debe contener el cuerpo de esa respuesta?"
         ]
       },
       "definitions": [
@@ -51687,6 +51767,56 @@ window.COURSE_CURRICULUM = {
             "en": "`Math.ceil(23 / 5)` is 5 pages, and the last page holds the remaining 3 items: `slice(20, 25)` returns items 21 to 23.",
             "es": "`Math.ceil(23 / 5)` da 5 páginas, y la última tiene los 3 elementos restantes: `slice(20, 25)` devuelve los elementos 21 a 23."
           }
+        },
+        {
+          "question": {
+            "en": "A client sends `PATCH /users/7` with `{ \"nickname\": null }` as JSON Merge Patch. What happens to the nickname?",
+            "es": "Un cliente envía `PATCH /users/7` con `{ \"nickname\": null }` como JSON Merge Patch. ¿Qué pasa con el apodo?"
+          },
+          "options": {
+            "en": [
+              "It is set to the string \"null\"",
+              "It is removed from the user",
+              "The request is rejected because null is invalid JSON",
+              "Nothing changes, null values are ignored"
+            ],
+            "es": [
+              "Se guarda como la cadena \"null\"",
+              "Se elimina del usuario",
+              "La petición se rechaza porque null no es JSON válido",
+              "No cambia nada, los valores null se ignoran"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In JSON Merge Patch (RFC 7396) a null value means \"remove this member\"; fields that are absent stay unchanged.",
+            "es": "En JSON Merge Patch (RFC 7396) un valor null significa \"elimina este miembro\"; los campos ausentes no cambian."
+          }
+        },
+        {
+          "question": {
+            "en": "Which design is usually best for \"the comments of post 12\"?",
+            "es": "¿Qué diseño suele ser el mejor para \"los comentarios de la publicación 12\"?"
+          },
+          "options": {
+            "en": [
+              "`GET /getComments?post=12`",
+              "`GET /posts/12/comments`",
+              "`POST /posts/12/comments/list`",
+              "`GET /comments/posts/12/all`"
+            ],
+            "es": [
+              "`GET /getComments?post=12`",
+              "`GET /posts/12/comments`",
+              "`POST /posts/12/comments/list`",
+              "`GET /comments/posts/12/all`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A nested collection under its parent reads naturally and keeps verbs in the method. Keep nesting to one level; a single comment can live at `/comments/:id`.",
+            "es": "Una colección anidada bajo su padre se lee de forma natural y deja los verbos en el método. Mantén el anidamiento en un nivel; un comentario puede vivir en `/comments/:id`."
+          }
         }
       ]
     },
@@ -51761,13 +51891,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for the main example, write the `CREATE TABLE` statements for `users` and `todos`, with a foreign key and a unique email.",
           "Core: add `PATCH /todos/:id` to the main example so only the owner (or an admin) can mark a todo done, returning 404 to everyone else.",
           "Core: add a `POST /logout` to the session part of the tokens example, and explain why the token part cannot offer the same instant logout.",
-          "Stretch: replace `toyHash` with Node's `crypto.scrypt` in a local copy of the password example (run it with `node`, not in the browser) and measure how long one login takes."
+          "Stretch: replace `toyHash` with Node's `crypto.scrypt` in a local copy of the password example (run it with `node`, not in the browser) and measure how long one login takes.",
+          "Core: add a `POST /password` route to the main example that requires the current password, rejects new passwords shorter than 12 characters or found in a small list of common passwords, stores a new salted hash, and invalidates every other session of that user."
         ],
         "es": [
           "Calentamiento: para el ejemplo principal, escribe las sentencias `CREATE TABLE` de `users` y `todos`, con una clave foránea y un correo único.",
           "Núcleo: agrega `PATCH /todos/:id` al ejemplo principal para que solo el dueño (o un administrador) pueda marcar una tarea como hecha, devolviendo 404 a todos los demás.",
           "Núcleo: agrega un `POST /logout` a la parte de sesiones del ejemplo de tokens, y explica por qué la parte de tokens no puede ofrecer el mismo cierre de sesión inmediato.",
-          "Extensión: reemplaza `toyHash` por `crypto.scrypt` de Node en una copia local del ejemplo de contraseñas (ejecútalo con `node`, no en el navegador) y mide cuánto tarda un inicio de sesión."
+          "Extensión: reemplaza `toyHash` por `crypto.scrypt` de Node en una copia local del ejemplo de contraseñas (ejecútalo con `node`, no en el navegador) y mide cuánto tarda un inicio de sesión.",
+          "Núcleo: agrega una ruta `POST /password` al ejemplo principal que exija la contraseña actual, rechace contraseñas nuevas de menos de 12 caracteres o presentes en una pequeña lista de contraseñas comunes, guarde un hash nuevo con sal e invalide todas las demás sesiones de ese usuario."
         ]
       },
       "selfCheck": {
@@ -52016,6 +52148,56 @@ window.COURSE_CURRICULUM = {
             "en": "Without an ownership check any logged-in user can delete anyone's notes by changing the id: an IDOR vulnerability.",
             "es": "Sin una comprobación de propiedad, cualquier usuario con sesión puede borrar las notas de otros cambiando el id: una vulnerabilidad IDOR."
           }
+        },
+        {
+          "question": {
+            "en": "Which cookie attributes best protect a session cookie?",
+            "es": "¿Qué atributos de cookie protegen mejor una cookie de sesión?"
+          },
+          "options": {
+            "en": [
+              "`Domain=*` and `Max-Age=31536000`",
+              "`HttpOnly`, `Secure` and `SameSite=Lax` (or `Strict`)",
+              "`Path=/admin` only",
+              "No attributes, so every browser accepts it"
+            ],
+            "es": [
+              "`Domain=*` y `Max-Age=31536000`",
+              "`HttpOnly`, `Secure` y `SameSite=Lax` (o `Strict`)",
+              "Solo `Path=/admin`",
+              "Ningún atributo, para que todos los navegadores la acepten"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`HttpOnly` hides it from JavaScript (XSS), `Secure` sends it only over HTTPS, and `SameSite` stops most cross-site requests from carrying it (CSRF).",
+            "es": "`HttpOnly` la oculta de JavaScript (XSS), `Secure` la envía solo por HTTPS, y `SameSite` impide que la mayoría de las peticiones entre sitios la lleven (CSRF)."
+          }
+        },
+        {
+          "question": {
+            "en": "A user's laptop is stolen and you must log them out everywhere now. Which design makes that easiest?",
+            "es": "Le roban la laptop a un usuario y debes cerrar todas sus sesiones ya. ¿Qué diseño lo hace más fácil?"
+          },
+          "options": {
+            "en": [
+              "Long-lived JWTs with no server state",
+              "Server-side sessions (or short-lived tokens plus revocable refresh tokens)",
+              "Storing the password in localStorage",
+              "Basic authentication on every request"
+            ],
+            "es": [
+              "JWT de larga duración sin estado en el servidor",
+              "Sesiones en el servidor (o tokens de corta duración más tokens de renovación revocables)",
+              "Guardar la contraseña en localStorage",
+              "Autenticación básica en cada petición"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Deleting server-side sessions or refresh tokens takes effect immediately. A self-contained JWT stays valid until it expires unless you add a deny list.",
+            "es": "Borrar las sesiones o los tokens de renovación en el servidor tiene efecto inmediato. Un JWT autocontenido sigue siendo válido hasta que vence, salvo que agregues una lista de bloqueo."
+          }
         }
       ]
     },
@@ -52089,13 +52271,15 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the middleware example, move `requireUser` above the `/public` route and predict the new output before running it.",
           "Core: add a `timing` middleware to the main example that records how long each request took on the fake clock and sets an `x-response-time` header.",
           "Core: write a sliding-window limiter (keep the timestamps of the last requests per key) and compare it with the fixed window on the boundary burst.",
-          "Stretch: deploy a tiny Express version of the notes API to a free tier on Render or Railway, with `PORT` and `API_TOKEN` set in the dashboard and `/healthz` as the health check path."
+          "Stretch: deploy a tiny Express version of the notes API to a free tier on Render or Railway, with `PORT` and `API_TOKEN` set in the dashboard and `/healthz` as the health check path.",
+          "Core: add graceful shutdown to the main example's deploy timeline: on SIGTERM, fail the readiness check first, wait until in-flight requests finish (or 10 virtual seconds pass), close the database pool, then exit, and print each step."
         ],
         "es": [
           "Calentamiento: en el ejemplo de middleware, mueve `requireUser` por encima de la ruta `/public` y predice la nueva salida antes de ejecutarla.",
           "Núcleo: agrega al ejemplo principal un middleware `timing` que registre cuánto tardó cada petición según el reloj falso y defina un encabezado `x-response-time`.",
           "Núcleo: escribe un limitador de ventana deslizante (guarda las marcas de tiempo de las últimas peticiones por clave) y compáralo con la ventana fija en la ráfaga del borde.",
-          "Extensión: despliega una versión pequeña de la API de notas con Express en un plan gratuito de Render o Railway, con `PORT` y `API_TOKEN` definidos en el panel y `/healthz` como ruta del chequeo de salud."
+          "Extensión: despliega una versión pequeña de la API de notas con Express en un plan gratuito de Render o Railway, con `PORT` y `API_TOKEN` definidos en el panel y `/healthz` como ruta del chequeo de salud.",
+          "Núcleo: agrega un apagado ordenado a la línea de tiempo de despliegue del ejemplo principal: al recibir SIGTERM, haz fallar primero el chequeo de disponibilidad, espera a que terminen las peticiones en curso (o a que pasen 10 segundos virtuales), cierra el pool de la base de datos y luego sal, imprimiendo cada paso."
         ]
       },
       "selfCheck": {
@@ -52343,6 +52527,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Secrets belong in the environment, managed by the platform, so they never appear in the code, the repository history or the URLs.",
             "es": "Los secretos van en el entorno, administrados por la plataforma, para que nunca aparezcan en el código, en el historial del repositorio ni en las URL."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between a liveness check and a readiness check?",
+            "es": "¿Qué diferencia hay entre un chequeo de vida (liveness) y uno de disponibilidad (readiness)?"
+          },
+          "options": {
+            "en": [
+              "There is none; they are two names for the same endpoint",
+              "Liveness asks \"should this process be restarted?\"; readiness asks \"should it receive traffic right now?\"",
+              "Readiness runs only once at startup; liveness runs only during shutdown",
+              "Liveness checks the database; readiness checks the disk"
+            ],
+            "es": [
+              "No hay diferencia; son dos nombres para el mismo endpoint",
+              "Liveness pregunta \"¿hay que reiniciar este proceso?\"; readiness pregunta \"¿debe recibir tráfico ahora mismo?\"",
+              "Readiness corre solo una vez al iniciar; liveness solo durante el apagado",
+              "Liveness revisa la base de datos; readiness revisa el disco"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A process can be alive but not ready (warming up, draining for shutdown, database down). Failing liveness triggers a restart; failing readiness only removes it from the load balancer.",
+            "es": "Un proceso puede estar vivo pero no disponible (calentando, drenando para apagarse, base de datos caída). Fallar liveness provoca un reinicio; fallar readiness solo lo saca del balanceador."
+          }
+        },
+        {
+          "question": {
+            "en": "A token bucket has capacity 10 and refills 1 token per second. A client has been idle for a minute. What can it do now?",
+            "es": "Una cubeta de fichas tiene capacidad 10 y se recarga con 1 ficha por segundo. Un cliente estuvo inactivo un minuto. ¿Qué puede hacer ahora?"
+          },
+          "options": {
+            "en": [
+              "Send 60 requests at once",
+              "Send a burst of up to 10 requests, then about 1 per second",
+              "Send only 1 request per second, never a burst",
+              "Nothing until the window resets"
+            ],
+            "es": [
+              "Enviar 60 peticiones de golpe",
+              "Enviar una ráfaga de hasta 10 peticiones y luego cerca de 1 por segundo",
+              "Enviar solo 1 petición por segundo, nunca una ráfaga",
+              "Nada hasta que se reinicie la ventana"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The bucket never holds more than its capacity, so idle time buys a burst of at most 10; after that the refill rate limits the client.",
+            "es": "La cubeta nunca guarda más que su capacidad, así que el tiempo inactivo da una ráfaga de 10 como máximo; después, la tasa de recarga limita al cliente."
           }
         }
       ]
@@ -112648,6 +112882,1535 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Report the answer, its uncertainty and the confounder (store mix), then recommend a proper test. Overclaiming and dismissing are both wrong.",
             "es": "Reporta la respuesta, su incertidumbre y la variable de confusión (la mezcla de tiendas), y luego recomienda una prueba bien diseñada. Exagerar y descartar son ambos errores."
+          }
+        }
+      ]
+    },
+    "be-databases-orm": {
+      "minutes": 125,
+      "prerequisites": [
+        "be-production",
+        "sql-modifying-data"
+      ],
+      "whyItMatters": {
+        "en": "In the earlier modules the data lived in a `Map` or behind a repository that pretended to be a database. Real backends spend most of their time and most of their bugs at that boundary: a column rename that takes the site down mid-deploy, two requests that overwrite each other's update, a page that runs 300 queries, a pool that runs out of connections at 9 a.m. None of these show up in a demo with one user. This module looks at the database **from the application's side**, the part a backend developer owns, using small in-memory simulations so you can see each failure and its fix line by line. (The Database Systems course looks inside the engine; here we stay in your code.)",
+        "es": "En los módulos anteriores los datos vivían en un `Map` o detrás de un repositorio que fingía ser una base de datos. Los backends reales pasan la mayor parte de su tiempo, y la mayoría de sus errores, en esa frontera: un renombrado de columna que tumba el sitio a mitad del despliegue, dos peticiones que se pisan la actualización, una página que ejecuta 300 consultas, un pool que se queda sin conexiones a las 9 de la mañana. Nada de eso aparece en una demo con un solo usuario. Este módulo mira la base de datos **desde el lado de la aplicación**, la parte que le toca al desarrollador backend, con pequeñas simulaciones en memoria para que veas cada falla y su solución línea por línea. (El curso de Sistemas de bases de datos mira dentro del motor; aquí nos quedamos en tu código.)"
+      },
+      "objectives": {
+        "en": [
+          "Design a normalised schema for an API with keys, NOT NULL, UNIQUE, foreign key and CHECK constraints, and map rows to API JSON in one place.",
+          "Write versioned migrations, explain why applied migrations are never edited, and plan a zero-downtime change with expand and contract.",
+          "Recognise lost updates and non-repeatable reads, and fix them with atomic updates, optimistic locking, SELECT FOR UPDATE or a stricter isolation level.",
+          "Detect N+1 queries and replace them with a JOIN, an IN list or a per-request batching loader.",
+          "Size and use a connection pool safely, and choose between an ORM, a query builder and parameterised raw SQL."
+        ],
+        "es": [
+          "Diseñar un esquema normalizado para una API con claves y restricciones NOT NULL, UNIQUE, de clave foránea y CHECK, y mapear filas a JSON de la API en un solo lugar.",
+          "Escribir migraciones versionadas, explicar por qué nunca se editan las ya aplicadas, y planear un cambio sin tiempo de inactividad con expandir y contraer.",
+          "Reconocer actualizaciones perdidas y lecturas no repetibles, y corregirlas con actualizaciones atómicas, bloqueo optimista, SELECT FOR UPDATE o un nivel de aislamiento más estricto.",
+          "Detectar consultas N+1 y reemplazarlas por un JOIN, una lista IN o un cargador que agrupa por petición.",
+          "Dimensionar y usar un pool de conexiones de forma segura, y elegir entre un ORM, un constructor de consultas y SQL puro con parámetros."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Repositories, relations and the N+1 idea from Data, Users and Auth",
+          "SQL SELECT, JOIN, INSERT and UPDATE (SQL & Databases course)",
+          "Promises and async/await in JavaScript"
+        ],
+        "es": [
+          "Repositorios, relaciones y la idea de N+1 de Datos, usuarios y autenticación",
+          "SELECT, JOIN, INSERT y UPDATE de SQL (curso de SQL y bases de datos)",
+          "Promesas y async/await en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Store each fact once and link facts with keys; let constraints reject impossible data, and validate in the app first to return friendly 409 and 422 errors.",
+          "Migrations are versioned, ordered, recorded and never edited after they run. Old and new code overlap during deploys, so change columns with expand, backfill, dual write and contract.",
+          "A transaction is atomic but not automatically safe from concurrency: avoid read-modify-write in code, and use atomic updates, version checks or SELECT FOR UPDATE.",
+          "Count queries, not just milliseconds. N+1 grows with the page size; a JOIN or an IN list costs one or two round trips whatever the size.",
+          "Pools reuse a few connections per process and must always get them back; ORMs save typing but hide queries, so read the SQL they generate and always use parameters."
+        ],
+        "es": [
+          "Guarda cada dato una vez y enlázalos con claves; deja que las restricciones rechacen lo imposible, y valida antes en la app para devolver errores 409 y 422 amigables.",
+          "Las migraciones son versionadas, ordenadas, registradas y nunca se editan después de ejecutarse. El código viejo y el nuevo conviven durante los despliegues, así que cambia columnas con expandir, rellenar, escritura doble y contraer.",
+          "Una transacción es atómica pero no está protegida automáticamente de la concurrencia: evita leer-modificar-escribir en el código y usa actualizaciones atómicas, verificación de versión o SELECT FOR UPDATE.",
+          "Cuenta consultas, no solo milisegundos. El N+1 crece con el tamaño de la página; un JOIN o una lista IN cuesta uno o dos viajes sin importar el tamaño.",
+          "Los pools reutilizan unas pocas conexiones por proceso y siempre deben recuperarlas; los ORM ahorran código pero esconden consultas, así que lee el SQL que generan y usa siempre parámetros."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Editing a migration that already ran in production instead of adding a new one, so environments silently disagree.",
+          "Renaming or dropping a column in the same deploy as the code change, breaking the instances still running the old version.",
+          "Reading a value, changing it in JavaScript and writing it back without a lock or version check: the classic lost update.",
+          "Leaking pooled connections by not releasing them on errors, or opening a new pool per request."
+        ],
+        "es": [
+          "Editar una migración que ya corrió en producción en vez de agregar una nueva, de modo que los entornos difieren en silencio.",
+          "Renombrar o eliminar una columna en el mismo despliegue que el cambio de código, rompiendo las instancias que aún corren la versión vieja.",
+          "Leer un valor, cambiarlo en JavaScript y escribirlo de vuelta sin bloqueo ni verificación de versión: la clásica actualización perdida.",
+          "Perder conexiones del pool por no liberarlas cuando hay errores, o crear un pool nuevo por cada petición."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the schema example, add a `comments` table (post, author, body, created_at) with the right keys and constraints, and extend `toApi` to include a comment count.",
+          "Core: add a `down` function to each migration in the runner example and a `rollback(toVersion)` that undoes migrations in reverse order and removes them from the history.",
+          "Core: change `placeOrder` in the main example to use optimistic locking on `products.version`, retrying up to three times when another order changed the stock first.",
+          "Core: give the DataLoader in the N+1 example a `maxBatchSize` option that splits a large batch into several queries, and count the queries for 250 posts with a batch size of 100.",
+          "Stretch: install PostgreSQL (or use a free hosted one), reproduce the lost update with two `psql` sessions, then repeat it at `REPEATABLE READ` and `SERIALIZABLE` and write down the error each level gives."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del esquema, agrega una tabla `comments` (publicación, autor, cuerpo, created_at) con las claves y restricciones adecuadas, y extiende `toApi` para incluir la cantidad de comentarios.",
+          "Núcleo: agrega una función `down` a cada migración del ejemplo del ejecutor y un `rollback(toVersion)` que deshaga las migraciones en orden inverso y las quite del historial.",
+          "Núcleo: cambia `placeOrder` del ejemplo principal para usar bloqueo optimista sobre `products.version`, reintentando hasta tres veces cuando otro pedido cambió el stock primero.",
+          "Núcleo: dale al DataLoader del ejemplo N+1 una opción `maxBatchSize` que divida un lote grande en varias consultas, y cuenta las consultas para 250 publicaciones con lotes de 100.",
+          "Extensión: instala PostgreSQL (o usa uno alojado gratis), reproduce la actualización perdida con dos sesiones de `psql`, repítela en `REPEATABLE READ` y `SERIALIZABLE` y anota el error que da cada nivel."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why should a migration that already ran in production never be edited, and what do you do instead when it contains a mistake?",
+          "Two requests read a stock of 5 and each sells 3 units. Describe the lost update and two different ways to prevent it.",
+          "An endpoint lists 50 orders and shows each customer's name. The query log shows 51 queries. What is happening and how do you fix it?",
+          "You run 8 instances of your API, each with a pool of 20 connections, and the database allows 100. What will happen at peak, and what are your options?"
+        ],
+        "es": [
+          "¿Por qué nunca se debe editar una migración que ya corrió en producción, y qué haces en cambio cuando tiene un error?",
+          "Dos peticiones leen un stock de 5 y cada una vende 3 unidades. Describe la actualización perdida y dos formas distintas de evitarla.",
+          "Un endpoint lista 50 pedidos y muestra el nombre de cada cliente. El registro de consultas muestra 51 consultas. ¿Qué está pasando y cómo lo corriges?",
+          "Tienes 8 instancias de tu API, cada una con un pool de 20 conexiones, y la base de datos permite 100. ¿Qué pasará en hora pico y qué opciones tienes?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Schema Design and Constraints",
+            "es": "Diseño de esquemas y restricciones"
+          },
+          "definition": {
+            "en": "Deciding which tables, columns and keys hold the data so that each fact is stored once (normalisation), and declaring rules the database enforces on every write: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY (REFERENCES) and CHECK.",
+            "es": "Decidir qué tablas, columnas y claves guardan los datos para que cada hecho se almacene una sola vez (normalización), y declarar reglas que la base de datos hace cumplir en cada escritura: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY (REFERENCES) y CHECK."
+          }
+        },
+        {
+          "term": {
+            "en": "Migrations",
+            "es": "Migraciones"
+          },
+          "definition": {
+            "en": "Versioned, ordered scripts that change the database schema, stored in the repository and applied by a runner that records which versions ran. Applied migrations are never edited; zero-downtime changes are split into expand and contract steps.",
+            "es": "Scripts versionados y ordenados que cambian el esquema de la base de datos, guardados en el repositorio y aplicados por un ejecutor que registra qué versiones corrieron. Las migraciones aplicadas nunca se editan; los cambios sin tiempo de inactividad se dividen en pasos de expandir y contraer."
+          }
+        },
+        {
+          "term": {
+            "en": "Transactions and Isolation",
+            "es": "Transacciones y aislamiento"
+          },
+          "definition": {
+            "en": "A transaction groups statements so they commit or roll back together. The isolation level (read committed, repeatable read, serializable) decides which concurrent changes a transaction can see; anomalies such as lost updates are prevented with atomic updates, locks or version checks.",
+            "es": "Una transacción agrupa sentencias para que se confirmen o se reviertan juntas. El nivel de aislamiento (read committed, repeatable read, serializable) decide qué cambios concurrentes puede ver una transacción; las anomalías como las actualizaciones perdidas se evitan con actualizaciones atómicas, bloqueos o verificación de versión."
+          }
+        },
+        {
+          "term": {
+            "en": "N+1 Queries and Batching",
+            "es": "Consultas N+1 y agrupación"
+          },
+          "definition": {
+            "en": "The N+1 problem is running one query for a list and one more per item to load related data. Batching replaces those N queries with a JOIN or a single IN-list query, often through ORM eager loading or a per-request loader such as DataLoader.",
+            "es": "El problema N+1 es ejecutar una consulta para una lista y otra más por cada elemento para cargar datos relacionados. Agrupar reemplaza esas N consultas por un JOIN o una sola consulta con lista IN, a menudo mediante la carga anticipada del ORM o un cargador por petición como DataLoader."
+          }
+        },
+        {
+          "term": {
+            "en": "Connection Pools and ORMs",
+            "es": "Pools de conexiones y ORM"
+          },
+          "definition": {
+            "en": "A connection pool keeps a few open database connections and lends them to requests, which must always return them. An ORM maps tables to objects and writes SQL for you; a query builder composes SQL in code; both, like raw SQL, must send user input as parameters.",
+            "es": "Un pool de conexiones mantiene unas pocas conexiones abiertas a la base de datos y se las presta a las peticiones, que siempre deben devolverlas. Un ORM mapea tablas a objetos y escribe el SQL por ti; un constructor de consultas compone SQL en código; ambos, igual que el SQL puro, deben enviar la entrada del usuario como parámetros."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "PostgreSQL docs: Constraints",
+            "es": "Documentación de PostgreSQL: Restricciones"
+          },
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Transaction isolation",
+            "es": "Documentación de PostgreSQL: Aislamiento de transacciones"
+          },
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "label": {
+            "en": "node-postgres: Pooling",
+            "es": "node-postgres: Pools de conexiones"
+          },
+          "url": "https://node-postgres.com/features/pooling"
+        },
+        {
+          "label": {
+            "en": "Prisma docs: Query optimization and the N+1 problem",
+            "es": "Documentación de Prisma: Optimización de consultas y el problema N+1"
+          },
+          "url": "https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why is a user's name stored in a `users` table and referenced by `author_id` instead of being copied into every post row?",
+            "es": "¿Por qué el nombre de un usuario se guarda en una tabla `users` y se referencia con `author_id` en vez de copiarlo en cada fila de publicación?"
+          },
+          "options": {
+            "en": [
+              "Foreign keys make queries run faster than any copy",
+              "So a name change is one UPDATE and copies cannot disagree",
+              "Because JSON cannot hold repeated strings",
+              "Databases forbid repeated values in a column"
+            ],
+            "es": [
+              "Las claves foráneas siempre hacen las consultas más rápidas que una copia",
+              "Para que un cambio de nombre sea un solo UPDATE y no haya copias que se contradigan",
+              "Porque JSON no puede guardar cadenas repetidas",
+              "Las bases de datos prohíben valores repetidos en una columna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Normalisation stores each fact once. Copies create update anomalies: changing one row leaves others with the old value.",
+            "es": "La normalización guarda cada dato una vez. Las copias provocan anomalías de actualización: cambiar una fila deja a las demás con el valor viejo."
+          }
+        },
+        {
+          "question": {
+            "en": "A migration that already ran in production has a typo in a column default. What should you do?",
+            "es": "Una migración que ya corrió en producción tiene un error en el valor por defecto de una columna. ¿Qué debes hacer?"
+          },
+          "options": {
+            "en": [
+              "Edit the file; the runner applies the change on the next deploy",
+              "Delete the row from the migration history and rerun everything",
+              "Add a new migration that alters the default",
+              "Fix it by hand in production and leave the files alone"
+            ],
+            "es": [
+              "Editar el archivo; el ejecutor aplica el cambio en el siguiente despliegue",
+              "Borrar la fila del historial de migraciones y volver a correr todo",
+              "Agregar una migración nueva que cambie el valor por defecto",
+              "Arreglarlo a mano en producción y no tocar los archivos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Applied migrations never run again, so edits only reach fresh databases. A new migration brings every environment to the same state.",
+            "es": "Las migraciones aplicadas no se vuelven a ejecutar, así que las ediciones solo llegan a bases nuevas. Una migración nueva lleva a todos los entornos al mismo estado."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the safe order to rename a column used by a running app?",
+            "es": "¿Cuál es el orden seguro para renombrar una columna que usa una app en ejecución?"
+          },
+          "options": {
+            "en": [
+              "Rename it, then deploy the new code as fast as possible",
+              "Add the new column, backfill, deploy code that writes both and reads the new one, then drop the old column",
+              "Drop the old column first so nothing can write to it, then add the new one",
+              "Stop the app, rename, restart; there is no other way"
+            ],
+            "es": [
+              "Renombrarla y luego desplegar el código nuevo lo más rápido posible",
+              "Agregar la columna nueva, rellenarla, desplegar código que escriba ambas y lea la nueva, y luego eliminar la vieja",
+              "Eliminar primero la columna vieja para que nadie escriba en ella y luego agregar la nueva",
+              "Detener la app, renombrar y reiniciar; no hay otra forma"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Expand and contract keeps every step compatible with both the old and the new code, so the deploy needs no downtime.",
+            "es": "Expandir y contraer mantiene cada paso compatible con el código viejo y el nuevo, así que el despliegue no necesita tiempo de inactividad."
+          }
+        },
+        {
+          "question": {
+            "en": "Two requests run `SELECT balance` (100), subtract in JavaScript and `UPDATE` the result. One withdrew 30, the other 50. Final balance?",
+            "es": "Dos peticiones ejecutan `SELECT balance` (100), restan en JavaScript y hacen `UPDATE` con el resultado. Una retiró 30 y la otra 50. ¿Saldo final?"
+          },
+          "options": {
+            "en": [
+              "Always 20",
+              "Either 70 or 50, depending on which write lands last",
+              "An error, because transactions forbid this",
+              "Always 100, because both are rolled back"
+            ],
+            "es": [
+              "Siempre 20",
+              "70 o 50, según qué escritura llegue al final",
+              "Un error, porque las transacciones lo prohíben",
+              "Siempre 100, porque ambas se revierten"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both computed from the same stale read, so the last write wins and the other withdrawal is lost. Read committed does not prevent it.",
+            "es": "Ambas calcularon a partir de la misma lectura vieja, así que gana la última escritura y el otro retiro se pierde. Read committed no lo impide."
+          }
+        },
+        {
+          "question": {
+            "en": "With optimistic locking, what tells the application that another transaction changed the row first?",
+            "es": "Con bloqueo optimista, ¿qué le indica a la aplicación que otra transacción cambió la fila primero?"
+          },
+          "options": {
+            "en": [
+              "The database throws a deadlock error",
+              "The UPDATE ... WHERE version = $seen affects zero rows",
+              "The SELECT returns NULL",
+              "The transaction waits until the other one commits"
+            ],
+            "es": [
+              "La base de datos lanza un error de interbloqueo",
+              "El UPDATE ... WHERE version = $visto afecta cero filas",
+              "El SELECT devuelve NULL",
+              "La transacción espera a que la otra confirme"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The version no longer matches, so no row is updated. The code checks the row count and retries with a fresh read. Waiting is what pessimistic locking does.",
+            "es": "La versión ya no coincide, así que no se actualiza ninguna fila. El código revisa la cantidad de filas y reintenta con una lectura nueva. Esperar es lo que hace el bloqueo pesimista."
+          }
+        },
+        {
+          "question": {
+            "en": "A page shows 100 posts with author names and runs 101 queries. Which change fixes it while keeping two queries at most?",
+            "es": "Una página muestra 100 publicaciones con el nombre del autor y ejecuta 101 consultas. ¿Qué cambio lo arregla con dos consultas como máximo?"
+          },
+          "options": {
+            "en": [
+              "Add an index on posts.author_id",
+              "Load the authors with one WHERE id = ANY($1) query and attach them from a Map",
+              "Increase the connection pool to 100",
+              "Cache each author forever in a global variable"
+            ],
+            "es": [
+              "Agregar un índice en posts.author_id",
+              "Cargar los autores con una sola consulta WHERE id = ANY($1) y asignarlos desde un Map",
+              "Subir el pool de conexiones a 100",
+              "Guardar cada autor para siempre en una variable global"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The problem is the number of round trips. An IN list (or a JOIN) loads every author at once; an index only makes each of the 100 queries a bit faster.",
+            "es": "El problema es la cantidad de viajes. Una lista IN (o un JOIN) carga todos los autores de una vez; un índice solo hace un poco más rápida cada una de las 100 consultas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why must a pool release the connection in a `finally` block?",
+            "es": "¿Por qué un pool debe liberar la conexión en un bloque `finally`?"
+          },
+          "options": {
+            "en": [
+              "Because `finally` runs faster than normal code",
+              "So a query that throws still gives the connection back; otherwise it leaks and the pool runs dry",
+              "Because connections can only be closed after an error",
+              "It is required by the SQL standard"
+            ],
+            "es": [
+              "Porque `finally` se ejecuta más rápido que el código normal",
+              "Para que una consulta que lanza un error igual devuelva la conexión; si no, se pierde y el pool se agota",
+              "Porque las conexiones solo se pueden cerrar después de un error",
+              "Lo exige el estándar SQL"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`finally` runs on success and on error. Each leaked connection is lost until restart, and after a few leaks every request waits forever.",
+            "es": "`finally` se ejecuta tanto con éxito como con error. Cada conexión perdida no vuelve hasta reiniciar, y tras algunas fugas todas las peticiones esperan para siempre."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about ORMs is most accurate?",
+            "es": "¿Qué afirmación sobre los ORM es la más acertada?"
+          },
+          "options": {
+            "en": [
+              "They make SQL injection impossible even with string concatenation",
+              "They always generate the most efficient SQL",
+              "They save code for common CRUD but can hide extra queries, so you should read the SQL they log",
+              "They cannot be combined with raw SQL in the same project"
+            ],
+            "es": [
+              "Hacen imposible la inyección SQL incluso concatenando cadenas",
+              "Siempre generan el SQL más eficiente",
+              "Ahorran código en el CRUD común pero pueden esconder consultas extra, así que conviene leer el SQL que registran",
+              "No se pueden combinar con SQL puro en el mismo proyecto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Lazy relations and generic queries can produce N+1 patterns or heavy SQL. Most ORMs also offer raw queries, and injection is still possible if you concatenate input into them.",
+            "es": "Las relaciones perezosas y las consultas genéricas pueden producir patrones N+1 o SQL pesado. La mayoría de los ORM también ofrece consultas en crudo, y la inyección sigue siendo posible si concatenas entradas en ellas."
+          }
+        }
+      ]
+    },
+    "be-caching-queues": {
+      "minutes": 125,
+      "prerequisites": [
+        "be-databases-orm"
+      ],
+      "whyItMatters": {
+        "en": "An API that works for ten users can fall over at ten thousand, not because the code is wrong but because every request does everything synchronously: the same database query again and again, a slow email inside the request, a retry storm after a hiccup, a duplicate payment after a timeout. The standard answers are a **cache** in front of the database, **queues and workers** behind the API, **rate limits** shared across instances, and **idempotency** so that retries are safe. Each one brings its own failure modes (stale data, duplicates, races, stampedes), and this module simulates those on a virtual clock so you can watch them happen and fix them.",
+        "es": "Una API que funciona con diez usuarios puede caerse con diez mil, no porque el código esté mal, sino porque cada petición lo hace todo de forma síncrona: la misma consulta a la base una y otra vez, un correo lento dentro de la petición, una tormenta de reintentos tras un tropiezo, un pago duplicado tras un tiempo de espera. Las respuestas habituales son una **caché** delante de la base de datos, **colas y trabajadores** detrás de la API, **límites de peticiones** compartidos entre instancias e **idempotencia** para que los reintentos sean seguros. Cada una trae sus propias fallas (datos viejos, duplicados, carreras, estampidas), y este módulo las simula sobre un reloj virtual para que las veas ocurrir y las corrijas."
+      },
+      "objectives": {
+        "en": [
+          "Implement cache-aside with sensible TTLs, delete-on-write invalidation, negative caching, jitter and single-flight stampede protection.",
+          "Choose the right Redis data type (string, counter, hash, list, sorted set) for sessions, counters, profiles, queues, leaderboards and locks.",
+          "Build a rate limiter that is correct across several instances using atomic operations and a sliding-window counter.",
+          "Move slow work to background jobs with acknowledgements, visibility timeouts, retries, dead-letter queues and idempotent consumers.",
+          "Make unsafe operations retryable with idempotency keys, and write clients that retry with capped exponential backoff, jitter and a budget."
+        ],
+        "es": [
+          "Implementar cache-aside con TTL razonables, invalidación borrando al escribir, caché negativa, variación aleatoria y protección contra estampidas con single-flight.",
+          "Elegir el tipo de datos de Redis adecuado (cadena, contador, hash, lista, conjunto ordenado) para sesiones, contadores, perfiles, colas, tablas de posiciones y candados.",
+          "Construir un limitador de peticiones correcto entre varias instancias usando operaciones atómicas y un contador de ventana deslizante.",
+          "Llevar el trabajo lento a tareas en segundo plano con confirmaciones, tiempos de invisibilidad, reintentos, colas de mensajes muertos y consumidores idempotentes.",
+          "Volver reintentables las operaciones inseguras con claves de idempotencia, y escribir clientes que reintenten con retroceso exponencial con tope, variación y presupuesto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Middleware, the fixed-window and token-bucket limiters and the TTL cache from Building for Production",
+          "Transactions and lost updates from Databases from the Application Side",
+          "Promises, Map and Set in JavaScript"
+        ],
+        "es": [
+          "Middleware, los limitadores de ventana fija y cubeta de fichas y la caché con TTL de Preparar para producción",
+          "Transacciones y actualizaciones perdidas de Bases de datos desde la aplicación",
+          "Promesas, Map y Set en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A cache is a copy: decide what invalidates each key, delete on write rather than set, bound staleness with a TTL, add jitter, and protect hot keys with single-flight.",
+          "Redis commands are atomic, and its data types map to backend patterns: EX for sessions, INCR for counters, hashes for objects, lists for simple queues, sorted sets for rankings, SET NX PX with a token for locks.",
+          "Limits must live in shared storage and be updated atomically; a sliding-window counter avoids the double burst at fixed-window boundaries.",
+          "Queues deliver at least once: ack after the work, keep handlers idempotent, cap attempts and send poison messages to a dead-letter queue.",
+          "Retry only transient failures, only idempotent operations or ones with an idempotency key, with capped exponential backoff, full jitter and a retry budget."
+        ],
+        "es": [
+          "Una caché es una copia: decide qué invalida cada clave, borra al escribir en vez de actualizar, limita lo viejo con un TTL, agrega variación y protege las claves calientes con single-flight.",
+          "Los comandos de Redis son atómicos, y sus tipos de datos corresponden a patrones de backend: EX para sesiones, INCR para contadores, hashes para objetos, listas para colas simples, conjuntos ordenados para rankings, SET NX PX con token para candados.",
+          "Los límites deben vivir en un almacén compartido y actualizarse de forma atómica; un contador de ventana deslizante evita la ráfaga doble en los bordes de la ventana fija.",
+          "Las colas entregan al menos una vez: confirma después del trabajo, mantén los manejadores idempotentes, limita los intentos y manda los mensajes venenosos a una cola de mensajes muertos.",
+          "Reintenta solo fallas transitorias, solo operaciones idempotentes o con clave de idempotencia, con retroceso exponencial con tope, variación completa y un presupuesto de reintentos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Updating the cache on write instead of deleting the key, so out-of-order writers leave a stale value until the TTL expires.",
+          "Counting rate limits in each instance's memory, or with GET then SET on a shared store instead of an atomic INCR.",
+          "Acknowledging a message before the work is done, so a crash loses it; or never limiting attempts, so a poison message retries forever.",
+          "Retrying POST requests without an idempotency key, or retrying in every layer without jitter, which turns a hiccup into an outage."
+        ],
+        "es": [
+          "Actualizar la caché al escribir en vez de borrar la clave, de modo que escritores fuera de orden dejan un valor viejo hasta que vence el TTL.",
+          "Contar los límites en la memoria de cada instancia, o con GET y luego SET en un almacén compartido en lugar de un INCR atómico.",
+          "Confirmar un mensaje antes de terminar el trabajo, de modo que una caída lo pierde; o no limitar nunca los intentos, de modo que un mensaje venenoso se reintenta para siempre.",
+          "Reintentar peticiones POST sin clave de idempotencia, o reintentar en todas las capas sin variación, lo que convierte un tropiezo en una caída."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the cache-aside example, change the workload so that user 2 is updated between reads, and add the delete-on-write call so no read returns the old name.",
+          "Core: add `ZREM` and `ZRANK` to the miniature Redis and use them to remove a banned player from the leaderboard and print another player's rank.",
+          "Core: extend the queue example with a `delaySeconds` option on `send` so a job can be scheduled in the future, and use it for a reminder email sent 24 hours after signup.",
+          "Core: add a circuit breaker to the client in the idempotency example: after 5 consecutive failures stop calling for 30 virtual seconds, then let one trial request through.",
+          "Stretch: run Redis locally with Docker (`docker run -p 6379:6379 redis`) and rebuild the sliding-window limiter with the `redis` npm package, using `MULTI` or a Lua script so the read and the increment are atomic."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de cache-aside, cambia la carga para que el usuario 2 se actualice entre lecturas, y agrega el borrado al escribir para que ninguna lectura devuelva el nombre viejo.",
+          "Núcleo: agrega `ZREM` y `ZRANK` al Redis en miniatura y úsalos para quitar a un jugador expulsado de la tabla de posiciones e imprimir la posición de otro jugador.",
+          "Núcleo: extiende el ejemplo de colas con una opción `delaySeconds` en `send` para programar un trabajo en el futuro, y úsala para un correo recordatorio 24 horas después del registro.",
+          "Núcleo: agrega un cortacircuitos al cliente del ejemplo de idempotencia: tras 5 fallas seguidas deja de llamar durante 30 segundos virtuales y luego deja pasar una petición de prueba.",
+          "Extensión: ejecuta Redis localmente con Docker (`docker run -p 6379:6379 redis`) y reconstruye el limitador de ventana deslizante con el paquete `redis` de npm, usando `MULTI` o un script Lua para que la lectura y el incremento sean atómicos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After an update, why is deleting the cache key usually safer than writing the new value into the cache?",
+          "Your API runs on 4 instances and each keeps a rate-limit counter in memory with a limit of 100 per minute. What limit does a user really get, and how do you fix it?",
+          "A worker sends an email, then crashes before acknowledging the message. What happens next, and what must the handler do about it?",
+          "A payment request times out on the client. Explain how an idempotency key lets the client retry safely, and what the server must store."
+        ],
+        "es": [
+          "Después de una actualización, ¿por qué borrar la clave de caché suele ser más seguro que escribir el valor nuevo en la caché?",
+          "Tu API corre en 4 instancias y cada una lleva en memoria un contador con límite de 100 por minuto. ¿Qué límite tiene realmente un usuario y cómo lo corriges?",
+          "Un trabajador envía un correo y se cae antes de confirmar el mensaje. ¿Qué pasa después y qué debe hacer el manejador al respecto?",
+          "Una petición de pago excede el tiempo de espera en el cliente. Explica cómo una clave de idempotencia permite reintentar con seguridad y qué debe guardar el servidor."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Cache-Aside and Invalidation",
+            "es": "Cache-aside e invalidación"
+          },
+          "definition": {
+            "en": "A caching pattern where the application reads from the cache first, loads from the database on a miss and stores the result with a TTL. Invalidation removes or refreshes cached entries when the source data changes, usually by deleting the key on write.",
+            "es": "Un patrón de caché en el que la aplicación lee primero de la caché, carga desde la base de datos cuando falla y guarda el resultado con un TTL. La invalidación elimina o refresca las entradas en caché cuando cambian los datos de origen, normalmente borrando la clave al escribir."
+          }
+        },
+        {
+          "term": {
+            "en": "Redis Data Structures",
+            "es": "Estructuras de datos de Redis"
+          },
+          "definition": {
+            "en": "The value types of Redis, an in-memory store with atomic commands: strings (with expiry and INCR), hashes, lists, sets and sorted sets. Backends use them for caches, sessions, counters, simple queues, leaderboards and locks.",
+            "es": "Los tipos de valor de Redis, un almacén en memoria con comandos atómicos: cadenas (con expiración e INCR), hashes, listas, conjuntos y conjuntos ordenados. Los backends los usan para cachés, sesiones, contadores, colas simples, tablas de posiciones y candados."
+          }
+        },
+        {
+          "term": {
+            "en": "Distributed Rate Limiting",
+            "es": "Limitación distribuida de peticiones"
+          },
+          "definition": {
+            "en": "Enforcing a request limit across many API instances by keeping counters in shared storage and updating them atomically. Algorithms include fixed windows, sliding-window logs and counters, and token buckets.",
+            "es": "Hacer cumplir un límite de peticiones entre muchas instancias de una API guardando los contadores en un almacén compartido y actualizándolos de forma atómica. Los algoritmos incluyen ventanas fijas, registros y contadores de ventana deslizante, y cubetas de fichas."
+          }
+        },
+        {
+          "term": {
+            "en": "Message Queues and Background Jobs",
+            "es": "Colas de mensajes y trabajos en segundo plano"
+          },
+          "definition": {
+            "en": "A queue stores messages until workers process them outside the request. Received messages are hidden for a visibility timeout and deleted only when acknowledged, giving at-least-once delivery; messages that keep failing go to a dead-letter queue.",
+            "es": "Una cola guarda mensajes hasta que los trabajadores los procesan fuera de la petición. Los mensajes recibidos se ocultan durante un tiempo de invisibilidad y solo se borran al confirmarse, lo que da entrega al menos una vez; los mensajes que siguen fallando van a una cola de mensajes muertos."
+          }
+        },
+        {
+          "term": {
+            "en": "Idempotency and Retries",
+            "es": "Idempotencia y reintentos"
+          },
+          "definition": {
+            "en": "An operation is idempotent if repeating it has the same effect as doing it once. Idempotency keys make non-idempotent requests safe to retry; clients retry transient failures with capped exponential backoff, jitter and a retry budget.",
+            "es": "Una operación es idempotente si repetirla tiene el mismo efecto que hacerla una vez. Las claves de idempotencia vuelven seguras de reintentar las peticiones no idempotentes; los clientes reintentan las fallas transitorias con retroceso exponencial con tope, variación aleatoria y un presupuesto de reintentos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Redis docs: Data types",
+            "es": "Documentación de Redis: Tipos de datos"
+          },
+          "url": "https://redis.io/docs/latest/develop/data-types/"
+        },
+        {
+          "label": {
+            "en": "AWS: Caching best practices",
+            "es": "AWS: Buenas prácticas de caché"
+          },
+          "url": "https://aws.amazon.com/caching/best-practices/"
+        },
+        {
+          "label": {
+            "en": "Stripe docs: Idempotent requests",
+            "es": "Documentación de Stripe: Peticiones idempotentes"
+          },
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "label": {
+            "en": "AWS Architecture Blog: Exponential backoff and jitter",
+            "es": "Blog de arquitectura de AWS: Retroceso exponencial y variación"
+          },
+          "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In cache-aside, what happens on a cache miss?",
+            "es": "En cache-aside, ¿qué pasa cuando la caché falla?"
+          },
+          "options": {
+            "en": [
+              "The request fails with 503",
+              "The application reads the database, returns the value and stores it in the cache with a TTL",
+              "The cache fetches the value from the database by itself",
+              "The application waits until another request fills the cache"
+            ],
+            "es": [
+              "La petición falla con 503",
+              "La aplicación lee la base de datos, devuelve el valor y lo guarda en la caché con un TTL",
+              "La caché busca el valor en la base de datos por su cuenta",
+              "La aplicación espera a que otra petición llene la caché"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In cache-aside the application owns both steps. A cache that loads from the database itself is the read-through pattern.",
+            "es": "En cache-aside la aplicación se encarga de ambos pasos. Una caché que carga sola desde la base de datos es el patrón read-through."
+          }
+        },
+        {
+          "question": {
+            "en": "A hot key expires and 500 requests miss at the same moment. Which technique makes only one of them query the database?",
+            "es": "Vence una clave muy usada y 500 peticiones fallan al mismo tiempo. ¿Qué técnica hace que solo una consulte la base de datos?"
+          },
+          "options": {
+            "en": [
+              "Negative caching",
+              "A longer TTL on every key",
+              "Single-flight (request coalescing)",
+              "Deleting the key on write"
+            ],
+            "es": [
+              "Caché negativa",
+              "Un TTL más largo en todas las claves",
+              "Single-flight (agrupar peticiones)",
+              "Borrar la clave al escribir"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Single-flight keeps one in-flight load per key and shares its result. TTL jitter helps too, by keeping many keys from expiring together.",
+            "es": "Single-flight mantiene una sola carga en curso por clave y comparte su resultado. La variación del TTL también ayuda, evitando que muchas claves venzan juntas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `INCR` preferred over `GET` followed by `SET` for a shared counter?",
+            "es": "¿Por qué se prefiere `INCR` en lugar de `GET` seguido de `SET` para un contador compartido?"
+          },
+          "options": {
+            "en": [
+              "INCR uses less memory",
+              "INCR is atomic, so concurrent callers never read the same old value",
+              "GET and SET cannot be used on numbers",
+              "INCR automatically adds an expiry"
+            ],
+            "es": [
+              "INCR usa menos memoria",
+              "INCR es atómico, así que las llamadas concurrentes nunca leen el mismo valor viejo",
+              "GET y SET no se pueden usar con números",
+              "INCR agrega una expiración automáticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With GET then SET, two clients can both read 4 and both write 5. INCR reads and writes in one step. It does not set an expiry; pair it with EXPIRE.",
+            "es": "Con GET y luego SET, dos clientes pueden leer 4 y escribir 5 los dos. INCR lee y escribe en un solo paso. No pone expiración; combínalo con EXPIRE."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Redis data type fits a \"top 10 players by score\" leaderboard best?",
+            "es": "¿Qué tipo de datos de Redis encaja mejor con una tabla de \"los 10 mejores jugadores por puntaje\"?"
+          },
+          "options": {
+            "en": [
+              "A list",
+              "A hash",
+              "A sorted set",
+              "A string with JSON"
+            ],
+            "es": [
+              "Una lista",
+              "Un hash",
+              "Un conjunto ordenado",
+              "Una cadena con JSON"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A sorted set keeps members ordered by score, with ZINCRBY to add points and ZREVRANGE to read the top entries.",
+            "es": "Un conjunto ordenado mantiene a los miembros ordenados por puntaje, con ZINCRBY para sumar puntos y ZREVRANGE para leer los primeros."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does releasing a Redis lock check the token stored in the key?",
+            "es": "¿Por qué al liberar un candado en Redis se comprueba el token guardado en la clave?"
+          },
+          "options": {
+            "en": [
+              "Tokens make the lock faster",
+              "If the lock expired and another worker took it, deleting without checking would remove the other worker's lock",
+              "Redis refuses DEL on keys with an expiry",
+              "The token encrypts the value"
+            ],
+            "es": [
+              "Los tokens hacen más rápido el candado",
+              "Si el candado venció y lo tomó otro trabajador, borrar sin comprobar quitaría el candado del otro",
+              "Redis rechaza DEL en claves con expiración",
+              "El token cifra el valor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only the owner may release. A slow worker whose lock expired must not delete the lock that now belongs to someone else.",
+            "es": "Solo el dueño puede liberar. Un trabajador lento cuyo candado venció no debe borrar el candado que ahora pertenece a otro."
+          }
+        },
+        {
+          "question": {
+            "en": "A queue offers at-least-once delivery. What does that require from your message handlers?",
+            "es": "Una cola ofrece entrega al menos una vez. ¿Qué exige eso de tus manejadores de mensajes?"
+          },
+          "options": {
+            "en": [
+              "Nothing, the queue removes duplicates",
+              "They must be idempotent, because a message can be processed more than once",
+              "They must ack before starting the work",
+              "They must run in a single worker"
+            ],
+            "es": [
+              "Nada, la cola elimina los duplicados",
+              "Deben ser idempotentes, porque un mensaje puede procesarse más de una vez",
+              "Deben confirmar antes de empezar el trabajo",
+              "Deben correr en un solo trabajador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A crash between doing the work and acking makes the message reappear. Acking first would risk losing it instead.",
+            "es": "Una caída entre hacer el trabajo y confirmar hace que el mensaje reaparezca. Confirmar antes arriesgaría perderlo."
+          }
+        },
+        {
+          "question": {
+            "en": "A client resends `POST /payments` with the same Idempotency-Key but a different amount. What should the server answer?",
+            "es": "Un cliente reenvía `POST /payments` con la misma Idempotency-Key pero con otro monto. ¿Qué debe responder el servidor?"
+          },
+          "options": {
+            "en": [
+              "201 and create a second payment",
+              "The stored response of the first request",
+              "A 422-style error: the key was reused with a different body",
+              "500 Internal Server Error"
+            ],
+            "es": [
+              "201 y crear un segundo pago",
+              "La respuesta guardada de la primera petición",
+              "Un error tipo 422: la clave se reutilizó con otro cuerpo",
+              "500 Internal Server Error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The key identifies one logical operation. A different body means a client bug, so the server rejects it rather than guessing.",
+            "es": "La clave identifica una sola operación lógica. Un cuerpo distinto indica un error del cliente, así que el servidor lo rechaza en vez de adivinar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why add jitter to exponential backoff?",
+            "es": "¿Por qué agregar variación aleatoria al retroceso exponencial?"
+          },
+          "options": {
+            "en": [
+              "To make each retry wait longer on average",
+              "So clients that failed together do not all retry at the same instant",
+              "Because exact delays are impossible in JavaScript",
+              "To retry non-idempotent requests safely"
+            ],
+            "es": [
+              "Para que cada reintento espere más en promedio",
+              "Para que los clientes que fallaron juntos no reintenten todos en el mismo instante",
+              "Porque los retrasos exactos son imposibles en JavaScript",
+              "Para reintentar peticiones no idempotentes con seguridad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Synchronised retries arrive as waves that can knock a recovering server over again. Jitter spreads them out; it does nothing for idempotency.",
+            "es": "Los reintentos sincronizados llegan en olas que pueden volver a tumbar a un servidor que se recupera. La variación los dispersa; no hace nada por la idempotencia."
+          }
+        }
+      ]
+    },
+    "be-api-design": {
+      "minutes": 120,
+      "prerequisites": [
+        "be-caching-queues"
+      ],
+      "whyItMatters": {
+        "en": "Your first API had one client, written by you. Successful APIs end up with dozens: web and mobile apps, partner integrations, internal services, scripts nobody remembers. At that point the hard problems are no longer about handlers but about **design and change**: how to add features without breaking an app version that will not be updated, how to page through data that keeps changing, how to report errors that code can act on, how to keep documentation honest, whether GraphQL would serve your clients better, and how to tell other systems that something happened. This module builds each of those decisions in small runnable programs so the trade-offs are concrete.",
+        "es": "Tu primera API tenía un solo cliente, escrito por ti. Las APIs exitosas terminan con docenas: apps web y móviles, integraciones de socios, servicios internos, scripts que nadie recuerda. En ese punto los problemas difíciles ya no son los manejadores sino el **diseño y el cambio**: cómo agregar funciones sin romper una versión de app que no se va a actualizar, cómo paginar datos que siguen cambiando, cómo informar errores sobre los que el código pueda actuar, cómo mantener honesta la documentación, si GraphQL serviría mejor a tus clientes, y cómo avisar a otros sistemas que algo ocurrió. Este módulo construye cada una de esas decisiones en programas pequeños y ejecutables para que las ventajas y desventajas sean concretas."
+      },
+      "objectives": {
+        "en": [
+          "Classify API changes as safe or breaking, evolve APIs additively, and run, deprecate and retire versions with Deprecation and Sunset headers.",
+          "Implement keyset cursor pagination with opaque cursors and return every error as RFC 9457 problem details.",
+          "Describe an API in OpenAPI 3.1 and use the document to generate docs, validate requests and detect drift in CI.",
+          "Explain how GraphQL resolves a query, compare it with REST on round trips, caching, errors and N+1, and protect it with depth limits.",
+          "Deliver signed, retried, de-duplicated webhooks and choose between webhooks, Server-Sent Events and WebSockets for real-time updates."
+        ],
+        "es": [
+          "Clasificar los cambios de una API como seguros o que rompen, hacer evolucionar las APIs de forma aditiva, y mantener, declarar obsoletas y retirar versiones con los encabezados Deprecation y Sunset.",
+          "Implementar paginación por clave con cursores opacos y devolver cada error como detalles de problemas según RFC 9457.",
+          "Describir una API en OpenAPI 3.1 y usar el documento para generar documentación, validar peticiones y detectar desvíos en la integración continua.",
+          "Explicar cómo GraphQL resuelve una consulta, compararlo con REST en viajes, caché, errores y N+1, y protegerlo con límites de profundidad.",
+          "Entregar webhooks firmados, reintentados y sin duplicados, y elegir entre webhooks, Server-Sent Events y WebSockets para actualizaciones en tiempo real."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Routes, validation, a shared error format and offset pagination from Building a REST API",
+          "Idempotency, retries and queues from Caching, Queues and Background Work",
+          "JSON, Map and Set, and string methods in JavaScript"
+        ],
+        "es": [
+          "Rutas, validación, un formato de error común y paginación por desplazamiento de Construir una API REST",
+          "Idempotencia, reintentos y colas de Caché, colas y trabajo en segundo plano",
+          "JSON, Map y Set, y métodos de cadenas en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Adding optional fields and endpoints is safe; removing, renaming or retyping fields breaks clients. Clients should be tolerant readers, and new versions should be rare, announced and measured before sunset.",
+          "Keyset pagination on a unique, indexed sort key stays correct and fast on changing data; hand clients an opaque cursor, not an offset.",
+          "One error format for everything, problem+json with a stable type URI, lets clients handle errors by code and keeps internals out of responses.",
+          "An OpenAPI document is a contract: generate docs and validation from it and fail CI when code and document disagree.",
+          "GraphQL trades round trips and over-fetching for server-side cost control and harder caching; webhooks must be signed with a timestamp, retried and de-duplicated; SSE suits one-way browser updates and WebSockets two-way ones."
+        ],
+        "es": [
+          "Agregar campos opcionales y endpoints es seguro; quitar, renombrar o cambiar el tipo de campos rompe a los clientes. Los clientes deben ser lectores tolerantes, y las versiones nuevas deben ser raras, anunciadas y medidas antes de retirarse.",
+          "La paginación por clave sobre una clave de orden única e indexada sigue correcta y rápida con datos que cambian; entrega a los clientes un cursor opaco, no un desplazamiento.",
+          "Un solo formato de error para todo, problem+json con un URI de tipo estable, permite a los clientes manejar los errores por código y deja los detalles internos fuera de las respuestas.",
+          "Un documento OpenAPI es un contrato: genera documentación y validación a partir de él y haz fallar la integración continua cuando código y documento no coinciden.",
+          "GraphQL cambia viajes y sobrecarga de datos por control de costo en el servidor y una caché más difícil; los webhooks deben firmarse con marca de tiempo, reintentarse y deduplicarse; SSE sirve para actualizaciones unidireccionales al navegador y los WebSockets para las bidireccionales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Renaming or removing a response field in place, or adding an enum value that clients switch over exhaustively, without a new version.",
+          "Offset pagination on a feed that changes while users scroll, or a cursor on a non-unique sort key, so items repeat or vanish.",
+          "Returning stack traces or database messages in error bodies, or a different error shape from every endpoint.",
+          "Accepting webhooks without verifying the signature and timestamp, or doing slow work before answering so the sender keeps retrying."
+        ],
+        "es": [
+          "Renombrar o quitar un campo de la respuesta sin más, o agregar un valor de enum sobre el que los clientes hacen un switch exhaustivo, sin una versión nueva.",
+          "Paginación por desplazamiento en un feed que cambia mientras se desplaza el usuario, o un cursor sobre una clave de orden no única, de modo que los elementos se repiten o desaparecen.",
+          "Devolver trazas de pila o mensajes de la base de datos en los cuerpos de error, o una forma de error distinta en cada endpoint.",
+          "Aceptar webhooks sin verificar la firma y la marca de tiempo, o hacer trabajo lento antes de responder de modo que el emisor siga reintentando."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add three more changes to the schema diff in the versioning example (make a field nullable, add a required request field, widen an integer to a number) and decide for each whether it breaks clients, then check what the diff says.",
+          "Core: add a `prev` cursor to the keyset pagination example so a client can page backwards, and make sure page 2 followed by prev returns page 1 exactly.",
+          "Core: extend the OpenAPI example with a `PATCH /tasks/{id}` operation whose body reuses `NewTask` but with no required fields, and validate three bodies against it.",
+          "Core: add a `books(limit: 2)` field to the GraphQL example's `Query` type and count resolver calls for `{ books(limit: 2) { title author { name } } }`; then batch the `author` resolver so it runs one lookup.",
+          "Stretch: write a real webhook receiver in Express that verifies an HMAC-SHA256 signature with `crypto.timingSafeEqual`, and test it with a request you sign yourself using `curl`."
+        ],
+        "es": [
+          "Calentamiento: agrega tres cambios más a la comparación de esquemas del ejemplo de versionado (volver un campo anulable, agregar un campo obligatorio en la petición, ampliar un entero a número) y decide para cada uno si rompe a los clientes; luego revisa qué dice la comparación.",
+          "Núcleo: agrega un cursor `prev` al ejemplo de paginación por clave para que un cliente pueda retroceder, y comprueba que la página 2 seguida de prev devuelve exactamente la página 1.",
+          "Núcleo: extiende el ejemplo de OpenAPI con una operación `PATCH /tasks/{id}` cuyo cuerpo reutilice `NewTask` pero sin campos obligatorios, y valida tres cuerpos contra ella.",
+          "Núcleo: agrega un campo `books(limit: 2)` al tipo `Query` del ejemplo de GraphQL y cuenta las llamadas a resolutores para `{ books(limit: 2) { title author { name } } }`; luego agrupa el resolutor `author` para que haga una sola búsqueda.",
+          "Extensión: escribe un receptor de webhooks real en Express que verifique una firma HMAC-SHA256 con `crypto.timingSafeEqual`, y pruébalo con una petición que firmes tú mismo usando `curl`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Which of these changes break existing clients: adding an optional response field, renaming a field, adding a new enum value, adding a required request field? Explain each.",
+          "A feed uses `?page=N` and users complain that they see the same post twice while scrolling. Why, and how would you redesign the pagination?",
+          "What does a problem-details response contain, and why is a stable `type` URI more useful to clients than the `detail` text?",
+          "Why must a webhook signature cover a timestamp as well as the body, and what should a receiver do when the same event id arrives twice?"
+        ],
+        "es": [
+          "¿Cuáles de estos cambios rompen a los clientes existentes: agregar un campo opcional a la respuesta, renombrar un campo, agregar un valor nuevo a un enum, agregar un campo obligatorio a la petición? Explica cada uno.",
+          "Un feed usa `?page=N` y los usuarios se quejan de ver la misma publicación dos veces al desplazarse. ¿Por qué, y cómo rediseñarías la paginación?",
+          "¿Qué contiene una respuesta de detalles de problemas, y por qué un URI `type` estable le sirve más a los clientes que el texto de `detail`?",
+          "¿Por qué la firma de un webhook debe cubrir una marca de tiempo además del cuerpo, y qué debe hacer un receptor cuando el mismo id de evento llega dos veces?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Versioning and Evolution",
+            "es": "Versionado y evolución"
+          },
+          "definition": {
+            "en": "Changing an API without breaking its clients: prefer additive changes, have clients ignore unknown fields, and when a breaking change is unavoidable, serve a new version (in the path or media type) beside the old one, announced with Deprecation and Sunset headers.",
+            "es": "Cambiar una API sin romper a sus clientes: preferir cambios aditivos, que los clientes ignoren campos desconocidos, y cuando un cambio que rompe es inevitable, servir una versión nueva (en la ruta o el tipo de medio) junto a la vieja, anunciada con los encabezados Deprecation y Sunset."
+          }
+        },
+        {
+          "term": {
+            "en": "Cursor Pagination and Error Formats",
+            "es": "Paginación con cursores y formatos de error"
+          },
+          "definition": {
+            "en": "Keyset pagination returns items after an opaque cursor that encodes the last seen sort key, staying correct on changing data. RFC 9457 problem details give every error one JSON shape with type, title, status, detail and instance.",
+            "es": "La paginación por clave devuelve los elementos posteriores a un cursor opaco que codifica la última clave de orden vista, y sigue correcta con datos que cambian. Los detalles de problemas de RFC 9457 dan a todos los errores una forma JSON con type, title, status, detail e instance."
+          }
+        },
+        {
+          "term": {
+            "en": "OpenAPI and Schemas",
+            "es": "OpenAPI y esquemas"
+          },
+          "definition": {
+            "en": "OpenAPI is a machine-readable description of an HTTP API (paths, operations, parameters, bodies, responses) whose data shapes are JSON Schemas. It serves as a contract to generate documentation, clients, mocks and validators.",
+            "es": "OpenAPI es una descripción legible por máquinas de una API HTTP (rutas, operaciones, parámetros, cuerpos, respuestas) cuyas formas de datos son JSON Schema. Sirve como contrato para generar documentación, clientes, simulaciones y validadores."
+          }
+        },
+        {
+          "term": {
+            "en": "GraphQL vs REST",
+            "es": "GraphQL frente a REST"
+          },
+          "definition": {
+            "en": "GraphQL exposes a typed schema through one endpoint, and clients send queries selecting exactly the fields they need, resolved field by field on the server. REST exposes resources at many URLs with fixed representations and relies on HTTP methods, status codes and caching.",
+            "es": "GraphQL expone un esquema con tipos por un único endpoint, y los clientes envían consultas que seleccionan exactamente los campos que necesitan, resueltos campo por campo en el servidor. REST expone recursos en muchas URL con representaciones fijas y se apoya en los métodos HTTP, los códigos de estado y la caché."
+          }
+        },
+        {
+          "term": {
+            "en": "Webhooks and Real-Time Updates",
+            "es": "Webhooks y actualizaciones en tiempo real"
+          },
+          "definition": {
+            "en": "A webhook is an HTTP POST a server sends to a registered URL when an event happens, signed and retried. Server-Sent Events stream one-way text events to browsers over HTTP; WebSockets open a two-way connection for interactive real-time apps.",
+            "es": "Un webhook es un POST HTTP que un servidor envía a una URL registrada cuando ocurre un evento, firmado y reintentado. Server-Sent Events transmite eventos de texto unidireccionales al navegador por HTTP; los WebSockets abren una conexión bidireccional para apps interactivas en tiempo real."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenAPI Specification 3.1",
+            "es": "Especificación OpenAPI 3.1"
+          },
+          "url": "https://spec.openapis.org/oas/v3.1.0"
+        },
+        {
+          "label": {
+            "en": "GraphQL: Introduction to GraphQL",
+            "es": "GraphQL: Introducción a GraphQL"
+          },
+          "url": "https://graphql.org/learn/"
+        },
+        {
+          "label": {
+            "en": "MDN: Using server-sent events",
+            "es": "MDN: Uso de eventos enviados por el servidor"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+        },
+        {
+          "label": {
+            "en": "Standard Webhooks specification",
+            "es": "Especificación Standard Webhooks"
+          },
+          "url": "https://www.standardwebhooks.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which change to a response is safe for clients written as tolerant readers?",
+            "es": "¿Qué cambio en una respuesta es seguro para clientes escritos como lectores tolerantes?"
+          },
+          "options": {
+            "en": [
+              "Renaming `name` to `fullName`",
+              "Adding an optional `avatarUrl` field",
+              "Changing `id` from a number to a string",
+              "Removing the `email` field"
+            ],
+            "es": [
+              "Renombrar `name` a `fullName`",
+              "Agregar un campo opcional `avatarUrl`",
+              "Cambiar `id` de número a cadena",
+              "Quitar el campo `email`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Tolerant readers ignore fields they do not know, so additions are safe. Renames, type changes and removals break code that reads those fields.",
+            "es": "Los lectores tolerantes ignoran los campos que no conocen, así que agregar es seguro. Renombrar, cambiar tipos o quitar campos rompe el código que los lee."
+          }
+        },
+        {
+          "question": {
+            "en": "What do the `Deprecation` and `Sunset` response headers tell a client?",
+            "es": "¿Qué le indican a un cliente los encabezados de respuesta `Deprecation` y `Sunset`?"
+          },
+          "options": {
+            "en": [
+              "That the response is cached",
+              "That the endpoint is deprecated and the date after which it may stop working",
+              "That the client must re-authenticate",
+              "That the server is in maintenance mode"
+            ],
+            "es": [
+              "Que la respuesta está en caché",
+              "Que el endpoint está obsoleto y la fecha a partir de la cual puede dejar de funcionar",
+              "Que el cliente debe volver a autenticarse",
+              "Que el servidor está en mantenimiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "They let clients and monitoring discover planned removals early, usually alongside a Link to the successor version.",
+            "es": "Permiten que los clientes y el monitoreo descubran a tiempo los retiros planeados, normalmente junto a un Link a la versión sucesora."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does keyset pagination on a feed sort by `(created_at, id)` instead of `created_at` alone?",
+            "es": "¿Por qué la paginación por clave de un feed ordena por `(created_at, id)` y no solo por `created_at`?"
+          },
+          "options": {
+            "en": [
+              "Because ids are smaller than timestamps",
+              "Several rows can share a timestamp; the id makes the order unique so no row is skipped or repeated at a page boundary",
+              "Because databases cannot index timestamps",
+              "To hide the creation date from clients"
+            ],
+            "es": [
+              "Porque los ids son más pequeños que las fechas",
+              "Varias filas pueden compartir fecha; el id hace único el orden para que ninguna fila se salte o se repita en el borde de una página",
+              "Porque las bases de datos no pueden indexar fechas",
+              "Para esconder la fecha de creación a los clientes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A cursor must point to an exact position. With ties on the sort key, \"after this timestamp\" is ambiguous; the unique id breaks the tie.",
+            "es": "Un cursor debe apuntar a una posición exacta. Con empates en la clave de orden, \"después de esta fecha\" es ambiguo; el id único desempata."
+          }
+        },
+        {
+          "question": {
+            "en": "In RFC 9457 problem details, which member should client code branch on?",
+            "es": "En los detalles de problemas de RFC 9457, ¿sobre qué miembro debe decidir el código del cliente?"
+          },
+          "options": {
+            "en": [
+              "`detail`",
+              "`title`",
+              "`type`",
+              "`instance`"
+            ],
+            "es": [
+              "`detail`",
+              "`title`",
+              "`type`",
+              "`instance`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`type` is a stable URI identifying the kind of problem. `title` and `detail` are human-readable and may change or be translated; `instance` identifies this occurrence.",
+            "es": "`type` es un URI estable que identifica el tipo de problema. `title` y `detail` son para personas y pueden cambiar o traducirse; `instance` identifica esta ocurrencia."
+          }
+        },
+        {
+          "question": {
+            "en": "A CI step compares the router's routes with the OpenAPI document and finds `DELETE /tasks/{id}` only in code. What is the right reaction?",
+            "es": "Un paso de integración continua compara las rutas del enrutador con el documento OpenAPI y encuentra `DELETE /tasks/{id}` solo en el código. ¿Cuál es la reacción correcta?"
+          },
+          "options": {
+            "en": [
+              "Ignore it, documentation is optional",
+              "Fail the build until the operation is documented (or removed)",
+              "Delete the OpenAPI file because it is outdated",
+              "Return 404 for that route in production"
+            ],
+            "es": [
+              "Ignorarlo, la documentación es opcional",
+              "Hacer fallar la compilación hasta que la operación se documente (o se elimine)",
+              "Borrar el archivo OpenAPI porque está desactualizado",
+              "Devolver 404 en esa ruta en producción"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The document is the contract clients and reviewers rely on. Drift means hidden endpoints, so CI should block it.",
+            "es": "El documento es el contrato en el que confían clientes y revisores. El desvío significa endpoints ocultos, así que la integración continua debe bloquearlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which problem does GraphQL mainly solve compared with a set of REST endpoints?",
+            "es": "¿Qué problema resuelve principalmente GraphQL frente a un conjunto de endpoints REST?"
+          },
+          "options": {
+            "en": [
+              "It removes the need for a database",
+              "Clients get exactly the fields they need in one request instead of over- or under-fetching",
+              "It makes HTTP caching automatic",
+              "It prevents the N+1 problem by design"
+            ],
+            "es": [
+              "Elimina la necesidad de una base de datos",
+              "Los clientes obtienen exactamente los campos que necesitan en una sola petición, sin traer datos de más ni de menos",
+              "Hace automática la caché HTTP",
+              "Evita el problema N+1 por diseño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Field selection and nesting fix over- and under-fetching. HTTP caching gets harder, and naive resolvers make N+1 more likely, not less.",
+            "es": "La selección y el anidamiento de campos corrigen el exceso y la falta de datos. La caché HTTP se vuelve más difícil, y los resolutores ingenuos hacen más probable el N+1, no menos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a webhook receiver reject a correctly signed request whose timestamp is an hour old?",
+            "es": "¿Por qué un receptor de webhooks rechaza una petición bien firmada cuya marca de tiempo tiene una hora?"
+          },
+          "options": {
+            "en": [
+              "Because the signature algorithm expires",
+              "To stop replay attacks with a captured valid request",
+              "Because JSON bodies expire",
+              "To force the sender to use a new secret"
+            ],
+            "es": [
+              "Porque el algoritmo de firma vence",
+              "Para impedir ataques de repetición con una petición válida capturada",
+              "Porque los cuerpos JSON vencen",
+              "Para obligar al emisor a usar un secreto nuevo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The timestamp is part of the signed content, so it cannot be changed. Rejecting old timestamps limits how long a captured request stays usable.",
+            "es": "La marca de tiempo forma parte del contenido firmado, así que no se puede cambiar. Rechazar marcas viejas limita cuánto tiempo sirve una petición capturada."
+          }
+        },
+        {
+          "question": {
+            "en": "A page must show live order status updates sent only from the server. Which option is simplest?",
+            "es": "Una página debe mostrar actualizaciones en vivo del estado de un pedido enviadas solo desde el servidor. ¿Qué opción es la más simple?"
+          },
+          "options": {
+            "en": [
+              "A WebSocket with a custom protocol",
+              "Server-Sent Events with EventSource",
+              "A webhook to the browser",
+              "Polling every 100 ms"
+            ],
+            "es": [
+              "Un WebSocket con un protocolo propio",
+              "Server-Sent Events con EventSource",
+              "Un webhook al navegador",
+              "Consultar cada 100 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SSE is one-way over plain HTTP, and EventSource reconnects and resumes with Last-Event-ID by itself. Browsers cannot receive webhooks, and WebSockets add two-way complexity that is not needed here.",
+            "es": "SSE es unidireccional sobre HTTP simple, y EventSource se reconecta y reanuda con Last-Event-ID por sí solo. Los navegadores no pueden recibir webhooks, y los WebSockets agregan una complejidad bidireccional que aquí no hace falta."
+          }
+        }
+      ]
+    },
+    "be-testing-observability": {
+      "minutes": 130,
+      "prerequisites": [
+        "be-api-design"
+      ],
+      "whyItMatters": {
+        "en": "Writing an API is the first half of the job; the second half is changing it every week without breaking it, and knowing what it is doing while thousands of people use it. That takes a **test strategy** (fast unit tests, integration tests through real layers, contracts with the teams that call you), **observability** (structured logs, metrics that describe the slow tail, traces that follow a request across services) and **safe delivery** (canaries, blue-green switches, feature flags and fast rollback). The module ends with a capstone that puts the whole course together: a layered bookmarks API with validation, tests, logs, metrics and a canary decision.",
+        "es": "Escribir una API es la primera mitad del trabajo; la segunda es cambiarla cada semana sin romperla y saber qué está haciendo mientras miles de personas la usan. Eso requiere una **estrategia de pruebas** (pruebas unitarias rápidas, pruebas de integración a través de capas reales, contratos con los equipos que te llaman), **observabilidad** (registros estructurados, métricas que describen la cola lenta, trazas que siguen una petición entre servicios) y **entrega segura** (canarios, cambios blue-green, banderas de funcionalidad y reversión rápida). El módulo termina con un proyecto final que reúne todo el curso: una API de marcadores en capas con validación, pruebas, registros, métricas y una decisión de canario."
+      },
+      "objectives": {
+        "en": [
+          "Design testable code with injected dependencies and test it with fakes, stubs and spies, plus isolated integration tests through the HTTP layer.",
+          "Write and verify consumer-driven contract tests and use them to block breaking provider releases.",
+          "Emit structured, redacted JSON logs with request ids, and expose counters and histograms; reason with percentiles, RED metrics and SLO burn rates.",
+          "Propagate W3C traceparent context across services, record spans and read a trace waterfall to find the slow hop.",
+          "Compare big-bang, rolling, blue-green and canary releases, and roll features out gradually with stable feature flags and a kill switch."
+        ],
+        "es": [
+          "Diseñar código fácil de probar con dependencias inyectadas y probarlo con fakes, stubs y espías, además de pruebas de integración aisladas a través de la capa HTTP.",
+          "Escribir y verificar pruebas de contrato guiadas por el consumidor y usarlas para bloquear versiones del proveedor que rompen.",
+          "Emitir registros JSON estructurados y con datos sensibles ocultos, con ids de petición, y exponer contadores e histogramas; razonar con percentiles, métricas RED y velocidad de consumo del SLO.",
+          "Propagar el contexto traceparent de W3C entre servicios, registrar spans y leer la cascada de una traza para encontrar el salto lento.",
+          "Comparar publicaciones big bang, graduales, blue-green y canario, y liberar funcionalidades poco a poco con banderas estables y un interruptor de apagado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The test harness, middleware and health checks from Building for Production",
+          "Versioning, OpenAPI and error formats from API Design and Evolution",
+          "Closures, Map and async/await in JavaScript"
+        ],
+        "es": [
+          "El arnés de pruebas, el middleware y los chequeos de salud de Preparar para producción",
+          "Versionado, OpenAPI y formatos de error de Diseño y evolución de APIs",
+          "Closures, Map y async/await en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Inject dependencies so units can be tested with fakes for storage and stubs for time, randomness and network; isolate every test so order never matters.",
+          "Contract tests let consumers state the minimal shape they rely on and let providers verify it in their own build before deploying.",
+          "Logs are structured JSON with levels, context and a request id, with secrets redacted; metrics are low-cardinality counters and histograms read through percentiles.",
+          "A trace id propagated in the traceparent header ties spans from every service into one waterfall that shows where the time went.",
+          "Release gradually and reversibly: canaries with automatic comparison, blue-green switches and feature flags decouple deploying from releasing."
+        ],
+        "es": [
+          "Inyecta las dependencias para probar las unidades con fakes para el almacenamiento y stubs para el tiempo, el azar y la red; aísla cada prueba para que el orden nunca importe.",
+          "Las pruebas de contrato permiten que los consumidores declaren la forma mínima de la que dependen y que los proveedores la verifiquen en su propia compilación antes de desplegar.",
+          "Los registros son JSON estructurado con niveles, contexto y un id de petición, con los secretos ocultos; las métricas son contadores e histogramas de baja cardinalidad leídos con percentiles.",
+          "Un id de traza propagado en el encabezado traceparent une los spans de todos los servicios en una cascada que muestra en qué se fue el tiempo.",
+          "Publica de forma gradual y reversible: los canarios con comparación automática, los cambios blue-green y las banderas de funcionalidad separan desplegar de liberar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Tests that share a database or global state, so they pass or fail depending on the order they run in.",
+          "Logging passwords, tokens or full request bodies, or putting user ids in metric labels and exploding cardinality.",
+          "Watching average latency instead of p95/p99, so the slow tail that users feel never triggers an alert.",
+          "Releasing to everyone at once with no automatic comparison or quick rollback, and leaving old feature flags in the code."
+        ],
+        "es": [
+          "Pruebas que comparten una base de datos o un estado global, de modo que pasan o fallan según el orden en que se ejecutan.",
+          "Registrar contraseñas, tokens o cuerpos completos de las peticiones, o poner ids de usuario en las etiquetas de las métricas y disparar la cardinalidad.",
+          "Vigilar la latencia promedio en vez de p95/p99, de modo que la cola lenta que sienten los usuarios nunca dispara una alerta.",
+          "Publicar para todos a la vez sin comparación automática ni reversión rápida, y dejar banderas viejas en el código."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tests example, add a unit test proving that an email in a different case (`ANA@x.test`) is treated as a duplicate, and decide whether it belongs in the unit or the integration tests.",
+          "Core: add a third interaction to the contract example for `POST /orders` returning 201 with a `Location` header, and make the provider verifier check headers too.",
+          "Core: extend the logging example with a `sampleRate` so only 10% of `info` lines are kept (deterministically, by hashing the request id), while every `warn` and `error` line is kept.",
+          "Core: capstone: add `DELETE /bookmarks/:id` to the main example with an ownership check (404 for another user's bookmark), a unit test, an integration test and a metric label that uses the route template.",
+          "Stretch: instrument a small Express app with OpenTelemetry's Node SDK and auto-instrumentations, run Jaeger with Docker, and find one request's trace in the Jaeger UI."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de pruebas, agrega una prueba unitaria que demuestre que un correo con otras mayúsculas (`ANA@x.test`) se trata como duplicado, y decide si va en las pruebas unitarias o en las de integración.",
+          "Núcleo: agrega una tercera interacción al ejemplo de contratos para `POST /orders` que devuelva 201 con un encabezado `Location`, y haz que el verificador del proveedor revise también los encabezados.",
+          "Núcleo: extiende el ejemplo de registros con un `sampleRate` para conservar solo el 10% de las líneas `info` (de forma determinista, con el hash del id de petición), mientras se conservan todas las líneas `warn` y `error`.",
+          "Núcleo: proyecto final: agrega `DELETE /bookmarks/:id` al ejemplo principal con verificación de dueño (404 para el marcador de otro usuario), una prueba unitaria, una de integración y una etiqueta de métrica que use la plantilla de la ruta.",
+          "Extensión: instrumenta una pequeña app de Express con el SDK de Node de OpenTelemetry y sus autoinstrumentaciones, ejecuta Jaeger con Docker y encuentra la traza de una petición en la interfaz de Jaeger."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a fake, a stub and a spy? Give one example of each for a service that saves users, reads the time and sends email.",
+          "Why can contract tests catch a breaking change that both teams' own unit tests miss?",
+          "Average latency is 95 ms but p99 is 950 ms. What does that tell you, and which number should an alert use?",
+          "Explain how a canary release with automatic analysis limits the damage of a bad version, and why a feature flag needs a stable bucketing function."
+        ],
+        "es": [
+          "¿Qué diferencia hay entre un fake, un stub y un espía? Da un ejemplo de cada uno para un servicio que guarda usuarios, lee la hora y envía correos.",
+          "¿Por qué las pruebas de contrato pueden detectar un cambio que rompe y que las pruebas unitarias de ambos equipos no ven?",
+          "La latencia promedio es de 95 ms pero el p99 es de 950 ms. ¿Qué te dice eso y qué número debería usar una alerta?",
+          "Explica cómo una publicación canario con análisis automático limita el daño de una versión mala, y por qué una bandera de funcionalidad necesita una función de asignación estable."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Unit and Integration Tests",
+            "es": "Pruebas unitarias y de integración"
+          },
+          "definition": {
+            "en": "Unit tests check one piece of logic in isolation, replacing its dependencies with test doubles (fakes, stubs, spies, mocks). Integration tests run several real layers together, such as router, service and database, to catch wiring and contract bugs.",
+            "es": "Las pruebas unitarias revisan una pieza de lógica aislada, reemplazando sus dependencias por dobles de prueba (fakes, stubs, espías, mocks). Las pruebas de integración ejecutan varias capas reales juntas, como enrutador, servicio y base de datos, para atrapar errores de conexión y de contrato."
+          }
+        },
+        {
+          "term": {
+            "en": "Contract Tests",
+            "es": "Pruebas de contrato"
+          },
+          "definition": {
+            "en": "Consumer-driven contract tests record the requests a consumer makes and the minimal response shape it relies on, using matchers; the provider replays them against its real code in its own build, and tools like Pact decide whether a version can be deployed.",
+            "es": "Las pruebas de contrato guiadas por el consumidor registran las peticiones que hace un consumidor y la forma mínima de respuesta de la que depende, usando comparadores; el proveedor las reproduce contra su código real en su propia compilación, y herramientas como Pact deciden si una versión se puede desplegar."
+          }
+        },
+        {
+          "term": {
+            "en": "Structured Logs and Metrics",
+            "es": "Registros estructurados y métricas"
+          },
+          "definition": {
+            "en": "Structured logs are machine-readable events (usually JSON lines) with a level, message and context such as a request id, with secrets redacted. Metrics are numeric time series such as counters, gauges and histograms, summarised with rates and percentiles.",
+            "es": "Los registros estructurados son eventos legibles por máquinas (normalmente líneas JSON) con un nivel, un mensaje y contexto como el id de petición, con los secretos ocultos. Las métricas son series temporales numéricas como contadores, medidores e histogramas, resumidas con tasas y percentiles."
+          }
+        },
+        {
+          "term": {
+            "en": "Distributed Tracing",
+            "es": "Trazado distribuido"
+          },
+          "definition": {
+            "en": "Recording a request as a trace of timed, nested spans across every service it touches, linked by a trace id propagated in headers such as W3C traceparent. Tools such as OpenTelemetry create and export spans; the waterfall view shows where time is spent.",
+            "es": "Registrar una petición como una traza de spans anidados y medidos en cada servicio que toca, enlazados por un id de traza propagado en encabezados como traceparent de W3C. Herramientas como OpenTelemetry crean y exportan los spans; la vista de cascada muestra en qué se gasta el tiempo."
+          }
+        },
+        {
+          "term": {
+            "en": "Deployment Strategies",
+            "es": "Estrategias de despliegue"
+          },
+          "definition": {
+            "en": "Ways to move users to a new version: big bang, rolling instance by instance, blue-green with an instant switch, and canary with a growing share of traffic and automatic comparison. Feature flags release features to chosen users independently of deploys.",
+            "es": "Formas de llevar a los usuarios a una versión nueva: big bang, gradual instancia por instancia, blue-green con un cambio instantáneo, y canario con una parte creciente del tráfico y comparación automática. Las banderas de funcionalidad liberan funciones a usuarios elegidos con independencia de los despliegues."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Martin Fowler: The Practical Test Pyramid",
+            "es": "Martin Fowler: La pirámide de pruebas práctica"
+          },
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        },
+        {
+          "label": {
+            "en": "Pact docs: Introduction to contract testing",
+            "es": "Documentación de Pact: Introducción a las pruebas de contrato"
+          },
+          "url": "https://docs.pact.io/"
+        },
+        {
+          "label": {
+            "en": "OpenTelemetry: Observability primer",
+            "es": "OpenTelemetry: Introducción a la observabilidad"
+          },
+          "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+        },
+        {
+          "label": {
+            "en": "W3C Trace Context recommendation",
+            "es": "Recomendación Trace Context de W3C"
+          },
+          "url": "https://www.w3.org/TR/trace-context/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A test replaces the email service with an object that records every `send` call so the test can check them afterwards. What kind of test double is it?",
+            "es": "Una prueba reemplaza el servicio de correo con un objeto que registra cada llamada a `send` para revisarlas después. ¿Qué tipo de doble de prueba es?"
+          },
+          "options": {
+            "en": [
+              "A fake",
+              "A stub",
+              "A spy",
+              "A fixture"
+            ],
+            "es": [
+              "Un fake",
+              "Un stub",
+              "Un espía",
+              "Un fixture"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A spy records its interactions for later assertions. A stub only returns canned answers, and a fake is a working simplified implementation.",
+            "es": "Un espía registra sus interacciones para afirmaciones posteriores. Un stub solo devuelve respuestas fijas, y un fake es una implementación simplificada que funciona."
+          }
+        },
+        {
+          "question": {
+            "en": "An integration test passes alone but fails when the whole suite runs. What is the most likely cause?",
+            "es": "Una prueba de integración pasa sola pero falla cuando corre toda la suite. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "The test runner is too slow",
+              "Tests share state such as a database or global variable, so the result depends on order",
+              "JavaScript runs tests in random order on purpose",
+              "The code under test has a syntax error"
+            ],
+            "es": [
+              "El ejecutor de pruebas es demasiado lento",
+              "Las pruebas comparten estado, como una base de datos o una variable global, así que el resultado depende del orden",
+              "JavaScript ejecuta las pruebas en orden aleatorio a propósito",
+              "El código bajo prueba tiene un error de sintaxis"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shared state lets earlier tests change what later ones see. A fresh database or app per test (beforeEach) makes tests independent.",
+            "es": "El estado compartido permite que las pruebas anteriores cambien lo que ven las siguientes. Una base o una app nueva por prueba (beforeEach) las vuelve independientes."
+          }
+        },
+        {
+          "question": {
+            "en": "In consumer-driven contract testing, who writes the contract and where is it verified?",
+            "es": "En las pruebas de contrato guiadas por el consumidor, ¿quién escribe el contrato y dónde se verifica?"
+          },
+          "options": {
+            "en": [
+              "The provider writes it and verifies it in the consumer's build",
+              "The consumer writes it and the provider verifies it against its real code in its own build",
+              "A QA team writes it and runs it only in production",
+              "It is generated from the database schema"
+            ],
+            "es": [
+              "El proveedor lo escribe y lo verifica en la compilación del consumidor",
+              "El consumidor lo escribe y el proveedor lo verifica contra su código real en su propia compilación",
+              "Un equipo de QA lo escribe y lo ejecuta solo en producción",
+              "Se genera a partir del esquema de la base de datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The consumer states what it needs; the provider proves it still delivers that before deploying.",
+            "es": "El consumidor declara lo que necesita; el proveedor demuestra que todavía lo cumple antes de desplegar."
+          }
+        },
+        {
+          "question": {
+            "en": "Which log line is the most useful in production?",
+            "es": "¿Qué línea de registro es la más útil en producción?"
+          },
+          "options": {
+            "en": [
+              "`Something went wrong!!!`",
+              "`{\"level\":\"error\",\"msg\":\"payment failed\",\"requestId\":\"req-8f2c\",\"orderId\":41,\"provider\":\"bank\"}`",
+              "`ERROR: payment failed for card 4111 1111 1111 1111`",
+              "`console.log(err)` with the whole request object"
+            ],
+            "es": [
+              "`Something went wrong!!!`",
+              "`{\"level\":\"error\",\"msg\":\"payment failed\",\"requestId\":\"req-8f2c\",\"orderId\":41,\"provider\":\"bank\"}`",
+              "`ERROR: payment failed for card 4111 1111 1111 1111`",
+              "`console.log(err)` con todo el objeto de la petición"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Structured fields can be searched and grouped, and the request id links it to the rest of the request. Card numbers and full request objects leak sensitive data.",
+            "es": "Los campos estructurados se pueden buscar y agrupar, y el id de petición la enlaza con el resto de la petición. Los números de tarjeta y los objetos completos de la petición filtran datos sensibles."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is adding a `userId` label to a request counter a bad idea?",
+            "es": "¿Por qué es mala idea agregar una etiqueta `userId` a un contador de peticiones?"
+          },
+          "options": {
+            "en": [
+              "Labels cannot contain numbers",
+              "Each distinct label value creates a new time series, so cardinality explodes with the number of users",
+              "Counters only accept one label",
+              "It makes the counter go down"
+            ],
+            "es": [
+              "Las etiquetas no pueden contener números",
+              "Cada valor distinto de etiqueta crea una serie temporal nueva, así que la cardinalidad explota con la cantidad de usuarios",
+              "Los contadores solo aceptan una etiqueta",
+              "Hace que el contador disminuya"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Metric systems store one series per label combination. Per-user details belong in logs and traces.",
+            "es": "Los sistemas de métricas guardan una serie por combinación de etiquetas. Los detalles por usuario van en los registros y las trazas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the W3C `traceparent` header carry between services?",
+            "es": "¿Qué lleva el encabezado `traceparent` de W3C entre servicios?"
+          },
+          "options": {
+            "en": [
+              "The user's session token",
+              "The trace id, the caller's span id and sampling flags",
+              "The full list of spans recorded so far",
+              "The response time of the previous service"
+            ],
+            "es": [
+              "El token de sesión del usuario",
+              "El id de traza, el id del span de quien llama y las banderas de muestreo",
+              "La lista completa de spans registrados hasta ahora",
+              "El tiempo de respuesta del servicio anterior"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Format `00-<trace id>-<parent span id>-<flags>`. Spans themselves are exported separately to the tracing backend.",
+            "es": "Formato `00-<id de traza>-<id del span padre>-<banderas>`. Los spans se exportan por separado al sistema de trazas."
+          }
+        },
+        {
+          "question": {
+            "en": "What distinguishes a canary release from a blue-green release?",
+            "es": "¿Qué distingue una publicación canario de una blue-green?"
+          },
+          "options": {
+            "en": [
+              "Canary needs two full environments; blue-green does not",
+              "Canary shifts a growing share of real traffic and compares versions; blue-green switches all traffic at once after testing the idle environment",
+              "Blue-green cannot be rolled back",
+              "Canary releases skip automated tests"
+            ],
+            "es": [
+              "El canario necesita dos entornos completos; blue-green no",
+              "El canario mueve una parte creciente del tráfico real y compara versiones; blue-green cambia todo el tráfico de una vez tras probar el entorno inactivo",
+              "Blue-green no se puede revertir",
+              "Las publicaciones canario se saltan las pruebas automáticas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Blue-green flips the router in one step (and back for rollback). A canary exposes a small fraction of users first and decides from live metrics.",
+            "es": "Blue-green cambia el enrutador en un paso (y de vuelta para revertir). Un canario expone primero a una pequeña fracción de usuarios y decide con métricas en vivo."
+          }
+        },
+        {
+          "question": {
+            "en": "A feature flag is at 20% and you raise it to 50%. With a stable hash of flag and user id, what happens to users who already had the feature?",
+            "es": "Una bandera de funcionalidad está al 20% y la subes al 50%. Con un hash estable de bandera e id de usuario, ¿qué pasa con los usuarios que ya tenían la funcionalidad?"
+          },
+          "options": {
+            "en": [
+              "They keep it, because their bucket below 20 is also below 50",
+              "About half of them lose it",
+              "All users are re-shuffled randomly",
+              "They must log in again to receive it"
+            ],
+            "es": [
+              "La conservan, porque su cubeta menor que 20 también es menor que 50",
+              "Cerca de la mitad la pierde",
+              "Todos los usuarios se reordenan al azar",
+              "Deben volver a iniciar sesión para recibirla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each user's bucket never changes, so raising the threshold only adds users. That consistency is the reason to hash instead of using Math.random().",
+            "es": "La cubeta de cada usuario nunca cambia, así que subir el umbral solo agrega usuarios. Esa consistencia es la razón para usar un hash en vez de Math.random()."
           }
         }
       ]

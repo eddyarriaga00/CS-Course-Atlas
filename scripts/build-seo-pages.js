@@ -333,7 +333,7 @@ const ROUTE_PAGES = [
         route: '/backend',
         filename: 'backend.html',
         title: 'Backend & APIs | CS Course Atlas',
-        description: 'Learn how backends work in runnable JavaScript: HTTP requests, methods, status codes and headers, REST routes with validation and pagination, repositories and SQL, password hashing, sessions and JWT, authorization, middleware, rate limiting, caching, API tests and deployment.',
+        description: 'Learn how backends work in runnable JavaScript: HTTP, REST routes with validation and pagination, repositories and SQL, password hashing, sessions and JWT, authorization, middleware, rate limiting, caching, testing and deployment, plus migrations, transactions, N+1 queries, connection pools, Redis, queues, idempotency, API versioning, OpenAPI, GraphQL, webhooks, observability and canary releases.',
         heading: 'Backend & APIs',
         lead: 'The server side of an app, from HTTP to production.',
         moduleCategory: 'backend'
