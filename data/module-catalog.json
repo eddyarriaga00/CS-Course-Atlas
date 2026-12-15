@@ -457,6 +457,10 @@
   "nlp-classic",
   "nlp-embeddings",
   "nlp-llms",
+  "nlp-tokenization-morphology",
+  "nlp-sequence-labeling",
+  "nlp-parsing-semantics",
+  "nlp-generation-evaluation",
   "cv-images",
   "cv-features",
   "cv-deep",
@@ -849,6 +853,10 @@
   "nlp-classic": "nlp",
   "nlp-embeddings": "nlp",
   "nlp-llms": "nlp",
+  "nlp-tokenization-morphology": "nlp",
+  "nlp-sequence-labeling": "nlp",
+  "nlp-parsing-semantics": "nlp",
+  "nlp-generation-evaluation": "nlp",
   "cv-images": "computer-vision",
   "cv-features": "computer-vision",
   "cv-deep": "computer-vision",
@@ -7660,6 +7668,74 @@
    "es": {
     "title": "Modelos de lenguaje grandes en la práctica",
     "description": "Cómo usar los modelos de lenguaje grandes bien y con honestidad, con cada mecanismo modelado en Python pequeño y verificable: estrategias de decodificación (voraz, búsqueda en haz, temperatura, muestreo top-k y de núcleo) sobre una distribución de juguete fija, prompting y aprendizaje en contexto con sus sesgos y su calibración, generación aumentada con recuperación con fragmentación, BM25 y citas, evaluación de texto generado (coincidencia exacta, F1 por tokens, BLEU y ROUGE y sus límites, acuerdo entre humanos, advertencias sobre usar un LLM como juez) y alineamiento, seguridad y limitaciones (ajuste por instrucciones, modelos de recompensa y RLHF, alucinaciones, brechas entre idiomas)."
+   }
+  },
+  {
+   "id": "nlp-tokenization-morphology",
+   "title": "Subword Tokenizers and Morphology",
+   "description": "How modern tokenizers are really built and where they fail, all from scratch in standard-library Python: WordPiece training by likelihood gain and greedy longest-match encoding, unigram language-model tokenizers fitted with EM, pruned by likelihood loss and sampled for subword regularisation, complete byte-level BPE pipelines with pre-tokenisation, special tokens and lossless decoding, finite-state style morphology with orthographic rules for analysis and generation, and multilingual issues: token cost across languages, segmenting text without spaces and language-specific casing.",
+   "difficulty": "advanced",
+   "topics": [
+    "WordPiece Training and Encoding",
+    "Unigram Language Model Tokenization",
+    "Byte-Level Tokenizer Pipelines",
+    "Computational Morphology",
+    "Multilingual Tokenization and Segmentation"
+   ],
+   "es": {
+    "title": "Tokenizadores de subpalabras y morfología",
+    "description": "Cómo se construyen de verdad los tokenizadores modernos y dónde fallan, todo desde cero en Python con la biblioteca estándar: entrenamiento de WordPiece por ganancia de verosimilitud y codificación voraz por la coincidencia más larga, tokenizadores de modelo de lenguaje unigrama ajustados con EM, podados por pérdida de verosimilitud y muestreados para la regularización de subpalabras, canalizaciones completas de BPE a nivel de bytes con pretokenización, tokens especiales y decodificación sin pérdida, morfología al estilo de estados finitos con reglas ortográficas para análisis y generación, y los problemas multilingües: el costo en tokens entre idiomas, segmentar texto sin espacios y las mayúsculas que dependen del idioma."
+   }
+  },
+  {
+   "id": "nlp-sequence-labeling",
+   "title": "Sequence Labeling in Depth",
+   "description": "Beyond the HMM tagger of Classic NLP, the structured models behind taggers and entity recognisers, all built from scratch in standard-library Python: the forward-backward algorithm with tag posteriors and Baum-Welch training from untagged text, feature-based maximum-entropy Markov models and their greedy decoding, linear-chain CRFs with the partition function, marginals and gradient training, the averaged structured perceptron, and tagging schemes (BIO, BIOES), constrained decoding, subword alignment and strict per-type span evaluation with error analysis.",
+   "difficulty": "advanced",
+   "topics": [
+    "Forward-Backward and Posterior Decoding",
+    "Feature-Based Taggers and MEMMs",
+    "Linear-Chain CRFs",
+    "Structured Perceptron Training",
+    "Tagging Schemes and Span Evaluation"
+   ],
+   "es": {
+    "title": "Etiquetado de secuencias a fondo",
+    "description": "Más allá del etiquetador HMM de PLN clásico, los modelos estructurados detrás de los etiquetadores y los reconocedores de entidades, todos construidos desde cero en Python con la biblioteca estándar: el algoritmo forward-backward con probabilidades a posteriori de las etiquetas y el entrenamiento de Baum-Welch con texto sin etiquetar, los modelos de Markov de máxima entropía basados en rasgos y su decodificación voraz, los CRF de cadena lineal con la función de partición, las marginales y el entrenamiento por gradiente, el perceptrón estructurado promediado, y los esquemas de etiquetado (BIO, BIOES), la decodificación con restricciones, la alineación con subpalabras y la evaluación estricta por segmentos y por tipo con análisis de errores."
+   }
+  },
+  {
+   "id": "nlp-parsing-semantics",
+   "title": "Parsing and Meaning",
+   "description": "From word sequences to structure and meaning, every algorithm written from scratch in standard-library Python: context-free grammars, binarisation and the CKY chart parser with parse counting, PCFGs estimated from a treebank with probabilistic CKY, inside probabilities and the PP-attachment problem, arc-standard transition-based dependency parsing with a static oracle, projectivity and UAS/LAS, semantic role labelling and word sense disambiguation with simplified Lesk, and coreference resolution with agreement rules scored by MUC and B-cubed, ending in a who-did-what-to-whom question-answering pipeline.",
+   "difficulty": "advanced",
+   "topics": [
+    "Context-Free Grammars and CKY",
+    "Probabilistic Parsing with PCFGs",
+    "Transition-Based Dependency Parsing",
+    "Semantic Roles and Word Senses",
+    "Coreference Resolution"
+   ],
+   "es": {
+    "title": "Análisis sintáctico y significado",
+    "description": "De secuencias de palabras a estructura y significado, con cada algoritmo escrito desde cero en Python con la biblioteca estándar: gramáticas libres de contexto, binarización y el analizador de tabla CKY con conteo de análisis, PCFG estimadas a partir de un banco de árboles con CKY probabilístico, probabilidades internas y el problema de adjunción de sintagmas preposicionales, análisis de dependencias por transiciones con el sistema arc-standard y un oráculo estático, proyectividad y UAS/LAS, etiquetado de roles semánticos y desambiguación del sentido de las palabras con Lesk simplificado, y resolución de correferencia con reglas de concordancia evaluada con MUC y B-cubed, para terminar en una canalización de preguntas y respuestas de quién hizo qué a quién."
+   }
+  },
+  {
+   "id": "nlp-generation-evaluation",
+   "title": "Generation, Translation and Evaluation",
+   "description": "The second half of building with language models, measured honestly in standard-library Python: decoding in depth (the length bias of beam search and length normalisation, repetition loops, n-gram blocking and penalties, and speculative decoding that provably samples from the target model), machine translation with IBM Model 1 word alignment, corpus BLEU and chrF, extractive summarisation with TextRank and MMR scored by ROUGE with a faithfulness check, retrieval-augmented generation pipelines with hybrid BM25 and dense retrieval fused by RRF, recall@k and MRR, context packing and citation support, and evaluation pitfalls (paired bootstrap, metric correlation, contamination, judge position bias), ending in a capstone question-answering system.",
+   "difficulty": "advanced",
+   "topics": [
+    "Decoding in Depth",
+    "Machine Translation and Word Alignment",
+    "Summarization and ROUGE",
+    "Retrieval-Augmented Generation Pipelines",
+    "Evaluation Pitfalls"
+   ],
+   "es": {
+    "title": "Generación, traducción y evaluación",
+    "description": "La segunda mitad de construir con modelos de lenguaje, medida con honestidad en Python con la biblioteca estándar: decodificación a fondo (el sesgo de longitud de la búsqueda en haz y la normalización por longitud, los bucles de repetición, el bloqueo de n-gramas y las penalizaciones, y la decodificación especulativa que muestrea exactamente del modelo objetivo), traducción automática con alineamiento de palabras del modelo IBM 1, BLEU de corpus y chrF, resumen extractivo con TextRank y MMR evaluado con ROUGE y una verificación de fidelidad, canalizaciones de generación aumentada con recuperación con BM25 y recuperación densa híbridas fusionadas con RRF, recall@k y MRR, empaquetado del contexto y respaldo de las citas, y trampas de evaluación (bootstrap pareado, correlación de métricas, contaminación, sesgo de posición del juez), para terminar en un sistema de preguntas y respuestas como proyecto final."
    }
   },
   {

@@ -15511,10 +15511,10 @@
      "channel": "AI Coffee Break with Letitia"
     },
     "Prompting and In-Context Learning": {
-     "id": "zjkBMFhNj_g",
+     "id": "JSBjj09xJeM",
      "type": "video",
-     "title": "[1hr Talk] Intro to Large Language Models",
-     "channel": "Andrej Karpathy"
+     "title": "Few-shot Prompting (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
     },
     "Retrieval-Augmented Generation": {
      "id": "T-D1OfcDW1M",
@@ -15533,6 +15533,142 @@
      "type": "video",
      "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!",
      "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "nlp-tokenization-morphology": {
+   "topics": {
+    "WordPiece Training and Encoding": {
+     "id": "qpv6ms_t_1A",
+     "type": "video",
+     "title": "WordPiece Tokenization",
+     "channel": "Hugging Face"
+    },
+    "Unigram Language Model Tokenization": {
+     "id": "TGZfZVuF9Yc",
+     "type": "video",
+     "title": "Unigram Tokenization",
+     "channel": "Hugging Face"
+    },
+    "Byte-Level Tokenizer Pipelines": {
+     "id": "SQ3fZ1sAqXI",
+     "type": "video",
+     "title": "Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 1: Overview and Tokenization",
+     "channel": "Stanford Online"
+    },
+    "Computational Morphology": {
+     "id": "ZH9CRdGyzuo",
+     "type": "video",
+     "title": "Finite State Morphology: Introduction to Two-Level Morphology",
+     "channel": "Computational Linguistics @ Illinois"
+    },
+    "Multilingual Tokenization and Segmentation": {
+     "id": "vwOmkARMYu0",
+     "type": "video",
+     "title": "Tokenization: Why AI Costs 10x More in Some Languages",
+     "channel": "Ebenezer Don"
+    }
+   }
+  },
+  "nlp-sequence-labeling": {
+   "topics": {
+    "Forward-Backward and Posterior Decoding": {
+     "id": "aF2LYdSzys0",
+     "type": "video",
+     "title": "Forward-Backward Algorithm (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Feature-Based Taggers and MEMMs": {
+     "id": "OpJRWZWxrYc",
+     "type": "video",
+     "title": "Features For NER (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Linear-Chain CRFs": {
+     "id": "8AnHsHhiJ4U",
+     "type": "video",
+     "title": "Conditional Random Fields (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Structured Perceptron Training": {
+     "id": "XQo6ataVS-A",
+     "type": "video",
+     "title": "Structured Perceptron",
+     "channel": "Jordan Boyd-Graber"
+    },
+    "Tagging Schemes and Span Evaluation": {
+     "id": "yQZ0mDW-U3g",
+     "type": "video",
+     "title": "Sequence Labeling (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    }
+   }
+  },
+  "nlp-parsing-semantics": {
+   "topics": {
+    "Context-Free Grammars and CKY": {
+     "id": "17re2zDBuOM",
+     "type": "video",
+     "title": "CKY Algorithm",
+     "channel": "Natalie Parde"
+    },
+    "Probabilistic Parsing with PCFGs": {
+     "id": "q3dLP9YQLPA",
+     "type": "video",
+     "title": "Probabilistic Context Free Grammars (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Transition-Based Dependency Parsing": {
+     "id": "ypoaw7lJ6Rk",
+     "type": "video",
+     "title": "Transition Based Dependency Parsing (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Semantic Roles and Word Senses": {
+     "id": "jb55DnSV1rk",
+     "type": "video",
+     "title": "Semantic Role Labeling",
+     "channel": "Natalie Parde"
+    },
+    "Coreference Resolution": {
+     "id": "inK8XSKYy_o",
+     "type": "video",
+     "title": "Overview of Coreference Resolution",
+     "channel": "Natalie Parde"
+    }
+   }
+  },
+  "nlp-generation-evaluation": {
+   "topics": {
+    "Decoding in Depth": {
+     "id": "l8gWQlrVOKQ",
+     "type": "video",
+     "title": "How LLMs Get Faster Without Changing Their Outputs | Speculative Decoding",
+     "channel": "Jia-Bin Huang"
+    },
+    "Machine Translation and Word Alignment": {
+     "id": "mbtk3VCG_2A",
+     "type": "video",
+     "title": "MT: IBM Models (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Summarization and ROUGE": {
+     "id": "QWt2E3m00kA",
+     "type": "video",
+     "title": "Extractive Summarization (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
+    },
+    "Retrieval-Augmented Generation Pipelines": {
+     "id": "r0Dciuq0knU",
+     "type": "video",
+     "title": "Top 3 RAG Retrieval Strategies: Sparse, Dense, & Hybrid Explained",
+     "channel": "IBM Technology"
+    },
+    "Evaluation Pitfalls": {
+     "id": "ImW4vJ5XZQc",
+     "type": "video",
+     "title": "LM Evaluation (Natural Language Processing at UT Austin)",
+     "channel": "Greg Durrett"
     }
    }
   },

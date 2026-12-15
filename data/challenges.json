@@ -74347,6 +74347,76 @@
      "2"
     ]
    ]
+  },
+  {
+   "id": "nlp-interp-trigram",
+   "title": {
+    "en": "Interpolated trigram probability",
+    "es": "Probabilidad de trigramas interpolada"
+   },
+   "prompt": {
+    "en": "Write `interp_prob(tokens, u, v, w, lambdas)` for a training list of tokens. With MLE estimates P1(w) = count(w) / N, P2(w | v) = count(v w) / count of bigrams starting with v, and P3(w | u v) = count(u v w) / count of trigrams starting with u v (use 0 for an estimate whose context never occurs), return l3 * P3 + l2 * P2 + l1 * P1 where `lambdas = (l1, l2, l3)`, rounded to 4 decimals.",
+    "es": "Escribe `interp_prob(tokens, u, v, w, lambdas)` para una lista de tokens de entrenamiento. Con las estimaciones MLE P1(w) = conteo(w) / N, P2(w | v) = conteo(v w) / número de bigramas que empiezan con v, y P3(w | u v) = conteo(u v w) / número de trigramas que empiezan con u v (usa 0 para una estimación cuyo contexto nunca aparece), devuelve l3 * P3 + l2 * P2 + l1 * P1 donde `lambdas = (l1, l2, l3)`, redondeado a 4 decimales."
+   },
+   "starter": "def interp_prob(tokens, u, v, w, lambdas):\n    # TODO: only the trigram estimate is used\n    tri = [tuple(tokens[i:i + 3]) for i in range(len(tokens) - 2)]\n    ctx = sum(1 for t in tri if t[:2] == (u, v))\n    return round(sum(1 for t in tri if t == (u, v, w)) / ctx, 4) if ctx else 0.0\n",
+   "solution": "def interp_prob(tokens, u, v, w, lambdas):\n    l1, l2, l3 = lambdas\n    n = len(tokens)\n    p1 = tokens.count(w) / n\n    bi = [tuple(tokens[i:i + 2]) for i in range(n - 1)]\n    tri = [tuple(tokens[i:i + 3]) for i in range(n - 2)]\n    c2 = sum(1 for b in bi if b[0] == v)\n    p2 = sum(1 for b in bi if b == (v, w)) / c2 if c2 else 0.0\n    c3 = sum(1 for t in tri if t[:2] == (u, v))\n    p3 = sum(1 for t in tri if t == (u, v, w)) / c3 if c3 else 0.0\n    return round(l3 * p3 + l2 * p2 + l1 * p1, 4)\n",
+   "hint": {
+    "en": "Build the lists of bigrams and trigrams with slices, count the context and the full n-gram for each order, and guard every division against an unseen context.",
+    "es": "Construye las listas de bigramas y trigramas con rebanadas, cuenta el contexto y el n-grama completo para cada orden, y protege cada división contra un contexto no visto."
+   },
+   "tests": [
+    [
+     "interp_prob('the cat sat on the mat the cat ran'.split(), 'the', 'cat', 'sat', (0.2, 0.3, 0.5))",
+     "0.4222"
+    ],
+    [
+     "interp_prob('a b a b a c'.split(), 'b', 'a', 'c', (0.1, 0.3, 0.6))",
+     "0.4167"
+    ],
+    [
+     "interp_prob('a b c'.split(), 'x', 'y', 'c', (0.5, 0.25, 0.25))",
+     "0.1667"
+    ],
+    [
+     "interp_prob('a a a'.split(), 'a', 'a', 'a', (0.2, 0.3, 0.5))",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-continuation-prob",
+   "title": {
+    "en": "Kneser-Ney continuation probability",
+    "es": "Probabilidad de continuación de Kneser-Ney"
+   },
+   "prompt": {
+    "en": "Write `continuation_prob(tokens, w)`: the number of DISTINCT words that appear immediately before `w` in `tokens`, divided by the number of distinct bigram types in `tokens`. Round to 4 decimals. This is the backoff distribution of Kneser-Ney smoothing.",
+    "es": "Escribe `continuation_prob(tokens, w)`: el número de palabras DISTINTAS que aparecen justo antes de `w` en `tokens`, dividido por el número de tipos de bigramas distintos en `tokens`. Redondea a 4 decimales. Esta es la distribución de respaldo del suavizado de Kneser-Ney."
+   },
+   "starter": "def continuation_prob(tokens, w):\n    # TODO: this is the plain unigram frequency, not the continuation count\n    return round(tokens.count(w) / len(tokens), 4)\n",
+   "solution": "def continuation_prob(tokens, w):\n    bigrams = set(zip(tokens, tokens[1:]))\n    left = {a for a, b in bigrams if b == w}\n    return round(len(left) / len(bigrams), 4) if bigrams else 0.0\n",
+   "hint": {
+    "en": "Make a set of bigram tuples with `zip(tokens, tokens[1:])`; the numerator is the size of the set of left words whose bigram ends in `w`.",
+    "es": "Haz un conjunto de tuplas de bigramas con `zip(tokens, tokens[1:])`; el numerador es el tamaño del conjunto de palabras izquierdas cuyo bigrama termina en `w`."
+   },
+   "tests": [
+    [
+     "continuation_prob('new york new york new york in the city'.split(), 'york')",
+     "0.2"
+    ],
+    [
+     "continuation_prob('a cat a dog the cat my cat'.split(), 'cat')",
+     "0.4286"
+    ],
+    [
+     "continuation_prob('x y'.split(), 'x')",
+     "0.0"
+    ],
+    [
+     "continuation_prob('a b a b'.split(), 'b')",
+     "0.5"
+    ]
+   ]
   }
  ],
  "nlp-classic": [
@@ -74505,6 +74575,76 @@
      "[(0, 3, 'DATE')]"
     ]
    ]
+  },
+  {
+   "id": "nlp-macro-f1",
+   "title": {
+    "en": "Macro-averaged F1",
+    "es": "F1 macropromediado"
+   },
+   "prompt": {
+    "en": "Write `macro_f1(gold, pred)` for two equal-length lists of class labels. For every class that appears in either list compute F1 = 2tp / (2tp + fp + fn) (0.0 when tp is 0), and return the unweighted mean over classes, rounded to 3 decimals.",
+    "es": "Escribe `macro_f1(gold, pred)` para dos listas de etiquetas de clase de igual longitud. Para cada clase que aparezca en alguna de las listas calcula F1 = 2tp / (2tp + fp + fn) (0.0 cuando tp es 0) y devuelve el promedio sin ponderar sobre las clases, redondeado a 3 decimales."
+   },
+   "starter": "def macro_f1(gold, pred):\n    # TODO: this is accuracy (micro), not macro F1\n    return round(sum(g == p for g, p in zip(gold, pred)) / len(gold), 3)\n",
+   "solution": "def macro_f1(gold, pred):\n    classes = sorted(set(gold) | set(pred))\n    f1s = []\n    for c in classes:\n        tp = sum(g == c and p == c for g, p in zip(gold, pred))\n        fp = sum(g != c and p == c for g, p in zip(gold, pred))\n        fn = sum(g == c and p != c for g, p in zip(gold, pred))\n        f1s.append(2 * tp / (2 * tp + fp + fn) if tp else 0.0)\n    return round(sum(f1s) / len(f1s), 3)\n",
+   "hint": {
+    "en": "Loop over the sorted set of classes; for each one count tp, fp and fn with `zip`, compute its F1, then average the list of F1 values.",
+    "es": "Recorre el conjunto ordenado de clases; para cada una cuenta tp, fp y fn con `zip`, calcula su F1 y luego promedia la lista de valores F1."
+   },
+   "tests": [
+    [
+     "macro_f1(['a', 'a', 'b'], ['a', 'a', 'b'])",
+     "1.0"
+    ],
+    [
+     "macro_f1(['n'] * 9 + ['u'], ['n'] * 10)",
+     "0.474"
+    ],
+    [
+     "macro_f1(['x', 'y', 'z', 'x'], ['x', 'z', 'z', 'y'])",
+     "0.444"
+    ],
+    [
+     "macro_f1(['a', 'b'], ['b', 'a'])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-mark-negation",
+   "title": {
+    "en": "Negation marking",
+    "es": "Marcado de negación"
+   },
+   "prompt": {
+    "en": "Write `mark_negation(tokens)`. After a negation word ('not', 'no', 'never' or any token ending in \"n't\"), prefix 'NOT_' to every following token until a punctuation token ('.', ',', '!', '?' or ';'), which ends the negated scope. The negation word and punctuation stay unchanged. Return the new list.",
+    "es": "Escribe `mark_negation(tokens)`. Después de una palabra de negación ('not', 'no', 'never' o cualquier token que termine en \"n't\"), antepón 'NOT_' a cada token siguiente hasta un token de puntuación ('.', ',', '!', '?' o ';'), que termina el alcance negado. La palabra de negación y la puntuación quedan sin cambios. Devuelve la lista nueva."
+   },
+   "starter": "def mark_negation(tokens):\n    # TODO: only the single next word is marked\n    out = []\n    for i, t in enumerate(tokens):\n        if i > 0 and tokens[i - 1] in ('not', 'no', 'never'):\n            out.append('NOT_' + t)\n        else:\n            out.append(t)\n    return out\n",
+   "solution": "def mark_negation(tokens):\n    out, negated = [], False\n    for t in tokens:\n        if t in ('.', ',', '!', '?', ';'):\n            negated = False\n            out.append(t)\n        elif negated:\n            out.append('NOT_' + t)\n        else:\n            out.append(t)\n            if t in ('not', 'no', 'never') or t.endswith(\"n't\"):\n                negated = True\n    return out\n",
+   "hint": {
+    "en": "Keep a boolean flag. Punctuation switches it off; a negation word (output unchanged) switches it on; while it is on, every other token gets the prefix.",
+    "es": "Lleva una bandera booleana. La puntuación la apaga; una palabra de negación (que se copia sin cambios) la enciende; mientras está encendida, cada otro token recibe el prefijo."
+   },
+   "tests": [
+    [
+     "mark_negation(['not', 'good', 'at', 'all', '.', 'fun'])",
+     "['not', 'NOT_good', 'NOT_at', 'NOT_all', '.', 'fun']"
+    ],
+    [
+     "mark_negation(['i', \"didn't\", 'like', 'it', ',', 'sadly'])",
+     "['i', \"didn't\", 'NOT_like', 'NOT_it', ',', 'sadly']"
+    ],
+    [
+     "mark_negation(['great', 'movie'])",
+     "['great', 'movie']"
+    ],
+    [
+     "mark_negation(['never', 'again', '!', 'no', 'way'])",
+     "['never', 'NOT_again', '!', 'no', 'NOT_way']"
+    ]
+   ]
   }
  ],
  "nlp-embeddings": [
@@ -74649,6 +74789,76 @@
     [
      "round(sgns_loss([0.5, -0.5, 1.0], [0.2, 0.1, 0.9], []), 4)",
      "0.327"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-attention-weights",
+   "title": {
+    "en": "Scaled dot-product attention weights",
+    "es": "Pesos de atención de producto punto escalado"
+   },
+   "prompt": {
+    "en": "Write `attention_weights(query, keys)` where `query` is a list of d numbers and `keys` a list of such lists. Compute each score as dot(query, key) / sqrt(d), apply a numerically stable softmax (subtract the maximum first) and return the weights rounded to 3 decimals.",
+    "es": "Escribe `attention_weights(query, keys)` donde `query` es una lista de d números y `keys` una lista de listas así. Calcula cada puntaje como dot(query, key) / sqrt(d), aplica un softmax numéricamente estable (resta primero el máximo) y devuelve los pesos redondeados a 3 decimales."
+   },
+   "starter": "import math\n\ndef attention_weights(query, keys):\n    # TODO: missing the sqrt(d) scaling and the softmax\n    scores = [sum(q * k for q, k in zip(query, key)) for key in keys]\n    total = sum(scores)\n    return [round(s / total, 3) for s in scores]\n",
+   "solution": "import math\n\ndef attention_weights(query, keys):\n    d = len(query)\n    scores = [sum(q * k for q, k in zip(query, key)) / math.sqrt(d) for key in keys]\n    m = max(scores)\n    exps = [math.exp(s - m) for s in scores]\n    z = sum(exps)\n    return [round(e / z, 3) for e in exps]\n",
+   "hint": {
+    "en": "Compute the scaled scores, subtract their maximum, exponentiate, and divide by the sum. Subtracting the maximum does not change the result but avoids overflow.",
+    "es": "Calcula los puntajes escalados, réstales su máximo, aplica la exponencial y divide por la suma. Restar el máximo no cambia el resultado pero evita desbordamientos."
+   },
+   "tests": [
+    [
+     "attention_weights([1.0, 0.0], [[1.0, 0.0], [0.0, 1.0]])",
+     "[0.67, 0.33]"
+    ],
+    [
+     "attention_weights([2.0, 2.0], [[1.0, 1.0], [1.0, 1.0], [0.0, 0.0]])",
+     "[0.486, 0.486, 0.029]"
+    ],
+    [
+     "attention_weights([0.0, 0.0, 0.0, 0.0], [[1, 2, 3, 4], [5, 6, 7, 8]])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "attention_weights([100.0, 0.0], [[100.0, 0.0], [0.0, 100.0]])",
+     "[1.0, 0.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-neutralise",
+   "title": {
+    "en": "Neutralise a bias direction",
+    "es": "Neutralizar una dirección de sesgo"
+   },
+   "prompt": {
+    "en": "Write `neutralise(v, g)` that removes from vector `v` its component along the direction `g`: normalise g to unit length, then return v - (v . g_hat) g_hat, with each component rounded to 4 decimals. This is the 'neutralise' step of hard debiasing.",
+    "es": "Escribe `neutralise(v, g)` que quite al vector `v` su componente en la dirección `g`: normaliza g a longitud unitaria y devuelve v - (v . g_hat) g_hat, con cada componente redondeada a 4 decimales. Este es el paso de «neutralizar» del desesgo duro."
+   },
+   "starter": "def neutralise(v, g):\n    # TODO: g must be normalised, and the projection uses the dot product\n    return [round(a - b, 4) for a, b in zip(v, g)]\n",
+   "solution": "import math\n\ndef neutralise(v, g):\n    n = math.sqrt(sum(x * x for x in g))\n    gh = [x / n for x in g]\n    proj = sum(a * b for a, b in zip(v, gh))\n    return [round(a - proj * b, 4) for a, b in zip(v, gh)]\n",
+   "hint": {
+    "en": "Divide g by its length to get g_hat, compute the scalar projection p = v . g_hat, and subtract p * g_hat component by component.",
+    "es": "Divide g por su longitud para obtener g_hat, calcula la proyección escalar p = v . g_hat y resta p * g_hat componente por componente."
+   },
+   "tests": [
+    [
+     "neutralise([3.0, 4.0], [1.0, 0.0])",
+     "[0.0, 4.0]"
+    ],
+    [
+     "neutralise([1.0, 1.0, 0.0], [0.0, 2.0, 0.0])",
+     "[1.0, 0.0, 0.0]"
+    ],
+    [
+     "neutralise([2.0, 0.0], [1.0, 1.0])",
+     "[1.0, -1.0]"
+    ],
+    [
+     "neutralise([0.5, -1.0, 2.0], [1.0, 2.0, 2.0])",
+     "[0.2222, -1.5556, 1.4444]"
     ]
    ]
   }
@@ -74807,6 +75017,980 @@
     [
      "round(token_f1('the the cat sat sat', 'a cat sat on a mat'), 4)",
      "0.5714"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-temperature",
+   "title": {
+    "en": "Apply a temperature",
+    "es": "Aplicar una temperatura"
+   },
+   "prompt": {
+    "en": "Write `with_temperature(probs, T)` where `probs` maps tokens to probabilities. Return the distribution obtained by sampling at temperature T: each probability raised to the power 1/T, renormalised to sum to 1, with values rounded to 4 decimals (keep the dict order). This equals softmax(log p / T).",
+    "es": "Escribe `with_temperature(probs, T)` donde `probs` asocia tokens con probabilidades. Devuelve la distribución que resulta de muestrear con temperatura T: cada probabilidad elevada a la potencia 1/T y renormalizada para que sume 1, con valores redondeados a 4 decimales (mantén el orden del diccionario). Esto equivale a softmax(log p / T)."
+   },
+   "starter": "def with_temperature(probs, T):\n    # TODO: dividing probabilities by T and renormalising does nothing\n    scaled = {t: p / T for t, p in probs.items()}\n    z = sum(scaled.values())\n    return {t: round(v / z, 4) for t, v in scaled.items()}\n",
+   "solution": "def with_temperature(probs, T):\n    scaled = {t: p ** (1.0 / T) for t, p in probs.items()}\n    z = sum(scaled.values())\n    return {t: round(v / z, 4) for t, v in scaled.items()}\n",
+   "hint": {
+    "en": "Raise every probability to `1 / T`, sum, and divide. T = 1 returns the same distribution; T < 1 sharpens it; T > 1 flattens it.",
+    "es": "Eleva cada probabilidad a `1 / T`, suma y divide. T = 1 devuelve la misma distribución; T < 1 la agudiza; T > 1 la aplana."
+   },
+   "tests": [
+    [
+     "with_temperature({'a': 0.5, 'b': 0.3, 'c': 0.2}, 1.0)",
+     "{'a': 0.5, 'b': 0.3, 'c': 0.2}"
+    ],
+    [
+     "with_temperature({'a': 0.5, 'b': 0.3, 'c': 0.2}, 0.5)",
+     "{'a': 0.6579, 'b': 0.2368, 'c': 0.1053}"
+    ],
+    [
+     "with_temperature({'a': 0.5, 'b': 0.3, 'c': 0.2}, 2.0)",
+     "{'a': 0.4154, 'b': 0.3218, 'c': 0.2628}"
+    ],
+    [
+     "with_temperature({'x': 0.9, 'y': 0.1}, 0.1)",
+     "{'x': 1.0, 'y': 0.0}"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-calibrate",
+   "title": {
+    "en": "Contextual calibration",
+    "es": "Calibración contextual"
+   },
+   "prompt": {
+    "en": "Write `calibrate(probs, content_free)` where both dicts map labels to probabilities: `probs` for a real input and `content_free` for a content-free input such as 'N/A'. Divide each label's probability by its content-free probability, renormalise to sum to 1, and return the dict with values rounded to 3 decimals (keep the order of `probs`).",
+    "es": "Escribe `calibrate(probs, content_free)` donde ambos diccionarios asocian etiquetas con probabilidades: `probs` para una entrada real y `content_free` para una entrada sin contenido como «N/A». Divide la probabilidad de cada etiqueta por su probabilidad sin contenido, renormaliza para que sumen 1 y devuelve el diccionario con valores redondeados a 3 decimales (mantén el orden de `probs`)."
+   },
+   "starter": "def calibrate(probs, content_free):\n    # TODO: subtracting the bias is not what contextual calibration does\n    out = {k: max(0.0, p - content_free[k]) for k, p in probs.items()}\n    z = sum(out.values()) or 1.0\n    return {k: round(v / z, 3) for k, v in out.items()}\n",
+   "solution": "def calibrate(probs, content_free):\n    out = {k: p / content_free[k] for k, p in probs.items()}\n    z = sum(out.values())\n    return {k: round(v / z, 3) for k, v in out.items()}\n",
+   "hint": {
+    "en": "This is a diagonal correction W = diag(1 / p_cf): divide label by label, then renormalise. A label the prompt already favours gets pulled down.",
+    "es": "Es una corrección diagonal W = diag(1 / p_cf): divide etiqueta por etiqueta y luego renormaliza. Una etiqueta que el prompt ya favorece queda rebajada."
+   },
+   "tests": [
+    [
+     "calibrate({'pos': 0.6, 'neg': 0.4}, {'pos': 0.7, 'neg': 0.3})",
+     "{'pos': 0.391, 'neg': 0.609}"
+    ],
+    [
+     "calibrate({'pos': 0.5, 'neg': 0.5}, {'pos': 0.5, 'neg': 0.5})",
+     "{'pos': 0.5, 'neg': 0.5}"
+    ],
+    [
+     "calibrate({'a': 0.2, 'b': 0.3, 'c': 0.5}, {'a': 0.2, 'b': 0.3, 'c': 0.5})",
+     "{'a': 0.333, 'b': 0.333, 'c': 0.333}"
+    ],
+    [
+     "calibrate({'yes': 0.8, 'no': 0.2}, {'yes': 0.9, 'no': 0.1})",
+     "{'yes': 0.308, 'no': 0.692}"
+    ]
+   ]
+  }
+ ],
+ "nlp-tokenization-morphology": [
+  {
+   "id": "nlp-wordpiece-pair",
+   "title": {
+    "en": "The next WordPiece merge",
+    "es": "La siguiente fusión de WordPiece"
+   },
+   "prompt": {
+    "en": "Write `best_pair(word_freq)` where `word_freq` maps words to counts. Split each word WordPiece-style (first character alone, every later character prefixed with `##`). Count pieces and adjacent pairs weighted by word frequency and return the pair `(a, b)` with the highest score `count(ab) / (count(a) * count(b))`. Break ties by choosing the smallest pair in normal tuple order.",
+    "es": "Escribe `best_pair(word_freq)` donde `word_freq` asocia palabras con conteos. Divide cada palabra al estilo WordPiece (el primer carácter solo y cada carácter posterior con el prefijo `##`). Cuenta piezas y pares vecinos ponderados por la frecuencia de la palabra y devuelve el par `(a, b)` con el mayor puntaje `count(ab) / (count(a) * count(b))`. Desempata eligiendo el par más pequeño en el orden normal de tuplas."
+   },
+   "starter": "from collections import Counter\n\ndef best_pair(word_freq):\n    # TODO: this is the BPE rule (raw frequency), not WordPiece's score\n    pairs = Counter()\n    for w, f in word_freq.items():\n        s = [w[0]] + ['##' + c for c in w[1:]]\n        for ab in zip(s, s[1:]):\n            pairs[ab] += f\n    return max(sorted(pairs), key=lambda ab: pairs[ab])\n",
+   "solution": "from collections import Counter\n\ndef best_pair(word_freq):\n    piece, pairs = Counter(), Counter()\n    for w, f in word_freq.items():\n        s = [w[0]] + ['##' + c for c in w[1:]]\n        for x in s:\n            piece[x] += f\n        for ab in zip(s, s[1:]):\n            pairs[ab] += f\n    return max(sorted(pairs), key=lambda ab: pairs[ab] / (piece[ab[0]] * piece[ab[1]]))\n",
+   "hint": {
+    "en": "Build two Counters in one pass: one for single pieces, one for adjacent pairs, both incremented by the word's frequency. Then take `max` over `sorted(pairs)` with the score as key; `max` keeps the first of equal scores, so sorting first gives the tie rule.",
+    "es": "Construye dos Counter en una sola pasada: uno para las piezas sueltas y otro para los pares vecinos, ambos incrementados con la frecuencia de la palabra. Luego toma `max` sobre `sorted(pairs)` con el puntaje como clave; `max` se queda con el primero de los puntajes iguales, así que ordenar antes da la regla de desempate."
+   },
+   "tests": [
+    [
+     "best_pair({'hug': 10, 'pug': 5, 'pun': 12, 'bun': 4, 'hugs': 5})",
+     "('##g', '##s')"
+    ],
+    [
+     "best_pair({'the': 8, 'then': 2, 'than': 3, 'hen': 4})",
+     "('##a', '##n')"
+    ],
+    [
+     "best_pair({'aa': 1})",
+     "('a', '##a')"
+    ],
+    [
+     "best_pair({'low': 5, 'lower': 2, 'newest': 6, 'widest': 3})",
+     "('##i', '##d')"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-unigram-split",
+   "title": {
+    "en": "Best unigram segmentation",
+    "es": "La mejor segmentación unigrama"
+   },
+   "prompt": {
+    "en": "Write `best_split(word, logp)` where `logp` maps vocabulary pieces to log probabilities. Return the list of pieces that covers `word` exactly and has the highest total log probability, or `None` if no segmentation exists. Use dynamic programming over end positions (Viterbi), not enumeration.",
+    "es": "Escribe `best_split(word, logp)` donde `logp` asocia piezas del vocabulario con logaritmos de probabilidad. Devuelve la lista de piezas que cubre `word` exactamente y tiene la mayor log-probabilidad total, o `None` si no existe ninguna segmentación. Usa programación dinámica sobre las posiciones finales (Viterbi), no enumeración."
+   },
+   "starter": "def best_split(word, logp):\n    # TODO: greedy longest match is not the most probable split\n    out, i = [], 0\n    while i < len(word):\n        j = max((j for j in range(i + 1, len(word) + 1) if word[i:j] in logp), default=None)\n        if j is None:\n            return None\n        out.append(word[i:j])\n        i = j\n    return out\n",
+   "solution": "import math\n\ndef best_split(word, logp):\n    n = len(word)\n    best = [(0.0, [])] + [(-math.inf, None)] * n\n    for j in range(1, n + 1):\n        for i in range(j):\n            piece = word[i:j]\n            if piece in logp and best[i][1] is not None:\n                score = best[i][0] + logp[piece]\n                if score > best[j][0]:\n                    best[j] = (score, best[i][1] + [piece])\n    return best[n][1]\n",
+   "hint": {
+    "en": "Keep `best[j]` = (best score, pieces) for the prefix `word[:j]`. For every end j try every start i: if `word[i:j]` is a piece and the prefix up to i is reachable, extend it. The answer is `best[len(word)]`.",
+    "es": "Guarda `best[j]` = (mejor puntaje, piezas) para el prefijo `word[:j]`. Para cada final j prueba cada inicio i: si `word[i:j]` es una pieza y el prefijo hasta i es alcanzable, extiéndelo. La respuesta es `best[len(word)]`."
+   },
+   "tests": [
+    [
+     "best_split('hugs', {'h': -5.0, 'u': -5.0, 'g': -5.0, 's': -3.0, 'hug': -2.0, 'hugs': -6.0})",
+     "['hug', 's']"
+    ],
+    [
+     "best_split('abc', {'ab': -1.0, 'c': -1.0, 'a': -0.5, 'bc': -0.4})",
+     "['a', 'bc']"
+    ],
+    [
+     "best_split('xyz', {'x': -1.0, 'y': -1.0})",
+     "None"
+    ],
+    [
+     "best_split('aaa', {'a': -1.0, 'aa': -1.5})",
+     "['a', 'aa']"
+    ],
+    [
+     "best_split('', {'a': -1.0})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-bpe-rank-encode",
+   "title": {
+    "en": "Encode by merge rank",
+    "es": "Codificar por rango de fusión"
+   },
+   "prompt": {
+    "en": "Write `bpe_encode(word, merges)` where `merges` is the list of learned pairs in training order. Start from the characters of `word` and repeatedly merge the adjacent pair with the LOWEST rank (earliest in `merges`) among the pairs present; if that pair occurs several times, merge its leftmost occurrence. Stop when no pair is in `merges` and return the list of pieces.",
+    "es": "Escribe `bpe_encode(word, merges)` donde `merges` es la lista de pares aprendidos en orden de entrenamiento. Parte de los caracteres de `word` y fusiona una y otra vez el par vecino con el MENOR rango (el que aparece antes en `merges`) entre los pares presentes; si ese par aparece varias veces, fusiona la aparición de más a la izquierda. Para cuando ningún par esté en `merges` y devuelve la lista de piezas."
+   },
+   "starter": "def bpe_encode(word, merges):\n    # TODO: greedy left-to-right merging ignores the merge order\n    s = list(word)\n    i = 0\n    while i + 1 < len(s):\n        if (s[i], s[i + 1]) in merges:\n            s[i:i + 2] = [s[i] + s[i + 1]]\n        else:\n            i += 1\n    return s\n",
+   "solution": "def bpe_encode(word, merges):\n    rank = {pair: r for r, pair in enumerate(merges)}\n    s = list(word)\n    while len(s) > 1:\n        cands = [(rank[(a, b)], k) for k, (a, b) in enumerate(zip(s, s[1:])) if (a, b) in rank]\n        if not cands:\n            break\n        _, k = min(cands)\n        s[k:k + 2] = [s[k] + s[k + 1]]\n    return s\n",
+   "hint": {
+    "en": "Turn the list into a dict pair -> rank. In each round, collect (rank, position) for every adjacent pair that has a rank and take the minimum: that tuple order gives the lowest rank first and then the leftmost position.",
+    "es": "Convierte la lista en un diccionario par -> rango. En cada ronda, junta (rango, posición) de cada par vecino que tenga rango y toma el mínimo: ese orden de tupla da primero el rango más bajo y luego la posición más a la izquierda."
+   },
+   "tests": [
+    [
+     "bpe_encode('ther', [('t', 'h'), ('e', 'r'), ('th', 'e')])",
+     "['th', 'er']"
+    ],
+    [
+     "bpe_encode('lowest', [('e', 's'), ('es', 't'), ('l', 'o'), ('lo', 'w')])",
+     "['low', 'est']"
+    ],
+    [
+     "bpe_encode('aaaa', [('a', 'a'), ('aa', 'aa')])",
+     "['aaaa']"
+    ],
+    [
+     "bpe_encode('abc', [('b', 'c'), ('a', 'b')])",
+     "['a', 'bc']"
+    ],
+    [
+     "bpe_encode('xyz', [('a', 'b')])",
+     "['x', 'y', 'z']"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-byte-fallback",
+   "title": {
+    "en": "Byte fallback for unknown characters",
+    "es": "Respaldo en bytes para caracteres desconocidos"
+   },
+   "prompt": {
+    "en": "Write `encode_fallback(word, vocab)` that segments `word` with greedy longest-match-first using the set `vocab` of strings. When no vocabulary piece starts at the current position, emit that ONE character as its UTF-8 bytes, each written as `'<0xHH>'` with two upper-case hex digits, and continue after it. Return the list of tokens.",
+    "es": "Escribe `encode_fallback(word, vocab)` que segmente `word` con la coincidencia más larga primero usando el conjunto `vocab` de cadenas. Cuando ninguna pieza del vocabulario empiece en la posición actual, emite ese ÚNICO carácter como sus bytes UTF-8, cada uno escrito como `'<0xHH>'` con dos dígitos hexadecimales en mayúscula, y continúa después de él. Devuelve la lista de tokens."
+   },
+   "starter": "def encode_fallback(word, vocab):\n    # TODO: unknown characters must become byte tokens, not '[UNK]'\n    out, i = [], 0\n    while i < len(word):\n        for j in range(len(word), i, -1):\n            if word[i:j] in vocab:\n                out.append(word[i:j]); i = j; break\n        else:\n            out.append('[UNK]'); i += 1\n    return out\n",
+   "solution": "def encode_fallback(word, vocab):\n    out, i = [], 0\n    while i < len(word):\n        for j in range(len(word), i, -1):\n            if word[i:j] in vocab:\n                out.append(word[i:j])\n                i = j\n                break\n        else:\n            out += ['<0x%02X>' % b for b in word[i].encode('utf-8')]\n            i += 1\n    return out\n",
+   "hint": {
+    "en": "Use `for ... else`: the `else` branch runs when no piece matched. There, encode just `word[i]` with `.encode('utf-8')` and format each byte with `'<0x%02X>' % b`.",
+    "es": "Usa `for ... else`: la rama `else` se ejecuta cuando ninguna pieza coincidió. Ahí codifica solo `word[i]` con `.encode('utf-8')` y da formato a cada byte con `'<0x%02X>' % b`."
+   },
+   "tests": [
+    [
+     "encode_fallback('año', {'a', 'o', 'an'})",
+     "['a', '<0xC3>', '<0xB1>', 'o']"
+    ],
+    [
+     "encode_fallback('hello', {'he', 'hell', 'o', 'l'})",
+     "['hell', 'o']"
+    ],
+    [
+     "encode_fallback('猫s', {'s'})",
+     "['<0xE7>', '<0x8C>', '<0xAB>', 's']"
+    ],
+    [
+     "encode_fallback('', {'a'})",
+     "[]"
+    ],
+    [
+     "encode_fallback('Zz', {'z'})",
+     "['<0x5A>', 'z']"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-max-match",
+   "title": {
+    "en": "Maximum matching segmentation",
+    "es": "Segmentación por coincidencia máxima"
+   },
+   "prompt": {
+    "en": "Write `max_match(text, words)` for text without spaces and a set of dictionary `words`. From the left, take the longest dictionary word that starts at the current position; if none does, take a single character. Return the list of segments. (This is the greedy baseline whose failures the unigram segmenter fixes.)",
+    "es": "Escribe `max_match(text, words)` para texto sin espacios y un conjunto `words` de palabras del diccionario. Desde la izquierda, toma la palabra del diccionario más larga que empiece en la posición actual; si no hay ninguna, toma un solo carácter. Devuelve la lista de segmentos. (Esta es la línea base voraz cuyos fallos arregla el segmentador unigrama.)"
+   },
+   "starter": "def max_match(text, words):\n    # TODO: this takes the SHORTEST match, not the longest\n    out, i = [], 0\n    while i < len(text):\n        j = i + 1\n        while j <= len(text) and text[i:j] not in words:\n            j += 1\n        if j > len(text):\n            j = i + 1\n        out.append(text[i:j])\n        i = j\n    return out\n",
+   "solution": "def max_match(text, words):\n    out, i = [], 0\n    while i < len(text):\n        for j in range(len(text), i, -1):\n            if text[i:j] in words:\n                break\n        else:\n            j = i + 1\n        out.append(text[i:j])\n        i = j\n    return out\n",
+   "hint": {
+    "en": "Loop j from `len(text)` down to `i + 1` and stop at the first `text[i:j]` in the dictionary. If the loop finishes without a match, fall back to `j = i + 1`.",
+    "es": "Recorre j desde `len(text)` hasta `i + 1` y detente en el primer `text[i:j]` que esté en el diccionario. Si el ciclo termina sin coincidencia, usa `j = i + 1`."
+   },
+   "tests": [
+    [
+     "max_match('thetabledownthere', {'the', 'table', 'theta', 'bled', 'down', 'own', 'there', 'here'})",
+     "['theta', 'bled', 'own', 'there']"
+    ],
+    [
+     "max_match('研究生命起源', {'研究', '研究生', '生命', '起源'})",
+     "['研究生', '命', '起源']"
+    ],
+    [
+     "max_match('abc', set())",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "max_match('icecream', {'ice', 'cream', 'icecream'})",
+     "['icecream']"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-plural",
+   "title": {
+    "en": "English plurals with spelling rules",
+    "es": "Plurales en inglés con reglas ortográficas"
+   },
+   "prompt": {
+    "en": "Write `plural(noun)` using these rules in order: if the noun is in `IRREGULAR`, return its listed plural; if it ends in s, x, z, ch or sh, add 'es'; if it ends in 'y' after a consonant (not a, e, i, o, u), replace the y with 'ies'; otherwise add 's'. `IRREGULAR` is already defined in the starter.",
+    "es": "Escribe `plural(noun)` usando estas reglas en orden: si el sustantivo está en `IRREGULAR`, devuelve su plural listado; si termina en s, x, z, ch o sh, agrega 'es'; si termina en 'y' después de una consonante (no a, e, i, o, u), reemplaza la y por 'ies'; si no, agrega 's'. `IRREGULAR` ya está definido en el código inicial."
+   },
+   "starter": "IRREGULAR = {'child': 'children', 'mouse': 'mice', 'person': 'people', 'foot': 'feet'}\n\ndef plural(noun):\n    # TODO: only the default rule is implemented\n    return noun + 's'\n",
+   "solution": "IRREGULAR = {'child': 'children', 'mouse': 'mice', 'person': 'people', 'foot': 'feet'}\n\ndef plural(noun):\n    if noun in IRREGULAR:\n        return IRREGULAR[noun]\n    if noun.endswith(('s', 'x', 'z', 'ch', 'sh')):\n        return noun + 'es'\n    if len(noun) >= 2 and noun[-1] == 'y' and noun[-2] not in 'aeiou':\n        return noun[:-1] + 'ies'\n    return noun + 's'\n",
+   "hint": {
+    "en": "Check the rules in the given order with `str.endswith`, which accepts a tuple of suffixes. For the y rule, look at `noun[-2]` to see whether it is a vowel.",
+    "es": "Revisa las reglas en el orden dado con `str.endswith`, que acepta una tupla de sufijos. Para la regla de la y, mira `noun[-2]` para saber si es vocal."
+   },
+   "tests": [
+    [
+     "plural('fox')",
+     "'foxes'"
+    ],
+    [
+     "plural('city')",
+     "'cities'"
+    ],
+    [
+     "plural('day')",
+     "'days'"
+    ],
+    [
+     "plural('church')",
+     "'churches'"
+    ],
+    [
+     "plural('child')",
+     "'children'"
+    ],
+    [
+     "plural('cat')",
+     "'cats'"
+    ],
+    [
+     "plural('bus')",
+     "'buses'"
+    ]
+   ]
+  }
+ ],
+ "nlp-sequence-labeling": [
+  {
+   "id": "nlp-forward-prob",
+   "title": {
+    "en": "Sentence probability with the forward algorithm",
+    "es": "Probabilidad de una oración con el algoritmo forward"
+   },
+   "prompt": {
+    "en": "Write `forward_prob(obs, states, start, trans, emit)` returning P(obs) under an HMM, summed over all state sequences with the forward algorithm. `start[s]` is P(s first), `trans[a][b]` is P(b | a) and `emit[s][o]` is P(o | s) (missing observations have probability 0, use `.get(o, 0.0)`).",
+    "es": "Escribe `forward_prob(obs, states, start, trans, emit)` que devuelva P(obs) bajo un HMM, sumada sobre todas las secuencias de estados con el algoritmo forward. `start[s]` es P(s primero), `trans[a][b]` es P(b | a) y `emit[s][o]` es P(o | s) (las observaciones que faltan tienen probabilidad 0, usa `.get(o, 0.0)`)."
+   },
+   "starter": "def forward_prob(obs, states, start, trans, emit):\n    # TODO: this is Viterbi (max), not the forward algorithm (sum)\n    alpha = {s: start[s] * emit[s].get(obs[0], 0.0) for s in states}\n    for o in obs[1:]:\n        alpha = {t: max(alpha[s] * trans[s][t] for s in states) * emit[t].get(o, 0.0) for t in states}\n    return max(alpha.values())\n",
+   "solution": "def forward_prob(obs, states, start, trans, emit):\n    alpha = {s: start[s] * emit[s].get(obs[0], 0.0) for s in states}\n    for o in obs[1:]:\n        alpha = {t: sum(alpha[s] * trans[s][t] for s in states) * emit[t].get(o, 0.0) for t in states}\n    return sum(alpha.values())\n",
+   "hint": {
+    "en": "Start with alpha[s] = start[s] * emit[s][first]. For each later observation, alpha[t] = (sum over s of alpha[s] * trans[s][t]) * emit[t][o]. The answer is the sum of the last alpha.",
+    "es": "Empieza con alpha[s] = start[s] * emit[s][primera]. Para cada observación posterior, alpha[t] = (suma sobre s de alpha[s] * trans[s][t]) * emit[t][o]. La respuesta es la suma del último alpha."
+   },
+   "tests": [
+    [
+     "round(forward_prob(['H', 'H'], ['A', 'B'], {'A': 0.5, 'B': 0.5}, {'A': {'A': 0.9, 'B': 0.1}, 'B': {'A': 0.1, 'B': 0.9}}, {'A': {'H': 0.9, 'T': 0.1}, 'B': {'H': 0.2, 'T': 0.8}}), 6)",
+     "0.4005"
+    ],
+    [
+     "round(forward_prob(['x'], ['A', 'B'], {'A': 0.3, 'B': 0.7}, {'A': {'A': 1.0, 'B': 0.0}, 'B': {'A': 0.0, 'B': 1.0}}, {'A': {'x': 0.5}, 'B': {'x': 0.1}}), 6)",
+     "0.22"
+    ],
+    [
+     "round(forward_prob(['the', 'cat', 'can', 'fish'], ['DET', 'NOUN', 'VERB'], {'DET': 0.6, 'NOUN': 0.3, 'VERB': 0.1}, {'DET': {'DET': 0.05, 'NOUN': 0.9, 'VERB': 0.05}, 'NOUN': {'DET': 0.1, 'NOUN': 0.3, 'VERB': 0.6}, 'VERB': {'DET': 0.5, 'NOUN': 0.4, 'VERB': 0.1}}, {'DET': {'the': 0.7, 'a': 0.3}, 'NOUN': {'fish': 0.3, 'can': 0.1, 'cat': 0.4, 'swim': 0.2}, 'VERB': {'fish': 0.3, 'can': 0.4, 'swim': 0.3}}), 6)",
+     "0.006668"
+    ],
+    [
+     "forward_prob(['z'], ['A'], {'A': 1.0}, {'A': {'A': 1.0}}, {'A': {'x': 1.0}})",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-word-shape",
+   "title": {
+    "en": "Word shape features",
+    "es": "Rasgos de forma de palabra"
+   },
+   "prompt": {
+    "en": "Write `word_shape(w)` that maps every upper-case letter to 'X', every lower-case letter to 'x', every digit to 'd' and keeps any other character, then collapses each run of identical symbols into one. Examples: 'Lima' -> 'Xx', 'COVID-19' -> 'X-d', 'iPhone' -> 'xXx'.",
+    "es": "Escribe `word_shape(w)` que convierta cada letra mayúscula en 'X', cada minúscula en 'x', cada dígito en 'd' y conserve cualquier otro carácter, y luego comprima cada racha de símbolos idénticos en uno solo. Ejemplos: 'Lima' -> 'Xx', 'COVID-19' -> 'X-d', 'iPhone' -> 'xXx'."
+   },
+   "starter": "def word_shape(w):\n    # TODO: runs of the same symbol must be collapsed\n    return ''.join('X' if c.isupper() else 'x' if c.islower() else 'd' if c.isdigit() else c for c in w)\n",
+   "solution": "def word_shape(w):\n    out = []\n    for c in w:\n        s = 'X' if c.isupper() else 'x' if c.islower() else 'd' if c.isdigit() else c\n        if not out or out[-1] != s:\n            out.append(s)\n    return ''.join(out)\n",
+   "hint": {
+    "en": "Map each character to its symbol, and append it only if it differs from the last symbol you appended.",
+    "es": "Convierte cada carácter en su símbolo y agrégalo solo si es distinto del último símbolo que agregaste."
+   },
+   "tests": [
+    [
+     "word_shape('Lima')",
+     "'Xx'"
+    ],
+    [
+     "word_shape('COVID-19')",
+     "'X-d'"
+    ],
+    [
+     "word_shape('iPhone')",
+     "'xXx'"
+    ],
+    [
+     "word_shape('2019')",
+     "'d'"
+    ],
+    [
+     "word_shape('U.S.A.')",
+     "'X.X.X.'"
+    ],
+    [
+     "word_shape('')",
+     "''"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-crf-path-score",
+   "title": {
+    "en": "Score of a tag path in a CRF",
+    "es": "Puntaje de un camino de etiquetas en un CRF"
+   },
+   "prompt": {
+    "en": "Write `path_score(emissions, transitions, tags)`. `emissions[i]` maps each tag to its emission score at position i; `transitions` maps `(prev, tag)` pairs to scores, where the first tag's prev is `'<s>'` and after the last tag there is a transition to `'</s>'`. Missing transitions score 0. Return the total score of the sequence `tags`.",
+    "es": "Escribe `path_score(emissions, transitions, tags)`. `emissions[i]` asocia cada etiqueta con su puntaje de emisión en la posición i; `transitions` asocia pares `(prev, tag)` con puntajes, donde el prev de la primera etiqueta es `'<s>'` y después de la última etiqueta hay una transición a `'</s>'`. Las transiciones que faltan valen 0. Devuelve el puntaje total de la secuencia `tags`."
+   },
+   "starter": "def path_score(emissions, transitions, tags):\n    # TODO: transitions (including <s> and </s>) are missing\n    return sum(emissions[i][t] for i, t in enumerate(tags))\n",
+   "solution": "def path_score(emissions, transitions, tags):\n    total, prev = 0.0, '<s>'\n    for i, t in enumerate(tags):\n        total += transitions.get((prev, t), 0.0) + emissions[i][t]\n        prev = t\n    return total + transitions.get((prev, '</s>'), 0.0)\n",
+   "hint": {
+    "en": "Walk the tags keeping the previous one (starting from '<s>'); add the transition and emission at each step, then the final transition to '</s>'. Use `.get(pair, 0.0)` for missing pairs.",
+    "es": "Recorre las etiquetas guardando la anterior (empezando por '<s>'); suma la transición y la emisión en cada paso y luego la transición final a '</s>'. Usa `.get(par, 0.0)` para los pares que faltan."
+   },
+   "tests": [
+    [
+     "round(path_score([{'A': 1.0, 'B': 0.5}, {'A': 0.2, 'B': 2.0}], {('<s>', 'A'): 0.5, ('A', 'B'): 1.5, ('B', '</s>'): -0.5}, ['A', 'B']), 6)",
+     "4.5"
+    ],
+    [
+     "round(path_score([{'A': 1.0, 'B': 0.5}, {'A': 0.2, 'B': 2.0}], {('<s>', 'A'): 0.5, ('A', 'B'): 1.5, ('B', '</s>'): -0.5}, ['A', 'A']), 6)",
+     "1.7"
+    ],
+    [
+     "round(path_score([{'O': 0.0}], {}, ['O']), 6)",
+     "0.0"
+    ],
+    [
+     "round(path_score([{'B': 2.0, 'I': 1.0}, {'B': 0.0, 'I': 1.0}], {('<s>', 'I'): -10.0, ('B', 'I'): 2.0}, ['I', 'I']), 6)",
+     "-8.0"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-perceptron-update",
+   "title": {
+    "en": "A structured perceptron update",
+    "es": "Una actualización del perceptrón estructurado"
+   },
+   "prompt": {
+    "en": "Write `perceptron_update(weights, gold_feats, pred_feats)` where all three are dicts mapping features to numbers (the feature counts of the gold and predicted sequences). Return a NEW dict equal to weights + gold_feats - pred_feats, leaving out any feature whose resulting weight is exactly 0. Do not modify the input dict.",
+    "es": "Escribe `perceptron_update(weights, gold_feats, pred_feats)` donde los tres son diccionarios que asocian rasgos con números (los conteos de rasgos de las secuencias del oro y predicha). Devuelve un diccionario NUEVO igual a weights + gold_feats - pred_feats, omitiendo todo rasgo cuyo peso resultante sea exactamente 0. No modifiques el diccionario de entrada."
+   },
+   "starter": "def perceptron_update(weights, gold_feats, pred_feats):\n    # TODO: the predicted features must be subtracted, and zeros removed\n    out = dict(weights)\n    for f, v in gold_feats.items():\n        out[f] = out.get(f, 0) + v\n    return out\n",
+   "solution": "def perceptron_update(weights, gold_feats, pred_feats):\n    out = dict(weights)\n    for f, v in gold_feats.items():\n        out[f] = out.get(f, 0) + v\n    for f, v in pred_feats.items():\n        out[f] = out.get(f, 0) - v\n    return {f: v for f, v in out.items() if v != 0}\n",
+   "hint": {
+    "en": "Copy the weights with `dict(weights)`, add every gold count, subtract every predicted count, and finish with a dict comprehension that drops zeros.",
+    "es": "Copia los pesos con `dict(weights)`, suma cada conteo del oro, resta cada conteo predicho y termina con un diccionario por comprensión que quite los ceros."
+   },
+   "tests": [
+    [
+     "perceptron_update({}, {'w=the|DET': 1, 'prev=<s>|DET': 1}, {'w=the|NOUN': 1, 'prev=<s>|NOUN': 1})",
+     "{'w=the|DET': 1, 'prev=<s>|DET': 1, 'w=the|NOUN': -1, 'prev=<s>|NOUN': -1}"
+    ],
+    [
+     "perceptron_update({'a': 2}, {'a': 1, 'b': 1}, {'a': 1, 'b': 1})",
+     "{'a': 2}"
+    ],
+    [
+     "perceptron_update({'a': 1}, {}, {'a': 1})",
+     "{}"
+    ],
+    [
+     "(lambda w: (perceptron_update(w, {'x': 1}, {}), w))({'x': 1})",
+     "({'x': 2}, {'x': 1})"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-bio-to-bioes",
+   "title": {
+    "en": "Convert BIO to BIOES",
+    "es": "Convertir BIO en BIOES"
+   },
+   "prompt": {
+    "en": "Write `bio_to_bioes(tags)`. A B-X that is not followed by I-X becomes S-X; an I-X that is not followed by I-X becomes E-X; other B-, I- and O tags stay the same. Assume the input is valid BIO.",
+    "es": "Escribe `bio_to_bioes(tags)`. Una B-X que no va seguida de I-X se vuelve S-X; una I-X que no va seguida de I-X se vuelve E-X; las demás etiquetas B-, I- y O quedan igual. Supón que la entrada es BIO válida."
+   },
+   "starter": "def bio_to_bioes(tags):\n    # TODO: single-token entities and entity ends are not marked\n    return list(tags)\n",
+   "solution": "def bio_to_bioes(tags):\n    out = []\n    for i, t in enumerate(tags):\n        nxt = tags[i + 1] if i + 1 < len(tags) else 'O'\n        cont = t != 'O' and nxt == 'I-' + t[2:]\n        if t.startswith('B-'):\n            out.append(('B-' if cont else 'S-') + t[2:])\n        elif t.startswith('I-'):\n            out.append(('I-' if cont else 'E-') + t[2:])\n        else:\n            out.append(t)\n    return out\n",
+   "hint": {
+    "en": "Look one tag ahead (use 'O' after the end). The entity continues only if the next tag is exactly 'I-' plus the same type.",
+    "es": "Mira una etiqueta hacia adelante (usa 'O' después del final). La entidad continúa solo si la siguiente etiqueta es exactamente 'I-' más el mismo tipo."
+   },
+   "tests": [
+    [
+     "bio_to_bioes(['B-PER', 'I-PER', 'O', 'B-LOC'])",
+     "['B-PER', 'E-PER', 'O', 'S-LOC']"
+    ],
+    [
+     "bio_to_bioes(['B-LOC', 'I-LOC', 'I-LOC'])",
+     "['B-LOC', 'I-LOC', 'E-LOC']"
+    ],
+    [
+     "bio_to_bioes(['B-PER', 'B-PER'])",
+     "['S-PER', 'S-PER']"
+    ],
+    [
+     "bio_to_bioes(['O', 'O'])",
+     "['O', 'O']"
+    ],
+    [
+     "bio_to_bioes(['B-ORG', 'I-ORG', 'B-ORG'])",
+     "['B-ORG', 'E-ORG', 'S-ORG']"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-span-f1-typed",
+   "title": {
+    "en": "Strict span F1 per type",
+    "es": "F1 estricto por segmentos y por tipo"
+   },
+   "prompt": {
+    "en": "Write `f1_by_type(gold, pred)` where `gold` and `pred` are lists of `(start, end, type)` spans for the same text. For every type that appears in either list, compute strict-match F1 = 2tp / (2tp + fp + fn) (0.0 if there is no true positive) and return a dict type -> F1 rounded to 3 decimals.",
+    "es": "Escribe `f1_by_type(gold, pred)` donde `gold` y `pred` son listas de segmentos `(start, end, type)` del mismo texto. Para cada tipo que aparezca en alguna de las listas, calcula el F1 de coincidencia estricta = 2tp / (2tp + fp + fn) (0.0 si no hay ningún verdadero positivo) y devuelve un diccionario tipo -> F1 redondeado a 3 decimales."
+   },
+   "starter": "def f1_by_type(gold, pred):\n    # TODO: this ignores the type and gives one number for everything\n    g, p = set(gold), set(pred)\n    tp = len(g & p)\n    f1 = 2 * tp / (len(g) + len(p)) if tp else 0.0\n    return {'ALL': round(f1, 3)}\n",
+   "solution": "def f1_by_type(gold, pred):\n    out = {}\n    for typ in sorted({s[2] for s in gold} | {s[2] for s in pred}):\n        g = {s for s in gold if s[2] == typ}\n        p = {s for s in pred if s[2] == typ}\n        tp = len(g & p)\n        fp, fn = len(p - g), len(g - p)\n        out[typ] = round(2 * tp / (2 * tp + fp + fn), 3) if tp else 0.0\n    return out\n",
+   "hint": {
+    "en": "Collect the set of types, then for each one filter both lists to that type as sets: tp is the intersection, fp what is only predicted, fn what is only gold.",
+    "es": "Junta el conjunto de tipos y luego, para cada uno, filtra ambas listas a ese tipo como conjuntos: tp es la intersección, fp lo que solo está en la predicción y fn lo que solo está en el oro."
+   },
+   "tests": [
+    [
+     "f1_by_type([(0, 2, 'PER'), (5, 6, 'LOC')], [(0, 2, 'PER'), (5, 6, 'LOC')])",
+     "{'LOC': 1.0, 'PER': 1.0}"
+    ],
+    [
+     "f1_by_type([(0, 2, 'PER'), (5, 6, 'LOC')], [(0, 1, 'PER'), (5, 6, 'LOC')])",
+     "{'LOC': 1.0, 'PER': 0.0}"
+    ],
+    [
+     "f1_by_type([(0, 1, 'ORG'), (2, 3, 'PER'), (4, 5, 'PER')], [(0, 1, 'LOC'), (2, 3, 'PER')])",
+     "{'LOC': 0.0, 'ORG': 0.0, 'PER': 0.667}"
+    ],
+    [
+     "f1_by_type([], [])",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "nlp-parsing-semantics": [
+  {
+   "id": "nlp-cky-recognize",
+   "title": {
+    "en": "CKY recogniser",
+    "es": "Reconocedor CKY"
+   },
+   "prompt": {
+    "en": "Write `cky_recognize(words, lexicon, rules)`. `lexicon` maps each word to a list of pre-terminal symbols, `rules` is a list of binary rules `(A, B, C)` meaning A -> B C. Return True if the symbol 'S' can derive the whole list of words, using the CKY chart. Unknown words make the sentence ungrammatical.",
+    "es": "Escribe `cky_recognize(words, lexicon, rules)`. `lexicon` asocia cada palabra con una lista de símbolos preterminales y `rules` es una lista de reglas binarias `(A, B, C)` que significan A -> B C. Devuelve True si el símbolo 'S' puede derivar la lista completa de palabras, usando la tabla CKY. Las palabras desconocidas hacen que la oración no sea gramatical."
+   },
+   "starter": "def cky_recognize(words, lexicon, rules):\n    # TODO: this only checks that every word is known\n    return all(w in lexicon for w in words)\n",
+   "solution": "def cky_recognize(words, lexicon, rules):\n    n = len(words)\n    if n == 0:\n        return False\n    chart = {}\n    for i, w in enumerate(words):\n        chart[i, i + 1] = set(lexicon.get(w, []))\n    for span in range(2, n + 1):\n        for i in range(n - span + 1):\n            j = i + span\n            cell = set()\n            for k in range(i + 1, j):\n                for a, b, c in rules:\n                    if b in chart[i, k] and c in chart[k, j]:\n                        cell.add(a)\n            chart[i, j] = cell\n    return 'S' in chart[0, n]\n",
+   "hint": {
+    "en": "Use a dict `chart[(i, j)]` of sets. Fill length-1 spans from the lexicon, then spans of length 2, 3, ... n; for each split k add A whenever B is in the left cell and C in the right cell.",
+    "es": "Usa un diccionario `chart[(i, j)]` de conjuntos. Llena los segmentos de longitud 1 con el léxico y luego los de longitud 2, 3, ... n; para cada corte k agrega A cada vez que B esté en la celda izquierda y C en la derecha."
+   },
+   "tests": [
+    [
+     "cky_recognize('I saw the man'.split(), {'I': ['NP'], 'saw': ['V'], 'the': ['Det'], 'man': ['N']}, [('S', 'NP', 'VP'), ('VP', 'V', 'NP'), ('NP', 'Det', 'N')])",
+     "True"
+    ],
+    [
+     "cky_recognize('saw I the man'.split(), {'I': ['NP'], 'saw': ['V'], 'the': ['Det'], 'man': ['N']}, [('S', 'NP', 'VP'), ('VP', 'V', 'NP'), ('NP', 'Det', 'N')])",
+     "False"
+    ],
+    [
+     "cky_recognize('I saw the cat'.split(), {'I': ['NP'], 'saw': ['V'], 'the': ['Det'], 'man': ['N']}, [('S', 'NP', 'VP'), ('VP', 'V', 'NP'), ('NP', 'Det', 'N')])",
+     "False"
+    ],
+    [
+     "cky_recognize('a b a b'.split(), {'a': ['A'], 'b': ['B']}, [('S', 'A', 'X'), ('X', 'S', 'B'), ('S', 'A', 'B')])",
+     "False"
+    ],
+    [
+     "cky_recognize('a a b b'.split(), {'a': ['A'], 'b': ['B']}, [('S', 'A', 'X'), ('X', 'S', 'B'), ('S', 'A', 'B')])",
+     "True"
+    ],
+    [
+     "cky_recognize('a b b'.split(), {'a': ['A'], 'b': ['B']}, [('S', 'A', 'X'), ('X', 'S', 'B'), ('S', 'A', 'B')])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-tree-prob",
+   "title": {
+    "en": "Probability of a parse tree",
+    "es": "Probabilidad de un árbol de análisis"
+   },
+   "prompt": {
+    "en": "Trees are nested tuples: `(label, child, ...)` where a child is a tree or a word string, e.g. `('NP', ('Det', 'the'), ('N', 'man'))`. Write `tree_prob(tree, P)` where `P` maps `(lhs, rhs_tuple)` to a probability; the rhs of `('Det', 'the')` is `('the',)` and the rhs of the NP above is `('Det', 'N')`. Return the product of the probabilities of all rules used in the tree.",
+    "es": "Los árboles son tuplas anidadas: `(etiqueta, hijo, ...)` donde un hijo es un árbol o una cadena con una palabra, por ejemplo `('NP', ('Det', 'the'), ('N', 'man'))`. Escribe `tree_prob(tree, P)` donde `P` asocia `(lado_izq, tupla_lado_der)` con una probabilidad; el lado derecho de `('Det', 'the')` es `('the',)` y el del NP de arriba es `('Det', 'N')`. Devuelve el producto de las probabilidades de todas las reglas usadas en el árbol."
+   },
+   "starter": "def tree_prob(tree, P):\n    # TODO: only the top rule is counted\n    rhs = tuple(c if isinstance(c, str) else c[0] for c in tree[1:])\n    return P[(tree[0], rhs)]\n",
+   "solution": "def tree_prob(tree, P):\n    rhs = tuple(c if isinstance(c, str) else c[0] for c in tree[1:])\n    p = P[(tree[0], rhs)]\n    for c in tree[1:]:\n        if not isinstance(c, str):\n            p *= tree_prob(c, P)\n    return p\n",
+   "hint": {
+    "en": "Compute the rule at the root (labels of the children, or the word itself), then multiply by `tree_prob` of every child that is a tuple.",
+    "es": "Calcula la regla de la raíz (las etiquetas de los hijos, o la palabra misma) y multiplícala por `tree_prob` de cada hijo que sea una tupla."
+   },
+   "tests": [
+    [
+     "round(tree_prob(('NP', ('Det', 'the'), ('N', 'man')), {('NP', ('Det', 'N')): 0.6, ('Det', ('the',)): 0.5, ('N', ('man',)): 0.2}), 6)",
+     "0.06"
+    ],
+    [
+     "round(tree_prob(('S', ('NP', 'I'), ('VP', ('V', 'ran'))), {('S', ('NP', 'VP')): 1.0, ('NP', ('I',)): 0.1, ('VP', ('V',)): 0.3, ('V', ('ran',)): 0.5}), 6)",
+     "0.015"
+    ],
+    [
+     "tree_prob(('N', 'cat'), {('N', ('cat',)): 0.25})",
+     "0.25"
+    ],
+    [
+     "round(tree_prob(('S', ('NP', 'I'), ('VP', ('V', 'saw'), ('NP', ('Det', 'a'), ('N', 'dog')))), {('S', ('NP', 'VP')): 1.0, ('NP', ('I',)): 0.2, ('VP', ('V', 'NP')): 0.7, ('V', ('saw',)): 0.4, ('NP', ('Det', 'N')): 0.6, ('Det', ('a',)): 0.5, ('N', ('dog',)): 0.1}), 6)",
+     "0.00168"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-arc-standard",
+   "title": {
+    "en": "Run the arc-standard system",
+    "es": "Ejecutar el sistema arc-standard"
+   },
+   "prompt": {
+    "en": "Write `apply_transitions(n, actions)` for a sentence of words 1..n. Start with stack [0] (ROOT) and buffer [1, ..., n]. 'SHIFT' moves the first buffer word onto the stack; 'LEFT' makes the stack top the head of the word below it and removes that word; 'RIGHT' makes the word below the top the head of the top and removes the top. Return a dict mapping each dependent to its head.",
+    "es": "Escribe `apply_transitions(n, actions)` para una oración con las palabras 1..n. Empieza con la pila [0] (ROOT) y el búfer [1, ..., n]. 'SHIFT' pasa la primera palabra del búfer a la pila; 'LEFT' hace de la cima el núcleo de la palabra de abajo y quita esa palabra; 'RIGHT' hace de la palabra de abajo el núcleo de la cima y quita la cima. Devuelve un diccionario que asocie cada dependiente con su núcleo."
+   },
+   "starter": "def apply_transitions(n, actions):\n    # TODO: LEFT and RIGHT are swapped\n    stack, buf, heads = [0], list(range(1, n + 1)), {}\n    for a in actions:\n        if a == 'SHIFT':\n            stack.append(buf.pop(0))\n        elif a == 'RIGHT':\n            dep = stack.pop(-2)\n            heads[dep] = stack[-1]\n        else:\n            dep = stack.pop()\n            heads[dep] = stack[-1]\n    return heads\n",
+   "solution": "def apply_transitions(n, actions):\n    stack, buf, heads = [0], list(range(1, n + 1)), {}\n    for a in actions:\n        if a == 'SHIFT':\n            stack.append(buf.pop(0))\n        elif a == 'LEFT':\n            dep = stack.pop(-2)\n            heads[dep] = stack[-1]\n        else:\n            dep = stack.pop()\n            heads[dep] = stack[-1]\n    return heads\n",
+   "hint": {
+    "en": "LEFT removes the second element from the top (`stack.pop(-2)`) and its head is the new top; RIGHT removes the top (`stack.pop()`) and its head is the element now on top.",
+    "es": "LEFT quita el segundo elemento desde la cima (`stack.pop(-2)`) y su núcleo es la nueva cima; RIGHT quita la cima (`stack.pop()`) y su núcleo es el elemento que queda arriba."
+   },
+   "tests": [
+    [
+     "apply_transitions(2, ['SHIFT', 'SHIFT', 'LEFT', 'RIGHT'])",
+     "{1: 2, 2: 0}"
+    ],
+    [
+     "apply_transitions(3, ['SHIFT', 'SHIFT', 'LEFT', 'SHIFT', 'RIGHT', 'RIGHT'])",
+     "{1: 2, 3: 2, 2: 0}"
+    ],
+    [
+     "apply_transitions(1, ['SHIFT', 'RIGHT'])",
+     "{1: 0}"
+    ],
+    [
+     "apply_transitions(7, ['SHIFT', 'SHIFT', 'LEFT', 'SHIFT', 'SHIFT', 'LEFT', 'RIGHT', 'SHIFT', 'SHIFT', 'SHIFT', 'LEFT', 'LEFT', 'RIGHT', 'RIGHT'])",
+     "{1: 2, 3: 4, 4: 2, 6: 7, 5: 7, 7: 2, 2: 0}"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-attachment-scores",
+   "title": {
+    "en": "UAS and LAS",
+    "es": "UAS y LAS"
+   },
+   "prompt": {
+    "en": "Write `attachment_scores(gold, pred)` where both are lists with one `(head, relation)` pair per word. Return `(uas, las)` rounded to 3 decimals: UAS is the fraction of words with the correct head, LAS the fraction with both the correct head and the correct relation.",
+    "es": "Escribe `attachment_scores(gold, pred)` donde ambos son listas con un par `(head, relation)` por palabra. Devuelve `(uas, las)` redondeados a 3 decimales: UAS es la fracción de palabras con el núcleo correcto y LAS la fracción con el núcleo y la relación correctos."
+   },
+   "starter": "def attachment_scores(gold, pred):\n    # TODO: LAS must also require the right head\n    n = len(gold)\n    uas = sum(g[0] == p[0] for g, p in zip(gold, pred)) / n\n    las = sum(g[1] == p[1] for g, p in zip(gold, pred)) / n\n    return (round(uas, 3), round(las, 3))\n",
+   "solution": "def attachment_scores(gold, pred):\n    n = len(gold)\n    uas = sum(g[0] == p[0] for g, p in zip(gold, pred)) / n\n    las = sum(g == p for g, p in zip(gold, pred)) / n\n    return (round(uas, 3), round(las, 3))\n",
+   "hint": {
+    "en": "Count matches with `zip`. For LAS a word counts only if the whole pair (head, relation) is equal.",
+    "es": "Cuenta coincidencias con `zip`. Para LAS una palabra cuenta solo si todo el par (núcleo, relación) es igual."
+   },
+   "tests": [
+    [
+     "attachment_scores([(2, 'nsubj'), (0, 'root'), (2, 'obj')], [(2, 'nsubj'), (0, 'root'), (2, 'obj')])",
+     "(1.0, 1.0)"
+    ],
+    [
+     "attachment_scores([(2, 'nsubj'), (0, 'root'), (2, 'obj')], [(2, 'nsubj'), (0, 'root'), (2, 'iobj')])",
+     "(1.0, 0.667)"
+    ],
+    [
+     "attachment_scores([(2, 'nsubj'), (0, 'root'), (2, 'obj'), (3, 'det')], [(3, 'nsubj'), (0, 'root'), (2, 'obj'), (2, 'det')])",
+     "(0.5, 0.5)"
+    ],
+    [
+     "attachment_scores([(2, 'det'), (0, 'root')], [(0, 'det'), (2, 'root')])",
+     "(0.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-simplified-lesk",
+   "title": {
+    "en": "Simplified Lesk",
+    "es": "Lesk simplificado"
+   },
+   "prompt": {
+    "en": "Write `lesk(context, glosses, stop)`. `context` is a sentence, `glosses` maps sense names to gloss strings and `stop` is a set of stop words. Lowercase and split everything on whitespace, drop stop words, and return the sense whose gloss shares the most distinct words with the context. Break ties by the alphabetically smallest sense name.",
+    "es": "Escribe `lesk(context, glosses, stop)`. `context` es una oración, `glosses` asocia nombres de sentidos con cadenas de glosas y `stop` es un conjunto de palabras vacías. Pasa todo a minúsculas y sepáralo por espacios, quita las palabras vacías y devuelve el sentido cuya glosa comparte más palabras distintas con el contexto. Desempata con el nombre de sentido alfabéticamente menor."
+   },
+   "starter": "def lesk(context, glosses, stop):\n    # TODO: always returns the first sense\n    return sorted(glosses)[0]\n",
+   "solution": "def lesk(context, glosses, stop):\n    ctx = {w for w in context.lower().split() if w not in stop}\n    def overlap(sense):\n        return len(ctx & {w for w in glosses[sense].lower().split() if w not in stop})\n    return min(sorted(glosses), key=lambda s: -overlap(s))\n",
+   "hint": {
+    "en": "Build a set of context words without stop words, and for each sense the same set from its gloss. `min(sorted(glosses), key=lambda s: -overlap(s))` returns the largest overlap and, on ties, the first name in sorted order.",
+    "es": "Construye un conjunto de palabras del contexto sin palabras vacías y, para cada sentido, el mismo conjunto de su glosa. `min(sorted(glosses), key=lambda s: -overlap(s))` devuelve el mayor solapamiento y, en caso de empate, el primer nombre en orden."
+   },
+   "tests": [
+    [
+     "lesk('I deposited money at the bank', {'bank#river': 'land beside a river', 'bank#money': 'an institution that keeps money'}, {'a', 'an', 'the', 'at', 'that', 'i'})",
+     "'bank#money'"
+    ],
+    [
+     "lesk('we fished from the river bank', {'bank#river': 'land beside a river', 'bank#money': 'an institution that keeps money'}, {'a', 'an', 'the', 'at', 'that', 'we', 'from'})",
+     "'bank#river'"
+    ],
+    [
+     "lesk('the bank was closed', {'bank#river': 'land beside a river', 'bank#money': 'an institution that keeps money'}, {'a', 'the', 'was'})",
+     "'bank#money'"
+    ],
+    [
+     "lesk('the the the', {'s2': 'the end', 's1': 'the start'}, {'the'})",
+     "'s1'"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-b-cubed",
+   "title": {
+    "en": "B-cubed precision and recall",
+    "es": "Precisión y recall de B-cubed"
+   },
+   "prompt": {
+    "en": "Write `b_cubed(key, response)` where `key` (gold) and `response` (system) are lists of sets of mention ids covering the same mentions. For each mention m, precision is |R(m) & K(m)| / |R(m)| and recall is |R(m) & K(m)| / |K(m)|, where R(m) and K(m) are the clusters containing m. Return the averages over all mentions as `(precision, recall)`, each rounded to 3 decimals.",
+    "es": "Escribe `b_cubed(key, response)` donde `key` (oro) y `response` (sistema) son listas de conjuntos de ids de menciones que cubren las mismas menciones. Para cada mención m, la precisión es |R(m) & K(m)| / |R(m)| y el recall es |R(m) & K(m)| / |K(m)|, donde R(m) y K(m) son los agrupamientos que contienen a m. Devuelve los promedios sobre todas las menciones como `(precision, recall)`, cada uno redondeado a 3 decimales."
+   },
+   "starter": "def b_cubed(key, response):\n    # TODO: this averages over clusters instead of over mentions\n    p = sum(max(len(r & k) for k in key) / len(r) for r in response) / len(response)\n    r = sum(max(len(r & k) for r in response) / len(k) for k in key) / len(key)\n    return (round(p, 3), round(r, 3))\n",
+   "solution": "def b_cubed(key, response):\n    kc = {m: k for k in key for m in k}\n    rc = {m: r for r in response for m in r}\n    ms = sorted(kc)\n    p = sum(len(rc[m] & kc[m]) / len(rc[m]) for m in ms) / len(ms)\n    r = sum(len(rc[m] & kc[m]) / len(kc[m]) for m in ms) / len(ms)\n    return (round(p, 3), round(r, 3))\n",
+   "hint": {
+    "en": "Build two dicts mention -> its cluster, one for the key and one for the response. Then average the per-mention ratios over every mention.",
+    "es": "Construye dos diccionarios mención -> su agrupamiento, uno para el oro y otro para la respuesta. Luego promedia las razones por mención sobre todas las menciones."
+   },
+   "tests": [
+    [
+     "b_cubed([{1, 2, 3}, {4, 5}], [{1, 2, 3}, {4, 5}])",
+     "(1.0, 1.0)"
+    ],
+    [
+     "b_cubed([{1, 2, 3}, {4, 5}], [{1}, {2}, {3}, {4}, {5}])",
+     "(1.0, 0.4)"
+    ],
+    [
+     "b_cubed([{1, 2, 3}, {4, 5}], [{1, 2, 3, 4, 5}])",
+     "(0.52, 1.0)"
+    ],
+    [
+     "b_cubed([{1, 2}, {3}], [{1}, {2, 3}])",
+     "(0.667, 0.667)"
+    ]
+   ]
+  }
+ ],
+ "nlp-generation-evaluation": [
+  {
+   "id": "nlp-rrf",
+   "title": {
+    "en": "Reciprocal rank fusion",
+    "es": "Reciprocal rank fusion"
+   },
+   "prompt": {
+    "en": "Write `rrf(rankings, k=60)` where `rankings` is a list of ranked lists of document ids (best first). Each document scores the sum of 1 / (k + rank) over the lists that contain it, with rank starting at 1. Return all documents sorted by score, highest first, ties broken by id.",
+    "es": "Escribe `rrf(rankings, k=60)` donde `rankings` es una lista de listas ordenadas de ids de documentos (el mejor primero). Cada documento puntúa la suma de 1 / (k + rango) sobre las listas que lo contienen, con el rango empezando en 1. Devuelve todos los documentos ordenados por puntaje, de mayor a menor, desempatando por id."
+   },
+   "starter": "def rrf(rankings, k=60):\n    # TODO: this just concatenates the lists\n    out = []\n    for r in rankings:\n        for d in r:\n            if d not in out:\n                out.append(d)\n    return out\n",
+   "solution": "def rrf(rankings, k=60):\n    score = {}\n    for r in rankings:\n        for rank, d in enumerate(r, start=1):\n            score[d] = score.get(d, 0.0) + 1.0 / (k + rank)\n    return sorted(score, key=lambda d: (-score[d], d))\n",
+   "hint": {
+    "en": "Accumulate scores in a dict with `enumerate(r, start=1)`, then sort the ids with the key `(-score[d], d)`.",
+    "es": "Acumula los puntajes en un diccionario con `enumerate(r, start=1)` y luego ordena los ids con la clave `(-score[d], d)`."
+   },
+   "tests": [
+    [
+     "rrf([['a', 'b', 'c'], ['b', 'c', 'a']])",
+     "['b', 'a', 'c']"
+    ],
+    [
+     "rrf([['x'], ['y']])",
+     "['x', 'y']"
+    ],
+    [
+     "rrf([['d1', 'd2'], ['d3', 'd2'], ['d2']])",
+     "['d2', 'd1', 'd3']"
+    ],
+    [
+     "rrf([['a', 'b'], ['b', 'a']], k=0)",
+     "['a', 'b']"
+    ],
+    [
+     "rrf([['p', 'q', 'r'], ['r']], k=1)",
+     "['r', 'p', 'q']"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-rouge-l",
+   "title": {
+    "en": "ROUGE-L F1",
+    "es": "F1 de ROUGE-L"
+   },
+   "prompt": {
+    "en": "Write `rouge_l(candidate, reference)` that lowercases both strings, splits them on whitespace, finds the length of their longest common subsequence (LCS), and returns the F1 of precision LCS/len(candidate) and recall LCS/len(reference), rounded to 3 decimals (0.0 if the LCS is 0).",
+    "es": "Escribe `rouge_l(candidate, reference)` que pase ambas cadenas a minúsculas, las separe por espacios, encuentre la longitud de su subsecuencia común más larga (LCS) y devuelva el F1 de la precisión LCS/len(candidato) y el recall LCS/len(referencia), redondeado a 3 decimales (0.0 si la LCS es 0)."
+   },
+   "starter": "def rouge_l(candidate, reference):\n    # TODO: this counts shared words, ignoring their order\n    c, r = candidate.lower().split(), reference.lower().split()\n    m = len(set(c) & set(r))\n    if m == 0:\n        return 0.0\n    p, rec = m / len(c), m / len(r)\n    return round(2 * p * rec / (p + rec), 3)\n",
+   "solution": "def rouge_l(candidate, reference):\n    c, r = candidate.lower().split(), reference.lower().split()\n    L = [[0] * (len(r) + 1) for _ in range(len(c) + 1)]\n    for i in range(len(c)):\n        for j in range(len(r)):\n            L[i + 1][j + 1] = L[i][j] + 1 if c[i] == r[j] else max(L[i][j + 1], L[i + 1][j])\n    lcs = L[-1][-1]\n    if lcs == 0:\n        return 0.0\n    p, rec = lcs / len(c), lcs / len(r)\n    return round(2 * p * rec / (p + rec), 3)\n",
+   "hint": {
+    "en": "Use the classic LCS table: L[i+1][j+1] = L[i][j] + 1 when the words match, otherwise the max of the cell above and the cell to the left.",
+    "es": "Usa la tabla clásica de LCS: L[i+1][j+1] = L[i][j] + 1 cuando las palabras coinciden y, si no, el máximo entre la celda de arriba y la de la izquierda."
+   },
+   "tests": [
+    [
+     "rouge_l('the cat sat on the mat', 'the cat sat on the mat')",
+     "1.0"
+    ],
+    [
+     "rouge_l('the mat sat on the cat', 'the cat sat on the mat')",
+     "0.667"
+    ],
+    [
+     "rouge_l('police killed the gunman', 'the gunman killed police')",
+     "0.5"
+    ],
+    [
+     "rouge_l('hello', 'goodbye')",
+     "0.0"
+    ],
+    [
+     "rouge_l('A B C D', 'a c')",
+     "0.667"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-chrf",
+   "title": {
+    "en": "Character n-gram F-score",
+    "es": "Puntaje F de n-gramas de caracteres"
+   },
+   "prompt": {
+    "en": "Write `chrf(hyp, ref, n_max=3, beta=2.0)`. Remove spaces from both strings. For each n from 1 to n_max where both strings have at least one n-gram, compute character n-gram precision and recall with clipped counts (use Counter `&`). Average the precisions and the recalls over those n, then return F-beta = (1 + beta^2) P R / (beta^2 P + R), rounded to 3 decimals (0.0 if P + R is 0).",
+    "es": "Escribe `chrf(hyp, ref, n_max=3, beta=2.0)`. Quita los espacios de ambas cadenas. Para cada n de 1 a n_max en que ambas cadenas tengan al menos un n-grama, calcula la precisión y el recall de n-gramas de caracteres con conteos recortados (usa `&` de Counter). Promedia las precisiones y los recalls sobre esos n y devuelve F-beta = (1 + beta^2) P R / (beta^2 P + R), redondeado a 3 decimales (0.0 si P + R es 0)."
+   },
+   "starter": "from collections import Counter\n\ndef chrf(hyp, ref, n_max=3, beta=2.0):\n    # TODO: this compares whole words, not character n-grams\n    h, r = Counter(hyp.split()), Counter(ref.split())\n    m = sum((h & r).values())\n    return round(m / max(1, sum(r.values())), 3)\n",
+   "solution": "from collections import Counter\n\ndef chrf(hyp, ref, n_max=3, beta=2.0):\n    h, r = hyp.replace(' ', ''), ref.replace(' ', '')\n    ps, rs = [], []\n    for n in range(1, n_max + 1):\n        hc = Counter(h[i:i + n] for i in range(len(h) - n + 1))\n        rc = Counter(r[i:i + n] for i in range(len(r) - n + 1))\n        if hc and rc:\n            m = sum((hc & rc).values())\n            ps.append(m / sum(hc.values()))\n            rs.append(m / sum(rc.values()))\n    if not ps:\n        return 0.0\n    p, rec = sum(ps) / len(ps), sum(rs) / len(rs)\n    if p + rec == 0:\n        return 0.0\n    return round((1 + beta ** 2) * p * rec / (beta ** 2 * p + rec), 3)\n",
+   "hint": {
+    "en": "Build a Counter of the substrings `s[i:i + n]` for each n; `(hc & rc)` keeps the minimum count of each shared n-gram, which is the clipping.",
+    "es": "Construye un Counter de las subcadenas `s[i:i + n]` para cada n; `(hc & rc)` conserva el conteo mínimo de cada n-grama compartido, que es el recorte."
+   },
+   "tests": [
+    [
+     "chrf('niños', 'niños')",
+     "1.0"
+    ],
+    [
+     "chrf('niño', 'niños')",
+     "0.78"
+    ],
+    [
+     "chrf('el niño', 'los niños')",
+     "0.49"
+    ],
+    [
+     "chrf('abc', 'xyz')",
+     "0.0"
+    ],
+    [
+     "chrf('a', 'abc')",
+     "0.385"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-corpus-bleu2",
+   "title": {
+    "en": "Corpus BLEU with bigrams",
+    "es": "BLEU de corpus con bigramas"
+   },
+   "prompt": {
+    "en": "Write `corpus_bleu2(hyps, refs)` for lists of hypothesis and reference strings (one reference each, split on spaces). For n = 1 and 2, sum the clipped n-gram matches and the hypothesis n-gram counts over the whole corpus to get p1 and p2. BLEU = BP * sqrt(p1 * p2), with BP = 1 if the total hypothesis length c is greater than the total reference length r, else exp(1 - r / c). Return it rounded to 4 decimals (0.0 if any precision is 0).",
+    "es": "Escribe `corpus_bleu2(hyps, refs)` para listas de cadenas de hipótesis y de referencia (una referencia cada una, separadas por espacios). Para n = 1 y 2, suma los aciertos recortados de n-gramas y los conteos de n-gramas de las hipótesis sobre todo el corpus para obtener p1 y p2. BLEU = BP * sqrt(p1 * p2), con BP = 1 si la longitud total de las hipótesis c es mayor que la longitud total de las referencias r, y exp(1 - r / c) si no. Devuélvelo redondeado a 4 decimales (0.0 si alguna precisión es 0)."
+   },
+   "starter": "import math\n\ndef corpus_bleu2(hyps, refs):\n    # TODO: averages sentence unigram precision, no bigrams, no brevity penalty\n    ps = []\n    for h, r in zip(hyps, refs):\n        hw, rw = h.split(), r.split()\n        ps.append(sum(1 for w in hw if w in rw) / len(hw))\n    return round(sum(ps) / len(ps), 4)\n",
+   "solution": "import math\nfrom collections import Counter\n\ndef corpus_bleu2(hyps, refs):\n    precisions = []\n    for n in (1, 2):\n        match = total = 0\n        for h, r in zip(hyps, refs):\n            hw, rw = h.split(), r.split()\n            hc = Counter(tuple(hw[i:i + n]) for i in range(len(hw) - n + 1))\n            rc = Counter(tuple(rw[i:i + n]) for i in range(len(rw) - n + 1))\n            match += sum((hc & rc).values())\n            total += sum(hc.values())\n        if match == 0:\n            return 0.0\n        precisions.append(match / total)\n    c = sum(len(h.split()) for h in hyps)\n    r = sum(len(x.split()) for x in refs)\n    bp = 1.0 if c > r else math.exp(1 - r / c)\n    return round(bp * math.sqrt(precisions[0] * precisions[1]), 4)\n",
+   "hint": {
+    "en": "Keep two running totals per n across ALL sentences (matches and hypothesis n-grams) and divide once at the end; that is the difference between corpus BLEU and averaged sentence scores.",
+    "es": "Lleva dos totales por n a lo largo de TODAS las oraciones (aciertos y n-gramas de la hipótesis) y divide una sola vez al final; esa es la diferencia entre BLEU de corpus y promediar puntajes por oración."
+   },
+   "tests": [
+    [
+     "corpus_bleu2(['the cat sat'], ['the cat sat'])",
+     "1.0"
+    ],
+    [
+     "corpus_bleu2(['the cat', 'a dog ran'], ['the cat sat', 'a dog ran'])",
+     "0.8187"
+    ],
+    [
+     "corpus_bleu2(['the the the'], ['the cat'])",
+     "0.0"
+    ],
+    [
+     "corpus_bleu2(['the cat sat on the mat', 'it was red'], ['the cat sat on a mat', 'it is red'])",
+     "0.5774"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-kendall-tau",
+   "title": {
+    "en": "Kendall's tau",
+    "es": "La tau de Kendall"
+   },
+   "prompt": {
+    "en": "Write `kendall_tau(x, y)` for two equal-length lists of scores. Over all pairs i < j, count concordant pairs ((x[i] - x[j]) * (y[i] - y[j]) > 0) and discordant pairs (< 0); pairs with a tie in either list count as neither. Return (concordant - discordant) / (n * (n - 1) / 2) rounded to 3 decimals.",
+    "es": "Escribe `kendall_tau(x, y)` para dos listas de puntajes de igual longitud. Sobre todos los pares i < j, cuenta los pares concordantes ((x[i] - x[j]) * (y[i] - y[j]) > 0) y discordantes (< 0); los pares con empate en alguna lista no cuentan como ninguno. Devuelve (concordantes - discordantes) / (n * (n - 1) / 2) redondeado a 3 decimales."
+   },
+   "starter": "def kendall_tau(x, y):\n    # TODO: only adjacent pairs are compared\n    c = d = 0\n    for i in range(len(x) - 1):\n        s = (x[i] - x[i + 1]) * (y[i] - y[i + 1])\n        c += s > 0\n        d += s < 0\n    return round((c - d) / (len(x) - 1), 3)\n",
+   "solution": "def kendall_tau(x, y):\n    n = len(x)\n    c = d = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            s = (x[i] - x[j]) * (y[i] - y[j])\n            c += s > 0\n            d += s < 0\n    return round((c - d) / (n * (n - 1) / 2), 3)\n",
+   "hint": {
+    "en": "Two nested loops over i < j. The sign of the product tells you whether both lists order the pair the same way.",
+    "es": "Dos ciclos anidados sobre i < j. El signo del producto te dice si ambas listas ordenan el par de la misma forma."
+   },
+   "tests": [
+    [
+     "kendall_tau([1, 2, 3], [10, 20, 30])",
+     "1.0"
+    ],
+    [
+     "kendall_tau([1, 2, 3], [3, 2, 1])",
+     "-1.0"
+    ],
+    [
+     "kendall_tau([4.5, 2.0, 3.5, 1.0, 5.0, 3.0, 2.5, 4.0], [0.61, 0.58, 0.40, 0.22, 0.55, 0.47, 0.30, 0.35])",
+     "0.357"
+    ],
+    [
+     "kendall_tau([1, 2, 3, 4], [1, 3, 2, 4])",
+     "0.667"
+    ],
+    [
+     "kendall_tau([1, 1, 2], [1, 2, 3])",
+     "0.667"
+    ]
+   ]
+  },
+  {
+   "id": "nlp-speculative-residual",
+   "title": {
+    "en": "The speculative decoding residual",
+    "es": "El residuo de la decodificación especulativa"
+   },
+   "prompt": {
+    "en": "Write `residual(p, q)` for target and draft distributions given as dicts over the same tokens. Return the distribution used after a rejection: max(0, p[t] - q[t]) for each token, divided by their total, with each value rounded to 4 decimals. Keep the tokens in the order of `p`. Assume p and q differ.",
+    "es": "Escribe `residual(p, q)` para las distribuciones del objetivo y del borrador dadas como diccionarios sobre los mismos tokens. Devuelve la distribución que se usa después de un rechazo: max(0, p[t] - q[t]) para cada token, dividido por su total, con cada valor redondeado a 4 decimales. Mantén los tokens en el orden de `p`. Supón que p y q son distintas."
+   },
+   "starter": "def residual(p, q):\n    # TODO: negative differences must be clipped to 0 before normalising\n    diff = {t: p[t] - q[t] for t in p}\n    z = sum(abs(v) for v in diff.values())\n    return {t: round(v / z, 4) for t, v in diff.items()}\n",
+   "solution": "def residual(p, q):\n    diff = {t: max(0.0, p[t] - q[t]) for t in p}\n    z = sum(diff.values())\n    return {t: round(v / z, 4) for t, v in diff.items()}\n",
+   "hint": {
+    "en": "Clip each difference at 0 with `max(0.0, ...)`, add them up, and divide. Only tokens the draft underestimates get any probability.",
+    "es": "Recorta cada diferencia en 0 con `max(0.0, ...)`, súmalas y divide. Solo los tokens que el borrador subestima reciben probabilidad."
+   },
+   "tests": [
+    [
+     "residual({'sat': 0.5, 'ran': 0.3, 'slept': 0.2}, {'sat': 0.3, 'ran': 0.6, 'slept': 0.1})",
+     "{'sat': 0.6667, 'ran': 0.0, 'slept': 0.3333}"
+    ],
+    [
+     "residual({'a': 0.9, 'b': 0.1}, {'a': 0.5, 'b': 0.5})",
+     "{'a': 1.0, 'b': 0.0}"
+    ],
+    [
+     "residual({'x': 0.25, 'y': 0.25, 'z': 0.5}, {'x': 0.5, 'y': 0.25, 'z': 0.25})",
+     "{'x': 0.0, 'y': 0.0, 'z': 1.0}"
     ]
    ]
   }

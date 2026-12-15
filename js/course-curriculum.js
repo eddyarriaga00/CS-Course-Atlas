@@ -2402,6 +2402,28 @@ window.COURSE_CURRICULUM = {
           "nlp-embeddings",
           "nlp-llms"
         ]
+      },
+      {
+        "id": "nlp-subwords-tagging",
+        "title": {
+          "en": "Subwords, Morphology and Sequence Labeling",
+          "es": "Subpalabras, morfología y etiquetado de secuencias"
+        },
+        "modules": [
+          "nlp-tokenization-morphology",
+          "nlp-sequence-labeling"
+        ]
+      },
+      {
+        "id": "nlp-structure-generation",
+        "title": {
+          "en": "Parsing, Generation and Evaluation",
+          "es": "Análisis sintáctico, generación y evaluación"
+        },
+        "modules": [
+          "nlp-parsing-semantics",
+          "nlp-generation-evaluation"
+        ]
       }
     ],
     "computer-vision": [
@@ -140293,12 +140315,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the tokenisation example, add rules for e-mail addresses and hashtags to the regex and check that the order of alternatives still gives the right tokens.",
           "Core: run the BPE trainer for 30 merges on the word list of the main example and print the vocabulary size and the average tokens per word after every 5 merges.",
           "Core: extend the n-gram example to a trigram model with linear interpolation (lambda1 P1 + lambda2 P2 + lambda3 P3) and choose the lambdas on a held-out split, not the test sentences.",
+          "Core: replace every word seen once in the training data of the main example with <UNK>, retrain the bigram model and compare held-out perplexity with and without this treatment; explain why the two numbers are not directly comparable.",
           "Stretch: add Damerau transpositions (swap two adjacent letters at cost 1) to the edit-distance table and show which typos in the spelling example get cheaper."
         ],
         "es": [
           "Calentamiento: en el ejemplo de tokenización, agrega reglas para direcciones de correo y hashtags a la expresión regular y comprueba que el orden de las alternativas siga dando los tokens correctos.",
           "Núcleo: corre el entrenador BPE durante 30 fusiones sobre la lista de palabras del ejemplo principal e imprime el tamaño del vocabulario y el promedio de tokens por palabra cada 5 fusiones.",
           "Núcleo: extiende el ejemplo de n-gramas a un modelo de trigramas con interpolación lineal (lambda1 P1 + lambda2 P2 + lambda3 P3) y elige las lambdas con una partición de validación, no con las oraciones de prueba.",
+          "Núcleo: reemplaza cada palabra vista una sola vez en los datos de entrenamiento del ejemplo principal por <UNK>, vuelve a entrenar el modelo de bigramas y compara la perplejidad en datos no vistos con y sin este tratamiento; explica por qué los dos números no se pueden comparar directamente.",
           "Reto: agrega las transposiciones de Damerau (intercambiar dos letras vecinas con costo 1) a la tabla de distancia de edición y muestra qué errores del ejemplo de ortografía salen más baratos."
         ]
       },
@@ -140406,19 +140430,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "`a.lower() == b.lower()`",
               "`unicodedata.normalize('NFC', a) == unicodedata.normalize('NFC', b)`",
+              "`a.lower() == b.lower()`",
               "`a.strip() == b.strip()`",
               "`a.encode('ascii', 'ignore') == b.encode('ascii', 'ignore')`"
             ],
             "es": [
-              "`a.lower() == b.lower()`",
               "`unicodedata.normalize('NFC', a) == unicodedata.normalize('NFC', b)`",
+              "`a.lower() == b.lower()`",
               "`a.strip() == b.strip()`",
               "`a.encode('ascii', 'ignore') == b.encode('ascii', 'ignore')`"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "One string uses the precomposed é (U+00E9), the other e plus a combining accent (U+0301). NFC composes both into the same code point. Lowercasing does not touch accents, and dropping non-ASCII bytes would make 'café' equal 'caf', destroying information.",
             "es": "Una cadena usa la é precompuesta (U+00E9) y la otra una e más un acento combinante (U+0301). NFC compone ambas en el mismo punto de código. Pasar a minúsculas no toca los acentos, y descartar los bytes que no son ASCII haría que «café» fuera igual a «caf», destruyendo información."
@@ -140432,18 +140456,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "['lowest</w>']",
-              "['low', 'est</w>']",
               "['l', 'o', 'w', 'e', 's', 't', '</w>']",
+              "['low', 'est</w>']",
               "It cannot be encoded because it was not in the training data"
             ],
             "es": [
               "['lowest</w>']",
-              "['low', 'est</w>']",
               "['l', 'o', 'w', 'e', 's', 't', '</w>']",
+              "['low', 'est</w>']",
               "No se puede codificar porque no estaba en los datos de entrenamiento"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Replaying the merges in the order they were learned joins e+s, es+t, est+</w>, then l+o and lo+w, leaving ['low', 'est</w>']. There is no merge that joins those two pieces, so the word is not a single token, but it is never unknown: in the worst case it falls back to characters.",
             "es": "Repetir las fusiones en el orden en que se aprendieron une e+s, es+t, est+</w> y luego l+o y lo+w, y deja ['low', 'est</w>']. No hay ninguna fusión que una esas dos piezas, así que la palabra no queda como un solo token, pero nunca es desconocida: en el peor caso cae a caracteres."
@@ -140457,18 +140481,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Stop words make the vocabulary too small",
-              "Lists usually include negations such as 'not' and 'no', so 'not good' and 'good' become the same bag of words",
+              "Stop words carry most of the topic information",
               "Stemming no longer works without stop words",
-              "Stop words carry most of the topic information"
+              "Lists usually include negations such as 'not' and 'no', so 'not good' and 'good' become the same bag of words"
             ],
             "es": [
               "Las palabras vacías dejan el vocabulario demasiado pequeño",
-              "Las listas suelen incluir negaciones como 'not' y 'no', así que 'not good' y 'good' quedan como la misma bolsa de palabras",
+              "Las palabras vacías llevan la mayor parte de la información del tema",
               "El stemming deja de funcionar sin palabras vacías",
-              "Las palabras vacías llevan la mayor parte de la información del tema"
+              "Las listas suelen incluir negaciones como 'not' y 'no', así que 'not good' y 'good' quedan como la misma bolsa de palabras"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "In the example, 'the food was not good at all' and 'the food was very good' both reduced to ['food', 'good']. For topic search the same list is harmless, which is why stop-word removal is a per-task decision, not a default.",
             "es": "En el ejemplo, 'the food was not good at all' y 'the food was very good' quedaron ambas como ['food', 'good']. Para buscar temas la misma lista no hace daño, por eso quitar palabras vacías es una decisión de cada tarea y no algo por defecto."
@@ -140531,19 +140555,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Because it discounts frequent words more heavily",
               "Because its backoff uses how many distinct words precede 'york', and it almost always follows 'new'",
+              "Because it discounts frequent words more heavily",
               "Because 'york' is a proper noun",
               "Because add-one smoothing already counted it"
             ],
             "es": [
-              "Porque descuenta más a las palabras frecuentes",
               "Porque su respaldo usa cuántas palabras distintas preceden a 'york', y casi siempre va después de 'new'",
+              "Porque descuenta más a las palabras frecuentes",
               "Porque 'york' es un nombre propio",
               "Porque el suavizado add-one ya la contó"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "The continuation probability asks how likely a word is to appear in a new context. 'york' appeared 4 times but after only 2 distinct words, while 'coffee' appeared 5 times after 4 distinct words, so P_cont(coffee) was almost twice P_cont(york). The discount itself is the same for every seen bigram.",
             "es": "La probabilidad de continuación pregunta qué tan probable es que una palabra aparezca en un contexto nuevo. 'york' apareció 4 veces pero solo después de 2 palabras distintas, mientras que 'coffee' apareció 5 veces después de 4 palabras distintas, así que P_cont(coffee) fue casi el doble de P_cont(york). El descuento en sí es el mismo para todo bigrama visto."
@@ -140557,21 +140581,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "2",
-              "3",
+              "7",
               "4",
-              "7"
+              "3"
             ],
             "es": [
               "2",
-              "3",
+              "7",
               "4",
-              "7"
+              "3"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "k->s (substitute), e->i (substitute), insert g at the end: three edits, and no two-edit path exists because the strings differ in length by one and in two other positions. The DP table computes this minimum without enumerating paths.",
+            "es": "k->s (sustituir), e->i (sustituir) e insertar g al final: tres ediciones, y no existe un camino de dos porque las cadenas difieren en longitud por uno y en otras dos posiciones. La tabla de programación dinámica calcula este mínimo sin enumerar caminos."
+          }
+        },
+        {
+          "question": {
+            "en": "A trigram model is interpolated as lambda3 P(w | u v) + lambda2 P(w | v) + lambda1 P(w). How should the lambdas be chosen?",
+            "es": "Un modelo de trigramas se interpola como lambda3 P(w | u v) + lambda2 P(w | v) + lambda1 P(w). ¿Cómo se deben elegir las lambdas?"
+          },
+          "options": {
+            "en": [
+              "Tuned to minimise perplexity on the test set",
+              "Non-negative, summing to 1, tuned to maximise likelihood on held-out data that is neither training nor test",
+              "Always equal to one third each",
+              "As large as possible, so every estimate counts fully"
+            ],
+            "es": [
+              "Ajustadas para minimizar la perplejidad en el conjunto de prueba",
+              "No negativas, que sumen 1, ajustadas para maximizar la verosimilitud en datos de validación que no son ni de entrenamiento ni de prueba",
+              "Siempre iguales a un tercio cada una",
+              "Lo más grandes posible, para que cada estimación cuente por completo"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "k->s (substitute), e->i (substitute), insert g at the end: three edits, and no two-edit path exists because the strings differ in length by one and in two other positions. The DP table computes this minimum without enumerating paths.",
-            "es": "k->s (sustituir), e->i (sustituir) e insertar g al final: tres ediciones, y no existe un camino de dos porque las cadenas difieren en longitud por uno y en otras dos posiciones. La tabla de programación dinámica calcula este mínimo sin enumerar caminos."
+            "en": "Summing to 1 keeps the mixture a probability distribution. Tuning on training data would favour the sparse trigram estimates, and tuning on the test set makes the reported perplexity optimistic.",
+            "es": "Que sumen 1 mantiene la mezcla como una distribución de probabilidad. Ajustarlas con los datos de entrenamiento favorecería las estimaciones dispersas de trigramas, y ajustarlas con el conjunto de prueba hace optimista la perplejidad reportada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do word-level n-gram models usually replace rare training words with an <UNK> token?",
+            "es": "¿Por qué los modelos de n-gramas de palabras suelen reemplazar las palabras raras del entrenamiento por un token <UNK>?"
+          },
+          "options": {
+            "en": [
+              "Because rare words are always spelling errors",
+              "So the model learns some probability for words it has never seen, using a fixed vocabulary",
+              "To make the training corpus smaller and faster to count",
+              "So that perplexity can be compared across models with different vocabularies"
+            ],
+            "es": [
+              "Porque las palabras raras siempre son errores ortográficos",
+              "Para que el modelo aprenda alguna probabilidad para palabras que nunca vio, usando un vocabulario fijo",
+              "Para que el corpus de entrenamiento sea más pequeño y rápido de contar",
+              "Para poder comparar la perplejidad entre modelos con vocabularios distintos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Training on <UNK> gives unseen test words a learned probability instead of zero. The vocabulary choice changes perplexity, so models are only comparable with the same vocabulary; subword tokenisers avoid the problem in a different way.",
+            "es": "Entrenar con <UNK> les da a las palabras de prueba no vistas una probabilidad aprendida en lugar de cero. La elección del vocabulario cambia la perplejidad, así que los modelos solo son comparables con el mismo vocabulario; los tokenizadores de subpalabras evitan el problema de otra forma."
           }
         }
       ]
@@ -140648,12 +140722,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the TF-IDF example, add bigram features ('new phone', 'hot oven') to each bag and see how the rankings change for the three queries.",
           "Core: split the review data of the classification example into 5 folds and report mean and standard deviation of accuracy for naive Bayes and logistic regression; how stable are the numbers?",
           "Core: add an unknown-word model to the HMM tagger (for example, words ending in -ing are probably VERB, capitalised words NOUN) and tag sentences with new words.",
+          "Core: print the ten most informative features of the naive Bayes classifier (largest log P(w | pos) - log P(w | neg) and the reverse) and find one that reflects an artefact of the dataset rather than sentiment.",
           "Stretch: in the NER example, add a 'partial match' metric that gives credit for overlapping spans of the right type, and discuss when it is a fair complement to exact span F1."
         ],
         "es": [
           "Calentamiento: en el ejemplo de TF-IDF, agrega bigramas como rasgos ('new phone', 'hot oven') a cada bolsa y mira cómo cambian los rankings de las tres consultas.",
           "Núcleo: divide los datos de reseñas del ejemplo de clasificación en 5 pliegues y reporta la media y la desviación estándar de la exactitud de naive Bayes y de la regresión logística; ¿qué tan estables son los números?",
           "Núcleo: agrega un modelo para palabras desconocidas al etiquetador HMM (por ejemplo, las palabras que terminan en -ing probablemente son VERB y las que empiezan con mayúscula NOUN) y etiqueta oraciones con palabras nuevas.",
+          "Núcleo: imprime los diez rasgos más informativos del clasificador naive Bayes (mayor log P(w | pos) - log P(w | neg) y al revés) y encuentra uno que refleje un artefacto del conjunto de datos en lugar del sentimiento.",
           "Reto: en el ejemplo de NER, agrega una métrica de «coincidencia parcial» que dé crédito a segmentos que se traslapan y tienen el tipo correcto, y discute cuándo es un complemento justo del F1 de segmentos exactos."
         ]
       },
@@ -140761,19 +140837,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "goalkeeper 4.61, the 0",
               "goalkeeper 0.01, the 1",
+              "goalkeeper 4.61, the 0",
               "goalkeeper 100, the 1",
               "Both 6.91, because IDF depends only on N"
             ],
             "es": [
-              "goalkeeper 4,61, the 0",
               "goalkeeper 0,01, the 1",
+              "goalkeeper 4,61, the 0",
               "goalkeeper 100, the 1",
               "Ambas 6,91, porque la IDF depende solo de N"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "ln(1000 / 10) = ln(100) = 4.61 and ln(1000 / 1000) = ln(1) = 0. A word in every document cannot tell documents apart, so TF-IDF gives it zero weight. 100 is N / df before taking the logarithm.",
             "es": "ln(1000 / 10) = ln(100) = 4,61 y ln(1000 / 1000) = ln(1) = 0. Una palabra que está en todos los documentos no sirve para distinguirlos, así que TF-IDF le da peso cero. 100 es N / df antes de tomar el logaritmo."
@@ -140787,18 +140863,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To make training faster",
-              "Without it, a word never seen with a class gives P(w | c) = 0 and rules that class out whatever the other words say",
               "To normalise document length",
+              "Without it, a word never seen with a class gives P(w | c) = 0 and rules that class out whatever the other words say",
               "Because the prior P(c) is unknown"
             ],
             "es": [
               "Para que el entrenamiento sea más rápido",
-              "Sin él, una palabra nunca vista con una clase da P(w | c) = 0 y descarta esa clase sin importar lo que digan las otras palabras",
               "Para normalizar la longitud del documento",
+              "Sin él, una palabra nunca vista con una clase da P(w | c) = 0 y descarta esa clase sin importar lo que digan las otras palabras",
               "Porque el prior P(c) es desconocido"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "The class score is a product (a sum of logs) over the words, so a single zero factor makes it zero (log of minus infinity). In the example 'boring' appears in a positive review only as 'not boring'; without smoothing, other words seen only in negative reviews would veto the positive class entirely.",
             "es": "El puntaje de la clase es un producto (una suma de logaritmos) sobre las palabras, así que un solo factor cero lo vuelve cero (logaritmo de menos infinito). En el ejemplo 'boring' aparece en una reseña positiva solo como 'not boring'; sin suavizado, otras palabras vistas solo en reseñas negativas vetarían por completo la clase positiva."
@@ -140837,18 +140913,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "When all classes have the same number of examples",
-              "When rare classes matter as much as frequent ones, since every class gets equal weight",
+              "Never, micro is always more accurate",
               "When the task has only two classes",
-              "Never, micro is always more accurate"
+              "When rare classes matter as much as frequent ones, since every class gets equal weight"
             ],
             "es": [
               "Cuando todas las clases tienen el mismo número de ejemplos",
-              "Cuando las clases raras importan tanto como las frecuentes, porque cada clase recibe el mismo peso",
+              "Nunca, el micro siempre es más exacto",
               "Cuando la tarea tiene solo dos clases",
-              "Nunca, el micro siempre es más exacto"
+              "Cuando las clases raras importan tanto como las frecuentes, porque cada clase recibe el mismo peso"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Micro-F1 pools all decisions, so frequent classes dominate (for single-label tasks it equals accuracy, 0.750 in the example). Macro-F1 averages per-class F1, so failing on a small class drags it down, which is what you want when that class matters.",
             "es": "El F1 micro junta todas las decisiones, así que dominan las clases frecuentes (en tareas de una sola etiqueta es igual a la exactitud, 0,750 en el ejemplo). El F1 macro promedia el F1 por clase, así que fallar en una clase pequeña lo baja, que es lo que quieres cuando esa clase importa."
@@ -140902,6 +140978,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Exact matching gives precision 1/2 and recall 1/2, so F1 = 0.5. 'Ada' alone has the wrong end boundary, so it is both a false positive and a false negative. Token-level accuracy would look much better, which is why CoNLL-style span F1 is the standard.",
             "es": "La coincidencia exacta da precisión 1/2 y exhaustividad 1/2, así que F1 = 0,5. 'Ada' sola tiene mal el límite final, así que es a la vez un falso positivo y un falso negativo. La exactitud por token se vería mucho mejor, y por eso el F1 de segmentos al estilo CoNLL es el estándar."
+          }
+        },
+        {
+          "question": {
+            "en": "A bag-of-words sentiment classifier scores 'not good at all' as positive. Which simple fix from the course addresses this?",
+            "es": "Un clasificador de sentimiento con bolsa de palabras puntúa «not good at all» como positivo. ¿Qué arreglo simple del curso ataca esto?"
+          },
+          "options": {
+            "en": [
+              "Remove stop words, including 'not'",
+              "Use TF-IDF weights instead of counts",
+              "Prefix every word after a negation with NOT_ up to the next punctuation, so 'NOT_good' becomes its own feature",
+              "Lowercase the text"
+            ],
+            "es": [
+              "Quitar las palabras vacías, incluida «not»",
+              "Usar pesos TF-IDF en lugar de conteos",
+              "Anteponer NOT_ a cada palabra después de una negación hasta la siguiente puntuación, para que «NOT_good» sea un rasgo propio",
+              "Pasar el texto a minúsculas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Bag-of-words loses word order, so 'good' counts as positive wherever it is. Negation marking restores a little order information cheaply; removing 'not' as a stop word makes the problem worse.",
+            "es": "La bolsa de palabras pierde el orden, así que «good» cuenta como positiva esté donde esté. Marcar la negación recupera un poco de información de orden a bajo costo; quitar «not» como palabra vacía empeora el problema."
+          }
+        },
+        {
+          "question": {
+            "en": "A document is duplicated (every word count doubles). What happens to its TF-IDF cosine similarity with a query?",
+            "es": "Un documento se duplica (cada conteo de palabras se dobla). ¿Qué pasa con su similitud coseno TF-IDF con una consulta?"
+          },
+          "options": {
+            "en": [
+              "Nothing: cosine divides by the vector lengths, so scaling a vector does not change the angle",
+              "It doubles",
+              "It halves",
+              "It becomes 1"
+            ],
+            "es": [
+              "Nada: el coseno divide por las longitudes de los vectores, así que escalar un vector no cambia el ángulo",
+              "Se duplica",
+              "Se reduce a la mitad",
+              "Se vuelve 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cosine similarity measures direction, not magnitude, which is why it is preferred to the raw dot product for comparing documents of different lengths.",
+            "es": "La similitud coseno mide la dirección, no la magnitud, y por eso se prefiere al producto punto crudo para comparar documentos de distinta longitud."
           }
         }
       ]
@@ -140978,12 +141104,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the PPMI example, change the window from 2 to 1 and to 4 and describe how the nearest neighbours of 'water' and 'chases' change (narrow windows favour syntactic similarity).",
           "Core: train the word2vec example with three different seeds and print cos(king, queen) and cos(cat, dog) for each; how much do they vary, and what does that say about small-data embeddings?",
           "Core: in the bias example, compute the bias direction from just one pair (he, she) and compare the occupation projections with the four-pair direction.",
+          "Core: in the main example, keep 2, 4 and 8 SVD dimensions and print the nearest neighbours of two query words for each; explain what too few and too many dimensions do to the neighbourhoods.",
           "Stretch: in the seq2seq example, translate a five-word sentence with two adjective-noun swaps and print the attention matrix; then add a source word with no translation and see where its attention goes."
         ],
         "es": [
           "Calentamiento: en el ejemplo de PPMI, cambia la ventana de 2 a 1 y a 4 y describe cómo cambian los vecinos más cercanos de 'water' y 'chases' (las ventanas estrechas favorecen la similitud sintáctica).",
           "Núcleo: entrena el ejemplo de word2vec con tres semillas distintas e imprime cos(king, queen) y cos(cat, dog) para cada una; ¿cuánto varían y qué dice eso de los embeddings con pocos datos?",
           "Núcleo: en el ejemplo de sesgo, calcula la dirección de sesgo con un solo par (he, she) y compara las proyecciones de las ocupaciones con la dirección de cuatro pares.",
+          "Núcleo: en el ejemplo principal, conserva 2, 4 y 8 dimensiones de la SVD e imprime los vecinos más cercanos de dos palabras de consulta en cada caso; explica qué les pasa a los vecindarios con muy pocas y con demasiadas dimensiones.",
           "Reto: en el ejemplo de seq2seq, traduce una oración de cinco palabras con dos inversiones adjetivo-sustantivo e imprime la matriz de atención; luego agrega una palabra de origen sin traducción y mira a dónde va su atención."
         ]
       },
@@ -141092,18 +141220,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Counts are too small; PPMI multiplies them",
-              "Frequent contexts such as 'the' dominate every vector; PPMI keeps only contexts that co-occur more than chance predicts",
+              "Counts are symmetric; PPMI makes them asymmetric",
               "Counts ignore word order; PPMI restores it",
-              "Counts are symmetric; PPMI makes them asymmetric"
+              "Frequent contexts such as 'the' dominate every vector; PPMI keeps only contexts that co-occur more than chance predicts"
             ],
             "es": [
               "Los conteos son muy pequeños; PPMI los multiplica",
-              "Los contextos frecuentes como 'the' dominan todos los vectores; PPMI conserva solo los contextos que coocurren más de lo que predice el azar",
+              "Los conteos son simétricos; PPMI los vuelve asimétricos",
               "Los conteos ignoran el orden; PPMI lo recupera",
-              "Los conteos son simétricos; PPMI los vuelve asimétricos"
+              "Los contextos frecuentes como 'the' dominan todos los vectores; PPMI conserva solo los contextos que coocurren más de lo que predice el azar"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "PMI compares P(w, c) with P(w) P(c), the rate expected if they were independent, so a context that co-occurs with everything gets little weight. In the example cos(cat, milk) fell from 0.343 with counts to 0.096 with PPMI, while true neighbours like kitten stayed close.",
             "es": "PMI compara P(w, c) con P(w) P(c), la tasa esperada si fueran independientes, así que un contexto que coocurre con todo recibe poco peso. En el ejemplo cos(cat, milk) bajó de 0,343 con conteos a 0,096 con PPMI, mientras que los vecinos verdaderos como kitten siguieron cerca."
@@ -141167,18 +141295,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Because they are stop words",
-              "Because the target vector king - man + woman is usually closest to one of the inputs (often 'king'), so without exclusion the analogy would mostly return an input word",
               "Because their vectors are normalised",
+              "Because the target vector king - man + woman is usually closest to one of the inputs (often 'king'), so without exclusion the analogy would mostly return an input word",
               "To make the search faster"
             ],
             "es": [
               "Porque son palabras vacías",
-              "Porque el vector objetivo king - man + woman suele estar más cerca de una de las entradas (a menudo 'king'), así que sin excluirlas la analogía devolvería casi siempre una palabra de entrada",
               "Porque sus vectores están normalizados",
+              "Porque el vector objetivo king - man + woman suele estar más cerca de una de las entradas (a menudo 'king'), así que sin excluirlas la analogía devolvería casi siempre una palabra de entrada",
               "Para que la búsqueda sea más rápida"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "With real embeddings the offset woman - man is small compared with the king vector, so king itself is the nearest point. The exclusion is a standard, rarely mentioned part of the benchmark; in the example 'he : she :: doctor : ?' returned 'she' when inputs were not excluded.",
             "es": "Con embeddings reales el desplazamiento woman - man es pequeño comparado con el vector de king, así que king es el punto más cercano. La exclusión es una parte estándar, rara vez mencionada, de la prueba; en el ejemplo, 'he : she :: doctor : ?' devolvió 'she' cuando no se excluían las entradas."
@@ -141191,19 +141319,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "RNNs cannot be trained with gradient descent",
               "The whole source sentence must pass through one fixed-size vector, so information about early or distant words is lost on long sentences",
+              "RNNs cannot be trained with gradient descent",
               "The decoder cannot produce words in a different language",
               "The vocabulary is too large for a softmax"
             ],
             "es": [
-              "Las RNN no se pueden entrenar con descenso por gradiente",
               "Toda la oración de origen debe pasar por un solo vector de tamaño fijo, así que la información de las palabras iniciales o lejanas se pierde en oraciones largas",
+              "Las RNN no se pueden entrenar con descenso por gradiente",
               "El decodificador no puede producir palabras en otro idioma",
               "El vocabulario es demasiado grande para una softmax"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "In the example the final states of 'the cat ...' and 'the dog ...' became almost identical after a few more words. Attention gives the decoder direct access to every encoder state at every step, and the weights double as a soft alignment ('gato' attends to 'cat').",
             "es": "En el ejemplo, los estados finales de 'the cat ...' y 'the dog ...' quedaron casi idénticos tras unas palabras más. La atención le da al decodificador acceso directo a cada estado del codificador en cada paso, y los pesos sirven además como alineamiento suave ('gato' atiende a 'cat')."
@@ -141217,21 +141345,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To make training faster",
-              "[MASK] never appears when the model is fine-tuned or used, so 10% random and 10% unchanged tokens force it to build good representations of every input token",
+              "To keep the sequence length fixed",
               "Because 80% is the optimal dropout rate",
-              "To keep the sequence length fixed"
+              "[MASK] never appears when the model is fine-tuned or used, so 10% random and 10% unchanged tokens force it to build good representations of every input token"
             ],
             "es": [
               "Para que el entrenamiento sea más rápido",
-              "[MASK] nunca aparece cuando el modelo se ajusta o se usa, así que el 10 % aleatorio y el 10 % sin cambio lo obligan a construir buenas representaciones de cada token de entrada",
+              "Para mantener fija la longitud de la secuencia",
               "Porque 80 % es la tasa óptima de dropout",
-              "Para mantener fija la longitud de la secuencia"
+              "[MASK] nunca aparece cuando el modelo se ajusta o se usa, así que el 10 % aleatorio y el 10 % sin cambio lo obligan a construir buenas representaciones de cada token de entrada"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "If every prediction target were [MASK], the model could learn to care about real tokens only at masked positions. Mixing in random and unchanged tokens means any position might need to be reconstructed. In the example 'the' at position 11 was chosen but left unchanged, yet still appears in the labels.",
             "es": "Si cada objetivo de predicción fuera [MASK], el modelo podría aprender a preocuparse por los tokens reales solo en las posiciones enmascaradas. Mezclar tokens aleatorios y sin cambio significa que cualquier posición podría tener que reconstruirse. En el ejemplo, 'the' en la posición 11 se eligió pero quedó sin cambio, y aun así aparece en las etiquetas."
+          }
+        },
+        {
+          "question": {
+            "en": "The main example reduces a PPMI matrix with truncated SVD to a few dimensions. What does that buy?",
+            "es": "El ejemplo principal reduce una matriz PPMI con SVD truncada a pocas dimensiones. ¿Qué se gana con eso?"
+          },
+          "options": {
+            "en": [
+              "Dense vectors in which words with similar contexts end up close even if they never co-occurred with exactly the same words",
+              "Exact reconstruction of every co-occurrence count",
+              "Vectors that no longer depend on the corpus",
+              "Faster tokenisation"
+            ],
+            "es": [
+              "Vectores densos en los que palabras con contextos parecidos quedan cerca aunque nunca hayan coocurrido con exactamente las mismas palabras",
+              "La reconstrucción exacta de cada conteo de coocurrencia",
+              "Vectores que ya no dependen del corpus",
+              "Una tokenización más rápida"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Keeping the top singular directions merges correlated context columns into latent dimensions, which smooths sparse counts and is what lets 'meaning' search match words that never appear together.",
+            "es": "Conservar las direcciones singulares principales fusiona columnas de contexto correlacionadas en dimensiones latentes, lo que suaviza los conteos dispersos y es lo que permite que la búsqueda por «significado» empareje palabras que nunca aparecen juntas."
+          }
+        },
+        {
+          "question": {
+            "en": "Scaled dot-product attention divides the query-key dot products by sqrt(d) before the softmax. Why?",
+            "es": "La atención de producto punto escalado divide los productos punto entre consulta y clave por sqrt(d) antes del softmax. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "To normalise the query to unit length",
+              "To make the attention weights sum to 1",
+              "Dot products of d-dimensional vectors grow with d; scaling keeps them moderate so the softmax does not saturate and gradients do not vanish",
+              "To reduce the number of parameters"
+            ],
+            "es": [
+              "Para normalizar la consulta a longitud unitaria",
+              "Para que los pesos de atención sumen 1",
+              "Los productos punto de vectores de d dimensiones crecen con d; escalar los mantiene moderados para que el softmax no se sature y los gradientes no se anulen",
+              "Para reducir el número de parámetros"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With unit-variance components the dot product has variance d. Without the scaling, large scores push the softmax towards one-hot outputs whose gradients are almost zero. The softmax itself is what makes the weights sum to 1.",
+            "es": "Con componentes de varianza unitaria, el producto punto tiene varianza d. Sin el escalado, los puntajes grandes llevan el softmax hacia salidas casi one-hot cuyos gradientes son casi cero. Es el softmax el que hace que los pesos sumen 1."
           }
         }
       ]
@@ -141308,12 +141486,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the decoding example, add a repetition penalty (divide the probability of tokens already generated by 1.5) to sampling and compare the outputs.",
           "Core: in the RAG example, add a second retriever that scores chunks by TF-IDF cosine and combine both rankings with reciprocal rank fusion; which questions improve?",
           "Core: in the evaluation example, implement corpus-level BLEU (sum the clipped counts over several sentences before dividing) and show how it differs from averaging sentence BLEU.",
+          "Core: in the prompting example, score the simulated few-shot classifier on every ordering of its demonstrations, with and without contextual calibration, and report the mean and the spread of accuracy for each.",
           "Stretch: in the alignment example, add a fifth feature 'cites a source' to the responses and preferences, refit the reward model and check whether the KL-regularised policy now favours grounded answers."
         ],
         "es": [
           "Calentamiento: en el ejemplo de decodificación, agrega una penalización por repetición (divide entre 1,5 la probabilidad de los tokens ya generados) al muestreo y compara las salidas.",
           "Núcleo: en el ejemplo de RAG, agrega un segundo recuperador que puntúe los fragmentos con coseno de TF-IDF y combina ambos rankings con fusión de rango recíproco; ¿qué preguntas mejoran?",
           "Núcleo: en el ejemplo de evaluación, implementa BLEU a nivel de corpus (suma los conteos recortados de varias oraciones antes de dividir) y muestra en qué se diferencia de promediar el BLEU por oración.",
+          "Núcleo: en el ejemplo de prompting, evalúa el clasificador few-shot simulado con cada orden posible de sus demostraciones, con y sin calibración contextual, e informa la media y la dispersión de la exactitud en cada caso.",
           "Reto: en el ejemplo de alineamiento, agrega a las respuestas y preferencias un quinto rasgo, «cita una fuente», reajusta el modelo de recompensa y comprueba si la política regularizada con KL ahora favorece las respuestas fundamentadas."
         ]
       },
@@ -141422,18 +141602,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Only 'sat'",
-              "'sat' and 'ran'",
               "All three",
+              "'sat' and 'ran'",
               "'ran' and 'and'"
             ],
             "es": [
               "Solo 'sat'",
-              "'sat' y 'ran'",
               "Los tres",
+              "'sat' y 'ran'",
               "'ran' y 'and'"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Sort by probability and add until the total reaches p: 0.45 is below 0.7, 0.45 + 0.30 = 0.75 reaches it, so the nucleus is {sat, ran}, renormalised to 0.6 and 0.4. With p = 0.4 only 'sat' would remain; top-k would keep a fixed number of tokens regardless of their probabilities.",
             "es": "Ordena por probabilidad y suma hasta que el total llegue a p: 0,45 está por debajo de 0,7 y 0,45 + 0,30 = 0,75 lo alcanza, así que el núcleo es {sat, ran}, renormalizado a 0,6 y 0,4. Con p = 0,4 solo quedaría 'sat'; top-k conservaría un número fijo de tokens sin importar sus probabilidades."
@@ -141446,19 +141626,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "It uses a higher temperature",
               "It keeps several partial sequences, so a slightly worse first token that leads to much better continuations is not discarded",
+              "It uses a higher temperature",
               "It samples at random",
               "It only works with length normalisation"
             ],
             "es": [
-              "Usa una temperatura más alta",
               "Conserva varias secuencias parciales, así que un primer token un poco peor que lleva a continuaciones mucho mejores no se descarta",
+              "Usa una temperatura más alta",
               "Muestrea al azar",
               "Solo funciona con normalización por longitud"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "In the example greedy took 'the' (0.5) and ended with P = 0.081, while 'a' (0.4) led to 'a dog ran' with P = 0.2394. Beam search is deterministic; length normalisation is an extra correction for its preference for short outputs.",
             "es": "En el ejemplo, la voraz tomó 'the' (0,5) y terminó con P = 0,081, mientras que 'a' (0,4) llevaba a 'a dog ran' con P = 0,2394. La búsqueda en haz es determinista; la normalización por longitud es una corrección adicional para su preferencia por salidas cortas."
@@ -141472,18 +141652,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "The examples have no effect on the prediction",
-              "Predictions lean towards the majority label and the label of the last example, especially for ambiguous inputs",
+              "The model learns permanently from the examples",
               "The model always predicts the label of the first example",
-              "The model learns permanently from the examples"
+              "Predictions lean towards the majority label and the label of the last example, especially for ambiguous inputs"
             ],
             "es": [
               "Los ejemplos no afectan la predicción",
-              "Las predicciones se inclinan hacia la etiqueta mayoritaria y la etiqueta del último ejemplo, sobre todo con entradas ambiguas",
+              "El modelo aprende de forma permanente de los ejemplos",
               "El modelo siempre predice la etiqueta del primer ejemplo",
-              "El modelo aprende de forma permanente de los ejemplos"
+              "Las predicciones se inclinan hacia la etiqueta mayoritaria y la etiqueta del último ejemplo, sobre todo con entradas ambiguas"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Zhao et al. (2021) measured majority-label and recency biases in GPT-3. In-context examples change nothing in the weights: remove them and the behaviour is gone. Calibrating with a content-free input such as 'N/A' estimates the bias and divides it out.",
             "es": "Zhao et al. (2021) midieron sesgos de etiqueta mayoritaria y de recencia en GPT-3. Los ejemplos en contexto no cambian nada en los pesos: si los quitas, el comportamiento desaparece. Calibrar con una entrada sin contenido como 'N/A' estima el sesgo y lo divide."
@@ -141496,19 +141676,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "It sets how quickly repeated occurrences of a term stop adding score",
               "It controls how strongly the score is normalised by document length relative to the average length",
+              "It sets how quickly repeated occurrences of a term stop adding score",
               "It is the number of documents retrieved",
               "It weights the query terms by their order"
             ],
             "es": [
-              "Define qué tan rápido dejan de sumar puntaje las apariciones repetidas de un término",
               "Controla qué tanto se normaliza el puntaje por la longitud del documento respecto a la longitud promedio",
+              "Define qué tan rápido dejan de sumar puntaje las apariciones repetidas de un término",
               "Es el número de documentos recuperados",
               "Pondera los términos de la consulta según su orden"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "The denominator uses tf + k1 (1 - b + b dl / avgdl): with b = 0 length is ignored, with b = 1 long documents are fully penalised. Term-frequency saturation (option one) is controlled by k1. The common defaults are k1 = 1.2 to 2.0 and b = 0.75.",
             "es": "El denominador usa tf + k1 (1 - b + b dl / avgdl): con b = 0 se ignora la longitud y con b = 1 los documentos largos se penalizan por completo. La saturación de la frecuencia del término (la primera opción) la controla k1. Los valores habituales son k1 = 1,2 a 2,0 y b = 0,75."
@@ -141522,18 +141702,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Both are near zero because the meaning is opposite",
-              "Both are high (BLEU 0.597, ROUGE-L 0.933) because almost all n-grams overlap, although the meaning is reversed",
               "BLEU is high but ROUGE-L is zero",
+              "Both are high (BLEU 0.597, ROUGE-L 0.933) because almost all n-grams overlap, although the meaning is reversed",
               "They cannot be computed for sentences of different length"
             ],
             "es": [
               "Ambas están cerca de cero porque el significado es opuesto",
-              "Ambas son altas (BLEU 0,597, ROUGE-L 0,933) porque casi todos los n-gramas coinciden, aunque el significado está invertido",
               "BLEU es alta pero ROUGE-L es cero",
+              "Ambas son altas (BLEU 0,597, ROUGE-L 0,933) porque casi todos los n-gramas coinciden, aunque el significado está invertido",
               "No se pueden calcular para oraciones de distinta longitud"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Overlap metrics count shared words and n-grams; one inserted 'not' costs little. Meanwhile the correct paraphrase 'the feline rests upon the rug' scored only 0.207. These metrics are useful for comparing similar systems on large test sets, not for judging whether one output is correct.",
             "es": "Las métricas de coincidencia cuentan palabras y n-gramas compartidos; un 'not' insertado cuesta poco. Mientras tanto, la paráfrasis correcta 'the feline rests upon the rug' obtuvo solo 0,207. Estas métricas sirven para comparar sistemas parecidos en conjuntos de prueba grandes, no para juzgar si una salida es correcta."
@@ -141547,21 +141727,1604 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To make training faster",
-              "Because the reward model is an imperfect proxy: without the penalty the policy drifts to outputs that exploit its quirks (reward hacking) and loses the reference model's fluency",
+              "Because KL divergence measures factual accuracy",
               "To increase the temperature of sampling",
-              "Because KL divergence measures factual accuracy"
+              "Because the reward model is an imperfect proxy: without the penalty the policy drifts to outputs that exploit its quirks (reward hacking) and loses the reference model's fluency"
             ],
             "es": [
               "Para que el entrenamiento sea más rápido",
-              "Porque el modelo de recompensa es un sustituto imperfecto: sin la penalización, la política se va hacia salidas que explotan sus fallas (reward hacking) y pierde la fluidez del modelo de referencia",
+              "Porque la divergencia KL mide la exactitud de los hechos",
               "Para subir la temperatura del muestreo",
-              "Porque la divergencia KL mide la exactitud de los hechos"
+              "Porque el modelo de recompensa es un sustituto imperfecto: sin la penalización, la política se va hacia salidas que explotan sus fallas (reward hacking) y pierde la fluidez del modelo de referencia"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The optimum is pi(y) proportional to pi_ref(y) exp(r(y) / beta). In the example the learned reward gave length a positive weight, so the rambling, half-right answer outscored the short correct one; small beta trusts such a proxy completely, large beta stays close to the reference.",
+            "es": "El óptimo es pi(y) proporcional a pi_ref(y) exp(r(y) / beta). En el ejemplo, la recompensa aprendida le dio a la longitud un peso positivo, así que la respuesta divagante y medio correcta superó a la corta y correcta; un beta pequeño confía por completo en ese sustituto y un beta grande se queda cerca de la referencia."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens to sampling from softmax(logits / T) as the temperature T approaches 0, and as T grows large?",
+            "es": "¿Qué pasa al muestrear de softmax(logits / T) cuando la temperatura T se acerca a 0, y cuando T crece mucho?"
+          },
+          "options": {
+            "en": [
+              "Near 0 it becomes uniform; large T becomes greedy",
+              "Near 0 it becomes greedy (always the top token); large T flattens the distribution toward uniform",
+              "Temperature only changes the speed of decoding",
+              "Temperature changes which tokens are in the vocabulary"
+            ],
+            "es": [
+              "Cerca de 0 se vuelve uniforme; con T grande se vuelve voraz",
+              "Cerca de 0 se vuelve voraz (siempre el token más probable); con T grande la distribución se aplana hacia la uniforme",
+              "La temperatura solo cambia la velocidad de decodificación",
+              "La temperatura cambia qué tokens están en el vocabulario"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "The optimum is pi(y) proportional to pi_ref(y) exp(r(y) / beta). In the example the learned reward gave length a positive weight, so the rambling, half-right answer outscored the short correct one; small beta trusts such a proxy completely, large beta stays close to the reference.",
-            "es": "El óptimo es pi(y) proporcional a pi_ref(y) exp(r(y) / beta). En el ejemplo, la recompensa aprendida le dio a la longitud un peso positivo, así que la respuesta divagante y medio correcta superó a la corta y correcta; un beta pequeño confía por completo en ese sustituto y un beta grande se queda cerca de la referencia."
+            "en": "Dividing logits by a small T exaggerates their differences, so the top token takes almost all the mass; a large T shrinks the differences. The ranking of tokens never changes.",
+            "es": "Dividir los logits por una T pequeña exagera sus diferencias, así que el token principal se lleva casi toda la masa; una T grande achica las diferencias. El orden de los tokens nunca cambia."
+          }
+        },
+        {
+          "question": {
+            "en": "What does contextual calibration (Zhao et al., 2021) do to a few-shot classifier's label probabilities?",
+            "es": "¿Qué hace la calibración contextual (Zhao et al., 2021) con las probabilidades de etiqueta de un clasificador few-shot?"
+          },
+          "options": {
+            "en": [
+              "It removes the demonstrations from the prompt",
+              "It retrains the model on the demonstrations",
+              "It measures the label probabilities for a content-free input such as 'N/A' and divides them out, then renormalises",
+              "It averages the probabilities of all permutations of the demonstrations"
+            ],
+            "es": [
+              "Quita las demostraciones del prompt",
+              "Vuelve a entrenar el modelo con las demostraciones",
+              "Mide las probabilidades de las etiquetas para una entrada sin contenido como «N/A», las divide y luego renormaliza",
+              "Promedia las probabilidades de todas las permutaciones de las demostraciones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With no content, an unbiased model should be indifferent between labels, so whatever preference it shows estimates the bias from the prompt format, label balance and order. Dividing it out leaves the evidence from the actual input.",
+            "es": "Sin contenido, un modelo sin sesgo debería ser indiferente entre etiquetas, así que cualquier preferencia que muestre estima el sesgo del formato del prompt, el balance de etiquetas y el orden. Dividirla deja la evidencia de la entrada real."
+          }
+        }
+      ]
+    },
+    "nlp-tokenization-morphology": {
+      "minutes": 125,
+      "prerequisites": [
+        "nlp-text",
+        "nlp-llms"
+      ],
+      "whyItMatters": {
+        "en": "Every number an NLP system reports (perplexity, cost per request, context length, even accuracy on a rare language) is measured in tokens, and the tokenizer decides what a token is. In Text Processing you trained BPE by counting pairs; in Embeddings you used a fixed WordPiece vocabulary. This module opens up the other designs. WordPiece chooses merges by how much they raise the likelihood of the corpus, which is why BERT vocabularies look different from GPT vocabularies trained on the same text. The unigram tokenizer works the other way round: it starts huge, fits probabilities with EM and prunes, and it can return several segmentations of a word, which subword regularisation uses as data augmentation. Production tokenizers are pipelines: normalisation, special tokens that must never be split, pre-tokenisation rules, bytes so nothing is ever unknown, and a decoder that must give back exactly what came in; most tokenizer bugs live in those glue steps, not in the merge loop. Below all of this sits morphology: words are built from stems and affixes with spelling changes at the joins, and a tokenizer that cuts 'cantaba' as 'canta|b|a' is ignoring that structure. Finally, the same sentence can cost several times more tokens in Greek or Turkish than in English, Chinese has no spaces to split on, and lowercasing is different in Turkish. Knowing these mechanics lets you explain odd model behaviour, estimate cost honestly and choose or audit a tokenizer for a new language.",
+        "es": "Cada número que reporta un sistema de PLN (perplejidad, costo por solicitud, longitud del contexto, incluso la exactitud en un idioma poco común) se mide en tokens, y el tokenizador decide qué es un token. En Procesamiento de texto entrenaste BPE contando pares; en Embeddings usaste un vocabulario WordPiece fijo. Este módulo abre los demás diseños. WordPiece elige las fusiones según cuánto aumentan la verosimilitud del corpus, y por eso los vocabularios de BERT se ven distintos de los de GPT entrenados con el mismo texto. El tokenizador unigrama funciona al revés: empieza enorme, ajusta probabilidades con EM y poda, y puede devolver varias segmentaciones de una palabra, que la regularización de subpalabras usa como aumento de datos. Los tokenizadores de producción son canalizaciones: normalización, tokens especiales que nunca deben partirse, reglas de pretokenización, bytes para que nada sea desconocido y un decodificador que debe devolver exactamente lo que entró; la mayoría de los errores de tokenización viven en esos pasos intermedios, no en el ciclo de fusiones. Debajo de todo esto está la morfología: las palabras se forman con raíces y afijos, con cambios ortográficos en las uniones, y un tokenizador que corta «cantaba» como «canta|b|a» ignora esa estructura. Por último, la misma oración puede costar varias veces más tokens en griego o turco que en inglés, el chino no tiene espacios para separar y pasar a minúsculas es distinto en turco. Conocer estos mecanismos te permite explicar comportamientos raros de un modelo, estimar costos con honestidad y elegir o auditar un tokenizador para un idioma nuevo."
+      },
+      "objectives": {
+        "en": [
+          "Train a WordPiece vocabulary with the score count(ab) / (count(a) count(b)), contrast its merges with BPE's on the same corpus, and encode words with greedy longest-match-first and ## continuation pieces.",
+          "Build a unigram language-model tokenizer: seed a large vocabulary, fit piece probabilities with EM over all segmentations, prune by likelihood loss, segment with Viterbi and sample segmentations for subword regularisation.",
+          "Assemble a byte-level BPE pipeline with NFC normalisation, atomic special tokens, regex pre-tokenisation, byte merges applied by rank and a decoder that round-trips exactly, and explain why a token can end in the middle of a character.",
+          "Write a small finite-state style morphological analyser and generator with a lexicon, affix rules and orthographic rules (e-insertion, y-replacement, e-deletion, consonant doubling) and compare its lemmas with a suffix-stripping stemmer.",
+          "Measure tokenizer cost across languages, segment unspaced text with maximum matching and with a unigram model, and spot language-specific normalisation errors such as Turkish casing."
+        ],
+        "es": [
+          "Entrenar un vocabulario WordPiece con el puntaje conteo(ab) / (conteo(a) conteo(b)), contrastar sus fusiones con las de BPE sobre el mismo corpus y codificar palabras con la coincidencia más larga primero y piezas de continuación ##.",
+          "Construir un tokenizador de modelo de lenguaje unigrama: sembrar un vocabulario grande, ajustar las probabilidades de las piezas con EM sobre todas las segmentaciones, podar por pérdida de verosimilitud, segmentar con Viterbi y muestrear segmentaciones para la regularización de subpalabras.",
+          "Armar una canalización de BPE a nivel de bytes con normalización NFC, tokens especiales atómicos, pretokenización con expresiones regulares, fusiones de bytes aplicadas por rango y un decodificador que recupera exactamente la entrada, y explicar por qué un token puede terminar a mitad de un carácter.",
+          "Escribir un pequeño analizador y generador morfológico al estilo de estados finitos con un léxico, reglas de afijos y reglas ortográficas (inserción de e, reemplazo de y, eliminación de e, duplicación de consonante) y comparar sus lemas con un stemmer que solo quita sufijos.",
+          "Medir el costo de un tokenizador entre idiomas, segmentar texto sin espacios con coincidencia máxima y con un modelo unigrama, y detectar errores de normalización propios de un idioma, como las mayúsculas del turco."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The BPE trainer, Unicode normalisation and Porter stemming of Text Processing and Language Models",
+          "Log probabilities, maximum-likelihood estimation and the Viterbi idea (best path through a lattice) from earlier modules",
+          "Python bytes and str.encode, regular expressions, collections.Counter and recursion"
+        ],
+        "es": [
+          "El entrenador BPE, la normalización Unicode y el stemming de Porter de Procesamiento de texto y modelos de lenguaje",
+          "Logaritmos de probabilidades, estimación de máxima verosimilitud y la idea de Viterbi (el mejor camino en un retículo) de módulos anteriores",
+          "Bytes de Python y str.encode, expresiones regulares, collections.Counter y recursión"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "BPE merges the most frequent pair; WordPiece merges the pair with the highest count(ab) / (count(a) count(b)), which favours pieces that mostly occur together. WordPiece encodes with greedy longest-match-first, and a word with no valid split becomes [UNK].",
+          "A unigram tokenizer keeps a probability per piece, scores a segmentation by the product of its pieces, fits the probabilities with EM, prunes the pieces whose removal costs least likelihood and segments with Viterbi; sampling segmentations gives subword regularisation.",
+          "Byte-level BPE starts from the 256 byte values, so any text can be encoded without [UNK]. A real tokenizer also normalises, protects special tokens, pre-tokenises (a leading space is part of the token) and applies merges by rank; decode(encode(x)) must equal the normalised x.",
+          "Morphology separates the lexicon (stems), morphotactics (which affixes may follow) and orthographic rules (fox+s -> foxes, try+ed -> tried, stop+ing -> stopping). A transducer can generate and analyse; a stemmer only strips and cannot undo spelling changes or irregular forms.",
+          "Token counts for the same meaning vary a lot by language and script, which affects cost, context length and quality. Unspaced text needs segmentation (greedy maximum matching fails on 'theta|bled|own|there'), and casing and accents are language-specific."
+        ],
+        "es": [
+          "BPE fusiona el par más frecuente; WordPiece fusiona el par con el mayor conteo(ab) / (conteo(a) conteo(b)), lo que favorece piezas que casi siempre aparecen juntas. WordPiece codifica con la coincidencia más larga primero, y una palabra sin división válida se vuelve [UNK].",
+          "Un tokenizador unigrama guarda una probabilidad por pieza, puntúa una segmentación con el producto de sus piezas, ajusta las probabilidades con EM, poda las piezas cuya eliminación cuesta menos verosimilitud y segmenta con Viterbi; muestrear segmentaciones da la regularización de subpalabras.",
+          "El BPE a nivel de bytes parte de los 256 valores de byte, así que cualquier texto se codifica sin [UNK]. Un tokenizador real también normaliza, protege los tokens especiales, pretokeniza (el espacio inicial es parte del token) y aplica las fusiones por rango; decode(encode(x)) debe ser igual a x normalizado.",
+          "La morfología separa el léxico (raíces), la morfotáctica (qué afijos pueden seguir) y las reglas ortográficas (fox+s -> foxes, try+ed -> tried, stop+ing -> stopping). Un transductor puede generar y analizar; un stemmer solo recorta y no puede deshacer cambios ortográficos ni formas irregulares.",
+          "La cantidad de tokens para el mismo significado varía mucho según el idioma y la escritura, lo que afecta el costo, la longitud del contexto y la calidad. El texto sin espacios necesita segmentación (la coincidencia máxima voraz falla en «theta|bled|own|there»), y las mayúsculas y los acentos dependen del idioma."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Encoding new text with BPE by greedy longest match (or by applying merges in frequency order) instead of replaying the learned merges by rank, so training and inference segment the same word differently.",
+          "Letting a special token such as <|endoftext|> pass through pre-tokenisation and merges, where user text can forge it or it gets split into ordinary pieces.",
+          "Decoding a stream of ids one token at a time and printing each piece, which shows replacement characters whenever a token boundary falls inside a multi-byte character.",
+          "Assuming one tokenizer, one normaliser and one notion of 'word' work for every language: str.lower() is wrong for Turkish, whitespace splitting fails for Chinese and Thai, and an English-trained vocabulary charges other languages several times more tokens."
+        ],
+        "es": [
+          "Codificar texto nuevo con BPE por coincidencia más larga voraz (o aplicando las fusiones en orden de frecuencia) en lugar de repetir las fusiones aprendidas por rango, de modo que entrenamiento e inferencia segmentan la misma palabra de forma distinta.",
+          "Dejar que un token especial como <|endoftext|> pase por la pretokenización y las fusiones, donde el texto del usuario puede falsificarlo o termina partido en piezas comunes.",
+          "Decodificar un flujo de ids de a un token e imprimir cada pieza, lo que muestra caracteres de reemplazo cada vez que el límite de un token cae dentro de un carácter de varios bytes.",
+          "Suponer que un tokenizador, un normalizador y una noción de «palabra» sirven para todos los idiomas: str.lower() está mal para el turco, separar por espacios falla en chino y tailandés, y un vocabulario entrenado en inglés le cobra a otros idiomas varias veces más tokens."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the WordPiece example, add the words 'hugger' and 'pugs' to the corpus and check which of the first six merges change for BPE and for WordPiece, and why.",
+          "Core: in the unigram example, replace the hard vocabulary target by a stopping rule on the likelihood (stop when one pruning round raises the NLL by more than 5%) and report the vocabulary it keeps.",
+          "Core: extend the byte-level pipeline with a streaming decoder that buffers bytes until they form complete UTF-8 characters, and show that it never prints a replacement character for ' año' or '猫'.",
+          "Core: add Spanish verb morphology to the analyser (hablar -> hablo, hablas, habla, hablamos; and the stem change of 'poder' -> 'puedo') and list which forms a suffix-stripping stemmer conflates wrongly.",
+          "Stretch: in the tokenizer lab, measure tokens per word and boundary F1 for each tokenizer at vocabulary budgets 30, 40 and 60 and plot (as text) how the three trade off size against morphological alignment."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de WordPiece, agrega las palabras «hugger» y «pugs» al corpus y revisa cuáles de las primeras seis fusiones cambian en BPE y en WordPiece, y por qué.",
+          "Núcleo: en el ejemplo unigrama, reemplaza el tamaño objetivo fijo del vocabulario por una regla de parada sobre la verosimilitud (para cuando una ronda de poda sube la NLL más de un 5 %) e informa el vocabulario que queda.",
+          "Núcleo: extiende la canalización a nivel de bytes con un decodificador en streaming que acumule bytes hasta formar caracteres UTF-8 completos, y muestra que nunca imprime un carácter de reemplazo para « año» o «猫».",
+          "Núcleo: agrega morfología verbal del español al analizador (hablar -> hablo, hablas, habla, hablamos; y el cambio de raíz de «poder» -> «puedo») y lista qué formas confunde un stemmer que solo quita sufijos.",
+          "Reto: en el laboratorio de tokenizadores, mide tokens por palabra y F1 de límites para cada tokenizador con presupuestos de vocabulario de 30, 40 y 60, y grafica (como texto) cómo los tres equilibran tamaño y alineación morfológica."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "On the same corpus BPE first merges ##u + ##g while WordPiece first merges ##i + ##n. Explain both choices with the numbers each rule uses, and say what kind of pair WordPiece prefers.",
+          "A unigram tokenizer can segment 'hugging' as hug/ging or h/u/g/ging. How does it choose at inference time, how does it decide which pieces to delete during training, and why is sampling a segmentation useful?",
+          "A chatbot prints 'a�' for a fraction of a second before showing 'año'. Using UTF-8 and byte-level BPE, explain what happened and how to fix the display without changing the model.",
+          "Why does lowercasing 'DIŞ' with str.lower() produce a different Turkish word, and what does that tell you about normalisation pipelines for multilingual systems?"
+        ],
+        "es": [
+          "Sobre el mismo corpus, BPE fusiona primero ##u + ##g mientras WordPiece fusiona primero ##i + ##n. Explica ambas elecciones con los números que usa cada regla y di qué tipo de par prefiere WordPiece.",
+          "Un tokenizador unigrama puede segmentar «hugging» como hug/ging o h/u/g/ging. ¿Cómo elige en inferencia, cómo decide qué piezas borrar durante el entrenamiento y por qué sirve muestrear una segmentación?",
+          "Un chatbot muestra «a�» por una fracción de segundo antes de mostrar «año». Usando UTF-8 y BPE a nivel de bytes, explica qué pasó y cómo arreglar la visualización sin cambiar el modelo.",
+          "¿Por qué pasar «DIŞ» a minúsculas con str.lower() produce otra palabra en turco, y qué te dice eso sobre las canalizaciones de normalización para sistemas multilingües?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "WordPiece Training and Encoding",
+            "es": "Entrenamiento y codificación de WordPiece"
+          },
+          "definition": {
+            "en": "WordPiece builds a subword vocabulary by repeatedly merging the adjacent pair with the highest score count(ab) / (count(a) count(b)), the merge that most increases the corpus likelihood under a unigram model of pieces. Pieces inside a word carry a ## prefix. Text is encoded by greedy longest-match-first; a word that cannot be fully matched becomes [UNK].",
+            "es": "WordPiece construye un vocabulario de subpalabras fusionando una y otra vez el par adyacente con el mayor puntaje conteo(ab) / (conteo(a) conteo(b)), la fusión que más aumenta la verosimilitud del corpus bajo un modelo unigrama de piezas. Las piezas internas de una palabra llevan el prefijo ##. El texto se codifica con la coincidencia más larga primero; una palabra que no se puede cubrir entera se vuelve [UNK]."
+          }
+        },
+        {
+          "term": {
+            "en": "Unigram Language Model Tokenization",
+            "es": "Tokenización con modelo de lenguaje unigrama"
+          },
+          "definition": {
+            "en": "A tokenizer that assigns each vocabulary piece a probability and scores a segmentation by the product of its pieces. Training starts from a large candidate set, fits the probabilities with EM over all segmentations, and prunes the pieces whose removal lowers the corpus likelihood least, always keeping single characters. Encoding takes the Viterbi segmentation; sampling segmentations gives subword regularisation.",
+            "es": "Un tokenizador que asigna a cada pieza del vocabulario una probabilidad y puntúa una segmentación con el producto de sus piezas. El entrenamiento parte de un conjunto grande de candidatas, ajusta las probabilidades con EM sobre todas las segmentaciones y poda las piezas cuya eliminación menos reduce la verosimilitud del corpus, conservando siempre los caracteres sueltos. Codificar toma la segmentación de Viterbi; muestrear segmentaciones da la regularización de subpalabras."
+          }
+        },
+        {
+          "term": {
+            "en": "Byte-Level Tokenizer Pipelines",
+            "es": "Canalizaciones de tokenizadores a nivel de bytes"
+          },
+          "definition": {
+            "en": "The full path from text to ids: Unicode normalisation, splitting out special tokens, regex pre-tokenisation into chunks that merges may not cross, conversion to UTF-8 bytes, BPE merges applied by rank, and lookup of ids; decoding concatenates the bytes and must reproduce the normalised input. Starting from all 256 bytes means no input is ever out of vocabulary.",
+            "es": "El camino completo del texto a los ids: normalización Unicode, separación de los tokens especiales, pretokenización con expresiones regulares en fragmentos que las fusiones no pueden cruzar, conversión a bytes UTF-8, fusiones BPE aplicadas por rango y búsqueda de ids; decodificar concatena los bytes y debe reproducir la entrada normalizada. Partir de los 256 bytes significa que ninguna entrada queda fuera del vocabulario."
+          }
+        },
+        {
+          "term": {
+            "en": "Computational Morphology",
+            "es": "Morfología computacional"
+          },
+          "definition": {
+            "en": "The modelling of how words are built from morphemes. A finite-state approach combines a lexicon of stems, morphotactic rules for which affixes may follow which stems, and orthographic rules for spelling changes at morpheme boundaries, so the same machinery generates surface forms (try+V+PAST -> tried) and analyses them back into lemma and features.",
+            "es": "El modelado de cómo se forman las palabras a partir de morfemas. Un enfoque de estados finitos combina un léxico de raíces, reglas morfotácticas sobre qué afijos pueden seguir a qué raíces y reglas ortográficas para los cambios de escritura en los límites entre morfemas, de modo que la misma maquinaria genera formas superficiales (try+V+PAST -> tried) y las analiza de vuelta en lema y rasgos."
+          }
+        },
+        {
+          "term": {
+            "en": "Multilingual Tokenization and Segmentation",
+            "es": "Tokenización y segmentación multilingüe"
+          },
+          "definition": {
+            "en": "The problems that appear when text is not English: scripts that need more UTF-8 bytes per character, vocabularies trained mostly on one language that split others into many more tokens, writing systems without spaces that need word segmentation (maximum matching or a probabilistic model), and normalisation rules such as casing that differ by language.",
+            "es": "Los problemas que aparecen cuando el texto no está en inglés: escrituras que necesitan más bytes UTF-8 por carácter, vocabularios entrenados sobre todo en un idioma que parten los demás en muchos más tokens, sistemas de escritura sin espacios que requieren segmentación de palabras (coincidencia máxima o un modelo probabilístico) y reglas de normalización, como las mayúsculas, que cambian según el idioma."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Hugging Face LLM Course, chapter 6: the Tokenizers library (BPE, WordPiece, Unigram)",
+            "es": "Curso de LLM de Hugging Face, capítulo 6: la biblioteca Tokenizers (BPE, WordPiece, Unigram)"
+          },
+          "url": "https://huggingface.co/learn/llm-course/chapter6/1"
+        },
+        {
+          "label": {
+            "en": "Kudo (2018): Subword Regularization, the unigram language-model tokenizer",
+            "es": "Kudo (2018): Subword Regularization, el tokenizador de modelo de lenguaje unigrama"
+          },
+          "url": "https://arxiv.org/abs/1804.10959"
+        },
+        {
+          "label": {
+            "en": "Bostrom and Durrett (2020): Byte Pair Encoding is Suboptimal for Language Model Pretraining",
+            "es": "Bostrom y Durrett (2020): Byte Pair Encoding is Suboptimal for Language Model Pretraining"
+          },
+          "url": "https://arxiv.org/abs/2004.03720"
+        },
+        {
+          "label": {
+            "en": "Petrov et al. (2023): Language Model Tokenizers Introduce Unfairness Between Languages",
+            "es": "Petrov et al. (2023): los tokenizadores de modelos de lenguaje introducen inequidad entre idiomas"
+          },
+          "url": "https://arxiv.org/abs/2305.15425"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a corpus, the pair (##g, ##s) occurs 5 times, '##g' occurs 35 times and '##s' 5 times; the pair (##u, ##g) occurs 25 times with '##u' 41 times and '##g' 35 times. Which pair does WordPiece prefer, and why?",
+            "es": "En un corpus, el par (##g, ##s) aparece 5 veces, «##g» 35 veces y «##s» 5 veces; el par (##u, ##g) aparece 25 veces con «##u» 41 veces y «##g» 35 veces. ¿Qué par prefiere WordPiece y por qué?"
+          },
+          "options": {
+            "en": [
+              "(##g, ##s): its score 5 / (35 x 5) = 0.029 beats 25 / (41 x 35) = 0.017, because '##s' almost never appears without '##g'",
+              "(##u, ##g): it occurs 25 times, five times more often than (##g, ##s)",
+              "Neither: WordPiece only merges pairs that start a word",
+              "(##u, ##g): its parts are more frequent, so the merge saves more tokens"
+            ],
+            "es": [
+              "(##g, ##s): su puntaje 5 / (35 x 5) = 0,029 supera a 25 / (41 x 35) = 0,017, porque «##s» casi nunca aparece sin «##g»",
+              "(##u, ##g): aparece 25 veces, cinco veces más que (##g, ##s)",
+              "Ninguno: WordPiece solo fusiona pares que empiezan una palabra",
+              "(##u, ##g): sus partes son más frecuentes, así que la fusión ahorra más tokens"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "WordPiece divides the pair count by the product of the part counts, which measures how much more often the parts occur together than independence would predict. Raw frequency is BPE's rule, not WordPiece's.",
+            "es": "WordPiece divide el conteo del par por el producto de los conteos de las partes, lo que mide cuánto más aparecen juntas de lo que predeciría la independencia. La frecuencia cruda es la regla de BPE, no la de WordPiece."
+          }
+        },
+        {
+          "question": {
+            "en": "A WordPiece vocabulary contains h, ##u, ##g, hug and ##s but no piece for 'b'. How is the word 'hub' encoded?",
+            "es": "Un vocabulario WordPiece contiene h, ##u, ##g, hug y ##s, pero ninguna pieza para «b». ¿Cómo se codifica la palabra «hub»?"
+          },
+          "options": {
+            "en": [
+              "hug, because it is the closest piece",
+              "h ##u [UNK]",
+              "[UNK]: greedy matching reaches 'b' with no piece that fits, and the whole word becomes unknown",
+              "h ##u ##b, since characters are always in the vocabulary"
+            ],
+            "es": [
+              "hug, porque es la pieza más parecida",
+              "h ##u [UNK]",
+              "[UNK]: la coincidencia voraz llega a «b» sin ninguna pieza que encaje y toda la palabra se vuelve desconocida",
+              "h ##u ##b, ya que los caracteres siempre están en el vocabulario"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "BERT-style WordPiece maps the whole word to [UNK] when any position cannot be matched. Byte-level BPE avoids this by having every byte in the vocabulary.",
+            "es": "WordPiece al estilo de BERT convierte toda la palabra en [UNK] cuando alguna posición no se puede cubrir. El BPE a nivel de bytes lo evita porque tiene todos los bytes en el vocabulario."
+          }
+        },
+        {
+          "question": {
+            "en": "How does a unigram language-model tokenizer decide which pieces to remove during training?",
+            "es": "¿Cómo decide un tokenizador de modelo de lenguaje unigrama qué piezas eliminar durante el entrenamiento?"
+          },
+          "options": {
+            "en": [
+              "It removes pieces at random until the vocabulary reaches the target size",
+              "It removes the least frequent pair, the reverse of a BPE merge",
+              "It removes the longest pieces first, so the vocabulary stays general",
+              "It removes the pieces whose deletion increases the corpus negative log-likelihood the least, keeping single characters"
+            ],
+            "es": [
+              "Elimina piezas al azar hasta que el vocabulario llega al tamaño objetivo",
+              "Elimina el par menos frecuente, lo contrario de una fusión de BPE",
+              "Elimina primero las piezas más largas, para que el vocabulario quede general",
+              "Elimina las piezas cuya eliminación aumenta menos la log-verosimilitud negativa del corpus, conservando los caracteres sueltos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each candidate's loss is the drop in likelihood if it were deleted (the words re-segment with the remaining pieces). The cheapest pieces go first; characters stay so every word can still be segmented.",
+            "es": "La pérdida de cada candidata es la caída de verosimilitud si se borrara (las palabras se vuelven a segmentar con las piezas restantes). Se van primero las más baratas; los caracteres se quedan para que toda palabra se pueda segmentar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does byte-level BPE never need an [UNK] token?",
+            "es": "¿Por qué el BPE a nivel de bytes nunca necesita un token [UNK]?"
+          },
+          "options": {
+            "en": [
+              "It lowercases and strips accents so every character is ASCII",
+              "All 256 byte values are in the base vocabulary, and every string is a sequence of UTF-8 bytes",
+              "Unknown words are dropped during pre-tokenisation",
+              "It falls back to WordPiece for rare words"
+            ],
+            "es": [
+              "Pasa todo a minúsculas y quita acentos para que cada carácter sea ASCII",
+              "Los 256 valores de byte están en el vocabulario base, y toda cadena es una secuencia de bytes UTF-8",
+              "Las palabras desconocidas se descartan en la pretokenización",
+              "Recurre a WordPiece para las palabras raras"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Merges only add longer pieces on top of the 256 bytes, so in the worst case a word is encoded byte by byte. The price is more tokens for rare scripts, not unknown tokens.",
+            "es": "Las fusiones solo agregan piezas más largas sobre los 256 bytes, así que en el peor caso una palabra se codifica byte a byte. El precio son más tokens para escrituras poco frecuentes, no tokens desconocidos."
+          }
+        },
+        {
+          "question": {
+            "en": "A byte-level BPE has learned the merges in this order: 1. (t, h), 2. (e, r), 3. (th, e). How is 'ther' encoded?",
+            "es": "Un BPE a nivel de bytes aprendió las fusiones en este orden: 1. (t, h), 2. (e, r), 3. (th, e). ¿Cómo se codifica «ther»?"
+          },
+          "options": {
+            "en": [
+              "t + h + er: merges are applied right to left",
+              "the + r: the longest piece wins",
+              "th + er: merge 1 applies first, then merge 2 has a lower rank than merge 3",
+              "ther as one token, because all of its pairs are known"
+            ],
+            "es": [
+              "t + h + er: las fusiones se aplican de derecha a izquierda",
+              "the + r: gana la pieza más larga",
+              "th + er: la fusión 1 se aplica primero y luego la fusión 2 tiene menor rango que la 3",
+              "ther como un solo token, porque todos sus pares son conocidos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At each step the encoder applies the available pair with the lowest rank (earliest learned). After (t, h) the pairs are (th, e) rank 3 and (e, r) rank 2, so (e, r) wins and (th, e) can no longer apply.",
+            "es": "En cada paso el codificador aplica el par disponible con menor rango (el aprendido primero). Tras (t, h) los pares son (th, e) de rango 3 y (e, r) de rango 2, así que gana (e, r) y (th, e) ya no se puede aplicar."
+          }
+        },
+        {
+          "question": {
+            "en": "Which orthographic rule turns the lexical form try+V+PAST into the surface form 'tried'?",
+            "es": "¿Qué regla ortográfica convierte la forma léxica try+V+PAST en la forma superficial «tried»?"
+          },
+          "options": {
+            "en": [
+              "y-replacement: a final y after a consonant becomes i before the suffix",
+              "e-insertion after a sibilant",
+              "consonant doubling after a stressed vowel",
+              "It is an irregular form listed in the lexicon"
+            ],
+            "es": [
+              "Reemplazo de y: una y final tras consonante se vuelve i antes del sufijo",
+              "Inserción de e después de una sibilante",
+              "Duplicación de consonante después de una vocal tónica",
+              "Es una forma irregular listada en el léxico"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Consonant + y becomes ie before -s and -ed (cities, tried) but not before -ing (trying), and not after a vowel (days). Rules like this let one lexicon entry produce every regular form.",
+            "es": "Consonante + y se vuelve ie antes de -s y -ed (cities, tried) pero no antes de -ing (trying), ni después de una vocal (days). Reglas así permiten que una sola entrada del léxico produzca todas las formas regulares."
+          }
+        },
+        {
+          "question": {
+            "en": "Greedy maximum matching segments the unspaced string 'thetabledownthere' as theta / bled / own / there. What fixes it?",
+            "es": "La coincidencia máxima voraz segmenta la cadena sin espacios «thetabledownthere» como theta / bled / own / there. ¿Qué lo arregla?"
+          },
+          "options": {
+            "en": [
+              "Splitting every five characters",
+              "Matching from the right instead of the left, which is always correct",
+              "Using a larger dictionary so more words match",
+              "Choosing the segmentation with the highest total probability under a word model, found by dynamic programming"
+            ],
+            "es": [
+              "Partir cada cinco caracteres",
+              "Buscar coincidencias desde la derecha en lugar de la izquierda, que siempre es correcto",
+              "Usar un diccionario más grande para que coincidan más palabras",
+              "Elegir la segmentación con mayor probabilidad total bajo un modelo de palabras, encontrada con programación dinámica"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Greedy matching commits to the longest prefix ('theta') and never reconsiders. A Viterbi-style search over all cut points with unigram probabilities prefers the / table / down / there because those words are far more probable.",
+            "es": "La coincidencia voraz se compromete con el prefijo más largo («theta») y nunca lo reconsidera. Una búsqueda al estilo de Viterbi sobre todos los puntos de corte con probabilidades unigrama prefiere the / table / down / there porque esas palabras son mucho más probables."
+          }
+        },
+        {
+          "question": {
+            "en": "The same sentence takes 8 tokens in English and 77 in Greek with a tokenizer trained mostly on English. Which consequence follows?",
+            "es": "La misma oración usa 8 tokens en inglés y 77 en griego con un tokenizador entrenado sobre todo en inglés. ¿Qué consecuencia se sigue?"
+          },
+          "options": {
+            "en": [
+              "Greek text will be translated to English before the model sees it",
+              "Greek users pay more per request, fit less text in the same context window and give the model fewer meaningful units per word",
+              "The model refuses Greek input because it exceeds the vocabulary",
+              "Nothing, since cost is measured in characters"
+            ],
+            "es": [
+              "El texto griego se traducirá al inglés antes de que lo vea el modelo",
+              "Los usuarios de griego pagan más por solicitud, caben menos textos en la misma ventana de contexto y el modelo recibe menos unidades con significado por palabra",
+              "El modelo rechaza el griego porque excede el vocabulario",
+              "Nada, ya que el costo se mide en caracteres"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Pricing, context limits and compute are all per token. Each Greek letter takes 2 UTF-8 bytes and few Greek merges were learned, so the sentence is split almost byte by byte.",
+            "es": "El precio, los límites de contexto y el cómputo se cuentan por token. Cada letra griega usa 2 bytes UTF-8 y se aprendieron pocas fusiones griegas, así que la oración se parte casi byte a byte."
+          }
+        }
+      ]
+    },
+    "nlp-sequence-labeling": {
+      "minutes": 130,
+      "prerequisites": [
+        "nlp-classic",
+        "nlp-tokenization-morphology"
+      ],
+      "whyItMatters": {
+        "en": "Many of the most useful NLP outputs are not one label per document but one label per token: parts of speech, named entities in a contract, symptoms in a clinical note, product attributes in a listing, slots in a voice command. In Classic NLP you decoded a hand-estimated HMM with Viterbi and scored entities with span F1. This module covers what a university course adds next. The forward-backward algorithm sums over every tag sequence instead of taking the best one, which gives calibrated per-token probabilities and lets you train an HMM from untagged text with EM. Discriminative taggers then replace the emission table with arbitrary features (suffixes, capitalisation, neighbouring words), first as local classifiers (MEMMs), then as globally normalised linear-chain CRFs, the model that dominated entity recognition for a decade and still sits on top of many neural encoders as a CRF layer. The structured perceptron shows that you can train the same kind of model with nothing but a decoder and additions. Finally, the details that decide whether a system really works: tagging schemes, invalid tag sequences, how word labels map onto subword tokens and why token accuracy flatters a tagger that gets a third of the entities wrong. Every idea here reappears in modern systems, where a transformer computes the features and the same decoding and evaluation logic runs on top.",
+        "es": "Muchas de las salidas más útiles del PLN no son una etiqueta por documento sino una por token: categorías gramaticales, entidades nombradas en un contrato, síntomas en una nota clínica, atributos de producto en un anuncio, campos en un comando de voz. En PLN clásico decodificaste con Viterbi un HMM estimado a mano y evaluaste entidades con F1 por segmentos. Este módulo cubre lo que agrega después un curso universitario. El algoritmo forward-backward suma sobre todas las secuencias de etiquetas en lugar de tomar la mejor, lo que da probabilidades por token bien calibradas y permite entrenar un HMM con texto sin etiquetar usando EM. Después, los etiquetadores discriminativos reemplazan la tabla de emisiones con rasgos arbitrarios (sufijos, mayúsculas, palabras vecinas), primero como clasificadores locales (MEMM) y luego como CRF de cadena lineal con normalización global, el modelo que dominó el reconocimiento de entidades durante una década y que todavía va encima de muchos codificadores neuronales como capa CRF. El perceptrón estructurado muestra que se puede entrenar el mismo tipo de modelo con nada más que un decodificador y sumas. Por último, los detalles que deciden si un sistema funciona de verdad: los esquemas de etiquetado, las secuencias de etiquetas inválidas, cómo se trasladan las etiquetas de palabras a tokens de subpalabras y por qué la exactitud por token favorece a un etiquetador que se equivoca en un tercio de las entidades. Cada idea de aquí reaparece en los sistemas modernos, donde un transformer calcula los rasgos y la misma lógica de decodificación y evaluación corre encima."
+      },
+      "objectives": {
+        "en": [
+          "Compute a sentence's probability under an HMM with the forward algorithm, per-token tag posteriors with forward-backward, and verify both against brute-force enumeration.",
+          "Train an HMM from untagged sentences with Baum-Welch (EM) and explain why the log-likelihood never decreases but the learned tags need not match linguistic ones.",
+          "Build a feature-based MEMM tagger with a softmax classifier and greedy decoding, and explain how it handles unknown words and why its errors propagate (label bias, exposure bias).",
+          "Implement a linear-chain CRF: global scores, log Z by the forward algorithm in log space, marginals, the gradient as observed minus expected feature counts, and Viterbi decoding.",
+          "Train an averaged structured perceptron, convert between BIO and BIOES, decode with transition constraints, align labels to subwords and report strict per-type span P, R and F1 with an error breakdown."
+        ],
+        "es": [
+          "Calcular la probabilidad de una oración bajo un HMM con el algoritmo forward, las probabilidades a posteriori de etiqueta por token con forward-backward, y verificar ambas contra la enumeración por fuerza bruta.",
+          "Entrenar un HMM con oraciones sin etiquetar usando Baum-Welch (EM) y explicar por qué la log-verosimilitud nunca baja pero las etiquetas aprendidas no tienen por qué coincidir con las lingüísticas.",
+          "Construir un etiquetador MEMM basado en rasgos con un clasificador softmax y decodificación voraz, y explicar cómo maneja palabras desconocidas y por qué sus errores se propagan (sesgo de etiqueta, sesgo de exposición).",
+          "Implementar un CRF de cadena lineal: puntajes globales, log Z con el algoritmo forward en espacio logarítmico, marginales, el gradiente como conteos de rasgos observados menos esperados, y decodificación de Viterbi.",
+          "Entrenar un perceptrón estructurado promediado, convertir entre BIO y BIOES, decodificar con restricciones de transición, alinear etiquetas con subpalabras e informar P, R y F1 estrictos por segmento y por tipo con un desglose de errores."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "HMMs, the Viterbi algorithm, BIO tags and span F1 from Classic NLP: Classification and Tagging",
+          "Softmax, log-loss and gradient descent from Machine Learning or Deep Learning, plus log-sum-exp",
+          "Python dictionaries keyed by tuples, itertools.product and dynamic programming tables"
+        ],
+        "es": [
+          "HMM, el algoritmo de Viterbi, etiquetas BIO y F1 por segmentos de PLN clásico: clasificación y etiquetado",
+          "Softmax, pérdida logarítmica y descenso de gradiente de Aprendizaje automático o Aprendizaje profundo, además de log-sum-exp",
+          "Diccionarios de Python con claves de tuplas, itertools.product y tablas de programación dinámica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The forward algorithm replaces Viterbi's max with a sum: alpha_i(t) = sum_s alpha_{i-1}(s) P(t|s) P(w_i|t). Posteriors are alpha times beta divided by P(sentence); they show how sure the model is about each tag.",
+          "Baum-Welch is EM for HMMs: expected tag and transition counts from forward-backward, then re-normalised. Likelihood rises every iteration, but it finds a local optimum and its states are only clusters until you map them to tags.",
+          "An MEMM normalises each step locally, P(t_i | features, t_{i-1}); a CRF normalises the whole sequence, P(y|x) = exp(score(x, y)) / Z(x). Global normalisation avoids the label-bias problem, and the CRF gradient is observed minus expected feature counts.",
+          "The structured perceptron decodes with the current weights and adds gold-minus-predicted features on a mistake; averaging the weights over all steps reduces variance. It needs no probabilities, only a decoder.",
+          "Choose the tagging scheme on purpose (IO cannot separate adjacent entities, BIOES marks single-token and end positions), forbid invalid transitions at decoding time, label only the first subword of each word, and report strict span F1 per type, never just token accuracy."
+        ],
+        "es": [
+          "El algoritmo forward reemplaza el máximo de Viterbi por una suma: alpha_i(t) = sum_s alpha_{i-1}(s) P(t|s) P(w_i|t). Las probabilidades a posteriori son alpha por beta dividido por P(oración); muestran qué tan seguro está el modelo de cada etiqueta.",
+          "Baum-Welch es EM para HMM: conteos esperados de etiquetas y transiciones con forward-backward, luego renormalizados. La verosimilitud sube en cada iteración, pero encuentra un óptimo local y sus estados son solo agrupamientos hasta que los asignas a etiquetas.",
+          "Un MEMM normaliza localmente en cada paso, P(t_i | rasgos, t_{i-1}); un CRF normaliza la secuencia completa, P(y|x) = exp(puntaje(x, y)) / Z(x). La normalización global evita el problema del sesgo de etiqueta, y el gradiente del CRF es conteos de rasgos observados menos esperados.",
+          "El perceptrón estructurado decodifica con los pesos actuales y, ante un error, suma los rasgos del oro menos los de la predicción; promediar los pesos de todos los pasos reduce la varianza. No necesita probabilidades, solo un decodificador.",
+          "Elige el esquema de etiquetado a propósito (IO no puede separar entidades vecinas, BIOES marca las posiciones de un solo token y de fin), prohíbe las transiciones inválidas al decodificar, etiqueta solo la primera subpalabra de cada palabra e informa F1 estricto por segmento y por tipo, nunca solo la exactitud por token."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Multiplying forward probabilities over a long sentence until they underflow; use log space with log-sum-exp (or per-position scaling).",
+          "Training an MEMM with gold previous tags and then being surprised that one early mistake derails the rest of the sentence at test time.",
+          "Computing CRF expected counts with a forward-backward that has an off-by-one in the transition marginals; always check log Z and the marginals against brute force on a short sentence.",
+          "Reporting token accuracy or a lenient overlap score as the headline metric, or splitting the data so that the same entity names appear in train and test."
+        ],
+        "es": [
+          "Multiplicar probabilidades forward en una oración larga hasta que se desbordan por debajo; usa espacio logarítmico con log-sum-exp (o escalado por posición).",
+          "Entrenar un MEMM con las etiquetas previas del oro y luego sorprenderse de que un error temprano descarrile el resto de la oración en la prueba.",
+          "Calcular los conteos esperados de un CRF con un forward-backward que tiene un error de uno en las marginales de transición; verifica siempre log Z y las marginales contra la fuerza bruta en una oración corta.",
+          "Informar la exactitud por token o un puntaje permisivo por solapamiento como métrica principal, o partir los datos de modo que los mismos nombres de entidades aparezcan en entrenamiento y prueba."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the forward-backward example, change P(can | NOUN) from 0.1 to 0.3 and explain how the posteriors for 'can' and 'fish' move.",
+          "Core: add posterior decoding (pick the most probable tag at each position) to the forward-backward example and find a small HMM where it returns a sequence with probability zero, something Viterbi never does.",
+          "Core: give the MEMM a beam of width 3 instead of greedy decoding and measure on the test sentences whether the 'clever robot' error disappears.",
+          "Core: in the CRF example, add a feature for the word suffix and an L2 strength sweep (0, 0.01, 0.1); report the training log-likelihood and the test tags for each.",
+          "Stretch: extend the NER pipeline with BIOES tags (convert, train, decode with BIOES constraints, convert back) and compare per-type F1 with the BIO version."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de forward-backward, cambia P(can | NOUN) de 0,1 a 0,3 y explica cómo se mueven las probabilidades a posteriori de «can» y «fish».",
+          "Núcleo: agrega decodificación a posteriori (elegir la etiqueta más probable en cada posición) al ejemplo de forward-backward y encuentra un HMM pequeño donde devuelva una secuencia con probabilidad cero, algo que Viterbi nunca hace.",
+          "Núcleo: dale al MEMM un haz de ancho 3 en lugar de la decodificación voraz y mide en las oraciones de prueba si desaparece el error de «clever robot».",
+          "Núcleo: en el ejemplo del CRF, agrega un rasgo con el sufijo de la palabra y un barrido de la fuerza de L2 (0; 0,01; 0,1); informa la log-verosimilitud de entrenamiento y las etiquetas de prueba de cada caso.",
+          "Reto: extiende la canalización de NER con etiquetas BIOES (convertir, entrenar, decodificar con restricciones BIOES, volver a convertir) y compara el F1 por tipo con la versión BIO."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "For 'the cat can fish', Viterbi chooses DET NOUN VERB NOUN, yet that path carries only about 65% of the probability. What do the forward algorithm and the posteriors tell you that Viterbi does not?",
+          "The MEMM tags 'clever' as NOUN and then 'robot' as VERB. Explain how the first error causes the second, and how a CRF or a structured perceptron with Viterbi avoids it.",
+          "Why is the gradient of a CRF's conditional log-likelihood equal to observed feature counts minus expected feature counts, and which algorithm computes the expected counts?",
+          "A tagger has 83% token accuracy but 57% strict span F1. Explain how both numbers can be true and list the three kinds of span errors you would count in an error analysis."
+        ],
+        "es": [
+          "Para «the cat can fish», Viterbi elige DET NOUN VERB NOUN, pero ese camino solo lleva cerca del 65 % de la probabilidad. ¿Qué te dicen el algoritmo forward y las probabilidades a posteriori que Viterbi no?",
+          "El MEMM etiqueta «clever» como NOUN y luego «robot» como VERB. Explica cómo el primer error causa el segundo y cómo lo evita un CRF o un perceptrón estructurado con Viterbi.",
+          "¿Por qué el gradiente de la log-verosimilitud condicional de un CRF es igual a los conteos de rasgos observados menos los esperados, y qué algoritmo calcula los conteos esperados?",
+          "Un etiquetador tiene 83 % de exactitud por token pero 57 % de F1 estricto por segmentos. Explica cómo pueden ser ciertos los dos números y lista los tres tipos de errores de segmento que contarías en un análisis de errores."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Forward-Backward and Posterior Decoding",
+            "es": "Forward-backward y decodificación a posteriori"
+          },
+          "definition": {
+            "en": "The forward algorithm sums the probability of all tag sequences up to each position (alpha); the backward algorithm sums over all continuations (beta). Their product divided by the sentence probability is the posterior P(tag_i = t | sentence). Expected counts from these posteriors drive Baum-Welch, the EM algorithm for training HMMs without tags.",
+            "es": "El algoritmo forward suma la probabilidad de todas las secuencias de etiquetas hasta cada posición (alpha); el algoritmo backward suma sobre todas las continuaciones (beta). Su producto dividido por la probabilidad de la oración es la probabilidad a posteriori P(etiqueta_i = t | oración). Los conteos esperados de esas probabilidades mueven a Baum-Welch, el algoritmo EM para entrenar HMM sin etiquetas."
+          }
+        },
+        {
+          "term": {
+            "en": "Feature-Based Taggers and MEMMs",
+            "es": "Etiquetadores basados en rasgos y MEMM"
+          },
+          "definition": {
+            "en": "A maximum-entropy Markov model tags left to right with a multinomial logistic regression that sees arbitrary features of the words (identity, suffixes, shape, neighbours) and the previous tag, normalising probabilities at each step. It is trained on gold previous tags and decoded greedily or with beam search.",
+            "es": "Un modelo de Markov de máxima entropía etiqueta de izquierda a derecha con una regresión logística multinomial que ve rasgos arbitrarios de las palabras (identidad, sufijos, forma, vecinas) y la etiqueta anterior, normalizando las probabilidades en cada paso. Se entrena con las etiquetas previas del oro y se decodifica de forma voraz o con búsqueda en haz."
+          }
+        },
+        {
+          "term": {
+            "en": "Linear-Chain CRFs",
+            "es": "CRF de cadena lineal"
+          },
+          "definition": {
+            "en": "A conditional random field scores a whole tag sequence as a sum of feature weights over positions and adjacent tag pairs, and defines P(y|x) = exp(score(x, y)) / Z(x), where the partition function Z sums over all sequences (computed by the forward algorithm). Training maximises conditional log-likelihood, whose gradient is observed minus expected feature counts.",
+            "es": "Un campo aleatorio condicional puntúa una secuencia completa de etiquetas como la suma de pesos de rasgos sobre posiciones y pares de etiquetas vecinas, y define P(y|x) = exp(puntaje(x, y)) / Z(x), donde la función de partición Z suma sobre todas las secuencias (calculada con el algoritmo forward). El entrenamiento maximiza la log-verosimilitud condicional, cuyo gradiente es conteos de rasgos observados menos esperados."
+          }
+        },
+        {
+          "term": {
+            "en": "Structured Perceptron Training",
+            "es": "Entrenamiento con perceptrón estructurado"
+          },
+          "definition": {
+            "en": "An online learner for structured outputs: decode each training sentence with the current weights (Viterbi), and if the prediction differs from the gold sequence, add the gold sequence's feature counts and subtract the predicted one's. Using the average of the weights over all steps (the averaged perceptron) generalises better.",
+            "es": "Un aprendiz en línea para salidas estructuradas: decodifica cada oración de entrenamiento con los pesos actuales (Viterbi) y, si la predicción difiere de la secuencia del oro, suma los conteos de rasgos del oro y resta los de la predicción. Usar el promedio de los pesos de todos los pasos (el perceptrón promediado) generaliza mejor."
+          }
+        },
+        {
+          "term": {
+            "en": "Tagging Schemes and Span Evaluation",
+            "es": "Esquemas de etiquetado y evaluación por segmentos"
+          },
+          "definition": {
+            "en": "Tagging schemes encode spans as token labels: IO marks inside or outside, BIO adds a begin tag, BIOES adds end and single-token tags. Decoders should forbid invalid transitions such as O followed by I-X. Systems are scored by strict span matching (same start, end and type) with precision, recall and F1 per type and micro-averaged.",
+            "es": "Los esquemas de etiquetado codifican segmentos como etiquetas por token: IO marca dentro o fuera, BIO agrega una etiqueta de inicio y BIOES agrega etiquetas de fin y de un solo token. Los decodificadores deben prohibir transiciones inválidas como O seguida de I-X. Los sistemas se evalúan por coincidencia estricta de segmentos (mismo inicio, fin y tipo) con precisión, exhaustividad y F1 por tipo y micropromediados."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Michael Collins: The Forward-Backward Algorithm (lecture notes, PDF)",
+            "es": "Michael Collins: el algoritmo forward-backward (apuntes, PDF)"
+          },
+          "url": "https://www.cs.columbia.edu/~mcollins/fb.pdf"
+        },
+        {
+          "label": {
+            "en": "Sutton and McCallum: An Introduction to Conditional Random Fields",
+            "es": "Sutton y McCallum: una introducción a los campos aleatorios condicionales"
+          },
+          "url": "https://arxiv.org/abs/1011.4088"
+        },
+        {
+          "label": {
+            "en": "Collins (2002): Discriminative Training Methods for HMMs (the structured perceptron)",
+            "es": "Collins (2002): métodos de entrenamiento discriminativo para HMM (el perceptrón estructurado)"
+          },
+          "url": "https://aclanthology.org/W02-1001/"
+        },
+        {
+          "label": {
+            "en": "Lample et al. (2016): Neural Architectures for Named Entity Recognition (BiLSTM-CRF)",
+            "es": "Lample et al. (2016): arquitecturas neuronales para reconocimiento de entidades nombradas (BiLSTM-CRF)"
+          },
+          "url": "https://arxiv.org/abs/1603.01360"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the difference between the forward algorithm and the Viterbi algorithm on the same HMM trellis?",
+            "es": "¿Cuál es la diferencia entre el algoritmo forward y el de Viterbi sobre el mismo retículo de un HMM?"
+          },
+          "options": {
+            "en": [
+              "Forward sums over the previous tags where Viterbi takes the maximum, so it gives P(sentence) instead of the best path",
+              "Forward runs left to right and Viterbi right to left; otherwise they are identical",
+              "Forward uses only emissions, Viterbi only transitions",
+              "Forward needs labelled data, Viterbi does not"
+            ],
+            "es": [
+              "Forward suma sobre las etiquetas previas donde Viterbi toma el máximo, así que da P(oración) en lugar del mejor camino",
+              "Forward va de izquierda a derecha y Viterbi de derecha a izquierda; por lo demás son idénticos",
+              "Forward usa solo emisiones y Viterbi solo transiciones",
+              "Forward necesita datos etiquetados y Viterbi no"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both fill the same table in the same order. Replacing max with sum turns 'best path score' into 'total probability of all paths', which the example checks against brute force over 81 paths.",
+            "es": "Ambos llenan la misma tabla en el mismo orden. Reemplazar el máximo por la suma convierte «puntaje del mejor camino» en «probabilidad total de todos los caminos», lo que el ejemplo verifica contra la fuerza bruta sobre 81 caminos."
+          }
+        },
+        {
+          "question": {
+            "en": "In forward-backward, how is the posterior probability that word i has tag t computed?",
+            "es": "En forward-backward, ¿cómo se calcula la probabilidad a posteriori de que la palabra i tenga la etiqueta t?"
+          },
+          "options": {
+            "en": [
+              "max over t of alpha_i(t)",
+              "alpha_i(t) + beta_i(t)",
+              "alpha_i(t) / beta_i(t)",
+              "alpha_i(t) * beta_i(t) / P(sentence)"
+            ],
+            "es": [
+              "el máximo sobre t de alpha_i(t)",
+              "alpha_i(t) + beta_i(t)",
+              "alpha_i(t) / beta_i(t)",
+              "alpha_i(t) * beta_i(t) / P(oración)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "alpha covers every way to reach tag t at position i, beta every way to finish from there; their product is the probability of all paths through (i, t), and dividing by the total gives a conditional probability.",
+            "es": "alpha cubre todas las formas de llegar a la etiqueta t en la posición i y beta todas las formas de terminar desde ahí; su producto es la probabilidad de todos los caminos que pasan por (i, t), y dividir por el total da una probabilidad condicional."
+          }
+        },
+        {
+          "question": {
+            "en": "Baum-Welch is run on untagged sentences for several iterations. Which statement is guaranteed?",
+            "es": "Se corre Baum-Welch sobre oraciones sin etiquetar durante varias iteraciones. ¿Qué afirmación está garantizada?"
+          },
+          "options": {
+            "en": [
+              "The learned states will match the linguistic tags DET, NOUN and VERB",
+              "The training log-likelihood never decreases from one iteration to the next",
+              "It reaches the global maximum of the likelihood",
+              "Test accuracy improves at every iteration"
+            ],
+            "es": [
+              "Los estados aprendidos coincidirán con las etiquetas lingüísticas DET, NOUN y VERB",
+              "La log-verosimilitud de entrenamiento nunca baja de una iteración a la siguiente",
+              "Alcanza el máximo global de la verosimilitud",
+              "La exactitud de prueba mejora en cada iteración"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "EM's monotonicity is a theorem; everything else is not. It converges to a local optimum that depends on the initialisation, and unsupervised states are clusters that may not correspond to human categories.",
+            "es": "La monotonía de EM es un teorema; lo demás no. Converge a un óptimo local que depende de la inicialización, y los estados no supervisados son agrupamientos que pueden no corresponder a categorías humanas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a feature-based MEMM tag the unseen word 'painted' correctly when an HMM with a word emission table struggles?",
+            "es": "¿Por qué un MEMM basado en rasgos puede etiquetar bien la palabra no vista «painted» cuando a un HMM con tabla de emisiones le cuesta?"
+          },
+          "options": {
+            "en": [
+              "It looks the word up in a dictionary",
+              "Its features include suffixes such as '-ed', which were seen with VERB during training",
+              "It assigns every unknown word the most frequent tag",
+              "It uses beam search instead of Viterbi"
+            ],
+            "es": [
+              "Busca la palabra en un diccionario",
+              "Sus rasgos incluyen sufijos como «-ed», que se vieron con VERB durante el entrenamiento",
+              "Asigna a toda palabra desconocida la etiqueta más frecuente",
+              "Usa búsqueda en haz en lugar de Viterbi"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An HMM's emission P(word | tag) has nothing for an unseen word. A discriminative tagger can use any overlapping features, and 'suf2=ed' is the strongest VERB feature the example learns.",
+            "es": "La emisión P(palabra | etiqueta) de un HMM no tiene nada para una palabra no vista. Un etiquetador discriminativo puede usar cualquier rasgo, aunque se solapen, y «suf2=ed» es el rasgo de VERB más fuerte que aprende el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the partition function Z(x) of a linear-chain CRF sum over, and how is it computed efficiently?",
+            "es": "¿Sobre qué suma la función de partición Z(x) de un CRF de cadena lineal y cómo se calcula de forma eficiente?"
+          },
+          "options": {
+            "en": [
+              "The probabilities of each tag at one position, computed with a softmax",
+              "The scores of the training sentences, computed by counting",
+              "exp(score) of every possible tag sequence for x, computed with the forward algorithm in O(n T^2)",
+              "Only the gold sequence, so no algorithm is needed"
+            ],
+            "es": [
+              "Las probabilidades de cada etiqueta en una posición, calculadas con un softmax",
+              "Los puntajes de las oraciones de entrenamiento, calculados contando",
+              "exp(puntaje) de cada secuencia de etiquetas posible para x, calculada con el algoritmo forward en O(n T^2)",
+              "Solo la secuencia del oro, así que no hace falta ningún algoritmo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "There are T^n sequences, but scores decompose over adjacent tags, so the same dynamic program as the HMM forward pass (with log-sum-exp) gives log Z exactly; the example checks it against 3,125 enumerated sequences.",
+            "es": "Hay T^n secuencias, pero los puntajes se descomponen sobre etiquetas vecinas, así que el mismo programa dinámico que el paso forward del HMM (con log-sum-exp) da log Z exacto; el ejemplo lo verifica contra 3.125 secuencias enumeradas."
+          }
+        },
+        {
+          "question": {
+            "en": "During structured perceptron training, the decoder predicts a sequence that differs from the gold one. What is the update?",
+            "es": "Durante el entrenamiento del perceptrón estructurado, el decodificador predice una secuencia distinta de la del oro. ¿Cuál es la actualización?"
+          },
+          "options": {
+            "en": [
+              "w <- w + phi(x, gold) - phi(x, predicted)",
+              "w <- w - learning_rate * (P(gold) - 1)",
+              "w <- w + phi(x, predicted)",
+              "Only the weights of the first wrong tag change"
+            ],
+            "es": [
+              "w <- w + phi(x, oro) - phi(x, predicha)",
+              "w <- w - tasa_de_aprendizaje * (P(oro) - 1)",
+              "w <- w + phi(x, predicha)",
+              "Solo cambian los pesos de la primera etiqueta equivocada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Features that appear in both sequences cancel; the update raises the gold sequence's score and lowers the wrong one's. No probabilities or normalisation are needed.",
+            "es": "Los rasgos que aparecen en ambas secuencias se cancelan; la actualización sube el puntaje de la secuencia del oro y baja el de la equivocada. No se necesitan probabilidades ni normalización."
+          }
+        },
+        {
+          "question": {
+            "en": "Two person names appear side by side: 'gave Ana Luis the book'. Which tagging scheme cannot represent them as two separate entities?",
+            "es": "Dos nombres de persona aparecen juntos: «gave Ana Luis the book». ¿Qué esquema de etiquetado no puede representarlos como dos entidades separadas?"
+          },
+          "options": {
+            "en": [
+              "All three schemes handle it equally",
+              "BIO, because B-PER cannot follow B-PER",
+              "BIOES, because S-PER cannot be repeated",
+              "IO, because both tokens get I-PER and the boundary is lost"
+            ],
+            "es": [
+              "Los tres esquemas lo manejan igual",
+              "BIO, porque B-PER no puede seguir a B-PER",
+              "BIOES, porque S-PER no se puede repetir",
+              "IO, porque ambos tokens reciben I-PER y se pierde el límite"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "BIO writes B-PER B-PER and BIOES writes S-PER S-PER, both two entities. IO writes I-PER I-PER, which decodes to one two-token span.",
+            "es": "BIO escribe B-PER B-PER y BIOES escribe S-PER S-PER, ambas dos entidades. IO escribe I-PER I-PER, que se decodifica como un solo segmento de dos tokens."
+          }
+        },
+        {
+          "question": {
+            "en": "Gold has [New York City](LOC); the system predicts [New York](LOC). How does strict span evaluation count this?",
+            "es": "El oro tiene [New York City](LOC); el sistema predice [New York](LOC). ¿Cómo lo cuenta la evaluación estricta por segmentos?"
+          },
+          "options": {
+            "en": [
+              "One false positive and one false negative, with no partial credit",
+              "One true positive, since the type is right",
+              "Two thirds of a true positive",
+              "Nothing, because boundary errors are ignored"
+            ],
+            "es": [
+              "Un falso positivo y un falso negativo, sin crédito parcial",
+              "Un verdadero positivo, ya que el tipo es correcto",
+              "Dos tercios de un verdadero positivo",
+              "Nada, porque los errores de límite se ignoran"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Strict matching needs the same start, end and type. A boundary error is penalised twice, which is harsh but honest: a downstream system would look up the wrong place.",
+            "es": "La coincidencia estricta necesita el mismo inicio, fin y tipo. Un error de límite se penaliza dos veces, lo que es duro pero honesto: un sistema posterior buscaría el lugar equivocado."
+          }
+        }
+      ]
+    },
+    "nlp-parsing-semantics": {
+      "minutes": 130,
+      "prerequisites": [
+        "nlp-sequence-labeling",
+        "toc-automata"
+      ],
+      "whyItMatters": {
+        "en": "Tagging tells you what each word is; parsing tells you how the words fit together, and that structure is what lets a system know that in 'the robot impressed Maria' the robot did the impressing, or that 'with a telescope' may describe the seeing or the man. Parsing is also a showcase of classic algorithms: CKY is a cubic-time dynamic program over a chart, PCFGs turn it into a probabilistic model whose inside algorithm is the tree-shaped cousin of the forward algorithm you just built, and transition-based dependency parsers reduce parsing to a sequence of shift and arc decisions, the design used by fast practical parsers and by the dependency treebanks of Universal Dependencies in over a hundred languages. Above syntax sit the questions applications actually ask. Semantic role labelling maps different syntactic forms ('the boy broke the window', 'the window was broken by the boy', 'the window broke') onto the same predicate-argument meaning. Word sense disambiguation decides which 'bank' is meant. Coreference links 'Maria Lopez', 'she' and 'Lopez' into one entity, which information extraction, summarisation and question answering all depend on. Large language models learn much of this implicitly, but knowing the explicit structures is how you evaluate what they get right, debug extraction pipelines, and build reliable systems when the output must be structured and checkable.",
+        "es": "El etiquetado te dice qué es cada palabra; el análisis sintáctico te dice cómo encajan las palabras, y esa estructura es lo que permite a un sistema saber que en «the robot impressed Maria» fue el robot quien impresionó, o que «with a telescope» puede describir el ver o al hombre. El análisis sintáctico también es una vitrina de algoritmos clásicos: CKY es un programa dinámico de tiempo cúbico sobre una tabla, las PCFG lo convierten en un modelo probabilístico cuyo algoritmo interno es el primo con forma de árbol del algoritmo forward que acabas de construir, y los analizadores de dependencias por transiciones reducen el análisis a una secuencia de decisiones de desplazar y crear arcos, el diseño de los analizadores prácticos rápidos y de los bancos de árboles de dependencias de Universal Dependencies en más de cien idiomas. Por encima de la sintaxis están las preguntas que de verdad hacen las aplicaciones. El etiquetado de roles semánticos lleva formas sintácticas distintas («the boy broke the window», «the window was broken by the boy», «the window broke») al mismo significado de predicado y argumentos. La desambiguación del sentido decide de qué «bank» se habla. La correferencia une «Maria Lopez», «she» y «Lopez» en una sola entidad, algo de lo que dependen la extracción de información, el resumen y la respuesta a preguntas. Los modelos de lenguaje grandes aprenden mucho de esto de forma implícita, pero conocer las estructuras explícitas es la manera de evaluar qué hacen bien, depurar canalizaciones de extracción y construir sistemas confiables cuando la salida tiene que ser estructurada y verificable."
+      },
+      "objectives": {
+        "en": [
+          "Write a context-free grammar, binarise long rules into Chomsky normal form, recognise and count parses with CKY, and recover every tree from backpointers.",
+          "Estimate PCFG rule probabilities from a treebank, find the most probable parse with probabilistic CKY, compute the sentence probability with the inside algorithm, and explain why PCFGs need lexical information for PP attachment.",
+          "Run the arc-standard transition system, derive the action sequence for a gold tree with a static oracle, test a tree for projectivity, and score parses with UAS and LAS.",
+          "Map dependency relations and voice to PropBank-style semantic roles using verb frames, and disambiguate word senses with the simplified Lesk algorithm, explaining its limits.",
+          "Resolve coreference with string-match and agreement rules, build clusters, and compare systems with MUC and B-cubed, including the degenerate baselines each metric favours."
+        ],
+        "es": [
+          "Escribir una gramática libre de contexto, binarizar reglas largas a la forma normal de Chomsky, reconocer y contar análisis con CKY y recuperar cada árbol con los punteros de retroceso.",
+          "Estimar las probabilidades de las reglas de una PCFG a partir de un banco de árboles, encontrar el análisis más probable con CKY probabilístico, calcular la probabilidad de la oración con el algoritmo interno y explicar por qué las PCFG necesitan información léxica para la adjunción de sintagmas preposicionales.",
+          "Ejecutar el sistema de transiciones arc-standard, obtener la secuencia de acciones de un árbol de referencia con un oráculo estático, comprobar si un árbol es proyectivo y evaluar análisis con UAS y LAS.",
+          "Llevar relaciones de dependencia y la voz a roles semánticos al estilo PropBank usando marcos verbales, y desambiguar sentidos de palabras con el algoritmo de Lesk simplificado, explicando sus límites.",
+          "Resolver correferencia con reglas de coincidencia de cadenas y concordancia, armar agrupamientos y comparar sistemas con MUC y B-cubed, incluidas las líneas base degeneradas que favorece cada métrica."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Context-free grammars and derivations from Theory of Computation (Automata and Languages)",
+          "Dynamic programming over tables and the forward and Viterbi algorithms from Sequence Labeling in Depth",
+          "Recursion over nested tuples, stacks and queues in Python"
+        ],
+        "es": [
+          "Gramáticas libres de contexto y derivaciones de Teoría de la computación (autómatas y lenguajes)",
+          "Programación dinámica sobre tablas y los algoritmos forward y de Viterbi de Etiquetado de secuencias a fondo",
+          "Recursión sobre tuplas anidadas, pilas y colas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "CKY fills a chart of spans from short to long: cell (i, j) holds every symbol that can derive words i..j, built from two smaller cells and a binary rule. It runs in O(n^3 |G|), needs binary rules, and the number of parses it can count grows like the Catalan numbers (2, 5, 14, 42 for 1 to 4 PPs).",
+          "A PCFG gives each rule P(rhs | lhs), estimated by counting a treebank. Probabilistic CKY keeps the best (max) analysis per cell; the inside algorithm sums them to get P(sentence). Rule probabilities ignore the words, so lexicalisation or neural scoring is needed for attachment decisions.",
+          "Arc-standard parsing uses SHIFT, LEFT-ARC and RIGHT-ARC on a stack and buffer and needs exactly 2n actions; a classifier predicts each action (trained from an oracle). It can only build projective trees. Evaluate with UAS (right head) and LAS (right head and label).",
+          "Semantic roles abstract away from syntax: the subject is ARG0 in 'the boy broke the window' but ARG1 in 'the window broke', so role labelling needs verb-specific frames. Simplified Lesk picks the sense whose gloss overlaps most with the context and fails when the overlap is empty.",
+          "Coreference links mentions into entities using string match, agreement (gender, number, animacy) and recency, then clusters them. MUC counts links and rewards over-merging; B-cubed averages per mention and rewards singletons less; report both (and their average, as CoNLL does)."
+        ],
+        "es": [
+          "CKY llena una tabla de segmentos de cortos a largos: la celda (i, j) guarda todos los símbolos que pueden derivar las palabras i..j, construidos a partir de dos celdas más pequeñas y una regla binaria. Corre en O(n^3 |G|), necesita reglas binarias, y el número de análisis que puede contar crece como los números de Catalan (2, 5, 14, 42 para 1 a 4 sintagmas preposicionales).",
+          "Una PCFG le da a cada regla P(lado derecho | lado izquierdo), estimada contando un banco de árboles. El CKY probabilístico guarda el mejor análisis (máximo) por celda; el algoritmo interno los suma para obtener P(oración). Las probabilidades de las reglas ignoran las palabras, así que se necesita lexicalización o puntuación neuronal para decidir adjunciones.",
+          "El análisis arc-standard usa SHIFT, LEFT-ARC y RIGHT-ARC sobre una pila y un búfer y necesita exactamente 2n acciones; un clasificador predice cada acción (entrenado con un oráculo). Solo puede construir árboles proyectivos. Se evalúa con UAS (núcleo correcto) y LAS (núcleo y etiqueta correctos).",
+          "Los roles semánticos se abstraen de la sintaxis: el sujeto es ARG0 en «the boy broke the window» pero ARG1 en «the window broke», así que etiquetar roles requiere marcos propios de cada verbo. Lesk simplificado elige el sentido cuya glosa más se solapa con el contexto y falla cuando el solapamiento es vacío.",
+          "La correferencia une menciones en entidades usando coincidencia de cadenas, concordancia (género, número, animacidad) y cercanía, y luego las agrupa. MUC cuenta enlaces y premia fusionar de más; B-cubed promedia por mención y premia menos los singletons; informa ambas (y su promedio, como hace CoNLL)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running CKY on a grammar with unary or ternary rules without converting it, so constituents silently go missing from the chart.",
+          "Multiplying rule probabilities of long sentences without logs, or comparing the probability of parses of different sentences as if they measured grammaticality.",
+          "Training a transition parser on a treebank with non-projective trees without projectivising them or using a non-projective system, so the oracle crashes or silently learns wrong actions.",
+          "Reporting a single coreference metric: a system can top MUC by merging everything or look fine on B-cubed by leaving mentions alone."
+        ],
+        "es": [
+          "Correr CKY sobre una gramática con reglas unarias o ternarias sin convertirla, de modo que faltan constituyentes en la tabla sin que nadie lo note.",
+          "Multiplicar probabilidades de reglas en oraciones largas sin logaritmos, o comparar la probabilidad de análisis de oraciones distintas como si midiera gramaticalidad.",
+          "Entrenar un analizador por transiciones con un banco de árboles que tiene árboles no proyectivos sin proyectivizarlos ni usar un sistema no proyectivo, así que el oráculo falla o aprende acciones equivocadas sin avisar.",
+          "Informar una sola métrica de correferencia: un sistema puede liderar MUC fusionando todo o verse bien en B-cubed dejando las menciones solas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add the rule VP -> V NP PP to the CKY example through binarise() and check how the parse count of the telescope sentence changes and why.",
+          "Core: extend probabilistic CKY with the inside algorithm for every cell and print, for each span of the telescope sentence, P(span is an NP | sentence) using outside probabilities.",
+          "Core: train a tiny classifier (perceptron) to predict arc-standard actions from features of the top two stack words and the first buffer word, using oracle sequences of five hand-made trees, and report UAS on a sixth.",
+          "Core: add WordNet-style example sentences and a stemmer to the Lesk example and measure how many of ten new 'bank' and 'plant' sentences it gets right with and without them.",
+          "Stretch: in the coreference example, add the constraint that a non-reflexive pronoun cannot corefer with the subject of its own clause, add 'Maria praised her' to the text, and show how MUC and B-cubed change."
+        ],
+        "es": [
+          "Calentamiento: agrega la regla VP -> V NP PP al ejemplo de CKY usando binarise() y revisa cómo cambia el número de análisis de la oración del telescopio y por qué.",
+          "Núcleo: extiende el CKY probabilístico con el algoritmo interno para cada celda e imprime, para cada segmento de la oración del telescopio, P(el segmento es un NP | oración) usando probabilidades externas.",
+          "Núcleo: entrena un clasificador pequeño (perceptrón) para predecir acciones arc-standard a partir de rasgos de las dos palabras superiores de la pila y la primera del búfer, usando secuencias del oráculo de cinco árboles hechos a mano, e informa la UAS en un sexto.",
+          "Núcleo: agrega oraciones de ejemplo al estilo de WordNet y un stemmer al ejemplo de Lesk, y mide cuántas de diez oraciones nuevas con «bank» y «plant» acierta con y sin ellos.",
+          "Reto: en el ejemplo de correferencia, agrega la restricción de que un pronombre no reflexivo no puede correferir con el sujeto de su propia cláusula, agrega «Maria praised her» al texto y muestra cómo cambian MUC y B-cubed."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "CKY reports two parses for 'I saw the man with the telescope' and 42 for a sentence with four PPs. Where does that growth come from, and how can CKY still run in polynomial time?",
+          "The PCFG attaches the PP to the verb for both 'ate the fish with a fork' and 'saw the dog with a hat'. Why can't rule probabilities tell the two apart, and what information would?",
+          "Why does the arc-standard oracle fail on 'A hearing is scheduled on the issue today', and what are two ways practical parsers handle such sentences?",
+          "Your coreference system merges every mention into one entity and scores MUC F1 0.80. Explain why MUC rewards this and which metric exposes the problem."
+        ],
+        "es": [
+          "CKY informa dos análisis para «I saw the man with the telescope» y 42 para una oración con cuatro sintagmas preposicionales. ¿De dónde viene ese crecimiento y cómo puede CKY seguir corriendo en tiempo polinomial?",
+          "La PCFG adjunta el sintagma preposicional al verbo tanto en «ate the fish with a fork» como en «saw the dog with a hat». ¿Por qué las probabilidades de las reglas no pueden distinguirlos y qué información sí podría?",
+          "¿Por qué falla el oráculo arc-standard en «A hearing is scheduled on the issue today», y cuáles son dos maneras en que los analizadores prácticos manejan esas oraciones?",
+          "Tu sistema de correferencia fusiona todas las menciones en una sola entidad y obtiene un F1 de MUC de 0,80. Explica por qué MUC premia esto y qué métrica deja ver el problema."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Context-Free Grammars and CKY",
+            "es": "Gramáticas libres de contexto y CKY"
+          },
+          "definition": {
+            "en": "A context-free grammar rewrites one non-terminal at a time (S -> NP VP). The Cocke-Kasami-Younger (CKY) algorithm decides whether a sentence is generated by a grammar in Chomsky normal form by filling a triangular chart: each cell (i, j) lists the symbols that derive words i..j, combining smaller adjacent cells with binary rules. With backpointers it counts and recovers every parse.",
+            "es": "Una gramática libre de contexto reescribe un no terminal a la vez (S -> NP VP). El algoritmo de Cocke-Kasami-Younger (CKY) decide si una gramática en forma normal de Chomsky genera una oración llenando una tabla triangular: cada celda (i, j) lista los símbolos que derivan las palabras i..j, combinando celdas vecinas más pequeñas con reglas binarias. Con punteros de retroceso cuenta y recupera cada análisis."
+          }
+        },
+        {
+          "term": {
+            "en": "Probabilistic Parsing with PCFGs",
+            "es": "Análisis probabilístico con PCFG"
+          },
+          "definition": {
+            "en": "A probabilistic context-free grammar attaches P(rhs | lhs) to each rule, so a tree's probability is the product of its rules. Probabilities are estimated from a treebank by counting; probabilistic CKY finds the most probable tree, and the inside algorithm sums over all trees to give P(sentence). Plain PCFGs ignore lexical preferences, which lexicalised and neural parsers add.",
+            "es": "Una gramática libre de contexto probabilística asigna P(lado derecho | lado izquierdo) a cada regla, así que la probabilidad de un árbol es el producto de sus reglas. Las probabilidades se estiman contando en un banco de árboles; el CKY probabilístico encuentra el árbol más probable y el algoritmo interno suma sobre todos los árboles para dar P(oración). Las PCFG simples ignoran las preferencias léxicas, que agregan los analizadores lexicalizados y neuronales."
+          }
+        },
+        {
+          "term": {
+            "en": "Transition-Based Dependency Parsing",
+            "es": "Análisis de dependencias por transiciones"
+          },
+          "definition": {
+            "en": "Dependency parsing links every word to its syntactic head with a labelled arc. A transition-based parser builds the tree left to right with a stack, a buffer and actions such as SHIFT, LEFT-ARC and RIGHT-ARC (the arc-standard system), choosing each action with a classifier trained on oracle action sequences. Accuracy is measured by unlabelled and labelled attachment scores (UAS, LAS).",
+            "es": "El análisis de dependencias une cada palabra con su núcleo sintáctico mediante un arco etiquetado. Un analizador por transiciones construye el árbol de izquierda a derecha con una pila, un búfer y acciones como SHIFT, LEFT-ARC y RIGHT-ARC (el sistema arc-standard), eligiendo cada acción con un clasificador entrenado con secuencias de acciones de un oráculo. La precisión se mide con las puntuaciones de adjunción sin etiqueta y con etiqueta (UAS, LAS)."
+          }
+        },
+        {
+          "term": {
+            "en": "Semantic Roles and Word Senses",
+            "es": "Roles semánticos y sentidos de las palabras"
+          },
+          "definition": {
+            "en": "Semantic role labelling identifies each predicate's arguments and their roles (PropBank ARG0 for the agent, ARG1 for the patient or theme, ARGM-LOC, ARGM-TMP and so on), independent of syntactic form. Word sense disambiguation chooses which meaning of an ambiguous word is used; the simplified Lesk algorithm picks the sense whose dictionary gloss shares the most words with the context.",
+            "es": "El etiquetado de roles semánticos identifica los argumentos de cada predicado y sus roles (en PropBank, ARG0 para el agente, ARG1 para el paciente o tema, ARGM-LOC, ARGM-TMP, etc.), con independencia de la forma sintáctica. La desambiguación del sentido de las palabras elige qué significado de una palabra ambigua se usa; el algoritmo de Lesk simplificado toma el sentido cuya glosa de diccionario comparte más palabras con el contexto."
+          }
+        },
+        {
+          "term": {
+            "en": "Coreference Resolution",
+            "es": "Resolución de correferencia"
+          },
+          "definition": {
+            "en": "The task of grouping the mentions in a text (names, nominal phrases, pronouns) that refer to the same entity. Rule-based and learned resolvers use string match, gender, number and animacy agreement, syntax and recency to pick antecedents, then cluster. Systems are evaluated with several metrics, such as MUC (link-based) and B-cubed (mention-based), because each can be gamed alone.",
+            "es": "La tarea de agrupar las menciones de un texto (nombres, frases nominales, pronombres) que se refieren a la misma entidad. Los resolvedores basados en reglas o aprendidos usan coincidencia de cadenas, concordancia de género, número y animacidad, sintaxis y cercanía para elegir antecedentes, y luego agrupan. Los sistemas se evalúan con varias métricas, como MUC (basada en enlaces) y B-cubed (basada en menciones), porque cada una sola se puede engañar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jurafsky and Martin: Speech and Language Processing (3rd ed. draft), parsing, semantic role and coreference chapters",
+            "es": "Jurafsky y Martin: Speech and Language Processing (borrador de la 3.ª ed.), capítulos de análisis sintáctico, roles semánticos y correferencia"
+          },
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": {
+            "en": "Universal Dependencies: the dependency relations used by treebanks in over 100 languages",
+            "es": "Universal Dependencies: las relaciones de dependencia que usan bancos de árboles en más de 100 idiomas"
+          },
+          "url": "https://universaldependencies.org/u/dep/index.html"
+        },
+        {
+          "label": {
+            "en": "Nivre (2008): Algorithms for Deterministic Incremental Dependency Parsing",
+            "es": "Nivre (2008): algoritmos para el análisis de dependencias incremental determinista"
+          },
+          "url": "https://aclanthology.org/J08-4003/"
+        },
+        {
+          "label": {
+            "en": "The Proposition Bank (PropBank): frames and semantic role annotation",
+            "es": "The Proposition Bank (PropBank): marcos y anotación de roles semánticos"
+          },
+          "url": "https://propbank.github.io/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why must a grammar be in Chomsky normal form (binary rules) before running CKY?",
+            "es": "¿Por qué una gramática debe estar en forma normal de Chomsky (reglas binarias) antes de correr CKY?"
+          },
+          "options": {
+            "en": [
+              "Each cell is built by splitting a span into exactly two smaller spans, so every rule must have two children",
+              "Binary rules make the grammar unambiguous",
+              "CKY only works for grammars with at most two non-terminals",
+              "It makes the parser run in linear time"
+            ],
+            "es": [
+              "Cada celda se construye partiendo un segmento en exactamente dos segmentos más pequeños, así que cada regla debe tener dos hijos",
+              "Las reglas binarias hacen que la gramática no sea ambigua",
+              "CKY solo funciona con gramáticas de como máximo dos no terminales",
+              "Hace que el analizador corra en tiempo lineal"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The inner loop tries every split point k and every rule A -> B C. A rule like VP -> V NP PP is converted to VP -> V VP_0 and VP_0 -> NP PP, which generates the same strings.",
+            "es": "El ciclo interno prueba cada punto de corte k y cada regla A -> B C. Una regla como VP -> V NP PP se convierte en VP -> V VP_0 y VP_0 -> NP PP, que genera las mismas cadenas."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the time complexity of CKY for a sentence of n words and a grammar G in CNF?",
+            "es": "¿Cuál es la complejidad temporal de CKY para una oración de n palabras y una gramática G en FNC?"
+          },
+          "options": {
+            "en": [
+              "O(n^2)",
+              "O(n |G|)",
+              "O(2^n)",
+              "O(n^3 |G|)"
+            ],
+            "es": [
+              "O(n^2)",
+              "O(n |G|)",
+              "O(2^n)",
+              "O(n^3 |G|)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "There are O(n^2) cells and each tries O(n) split points with every rule. That is polynomial even though the number of parses can grow exponentially, because the chart shares sub-analyses.",
+            "es": "Hay O(n^2) celdas y cada una prueba O(n) puntos de corte con cada regla. Es polinomial aunque el número de análisis pueda crecer de forma exponencial, porque la tabla comparte subanálisis."
+          }
+        },
+        {
+          "question": {
+            "en": "In a treebank, NP appears 46 times and NP -> Det N appears 30 times. What is the MLE probability of the rule?",
+            "es": "En un banco de árboles, NP aparece 46 veces y NP -> Det N aparece 30 veces. ¿Cuál es la probabilidad MLE de la regla?"
+          },
+          "options": {
+            "en": [
+              "30 / 46 = 0.652",
+              "30 / 100 = 0.30",
+              "46 / 30 = 1.53",
+              "1 / number of NP rules"
+            ],
+            "es": [
+              "30 / 46 = 0,652",
+              "30 / 100 = 0,30",
+              "46 / 30 = 1,53",
+              "1 / número de reglas de NP"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "P(A -> beta) = count(A -> beta) / count(A): the probabilities of all rules with the same left-hand side sum to 1.",
+            "es": "P(A -> beta) = conteo(A -> beta) / conteo(A): las probabilidades de todas las reglas con el mismo lado izquierdo suman 1."
+          }
+        },
+        {
+          "question": {
+            "en": "A plain PCFG must choose between attaching 'with a fork' to the verb 'ate' or to the noun 'fish'. What does it base the choice on?",
+            "es": "Una PCFG simple debe elegir entre adjuntar «with a fork» al verbo «ate» o al sustantivo «fish». ¿En qué basa la elección?"
+          },
+          "options": {
+            "en": [
+              "On the distance between 'fork' and 'ate'",
+              "On how often 'fork' appeared with 'ate' in the treebank",
+              "Only on the probabilities of the rules VP -> VP PP and NP -> NP PP, not on the words involved",
+              "On a dictionary of instruments"
+            ],
+            "es": [
+              "En la distancia entre «fork» y «ate»",
+              "En cuántas veces apareció «fork» con «ate» en el banco de árboles",
+              "Solo en las probabilidades de las reglas VP -> VP PP y NP -> NP PP, no en las palabras involucradas",
+              "En un diccionario de instrumentos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The words enter only through lexical rules, which are the same in both trees, so the difference is purely structural. That is why the example attaches 'with a hat' to the verb too, and why lexicalised PCFGs and neural parsers were developed.",
+            "es": "Las palabras entran solo mediante las reglas léxicas, que son las mismas en ambos árboles, así que la diferencia es puramente estructural. Por eso el ejemplo también adjunta «with a hat» al verbo, y por eso se desarrollaron las PCFG lexicalizadas y los analizadores neuronales."
+          }
+        },
+        {
+          "question": {
+            "en": "In the arc-standard system, the stack top is 'fish' and the word below it is 'ate'; 'fish' has its head in 'ate' and all of its dependents. What does the oracle do?",
+            "es": "En el sistema arc-standard, la cima de la pila es «fish» y debajo está «ate»; «fish» tiene su núcleo en «ate» y ya tiene todos sus dependientes. ¿Qué hace el oráculo?"
+          },
+          "options": {
+            "en": [
+              "REDUCE: pop 'fish' without adding an arc",
+              "LEFT-ARC: add fish -> ate and pop 'ate'",
+              "SHIFT: move the next word onto the stack",
+              "RIGHT-ARC: add ate -> fish and pop 'fish'"
+            ],
+            "es": [
+              "REDUCE: saca «fish» sin agregar un arco",
+              "LEFT-ARC: agrega fish -> ate y saca «ate»",
+              "SHIFT: mueve la siguiente palabra a la pila",
+              "RIGHT-ARC: agrega ate -> fish y saca «fish»"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "RIGHT-ARC attaches the top to the word below it. The oracle waits until the dependent has collected all of its own dependents, because once popped it can never receive more.",
+            "es": "RIGHT-ARC adjunta la cima a la palabra de abajo. El oráculo espera hasta que el dependiente haya reunido todos sus propios dependientes, porque una vez que sale de la pila ya no puede recibir más."
+          }
+        },
+        {
+          "question": {
+            "en": "A parser gets the right head for 6 of 7 words and the right head and label for 5 of them. What are UAS and LAS?",
+            "es": "Un analizador acierta el núcleo de 6 de 7 palabras y el núcleo y la etiqueta de 5 de ellas. ¿Cuánto valen UAS y LAS?"
+          },
+          "options": {
+            "en": [
+              "UAS 0.714 and LAS 0.857",
+              "UAS 0.857 and LAS 0.714",
+              "UAS 0.857 and LAS 0.857",
+              "UAS 1.0 and LAS 0.714"
+            ],
+            "es": [
+              "UAS 0,714 y LAS 0,857",
+              "UAS 0,857 y LAS 0,714",
+              "UAS 0,857 y LAS 0,857",
+              "UAS 1,0 y LAS 0,714"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "UAS counts correct heads (6/7); LAS also requires the relation label to be correct (5/7), so LAS is never higher than UAS.",
+            "es": "UAS cuenta núcleos correctos (6/7); LAS además exige que la etiqueta de la relación sea correcta (5/7), así que LAS nunca es mayor que UAS."
+          }
+        },
+        {
+          "question": {
+            "en": "In 'The window broke', which semantic role does 'the window' get, and why can't a rule 'subject = ARG0' produce it?",
+            "es": "En «The window broke», ¿qué rol semántico recibe «the window» y por qué una regla «sujeto = ARG0» no puede producirlo?"
+          },
+          "options": {
+            "en": [
+              "ARGM-LOC, because a window is a place",
+              "ARG0, because subjects are always agents",
+              "ARG1, the thing broken; for 'break' the intransitive subject is the patient, which only a verb-specific frame knows",
+              "No role, because the sentence has no object"
+            ],
+            "es": [
+              "ARGM-LOC, porque una ventana es un lugar",
+              "ARG0, porque los sujetos siempre son agentes",
+              "ARG1, lo que se rompe; para «break» el sujeto intransitivo es el paciente, algo que solo sabe un marco propio del verbo",
+              "Ningún rol, porque la oración no tiene objeto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "'The boy broke the window' and 'the window broke' describe the same breaking event with the window as patient. Verbs like 'run' keep their subject as agent, so the mapping depends on the verb.",
+            "es": "«The boy broke the window» y «the window broke» describen el mismo evento de romper con la ventana como paciente. Verbos como «run» mantienen su sujeto como agente, así que la correspondencia depende del verbo."
+          }
+        },
+        {
+          "question": {
+            "en": "A coreference system leaves every mention as its own entity. What happens to MUC and B-cubed?",
+            "es": "Un sistema de correferencia deja cada mención como su propia entidad. ¿Qué pasa con MUC y B-cubed?"
+          },
+          "options": {
+            "en": [
+              "MUC recall and F1 are 0, while B-cubed precision is 1.0 and its F1 stays well above 0",
+              "Both metrics give 0",
+              "Both metrics give perfect precision and recall",
+              "MUC is perfect and B-cubed is 0"
+            ],
+            "es": [
+              "El recall y el F1 de MUC valen 0, mientras la precisión de B-cubed es 1,0 y su F1 queda bastante por encima de 0",
+              "Ambas métricas dan 0",
+              "Ambas métricas dan precisión y recall perfectos",
+              "MUC es perfecta y B-cubed es 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "MUC counts the coreference links the response recovers, and singletons recover none. B-cubed scores each mention by the overlap of its clusters, so a singleton is always precise; in the example it gets F1 0.57.",
+            "es": "MUC cuenta los enlaces de correferencia que recupera la respuesta, y los singletons no recuperan ninguno. B-cubed puntúa cada mención según el solapamiento de sus agrupamientos, así que un singleton siempre es preciso; en el ejemplo obtiene un F1 de 0,57."
+          }
+        }
+      ]
+    },
+    "nlp-generation-evaluation": {
+      "minutes": 130,
+      "prerequisites": [
+        "nlp-llms",
+        "nlp-parsing-semantics",
+        "st-testing"
+      ],
+      "whyItMatters": {
+        "en": "Large Language Models in Practice gave you the basic decoding strategies, prompting, a first RAG system and the standard metrics. This module goes one level deeper on each, which is where real systems succeed or fail. Decoding choices change outputs as much as model choices do: beam search prefers short outputs unless you normalise for length, greedy decoding loops, and speculative decoding shows how serving systems get faster without changing what the model would say. Machine translation is the task where most of today's ideas were first developed, from learning word alignments with EM to automatic metrics; knowing why BLEU gives 0 to a translation with small inflection errors while chrF gives 74 tells you which number to trust for which language. Summarisation shows the gap between overlap and truth: a summary with invented numbers can outscore a faithful one on ROUGE. Retrieval-augmented generation is mostly a retrieval problem, so you will measure retrievers separately with recall@k and MRR, fuse lexical and dense rankings, and check that citations actually support the answer. Finally, evaluation itself: differences within noise, metrics that disagree with people, test data that leaked into training, and judges that prefer whatever they read first. These skills transfer directly to evaluating any model you will ever use, including future ones nobody has built yet.",
+        "es": "Modelos de lenguaje grandes en la práctica te dio las estrategias básicas de decodificación, el prompting, un primer sistema RAG y las métricas estándar. Este módulo baja un nivel más en cada una, que es donde los sistemas reales triunfan o fracasan. Las decisiones de decodificación cambian las salidas tanto como la elección del modelo: la búsqueda en haz prefiere salidas cortas si no normalizas por longitud, la decodificación voraz entra en bucles, y la decodificación especulativa muestra cómo los sistemas de servicio se aceleran sin cambiar lo que diría el modelo. La traducción automática es la tarea donde nacieron la mayoría de las ideas actuales, desde aprender alineamientos de palabras con EM hasta las métricas automáticas; saber por qué BLEU le da 0 a una traducción con pequeños errores de flexión mientras chrF le da 74 te dice en qué número confiar para cada idioma. El resumen muestra la distancia entre solapamiento y verdad: un resumen con números inventados puede superar a uno fiel en ROUGE. La generación aumentada con recuperación es sobre todo un problema de recuperación, así que medirás los recuperadores por separado con recall@k y MRR, fusionarás rankings léxicos y densos y verificarás que las citas respalden de verdad la respuesta. Por último, la evaluación misma: diferencias que están dentro del ruido, métricas que no coinciden con las personas, datos de prueba que se filtraron al entrenamiento y jueces que prefieren lo que leen primero. Estas habilidades se aplican directamente a evaluar cualquier modelo que uses, incluidos los futuros que nadie ha construido todavía."
+      },
+      "objectives": {
+        "en": [
+          "Explain and demonstrate the length bias of beam search, apply length normalisation, n-gram blocking and repetition penalties, and show that speculative decoding's accept/resample rule reproduces the target distribution exactly.",
+          "Learn word translation probabilities and alignments from sentence pairs with IBM Model 1 and EM, and evaluate translations with corpus BLEU (clipped precisions, brevity penalty) and chrF.",
+          "Build extractive summaries with a lead baseline, TextRank and MMR, score them with ROUGE-1, ROUGE-2 and ROUGE-L, and add a faithfulness check that ROUGE cannot provide.",
+          "Assemble a RAG pipeline with BM25 and dense-style retrieval fused by reciprocal rank fusion, evaluate retrieval with recall@k and MRR, pack context into a budget and verify citation support.",
+          "Detect evaluation pitfalls with a paired bootstrap confidence interval, Kendall's tau against human ratings, n-gram contamination checks and order-swapped pairwise judging."
+        ],
+        "es": [
+          "Explicar y demostrar el sesgo de longitud de la búsqueda en haz, aplicar normalización por longitud, bloqueo de n-gramas y penalizaciones por repetición, y mostrar que la regla de aceptar o volver a muestrear de la decodificación especulativa reproduce exactamente la distribución objetivo.",
+          "Aprender probabilidades de traducción de palabras y alineamientos a partir de pares de oraciones con el modelo IBM 1 y EM, y evaluar traducciones con BLEU de corpus (precisiones recortadas, penalización por brevedad) y chrF.",
+          "Construir resúmenes extractivos con una línea base de las primeras oraciones, TextRank y MMR, evaluarlos con ROUGE-1, ROUGE-2 y ROUGE-L y agregar una verificación de fidelidad que ROUGE no puede dar.",
+          "Armar una canalización RAG con recuperación BM25 y de estilo denso fusionadas con reciprocal rank fusion, evaluar la recuperación con recall@k y MRR, empaquetar el contexto en un presupuesto y verificar el respaldo de las citas.",
+          "Detectar trampas de evaluación con un intervalo de confianza por bootstrap pareado, la tau de Kendall frente a calificaciones humanas, verificaciones de contaminación por n-gramas y juicios por pares con el orden intercambiado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Decoding, RAG with BM25 and the BLEU, ROUGE and token-F1 metrics of Large Language Models in Practice",
+          "EM and dynamic programming from Sequence Labeling in Depth and Parsing and Meaning; confidence intervals and hypothesis tests from Statistics for CS",
+          "Python Counter arithmetic (&, +), sorting with tuple keys and seeded random.Random"
+        ],
+        "es": [
+          "Decodificación, RAG con BM25 y las métricas BLEU, ROUGE y F1 por tokens de Modelos de lenguaje grandes en la práctica",
+          "EM y programación dinámica de Etiquetado de secuencias a fondo y de Análisis sintáctico y significado; intervalos de confianza y pruebas de hipótesis de Estadística para computación",
+          "Aritmética de Counter en Python (&, +), ordenar con claves de tupla y random.Random con semilla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Summing log-probabilities penalises every extra token, so wider beams find shorter outputs; divide by length^alpha to compare hypotheses fairly. Greedy decoding can loop; n-gram blocking and repetition penalties break loops but change the distribution. Speculative decoding accepts a draft token with probability min(1, p/q) and otherwise samples from normalised max(0, p - q), which yields exactly p.",
+          "IBM Model 1 learns P(f | e) from sentence pairs alone with EM, distributing each foreign word over the English words in its sentence; the alignments come for free. BLEU multiplies clipped n-gram precisions (up to 4-grams) by a brevity penalty and is harsh on morphology; chrF works on character n-grams and gives partial credit for 'niño' versus 'niños'.",
+          "For news-like text the lead sentences are a strong summarisation baseline; TextRank ranks central sentences and MMR trades relevance against redundancy. ROUGE measures n-gram and LCS overlap with a reference, not truth, so a summary with invented numbers can score well: check numbers and names against the source.",
+          "RAG quality is capped by retrieval: evaluate the retriever on its own (recall@k, MRR). Lexical retrieval nails exact strings such as error codes, dense retrieval handles paraphrases, and reciprocal rank fusion (sum of 1 / (k + rank)) combines them without calibrating scores. Pack context within a budget and verify that each cited chunk supports the claim.",
+          "A difference is only real if it survives a paired bootstrap over test items; a metric is only useful if it correlates with human judgement; a test set is only valid if it did not leak into training; and a pairwise judge must be run in both orders. Report the uncertainty, not just the score."
+        ],
+        "es": [
+          "Sumar log-probabilidades penaliza cada token extra, así que los haces más anchos encuentran salidas más cortas; divide por longitud^alpha para comparar hipótesis con justicia. La decodificación voraz puede entrar en bucles; el bloqueo de n-gramas y las penalizaciones por repetición los rompen pero cambian la distribución. La decodificación especulativa acepta un token borrador con probabilidad min(1, p/q) y si no muestrea de max(0, p - q) normalizado, lo que da exactamente p.",
+          "El modelo IBM 1 aprende P(f | e) solo con pares de oraciones usando EM, repartiendo cada palabra extranjera entre las palabras inglesas de su oración; los alineamientos salen gratis. BLEU multiplica precisiones de n-gramas recortadas (hasta 4-gramas) por una penalización por brevedad y es duro con la morfología; chrF trabaja con n-gramas de caracteres y da crédito parcial a «niño» frente a «niños».",
+          "En textos tipo noticia las primeras oraciones son una línea base fuerte de resumen; TextRank ordena las oraciones centrales y MMR equilibra relevancia contra redundancia. ROUGE mide solapamiento de n-gramas y de LCS con una referencia, no la verdad, así que un resumen con números inventados puede puntuar bien: verifica números y nombres contra la fuente.",
+          "La calidad de RAG está limitada por la recuperación: evalúa el recuperador por separado (recall@k, MRR). La recuperación léxica acierta las cadenas exactas como códigos de error, la densa maneja paráfrasis, y reciprocal rank fusion (suma de 1 / (k + rango)) las combina sin calibrar puntajes. Empaqueta el contexto dentro de un presupuesto y verifica que cada fragmento citado respalde la afirmación.",
+          "Una diferencia solo es real si sobrevive a un bootstrap pareado sobre los ítems de prueba; una métrica solo sirve si se correlaciona con el juicio humano; un conjunto de prueba solo es válido si no se filtró al entrenamiento; y un juez por pares debe correrse en ambos órdenes. Informa la incertidumbre, no solo el puntaje."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Increasing the beam width to get 'better' outputs and getting shorter, blander ones, because no length normalisation was applied.",
+          "Reporting sentence-level BLEU without smoothing (one missing 4-gram gives 0), averaging sentence BLEU instead of computing corpus BLEU, or comparing BLEU computed with different tokenisations.",
+          "Judging a RAG system only by its final answers, so retrieval failures, chunking problems and unsupported citations are invisible and impossible to fix.",
+          "Declaring a winner from a one- or two-point difference on a few dozen items, or evaluating on public benchmark items that may already be in the training data."
+        ],
+        "es": [
+          "Aumentar el ancho del haz para obtener salidas «mejores» y conseguir salidas más cortas y sosas, porque no se aplicó normalización por longitud.",
+          "Informar BLEU por oración sin suavizado (un 4-grama que falte da 0), promediar BLEU por oración en lugar de calcular BLEU de corpus, o comparar BLEU calculado con tokenizaciones distintas.",
+          "Juzgar un sistema RAG solo por sus respuestas finales, de modo que los fallos de recuperación, los problemas de fragmentación y las citas sin respaldo son invisibles e imposibles de arreglar.",
+          "Declarar un ganador por una diferencia de uno o dos puntos en unas pocas decenas de ítems, o evaluar con ítems de benchmarks públicos que quizá ya estén en los datos de entrenamiento."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the decoding example, sweep alpha over 0, 0.5, 1.0 and 1.5 for beam width 10 and print the chosen output and its length for each.",
+          "Core: run IBM Model 1 in both directions (Spanish to English and English to Spanish) on the toy corpus and combine the two alignments by intersection; print the alignments that both directions agree on.",
+          "Core: in the summarisation example, write a reference-free check that flags any summary sentence whose content words are not mostly found in a single source sentence, and test it on the two generated summaries.",
+          "Core: in the RAG example, add a reranking step that rescores the hybrid top 4 with word plus concept overlap against the question, and report recall@1 and MRR before and after.",
+          "Stretch: extend the capstone with a second answer strategy (the top two sentences of the best document), compute per-question scores for both, and decide with a paired bootstrap whether the change is an improvement."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de decodificación, barre alpha en 0; 0,5; 1,0 y 1,5 para un haz de ancho 10 e imprime la salida elegida y su longitud en cada caso.",
+          "Núcleo: corre el modelo IBM 1 en ambas direcciones (de español a inglés y de inglés a español) sobre el corpus de juguete y combina los dos alineamientos por intersección; imprime los alineamientos en los que coinciden ambas direcciones.",
+          "Núcleo: en el ejemplo de resumen, escribe una verificación sin referencia que marque toda oración del resumen cuyas palabras de contenido no se encuentren en su mayoría en una sola oración de la fuente, y pruébala con los dos resúmenes generados.",
+          "Núcleo: en el ejemplo de RAG, agrega un paso de reordenamiento que vuelva a puntuar los 4 primeros del híbrido con el solapamiento de palabras y conceptos con la pregunta, e informa recall@1 y MRR antes y después.",
+          "Reto: extiende el proyecto final con una segunda estrategia de respuesta (las dos primeras oraciones del mejor documento), calcula los puntajes por pregunta de ambas y decide con un bootstrap pareado si el cambio es una mejora."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "With width 10 and no length normalisation, beam search returns 'the end </s>'; with alpha = 1 it returns a six-token sentence. Why does widening the beam make outputs shorter, and what does length normalisation change?",
+          "System B writes 'el niño está leyendo libro' for the reference 'los niños están leyendo libros' and gets corpus BLEU 0 but chrF 74. Explain both numbers and say which metric you would trust for Spanish or Turkish output.",
+          "A RAG system answers 'how long do refunds take' with 'Refunds go back to the original card.' although the right sentence ('They arrive within 5 business days.') is in the retrieved chunk. What went wrong, and which earlier module's technique would fix it?",
+          "System B beats system A by 1.7 points on 20 test items. What does the paired bootstrap tell you, and what would you do before claiming B is better?"
+        ],
+        "es": [
+          "Con ancho 10 y sin normalización por longitud, la búsqueda en haz devuelve «the end </s>»; con alpha = 1 devuelve una oración de seis tokens. ¿Por qué ampliar el haz acorta las salidas y qué cambia la normalización por longitud?",
+          "El sistema B escribe «el niño está leyendo libro» para la referencia «los niños están leyendo libros» y obtiene BLEU de corpus 0 pero chrF 74. Explica ambos números y di en qué métrica confiarías para salidas en español o turco.",
+          "Un sistema RAG responde «how long do refunds take» con «Refunds go back to the original card.» aunque la oración correcta («They arrive within 5 business days.») está en el fragmento recuperado. ¿Qué salió mal y qué técnica de un módulo anterior lo arreglaría?",
+          "El sistema B le gana al A por 1,7 puntos en 20 ítems de prueba. ¿Qué te dice el bootstrap pareado y qué harías antes de afirmar que B es mejor?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Decoding in Depth",
+            "es": "Decodificación a fondo"
+          },
+          "definition": {
+            "en": "The algorithms that turn a language model's next-token distributions into text, beyond the basic strategies: beam search with length normalisation (score / length^alpha) to counter its bias toward short outputs, repetition control with n-gram blocking or penalties, and speculative decoding, where a fast draft model proposes tokens that the target model accepts or resamples so that the output distribution is exactly the target's.",
+            "es": "Los algoritmos que convierten las distribuciones del siguiente token de un modelo de lenguaje en texto, más allá de las estrategias básicas: búsqueda en haz con normalización por longitud (puntaje / longitud^alpha) para contrarrestar su sesgo hacia salidas cortas, control de repeticiones con bloqueo de n-gramas o penalizaciones, y decodificación especulativa, donde un modelo borrador rápido propone tokens que el modelo objetivo acepta o vuelve a muestrear de modo que la distribución de salida es exactamente la del objetivo."
+          }
+        },
+        {
+          "term": {
+            "en": "Machine Translation and Word Alignment",
+            "es": "Traducción automática y alineamiento de palabras"
+          },
+          "definition": {
+            "en": "Translating text between languages and measuring the result. IBM Model 1 learns word translation probabilities t(f | e) and word alignments from sentence pairs with the EM algorithm. Translations are scored against references with corpus BLEU (clipped n-gram precisions with a brevity penalty) or chrF (character n-gram F-score, more tolerant of morphology).",
+            "es": "Traducir texto entre idiomas y medir el resultado. El modelo IBM 1 aprende probabilidades de traducción de palabras t(f | e) y alineamientos de palabras a partir de pares de oraciones con el algoritmo EM. Las traducciones se evalúan contra referencias con BLEU de corpus (precisiones de n-gramas recortadas con penalización por brevedad) o chrF (puntaje F de n-gramas de caracteres, más tolerante con la morfología)."
+          }
+        },
+        {
+          "term": {
+            "en": "Summarization and ROUGE",
+            "es": "Resumen y ROUGE"
+          },
+          "definition": {
+            "en": "Producing a shorter text that keeps the important content. Extractive methods select source sentences (lead baseline, TextRank centrality on a sentence-similarity graph, MMR to limit redundancy); abstractive methods write new text. ROUGE-N and ROUGE-L score n-gram and longest-common-subsequence overlap with reference summaries and say nothing about factual consistency.",
+            "es": "Producir un texto más corto que conserve el contenido importante. Los métodos extractivos seleccionan oraciones de la fuente (línea base de las primeras oraciones, centralidad de TextRank en un grafo de similitud entre oraciones, MMR para limitar la redundancia); los abstractivos escriben texto nuevo. ROUGE-N y ROUGE-L puntúan el solapamiento de n-gramas y de la subsecuencia común más larga con resúmenes de referencia y no dicen nada sobre la consistencia factual."
+          }
+        },
+        {
+          "term": {
+            "en": "Retrieval-Augmented Generation Pipelines",
+            "es": "Canalizaciones de generación aumentada con recuperación"
+          },
+          "definition": {
+            "en": "Systems that retrieve passages for a query and condition generation on them. A pipeline chunks documents, retrieves with lexical (BM25) and dense methods, fuses rankings (for example with reciprocal rank fusion), optionally reranks, packs the best chunks into the context budget, and generates an answer with citations. Each stage is evaluated separately: recall@k and MRR for retrieval, support of citations and answer quality for generation.",
+            "es": "Sistemas que recuperan pasajes para una consulta y condicionan la generación en ellos. Una canalización fragmenta documentos, recupera con métodos léxicos (BM25) y densos, fusiona rankings (por ejemplo con reciprocal rank fusion), opcionalmente reordena, empaqueta los mejores fragmentos en el presupuesto de contexto y genera una respuesta con citas. Cada etapa se evalúa por separado: recall@k y MRR para la recuperación, respaldo de las citas y calidad de la respuesta para la generación."
+          }
+        },
+        {
+          "term": {
+            "en": "Evaluation Pitfalls",
+            "es": "Trampas de evaluación"
+          },
+          "definition": {
+            "en": "Ways in which NLP evaluations mislead: differences smaller than test-set noise (checked with a paired bootstrap over items), automatic metrics that correlate poorly with human judgement (checked with rank correlation such as Kendall's tau), contamination of test data in training corpora (checked with long n-gram overlap), and biased model judges (checked by swapping the order of compared outputs).",
+            "es": "Formas en que las evaluaciones de PLN engañan: diferencias menores que el ruido del conjunto de prueba (se verifican con un bootstrap pareado sobre ítems), métricas automáticas que se correlacionan poco con el juicio humano (se verifican con correlación de rangos como la tau de Kendall), contaminación de los datos de prueba en los corpus de entrenamiento (se verifica con solapamiento de n-gramas largos) y jueces automáticos sesgados (se verifican intercambiando el orden de las salidas comparadas)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Leviathan, Kalman and Matias (2023): Fast Inference from Transformers via Speculative Decoding",
+            "es": "Leviathan, Kalman y Matias (2023): inferencia rápida en transformers con decodificación especulativa"
+          },
+          "url": "https://arxiv.org/abs/2211.17192"
+        },
+        {
+          "label": {
+            "en": "Popović (2015): chrF, character n-gram F-score for automatic MT evaluation",
+            "es": "Popović (2015): chrF, puntaje F de n-gramas de caracteres para evaluar traducción automática"
+          },
+          "url": "https://aclanthology.org/W15-3049/"
+        },
+        {
+          "label": {
+            "en": "Lin (2004): ROUGE, a package for automatic evaluation of summaries",
+            "es": "Lin (2004): ROUGE, un paquete para la evaluación automática de resúmenes"
+          },
+          "url": "https://aclanthology.org/W04-1013/"
+        },
+        {
+          "label": {
+            "en": "Koehn (2004): Statistical Significance Tests for Machine Translation Evaluation (paired bootstrap)",
+            "es": "Koehn (2004): pruebas de significancia estadística para evaluar traducción automática (bootstrap pareado)"
+          },
+          "url": "https://aclanthology.org/W04-3250/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does plain beam search (summing log-probabilities) tend to return shorter outputs as the beam gets wider?",
+            "es": "¿Por qué la búsqueda en haz simple (sumando log-probabilidades) tiende a devolver salidas más cortas a medida que el haz se ensancha?"
+          },
+          "options": {
+            "en": [
+              "Wider beams use a higher temperature",
+              "Every extra token adds a negative log-probability, and a wider beam is more likely to keep a hypothesis that ends early",
+              "The end token gets a bonus at larger widths",
+              "Wider beams truncate the vocabulary"
+            ],
+            "es": [
+              "Los haces más anchos usan una temperatura más alta",
+              "Cada token extra suma una log-probabilidad negativa, y un haz más ancho tiene más probabilidad de conservar una hipótesis que termina pronto",
+              "El token de fin recibe un bono con anchos mayores",
+              "Los haces más anchos truncan el vocabulario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Longer sequences multiply more probabilities below 1. A narrow beam may never contain the short completion; a wide one finds it and it wins. Dividing by length^alpha removes much of this bias.",
+            "es": "Las secuencias más largas multiplican más probabilidades menores que 1. Un haz angosto puede no contener nunca la terminación corta; uno ancho la encuentra y gana. Dividir por longitud^alpha elimina buena parte de este sesgo."
+          }
+        },
+        {
+          "question": {
+            "en": "In speculative decoding the target gives p(sat) = 0.5 and the draft gives q(sat) = 0.3. The draft proposes 'sat'. With what probability is it accepted?",
+            "es": "En la decodificación especulativa el objetivo da p(sat) = 0,5 y el borrador da q(sat) = 0,3. El borrador propone «sat». ¿Con qué probabilidad se acepta?"
+          },
+          "options": {
+            "en": [
+              "0.5, the target's probability",
+              "0.3, the draft's probability",
+              "1, because min(1, p/q) = min(1, 1.67) = 1",
+              "0.6, the ratio q/p"
+            ],
+            "es": [
+              "0,5, la probabilidad del objetivo",
+              "0,3, la probabilidad del borrador",
+              "1, porque min(1, p/q) = min(1, 1,67) = 1",
+              "0,6, la razón q/p"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Tokens the draft underestimates are always accepted; overestimated ones are accepted with p/q, and rejections are resampled from normalised max(0, p - q). Together this gives exactly p, so speed improves without changing the output distribution.",
+            "es": "Los tokens que el borrador subestima siempre se aceptan; los sobrestimados se aceptan con p/q, y los rechazos se vuelven a muestrear de max(0, p - q) normalizado. En conjunto esto da exactamente p, así que la velocidad mejora sin cambiar la distribución de salida."
+          }
+        },
+        {
+          "question": {
+            "en": "What does IBM Model 1 need as training data to learn that 'casa' translates 'house'?",
+            "es": "¿Qué datos de entrenamiento necesita el modelo IBM 1 para aprender que «casa» traduce «house»?"
+          },
+          "options": {
+            "en": [
+              "Only sentence pairs; EM discovers which words co-occur consistently across pairs",
+              "A bilingual dictionary to start from",
+              "Word-aligned sentences annotated by hand",
+              "Monolingual text in each language"
+            ],
+            "es": [
+              "Solo pares de oraciones; EM descubre qué palabras coinciden de forma constante entre pares",
+              "Un diccionario bilingüe para empezar",
+              "Oraciones alineadas palabra por palabra anotadas a mano",
+              "Texto monolingüe en cada idioma"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Starting from uniform probabilities, each E step shares every Spanish word among the English words of its pair; 'casa' keeps appearing with 'house', so t(casa | house) climbs from 0.44 to 0.99 in the example.",
+            "es": "Partiendo de probabilidades uniformes, cada paso E reparte cada palabra española entre las palabras inglesas de su par; «casa» aparece una y otra vez con «house», así que t(casa | house) sube de 0,44 a 0,99 en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "A system's output totals 8 words against references totalling 13 words, and every n-gram it produces is correct. What limits its BLEU score?",
+            "es": "La salida de un sistema suma 8 palabras frente a referencias que suman 13, y cada n-grama que produce es correcto. ¿Qué limita su BLEU?"
+          },
+          "options": {
+            "en": [
+              "Nothing: BLEU is 100",
+              "The clipped unigram precision",
+              "The 4-gram precision, which is 0",
+              "The brevity penalty exp(1 - 13/8) = 0.535"
+            ],
+            "es": [
+              "Nada: el BLEU es 100",
+              "La precisión de unigramas recortada",
+              "La precisión de 4-gramas, que es 0",
+              "La penalización por brevedad exp(1 - 13/8) = 0,535"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "BLEU is precision-based, so without the brevity penalty a system could output only the words it is sure of. The penalty applies when the candidate corpus is shorter than the reference corpus.",
+            "es": "BLEU se basa en la precisión, así que sin la penalización por brevedad un sistema podría producir solo las palabras de las que está seguro. La penalización se aplica cuando el corpus candidato es más corto que el de referencia."
+          }
+        },
+        {
+          "question": {
+            "en": "What does maximal marginal relevance (MMR) add to picking the most central sentences?",
+            "es": "¿Qué agrega maximal marginal relevance (MMR) a elegir las oraciones más centrales?"
+          },
+          "options": {
+            "en": [
+              "A bonus for longer sentences",
+              "A penalty for similarity to sentences already chosen, so the summary covers different content",
+              "A check that the summary is factually correct",
+              "A translation step into the reference's language"
+            ],
+            "es": [
+              "Un bono para las oraciones más largas",
+              "Una penalización por la similitud con las oraciones ya elegidas, para que el resumen cubra contenido distinto",
+              "Una verificación de que el resumen sea factualmente correcto",
+              "Un paso de traducción al idioma de la referencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "MMR scores lambda * relevance - (1 - lambda) * max similarity to the selected set. Without it, the two top sentences often say the same thing twice.",
+            "es": "MMR puntúa lambda * relevancia - (1 - lambda) * máxima similitud con el conjunto elegido. Sin él, las dos oraciones principales suelen decir lo mismo dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Document d is ranked 1st by BM25 and 3rd by the dense retriever. What is its reciprocal rank fusion score with k = 60?",
+            "es": "El documento d queda 1.º en BM25 y 3.º en el recuperador denso. ¿Cuál es su puntaje de reciprocal rank fusion con k = 60?"
+          },
+          "options": {
+            "en": [
+              "1/1 + 1/3 = 1.333",
+              "1/61 + 1/63 = 0.0323",
+              "(1 + 3) / 2 = 2",
+              "1/60 + 1/60 = 0.0333"
+            ],
+            "es": [
+              "1/1 + 1/3 = 1,333",
+              "1/61 + 1/63 = 0,0323",
+              "(1 + 3) / 2 = 2",
+              "1/60 + 1/60 = 0,0333"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "RRF adds 1 / (k + rank) over the rankings that contain the document. It uses only ranks, so BM25 scores and cosine similarities never need to be put on the same scale; k dampens the advantage of the very top ranks.",
+            "es": "RRF suma 1 / (k + rango) sobre los rankings que contienen el documento. Usa solo rangos, así que los puntajes de BM25 y las similitudes coseno nunca necesitan ponerse en la misma escala; k amortigua la ventaja de los primeros puestos."
+          }
+        },
+        {
+          "question": {
+            "en": "A summary invents two numbers but still scores ROUGE-1 0.645, higher than an honest lead-2 baseline at 0.400. What does this show?",
+            "es": "Un resumen inventa dos números pero aun así obtiene ROUGE-1 de 0,645, más que una línea base honesta de dos oraciones iniciales con 0,400. ¿Qué muestra esto?"
+          },
+          "options": {
+            "en": [
+              "ROUGE-1 should be replaced by ROUGE-2, which detects invented numbers",
+              "The reference summary must be wrong",
+              "ROUGE measures word overlap with a reference, not factual consistency with the source",
+              "Shorter summaries always score higher"
+            ],
+            "es": [
+              "Hay que reemplazar ROUGE-1 por ROUGE-2, que detecta números inventados",
+              "El resumen de referencia debe estar mal",
+              "ROUGE mide el solapamiento de palabras con una referencia, no la consistencia factual con la fuente",
+              "Los resúmenes más cortos siempre puntúan más"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Overlap metrics reward using the same words as the reference. Faithfulness needs a separate check against the source, such as verifying that every number and name appears there, or entailment-based methods.",
+            "es": "Las métricas de solapamiento premian usar las mismas palabras que la referencia. La fidelidad necesita una verificación aparte contra la fuente, como comprobar que cada número y nombre aparezca ahí, o métodos basados en implicación."
+          }
+        },
+        {
+          "question": {
+            "en": "A pairwise judge says A is better in 6 of 6 comparisons when A is shown first, but only 2 of 6 when A is shown second. What should you conclude?",
+            "es": "Un juez por pares dice que A es mejor en 6 de 6 comparaciones cuando A se muestra primero, pero solo en 2 de 6 cuando se muestra segundo. ¿Qué deberías concluir?"
+          },
+          "options": {
+            "en": [
+              "The judge has a position bias; only verdicts that hold in both orders count, and the rest are ties or need human review",
+              "A is clearly better, since it won 8 of 12 comparisons",
+              "B is better, since the second answer is read more carefully",
+              "The test set is contaminated"
+            ],
+            "es": [
+              "El juez tiene un sesgo de posición; solo cuentan los veredictos que se mantienen en ambos órdenes, y el resto son empates o necesitan revisión humana",
+              "A es claramente mejor, ya que ganó 8 de 12 comparaciones",
+              "B es mejor, ya que la segunda respuesta se lee con más cuidado",
+              "El conjunto de prueba está contaminado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Swapping the order and keeping only consistent verdicts is the standard defence against position bias in model judges; pooling both orders would hide the bias inside an average.",
+            "es": "Intercambiar el orden y quedarse solo con los veredictos consistentes es la defensa estándar contra el sesgo de posición de los jueces automáticos; juntar ambos órdenes escondería el sesgo dentro de un promedio."
           }
         }
       ]

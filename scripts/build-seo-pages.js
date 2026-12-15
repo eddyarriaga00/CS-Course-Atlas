@@ -603,9 +603,9 @@ const ROUTE_PAGES = [
         route: '/nlp',
         filename: 'nlp.html',
         title: 'Natural Language Processing | CS Course Atlas',
-        description: 'Learn natural language processing by building it from scratch in Python: Unicode normalisation, tokenisation and BPE, stemming, n-gram language models, smoothing and perplexity, edit distance, TF-IDF retrieval, naive Bayes and logistic regression, HMM tagging with Viterbi, named entity recognition, PPMI and word2vec, embedding bias, seq2seq with attention, BERT, decoding strategies, prompting, retrieval-augmented generation with BM25, evaluating LLM output and RLHF.',
+        description: 'Learn natural language processing by building it from scratch in Python: tokenisation, BPE, WordPiece and unigram tokenizers, morphology, n-gram language models, smoothing and perplexity, TF-IDF, naive Bayes and logistic regression, HMMs, CRFs and NER, CKY and dependency parsing, semantic roles and coreference, word2vec, seq2seq with attention, BERT, decoding and speculative decoding, prompting, machine translation with BLEU and chrF, summarisation with ROUGE, hybrid retrieval-augmented generation and honest evaluation.',
         heading: 'Natural Language Processing',
-        lead: 'How computers work with text: from tokens and n-grams to embeddings, BERT and large language models, every method built from scratch.',
+        lead: 'How computers work with text: from tokens and n-grams to tagging, parsing, embeddings, large language models and honest evaluation, every method built from scratch.',
         moduleCategory: 'nlp'
     },
     {
