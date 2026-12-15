@@ -2448,6 +2448,28 @@ window.COURSE_CURRICULUM = {
           "cv-deep",
           "cv-applied"
         ]
+      },
+      {
+        "id": "cv-filtering-geometry",
+        "title": {
+          "en": "Filtering and Multiple-View Geometry",
+          "es": "Filtrado y geometría de múltiples vistas"
+        },
+        "modules": [
+          "cv-filtering-edges",
+          "cv-geometry"
+        ]
+      },
+      {
+        "id": "cv-video-recognition",
+        "title": {
+          "en": "Motion, Detection and Honest Evaluation",
+          "es": "Movimiento, detección y evaluación honesta"
+        },
+        "modules": [
+          "cv-motion-tracking",
+          "cv-detection-segmentation"
+        ]
       }
     ],
     "capstone": [
@@ -143402,12 +143424,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the pinhole example, change f from 60 to 30 and predict the new front-face widths before running it.",
           "Core: in the colour example, add a mask for the green ball in HSV and report its IoU against a ground-truth mask.",
           "Core: replace the fixed Canny thresholds with HIGH = 2 x the Otsu threshold of the gradient magnitude and LOW = HIGH / 2, and compare edge counts.",
+          "Core: in the histogram example, light the scanned page unevenly (left half 40% darker) and compare global equalisation with equalisation done separately in 4 x 4 tiles (the idea behind CLAHE); measure the pixel accuracy of Otsu's ink mask after each.",
           "Stretch: in the coin counter, replace the two extra erosions with a distance transform and count its local maxima as coin centres."
         ],
         "es": [
           "Calentamiento: en el ejemplo de la cámara estenopeica, cambia f de 60 a 30 y predice los nuevos anchos de la cara frontal antes de ejecutarlo.",
           "Núcleo: en el ejemplo de color, agrega una máscara en HSV para la pelota verde y reporta su IoU contra una máscara de referencia.",
           "Núcleo: reemplaza los umbrales fijos de Canny por HIGH = 2 x el umbral de Otsu de la magnitud del gradiente y LOW = HIGH / 2, y compara la cantidad de bordes.",
+          "Núcleo: en el ejemplo de histogramas, ilumina la página escaneada de forma desigual (la mitad izquierda 40% más oscura) y compara la ecualización global con una ecualización hecha por separado en mosaicos de 4 x 4 (la idea detrás de CLAHE); mide la exactitud por píxel de la máscara de tinta de Otsu después de cada una.",
           "Desafío: en el contador de monedas, reemplaza las dos erosiones extra por una transformada de distancia y cuenta sus máximos locales como centros de monedas."
         ]
       },
@@ -143515,19 +143539,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "40 px",
-              "80 px",
               "10 px",
-              "160 px"
+              "160 px",
+              "40 px",
+              "80 px"
             ],
             "es": [
-              "40 px",
-              "80 px",
               "10 px",
-              "160 px"
+              "160 px",
+              "40 px",
+              "80 px"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "Image size is f * width / Z, so it scales with 1 / Z: four times as far gives a quarter of the size, 800 * 2 / 40 = 40 px.",
             "es": "El tamaño en la imagen es f * ancho / Z, así que escala con 1 / Z: cuatro veces más lejos da un cuarto del tamaño, 800 * 2 / 40 = 40 px."
@@ -143565,19 +143589,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Becomes 2",
               "Stays the same or drops; the levels are only spread out",
               "Always becomes 256",
-              "Doubles",
-              "Becomes 2"
+              "Doubles"
             ],
             "es": [
+              "Pasa a 2",
               "Se mantiene o baja; los niveles solo se separan",
               "Siempre pasa a 256",
-              "Se duplica",
-              "Pasa a 2"
+              "Se duplica"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Equalisation is a lookup table applied to each level, so it can merge levels but never split one into several. In the example 77 used levels become 66, spread across 0..255.",
             "es": "La ecualización es una tabla de búsqueda aplicada a cada nivel, así que puede fusionar niveles pero nunca dividir uno en varios. En el ejemplo, 77 niveles usados pasan a 66, repartidos en 0..255."
@@ -143590,19 +143614,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Keeps it only if it is connected to a strong edge pixel",
               "Always keeps it",
               "Always drops it",
-              "Replaces it with the average of its neighbours"
+              "Replaces it with the average of its neighbours",
+              "Keeps it only if it is connected to a strong edge pixel"
             ],
             "es": [
-              "Lo conserva solo si está conectado a un píxel de borde fuerte",
               "Siempre lo conserva",
               "Siempre lo descarta",
-              "Lo reemplaza por el promedio de sus vecinos"
+              "Lo reemplaza por el promedio de sus vecinos",
+              "Lo conserva solo si está conectado a un píxel de borde fuerte"
             ]
           },
-          "correct": 0,
+          "correct": 3,
           "explanation": {
             "en": "Weak pixels on a real contour are usually connected to strong ones, while isolated weak responses are noise. In the example 27 weak pixels along the faint side of the disc are kept and 19 isolated ones are dropped.",
             "es": "Los píxeles débiles de un contorno real suelen estar conectados a fuertes, mientras que las respuestas débiles aisladas son ruido. En el ejemplo se conservan 27 píxeles débiles del lado tenue del disco y se descartan 19 aislados."
@@ -143615,19 +143639,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "4-connectivity: 2, 8-connectivity: 1",
-              "4-connectivity: 1, 8-connectivity: 2",
               "Both report 1",
-              "Both report 2"
+              "Both report 2",
+              "4-connectivity: 2, 8-connectivity: 1",
+              "4-connectivity: 1, 8-connectivity: 2"
             ],
             "es": [
-              "Conectividad 4: 2, conectividad 8: 1",
-              "Conectividad 4: 1, conectividad 8: 2",
               "Ambas reportan 1",
-              "Ambas reportan 2"
+              "Ambas reportan 2",
+              "Conectividad 4: 2, conectividad 8: 1",
+              "Conectividad 4: 1, conectividad 8: 2"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "8-connectivity treats diagonal neighbours as connected, so the shared corner joins the squares; 4-connectivity only uses up, down, left and right.",
             "es": "La conectividad 8 considera conectados a los vecinos diagonales, así que la esquina compartida une los cuadrados; la conectividad 4 solo usa arriba, abajo, izquierda y derecha."
@@ -143640,22 +143664,72 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Opening: erosion followed by dilation",
-              "Closing: dilation followed by erosion",
               "Dilation alone",
-              "Histogram equalisation"
+              "Histogram equalisation",
+              "Opening: erosion followed by dilation",
+              "Closing: dilation followed by erosion"
             ],
             "es": [
-              "Apertura: erosión seguida de dilatación",
-              "Cierre: dilatación seguida de erosión",
               "Solo dilatación",
-              "Ecualización del histograma"
+              "Ecualización del histograma",
+              "Apertura: erosión seguida de dilatación",
+              "Cierre: dilatación seguida de erosión"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "Erosion deletes anything thinner than the structuring element, and dilation grows the survivors back. Closing does the opposite job: it fills small holes and gaps.",
             "es": "La erosión borra todo lo que sea más delgado que el elemento estructurante, y la dilatación vuelve a hacer crecer lo que sobrevivió. El cierre hace el trabajo contrario: rellena huecos y separaciones pequeñas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Canny blur the image with a Gaussian before taking Sobel gradients?",
+            "es": "¿Por qué Canny difumina la imagen con una gaussiana antes de calcular los gradientes de Sobel?"
+          },
+          "options": {
+            "en": [
+              "To make the image smaller and faster to process",
+              "To convert the image to greyscale",
+              "Because Sobel only works on blurred images by definition",
+              "Derivatives amplify pixel noise, so without smoothing every noisy pixel becomes a strong gradient"
+            ],
+            "es": [
+              "Para achicar la imagen y procesarla más rápido",
+              "Para convertir la imagen a escala de grises",
+              "Porque Sobel solo funciona con imágenes difuminadas por definición",
+              "Las derivadas amplifican el ruido de los píxeles, así que sin suavizar cada píxel ruidoso se vuelve un gradiente fuerte"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A difference of neighbouring pixels doubles the variance of independent noise while a smooth edge changes little from one pixel to the next. Blurring first suppresses the noise more than the edge; sigma sets the trade-off between noise and how precisely edges are located.",
+            "es": "Una diferencia entre píxeles vecinos duplica la varianza del ruido independiente, mientras que un borde suave cambia poco de un píxel al siguiente. Difuminar primero reduce el ruido más que el borde; sigma fija el equilibrio entre el ruido y qué tan precisa es la ubicación de los bordes."
+          }
+        },
+        {
+          "question": {
+            "en": "A binary mask of a coin has a few small black holes inside it. Which operation fills them without growing the coin much?",
+            "es": "Una máscara binaria de una moneda tiene algunos agujeros negros pequeños por dentro. ¿Qué operación los rellena sin agrandar mucho la moneda?"
+          },
+          "options": {
+            "en": [
+              "Connected-component labelling",
+              "Closing (dilate, then erode)",
+              "Opening (erode, then dilate)",
+              "Erosion alone"
+            ],
+            "es": [
+              "El etiquetado de componentes conexas",
+              "El cierre (dilatar y luego erosionar)",
+              "La apertura (erosionar y luego dilatar)",
+              "La erosión sola"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Dilation fills holes smaller than the structuring element, and the following erosion shrinks the outline back to about its original size. Opening is the dual: it removes small white specks and thin bridges instead.",
+            "es": "La dilatación rellena los agujeros más pequeños que el elemento estructurante, y la erosión que sigue devuelve el contorno a más o menos su tamaño original. La apertura es la operación dual: en cambio elimina motas blancas pequeñas y puentes delgados."
           }
         }
       ]
@@ -143733,12 +143807,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the Harris example, change k from 0.04 to 0.15 and see which corners disappear first.",
           "Core: in the matching example, add cross-checking (keep a match only if B's best match is also A's point) and compare it with the ratio test.",
           "Core: in the RANSAC example, raise the outliers from 25 to 60 and check that the adaptive iteration count grows as the formula predicts.",
+          "Core: make the BRIEF matcher rotation-aware: estimate each patch's orientation from its intensity centroid, rotate the test pairs by that angle (as ORB does), and compare matches on a copy of the image rotated by 30 degrees.",
           "Stretch: in the stereo example, add a left-right consistency check (match right to left too) and mark disagreeing pixels as occluded."
         ],
         "es": [
           "Calentamiento: en el ejemplo de Harris, cambia k de 0.04 a 0.15 y observa qué esquinas desaparecen primero.",
           "Núcleo: en el ejemplo de emparejamiento, agrega verificación cruzada (conserva una correspondencia solo si la mejor de B también es el punto de A) y compárala con la prueba de razón.",
           "Núcleo: en el ejemplo de RANSAC, sube los valores atípicos de 25 a 60 y comprueba que la cantidad adaptativa de iteraciones crece como predice la fórmula.",
+          "Núcleo: haz que el emparejador BRIEF tenga en cuenta la rotación: estima la orientación de cada parche con su centroide de intensidad, rota los pares de prueba con ese ángulo (como hace ORB) y compara las correspondencias en una copia de la imagen rotada 30 grados.",
           "Desafío: en el ejemplo de estéreo, agrega una verificación de consistencia izquierda-derecha (empareja también de derecha a izquierda) y marca los píxeles en desacuerdo como ocluidos."
         ]
       },
@@ -143846,19 +143922,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Noise only",
               "A corner",
               "An edge",
-              "A flat region",
-              "Noise only"
+              "A flat region"
             ],
             "es": [
+              "Solo ruido",
               "Una esquina",
               "Un borde",
-              "Una región plana",
-              "Solo ruido"
+              "Una región plana"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Both eigenvalues are large, so the patch changes when it moves in any direction. An edge has one large and one tiny eigenvalue; a flat region has two tiny ones.",
             "es": "Los dos valores propios son grandes, así que el parche cambia cuando se mueve en cualquier dirección. Un borde tiene uno grande y otro diminuto; una región plana tiene los dos diminutos."
@@ -143871,19 +143947,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Averages the two candidates",
               "Rejects it: 20 is not below 0.8 x 22 = 17.6, so the match is ambiguous",
               "Accepts it because 20 is a small distance",
-              "Accepts the second best instead",
-              "Averages the two candidates"
+              "Accepts the second best instead"
             ],
             "es": [
+              "Promedia los dos candidatos",
               "La rechaza: 20 no es menor que 0.8 x 22 = 17.6, así que la correspondencia es ambigua",
               "La acepta porque 20 es una distancia pequeña",
-              "Acepta la segunda mejor en su lugar",
-              "Promedia los dos candidatos"
+              "Acepta la segunda mejor en su lugar"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "The test asks whether the best candidate clearly stands out. Two nearly equal candidates usually mean a repeated pattern, and picking either is a coin toss.",
             "es": "La prueba pregunta si el mejor candidato se distingue claramente. Dos candidatos casi iguales suelen indicar un patrón repetido, y elegir cualquiera es echar una moneda al aire."
@@ -143896,19 +143972,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "It has 8 degrees of freedom and each pair gives 2 equations",
-              "It has 4 entries",
               "It has 9 independent entries and each pair gives 3 equations",
-              "RANSAC always samples 4 points"
+              "RANSAC always samples 4 points",
+              "It has 8 degrees of freedom and each pair gives 2 equations",
+              "It has 4 entries"
             ],
             "es": [
-              "Tiene 8 grados de libertad y cada par da 2 ecuaciones",
-              "Tiene 4 entradas",
               "Tiene 9 entradas independientes y cada par da 3 ecuaciones",
-              "RANSAC siempre muestrea 4 puntos"
+              "RANSAC siempre muestrea 4 puntos",
+              "Tiene 8 grados de libertad y cada par da 2 ecuaciones",
+              "Tiene 4 entradas"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "The 3x3 matrix is defined only up to scale (fix h33 = 1), leaving 8 unknowns. A pair (x, y) -> (u, v) gives one equation for u and one for v.",
             "es": "La matriz de 3x3 está definida solo salvo escala (se fija h33 = 1), lo que deja 8 incógnitas. Un par (x, y) -> (u, v) da una ecuación para u y otra para v."
@@ -143921,19 +143997,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "72",
-              "9",
               "4",
-              "1000000"
+              "1000000",
+              "72",
+              "9"
             ],
             "es": [
-              "72",
-              "9",
               "4",
-              "1000000"
+              "1000000",
+              "72",
+              "9"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "N = log(0.01) / log(1 - 0.5^4) = log(0.01) / log(0.9375) ≈ 71.4, so 72. The cost explodes as w drops or s grows: with w = 0.3 it is 567.",
             "es": "N = log(0.01) / log(1 - 0.5^4) = log(0.01) / log(0.9375) ≈ 71.4, o sea 72. El costo se dispara cuando w baja o s crece: con w = 0.3 son 567."
@@ -143946,19 +144022,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "It makes the image sharper than the source",
               "Every output pixel gets exactly one value, so there are no holes",
               "It is the only direction a homography can be applied in",
-              "It avoids computing the inverse matrix",
-              "It makes the image sharper than the source"
+              "It avoids computing the inverse matrix"
             ],
             "es": [
+              "Hace la imagen más nítida que la fuente",
               "Cada píxel de salida recibe exactamente un valor, así que no quedan huecos",
               "Es la única dirección en que se puede aplicar una homografía",
-              "Evita calcular la matriz inversa",
-              "Hace la imagen más nítida que la fuente"
+              "Evita calcular la matriz inversa"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Forward mapping sends source pixels to scattered positions; where the image is enlarged some output pixels get nothing (491 holes in the example). Inverse mapping needs H^-1 but fills every pixel, with bilinear interpolation between source pixels.",
             "es": "El mapeo hacia adelante manda los píxeles de la fuente a posiciones dispersas; donde la imagen se agranda, algunos píxeles de salida no reciben nada (491 huecos en el ejemplo). El mapeo inverso necesita H^-1, pero llena cada píxel, con interpolación bilineal entre píxeles de la fuente."
@@ -143987,6 +144063,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "This is the aperture problem: sliding along the edge changes nothing, so the gradients all point the same way and the smaller eigenvalue is 0. Corners, where Harris fires, are exactly the good places to track.",
             "es": "Este es el problema de la apertura: deslizarse a lo largo del borde no cambia nada, así que todos los gradientes apuntan igual y el valor propio menor es 0. Las esquinas, donde Harris responde, son justo los buenos lugares para seguir."
+          }
+        },
+        {
+          "question": {
+            "en": "How does the Shi-Tomasi corner score differ from Harris?",
+            "es": "¿En qué se diferencia la puntuación de esquinas de Shi-Tomasi de la de Harris?"
+          },
+          "options": {
+            "en": [
+              "It uses colour instead of greyscale",
+              "It needs no image gradients",
+              "It finds edges instead of corners",
+              "It uses the smaller eigenvalue of the structure tensor directly instead of det - k trace^2"
+            ],
+            "es": [
+              "Usa color en lugar de escala de grises",
+              "No necesita gradientes de la imagen",
+              "Encuentra bordes en lugar de esquinas",
+              "Usa directamente el valor propio menor del tensor de estructura en lugar de det - k traza^2"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A corner needs strong gradients in two directions, i.e. both eigenvalues large, which is exactly \"the smaller one is large\". Harris approximates that without computing eigenvalues; Shi-Tomasi (\"good features to track\") is the score Lucas-Kanade trackers use.",
+            "es": "Una esquina necesita gradientes fuertes en dos direcciones, es decir, ambos valores propios grandes, que es justamente \"el menor es grande\". Harris aproxima eso sin calcular valores propios; Shi-Tomasi (\"buenas características para seguir\") es la puntuación que usan los rastreadores de Lucas-Kanade."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are binary descriptors such as BRIEF and ORB matched so much faster than SIFT?",
+            "es": "¿Por qué los descriptores binarios como BRIEF y ORB se emparejan mucho más rápido que SIFT?"
+          },
+          "options": {
+            "en": [
+              "Their distance is a Hamming distance: one XOR and a bit count per 64 bits, instead of 128 floating-point differences",
+              "They have more dimensions",
+              "They are computed on a GPU",
+              "They skip the ratio test"
+            ],
+            "es": [
+              "Su distancia es una distancia de Hamming: un XOR y un conteo de bits por cada 64 bits, en lugar de 128 diferencias en punto flotante",
+              "Tienen más dimensiones",
+              "Se calculan en una GPU",
+              "Se saltan la prueba de razón"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A 256-bit descriptor fits in four 64-bit words, and processors count set bits in one instruction. That speed, plus tiny memory use, is why phones and SLAM systems use ORB, accepting some loss of distinctiveness compared with SIFT.",
+            "es": "Un descriptor de 256 bits cabe en cuatro palabras de 64 bits, y los procesadores cuentan los bits encendidos en una sola instrucción. Esa velocidad, más el poco uso de memoria, es la razón por la que los teléfonos y los sistemas SLAM usan ORB, aceptando cierta pérdida de distinción frente a SIFT."
           }
         }
       ]
@@ -144064,12 +144190,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the training example, reduce the filters from 6 to 2 and compare the parameter count and the test accuracy.",
           "Core: add horizontal-flip augmentation to the CNN training loop and check whether test accuracy changes (are these shapes flip-invariant?).",
           "Core: in the detection example, change the NMS threshold to 0.1 and to 0.6 and explain how the precision/recall list changes.",
+          "Core: add a 2x2 pooling layer with stride 2 between the first two convolutions of the receptive-field example, predict the new receptive field with the jump rule, and confirm it with the impulse test.",
           "Stretch: compute AP at IoU 0.75 as well as 0.5 for the detection example and average them, as COCO does across thresholds."
         ],
         "es": [
           "Calentamiento: en el ejemplo de entrenamiento, reduce los filtros de 6 a 2 y compara la cantidad de parámetros y la exactitud de prueba.",
           "Núcleo: agrega aumento por volteo horizontal al ciclo de entrenamiento de la CNN y comprueba si cambia la exactitud de prueba (¿estas figuras son invariantes al volteo?).",
           "Núcleo: en el ejemplo de detección, cambia el umbral de NMS a 0.1 y a 0.6 y explica cómo cambia la lista de precisión/exhaustividad.",
+          "Núcleo: agrega una capa de pooling de 2x2 con paso 2 entre las dos primeras convoluciones del ejemplo de campos receptivos, predice el nuevo campo receptivo con la regla del salto y confírmalo con la prueba del impulso.",
           "Desafío: calcula el AP con IoU 0.75 además de 0.5 para el ejemplo de detección y promédialos, como hace COCO con varios umbrales."
         ]
       },
@@ -144177,19 +144305,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "The same small filter is shared across every position",
               "It ignores half of the pixels",
               "It only works on greyscale images",
-              "Pooling removes the weights"
+              "Pooling removes the weights",
+              "The same small filter is shared across every position"
             ],
             "es": [
-              "El mismo filtro pequeño se comparte en todas las posiciones",
               "Ignora la mitad de los píxeles",
               "Solo funciona con imágenes en grises",
-              "El pooling elimina los pesos"
+              "El pooling elimina los pesos",
+              "El mismo filtro pequeño se comparte en todas las posiciones"
             ]
           },
-          "correct": 0,
+          "correct": 3,
           "explanation": {
             "en": "Weight sharing is the key idea: a 3x3 filter has 9 weights wherever it is applied. It also builds in translation equivariance: a shifted input gives a shifted feature map.",
             "es": "Compartir pesos es la idea clave: un filtro de 3x3 tiene 9 pesos sin importar dónde se aplique. Además incorpora equivarianza a la traslación: una entrada desplazada da un mapa de características desplazado."
@@ -144202,19 +144330,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Makes the network shallower",
               "Gives gradients an identity path, so they do not shrink layer after layer",
               "Doubles the learning rate",
-              "Removes the need for non-linearities",
-              "Makes the network shallower"
+              "Removes the need for non-linearities"
             ],
             "es": [
+              "Hace la red menos profunda",
               "Les da a los gradientes un camino de identidad, así que no se encogen capa tras capa",
               "Duplica la tasa de aprendizaje",
-              "Elimina la necesidad de no linealidades",
-              "Hace la red menos profunda"
+              "Elimina la necesidad de no linealidades"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "The derivative of x + F(x) is 1 + F'(x). In the example the plain chain shrinks the gradient to 0.00124 after 30 layers while the residual chain keeps 0.86.",
             "es": "La derivada de x + F(x) es 1 + F'(x). En el ejemplo, la cadena simple encoge el gradiente a 0.00124 tras 30 capas, mientras que la residual conserva 0.86."
@@ -144227,19 +144355,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "0.25",
               "0.333",
               "0.4",
-              "0.667",
-              "0.25"
+              "0.667"
             ],
             "es": [
+              "0.25",
               "0.333",
               "0.4",
-              "0.667",
-              "0.25"
+              "0.667"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Union = 100 + 60 - 40 = 120, so IoU = 40 / 120 = 0.333. Dividing by one area (0.4 or 0.667) is a different, asymmetric measure.",
             "es": "Unión = 100 + 60 - 40 = 120, así que IoU = 40 / 120 = 0.333. Dividir entre una sola de las áreas (0.4 o 0.667) es otra medida, asimétrica."
@@ -144252,19 +144380,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Keeps the highest-scoring box and removes boxes that overlap it above a threshold, then repeats",
-              "Removes the highest-scoring box",
               "Averages all overlapping boxes",
-              "Keeps only boxes with IoU 1 with the truth"
+              "Keeps only boxes with IoU 1 with the truth",
+              "Keeps the highest-scoring box and removes boxes that overlap it above a threshold, then repeats",
+              "Removes the highest-scoring box"
             ],
             "es": [
-              "Conserva la caja con mayor puntuación y elimina las que se traslapan con ella por encima de un umbral, y repite",
-              "Elimina la caja con mayor puntuación",
               "Promedia todas las cajas traslapadas",
-              "Conserva solo las cajas con IoU 1 con la verdad"
+              "Conserva solo las cajas con IoU 1 con la verdad",
+              "Conserva la caja con mayor puntuación y elimina las que se traslapan con ella por encima de un umbral, y repite",
+              "Elimina la caja con mayor puntuación"
             ]
           },
-          "correct": 0,
+          "correct": 2,
           "explanation": {
             "en": "NMS works on predictions only, without ground truth. In the example it turns 113 boxes above threshold into 7.",
             "es": "NMS trabaja solo con las predicciones, sin la verdad de referencia. En el ejemplo convierte 113 cajas sobre el umbral en 7."
@@ -144277,19 +144405,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Instance segmentation also separates different objects of the same class",
               "Semantic segmentation outputs boxes",
               "Instance segmentation ignores the class",
-              "They are the same thing"
+              "They are the same thing",
+              "Instance segmentation also separates different objects of the same class"
             ],
             "es": [
-              "La de instancias además separa objetos distintos de la misma clase",
               "La semántica entrega cajas",
               "La de instancias ignora la clase",
-              "Son lo mismo"
+              "Son lo mismo",
+              "La de instancias además separa objetos distintos de la misma clase"
             ]
           },
-          "correct": 0,
+          "correct": 3,
           "explanation": {
             "en": "A semantic mask says \"cell\" for both touching cells (one connected region in the example); an instance mask gives each cell its own id.",
             "es": "Una máscara semántica dice \"célula\" para las dos células que se tocan (una sola región conectada en el ejemplo); una máscara de instancias le da a cada célula su propio identificador."
@@ -144302,22 +144430,72 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Accuracy always improves",
               "The class-token output does not change: attention treats the patches as a set",
               "The model crashes",
-              "The output is mirrored",
-              "Accuracy always improves"
+              "The output is mirrored"
             ],
             "es": [
+              "La exactitud siempre mejora",
               "La salida del token de clase no cambia: la atención trata los parches como un conjunto",
               "El modelo falla",
-              "La salida se refleja",
-              "La exactitud siempre mejora"
+              "La salida se refleja"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Self-attention is permutation-equivariant, so pooled or class-token outputs are permutation-invariant. Position embeddings are what tell the model where each patch was.",
             "es": "La autoatención es equivariante a permutaciones, así que las salidas agregadas o del token de clase son invariantes a permutaciones. Los embeddings de posición son lo que le dice al modelo dónde estaba cada parche."
+          }
+        },
+        {
+          "question": {
+            "en": "Three 3x3 convolutions with stride 1 are stacked. What is the receptive field of one output pixel?",
+            "es": "Se apilan tres convoluciones de 3x3 con paso 1. ¿Cuál es el campo receptivo de un píxel de salida?"
+          },
+          "options": {
+            "en": [
+              "27x27",
+              "7x7",
+              "9x9",
+              "3x3"
+            ],
+            "es": [
+              "27x27",
+              "7x7",
+              "9x9",
+              "3x3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each 3x3 layer adds 2 pixels: 3, 5, 7. VGG used this to replace a 7x7 filter (49 weights per channel pair) with three 3x3 layers (27 weights) and two extra non-linearities. Strides and pooling make the receptive field grow much faster.",
+            "es": "Cada capa de 3x3 agrega 2 píxeles: 3, 5, 7. VGG lo usó para reemplazar un filtro de 7x7 (49 pesos por par de canales) por tres capas de 3x3 (27 pesos) y dos no linealidades extra. Los pasos mayores que 1 y el pooling hacen crecer el campo receptivo mucho más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "You have only 300 labelled images for a new classification task. Which approach usually works best?",
+            "es": "Solo tienes 300 imágenes etiquetadas para una nueva tarea de clasificación. ¿Qué enfoque suele funcionar mejor?"
+          },
+          "options": {
+            "en": [
+              "Use no augmentation so the model sees the real data",
+              "Start from a network pretrained on a large dataset, freeze most of it and train a small head (fine-tune more layers only if data allows)",
+              "Train a large network from scratch with a high learning rate",
+              "Train a vision transformer from scratch"
+            ],
+            "es": [
+              "No usar aumento de datos para que el modelo vea los datos reales",
+              "Partir de una red preentrenada con un conjunto grande, congelar casi toda y entrenar una cabeza pequeña (ajustar más capas solo si los datos lo permiten)",
+              "Entrenar una red grande desde cero con una tasa de aprendizaje alta",
+              "Entrenar un transformer de visión desde cero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Early layers learn generic edges and textures that transfer across tasks; 300 images are far too few to learn them from scratch, and ViTs need even more data. Freezing the backbone leaves few parameters to fit, and augmentation stretches the small dataset further.",
+            "es": "Las primeras capas aprenden bordes y texturas genéricos que sirven para otras tareas; 300 imágenes son demasiado pocas para aprenderlos desde cero, y los ViT necesitan todavía más datos. Congelar la red base deja pocos parámetros por ajustar, y el aumento de datos estira aún más el conjunto pequeño."
           }
         }
       ]
@@ -144394,12 +144572,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the traffic counter, move the count line to x = 20 and predict the new counts before running it.",
           "Core: in the tracking example, hide B for 5 frames instead of 3 and find the smallest maximum track age that still keeps its identity.",
           "Core: in the bias example, choose one threshold per group and compare the missed-face rates; discuss whether per-group thresholds are fair or allowed.",
+          "Core: in the point-cloud example, put a box on 20% of the floor and compare a least-squares plane fit with a RANSAC plane fit (3 points per sample, 2 cm threshold); report the angle between each fitted normal and the true one.",
           "Stretch: in the diffusion example, add a fifth training image and change the schedule so the final beta is 0.1; count how many seeds end on each image."
         ],
         "es": [
           "Calentamiento: en el contador de tráfico, mueve la línea de conteo a x = 20 y predice los nuevos conteos antes de ejecutarlo.",
           "Núcleo: en el ejemplo de seguimiento, oculta B durante 5 cuadros en lugar de 3 y encuentra la edad máxima de pista más pequeña que todavía conserva su identidad.",
           "Núcleo: en el ejemplo de sesgo, elige un umbral por grupo y compara las tasas de rostros no detectados; discute si los umbrales por grupo son justos o están permitidos.",
+          "Núcleo: en el ejemplo de nube de puntos, coloca una caja sobre el 20% del piso y compara un ajuste de plano por mínimos cuadrados con un ajuste de plano por RANSAC (3 puntos por muestra, umbral de 2 cm); reporta el ángulo entre cada normal ajustada y la real.",
           "Desafío: en el ejemplo de difusión, agrega una quinta imagen de entrenamiento y cambia el calendario para que el beta final sea 0.1; cuenta cuántas semillas terminan en cada imagen."
         ]
       },
@@ -144507,19 +144687,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Any rectangle sum costs 4 lookups, whatever its size",
               "It removes noise from the image",
               "It converts the image to greyscale",
-              "It finds the eyes directly"
+              "It finds the eyes directly",
+              "Any rectangle sum costs 4 lookups, whatever its size"
             ],
             "es": [
-              "La suma de cualquier rectángulo cuesta 4 consultas, sin importar su tamaño",
               "Elimina el ruido de la imagen",
               "Convierte la imagen a grises",
-              "Encuentra los ojos directamente"
+              "Encuentra los ojos directamente",
+              "La suma de cualquier rectángulo cuesta 4 consultas, sin importar su tamaño"
             ]
           },
-          "correct": 0,
+          "correct": 3,
           "explanation": {
             "en": "Haar features are differences of rectangle sums evaluated at thousands of positions and scales, so constant-time sums are what make the detector real-time.",
             "es": "Las características de Haar son diferencias de sumas de rectángulos evaluadas en miles de posiciones y escalas, así que las sumas en tiempo constante son lo que hace que el detector funcione en tiempo real."
@@ -144557,19 +144737,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "The depth of every pixel",
               "Intrinsics such as focal length and principal point (plus distortion), and often the camera pose",
               "The colour balance of the sensor",
-              "The number of pixels",
-              "The depth of every pixel"
+              "The number of pixels"
             ],
             "es": [
+              "La profundidad de cada píxel",
               "Los intrínsecos como la distancia focal y el punto principal (más la distorsión), y a menudo la pose de la cámara",
               "El balance de color del sensor",
-              "La cantidad de píxeles",
-              "La profundidad de cada píxel"
+              "La cantidad de píxeles"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Calibration fits the projection model to images of known geometry. Depth per pixel needs stereo, a depth sensor or motion.",
             "es": "La calibración ajusta el modelo de proyección a imágenes de geometría conocida. La profundidad por píxel requiere estéreo, un sensor de profundidad o movimiento."
@@ -144582,19 +144762,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "To predict the noise (or clean image) at each step of a fixed noising process",
               "To add noise to images",
               "To compress images into a single vector",
-              "To classify images into categories"
+              "To classify images into categories",
+              "To predict the noise (or clean image) at each step of a fixed noising process"
             ],
             "es": [
-              "A predecir el ruido (o la imagen limpia) en cada paso de un proceso de ruido fijo",
               "A agregar ruido a las imágenes",
               "A comprimir imágenes en un solo vector",
-              "A clasificar imágenes en categorías"
+              "A clasificar imágenes en categorías",
+              "A predecir el ruido (o la imagen limpia) en cada paso de un proceso de ruido fijo"
             ]
           },
-          "correct": 0,
+          "correct": 3,
           "explanation": {
             "en": "The forward noising process has no learned parameters; the network learns to reverse it. Sampling then starts from pure noise and denoises step by step.",
             "es": "El proceso de ruido hacia adelante no tiene parámetros aprendidos; la red aprende a revertirlo. El muestreo parte de ruido puro y elimina el ruido paso a paso."
@@ -144607,19 +144787,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
+              "Random noise always flips linear models",
               "Each pixel moves by eps in the direction of its weight, so the logit changes by eps x sum|w|",
               "It changes only one pixel a lot",
-              "It retrains the classifier",
-              "Random noise always flips linear models"
+              "It retrains the classifier"
             ],
             "es": [
+              "El ruido aleatorio siempre voltea los modelos lineales",
               "Cada píxel se mueve eps en la dirección de su peso, así que el logit cambia eps x suma|w|",
               "Cambia mucho un solo píxel",
-              "Vuelve a entrenar el clasificador",
-              "El ruido aleatorio siempre voltea los modelos lineales"
+              "Vuelve a entrenar el clasificador"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "The small per-pixel changes all push the same way and add up over many dimensions (0.06 x 83.9 = 5 logit units in the example). Random signs mostly cancel, which is why random noise of the same size leaves accuracy at 99.5%.",
             "es": "Los cambios pequeños por píxel empujan todos en la misma dirección y se suman sobre muchas dimensiones (0.06 x 83.9 = 5 unidades de logit en el ejemplo). Los signos aleatorios se cancelan casi siempre, por eso el ruido aleatorio del mismo tamaño deja la exactitud en 99.5%."
@@ -144632,22 +144812,1605 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Missed-face and false-alarm rates for each relevant subgroup and condition",
               "The training loss curve",
               "The number of parameters",
-              "Accuracy on the training set"
+              "Accuracy on the training set",
+              "Missed-face and false-alarm rates for each relevant subgroup and condition"
             ],
             "es": [
-              "Las tasas de rostros no detectados y de falsas alarmas para cada subgrupo y condición relevantes",
               "La curva de pérdida del entrenamiento",
               "La cantidad de parámetros",
-              "La exactitud en el conjunto de entrenamiento"
+              "La exactitud en el conjunto de entrenamiento",
+              "Las tasas de rostros no detectados y de falsas alarmas para cada subgrupo y condición relevantes"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Averages hide who bears the errors. In the example the same threshold misses 3% of well-lit faces and 48% of dimly lit ones, a gap invisible in the overall number.",
+            "es": "Los promedios esconden quién carga con los errores. En el ejemplo, el mismo umbral no detecta el 3% de los rostros bien iluminados y el 48% de los poco iluminados, una diferencia invisible en el número global."
+          }
+        },
+        {
+          "question": {
+            "en": "In diffusion models, why can training jump straight to any noise level t instead of adding noise step by step?",
+            "es": "En los modelos de difusión, ¿por qué el entrenamiento puede saltar directamente a cualquier nivel de ruido t en lugar de agregar ruido paso a paso?"
+          },
+          "options": {
+            "en": [
+              "Because the noise is not random",
+              "Because the network only ever sees t = 1",
+              "Because the image is resized at each step",
+              "Gaussian noise steps compose into one Gaussian: x_t = sqrt(abar_t) x_0 + sqrt(1 - abar_t) noise"
+            ],
+            "es": [
+              "Porque el ruido no es aleatorio",
+              "Porque la red solo ve t = 1",
+              "Porque la imagen se redimensiona en cada paso",
+              "Los pasos de ruido gaussiano se combinan en una sola gaussiana: x_t = raiz(abar_t) x_0 + raiz(1 - abar_t) ruido"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Sums of independent Gaussians are Gaussian, so the whole forward chain collapses into a closed form with abar_t the product of the (1 - beta) factors. Training samples a random t per image and asks the network to predict the noise, which is what makes it efficient.",
+            "es": "La suma de gaussianas independientes es gaussiana, así que toda la cadena hacia adelante se reduce a una forma cerrada con abar_t igual al producto de los factores (1 - beta). El entrenamiento elige un t al azar por imagen y le pide a la red que prediga el ruido, y eso lo hace eficiente."
+          }
+        },
+        {
+          "question": {
+            "en": "A keypoint detector reports PCK@0.1 = 0.85 on hand images. What does that mean?",
+            "es": "Un detector de puntos clave reporta PCK@0.1 = 0.85 en imágenes de manos. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "85% of predicted keypoints lie within 0.1 times the object size (for example the hand box) of the true location",
+              "85% of images contain a hand",
+              "The average error is 0.1 pixels",
+              "10% of keypoints are missing"
+            ],
+            "es": [
+              "El 85% de los puntos clave predichos está a menos de 0.1 veces el tamaño del objeto (por ejemplo, la caja de la mano) de su ubicación real",
+              "El 85% de las imágenes contiene una mano",
+              "El error medio es de 0.1 píxeles",
+              "Falta el 10% de los puntos clave"
             ]
           },
           "correct": 0,
           "explanation": {
-            "en": "Averages hide who bears the errors. In the example the same threshold misses 3% of well-lit faces and 48% of dimly lit ones, a gap invisible in the overall number.",
-            "es": "Los promedios esconden quién carga con los errores. En el ejemplo, el mismo umbral no detecta el 3% de los rostros bien iluminados y el 48% de los poco iluminados, una diferencia invisible en el número global."
+            "en": "Normalising the threshold by object size makes the metric fair across near and far subjects: a 10-pixel error is fine on a 400-pixel hand and terrible on a 40-pixel one. Always check what size PCK is normalised by (head, torso or box).",
+            "es": "Normalizar el umbral por el tamaño del objeto hace que la métrica sea justa entre sujetos cercanos y lejanos: un error de 10 píxeles está bien en una mano de 400 píxeles y es pésimo en una de 40. Revisa siempre respecto de qué tamaño se normaliza el PCK (cabeza, torso o caja)."
+          }
+        }
+      ]
+    },
+    "cv-filtering-edges": {
+      "minutes": 130,
+      "prerequisites": [
+        "cv-images",
+        "cv-applied"
+      ],
+      "whyItMatters": {
+        "en": "Every detector, tracker and network you will meet later sits on top of a few low-level operations, and their details decide whether the system works on real images. A border mode silently darkens the edge of every blurred frame; a box filter smears the very edges you want to find; a detector tuned for one object size misses the same object twice as far away; a single global threshold fails as soon as the light is uneven. This module rebuilds those operations carefully and measures them: how many multiplies a separable filter saves, which scale a blob answers to, how precise an edge is in fractions of a pixel, how voting finds lines in clutter and how morphology measures sizes. That is the toolbox for lane finding, document scanning, inspection and microscopy, and the vocabulary that CNN layers are built from.",
+        "es": "Cada detector, rastreador y red que verás más adelante se apoya en unas pocas operaciones de bajo nivel, y sus detalles deciden si el sistema funciona con imágenes reales. Un modo de borde oscurece sin avisar la orilla de cada cuadro difuminado; un filtro de caja emborrona justo los bordes que quieres encontrar; un detector ajustado para un tamaño de objeto no ve el mismo objeto al doble de distancia; un único umbral global falla en cuanto la luz es desigual. Este módulo reconstruye esas operaciones con cuidado y las mide: cuántas multiplicaciones ahorra un filtro separable, a qué escala responde una mancha, qué tan preciso es un borde en fracciones de píxel, cómo la votación encuentra rectas entre el desorden y cómo la morfología mide tamaños. Es la caja de herramientas para encontrar carriles, escanear documentos, inspeccionar piezas y analizar imágenes de microscopio, y el vocabulario con el que se construyen las capas de una CNN."
+      },
+      "objectives": {
+        "en": [
+          "Distinguish correlation from convolution, implement separable filters and border modes, and choose between linear smoothing and the median filter for a given kind of noise.",
+          "Build a Gaussian pyramid and a scale-normalised LoG stack, detect blobs as maxima over position and scale, and relate the chosen sigma to object size.",
+          "Run Canny with data-driven thresholds, compare quantised and interpolated non-maximum suppression, localise edges to a sub-pixel and score detections with tolerant precision and recall.",
+          "Detect lines and circles with Hough voting, read peaks out of an accumulator, and refine a detected line by least squares.",
+          "Use greyscale opening and the white top-hat to remove uneven illumination, measure size distributions with granulometry, and thin shapes to skeletons."
+        ],
+        "es": [
+          "Distinguir la correlación de la convolución, implementar filtros separables y modos de borde, y elegir entre el suavizado lineal y el filtro de mediana según el tipo de ruido.",
+          "Construir una pirámide gaussiana y una pila de LoG normalizado en escala, detectar manchas como máximos en posición y escala, y relacionar la sigma elegida con el tamaño del objeto.",
+          "Ejecutar Canny con umbrales calculados a partir de los datos, comparar la supresión de no máximos cuantizada e interpolada, ubicar bordes con precisión subpíxel y evaluar detecciones con precisión y exhaustividad con tolerancia.",
+          "Detectar rectas y círculos con votación de Hough, leer los picos de un acumulador y refinar una recta detectada por mínimos cuadrados.",
+          "Usar la apertura en grises y el top-hat blanco para eliminar la iluminación desigual, medir distribuciones de tamaño con granulometría y adelgazar formas hasta su esqueleto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Blur, threshold, run Canny and label connected components on a pixel array (Images and Classical Processing)",
+          "Read and write image arrays and draw them on a canvas (Vision in the Real World)",
+          "Partial derivatives and the idea of a second derivative (Calculus)"
+        ],
+        "es": [
+          "Difuminar, umbralizar, ejecutar Canny y etiquetar componentes conexas sobre un arreglo de píxeles (Imágenes y procesamiento clásico)",
+          "Leer y escribir arreglos de imagen y dibujarlos en un canvas (La visión en el mundo real)",
+          "Derivadas parciales y la idea de segunda derivada (Cálculo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Convolution flips the kernel and correlation does not; they agree for symmetric kernels. A separable k x k filter costs 2k multiplies per pixel instead of k squared, with identical output.",
+          "The median filter removes salt-and-pepper impulses and keeps steps sharp (MSE 20 versus 250 for a box filter in the example); linear filters spread each impulse instead.",
+          "The scale-normalised LoG, sigma squared times the Laplacian, peaks at sigma = r / sqrt 2 for a disc of radius r, so maxima over (x, y, sigma) give both position and size; DoG approximates it cheaply.",
+          "Canny trades noise for localisation through sigma; interpolated suppression and a parabola fit locate edges to about a tenth of a pixel, and edge maps should be scored with a distance tolerance.",
+          "Hough voting turns \"find the shape\" into \"find the peak\": every edge pixel votes for all shapes through it, so clutter spreads out and real lines and circles pile up."
+        ],
+        "es": [
+          "La convolución invierte el kernel y la correlación no; coinciden para kernels simétricos. Un filtro separable de k x k cuesta 2k multiplicaciones por píxel en lugar de k al cuadrado, con el mismo resultado.",
+          "El filtro de mediana elimina impulsos de sal y pimienta y mantiene nítidos los escalones (MSE 20 frente a 250 de un filtro de caja en el ejemplo); los filtros lineales, en cambio, reparten cada impulso.",
+          "El LoG normalizado en escala, sigma al cuadrado por el laplaciano, tiene su pico en sigma = r / raíz de 2 para un disco de radio r, así que los máximos en (x, y, sigma) dan posición y tamaño a la vez; la DoG lo aproxima con poco costo.",
+          "Canny intercambia ruido por localización a través de sigma; la supresión interpolada y el ajuste de una parábola ubican los bordes con una precisión de una décima de píxel, y los mapas de bordes deben evaluarse con una tolerancia de distancia.",
+          "La votación de Hough convierte \"encontrar la forma\" en \"encontrar el pico\": cada píxel de borde vota por todas las formas que pasan por él, así que el desorden se dispersa y las rectas y círculos reales se acumulan."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Zero-padding the border when blurring, which darkens every edge of the image (42 instead of 60 in the example); clamp or reflect instead.",
+          "Comparing filter responses across scales without the sigma squared normalisation, so large blobs always look weaker than small ones.",
+          "Hard-coding Canny thresholds for one image, then running them on a darker or noisier camera; derive them from the gradient statistics.",
+          "Reading Hough peaks without suppressing their neighbourhood, so one thick line is reported several times with nearby angles."
+        ],
+        "es": [
+          "Rellenar con ceros el borde al difuminar, lo que oscurece cada orilla de la imagen (42 en lugar de 60 en el ejemplo); mejor repite o refleja el borde.",
+          "Comparar respuestas de filtros a distintas escalas sin normalizar por sigma al cuadrado, de modo que las manchas grandes siempre parecen más débiles que las pequeñas.",
+          "Fijar a mano los umbrales de Canny para una imagen y luego usarlos con una cámara más oscura o más ruidosa; derívalos de las estadísticas del gradiente.",
+          "Leer los picos de Hough sin suprimir su vecindad, de modo que una recta gruesa se reporta varias veces con ángulos cercanos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the filters example, add 15% instead of 6% salt-and-pepper noise and predict which filter degrades more before running it; then try a 5x5 median.",
+          "Core: extend the blob detector to dark blobs on a bright background (look for minima of the normalised LoG) and add a fourth disc of radius 11.",
+          "Core: in the Canny example, plot precision and recall for sigma from 0.6 to 2.4 in steps of 0.3 and pick the sigma with the best F1.",
+          "Core: speed up the circle Hough transform by letting each edge pixel vote only along its gradient direction (two votes per radius instead of 90) and compare the vote counts and the result.",
+          "Stretch: replace the top-hat in the morphology example with a \"rolling ball\" background estimate (a grey opening with a disc) and compare the number of marks found when the light gradient is twice as steep."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de filtros, agrega 15% en lugar de 6% de ruido de sal y pimienta y predice qué filtro se degrada más antes de ejecutarlo; luego prueba una mediana de 5x5.",
+          "Núcleo: extiende el detector de manchas a manchas oscuras sobre fondo claro (busca mínimos del LoG normalizado) y agrega un cuarto disco de radio 11.",
+          "Núcleo: en el ejemplo de Canny, grafica precisión y exhaustividad para sigma de 0.6 a 2.4 en pasos de 0.3 y elige la sigma con mejor F1.",
+          "Núcleo: acelera la transformada de Hough para círculos haciendo que cada píxel de borde vote solo en la dirección de su gradiente (dos votos por radio en lugar de 90) y compara la cantidad de votos y el resultado.",
+          "Desafío: reemplaza el top-hat del ejemplo de morfología por una estimación de fondo tipo \"bola rodante\" (una apertura en grises con un disco) y compara cuántas marcas encuentra cuando el gradiente de luz es el doble de empinado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 9x9 Gaussian blur is applied to a 1920 x 1080 image. How many multiplies does it take directly and as two 1D passes?",
+          "Your LoG blob detector reports a strongest response at sigma = 5 for a round cell. About how big is the cell?",
+          "Why can a Canny run with sigma 2 have precision 1.0 but lower recall than a run with sigma 1?",
+          "In the line Hough transform, what does a single edge pixel look like in (theta, rho) space, and why do collinear pixels produce a peak?"
+        ],
+        "es": [
+          "Se aplica un difuminado gaussiano de 9x9 a una imagen de 1920 x 1080. ¿Cuántas multiplicaciones necesita de forma directa y con dos pasadas 1D?",
+          "Tu detector de manchas LoG reporta la respuesta más fuerte en sigma = 5 para una célula redonda. ¿De qué tamaño es la célula, aproximadamente?",
+          "¿Por qué una ejecución de Canny con sigma 2 puede tener precisión 1.0 pero menor exhaustividad que una con sigma 1?",
+          "En la transformada de Hough para rectas, ¿cómo se ve un solo píxel de borde en el espacio (theta, rho) y por qué los píxeles colineales producen un pico?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Convolution, Separable and Non-Linear Filters",
+            "es": "Convolución, filtros separables y no lineales"
+          },
+          "definition": {
+            "en": "Linear filtering replaces each pixel by a weighted sum of its neighbours. Correlation uses the kernel as is; convolution flips it first, which makes it associative. A kernel that is an outer product of two 1D kernels (like the Gaussian) is separable and can be applied as a row pass and a column pass. Non-linear filters such as the median rank the neighbourhood instead of averaging it, which removes impulse noise without blurring edges.",
+            "es": "El filtrado lineal reemplaza cada píxel por una suma ponderada de sus vecinos. La correlación usa el kernel tal cual; la convolución primero lo invierte, lo que la hace asociativa. Un kernel que es el producto exterior de dos kernels 1D (como la gaussiana) es separable y se puede aplicar como una pasada por filas y otra por columnas. Los filtros no lineales, como la mediana, ordenan la vecindad en lugar de promediarla, lo que elimina el ruido impulsivo sin difuminar los bordes."
+          }
+        },
+        {
+          "term": {
+            "en": "Gaussian Scale Space and Blob Detection",
+            "es": "Espacio de escalas gaussiano y detección de manchas"
+          },
+          "definition": {
+            "en": "Scale space is the family of images obtained by blurring with Gaussians of growing sigma; a pyramid stores it compactly by halving the resolution at each level. Blob detectors look for extrema of the scale-normalised Laplacian of Gaussian, sigma squared times the sum of second derivatives, over position and scale. The scale of the extremum tells the size of the blob (r = sigma times sqrt 2 for a disc), and the difference of two Gaussians is a cheap approximation used by SIFT.",
+            "es": "El espacio de escalas es la familia de imágenes que se obtiene al difuminar con gaussianas de sigma creciente; una pirámide lo guarda de forma compacta reduciendo la resolución a la mitad en cada nivel. Los detectores de manchas buscan extremos del laplaciano de la gaussiana normalizado en escala, sigma al cuadrado por la suma de las segundas derivadas, en posición y escala. La escala del extremo indica el tamaño de la mancha (r = sigma por raíz de 2 para un disco), y la diferencia de dos gaussianas es una aproximación barata que usa SIFT."
+          }
+        },
+        {
+          "term": {
+            "en": "Canny Edges in Depth",
+            "es": "Bordes de Canny a fondo"
+          },
+          "definition": {
+            "en": "Canny smooths with a Gaussian of chosen sigma, computes gradients, keeps only pixels that are maxima of the gradient magnitude along the gradient direction (non-maximum suppression, quantised to four directions or interpolated), and links edges with two thresholds (hysteresis). Fitting a parabola to the magnitude across the edge locates it to a fraction of a pixel. Edge maps are scored against ground truth with precision, recall and F1 using a small distance tolerance.",
+            "es": "Canny suaviza con una gaussiana de sigma elegida, calcula gradientes, conserva solo los píxeles que son máximos de la magnitud del gradiente en la dirección del gradiente (supresión de no máximos, cuantizada a cuatro direcciones o interpolada) y enlaza los bordes con dos umbrales (histéresis). Ajustar una parábola a la magnitud a través del borde lo ubica con precisión de fracción de píxel. Los mapas de bordes se evalúan contra una referencia con precisión, exhaustividad y F1 usando una pequeña tolerancia de distancia."
+          }
+        },
+        {
+          "term": {
+            "en": "The Hough Transform for Lines and Circles",
+            "es": "La transformada de Hough para rectas y círculos"
+          },
+          "definition": {
+            "en": "The Hough transform detects parametric shapes by voting. For lines in normal form rho = x cos(theta) + y sin(theta), each edge pixel adds one vote to every (theta, rho) cell consistent with it; peaks in the accumulator are lines. For circles of radius r, each pixel votes for all centres at distance r. Voting tolerates gaps and clutter, but the accumulator grows with the number of parameters, so practical versions use gradient directions or restricted ranges.",
+            "es": "La transformada de Hough detecta formas paramétricas mediante votación. Para rectas en forma normal rho = x cos(theta) + y sin(theta), cada píxel de borde suma un voto a cada celda (theta, rho) compatible con él; los picos del acumulador son rectas. Para círculos de radio r, cada píxel vota por todos los centros a distancia r. La votación tolera huecos y desorden, pero el acumulador crece con la cantidad de parámetros, así que las versiones prácticas usan la dirección del gradiente o rangos restringidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Morphology: Top-Hat, Granulometry and Skeletons",
+            "es": "Morfología: top-hat, granulometría y esqueletos"
+          },
+          "definition": {
+            "en": "Greyscale erosion and dilation take the minimum and maximum over a structuring element; an opening (erode, then dilate) removes bright details smaller than the element. The white top-hat, image minus opening, keeps only those small bright details, which removes slowly varying illumination. Granulometry opens with growing elements and records the area lost at each size, giving a size distribution. Thinning peels boundary pixels until a one-pixel-wide skeleton remains that keeps the topology.",
+            "es": "La erosión y la dilatación en grises toman el mínimo y el máximo sobre un elemento estructurante; una apertura (erosionar y luego dilatar) elimina los detalles claros más pequeños que el elemento. El top-hat blanco, la imagen menos su apertura, conserva solo esos detalles claros pequeños, lo que elimina la iluminación que varía lentamente. La granulometría aplica aperturas con elementos cada vez mayores y registra el área que se pierde en cada tamaño, lo que da una distribución de tamaños. El adelgazamiento quita píxeles del contorno hasta dejar un esqueleto de un píxel de ancho que conserva la topología."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Szeliski: Computer Vision: Algorithms and Applications, 2nd ed. (chapters 3 and 7, free online)",
+            "es": "Szeliski: Computer Vision: Algorithms and Applications, 2.ª ed. (capítulos 3 y 7, gratis en línea, en inglés)"
+          },
+          "url": "https://szeliski.org/Book/"
+        },
+        {
+          "label": {
+            "en": "OpenCV tutorial: Hough Line Transform",
+            "es": "Tutorial de OpenCV: transformada de Hough para rectas (en inglés)"
+          },
+          "url": "https://docs.opencv.org/4.x/d9/db0/tutorial_hough_lines.html"
+        },
+        {
+          "label": {
+            "en": "scikit-image: Blob Detection (LoG, DoG and DoH)",
+            "es": "scikit-image: detección de manchas (LoG, DoG y DoH) (en inglés)"
+          },
+          "url": "https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_blob.html"
+        },
+        {
+          "label": {
+            "en": "OpenCV tutorial: More Morphology Transformations (top-hat and black-hat)",
+            "es": "Tutorial de OpenCV: más transformaciones morfológicas (top-hat y black-hat) (en inglés)"
+          },
+          "url": "https://docs.opencv.org/4.x/d3/dbe/tutorial_opening_closing_hats.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Filtering the impulse [0, 0, 0, 1, 0, 0, 0] with kernel [1, 2, 3] by convolution gives [0, 0, 1, 2, 3, 0, 0]. What does correlation give?",
+            "es": "Filtrar el impulso [0, 0, 0, 1, 0, 0, 0] con el kernel [1, 2, 3] por convolución da [0, 0, 1, 2, 3, 0, 0]. ¿Qué da la correlación?"
+          },
+          "options": {
+            "en": [
+              "[0, 0, 0, 6, 0, 0, 0]",
+              "[0, 1, 2, 3, 0, 0, 0]",
+              "[0, 0, 3, 2, 1, 0, 0]",
+              "[0, 0, 1, 2, 3, 0, 0]"
+            ],
+            "es": [
+              "[0, 0, 0, 6, 0, 0, 0]",
+              "[0, 1, 2, 3, 0, 0, 0]",
+              "[0, 0, 3, 2, 1, 0, 0]",
+              "[0, 0, 1, 2, 3, 0, 0]"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Convolution of an impulse reproduces the kernel; correlation reproduces it mirrored, because it does not flip the kernel. For symmetric kernels such as the Gaussian both give the same result.",
+            "es": "La convolución de un impulso reproduce el kernel; la correlación lo reproduce reflejado, porque no lo invierte. Para kernels simétricos como la gaussiana ambas dan el mismo resultado."
+          }
+        },
+        {
+          "question": {
+            "en": "An image has salt-and-pepper noise (random pixels set to 0 or 255). Which 3x3 filter is the better first step?",
+            "es": "Una imagen tiene ruido de sal y pimienta (píxeles al azar en 0 o 255). ¿Qué filtro de 3x3 es mejor como primer paso?"
+          },
+          "options": {
+            "en": [
+              "Sobel, because it finds the noisy pixels",
+              "Median, because it discards the extreme values and keeps edges sharp",
+              "Box mean, because it averages the noise away",
+              "Gaussian, because it is separable"
+            ],
+            "es": [
+              "Sobel, porque encuentra los píxeles ruidosos",
+              "La mediana, porque descarta los valores extremos y mantiene los bordes nítidos",
+              "La media de caja, porque promedia el ruido",
+              "La gaussiana, porque es separable"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A single 255 among eight 60s pulls the mean up by about 22 but does not move the median at all. In the example the median reaches MSE 20 and keeps a sharp step, while the box filter stays at 250 and spreads the step over 5 pixels.",
+            "es": "Un solo 255 entre ocho valores de 60 sube la media unos 22 pero no mueve la mediana. En el ejemplo la mediana logra un MSE de 20 y mantiene nítido el escalón, mientras que el filtro de caja se queda en 250 y reparte el escalón en 5 píxeles."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the Laplacian of Gaussian multiplied by sigma squared before comparing responses across scales?",
+            "es": "¿Por qué se multiplica el laplaciano de la gaussiana por sigma al cuadrado antes de comparar respuestas entre escalas?"
+          },
+          "options": {
+            "en": [
+              "Second derivatives of a blurred image shrink like 1 / sigma squared, so without it larger scales always lose",
+              "To make the kernel sum to one",
+              "To turn the LoG into a DoG",
+              "To remove noise at small scales"
+            ],
+            "es": [
+              "Las segundas derivadas de una imagen difuminada se reducen como 1 / sigma al cuadrado, así que sin eso las escalas grandes siempre pierden",
+              "Para que el kernel sume uno",
+              "Para convertir el LoG en una DoG",
+              "Para quitar el ruido en las escalas pequeñas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Blurring spreads intensity changes, so raw derivative responses fall with sigma. Normalising by sigma squared makes the response scale-invariant, and then the maximum over scales lands at sigma = r / sqrt 2 for a disc of radius r.",
+            "es": "Difuminar reparte los cambios de intensidad, así que las respuestas de las derivadas caen al crecer sigma. Normalizar por sigma al cuadrado hace la respuesta invariante a la escala, y entonces el máximo sobre las escalas cae en sigma = r / raíz de 2 para un disco de radio r."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the Difference of Gaussians G(k sigma) - G(sigma) approximate?",
+            "es": "¿Qué aproxima la diferencia de gaussianas G(k sigma) - G(sigma)?"
+          },
+          "options": {
+            "en": [
+              "A box filter of width k",
+              "(k - 1) times the scale-normalised Laplacian of Gaussian",
+              "The gradient magnitude",
+              "The image at scale k sigma"
+            ],
+            "es": [
+              "Un filtro de caja de ancho k",
+              "(k - 1) veces el laplaciano de la gaussiana normalizado en escala",
+              "La magnitud del gradiente",
+              "La imagen a escala k sigma"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The Gaussian satisfies the heat equation, dG/dsigma = sigma times the Laplacian of G, so a finite difference in sigma is (k - 1) sigma squared LoG. The example measures a correlation of 0.992 between the two maps. SIFT uses DoG because the blurred images are needed anyway.",
+            "es": "La gaussiana cumple la ecuación del calor, dG/dsigma = sigma por el laplaciano de G, así que una diferencia finita en sigma es (k - 1) sigma al cuadrado por el LoG. El ejemplo mide una correlación de 0.992 entre los dos mapas. SIFT usa DoG porque de todas formas necesita las imágenes difuminadas."
+          }
+        },
+        {
+          "question": {
+            "en": "In Canny, what does hysteresis thresholding do?",
+            "es": "En Canny, ¿qué hace la umbralización con histéresis?"
+          },
+          "options": {
+            "en": [
+              "Removes pixels that are not local maxima",
+              "Keeps weak edge pixels only if they are connected to strong ones",
+              "Keeps only pixels above the high threshold",
+              "Averages the two thresholds"
+            ],
+            "es": [
+              "Elimina los píxeles que no son máximos locales",
+              "Conserva los píxeles de borde débiles solo si están conectados a uno fuerte",
+              "Conserva solo los píxeles por encima del umbral alto",
+              "Promedia los dos umbrales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A single threshold either breaks real edges where contrast dips or lets noise through. Hysteresis starts from confident pixels and grows along weaker ones, so edges stay continuous while isolated noise is dropped. Removing non-maxima is the earlier suppression step.",
+            "es": "Un solo umbral o bien corta los bordes reales donde baja el contraste o deja pasar el ruido. La histéresis parte de píxeles confiables y crece por los más débiles, así que los bordes siguen continuos y el ruido aislado se descarta. Eliminar los no máximos es el paso de supresión anterior."
+          }
+        },
+        {
+          "question": {
+            "en": "A detected circle edge has pixel centres 0.249 px from the true circle on average, and 0.092 px after a parabola fit. What did the fit use?",
+            "es": "Un borde circular detectado tiene los centros de píxel a 0.249 px del círculo real en promedio, y a 0.092 px después de ajustar una parábola. ¿Qué usó el ajuste?"
+          },
+          "options": {
+            "en": [
+              "A higher-resolution copy of the image",
+              "The gradient magnitude at the pixel and one step either side along the gradient direction",
+              "The colours of the neighbouring pixels",
+              "The Hough accumulator"
+            ],
+            "es": [
+              "Una copia de la imagen a mayor resolución",
+              "La magnitud del gradiente en el píxel y un paso a cada lado en la dirección del gradiente",
+              "Los colores de los píxeles vecinos",
+              "El acumulador de Hough"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The magnitude profile across an edge is peaked; fitting a parabola through three samples along the gradient gives the peak offset 0.5 (a - c) / (a - 2m + c), a fraction of a pixel. That is how calibration and measurement systems reach sub-pixel accuracy.",
+            "es": "El perfil de magnitud a través de un borde tiene un pico; ajustar una parábola a tres muestras a lo largo del gradiente da el desplazamiento del pico 0.5 (a - c) / (a - 2m + c), una fracción de píxel. Así logran precisión subpíxel los sistemas de calibración y medición."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the line Hough transform use rho = x cos(theta) + y sin(theta) instead of y = m x + b?",
+            "es": "¿Por qué la transformada de Hough para rectas usa rho = x cos(theta) + y sin(theta) en lugar de y = m x + b?"
+          },
+          "options": {
+            "en": [
+              "Because sine and cosine are faster to compute",
+              "Because it detects circles too",
+              "Because it needs fewer edge pixels",
+              "The slope m is unbounded for vertical lines, while theta and rho live in bounded ranges"
+            ],
+            "es": [
+              "Porque el seno y el coseno se calculan más rápido",
+              "Porque también detecta círculos",
+              "Porque necesita menos píxeles de borde",
+              "La pendiente m no está acotada para rectas verticales, mientras que theta y rho viven en rangos acotados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A vertical line has infinite slope, so no finite accumulator could hold it. In normal form every line has theta in [0, 180) degrees and |rho| at most the image diagonal, so a fixed grid of cells covers all of them.",
+            "es": "Una recta vertical tiene pendiente infinita, así que ningún acumulador finito la podría guardar. En forma normal cada recta tiene theta en [0, 180) grados y |rho| a lo sumo la diagonal de la imagen, así que una cuadrícula fija de celdas las cubre todas."
+          }
+        },
+        {
+          "question": {
+            "en": "Small bright marks sit on a background that brightens from left to right. Which operation makes one global threshold work?",
+            "es": "Unas marcas claras pequeñas están sobre un fondo que se aclara de izquierda a derecha. ¿Qué operación hace que funcione un umbral global?"
+          },
+          "options": {
+            "en": [
+              "A grey dilation",
+              "Histogram equalisation",
+              "A median filter",
+              "A white top-hat: subtract a grey opening larger than the marks"
+            ],
+            "es": [
+              "Una dilatación en grises",
+              "La ecualización del histograma",
+              "Un filtro de mediana",
+              "Un top-hat blanco: restar una apertura en grises más grande que las marcas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The opening removes everything smaller than the structuring element and keeps the slow background, so image minus opening is flat except at the marks. In the example Otsu on the raw image finds 7 blobs; after the top-hat a fixed threshold finds all 12 marks with exactly their 114 pixels.",
+            "es": "La apertura elimina todo lo que es más pequeño que el elemento estructurante y conserva el fondo lento, así que la imagen menos su apertura es plana salvo en las marcas. En el ejemplo, Otsu sobre la imagen cruda encuentra 7 manchas; después del top-hat un umbral fijo encuentra las 12 marcas con exactamente sus 114 píxeles."
+          }
+        }
+      ]
+    },
+    "cv-geometry": {
+      "minutes": 130,
+      "prerequisites": [
+        "cv-filtering-edges",
+        "cv-features",
+        "la-svd-decompositions"
+      ],
+      "whyItMatters": {
+        "en": "A photo is a measurement, but only if you know the camera. Phone panoramas, AR apps that pin objects to a table, self-driving stereo rigs, photogrammetry of buildings, robot arms that pick parts and the 3D reconstructions behind maps and films all rest on the same handful of equations: how a camera maps 3D to pixels, how two views of the same point constrain each other, and how to recover depth from those constraints. The same equations also explain the failures: a calibration that looks perfect on the target but misses the floor, a panorama with a visible seam, a stereo depth that is fine at 2 m and useless at 16 m. This module builds each piece numerically, so you can compute, check and debug geometry instead of trusting a library call blindly.",
+        "es": "Una foto es una medición, pero solo si conoces la cámara. Los panoramas del teléfono, las apps de realidad aumentada que fijan objetos sobre una mesa, los equipos estéreo de los autos autónomos, la fotogrametría de edificios, los brazos robóticos que toman piezas y las reconstrucciones 3D detrás de mapas y películas se apoyan en el mismo puñado de ecuaciones: cómo una cámara lleva el 3D a píxeles, cómo dos vistas del mismo punto se restringen entre sí y cómo recuperar la profundidad a partir de esas restricciones. Las mismas ecuaciones explican también las fallas: una calibración que se ve perfecta sobre el patrón pero falla en el piso, un panorama con una costura visible, una profundidad estéreo que sirve a 2 m y es inútil a 16 m. Este módulo construye cada pieza de forma numérica, para que puedas calcular, verificar y depurar la geometría en lugar de confiar a ciegas en una llamada a una biblioteca."
+      },
+      "objectives": {
+        "en": [
+          "Compose and apply the camera matrix P = K [R | t], compute field of view, and model and invert radial lens distortion.",
+          "Calibrate a camera from 3D-2D correspondences with the normalised DLT, decompose P into intrinsics, rotation and camera centre, and recognise degenerate (coplanar) configurations.",
+          "Estimate a homography robustly with RANSAC and an adaptive iteration count, recover a camera rotation from it, and stitch and feather two images into a panorama.",
+          "Estimate the fundamental matrix with the normalised eight-point algorithm, enforce rank 2, find epipoles and check the essential matrix.",
+          "Triangulate points from two views, predict how depth error grows with distance, and compare block matching with scanline dynamic programming for dense stereo."
+        ],
+        "es": [
+          "Componer y aplicar la matriz de cámara P = K [R | t], calcular el campo de visión, y modelar e invertir la distorsión radial de la lente.",
+          "Calibrar una cámara a partir de correspondencias 3D-2D con la DLT normalizada, descomponer P en intrínsecos, rotación y centro de la cámara, y reconocer configuraciones degeneradas (coplanares).",
+          "Estimar una homografía de forma robusta con RANSAC y un número de iteraciones adaptativo, recuperar con ella la rotación de una cámara, y unir y fundir dos imágenes en un panorama.",
+          "Estimar la matriz fundamental con el algoritmo normalizado de ocho puntos, imponer rango 2, encontrar los epipolos y comprobar la matriz esencial.",
+          "Triangular puntos a partir de dos vistas, predecir cómo crece el error de profundidad con la distancia, y comparar el emparejamiento por bloques con la programación dinámica por líneas para el estéreo denso."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Harris corners, descriptor matching, homographies and RANSAC (Features, Geometry and Matching)",
+          "Eigenvectors, the SVD and least squares (Linear Algebra: SVD and Decompositions)",
+          "Homogeneous coordinates and 3D rotations (Computer Graphics: Transformations and Cameras)"
+        ],
+        "es": [
+          "Esquinas de Harris, emparejamiento de descriptores, homografías y RANSAC (Características, geometría y emparejamiento)",
+          "Vectores propios, la SVD y mínimos cuadrados (Álgebra lineal: SVD y descomposiciones)",
+          "Coordenadas homogéneas y rotaciones en 3D (Computación gráfica: Transformaciones y cámaras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "P = K [R | t] maps homogeneous world points to pixels; K holds focal lengths, skew and principal point, [R | t] the pose. Lens distortion acts in normalised coordinates before K and is undone iteratively.",
+          "DLT turns every correspondence into linear equations and takes the smallest singular vector; Hartley normalisation improves conditioning by orders of magnitude, and points on one plane cannot determine P.",
+          "A rotating camera, or a planar scene, relates two images by a homography; RANSAC can stop early once N = log(1 - p) / log(1 - w^4) samples have been drawn for the best inlier ratio w.",
+          "Matches in two views satisfy x2^T F x1 = 0: each point lies on the epipolar line of its partner. The eight-point algorithm needs normalised coordinates and a rank-2 projection; E = K^T F K has two equal singular values.",
+          "Depth from disparity is Z = f B / d, so a fixed pixel error costs depth proportional to Z squared; dense stereo improves with smoothness (dynamic programming) and left-right checks find occlusions."
+        ],
+        "es": [
+          "P = K [R | t] lleva puntos homogéneos del mundo a píxeles; K contiene las distancias focales, la oblicuidad y el punto principal, y [R | t] la pose. La distorsión de la lente actúa en coordenadas normalizadas antes de K y se deshace de forma iterativa.",
+          "La DLT convierte cada correspondencia en ecuaciones lineales y toma el vector singular más pequeño; la normalización de Hartley mejora el condicionamiento en varios órdenes de magnitud, y los puntos de un solo plano no pueden determinar P.",
+          "Una cámara que solo rota, o una escena plana, relaciona dos imágenes con una homografía; RANSAC puede detenerse antes cuando ya tomó N = log(1 - p) / log(1 - w^4) muestras para la mejor proporción de inliers w.",
+          "Las correspondencias en dos vistas cumplen x2^T F x1 = 0: cada punto está sobre la línea epipolar de su pareja. El algoritmo de ocho puntos necesita coordenadas normalizadas y una proyección a rango 2; E = K^T F K tiene dos valores singulares iguales.",
+          "La profundidad a partir de la disparidad es Z = f B / d, así que un error fijo en píxeles cuesta una profundidad proporcional a Z al cuadrado; el estéreo denso mejora con suavidad (programación dinámica) y la verificación izquierda-derecha encuentra las oclusiones."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running DLT on raw pixel and metre coordinates: the equations mix numbers like 1 and 100 000, and the solution is far noisier than it needs to be.",
+          "Calibrating from a single flat target in one pose: the points are coplanar, P is not determined, and the result looks fine only on that plane.",
+          "Forgetting the rank-2 step for F, so the epipolar lines do not meet in a single epipole and every downstream estimate inherits the error.",
+          "Expecting stereo depth to be uniformly accurate: with a 10 cm baseline, a quarter-pixel error is 2.5 cm at 2 m but 1.6 m at 16 m."
+        ],
+        "es": [
+          "Ejecutar la DLT con coordenadas crudas en píxeles y metros: las ecuaciones mezclan números como 1 y 100 000, y la solución sale mucho más ruidosa de lo necesario.",
+          "Calibrar con un solo patrón plano en una sola pose: los puntos son coplanares, P no queda determinada y el resultado solo se ve bien sobre ese plano.",
+          "Olvidar el paso a rango 2 de F, de modo que las líneas epipolares no se cortan en un único epipolo y cada estimación posterior hereda el error.",
+          "Esperar que la profundidad estéreo sea igual de precisa en todas partes: con una línea base de 10 cm, un error de un cuarto de píxel es 2.5 cm a 2 m pero 1.6 m a 16 m."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the camera-matrix example, add a skew of 2 px to K and predict how the projected pixel of (0.5, -0.3, 3) changes before running it.",
+          "Core: in the calibration example, add 10% wrong correspondences and wrap the resection in RANSAC (6 points per sample, 2 px threshold); report the recovered fx and the inlier count.",
+          "Core: in the stitching example, replace feathering with a hard seam placed where the two images differ least (a minimum-cost column), and compare the seam jump with the feathered result.",
+          "Core: in the epipolar example, recover the rotation and translation direction from E (four candidate poses, keep the one with points in front of both cameras) and compare with the true 12-degree turn.",
+          "Stretch: extend the scanline DP stereo to two passes (left-to-right and right-to-left) and add their costs, a first step towards semi-global matching; measure the accuracy near the box edges."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de la matriz de cámara, agrega una oblicuidad de 2 px a K y predice cómo cambia el píxel proyectado de (0.5, -0.3, 3) antes de ejecutarlo.",
+          "Núcleo: en el ejemplo de calibración, agrega 10% de correspondencias equivocadas y envuelve la resección en RANSAC (6 puntos por muestra, umbral de 2 px); reporta la fx recuperada y la cantidad de inliers.",
+          "Núcleo: en el ejemplo de unión de imágenes, reemplaza el fundido por una costura dura ubicada donde las dos imágenes difieren menos (una columna de costo mínimo) y compara el salto en la costura con el resultado fundido.",
+          "Núcleo: en el ejemplo epipolar, recupera la rotación y la dirección de traslación a partir de E (cuatro poses candidatas; quédate con la que deja los puntos delante de ambas cámaras) y compara con el giro real de 12 grados.",
+          "Desafío: extiende el estéreo con programación dinámica por líneas a dos pasadas (de izquierda a derecha y de derecha a izquierda) y suma sus costos, un primer paso hacia el emparejamiento semiglobal; mide la precisión cerca de los bordes de la caja."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A camera has f = 800 px and an image 1280 px wide. What is its horizontal field of view, and what happens to it if you crop the image to 640 px?",
+          "Why does calibration need 3D points that are not all on one plane when you use DLT resection?",
+          "RANSAC for a homography finds 60% inliers. How many samples guarantee a 99% chance of one all-inlier sample?",
+          "A stereo rig with f = 700 px and baseline 0.12 m measures a disparity of 6 px with an error of 0.5 px. What depth and roughly what depth uncertainty is that?"
+        ],
+        "es": [
+          "Una cámara tiene f = 800 px y una imagen de 1280 px de ancho. ¿Cuál es su campo de visión horizontal y qué le pasa si recortas la imagen a 640 px?",
+          "¿Por qué la calibración necesita puntos 3D que no estén todos en un plano cuando usas resección por DLT?",
+          "RANSAC para una homografía encuentra 60% de inliers. ¿Cuántas muestras garantizan un 99% de probabilidad de tener una muestra sin outliers?",
+          "Un equipo estéreo con f = 700 px y línea base de 0.12 m mide una disparidad de 6 px con un error de 0.5 px. ¿Qué profundidad es esa y con qué incertidumbre aproximada?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Camera Matrices and Lens Distortion",
+            "es": "Matrices de cámara y distorsión de la lente"
+          },
+          "definition": {
+            "en": "The 3x4 camera matrix P = K [R | t] maps a homogeneous world point to homogeneous pixel coordinates. The extrinsics R and t move the point into camera coordinates; the intrinsic matrix K applies focal lengths, skew and the principal point. Real lenses add radial distortion, x_d = x (1 + k1 r^2 + k2 r^4) in normalised coordinates, which bends straight lines (barrel for k1 < 0, pincushion for k1 > 0) and has no closed-form inverse, so it is undone iteratively.",
+            "es": "La matriz de cámara de 3x4 P = K [R | t] lleva un punto homogéneo del mundo a coordenadas homogéneas de píxel. Los extrínsecos R y t pasan el punto a coordenadas de cámara; la matriz intrínseca K aplica las distancias focales, la oblicuidad y el punto principal. Las lentes reales agregan distorsión radial, x_d = x (1 + k1 r^2 + k2 r^4) en coordenadas normalizadas, que curva las rectas (de barril para k1 < 0, de cojín para k1 > 0) y no tiene inversa cerrada, así que se deshace de forma iterativa."
+          }
+        },
+        {
+          "term": {
+            "en": "Camera Calibration by DLT",
+            "es": "Calibración de cámara por DLT"
+          },
+          "definition": {
+            "en": "Calibration estimates a camera's parameters from known 3D points and their images. The Direct Linear Transform writes each correspondence as two linear equations in the 12 entries of P and takes the unit vector that minimises the residual (the smallest singular vector). Normalising both point sets first (Hartley) makes the problem well conditioned. P is then decomposed into an upper-triangular K and a rotation R (an RQ decomposition), and the camera centre is the null vector of P.",
+            "es": "La calibración estima los parámetros de una cámara a partir de puntos 3D conocidos y sus imágenes. La transformación lineal directa (DLT) escribe cada correspondencia como dos ecuaciones lineales en las 12 entradas de P y toma el vector unitario que minimiza el residuo (el vector singular más pequeño). Normalizar primero ambos conjuntos de puntos (Hartley) hace que el problema esté bien condicionado. Luego P se descompone en una K triangular superior y una rotación R (una descomposición RQ), y el centro de la cámara es el vector nulo de P."
+          }
+        },
+        {
+          "term": {
+            "en": "Homographies, RANSAC and Image Stitching",
+            "es": "Homografías, RANSAC y unión de imágenes"
+          },
+          "definition": {
+            "en": "A homography is the 3x3 projective map between two images of a plane, or between two images taken by a camera that only rotates (H = K R K^-1). It is estimated from four or more matches by DLT and made robust with RANSAC, which fits random minimal samples and keeps the model with the most inliers. Stitching warps one image into the other's frame by inverse mapping and blends the overlap, for example by feathering weights that fall off towards each image border.",
+            "es": "Una homografía es la transformación proyectiva de 3x3 entre dos imágenes de un plano, o entre dos imágenes tomadas por una cámara que solo rota (H = K R K^-1). Se estima con cuatro o más correspondencias por DLT y se hace robusta con RANSAC, que ajusta muestras mínimas al azar y conserva el modelo con más inliers. Para unir imágenes se deforma una imagen al marco de la otra con mapeo inverso y se mezcla la zona de solapamiento, por ejemplo con pesos de fundido que bajan hacia el borde de cada imagen."
+          }
+        },
+        {
+          "term": {
+            "en": "Epipolar Geometry and the Eight-Point Algorithm",
+            "es": "Geometría epipolar y el algoritmo de ocho puntos"
+          },
+          "definition": {
+            "en": "Two cameras viewing the same scene are linked by the fundamental matrix F: matching pixels satisfy x2^T F x1 = 0, so each point must lie on a line (its epipolar line) in the other image, and all those lines pass through the epipoles, the images of the other camera's centre. F has rank 2 and can be estimated linearly from eight or more matches after normalising coordinates. With known intrinsics, E = K^T F K is the essential matrix, which encodes the relative rotation and translation direction.",
+            "es": "Dos cámaras que ven la misma escena están ligadas por la matriz fundamental F: los píxeles correspondientes cumplen x2^T F x1 = 0, así que cada punto debe estar sobre una línea (su línea epipolar) en la otra imagen, y todas esas líneas pasan por los epipolos, las imágenes del centro de la otra cámara. F tiene rango 2 y se puede estimar de forma lineal con ocho o más correspondencias después de normalizar las coordenadas. Con intrínsecos conocidos, E = K^T F K es la matriz esencial, que codifica la rotación relativa y la dirección de la traslación."
+          }
+        },
+        {
+          "term": {
+            "en": "Triangulation and Dense Stereo",
+            "es": "Triangulación y estéreo denso"
+          },
+          "definition": {
+            "en": "Triangulation recovers a 3D point from its images in two calibrated views, linearly by DLT or by minimising reprojection error. In a rectified stereo pair the match lies on the same row and depth is Z = f B / d, so precision falls quadratically with distance. Dense stereo computes a disparity for every pixel: block matching compares windows independently, while global methods such as dynamic programming along scanlines add smoothness costs, and a left-right consistency check flags occluded or unreliable pixels.",
+            "es": "La triangulación recupera un punto 3D a partir de sus imágenes en dos vistas calibradas, de forma lineal con DLT o minimizando el error de reproyección. En un par estéreo rectificado la correspondencia está en la misma fila y la profundidad es Z = f B / d, así que la precisión cae de forma cuadrática con la distancia. El estéreo denso calcula una disparidad para cada píxel: el emparejamiento por bloques compara ventanas de forma independiente, mientras que los métodos globales como la programación dinámica por líneas agregan costos de suavidad, y la verificación de consistencia izquierda-derecha marca los píxeles ocluidos o poco confiables."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Hartley and Zisserman: Multiple View Geometry in Computer Vision (sample chapters and resources)",
+            "es": "Hartley y Zisserman: Multiple View Geometry in Computer Vision (capítulos de muestra y recursos, en inglés)"
+          },
+          "url": "https://www.robots.ox.ac.uk/~vgg/hzbook/"
+        },
+        {
+          "label": {
+            "en": "OpenCV: Camera Calibration and 3D Reconstruction (calib3d reference)",
+            "es": "OpenCV: calibración de cámara y reconstrucción 3D (referencia de calib3d, en inglés)"
+          },
+          "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
+        },
+        {
+          "label": {
+            "en": "Zhang: A Flexible New Technique for Camera Calibration (Microsoft Research)",
+            "es": "Zhang: una nueva técnica flexible para calibrar cámaras (Microsoft Research, en inglés)"
+          },
+          "url": "https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/"
+        },
+        {
+          "label": {
+            "en": "Middlebury Stereo Vision benchmark",
+            "es": "Banco de pruebas Middlebury de visión estéreo (en inglés)"
+          },
+          "url": "https://vision.middlebury.edu/stereo/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does each part of P = K [R | t] do?",
+            "es": "¿Qué hace cada parte de P = K [R | t]?"
+          },
+          "options": {
+            "en": [
+              "R handles lens distortion and t the image size",
+              "K and [R | t] are two estimates of the same thing",
+              "[R | t] moves world points into camera coordinates; K maps them to pixels with focal length, skew and principal point",
+              "K moves the camera; [R | t] sets the focal length"
+            ],
+            "es": [
+              "R maneja la distorsión de la lente y t el tamaño de la imagen",
+              "K y [R | t] son dos estimaciones de lo mismo",
+              "[R | t] lleva los puntos del mundo a coordenadas de cámara; K los lleva a píxeles con distancia focal, oblicuidad y punto principal",
+              "K mueve la cámara y [R | t] fija la distancia focal"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The extrinsics describe where the camera is (pose) and the intrinsics what it does to rays (lens and sensor). The example traces (0.5, -0.3, 3) through both and gets the same pixel (327.09, 210.25) as multiplying by P directly.",
+            "es": "Los extrínsecos describen dónde está la cámara (la pose) y los intrínsecos qué les hace a los rayos (lente y sensor). El ejemplo sigue el punto (0.5, -0.3, 3) por ambos y obtiene el mismo píxel (327.09, 210.25) que al multiplicar directamente por P."
+          }
+        },
+        {
+          "question": {
+            "en": "Straight lines near the image border curve outwards, away from the centre, like the sides of a barrel. Which distortion is it?",
+            "es": "Las rectas cerca del borde de la imagen se curvan hacia afuera, alejándose del centro, como los lados de un barril. ¿Qué distorsión es?"
+          },
+          "options": {
+            "en": [
+              "Pincushion distortion, k1 > 0",
+              "Tangential distortion from a tilted sensor",
+              "Perspective, which is not a distortion",
+              "Barrel distortion, k1 < 0: points are pulled towards the centre more the farther out they are"
+            ],
+            "es": [
+              "Distorsión de cojín, k1 > 0",
+              "Distorsión tangencial por un sensor inclinado",
+              "La perspectiva, que no es una distorsión",
+              "Distorsión de barril, k1 < 0: los puntos se acercan al centro más cuanto más lejos están"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With k1 < 0 the factor 1 + k1 r^2 shrinks with radius, so corners move inwards (64 px in the example) and the middle of an edge bulges out relative to its ends. Wide-angle and action cameras show it strongly; telephoto lenses tend towards pincushion.",
+            "es": "Con k1 < 0 el factor 1 + k1 r^2 se reduce con el radio, así que las esquinas se mueven hacia adentro (64 px en el ejemplo) y el centro de un borde sobresale respecto de sus extremos. Las cámaras gran angular y de acción lo muestran mucho; los teleobjetivos tienden a la de cojín."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Hartley normalisation help the DLT?",
+            "es": "¿Por qué ayuda la normalización de Hartley a la DLT?"
+          },
+          "options": {
+            "en": [
+              "It removes outliers",
+              "It makes the camera matrix orthogonal",
+              "It converts pixels to metres",
+              "It rescales coordinates to similar magnitudes, so the linear system is well conditioned and noise is not amplified"
+            ],
+            "es": [
+              "Elimina los outliers",
+              "Hace ortogonal la matriz de cámara",
+              "Convierte píxeles en metros",
+              "Reescala las coordenadas a magnitudes parecidas, así que el sistema lineal queda bien condicionado y el ruido no se amplifica"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Raw rows mix terms like u x X (hundreds) with 1. Centring and scaling each point set drops the condition number in the example from 1.0e+7 to 1.3e+2, and the homography error from 1.158 to 0.312 px. It changes the numerics, not the model, and is undone at the end.",
+            "es": "Las filas crudas mezclan términos como u x X (cientos) con 1. Centrar y escalar cada conjunto de puntos baja el número de condición del ejemplo de 1.0e+7 a 1.3e+2, y el error de la homografía de 1.158 a 0.312 px. Cambia la parte numérica, no el modelo, y se deshace al final."
+          }
+        },
+        {
+          "question": {
+            "en": "After calibration, the reprojection error on the calibration target is tiny but measurements elsewhere are wrong. What is the most likely cause?",
+            "es": "Después de calibrar, el error de reproyección sobre el patrón es pequeñísimo, pero las mediciones en otras partes están mal. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "The intrinsic matrix must be diagonal",
+              "The calibration points were (nearly) coplanar or covered only a small part of the view, so P is poorly constrained away from them",
+              "The camera has too many pixels",
+              "Reprojection error is always zero"
+            ],
+            "es": [
+              "La matriz intrínseca debe ser diagonal",
+              "Los puntos de calibración eran (casi) coplanares o cubrían solo una parte pequeña de la vista, así que P queda mal restringida lejos de ellos",
+              "La cámara tiene demasiados píxeles",
+              "El error de reproyección siempre es cero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A low residual only says the model fits the points it saw. Always check on held-out points (the example reprojects floor points it never used) and cover the whole image and several depths or board poses.",
+            "es": "Un residuo bajo solo dice que el modelo se ajusta a los puntos que vio. Comprueba siempre con puntos reservados (el ejemplo reproyecta puntos del piso que nunca usó) y cubre toda la imagen y varias profundidades o poses del patrón."
+          }
+        },
+        {
+          "question": {
+            "en": "When are two photos related exactly by a homography?",
+            "es": "¿Cuándo se relacionan dos fotos exactamente por una homografía?"
+          },
+          "options": {
+            "en": [
+              "When both photos have the same exposure",
+              "When the camera only rotates about its centre, or when the scene is a single plane",
+              "Whenever the photos overlap",
+              "Only when the camera translates sideways"
+            ],
+            "es": [
+              "Cuando ambas fotos tienen la misma exposición",
+              "Cuando la cámara solo rota alrededor de su centro, o cuando la escena es un solo plano",
+              "Siempre que las fotos se solapen",
+              "Solo cuando la cámara se traslada de lado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without translation there is no parallax, so every pixel maps by H = K R K^-1 regardless of depth; that is why panoramas are shot by turning in place. With translation and a 3D scene, near and far points move differently and no single H fits.",
+            "es": "Sin traslación no hay paralaje, así que cada píxel se transforma con H = K R K^-1 sin importar la profundidad; por eso los panoramas se toman girando en el lugar. Con traslación y una escena 3D, los puntos cercanos y lejanos se mueven distinto y ninguna H única sirve."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the constraint x2^T F x1 = 0 tell you about a point x1 in image 1?",
+            "es": "¿Qué te dice la restricción x2^T F x1 = 0 sobre un punto x1 de la imagen 1?"
+          },
+          "options": {
+            "en": [
+              "Its match in image 2 lies on the line F x1, so the search for a match is one-dimensional",
+              "Its match is at the same pixel",
+              "Its depth is F x1",
+              "It has no match unless F is the identity"
+            ],
+            "es": [
+              "Su correspondencia en la imagen 2 está sobre la línea F x1, así que la búsqueda es unidimensional",
+              "Su correspondencia está en el mismo píxel",
+              "Su profundidad es F x1",
+              "No tiene correspondencia salvo que F sea la identidad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "F x1 is a line in image 2, the projection of the ray through x1. Matching only along epipolar lines is what makes stereo and structure from motion tractable; rectification rotates the views so these lines become image rows.",
+            "es": "F x1 es una línea en la imagen 2, la proyección del rayo que pasa por x1. Buscar correspondencias solo a lo largo de las líneas epipolares es lo que hace manejables el estéreo y la estructura a partir del movimiento; la rectificación rota las vistas para que esas líneas sean filas de la imagen."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the rank-2 step needed after solving the eight-point equations?",
+            "es": "¿Por qué hace falta el paso a rango 2 después de resolver las ecuaciones de ocho puntos?"
+          },
+          "options": {
+            "en": [
+              "To normalise its scale to 1",
+              "Because F must be the identity for a calibrated camera",
+              "A true F is singular (all epipolar lines meet at the epipole), but a least-squares solution from noisy points generally is not",
+              "To make F symmetric"
+            ],
+            "es": [
+              "Para normalizar su escala a 1",
+              "Porque F debe ser la identidad para una cámara calibrada",
+              "Una F verdadera es singular (todas las líneas epipolares se cortan en el epipolo), pero una solución por mínimos cuadrados con puntos ruidosos en general no lo es",
+              "Para hacer simétrica a F"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "F = K^-T [t]x R K^-1 and [t]x has rank 2. The example's raw solution has det 5.75e-3; removing the smallest singular direction drives it to about 1e-23 and gives a proper epipole near the true (960, 40).",
+            "es": "F = K^-T [t]x R K^-1 y [t]x tiene rango 2. La solución cruda del ejemplo tiene determinante 5.75e-3; quitar la dirección singular más pequeña lo lleva a cerca de 1e-23 y da un epipolo correcto cerca del verdadero (960, 40)."
+          }
+        },
+        {
+          "question": {
+            "en": "Stereo with f = 400 px and a 10 cm baseline. Going from 4 m to 8 m, how does the depth error for a fixed disparity error change?",
+            "es": "Estéreo con f = 400 px y línea base de 10 cm. Al pasar de 4 m a 8 m, ¿cómo cambia el error de profundidad para un error de disparidad fijo?"
+          },
+          "options": {
+            "en": [
+              "It doubles",
+              "It stays the same",
+              "It halves, because far objects are smaller",
+              "It grows about four times, because dZ = Z^2 / (f B) dd"
+            ],
+            "es": [
+              "Se duplica",
+              "Se mantiene igual",
+              "Se reduce a la mitad, porque los objetos lejanos son más pequeños",
+              "Crece unas cuatro veces, porque dZ = Z^2 / (f B) dd"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Differentiating Z = f B / d gives |dZ| = Z^2 / (f B) |dd|. The example predicts 10 cm at 4 m and 40 cm at 8 m for 0.25 px, and the triangulation trials measure 13.5 and 58.5 cm with noisy pixels in both views. Longer baselines or longer lenses help.",
+            "es": "Derivar Z = f B / d da |dZ| = Z^2 / (f B) |dd|. El ejemplo predice 10 cm a 4 m y 40 cm a 8 m para 0.25 px, y las pruebas de triangulación miden 13.5 y 58.5 cm con píxeles ruidosos en ambas vistas. Ayudan una línea base más larga o un lente más largo."
+          }
+        }
+      ]
+    },
+    "cv-motion-tracking": {
+      "minutes": 125,
+      "prerequisites": [
+        "cv-geometry",
+        "cv-applied"
+      ],
+      "whyItMatters": {
+        "en": "Most cameras record video, and most questions about video are about motion: how many cars turned left, where did this person go, is the drone drifting, did the shelf change since this morning. Answering them needs more than a detector run on each frame independently. Pixels must be matched across frames (optical flow), the static scene must be separated from what moves (background models), noisy detections must be smoothed and continued through occlusions (Kalman filters), and identities must survive crossings and missed detections (assignment). Traffic analytics, sports tracking, video stabilisation, surveillance and robot perception are all built from these parts, and their typical failures, from ID switches to ghosts left by a parked car, are easy to recognise once you have built them yourself.",
+        "es": "La mayoría de las cámaras graban video, y la mayoría de las preguntas sobre video son sobre movimiento: cuántos autos doblaron a la izquierda, adónde fue esta persona, si el dron se está desviando, si el estante cambió desde la mañana. Responderlas requiere algo más que un detector aplicado a cada cuadro por separado. Hay que relacionar píxeles entre cuadros (flujo óptico), separar la escena fija de lo que se mueve (modelos de fondo), suavizar detecciones ruidosas y continuarlas durante las oclusiones (filtros de Kalman) y mantener las identidades a través de cruces y detecciones perdidas (asignación). El análisis de tránsito, el seguimiento deportivo, la estabilización de video, la vigilancia y la percepción de robots se construyen con estas piezas, y sus fallas típicas, desde los cambios de identidad hasta los fantasmas que deja un auto estacionado, son fáciles de reconocer una vez que las construiste tú."
+      },
+      "objectives": {
+        "en": [
+          "Explain the aperture problem through the eigenvalues of the structure tensor, and estimate large motions with iterative, coarse-to-fine Lucas-Kanade.",
+          "Build and compare background models (frame differencing, running average, per-pixel Gaussian, Gaussian mixture) and score foreground masks with precision and recall.",
+          "Implement a constant-velocity Kalman filter, tune its noise, predict through occlusions and reject outliers with a Mahalanobis gate.",
+          "Solve data association optimally with the Hungarian algorithm, build a tracker with prediction, gating, track birth and deletion, and evaluate it with MOTA and ID switches.",
+          "Track by appearance with normalised cross-correlation and with mean-shift on a colour histogram, and explain when each is robust."
+        ],
+        "es": [
+          "Explicar el problema de la apertura con los valores propios del tensor de estructura, y estimar movimientos grandes con Lucas-Kanade iterativo de grueso a fino.",
+          "Construir y comparar modelos de fondo (diferencia de cuadros, promedio móvil, gaussiana por píxel, mezcla de gaussianas) y evaluar las máscaras de primer plano con precisión y exhaustividad.",
+          "Implementar un filtro de Kalman de velocidad constante, ajustar su ruido, predecir durante las oclusiones y descartar valores atípicos con una compuerta de Mahalanobis.",
+          "Resolver la asociación de datos de forma óptima con el algoritmo húngaro, construir un rastreador con predicción, compuerta, nacimiento y eliminación de pistas, y evaluarlo con MOTA y cambios de identidad.",
+          "Seguir objetos por apariencia con correlación cruzada normalizada y con mean-shift sobre un histograma de color, y explicar cuándo es robusto cada uno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lucas-Kanade flow, stereo matching and homographies (Features, Geometry and Matching)",
+          "Background subtraction, IoU trackers and multi-object tracking basics (Vision in the Real World)",
+          "Matrix products and inverses, means and variances (Linear Algebra, Statistics)"
+        ],
+        "es": [
+          "Flujo de Lucas-Kanade, emparejamiento estéreo y homografías (Características, geometría y emparejamiento)",
+          "Sustracción de fondo, rastreadores por IoU y bases del seguimiento de múltiples objetos (La visión en el mundo real)",
+          "Productos e inversas de matrices, medias y varianzas (Álgebra lineal, Estadística)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Lucas-Kanade solves a 2x2 system built from the structure tensor; one near-zero eigenvalue means only the flow across an edge is defined (the aperture problem), and large motions need warping iterations on an image pyramid.",
+          "A background model is a per-pixel statistic: averages fail on flicker, a single Gaussian absorbs two states into one wide blob, and a small mixture keeps each state tight so real foreground still stands out.",
+          "A Kalman filter alternates predict (state grows uncertain) and update (a measurement shrinks it); the innovation and its covariance give a Mahalanobis distance for gating outliers.",
+          "Greedy nearest-neighbour association is not optimal; the Hungarian algorithm minimises total cost in O(n^3), and predicting positions before matching is what keeps identities through crossings.",
+          "NCC is invariant to brightness gain and offset where SSD is not; mean-shift climbs the back-projected histogram to the nearest mode, so it is fast but only tracks objects that move less than its window."
+        ],
+        "es": [
+          "Lucas-Kanade resuelve un sistema de 2x2 construido con el tensor de estructura; un valor propio casi nulo significa que solo está definido el flujo perpendicular al borde (el problema de la apertura), y los movimientos grandes necesitan iteraciones con deformación sobre una pirámide de imágenes.",
+          "Un modelo de fondo es una estadística por píxel: los promedios fallan con el parpadeo, una sola gaussiana absorbe dos estados en una mancha ancha, y una mezcla pequeña mantiene cada estado ajustado para que el primer plano real siga destacando.",
+          "Un filtro de Kalman alterna predecir (el estado se vuelve incierto) y actualizar (una medición reduce la incertidumbre); la innovación y su covarianza dan una distancia de Mahalanobis para descartar valores atípicos.",
+          "La asociación codiciosa por vecino más cercano no es óptima; el algoritmo húngaro minimiza el costo total en O(n^3), y predecir las posiciones antes de asociar es lo que conserva las identidades en los cruces.",
+          "La NCC es invariante a la ganancia y al desplazamiento de brillo y la SSD no; mean-shift sube por el histograma retroproyectado hasta el modo más cercano, así que es rápido pero solo sigue objetos que se mueven menos que su ventana."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting flow vectors on edges and flat regions: check the smaller eigenvalue of the structure tensor and discard windows where it is tiny.",
+          "Updating the background model with foreground pixels at full speed, so a person who stands still slowly becomes background and leaves a \"ghost\" when they walk away.",
+          "Setting the Kalman process noise far too small: the filter becomes overconfident, lags behind turns and starts gating out correct detections.",
+          "Evaluating a tracker only by detection accuracy: identity switches at crossings are invisible to per-frame precision and recall, so report MOTA or IDF1."
+        ],
+        "es": [
+          "Confiar en los vectores de flujo sobre bordes y regiones planas: revisa el valor propio menor del tensor de estructura y descarta las ventanas donde es diminuto.",
+          "Actualizar el modelo de fondo con los píxeles de primer plano a toda velocidad, de modo que una persona que se queda quieta se vuelve fondo poco a poco y deja un \"fantasma\" cuando se va.",
+          "Poner el ruido de proceso de Kalman demasiado pequeño: el filtro se vuelve demasiado confiado, se atrasa en las curvas y empieza a descartar detecciones correctas.",
+          "Evaluar un rastreador solo por la precisión de detección: los cambios de identidad en los cruces no se ven en la precisión y exhaustividad por cuadro, así que reporta MOTA o IDF1."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the optical-flow example, change the motion to (12, -7) and predict whether two or three pyramid levels are needed before running it.",
+          "Core: add shadows to the background example (pixels under the person's shadow get 0.7 times darker) and filter them out by keeping only pixels whose brightness ratio to the background is outside 0.6 to 0.9.",
+          "Core: replace the fixed process noise in the Kalman example with two settings, 0.02 and 1.0, and explain from the RMSE and the gating lines why both are worse than 0.2.",
+          "Core: add IDF1 to the tracking example: match each ground-truth identity to one output identity for the whole sequence and count the frames where they agree.",
+          "Stretch: turn the mean-shift tracker into CamShift: after convergence, set the window size from the zeroth moment of the back-projection, and test it on a target that grows as it approaches."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de flujo óptico, cambia el movimiento a (12, -7) y predice si hacen falta dos o tres niveles de pirámide antes de ejecutarlo.",
+          "Núcleo: agrega sombras al ejemplo de fondo (los píxeles bajo la sombra de la persona quedan 0.7 veces más oscuros) y elimínalas conservando solo los píxeles cuya razón de brillo con el fondo está fuera de 0.6 a 0.9.",
+          "Núcleo: reemplaza el ruido de proceso fijo del ejemplo de Kalman por dos valores, 0.02 y 1.0, y explica con el RMSE y las líneas de la compuerta por qué ambos son peores que 0.2.",
+          "Núcleo: agrega IDF1 al ejemplo de seguimiento: asocia cada identidad real con una identidad de salida para toda la secuencia y cuenta los cuadros en que coinciden.",
+          "Desafío: convierte el rastreador mean-shift en CamShift: después de converger, ajusta el tamaño de la ventana con el momento de orden cero de la retroproyección, y pruébalo con un objetivo que crece al acercarse."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A Lucas-Kanade window has structure-tensor eigenvalues 50 000 and 3. What can you say about the flow you will get from it?",
+          "A fan in the corner of a shop alternates between two grey levels. Why does a single per-pixel Gaussian handle it badly even though it never flags the fan?",
+          "During an occlusion the Kalman filter receives no measurements for six frames. What happens to the state and to P, and why does that matter when the object reappears?",
+          "Costs between three tracks and three detections are [[4, 1, 3], [2, 0, 5], [3, 2, 2]]. What does greedy matching cost, and what does the optimum cost?"
+        ],
+        "es": [
+          "Una ventana de Lucas-Kanade tiene valores propios del tensor de estructura 50 000 y 3. ¿Qué puedes decir del flujo que obtendrás de ella?",
+          "Un ventilador en una esquina de una tienda alterna entre dos niveles de gris. ¿Por qué una sola gaussiana por píxel lo maneja mal aunque nunca marque el ventilador?",
+          "Durante una oclusión, el filtro de Kalman no recibe mediciones por seis cuadros. ¿Qué pasa con el estado y con P, y por qué importa cuando el objeto reaparece?",
+          "Los costos entre tres pistas y tres detecciones son [[4, 1, 3], [2, 0, 5], [3, 2, 2]]. ¿Cuánto cuesta el emparejamiento codicioso y cuánto el óptimo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Optical Flow and Image Pyramids",
+            "es": "Flujo óptico y pirámides de imágenes"
+          },
+          "definition": {
+            "en": "Optical flow is the apparent motion of image brightness between frames. Lucas-Kanade assumes constant flow in a small window and brightness constancy, linearises the image and solves G d = b, where G is the 2x2 structure tensor of the window. G is invertible only when the window has gradients in two directions; with one direction only the normal flow is defined (the aperture problem). Large motions break the linearisation, so the estimate is refined by warping and iterating, coarse to fine on a Gaussian pyramid.",
+            "es": "El flujo óptico es el movimiento aparente del brillo de la imagen entre cuadros. Lucas-Kanade supone flujo constante en una ventana pequeña y conservación del brillo, linealiza la imagen y resuelve G d = b, donde G es el tensor de estructura de 2x2 de la ventana. G solo es invertible cuando la ventana tiene gradientes en dos direcciones; con una sola dirección solo está definido el flujo normal (el problema de la apertura). Los movimientos grandes rompen la linealización, así que la estimación se refina deformando e iterando, de grueso a fino sobre una pirámide gaussiana."
+          }
+        },
+        {
+          "term": {
+            "en": "Background Modelling",
+            "es": "Modelado del fondo"
+          },
+          "definition": {
+            "en": "With a static camera, moving objects can be found by modelling what each pixel usually looks like and flagging pixels that do not fit. Simple models use the previous frame or a running average; statistical models keep a per-pixel mean and variance, and Stauffer-Grimson mixtures keep several weighted Gaussians per pixel so that repetitive changes (flicker, leaves, water) are learned as background. Models must adapt to slow lighting changes without absorbing objects that stop.",
+            "es": "Con una cámara fija, los objetos en movimiento se pueden encontrar modelando cómo se ve normalmente cada píxel y marcando los píxeles que no encajan. Los modelos simples usan el cuadro anterior o un promedio móvil; los modelos estadísticos guardan una media y una varianza por píxel, y las mezclas de Stauffer-Grimson guardan varias gaussianas ponderadas por píxel para que los cambios repetitivos (parpadeo, hojas, agua) se aprendan como fondo. Los modelos deben adaptarse a los cambios lentos de luz sin absorber los objetos que se detienen."
+          }
+        },
+        {
+          "term": {
+            "en": "Kalman Filter Tracking",
+            "es": "Seguimiento con filtro de Kalman"
+          },
+          "definition": {
+            "en": "The Kalman filter estimates a state, such as position and velocity, with a Gaussian belief (mean x and covariance P). Predict applies the motion model, x = F x and P = F P F^T + Q; update blends in a measurement z with the gain K = P H^T S^-1, where S = H P H^T + R is the innovation covariance. The squared Mahalanobis distance of the innovation, compared with a chi-square threshold, gates out measurements that are too unlikely to belong to the track.",
+            "es": "El filtro de Kalman estima un estado, como posición y velocidad, con una creencia gaussiana (media x y covarianza P). Predecir aplica el modelo de movimiento, x = F x y P = F P F^T + Q; actualizar incorpora una medición z con la ganancia K = P H^T S^-1, donde S = H P H^T + R es la covarianza de la innovación. La distancia de Mahalanobis al cuadrado de la innovación, comparada con un umbral chi-cuadrado, descarta las mediciones demasiado improbables para pertenecer a la pista."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Object Tracking and Assignment",
+            "es": "Seguimiento de múltiples objetos y asignación"
+          },
+          "definition": {
+            "en": "Tracking-by-detection links per-frame detections into tracks. Each frame, tracks predict their positions, a cost matrix (distance or 1 - IoU) is built with a gate for impossible pairs, and the assignment problem is solved optimally by the Hungarian algorithm. Unmatched detections start tentative tracks, and tracks missing for several frames are deleted. CLEAR-MOT evaluation counts misses, false positives and identity switches, combined into MOTA = 1 - (FN + FP + IDSW) / GT.",
+            "es": "El seguimiento por detección une las detecciones de cada cuadro en pistas. En cada cuadro las pistas predicen su posición, se arma una matriz de costos (distancia o 1 - IoU) con una compuerta para los pares imposibles, y el problema de asignación se resuelve de forma óptima con el algoritmo húngaro. Las detecciones sin pareja inician pistas tentativas, y las pistas que faltan varios cuadros se eliminan. La evaluación CLEAR-MOT cuenta pérdidas, falsos positivos y cambios de identidad, combinados en MOTA = 1 - (FN + FP + IDSW) / GT."
+          }
+        },
+        {
+          "term": {
+            "en": "Template Matching and Mean-Shift",
+            "es": "Emparejamiento de plantillas y mean-shift"
+          },
+          "definition": {
+            "en": "Appearance trackers search for the target's look rather than detections. Template matching slides a patch over the frame and scores each position, by sum of squared differences or by normalised cross-correlation, which subtracts the mean and divides by the contrast and so ignores brightness and gain changes. Mean-shift represents the target by a colour histogram, back-projects it into the next frame as a weight image, and moves a window to the weighted centroid repeatedly until it settles on the nearest mode.",
+            "es": "Los rastreadores por apariencia buscan el aspecto del objetivo en lugar de detecciones. El emparejamiento de plantillas desliza un parche sobre el cuadro y puntúa cada posición, con la suma de diferencias al cuadrado o con la correlación cruzada normalizada, que resta la media y divide entre el contraste, por lo que ignora los cambios de brillo y de ganancia. Mean-shift representa el objetivo con un histograma de color, lo retroproyecta en el siguiente cuadro como una imagen de pesos y mueve una ventana al centroide ponderado una y otra vez hasta que se asienta en el modo más cercano."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Bouguet: Pyramidal Implementation of the Lucas Kanade Feature Tracker (OpenCV technical report, PDF)",
+            "es": "Bouguet: implementación piramidal del rastreador de características de Lucas Kanade (informe técnico de OpenCV, PDF, en inglés)"
+          },
+          "url": "https://web.yonsei.ac.kr/jksuhr/articles/Lucas%20Kanade%20Algorithm.pdf"
+        },
+        {
+          "label": {
+            "en": "OpenCV tutorial: How to Use Background Subtraction Methods",
+            "es": "Tutorial de OpenCV: cómo usar métodos de sustracción de fondo (en inglés)"
+          },
+          "url": "https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html"
+        },
+        {
+          "label": {
+            "en": "Labbe: Kalman and Bayesian Filters in Python (free online book)",
+            "es": "Labbe: Kalman and Bayesian Filters in Python (libro gratuito en línea, en inglés)"
+          },
+          "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"
+        },
+        {
+          "label": {
+            "en": "MOTChallenge: multiple object tracking benchmark and metrics",
+            "es": "MOTChallenge: banco de pruebas y métricas de seguimiento de múltiples objetos (en inglés)"
+          },
+          "url": "https://motchallenge.net/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does the aperture problem say?",
+            "es": "¿Qué dice el problema de la apertura?"
+          },
+          "options": {
+            "en": [
+              "Small camera apertures blur fast motion",
+              "Optical flow cannot be computed near the image border",
+              "Flow is only defined where the image is flat",
+              "Through a small window on a straight edge, only the motion component perpendicular to the edge can be measured"
+            ],
+            "es": [
+              "Las aperturas pequeñas de la cámara difuminan el movimiento rápido",
+              "El flujo óptico no se puede calcular cerca del borde de la imagen",
+              "El flujo solo está definido donde la imagen es plana",
+              "A través de una ventana pequeña sobre un borde recto, solo se puede medir la componente del movimiento perpendicular al borde"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Sliding an edge along itself does not change what the window sees. Mathematically the structure tensor has one eigenvalue near zero (69 233 and 0 for the stripes in the example), so Lucas-Kanade cannot solve for the tangential component.",
+            "es": "Deslizar un borde a lo largo de sí mismo no cambia lo que ve la ventana. Matemáticamente, el tensor de estructura tiene un valor propio casi nulo (69 233 y 0 para las franjas del ejemplo), así que Lucas-Kanade no puede despejar la componente tangencial."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Lucas-Kanade fail on a 5-pixel motion of a fine texture, and how do pyramids fix it?",
+            "es": "¿Por qué falla Lucas-Kanade con un movimiento de 5 píxeles sobre una textura fina, y cómo lo arreglan las pirámides?"
+          },
+          "options": {
+            "en": [
+              "The structure tensor becomes singular for large motions",
+              "Pyramids add more pixels to the window",
+              "Large motions need a larger image",
+              "The linearisation only holds for motions smaller than the texture's detail; at coarse levels the motion is a fraction of a pixel and the fine detail is blurred away"
+            ],
+            "es": [
+              "El tensor de estructura se vuelve singular con movimientos grandes",
+              "Las pirámides agregan más píxeles a la ventana",
+              "Los movimientos grandes necesitan una imagen más grande",
+              "La linealización solo vale para movimientos menores que el detalle de la textura; en los niveles gruesos el movimiento es una fracción de píxel y el detalle fino desaparece con el difuminado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "In the example even 20 warped iterations at full resolution stop at (2.53, -0.82), a wrong local solution. At the 16x16 level the motion is about 1.3 px on a smooth image, so it is found, doubled and refined: (5.00, -3.00).",
+            "es": "En el ejemplo, incluso 20 iteraciones con deformación a resolución completa se quedan en (2.53, -0.82), una solución local equivocada. En el nivel de 16x16 el movimiento es de unos 1.3 px sobre una imagen suave, así que se encuentra, se duplica y se refina: (5.00, -3.00)."
+          }
+        },
+        {
+          "question": {
+            "en": "Frame differencing finds only the leading and trailing edges of a uniformly coloured moving object. Why?",
+            "es": "La diferencia de cuadros solo encuentra los bordes delantero y trasero de un objeto en movimiento de color uniforme. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Differencing only works on edges",
+              "The threshold is too high",
+              "Uniform objects are treated as background by definition",
+              "Inside the object, consecutive frames show the same colour, so their difference is zero"
+            ],
+            "es": [
+              "La diferencia solo funciona sobre bordes",
+              "El umbral es demasiado alto",
+              "Los objetos uniformes se tratan como fondo por definición",
+              "Dentro del objeto, cuadros consecutivos muestran el mismo color, así que la diferencia es cero"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Differencing compares the scene with itself a moment ago, not with a model of the empty scene. Where the object overlaps its own previous position nothing changes, which is why the example's recall is only 0.17.",
+            "es": "La diferencia compara la escena consigo misma un instante antes, no con un modelo de la escena vacía. Donde el objeto se superpone con su posición anterior nada cambia, por eso la exhaustividad del ejemplo es solo 0.17."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Kalman filter, what happens to the covariance P during predict and during update?",
+            "es": "En un filtro de Kalman, ¿qué le pasa a la covarianza P al predecir y al actualizar?"
+          },
+          "options": {
+            "en": [
+              "Predict shrinks it; update grows it",
+              "P is fixed and only the state changes",
+              "Predict grows it (F P F^T + Q); update shrinks it by the information in the measurement",
+              "Both steps shrink it"
+            ],
+            "es": [
+              "Al predecir se reduce y al actualizar crece",
+              "P es fija y solo cambia el estado",
+              "Al predecir crece (F P F^T + Q); al actualizar se reduce con la información de la medición",
+              "Ambos pasos la reducen"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Moving forward in time without looking adds uncertainty; a measurement removes some. In the example the position trace climbs from 3.89 to 84.34 over six occluded frames and falls back to 4.03 three frames after detections resume.",
+            "es": "Avanzar en el tiempo sin mirar agrega incertidumbre; una medición quita una parte. En el ejemplo la traza de posición sube de 3.89 a 84.34 durante seis cuadros ocluidos y vuelve a 4.03 tres cuadros después de que regresan las detecciones."
+          }
+        },
+        {
+          "question": {
+            "en": "A detection has squared Mahalanobis distance 70.6 from the predicted measurement (2D). What should the tracker do with a 99% gate?",
+            "es": "Una detección tiene una distancia de Mahalanobis al cuadrado de 70.6 respecto de la medición predicha (2D). ¿Qué debería hacer el rastreador con una compuerta del 99%?"
+          },
+          "options": {
+            "en": [
+              "Accept it, because Mahalanobis distances are always large",
+              "Reset the filter to the detection",
+              "Double the measurement noise R",
+              "Ignore it for this track: the 99% chi-square threshold for 2 degrees of freedom is 9.21"
+            ],
+            "es": [
+              "Aceptarla, porque las distancias de Mahalanobis siempre son grandes",
+              "Reiniciar el filtro en la detección",
+              "Duplicar el ruido de medición R",
+              "Ignorarla para esta pista: el umbral chi-cuadrado del 99% con 2 grados de libertad es 9.21"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If the track model is right, d^2 follows a chi-square distribution with 2 degrees of freedom, which exceeds 9.21 only 1% of the time. A value of 70.6 almost certainly comes from another object or a false detection, so it should not pull the estimate.",
+            "es": "Si el modelo de la pista es correcto, d^2 sigue una distribución chi-cuadrado con 2 grados de libertad, que supera 9.21 solo el 1% de las veces. Un valor de 70.6 casi seguro viene de otro objeto o de una detección falsa, así que no debe arrastrar la estimación."
+          }
+        },
+        {
+          "question": {
+            "en": "Two people run towards each other, 1 pixel apart vertically, 4 pixels per frame. Why does matching on last positions swap their identities while matching on predicted positions does not?",
+            "es": "Dos personas corren una hacia la otra, a 1 píxel de distancia en vertical y 4 píxeles por cuadro. ¿Por qué asociar con la última posición intercambia sus identidades y asociar con la posición predicha no?"
+          },
+          "options": {
+            "en": [
+              "After they pass, each person's new detection is right where the other one was; the predicted position has already moved on",
+              "The Hungarian algorithm is only optimal with prediction",
+              "Prediction removes the missed detections",
+              "Last positions are always one frame late"
+            ],
+            "es": [
+              "Después de cruzarse, la nueva detección de cada persona queda justo donde estaba la otra; la posición predicha ya avanzó",
+              "El algoritmo húngaro solo es óptimo con predicción",
+              "La predicción elimina las detecciones perdidas",
+              "Las últimas posiciones siempre llegan un cuadro tarde"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The assignment is optimal in both cases; the costs are what differ. With predicted positions the costs reflect where each person should be, and the example's ID switches drop from 5 to 0 and MOTA rises from 0.717 to 0.950.",
+            "es": "La asignación es óptima en ambos casos; lo que cambia son los costos. Con posiciones predichas los costos reflejan dónde debería estar cada persona, y en el ejemplo los cambios de identidad bajan de 5 a 0 y el MOTA sube de 0.717 a 0.950."
+          }
+        },
+        {
+          "question": {
+            "en": "A scene gets brighter (I' = 1.4 I + 20) between frames. Which template score still finds the target?",
+            "es": "Una escena se aclara (I' = 1.4 I + 20) entre cuadros. ¿Qué puntuación de plantilla todavía encuentra el objetivo?"
+          },
+          "options": {
+            "en": [
+              "Normalised cross-correlation, because it removes the mean and divides by the standard deviation of each window",
+              "Sum of squared differences",
+              "Sum of absolute differences",
+              "None of them"
+            ],
+            "es": [
+              "La correlación cruzada normalizada, porque quita la media y divide entre la desviación estándar de cada ventana",
+              "La suma de diferencias al cuadrado",
+              "La suma de diferencias absolutas",
+              "Ninguna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "NCC is unchanged by any gain a > 0 and offset b, so the true position keeps a score near 1 (0.995 in the example). SSD compares raw values and picks a darker spot that happens to resemble the template's old brightness: (39, 14) instead of (31, 22).",
+            "es": "La NCC no cambia con ninguna ganancia a > 0 ni desplazamiento b, así que la posición real conserva una puntuación cercana a 1 (0.995 en el ejemplo). La SSD compara valores crudos y elige un lugar más oscuro que se parece al brillo anterior de la plantilla: (39, 14) en lugar de (31, 22)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does each mean-shift iteration do?",
+            "es": "¿Qué hace cada iteración de mean-shift?"
+          },
+          "options": {
+            "en": [
+              "Searches the whole image for the best histogram match",
+              "Updates the colour histogram of the target",
+              "Shifts the image so the target is centred",
+              "Moves the window centre to the weighted centroid of the back-projected histogram inside it"
+            ],
+            "es": [
+              "Busca en toda la imagen la mejor coincidencia de histograma",
+              "Actualiza el histograma de color del objetivo",
+              "Desplaza la imagen para centrar el objetivo",
+              "Mueve el centro de la ventana al centroide ponderado del histograma retroproyectado dentro de ella"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each step is a hill-climb on the density of target-coloured pixels, converging in a few iterations (27 in total for 9 frames in the example). Because it only looks inside the window, a target that jumps farther than the window radius is lost, and a similar-coloured distractor nearby can capture it.",
+            "es": "Cada paso es una subida por la densidad de píxeles con el color del objetivo y converge en pocas iteraciones (27 en total para 9 cuadros en el ejemplo). Como solo mira dentro de la ventana, un objetivo que salta más lejos que el radio de la ventana se pierde, y un distractor de color parecido y cercano lo puede capturar."
+          }
+        }
+      ]
+    },
+    "cv-detection-segmentation": {
+      "minutes": 130,
+      "prerequisites": [
+        "cv-motion-tracking",
+        "cv-deep"
+      ],
+      "whyItMatters": {
+        "en": "A detection or segmentation network is only the middle of a system. Before it, someone decided which anchor or heatmap cell is responsible for each object, and that choice silently decides whether small objects can be learned at all. After it, non-maximum suppression decides whether two people in a crowd become one box, and a metric decides whether the result is called good. Choose AP at IoU 0.5 instead of COCO AP and a sloppy detector looks excellent; use semantic IoU instead of panoptic quality and merged objects disappear from the score; let near-duplicates leak into the test set and accuracy rises by ten points without the model improving. This module builds those surrounding pieces by hand, plus the classical tools (labelling and watershed) that still split touching cells and parts in industry, so you can read a vision paper or a vendor's benchmark and know what the numbers actually claim.",
+        "es": "Una red de detección o segmentación es solo la parte central de un sistema. Antes de ella, alguien decidió qué ancla o celda del mapa de calor es responsable de cada objeto, y esa elección decide en silencio si los objetos pequeños se pueden aprender. Después de ella, la supresión de no máximos decide si dos personas en una multitud se vuelven una sola caja, y una métrica decide si el resultado se considera bueno. Elige AP con IoU 0.5 en lugar de AP de COCO y un detector descuidado se ve excelente; usa IoU semántica en lugar de calidad panóptica y los objetos fusionados desaparecen de la puntuación; deja que los casi duplicados se filtren al conjunto de prueba y la exactitud sube diez puntos sin que el modelo mejore. Este módulo construye a mano esas piezas que lo rodean, más las herramientas clásicas (etiquetado y watershed) que todavía separan células y piezas que se tocan en la industria, para que puedas leer un artículo de visión o el banco de pruebas de un proveedor y saber qué afirman de verdad los números."
+      },
+      "objectives": {
+        "en": [
+          "Generate training targets for anchor-based detectors (IoU matching, box deltas) and anchor-free ones (centre heatmaps with offsets), and explain why small objects are hard for anchors.",
+          "Implement greedy NMS and soft-NMS, compute average precision with all-point, 11-point and 101-point interpolation, and report COCO-style AP over IoU 0.5 to 0.95.",
+          "Distinguish semantic, instance and panoptic segmentation and compute pixel accuracy, mIoU and panoptic quality (SQ times RQ) for the same prediction.",
+          "Label connected components with two passes and union-find, compute an exact distance transform, and split touching objects with marker-based watershed.",
+          "Detect evaluation pitfalls (near-duplicate leakage, background shortcuts, small test sets) and quantify them with hashing, counterfactual test sets and confidence intervals."
+        ],
+        "es": [
+          "Generar los objetivos de entrenamiento de detectores con anclas (emparejamiento por IoU, desplazamientos de cajas) y sin anclas (mapas de calor de centros con desplazamientos), y explicar por qué los objetos pequeños son difíciles para las anclas.",
+          "Implementar NMS codiciosa y soft-NMS, calcular la precisión promedio con interpolación de todos los puntos, de 11 y de 101 puntos, y reportar AP al estilo COCO con IoU de 0.5 a 0.95.",
+          "Distinguir la segmentación semántica, de instancias y panóptica, y calcular la exactitud por píxel, la mIoU y la calidad panóptica (SQ por RQ) para la misma predicción.",
+          "Etiquetar componentes conexas con dos pasadas y union-find, calcular una transformada de distancia exacta y separar objetos que se tocan con watershed con marcadores.",
+          "Detectar trampas de evaluación (filtración por casi duplicados, atajos por el fondo, conjuntos de prueba pequeños) y cuantificarlas con hashing, conjuntos de prueba contrafactuales e intervalos de confianza."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "IoU, NMS, average precision and segmentation masks (Deep Learning for Vision)",
+          "Connected components, distance-based reasoning and tracking evaluation (Images and Classical Processing, Motion and Tracking)",
+          "Precision, recall and confidence intervals (Statistics)"
+        ],
+        "es": [
+          "IoU, NMS, precisión promedio y máscaras de segmentación (Aprendizaje profundo para visión)",
+          "Componentes conexas, razonamiento con distancias y evaluación de seguimiento (Imágenes y procesamiento clásico, Movimiento y seguimiento)",
+          "Precisión, exhaustividad e intervalos de confianza (Estadística)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Anchors turn detection into classifying and nudging fixed boxes; an object that no anchor overlaps well (a 4x4 ball: best IoU 0.25) gets only a forced match, which is why small objects need smaller anchors or anchor-free heads.",
+          "Greedy NMS can delete a real, heavily overlapping neighbour; soft-NMS decays its score instead, trading a few extra low-score boxes for recall in crowds.",
+          "AP at IoU 0.5 rewards finding objects; COCO AP averages over IoU 0.5 to 0.95 and rewards tight boxes, so a poorly localised class can have a decent AP50 and a poor AP75.",
+          "Semantic metrics count pixels and ignore identities: merging two touching cars barely moves car IoU but drops panoptic quality, which counts segments.",
+          "A score is only as honest as the test set: near-duplicates inflate accuracy, correlated backgrounds hide shortcuts, and a few hundred test images leave intervals several points wide."
+        ],
+        "es": [
+          "Las anclas convierten la detección en clasificar y ajustar cajas fijas; un objeto al que ninguna ancla se superpone bien (una pelota de 4x4: mejor IoU 0.25) solo recibe un emparejamiento forzado, por eso los objetos pequeños necesitan anclas más pequeñas o cabezas sin anclas.",
+          "La NMS codiciosa puede borrar a un vecino real que se superpone mucho; soft-NMS en cambio baja su puntuación, a cambio de algunas cajas extra con puntuación baja, para ganar exhaustividad en multitudes.",
+          "El AP con IoU 0.5 premia encontrar los objetos; el AP de COCO promedia sobre IoU de 0.5 a 0.95 y premia las cajas ajustadas, así que una clase mal localizada puede tener un AP50 aceptable y un AP75 malo.",
+          "Las métricas semánticas cuentan píxeles e ignoran las identidades: fusionar dos autos que se tocan casi no mueve la IoU de auto pero hace caer la calidad panóptica, que cuenta segmentos.",
+          "Una puntuación es tan honesta como su conjunto de prueba: los casi duplicados inflan la exactitud, los fondos correlacionados esconden atajos y unos pocos cientos de imágenes de prueba dejan intervalos de varios puntos de ancho."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting AP50 alone for a task that needs precise boxes (grasping, measuring, tracking), where AP75 or COCO AP tells the real story.",
+          "Running class-agnostic NMS on a multi-class detector, so a person on a bicycle loses one of the two boxes.",
+          "Splitting a dataset at random when it contains bursts of near-identical frames from video, so the test set is mostly copies of training images.",
+          "Seeding watershed from every local maximum of the distance transform, which over-segments elongated or irregular objects into many pieces."
+        ],
+        "es": [
+          "Reportar solo AP50 para una tarea que necesita cajas precisas (tomar objetos, medir, seguir), donde AP75 o el AP de COCO cuentan la historia real.",
+          "Aplicar NMS sin distinguir clases en un detector de varias clases, de modo que una persona en bicicleta pierde una de las dos cajas.",
+          "Dividir al azar un conjunto de datos que contiene ráfagas de cuadros casi idénticos de un video, de modo que el conjunto de prueba es casi todo copias de imágenes de entrenamiento.",
+          "Sembrar el watershed desde cada máximo local de la transformada de distancia, lo que sobresegmenta los objetos alargados o irregulares en muchos pedazos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the anchors example, add an anchor size of 4 and predict the new best IoU for the ball and the new count of positives before running it.",
+          "Core: in the NMS example, run greedy NMS with thresholds 0.3, 0.5 and 0.7 on the crowd, and plot the number of people found against the number of duplicate boxes kept.",
+          "Core: compute the boundary F-score for the segmentation example (precision and recall of boundary pixels within 1 px) and compare how it ranks the shifted car against IoU.",
+          "Core: in the watershed example, replace the 7x7 maxima rule with h-maxima (keep a maximum only if it is at least h above the saddle to any higher maximum) and find the smallest h that gives exactly 7 coins.",
+          "Stretch: extend the capstone with a third part type (square nuts), add a classifier feature that separates them from washers, and report per-class AP from the instance scores."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de anclas, agrega un tamaño de ancla de 4 y predice el nuevo mejor IoU para la pelota y la nueva cantidad de positivos antes de ejecutarlo.",
+          "Núcleo: en el ejemplo de NMS, aplica NMS codiciosa con umbrales 0.3, 0.5 y 0.7 a la multitud, y grafica la cantidad de personas encontradas contra la cantidad de cajas duplicadas que quedan.",
+          "Núcleo: calcula la puntuación F de bordes para el ejemplo de segmentación (precisión y exhaustividad de los píxeles de borde con tolerancia de 1 px) y compara cómo ordena al auto desplazado frente a la IoU.",
+          "Núcleo: en el ejemplo de watershed, reemplaza la regla de máximos en 7x7 por h-máximos (conserva un máximo solo si está al menos h por encima del collado hacia cualquier máximo más alto) y encuentra el h más pequeño que da exactamente 7 monedas.",
+          "Desafío: extiende el pipeline integrador con un tercer tipo de pieza (tuercas cuadradas), agrega una característica de clasificación que las separe de las arandelas y reporta el AP por clase a partir de las puntuaciones de las instancias."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Anchors are labelled positive at IoU >= 0.5 and negative below 0.4. Why is every ground-truth box also given its single best anchor, even if that IoU is only 0.25?",
+          "A detector has AP50 = 0.66 and AP75 = 0.29 for people. What does the gap tell you, and which metric would you report for a robot that must grab people's hands?",
+          "A semantic segmentation has car IoU 0.79, yet panoptic quality for cars is 0.23. How can both be true?",
+          "Your model scores 86% on 200 test images and a colleague's scores 82%. Is yours better?"
+        ],
+        "es": [
+          "Las anclas se etiquetan como positivas con IoU >= 0.5 y negativas por debajo de 0.4. ¿Por qué a cada caja real se le asigna también su mejor ancla, aunque esa IoU sea solo 0.25?",
+          "Un detector tiene AP50 = 0.66 y AP75 = 0.29 para personas. ¿Qué te dice la diferencia y qué métrica reportarías para un robot que debe tomar la mano de las personas?",
+          "Una segmentación semántica tiene IoU de auto 0.79, pero la calidad panóptica para autos es 0.23. ¿Cómo pueden ser ciertas ambas cosas?",
+          "Tu modelo obtiene 86% en 200 imágenes de prueba y el de un colega 82%. ¿El tuyo es mejor?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Anchors and Anchor-Free Detection",
+            "es": "Detección con anclas y sin anclas"
+          },
+          "definition": {
+            "en": "Anchor-based detectors (Faster R-CNN, SSD, RetinaNet) place a fixed set of boxes of several sizes and aspect ratios at every feature-map cell. During training each anchor is labelled positive, negative or ignored by its IoU with the ground truth, and positives learn box deltas (centre shifts relative to the anchor size and log size ratios). Anchor-free detectors such as CenterNet and FCOS instead predict, per cell, a heatmap of object centres plus the size and a sub-cell offset, and decode peaks with a 3x3 max-pooling step.",
+            "es": "Los detectores con anclas (Faster R-CNN, SSD, RetinaNet) colocan un conjunto fijo de cajas de varios tamaños y proporciones en cada celda del mapa de características. Durante el entrenamiento, cada ancla se etiqueta como positiva, negativa o ignorada según su IoU con las cajas reales, y las positivas aprenden desplazamientos de caja (corrimientos del centro relativos al tamaño del ancla y logaritmos de las razones de tamaño). Los detectores sin anclas, como CenterNet y FCOS, predicen en cambio, por celda, un mapa de calor de centros de objetos más el tamaño y un desplazamiento dentro de la celda, y decodifican los picos con un paso de max-pooling de 3x3."
+          }
+        },
+        {
+          "term": {
+            "en": "NMS Variants and COCO-Style mAP",
+            "es": "Variantes de NMS y mAP al estilo COCO"
+          },
+          "definition": {
+            "en": "Detectors output many overlapping boxes per object. Greedy non-maximum suppression keeps the highest-scoring box and deletes others above an IoU threshold; soft-NMS multiplies their scores by a decay such as exp(-IoU^2 / sigma) instead. Average precision summarises the precision-recall curve of score-ranked detections matched to ground truth at an IoU threshold: PASCAL VOC 2007 sampled 11 recall points, COCO samples 101 and averages AP over IoU thresholds 0.5, 0.55, ..., 0.95; mAP averages over classes.",
+            "es": "Los detectores producen muchas cajas superpuestas por objeto. La supresión de no máximos codiciosa conserva la caja de mayor puntuación y borra las demás que superan un umbral de IoU; soft-NMS en cambio multiplica sus puntuaciones por un decaimiento como exp(-IoU^2 / sigma). La precisión promedio resume la curva de precisión y exhaustividad de las detecciones ordenadas por puntuación y emparejadas con las cajas reales a un umbral de IoU: PASCAL VOC 2007 muestreaba 11 puntos de exhaustividad, COCO muestrea 101 y promedia el AP sobre los umbrales de IoU 0.5, 0.55, ..., 0.95; la mAP promedia sobre las clases."
+          }
+        },
+        {
+          "term": {
+            "en": "Semantic, Instance and Panoptic Segmentation",
+            "es": "Segmentación semántica, de instancias y panóptica"
+          },
+          "definition": {
+            "en": "Semantic segmentation gives every pixel a class; instance segmentation gives each countable object (\"thing\") its own mask; panoptic segmentation does both, labelling every pixel with a class and, for things, an instance id, while amorphous \"stuff\" like sky or road forms one segment per class. Panoptic quality matches predicted and true segments of the same class at IoU > 0.5 and computes PQ = sum of matched IoUs / (TP + FP / 2 + FN / 2), the product of segmentation quality (mean matched IoU) and recognition quality (an F1 score).",
+            "es": "La segmentación semántica le da una clase a cada píxel; la de instancias le da a cada objeto contable (\"cosa\") su propia máscara; la panóptica hace ambas cosas, etiquetando cada píxel con una clase y, para las cosas, con una id de instancia, mientras que lo amorfo (\"materia\") como el cielo o la calle forma un solo segmento por clase. La calidad panóptica empareja segmentos predichos y reales de la misma clase con IoU > 0.5 y calcula PQ = suma de las IoU emparejadas / (TP + FP / 2 + FN / 2), el producto de la calidad de segmentación (IoU media de los emparejados) y la calidad de reconocimiento (una puntuación F1)."
+          }
+        },
+        {
+          "term": {
+            "en": "Connected Components and Watershed",
+            "es": "Componentes conexas y watershed"
+          },
+          "definition": {
+            "en": "Two-pass connected-component labelling scans the image once, giving each foreground pixel the smallest label among its already visited neighbours and recording label equivalences in a union-find structure, then relabels every pixel by its root. When objects touch, they form one component; the distance transform (distance from each foreground pixel to the background) has one peak per roughly convex object, and marker-based watershed floods the inverted distance map from those peaks, assigning each pixel to the marker whose flood reaches it first.",
+            "es": "El etiquetado de componentes conexas en dos pasadas recorre la imagen una vez, dándole a cada píxel de primer plano la etiqueta más pequeña entre sus vecinos ya visitados y registrando las equivalencias de etiquetas en una estructura union-find, y luego vuelve a etiquetar cada píxel con su raíz. Cuando los objetos se tocan forman una sola componente; la transformada de distancia (la distancia de cada píxel de primer plano al fondo) tiene un pico por cada objeto más o menos convexo, y el watershed con marcadores inunda el mapa de distancias invertido desde esos picos, asignando cada píxel al marcador cuya inundación lo alcanza primero."
+          }
+        },
+        {
+          "term": {
+            "en": "Dataset Bias and Evaluation Pitfalls",
+            "es": "Sesgo de los datos y trampas de evaluación"
+          },
+          "definition": {
+            "en": "A benchmark score estimates performance on the data the system will meet only if the test set is independent of training and representative of deployment. Common failures are leakage (near-duplicates or frames of the same video on both sides of the split), shortcut learning (a feature such as the background that correlates with the label in the data but not in the world), and small or unrepresentative test sets whose confidence intervals are wider than the differences being reported. Perceptual hashes, counterfactual test sets and intervals expose them.",
+            "es": "Una puntuación de un banco de pruebas estima el desempeño con los datos que el sistema va a encontrar solo si el conjunto de prueba es independiente del entrenamiento y representativo del despliegue. Las fallas comunes son la filtración (casi duplicados o cuadros del mismo video a ambos lados de la división), el aprendizaje por atajos (una característica como el fondo que se correlaciona con la etiqueta en los datos pero no en el mundo) y los conjuntos de prueba pequeños o poco representativos, cuyos intervalos de confianza son más anchos que las diferencias que se reportan. Los hashes perceptuales, los conjuntos de prueba contrafactuales y los intervalos las ponen en evidencia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "COCO detection evaluation (official description of AP, AP50, AP75 and size breakdowns)",
+            "es": "Evaluación de detección de COCO (descripción oficial de AP, AP50, AP75 y desgloses por tamaño, en inglés)"
+          },
+          "url": "https://cocodataset.org/#detection-eval"
+        },
+        {
+          "label": {
+            "en": "Kirillov et al.: Panoptic Segmentation (arXiv)",
+            "es": "Kirillov y otros: Panoptic Segmentation (arXiv, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1801.00868"
+        },
+        {
+          "label": {
+            "en": "scikit-image: Watershed segmentation example",
+            "es": "scikit-image: ejemplo de segmentación con watershed (en inglés)"
+          },
+          "url": "https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html"
+        },
+        {
+          "label": {
+            "en": "Torralba and Efros: Unbiased Look at Dataset Bias (CVPR 2011, PDF)",
+            "es": "Torralba y Efros: una mirada imparcial al sesgo de los conjuntos de datos (CVPR 2011, PDF, en inglés)"
+          },
+          "url": "https://people.csail.mit.edu/torralba/publications/datasets_cvpr11.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why do anchor-based detectors regress log(w_gt / w_anchor) instead of the raw width difference?",
+            "es": "¿Por qué los detectores con anclas aprenden log(w_real / w_ancla) en lugar de la diferencia de anchos cruda?"
+          },
+          "options": {
+            "en": [
+              "To make the loss always positive",
+              "Because logs are faster on GPUs",
+              "It makes the target scale-invariant and symmetric: doubling and halving are +0.69 and -0.69 for any anchor size",
+              "Because widths can be negative"
+            ],
+            "es": [
+              "Para que la pérdida siempre sea positiva",
+              "Porque los logaritmos son más rápidos en las GPU",
+              "Hace que el objetivo sea invariante a la escala y simétrico: duplicar y reducir a la mitad son +0.69 y -0.69 para cualquier tamaño de ancla",
+              "Porque los anchos pueden ser negativos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A 10 px error means a lot for a 16 px anchor and little for a 256 px one. Dividing centre shifts by the anchor size and using log ratios for size gives targets with similar ranges at every scale; the example's person needs tw = -0.693, a halving.",
+            "es": "Un error de 10 px significa mucho para un ancla de 16 px y poco para una de 256 px. Dividir los corrimientos del centro entre el tamaño del ancla y usar razones logarítmicas para el tamaño da objetivos con rangos parecidos en todas las escalas; la persona del ejemplo necesita tw = -0.693, una reducción a la mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "A CenterNet-style detector finds the ball's heatmap peak in the right cell but its box has IoU 0.24 with the truth. What was missing?",
+            "es": "Un detector tipo CenterNet encuentra el pico del mapa de calor de la pelota en la celda correcta, pero su caja tiene IoU 0.24 con la real. ¿Qué faltaba?"
+          },
+          "options": {
+            "en": [
+              "A larger heatmap threshold",
+              "More anchors",
+              "Non-maximum suppression",
+              "The sub-cell offset head: at stride 4 the cell centre can be up to 2 px from the true centre, which is half of a 4 px object"
+            ],
+            "es": [
+              "Un umbral de mapa de calor más alto",
+              "Más anclas",
+              "La supresión de no máximos",
+              "La cabeza de desplazamiento dentro de la celda: con paso 4, el centro de la celda puede quedar hasta a 2 px del centro real, la mitad de un objeto de 4 px"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Downsampling quantises positions. Adding back the predicted offset raises the ball's IoU to 0.95 in the example; large objects suffer less (0.73 to 0.93 for the car) because 2 px is a small fraction of their size.",
+            "es": "Reducir la resolución cuantiza las posiciones. Volver a sumar el desplazamiento predicho sube la IoU de la pelota a 0.95 en el ejemplo; los objetos grandes sufren menos (de 0.73 a 0.93 para el auto) porque 2 px son una fracción pequeña de su tamaño."
+          }
+        },
+        {
+          "question": {
+            "en": "Two people overlap with IoU 0.58. Greedy NMS with threshold 0.45 runs on their detections. What happens?",
+            "es": "Dos personas se superponen con IoU 0.58. Se aplica NMS codiciosa con umbral 0.45 a sus detecciones. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The boxes are merged into their average",
+              "The best box of the second person overlaps the first person's best box by more than 0.45 and is deleted, so one person is lost",
+              "Both people are kept because they are different objects",
+              "Both boxes are deleted"
+            ],
+            "es": [
+              "Las cajas se fusionan en su promedio",
+              "La mejor caja de la segunda persona se superpone más de 0.45 con la mejor de la primera y se borra, así que se pierde una persona",
+              "Se conservan ambas personas porque son objetos distintos",
+              "Se borran ambas cajas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NMS only sees boxes, not identities. In the example greedy NMS keeps 1 box and finds 1 of 2 people; soft-NMS lowers the second person's best score to 0.41 instead of deleting it and finds both.",
+            "es": "La NMS solo ve cajas, no identidades. En el ejemplo la NMS codiciosa conserva 1 caja y encuentra 1 de 2 personas; soft-NMS baja la mejor puntuación de la segunda persona a 0.41 en lugar de borrarla y encuentra a ambas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does COCO's AP[.5:.95] average over?",
+            "es": "¿Sobre qué promedia el AP[.5:.95] de COCO?"
+          },
+          "options": {
+            "en": [
+              "Ten random subsets of the test images",
+              "Scores from 0.5 to 0.95",
+              "Ten object sizes",
+              "AP computed at the ten IoU thresholds 0.50, 0.55, ..., 0.95 (each with 101-point interpolation)"
+            ],
+            "es": [
+              "Diez subconjuntos al azar de las imágenes de prueba",
+              "Puntuaciones de 0.5 a 0.95",
+              "Diez tamaños de objeto",
+              "El AP calculado con los diez umbrales de IoU 0.50, 0.55, ..., 0.95 (cada uno con interpolación de 101 puntos)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Stricter thresholds reward precise boxes. In the example cars, localised tightly, fall from AP50 0.834 to AP[.5:.95] 0.604, while people, localised loosely, fall from 0.660 to 0.344.",
+            "es": "Los umbrales más estrictos premian las cajas precisas. En el ejemplo los autos, bien localizados, bajan de AP50 0.834 a AP[.5:.95] 0.604, mientras que las personas, localizadas con holgura, bajan de 0.660 a 0.344."
+          }
+        },
+        {
+          "question": {
+            "en": "In panoptic segmentation, which classes get instance ids?",
+            "es": "En la segmentación panóptica, ¿qué clases reciben ids de instancia?"
+          },
+          "options": {
+            "en": [
+              "\"Things\" (countable objects such as cars and people); \"stuff\" such as sky and road is one segment per class",
+              "Every class",
+              "Only stuff classes",
+              "Only the largest object in each image"
+            ],
+            "es": [
+              "Las \"cosas\" (objetos contables como autos y personas); la \"materia\" como el cielo y la calle es un solo segmento por clase",
+              "Todas las clases",
+              "Solo las clases de materia",
+              "Solo el objeto más grande de cada imagen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Counting sky regions makes no sense, counting cars does. Panoptic quality treats both uniformly as segments, which is why the merged cars in the example hurt PQ (car RQ 0.286) while barely moving car IoU.",
+            "es": "Contar regiones de cielo no tiene sentido, contar autos sí. La calidad panóptica trata a ambos de forma uniforme como segmentos, por eso los autos fusionados del ejemplo dañan la PQ (RQ de auto 0.286) mientras casi no mueven la IoU de auto."
+          }
+        },
+        {
+          "question": {
+            "en": "In two-pass labelling, why is a union-find structure needed?",
+            "es": "En el etiquetado en dos pasadas, ¿por qué hace falta una estructura union-find?"
+          },
+          "options": {
+            "en": [
+              "To sort the labels by area",
+              "Because flood fill is not allowed",
+              "A U-shaped object gets two provisional labels that only meet lower down; the equivalence must be recorded and resolved",
+              "To count the background pixels"
+            ],
+            "es": [
+              "Para ordenar las etiquetas por área",
+              "Porque no se permite el relleno por inundación",
+              "Un objeto con forma de U recibe dos etiquetas provisionales que solo se encuentran más abajo; la equivalencia se debe registrar y resolver",
+              "Para contar los píxeles de fondo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The raster scan only sees pixels above and to the left, so the two arms of a U look separate until the bottom joins them. The example creates 13 provisional labels, performs 9 unions and ends with 4 components.",
+            "es": "El recorrido por filas solo ve los píxeles de arriba y de la izquierda, así que los dos brazos de una U parecen separados hasta que la parte de abajo los une. El ejemplo crea 13 etiquetas provisionales, hace 9 uniones y termina con 4 componentes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are watershed markers taken from maxima of the distance transform rather than from the binary mask?",
+            "es": "¿Por qué los marcadores del watershed se toman de los máximos de la transformada de distancia y no de la máscara binaria?"
+          },
+          "options": {
+            "en": [
+              "Watershed only works on colour images",
+              "Each roughly round object has one distance peak at its centre, while the narrow neck between touching objects has small distances",
+              "The binary mask has no maxima",
+              "The distance transform removes noise"
+            ],
+            "es": [
+              "El watershed solo funciona con imágenes a color",
+              "Cada objeto más o menos redondo tiene un pico de distancia en su centro, mientras que el cuello angosto entre objetos que se tocan tiene distancias pequeñas",
+              "La máscara binaria no tiene máximos",
+              "La transformada de distancia elimina el ruido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Flooding the inverted distance map from those peaks makes the floods meet along the necks, which is where touching objects should be cut. Too many maxima (3x3 windows, small distances) over-segment: 8 markers instead of 7 in the example.",
+            "es": "Al inundar el mapa de distancias invertido desde esos picos, las inundaciones se encuentran en los cuellos, que es donde hay que cortar los objetos que se tocan. Demasiados máximos (ventanas de 3x3, distancias pequeñas) sobresegmentan: 8 marcadores en lugar de 7 en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "A classifier scores 78% on a test set, 100% on the 30 test images that are near-copies of training images and 68.6% on the rest. What is the honest number?",
+            "es": "Un clasificador obtiene 78% en un conjunto de prueba, 100% en las 30 imágenes de prueba que son casi copias de imágenes de entrenamiento y 68.6% en el resto. ¿Cuál es el número honesto?"
+          },
+          "options": {
+            "en": [
+              "About 69%, measured after removing the duplicates",
+              "78%, the whole test set",
+              "100%, the best subset",
+              "The average of the three"
+            ],
+            "es": [
+              "Cerca de 69%, medido después de quitar los duplicados",
+              "78%, el conjunto de prueba completo",
+              "100%, el mejor subconjunto",
+              "El promedio de los tres"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Near-copies test memory, not generalisation. A perceptual hash flags 28 of the 30 copies and no genuine images, and accuracy on what remains is 69.4%. Deduplicate before splitting, and split videos by clip rather than by frame.",
+            "es": "Las casi copias ponen a prueba la memoria, no la generalización. Un hash perceptual marca 28 de las 30 copias y ninguna imagen genuina, y la exactitud sobre lo que queda es 69.4%. Quita los duplicados antes de dividir, y divide los videos por clip y no por cuadro."
           }
         }
       ]

@@ -15808,6 +15808,142 @@
     }
    }
   },
+  "cv-filtering-edges": {
+   "topics": {
+    "Convolution, Separable and Non-Linear Filters": {
+     "id": "7FP7ndMEfsc",
+     "type": "video",
+     "title": "Non-Linear Image Filters | Image Processing I",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Gaussian Scale Space and Blob Detection": {
+     "id": "zItstOggP7M",
+     "type": "video",
+     "title": "Detecting Blobs | SIFT Detector",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Canny Edges in Depth": {
+     "id": "lOEBsQodtEQ",
+     "type": "video",
+     "title": "Edge Detection Using Gradients | Edge Detection",
+     "channel": "First Principles of Computer Vision"
+    },
+    "The Hough Transform for Lines and Circles": {
+     "id": "XRBc_xkZREg",
+     "type": "video",
+     "title": "Hough Transform | Boundary Detection",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Morphology: Top-Hat, Granulometry and Skeletons": {
+     "id": "uUweXBmm978",
+     "type": "video",
+     "title": "Dilation and Erosion",
+     "channel": "Udacity"
+    }
+   }
+  },
+  "cv-geometry": {
+   "topics": {
+    "Camera Matrices and Lens Distortion": {
+     "id": "2XM2Rb2pfyQ",
+     "type": "video",
+     "title": "Intrinsic and Extrinsic Matrices | Camera Calibration",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Camera Calibration by DLT": {
+     "id": "GUbWsXU1mac",
+     "type": "video",
+     "title": "Camera Calibration | Camera Calibration",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Homographies, RANSAC and Image Stitching": {
+     "id": "D9rAOAL12SY",
+     "type": "video",
+     "title": "Warping and Blending Images | Image Stitching",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Epipolar Geometry and the Eight-Point Algorithm": {
+     "id": "izpYAwJ0Hlw",
+     "type": "video",
+     "title": "Estimating Fundamental Matrix | Uncalibrated Stereo",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Triangulation and Dense Stereo": {
+     "id": "OYwm4VM6uNg",
+     "type": "video",
+     "title": "Computing Depth | Uncalibrated Stereo",
+     "channel": "First Principles of Computer Vision"
+    }
+   }
+  },
+  "cv-motion-tracking": {
+   "topics": {
+    "Optical Flow and Image Pyramids": {
+     "id": "VSSyPskheaE",
+     "type": "video",
+     "title": "Coarse-to-Fine Flow Estimation | Optical Flow",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Background Modelling": {
+     "id": "0nz8JMyFF14",
+     "type": "video",
+     "title": "Gaussian Mixture Model | Object Tracking",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Kalman Filter Tracking": {
+     "id": "IFeCIbljreY",
+     "type": "video",
+     "title": "Visually Explained: Kalman Filters",
+     "channel": "Visually Explained"
+    },
+    "Multi-Object Tracking and Assignment": {
+     "id": "oo-H_ZY2TGA",
+     "type": "video",
+     "title": "Object Detection Part 6: The Hungarian Matching Algorithm, Tracking, Bounding Box Matching",
+     "channel": "DataMListic"
+    },
+    "Template Matching and Mean-Shift": {
+     "id": "2wwVogo88aY",
+     "type": "video",
+     "title": "Object Tracking using Template Matching | Object Tracking",
+     "channel": "First Principles of Computer Vision"
+    }
+   }
+  },
+  "cv-detection-segmentation": {
+   "topics": {
+    "Anchors and Anchor-Free Detection": {
+     "id": "RTlwl2bv0Tg",
+     "type": "video",
+     "title": "C4W3L08 Anchor Boxes",
+     "channel": "DeepLearningAI"
+    },
+    "NMS Variants and COCO-Style mAP": {
+     "id": "FppOzcDvaDI",
+     "type": "video",
+     "title": "Mean Average Precision (mAP) Explained and PyTorch Implementation",
+     "channel": "Aladdin Persson"
+    },
+    "Semantic, Instance and Panoptic Segmentation": {
+     "id": "5QUmlXBb0MY",
+     "type": "video",
+     "title": "Image Segmentation, Semantic Segmentation, Instance Segmentation, and Panoptic Segmentation",
+     "channel": "LearnOpenCV"
+    },
+    "Connected Components and Watershed": {
+     "id": "9vYhmPAa-bs",
+     "type": "video",
+     "title": "Lecture 8.6: Watershed Segmentation | Connection to Deep Learning | CVF20",
+     "channel": "UniHeidelberg"
+    },
+    "Dataset Bias and Evaluation Pitfalls": {
+     "id": "21-ajNloB9E",
+     "type": "video",
+     "title": "Dataset Bias in Computer Vision",
+     "channel": "Kate Saenko"
+    }
+   }
+  },
   "cap-planning": {
    "topics": {
     "Choosing a Capstone Project": {

@@ -612,9 +612,9 @@ const ROUTE_PAGES = [
         route: '/computer-vision',
         filename: 'computer-vision.html',
         title: 'Computer Vision | CS Course Atlas',
-        description: 'Learn computer vision by building it from scratch in JavaScript on generated images: the pinhole camera, colour spaces, histograms and Otsu thresholding, Canny edges, morphology and connected components, Harris corners, binary descriptors and matching, homographies, RANSAC, stereo depth, optical flow, CNNs, object detection with IoU and NMS, segmentation, vision transformers, tracking, 3D point clouds, diffusion and responsible evaluation.',
+        description: 'Learn computer vision by building it from scratch in JavaScript on generated images: the pinhole camera, colour spaces, Otsu thresholding, Canny edges and morphology, Harris corners, descriptor matching, homographies and RANSAC, CNNs, detection and segmentation, vision transformers, diffusion, then scale space and Hough transforms, camera calibration, epipolar geometry and dense stereo, optical flow, Kalman and multi-object tracking, anchors, COCO mAP, panoptic quality, watershed and honest evaluation.',
         heading: 'Computer Vision',
-        lead: 'How computers extract meaning from images: from pixels, edges and features to CNNs, detection and diffusion, every method built from scratch.',
+        lead: 'How computers extract meaning from images: from pixels, edges and features to CNNs, multiple-view geometry, tracking and honest evaluation, every method built from scratch.',
         moduleCategory: 'computer-vision'
     },
     {

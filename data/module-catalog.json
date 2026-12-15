@@ -465,6 +465,10 @@
   "cv-features",
   "cv-deep",
   "cv-applied",
+  "cv-filtering-edges",
+  "cv-geometry",
+  "cv-motion-tracking",
+  "cv-detection-segmentation",
   "cap-planning",
   "cap-design",
   "cap-building",
@@ -861,6 +865,10 @@
   "cv-features": "computer-vision",
   "cv-deep": "computer-vision",
   "cv-applied": "computer-vision",
+  "cv-filtering-edges": "computer-vision",
+  "cv-geometry": "computer-vision",
+  "cv-motion-tracking": "computer-vision",
+  "cv-detection-segmentation": "computer-vision",
   "cap-planning": "capstone",
   "cap-design": "capstone",
   "cap-building": "capstone",
@@ -7804,6 +7812,74 @@
    "es": {
     "title": "La visión en el mundo real",
     "description": "Poner la visión a trabajar y juzgarla con honestidad: un contador de tráfico con sustracción de fondo y un seguidor por IoU, cascadas de características de Haar, alineación por puntos de referencia y métricas de puntos clave para rostros y poses, seguimiento de varios objetos a través de oclusiones con predicción de movimiento, mapas de profundidad convertidos en nubes de puntos con ajuste de planos y calibración de cámara, la idea de la difusión de agregar y quitar ruido paso a paso, y una evaluación que mira las tasas de error por subgrupo y la robustez ante perturbaciones adversarias."
+   }
+  },
+  {
+   "id": "cv-filtering-edges",
+   "title": "Filtering, Scale Space and Shape Detection",
+   "description": "The low-level machinery under every vision pipeline, taken to university depth: correlation versus convolution, separable Gaussians, border modes and the median filter, Gaussian pyramids and scale-normalised Laplacian-of-Gaussian blob detection, Canny with automatic thresholds, interpolated suppression, sub-pixel edges and precision-recall scoring, the Hough transform for lines and circles, and greyscale morphology with top-hats, granulometry and skeletons.",
+   "difficulty": "advanced",
+   "topics": [
+    "Convolution, Separable and Non-Linear Filters",
+    "Gaussian Scale Space and Blob Detection",
+    "Canny Edges in Depth",
+    "The Hough Transform for Lines and Circles",
+    "Morphology: Top-Hat, Granulometry and Skeletons"
+   ],
+   "es": {
+    "title": "Filtrado, espacio de escalas y detección de formas",
+    "description": "La maquinaria de bajo nivel que hay debajo de todo pipeline de visión, llevada a nivel universitario: correlación frente a convolución, gaussianas separables, modos de borde y el filtro de mediana, pirámides gaussianas y detección de manchas con el laplaciano de la gaussiana normalizado en escala, Canny con umbrales automáticos, supresión interpolada, bordes subpíxel y evaluación con precisión y exhaustividad, la transformada de Hough para rectas y círculos, y morfología en grises con top-hat, granulometría y esqueletos."
+   }
+  },
+  {
+   "id": "cv-geometry",
+   "title": "Multiple-View Geometry",
+   "description": "How vision measures the 3D world with cameras, built from first principles: the full camera matrix P = K [R | t] with radial lens distortion and its iterative inverse, calibration by DLT resection with Hartley normalisation and the decomposition of P into K, R and the camera centre, robust homographies with adaptive RANSAC and panorama stitching with feathering, epipolar geometry with the normalised eight-point algorithm and the essential matrix, and triangulation, depth uncertainty and dense stereo with scanline dynamic programming and left-right checks.",
+   "difficulty": "advanced",
+   "topics": [
+    "Camera Matrices and Lens Distortion",
+    "Camera Calibration by DLT",
+    "Homographies, RANSAC and Image Stitching",
+    "Epipolar Geometry and the Eight-Point Algorithm",
+    "Triangulation and Dense Stereo"
+   ],
+   "es": {
+    "title": "Geometría de múltiples vistas",
+    "description": "Cómo la visión mide el mundo 3D con cámaras, construido desde los primeros principios: la matriz de cámara completa P = K [R | t] con distorsión radial de la lente y su inversa iterativa, la calibración por resección DLT con normalización de Hartley y la descomposición de P en K, R y el centro de la cámara, homografías robustas con RANSAC adaptativo y unión de panoramas con fundido gradual, la geometría epipolar con el algoritmo normalizado de ocho puntos y la matriz esencial, y la triangulación, la incertidumbre de profundidad y el estéreo denso con programación dinámica por líneas y verificación izquierda-derecha."
+   }
+  },
+  {
+   "id": "cv-motion-tracking",
+   "title": "Motion and Tracking",
+   "description": "How vision follows things through time, built from scratch on generated video: the aperture problem and pyramidal Lucas-Kanade optical flow, background models from frame differencing to per-pixel Gaussian mixtures, Kalman filters that smooth, predict through occlusion and gate outliers, multi-object tracking with the Hungarian algorithm and CLEAR-MOT metrics, and appearance tracking with normalised cross-correlation templates and mean-shift on colour histograms.",
+   "difficulty": "advanced",
+   "topics": [
+    "Optical Flow and Image Pyramids",
+    "Background Modelling",
+    "Kalman Filter Tracking",
+    "Multi-Object Tracking and Assignment",
+    "Template Matching and Mean-Shift"
+   ],
+   "es": {
+    "title": "Movimiento y seguimiento",
+    "description": "Cómo la visión sigue cosas a lo largo del tiempo, construido desde cero sobre video generado: el problema de la apertura y el flujo óptico de Lucas-Kanade piramidal, modelos de fondo desde la diferencia de cuadros hasta mezclas de gaussianas por píxel, filtros de Kalman que suavizan, predicen durante las oclusiones y descartan valores atípicos, seguimiento de múltiples objetos con el algoritmo húngaro y las métricas CLEAR-MOT, y seguimiento por apariencia con plantillas de correlación cruzada normalizada y mean-shift sobre histogramas de color."
+   }
+  },
+  {
+   "id": "cv-detection-segmentation",
+   "title": "Detection, Segmentation and Honest Evaluation",
+   "description": "What sits around a modern detector or segmenter and decides whether its numbers mean anything: anchor matching, box-delta targets and anchor-free centre heatmaps with offsets, greedy and soft non-maximum suppression, VOC and COCO-style average precision across IoU thresholds, semantic versus instance versus panoptic segmentation and panoptic quality, union-find labelling, distance transforms and marker-based watershed, and the evaluation pitfalls of duplicate leakage, background shortcuts and small test sets, ending with a capstone inspection pipeline.",
+   "difficulty": "advanced",
+   "topics": [
+    "Anchors and Anchor-Free Detection",
+    "NMS Variants and COCO-Style mAP",
+    "Semantic, Instance and Panoptic Segmentation",
+    "Connected Components and Watershed",
+    "Dataset Bias and Evaluation Pitfalls"
+   ],
+   "es": {
+    "title": "Detección, segmentación y evaluación honesta",
+    "description": "Lo que rodea a un detector o segmentador moderno y decide si sus números significan algo: emparejamiento de anclas, objetivos de desplazamiento de cajas y mapas de calor de centros sin anclas con desplazamientos, supresión de no máximos codiciosa y suave, precisión promedio al estilo VOC y COCO con varios umbrales de IoU, segmentación semántica frente a de instancias frente a panóptica y la calidad panóptica, etiquetado con union-find, transformadas de distancia y watershed con marcadores, y las trampas de evaluación de la filtración por duplicados, los atajos por el fondo y los conjuntos de prueba pequeños, para terminar con un pipeline de inspección integrador."
    }
   },
   {

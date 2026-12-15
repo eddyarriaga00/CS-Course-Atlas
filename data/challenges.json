@@ -76147,6 +76147,86 @@
      "3"
     ]
    ]
+  },
+  {
+   "id": "cv-rgb-hue",
+   "lang": "js",
+   "title": {
+    "en": "Hue from RGB",
+    "es": "El tono a partir de RGB"
+   },
+   "prompt": {
+    "en": "Write `hue(r, g, b)` that returns the HSV hue in degrees, rounded to 1 decimal. With `max` and `min` of the three channels and `d = max - min`: if `d === 0` return 0; if `max` is `r`, `h = 60 * (((g - b) / d) mod 6)`; if `max` is `g`, `h = 60 * ((b - r) / d + 2)`; otherwise `h = 60 * ((r - g) / d + 4)`. Make sure the result is in [0, 360).",
+    "es": "Escribe `hue(r, g, b)` que devuelva el tono HSV en grados, redondeado a 1 decimal. Con `max` y `min` de los tres canales y `d = max - min`: si `d === 0` devuelve 0; si `max` es `r`, `h = 60 * (((g - b) / d) mod 6)`; si `max` es `g`, `h = 60 * ((b - r) / d + 2)`; si no, `h = 60 * ((r - g) / d + 4)`. Asegúrate de que el resultado esté en [0, 360)."
+   },
+   "starter": "function hue(r, g, b) {\n  // TODO: handle all three cases and negative angles\n  const max = Math.max(r, g, b), min = Math.min(r, g, b);\n  return Math.round(60 * ((g - b) / (max - min)) * 10) / 10;\n}\n",
+   "solution": "function hue(r, g, b) {\n  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;\n  if (d === 0) return 0;\n  let h;\n  if (max === r) h = 60 * ((((g - b) / d) % 6 + 6) % 6);\n  else if (max === g) h = 60 * ((b - r) / d + 2);\n  else h = 60 * ((r - g) / d + 4);\n  return Math.round(h * 10) / 10 % 360;\n}\n",
+   "hint": {
+    "en": "JavaScript's `%` keeps the sign of the left operand, so use `((x % 6) + 6) % 6` for the red case; grey pixels (d = 0) have no meaningful hue.",
+    "es": "El `%` de JavaScript conserva el signo del operando izquierdo, así que usa `((x % 6) + 6) % 6` en el caso del rojo; los píxeles grises (d = 0) no tienen un tono con sentido."
+   },
+   "tests": [
+    [
+     "hue(255, 0, 0)",
+     "0"
+    ],
+    [
+     "hue(0, 255, 0)",
+     "120"
+    ],
+    [
+     "hue(0, 0, 255)",
+     "240"
+    ],
+    [
+     "hue(210, 40, 35)",
+     "1.7"
+    ],
+    [
+     "hue(200, 30, 120)",
+     "328.2"
+    ],
+    [
+     "hue(90, 90, 90)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cv-equalise-lut",
+   "lang": "js",
+   "title": {
+    "en": "Histogram equalisation table",
+    "es": "Tabla de ecualización del histograma"
+   },
+   "prompt": {
+    "en": "Write `equaliseLut(hist)` where `hist[v]` counts the pixels with grey level `v` (any number of levels `L`). Build the cumulative histogram `cdf`, let `cdfMin` be its first non-zero value and `N` the total number of pixels, and return the lookup table `lut[v] = Math.round((cdf[v] - cdfMin) / (N - cdfMin) * (L - 1))`, clamped below at 0. If all pixels share one level, return all zeros.",
+    "es": "Escribe `equaliseLut(hist)` donde `hist[v]` cuenta los píxeles con nivel de gris `v` (con cualquier cantidad de niveles `L`). Arma el histograma acumulado `cdf`, sea `cdfMin` su primer valor distinto de cero y `N` la cantidad total de píxeles, y devuelve la tabla `lut[v] = Math.round((cdf[v] - cdfMin) / (N - cdfMin) * (L - 1))`, con mínimo 0. Si todos los píxeles tienen el mismo nivel, devuelve todo ceros."
+   },
+   "starter": "function equaliseLut(hist) {\n  // TODO: identity mapping, nothing is stretched\n  return hist.map((_, v) => v);\n}\n",
+   "solution": "function equaliseLut(hist) {\n  const L = hist.length, N = hist.reduce((a, b) => a + b, 0);\n  let run = 0; const cdf = hist.map((h) => (run += h));\n  const cdfMin = cdf.find((c) => c > 0);\n  if (N === cdfMin) return hist.map(() => 0);\n  return cdf.map((c) => Math.max(0, Math.round((c - cdfMin) / (N - cdfMin) * (L - 1))));\n}\n",
+   "hint": {
+    "en": "Equalisation maps each level to its rank: the fraction of pixels at or below it, stretched to the full range. Levels below the first used one go negative before clamping.",
+    "es": "La ecualización lleva cada nivel a su rango: la fracción de píxeles en ese nivel o por debajo, estirada a todo el rango. Los niveles por debajo del primero usado dan negativo antes de recortar."
+   },
+   "tests": [
+    [
+     "equaliseLut([0, 0, 4, 4, 0, 0, 0, 0])",
+     "[0,0,0,7,7,7,7,7]"
+    ],
+    [
+     "equaliseLut([2, 2, 2, 2])",
+     "[0,1,2,3]"
+    ],
+    [
+     "equaliseLut([0, 5, 0, 0])",
+     "[0,0,0,0]"
+    ],
+    [
+     "equaliseLut([1, 0, 0, 1, 2, 0, 0, 4])",
+     "[0,0,0,1,3,3,3,7]"
+    ]
+   ]
   }
  ],
  "cv-features": [
@@ -76303,6 +76383,82 @@
     [
      "ransacIterations(0.99, 1, 4)",
      "1"
+    ]
+   ]
+  },
+  {
+   "id": "cv-shi-tomasi",
+   "lang": "js",
+   "title": {
+    "en": "Shi-Tomasi score",
+    "es": "Puntuación de Shi-Tomasi"
+   },
+   "prompt": {
+    "en": "Write `minEigen(sxx, sxy, syy)` that returns the smaller eigenvalue of the structure tensor `[[sxx, sxy], [sxy, syy]]`, `(sxx + syy) / 2 - sqrt(((sxx - syy) / 2)^2 + sxy^2)`, rounded to 2 decimals.",
+    "es": "Escribe `minEigen(sxx, sxy, syy)` que devuelva el valor propio menor del tensor de estructura `[[sxx, sxy], [sxy, syy]]`, `(sxx + syy) / 2 - raiz(((sxx - syy) / 2)^2 + sxy^2)`, redondeado a 2 decimales."
+   },
+   "starter": "function minEigen(sxx, sxy, syy) {\n  // TODO: the smaller diagonal entry ignores sxy\n  return Math.min(sxx, syy);\n}\n",
+   "solution": "function minEigen(sxx, sxy, syy) {\n  const m = (sxx + syy) / 2, r = Math.sqrt(((sxx - syy) / 2) ** 2 + sxy * sxy);\n  return Math.round((m - r) * 100) / 100 + 0;\n}\n",
+   "hint": {
+    "en": "For a symmetric 2x2 matrix the eigenvalues are mean of the diagonal plus or minus the radius `sqrt(((a - c) / 2)^2 + b^2)`.",
+    "es": "Para una matriz simétrica de 2x2, los valores propios son la media de la diagonal más o menos el radio `raiz(((a - c) / 2)^2 + b^2)`."
+   },
+   "tests": [
+    [
+     "minEigen(100, 0, 40)",
+     "40"
+    ],
+    [
+     "minEigen(50, 50, 50)",
+     "0"
+    ],
+    [
+     "minEigen(2600, 0, 1230)",
+     "1230"
+    ],
+    [
+     "minEigen(30, 10, 20)",
+     "13.82"
+    ],
+    [
+     "minEigen(5, -3, 5)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "cv-ratio-matches",
+   "lang": "js",
+   "title": {
+    "en": "Matching with the ratio test",
+    "es": "Emparejar con la prueba de razón"
+   },
+   "prompt": {
+    "en": "Write `ratioMatches(dists, ratio)` where `dists[i][j]` is the descriptor distance from query `i` to candidate `j` (at least two candidates). For each query find the best and second-best distances; keep the match `[i, j]` only if `best < ratio * second`. Return the kept matches in query order (ties for best: lowest `j`).",
+    "es": "Escribe `ratioMatches(dists, ratio)` donde `dists[i][j]` es la distancia entre el descriptor de la consulta `i` y el candidato `j` (al menos dos candidatos). Para cada consulta encuentra la mejor y la segunda mejor distancia; conserva la correspondencia `[i, j]` solo si `mejor < ratio * segunda`. Devuelve las correspondencias conservadas en orden de consulta (empates en la mejor: el `j` más bajo)."
+   },
+   "starter": "function ratioMatches(dists, ratio) {\n  // TODO: keeps every nearest neighbour, even ambiguous ones\n  return dists.map((row, i) => [i, row.indexOf(Math.min(...row))]);\n}\n",
+   "solution": "function ratioMatches(dists, ratio) {\n  const out = [];\n  dists.forEach((row, i) => {\n    let b = 0;\n    row.forEach((d, j) => { if (d < row[b]) b = j; });\n    let s = Infinity;\n    row.forEach((d, j) => { if (j !== b && d < s) s = d; });\n    if (row[b] < ratio * s) out.push([i, b]);\n  });\n  return out;\n}\n",
+   "hint": {
+    "en": "The ratio test rejects ambiguous matches: when the second-best candidate is almost as close, the best one is probably a repeated texture, not the true match.",
+    "es": "La prueba de razón rechaza las correspondencias ambiguas: cuando el segundo mejor candidato está casi igual de cerca, el mejor probablemente es una textura repetida y no la correspondencia real."
+   },
+   "tests": [
+    [
+     "ratioMatches([[20, 22, 40]], 0.8)",
+     "[]"
+    ],
+    [
+     "ratioMatches([[10, 30, 40]], 0.8)",
+     "[[0,0]]"
+    ],
+    [
+     "ratioMatches([[50, 12, 40], [5, 5, 9], [33, 60, 18]], 0.8)",
+     "[[0,1],[2,2]]"
+    ],
+    [
+     "ratioMatches([[1, 2], [8, 2]], 0.6)",
+     "[[0,0],[1,1]]"
     ]
    ]
   }
@@ -76463,6 +76619,82 @@
      "1"
     ]
    ]
+  },
+  {
+   "id": "cv-receptive-field",
+   "lang": "js",
+   "title": {
+    "en": "Receptive field of a stack",
+    "es": "Campo receptivo de una pila de capas"
+   },
+   "prompt": {
+    "en": "Write `receptiveField(layers)` for a list of `[kernel, stride]` pairs applied in order (convolutions and pooling alike). Start with `rf = 1` and `jump = 1`; for each layer, `rf += (kernel - 1) * jump`, then `jump *= stride`. Return `rf`.",
+    "es": "Escribe `receptiveField(layers)` para una lista de pares `[kernel, stride]` aplicados en orden (convoluciones y pooling por igual). Empieza con `rf = 1` y `jump = 1`; para cada capa, `rf += (kernel - 1) * jump` y luego `jump *= stride`. Devuelve `rf`."
+   },
+   "starter": "function receptiveField(layers) {\n  // TODO: ignores strides, so it undercounts after pooling\n  return layers.reduce((rf, [k]) => rf + k - 1, 1);\n}\n",
+   "solution": "function receptiveField(layers) {\n  let rf = 1, jump = 1;\n  for (const [k, s] of layers) { rf += (k - 1) * jump; jump *= s; }\n  return rf;\n}\n",
+   "hint": {
+    "en": "`jump` is the distance in input pixels between neighbouring units of the current layer; every stride multiplies it, and every later kernel widens the field by `(k - 1) * jump`.",
+    "es": "`jump` es la distancia, en píxeles de entrada, entre unidades vecinas de la capa actual; cada paso la multiplica, y cada kernel posterior ensancha el campo en `(k - 1) * jump`."
+   },
+   "tests": [
+    [
+     "receptiveField([[3, 1], [3, 1], [3, 1]])",
+     "7"
+    ],
+    [
+     "receptiveField([[3, 1], [2, 2], [3, 1]])",
+     "8"
+    ],
+    [
+     "receptiveField([[7, 2], [3, 2], [3, 1], [3, 1]])",
+     "27"
+    ],
+    [
+     "receptiveField([])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "cv-dice",
+   "lang": "js",
+   "title": {
+    "en": "Dice coefficient of two masks",
+    "es": "Coeficiente de Dice de dos máscaras"
+   },
+   "prompt": {
+    "en": "Write `dice(a, b)` for two equal-length arrays of 0/1 mask values: `2 |A and B| / (|A| + |B|)`, rounded to 4 decimals. If both masks are empty, return 1.",
+    "es": "Escribe `dice(a, b)` para dos arreglos del mismo largo con valores de máscara 0/1: `2 |A y B| / (|A| + |B|)`, redondeado a 4 decimales. Si ambas máscaras están vacías, devuelve 1."
+   },
+   "starter": "function dice(a, b) {\n  // TODO: this is IoU, not Dice\n  let inter = 0, uni = 0;\n  for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) inter++; if (a[i] || b[i]) uni++; }\n  return uni ? Math.round(inter / uni * 10000) / 10000 : 1;\n}\n",
+   "solution": "function dice(a, b) {\n  let inter = 0, na = 0, nb = 0;\n  for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) inter++; na += a[i] ? 1 : 0; nb += b[i] ? 1 : 0; }\n  return na + nb ? Math.round(2 * inter / (na + nb) * 10000) / 10000 : 1;\n}\n",
+   "hint": {
+    "en": "Dice equals the F1 score of the pixels and is always at least as large as IoU: Dice = 2 IoU / (1 + IoU). Medical segmentation papers usually report it.",
+    "es": "Dice es igual a la puntuación F1 de los píxeles y siempre es al menos tan grande como la IoU: Dice = 2 IoU / (1 + IoU). Los artículos de segmentación médica suelen reportarlo."
+   },
+   "tests": [
+    [
+     "dice([1, 1, 0, 0], [1, 1, 0, 0])",
+     "1"
+    ],
+    [
+     "dice([1, 1, 0, 0], [0, 0, 1, 1])",
+     "0"
+    ],
+    [
+     "dice([1, 1, 1, 0], [0, 1, 1, 1])",
+     "0.6667"
+    ],
+    [
+     "dice([0, 0, 0], [0, 0, 0])",
+     "1"
+    ],
+    [
+     "dice([1, 0, 0, 0, 1], [1, 1, 0, 0, 0])",
+     "0.5"
+    ]
+   ]
   }
  ],
  "cv-applied": [
@@ -76607,6 +76839,1010 @@
     [
      "matchTracks([[0,0,10,10],[1,0,10,10]], [[0,0,10,10]], 0.3)",
      "[0,-1]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-pck",
+   "lang": "js",
+   "title": {
+    "en": "Percentage of correct keypoints",
+    "es": "Porcentaje de puntos clave correctos"
+   },
+   "prompt": {
+    "en": "Write `pck(pred, truth, size, alpha)` for two equal-length arrays of `[x, y]` keypoints, an object size in pixels and a fraction `alpha`. A keypoint is correct if its Euclidean distance to the truth is at most `alpha * size`. Return the fraction of correct keypoints rounded to 3 decimals.",
+    "es": "Escribe `pck(pred, truth, size, alpha)` para dos arreglos del mismo largo con puntos clave `[x, y]`, un tamaño de objeto en píxeles y una fracción `alpha`. Un punto clave es correcto si su distancia euclidiana a la referencia es como mucho `alpha * size`. Devuelve la fracción de puntos correctos redondeada a 3 decimales."
+   },
+   "starter": "function pck(pred, truth, size, alpha) {\n  // TODO: the threshold must scale with the object size\n  const ok = pred.filter((p, i) => Math.abs(p[0] - truth[i][0]) + Math.abs(p[1] - truth[i][1]) <= alpha).length;\n  return Math.round(ok / pred.length * 1000) / 1000;\n}\n",
+   "solution": "function pck(pred, truth, size, alpha) {\n  const t = alpha * size;\n  const ok = pred.filter((p, i) => Math.sqrt((p[0] - truth[i][0]) ** 2 + (p[1] - truth[i][1]) ** 2) <= t).length;\n  return Math.round(ok / pred.length * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Compute the threshold once, `alpha * size`, then count the keypoints whose straight-line distance is within it.",
+    "es": "Calcula el umbral una vez, `alpha * size`, y cuenta los puntos clave cuya distancia en línea recta queda dentro."
+   },
+   "tests": [
+    [
+     "pck([[10, 10], [20, 20]], [[10, 10], [20, 20]], 100, 0.1)",
+     "1"
+    ],
+    [
+     "pck([[13, 14], [20, 30]], [[10, 10], [20, 20]], 50, 0.1)",
+     "0.5"
+    ],
+    [
+     "pck([[13, 14], [20, 30]], [[10, 10], [20, 20]], 200, 0.05)",
+     "1"
+    ],
+    [
+     "pck([[0, 0], [9, 0], [0, 12]], [[0, 0], [0, 0], [0, 0]], 100, 0.1)",
+     "0.667"
+    ]
+   ]
+  },
+  {
+   "id": "cv-plane-3pts",
+   "lang": "js",
+   "title": {
+    "en": "A plane through three points",
+    "es": "Un plano por tres puntos"
+   },
+   "prompt": {
+    "en": "Write `planeFrom3(a, b, c)` for three 3D points. The normal is `n = (b - a) x (c - a)` scaled to unit length, and `d = -n . a`, so points on the plane satisfy `n . p + d = 0`. Flip the sign of both `n` and `d` if needed so that the largest-magnitude component of `n` is positive. Return `[nx, ny, nz, d]` rounded to 3 decimals, or `null` if the points are collinear (cross product length below `1e-9`).",
+    "es": "Escribe `planeFrom3(a, b, c)` para tres puntos 3D. La normal es `n = (b - a) x (c - a)` escalada a longitud 1, y `d = -n . a`, así que los puntos del plano cumplen `n . p + d = 0`. Cambia el signo de `n` y de `d` si hace falta para que la componente de `n` de mayor magnitud sea positiva. Devuelve `[nx, ny, nz, d]` redondeado a 3 decimales, o `null` si los puntos son colineales (longitud del producto cruz menor que `1e-9`)."
+   },
+   "starter": "function planeFrom3(a, b, c) {\n  // TODO: the normal must be perpendicular to both edges\n  return [0, 0, 1, -a[2]];\n}\n",
+   "solution": "function planeFrom3(a, b, c) {\n  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];\n  let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];\n  const len = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);\n  if (len < 1e-9) return null;\n  n = n.map((x) => x / len);\n  let big = 0; for (let k = 1; k < 3; k++) if (Math.abs(n[k]) > Math.abs(n[big])) big = k;\n  if (n[big] < 0) n = n.map((x) => -x);\n  const d = -(n[0] * a[0] + n[1] * a[1] + n[2] * a[2]);\n  return [...n, d].map((x) => Math.round(x * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Two edge vectors from `a` span the plane; their cross product is perpendicular to both. Normalise, fix the sign, then plug `a` in to get `d`.",
+    "es": "Dos vectores de arista desde `a` generan el plano; su producto cruz es perpendicular a ambos. Normaliza, fija el signo y luego reemplaza `a` para obtener `d`."
+   },
+   "tests": [
+    [
+     "planeFrom3([0, 0, 0], [1, 0, 0], [0, 1, 0])",
+     "[0,0,1,0]"
+    ],
+    [
+     "planeFrom3([0, 0, 2], [0, 1, 2], [1, 0, 2])",
+     "[0,0,1,-2]"
+    ],
+    [
+     "planeFrom3([1, 0, 0], [0, 1, 0], [0, 0, 1])",
+     "[0.577,0.577,0.577,-0.577]"
+    ],
+    [
+     "planeFrom3([0, 0, 0], [1, 1, 1], [2, 2, 2])",
+     "null"
+    ],
+    [
+     "planeFrom3([0, 3, 0], [1, 3, 0], [0, 3, 1])",
+     "[0,1,0,-3]"
+    ]
+   ]
+  }
+ ],
+ "cv-filtering-edges": [
+  {
+   "id": "cv-correlate-1d",
+   "lang": "js",
+   "title": {
+    "en": "Correlation versus convolution",
+    "es": "Correlación frente a convolución"
+   },
+   "prompt": {
+    "en": "Write `filter1d(signal, kernel, flip)` for an odd-length `kernel`. Output `i` is the sum over `j` of `kernel[j] * signal[i + j - r]` with `r = (kernel.length - 1) / 2` (correlation). When `flip` is true, reverse the kernel first (convolution). Values outside the signal count as 0. Return an array the same length as `signal`.",
+    "es": "Escribe `filter1d(signal, kernel, flip)` para un `kernel` de longitud impar. La salida `i` es la suma sobre `j` de `kernel[j] * signal[i + j - r]` con `r = (kernel.length - 1) / 2` (correlación). Cuando `flip` es verdadero, invierte primero el kernel (convolución). Los valores fuera de la señal cuentan como 0. Devuelve un arreglo del mismo largo que `signal`."
+   },
+   "starter": "function filter1d(signal, kernel, flip) {\n  // TODO: slide the kernel; this just copies the signal\n  return signal.slice();\n}\n",
+   "solution": "function filter1d(signal, kernel, flip) {\n  const k = flip ? kernel.slice().reverse() : kernel;\n  const r = (k.length - 1) / 2;\n  return signal.map((_, i) => {\n    let s = 0;\n    for (let j = 0; j < k.length; j++) {\n      const idx = i + j - r;\n      if (idx >= 0 && idx < signal.length) s += k[j] * signal[idx];\n    }\n    return s;\n  });\n}\n",
+   "hint": {
+    "en": "Two loops: over output positions and over kernel taps. Reverse a copy of the kernel when `flip` is set, and skip indices outside the signal.",
+    "es": "Dos ciclos: sobre las posiciones de salida y sobre los coeficientes del kernel. Invierte una copia del kernel cuando `flip` está activo y omite los índices fuera de la señal."
+   },
+   "tests": [
+    [
+     "filter1d([0, 0, 0, 1, 0, 0, 0], [1, 2, 3], false)",
+     "[0,0,3,2,1,0,0]"
+    ],
+    [
+     "filter1d([0, 0, 0, 1, 0, 0, 0], [1, 2, 3], true)",
+     "[0,0,1,2,3,0,0]"
+    ],
+    [
+     "filter1d([4, 4, 4, 4], [1, 2, 1], false)",
+     "[12,16,16,12]"
+    ],
+    [
+     "filter1d([1, 2, 3, 4, 5], [-1, 0, 1], false)",
+     "[2,2,2,2,-4]"
+    ],
+    [
+     "filter1d([5], [1, 1, 1], true)",
+     "[5]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-median-3x3",
+   "lang": "js",
+   "title": {
+    "en": "3x3 median filter",
+    "es": "Filtro de mediana de 3x3"
+   },
+   "prompt": {
+    "en": "Write `median3x3(img)` for a 2D array of numbers (rows of equal length). Each output pixel is the median of the 9 values in its 3x3 neighbourhood, where coordinates outside the image are clamped to the nearest edge. Return a new 2D array.",
+    "es": "Escribe `median3x3(img)` para un arreglo 2D de números (filas del mismo largo). Cada píxel de salida es la mediana de los 9 valores de su vecindad de 3x3, donde las coordenadas fuera de la imagen se ajustan al borde más cercano. Devuelve un arreglo 2D nuevo."
+   },
+   "starter": "function median3x3(img) {\n  // TODO: this is a 3x3 mean, not a median\n  const H = img.length, W = img[0].length, c = (v, n) => Math.min(n - 1, Math.max(0, v));\n  return img.map((row, y) => row.map((_, x) => {\n    let s = 0;\n    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) s += img[c(y + j, H)][c(x + i, W)];\n    return s / 9;\n  }));\n}\n",
+   "solution": "function median3x3(img) {\n  const H = img.length, W = img[0].length, c = (v, n) => Math.min(n - 1, Math.max(0, v));\n  return img.map((row, y) => row.map((_, x) => {\n    const win = [];\n    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) win.push(img[c(y + j, H)][c(x + i, W)]);\n    win.sort((a, b) => a - b);\n    return win[4];\n  }));\n}\n",
+   "hint": {
+    "en": "Collect the nine clamped neighbours, sort them numerically with `(a, b) => a - b` and take the middle one, index 4.",
+    "es": "Junta los nueve vecinos ajustados al borde, ordénalos numéricamente con `(a, b) => a - b` y toma el del medio, el índice 4."
+   },
+   "tests": [
+    [
+     "median3x3([[10, 10, 10], [10, 255, 10], [10, 10, 10]])",
+     "[[10,10,10],[10,10,10],[10,10,10]]"
+    ],
+    [
+     "median3x3([[0, 0, 9, 9], [0, 0, 9, 9], [0, 0, 9, 9]])",
+     "[[0,0,9,9],[0,0,9,9],[0,0,9,9]]"
+    ],
+    [
+     "median3x3([[1, 2], [3, 4]])",
+     "[[2,2],[3,3]]"
+    ],
+    [
+     "median3x3([[5]])",
+     "[[5]]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-gauss-kernel",
+   "lang": "js",
+   "title": {
+    "en": "A sampled Gaussian kernel",
+    "es": "Un kernel gaussiano muestreado"
+   },
+   "prompt": {
+    "en": "Write `gaussKernel(sigma)` that returns the 1D kernel with radius `r = Math.ceil(3 * sigma)`: the values `exp(-i^2 / (2 sigma^2))` for `i = -r..r`, divided by their sum so they add up to 1, each rounded to 4 decimals.",
+    "es": "Escribe `gaussKernel(sigma)` que devuelva el kernel 1D con radio `r = Math.ceil(3 * sigma)`: los valores `exp(-i^2 / (2 sigma^2))` para `i = -r..r`, divididos entre su suma para que sumen 1, cada uno redondeado a 4 decimales."
+   },
+   "starter": "function gaussKernel(sigma) {\n  const r = Math.ceil(3 * sigma), k = [];\n  for (let i = -r; i <= r; i++) k.push(Math.exp(-i * i / (2 * sigma * sigma)));\n  return k; // TODO: normalise and round\n}\n",
+   "solution": "function gaussKernel(sigma) {\n  const r = Math.ceil(3 * sigma), k = [];\n  for (let i = -r; i <= r; i++) k.push(Math.exp(-i * i / (2 * sigma * sigma)));\n  const s = k.reduce((a, b) => a + b, 0);\n  return k.map((v) => Math.round(v / s * 10000) / 10000);\n}\n",
+   "hint": {
+    "en": "Sum the raw values first, divide each by the sum, then round with `Math.round(v * 10000) / 10000`.",
+    "es": "Primero suma los valores crudos, divide cada uno entre la suma y luego redondea con `Math.round(v * 10000) / 10000`."
+   },
+   "tests": [
+    [
+     "gaussKernel(0.5)",
+     "[0.0003,0.1065,0.7866,0.1065,0.0003]"
+    ],
+    [
+     "gaussKernel(1).length",
+     "7"
+    ],
+    [
+     "gaussKernel(1)[3]",
+     "0.3991"
+    ],
+    [
+     "gaussKernel(2).length",
+     "13"
+    ],
+    [
+     "Math.round(gaussKernel(1.5).reduce((a, b) => a + b, 0) * 1000) / 1000",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "cv-hough-peak",
+   "lang": "js",
+   "title": {
+    "en": "The strongest Hough line",
+    "es": "La recta de Hough más fuerte"
+   },
+   "prompt": {
+    "en": "Write `houghPeak(points)` for an array of `[x, y]` edge pixels. For each integer `theta` from 0 to 179 degrees, each point votes for the cell `rho = Math.round(x cos(theta) + y sin(theta))` and adds its rounding error `|exact - rho|` to that cell. Return `[theta, rho, votes]` of the cell with the most votes. Rounding makes neighbouring angles tie, so break ties by the smallest total rounding error (compare it after `Math.round(err * 1e6)`), then the smallest `theta`, then the smallest `rho`.",
+    "es": "Escribe `houghPeak(points)` para un arreglo de píxeles de borde `[x, y]`. Para cada `theta` entero de 0 a 179 grados, cada punto vota por la celda `rho = Math.round(x cos(theta) + y sin(theta))` y suma a esa celda su error de redondeo `|exacto - rho|`. Devuelve `[theta, rho, votos]` de la celda con más votos. El redondeo hace que ángulos vecinos empaten, así que desempata por el menor error de redondeo total (compáralo después de `Math.round(err * 1e6)`), luego por el `theta` más pequeño y luego por el `rho` más pequeño."
+   },
+   "starter": "function houghPeak(points) {\n  // TODO: vote over all angles; this only tries theta = 0\n  const votes = {};\n  for (const [x] of points) votes[x] = (votes[x] || 0) + 1;\n  let best = [0, 0, 0];\n  for (const r in votes) if (votes[r] > best[2]) best = [0, +r, votes[r]];\n  return best;\n}\n",
+   "solution": "function houghPeak(points) {\n  let best = null;\n  for (let t = 0; t < 180; t++) {\n    const a = t * Math.PI / 180, cells = new Map();\n    for (const [x, y] of points) {\n      const exact = x * Math.cos(a) + y * Math.sin(a), r = Math.round(exact);\n      const c = cells.get(r) || { v: 0, e: 0 };\n      c.v++; c.e += Math.abs(exact - r); cells.set(r, c);\n    }\n    for (const [r, c] of cells) {\n      const e = Math.round(c.e * 1e6);\n      if (!best || c.v > best.v || (c.v === best.v && (e < best.e || (e === best.e && (t < best.t || (t === best.t && r < best.r)))))) best = { t, r, v: c.v, e };\n    }\n  }\n  return [best.t, best.r, best.v];\n}\n",
+   "hint": {
+    "en": "Keep a Map per theta from rho to { votes, error }. A cell beats the best so far with more votes, or equal votes and a smaller rounded error, then smaller theta and rho.",
+    "es": "Guarda para cada theta un Map de rho a { votos, error }. Una celda supera a la mejor hasta ahora si tiene más votos, o los mismos votos y menor error redondeado, y después menor theta y rho."
+   },
+   "tests": [
+    [
+     "houghPeak([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((x) => [x, 5]))",
+     "[90,5,12]"
+    ],
+    [
+     "houghPeak([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((y) => [4, y]))",
+     "[0,4,10]"
+    ],
+    [
+     "houghPeak([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => [t, t]))",
+     "[135,0,11]"
+    ],
+    [
+     "houghPeak([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => [t, 10 - t]))",
+     "[45,7,11]"
+    ],
+    [
+     "houghPeak([[0, 5], [1, 5], [2, 5], [3, 5], [7, 1]])",
+     "[90,5,4]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-nms-direction",
+   "lang": "js",
+   "title": {
+    "en": "Quantising the gradient direction",
+    "es": "Cuantizar la dirección del gradiente"
+   },
+   "prompt": {
+    "en": "Classic Canny compares each pixel with two neighbours along the gradient, rounded to one of four directions. Write `nmsNeighbours(gx, gy)` that computes the angle `a = atan2(gy, gx)` in degrees folded into [0, 180) and returns the offset `[dx, dy]` of the forward neighbour: `[1, 0]` if `a < 22.5` or `a >= 157.5`, `[1, 1]` if `a < 67.5`, `[0, 1]` if `a < 112.5`, otherwise `[-1, 1]`.",
+    "es": "El Canny clásico compara cada píxel con dos vecinos en la dirección del gradiente, redondeada a una de cuatro direcciones. Escribe `nmsNeighbours(gx, gy)` que calcule el ángulo `a = atan2(gy, gx)` en grados llevado a [0, 180) y devuelva el desplazamiento `[dx, dy]` del vecino hacia adelante: `[1, 0]` si `a < 22.5` o `a >= 157.5`, `[1, 1]` si `a < 67.5`, `[0, 1]` si `a < 112.5`, y si no `[-1, 1]`."
+   },
+   "starter": "function nmsNeighbours(gx, gy) {\n  return Math.abs(gx) >= Math.abs(gy) ? [1, 0] : [0, 1];\n}\n",
+   "solution": "function nmsNeighbours(gx, gy) {\n  const a = ((Math.atan2(gy, gx) * 180 / Math.PI) % 180 + 180) % 180;\n  if (a < 22.5 || a >= 157.5) return [1, 0];\n  if (a < 67.5) return [1, 1];\n  if (a < 112.5) return [0, 1];\n  return [-1, 1];\n}\n",
+   "hint": {
+    "en": "Convert radians to degrees, then fold with `((a % 180) + 180) % 180` so that opposite gradients share a direction. The diagonals are the two bins that the starter forgets.",
+    "es": "Convierte radianes a grados y luego pliega con `((a % 180) + 180) % 180` para que gradientes opuestos compartan dirección. Las diagonales son los dos intervalos que olvida el código inicial."
+   },
+   "tests": [
+    [
+     "nmsNeighbours(5, 0)",
+     "[1,0]"
+    ],
+    [
+     "nmsNeighbours(3, 3)",
+     "[1,1]"
+    ],
+    [
+     "nmsNeighbours(0, -4)",
+     "[0,1]"
+    ],
+    [
+     "nmsNeighbours(-2, 2)",
+     "[-1,1]"
+    ],
+    [
+     "nmsNeighbours(-2, -2)",
+     "[1,1]"
+    ],
+    [
+     "nmsNeighbours(-5, 1)",
+     "[1,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-tophat-1d",
+   "lang": "js",
+   "title": {
+    "en": "A 1D white top-hat",
+    "es": "Un top-hat blanco en 1D"
+   },
+   "prompt": {
+    "en": "Write `topHat(signal, r)`: compute the grey erosion (minimum over the window `i - r .. i + r`, indices clamped to the ends), then the dilation of that result (maximum over the same window), which is the opening; return `signal[i] - opening[i]` for every `i`.",
+    "es": "Escribe `topHat(signal, r)`: calcula la erosión en grises (mínimo sobre la ventana `i - r .. i + r`, con índices ajustados a los extremos), luego la dilatación de ese resultado (máximo sobre la misma ventana), que es la apertura; devuelve `signal[i] - apertura[i]` para cada `i`."
+   },
+   "starter": "function topHat(signal, r) {\n  // TODO: subtract the opening, not the minimum\n  const m = Math.min(...signal);\n  return signal.map((v) => v - m);\n}\n",
+   "solution": "function topHat(signal, r) {\n  const n = signal.length, c = (i) => Math.min(n - 1, Math.max(0, i));\n  const win = (src, i, f) => { let v = src[c(i - r)]; for (let k = -r; k <= r; k++) v = f(v, src[c(i + k)]); return v; };\n  const eroded = signal.map((_, i) => win(signal, i, Math.min));\n  const opened = eroded.map((_, i) => win(eroded, i, Math.max));\n  return signal.map((v, i) => v - opened[i]);\n}\n",
+   "hint": {
+    "en": "Write one helper that applies `Math.min` or `Math.max` over a clamped window; erode first, then dilate the eroded signal.",
+    "es": "Escribe una función auxiliar que aplique `Math.min` o `Math.max` sobre una ventana ajustada a los extremos; primero erosiona y luego dilata la señal erosionada."
+   },
+   "tests": [
+    [
+     "topHat([10, 11, 12, 30, 14, 15, 16], 1)",
+     "[0,0,0,16,0,0,1]"
+    ],
+    [
+     "topHat([5, 5, 5, 5], 1)",
+     "[0,0,0,0]"
+    ],
+    [
+     "topHat([0, 9, 9, 9, 0], 1)",
+     "[0,0,0,0,0]"
+    ],
+    [
+     "topHat([0, 9, 9, 0, 0, 0], 1)",
+     "[0,9,9,0,0,0]"
+    ],
+    [
+     "topHat([1, 2, 50, 51, 5, 6, 7, 8], 2)",
+     "[0,0,45,46,0,0,1,2]"
+    ]
+   ]
+  }
+ ],
+ "cv-geometry": [
+  {
+   "id": "cv-project-krt",
+   "lang": "js",
+   "title": {
+    "en": "Project with K, R and t",
+    "es": "Proyectar con K, R y t"
+   },
+   "prompt": {
+    "en": "Write `projectPoint(K, R, t, X)` with 3x3 arrays `K` and `R`, a 3-vector `t` and a 3D world point `X`. Compute the camera point `Xc = R X + t`, then `h = K Xc`, and return the pixel `[h[0] / h[2], h[1] / h[2]]` rounded to 2 decimals.",
+    "es": "Escribe `projectPoint(K, R, t, X)` con arreglos de 3x3 `K` y `R`, un vector `t` de 3 componentes y un punto del mundo `X`. Calcula el punto en la cámara `Xc = R X + t`, luego `h = K Xc`, y devuelve el píxel `[h[0] / h[2], h[1] / h[2]]` redondeado a 2 decimales."
+   },
+   "starter": "function projectPoint(K, R, t, X) {\n  // TODO: this ignores the pose (R and t)\n  const h = K.map((r) => r[0] * X[0] + r[1] * X[1] + r[2] * X[2]);\n  return [h[0] / h[2], h[1] / h[2]].map((v) => Math.round(v * 100) / 100);\n}\n",
+   "solution": "function projectPoint(K, R, t, X) {\n  const Xc = R.map((r, i) => r[0] * X[0] + r[1] * X[1] + r[2] * X[2] + t[i]);\n  const h = K.map((r) => r[0] * Xc[0] + r[1] * Xc[1] + r[2] * Xc[2]);\n  return [h[0] / h[2], h[1] / h[2]].map((v) => Math.round(v * 100) / 100);\n}\n",
+   "hint": {
+    "en": "Two matrix-vector products: first the pose (`R X + t`), then the intrinsics; divide by the third coordinate at the end.",
+    "es": "Dos productos matriz-vector: primero la pose (`R X + t`) y luego los intrínsecos; divide entre la tercera coordenada al final."
+   },
+   "tests": [
+    [
+     "projectPoint([[500, 0, 320], [0, 500, 240], [0, 0, 1]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0, 0, 0], [1, -0.5, 4])",
+     "[445,177.5]"
+    ],
+    [
+     "projectPoint([[500, 0, 320], [0, 500, 240], [0, 0, 1]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0, 0, 2], [1, -0.5, 2])",
+     "[445,177.5]"
+    ],
+    [
+     "projectPoint([[400, 0, 160], [0, 400, 120], [0, 0, 1]], [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], [0, 0, 5], [1, 0.2, 0])",
+     "[160,140]"
+    ],
+    [
+     "projectPoint([[800, 2, 640], [0, 790, 360], [0, 0, 1]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.1, 0, 0], [0.4, 0.3, 3])",
+     "[773.53,439]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-radial-distort",
+   "lang": "js",
+   "title": {
+    "en": "Radial distortion and its inverse",
+    "es": "Distorsión radial y su inversa"
+   },
+   "prompt": {
+    "en": "Write `undistort(xd, yd, k1, k2, iters)` for a distorted point in normalised coordinates. Start with `(x, y) = (xd, yd)` and repeat `iters` times: `r2 = x*x + y*y`, `s = 1 + k1*r2 + k2*r2*r2`, `(x, y) = (xd / s, yd / s)`. Return `[x, y]` rounded to 4 decimals.",
+    "es": "Escribe `undistort(xd, yd, k1, k2, iters)` para un punto distorsionado en coordenadas normalizadas. Empieza con `(x, y) = (xd, yd)` y repite `iters` veces: `r2 = x*x + y*y`, `s = 1 + k1*r2 + k2*r2*r2`, `(x, y) = (xd / s, yd / s)`. Devuelve `[x, y]` redondeado a 4 decimales."
+   },
+   "starter": "function undistort(xd, yd, k1, k2, iters) {\n  // TODO: one step computed from the distorted radius only\n  const r2 = xd * xd + yd * yd, s = 1 + k1 * r2 + k2 * r2 * r2;\n  return [xd * s, yd * s].map((v) => Math.round(v * 10000) / 10000);\n}\n",
+   "solution": "function undistort(xd, yd, k1, k2, iters) {\n  let x = xd, y = yd;\n  for (let i = 0; i < iters; i++) {\n    const r2 = x * x + y * y, s = 1 + k1 * r2 + k2 * r2 * r2;\n    x = xd / s; y = yd / s;\n  }\n  return [x, y].map((v) => Math.round(v * 10000) / 10000);\n}\n",
+   "hint": {
+    "en": "Each step evaluates the distortion factor at the current estimate of the undistorted point and divides the distorted coordinates by it; with `iters = 0` you return the input.",
+    "es": "Cada paso evalúa el factor de distorsión en la estimación actual del punto sin distorsión y divide entre él las coordenadas distorsionadas; con `iters = 0` devuelves la entrada."
+   },
+   "tests": [
+    [
+     "undistort(0.3, 0.1, 0, 0, 5)",
+     "[0.3,0.1]"
+    ],
+    [
+     "undistort(0.5, 0.4, -0.25, 0, 0)",
+     "[0.5,0.4]"
+    ],
+    [
+     "undistort(0.5, 0.4, -0.25, 0, 1)",
+     "[0.5571,0.4457]"
+    ],
+    [
+     "undistort(0.5, 0.4, -0.25, 0, 30)",
+     "[0.58,0.464]"
+    ],
+    [
+     "undistort(0.6, 0, 0.2, 0.05, 30)",
+     "[0.5617,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-hartley-norm",
+   "lang": "js",
+   "title": {
+    "en": "Hartley normalisation",
+    "es": "Normalización de Hartley"
+   },
+   "prompt": {
+    "en": "Write `normalise(points)` for an array of 2D points. Compute the centroid `(cx, cy)`, the mean distance `m` of the points from it, and the scale `s = Math.SQRT2 / m`. Return the transformed points `[s (x - cx), s (y - cy)]`, each coordinate rounded to 4 decimals.",
+    "es": "Escribe `normalise(points)` para un arreglo de puntos 2D. Calcula el centroide `(cx, cy)`, la distancia media `m` de los puntos a él y la escala `s = Math.SQRT2 / m`. Devuelve los puntos transformados `[s (x - cx), s (y - cy)]`, cada coordenada redondeada a 4 decimales."
+   },
+   "starter": "function normalise(points) {\n  // TODO: only centres the points\n  const n = points.length, cx = points.reduce((a, p) => a + p[0], 0) / n, cy = points.reduce((a, p) => a + p[1], 0) / n;\n  return points.map(([x, y]) => [x - cx, y - cy]);\n}\n",
+   "solution": "function normalise(points) {\n  const n = points.length;\n  const cx = points.reduce((a, p) => a + p[0], 0) / n, cy = points.reduce((a, p) => a + p[1], 0) / n;\n  const m = points.reduce((a, [x, y]) => a + Math.sqrt((x - cx) ** 2 + (y - cy) ** 2), 0) / n;\n  const s = Math.SQRT2 / m;\n  return points.map(([x, y]) => [s * (x - cx), s * (y - cy)].map((v) => Math.round(v * 10000) / 10000 + 0));\n}\n",
+   "hint": {
+    "en": "Three passes: centroid, mean distance, then transform. Adding `+ 0` after rounding turns `-0` into `0`.",
+    "es": "Tres pasadas: centroide, distancia media y luego la transformación. Sumar `+ 0` después de redondear convierte `-0` en `0`."
+   },
+   "tests": [
+    [
+     "normalise([[0, 0], [2, 0], [2, 2], [0, 2]])",
+     "[[-1,-1],[1,-1],[1,1],[-1,1]]"
+    ],
+    [
+     "normalise([[100, 200], [300, 200]])",
+     "[[-1.4142,0],[1.4142,0]]"
+    ],
+    [
+     "normalise([[640, 480], [0, 0], [640, 0], [0, 480]])",
+     "[[1.1314,0.8485],[-1.1314,-0.8485],[1.1314,-0.8485],[-1.1314,0.8485]]"
+    ],
+    [
+     "normalise([[10, 10], [10, 14], [13, 10]]).length",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cv-epipolar-line",
+   "lang": "js",
+   "title": {
+    "en": "Distance to the epipolar line",
+    "es": "Distancia a la línea epipolar"
+   },
+   "prompt": {
+    "en": "Write `epiDistance(F, x1, x2)` where `F` is 3x3 and `x1`, `x2` are pixels `[u, v]`. The epipolar line of `x1` in image 2 is `l = F [u1, v1, 1]`. Return the distance from `x2` to it, `|l0 u2 + l1 v2 + l2| / sqrt(l0^2 + l1^2)`, rounded to 3 decimals.",
+    "es": "Escribe `epiDistance(F, x1, x2)` donde `F` es de 3x3 y `x1`, `x2` son píxeles `[u, v]`. La línea epipolar de `x1` en la imagen 2 es `l = F [u1, v1, 1]`. Devuelve la distancia de `x2` a ella, `|l0 u2 + l1 v2 + l2| / sqrt(l0^2 + l1^2)`, redondeada a 3 decimales."
+   },
+   "starter": "function epiDistance(F, x1, x2) {\n  // TODO: this is the algebraic error, not a distance in pixels\n  const l = F.map((r) => r[0] * x1[0] + r[1] * x1[1] + r[2]);\n  return Math.round(Math.abs(l[0] * x2[0] + l[1] * x2[1] + l[2]) * 1000) / 1000;\n}\n",
+   "solution": "function epiDistance(F, x1, x2) {\n  const l = F.map((r) => r[0] * x1[0] + r[1] * x1[1] + r[2]);\n  const d = Math.abs(l[0] * x2[0] + l[1] * x2[1] + l[2]) / Math.sqrt(l[0] * l[0] + l[1] * l[1]);\n  return Math.round(d * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "The algebraic value x2^T F x1 depends on the scale of F; dividing by the length of the line normal (l0, l1) turns it into a distance in pixels.",
+    "es": "El valor algebraico x2^T F x1 depende de la escala de F; dividir entre la longitud de la normal de la línea (l0, l1) lo convierte en una distancia en píxeles."
+   },
+   "tests": [
+    [
+     "epiDistance([[0, 0, 0], [0, 0, -1], [0, 1, 0]], [10, 20], [55, 20])",
+     "0"
+    ],
+    [
+     "epiDistance([[0, 0, 0], [0, 0, -1], [0, 1, 0]], [10, 20], [55, 23])",
+     "3"
+    ],
+    [
+     "epiDistance([[0, 0, 0], [0, 0, -5], [0, 5, 0]], [10, 20], [55, 23])",
+     "3"
+    ],
+    [
+     "epiDistance([[0, 0, 1], [0, 0, 0], [-1, 0, 0]], [7, 1], [4, 9])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cv-stereo-point",
+   "lang": "js",
+   "title": {
+    "en": "A 3D point from rectified stereo",
+    "es": "Un punto 3D desde estéreo rectificado"
+   },
+   "prompt": {
+    "en": "Write `stereoPoint(u, v, d, f, B, cx, cy)` for a rectified pair: pixel `(u, v)` in the left image, disparity `d` in pixels, focal length `f` in pixels, baseline `B` in metres and principal point `(cx, cy)`. Return `[X, Y, Z]` with `Z = f B / d`, `X = (u - cx) Z / f`, `Y = (v - cy) Z / f`, rounded to 3 decimals, or `null` if `d <= 0`.",
+    "es": "Escribe `stereoPoint(u, v, d, f, B, cx, cy)` para un par rectificado: el píxel `(u, v)` en la imagen izquierda, la disparidad `d` en píxeles, la distancia focal `f` en píxeles, la línea base `B` en metros y el punto principal `(cx, cy)`. Devuelve `[X, Y, Z]` con `Z = f B / d`, `X = (u - cx) Z / f`, `Y = (v - cy) Z / f`, redondeado a 3 decimales, o `null` si `d <= 0`."
+   },
+   "starter": "function stereoPoint(u, v, d, f, B, cx, cy) {\n  const Z = f * B * d; // TODO: depth is inversely proportional to disparity\n  return [(u - cx) * Z / f, (v - cy) * Z / f, Z].map((x) => Math.round(x * 1000) / 1000);\n}\n",
+   "solution": "function stereoPoint(u, v, d, f, B, cx, cy) {\n  if (d <= 0) return null;\n  const Z = f * B / d;\n  return [(u - cx) * Z / f, (v - cy) * Z / f, Z].map((x) => Math.round(x * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Find depth first from similar triangles, Z = f B / d, then back-project the pixel along its ray: X / Z = (u - cx) / f.",
+    "es": "Primero encuentra la profundidad por triángulos semejantes, Z = f B / d, y luego retroproyecta el píxel a lo largo de su rayo: X / Z = (u - cx) / f."
+   },
+   "tests": [
+    [
+     "stereoPoint(320, 240, 40, 400, 0.1, 320, 240)",
+     "[0,0,1]"
+    ],
+    [
+     "stereoPoint(420, 200, 10, 400, 0.1, 320, 240)",
+     "[1,-0.4,4]"
+    ],
+    [
+     "stereoPoint(100, 300, 6, 700, 0.12, 320, 240)",
+     "[-4.4,1.2,14]"
+    ],
+    [
+     "stereoPoint(100, 300, 0, 700, 0.12, 320, 240)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "cv-camera-centre",
+   "lang": "js",
+   "title": {
+    "en": "The camera centre from P",
+    "es": "El centro de la cámara a partir de P"
+   },
+   "prompt": {
+    "en": "Write `cameraCentre(P)` for a 3x4 camera matrix. Split it as `P = [M | p4]` with `M` the left 3x3 block; the centre is `C = -M^-1 p4` (the point that P maps to zero). Return `C` rounded to 3 decimals. You may invert `M` with the adjugate formula or solve the 3x3 system any way you like.",
+    "es": "Escribe `cameraCentre(P)` para una matriz de cámara de 3x4. Sepárala como `P = [M | p4]` con `M` el bloque izquierdo de 3x3; el centro es `C = -M^-1 p4` (el punto que P lleva a cero). Devuelve `C` redondeado a 3 decimales. Puedes invertir `M` con la fórmula de la adjunta o resolver el sistema de 3x3 como prefieras."
+   },
+   "starter": "function cameraCentre(P) {\n  // TODO: -p4 is only right when M is the identity\n  return P.map((r) => -r[3]);\n}\n",
+   "solution": "function cameraCentre(P) {\n  const M = P.map((r) => r.slice(0, 3)), p = P.map((r) => r[3]);\n  const [a, b, c] = M[0], [d, e, f] = M[1], [g, h, i] = M[2];\n  const A = e * i - f * h, B = f * g - d * i, Cc = d * h - e * g, det = a * A + b * B + c * Cc;\n  const inv = [[A, c * h - b * i, b * f - c * e], [B, a * i - c * g, c * d - a * f], [Cc, b * g - a * h, a * e - b * d]].map((r) => r.map((v) => v / det));\n  return inv.map((r) => -(r[0] * p[0] + r[1] * p[1] + r[2] * p[2])).map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Compute the 3x3 inverse with cofactors divided by the determinant, multiply it by the last column and negate. Check: P [C, 1] should be the zero vector.",
+    "es": "Calcula la inversa de 3x3 con los cofactores divididos entre el determinante, multiplícala por la última columna y cambia el signo. Comprobación: P [C, 1] debe ser el vector cero."
+   },
+   "tests": [
+    [
+     "cameraCentre([[1, 0, 0, -2], [0, 1, 0, -3], [0, 0, 1, -4]])",
+     "[2,3,4]"
+    ],
+    [
+     "cameraCentre([[500, 0, 320, 0], [0, 500, 240, 0], [0, 0, 1, 0]])",
+     "[0,0,0]"
+    ],
+    [
+     "cameraCentre([[400, 0, 160, -400], [0, 400, 120, 0], [0, 0, 1, 0]])",
+     "[1,0,0]"
+    ],
+    [
+     "cameraCentre([[0, 0, 400, 0], [0, 400, 120, -200], [-1, 0, 0, 2]])",
+     "[2,0.5,0]"
+    ]
+   ]
+  }
+ ],
+ "cv-motion-tracking": [
+  {
+   "id": "cv-lk-solve",
+   "lang": "js",
+   "title": {
+    "en": "One Lucas-Kanade step",
+    "es": "Un paso de Lucas-Kanade"
+   },
+   "prompt": {
+    "en": "Write `lkStep(Ix, Iy, It)` for three equal-length arrays of window gradients (`It = I2 - I1` at each pixel). Build `Gxx = sum Ix^2`, `Gxy = sum Ix Iy`, `Gyy = sum Iy^2`, `bx = -sum Ix It`, `by = -sum Iy It`, solve the 2x2 system `[[Gxx, Gxy], [Gxy, Gyy]] [u, v] = [bx, by]` and return `[u, v]` rounded to 3 decimals. If the determinant is smaller than `1e-9` in absolute value, return `null` (the aperture problem).",
+    "es": "Escribe `lkStep(Ix, Iy, It)` para tres arreglos del mismo largo con los gradientes de la ventana (`It = I2 - I1` en cada píxel). Arma `Gxx = suma Ix^2`, `Gxy = suma Ix Iy`, `Gyy = suma Iy^2`, `bx = -suma Ix It`, `by = -suma Iy It`, resuelve el sistema de 2x2 `[[Gxx, Gxy], [Gxy, Gyy]] [u, v] = [bx, by]` y devuelve `[u, v]` redondeado a 3 decimales. Si el determinante es menor que `1e-9` en valor absoluto, devuelve `null` (el problema de la apertura)."
+   },
+   "starter": "function lkStep(Ix, Iy, It) {\n  // TODO: solve the coupled 2x2 system instead of two separate ratios\n  let a = 0, b = 0, c = 0, d = 0;\n  for (let i = 0; i < Ix.length; i++) { a += Ix[i] * Ix[i]; b -= Ix[i] * It[i]; c += Iy[i] * Iy[i]; d -= Iy[i] * It[i]; }\n  return [b / a, d / c];\n}\n",
+   "solution": "function lkStep(Ix, Iy, It) {\n  let gxx = 0, gxy = 0, gyy = 0, bx = 0, by = 0;\n  for (let i = 0; i < Ix.length; i++) {\n    gxx += Ix[i] * Ix[i]; gxy += Ix[i] * Iy[i]; gyy += Iy[i] * Iy[i];\n    bx -= Ix[i] * It[i]; by -= Iy[i] * It[i];\n  }\n  const det = gxx * gyy - gxy * gxy;\n  if (Math.abs(det) < 1e-9) return null;\n  const u = (gyy * bx - gxy * by) / det, v = (gxx * by - gxy * bx) / det;\n  return [u, v].map((x) => Math.round(x * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Cramer's rule for a 2x2 system: u = (Gyy bx - Gxy by) / det and v = (Gxx by - Gxy bx) / det, with det = Gxx Gyy - Gxy^2.",
+    "es": "Regla de Cramer para un sistema de 2x2: u = (Gyy bx - Gxy by) / det y v = (Gxx by - Gxy bx) / det, con det = Gxx Gyy - Gxy^2."
+   },
+   "tests": [
+    [
+     "lkStep([1, 0, 1, 0], [0, 1, 0, 1], [-2, 1, -2, 1])",
+     "[2,-1]"
+    ],
+    [
+     "lkStep([1, 2, 0, 1], [1, 0, 2, -1], [-2, -2, -2, 0])",
+     "[1,1]"
+    ],
+    [
+     "lkStep([3, 3, 3], [0, 0, 0], [-3, -3, -3])",
+     "null"
+    ],
+    [
+     "lkStep([2, 1, 0, -1], [1, 1, 2, 1], [-1.5, -1, -1, 0])",
+     "[0.5,0.5]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-running-gaussian",
+   "lang": "js",
+   "title": {
+    "en": "A running Gaussian background pixel",
+    "es": "Un píxel de fondo con gaussiana móvil"
+   },
+   "prompt": {
+    "en": "Write `classify(values, alpha, k)` that models one pixel over time. Start with `mu = values[0]` and `var = 100`, and output `0` for frame 0. For each later value `x`: it is foreground (`1`) if `(x - mu)^2 > k^2 * var`, otherwise background (`0`); only for background values update `mu += alpha * (x - mu)` and then `var += alpha * ((x - mu)^2 - var)` using the new `mu`, and keep `var >= 4`. Return the array of 0/1 labels.",
+    "es": "Escribe `classify(values, alpha, k)` que modele un píxel en el tiempo. Empieza con `mu = values[0]` y `var = 100`, y devuelve `0` para el cuadro 0. Para cada valor siguiente `x`: es primer plano (`1`) si `(x - mu)^2 > k^2 * var`, y si no es fondo (`0`); solo con los valores de fondo actualiza `mu += alpha * (x - mu)` y luego `var += alpha * ((x - mu)^2 - var)` usando la nueva `mu`, y mantén `var >= 4`. Devuelve el arreglo de etiquetas 0/1."
+   },
+   "starter": "function classify(values, alpha, k) {\n  // TODO: compares with the first frame only, with a fixed tolerance\n  return values.map((x) => (Math.abs(x - values[0]) > 20 ? 1 : 0));\n}\n",
+   "solution": "function classify(values, alpha, k) {\n  let mu = values[0], v = 100;\n  return values.map((x, i) => {\n    if (i === 0) return 0;\n    if ((x - mu) ** 2 > k * k * v) return 1;\n    mu += alpha * (x - mu);\n    v = Math.max(4, v + alpha * ((x - mu) ** 2 - v));\n    return 0;\n  });\n}\n",
+   "hint": {
+    "en": "Keep `mu` and `var` outside the map. Test first, and update only when the value is accepted as background, so a passing object does not drag the model.",
+    "es": "Guarda `mu` y `var` fuera del map. Primero prueba, y actualiza solo cuando el valor se acepta como fondo, para que un objeto que pasa no arrastre el modelo."
+   },
+   "tests": [
+    [
+     "classify([100, 101, 99, 100, 180, 182, 100, 101], 0.1, 3)",
+     "[0,0,0,0,1,1,0,0]"
+    ],
+    [
+     "classify([50, 54, 58, 62, 66, 70, 74, 78], 0.2, 2.5)",
+     "[0,0,0,0,0,0,0,0]"
+    ],
+    [
+     "classify([100, 115, 85, 110, 90, 125, 160], 0.3, 3)",
+     "[0,0,0,0,0,0,1]"
+    ],
+    [
+     "classify([10, 10, 10, 10, 10, 10, 40], 0.5, 3)",
+     "[0,0,0,0,0,0,1]"
+    ],
+    [
+     "classify([0, 25, 0, 25], 0.1, 2)",
+     "[0,1,0,1]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-kalman-1d",
+   "lang": "js",
+   "title": {
+    "en": "A 1D Kalman filter",
+    "es": "Un filtro de Kalman en 1D"
+   },
+   "prompt": {
+    "en": "Write `kalman1d(zs, q, r)` for a constant-position model. Start with `x = zs[0]` and `p = r`. For each later measurement: predict `p = p + q`; if the measurement is `null`, skip the update; otherwise `k = p / (p + r)`, `x = x + k (z - x)`, `p = (1 - k) p`. Return the list of `x` after each step (the first is `zs[0]`), rounded to 3 decimals.",
+    "es": "Escribe `kalman1d(zs, q, r)` para un modelo de posición constante. Empieza con `x = zs[0]` y `p = r`. Para cada medición siguiente: predice `p = p + q`; si la medición es `null`, omite la actualización; si no, `k = p / (p + r)`, `x = x + k (z - x)`, `p = (1 - k) p`. Devuelve la lista de `x` después de cada paso (la primera es `zs[0]`), redondeada a 3 decimales."
+   },
+   "starter": "function kalman1d(zs, q, r) {\n  // TODO: a fixed blend is not a Kalman filter, and null breaks it\n  let x = zs[0];\n  return zs.map((z) => (x = 0.5 * x + 0.5 * z));\n}\n",
+   "solution": "function kalman1d(zs, q, r) {\n  let x = zs[0], p = r;\n  const out = [Math.round(x * 1000) / 1000];\n  for (let i = 1; i < zs.length; i++) {\n    p += q;\n    const z = zs[i];\n    if (z !== null) { const k = p / (p + r); x += k * (z - x); p *= 1 - k; }\n    out.push(Math.round(x * 1000) / 1000);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "The gain k = p / (p + r) is near 1 when the estimate is uncertain and near 0 when the measurement is noisy. A missing measurement still grows p.",
+    "es": "La ganancia k = p / (p + r) se acerca a 1 cuando la estimación es incierta y a 0 cuando la medición es ruidosa. Una medición faltante igual hace crecer p."
+   },
+   "tests": [
+    [
+     "kalman1d([10, 10, 10], 0, 4)",
+     "[10,10,10]"
+    ],
+    [
+     "kalman1d([0, 10], 0, 1)",
+     "[0,5]"
+    ],
+    [
+     "kalman1d([0, 6, 6], 0, 2)",
+     "[0,3,4]"
+    ],
+    [
+     "kalman1d([0, null, 4], 1, 1)",
+     "[0,0,3]"
+    ],
+    [
+     "kalman1d([5, 7, null, null, 9], 0.5, 2)",
+     "[5,6.111,6.111,6.111,7.747]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-hungarian-3",
+   "lang": "js",
+   "title": {
+    "en": "Optimal assignment",
+    "es": "Asignación óptima"
+   },
+   "prompt": {
+    "en": "Write `bestAssignment(cost)` for a square cost matrix with at most 6 rows. Return `[total, assign]`, where `assign[i]` is the column given to row `i` in an assignment with the minimum total cost. On ties, return the lexicographically smallest `assign`. (Trying all permutations is fine at this size; the Hungarian algorithm is what you would use for large n.)",
+    "es": "Escribe `bestAssignment(cost)` para una matriz de costos cuadrada de a lo sumo 6 filas. Devuelve `[total, assign]`, donde `assign[i]` es la columna asignada a la fila `i` en una asignación de costo total mínimo. En caso de empate, devuelve el `assign` lexicográficamente menor. (Probar todas las permutaciones está bien a este tamaño; para n grande usarías el algoritmo húngaro.)"
+   },
+   "starter": "function bestAssignment(cost) {\n  // TODO: greedy row by row is not optimal\n  const used = new Set(), assign = [];\n  let total = 0;\n  for (const row of cost) {\n    let bj = -1;\n    row.forEach((c, j) => { if (!used.has(j) && (bj < 0 || c < row[bj])) bj = j; });\n    used.add(bj); assign.push(bj); total += row[bj];\n  }\n  return [total, assign];\n}\n",
+   "solution": "function bestAssignment(cost) {\n  const n = cost.length;\n  let best = null;\n  const perm = [], used = new Array(n).fill(false);\n  (function go(i, sum) {\n    if (best && sum > best[0]) return;\n    if (i === n) { if (!best || sum < best[0]) best = [sum, perm.slice()]; return; }\n    for (let j = 0; j < n; j++) if (!used[j]) {\n      used[j] = true; perm.push(j); go(i + 1, sum + cost[i][j]); perm.pop(); used[j] = false;\n    }\n  })(0, 0);\n  return best;\n}\n",
+   "hint": {
+    "en": "A recursive search over permutations, trying columns in increasing order, keeps the first minimum it finds, which is the lexicographically smallest. Prune when the partial sum already exceeds the best total.",
+    "es": "Una búsqueda recursiva sobre permutaciones que prueba las columnas en orden creciente conserva el primer mínimo que encuentra, que es el lexicográficamente menor. Poda cuando la suma parcial ya supera el mejor total."
+   },
+   "tests": [
+    [
+     "bestAssignment([[4, 1, 3], [2, 0, 5], [3, 2, 2]])",
+     "[5,[1,0,2]]"
+    ],
+    [
+     "bestAssignment([[1, 2], [2, 1]])",
+     "[2,[0,1]]"
+    ],
+    [
+     "bestAssignment([[1, 2], [1, 9]])",
+     "[3,[1,0]]"
+    ],
+    [
+     "bestAssignment([[9, 1, 9, 9], [1, 9, 9, 9], [9, 9, 9, 1], [9, 9, 1, 9]])",
+     "[4,[1,0,3,2]]"
+    ],
+    [
+     "bestAssignment([[3, 3], [3, 3]])",
+     "[6,[0,1]]"
+    ],
+    [
+     "bestAssignment([[7]])",
+     "[7,[0]]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-mota",
+   "lang": "js",
+   "title": {
+    "en": "MOTA from counts",
+    "es": "MOTA a partir de conteos"
+   },
+   "prompt": {
+    "en": "Write `motaFromIds(frames)` where each frame is an array of pairs `[gtId, trackId]` for matched objects plus counts: `{ pairs, fn, fp }`. An identity switch happens when a ground-truth id is matched to a different track id than the last time it was matched. Return `[idSwitches, mota]` with `mota = 1 - (FN + FP + IDSW) / GT` rounded to 3 decimals, where `GT` is the total number of ground-truth objects (matched pairs plus misses over all frames).",
+    "es": "Escribe `motaFromIds(frames)` donde cada cuadro es un objeto `{ pairs, fn, fp }` con los pares `[gtId, trackId]` de los objetos emparejados y los conteos. Hay un cambio de identidad cuando una id real se empareja con una id de pista distinta de la última vez que se emparejó. Devuelve `[cambios, mota]` con `mota = 1 - (FN + FP + IDSW) / GT` redondeado a 3 decimales, donde `GT` es el total de objetos reales (pares emparejados más pérdidas en todos los cuadros)."
+   },
+   "starter": "function motaFromIds(frames) {\n  // TODO: counts misses and false positives but never identity switches\n  let fn = 0, fp = 0, gt = 0;\n  for (const f of frames) { fn += f.fn; fp += f.fp; gt += f.pairs.length + f.fn; }\n  return [0, Math.round((1 - (fn + fp) / gt) * 1000) / 1000];\n}\n",
+   "solution": "function motaFromIds(frames) {\n  let fn = 0, fp = 0, gt = 0, sw = 0;\n  const last = new Map();\n  for (const f of frames) {\n    fn += f.fn; fp += f.fp; gt += f.pairs.length + f.fn;\n    for (const [g, t] of f.pairs) {\n      if (last.has(g) && last.get(g) !== t) sw++;\n      last.set(g, t);\n    }\n  }\n  return [sw, Math.round((1 - (fn + fp + sw) / gt) * 1000) / 1000];\n}\n",
+   "hint": {
+    "en": "Remember, for every ground-truth id, the track id it was last matched to (a Map); a miss in between does not reset it.",
+    "es": "Recuerda, para cada id real, la id de pista con la que se emparejó por última vez (un Map); una pérdida entre medio no la reinicia."
+   },
+   "tests": [
+    [
+     "motaFromIds([{ pairs: [[1, 7], [2, 8]], fn: 0, fp: 0 }, { pairs: [[1, 7], [2, 8]], fn: 0, fp: 0 }])",
+     "[0,1]"
+    ],
+    [
+     "motaFromIds([{ pairs: [[1, 7], [2, 8]], fn: 0, fp: 0 }, { pairs: [[1, 8], [2, 7]], fn: 0, fp: 0 }])",
+     "[2,0.5]"
+    ],
+    [
+     "motaFromIds([{ pairs: [[1, 5]], fn: 1, fp: 0 }, { pairs: [], fn: 2, fp: 1 }, { pairs: [[1, 5], [2, 6]], fn: 0, fp: 0 }])",
+     "[0,0.333]"
+    ],
+    [
+     "motaFromIds([{ pairs: [[1, 5]], fn: 0, fp: 0 }, { pairs: [], fn: 1, fp: 0 }, { pairs: [[1, 9]], fn: 0, fp: 0 }])",
+     "[1,0.333]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-ncc",
+   "lang": "js",
+   "title": {
+    "en": "Normalised cross-correlation",
+    "es": "Correlación cruzada normalizada"
+   },
+   "prompt": {
+    "en": "Write `ncc(a, b)` for two equal-length arrays of pixel values. Subtract each array's mean, then return `sum(da * db) / sqrt(sum(da^2) * sum(db^2))` rounded to 4 decimals, or `0` if either array is constant.",
+    "es": "Escribe `ncc(a, b)` para dos arreglos de valores de píxel del mismo largo. Resta la media de cada arreglo y devuelve `suma(da * db) / raiz(suma(da^2) * suma(db^2))` redondeado a 4 decimales, o `0` si alguno de los arreglos es constante."
+   },
+   "starter": "function ncc(a, b) {\n  // TODO: a plain dot product changes with brightness and contrast\n  return a.reduce((s, v, i) => s + v * b[i], 0);\n}\n",
+   "solution": "function ncc(a, b) {\n  const ma = a.reduce((s, v) => s + v, 0) / a.length, mb = b.reduce((s, v) => s + v, 0) / b.length;\n  let num = 0, da = 0, db = 0;\n  for (let i = 0; i < a.length; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }\n  if (da === 0 || db === 0) return 0;\n  return Math.round(num / Math.sqrt(da * db) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Centre both arrays on their means, then divide the dot product by the product of their lengths. The result is in [-1, 1] and does not change if you scale or shift either array.",
+    "es": "Centra ambos arreglos en sus medias y divide el producto punto entre el producto de sus longitudes. El resultado está en [-1, 1] y no cambia si escalas o desplazas cualquiera de los dos."
+   },
+   "tests": [
+    [
+     "ncc([1, 2, 3, 4], [1, 2, 3, 4])",
+     "1"
+    ],
+    [
+     "ncc([1, 2, 3, 4], [22, 24.8, 27.6, 30.4])",
+     "1"
+    ],
+    [
+     "ncc([1, 2, 3, 4], [4, 3, 2, 1])",
+     "-1"
+    ],
+    [
+     "ncc([1, 2, 3, 4], [5, 5, 5, 5])",
+     "0"
+    ],
+    [
+     "ncc([10, 20, 10, 20], [1, 2, 2, 1])",
+     "0"
+    ],
+    [
+     "ncc([3, 1, 4, 1, 5], [2, 7, 1, 8, 2])",
+     "-0.9057"
+    ]
+   ]
+  }
+ ],
+ "cv-detection-segmentation": [
+  {
+   "id": "cv-box-deltas",
+   "lang": "js",
+   "title": {
+    "en": "Encode box deltas",
+    "es": "Codificar desplazamientos de caja"
+   },
+   "prompt": {
+    "en": "Write `encodeBox(anchor, box)` for boxes `[x1, y1, x2, y2]`. With anchor centre `(ax, ay)` and size `(aw, ah)`, and box centre `(gx, gy)` and size `(gw, gh)`, return `[(gx - ax) / aw, (gy - ay) / ah, ln(gw / aw), ln(gh / ah)]` rounded to 3 decimals.",
+    "es": "Escribe `encodeBox(anchor, box)` para cajas `[x1, y1, x2, y2]`. Con el centro del ancla `(ax, ay)` y su tamaño `(aw, ah)`, y el centro de la caja `(gx, gy)` y su tamaño `(gw, gh)`, devuelve `[(gx - ax) / aw, (gy - ay) / ah, ln(gw / aw), ln(gh / ah)]` redondeado a 3 decimales."
+   },
+   "starter": "function encodeBox(anchor, box) {\n  // TODO: corner differences are not scale-invariant\n  return box.map((v, i) => v - anchor[i]);\n}\n",
+   "solution": "function encodeBox(anchor, box) {\n  const aw = anchor[2] - anchor[0], ah = anchor[3] - anchor[1], ax = anchor[0] + aw / 2, ay = anchor[1] + ah / 2;\n  const gw = box[2] - box[0], gh = box[3] - box[1], gx = box[0] + gw / 2, gy = box[1] + gh / 2;\n  return [(gx - ax) / aw, (gy - ay) / ah, Math.log(gw / aw), Math.log(gh / ah)].map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Convert both boxes to centre and size first. `Math.log` is the natural logarithm.",
+    "es": "Primero convierte ambas cajas a centro y tamaño. `Math.log` es el logaritmo natural."
+   },
+   "tests": [
+    [
+     "encodeBox([0, 0, 10, 10], [0, 0, 10, 10])",
+     "[0,0,0,0]"
+    ],
+    [
+     "encodeBox([36, 12, 52, 28], [44, 8, 52, 28])",
+     "[0.25,-0.125,-0.693,0.223]"
+    ],
+    [
+     "encodeBox([0, 0, 20, 10], [10, 0, 30, 10])",
+     "[0.5,0,0,0]"
+    ],
+    [
+     "encodeBox([100, 100, 132, 132], [92, 92, 156, 156])",
+     "[0.25,0.25,0.693,0.693]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-soft-nms",
+   "lang": "js",
+   "title": {
+    "en": "Gaussian soft-NMS",
+    "es": "Soft-NMS gaussiana"
+   },
+   "prompt": {
+    "en": "Write `softNms(boxes, scores, sigma)`. Repeatedly pick the remaining box with the highest current score (ties: lowest index), remove it from the pool, and multiply the score of every box still in the pool by `exp(-iou^2 / sigma)`, where `iou` is its IoU with the picked box. Return the final scores in the original order, rounded to 3 decimals. Boxes are `[x1, y1, x2, y2]`.",
+    "es": "Escribe `softNms(boxes, scores, sigma)`. Elige una y otra vez la caja restante con la puntuación actual más alta (empates: el menor índice), sácala del conjunto y multiplica la puntuación de cada caja que sigue en el conjunto por `exp(-iou^2 / sigma)`, donde `iou` es su IoU con la caja elegida. Devuelve las puntuaciones finales en el orden original, redondeadas a 3 decimales. Las cajas son `[x1, y1, x2, y2]`."
+   },
+   "starter": "function softNms(boxes, scores, sigma) {\n  // TODO: no decay at all\n  return scores.map((s) => Math.round(s * 1000) / 1000);\n}\n",
+   "solution": "function softNms(boxes, scores, sigma) {\n  const iou = (a, b) => {\n    const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);\n    if (w <= 0 || h <= 0) return 0;\n    const ar = (q) => (q[2] - q[0]) * (q[3] - q[1]);\n    return w * h / (ar(a) + ar(b) - w * h);\n  };\n  const s = scores.slice(), pool = new Set(boxes.map((_, i) => i));\n  while (pool.size) {\n    let best = -1;\n    for (const i of pool) if (best < 0 || s[i] > s[best]) best = i;\n    pool.delete(best);\n    for (const i of pool) s[i] *= Math.exp(-(iou(boxes[best], boxes[i]) ** 2) / sigma);\n  }\n  return s.map((v) => Math.round(v * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "Keep a working copy of the scores and a set of indices still in the pool. Iterating a Set visits indices in insertion order, which handles the tie rule.",
+    "es": "Guarda una copia de trabajo de las puntuaciones y un conjunto con los índices que siguen en juego. Recorrer un Set visita los índices en orden de inserción, lo que resuelve la regla de empates."
+   },
+   "tests": [
+    [
+     "softNms([[0, 0, 10, 10], [20, 20, 30, 30]], [0.9, 0.8], 0.5)",
+     "[0.9,0.8]"
+    ],
+    [
+     "softNms([[0, 0, 10, 10], [0, 0, 10, 10]], [0.9, 0.8], 0.5)",
+     "[0.9,0.108]"
+    ],
+    [
+     "softNms([[0, 0, 10, 10], [5, 0, 15, 10]], [0.9, 0.8], 0.5)",
+     "[0.9,0.641]"
+    ],
+    [
+     "softNms([[0, 0, 10, 10], [5, 0, 15, 10], [10, 0, 20, 10]], [0.9, 0.8, 0.7], 0.5)",
+     "[0.9,0.513,0.7]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-average-precision",
+   "lang": "js",
+   "title": {
+    "en": "Average precision from ranked matches",
+    "es": "Precisión promedio a partir de coincidencias ordenadas"
+   },
+   "prompt": {
+    "en": "Write `averagePrecision(hits, nGt)` where `hits` lists, in decreasing score order, whether each detection matched a ground-truth object (`true`) or not, and `nGt` is the number of objects. Compute precision and recall after each detection, replace each precision by the maximum precision at that rank or later (the envelope), and return the area `sum (r_k - r_{k-1}) * p_k` rounded to 4 decimals.",
+    "es": "Escribe `averagePrecision(hits, nGt)` donde `hits` indica, en orden decreciente de puntuación, si cada detección coincidió con un objeto real (`true`) o no, y `nGt` es la cantidad de objetos. Calcula la precisión y la exhaustividad después de cada detección, reemplaza cada precisión por la máxima precisión en ese puesto o en uno posterior (la envolvente) y devuelve el área `suma (r_k - r_{k-1}) * p_k` redondeada a 4 decimales."
+   },
+   "starter": "function averagePrecision(hits, nGt) {\n  // TODO: final precision is not average precision\n  const tp = hits.filter(Boolean).length;\n  return Math.round(tp / hits.length * 10000) / 10000;\n}\n",
+   "solution": "function averagePrecision(hits, nGt) {\n  let tp = 0;\n  const pr = hits.map((h, i) => { if (h) tp++; return [tp / nGt, tp / (i + 1)]; });\n  for (let i = pr.length - 2; i >= 0; i--) pr[i][1] = Math.max(pr[i][1], pr[i + 1][1]);\n  let ap = 0, prev = 0;\n  for (const [r, p] of pr) { ap += (r - prev) * p; prev = r; }\n  return Math.round(ap * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Recall only increases on hits, so misses add zero area; the envelope is a backwards running maximum.",
+    "es": "La exhaustividad solo aumenta con los aciertos, así que los fallos suman área cero; la envolvente es un máximo acumulado hacia atrás."
+   },
+   "tests": [
+    [
+     "averagePrecision([true, true, true], 3)",
+     "1"
+    ],
+    [
+     "averagePrecision([true, false, true], 2)",
+     "0.8333"
+    ],
+    [
+     "averagePrecision([false, true, true], 2)",
+     "0.6667"
+    ],
+    [
+     "averagePrecision([true, true], 4)",
+     "0.5"
+    ],
+    [
+     "averagePrecision([true, false, false, true, true, false], 4)",
+     "0.55"
+    ]
+   ]
+  },
+  {
+   "id": "cv-panoptic-quality",
+   "lang": "js",
+   "title": {
+    "en": "Panoptic quality",
+    "es": "Calidad panóptica"
+   },
+   "prompt": {
+    "en": "Write `panoptic(matchedIous, nPred, nGt)`. `matchedIous` are the IoUs of matched segment pairs (all above 0.5), so TP is its length, FP = nPred - TP and FN = nGt - TP. Return `[SQ, RQ, PQ]` rounded to 3 decimals, with SQ = mean matched IoU (0 if TP = 0), RQ = TP / (TP + FP / 2 + FN / 2) and PQ = SQ * RQ (0 if there are no segments at all).",
+    "es": "Escribe `panoptic(matchedIous, nPred, nGt)`. `matchedIous` son las IoU de los pares de segmentos emparejados (todas mayores que 0.5), así que TP es su largo, FP = nPred - TP y FN = nGt - TP. Devuelve `[SQ, RQ, PQ]` redondeados a 3 decimales, con SQ = IoU media de los emparejados (0 si TP = 0), RQ = TP / (TP + FP / 2 + FN / 2) y PQ = SQ * RQ (0 si no hay ningún segmento)."
+   },
+   "starter": "function panoptic(matchedIous, nPred, nGt) {\n  // TODO: ignores unmatched segments\n  const tp = matchedIous.length, sq = tp ? matchedIous.reduce((a, b) => a + b, 0) / tp : 0;\n  return [sq, 1, sq].map((v) => Math.round(v * 1000) / 1000);\n}\n",
+   "solution": "function panoptic(matchedIous, nPred, nGt) {\n  const tp = matchedIous.length, fp = nPred - tp, fn = nGt - tp, den = tp + fp / 2 + fn / 2;\n  if (den === 0) return [0, 0, 0];\n  const sq = tp ? matchedIous.reduce((a, b) => a + b, 0) / tp : 0, rq = tp / den;\n  return [sq, rq, sq * rq].map((v) => Math.round(v * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "RQ is an F1 score over segments: unmatched predictions and unmatched ground truth each cost half a segment in the denominator.",
+    "es": "RQ es una puntuación F1 sobre segmentos: cada predicción sin pareja y cada segmento real sin pareja cuestan medio segmento en el denominador."
+   },
+   "tests": [
+    [
+     "panoptic([0.9, 0.8], 2, 2)",
+     "[0.85,1,0.85]"
+    ],
+    [
+     "panoptic([0.818], 3, 4)",
+     "[0.818,0.286,0.234]"
+    ],
+    [
+     "panoptic([], 2, 3)",
+     "[0,0,0]"
+    ],
+    [
+     "panoptic([0.6, 0.7, 0.8], 3, 5)",
+     "[0.7,0.75,0.525]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-two-pass-labels",
+   "lang": "js",
+   "title": {
+    "en": "Two-pass labelling with union-find",
+    "es": "Etiquetado en dos pasadas con union-find"
+   },
+   "prompt": {
+    "en": "Write `label4(grid)` for a 2D array of 0/1 values. Label the 4-connected components of the 1s and return a grid of the same shape where background is 0 and components are numbered 1, 2, 3, ... in the order in which their first pixel appears in a row-by-row scan. Use two passes with union-find (a flood fill also passes the tests, but try the two-pass version).",
+    "es": "Escribe `label4(grid)` para un arreglo 2D de valores 0/1. Etiqueta las componentes con conectividad 4 de los 1 y devuelve una cuadrícula de la misma forma donde el fondo es 0 y las componentes se numeran 1, 2, 3, ... en el orden en que aparece su primer píxel al recorrer fila por fila. Usa dos pasadas con union-find (un relleno por inundación también pasa las pruebas, pero intenta la versión de dos pasadas)."
+   },
+   "starter": "function label4(grid) {\n  // TODO: one pass without merging gives a U shape two labels\n  let n = 0;\n  return grid.map((row, y) => row.map((v, x) => (v ? (x > 0 && row[x - 1] ? n : ++n) : 0)));\n}\n",
+   "solution": "function label4(grid) {\n  const H = grid.length, W = grid[0].length, lab = grid.map((r) => r.map(() => 0)), parent = [0];\n  const find = (a) => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };\n  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {\n    if (!grid[y][x]) continue;\n    const nb = [];\n    if (x > 0 && lab[y][x - 1]) nb.push(lab[y][x - 1]);\n    if (y > 0 && lab[y - 1][x]) nb.push(lab[y - 1][x]);\n    if (!nb.length) { parent.push(parent.length); lab[y][x] = parent.length - 1; continue; }\n    const m = Math.min(...nb.map(find)); lab[y][x] = m;\n    for (const l of nb) { const r = find(l); if (r !== m) parent[r] = Math.min(r, m); }\n  }\n  const ids = new Map();\n  return lab.map((r) => r.map((l) => { if (!l) return 0; const root = find(l); if (!ids.has(root)) ids.set(root, ids.size + 1); return ids.get(root); }));\n}\n",
+   "hint": {
+    "en": "First pass: a pixel takes the smallest root among its left and upper neighbours and unions them. Second pass: map each root to a consecutive number the first time you meet it.",
+    "es": "Primera pasada: un píxel toma la raíz más pequeña entre su vecino izquierdo y el de arriba, y los une. Segunda pasada: asigna a cada raíz un número consecutivo la primera vez que la encuentres."
+   },
+   "tests": [
+    [
+     "label4([[1, 0, 1], [1, 0, 1], [1, 1, 1]])",
+     "[[1,0,1],[1,0,1],[1,1,1]]"
+    ],
+    [
+     "label4([[1, 1, 0, 1], [0, 0, 0, 1], [1, 0, 1, 1]])",
+     "[[1,1,0,2],[0,0,0,2],[3,0,2,2]]"
+    ],
+    [
+     "label4([[1, 0], [0, 1]])",
+     "[[1,0],[0,2]]"
+    ],
+    [
+     "label4([[0, 0], [0, 0]])",
+     "[[0,0],[0,0]]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-wilson-interval",
+   "lang": "js",
+   "title": {
+    "en": "A Wilson interval for accuracy",
+    "es": "Un intervalo de Wilson para la exactitud"
+   },
+   "prompt": {
+    "en": "Write `wilson(correct, n)` returning the 95% Wilson score interval for an accuracy of `correct / n`, with `z = 1.96`: centre `c = (p + z^2 / (2n)) / (1 + z^2 / n)` and half-width `h = z sqrt(p (1 - p) / n + z^2 / (4 n^2)) / (1 + z^2 / n)`. Return `[c - h, c + h]` rounded to 3 decimals.",
+    "es": "Escribe `wilson(correct, n)` que devuelva el intervalo de Wilson del 95% para una exactitud de `correct / n`, con `z = 1.96`: centro `c = (p + z^2 / (2n)) / (1 + z^2 / n)` y semiancho `h = z raiz(p (1 - p) / n + z^2 / (4 n^2)) / (1 + z^2 / n)`. Devuelve `[c - h, c + h]` redondeado a 3 decimales."
+   },
+   "starter": "function wilson(correct, n) {\n  // TODO: the normal approximation breaks down near 0 and 1\n  const p = correct / n, h = 1.96 * Math.sqrt(p * (1 - p) / n);\n  return [p - h, p + h].map((v) => Math.round(v * 1000) / 1000);\n}\n",
+   "solution": "function wilson(correct, n) {\n  const z = 1.96, p = correct / n, d = 1 + z * z / n;\n  const c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;\n  return [c - h, c + h].map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Unlike p plus or minus 1.96 standard errors, the Wilson interval never leaves [0, 1] and is not zero-width when all answers are right.",
+    "es": "A diferencia de p más o menos 1.96 errores estándar, el intervalo de Wilson nunca sale de [0, 1] y no tiene ancho cero cuando todas las respuestas son correctas."
+   },
+   "tests": [
+    [
+     "wilson(43, 50)",
+     "[0.738,0.93]"
+    ],
+    [
+     "wilson(172, 200)",
+     "[0.805,0.901]"
+    ],
+    [
+     "wilson(20, 20)",
+     "[0.839,1]"
+    ],
+    [
+     "wilson(0, 10)",
+     "[0,0.278]"
     ]
    ]
   }
