@@ -2356,6 +2356,28 @@ window.COURSE_CURRICULUM = {
           "dl-architectures",
           "dl-transformers"
         ]
+      },
+      {
+        "id": "dl-under-the-hood",
+        "title": {
+          "en": "Under the Hood: Autodiff and Convolutions",
+          "es": "Por dentro: autodiferenciación y convoluciones"
+        },
+        "modules": [
+          "dl-autograd",
+          "dl-cnn-depth"
+        ]
+      },
+      {
+        "id": "dl-sequences-generation",
+        "title": {
+          "en": "Sequences, Generative Models and Practice",
+          "es": "Secuencias, modelos generativos y práctica"
+        },
+        "modules": [
+          "dl-sequence-models",
+          "dl-generative-practice"
+        ]
       }
     ],
     "nlp": [
@@ -137193,12 +137215,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the neurons example, add a third layer (2 -> 2) and print its output shape; then remove both ReLUs and show the three layers still collapse into one matrix.",
           "Core: add a `log` method to the autograd `Value` class (local derivative 1/x) and use it to compute cross-entropy for three logits; check the gradient against `p - y`.",
           "Core: in the main example, replace tanh with ReLU in the hidden layer, update the backward pass, rerun the gradient check and compare the loss curves.",
+          "Core: count by hand the parameters of an MLP with layer sizes 784-256-128-10 (weights and biases), then build it from the neurons example and check the count. Which layer holds most of them?",
           "Stretch: extend the end-to-end example to three classes with a softmax output built from `Value` operations, and train it on the three-cluster data from the main example."
         ],
         "es": [
           "Calentamiento: en el ejemplo de neuronas, agrega una tercera capa (2 -> 2) e imprime la dimensión de su salida; luego quita ambas ReLU y muestra que las tres capas aún se reducen a una sola matriz.",
           "Núcleo: agrega un método `log` a la clase `Value` del motor (derivada local 1/x) y úsalo para calcular la entropía cruzada de tres logits; compara el gradiente con `p - y`.",
           "Núcleo: en el ejemplo principal, cambia tanh por ReLU en la capa oculta, actualiza la pasada hacia atrás, vuelve a ejecutar la verificación de gradientes y compara las curvas de pérdida.",
+          "Núcleo: cuenta a mano los parámetros de un MLP con tamaños de capa 784-256-128-10 (pesos y sesgos) y luego constrúyelo con el ejemplo de neuronas para comprobar la cuenta. ¿Qué capa concentra la mayoría?",
           "Reto: extiende el ejemplo de entrenamiento completo a tres clases con una salida softmax construida con operaciones de `Value`, y entrénalo con los datos de tres grupos del ejemplo principal."
         ]
       },
@@ -137306,19 +137330,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "(784, 256)",
               "(64, 256)",
+              "(784, 256)",
               "(256, 64)",
               "(64, 784)"
             ],
             "es": [
-              "(784, 256)",
               "(64, 256)",
+              "(784, 256)",
               "(256, 64)",
               "(64, 784)"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "X has shape (64, 784) and W has shape (784, 256), so X @ W has shape (64, 256): one row per example and one column per unit. The bias of shape (256,) is added to every row.",
             "es": "X tiene forma (64, 784) y W tiene forma (784, 256), así que X @ W tiene forma (64, 256): una fila por ejemplo y una columna por unidad. El sesgo de forma (256,) se suma a cada fila."
@@ -137332,18 +137356,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To keep the weights small",
-              "Without it, any stack of linear layers is equivalent to a single linear layer",
               "To make the loss function convex",
+              "Without it, any stack of linear layers is equivalent to a single linear layer",
               "Because matrix multiplication is not associative"
             ],
             "es": [
               "Para mantener los pesos pequeños",
-              "Sin ella, cualquier pila de capas lineales equivale a una sola capa lineal",
               "Para que la función de pérdida sea convexa",
+              "Sin ella, cualquier pila de capas lineales equivale a una sola capa lineal",
               "Porque la multiplicación de matrices no es asociativa"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "(X W1) W2 = X (W1 W2), so two linear layers are one linear layer with matrix W1 W2. Only a nonlinearity such as ReLU or tanh between them adds expressive power (as a side effect it makes the loss non-convex).",
             "es": "(X W1) W2 = X (W1 W2), así que dos capas lineales son una sola capa lineal con matriz W1 W2. Solo una no linealidad como ReLU o tanh entre ellas agrega poder expresivo (como efecto secundario, la pérdida deja de ser convexa)."
@@ -137357,18 +137381,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "It changes the probabilities so the largest one is 1",
-              "It avoids overflow; the probabilities are mathematically unchanged",
+              "It normalises the logits to mean zero",
               "It makes the gradient p - y",
-              "It normalises the logits to mean zero"
+              "It avoids overflow; the probabilities are mathematically unchanged"
             ],
             "es": [
               "Cambia las probabilidades para que la mayor sea 1",
-              "Evita el desbordamiento; las probabilidades no cambian matemáticamente",
+              "Normaliza los logits para que tengan media cero",
               "Hace que el gradiente sea p - y",
-              "Normaliza los logits para que tengan media cero"
+              "Evita el desbordamiento; las probabilidades no cambian matemáticamente"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Multiplying numerator and denominator by exp(-max) cancels, so the result is identical, but the largest exponent becomes exp(0) = 1 and nothing can overflow. exp(1000) on its own raises an OverflowError in Python.",
             "es": "Multiplicar numerador y denominador por exp(-max) se cancela, así que el resultado es idéntico, pero el exponente mayor pasa a ser exp(0) = 1 y nada puede desbordarse. exp(1000) por sí solo lanza un OverflowError en Python."
@@ -137407,18 +137431,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "3 and -2",
-              "-2 and 3",
               "1 and 1",
+              "-2 and 3",
               "-6 and -6"
             ],
             "es": [
               "3 y -2",
-              "-2 y 3",
               "1 y 1",
+              "-2 y 3",
               "-6 y -6"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "A multiplication node swaps its inputs: df/da = b = -2 and df/db = a = 3. An addition node would instead pass the upstream gradient unchanged to both inputs.",
             "es": "Un nodo de multiplicación intercambia sus entradas: df/da = b = -2 y df/db = a = 3. Un nodo de suma, en cambio, pasaría el gradiente de arriba sin cambios a ambas entradas."
@@ -137457,21 +137481,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Everything is fine; losses always start high",
-              "The initial logits are too large or there is a bug, since a fresh model should be near ln 3 = 1.10",
+              "The model is already overfitting",
               "The learning rate is too small",
-              "The model is already overfitting"
+              "The initial logits are too large or there is a bug, since a fresh model should be near ln 3 = 1.10"
             ],
             "es": [
               "Todo está bien; las pérdidas siempre empiezan altas",
-              "Los logits iniciales son demasiado grandes o hay un error, porque un modelo recién creado debería estar cerca de ln 3 = 1,10",
+              "El modelo ya está sobreajustando",
               "La tasa de aprendizaje es demasiado pequeña",
-              "El modelo ya está sobreajustando"
+              "Los logits iniciales son demasiado grandes o hay un error, porque un modelo recién creado debería estar cerca de ln 3 = 1,10"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With small random weights the softmax is nearly uniform, so the expected cross-entropy is -ln(1/3) = 1.10. A much larger value means the model is confidently wrong from the start, usually because of a bad initialisation, unscaled inputs or a bug in the loss.",
+            "es": "Con pesos aleatorios pequeños la softmax es casi uniforme, así que la entropía cruzada esperada es -ln(1/3) = 1,10. Un valor mucho mayor significa que el modelo se equivoca con seguridad desde el principio, por lo general por una mala inicialización, entradas sin escalar o un error en la pérdida."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are the weights of an MLP initialised randomly instead of all to zero?",
+            "es": "¿Por qué los pesos de un MLP se inicializan al azar en lugar de todos en cero?"
+          },
+          "options": {
+            "en": [
+              "Zero weights make the loss undefined",
+              "With identical weights every hidden unit computes the same thing and receives the same gradient, so they never become different",
+              "Random weights make training deterministic",
+              "Because biases cannot be zero"
+            ],
+            "es": [
+              "Los pesos en cero hacen que la pérdida quede indefinida",
+              "Con pesos idénticos cada unidad oculta calcula lo mismo y recibe el mismo gradiente, así que nunca llegan a diferenciarse",
+              "Los pesos aleatorios hacen que el entrenamiento sea determinista",
+              "Porque los sesgos no pueden ser cero"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "With small random weights the softmax is nearly uniform, so the expected cross-entropy is -ln(1/3) = 1.10. A much larger value means the model is confidently wrong from the start, usually because of a bad initialisation, unscaled inputs or a bug in the loss.",
-            "es": "Con pesos aleatorios pequeños la softmax es casi uniforme, así que la entropía cruzada esperada es -ln(1/3) = 1,10. Un valor mucho mayor significa que el modelo se equivoca con seguridad desde el principio, por lo general por una mala inicialización, entradas sin escalar o un error en la pérdida."
+            "en": "Gradient descent preserves symmetry: units that start equal get equal updates forever, so a layer of 256 units behaves like one unit. Random initialisation breaks the symmetry; biases can safely start at zero.",
+            "es": "El descenso de gradiente conserva la simetría: las unidades que empiezan iguales reciben actualizaciones iguales para siempre, así que una capa de 256 unidades se comporta como una sola. La inicialización aleatoria rompe la simetría; los sesgos sí pueden empezar en cero."
+          }
+        },
+        {
+          "question": {
+            "en": "The derivative of the sigmoid function is at most 0.25. What does that imply for a deep network with sigmoid activations?",
+            "es": "La derivada de la función sigmoide vale como máximo 0.25. ¿Qué implica eso para una red profunda con activaciones sigmoide?"
+          },
+          "options": {
+            "en": [
+              "The network cannot represent negative outputs",
+              "Each layer can shrink the backpropagated gradient by a factor of 4 or more, so early layers learn very slowly",
+              "Gradients explode as depth grows",
+              "Backpropagation becomes exact"
+            ],
+            "es": [
+              "La red no puede representar salidas negativas",
+              "Cada capa puede achicar el gradiente retropropagado por un factor de 4 o más, así que las primeras capas aprenden muy lento",
+              "Los gradientes explotan a medida que crece la profundidad",
+              "La retropropagación se vuelve exacta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The chain rule multiplies one activation derivative per layer; with factors of at most 0.25 the gradient at layer 1 of a 10-layer network can be a million times smaller. This is one reason hidden layers use ReLU or GELU today.",
+            "es": "La regla de la cadena multiplica una derivada de activación por capa; con factores de como máximo 0.25, el gradiente en la capa 1 de una red de 10 capas puede ser un millón de veces menor. Es una de las razones por las que hoy las capas ocultas usan ReLU o GELU."
           }
         }
       ]
@@ -137548,12 +137622,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the optimiser race, add Nesterov momentum (evaluate the gradient at p - lr * beta * v) and report when it first reaches f < 0.001.",
           "Core: in the initialisation example, add a ReLU network with std 1.0 and explain the activation and gradient rows using the factor sqrt(fan_in) * std * sqrt(1/2) per layer.",
           "Core: in the regularisation example, sweep weight decay over 0.01, 0.03, 0.1 and 0.3, print train and validation MSE, and pick the value with the best validation loss.",
+          "Core: run a learning-rate range test on the main example: start at 1e-5, multiply the learning rate by 1.3 after every mini-batch, record the loss, and pick a value about ten times below the point where the loss starts to rise.",
           "Stretch: add dropout to the hidden layer of the main example (masks only in training) and compare the validation curves with and without it at the same number of epochs."
         ],
         "es": [
           "Calentamiento: en la carrera de optimizadores, agrega momento de Nesterov (evalúa el gradiente en p - lr * beta * v) e informa cuándo llega por primera vez a f < 0,001.",
           "Núcleo: en el ejemplo de inicialización, agrega una red ReLU con desviación 1,0 y explica las filas de activaciones y gradientes con el factor sqrt(fan_in) * desviación * sqrt(1/2) por capa.",
           "Núcleo: en el ejemplo de regularización, recorre el decaimiento de pesos en 0,01, 0,03, 0,1 y 0,3, imprime el MSE de entrenamiento y validación y elige el valor con mejor pérdida de validación.",
+          "Núcleo: haz una prueba de rango de tasa de aprendizaje con el ejemplo principal: empieza en 1e-5, multiplica la tasa de aprendizaje por 1.3 después de cada minilote, anota la pérdida y elige un valor unas diez veces menor que el punto donde la pérdida empieza a subir.",
           "Reto: agrega dropout a la capa oculta del ejemplo principal (máscaras solo en entrenamiento) y compara las curvas de validación con y sin dropout con el mismo número de épocas."
         ]
       },
@@ -137662,18 +137738,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "2",
-              "0.2",
               "0.02",
+              "0.2",
               "0.002"
             ],
             "es": [
               "2",
-              "0,2",
               "0,02",
+              "0,2",
               "0,002"
             ]
           },
-          "correct": 2,
+          "correct": 1,
           "explanation": {
             "en": "Along y the update is y <- y (1 - 100 lr), which shrinks only if |1 - 100 lr| < 1, that is lr < 2/100 = 0.02. The steepest direction sets the limit, so along x, where the curvature is 1, each step can shrink the error by at most 2%.",
             "es": "En y la actualización es y <- y (1 - 100 lr), que solo se encoge si |1 - 100 lr| < 1, es decir lr < 2/100 = 0,02. La dirección más empinada fija el límite, así que en x, donde la curvatura es 1, cada paso puede reducir el error como mucho un 2 %."
@@ -137687,18 +137763,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Gradients that are too large",
-              "The moment estimates start at zero, so early averages are biased toward zero",
               "The learning rate decaying too fast",
+              "The moment estimates start at zero, so early averages are biased toward zero",
               "Numerical overflow in v"
             ],
             "es": [
               "Gradientes demasiado grandes",
-              "Las estimaciones de momentos empiezan en cero, así que los primeros promedios están sesgados hacia cero",
               "Que la tasa de aprendizaje decaiga demasiado rápido",
+              "Las estimaciones de momentos empiezan en cero, así que los primeros promedios están sesgados hacia cero",
               "El desbordamiento numérico en v"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "After one step m = (1 - beta1) g = 0.1 g, far smaller than g. Dividing by 1 - beta1^t (0.1 at t = 1) rescales it to g; as t grows the correction tends to 1 and disappears. The same applies to v with beta2.",
             "es": "Después de un paso m = (1 - beta1) g = 0,1 g, mucho menor que g. Dividir entre 1 - beta1^t (0,1 en t = 1) lo reescala a g; a medida que t crece, la corrección tiende a 1 y desaparece. Lo mismo vale para v con beta2."
@@ -137711,19 +137787,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "All weights 0",
-              "Gaussian with std 1",
               "Gaussian with std sqrt(2/n) (He)",
+              "Gaussian with std 1",
+              "All weights 0",
               "Gaussian with std 0.01"
             ],
             "es": [
-              "Todos los pesos en 0",
-              "Gaussiana con desviación 1",
               "Gaussiana con desviación sqrt(2/n) (He)",
+              "Gaussiana con desviación 1",
+              "Todos los pesos en 0",
               "Gaussiana con desviación 0,01"
             ]
           },
-          "correct": 2,
+          "correct": 0,
           "explanation": {
             "en": "ReLU zeroes about half of its inputs, halving the variance, so He initialisation doubles the variance of Xavier's 1/n to compensate. All zeros makes every unit identical (no symmetry breaking), std 1 explodes for wide layers and 0.01 vanishes.",
             "es": "ReLU anula cerca de la mitad de sus entradas y reduce la varianza a la mitad, así que la inicialización de He duplica la varianza 1/n de Xavier para compensar. Todo en cero hace que todas las unidades sean idénticas (no rompe la simetría), la desviación 1 explota en capas anchas y 0,01 se desvanece."
@@ -137737,18 +137813,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Half of the units are still zeroed at random",
-              "Nothing: all units are used unscaled, because training already scaled survivors by 2",
+              "Dropout is replaced by batch norm",
               "Every activation is multiplied by 0.5",
-              "Dropout is replaced by batch norm"
+              "Nothing: all units are used unscaled, because training already scaled survivors by 2"
             ],
             "es": [
               "La mitad de las unidades se siguen anulando al azar",
-              "Nada: se usan todas las unidades sin escalar, porque en el entrenamiento ya se multiplicó a las sobrevivientes por 2",
+              "Dropout se reemplaza por normalización por lotes",
               "Cada activación se multiplica por 0,5",
-              "Dropout se reemplaza por normalización por lotes"
+              "Nada: se usan todas las unidades sin escalar, porque en el entrenamiento ya se multiplicó a las sobrevivientes por 2"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Inverted dropout divides surviving activations by 1 - p during training so their expected value matches the full network. At test time (model.eval()) dropout is the identity. The 'multiply by 0.5 at test time' option is the original, non-inverted formulation.",
             "es": "El dropout invertido divide las activaciones sobrevivientes entre 1 - p durante el entrenamiento para que su valor esperado coincida con la red completa. En prueba (model.eval()) dropout es la identidad. La opción de «multiplicar por 0,5 en prueba» es la formulación original, no invertida."
@@ -137761,19 +137837,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "The mean and variance of that feature across the current mini-batch",
               "The mean and variance of each sample across its features",
+              "The mean and variance of that feature across the current mini-batch",
               "Fixed statistics computed once on the whole dataset",
               "The learned parameters gamma and beta only"
             ],
             "es": [
-              "La media y la varianza de esa característica en el minilote actual",
               "La media y la varianza de cada ejemplo a lo largo de sus características",
+              "La media y la varianza de esa característica en el minilote actual",
               "Estadísticas fijas calculadas una vez sobre todo el conjunto de datos",
               "Solo los parámetros aprendidos gamma y beta"
             ]
           },
-          "correct": 0,
+          "correct": 1,
           "explanation": {
             "en": "Batch norm uses per-feature statistics over the batch (and updates running averages for inference). Per-sample statistics across features describe layer norm. Gamma and beta are applied after normalising, to restore any useful scale and shift.",
             "es": "La normalización por lotes usa estadísticas por característica sobre el lote (y actualiza promedios acumulados para la inferencia). Las estadísticas por ejemplo a lo largo de las características describen la normalización por capa. Gamma y beta se aplican después de normalizar, para recuperar cualquier escala y desplazamiento útiles."
@@ -137802,6 +137878,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The initial loss ln 10 = 2.30 is exactly what chance predicts, so that check passes. But any reasonable network should drive the loss on 8 examples close to zero; failing to do so points to a bug (labels misaligned, gradients not applied, zero_grad missing, wrong loss inputs) or a far too small learning rate.",
             "es": "La pérdida inicial ln 10 = 2,30 es justo lo que predice el azar, así que esa comprobación pasa. Pero cualquier red razonable debería llevar la pérdida de 8 ejemplos casi a cero; no lograrlo apunta a un error (etiquetas desalineadas, gradientes que no se aplican, falta zero_grad, entradas equivocadas a la pérdida) o a una tasa de aprendizaje demasiado pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "The training loss suddenly becomes NaN after a few hundred steps. What should you try first?",
+            "es": "La pérdida de entrenamiento de repente se vuelve NaN después de unos cientos de pasos. ¿Qué deberías probar primero?"
+          },
+          "options": {
+            "en": [
+              "Train for more epochs",
+              "Remove the validation set",
+              "Lower the learning rate (or add warmup and gradient clipping) and look for a log or division of zero",
+              "Increase the learning rate to escape the bad region"
+            ],
+            "es": [
+              "Entrenar durante más épocas",
+              "Quitar el conjunto de validación",
+              "Bajar la tasa de aprendizaje (o agregar calentamiento y recorte de gradientes) y buscar un log o una división de cero",
+              "Subir la tasa de aprendizaje para escapar de la mala región"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "NaNs almost always come from an update that was too large (loss explodes to inf, then inf - inf) or from log(0) and 0/0 in a hand-written loss. Smaller steps, clipping and numerically stable functions such as log-softmax fix most cases.",
+            "es": "Los NaN casi siempre vienen de una actualización demasiado grande (la pérdida explota a inf y luego inf - inf) o de log(0) y 0/0 en una pérdida escrita a mano. Pasos más pequeños, recorte y funciones numéricamente estables como log-softmax resuelven la mayoría de los casos."
+          }
+        },
+        {
+          "question": {
+            "en": "With Adam, why is decoupled weight decay (AdamW) preferred over adding an L2 penalty to the loss?",
+            "es": "Con Adam, ¿por qué se prefiere el decaimiento de pesos desacoplado (AdamW) a agregar una penalización L2 a la pérdida?"
+          },
+          "options": {
+            "en": [
+              "The L2 gradient gets divided by Adam's adaptive denominator, so weights with large gradients are barely regularised; AdamW shrinks every weight by the same factor",
+              "AdamW uses less memory",
+              "L2 penalties cannot be differentiated",
+              "AdamW removes the need for a learning rate"
+            ],
+            "es": [
+              "El gradiente de L2 se divide por el denominador adaptativo de Adam, así que los pesos con gradientes grandes casi no se regularizan; AdamW encoge cada peso por el mismo factor",
+              "AdamW usa menos memoria",
+              "Las penalizaciones L2 no se pueden derivar",
+              "AdamW elimina la necesidad de una tasa de aprendizaje"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With plain SGD the two are equivalent. With adaptive optimisers they are not: Loshchilov and Hutter showed that applying the decay directly to the weights, outside the adaptive update, regularises more predictably and generalises better.",
+            "es": "Con SGD simple ambas son equivalentes. Con optimizadores adaptativos no: Loshchilov y Hutter mostraron que aplicar el decaimiento directamente a los pesos, fuera de la actualización adaptativa, regulariza de forma más predecible y generaliza mejor."
           }
         }
       ]
@@ -137878,12 +138004,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the convolution example, draw the digit 4 as an 8x8 grid and print its three feature maps. Which kernel responds most, and where?",
           "Core: in the pooling example, add global average pooling over each 6x6 map and compare how many values change after a 1-pixel shift, against 2x2 max pooling.",
           "Core: in the RNN example, compute the BPTT gradient of h_6 with respect to the weight w (not h_0) by summing over time steps, and verify it with finite differences.",
+          "Core: count the parameters of LeNet-5 layer by layer (conv 6@5x5, pool, conv 16@5x5, pool, dense 120, 84, 10 on a 32x32 input) and find which layer holds the most. Compare with a single dense layer from the 1,024 pixels to 120 units.",
           "Stretch: in the main example, replace the 2x2 max-pool with global max pooling per filter (8 features), retrain, and compare train and test accuracy and the number of dense parameters."
         ],
         "es": [
           "Calentamiento: en el ejemplo de convolución, dibuja el dígito 4 en una cuadrícula de 8x8 e imprime sus tres mapas de características. ¿Qué kernel responde más y dónde?",
           "Núcleo: en el ejemplo de pooling, agrega un pooling promedio global sobre cada mapa de 6x6 y compara cuántos valores cambian tras un desplazamiento de 1 píxel, frente al max pooling de 2x2.",
           "Núcleo: en el ejemplo de RNN, calcula el gradiente BPTT de h_6 respecto al peso w (no a h_0) sumando sobre los pasos de tiempo, y verifícalo con diferencias finitas.",
+          "Núcleo: cuenta los parámetros de LeNet-5 capa por capa (conv 6@5x5, pool, conv 16@5x5, pool, densas de 120, 84 y 10 sobre una entrada de 32x32) y encuentra qué capa tiene más. Compáralo con una sola capa densa de los 1.024 píxeles a 120 unidades.",
           "Reto: en el ejemplo principal, reemplaza el max pooling de 2x2 por un max pooling global por filtro (8 características), vuelve a entrenar y compara la exactitud en entrenamiento y prueba y el número de parámetros densos."
         ]
       },
@@ -137992,18 +138120,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "26x26",
-              "14x14",
+              "28x28",
               "13x13",
-              "28x28"
+              "14x14"
             ],
             "es": [
               "26x26",
-              "14x14",
+              "28x28",
               "13x13",
-              "28x28"
+              "14x14"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "floor((28 + 2*1 - 3) / 2) + 1 = floor(27 / 2) + 1 = 13 + 1 = 14. Without padding and with stride 1 it would be 26; padding 1 and stride 1 would keep 28.",
             "es": "floor((28 + 2*1 - 3) / 2) + 1 = floor(27 / 2) + 1 = 13 + 1 = 14. Sin relleno y con paso 1 serían 26; con relleno 1 y paso 1 se conservarían los 28."
@@ -138017,18 +138145,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "576",
-              "640",
               "1,792",
+              "640",
               "It depends on the image size"
             ],
             "es": [
               "576",
-              "640",
               "1.792",
+              "640",
               "Depende del tamaño de la imagen"
             ]
           },
-          "correct": 2,
+          "correct": 1,
           "explanation": {
             "en": "Each filter spans all input channels: 3*3*3 = 27 weights plus 1 bias, so (27 + 1) * 64 = 1,792. Thanks to weight sharing the count does not depend on the image size at all.",
             "es": "Cada filtro abarca todos los canales de entrada: 3*3*3 = 27 pesos más 1 sesgo, así que (27 + 1) * 64 = 1.792. Gracias a los pesos compartidos, el conteo no depende en absoluto del tamaño de la imagen."
@@ -138067,18 +138195,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Because tanh is not differentiable",
-              "It is a product of 50 factors w (1 - h_t^2), each with magnitude below 1",
               "Because the learning rate is too small",
+              "It is a product of 50 factors w (1 - h_t^2), each with magnitude below 1",
               "Because the hidden state is reset every step"
             ],
             "es": [
               "Porque tanh no es derivable",
-              "Es un producto de 50 factores w (1 - h_t^2), cada uno de magnitud menor que 1",
               "Porque la tasa de aprendizaje es demasiado pequeña",
+              "Es un producto de 50 factores w (1 - h_t^2), cada uno de magnitud menor que 1",
               "Porque el estado oculto se reinicia en cada paso"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Backpropagation through time multiplies one local derivative per step. With |w| < 1 and tanh' at most 1, every factor is below 1 in magnitude, and 0.5^50 is about 1e-15. With large |w| and unsaturated units the product can instead explode.",
             "es": "La retropropagación a través del tiempo multiplica una derivada local por paso. Con |w| < 1 y tanh' como máximo 1, cada factor tiene magnitud menor que 1, y 0,5^50 es más o menos 1e-15. Con |w| grande y unidades sin saturar, el producto puede en cambio explotar."
@@ -138091,19 +138219,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "The output gate",
               "The additive cell-state update c_t = f * c_{t-1} + i * g with a forget gate near 1",
+              "The output gate",
               "The tanh applied to the hidden state",
               "Having four times more parameters than an RNN"
             ],
             "es": [
-              "La compuerta de salida",
               "La actualización aditiva del estado de celda c_t = f * c_{t-1} + i * g con una compuerta de olvido cercana a 1",
+              "La compuerta de salida",
               "La tanh aplicada al estado oculto",
               "Tener cuatro veces más parámetros que una RNN"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Along the cell state, dc_t/dc_{t-1} = f, so the gradient is multiplied by the forget gate, which the network can learn to keep near 1 (0.99^100 is still 0.37). The extra parameters are a cost of the gates, not the reason they work.",
             "es": "A lo largo del estado de celda, dc_t/dc_{t-1} = f, así que el gradiente se multiplica por la compuerta de olvido, que la red puede aprender a mantener cerca de 1 (0,99^100 todavía es 0,37). Los parámetros extra son un costo de las compuertas, no la razón por la que funcionan."
@@ -138117,21 +138245,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "The sum of all rows of E",
-              "Row 7 of E",
+              "A vector of length V",
               "Column 7 of E",
-              "A vector of length V"
+              "Row 7 of E"
             ],
             "es": [
               "La suma de todas las filas de E",
-              "La fila 7 de E",
+              "Un vector de longitud V",
               "La columna 7 de E",
-              "Un vector de longitud V"
+              "La fila 7 de E"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "All entries of the one-hot vector are zero except position 7, so the product selects row 7, a vector of length d. That is why frameworks implement embeddings as a fast table lookup instead of a matrix product, with identical gradients.",
             "es": "Todas las entradas del vector one-hot son cero excepto la posición 7, así que el producto selecciona la fila 7, un vector de longitud d. Por eso los frameworks implementan los embeddings como una consulta rápida a una tabla en lugar de un producto de matrices, con gradientes idénticos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a convolutional layer on a 32x32x3 image need far fewer parameters than a dense layer producing a feature map of the same size?",
+            "es": "¿Por qué una capa convolucional sobre una imagen de 32x32x3 necesita muchos menos parámetros que una capa densa que produzca un mapa de características del mismo tamaño?"
+          },
+          "options": {
+            "en": [
+              "Each filter is small (local connectivity) and the same weights are reused at every position (weight sharing)",
+              "Convolutions do not use multiplication",
+              "Convolutional layers have no biases",
+              "Images are compressed before entering the layer"
+            ],
+            "es": [
+              "Cada filtro es pequeño (conectividad local) y los mismos pesos se reutilizan en cada posición (pesos compartidos)",
+              "Las convoluciones no usan multiplicaciones",
+              "Las capas convolucionales no tienen sesgos",
+              "Las imágenes se comprimen antes de entrar a la capa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A 3x3 filter over 3 channels has 27 weights no matter how large the image is. A dense layer would connect all 3,072 inputs to every output unit, millions of weights, and would have to learn the same edge detector separately at every location.",
+            "es": "Un filtro de 3x3 sobre 3 canales tiene 27 pesos sin importar el tamaño de la imagen. Una capa densa conectaría las 3.072 entradas con cada unidad de salida, millones de pesos, y tendría que aprender el mismo detector de bordes por separado en cada posición."
+          }
+        },
+        {
+          "question": {
+            "en": "In skip-gram with negative sampling, what is the model trained to do?",
+            "es": "En skip-gram con muestreo negativo, ¿para qué se entrena el modelo?"
+          },
+          "options": {
+            "en": [
+              "Translate words into another language",
+              "Predict the next sentence",
+              "Tell real (word, context word) pairs from pairs with randomly sampled words",
+              "Count how often each word appears"
+            ],
+            "es": [
+              "Traducir palabras a otro idioma",
+              "Predecir la oración siguiente",
+              "Distinguir pares reales (palabra, palabra de contexto) de pares con palabras muestreadas al azar",
+              "Contar cuántas veces aparece cada palabra"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each real pair should get a high dot product between the word and context vectors, each random pair a low one. Words that appear in similar contexts are pushed toward the same context vectors and therefore end up close to each other.",
+            "es": "Cada par real debe obtener un producto punto alto entre el vector de la palabra y el del contexto, y cada par aleatorio uno bajo. Las palabras que aparecen en contextos parecidos son empujadas hacia los mismos vectores de contexto y por eso terminan cerca entre sí."
           }
         }
       ]
@@ -138208,12 +138386,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the attention example, add a third query equal to key 1 and predict its output before running the code; then double every key and explain what happens to the weights.",
           "Core: in the multi-head example, change to 4 heads of size 1 and to 1 head of size 4; compare the attention matrices and confirm the parameter count does not change.",
           "Core: in the language-model example, add a trigram model (two characters of context) with counts, compare its loss with the bigram, and sample from it at temperature 0.8.",
+          "Core: add a KV cache to the generation loop of the main example: keep the keys and values of past positions, compute them only for the new token, and check that the generated tokens are identical to the version without a cache.",
           "Stretch: in the main example, add a second transformer block with its own weights and check that the causality test still passes and the parameter count grows by 12 d^2."
         ],
         "es": [
           "Calentamiento: en el ejemplo de atención, agrega una tercera consulta igual a la clave 1 y predice su salida antes de ejecutar el código; luego duplica todas las claves y explica qué pasa con los pesos.",
           "Núcleo: en el ejemplo multicabeza, cambia a 4 cabezas de tamaño 1 y a 1 cabeza de tamaño 4; compara las matrices de atención y confirma que el conteo de parámetros no cambia.",
           "Núcleo: en el ejemplo de modelo de lenguaje, agrega un modelo de trigramas (dos caracteres de contexto) con conteos, compara su pérdida con la del bigrama y muestrea de él con temperatura 0,8.",
+          "Núcleo: agrega una caché KV al bucle de generación del ejemplo principal: guarda las claves y los valores de las posiciones pasadas, calcúlalos solo para el token nuevo y comprueba que los tokens generados son idénticos a los de la versión sin caché.",
           "Reto: en el ejemplo principal, agrega un segundo bloque transformer con sus propios pesos y comprueba que la prueba de causalidad sigue pasando y que el conteo de parámetros crece en 12 d^2."
         ]
       },
@@ -138322,18 +138502,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To make the weights sum to 1",
-              "Dot products of random d_k-dimensional vectors have variance d_k, so without scaling the softmax saturates and gradients vanish",
               "To reduce the number of parameters",
+              "Dot products of random d_k-dimensional vectors have variance d_k, so without scaling the softmax saturates and gradients vanish",
               "To make attention causal"
             ],
             "es": [
               "Para que los pesos sumen 1",
-              "Los productos punto de vectores aleatorios de dimensión d_k tienen varianza d_k, así que sin escalar la softmax se satura y los gradientes se desvanecen",
               "Para reducir el número de parámetros",
+              "Los productos punto de vectores aleatorios de dimensión d_k tienen varianza d_k, así que sin escalar la softmax se satura y los gradientes se desvanecen",
               "Para que la atención sea causal"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Each dot product sums d_k terms of variance 1, so its standard deviation grows like sqrt(d_k). Large scores push the softmax toward one-hot weights whose gradients are almost zero. The softmax itself already makes the weights sum to 1.",
             "es": "Cada producto punto suma d_k términos de varianza 1, así que su desviación estándar crece como sqrt(d_k). Los puntajes grandes empujan la softmax hacia pesos one-hot cuyos gradientes son casi cero. La softmax por sí sola ya hace que los pesos sumen 1."
@@ -138346,19 +138526,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "A zero vector",
               "The plain average of all value vectors",
+              "A zero vector",
               "The value with the largest norm",
               "An error, because the softmax is undefined"
             ],
             "es": [
-              "Un vector cero",
               "El promedio simple de todos los vectores de valor",
+              "Un vector cero",
               "El valor con la norma más grande",
               "Un error, porque la softmax no está definida"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "softmax([0, 0, 0]) is uniform, so every value gets weight 1/n and the output is their mean. Attention returns zero only if the values themselves average to zero.",
             "es": "softmax([0, 0, 0]) es uniforme, así que cada valor recibe peso 1/n y la salida es su promedio. La atención devuelve cero solo si los valores mismos promedian cero."
@@ -138372,18 +138552,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Multiply the attention weights above the diagonal by 0 after the softmax",
-              "Set the scores for future positions (j > i) to -inf before the softmax",
+              "Use a separate head for future tokens",
               "Remove the future tokens from the input",
-              "Use a separate head for future tokens"
+              "Set the scores for future positions (j > i) to -inf before the softmax"
             ],
             "es": [
               "Multiplicar por 0 los pesos de atención por encima de la diagonal después de la softmax",
-              "Poner en -inf los puntajes de las posiciones futuras (j > i) antes de la softmax",
+              "Usar una cabeza aparte para los tokens futuros",
               "Quitar los tokens futuros de la entrada",
-              "Usar una cabeza aparte para los tokens futuros"
+              "Poner en -inf los puntajes de las posiciones futuras (j > i) antes de la softmax"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Setting scores to -inf before the softmax gives exp(-inf) = 0 weight and the remaining weights still sum to 1. Zeroing after the softmax leaves rows that no longer sum to 1. Keeping all tokens in the input is what lets one forward pass train every position at once.",
             "es": "Poner los puntajes en -inf antes de la softmax da un peso exp(-inf) = 0 y los pesos restantes siguen sumando 1. Anularlos después de la softmax deja filas que ya no suman 1. Conservar todos los tokens en la entrada es lo que permite entrenar todas las posiciones en una sola pasada."
@@ -138396,19 +138576,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "4 d^2",
-              "8 d^2",
               "12 d^2",
+              "8 d^2",
+              "4 d^2",
               "d^2 times the sequence length"
             ],
             "es": [
-              "4 d^2",
-              "8 d^2",
               "12 d^2",
+              "8 d^2",
+              "4 d^2",
               "d^2 por la longitud de la secuencia"
             ]
           },
-          "correct": 2,
+          "correct": 0,
           "explanation": {
             "en": "Attention has four d x d matrices (Wq, Wk, Wv, Wo) = 4 d^2, and the MLP has d x 4d plus 4d x d = 8 d^2, for 12 d^2 in total. The count does not depend on sequence length, because the same weights are applied at every position.",
             "es": "La atención tiene cuatro matrices de d x d (Wq, Wk, Wv, Wo) = 4 d^2, y el MLP tiene d x 4d más 4d x d = 8 d^2, en total 12 d^2. El conteo no depende de la longitud de la secuencia, porque los mismos pesos se aplican en cada posición."
@@ -138422,18 +138602,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "More random and diverse",
-              "More repetitive and predictable, concentrating on the most likely tokens",
               "Shorter",
+              "More repetitive and predictable, concentrating on the most likely tokens",
               "More factual, because low temperature checks facts"
             ],
             "es": [
               "Más aleatorio y diverso",
-              "Más repetitivo y predecible, concentrado en los tokens más probables",
               "Más corto",
+              "Más repetitivo y predecible, concentrado en los tokens más probables",
               "Más apegado a los hechos, porque la temperatura baja verifica datos"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Dividing logits by T < 1 sharpens the softmax, so the top token dominates (in the example the entropy fell to 0.04 bits and the output became 'the the the'). Temperature changes only the sampling distribution; it adds no knowledge and does not make output true.",
             "es": "Dividir los logits entre T < 1 agudiza la softmax, así que el token más probable domina (en el ejemplo la entropía bajó a 0,04 bits y la salida se volvió 'the the the'). La temperatura solo cambia la distribución de muestreo; no agrega conocimiento ni hace verdadera la salida."
@@ -138446,22 +138626,1596 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "About 1.2e20 FLOPs",
+              "About 1.2e30 FLOPs",
               "About 6e9 FLOPs",
               "About 2e10 FLOPs",
-              "About 1.2e30 FLOPs"
+              "About 1.2e20 FLOPs"
             ],
             "es": [
-              "Unos 1,2e20 FLOPs",
+              "Unos 1,2e30 FLOPs",
               "Unos 6e9 FLOPs",
               "Unos 2e10 FLOPs",
-              "Unos 1,2e30 FLOPs"
+              "Unos 1,2e20 FLOPs"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "D = 20 * 1e9 = 2e10 tokens, so C = 6 * 1e9 * 2e10 = 1.2e20 FLOPs, about 9 GPU-days at 40% utilisation of a 4e14 FLOP/s accelerator. These are rules of thumb; real budgets also pay for experiments, failed runs and evaluation.",
+            "es": "D = 20 * 1e9 = 2e10 tokens, así que C = 6 * 1e9 * 2e10 = 1,2e20 FLOPs, unos 9 días de GPU con un 40 % de aprovechamiento de un acelerador de 4e14 FLOP/s. Son reglas prácticas; los presupuestos reales también pagan experimentos, corridas fallidas y evaluación."
+          }
+        },
+        {
+          "question": {
+            "en": "During autoregressive generation, what does the KV cache store, and why?",
+            "es": "Durante la generación autorregresiva, ¿qué guarda la caché KV y por qué?"
+          },
+          "options": {
+            "en": [
+              "The final probabilities of every token in the vocabulary",
+              "The keys and values of all previous tokens in every layer, so each new token only computes its own and attends to the cached ones",
+              "The gradients of the attention weights",
+              "A copy of the model weights in faster memory"
+            ],
+            "es": [
+              "Las probabilidades finales de cada token del vocabulario",
+              "Las claves y los valores de todos los tokens anteriores en cada capa, para que cada token nuevo calcule solo los suyos y atienda a los guardados",
+              "Los gradientes de los pesos de atención",
+              "Una copia de los pesos del modelo en una memoria más rápida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a causal mask, the keys and values of earlier tokens never change, so recomputing them at every step would waste quadratic work. The price is memory that grows with layers × context length × width, often the limit for long contexts.",
+            "es": "Con una máscara causal, las claves y los valores de los tokens anteriores nunca cambian, así que recalcularlos en cada paso desperdiciaría trabajo cuadrático. El precio es una memoria que crece con capas × largo del contexto × ancho, que a menudo es el límite con contextos largos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does one merge step of byte-pair encoding (BPE) do when building a tokeniser?",
+            "es": "¿Qué hace un paso de fusión de la codificación por pares de bytes (BPE) al construir un tokenizador?"
+          },
+          "options": {
+            "en": [
+              "It merges two sentences into one training example",
+              "It removes the rarest word from the vocabulary",
+              "It finds the most frequent adjacent pair of tokens in the corpus and adds their concatenation as a new token",
+              "It splits every word into single characters"
+            ],
+            "es": [
+              "Une dos oraciones en un solo ejemplo de entrenamiento",
+              "Elimina la palabra más rara del vocabulario",
+              "Encuentra el par de tokens adyacentes más frecuente del corpus y agrega su concatenación como un token nuevo",
+              "Divide cada palabra en caracteres sueltos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "BPE starts from bytes or characters and repeats merges until the vocabulary reaches its target size. Frequent words become single tokens, rare words are split into pieces, and no input is ever out of vocabulary.",
+            "es": "BPE parte de bytes o caracteres y repite fusiones hasta que el vocabulario llega al tamaño buscado. Las palabras frecuentes se vuelven un solo token, las raras se dividen en partes y ninguna entrada queda fuera del vocabulario."
+          }
+        }
+      ]
+    },
+    "dl-autograd": {
+      "minutes": 120,
+      "prerequisites": [
+        "dl-foundations",
+        "dl-training"
+      ],
+      "whyItMatters": {
+        "en": "The scalar autograd engine from the first module computes correct gradients, but no real framework works one number at a time. PyTorch, JAX and TensorFlow store whole tensors in each graph node and give every operation a backward rule that maps the gradient of its output to the gradients of its inputs without ever forming a Jacobian matrix. Knowing those rules lets you read a custom layer and check its backward pass, understand why a gradient has exactly the shape of its parameter, predict when `jax.jvp` (forward mode) is cheaper than `grad` (reverse mode), debug a model whose loss will not go down by checking gradients the right way, and reason about the memory bill of training, which is usually dominated by stored activations rather than by the weights. These are the questions you face the moment you write a custom CUDA kernel, a new loss or a memory-hungry model.",
+        "es": "El motor de autograd escalar del primer módulo calcula gradientes correctos, pero ningún framework real trabaja de a un número. PyTorch, JAX y TensorFlow guardan tensores completos en cada nodo del grafo y le dan a cada operación una regla hacia atrás que transforma el gradiente de su salida en los gradientes de sus entradas sin formar nunca una matriz jacobiana. Conocer esas reglas te permite leer una capa personalizada y revisar su paso hacia atrás, entender por qué un gradiente tiene exactamente la forma de su parámetro, predecir cuándo `jax.jvp` (modo hacia adelante) es más barato que `grad` (modo inverso), depurar un modelo cuya pérdida no baja verificando los gradientes de la forma correcta, y razonar sobre el costo en memoria del entrenamiento, que casi siempre está dominado por las activaciones guardadas y no por los pesos. Son las preguntas que enfrentas en cuanto escribes un kernel CUDA propio, una pérdida nueva o un modelo que consume mucha memoria."
+      },
+      "objectives": {
+        "en": [
+          "Derive and apply the vector-Jacobian products of a linear layer (dX = G W^T, dW = X^T G, db = column sums of G), of elementwise functions and of broadcasting.",
+          "Build a tensor autograd engine with matrix-valued nodes, a topological sort and accumulated gradients, and train a small classifier with it.",
+          "Implement forward-mode differentiation with dual numbers, compute Jacobian-vector products, and choose between forward and reverse mode from the shape of the Jacobian.",
+          "Check gradients reliably with central differences, a sensible step size and relative error, and recognise false alarms caused by kinks and rounding.",
+          "Estimate the memory needed to train a network, explain gradient checkpointing as a compute-for-memory trade, and explain why batched matrix products beat per-example loops."
+        ],
+        "es": [
+          "Derivar y aplicar los productos vector-Jacobiano de una capa lineal (dX = G W^T, dW = X^T G, db = suma por columnas de G), de las funciones elemento a elemento y del broadcasting.",
+          "Construir un motor de autograd con tensores cuyos nodos son matrices, con orden topológico y gradientes acumulados, y entrenar con él un clasificador pequeño.",
+          "Implementar la diferenciación en modo hacia adelante con números duales, calcular productos Jacobiano-vector y elegir entre modo hacia adelante e inverso según la forma del Jacobiano.",
+          "Verificar gradientes de forma confiable con diferencias centrales, un tamaño de paso razonable y el error relativo, y reconocer las falsas alarmas causadas por puntos no diferenciables y por el redondeo.",
+          "Estimar la memoria necesaria para entrenar una red, explicar el checkpointing de gradientes como un intercambio de cómputo por memoria y explicar por qué los productos de matrices por lotes le ganan a los bucles por ejemplo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The chain rule, computational graphs and the scalar autograd engine from Neural Networks from Scratch (dl-foundations)",
+          "Matrix multiplication and transposes (la-matrices), and Python classes, closures and recursion"
+        ],
+        "es": [
+          "La regla de la cadena, los grafos computacionales y el motor de autograd escalar de Redes neuronales desde cero (dl-foundations)",
+          "Multiplicación de matrices y transpuestas (la-matrices), y clases, clausuras y recursión en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Reverse mode never builds a Jacobian: each operation multiplies the incoming gradient by its local derivative in a cheap structured way, such as G W^T for a matrix product or an elementwise mask for ReLU.",
+          "The gradient of a tensor always has the shape of that tensor. When a value was broadcast (a bias added to every row), its gradient is summed over the broadcast dimension.",
+          "Forward mode costs one pass per input direction, reverse mode one pass per output. A scalar loss with millions of parameters is the extreme case where reverse mode wins.",
+          "A gradient check needs central differences, a step near 1e-5 in double precision, a relative error (not an absolute one) and test points away from kinks such as ReLU at 0.",
+          "Training memory is parameters + gradients + optimiser state + stored activations, and the activations grow with batch size and depth. Checkpointing stores only some of them and recomputes the rest."
+        ],
+        "es": [
+          "El modo inverso nunca construye un Jacobiano: cada operación multiplica el gradiente que llega por su derivada local de una forma estructurada y barata, como G W^T para un producto de matrices o una máscara elemento a elemento para ReLU.",
+          "El gradiente de un tensor siempre tiene la forma de ese tensor. Cuando un valor se propagó por broadcasting (un sesgo sumado a cada fila), su gradiente se suma sobre la dimensión de broadcasting.",
+          "El modo hacia adelante cuesta una pasada por cada dirección de entrada, el modo inverso una pasada por cada salida. Una pérdida escalar con millones de parámetros es el caso extremo en que gana el modo inverso.",
+          "Una verificación de gradientes necesita diferencias centrales, un paso cercano a 1e-5 en doble precisión, un error relativo (no absoluto) y puntos de prueba lejos de quiebres como ReLU en 0.",
+          "La memoria de entrenamiento es parámetros + gradientes + estado del optimizador + activaciones guardadas, y las activaciones crecen con el tamaño del lote y la profundidad. El checkpointing guarda solo algunas y recalcula las demás."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assigning a gradient instead of accumulating it. A tensor used twice (a shared weight, a residual input) must receive the sum of both contributions.",
+          "Forgetting to sum the gradient of a broadcast bias over the batch, which produces a gradient with the wrong shape or one that only reflects the first example.",
+          "Running a gradient check with a forward difference or a tiny step like 1e-12 and blaming the backward pass for what is really truncation or rounding error.",
+          "Measuring memory by counting parameters only. With large batches or long sequences the stored activations, not the weights, decide whether training fits on the GPU."
+        ],
+        "es": [
+          "Asignar un gradiente en lugar de acumularlo. Un tensor que se usa dos veces (un peso compartido, la entrada de un residuo) debe recibir la suma de ambas contribuciones.",
+          "Olvidar sumar sobre el lote el gradiente de un sesgo propagado por broadcasting, lo que produce un gradiente con la forma equivocada o uno que solo refleja el primer ejemplo.",
+          "Hacer la verificación de gradientes con una diferencia hacia adelante o con un paso diminuto como 1e-12 y culpar al paso hacia atrás de lo que en realidad es error de truncamiento o de redondeo.",
+          "Medir la memoria contando solo los parámetros. Con lotes grandes o secuencias largas son las activaciones guardadas, no los pesos, las que deciden si el entrenamiento cabe en la GPU."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the vector-Jacobian example, change the upstream gradient G to all ones and predict dW and db before running the code. What does dW become in terms of X?",
+          "Core: add a `tanh` method to the tensor engine (local derivative 1 - y^2, using the stored output) and replace the ReLU; check the new gradients with the finite-difference routine from the gradient-checking example.",
+          "Core: extend the `Dual` class with division and `log`, then use forward mode to differentiate f(x) = log(x) / x at x = 2 and compare with the derivative you work out by hand.",
+          "Core: in the checkpointing example, try segment sizes 3 and 5 on the 16-layer chain (the last segment is shorter). Plot or print peak storage against forward calls and explain the U shape.",
+          "Stretch: add a `mean` operation over all entries and an `mse` loss to the tensor engine, and train the main example's network as a regressor on y = x1 * x2. Verify the whole backward pass with a gradient check first."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de productos vector-Jacobiano, cambia el gradiente que llega G a puros unos y predice dW y db antes de ejecutar el código. ¿En qué se convierte dW en términos de X?",
+          "Núcleo: agrega un método `tanh` al motor de tensores (derivada local 1 - y^2, usando la salida guardada) y reemplaza la ReLU; verifica los nuevos gradientes con la rutina de diferencias finitas del ejemplo de verificación de gradientes.",
+          "Núcleo: amplía la clase `Dual` con división y `log`, y usa el modo hacia adelante para derivar f(x) = log(x) / x en x = 2; compáralo con la derivada que calcules a mano.",
+          "Núcleo: en el ejemplo de checkpointing, prueba segmentos de tamaño 3 y 5 sobre la cadena de 16 capas (el último segmento queda más corto). Grafica o imprime el almacenamiento máximo contra las llamadas hacia adelante y explica la forma de U.",
+          "Desafío: agrega una operación `mean` sobre todas las entradas y una pérdida `mse` al motor de tensores, y entrena la red del ejemplo principal como regresor sobre y = x1 * x2. Verifica primero todo el paso hacia atrás con una verificación de gradientes."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "For Y = X W + b with X of shape (32, 100) and W of shape (100, 10), write the shapes and formulas of dX, dW and db given G = dL/dY. Why is db a sum?",
+          "A function maps 3 inputs to 1,000,000 outputs and you need its full Jacobian. Would you use forward or reverse mode, and how many passes would each need?",
+          "Your gradient check reports a relative error of 0.3 for one ReLU network weight and below 1e-9 for all the others. List two possible explanations and how you would tell them apart.",
+          "A 48-layer model fits in memory at batch size 8 but not at 32. Explain why, and describe what gradient checkpointing would change in memory and in compute time."
+        ],
+        "es": [
+          "Para Y = X W + b con X de forma (32, 100) y W de forma (100, 10), escribe las formas y fórmulas de dX, dW y db dado G = dL/dY. ¿Por qué db es una suma?",
+          "Una función lleva 3 entradas a 1.000.000 de salidas y necesitas su Jacobiano completo. ¿Usarías el modo hacia adelante o el inverso, y cuántas pasadas necesitaría cada uno?",
+          "Tu verificación de gradientes reporta un error relativo de 0.3 para un peso de una red con ReLU y menos de 1e-9 para todos los demás. Menciona dos explicaciones posibles y cómo distinguirías entre ellas.",
+          "Un modelo de 48 capas cabe en memoria con lotes de 8 pero no con lotes de 32. Explica por qué y describe qué cambiaría el checkpointing de gradientes en memoria y en tiempo de cómputo."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Vector-Jacobian Products",
+            "es": "Productos vector-Jacobiano"
+          },
+          "definition": {
+            "en": "The operation reverse mode performs at every node: multiply the upstream gradient (a row vector) by the local Jacobian, computed in a structured way such as G W^T or an elementwise product, without materialising the Jacobian.",
+            "es": "La operación que hace el modo inverso en cada nodo: multiplicar el gradiente que llega (un vector fila) por el Jacobiano local, calculado de forma estructurada como G W^T o un producto elemento a elemento, sin construir el Jacobiano."
+          }
+        },
+        {
+          "term": {
+            "en": "A Tensor Autograd Engine",
+            "es": "Un motor de autograd con tensores"
+          },
+          "definition": {
+            "en": "A library whose graph nodes hold whole arrays; each operation records its inputs and a backward function, and backward() runs those functions in reverse topological order while accumulating gradients.",
+            "es": "Una biblioteca cuyos nodos del grafo guardan arreglos completos; cada operación registra sus entradas y una función hacia atrás, y backward() ejecuta esas funciones en orden topológico inverso mientras acumula gradientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Forward Mode and Dual Numbers",
+            "es": "Modo hacia adelante y números duales"
+          },
+          "definition": {
+            "en": "Automatic differentiation that carries a value and its derivative together through the computation (a + b·ε with ε² = 0); one pass yields a Jacobian-vector product for a chosen input direction.",
+            "es": "Diferenciación automática que lleva juntos un valor y su derivada a lo largo del cálculo (a + b·ε con ε² = 0); una pasada da un producto Jacobiano-vector para una dirección de entrada elegida."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Checking in Depth",
+            "es": "Verificación de gradientes en profundidad"
+          },
+          "definition": {
+            "en": "Comparing analytic gradients with central finite differences (f(x+h) - f(x-h)) / 2h using a relative error, a step around 1e-5 in float64 and test points away from non-differentiable kinks.",
+            "es": "Comparar los gradientes analíticos con diferencias finitas centrales (f(x+h) - f(x-h)) / 2h usando un error relativo, un paso cercano a 1e-5 en float64 y puntos de prueba lejos de los quiebres no diferenciables."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory, Checkpointing and Vectorisation",
+            "es": "Memoria, checkpointing y vectorización"
+          },
+          "definition": {
+            "en": "The cost side of backpropagation: activations must be stored for the backward pass, checkpointing keeps only some and recomputes the rest, and vectorisation computes a whole batch with one matrix product instead of a loop.",
+            "es": "El lado del costo de la retropropagación: las activaciones deben guardarse para el paso hacia atrás, el checkpointing guarda solo algunas y recalcula las demás, y la vectorización calcula un lote completo con un producto de matrices en lugar de un bucle."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Automatic Differentiation in Machine Learning: a Survey (Baydin et al.)",
+            "es": "Automatic Differentiation in Machine Learning: a Survey (Baydin et al., en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1502.05767"
+        },
+        {
+          "label": {
+            "en": "CS231n notes: derivatives, backpropagation and vectorisation",
+            "es": "Apuntes de CS231n: derivadas, retropropagación y vectorización (en inglés)"
+          },
+          "url": "https://cs231n.stanford.edu/handouts/derivatives.pdf"
+        },
+        {
+          "label": {
+            "en": "JAX autodiff cookbook: JVPs, VJPs and Hessians",
+            "es": "Recetario de autodiferenciación de JAX: JVP, VJP y hessianos (en inglés)"
+          },
+          "url": "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html"
+        },
+        {
+          "label": {
+            "en": "Training Deep Nets with Sublinear Memory Cost (Chen et al., gradient checkpointing)",
+            "es": "Training Deep Nets with Sublinear Memory Cost (Chen et al., checkpointing de gradientes, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1604.06174"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For Y = X W with X of shape (B, n) and W of shape (n, m), what is dL/dW given G = dL/dY?",
+            "es": "Para Y = X W con X de forma (B, n) y W de forma (n, m), ¿cuánto vale dL/dW dado G = dL/dY?"
+          },
+          "options": {
+            "en": [
+              "X^T G, with shape (n, m)",
+              "G W^T, with shape (B, n)",
+              "G X^T, with shape (m, n)",
+              "X G^T, with shape (B, B)"
+            ],
+            "es": [
+              "X^T G, con forma (n, m)",
+              "G W^T, con forma (B, n)",
+              "G X^T, con forma (m, n)",
+              "X G^T, con forma (B, B)"
             ]
           },
           "correct": 0,
           "explanation": {
-            "en": "D = 20 * 1e9 = 2e10 tokens, so C = 6 * 1e9 * 2e10 = 1.2e20 FLOPs, about 9 GPU-days at 40% utilisation of a 4e14 FLOP/s accelerator. These are rules of thumb; real budgets also pay for experiments, failed runs and evaluation.",
-            "es": "D = 20 * 1e9 = 2e10 tokens, así que C = 6 * 1e9 * 2e10 = 1,2e20 FLOPs, unos 9 días de GPU con un 40 % de aprovechamiento de un acelerador de 4e14 FLOP/s. Son reglas prácticas; los presupuestos reales también pagan experimentos, corridas fallidas y evaluación."
+            "en": "Each weight W[k][j] multiplies column k of X into column j of Y, so its gradient sums X[i][k] * G[i][j] over the batch: that is (X^T G)[k][j]. The result has the shape of W, as every gradient must.",
+            "es": "Cada peso W[k][j] multiplica la columna k de X hacia la columna j de Y, así que su gradiente suma X[i][k] * G[i][j] sobre el lote: eso es (X^T G)[k][j]. El resultado tiene la forma de W, como todo gradiente."
+          }
+        },
+        {
+          "question": {
+            "en": "A bias b of shape (1, m) is added to every row of a (B, m) matrix. What is its gradient?",
+            "es": "Un sesgo b de forma (1, m) se suma a cada fila de una matriz de (B, m). ¿Cuál es su gradiente?"
+          },
+          "options": {
+            "en": [
+              "The upstream gradient averaged and then multiplied by m",
+              "The upstream gradient of the first row only",
+              "The upstream gradient summed over the B rows",
+              "Zero, because addition has derivative 1"
+            ],
+            "es": [
+              "El gradiente que llega promediado y luego multiplicado por m",
+              "Solo el gradiente que llega de la primera fila",
+              "El gradiente que llega, sumado sobre las B filas",
+              "Cero, porque la suma tiene derivada 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Broadcasting copies b into every row, so b influences the loss B times. By the multivariate chain rule its gradient is the sum of the B row gradients.",
+            "es": "El broadcasting copia b en cada fila, así que b influye en la pérdida B veces. Por la regla de la cadena multivariable su gradiente es la suma de los B gradientes de fila."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do frameworks compute vector-Jacobian products instead of forming the Jacobian of each layer?",
+            "es": "¿Por qué los frameworks calculan productos vector-Jacobiano en lugar de formar el Jacobiano de cada capa?"
+          },
+          "options": {
+            "en": [
+              "Jacobians only exist for scalar functions",
+              "Jacobians cannot be computed for matrix products",
+              "VJPs are more accurate than Jacobians in floating point",
+              "The Jacobian of a layer can have billions of mostly-zero entries, while the VJP costs about as much as the forward pass"
+            ],
+            "es": [
+              "Los Jacobianos solo existen para funciones escalares",
+              "Los Jacobianos no se pueden calcular para productos de matrices",
+              "Los VJP son más precisos que los Jacobianos en punto flotante",
+              "El Jacobiano de una capa puede tener miles de millones de entradas casi todas cero, mientras que el VJP cuesta más o menos lo mismo que el paso hacia adelante"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "For a 1024 -> 1024 layer on a batch of 64, dY/dW has about 68.7 billion entries, almost all zero. X^T G produces only the million entries of the gradient itself.",
+            "es": "Para una capa de 1024 -> 1024 con un lote de 64, dY/dW tiene unos 68.700 millones de entradas, casi todas cero. X^T G produce solo el millón de entradas del propio gradiente."
+          }
+        },
+        {
+          "question": {
+            "en": "A function maps 1,000 inputs to 1 output. How many passes does forward mode need for the full gradient, and how many does reverse mode need?",
+            "es": "Una función lleva 1.000 entradas a 1 salida. ¿Cuántas pasadas necesita el modo hacia adelante para el gradiente completo, y cuántas el modo inverso?"
+          },
+          "options": {
+            "en": [
+              "Forward 1, reverse 1,000",
+              "Forward 1,000, reverse 1",
+              "Both need 1",
+              "Both need 1,000"
+            ],
+            "es": [
+              "Hacia adelante 1, inverso 1.000",
+              "Hacia adelante 1.000, inverso 1",
+              "Ambos necesitan 1",
+              "Ambos necesitan 1.000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Forward mode computes one Jacobian-vector product (one column of the Jacobian) per pass, so it needs one pass per input. Reverse mode computes one row per pass, so a scalar output needs just one.",
+            "es": "El modo hacia adelante calcula un producto Jacobiano-vector (una columna del Jacobiano) por pasada, así que necesita una pasada por entrada. El modo inverso calcula una fila por pasada, así que una salida escalar necesita solo una."
+          }
+        },
+        {
+          "question": {
+            "en": "In a dual number a + b·ε, what rule makes multiplication compute derivatives?",
+            "es": "En un número dual a + b·ε, ¿qué regla hace que la multiplicación calcule derivadas?"
+          },
+          "options": {
+            "en": [
+              "ε² = -1, as with complex numbers",
+              "ε = 0, so the derivative part disappears",
+              "ε² = 0, so (a + bε)(c + dε) = ac + (ad + bc)ε, which is the product rule",
+              "ε is a very small floating-point step like 1e-8"
+            ],
+            "es": [
+              "ε² = -1, como en los números complejos",
+              "ε = 0, así que la parte de la derivada desaparece",
+              "ε² = 0, así que (a + bε)(c + dε) = ac + (ad + bc)ε, que es la regla del producto",
+              "ε es un paso de punto flotante muy pequeño como 1e-8"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Because ε² is defined as 0, the ε part of a product is exactly the product rule. There is no step size, so forward mode has no truncation error, unlike finite differences.",
+            "es": "Como ε² se define como 0, la parte ε de un producto es exactamente la regla del producto. No hay tamaño de paso, así que el modo hacia adelante no tiene error de truncamiento, a diferencia de las diferencias finitas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a central difference with h = 1e-12 give a worse derivative estimate than h = 1e-5 in double precision?",
+            "es": "¿Por qué una diferencia central con h = 1e-12 da una estimación de la derivada peor que h = 1e-5 en doble precisión?"
+          },
+          "options": {
+            "en": [
+              "Rounding error in f(x+h) - f(x-h) is divided by a tiny 2h, so it dominates",
+              "The truncation error grows as h shrinks",
+              "Central differences only work for h > 0.001",
+              "Python cannot represent 1e-12"
+            ],
+            "es": [
+              "El error de redondeo en f(x+h) - f(x-h) se divide por un 2h diminuto, así que domina",
+              "El error de truncamiento crece cuando h se achica",
+              "Las diferencias centrales solo funcionan con h > 0.001",
+              "Python no puede representar 1e-12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Truncation error falls like h², but the subtraction of two nearly equal numbers loses about 1e-16 relative precision, which is then divided by h. The best h balances the two, around 1e-5 for central differences.",
+            "es": "El error de truncamiento baja como h², pero restar dos números casi iguales pierde una precisión relativa de alrededor de 1e-16, que luego se divide por h. El mejor h equilibra ambos, cerca de 1e-5 para diferencias centrales."
+          }
+        },
+        {
+          "question": {
+            "en": "During training, which memory term grows in proportion to the batch size?",
+            "es": "Durante el entrenamiento, ¿qué término de memoria crece en proporción al tamaño del lote?"
+          },
+          "options": {
+            "en": [
+              "Adam's first and second moment estimates",
+              "Parameters",
+              "Gradients of the parameters",
+              "Stored activations"
+            ],
+            "es": [
+              "Las estimaciones del primer y segundo momento de Adam",
+              "Los parámetros",
+              "Los gradientes de los parámetros",
+              "Las activaciones guardadas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Parameters, their gradients and optimiser state depend only on the model. Every example in the batch needs its own activations stored for the backward pass.",
+            "es": "Los parámetros, sus gradientes y el estado del optimizador dependen solo del modelo. Cada ejemplo del lote necesita sus propias activaciones guardadas para el paso hacia atrás."
+          }
+        },
+        {
+          "question": {
+            "en": "What does gradient checkpointing trade?",
+            "es": "¿Qué intercambia el checkpointing de gradientes?"
+          },
+          "options": {
+            "en": [
+              "Less accurate gradients for faster training",
+              "Extra forward computation for less stored activation memory",
+              "More parameters for fewer layers",
+              "Disk space for GPU memory by saving weights to disk"
+            ],
+            "es": [
+              "Gradientes menos precisos por un entrenamiento más rápido",
+              "Cómputo hacia adelante extra por menos memoria de activaciones guardadas",
+              "Más parámetros por menos capas",
+              "Espacio en disco por memoria de GPU guardando los pesos en disco"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only every k-th activation is kept; during the backward pass each segment is recomputed from its checkpoint. The gradients are exactly the same, as the example shows, at the price of roughly one extra forward pass.",
+            "es": "Solo se guarda una de cada k activaciones; durante el paso hacia atrás cada segmento se recalcula desde su punto de control. Los gradientes son exactamente iguales, como muestra el ejemplo, a cambio de más o menos una pasada hacia adelante extra."
+          }
+        }
+      ]
+    },
+    "dl-cnn-depth": {
+      "minutes": 125,
+      "prerequisites": [
+        "dl-architectures",
+        "dl-autograd"
+      ],
+      "whyItMatters": {
+        "en": "Convolutional networks are still the workhorse for images, audio, video and many scientific signals, and they live on inside modern hybrids: the patch embedding of a vision transformer is a strided convolution, diffusion models use convolutional U-Nets, and mobile models are built from depthwise-separable blocks. The architectures module showed what a convolution and a residual connection are. This module gives you the engineering view: predicting every tensor shape before you run the code, knowing what the backward pass of a convolution computes, judging whether a deep stack actually sees the whole object, choosing cheaper convolutions when the compute budget is tight, and placing normalisation and skip connections so that a 50-layer network trains. These are exactly the details that break when you design your own model instead of copying one.",
+        "es": "Las redes convolucionales siguen siendo la herramienta principal para imágenes, audio, video y muchas señales científicas, y viven dentro de los híbridos modernos: el embebido de parches de un vision transformer es una convolución con paso, los modelos de difusión usan U-Nets convolucionales y los modelos para móviles se arman con bloques separables en profundidad. El módulo de arquitecturas mostró qué son una convolución y una conexión residual. Este módulo te da la mirada de ingeniería: predecir cada forma de tensor antes de ejecutar el código, saber qué calcula el paso hacia atrás de una convolución, juzgar si una pila profunda realmente ve el objeto completo, elegir convoluciones más baratas cuando el presupuesto de cómputo es ajustado, y ubicar la normalización y las conexiones de salto para que una red de 50 capas entrene. Son justo los detalles que se rompen cuando diseñas tu propio modelo en lugar de copiar uno."
+      },
+      "objectives": {
+        "en": [
+          "Compute output sizes for any combination of kernel size, padding, stride and dilation, choose 'same' padding, and explain transposed convolution as the upsampling counterpart of a strided convolution.",
+          "Derive and implement the backward pass of a convolution: the kernel gradient as a correlation of the input with the upstream gradient, and the input gradient as a full convolution with the flipped kernel.",
+          "Calculate the receptive field and jump of a stack of layers, verify it empirically, and explain why the effective receptive field is smaller than the theoretical one.",
+          "Count parameters and multiply-adds for standard, 1x1, grouped and depthwise-separable convolutions, and explain bottleneck blocks.",
+          "Explain which axes batch, layer and group normalisation average over in a CNN, and show why residual connections keep gradients from vanishing in deep stacks."
+        ],
+        "es": [
+          "Calcular el tamaño de salida para cualquier combinación de tamaño de kernel, relleno, paso y dilatación, elegir el relleno 'same' y explicar la convolución transpuesta como la contraparte de sobremuestreo de una convolución con paso.",
+          "Derivar e implementar el paso hacia atrás de una convolución: el gradiente del kernel como una correlación de la entrada con el gradiente que llega, y el gradiente de la entrada como una convolución completa con el kernel volteado.",
+          "Calcular el campo receptivo y el salto de una pila de capas, verificarlo de forma empírica y explicar por qué el campo receptivo efectivo es menor que el teórico.",
+          "Contar parámetros y multiplicaciones-sumas de convoluciones estándar, 1x1, agrupadas y separables en profundidad, y explicar los bloques de cuello de botella.",
+          "Explicar sobre qué ejes promedian la normalización por lotes, por capa y por grupos en una CNN, y mostrar por qué las conexiones residuales evitan que los gradientes se desvanezcan en pilas profundas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Convolutions, pooling and residual connections from Modern Architectures (dl-architectures) and vector-Jacobian products from Automatic Differentiation in Depth (dl-autograd)",
+          "Batch and layer normalisation from Training Deep Networks (dl-training), and nested loops over 2-D and 3-D Python lists"
+        ],
+        "es": [
+          "Convoluciones, pooling y conexiones residuales de Arquitecturas modernas (dl-architectures) y productos vector-Jacobiano de Diferenciación automática en profundidad (dl-autograd)",
+          "Normalización por lotes y por capa de Entrenar redes profundas (dl-training), y bucles anidados sobre listas de Python de 2 y 3 dimensiones"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Output size = floor((n + 2p - d(k - 1) - 1) / s) + 1. Stride shrinks the map, padding preserves the border, and dilation enlarges the window without adding weights.",
+          "The backward pass of a convolution is made of convolutions: dK correlates the input with the upstream gradient, dX convolves the zero-padded upstream gradient with the kernel rotated by 180 degrees. Weight sharing makes dK a sum over all positions.",
+          "Receptive fields grow additively with kernel size and multiplicatively with stride. Pooling, strides and dilation grow them fast; the effective receptive field concentrates in the centre.",
+          "A depthwise-separable convolution costs about 1/C_out + 1/k² of a standard one. 1x1 convolutions mix channels and make cheap bottlenecks.",
+          "Batch norm in a CNN averages each channel over batch, height and width; group norm averages within each sample and works with tiny batches. Residual connections add an identity path so gradients reach early layers."
+        ],
+        "es": [
+          "Tamaño de salida = piso((n + 2p - d(k - 1) - 1) / s) + 1. El paso achica el mapa, el relleno conserva el borde y la dilatación agranda la ventana sin agregar pesos.",
+          "El paso hacia atrás de una convolución está hecho de convoluciones: dK correlaciona la entrada con el gradiente que llega, y dX convoluciona el gradiente que llega, rellenado con ceros, con el kernel rotado 180 grados. Compartir pesos hace que dK sea una suma sobre todas las posiciones.",
+          "Los campos receptivos crecen de forma aditiva con el tamaño del kernel y multiplicativa con el paso. El pooling, los pasos y la dilatación los hacen crecer rápido; el campo receptivo efectivo se concentra en el centro.",
+          "Una convolución separable en profundidad cuesta más o menos 1/C_out + 1/k² de una estándar. Las convoluciones 1x1 mezclan canales y forman cuellos de botella baratos.",
+          "La normalización por lotes en una CNN promedia cada canal sobre el lote, el alto y el ancho; la normalización por grupos promedia dentro de cada muestra y funciona con lotes diminutos. Las conexiones residuales agregan un camino identidad para que los gradientes lleguen a las primeras capas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing output sizes by intuition and discovering a shape mismatch only at the first dense layer. Write the formula next to every layer, or print shapes once.",
+          "Assuming a deep stack of 3x3 convolutions sees the whole image. Compute the receptive field: without pooling, strides or dilation it grows by only 2 pixels per layer.",
+          "Using batch norm with batch size 1 or 2 (common in detection and segmentation). The batch statistics are meaningless; use group norm or frozen statistics instead.",
+          "Replacing standard convolutions with depthwise ones to cut FLOPs and expecting the same speed-up in wall-clock time. Depthwise layers are memory-bound and often run far below peak hardware throughput."
+        ],
+        "es": [
+          "Calcular los tamaños de salida por intuición y descubrir un error de forma recién en la primera capa densa. Escribe la fórmula junto a cada capa o imprime las formas una vez.",
+          "Suponer que una pila profunda de convoluciones de 3x3 ve toda la imagen. Calcula el campo receptivo: sin pooling, pasos ni dilatación crece solo 2 píxeles por capa.",
+          "Usar normalización por lotes con lotes de 1 o 2 (algo común en detección y segmentación). Las estadísticas del lote no significan nada; usa normalización por grupos o estadísticas congeladas.",
+          "Reemplazar convoluciones estándar por convoluciones en profundidad para reducir FLOPs y esperar la misma aceleración en tiempo real. Las capas en profundidad están limitadas por memoria y suelen rendir muy por debajo del máximo del hardware."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute the output size of a 64x64 input after conv 5x5 (p=2, s=1), max-pool 2x2 (s=2), conv 3x3 (p=1, s=2) and conv 3x3 with dilation 2 and no padding. Check each step with `out_size` from the padding example.",
+          "Core: in the backward example, change the forward pass to stride 2 and derive dK and dX for it. Hint: dX is a transposed convolution of G, which you can write with the `conv_transpose` function from the first example.",
+          "Core: compute the receptive field of ResNet-18's full stack (stem, then four stages of two basic blocks each, with stride 2 at the start of stages 2-4) with the `receptive` function. Does a unit in the last stage see the whole 224x224 image?",
+          "Core: in the efficient-convolutions example, write a grouped convolution with g = 2 on a 4-channel input and show that g = 1 is a standard convolution and g = C_in with one filter per group is a depthwise convolution.",
+          "Stretch: in the main example, insert a second 3x3 convolution with a residual connection (z2 = z1 + conv(relu(z1))) and extend the backward pass. Gradient-check one weight of each convolution, then compare training curves with and without the skip."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano el tamaño de salida de una entrada de 64x64 tras una convolución de 5x5 (p=2, s=1), un max-pool de 2x2 (s=2), una convolución de 3x3 (p=1, s=2) y una convolución de 3x3 con dilatación 2 y sin relleno. Comprueba cada paso con `out_size` del ejemplo de relleno.",
+          "Núcleo: en el ejemplo del paso hacia atrás, cambia el paso hacia adelante a paso 2 y deriva dK y dX para ese caso. Pista: dX es una convolución transpuesta de G, que puedes escribir con la función `conv_transpose` del primer ejemplo.",
+          "Núcleo: calcula el campo receptivo de toda la pila de ResNet-18 (la entrada, luego cuatro etapas de dos bloques básicos cada una, con paso 2 al comienzo de las etapas 2 a 4) con la función `receptive`. ¿Una unidad de la última etapa ve toda la imagen de 224x224?",
+          "Núcleo: en el ejemplo de convoluciones eficientes, escribe una convolución agrupada con g = 2 sobre una entrada de 4 canales y muestra que g = 1 es una convolución estándar y que g = C_in con un filtro por grupo es una convolución en profundidad.",
+          "Desafío: en el ejemplo principal, agrega una segunda convolución de 3x3 con una conexión residual (z2 = z1 + conv(relu(z1))) y extiende el paso hacia atrás. Verifica el gradiente de un peso de cada convolución y luego compara las curvas de entrenamiento con y sin el salto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 224x224 image goes through a 7x7 convolution with stride 2 and padding 3, then a 3x3 max-pool with stride 2 and padding 1. What are the output sizes, and what is the receptive field of one output unit?",
+          "Explain in words why the gradient with respect to the input of a convolution is a convolution of the upstream gradient with the flipped kernel.",
+          "A layer maps 256 channels to 256 channels with a 3x3 kernel. How many weights does a standard convolution need, and how many does a depthwise-separable one need?",
+          "Why can a 100-layer network with residual blocks be trained while the same network without skip connections cannot, even with good initialisation and batch norm?"
+        ],
+        "es": [
+          "Una imagen de 224x224 pasa por una convolución de 7x7 con paso 2 y relleno 3, y luego por un max-pool de 3x3 con paso 2 y relleno 1. ¿Cuáles son los tamaños de salida y cuál es el campo receptivo de una unidad de salida?",
+          "Explica con palabras por qué el gradiente con respecto a la entrada de una convolución es una convolución del gradiente que llega con el kernel volteado.",
+          "Una capa lleva 256 canales a 256 canales con un kernel de 3x3. ¿Cuántos pesos necesita una convolución estándar y cuántos una separable en profundidad?",
+          "¿Por qué se puede entrenar una red de 100 capas con bloques residuales mientras que la misma red sin conexiones de salto no, incluso con buena inicialización y normalización por lotes?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Padding, Stride and Dilation",
+            "es": "Relleno, paso y dilatación"
+          },
+          "definition": {
+            "en": "The three knobs of a convolution: padding adds zeros around the input, stride skips positions to downsample, and dilation spaces the kernel taps apart to see a wider window with the same number of weights.",
+            "es": "Las tres perillas de una convolución: el relleno agrega ceros alrededor de la entrada, el paso salta posiciones para reducir la resolución y la dilatación separa los puntos del kernel para ver una ventana más ancha con la misma cantidad de pesos."
+          }
+        },
+        {
+          "term": {
+            "en": "Backpropagation Through Convolution",
+            "es": "Retropropagación a través de la convolución"
+          },
+          "definition": {
+            "en": "Computing the gradients of a convolution layer: the kernel gradient correlates the input with the upstream gradient, the input gradient is a full convolution of the upstream gradient with the kernel rotated 180 degrees.",
+            "es": "Calcular los gradientes de una capa convolucional: el gradiente del kernel correlaciona la entrada con el gradiente que llega, y el gradiente de la entrada es una convolución completa del gradiente que llega con el kernel rotado 180 grados."
+          }
+        },
+        {
+          "term": {
+            "en": "Receptive Fields",
+            "es": "Campos receptivos"
+          },
+          "definition": {
+            "en": "The region of the input that can influence one unit of a feature map, computed layer by layer with r_out = r_in + d(k - 1) * jump; the effective receptive field is the smaller central part that actually carries most of the influence.",
+            "es": "La región de la entrada que puede influir en una unidad de un mapa de características, calculada capa por capa con r_out = r_in + d(k - 1) * salto; el campo receptivo efectivo es la parte central, más pequeña, que realmente concentra la mayor parte de la influencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Efficient Convolutions",
+            "es": "Convoluciones eficientes"
+          },
+          "definition": {
+            "en": "Cheaper factorisations of a standard convolution: 1x1 (pointwise) convolutions that mix channels, depthwise convolutions with one filter per channel, their depthwise-separable combination, and grouped convolutions.",
+            "es": "Factorizaciones más baratas de una convolución estándar: convoluciones 1x1 (puntuales) que mezclan canales, convoluciones en profundidad con un filtro por canal, su combinación separable en profundidad y las convoluciones agrupadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Residual Blocks and Normalisation in CNNs",
+            "es": "Bloques residuales y normalización en las CNN"
+          },
+          "definition": {
+            "en": "Blocks that compute y = x + F(x), usually with batch or group normalisation inside F, so that the identity path carries signal and gradient through very deep networks.",
+            "es": "Bloques que calculan y = x + F(x), por lo general con normalización por lotes o por grupos dentro de F, para que el camino identidad lleve la señal y el gradiente a través de redes muy profundas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "A guide to convolution arithmetic for deep learning (Dumoulin and Visin)",
+            "es": "A guide to convolution arithmetic for deep learning (Dumoulin y Visin, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1603.07285"
+        },
+        {
+          "label": {
+            "en": "Computing Receptive Fields of Convolutional Neural Networks (Distill)",
+            "es": "Computing Receptive Fields of Convolutional Neural Networks (Distill, en inglés)"
+          },
+          "url": "https://distill.pub/2019/computing-receptive-fields/"
+        },
+        {
+          "label": {
+            "en": "MobileNets: depthwise separable convolutions for mobile vision",
+            "es": "MobileNets: convoluciones separables en profundidad para visión en móviles (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1704.04861"
+        },
+        {
+          "label": {
+            "en": "Dive into Deep Learning: Convolutional Neural Networks",
+            "es": "Dive into Deep Learning: redes neuronales convolucionales (en inglés)"
+          },
+          "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A 32x32 input goes through a 3x3 convolution with padding 1 and stride 2. What is the output size?",
+            "es": "Una entrada de 32x32 pasa por una convolución de 3x3 con relleno 1 y paso 2. ¿Cuál es el tamaño de salida?"
+          },
+          "options": {
+            "en": [
+              "16x16",
+              "15x15",
+              "32x32",
+              "17x17"
+            ],
+            "es": [
+              "16x16",
+              "15x15",
+              "32x32",
+              "17x17"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "floor((32 + 2 - 3) / 2) + 1 = floor(31 / 2) + 1 = 16. Padding 1 keeps the border; stride 2 halves the size.",
+            "es": "piso((32 + 2 - 3) / 2) + 1 = piso(31 / 2) + 1 = 16. El relleno 1 conserva el borde; el paso 2 reduce el tamaño a la mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "What does dilation 2 do to a 3x3 kernel?",
+            "es": "¿Qué le hace la dilatación 2 a un kernel de 3x3?"
+          },
+          "options": {
+            "en": [
+              "It pads the input with two rows of zeros",
+              "It doubles the number of weights to 18",
+              "It skips every other output position, like stride 2",
+              "It spreads the 9 taps over a 5x5 window, enlarging the receptive field without adding weights"
+            ],
+            "es": [
+              "Rellena la entrada con dos filas de ceros",
+              "Duplica la cantidad de pesos a 18",
+              "Salta una de cada dos posiciones de salida, como el paso 2",
+              "Reparte los 9 puntos sobre una ventana de 5x5 y agranda el campo receptivo sin agregar pesos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The effective size is d(k - 1) + 1 = 5. Dilated (atrous) convolutions are used in segmentation and audio models such as WaveNet to see far without pooling.",
+            "es": "El tamaño efectivo es d(k - 1) + 1 = 5. Las convoluciones dilatadas (atrous) se usan en segmentación y en modelos de audio como WaveNet para ver lejos sin pooling."
+          }
+        },
+        {
+          "question": {
+            "en": "In the backward pass of Y = conv(X, K), how is dK computed from X and G = dL/dY?",
+            "es": "En el paso hacia atrás de Y = conv(X, K), ¿cómo se calcula dK a partir de X y G = dL/dY?"
+          },
+          "options": {
+            "en": [
+              "By multiplying G by K elementwise",
+              "By correlating X with G: each kernel weight sums input values times the gradients of the outputs it touched",
+              "By flipping X and multiplying it by K",
+              "dK is always the mean of G"
+            ],
+            "es": [
+              "Multiplicando G por K elemento a elemento",
+              "Correlacionando X con G: cada peso del kernel suma los valores de entrada por los gradientes de las salidas que tocó",
+              "Volteando X y multiplicándolo por K",
+              "dK siempre es la media de G"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Weight K[a][b] multiplies X[i+a][j+b] for every output (i, j), so dK[a][b] = sum over (i, j) of G[i][j] * X[i+a][j+b], which is X correlated with G.",
+            "es": "El peso K[a][b] multiplica a X[i+a][j+b] en cada salida (i, j), así que dK[a][b] = suma sobre (i, j) de G[i][j] * X[i+a][j+b], que es X correlacionada con G."
+          }
+        },
+        {
+          "question": {
+            "en": "Four stacked 3x3 convolutions with stride 1 and no dilation: what is the receptive field of one output unit?",
+            "es": "Cuatro convoluciones de 3x3 apiladas con paso 1 y sin dilatación: ¿cuál es el campo receptivo de una unidad de salida?"
+          },
+          "options": {
+            "en": [
+              "12x12",
+              "9x9",
+              "3x3",
+              "81x81"
+            ],
+            "es": [
+              "12x12",
+              "9x9",
+              "3x3",
+              "81x81"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each 3x3 layer with jump 1 adds k - 1 = 2 pixels: 1 + 4 * 2 = 9. Strides, pooling or dilation are needed to grow it faster.",
+            "es": "Cada capa de 3x3 con salto 1 agrega k - 1 = 2 píxeles: 1 + 4 * 2 = 9. Hacen falta pasos, pooling o dilatación para que crezca más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "A depthwise-separable 3x3 convolution from 128 to 128 channels has roughly what fraction of the multiply-adds of a standard 3x3 convolution?",
+            "es": "¿Qué fracción aproximada de las multiplicaciones-sumas de una convolución estándar de 3x3 necesita una convolución separable en profundidad de 3x3 de 128 a 128 canales?"
+          },
+          "options": {
+            "en": [
+              "About 1/128",
+              "About 1/2",
+              "About 1/8 (1/128 + 1/9)",
+              "The same, it only saves memory"
+            ],
+            "es": [
+              "Cerca de 1/128",
+              "Cerca de 1/2",
+              "Cerca de 1/8 (1/128 + 1/9)",
+              "Lo mismo, solo ahorra memoria"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Depthwise costs C·k² per pixel and pointwise C·C_out, against C·C_out·k² for the standard one. The ratio is 1/C_out + 1/k², here about 0.119, which the example prints as an 8.4x saving.",
+            "es": "La convolución en profundidad cuesta C·k² por píxel y la puntual C·C_out, contra C·C_out·k² de la estándar. La razón es 1/C_out + 1/k², aquí cerca de 0.119, que el ejemplo imprime como un ahorro de 8.4 veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Over which axes does BatchNorm2d compute its mean and variance for a tensor of shape (N, C, H, W)?",
+            "es": "¿Sobre qué ejes calcula BatchNorm2d su media y su varianza para un tensor de forma (N, C, H, W)?"
+          },
+          "options": {
+            "en": [
+              "N, H and W, separately for each channel C",
+              "C, H and W, separately for each sample N",
+              "Only N",
+              "All four axes together"
+            ],
+            "es": [
+              "N, H y W, por separado para cada canal C",
+              "C, H y W, por separado para cada muestra N",
+              "Solo N",
+              "Los cuatro ejes juntos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each channel gets one mean and one variance shared by all positions and all examples, so a convolutional feature is normalised the same way wherever it appears. Group norm instead averages over (C/G, H, W) within each sample.",
+            "es": "Cada canal recibe una media y una varianza compartidas por todas las posiciones y todos los ejemplos, así que una característica convolucional se normaliza igual dondequiera que aparezca. La normalización por grupos, en cambio, promedia sobre (C/G, H, W) dentro de cada muestra."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a residual block y = x + F(x) help gradients reach early layers?",
+            "es": "¿Por qué un bloque residual y = x + F(x) ayuda a que los gradientes lleguen a las primeras capas?"
+          },
+          "options": {
+            "en": [
+              "It doubles the learning rate of the early layers",
+              "F(x) is always zero at initialisation",
+              "It removes the need for nonlinearities",
+              "dy/dx = I + dF/dx, so the identity term passes the gradient through even when dF/dx is small"
+            ],
+            "es": [
+              "Duplica la tasa de aprendizaje de las primeras capas",
+              "F(x) siempre vale cero al inicializar",
+              "Elimina la necesidad de no linealidades",
+              "dy/dx = I + dF/dx, así que el término identidad deja pasar el gradiente aunque dF/dx sea pequeño"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "In a plain stack the gradient is a product of layer Jacobians and can shrink geometrically (to 1e-22 after 40 layers in the example). With skips, the product contains (I + J) factors and the identity path keeps it of order 1.",
+            "es": "En una pila simple el gradiente es un producto de Jacobianos de capa y puede achicarse geométricamente (a 1e-22 tras 40 capas en el ejemplo). Con saltos, el producto contiene factores (I + J) y el camino identidad lo mantiene del orden de 1."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a transposed convolution with stride 2 typically used for?",
+            "es": "¿Para qué se usa típicamente una convolución transpuesta con paso 2?"
+          },
+          "options": {
+            "en": [
+              "Learnable upsampling, for example in the decoder of a U-Net or a GAN generator",
+              "Making the network invariant to rotations",
+              "Replacing batch normalisation",
+              "Reducing the number of channels"
+            ],
+            "es": [
+              "Sobremuestreo con parámetros aprendibles, por ejemplo en el decodificador de una U-Net o en el generador de una GAN",
+              "Hacer que la red sea invariante a rotaciones",
+              "Reemplazar la normalización por lotes",
+              "Reducir la cantidad de canales"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It scatters each input value through the kernel into a larger output, the same operation as the backward pass of a strided convolution. Overlapping kernel footprints can cause checkerboard artefacts, which is why resize-then-convolve is a common alternative.",
+            "es": "Dispersa cada valor de entrada a través del kernel hacia una salida más grande, la misma operación que el paso hacia atrás de una convolución con paso. Las huellas superpuestas del kernel pueden causar artefactos de tablero de ajedrez, y por eso redimensionar y luego convolucionar es una alternativa común."
+          }
+        }
+      ]
+    },
+    "dl-sequence-models": {
+      "minutes": 125,
+      "prerequisites": [
+        "dl-architectures",
+        "dl-autograd"
+      ],
+      "whyItMatters": {
+        "en": "Transformers replaced recurrent networks in most language work, but sequence modelling did not go away: speech recognisers, on-device keyboards, time-series forecasters and the new linear-recurrent and state-space models (such as Mamba and RWKV) are all recurrences, and attention itself was invented to fix the encoder-decoder RNN. The architectures module showed how an RNN and an LSTM compute their outputs. This module is about what makes them hard to train and how practitioners cope: writing the backward pass through time, seeing gradients explode and vanish, clipping and truncating, understanding why gates help, and the training and decoding tricks (teacher forcing, scheduled sampling, beam search) that every sequence-to-sequence system, including today's large language models, still relies on.",
+        "es": "Los transformers reemplazaron a las redes recurrentes en la mayor parte del trabajo con lenguaje, pero el modelado de secuencias no desapareció: los reconocedores de voz, los teclados en el dispositivo, los pronosticadores de series de tiempo y los nuevos modelos recurrentes lineales y de espacio de estados (como Mamba y RWKV) son todos recurrencias, y la atención misma se inventó para arreglar la RNN codificador-decodificador. El módulo de arquitecturas mostró cómo una RNN y una LSTM calculan sus salidas. Este módulo trata de lo que las hace difíciles de entrenar y de cómo lo enfrentan los profesionales: escribir el paso hacia atrás a través del tiempo, ver cómo los gradientes explotan y se desvanecen, recortar y truncar, entender por qué ayudan las compuertas, y los trucos de entrenamiento y decodificación (teacher forcing, muestreo programado, búsqueda en haz) en los que todavía se apoya todo sistema de secuencia a secuencia, incluidos los grandes modelos de lenguaje actuales."
+      },
+      "objectives": {
+        "en": [
+          "Implement backpropagation through time for a vanilla RNN, explain why the recurrent weight's gradient is a sum over time steps, and verify it with finite differences.",
+          "Measure how dh_T/dh_0 explodes or vanishes with the recurrent weight and tanh saturation, apply clipping by global norm, and reason about what truncated BPTT can and cannot learn.",
+          "Explain the LSTM cell state and the GRU update gate as additive paths whose gradient factor is a gate, and the role of the forget-gate bias at initialisation.",
+          "Prepare encoder-decoder training data with shifted targets, distinguish teacher forcing from free-running decoding, and explain exposure bias and scheduled sampling.",
+          "Compute attention weights and context vectors over encoder states, and implement greedy and beam-search decoding over log-probabilities."
+        ],
+        "es": [
+          "Implementar la retropropagación a través del tiempo para una RNN simple, explicar por qué el gradiente del peso recurrente es una suma sobre los pasos de tiempo y verificarlo con diferencias finitas.",
+          "Medir cómo dh_T/dh_0 explota o se desvanece según el peso recurrente y la saturación de tanh, aplicar el recorte por norma global y razonar sobre lo que el BPTT truncado puede y no puede aprender.",
+          "Explicar el estado de celda de la LSTM y la compuerta de actualización de la GRU como caminos aditivos cuyo factor de gradiente es una compuerta, y el papel del sesgo de la compuerta de olvido al inicializar.",
+          "Preparar datos de entrenamiento codificador-decodificador con objetivos desplazados, distinguir el teacher forcing de la decodificación libre y explicar el sesgo de exposición y el muestreo programado.",
+          "Calcular pesos de atención y vectores de contexto sobre los estados del codificador, e implementar la decodificación voraz y por búsqueda en haz sobre log-probabilidades."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "RNNs, LSTMs and GRUs from Modern Architectures (dl-architectures), and vector-Jacobian products and gradient checking from Automatic Differentiation in Depth (dl-autograd)",
+          "Scaled dot-product attention from Attention and Transformers (dl-transformers) is helpful, and Adam from Training Deep Networks (dl-training)"
+        ],
+        "es": [
+          "RNN, LSTM y GRU de Arquitecturas modernas (dl-architectures), y productos vector-Jacobiano y verificación de gradientes de Diferenciación automática en profundidad (dl-autograd)",
+          "Ayuda conocer la atención de producto punto escalado de Atención y transformers (dl-transformers), y Adam de Entrenar redes profundas (dl-training)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "BPTT is ordinary backpropagation on the unrolled graph. Shared weights receive the sum of their gradients from every time step, and the hidden-state gradient flows backward through W_h^T and tanh' at each step.",
+          "dh_T/dh_0 is a product of T factors, so it shrinks or grows geometrically. Clipping by global norm tames explosions while keeping the gradient's direction; nothing simple fixes vanishing in a vanilla RNN.",
+          "Truncated BPTT carries the hidden state forward but cuts the gradient every k steps, so dependencies longer than k receive no learning signal.",
+          "The LSTM cell state and the GRU's (1 - z) path are additive: their gradient factor is a gate value the network learns to keep near 1. A forget-gate bias of about 1 at initialisation makes this the default.",
+          "Teacher forcing trains every position in parallel on true prefixes, but at inference the model must consume its own outputs (exposure bias). Attention removes the fixed-size bottleneck, and beam search keeps several hypotheses to find higher-probability outputs than greedy decoding."
+        ],
+        "es": [
+          "El BPTT es retropropagación común sobre el grafo desenrollado. Los pesos compartidos reciben la suma de sus gradientes de cada paso de tiempo, y el gradiente del estado oculto fluye hacia atrás a través de W_h^T y de tanh' en cada paso.",
+          "dh_T/dh_0 es un producto de T factores, así que se achica o crece geométricamente. El recorte por norma global doma las explosiones y conserva la dirección del gradiente; nada simple arregla el desvanecimiento en una RNN simple.",
+          "El BPTT truncado lleva el estado oculto hacia adelante pero corta el gradiente cada k pasos, así que las dependencias más largas que k no reciben ninguna señal de aprendizaje.",
+          "El estado de celda de la LSTM y el camino (1 - z) de la GRU son aditivos: su factor de gradiente es el valor de una compuerta que la red aprende a mantener cerca de 1. Un sesgo de olvido cercano a 1 al inicializar hace que eso sea lo normal.",
+          "El teacher forcing entrena todas las posiciones en paralelo con prefijos verdaderos, pero en inferencia el modelo debe consumir sus propias salidas (sesgo de exposición). La atención elimina el cuello de botella de tamaño fijo, y la búsqueda en haz mantiene varias hipótesis para encontrar salidas más probables que la decodificación voraz."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assigning instead of accumulating the gradient of a shared recurrent weight inside the BPTT loop, so only the first time step processed contributes.",
+          "Clipping each gradient entry separately (clip by value) when you meant to clip the whole gradient by its global norm; per-value clipping changes the update direction.",
+          "Choosing a truncation length shorter than the dependency the task needs and then blaming the architecture when the model cannot learn it.",
+          "Reporting teacher-forced accuracy or loss as if it measured generation quality. Always evaluate by decoding freely, the way the model will be used."
+        ],
+        "es": [
+          "Asignar en lugar de acumular el gradiente de un peso recurrente compartido dentro del bucle de BPTT, de modo que solo contribuye el primer paso de tiempo procesado.",
+          "Recortar cada entrada del gradiente por separado (recorte por valor) cuando querías recortar todo el gradiente por su norma global; el recorte por valor cambia la dirección de la actualización.",
+          "Elegir una longitud de truncamiento más corta que la dependencia que necesita la tarea y luego culpar a la arquitectura cuando el modelo no la aprende.",
+          "Reportar la exactitud o la pérdida con teacher forcing como si midieran la calidad de generación. Evalúa siempre decodificando libremente, como se usará el modelo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the BPTT example, set the initial hidden state to [0.5, -0.5, 0.2] instead of zeros and predict which time step's contribution to dWh changes from zero. Run it and check the gradient check still passes.",
+          "Core: add the gradients of Wx, b and v to the BPTT example and gradient-check all of them, not only Wh.",
+          "Core: in the clipping example, clip the gradient [30, 40, 0.5] by norm to 1, 10 and 100 and explain why clipping to 100 leaves it unchanged. Then write per-layer clipping and compare.",
+          "Core: in the beam-search example, add length normalisation (divide the log-probability by the number of tokens) and build a probability table where it changes the winner.",
+          "Stretch: replace the vanilla RNN in the main example with a GRU (update and reset gates), derive its BPTT, gradient-check it, and compare accuracy on delay 8 with the same number of updates."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de BPTT, pon el estado oculto inicial en [0.5, -0.5, 0.2] en lugar de ceros y predice qué paso de tiempo deja de aportar cero a dWh. Ejecútalo y comprueba que la verificación de gradientes sigue pasando.",
+          "Núcleo: agrega al ejemplo de BPTT los gradientes de Wx, b y v, y verifícalos todos, no solo Wh.",
+          "Núcleo: en el ejemplo de recorte, recorta el gradiente [30, 40, 0.5] por norma a 1, 10 y 100 y explica por qué recortar a 100 lo deja igual. Luego escribe un recorte por capa y compáralo.",
+          "Núcleo: en el ejemplo de búsqueda en haz, agrega normalización por longitud (divide la log-probabilidad por la cantidad de tokens) y arma una tabla de probabilidades donde eso cambie al ganador.",
+          "Desafío: reemplaza la RNN simple del ejemplo principal por una GRU (compuertas de actualización y de reinicio), deriva su BPTT, verifícalo y compara la exactitud con retardo 8 con la misma cantidad de actualizaciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In BPTT, why is the gradient of the recurrent matrix W_h a sum over time steps, and what quantity carries the gradient from step t+1 back to step t?",
+          "Your RNN's loss occasionally jumps to a huge value and training diverges. What is happening, and why is clipping by global norm preferred over clipping each value?",
+          "Explain why the gradient along an LSTM's cell state can survive 100 steps while a vanilla RNN's cannot, and what a forget-gate bias of 1 does at initialisation.",
+          "A translation model reaches 95% token accuracy with teacher forcing but produces poor translations. What is the likely gap, and name two ways to reduce it."
+        ],
+        "es": [
+          "En BPTT, ¿por qué el gradiente de la matriz recurrente W_h es una suma sobre los pasos de tiempo, y qué cantidad lleva el gradiente del paso t+1 de vuelta al paso t?",
+          "La pérdida de tu RNN salta de vez en cuando a un valor enorme y el entrenamiento diverge. ¿Qué está pasando y por qué se prefiere el recorte por norma global al recorte de cada valor?",
+          "Explica por qué el gradiente a lo largo del estado de celda de una LSTM puede sobrevivir 100 pasos mientras que el de una RNN simple no, y qué hace un sesgo de olvido de 1 al inicializar.",
+          "Un modelo de traducción alcanza 95% de exactitud por token con teacher forcing pero produce malas traducciones. ¿Cuál es la brecha probable? Menciona dos formas de reducirla."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Backpropagation Through Time in Code",
+            "es": "Retropropagación a través del tiempo en código"
+          },
+          "definition": {
+            "en": "Backpropagation applied to an RNN unrolled over the sequence: walk the steps backward, push the hidden-state gradient through tanh and W_h^T, and add every step's contribution to the shared weights.",
+            "es": "La retropropagación aplicada a una RNN desenrollada sobre la secuencia: recorrer los pasos hacia atrás, empujar el gradiente del estado oculto a través de tanh y de W_h^T, y sumar la contribución de cada paso a los pesos compartidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Exploding Gradients, Clipping and Truncation",
+            "es": "Gradientes que explotan, recorte y truncamiento"
+          },
+          "definition": {
+            "en": "The products of per-step Jacobians make gradients grow or shrink geometrically with sequence length; clipping by global norm rescales oversized gradients, and truncated BPTT limits how far back gradients flow to bound cost.",
+            "es": "Los productos de Jacobianos por paso hacen que los gradientes crezcan o se achiquen geométricamente con el largo de la secuencia; el recorte por norma global reescala los gradientes demasiado grandes, y el BPTT truncado limita hasta dónde fluyen los gradientes para acotar el costo."
+          }
+        },
+        {
+          "term": {
+            "en": "Gated Cells as Gradient Highways",
+            "es": "Celdas con compuertas como autopistas del gradiente"
+          },
+          "definition": {
+            "en": "LSTM and GRU cells update their memory additively (c_t = f·c_{t-1} + i·g, h_t = (1 - z)·h_{t-1} + z·h̃), so the gradient along that path is multiplied by learned gates instead of a weight times a squashing derivative.",
+            "es": "Las celdas LSTM y GRU actualizan su memoria de forma aditiva (c_t = f·c_{t-1} + i·g, h_t = (1 - z)·h_{t-1} + z·h̃), así que el gradiente a lo largo de ese camino se multiplica por compuertas aprendidas en lugar de un peso por la derivada de una función de aplastamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Encoder-Decoder Models and Teacher Forcing",
+            "es": "Modelos codificador-decodificador y teacher forcing"
+          },
+          "definition": {
+            "en": "An encoder reads the source sequence and a decoder generates the target one token at a time; teacher forcing trains the decoder on the true previous tokens, which is fast but differs from inference, where it reads its own outputs.",
+            "es": "Un codificador lee la secuencia de origen y un decodificador genera la de destino token por token; el teacher forcing entrena al decodificador con los tokens previos verdaderos, lo que es rápido pero distinto de la inferencia, donde lee sus propias salidas."
+          }
+        },
+        {
+          "term": {
+            "en": "Attention over Encoder States and Beam Search",
+            "es": "Atención sobre estados del codificador y búsqueda en haz"
+          },
+          "definition": {
+            "en": "Attention lets each decoder step build its own weighted summary of all encoder states instead of one fixed vector; beam search keeps the k most probable partial outputs at every step instead of only the single best one.",
+            "es": "La atención permite que cada paso del decodificador arme su propio resumen ponderado de todos los estados del codificador en lugar de un único vector fijo; la búsqueda en haz conserva las k salidas parciales más probables en cada paso en lugar de solo la mejor."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "On the difficulty of training recurrent neural networks (Pascanu, Mikolov, Bengio)",
+            "es": "On the difficulty of training recurrent neural networks (Pascanu, Mikolov y Bengio, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1211.5063"
+        },
+        {
+          "label": {
+            "en": "Sequence to Sequence Learning with Neural Networks (Sutskever et al.)",
+            "es": "Sequence to Sequence Learning with Neural Networks (Sutskever et al., en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1409.3215"
+        },
+        {
+          "label": {
+            "en": "Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau et al.)",
+            "es": "Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau et al., en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1409.0473"
+        },
+        {
+          "label": {
+            "en": "Dive into Deep Learning: Recurrent Neural Networks and BPTT",
+            "es": "Dive into Deep Learning: redes neuronales recurrentes y BPTT (en inglés)"
+          },
+          "url": "https://d2l.ai/chapter_recurrent-neural-networks/bptt.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a vanilla RNN, why is the gradient of the recurrent weight matrix W_h a sum over time steps?",
+            "es": "En una RNN simple, ¿por qué el gradiente de la matriz de pesos recurrente W_h es una suma sobre los pasos de tiempo?"
+          },
+          "options": {
+            "en": [
+              "The same W_h is used at every step, so each use contributes its own term",
+              "Because the loss is an average over the batch",
+              "Because tanh is applied elementwise",
+              "It is not a sum; only the last step counts"
+            ],
+            "es": [
+              "El mismo W_h se usa en cada paso, así que cada uso aporta su propio término",
+              "Porque la pérdida es un promedio sobre el lote",
+              "Porque tanh se aplica elemento a elemento",
+              "No es una suma; solo cuenta el último paso"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Unrolling the RNN gives a feed-forward graph in which W_h appears T times. By the multivariate chain rule, a shared parameter's gradient is the sum of the gradients of all its uses.",
+            "es": "Al desenrollar la RNN se obtiene un grafo hacia adelante en el que W_h aparece T veces. Por la regla de la cadena multivariable, el gradiente de un parámetro compartido es la suma de los gradientes de todos sus usos."
+          }
+        },
+        {
+          "question": {
+            "en": "In a linear recurrence h_t = w·h_{t-1}, what is dh_50/dh_0 for w = 1.1?",
+            "es": "En una recurrencia lineal h_t = w·h_{t-1}, ¿cuánto vale dh_50/dh_0 para w = 1.1?"
+          },
+          "options": {
+            "en": [
+              "About 0.005",
+              "1.1",
+              "About 5.5",
+              "About 117, because 1.1^50 ≈ 117"
+            ],
+            "es": [
+              "Cerca de 0.005",
+              "1.1",
+              "Cerca de 5.5",
+              "Cerca de 117, porque 1.1^50 ≈ 117"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The gradient is w multiplied by itself 50 times. Factors slightly above 1 explode and slightly below 1 vanish (0.9^50 ≈ 0.005); only exactly 1 is stable.",
+            "es": "El gradiente es w multiplicado por sí mismo 50 veces. Los factores un poco mayores que 1 explotan y los un poco menores que 1 se desvanecen (0.9^50 ≈ 0.005); solo exactamente 1 es estable."
+          }
+        },
+        {
+          "question": {
+            "en": "What does clipping by global norm do to a gradient g whose norm exceeds the threshold c?",
+            "es": "¿Qué le hace el recorte por norma global a un gradiente g cuya norma supera el umbral c?"
+          },
+          "options": {
+            "en": [
+              "It rescales g to c·g/||g||, keeping its direction",
+              "It sets every entry above c to c",
+              "It sets g to zero for that step",
+              "It divides the learning rate by ||g|| permanently"
+            ],
+            "es": [
+              "Lo reescala a c·g/||g||, conservando su dirección",
+              "Pone en c toda entrada mayor que c",
+              "Pone g en cero para ese paso",
+              "Divide la tasa de aprendizaje por ||g|| de forma permanente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Scaling the whole vector keeps the update pointing the same way, only shorter. Clipping each value separately can change the direction, as the cosine of 0.9366 in the example shows.",
+            "es": "Escalar todo el vector mantiene la actualización apuntando hacia el mismo lado, solo que más corta. Recortar cada valor por separado puede cambiar la dirección, como muestra el coseno de 0.9366 del ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "With truncated BPTT using chunks of 20 steps, what happens to a pattern that requires remembering an input for 30 steps?",
+            "es": "Con BPTT truncado en bloques de 20 pasos, ¿qué le pasa a un patrón que requiere recordar una entrada durante 30 pasos?"
+          },
+          "options": {
+            "en": [
+              "The hidden state is reset every 20 steps so the model cannot even represent it",
+              "It is learned more slowly but reliably",
+              "The gradient never connects the output to that input, so the model gets no signal to learn it",
+              "It is learned faster because chunks are shorter"
+            ],
+            "es": [
+              "El estado oculto se reinicia cada 20 pasos, así que el modelo ni siquiera puede representarlo",
+              "Se aprende más lento pero de forma confiable",
+              "El gradiente nunca conecta la salida con esa entrada, así que el modelo no recibe señal para aprenderlo",
+              "Se aprende más rápido porque los bloques son más cortos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The hidden state is carried across chunks, so the model could represent the dependency, but backpropagation stops at chunk boundaries, so nothing pushes the weights to store that information.",
+            "es": "El estado oculto se lleva entre bloques, así que el modelo podría representar la dependencia, pero la retropropagación se detiene en los bordes de los bloques, así que nada empuja a los pesos a guardar esa información."
+          }
+        },
+        {
+          "question": {
+            "en": "Along the LSTM cell state, what is dc_t/dc_{t-1} on the direct path?",
+            "es": "A lo largo del estado de celda de la LSTM, ¿cuánto vale dc_t/dc_{t-1} por el camino directo?"
+          },
+          "options": {
+            "en": [
+              "Always exactly 1",
+              "The output gate o_t times tanh'(c_t)",
+              "The recurrent weight times tanh'",
+              "The forget gate f_t"
+            ],
+            "es": [
+              "Siempre exactamente 1",
+              "La compuerta de salida o_t por tanh'(c_t)",
+              "El peso recurrente por tanh'",
+              "La compuerta de olvido f_t"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Since c_t = f_t·c_{t-1} + i_t·g_t, the direct derivative is f_t. The network can learn to keep f_t near 1 where it needs memory; the original 1997 LSTM had no forget gate, a constant factor of 1 (the constant error carousel).",
+            "es": "Como c_t = f_t·c_{t-1} + i_t·g_t, la derivada directa es f_t. La red puede aprender a mantener f_t cerca de 1 donde necesita memoria; la LSTM original de 1997 no tenía compuerta de olvido, un factor constante de 1 (el carrusel de error constante)."
+          }
+        },
+        {
+          "question": {
+            "en": "For the target sentence 'i am here', what does the decoder receive as input during teacher-forced training?",
+            "es": "Para la oración de destino 'i am here', ¿qué recibe el decodificador como entrada durante el entrenamiento con teacher forcing?"
+          },
+          "options": {
+            "en": [
+              "i am here <eos>, and it must predict <bos> i am here",
+              "<bos> i am here, and it must predict i am here <eos>",
+              "Its own previous predictions",
+              "Only the encoder state, with no previous tokens"
+            ],
+            "es": [
+              "i am here <eos>, y debe predecir <bos> i am here",
+              "<bos> i am here, y debe predecir i am here <eos>",
+              "Sus propias predicciones anteriores",
+              "Solo el estado del codificador, sin tokens anteriores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The decoder input is the target shifted right by one with a start token, and the training target is the sequence followed by an end token. All positions can be trained in parallel because every prefix is known.",
+            "es": "La entrada del decodificador es el objetivo desplazado una posición a la derecha con un token de inicio, y el objetivo de entrenamiento es la secuencia seguida de un token de fin. Todas las posiciones se pueden entrenar en paralelo porque se conoce cada prefijo."
+          }
+        },
+        {
+          "question": {
+            "en": "What problem of the basic encoder-decoder RNN did attention (Bahdanau et al., 2014) solve?",
+            "es": "¿Qué problema de la RNN codificador-decodificador básica resolvió la atención (Bahdanau et al., 2014)?"
+          },
+          "options": {
+            "en": [
+              "The vocabulary was limited to 10,000 words",
+              "RNNs could not be trained with gradient descent",
+              "The whole source had to be squeezed into one fixed-size vector, which hurt long sentences",
+              "Decoding was too slow on GPUs"
+            ],
+            "es": [
+              "El vocabulario estaba limitado a 10.000 palabras",
+              "Las RNN no se podían entrenar con descenso de gradiente",
+              "Todo el origen debía comprimirse en un único vector de tamaño fijo, lo que perjudicaba a las oraciones largas",
+              "La decodificación era demasiado lenta en GPU"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With attention each decoder step weights all encoder states and builds its own context vector, so information does not have to survive in one bottleneck vector. Transformers keep the attention and drop the recurrence.",
+            "es": "Con atención, cada paso del decodificador pondera todos los estados del codificador y arma su propio vector de contexto, así que la información no tiene que sobrevivir en un único vector cuello de botella. Los transformers conservan la atención y eliminan la recurrencia."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can beam search with width 2 return a more probable sequence than greedy decoding?",
+            "es": "¿Por qué la búsqueda en haz con ancho 2 puede devolver una secuencia más probable que la decodificación voraz?"
+          },
+          "options": {
+            "en": [
+              "It keeps the second-best first token, whose continuation may be far more likely",
+              "It samples randomly, which explores more",
+              "It uses a higher temperature",
+              "It always returns the shortest sequence"
+            ],
+            "es": [
+              "Conserva el segundo mejor primer token, cuya continuación puede ser mucho más probable",
+              "Muestrea al azar, lo que explora más",
+              "Usa una temperatura más alta",
+              "Siempre devuelve la secuencia más corta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the example greedy commits to 'a' (0.5) and ends with probability 0.2, while 'b' (0.4) followed by 'x' (0.9) has probability 0.36. Beam search compares whole partial sequences by total log-probability.",
+            "es": "En el ejemplo, la decodificación voraz se compromete con 'a' (0.5) y termina con probabilidad 0.2, mientras que 'b' (0.4) seguido de 'x' (0.9) tiene probabilidad 0.36. La búsqueda en haz compara secuencias parciales completas por su log-probabilidad total."
+          }
+        }
+      ]
+    },
+    "dl-generative-practice": {
+      "minutes": 130,
+      "prerequisites": [
+        "dl-training",
+        "dl-cnn-depth"
+      ],
+      "whyItMatters": {
+        "en": "Most of the deep learning people now meet in products is generative: image and video generators are diffusion models, voice and music models borrow from VAEs and GANs, and language models are trained with exactly the schedules, mixed precision and accumulation tricks covered here. At the same time, most failed deep learning projects do not fail because of the architecture but because of the training run or the evaluation: a learning rate without warmup, a gradient that underflows in float16, a test score from one lucky seed or a test set used to pick hyperparameters. This module closes the course with both halves: how the main families of generative models learn, built small enough to read, and the practical recipe and evaluation discipline you should apply to every model you train.",
+        "es": "La mayor parte del aprendizaje profundo que la gente encuentra hoy en los productos es generativo: los generadores de imágenes y video son modelos de difusión, los modelos de voz y de música toman ideas de los VAE y de las GAN, y los modelos de lenguaje se entrenan exactamente con los calendarios, la precisión mixta y los trucos de acumulación que se ven aquí. Al mismo tiempo, la mayoría de los proyectos de aprendizaje profundo que fracasan no fallan por la arquitectura sino por la corrida de entrenamiento o por la evaluación: una tasa de aprendizaje sin calentamiento, un gradiente que se anula en float16, una métrica de prueba de una sola semilla con suerte o un conjunto de prueba usado para elegir hiperparámetros. Este módulo cierra el curso con ambas mitades: cómo aprenden las principales familias de modelos generativos, construidas lo bastante pequeñas como para leerlas, y la receta práctica y la disciplina de evaluación que deberías aplicar a cada modelo que entrenes."
+      },
+      "objectives": {
+        "en": [
+          "Train a linear autoencoder and relate it to PCA, compute the VAE's KL term in closed form, and use the reparameterisation trick to get gradients through sampling.",
+          "Implement a GAN as alternating discriminator and generator updates with the non-saturating loss, and recognise oscillation and mode collapse.",
+          "Describe the diffusion forward process with a noise schedule, and generate samples with DDPM and DDIM given a noise-prediction model.",
+          "Implement warmup plus cosine learning-rate schedules, gradient accumulation that matches a large batch, and mixed precision with loss scaling.",
+          "Evaluate a network honestly: tune on validation, report test mean and standard deviation over seeds, and put a bootstrap interval on a test score."
+        ],
+        "es": [
+          "Entrenar un autocodificador lineal y relacionarlo con PCA, calcular en forma cerrada el término KL del VAE y usar el truco de reparametrización para obtener gradientes a través del muestreo.",
+          "Implementar una GAN como actualizaciones alternadas del discriminador y del generador con la pérdida no saturante, y reconocer la oscilación y el colapso de modos.",
+          "Describir el proceso hacia adelante de la difusión con un calendario de ruido y generar muestras con DDPM y DDIM dado un modelo que predice el ruido.",
+          "Implementar calendarios de tasa de aprendizaje con calentamiento y coseno, una acumulación de gradientes equivalente a un lote grande y precisión mixta con escalado de la pérdida.",
+          "Evaluar una red con honestidad: ajustar con validación, reportar la media y la desviación estándar en prueba sobre varias semillas y ponerle un intervalo bootstrap a una métrica de prueba."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Optimisers, regularisation and normalisation from Training Deep Networks (dl-training), and CNNs from Convolutional Networks in Depth (dl-cnn-depth)",
+          "Normal distributions, expectations and the bootstrap from the Statistics course, and the softmax and cross-entropy from Neural Networks from Scratch (dl-foundations)"
+        ],
+        "es": [
+          "Optimizadores, regularización y normalización de Entrenar redes profundas (dl-training), y CNN de Redes convolucionales en profundidad (dl-cnn-depth)",
+          "Distribuciones normales, esperanzas y el bootstrap del curso de Estadística, y la softmax y la entropía cruzada de Redes neuronales desde cero (dl-foundations)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An autoencoder learns by reconstruction through a bottleneck; a linear one finds the principal subspace. A VAE adds a KL term toward N(0, 1) so random codes decode well, and z = mu + sigma·eps makes sampling differentiable.",
+          "A GAN alternates a discriminator that separates real from fake and a generator that fools it. Its equilibrium is unstable: oscillation and mode collapse are normal failure modes, not bugs.",
+          "Diffusion models learn to predict the noise added at each level of a fixed schedule; generation starts from pure noise and denoises step by step (DDPM), or deterministically in fewer steps (DDIM).",
+          "Warmup protects the first steps, cosine decay settles the end of training, accumulation must divide by the number of micro-batches, and float16 needs loss scaling while bfloat16 trades precision for range.",
+          "A result is a distribution, not a number: choose on validation, test once, report mean and spread over seeds and an interval that reflects the test-set size."
+        ],
+        "es": [
+          "Un autocodificador aprende reconstruyendo a través de un cuello de botella; uno lineal encuentra el subespacio principal. Un VAE agrega un término KL hacia N(0, 1) para que los códigos aleatorios se decodifiquen bien, y z = mu + sigma·eps hace que el muestreo sea diferenciable.",
+          "Una GAN alterna un discriminador que separa lo real de lo falso y un generador que lo engaña. Su equilibrio es inestable: la oscilación y el colapso de modos son modos de falla normales, no errores de código.",
+          "Los modelos de difusión aprenden a predecir el ruido agregado en cada nivel de un calendario fijo; la generación parte de ruido puro y lo elimina paso a paso (DDPM), o de forma determinista en menos pasos (DDIM).",
+          "El calentamiento protege los primeros pasos, el decaimiento coseno asienta el final del entrenamiento, la acumulación debe dividir por la cantidad de microlotes, y float16 necesita escalado de la pérdida mientras que bfloat16 cambia precisión por rango.",
+          "Un resultado es una distribución, no un número: elige con validación, prueba una sola vez, reporta la media y la dispersión sobre semillas y un intervalo que refleje el tamaño del conjunto de prueba."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Weighting the VAE's KL term so strongly that the encoder ignores the input (posterior collapse), or so weakly that random codes decode to garbage. Monitor both terms separately.",
+          "Judging a GAN by its losses. The discriminator and generator losses oscillate by design; look at samples and distribution-level metrics instead.",
+          "Accumulating gradients over micro-batches without dividing by their number, which silently multiplies the learning rate.",
+          "Choosing hyperparameters, checkpoints or the best seed by looking at the test set. The resulting score is optimistic and no longer measures generalisation."
+        ],
+        "es": [
+          "Ponderar el término KL del VAE con tanta fuerza que el codificador ignora la entrada (colapso del posterior), o con tan poca que los códigos aleatorios se decodifican como basura. Vigila ambos términos por separado.",
+          "Juzgar una GAN por sus pérdidas. Las pérdidas del discriminador y del generador oscilan por diseño; mira las muestras y métricas a nivel de distribución.",
+          "Acumular gradientes sobre microlotes sin dividir por su cantidad, lo que multiplica en silencio la tasa de aprendizaje.",
+          "Elegir hiperparámetros, puntos de control o la mejor semilla mirando el conjunto de prueba. La métrica resultante es optimista y ya no mide la generalización."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the VAE example, compute the KL term for (mu, sigma) = (0, 2) and (0, 0.1) by hand and with the code. Which costs more, a code that is too wide or one that is too narrow?",
+          "Core: in the GAN example, give the generator a learning rate 5 times larger and describe what happens to the generated mean and spread. Then train the discriminator for 3 steps per generator step and compare.",
+          "Core: in the diffusion example, change the data to three bumps at -3, 0 and 3 (update `MU` and the denoiser's weights) and check that DDPM samples land in all three. Then try DDIM with 5 steps.",
+          "Core: plot or print the learning rate of the warmup + cosine schedule with warmup 0 and with warmup 300 for 1,000 steps, and write the step-decay schedule (divide by 10 at 50% and 75%) for comparison.",
+          "Stretch: in the capstone, replace the MLP with the convolutional model of Convolutional Networks in Depth (shared 3x3 filters and global pooling) and compare test accuracy with and without augmentation over 3 seeds, reporting mean and standard deviation."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del VAE, calcula a mano y con el código el término KL para (mu, sigma) = (0, 2) y (0, 0.1). ¿Qué cuesta más, un código demasiado ancho o uno demasiado angosto?",
+          "Núcleo: en el ejemplo de la GAN, dale al generador una tasa de aprendizaje 5 veces mayor y describe qué pasa con la media y la dispersión generadas. Luego entrena el discriminador 3 pasos por cada paso del generador y compara.",
+          "Núcleo: en el ejemplo de difusión, cambia los datos a tres montículos en -3, 0 y 3 (actualiza `MU` y los pesos del eliminador de ruido) y comprueba que las muestras DDPM caen en los tres. Luego prueba DDIM con 5 pasos.",
+          "Núcleo: grafica o imprime la tasa de aprendizaje del calendario con calentamiento y coseno con calentamiento 0 y con calentamiento 300 para 1.000 pasos, y escribe para comparar el calendario por escalones (dividir por 10 al 50% y al 75%).",
+          "Desafío: en el proyecto final, reemplaza el MLP por el modelo convolucional de Redes convolucionales en profundidad (filtros compartidos de 3x3 y pooling global) y compara la exactitud en prueba con y sin aumento de datos sobre 3 semillas, reportando la media y la desviación estándar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can't a VAE backpropagate through 'sample z from N(mu, sigma²)' directly, and how does the reparameterisation trick fix it?",
+          "During GAN training the discriminator's accuracy reaches 100% and the generator stops improving. Explain what happened to the generator's gradient and one way to fix it.",
+          "What exactly does a diffusion model's network learn to predict during training, and how is that prediction used to generate a new sample?",
+          "Your model scores 0.94 on the test set with seed 3 and between 0.89 and 0.92 with four other seeds; the test set has 200 examples. What should you report, and why?"
+        ],
+        "es": [
+          "¿Por qué un VAE no puede retropropagar directamente a través de 'muestrear z de N(mu, sigma²)', y cómo lo arregla el truco de reparametrización?",
+          "Durante el entrenamiento de una GAN la exactitud del discriminador llega al 100% y el generador deja de mejorar. Explica qué le pasó al gradiente del generador y una forma de arreglarlo.",
+          "¿Qué aprende a predecir exactamente la red de un modelo de difusión durante el entrenamiento, y cómo se usa esa predicción para generar una muestra nueva?",
+          "Tu modelo obtiene 0.94 en el conjunto de prueba con la semilla 3 y entre 0.89 y 0.92 con otras cuatro semillas; el conjunto de prueba tiene 200 ejemplos. ¿Qué deberías reportar y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Autoencoders and VAEs",
+            "es": "Autocodificadores y VAE"
+          },
+          "definition": {
+            "en": "Networks that encode an input into a small code and decode it back; a variational autoencoder makes the code a distribution N(mu, sigma²) regularised toward N(0, 1) by a KL term, so new data can be generated by decoding random codes.",
+            "es": "Redes que codifican una entrada en un código pequeño y la decodifican de vuelta; un autocodificador variacional hace que el código sea una distribución N(mu, sigma²) regularizada hacia N(0, 1) por un término KL, de modo que se pueden generar datos nuevos decodificando códigos aleatorios."
+          }
+        },
+        {
+          "term": {
+            "en": "Generative Adversarial Networks",
+            "es": "Redes generativas adversarias"
+          },
+          "definition": {
+            "en": "A generator that maps noise to samples and a discriminator that tells real from generated samples, trained against each other until the discriminator can no longer tell them apart.",
+            "es": "Un generador que transforma ruido en muestras y un discriminador que distingue las muestras reales de las generadas, entrenados uno contra otro hasta que el discriminador ya no puede distinguirlas."
+          }
+        },
+        {
+          "term": {
+            "en": "Diffusion as Iterative Denoising",
+            "es": "La difusión como eliminación iterativa de ruido"
+          },
+          "definition": {
+            "en": "Generative modelling by learning to reverse a fixed process that gradually adds Gaussian noise: a network predicts the noise in x_t, and sampling removes it step by step starting from pure noise.",
+            "es": "Modelado generativo aprendiendo a revertir un proceso fijo que agrega ruido gaussiano de a poco: una red predice el ruido en x_t, y el muestreo lo elimina paso a paso partiendo de ruido puro."
+          }
+        },
+        {
+          "term": {
+            "en": "Schedules, Accumulation and Mixed Precision",
+            "es": "Calendarios, acumulación y precisión mixta"
+          },
+          "definition": {
+            "en": "Practical training techniques: changing the learning rate over time (warmup, cosine decay), summing gradients over micro-batches to simulate a large batch, and computing in float16 or bfloat16 with float32 master weights and loss scaling.",
+            "es": "Técnicas prácticas de entrenamiento: cambiar la tasa de aprendizaje en el tiempo (calentamiento, decaimiento coseno), sumar gradientes de microlotes para simular un lote grande, y calcular en float16 o bfloat16 con pesos maestros en float32 y escalado de la pérdida."
+          }
+        },
+        {
+          "term": {
+            "en": "Honest Evaluation and Reproducibility",
+            "es": "Evaluación honesta y reproducibilidad"
+          },
+          "definition": {
+            "en": "Reporting model quality without bias: separate train, validation and test sets, hyperparameters chosen on validation only, several random seeds with mean and spread, and uncertainty intervals for test metrics.",
+            "es": "Reportar la calidad de un modelo sin sesgo: conjuntos separados de entrenamiento, validación y prueba, hiperparámetros elegidos solo con validación, varias semillas aleatorias con media y dispersión, e intervalos de incertidumbre para las métricas de prueba."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Auto-Encoding Variational Bayes (Kingma and Welling)",
+            "es": "Auto-Encoding Variational Bayes (Kingma y Welling, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1312.6114"
+        },
+        {
+          "label": {
+            "en": "Generative Adversarial Networks (Goodfellow et al.)",
+            "es": "Generative Adversarial Networks (Goodfellow et al., en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1406.2661"
+        },
+        {
+          "label": {
+            "en": "Denoising Diffusion Probabilistic Models (Ho, Jain, Abbeel)",
+            "es": "Denoising Diffusion Probabilistic Models (Ho, Jain y Abbeel, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/2006.11239"
+        },
+        {
+          "label": {
+            "en": "Mixed Precision Training (Micikevicius et al.)",
+            "es": "Mixed Precision Training (Micikevicius et al., en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1710.03740"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does a linear autoencoder with a k-dimensional bottleneck learn when trained with squared reconstruction error?",
+            "es": "¿Qué aprende un autocodificador lineal con un cuello de botella de k dimensiones entrenado con error cuadrático de reconstrucción?"
+          },
+          "options": {
+            "en": [
+              "A random projection",
+              "The same subspace as the top k principal components (PCA)",
+              "The k input features with the largest values",
+              "A clustering of the data into k groups"
+            ],
+            "es": [
+              "Una proyección aleatoria",
+              "El mismo subespacio que las k componentes principales (PCA)",
+              "Las k variables de entrada con los valores más grandes",
+              "Un agrupamiento de los datos en k grupos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Minimising linear reconstruction error is exactly the PCA objective, so the decoder spans the principal subspace; the example's direction (0.891, 0.454) matches the data's (0.894, 0.447). Nonlinear autoencoders go beyond PCA.",
+            "es": "Minimizar el error de reconstrucción lineal es exactamente el objetivo de PCA, así que el decodificador genera el subespacio principal; la dirección del ejemplo (0.891, 0.454) coincide con la de los datos (0.894, 0.447). Los autocodificadores no lineales van más allá de PCA."
+          }
+        },
+        {
+          "question": {
+            "en": "In a VAE, what is the reparameterisation trick?",
+            "es": "En un VAE, ¿qué es el truco de reparametrización?"
+          },
+          "options": {
+            "en": [
+              "Sampling z several times and keeping the best",
+              "Replacing the KL term with a mean squared error",
+              "Writing z = mu + sigma·eps with eps ~ N(0, 1), so z is a differentiable function of mu and sigma",
+              "Normalising z to unit length"
+            ],
+            "es": [
+              "Muestrear z varias veces y quedarse con la mejor",
+              "Reemplazar el término KL por un error cuadrático medio",
+              "Escribir z = mu + sigma·eps con eps ~ N(0, 1), de modo que z es una función diferenciable de mu y sigma",
+              "Normalizar z a largo unitario"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The randomness moves into eps, which does not depend on the parameters, so dz/dmu = 1 and dz/dsigma = eps. The example's Monte Carlo gradients (-3.01 and 1.60) match the exact values.",
+            "es": "La aleatoriedad pasa a eps, que no depende de los parámetros, así que dz/dmu = 1 y dz/dsigma = eps. Los gradientes Monte Carlo del ejemplo (-3.01 y 1.60) coinciden con los valores exactos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do GAN implementations usually train the generator to maximise log D(G(z)) instead of minimising log(1 - D(G(z)))?",
+            "es": "¿Por qué las implementaciones de GAN suelen entrenar al generador para maximizar log D(G(z)) en lugar de minimizar log(1 - D(G(z)))?"
+          },
+          "options": {
+            "en": [
+              "When the discriminator easily rejects fakes, log(1 - D) is flat and gives almost no gradient; log D gives a strong one",
+              "Because log D(G(z)) is always smaller",
+              "It makes the discriminator learn faster",
+              "The original loss cannot be differentiated"
+            ],
+            "es": [
+              "Cuando el discriminador rechaza fácilmente las falsificaciones, log(1 - D) es plano y casi no da gradiente; log D da uno fuerte",
+              "Porque log D(G(z)) siempre es menor",
+              "Hace que el discriminador aprenda más rápido",
+              "La pérdida original no se puede derivar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Early in training D(G(z)) is near 0, where log(1 - D) saturates. The non-saturating loss has the same fixed point but much larger gradients exactly when the generator is bad.",
+            "es": "Al comienzo del entrenamiento D(G(z)) está cerca de 0, donde log(1 - D) se satura. La pérdida no saturante tiene el mismo punto fijo pero gradientes mucho mayores justo cuando el generador es malo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the diffusion forward process, what happens to x_t as t approaches T?",
+            "es": "En el proceso hacia adelante de la difusión, ¿qué le pasa a x_t cuando t se acerca a T?"
+          },
+          "options": {
+            "en": [
+              "It becomes a one-hot vector",
+              "It approaches the original data",
+              "It becomes all zeros",
+              "It approaches pure Gaussian noise: the signal weight sqrt(abar_t) goes to nearly 0"
+            ],
+            "es": [
+              "Se vuelve un vector one-hot",
+              "Se acerca a los datos originales",
+              "Se vuelve todo ceros",
+              "Se acerca a ruido gaussiano puro: el peso de la señal sqrt(abar_t) tiende a casi 0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "x_t = sqrt(abar_t)·x_0 + sqrt(1 - abar_t)·noise. In the example the signal weight falls from 0.999 to 0.067 at t = 50, which is why sampling can start from N(0, 1).",
+            "es": "x_t = sqrt(abar_t)·x_0 + sqrt(1 - abar_t)·ruido. En el ejemplo el peso de la señal cae de 0.999 a 0.067 en t = 50, y por eso el muestreo puede partir de N(0, 1)."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main practical difference between DDPM and DDIM sampling?",
+            "es": "¿Cuál es la principal diferencia práctica entre el muestreo DDPM y el DDIM?"
+          },
+          "options": {
+            "en": [
+              "DDIM needs a different trained network",
+              "DDIM is deterministic given the starting noise and can skip steps; DDPM adds fresh noise at every step",
+              "DDPM works only in one dimension",
+              "DDIM generates the data in a single step without a network"
+            ],
+            "es": [
+              "DDIM necesita otra red entrenada",
+              "DDIM es determinista dado el ruido inicial y puede saltarse pasos; DDPM agrega ruido nuevo en cada paso",
+              "DDPM solo funciona en una dimensión",
+              "DDIM genera los datos en un solo paso sin una red"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both use the same noise-prediction model. DDIM's update has no random term, so the same noise always maps to the same sample and 10 steps can replace 50, as in the example.",
+            "es": "Ambos usan el mismo modelo que predice el ruido. La actualización de DDIM no tiene término aleatorio, así que el mismo ruido siempre lleva a la misma muestra y 10 pasos pueden reemplazar a 50, como en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "You accumulate gradients over 4 micro-batches of 8 to imitate a batch of 32, using the mean loss of each micro-batch. What must you do before the optimiser step?",
+            "es": "Acumulas gradientes sobre 4 microlotes de 8 para imitar un lote de 32, usando la pérdida media de cada microlote. ¿Qué debes hacer antes del paso del optimizador?"
+          },
+          "options": {
+            "en": [
+              "Multiply the learning rate by 4",
+              "Divide each micro-batch loss (or the summed gradient) by 4",
+              "Nothing; summing is equivalent",
+              "Zero the gradients after every micro-batch"
+            ],
+            "es": [
+              "Multiplicar la tasa de aprendizaje por 4",
+              "Dividir la pérdida de cada microlote (o el gradiente sumado) por 4",
+              "Nada; sumar es equivalente",
+              "Poner los gradientes en cero después de cada microlote"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The full-batch gradient is the mean over 32 examples, which is the mean of the 4 micro-batch means. Without dividing, the example's gradient is 4 times too large (-10.875 instead of -2.71875).",
+            "es": "El gradiente del lote completo es la media sobre 32 ejemplos, que es la media de las 4 medias de los microlotes. Sin dividir, el gradiente del ejemplo es 4 veces demasiado grande (-10.875 en lugar de -2.71875)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does float16 training need loss scaling while bfloat16 usually does not?",
+            "es": "¿Por qué el entrenamiento en float16 necesita escalado de la pérdida mientras que bfloat16 por lo general no?"
+          },
+          "options": {
+            "en": [
+              "float16 cannot represent negative numbers",
+              "bfloat16 has more mantissa bits than float16",
+              "float16 has only 5 exponent bits, so small gradients underflow to 0; bfloat16 keeps float32's 8-bit exponent range",
+              "bfloat16 is computed on the CPU"
+            ],
+            "es": [
+              "float16 no puede representar números negativos",
+              "bfloat16 tiene más bits de mantisa que float16",
+              "float16 tiene solo 5 bits de exponente, así que los gradientes pequeños se vuelven 0; bfloat16 conserva el rango del exponente de 8 bits de float32",
+              "bfloat16 se calcula en la CPU"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "float16's smallest subnormal is about 6e-8, so a gradient of 1e-8 becomes 0. Multiplying the loss by 1024 shifts gradients into range, and they are divided back in float32. bfloat16 has the range but only 8 bits of precision.",
+            "es": "El menor subnormal de float16 ronda 6e-8, así que un gradiente de 1e-8 se vuelve 0. Multiplicar la pérdida por 1024 lleva los gradientes al rango representable, y luego se dividen de vuelta en float32. bfloat16 tiene el rango pero solo 8 bits de precisión."
+          }
+        },
+        {
+          "question": {
+            "en": "Five seeds give test accuracies 0.970, 0.970, 0.975, 0.965 and 0.975. What is the honest report?",
+            "es": "Cinco semillas dan exactitudes de prueba 0.970, 0.970, 0.975, 0.965 y 0.975. ¿Cuál es el reporte honesto?"
+          },
+          "options": {
+            "en": [
+              "The mean with its standard deviation over seeds, about 0.971 ± 0.004",
+              "0.975, the best seed",
+              "0.965, the worst seed, to be conservative",
+              "Only the seed used during development"
+            ],
+            "es": [
+              "La media con su desviación estándar entre semillas, cerca de 0.971 ± 0.004",
+              "0.975, la mejor semilla",
+              "0.965, la peor semilla, para ser conservador",
+              "Solo la semilla usada durante el desarrollo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Seed-to-seed variation is part of the result. The best seed is a selection on the test set; the mean and spread (plus, ideally, an interval for the test-set size) describe what a new run will do.",
+            "es": "La variación entre semillas es parte del resultado. La mejor semilla es una selección sobre el conjunto de prueba; la media y la dispersión (y, idealmente, un intervalo según el tamaño del conjunto de prueba) describen lo que hará una corrida nueva."
           }
         }
       ]

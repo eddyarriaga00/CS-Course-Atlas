@@ -594,9 +594,9 @@ const ROUTE_PAGES = [
         route: '/deep-learning',
         filename: 'deep-learning.html',
         title: 'Deep Learning | CS Course Atlas',
-        description: 'Learn deep learning by building it from scratch in Python: MLPs as matrix operations, softmax and cross-entropy, backpropagation and a micrograd-style autograd engine, SGD, momentum and Adam, initialisation, dropout and batch norm, convolutions, pooling and ResNets, RNNs, LSTMs and embeddings, attention, multi-head self-attention, positional encoding, transformer blocks and next-token language models.',
+        description: 'Learn deep learning by building it from scratch in Python: MLPs, softmax and cross-entropy, backpropagation and autograd engines, SGD, momentum and Adam, initialisation, dropout and batch norm, CNNs and ResNets, RNNs, LSTMs and embeddings, attention, transformer blocks and language models, then vector-Jacobian products, forward mode and gradient checking, convolution backprop, receptive fields and depthwise-separable convolutions, backprop through time, gradient clipping, teacher forcing and beam search, VAEs, GANs and diffusion, warmup schedules, mixed precision and honest evaluation.',
         heading: 'Deep Learning',
-        lead: 'How modern neural networks really work: from backpropagation to transformers, every piece built from scratch.',
+        lead: 'How modern neural networks really work: from backpropagation to transformers, diffusion and a capstone, every piece built from scratch.',
         moduleCategory: 'deep-learning'
     },
     {

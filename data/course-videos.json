@@ -15240,6 +15240,166 @@
     }
    }
   },
+  "dl-autograd": {
+   "series": {
+    "id": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "type": "playlist",
+    "title": "Neural Networks: Zero to Hero",
+    "channel": "Andrej Karpathy"
+   },
+   "topics": {
+    "Vector-Jacobian Products": {
+     "id": "q8SA3rM6ckI",
+     "type": "video",
+     "title": "Building makemore Part 4: Becoming a Backprop Ninja",
+     "channel": "Andrej Karpathy"
+    },
+    "A Tensor Autograd Engine": {
+     "id": "i94OvYb6noo",
+     "type": "video",
+     "title": "CS231n Winter 2016: Lecture 4: Backpropagation, Neural Networks 1",
+     "channel": "Andrej Karpathy"
+    },
+    "Forward Mode and Dual Numbers": {
+     "id": "5F6roh4pmJU",
+     "type": "video",
+     "title": "Lecture 5 Part 2: Forward Automatic Differentiation via Dual Numbers",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Gradient Checking in Depth": {
+     "id": "QrzApibhohY",
+     "type": "video",
+     "title": "Gradient Checking (C2W1L13)",
+     "channel": "DeepLearningAI"
+    },
+    "Memory, Checkpointing and Vectorisation": {
+     "id": "qsIrQi0fzbY",
+     "type": "video",
+     "title": "Vectorization (C1W2L11)",
+     "channel": "DeepLearningAI"
+    }
+   }
+  },
+  "dl-cnn-depth": {
+   "series": {
+    "id": "PLkDaE6sCZn6Gl29AoE31iwdVwSG-KnDzF",
+    "type": "playlist",
+    "title": "Convolutional Neural Networks (Course 4 of the Deep Learning Specialization)",
+    "channel": "DeepLearningAI"
+   },
+   "topics": {
+    "Padding, Stride and Dilation": {
+     "id": "ph4LrdntONo",
+     "type": "video",
+     "title": "Convolution Padding - Neural Networks",
+     "channel": "Animated AI"
+    },
+    "Backpropagation Through Convolution": {
+     "id": "Lakz2MoHy6o",
+     "type": "video",
+     "title": "Convolutional Neural Network from Scratch | Mathematics & Python Code",
+     "channel": "The Independent Code"
+    },
+    "Receptive Fields": {
+     "id": "ip2HYPC_T9Q",
+     "type": "video",
+     "title": "CNN Receptive Field | Deep Learning Animated",
+     "channel": "Deepia"
+    },
+    "Efficient Convolutions": {
+     "id": "vVaRhZXovbw",
+     "type": "video",
+     "title": "Groups, Depthwise, and Depthwise-Separable Convolution (Neural Networks)",
+     "channel": "Animated AI"
+    },
+    "Residual Blocks and Normalisation in CNNs": {
+     "id": "RYth6EbBUqM",
+     "type": "video",
+     "title": "C4W2L04 Why ResNets Work",
+     "channel": "DeepLearningAI"
+    }
+   }
+  },
+  "dl-sequence-models": {
+   "series": {
+    "id": "PLkDaE6sCZn6F6wUI9tvS_Gw1vaFAx6rd6",
+    "type": "playlist",
+    "title": "Sequence Models (Course 5 of the Deep Learning Specialization)",
+    "channel": "DeepLearningAI"
+   },
+   "topics": {
+    "Backpropagation Through Time in Code": {
+     "id": "0XdPIqi0qpg",
+     "type": "video",
+     "title": "L15.4 Backpropagation Through Time Overview",
+     "channel": "Sebastian Raschka"
+    },
+    "Exploding Gradients, Clipping and Truncation": {
+     "id": "KrQp1TxTCUY",
+     "type": "video",
+     "title": "Gradient Clipping for Neural Networks | Deep Learning Fundamentals",
+     "channel": "AssemblyAI"
+    },
+    "Gated Cells as Gradient Highways": {
+     "id": "WCUNPb-5EYI",
+     "type": "video",
+     "title": "Recurrent Neural Networks (RNN) and Long Short-Term Memory (LSTM)",
+     "channel": "Brandon Rohrer"
+    },
+    "Encoder-Decoder Models and Teacher Forcing": {
+     "id": "L8HKweZIOmg",
+     "type": "video",
+     "title": "Sequence-to-Sequence (seq2seq) Encoder-Decoder Neural Networks, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Attention over Encoder States and Beam Search": {
+     "id": "PSs6nxngL6k",
+     "type": "video",
+     "title": "Attention for Neural Networks, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "dl-generative-practice": {
+   "series": {
+    "id": "PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8",
+    "type": "playlist",
+    "title": "Stanford CS236: Deep Generative Models I 2023 I Stefano Ermon",
+    "channel": "Stanford Online"
+   },
+   "topics": {
+    "Autoencoders and VAEs": {
+     "id": "9zKuYvjFFS8",
+     "type": "video",
+     "title": "Variational Autoencoders",
+     "channel": "Arxiv Insights"
+    },
+    "Generative Adversarial Networks": {
+     "id": "Sw9r8CL98N0",
+     "type": "video",
+     "title": "Generative Adversarial Networks (GANs) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Diffusion as Iterative Denoising": {
+     "id": "iv-5mZ_9CPY",
+     "type": "video",
+     "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
+     "channel": "3Blue1Brown"
+    },
+    "Schedules, Accumulation and Mixed Precision": {
+     "id": "l8pRSuU81PU",
+     "type": "video",
+     "title": "Let's reproduce GPT-2 (124M)",
+     "channel": "Andrej Karpathy"
+    },
+    "Honest Evaluation and Reproducibility": {
+     "id": "1waHlpKiNyY",
+     "type": "video",
+     "title": "Train/Dev/Test Sets (C2W1L01)",
+     "channel": "DeepLearningAI"
+    }
+   }
+  },
   "nlp-text": {
    "topics": {
     "Normalisation and Tokenisation": {

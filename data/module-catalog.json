@@ -449,6 +449,10 @@
   "dl-training",
   "dl-architectures",
   "dl-transformers",
+  "dl-autograd",
+  "dl-cnn-depth",
+  "dl-sequence-models",
+  "dl-generative-practice",
   "nlp-text",
   "nlp-classic",
   "nlp-embeddings",
@@ -837,6 +841,10 @@
   "dl-training": "deep-learning",
   "dl-architectures": "deep-learning",
   "dl-transformers": "deep-learning",
+  "dl-autograd": "deep-learning",
+  "dl-cnn-depth": "deep-learning",
+  "dl-sequence-models": "deep-learning",
+  "dl-generative-practice": "deep-learning",
   "nlp-text": "nlp",
   "nlp-classic": "nlp",
   "nlp-embeddings": "nlp",
@@ -7516,6 +7524,74 @@
    "es": {
     "title": "Atención y transformers",
     "description": "Cómo funciona por dentro la arquitectura detrás de los modelos de lenguaje modernos: la atención de producto punto escalado con consultas, claves y valores (y por qué se divide entre sqrt(d_k)), la autoatención, la atención multicabeza y el enmascaramiento causal, la codificación posicional sinusoidal y el bloque transformer pre-norm con residuales, normalización por capa y un MLP, el modelado del lenguaje como predicción del siguiente token (tokenización, un modelo de caracteres entrenado, muestreo con temperatura, una pasada completa al estilo GPT) y el entrenamiento a gran escala con responsabilidad: estimaciones de cómputo y memoria, leyes de escalamiento, ajuste fino, limitaciones y sesgos."
+   }
+  },
+  {
+   "id": "dl-autograd",
+   "title": "Automatic Differentiation in Depth",
+   "description": "Open up the engine every deep learning framework is built on: vector-Jacobian products for matrix multiplication, elementwise operations and broadcasting, a tensor autograd library with a topological-order backward pass, forward mode with dual numbers and when it beats reverse mode, gradient checking done properly (step size, relative error, kinks), and the memory side of backpropagation: stored activations, gradient checkpointing and vectorisation.",
+   "difficulty": "advanced",
+   "topics": [
+    "Vector-Jacobian Products",
+    "A Tensor Autograd Engine",
+    "Forward Mode and Dual Numbers",
+    "Gradient Checking in Depth",
+    "Memory, Checkpointing and Vectorisation"
+   ],
+   "es": {
+    "title": "Diferenciación automática en profundidad",
+    "description": "Abre el motor sobre el que está construido todo framework de aprendizaje profundo: productos vector-Jacobiano para la multiplicación de matrices, las operaciones elemento a elemento y el broadcasting, una biblioteca de autograd con tensores y un paso hacia atrás en orden topológico, el modo hacia adelante con números duales y cuándo le gana al modo inverso, la verificación de gradientes bien hecha (tamaño del paso, error relativo, puntos no diferenciables), y el lado de memoria de la retropropagación: activaciones guardadas, checkpointing de gradientes y vectorización."
+   }
+  },
+  {
+   "id": "dl-cnn-depth",
+   "title": "Convolutional Networks in Depth",
+   "description": "Convolutions the way you need them to design and debug real CNNs: padding, stride and dilation with the output-size formula and transposed convolution, backpropagation through a convolution (and why it is again a convolution), receptive fields computed layer by layer and measured, the cost of 1x1, depthwise-separable and grouped convolutions, batch and group normalisation inside CNNs and why residual blocks keep gradients alive, ending with a CNN trained from scratch with a hand-written backward pass.",
+   "difficulty": "advanced",
+   "topics": [
+    "Padding, Stride and Dilation",
+    "Backpropagation Through Convolution",
+    "Receptive Fields",
+    "Efficient Convolutions",
+    "Residual Blocks and Normalisation in CNNs"
+   ],
+   "es": {
+    "title": "Redes convolucionales en profundidad",
+    "description": "Las convoluciones como las necesitas para diseñar y depurar CNN reales: relleno, paso y dilatación con la fórmula del tamaño de salida y la convolución transpuesta, la retropropagación a través de una convolución (y por qué vuelve a ser una convolución), los campos receptivos calculados capa por capa y medidos, el costo de las convoluciones 1x1, separables en profundidad y agrupadas, la normalización por lotes y por grupos dentro de las CNN y por qué los bloques residuales mantienen vivos los gradientes, terminando con una CNN entrenada desde cero con un paso hacia atrás escrito a mano."
+   }
+  },
+  {
+   "id": "dl-sequence-models",
+   "title": "Sequence Models in Depth",
+   "description": "Recurrent networks from the training side: full backpropagation through time written out and gradient-checked, exploding and vanishing gradients measured, clipping by norm and truncated BPTT, the LSTM cell state and the GRU update gate as gradient highways, encoder-decoder models with teacher forcing and exposure bias, and attention over encoder states with beam search decoding, the bridge to transformers; the main program trains an RNN with BPTT, clipping and Adam on a memory task.",
+   "difficulty": "advanced",
+   "topics": [
+    "Backpropagation Through Time in Code",
+    "Exploding Gradients, Clipping and Truncation",
+    "Gated Cells as Gradient Highways",
+    "Encoder-Decoder Models and Teacher Forcing",
+    "Attention over Encoder States and Beam Search"
+   ],
+   "es": {
+    "title": "Modelos de secuencias en profundidad",
+    "description": "Las redes recurrentes desde el lado del entrenamiento: la retropropagación a través del tiempo completa, escrita y verificada, los gradientes que explotan y se desvanecen medidos, el recorte por norma y el BPTT truncado, el estado de celda de la LSTM y la compuerta de actualización de la GRU como autopistas para el gradiente, los modelos codificador-decodificador con teacher forcing y sesgo de exposición, y la atención sobre los estados del codificador con decodificación por búsqueda en haz, el puente hacia los transformers; el programa principal entrena una RNN con BPTT, recorte y Adam en una tarea de memoria."
+   }
+  },
+  {
+   "id": "dl-generative-practice",
+   "title": "Generative Models and Deep Learning in Practice",
+   "description": "The two things left after architectures: generating data and training models for real. Autoencoders and VAEs (the KL term and the reparameterisation trick), GANs trained as a two-player game, diffusion as iterative denoising with DDPM and DDIM sampling, the modern training toolkit (warmup and cosine schedules, gradient accumulation, mixed precision with loss scaling), and honest evaluation across seeds with bootstrap intervals; the capstone trains a network end to end with augmentation, label smoothing, AdamW, early stopping and a test set used once.",
+   "difficulty": "advanced",
+   "topics": [
+    "Autoencoders and VAEs",
+    "Generative Adversarial Networks",
+    "Diffusion as Iterative Denoising",
+    "Schedules, Accumulation and Mixed Precision",
+    "Honest Evaluation and Reproducibility"
+   ],
+   "es": {
+    "title": "Modelos generativos y aprendizaje profundo en la práctica",
+    "description": "Las dos cosas que quedan después de las arquitecturas: generar datos y entrenar modelos en serio. Autocodificadores y VAE (el término KL y el truco de reparametrización), GAN entrenadas como un juego de dos jugadores, la difusión como eliminación iterativa de ruido con muestreo DDPM y DDIM, las herramientas modernas de entrenamiento (calentamiento y calendarios coseno, acumulación de gradientes, precisión mixta con escalado de la pérdida) y una evaluación honesta con varias semillas e intervalos bootstrap; el proyecto final entrena una red de principio a fin con aumento de datos, suavizado de etiquetas, AdamW, parada temprana y un conjunto de prueba usado una sola vez."
    }
   },
   {

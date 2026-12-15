@@ -72675,6 +72675,72 @@
      "[[0.8, 0.45]]"
     ]
    ]
+  },
+  {
+   "id": "dl-mlp-params",
+   "title": {
+    "en": "Count the parameters of an MLP",
+    "es": "Contar los parámetros de un MLP"
+   },
+   "prompt": {
+    "en": "Write `mlp_params(sizes)` where `sizes` lists the layer widths from input to output, for example [784, 256, 10]. Every consecutive pair (n_in, n_out) is a dense layer with an n_in x n_out weight matrix and n_out biases. Return the total number of parameters.",
+    "es": "Escribe `mlp_params(sizes)` donde `sizes` enumera los anchos de las capas desde la entrada hasta la salida, por ejemplo [784, 256, 10]. Cada par consecutivo (n_in, n_out) es una capa densa con una matriz de pesos de n_in x n_out y n_out sesgos. Devuelve la cantidad total de parámetros."
+   },
+   "starter": "def mlp_params(sizes):\n    return sum(a * b for a, b in zip(sizes, sizes[1:]))\n",
+   "solution": "def mlp_params(sizes):\n    return sum(a * b + b for a, b in zip(sizes, sizes[1:]))\n",
+   "hint": {
+    "en": "Each layer contributes n_in * n_out weights plus one bias per output unit. The input layer itself has no parameters.",
+    "es": "Cada capa aporta n_in * n_out pesos más un sesgo por unidad de salida. La capa de entrada en sí no tiene parámetros."
+   },
+   "tests": [
+    [
+     "mlp_params([784, 256, 10])",
+     "203530"
+    ],
+    [
+     "mlp_params([2, 3, 1])",
+     "13"
+    ],
+    [
+     "mlp_params([5])",
+     "0"
+    ],
+    [
+     "mlp_params([784, 256, 128, 10])",
+     "235146"
+    ]
+   ]
+  },
+  {
+   "id": "dl-mse-grad",
+   "title": {
+    "en": "Gradient of the mean squared error",
+    "es": "Gradiente del error cuadrático medio"
+   },
+   "prompt": {
+    "en": "Write `mse_and_grad(preds, targets)` returning the tuple `(loss, grads)` where loss = mean of (p - t)^2 and grads is the list of dloss/dp_i = 2 * (p_i - t_i) / n. Round the loss and every gradient to 4 decimals.",
+    "es": "Escribe `mse_and_grad(preds, targets)` que devuelva la tupla `(loss, grads)` donde loss = media de (p - t)^2 y grads es la lista de dloss/dp_i = 2 * (p_i - t_i) / n. Redondea la pérdida y cada gradiente a 4 decimales."
+   },
+   "starter": "def mse_and_grad(preds, targets):\n    n = len(preds)\n    loss = sum((p - t) ** 2 for p, t in zip(preds, targets)) / n\n    return round(loss, 4), [round(p - t, 4) for p, t in zip(preds, targets)]\n",
+   "solution": "def mse_and_grad(preds, targets):\n    n = len(preds)\n    loss = sum((p - t) ** 2 for p, t in zip(preds, targets)) / n\n    return round(loss, 4), [round(2 * (p - t) / n, 4) for p, t in zip(preds, targets)]\n",
+   "hint": {
+    "en": "Differentiate (p_i - t_i)^2 / n with respect to p_i: the square gives a factor 2 and the mean a factor 1/n. Forgetting either is a classic gradient-check failure.",
+    "es": "Deriva (p_i - t_i)^2 / n con respecto a p_i: el cuadrado da un factor 2 y la media un factor 1/n. Olvidar cualquiera de los dos es una falla clásica en la verificación de gradientes."
+   },
+   "tests": [
+    [
+     "mse_and_grad([1.0, 2.0], [0.0, 2.0])",
+     "(0.5, [1.0, 0.0])"
+    ],
+    [
+     "mse_and_grad([3.0], [1.0])",
+     "(4.0, [4.0])"
+    ],
+    [
+     "mse_and_grad([0.5, 0.5, 0.5, 0.5], [1.0, 0.0, 1.0, 0.0])",
+     "(0.25, [-0.25, 0.25, -0.25, 0.25])"
+    ]
+   ]
   }
  ],
  "dl-training": [
@@ -72815,6 +72881,76 @@
     [
      "dropout([2.0, 4.0], [1, 1], 0.5, True)",
      "[4.0, 8.0]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-early-stop",
+   "title": {
+    "en": "Early stopping with patience",
+    "es": "Parada temprana con paciencia"
+   },
+   "prompt": {
+    "en": "Write `early_stop(val_losses, patience)` that replays a list of validation losses (epoch 1 first). Track the best (lowest) loss; stop at the first epoch where the loss has not improved for `patience` consecutive epochs. Return the tuple `(best_epoch, stop_epoch)` with 1-based epochs; if training never stops, stop_epoch is the last epoch.",
+    "es": "Escribe `early_stop(val_losses, patience)` que reproduzca una lista de pérdidas de validación (primero la época 1). Sigue la mejor (menor) pérdida; detente en la primera época en la que la pérdida lleve `patience` épocas seguidas sin mejorar. Devuelve la tupla `(best_epoch, stop_epoch)` con épocas desde 1; si el entrenamiento nunca se detiene, stop_epoch es la última época."
+   },
+   "starter": "def early_stop(val_losses, patience):\n    best = min(val_losses)\n    return val_losses.index(best) + 1, len(val_losses)\n",
+   "solution": "def early_stop(val_losses, patience):\n    best, best_epoch, waited = float('inf'), 0, 0\n    for epoch, loss in enumerate(val_losses, start=1):\n        if loss < best:\n            best, best_epoch, waited = loss, epoch, 0\n        else:\n            waited += 1\n            if waited == patience:\n                return best_epoch, epoch\n    return best_epoch, len(val_losses)\n",
+   "hint": {
+    "en": "Reset the counter whenever the loss improves. The best epoch is the checkpoint you keep; the stop epoch only tells you when the run ended.",
+    "es": "Reinicia el contador cada vez que la pérdida mejora. La mejor época es el punto de control que conservas; la época de parada solo dice cuándo terminó la corrida."
+   },
+   "tests": [
+    [
+     "early_stop([1.0, 0.8, 0.7, 0.75, 0.72, 0.71, 0.9], 3)",
+     "(3, 6)"
+    ],
+    [
+     "early_stop([1.0, 0.9, 0.8], 2)",
+     "(3, 3)"
+    ],
+    [
+     "early_stop([0.5, 0.6, 0.4, 0.45, 0.46], 2)",
+     "(3, 5)"
+    ],
+    [
+     "early_stop([0.5, 0.6, 0.7, 0.3], 2)",
+     "(1, 3)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-adamw-decay",
+   "title": {
+    "en": "Decoupled weight decay step",
+    "es": "Paso de decaimiento de pesos desacoplado"
+   },
+   "prompt": {
+    "en": "Write `sgd_decay_step(w, g, lr, wd, decoupled)` for one scalar weight. If `decoupled` is False, add the L2 gradient: w - lr * (g + wd * w). If True, apply the decay separately from the gradient step: w - lr * g - lr * wd * w. Round to 6 decimals. (With plain SGD the two give the same number; the difference appears with adaptive optimisers.)",
+    "es": "Escribe `sgd_decay_step(w, g, lr, wd, decoupled)` para un peso escalar. Si `decoupled` es False, suma el gradiente de L2: w - lr * (g + wd * w). Si es True, aplica el decaimiento por separado del paso del gradiente: w - lr * g - lr * wd * w. Redondea a 6 decimales. (Con SGD simple ambos dan el mismo número; la diferencia aparece con optimizadores adaptativos.)"
+   },
+   "starter": "def sgd_decay_step(w, g, lr, wd, decoupled):\n    return round(w - lr * g, 6)\n",
+   "solution": "def sgd_decay_step(w, g, lr, wd, decoupled):\n    if decoupled:\n        return round(w - lr * g - lr * wd * w, 6)\n    return round(w - lr * (g + wd * w), 6)\n",
+   "hint": {
+    "en": "Weight decay always pulls the weight toward zero in proportion to its size, even when the gradient is zero.",
+    "es": "El decaimiento de pesos siempre tira del peso hacia cero en proporción a su tamaño, incluso cuando el gradiente es cero."
+   },
+   "tests": [
+    [
+     "sgd_decay_step(2.0, 0.0, 0.1, 0.5, True)",
+     "1.9"
+    ],
+    [
+     "sgd_decay_step(2.0, 0.0, 0.1, 0.5, False)",
+     "1.9"
+    ],
+    [
+     "sgd_decay_step(1.0, 2.0, 0.01, 0.1, True)",
+     "0.979"
+    ],
+    [
+     "sgd_decay_step(-3.0, 1.0, 0.1, 0.0, False)",
+     "-3.1"
     ]
    ]
   }
@@ -72967,6 +73103,76 @@
      "0.22276"
     ]
    ]
+  },
+  {
+   "id": "dl-cosine-sim",
+   "title": {
+    "en": "Cosine similarity of embeddings",
+    "es": "Similitud coseno de embeddings"
+   },
+   "prompt": {
+    "en": "Write `cosine(u, v)` returning the cosine similarity of two embedding vectors, dot(u, v) / (|u| |v|), rounded to 4 decimals. Return 0.0 if either vector is all zeros.",
+    "es": "Escribe `cosine(u, v)` que devuelva la similitud coseno de dos vectores de embedding, dot(u, v) / (|u| |v|), redondeada a 4 decimales. Devuelve 0.0 si alguno de los vectores es todo ceros."
+   },
+   "starter": "def cosine(u, v):\n    return round(sum(a * b for a, b in zip(u, v)), 4)\n",
+   "solution": "import math\n\ndef cosine(u, v):\n    nu = math.sqrt(sum(a * a for a in u))\n    nv = math.sqrt(sum(b * b for b in v))\n    if nu == 0 or nv == 0:\n        return 0.0\n    return round(sum(a * b for a, b in zip(u, v)) / (nu * nv), 4)\n",
+   "hint": {
+    "en": "Divide the dot product by both lengths so that only the direction counts. Frequent words get long vectors; cosine ignores that.",
+    "es": "Divide el producto punto por ambas longitudes para que solo cuente la dirección. Las palabras frecuentes tienen vectores largos; el coseno lo ignora."
+   },
+   "tests": [
+    [
+     "cosine([1, 0], [0, 1])",
+     "0.0"
+    ],
+    [
+     "cosine([1, 2, 3], [2, 4, 6])",
+     "1.0"
+    ],
+    [
+     "cosine([1, 1], [1, -1])",
+     "0.0"
+    ],
+    [
+     "cosine([3, 4], [4, 3])",
+     "0.96"
+    ],
+    [
+     "cosine([0, 0], [1, 1])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-global-avg-pool",
+   "title": {
+    "en": "Global average pooling",
+    "es": "Pooling promedio global"
+   },
+   "prompt": {
+    "en": "Write `global_avg_pool(maps)` where `maps` is a list of feature maps (each a list of rows). Return one number per map: the average of all its values, rounded to 4 decimals.",
+    "es": "Escribe `global_avg_pool(maps)` donde `maps` es una lista de mapas de características (cada uno una lista de filas). Devuelve un número por mapa: el promedio de todos sus valores, redondeado a 4 decimales."
+   },
+   "starter": "def global_avg_pool(maps):\n    return [round(m[0][0], 4) for m in maps]\n",
+   "solution": "def global_avg_pool(maps):\n    out = []\n    for m in maps:\n        vals = [v for row in m for v in row]\n        out.append(round(sum(vals) / len(vals), 4))\n    return out\n",
+   "hint": {
+    "en": "Flatten each map and average it. The result no longer depends on where in the map a feature fired, and its length equals the number of channels whatever the image size.",
+    "es": "Aplana cada mapa y promédialo. El resultado ya no depende de en qué parte del mapa se activó una característica, y su largo es igual a la cantidad de canales sin importar el tamaño de la imagen."
+   },
+   "tests": [
+    [
+     "global_avg_pool([[[1, 2], [3, 4]]])",
+     "[2.5]"
+    ],
+    [
+     "global_avg_pool([[[0, 0, 9]], [[1], [1], [1]]])",
+     "[3.0, 1.0]"
+    ],
+    [
+     "global_avg_pool([[[2, 2, 2], [2, 2, 2], [2, 2, 5]]])",
+     "[2.3333]"
+    ]
+   ]
   }
  ],
  "dl-transformers": [
@@ -73111,6 +73317,872 @@
     [
      "[round(sum(r), 6) for r in causal_softmax([[2.0, -1.0, 4.0, 0.0], [1.0, 3.0, -2.0, 5.0], [0.0, 1.0, 2.0, 3.0], [4.0, 3.0, 2.0, 1.0]])]",
      "[1.0, 1.0, 1.0, 1.0]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-kv-cache-size",
+   "title": {
+    "en": "Size of a KV cache",
+    "es": "Tamaño de una caché KV"
+   },
+   "prompt": {
+    "en": "Write `kv_cache_gb(layers, d_model, context, batch=1, bytes_per=2)` returning the memory of a KV cache in gigabytes (1 GB = 2**30 bytes): keys and values for every layer, position and model dimension, for each sequence in the batch. Round to 2 decimals.",
+    "es": "Escribe `kv_cache_gb(layers, d_model, context, batch=1, bytes_per=2)` que devuelva la memoria de una caché KV en gigabytes (1 GB = 2**30 bytes): claves y valores para cada capa, posición y dimensión del modelo, para cada secuencia del lote. Redondea a 2 decimales."
+   },
+   "starter": "def kv_cache_gb(layers, d_model, context, batch=1, bytes_per=2):\n    return round(layers * d_model * context * bytes_per / 2 ** 30, 2)\n",
+   "solution": "def kv_cache_gb(layers, d_model, context, batch=1, bytes_per=2):\n    values = 2 * layers * d_model * context * batch\n    return round(values * bytes_per / 2 ** 30, 2)\n",
+   "hint": {
+    "en": "Do not forget the factor 2: the cache stores a key AND a value vector per token per layer.",
+    "es": "No olvides el factor 2: la caché guarda un vector de clave Y uno de valor por token y por capa."
+   },
+   "tests": [
+    [
+     "kv_cache_gb(32, 4096, 32768)",
+     "16.0"
+    ],
+    [
+     "kv_cache_gb(12, 768, 1024)",
+     "0.04"
+    ],
+    [
+     "kv_cache_gb(32, 4096, 4096, batch=8)",
+     "16.0"
+    ],
+    [
+     "kv_cache_gb(80, 8192, 8192, bytes_per=1)",
+     "10.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-top-k",
+   "title": {
+    "en": "Top-k sampling distribution",
+    "es": "Distribución de muestreo top-k"
+   },
+   "prompt": {
+    "en": "Write `top_k_probs(probs, k)` that keeps the k largest probabilities (ties broken by lower index), sets all others to 0, renormalises the kept ones to sum to 1, and returns the list rounded to 4 decimals.",
+    "es": "Escribe `top_k_probs(probs, k)` que conserve las k probabilidades más grandes (los empates se rompen por el índice menor), ponga todas las demás en 0, renormalice las conservadas para que sumen 1 y devuelva la lista redondeada a 4 decimales."
+   },
+   "starter": "def top_k_probs(probs, k):\n    return [round(p, 4) for p in probs]\n",
+   "solution": "def top_k_probs(probs, k):\n    keep = sorted(range(len(probs)), key=lambda i: (-probs[i], i))[:k]\n    total = sum(probs[i] for i in keep)\n    return [round(probs[i] / total, 4) if i in keep else 0.0 for i in range(len(probs))]\n",
+   "hint": {
+    "en": "Sort the indices by probability, keep the first k, then divide the kept probabilities by their sum. Low-probability tail tokens can no longer be sampled.",
+    "es": "Ordena los índices por probabilidad, conserva los primeros k y divide las probabilidades conservadas por su suma. Los tokens de la cola de baja probabilidad ya no se pueden muestrear."
+   },
+   "tests": [
+    [
+     "top_k_probs([0.5, 0.3, 0.2], 2)",
+     "[0.625, 0.375, 0.0]"
+    ],
+    [
+     "top_k_probs([0.1, 0.6, 0.3], 1)",
+     "[0.0, 1.0, 0.0]"
+    ],
+    [
+     "top_k_probs([0.25, 0.25, 0.5], 3)",
+     "[0.25, 0.25, 0.5]"
+    ],
+    [
+     "top_k_probs([0.4, 0.2, 0.2, 0.2], 2)",
+     "[0.6667, 0.3333, 0.0, 0.0]"
+    ]
+   ]
+  }
+ ],
+ "dl-autograd": [
+  {
+   "id": "dl-linear-backward",
+   "title": {
+    "en": "Backward pass of a linear layer",
+    "es": "Paso hacia atrás de una capa lineal"
+   },
+   "prompt": {
+    "en": "Write `linear_backward(X, W, G)` for Y = X @ W, where X is a list of B rows of length n, W is n rows of length m and G = dL/dY is B rows of length m. Return the tuple `(dX, dW)` as lists of lists: dX = G @ W^T and dW = X^T @ G.",
+    "es": "Escribe `linear_backward(X, W, G)` para Y = X @ W, donde X es una lista de B filas de largo n, W tiene n filas de largo m y G = dL/dY tiene B filas de largo m. Devuelve la tupla `(dX, dW)` como listas de listas: dX = G @ W^T y dW = X^T @ G."
+   },
+   "starter": "def linear_backward(X, W, G):\n    dX = [[0.0] * len(W) for _ in X]\n    dW = [[0.0] * len(W[0]) for _ in W]\n    # TODO: fill dX and dW\n    return dX, dW\n",
+   "solution": "def linear_backward(X, W, G):\n    B, n, m = len(X), len(W), len(W[0])\n    dX = [[sum(G[i][j] * W[k][j] for j in range(m)) for k in range(n)] for i in range(B)]\n    dW = [[sum(X[i][k] * G[i][j] for i in range(B)) for j in range(m)] for k in range(n)]\n    return dX, dW\n",
+   "hint": {
+    "en": "dX[i][k] sums G[i][j] * W[k][j] over j; dW[k][j] sums X[i][k] * G[i][j] over the batch index i. Each result has the shape of the tensor it belongs to.",
+    "es": "dX[i][k] suma G[i][j] * W[k][j] sobre j; dW[k][j] suma X[i][k] * G[i][j] sobre el índice del lote i. Cada resultado tiene la forma del tensor al que pertenece."
+   },
+   "tests": [
+    [
+     "linear_backward([[1, 2]], [[3], [4]], [[1]])",
+     "([[3, 4]], [[1], [2]])"
+    ],
+    [
+     "linear_backward([[1, 0], [0, 1]], [[1, 2], [3, 4]], [[1, 0], [0, 1]])",
+     "([[1, 3], [2, 4]], [[1, 0], [0, 1]])"
+    ],
+    [
+     "linear_backward([[2, 1], [1, 3]], [[1, -1], [0, 2]], [[1, 1], [2, 0]])",
+     "([[0, 2], [2, 0]], [[4, 2], [7, 1]])"
+    ]
+   ]
+  },
+  {
+   "id": "dl-bias-grad",
+   "title": {
+    "en": "Gradient of a broadcast bias",
+    "es": "Gradiente de un sesgo con broadcasting"
+   },
+   "prompt": {
+    "en": "A bias vector b of length m was added to every row of a B x m matrix. Write `bias_grad(G)` that receives the upstream gradient G (B rows of length m) and returns the gradient of b as a list of length m.",
+    "es": "Un vector de sesgo b de largo m se sumó a cada fila de una matriz de B x m. Escribe `bias_grad(G)` que reciba el gradiente que llega G (B filas de largo m) y devuelva el gradiente de b como una lista de largo m."
+   },
+   "starter": "def bias_grad(G):\n    return G[0]\n",
+   "solution": "def bias_grad(G):\n    return [sum(row[j] for row in G) for j in range(len(G[0]))]\n",
+   "hint": {
+    "en": "The bias influences every row, so its gradient collects the contributions of all rows: sum each column of G.",
+    "es": "El sesgo influye en todas las filas, así que su gradiente reúne las contribuciones de todas: suma cada columna de G."
+   },
+   "tests": [
+    [
+     "bias_grad([[1, 2], [3, 4], [5, 6]])",
+     "[9, 12]"
+    ],
+    [
+     "bias_grad([[1, -1, 0]])",
+     "[1, -1, 0]"
+    ],
+    [
+     "bias_grad([[0.5, 0], [-0.5, 2]])",
+     "[0.0, 2]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-dual-poly",
+   "title": {
+    "en": "Forward-mode derivative of a polynomial",
+    "es": "Derivada en modo hacia adelante de un polinomio"
+   },
+   "prompt": {
+    "en": "Write `dual_poly(coeffs, x)` that evaluates the polynomial c0 + c1*x + c2*x^2 + ... (coeffs = [c0, c1, c2, ...]) together with its derivative using forward mode: carry a pair (value, derivative) through Horner's rule. Return the tuple `(value, derivative)`.",
+    "es": "Escribe `dual_poly(coeffs, x)` que evalúe el polinomio c0 + c1*x + c2*x^2 + ... (coeffs = [c0, c1, c2, ...]) junto con su derivada usando el modo hacia adelante: lleva un par (valor, derivada) a través de la regla de Horner. Devuelve la tupla `(value, derivative)`."
+   },
+   "starter": "def dual_poly(coeffs, x):\n    val = 0\n    for c in reversed(coeffs):\n        val = val * x + c\n    return val, 0\n",
+   "solution": "def dual_poly(coeffs, x):\n    val, der = 0, 0\n    for c in reversed(coeffs):\n        der = der * x + val      # product rule on val * x, with dx/dx = 1\n        val = val * x + c\n    return val, der\n",
+   "hint": {
+    "en": "Each Horner step computes val * x + c. Treat x as the dual number (x, 1): the derivative of val * x is der * x + val * 1, and the constant c adds nothing.",
+    "es": "Cada paso de Horner calcula val * x + c. Trata x como el número dual (x, 1): la derivada de val * x es der * x + val * 1, y la constante c no aporta nada."
+   },
+   "tests": [
+    [
+     "dual_poly([1, 2, 3], 2)",
+     "(17, 14)"
+    ],
+    [
+     "dual_poly([0, 0, 0, 1], 3)",
+     "(27, 27)"
+    ],
+    [
+     "dual_poly([5], 10)",
+     "(5, 0)"
+    ],
+    [
+     "dual_poly([-1, 0, 2], -1)",
+     "(1, -4)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-rel-error",
+   "title": {
+    "en": "Relative error for gradient checks",
+    "es": "Error relativo para verificar gradientes"
+   },
+   "prompt": {
+    "en": "Write `grad_check(analytic, numeric, tol=1e-7)` for two equal-length lists of gradient values. Compute for each pair the relative error |a - n| / max(|a|, |n|, 1e-12) and return the tuple `(worst, passed)` where `worst` is the largest relative error rounded to 6 significant digits with `float(f\"{worst:.6g}\")` and `passed` is True when worst < tol.",
+    "es": "Escribe `grad_check(analytic, numeric, tol=1e-7)` para dos listas del mismo largo con valores de gradiente. Calcula para cada par el error relativo |a - n| / max(|a|, |n|, 1e-12) y devuelve la tupla `(worst, passed)`, donde `worst` es el mayor error relativo redondeado a 6 cifras significativas con `float(f\"{worst:.6g}\")` y `passed` es True cuando worst < tol."
+   },
+   "starter": "def grad_check(analytic, numeric, tol=1e-7):\n    worst = max(abs(a - n) for a, n in zip(analytic, numeric))\n    return float(f\"{worst:.6g}\"), worst < tol\n",
+   "solution": "def grad_check(analytic, numeric, tol=1e-7):\n    worst = 0.0\n    for a, n in zip(analytic, numeric):\n        worst = max(worst, abs(a - n) / max(abs(a), abs(n), 1e-12))\n    return float(f\"{worst:.6g}\"), worst < tol\n",
+   "hint": {
+    "en": "Divide each absolute difference by the larger of the two magnitudes (with a tiny floor so that two zeros give 0, not a division error).",
+    "es": "Divide cada diferencia absoluta por la mayor de las dos magnitudes (con un piso diminuto para que dos ceros den 0 y no un error de división)."
+   },
+   "tests": [
+    [
+     "grad_check([2.0, -4.0], [2.0, -4.0])",
+     "(0.0, True)"
+    ],
+    [
+     "grad_check([1000.0], [1001.0])",
+     "(0.000999001, False)"
+    ],
+    [
+     "grad_check([1e-6], [2e-6])",
+     "(0.5, False)"
+    ],
+    [
+     "grad_check([0.0, 3.0], [0.0, 3.0000000001])",
+     "(3.33333e-11, True)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-relu-vjp",
+   "title": {
+    "en": "VJP of ReLU",
+    "es": "VJP de la ReLU"
+   },
+   "prompt": {
+    "en": "Write `relu_backward(Z, G)` where Z is the matrix of pre-activations that went into a ReLU and G is the upstream gradient (same shape). Return dZ: G where Z > 0 and 0 elsewhere (also 0 where Z == 0).",
+    "es": "Escribe `relu_backward(Z, G)` donde Z es la matriz de preactivaciones que entró a una ReLU y G es el gradiente que llega (misma forma). Devuelve dZ: G donde Z > 0 y 0 en el resto (también 0 donde Z == 0)."
+   },
+   "starter": "def relu_backward(Z, G):\n    return G\n",
+   "solution": "def relu_backward(Z, G):\n    return [[g if z > 0 else 0 for z, g in zip(zr, gr)] for zr, gr in zip(Z, G)]\n",
+   "hint": {
+    "en": "The ReLU Jacobian is diagonal with 1 where the input was positive, so the VJP keeps the gradient there and zeroes it elsewhere.",
+    "es": "El Jacobiano de la ReLU es diagonal con 1 donde la entrada era positiva, así que el VJP conserva el gradiente ahí y lo anula en el resto."
+   },
+   "tests": [
+    [
+     "relu_backward([[1, -2], [0, 3]], [[5, 6], [7, 8]])",
+     "[[5, 0], [0, 8]]"
+    ],
+    [
+     "relu_backward([[-1]], [[9]])",
+     "[[0]]"
+    ],
+    [
+     "relu_backward([[0.5, 2.5]], [[-1, 4]])",
+     "[[-1, 4]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-train-memory",
+   "title": {
+    "en": "Estimate training memory",
+    "es": "Estimar la memoria de entrenamiento"
+   },
+   "prompt": {
+    "en": "Write `train_memory_mb(n_params, act_per_example, batch, bytes_per=4)` returning the memory in megabytes (1 MB = 2**20 bytes) for parameters + gradients + Adam's two moment vectors + activations, where activations = act_per_example * batch values. Round to 1 decimal.",
+    "es": "Escribe `train_memory_mb(n_params, act_per_example, batch, bytes_per=4)` que devuelva la memoria en megabytes (1 MB = 2**20 bytes) para parámetros + gradientes + los dos vectores de momentos de Adam + activaciones, donde activaciones = act_per_example * batch valores. Redondea a 1 decimal."
+   },
+   "starter": "def train_memory_mb(n_params, act_per_example, batch, bytes_per=4):\n    return round(n_params * bytes_per / 2 ** 20, 1)\n",
+   "solution": "def train_memory_mb(n_params, act_per_example, batch, bytes_per=4):\n    values = 4 * n_params + act_per_example * batch\n    return round(values * bytes_per / 2 ** 20, 1)\n",
+   "hint": {
+    "en": "Count four copies of the parameters (weights, gradients, Adam's m and v) plus one activation set per example, then multiply by the bytes per value.",
+    "es": "Cuenta cuatro copias de los parámetros (pesos, gradientes, m y v de Adam) más un conjunto de activaciones por ejemplo, y multiplica por los bytes por valor."
+   },
+   "tests": [
+    [
+     "train_memory_mb(1048576, 0, 1)",
+     "16.0"
+    ],
+    [
+     "train_memory_mb(262144, 65536, 32)",
+     "12.0"
+    ],
+    [
+     "train_memory_mb(1000000, 500000, 64, bytes_per=2)",
+     "68.7"
+    ]
+   ]
+  }
+ ],
+ "dl-cnn-depth": [
+  {
+   "id": "dl-conv-out-dilated",
+   "title": {
+    "en": "Output size with dilation",
+    "es": "Tamaño de salida con dilatación"
+   },
+   "prompt": {
+    "en": "Write `conv_out(n, k, s=1, p=0, d=1)` returning the output length of a convolution over n positions with kernel size k, stride s, padding p (on each side) and dilation d.",
+    "es": "Escribe `conv_out(n, k, s=1, p=0, d=1)` que devuelva el largo de salida de una convolución sobre n posiciones con kernel de tamaño k, paso s, relleno p (a cada lado) y dilatación d."
+   },
+   "starter": "def conv_out(n, k, s=1, p=0, d=1):\n    return (n + 2 * p - k) // s + 1\n",
+   "solution": "def conv_out(n, k, s=1, p=0, d=1):\n    return (n + 2 * p - d * (k - 1) - 1) // s + 1\n",
+   "hint": {
+    "en": "A dilated kernel spans d * (k - 1) + 1 positions. Replace k by that span in the usual formula.",
+    "es": "Un kernel dilatado abarca d * (k - 1) + 1 posiciones. Reemplaza k por ese tramo en la fórmula de siempre."
+   },
+   "tests": [
+    [
+     "conv_out(224, 7, 2, 3)",
+     "112"
+    ],
+    [
+     "conv_out(32, 3, 1, 2, 2)",
+     "32"
+    ],
+    [
+     "conv_out(10, 3, d=3)",
+     "4"
+    ],
+    [
+     "conv_out(56, 3, 2, 1)",
+     "28"
+    ]
+   ]
+  },
+  {
+   "id": "dl-conv-kernel-grad",
+   "title": {
+    "en": "Kernel gradient of a convolution",
+    "es": "Gradiente del kernel de una convolución"
+   },
+   "prompt": {
+    "en": "For a valid 2-D cross-correlation Y = corr(X, K) with stride 1, write `kernel_grad(X, G, k)` that returns dK (a k x k list of lists) given the input X and the upstream gradient G = dL/dY: dK[a][b] = sum over i, j of G[i][j] * X[i+a][j+b].",
+    "es": "Para una correlación cruzada 2-D válida Y = corr(X, K) con paso 1, escribe `kernel_grad(X, G, k)` que devuelva dK (una lista de listas de k x k) dados la entrada X y el gradiente que llega G = dL/dY: dK[a][b] = suma sobre i, j de G[i][j] * X[i+a][j+b]."
+   },
+   "starter": "def kernel_grad(X, G, k):\n    return [[G[a][b] * X[a][b] for b in range(k)] for a in range(k)]\n",
+   "solution": "def kernel_grad(X, G, k):\n    return [[sum(G[i][j] * X[i + a][j + b] for i in range(len(G)) for j in range(len(G[0])))\n             for b in range(k)] for a in range(k)]\n",
+   "hint": {
+    "en": "Every kernel weight was used at every output position, so its gradient sums over all (i, j) of G, each time with the input value under that weight.",
+    "es": "Cada peso del kernel se usó en cada posición de salida, así que su gradiente suma sobre todos los (i, j) de G, cada vez con el valor de entrada que quedó bajo ese peso."
+   },
+   "tests": [
+    [
+     "kernel_grad([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 0], [0, 1]], 2)",
+     "[[6, 8], [12, 14]]"
+    ],
+    [
+     "kernel_grad([[1, 2], [3, 4]], [[2]], 2)",
+     "[[2, 4], [6, 8]]"
+    ],
+    [
+     "kernel_grad([[0, 1, 0], [1, 1, 1], [0, 1, 0]], [[1, 1], [1, 1]], 2)",
+     "[[3, 3], [3, 3]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-receptive-field",
+   "title": {
+    "en": "Receptive field of a stack",
+    "es": "Campo receptivo de una pila"
+   },
+   "prompt": {
+    "en": "Write `receptive_field(layers)` where `layers` is a list of `(k, s, d)` tuples (kernel, stride, dilation). Starting from r = 1 and jump = 1, apply r += d * (k - 1) * jump and then jump *= s for each layer, and return the tuple `(r, jump)`.",
+    "es": "Escribe `receptive_field(layers)` donde `layers` es una lista de tuplas `(k, s, d)` (kernel, paso, dilatación). Partiendo de r = 1 y salto = 1, aplica r += d * (k - 1) * salto y luego salto *= s para cada capa, y devuelve la tupla `(r, jump)`."
+   },
+   "starter": "def receptive_field(layers):\n    r = 1\n    for k, s, d in layers:\n        r += k - 1\n    return r, 1\n",
+   "solution": "def receptive_field(layers):\n    r, jump = 1, 1\n    for k, s, d in layers:\n        r += d * (k - 1) * jump\n        jump *= s\n    return r, jump\n",
+   "hint": {
+    "en": "Update r with the jump BEFORE multiplying the jump by this layer's stride: a layer's own stride only affects the layers after it.",
+    "es": "Actualiza r con el salto ANTES de multiplicar el salto por el paso de esta capa: el paso de una capa solo afecta a las capas que vienen después."
+   },
+   "tests": [
+    [
+     "receptive_field([(3, 1, 1)] * 4)",
+     "(9, 1)"
+    ],
+    [
+     "receptive_field([(7, 2, 1), (3, 2, 1)])",
+     "(11, 4)"
+    ],
+    [
+     "receptive_field([(3, 1, 1), (3, 1, 2), (3, 1, 4), (3, 1, 8)])",
+     "(31, 1)"
+    ],
+    [
+     "receptive_field([(2, 2, 1), (2, 2, 1), (3, 1, 1)])",
+     "(12, 4)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-conv-params",
+   "title": {
+    "en": "Parameters of convolution types",
+    "es": "Parámetros de los tipos de convolución"
+   },
+   "prompt": {
+    "en": "Write `conv_params(kind, c_in, c_out, k, groups=1)` returning the number of weights (no biases) for `kind` in 'standard', 'grouped', 'depthwise' (one k x k filter per input channel) or 'separable' (depthwise followed by a 1x1 pointwise from c_in to c_out).",
+    "es": "Escribe `conv_params(kind, c_in, c_out, k, groups=1)` que devuelva la cantidad de pesos (sin sesgos) para `kind` en 'standard', 'grouped', 'depthwise' (un filtro de k x k por canal de entrada) o 'separable' (en profundidad seguida de una puntual de 1x1 de c_in a c_out)."
+   },
+   "starter": "def conv_params(kind, c_in, c_out, k, groups=1):\n    return c_in * c_out * k * k\n",
+   "solution": "def conv_params(kind, c_in, c_out, k, groups=1):\n    if kind == 'standard':\n        return c_in * c_out * k * k\n    if kind == 'grouped':\n        return (c_in // groups) * c_out * k * k\n    if kind == 'depthwise':\n        return c_in * k * k\n    if kind == 'separable':\n        return c_in * k * k + c_in * c_out\n    raise ValueError(kind)\n",
+   "hint": {
+    "en": "In a grouped convolution each output channel only sees c_in / groups input channels. A separable convolution is the depthwise cost plus a 1x1 standard convolution.",
+    "es": "En una convolución agrupada cada canal de salida solo ve c_in / groups canales de entrada. Una convolución separable es el costo en profundidad más una convolución estándar de 1x1."
+   },
+   "tests": [
+    [
+     "conv_params('standard', 128, 128, 3)",
+     "147456"
+    ],
+    [
+     "conv_params('grouped', 128, 128, 3, 32)",
+     "4608"
+    ],
+    [
+     "conv_params('depthwise', 128, 128, 3)",
+     "1152"
+    ],
+    [
+     "conv_params('separable', 256, 256, 3)",
+     "67840"
+    ]
+   ]
+  },
+  {
+   "id": "dl-batchnorm-channel",
+   "title": {
+    "en": "Batch norm statistics per channel",
+    "es": "Estadísticas de batch norm por canal"
+   },
+   "prompt": {
+    "en": "Write `bn_stats(x)` for a 4-D list x[n][c][h][w]. For each channel c, compute the mean and the (biased) variance over all n, h and w, and return a list of `(mean, var)` tuples rounded to 4 decimals.",
+    "es": "Escribe `bn_stats(x)` para una lista 4-D x[n][c][h][w]. Para cada canal c, calcula la media y la varianza (sesgada) sobre todos los n, h y w, y devuelve una lista de tuplas `(mean, var)` redondeadas a 4 decimales."
+   },
+   "starter": "def bn_stats(x):\n    out = []\n    for sample in x:\n        vals = [v for ch in sample for row in ch for v in row]\n        m = sum(vals) / len(vals)\n        out.append((round(m, 4), round(sum((v - m) ** 2 for v in vals) / len(vals), 4)))\n    return out\n",
+   "solution": "def bn_stats(x):\n    out = []\n    for c in range(len(x[0])):\n        vals = [v for n in range(len(x)) for row in x[n][c] for v in row]\n        m = sum(vals) / len(vals)\n        var = sum((v - m) ** 2 for v in vals) / len(vals)\n        out.append((round(m, 4), round(var, 4)))\n    return out\n",
+   "hint": {
+    "en": "Loop over channels on the outside and collect values from every sample and every pixel of that channel. The starter normalises per sample, which is group/layer norm.",
+    "es": "Recorre los canales en el bucle externo y junta los valores de cada muestra y cada píxel de ese canal. El código inicial normaliza por muestra, que es normalización por grupos o por capa."
+   },
+   "tests": [
+    [
+     "bn_stats([[[[1, 2], [3, 4]], [[10, 10], [12, 8]]], [[[0, 2], [2, 2]], [[30, 26], [28, 32]]]])",
+     "[(2.0, 1.25), (19.5, 93.75)]"
+    ],
+    [
+     "bn_stats([[[[5]]], [[[7]]]])",
+     "[(6.0, 1.0)]"
+    ],
+    [
+     "bn_stats([[[[1, 3]], [[0, 0]], [[2, 2]]]])",
+     "[(2.0, 1.0), (0.0, 0.0), (2.0, 0.0)]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-im2col",
+   "title": {
+    "en": "Convolution as a matrix product",
+    "es": "La convolución como producto de matrices"
+   },
+   "prompt": {
+    "en": "Write `im2col(X, k)` that unrolls every k x k patch of the 2-D list X (valid positions, stride 1, row by row) into a flat list read row by row, and returns the list of patches. Multiplying this matrix by the flattened kernel gives the convolution.",
+    "es": "Escribe `im2col(X, k)` que desenrolle cada parche de k x k de la lista 2-D X (posiciones válidas, paso 1, fila por fila) en una lista plana leída fila por fila, y devuelva la lista de parches. Multiplicar esta matriz por el kernel aplanado da la convolución."
+   },
+   "starter": "def im2col(X, k):\n    return [row[:k] for row in X[:k]]\n",
+   "solution": "def im2col(X, k):\n    n_r, n_c = len(X) - k + 1, len(X[0]) - k + 1\n    return [[X[i + a][j + b] for a in range(k) for b in range(k)] for i in range(n_r) for j in range(n_c)]\n",
+   "hint": {
+    "en": "There is one patch per output position (i, j); inside a patch, read a = 0..k-1 rows and b = 0..k-1 columns in order.",
+    "es": "Hay un parche por posición de salida (i, j); dentro de un parche, lee las filas a = 0..k-1 y las columnas b = 0..k-1 en orden."
+   },
+   "tests": [
+    [
+     "im2col([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2)",
+     "[[1, 2, 4, 5], [2, 3, 5, 6], [4, 5, 7, 8], [5, 6, 8, 9]]"
+    ],
+    [
+     "im2col([[1, 2], [3, 4]], 2)",
+     "[[1, 2, 3, 4]]"
+    ],
+    [
+     "len(im2col([[0] * 5 for _ in range(4)], 3))",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "dl-sequence-models": [
+  {
+   "id": "dl-bptt-scalar",
+   "title": {
+    "en": "BPTT for a scalar RNN",
+    "es": "BPTT para una RNN escalar"
+   },
+   "prompt": {
+    "en": "A scalar linear RNN computes h_t = w * h_{t-1} + x_t from h_0 = 0, and the loss is L = h_T (the last state). Write `bptt_grad(w, xs)` returning dL/dw rounded to 6 decimals, computed by walking backward through time: keep dh = dL/dh_t (starting at 1), add dh * h_{t-1} to the gradient at each step, then set dh = dh * w.",
+    "es": "Una RNN lineal escalar calcula h_t = w * h_{t-1} + x_t desde h_0 = 0, y la pérdida es L = h_T (el último estado). Escribe `bptt_grad(w, xs)` que devuelva dL/dw redondeado a 6 decimales, calculado recorriendo el tiempo hacia atrás: mantén dh = dL/dh_t (que empieza en 1), suma dh * h_{t-1} al gradiente en cada paso y luego haz dh = dh * w."
+   },
+   "starter": "def bptt_grad(w, xs):\n    hs = [0.0]\n    for x in xs:\n        hs.append(w * hs[-1] + x)\n    return round(hs[-2], 6)   # only the last step\n",
+   "solution": "def bptt_grad(w, xs):\n    hs = [0.0]\n    for x in xs:\n        hs.append(w * hs[-1] + x)\n    grad, dh = 0.0, 1.0\n    for t in range(len(xs), 0, -1):\n        grad += dh * hs[t - 1]\n        dh *= w\n    return round(grad, 6)\n",
+   "hint": {
+    "en": "w is used at every step, so the gradient is a sum. The contribution of step t is dL/dh_t times h_{t-1}, and dL/dh_{t-1} = w * dL/dh_t.",
+    "es": "w se usa en cada paso, así que el gradiente es una suma. La contribución del paso t es dL/dh_t por h_{t-1}, y dL/dh_{t-1} = w * dL/dh_t."
+   },
+   "tests": [
+    [
+     "bptt_grad(0.5, [1, 0, 0])",
+     "1.0"
+    ],
+    [
+     "bptt_grad(2.0, [1, 1])",
+     "1.0"
+    ],
+    [
+     "bptt_grad(0.5, [1, 2, 3])",
+     "3.0"
+    ],
+    [
+     "bptt_grad(1.0, [1, 1, 1, 1])",
+     "6.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-clip-norm",
+   "title": {
+    "en": "Clip a gradient by global norm",
+    "es": "Recortar un gradiente por norma global"
+   },
+   "prompt": {
+    "en": "Write `clip_by_norm(grads, max_norm)` where `grads` is a list of lists (one list per parameter tensor). Compute the global L2 norm over all entries; if it exceeds `max_norm`, multiply every entry by max_norm / norm. Return the new list of lists with values rounded to 4 decimals.",
+    "es": "Escribe `clip_by_norm(grads, max_norm)` donde `grads` es una lista de listas (una lista por tensor de parámetros). Calcula la norma L2 global sobre todas las entradas; si supera `max_norm`, multiplica cada entrada por max_norm / norm. Devuelve la nueva lista de listas con valores redondeados a 4 decimales."
+   },
+   "starter": "def clip_by_norm(grads, max_norm):\n    return [[round(max(-max_norm, min(max_norm, g)), 4) for g in t] for t in grads]\n",
+   "solution": "import math\n\ndef clip_by_norm(grads, max_norm):\n    norm = math.sqrt(sum(g * g for t in grads for g in t))\n    scale = max_norm / norm if norm > max_norm else 1.0\n    return [[round(g * scale, 4) for g in t] for t in grads]\n",
+   "hint": {
+    "en": "The norm is taken over every entry of every tensor together. Scale all entries by the same factor so the direction is preserved.",
+    "es": "La norma se toma sobre todas las entradas de todos los tensores juntas. Escala todas las entradas por el mismo factor para conservar la dirección."
+   },
+   "tests": [
+    [
+     "clip_by_norm([[3.0], [4.0]], 1.0)",
+     "[[0.6], [0.8]]"
+    ],
+    [
+     "clip_by_norm([[0.3, 0.4]], 1.0)",
+     "[[0.3, 0.4]]"
+    ],
+    [
+     "clip_by_norm([[30.0], [40.0, 0.0]], 5.0)",
+     "[[3.0], [4.0, 0.0]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-shift-targets",
+   "title": {
+    "en": "Decoder inputs and targets",
+    "es": "Entradas y objetivos del decodificador"
+   },
+   "prompt": {
+    "en": "Write `decoder_io(tokens)` that receives a target token list and returns the tuple `(decoder_input, decoder_target)`: the input is '<bos>' followed by the tokens, the target is the tokens followed by '<eos>'.",
+    "es": "Escribe `decoder_io(tokens)` que reciba una lista de tokens de destino y devuelva la tupla `(decoder_input, decoder_target)`: la entrada es '<bos>' seguido de los tokens, y el objetivo son los tokens seguidos de '<eos>'."
+   },
+   "starter": "def decoder_io(tokens):\n    return tokens, tokens\n",
+   "solution": "def decoder_io(tokens):\n    return ['<bos>'] + tokens, tokens + ['<eos>']\n",
+   "hint": {
+    "en": "Both lists have length len(tokens) + 1. At position i the decoder sees everything up to token i-1 and must predict token i.",
+    "es": "Ambas listas tienen largo len(tokens) + 1. En la posición i el decodificador ve todo hasta el token i-1 y debe predecir el token i."
+   },
+   "tests": [
+    [
+     "decoder_io(['i', 'am', 'here'])",
+     "(['<bos>', 'i', 'am', 'here'], ['i', 'am', 'here', '<eos>'])"
+    ],
+    [
+     "decoder_io([])",
+     "(['<bos>'], ['<eos>'])"
+    ],
+    [
+     "decoder_io(['hola'])",
+     "(['<bos>', 'hola'], ['hola', '<eos>'])"
+    ]
+   ]
+  },
+  {
+   "id": "dl-forget-product",
+   "title": {
+    "en": "Memory kept by forget gates",
+    "es": "Memoria conservada por las compuertas de olvido"
+   },
+   "prompt": {
+    "en": "Write `kept_after(forget_bias, steps)` returning how much of the cell state survives `steps` steps along the direct path when every forget gate equals sigmoid(forget_bias): the product of the gates, rounded to 4 decimals.",
+    "es": "Escribe `kept_after(forget_bias, steps)` que devuelva cuánto del estado de celda sobrevive `steps` pasos por el camino directo cuando cada compuerta de olvido vale sigmoid(forget_bias): el producto de las compuertas, redondeado a 4 decimales."
+   },
+   "starter": "import math\n\ndef kept_after(forget_bias, steps):\n    return round(1 / (1 + math.exp(-forget_bias)), 4)\n",
+   "solution": "import math\n\ndef kept_after(forget_bias, steps):\n    f = 1 / (1 + math.exp(-forget_bias))\n    kept = 1.0\n    for _ in range(steps):\n        kept *= f\n    return round(kept, 4)\n",
+   "hint": {
+    "en": "Along the cell path dc_t/dc_{t-1} = f_t, so after n steps the factor is f multiplied by itself n times.",
+    "es": "A lo largo del camino de la celda dc_t/dc_{t-1} = f_t, así que tras n pasos el factor es f multiplicado por sí mismo n veces."
+   },
+   "tests": [
+    [
+     "kept_after(0.0, 3)",
+     "0.125"
+    ],
+    [
+     "kept_after(1.0, 10)",
+     "0.0436"
+    ],
+    [
+     "kept_after(3.0, 20)",
+     "0.3784"
+    ],
+    [
+     "kept_after(5.0, 0)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-attention-context",
+   "title": {
+    "en": "Attention context vector",
+    "es": "Vector de contexto de atención"
+   },
+   "prompt": {
+    "en": "Write `attend(query, keys, values)` for dot-product attention: score each key with its dot product with the query, turn the scores into weights with a numerically stable softmax, and return the tuple `(weights, context)` where context is the weighted sum of the value vectors. Round every number to 3 decimals.",
+    "es": "Escribe `attend(query, keys, values)` para atención por producto punto: puntúa cada clave con su producto punto con la consulta, convierte los puntajes en pesos con una softmax numéricamente estable y devuelve la tupla `(weights, context)`, donde context es la suma ponderada de los vectores de valores. Redondea cada número a 3 decimales."
+   },
+   "starter": "def attend(query, keys, values):\n    scores = [sum(q * k for q, k in zip(query, key)) for key in keys]\n    best = scores.index(max(scores))\n    w = [1.0 if i == best else 0.0 for i in range(len(keys))]\n    return w, values[best]\n",
+   "solution": "import math\n\ndef attend(query, keys, values):\n    scores = [sum(q * k for q, k in zip(query, key)) for key in keys]\n    m = max(scores)\n    e = [math.exp(s - m) for s in scores]\n    total = sum(e)\n    w = [x / total for x in e]\n    ctx = [sum(w[j] * values[j][d] for j in range(len(values))) for d in range(len(values[0]))]\n    return [round(x, 3) for x in w], [round(c, 3) for c in ctx]\n",
+   "hint": {
+    "en": "Subtract the maximum score before exponentiating. The context mixes ALL values by their weights; it is not just the value of the best-scoring key (that would be hard attention).",
+    "es": "Resta el puntaje máximo antes de exponenciar. El contexto mezcla TODOS los valores según sus pesos; no es solo el valor de la clave con mejor puntaje (eso sería atención dura)."
+   },
+   "tests": [
+    [
+     "attend([1, 0], [[1, 0], [0, 1]], [[10, 0], [0, 10]])",
+     "([0.731, 0.269], [7.311, 2.689])"
+    ],
+    [
+     "attend([0, 0], [[1, 2], [3, 4]], [[1], [3]])",
+     "([0.5, 0.5], [2.0])"
+    ],
+    [
+     "attend([2, 0], [[1, 0], [1, 0], [0, 1]], [[1, 1], [3, 1], [0, 0]])",
+     "([0.468, 0.468, 0.063], [1.873, 0.937])"
+    ]
+   ]
+  },
+  {
+   "id": "dl-beam-search",
+   "title": {
+    "en": "Beam search over a probability table",
+    "es": "Búsqueda en haz sobre una tabla de probabilidades"
+   },
+   "prompt": {
+    "en": "Write `beam(P, width)` where P maps a tuple prefix to a dict {token: probability}; the token '<eos>' ends a sequence. Starting from the empty prefix, expand every kept prefix, keep the `width` best unfinished candidates by total log-probability (ties broken by the prefix tuple), collect finished sequences, and when no prefixes remain return the best finished `(tuple_of_tokens, probability)` with the probability rounded to 3 decimals.",
+    "es": "Escribe `beam(P, width)` donde P asocia una tupla prefijo con un dict {token: probabilidad}; el token '<eos>' termina una secuencia. Partiendo del prefijo vacío, expande cada prefijo conservado, conserva los `width` mejores candidatos sin terminar por log-probabilidad total (los empates se rompen por la tupla prefijo), junta las secuencias terminadas y, cuando no queden prefijos, devuelve la mejor terminada `(tupla_de_tokens, probabilidad)` con la probabilidad redondeada a 3 decimales."
+   },
+   "starter": "import math\n\ndef beam(P, width):\n    prefix = ()\n    prob = 1.0\n    while True:\n        tok, p = max(P[prefix].items(), key=lambda kv: kv[1])\n        prob *= p\n        if tok == '<eos>':\n            return prefix, round(prob, 3)\n        prefix += (tok,)\n",
+   "solution": "import math\n\ndef beam(P, width):\n    beams, done = [((), 0.0)], []\n    while beams:\n        cand = []\n        for prefix, lp in beams:\n            for tok, p in P[prefix].items():\n                if tok == '<eos>':\n                    done.append((prefix, lp + math.log(p)))\n                else:\n                    cand.append((prefix + (tok,), lp + math.log(p)))\n        cand.sort(key=lambda c: (-c[1], c[0]))\n        beams = cand[:width]\n    best = max(done, key=lambda c: (c[1], [-ord(ch) for ch in ''.join(c[0])]))\n    return best[0], round(math.exp(best[1]), 3)\n",
+   "hint": {
+    "en": "Keep a list of (prefix, log-probability) pairs. Each round, expand them all, move '<eos>' endings to a finished list and keep only the best `width` of the rest.",
+    "es": "Mantén una lista de pares (prefijo, log-probabilidad). En cada ronda, expándelos todos, pasa los finales con '<eos>' a una lista de terminados y conserva solo los `width` mejores del resto."
+   },
+   "tests": [
+    [
+     "beam({(): {'a': 0.5, 'b': 0.4, 'c': 0.1}, ('a',): {'x': 0.4, '<eos>': 0.6}, ('b',): {'x': 0.9, '<eos>': 0.1}, ('c',): {'<eos>': 1.0}, ('a', 'x'): {'<eos>': 1.0}, ('b', 'x'): {'<eos>': 1.0}}, 1)",
+     "(('a',), 0.3)"
+    ],
+    [
+     "beam({(): {'a': 0.5, 'b': 0.4, 'c': 0.1}, ('a',): {'x': 0.4, '<eos>': 0.6}, ('b',): {'x': 0.9, '<eos>': 0.1}, ('c',): {'<eos>': 1.0}, ('a', 'x'): {'<eos>': 1.0}, ('b', 'x'): {'<eos>': 1.0}}, 2)",
+     "(('b', 'x'), 0.36)"
+    ],
+    [
+     "beam({(): {'<eos>': 0.2, 'z': 0.8}, ('z',): {'<eos>': 1.0}}, 3)",
+     "(('z',), 0.8)"
+    ]
+   ]
+  }
+ ],
+ "dl-generative-practice": [
+  {
+   "id": "dl-vae-kl",
+   "title": {
+    "en": "KL term of a VAE",
+    "es": "Término KL de un VAE"
+   },
+   "prompt": {
+    "en": "Write `vae_kl(mus, log_vars)` returning the KL divergence between N(mu, sigma²) (diagonal, one entry per latent dimension, given as log-variances) and N(0, I): the sum over dimensions of 0.5 * (mu² + exp(log_var) - 1 - log_var). Round to 4 decimals.",
+    "es": "Escribe `vae_kl(mus, log_vars)` que devuelva la divergencia KL entre N(mu, sigma²) (diagonal, una entrada por dimensión latente, dadas como log-varianzas) y N(0, I): la suma sobre las dimensiones de 0.5 * (mu² + exp(log_var) - 1 - log_var). Redondea a 4 decimales."
+   },
+   "starter": "import math\n\ndef vae_kl(mus, log_vars):\n    return round(sum(0.5 * m * m for m in mus), 4)\n",
+   "solution": "import math\n\ndef vae_kl(mus, log_vars):\n    total = 0.0\n    for m, lv in zip(mus, log_vars):\n        total += 0.5 * (m * m + math.exp(lv) - 1 - lv)\n    return round(total, 4)\n",
+   "hint": {
+    "en": "Encoders output the log-variance so that sigma² = exp(log_var) is always positive. Each dimension contributes 0 exactly when mu = 0 and log_var = 0.",
+    "es": "Los codificadores producen la log-varianza para que sigma² = exp(log_var) siempre sea positiva. Cada dimensión aporta 0 exactamente cuando mu = 0 y log_var = 0."
+   },
+   "tests": [
+    [
+     "vae_kl([0.0], [0.0])",
+     "0.0"
+    ],
+    [
+     "vae_kl([1.0, 0.0], [0.0, 0.0])",
+     "0.5"
+    ],
+    [
+     "vae_kl([0.0], [math.log(0.25)])",
+     "0.3181"
+    ],
+    [
+     "vae_kl([2.0, -1.0], [-1.0, 1.0])",
+     "3.0431"
+    ]
+   ]
+  },
+  {
+   "id": "dl-reparam",
+   "title": {
+    "en": "Reparameterised samples",
+    "es": "Muestras reparametrizadas"
+   },
+   "prompt": {
+    "en": "Write `reparam(mu, log_var, eps)` returning the list of samples z = mu + sigma * e for every e in `eps`, where sigma = exp(0.5 * log_var). Round each to 4 decimals.",
+    "es": "Escribe `reparam(mu, log_var, eps)` que devuelva la lista de muestras z = mu + sigma * e para cada e de `eps`, donde sigma = exp(0.5 * log_var). Redondea cada una a 4 decimales."
+   },
+   "starter": "import math\n\ndef reparam(mu, log_var, eps):\n    return [round(mu + log_var * e, 4) for e in eps]\n",
+   "solution": "import math\n\ndef reparam(mu, log_var, eps):\n    sigma = math.exp(0.5 * log_var)\n    return [round(mu + sigma * e, 4) for e in eps]\n",
+   "hint": {
+    "en": "The standard deviation is the square root of the variance: exp(0.5 * log_var). The noise eps does not depend on mu or log_var, which is what makes z differentiable.",
+    "es": "La desviación estándar es la raíz cuadrada de la varianza: exp(0.5 * log_var). El ruido eps no depende de mu ni de log_var, y eso es lo que hace a z diferenciable."
+   },
+   "tests": [
+    [
+     "reparam(0.0, 0.0, [1.0, -1.0])",
+     "[1.0, -1.0]"
+    ],
+    [
+     "reparam(2.0, math.log(4.0), [0.5, 0.0])",
+     "[3.0, 2.0]"
+    ],
+    [
+     "reparam(-1.0, -2.0, [1.0])",
+     "[-0.6321]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-noise-x",
+   "title": {
+    "en": "Forward diffusion step",
+    "es": "Paso de difusión hacia adelante"
+   },
+   "prompt": {
+    "en": "Write `noisy(x0, eps, betas, t)` returning x_t = sqrt(abar_t) * x0 + sqrt(1 - abar_t) * eps, where abar_t is the product of (1 - betas[i]) for i = 0..t (inclusive, t is a 0-based index). Round to 4 decimals.",
+    "es": "Escribe `noisy(x0, eps, betas, t)` que devuelva x_t = sqrt(abar_t) * x0 + sqrt(1 - abar_t) * eps, donde abar_t es el producto de (1 - betas[i]) para i = 0..t (inclusive, t es un índice desde 0). Redondea a 4 decimales."
+   },
+   "starter": "import math\n\ndef noisy(x0, eps, betas, t):\n    return round(x0 + betas[t] * eps, 4)\n",
+   "solution": "import math\n\ndef noisy(x0, eps, betas, t):\n    abar = 1.0\n    for b in betas[:t + 1]:\n        abar *= 1 - b\n    return round(math.sqrt(abar) * x0 + math.sqrt(1 - abar) * eps, 4)\n",
+   "hint": {
+    "en": "abar_t accumulates the signal kept at every step up to t. Its square root scales the clean data and sqrt(1 - abar_t) scales the noise, so the variance stays 1 for unit-variance data.",
+    "es": "abar_t acumula la señal conservada en cada paso hasta t. Su raíz cuadrada escala los datos limpios y sqrt(1 - abar_t) escala el ruido, así que la varianza se mantiene en 1 para datos con varianza unitaria."
+   },
+   "tests": [
+    [
+     "noisy(2.0, 0.0, [0.0, 0.0], 1)",
+     "2.0"
+    ],
+    [
+     "noisy(1.0, 1.0, [0.36], 0)",
+     "1.4"
+    ],
+    [
+     "noisy(0.0, 1.0, [0.5, 0.5], 1)",
+     "0.866"
+    ],
+    [
+     "noisy(3.0, -1.0, [0.1, 0.2, 0.3], 2)",
+     "1.4255"
+    ]
+   ]
+  },
+  {
+   "id": "dl-warmup-cosine",
+   "title": {
+    "en": "Warmup and cosine schedule",
+    "es": "Calendario con calentamiento y coseno"
+   },
+   "prompt": {
+    "en": "Write `lr_schedule(step, total, warmup, peak, floor)`: for step < warmup return peak * (step + 1) / warmup; otherwise with progress = (step - warmup) / (total - warmup) return floor + 0.5 * (peak - floor) * (1 + cos(pi * progress)). Round to 6 decimals.",
+    "es": "Escribe `lr_schedule(step, total, warmup, peak, floor)`: si step < warmup devuelve peak * (step + 1) / warmup; si no, con progress = (step - warmup) / (total - warmup) devuelve floor + 0.5 * (peak - floor) * (1 + cos(pi * progress)). Redondea a 6 decimales."
+   },
+   "starter": "import math\n\ndef lr_schedule(step, total, warmup, peak, floor):\n    return round(peak, 6)\n",
+   "solution": "import math\n\ndef lr_schedule(step, total, warmup, peak, floor):\n    if step < warmup:\n        return round(peak * (step + 1) / warmup, 6)\n    progress = (step - warmup) / (total - warmup)\n    return round(floor + 0.5 * (peak - floor) * (1 + math.cos(math.pi * progress)), 6)\n",
+   "hint": {
+    "en": "The cosine term goes from cos(0) = 1 (learning rate = peak) to cos(pi) = -1 (learning rate = floor) as progress goes from 0 to 1.",
+    "es": "El término coseno va de cos(0) = 1 (tasa de aprendizaje = peak) a cos(pi) = -1 (tasa de aprendizaje = floor) cuando progress va de 0 a 1."
+   },
+   "tests": [
+    [
+     "lr_schedule(0, 100, 10, 0.1, 0.0)",
+     "0.01"
+    ],
+    [
+     "lr_schedule(10, 100, 10, 0.1, 0.0)",
+     "0.1"
+    ],
+    [
+     "lr_schedule(55, 100, 10, 0.1, 0.0)",
+     "0.05"
+    ],
+    [
+     "lr_schedule(100, 100, 10, 0.1, 0.001)",
+     "0.001"
+    ]
+   ]
+  },
+  {
+   "id": "dl-label-smoothing",
+   "title": {
+    "en": "Label smoothing targets and loss",
+    "es": "Objetivos y pérdida con suavizado de etiquetas"
+   },
+   "prompt": {
+    "en": "Write `smooth_ce(probs, label, eps)` returning the cross-entropy between the predicted probabilities and the smoothed target, where the target puts 1 - eps + eps/K on the true class and eps/K on each of the other K - 1 classes (K = len(probs)). Round to 4 decimals.",
+    "es": "Escribe `smooth_ce(probs, label, eps)` que devuelva la entropía cruzada entre las probabilidades predichas y el objetivo suavizado, donde el objetivo pone 1 - eps + eps/K en la clase verdadera y eps/K en cada una de las otras K - 1 clases (K = len(probs)). Redondea a 4 decimales."
+   },
+   "starter": "import math\n\ndef smooth_ce(probs, label, eps):\n    return round(-math.log(probs[label]), 4)\n",
+   "solution": "import math\n\ndef smooth_ce(probs, label, eps):\n    K = len(probs)\n    total = 0.0\n    for k, p in enumerate(probs):\n        t = eps / K + (1 - eps if k == label else 0.0)\n        total -= t * math.log(p)\n    return round(total, 4)\n",
+   "hint": {
+    "en": "With eps = 0 this is the ordinary cross-entropy -log p[label]. With smoothing, every class gets weight eps/K, so the loss also penalises probabilities that are pushed all the way to 0.",
+    "es": "Con eps = 0 es la entropía cruzada común -log p[label]. Con suavizado, cada clase recibe peso eps/K, así que la pérdida también penaliza las probabilidades empujadas hasta 0."
+   },
+   "tests": [
+    [
+     "smooth_ce([0.5, 0.5], 0, 0.0)",
+     "0.6931"
+    ],
+    [
+     "smooth_ce([0.7, 0.2, 0.1], 0, 0.0)",
+     "0.3567"
+    ],
+    [
+     "smooth_ce([0.7, 0.2, 0.1], 0, 0.3)",
+     "0.6765"
+    ],
+    [
+     "smooth_ce([0.25] * 4, 2, 0.1)",
+     "1.3863"
+    ]
+   ]
+  },
+  {
+   "id": "dl-seed-report",
+   "title": {
+    "en": "Report results over seeds",
+    "es": "Reportar resultados sobre semillas"
+   },
+   "prompt": {
+    "en": "Write `seed_report(scores)` that returns the string 'mean +- std' for a list of test scores from different seeds, with the mean and the sample standard deviation (dividing by n - 1) both formatted with 3 decimals, for example '0.971 +- 0.004'. With a single score, report a standard deviation of 0.000.",
+    "es": "Escribe `seed_report(scores)` que devuelva el texto 'mean +- std' para una lista de métricas de prueba de distintas semillas, con la media y la desviación estándar muestral (dividiendo por n - 1) formateadas con 3 decimales, por ejemplo '0.971 +- 0.004'. Con una sola métrica, reporta una desviación estándar de 0.000."
+   },
+   "starter": "def seed_report(scores):\n    return f\"{max(scores):.3f} +- 0.000\"\n",
+   "solution": "import math\n\ndef seed_report(scores):\n    n = len(scores)\n    mean = sum(scores) / n\n    std = math.sqrt(sum((s - mean) ** 2 for s in scores) / (n - 1)) if n > 1 else 0.0\n    return f\"{mean:.3f} +- {std:.3f}\"\n",
+   "hint": {
+    "en": "Report the average, not the best run. Use n - 1 in the variance because the mean was estimated from the same scores.",
+    "es": "Reporta el promedio, no la mejor corrida. Usa n - 1 en la varianza porque la media se estimó con las mismas métricas."
+   },
+   "tests": [
+    [
+     "seed_report([0.97, 0.97, 0.975, 0.965, 0.975])",
+     "'0.971 +- 0.004'"
+    ],
+    [
+     "seed_report([0.8])",
+     "'0.800 +- 0.000'"
+    ],
+    [
+     "seed_report([0.5, 0.7])",
+     "'0.600 +- 0.141'"
     ]
    ]
   }
