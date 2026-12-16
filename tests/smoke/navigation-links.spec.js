@@ -913,9 +913,10 @@ test.describe('Navigation', () => {
         await mockApi(page);
         await page.goto('/index.html#quizzes');
         await expect(page.locator('.option').first()).toBeVisible();
-        for (let i = 0; i < 8; i += 1) {
+        const count = await page.evaluate(() => roundItems(state.quiz).length);
+        for (let i = 0; i < count; i += 1) {
             const right = await page.evaluate(() => roundItems(state.quiz)[state.quiz.i].correct);
-            await page.locator('.option').nth(i < 6 ? right : (right + 1) % 4).click();
+            await page.locator('.option').nth(i < count - 2 ? right : (right + 1) % 4).click();
             await page.locator('[data-action="quiz-next"]').click();
         }
         await expect(page.locator('[data-action="quiz-missed"]')).toHaveText('Retry the 2 I missed');
@@ -996,11 +997,12 @@ test.describe('Navigation', () => {
         await page.goto('/index.html#quizzes');
         await page.locator('#quiz-module').selectOption('mix');
         await expect(page.locator('.q-from')).toContainText('Your First Python Programs');
-        for (let i = 0; i < 8; i += 1) {
+        const count = await page.evaluate(() => roundItems(state.quiz).length);
+        for (let i = 0; i < count; i += 1) {
             await page.locator('.option').first().click();
             await page.locator('[data-action="quiz-next"]').click();
         }
-        await expect(page.locator('.score')).toContainText('/8');
+        await expect(page.locator('.score')).toContainText(`/${count}`);
     });
 
     test('python modules have challenges with an editor that keeps drafts', async ({ page }) => {
