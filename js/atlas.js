@@ -697,7 +697,7 @@ function viewModule(id) {
       <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
       ${lang === 'bash' ? `<p class="term-hint">${t('terminalHint')}</p>` : lang === 'assembly' ? `<p class="term-hint">${t('asmHint')}</p>` : ''}
       ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' || lang === 'assembly' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('tryIt')}</button>`}</div>
-        ${lang === 'bash' ? `<code id="code-block" hidden>${esc(code)}</code><pre tabindex="0" class="code term">${transcriptHtml(out)}</pre>`
+        ${lang === 'bash' ? `<details><summary>${state.lang === "es" ? "Código de la sesión" : "Session source"}</summary><pre tabindex="0" class="code"><code id="code-block" class="language-bash">${esc(code)}</code></pre></details><pre tabindex="0" class="code term">${transcriptHtml(out)}</pre>`
           : lang === 'html' ? `<pre tabindex="0" class="code"><code id="code-block" class="language-html">${esc(code)}</code></pre>
         <div class="output preview"><div class="output-label">${t('preview')}</div><iframe class="web-preview" sandbox="allow-scripts allow-forms allow-modals" title="${t('preview')}" src="preview.html" data-html="${esc(code)}"></iframe></div>`
           : `<pre tabindex="0" class="code"><code id="code-block" class="language-${lang}">${esc(code)}</code></pre>
@@ -760,10 +760,18 @@ function quizItems(id) {
   if (!state.mixQuiz) state.mixQuiz = shuffled(mixIds().flatMap((m) => (DATA.full[m].quiz || []).map((q) => ({ ...q, mod: m })))).slice(0, 10);
   return state.mixQuiz;
 }
+function moduleStudyCards(id) {
+  const module = DATA.full[id];
+  if (!module) return [];
+  const recall = (module.selfCheckAnswers || []).map((answer, i) => ({
+    term: { en: module.selfCheck.en[i], es: module.selfCheck.es[i] }, definition: answer
+  }));
+  return [...(module.definitions || []), ...recall];
+}
 function deckCards(id) {
-  const of = (m) => (DATA.full[m].definitions || []).map((card, i) => ({ mod: m, i, card }));
+  const of = (m) => moduleStudyCards(m).map((card, i) => ({ mod: m, i, card }));
   if (coursePick(id)) { if (!state.courseDeck || state.courseDeck.id !== id) state.courseDeck = { id, cards: trackIds(coursePick(id)).flatMap(of) }; return state.courseDeck.cards; }
-  if (id === DUE) { if (!state.dueDeck) state.dueDeck = shuffled(dueKeys().map((k) => { const [m, i] = k.split(':'); return { mod: m, i: +i, card: DATA.full[m]?.definitions?.[i] }; }).filter((c) => c.card)); return state.dueDeck; }
+  if (id === DUE) { if (!state.dueDeck) state.dueDeck = shuffled(dueKeys().map((k) => { const [m, i] = k.split(':'); return { mod: m, i: +i, card: moduleStudyCards(m)[i] }; }).filter((c) => c.card)); return state.dueDeck; }
   if (id !== MIX) return of(id);
   if (!state.mixDeck) state.mixDeck = mixIds().flatMap(of);
   return state.mixDeck;
@@ -846,7 +854,7 @@ function flashHtml(id) {
 const practiceDefault = () => nextModule() || liveIds()[0];
 function viewPractice() {
   const ids = liveIds(), qa = quizAverage();
-  const totalCards = ids.reduce((n, id) => n + (DATA.modules[id].counts?.terms || 0), 0);
+  const totalCards = ids.reduce((n, id) => n + (DATA.modules[id].counts?.cards || DATA.modules[id].counts?.terms || 0), 0);
   const knownCards = [...state.cardsKnown].filter((k) => isLive(k.split(':')[0])).length;
   const quizzed = Object.keys(state.quizBest).filter(isLive).length;
   const suggestion = ids.find((id) => state.done.has(id) && !(id in state.quizBest)) || nextModule() || ids[0];
@@ -2331,9 +2339,29 @@ let hljsLoading = null, hljsAsmLoading = null;
 const loadScript = (src) => new Promise((resolve) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = resolve; document.head.append(s); });
 function highlightCode() {
   // The example on screen plus any program shown in a predict-the-output challenge.
-  const targets = () => [$('#code-block'), ...document.querySelectorAll('.ch-program code')].filter((c) => c && !c.hidden && !c.dataset.highlighted);
+  const targets = () => [...document.querySelectorAll('pre.code > code')].filter((c) => !c.hidden && !c.dataset.highlighted);
   if (!targets().length) return;
-  const paint = () => { if (window.hljs) targets().forEach((c) => window.hljs.highlightElement(c)); };
+  const paint = () => {
+    if (!window.hljs) return;
+    targets().forEach((code) => {
+      window.hljs.highlightElement(code);
+      if (!code.querySelector('.hljs-comment')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'lang code-comments-toggle';
+      button.setAttribute('aria-pressed', 'true');
+      const label = () => button.textContent = state.lang === 'es'
+        ? (button.getAttribute('aria-pressed') === 'true' ? 'Ocultar comentarios' : 'Mostrar comentarios')
+        : (button.getAttribute('aria-pressed') === 'true' ? 'Hide comments' : 'Show comments');
+      button.addEventListener('click', () => {
+        const hidden = code.classList.toggle('comments-hidden');
+        button.setAttribute('aria-pressed', String(!hidden));
+        label();
+      });
+      label();
+      code.parentElement.before(button);
+    });
+  };
   const withAsm = () => {
     if (!window.hljs || window.hljs.getLanguage('assembly') || !targets().some((c) => c.classList.contains('language-assembly'))) return null;
     if (!hljsAsmLoading) hljsAsmLoading = loadScript(HLJS_ASM_URL).then(() => { if (window.hljs.getLanguage('x86asm')) window.hljs.registerAliases('assembly', { languageName: 'x86asm' }); });

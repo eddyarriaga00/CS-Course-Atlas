@@ -1,0 +1,2262 @@
+{
+  "programs": 2884,
+  "questions": 902,
+  "workedExamplesPreserved": 168,
+  "modules": [
+    {
+      "module": "propositional-logic-proofs",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sets-relations-functions",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-induction-recursion",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-number-theory",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "combinatorics-discrete-probability",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-predicate-logic",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-relations-orders",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-recurrences",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-advanced-counting",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-trees-graph-algorithms",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-probability-expectation",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "collections-framework",
+      "annotated": 28,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "lambda-streams",
+      "annotated": 20,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "file-io",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "design-patterns",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "testing-junit",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "java-basics",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "control-flow",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "oop-basics",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "exception-handling",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "generics",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "multithreading",
+      "annotated": 20,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "java-memory-jvm",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "jdbc-basics",
+      "annotated": 24,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "git-basics-workflow",
+      "annotated": 8,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "git-branching-merging",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "git-history-undo",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "git-collaboration",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "discrete-graph-theory",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-first-programs",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-decisions-loops",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-functions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-collections",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-files-errors",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-strings-data",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-oop",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "python-algorithms-projects",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-files-folders",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-text-pipes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-permissions-env",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-shell-scripts",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-find-search",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-text-power",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-processes-system",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cli-scripting-projects",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-html",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-css",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-javascript",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-project",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-forms-accessibility",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-responsive-layout",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-dom-events",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "web-tooling-deploy",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-first-queries",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-summarizing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-joins",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-subqueries-ctes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-window-functions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-modifying-data",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sql-indexes-performance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-binary",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-data",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-hardware",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-software",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-logic-gates",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-cpu-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-operating-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hcw-networks-internet",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-passwords",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-crypto",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-attacks",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-defense",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-web-security",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-identity-access",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-network-security",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sec-incident-response",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-what",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-first-models",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-neural",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-language",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-basics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-ip",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-transport",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-web",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-link-layer",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-routing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-tcp-congestion",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "net-sockets-apps",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arrays-strings",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "searching-algorithms",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "stacks-queues",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "linked-lists",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "recursion",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sorting-algorithms",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "matrix-grid-problems",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "backtracking-patterns",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hash-tables",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "trees-basics",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "heaps",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "tries",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "graph-algorithms",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "union-find",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "greedy-algorithms",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dynamic-programming",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "bit-manipulation",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "segment-trees",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "binary-indexed-trees",
+      "annotated": 10,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "advanced-trees",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "string-algorithms",
+      "annotated": 12,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-data",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-functions-scope",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-async",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-objects-prototypes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-iterators-generators",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-modules-errors",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "js-functional-patterns",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-loading",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-cleaning",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-summarising",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-telling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-basics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-arrays-strings",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-pointers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-structs-files",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-dynamic-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-data-structures",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-preprocessor-build",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "c-bits-and-io",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-basics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-classes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-stl",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-templates",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-modern-features",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-stl-algorithms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cpp-error-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-http",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-rest",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-data-auth",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-production",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-databases-orm",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-caching-queues",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-api-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "be-testing-observability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-testing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-debugging",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-teamwork",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-requirements-process",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-refactoring-quality",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-architecture",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "se-delivery-maintenance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-containers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-dockerfiles",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-compose",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-deploying",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-images-layers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-networking-storage",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-container-internals",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dk-kubernetes-intro",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-workflow",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-regression",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-classification",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-beyond",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-trees-ensembles",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-svm-kernels",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-unsupervised",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ml-model-selection",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-approach",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-patterns",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-trees-graphs",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-advanced",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-strings-intervals",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-dynamic-programming",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-system-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ip-behavioral-offers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-processes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-scheduling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-concurrency",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-memory-files",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-synchronization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-virtual-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-file-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "os-io-security-virtualization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-isa",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-datapath",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-performance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-pipelining",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-ilp-superscalar",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-cache-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "arch-parallel-gpus",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-vectors",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-matrices",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-applications",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-vector-spaces",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-determinants-eigen",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-orthogonality",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "la-svd-decompositions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-probability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-distributions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-inference",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-testing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-random-variables",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-limit-theorems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-regression",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "st-bayesian-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-lexing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-parsing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-semantics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-codegen",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-parser-generators",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-ir-ssa",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-optimization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cmp-backend-runtime",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-replication",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-consensus",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-scale",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-time-ordering",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-consistency-models",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-transactions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ds-fault-tolerance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-automata",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-limits-cfg",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-computability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-complexity",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-regular-in-depth",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-context-free-in-depth",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-turing-reductions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "toc-np-completeness",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-limits",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-derivatives",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-optimisation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-integrals",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-integration-techniques",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-series",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-multivariable",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "calc-differential-equations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-boolean",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-combinational",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-sequential",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-fsm",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-minimization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-arithmetic-circuits",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-timing-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-hdl-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-modelling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-principles",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-patterns",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-case-studies",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-creational-structural",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-behavioral-patterns",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-domain-modelling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ood-testable-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-paradigms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-functional",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-types",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-features",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-interpreters",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-lambda-calculus",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-type-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "pl-semantics-control",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-tooling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-io",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-processes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-allocators",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-signals-ipc",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-threads-sync",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "sp-debugging-performance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-accessibility",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-research",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-privacy",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-ai-fairness",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-society",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-professional-responsibility",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-data-governance",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-algorithmic-accountability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "eth-tech-and-society",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-floats",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-roots-interp",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-linear",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-calculus-odes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-conditioning-stability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-iterative-solvers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-optimization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nc-fft-monte-carlo",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-infrastructure",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-scaling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-operations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-storage-databases",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-serverless-events",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-security-iam",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cl-cost-reliability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-raster",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-transforms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-3d",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-advanced",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-rasterization-pipeline",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-shading-textures",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-ray-tracing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cg-curves-animation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-ui-navigation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-data",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-shipping",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-architecture-state",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-offline-sync",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-performance-battery",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mob-platform-features",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-loop",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-physics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-ship",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-input-camera",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-tilemaps-levels",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-architecture",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gd-audio-ui-polish",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-io",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-comms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-interrupts-timing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-rtos",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-signals-control",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "emb-low-power-reliability",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-analysis",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-greedy-dp",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-graphs-flows",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-hardness",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-divide-conquer",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-randomized-amortized",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-advanced-graphs",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "alg-approx-lp",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-storage",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-query",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-transactions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-recovery-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-indexing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-execution-optimization",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-concurrency-control",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dbs-distributed-modern",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-shared-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-patterns",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-concurrency-models",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-algorithms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-memory-models",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-gpu-data-parallel",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "par-distributed-hpc",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-integrity",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-public-key",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-protocols",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-block-ciphers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-number-theory-rsa",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-elliptic-curves",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cry-advanced-protocols",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-training",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-architectures",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-transformers",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-autograd",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-cnn-depth",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-sequence-models",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "dl-generative-practice",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-text",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-classic",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-embeddings",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-llms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-tokenization-morphology",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-sequence-labeling",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-parsing-semantics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "nlp-generation-evaluation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-images",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-features",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-deep",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-applied",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-filtering-edges",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-geometry",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-motion-tracking",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cv-detection-segmentation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cap-planning",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cap-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cap-building",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "cap-shipping",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gdes-foundations",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gdes-mechanics",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gdes-levels",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gdes-testing",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gm-vectors-trig",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gm-physics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gm-collision",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gm-curves-procedural",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "godot-basics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "godot-2d",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "godot-systems",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "godot-ship",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gai-decisions",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gai-movement",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gai-pathfinding",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "gai-advanced",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mp-foundations",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mp-lag",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mp-sync",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "mp-production",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "assembly-registers-memory",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "assembly-control-flow-procedures",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "assembly-addressing-modes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "assembly-arrays-strings-io",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "assembly-c-interop",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ir-indexing",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ir-ranking",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ir-evaluation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ir-web",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "fm-specification",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "fm-hoare",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "fm-model-checking",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "fm-solvers",
+      "annotated": 0,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "qc-qubits",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "qc-entanglement",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "qc-algorithms",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "qc-reality",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "rob-kinematics",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "rob-control",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "rob-estimation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "rob-planning",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "bio-sequences",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "bio-alignment",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "bio-genomes",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "bio-evolution",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-data-evaluation",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-search-games",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-vision-generative",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "ai-using-llms-responsibly",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-reshaping-joining",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-time-series",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-statistics-for-analysts",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "da-visualization-reporting",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-cognition-perception",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-interaction-design",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-evaluation-methods",
+      "annotated": 6,
+      "quizzesAdded": 2
+    },
+    {
+      "module": "hci-emerging-ethical",
+      "annotated": 6,
+      "quizzesAdded": 2
+    }
+  ]
+}

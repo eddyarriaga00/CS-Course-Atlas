@@ -1485,3 +1485,7 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 }
 @media (max-width: 340px) { .brand-name { display: none; } }
 .chip code { font: 500 .88em var(--font-code); background: none; padding: 0; }
+
+/* Comment controls preserve the original source for copying and execution. */
+.comments-hidden .hljs-comment { display: none; }
+.code-comments-toggle { margin: .5rem; }
