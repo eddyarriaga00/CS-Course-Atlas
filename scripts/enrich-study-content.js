@@ -1,5 +1,5 @@
 // Reproducible, additive enrichment using the existing bilingual curriculum.
-// Only comment prefixes are inserted into programs; executable source is preserved byte for byte.
+// Only comments are inserted into programs; executable source is preserved byte for byte.
 const fs = require('fs'), vm = require('vm');
 const load = (file, key) => { const context = { window: {} }; vm.runInNewContext(fs.readFileSync(file, 'utf8'), context); return context.window[key]; };
 const ef = 'js/course-examples.js', cf = 'js/course-curriculum.js';
@@ -28,7 +28,12 @@ for (const [id, module] of Object.entries(examples.modules)) {
       if (original.startsWith('#!')) offset = original.indexOf('\n') + 1;
       if (language === 'python') { const match = original.slice(offset).match(/^#[^\n]*coding[:=][^\n]*\n/); if (match) offset += match[0].length; }
       if (language === 'html') { const match = original.match(/^\s*<!doctype[^>]*>\s*/i); if (match) offset = match[0].length; }
-      example.code[language] = original.slice(0, offset) + header + original.slice(offset);
+      // These demonstrations print source line numbers. Put their study notes at
+      // the end so tracebacks and __LINE__ still match the recorded output.
+      const lineSensitive = new Set(['python-files-errors/5/python', 'c-preprocessor-build/0/c', 'c-preprocessor-build/2/c', 'se-debugging/1/python', 'sp-tooling/5/c']);
+      example.code[language] = lineSensitive.has(`${id}/${index}/${language}`)
+        ? original + '\n' + header
+        : original.slice(0, offset) + header + original.slice(offset);
       annotated++; programs++;
     }
   }
