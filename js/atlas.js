@@ -696,7 +696,7 @@ function viewModule(id) {
     body = `<div class="chips" role="group" aria-label="${t('examples')}">${[terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram'), ...sets.map((s) => L(s.title) || s.topic)].map((label, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === state.exIndex}">${esc(label).replace(/`([^`]+)`/g, '<code>$1</code>')}</button>`).join('')}</div>
       <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
       ${lang === 'bash' ? `<p class="term-hint">${t('terminalHint')}</p>` : lang === 'assembly' ? `<p class="term-hint">${t('asmHint')}</p>` : ''}
-      ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' || lang === 'assembly' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('tryIt')}</button>`}</div>
+      ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' || lang === 'assembly' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('run')}</button>`}</div>
         ${lang === 'bash' ? `<details><summary>${state.lang === "es" ? "Código de la sesión" : "Session source"}</summary><pre tabindex="0" class="code"><code id="code-block" class="language-bash">${esc(code)}</code></pre></details><pre tabindex="0" class="code term">${transcriptHtml(out)}</pre>`
           : lang === 'html' ? `<pre tabindex="0" class="code"><code id="code-block" class="language-html">${esc(code)}</code></pre>
         <div class="output preview"><div class="output-label">${t('preview')}</div><iframe class="web-preview" sandbox="allow-scripts allow-forms allow-modals" title="${t('preview')}" src="preview.html" data-html="${esc(code)}"></iframe></div>`
@@ -1330,6 +1330,10 @@ function runPlayground() {
   if (state.viz) vizClose();
   const pg = state.pg, out = $('#pg-out'), status = $('#pg-status');
   pg.code = $('#pg-code').value;
+  runProgram(pg, out, status);
+}
+// Shared by the playground editor and the module's inline example output.
+function runProgram(pg, out, status) {
   if (pg.lang === 'python') { runPython(pg.code, out, status); return; }
   if (pg.lang === 'sql') { runSql(pg.code, out, status); return; }
   if (pg.lang === 'java') { runJava(pg.code, out, status); return; }
@@ -1345,10 +1349,10 @@ function runPlayground() {
   }
   if (pg.lang === 'html') {
     // Web pages render in a sandboxed frame: scripts run, but the page cannot reach this site.
-    let frame = $('#pg-frame');
+    let frame = out.parentElement.querySelector('iframe.pg-frame');
     if (!frame) {
       frame = document.createElement('iframe');
-      frame.id = 'pg-frame'; frame.className = 'web-preview pg-frame'; frame.title = t('preview');
+      frame.id = out.id === 'pg-out' ? 'pg-frame' : 'example-frame'; frame.className = 'web-preview pg-frame'; frame.title = t('preview');
       frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
       out.hidden = true; out.after(frame);
     }
@@ -2471,7 +2475,18 @@ document.addEventListener('click', (e) => {
   else if (a === 'quiz-retry') { state.quiz = null; state.mixQuiz = null; state.courseQuiz = null; render(true); }
   else if (a === 'try-it' || a === 'try-step') { const c = DATA.full[el.dataset.id], ex = state.exIndex === 0 ? c.examples.main : c.examples.sets[state.exIndex - 1];
     const langs = exampleLangs(ex), lang = langs.includes(state.codeLang) ? state.codeLang : langs[0];
-    state.pg = { lang, code: ex.code[lang], expected: ex.output?.[lang] || '', from: moduleTitle(el.dataset.id) }; state.pgAutoStep = a === 'try-step' && lang === 'python'; location.hash = '#playground'; }
+    const program = { lang, code: ex.code[lang], expected: ex.output?.[lang] || '', from: moduleTitle(el.dataset.id) };
+    if (a === 'try-step') { state.pg = program; state.pgAutoStep = lang === 'python'; location.hash = '#playground'; }
+    else {
+      let panel = $('#example-run');
+      if (!panel) {
+        panel = document.createElement('div'); panel.id = 'example-run'; panel.className = 'output';
+        panel.innerHTML = `<div class="output-label">${t('output')} <span id="example-status" class="pg-status" role="status"></span></div><pre id="example-out" tabindex="0" aria-live="polite"></pre>`;
+        el.closest('.code-card').append(panel);
+      }
+      runProgram(program, $('#example-out'), $('#example-status'));
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } }
   else if (a === 'pg-run') runPlayground();
   else if (a === 'pg-lang') {
     state.viz = null;

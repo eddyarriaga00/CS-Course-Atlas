@@ -76,12 +76,11 @@ test.describe('Navigation', () => {
         await expect(page).toHaveURL(/#m-python-first-programs$/);
         await page.locator('.tab[data-tab="examples"]').click();
         await page.locator('[data-action="try-it"]').click();
-        await expect(page).toHaveURL(/#playground$/);
-        await expect(page.locator('#pg-code')).toHaveValue(/print\(/);
-        await expect(page.locator('[data-action="pg-lang"][aria-pressed="true"]')).toHaveText(/Python/);
+        await expect(page).toHaveURL(/#m-python-first-programs$/);
+        await expect(page.locator('#example-run')).toBeVisible();
     });
 
-    test('web examples show a live preview and open in the playground', async ({ page }) => {
+    test('web examples run a fresh live preview in place', async ({ page }) => {
         await mockApi(page);
         await page.goto('/index.html#m-web-javascript');
         await page.locator('.tab[data-tab="examples"]').click();
@@ -91,9 +90,8 @@ test.describe('Navigation', () => {
         await preview.locator('#counter').click();
         await expect(preview.locator('#counter')).toHaveText('Clicked 3 times');
         await page.locator('[data-action="try-it"]').click();
-        await expect(page).toHaveURL(/#playground$/);
-        await page.locator('[data-action="pg-run"]').click();
-        await expect(page.frameLocator('#pg-frame').locator('#counter')).toHaveText('Clicked 2 times');
+        await expect(page).toHaveURL(/#m-/);
+        await expect(page.frameLocator('#example-frame').locator('#counter')).toHaveText('Clicked 2 times');
     });
 
     test('JavaScript Try it waits for timers and promises, keeps use strict, and later modules grade challenges', async ({ page }) => {
@@ -102,16 +100,14 @@ test.describe('Navigation', () => {
         await page.locator('.tab[data-tab="examples"]').click();
         await page.locator('.chips .chip').nth(1).click();
         await page.locator('[data-action="try-it"]').click();
-        await expect(page).toHaveURL(/#playground$/);
-        await page.locator('[data-action="pg-run"]').click();
-        await expect(page.locator('#pg-out')).toContainText('11 task: 60 ms timer');
-        await expect(page.locator('#pg-out')).toContainText('8 microtask queued inside task 7\n9 task: third timer');
+        await expect(page).toHaveURL(/#m-/);
+        await expect(page.locator('#example-out')).toContainText('11 task: 60 ms timer');
+        await expect(page.locator('#example-out')).toContainText('8 microtask queued inside task 7\n9 task: third timer');
         await page.goto('/index.html#m-js-objects-prototypes');
         await page.locator('.tab[data-tab="examples"]').click();
         await page.locator('.chips .chip').nth(4).click();
         await page.locator('[data-action="try-it"]').click();
-        await page.locator('[data-action="pg-run"]').click();
-        await expect(page.locator('#pg-out')).toContainText('1 default : undefined');
+        await expect(page.locator('#example-out')).toContainText('1 default : undefined');
         await page.goto('/index.html#m-js-functional-patterns');
         await page.locator('.tab[data-tab="challenges"]').click();
         await expect(page.locator('.challenge')).toHaveCount(6);
@@ -153,11 +149,10 @@ test.describe('Navigation', () => {
         await page.locator('.tab[data-tab="examples"]').click();
         await page.locator('.chips .chip').nth(5).click();
         await page.locator('[data-action="try-it"]').click();
-        await expect(page).toHaveURL(/#playground$/);
-        await page.locator('[data-action="pg-run"]').click();
-        await expect(page.locator('#pg-out .err')).toHaveText('Error: CHECK constraint failed: balance >= 0');
-        await expect(page.locator('#pg-out')).toContainText('sqlite> ROLLBACK TO bonus;');
-        await expect(page.locator('#pg-out')).toContainText('| Ana  | 60      |');
+        await expect(page).toHaveURL(/#m-/);
+        await expect(page.locator('#example-out .err')).toHaveText('Error: CHECK constraint failed: balance >= 0');
+        await expect(page.locator('#example-out')).toContainText('sqlite> ROLLBACK TO bonus;');
+        await expect(page.locator('#example-out')).toContainText('| Ana  | 60      |');
     });
 
     test('later How Computers Work modules have six challenges, answered self-checks and an 8-module cheat sheet', async ({ page }) => {
@@ -714,9 +709,8 @@ test.describe('Navigation', () => {
         await page.locator('.tab[data-tab="examples"]').click();
         await page.locator('.chips .chip').nth(1).click();
         await page.locator('[data-action="try-it"]').click();
-        await expect(page).toHaveURL(/#playground$/);
-        await page.locator('[data-action="pg-run"]').click();
-        await expect(page.locator('#pg-out')).toContainText('with single-flight: 1 query, shared by 5 callers');
+        await expect(page).toHaveURL(/#m-/);
+        await expect(page.locator('#example-out')).toContainText('with single-flight: 1 query, shared by 5 callers');
         await page.goto('/index.html#m-be-testing-observability');
         await page.locator('.tab[data-tab="challenges"]').click();
         await expect(page.locator('.challenge')).toHaveCount(6);

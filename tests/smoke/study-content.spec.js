@@ -33,3 +33,24 @@ test('recall cards extend a module deck without moving existing definition cards
   expect(result.recall.term.en).toBe(result.question);
   expect(result.recall.definition).toEqual(result.answer);
 });
+
+test('inline runs replace output, show errors, and keep the example selected', async ({page}) => {
+  await mockApi(page);
+  await page.goto('/index.html#m-js-async');
+  await page.locator('.tab[data-tab="examples"]').click();
+  await page.locator('[data-ex="1"]').click();
+  await page.evaluate(() => { DATA.full['js-async'].examples.sets[0].code.javascript = "console.log('fresh result')"; });
+  const run = page.locator('[data-action="try-it"]');
+  await run.click();
+  await expect(page.locator('#example-out')).toHaveText('fresh result\n');
+  await run.click();
+  await expect(page.locator('#example-out')).toHaveText('fresh result\n');
+  await expect(page.locator('#example-run')).toHaveCount(1);
+  await page.evaluate(() => { DATA.full['js-async'].examples.sets[0].code.javascript = "throw new Error('inline failure')"; });
+  await run.click();
+  await expect(page.locator('#example-out .err')).toContainText('inline failure');
+  await expect(page).toHaveURL(/#m-js-async$/);
+  await expect(page.locator('[data-ex="1"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-ex="2"]').click();
+  await expect(page.locator('#example-run')).toHaveCount(0);
+});
