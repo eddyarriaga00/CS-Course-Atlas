@@ -17,3 +17,19 @@ test('example comments toggle without changing source', async ({page}) => {
   await expect(code.locator('.hljs-comment').first()).toBeVisible();
   expect(await code.textContent()).toBe(source);
 });
+
+test('recall cards extend a module deck without moving existing definition cards', async ({page}) => {
+  await mockApi(page);
+  await page.goto('/index.html#m-python-first-programs');
+  await expect(page.locator('[data-tab="examples"]').first()).toBeVisible();
+  const result = await page.evaluate(() => {
+    const id = 'python-first-programs', m = DATA.full[id], cards = moduleStudyCards(id);
+    return { count: cards.length, expected: m.definitions.length + m.selfCheckAnswers.length,
+      first: cards[0], original: m.definitions[0], recall: cards[m.definitions.length],
+      question: m.selfCheck.en[0], answer: m.selfCheckAnswers[0] };
+  });
+  expect(result.count).toBe(result.expected);
+  expect(result.first).toEqual(result.original);
+  expect(result.recall.term.en).toBe(result.question);
+  expect(result.recall.definition).toEqual(result.answer);
+});
