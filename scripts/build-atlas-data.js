@@ -252,7 +252,7 @@ for (const t of tracks.filter((x) => x.status === 'available')) {
     const one = JSON.stringify(full[id]);
     lessonFiles['m-' + id] = one;
     modules[id].lessons = crypto.createHash('sha1').update(one).digest('hex').slice(0, 10);
-    modules[id].counts = { examples: full[id].examples.sets.length + 1, terms: (full[id].definitions || []).length, quiz: (full[id].quiz || []).length, challenges: (full[id].challenges || []).length };
+    modules[id].counts = { examples: full[id].examples.sets.length + 1, terms: (full[id].definitions || []).length, cards: (full[id].definitions || []).length + (full[id].selfCheckAnswers || []).length, quiz: (full[id].quiz || []).length, challenges: (full[id].challenges || []).length };
   }
   const json = JSON.stringify(part);
   lessonFiles[t.id] = json;
