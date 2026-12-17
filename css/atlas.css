@@ -1489,3 +1489,10 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 /* Comment controls preserve the original source for copying and execution. */
 .comments-hidden .hljs-comment { display: none; }
 .code-comments-toggle { margin: .5rem; }
+
+.runner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding: .75rem; }
+.runner-controls label { flex: 1 1 100%; font-size: .8rem; }
+.runner-input { display: block; width: 100%; box-sizing: border-box; margin-top: .4rem; padding: .6rem; color: inherit; background: transparent; border: 1px solid var(--border); border-radius: 6px; font-family: monospace; resize: vertical; }
+.runner-progress { font-size: .8rem; overflow-wrap: anywhere; }
+.runner-controls small { flex-basis: 100%; }
+.runner-controls button:disabled { opacity: .45; cursor: default; }

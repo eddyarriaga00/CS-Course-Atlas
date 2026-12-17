@@ -178,7 +178,7 @@ Every example's output on the site is real, recorded by `scripts/run_course_exam
 ## Core Features
 - **Beginner path** on the home page and Courses page, with a "where are you starting from?" chooser, per-course progress and next-course links.
 - **Lessons** with objectives, key takeaways, common mistakes, practice, self-checks, terms and further reading.
-- **Runnable examples in the browser**: Python (Pyodide), JavaScript, SQL (sql.js) and live HTML/CSS/JS previews, each with a Try it button that opens the playground.
+- **Runnable examples in the browser**: Python (Pyodide), JavaScript, SQL (sql.js) and live HTML/CSS/JS previews, with Run buttons that execute directly beneath the selected example.
 - **Auto-graded challenges** in every beginner course: Python (graded in Pyodide), command line and Git (a practice terminal, `js/mini-shell.js`, whose results are checked against real Bash and Git), SQL (result sets compared in sql.js), HTML/CSS (DOM and computed-style checks) and JavaScript (worker tests). The Java course has predict-the-output challenges whose answers are proven by compiling and running each program. `scripts/verify_challenges.js` proves every solution passes and every starter fails.
 - **Step-through visualizer** for Python: run any program line by line and watch each variable and call frame change (Playground → Step through, or straight from a Python example).
 - **Practice**: per-module quizzes with a best-score board and an optional 30-second timer, mixed review across completed modules, and flashcards with **spaced repetition** (cards come back after 1, 3, 7, 16 and 35 days in a *Due for review* deck).
@@ -237,3 +237,15 @@ Every example's output on the site is real, recorded by `scripts/run_course_exam
 - GitHub: [https://github.com/eddyarriaga00](https://github.com/eddyarriaga00)
 - Email: eddyarriaga123@gmail.com
 - LinkedIn: [https://linkedin.com/in/eddy-arriaga/](https://linkedin.com/in/eddy-arriaga/)
+
+### Runner controls and input
+
+Examples and the playground share the same runners. Stop terminates JavaScript, Python, and C/C++ workers (including runtime startup), and removes a running HTML preview. Java, SQL, and the simulated terminal do not offer interruptible execution in their current runtimes. Existing timeouts and Java loop guards remain active.
+
+Enter input before running: JavaScript exposes `prompt()` and `readline()` (returning `null` at EOF), Python uses `input()`/standard input, and C/C++ use WASI standard input. Each run starts with a fresh copy of the supplied input. Loading, compilation, execution status, and elapsed time appear beside Stop; compiler downloads report their available percentage.
+
+### Asset updates and regression coverage
+
+`npm run build:site` stamps local script and stylesheet URLs with content hashes, including nested pages and imported stylesheets. Source URLs need no manual version bump. The service worker checks local scripts/styles online and falls back to cached copies offline.
+
+Install browsers with `npx playwright install chromium firefox webkit`, then run `npm run test:smoke`. Chromium runs the complete suite, including real Python/C/C++ stdin tests. Firefox, WebKit, and Android/iPhone-sized profiles run the focused runner, keyboard, language-preference, and responsive-layout tests. Run `node --test tests/unit/version-assets.test.js` for asset-versioning regression checks.

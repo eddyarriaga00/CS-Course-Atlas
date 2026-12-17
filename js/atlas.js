@@ -695,7 +695,7 @@ function viewModule(id) {
     body = `<div class="chips" role="group" aria-label="${t('examples')}">${[terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram'), ...sets.map((s) => L(s.title) || s.topic)].map((label, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === state.exIndex}">${esc(label).replace(/`([^`]+)`/g, '<code>$1</code>')}</button>`).join('')}</div>
       <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
       ${lang === 'bash' ? `<p class="term-hint">${t('terminalHint')}</p>` : lang === 'assembly' ? `<p class="term-hint">${t('asmHint')}</p>` : ''}
-      ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' || lang === 'assembly' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('run')}</button>`}</div>
+      ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' || lang === 'assembly' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('run')}</button>`}</div>${runnerControls(lang)}
         ${lang === 'bash' ? `<details><summary>${state.lang === "es" ? "Código de la sesión" : "Session source"}</summary><pre tabindex="0" class="code"><code id="code-block" class="language-bash">${esc(code)}</code></pre></details><pre tabindex="0" class="code term">${transcriptHtml(out)}</pre>`
           : lang === 'html' ? `<pre tabindex="0" class="code"><code id="code-block" class="language-html">${esc(code)}</code></pre>
         <div class="output preview"><div class="output-label">${t('preview')}</div><iframe class="web-preview" sandbox="allow-scripts allow-forms allow-modals" title="${t('preview')}" src="preview.html" data-html="${esc(code)}"></iframe></div>`
@@ -1124,7 +1124,7 @@ function viewPlayground() {
       <div class="pg-editor"><div class="code-bar">${PG_LANGS.map(([k, label]) => `<button class="lang" data-action="pg-lang" data-v="${k}" aria-pressed="${k === pg.lang}">${label}</button>`).join('')}
         <button class="lang" data-action="pg-reset" style="margin-left:auto">${t('reset')}</button><button class="lang run" data-action="pg-run">${t('run')}</button></div>
         ${pg.from ? `<div class="pg-from">${esc(t('pgLoaded', pg.from))}</div>` : ''}
-        <textarea id="pg-code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor">${esc(pg.code)}</textarea></div>
+        ${runnerControls(pg.lang, pg.input || '')}<textarea id="pg-code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor">${esc(pg.code)}</textarea></div>
       <div class="pg-out"><div class="code-bar"><span class="output-label" style="padding:6px 8px">${t('output')}</span><span class="pg-status" id="pg-status"></span>${pg.lang === 'python' ? `<button class="lang" data-action="pg-step" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}<button class="lang" data-action="pg-share" title="${t('pgShareHint')}">🔗 ${t('pgShare')}</button></div><pre id="pg-out"><span class="info">${pg.lang === 'javascript' ? 'Ctrl/⌘ + Enter' : ''}</span></pre></div>
     </div></section>`;
 }
@@ -1280,15 +1280,15 @@ onmessage = async (e) => {
   const dec = new TextDecoder();
   let files;
   try {
-    // A plain string is C++; { c: source } is C (the C course), compiled as C17.
-    const isC = typeof e.data === 'object', src = isC ? e.data.c : e.data;
+    // C uses C17; C++ uses C++20. Input is passed separately to WASI stdin.
+    const isC = !!e.data.asC, src = e.data.code;
     files = await runClang(isC ? ['clang', '-std=c17', '-O1', 'main.c', '-o', 'main.wasm', '-lm'] : ['clang++', '-std=c++20', '-O1', '-fno-exceptions', 'main.cpp', '-o', 'main.wasm'], isC ? { 'main.c': src } : { 'main.cpp': src }, {
       stderr: (b) => { if (b) err += dec.decode(b, { stream: true }); },
       fetchProgress: ({ doneLength, totalLength }) => { const p = totalLength ? Math.floor(doneLength * 100 / totalLength) : 0; if (p !== lastPct) { lastPct = p; postMessage({ t: 'progress', p }); } }
     });
   } catch (x) { postMessage({ t: 'compile-error', v: err || String(x && x.message || x) }); return; }
   postMessage({ t: 'compiled', warn: err });
-  const wasi = new WASI([], [], [new OpenFile(new File([])), stream(ConsoleStdout, 'out'), stream(ConsoleStdout, 'err')]);
+  const wasi = new WASI([], [], [new OpenFile(new File(new TextEncoder().encode(e.data.input || ''))), stream(ConsoleStdout, 'out'), stream(ConsoleStdout, 'err')]);
   try {
     const inst = await WebAssembly.instantiate(await WebAssembly.compile(files['main.wasm']), { wasi_snapshot_preview1: wasi.wasiImport });
     const code = wasi.start(inst);
@@ -1299,12 +1299,12 @@ postMessage({ t: 'ready' });`;
   cppWorker = new SandboxWorker(src);
   return cppWorker;
 }
-function runCpp(code, out, status, asC = false) {
+function runCpp(code, out, status, asC = false, input = '', done = () => {}) {
   const w = cppWorkerFor();
   out.textContent = ''; status.textContent = t('cppPreparing');
   const t0 = performance.now();
   let t1 = 0, timer = null;
-  const finish = (msg) => { clearTimeout(timer); w.onmessage = null; if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; status.textContent = msg; };
+  const finish = (msg) => { clearTimeout(timer); w.onmessage = null; if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; status.textContent = msg; done(); };
   w.onmessage = (e) => {
     const m = e.data;
     if (m.t === 'progress') status.textContent = t('cppLoading', m.p);
@@ -1322,7 +1322,52 @@ function runCpp(code, out, status, asC = false) {
     else if (m.t === 'done') finish(t('pgCompiledRan', Math.round(t1 - t0), Math.round(performance.now() - t1)));
   };
   w.onerror = (e) => { e.preventDefault(); w.terminate(); cppWorker = null; out.innerHTML = `<span class="err">${t('cppFailed')}</span>`; finish(''); };
-  w.postMessage(asC ? { c: code } : code);
+  w.postMessage({ code, asC, input });
+  return () => { clearTimeout(timer); w.onmessage = null; w.terminate(); cppWorker = null; };
+}
+
+const RUN_INPUT_LANGS = ['javascript', 'python', 'c', 'cpp'];
+const runnerText = (en, es) => state.lang === 'es' ? es : en;
+function runnerControls(lang, input = '') {
+  return `<div class="runner-controls">${RUN_INPUT_LANGS.includes(lang) ? `<label>${runnerText('Program input (one response per line)', 'Entrada del programa (una respuesta por línea)')}<textarea class="runner-input" rows="2" spellcheck="false" placeholder="${runnerText('Enter input before running', 'Escribe la entrada antes de ejecutar')}">${esc(input)}</textarea></label>` : ''}<button class="lang" data-action="runner-stop" disabled>${runnerText('Stop', 'Detener')}</button><span class="runner-progress" role="status" aria-live="polite"></span>${lang === 'java' ? `<small>${runnerText('Java cannot be interrupted in this runtime. Loop guards remain active.', 'Este entorno no permite interrumpir Java. La protección de bucles sigue activa.')}</small>` : ''}</div>`;
+}
+let activeProgram = null;
+function stopActiveProgram() {
+  if (activeProgram?.cancel) activeProgram.cancel();
+}
+function startProgram(program, out, status, controls) {
+  stopActiveProgram();
+  const stop = controls.querySelector('[data-action="runner-stop"]');
+  const progress = controls.querySelector('.runner-progress');
+  const input = controls.querySelector('.runner-input')?.value || '';
+  const started = performance.now();
+  const session = { cancel: null };
+  activeProgram = session;
+  let finished = false;
+  out.setAttribute('aria-busy', 'true');
+  const update = () => { progress.textContent = `${status.textContent || (finished ? runnerText('Finished', 'Finalizado') : t('running'))} · ${Math.floor((performance.now() - started) / 1000)}s`; };
+  const timer = setInterval(update, 1000);
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    stop.disabled = true;
+    out.setAttribute('aria-busy', 'false');
+    update();
+    if (activeProgram === session) activeProgram = null;
+  };
+  try {
+    const cancel = runProgram({ ...program, input }, out, status, done);
+    if (typeof cancel === 'function' && !finished) {
+      session.cancel = () => { cancel(); status.textContent = runnerText('Stopped', 'Detenido'); done(); };
+      stop.disabled = false;
+    }
+    update();
+  } catch (error) {
+    out.textContent = String(error.message || error);
+    status.textContent = runnerText('Could not run', 'No se pudo ejecutar');
+    done();
+  }
 }
 
 // Keep the displayed example and the executed source in sync.
@@ -1352,7 +1397,7 @@ function runExample(button, stepThrough = false) {
     panel.innerHTML = `<div class="output-label">${t('output')} <span id="example-status" class="pg-status" role="status"></span></div><pre id="example-out" tabindex="0" aria-live="polite"></pre>`;
     button.closest('.code-card').append(panel);
   }
-  runProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'));
+  startProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'), button.closest('.code-card').querySelector('.runner-controls'));
   panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
@@ -1360,26 +1405,27 @@ function runPlayground() {
   if (state.viz) vizClose();
   const pg = state.pg, out = $('#pg-out'), status = $('#pg-status');
   pg.code = $('#pg-code').value;
-  runProgram(pg, out, status);
+  startProgram(pg, out, status, document.querySelector('.pg-editor .runner-controls'));
 }
 // Shared by the playground editor and the module's inline example output.
-function runProgram(pg, out, status) {
-  if (pg.lang === 'python') { runPython(pg.code, out, status); return; }
-  if (pg.lang === 'sql') { runSql(pg.code, out, status); return; }
-  if (pg.lang === 'java') { runJava(pg.code, out, status); return; }
-  if (pg.lang === 'cpp' || pg.lang === 'c') { runCpp(pg.code, out, status, pg.lang === 'c'); return; }
-  if (pg.lang === 'bash') { runTerminal(pg.code, out, status); return; }
-  if (pg.lang === 'html') { runHtml(pg.code, out, status); return; }
-  if (pg.lang !== 'javascript') {
-    out.innerHTML = `<span class="info">${esc(pg.expected ? t('pgServer') : t('pgServerNoExpected'))}</span>${pg.expected ? '\n\n' + esc(pg.expected) : ''}`;
-    return;
+function runProgram(pg, out, status, done = () => {}) {
+  if (pg.lang === 'python') return runPython(pg.code, out, status, pg.input, done);
+  if (pg.lang === 'cpp' || pg.lang === 'c') return runCpp(pg.code, out, status, pg.lang === 'c', pg.input, done);
+  if (pg.lang === 'javascript') return runJavaScript(pg.code, out, status, pg.input, done);
+  if (pg.lang === 'html') {
+    runHtml(pg.code, out, status);
+    return () => { out.parentElement.querySelector('iframe.pg-frame')?.remove(); out.hidden = false; };
   }
-  runJavaScript(pg.code, out, status);
+  const task = pg.lang === 'sql' ? runSql(pg.code, out, status)
+    : pg.lang === 'java' ? runJava(pg.code, out, status)
+    : pg.lang === 'bash' ? runTerminal(pg.code, out, status) : null;
+  if (!task) out.innerHTML = `<span class="info">${esc(pg.expected ? t('pgServer') : t('pgServerNoExpected'))}</span>${pg.expected ? '\n\n' + esc(pg.expected) : ''}`;
+  Promise.resolve(task).catch(error => { out.textContent = String(error.message || error); status.textContent = runnerText('Could not run', 'No se pudo ejecutar'); }).finally(done);
 }
 
 function runTerminal(code, out, status) {
   out.innerHTML = `<span class="info">${t('loadingWord')}</span>`;
-  loadMiniShell().then((M) => {
+  return loadMiniShell().then((M) => {
     const r = M.runChallengeShell(PG_TERM_SETUP, code);
     out.innerHTML = r.error ? `<span class="err">${esc(r.error)}</span>` : r.transcript.map((x) => `<span class="t-cmd"><span class="t-ps">$</span> ${esc(x.cmd)}</span>\n${esc(x.out)}${x.err ? `<span class="err">${esc(x.err)}</span>` : ''}`).join('') || `<span class="info">${t('pgEmpty')}</span>`;
     status.textContent = t('termRan', r.transcript.length);
@@ -1398,10 +1444,10 @@ function runHtml(code, out, status) {
   showPreview(frame, code); status.textContent = t('rendered');
 }
 
-function runJavaScript(code, out, status) {
+function runJavaScript(code, out, status, input = '', done = () => {}) {
   if (pgWorker) pgWorker.terminate();
   out.textContent = ''; status.textContent = t('running');
-  const prelude = "const __f=(v)=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(e){return String(v)}})();"
+  const prelude = `const __input=${JSON.stringify(input ? input.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n') : [])};const prompt=()=>__input.length?__input.shift():null;const readline=prompt;` + "const __f=(v)=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(e){return String(v)}})();"
     + "console.log=console.info=console.warn=(...a)=>postMessage({t:'log',v:a.map(__f).join(' ')});console.error=(...a)=>postMessage({t:'err',v:a.map(__f).join(' ')});"
     + "const require=(m)=>{throw new Error('require(\"'+m+'\") is not available in the browser playground')};"
     // Like Node, finish only when no timers are left, so output from promises and timers is not cut off.
@@ -1415,7 +1461,7 @@ function runJavaScript(code, out, status) {
   // A leading 'use strict' must stay the first statement, so it moves in front of the prelude.
   const strict = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*(['"])use strict\1/.test(code) ? "'use strict';" : '';
   const w = pgWorker = new SandboxWorker(strict + prelude + '\n' + code + "\n;__pg.check();");
-  const finish = (msg) => { clearTimeout(timer); w.terminate(); if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; status.textContent = msg; };
+  const finish = (msg) => { clearTimeout(timer); w.terminate(); if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; status.textContent = msg; done(); };
   const timer = setTimeout(() => { finish(t('pgTimeout')); }, 3000);
   w.onmessage = (e) => {
     const m = e.data;
@@ -1423,6 +1469,7 @@ function runJavaScript(code, out, status) {
     else out.insertAdjacentHTML('beforeend', m.t === 'err' ? `<span class="err">${esc(m.v)}</span>\n` : esc(m.v) + '\n');
   };
   w.onerror = (e) => { e.preventDefault(); out.insertAdjacentHTML('beforeend', `<span class="err">${esc(e.message || 'Error')}</span>\n` + tipFrom(JS_TIPS, e.message)); finish(''); };
+  return () => { clearTimeout(timer); w.terminate(); if (pgWorker === w) pgWorker = null; };
 }
 // Python runs in the browser with Pyodide (CPython compiled to WebAssembly). It is downloaded only the
 // first time someone runs Python, inside a worker so a runaway loop can be stopped without freezing the page.
@@ -1441,8 +1488,12 @@ const ready = loadPyodide({ indexURL: '${PYODIDE_URL}' }).then((py) => {
 ready.catch((err) => postMessage({ t: 'fail', v: String(err && err.message || err) }));
 onmessage = async (e) => {
   const py = await ready;
+  const code = typeof e.data === 'string' ? e.data : e.data.code;
+  const input = typeof e.data === 'string' ? '' : e.data.input;
+  const lines = input ? input.replace(/\\r\\n/g, '\\n').replace(/\\n$/, '').split('\\n') : [];
+  py.setStdin({ stdin: () => lines.length ? lines.shift() : null });
   const scope = py.globals.get('dict')();
-  try { await py.loadPackagesFromImports(e.data); await py.runPythonAsync(e.data, { globals: scope }); }
+  try { await py.loadPackagesFromImports(code); await py.runPythonAsync(code, { globals: scope }); }
   catch (err) { postMessage({ t: 'err', v: String(err.message || err).trim().split('\\n').filter((l, i, a) => i === a.length - 1 || l.includes('File "<exec>"')).map((l) => l.trim().replace('File "<exec>", ', '')).join('\\n') }); }
   finally { scope.destroy(); postMessage({ t: 'done' }); }
 };`;
@@ -1912,14 +1963,14 @@ async function runSql(code, out, status) {
   status.textContent = t('pgDone', Math.round(performance.now() - started));
   if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`;
 }
-function runPython(code, out, status) {
+function runPython(code, out, status, input = '', done = () => {}) {
   const w = pythonWorker();
   out.textContent = '';
   status.textContent = pyReady ? t('running') : t('pyLoading');
   let started = performance.now(), timer = null;
   const arm = () => { started = performance.now(); clearTimeout(timer); timer = setTimeout(() => { w.terminate(); pyWorker = null; pyReady = false; finish(t('pyTimeout')); }, 10000); };
   let errText = '';
-  const finish = (msg) => { clearTimeout(timer); w.removeEventListener('message', onMsg); if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; if (errText) out.insertAdjacentHTML('beforeend', pyTip(errText)); status.textContent = msg; };
+  const finish = (msg) => { clearTimeout(timer); w.removeEventListener('message', onMsg); if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; if (errText) out.insertAdjacentHTML('beforeend', pyTip(errText)); status.textContent = msg; done(); };
   const onMsg = (e) => {
     const m = e.data;
     if (m.t === 'err') errText += m.v + '\n';
@@ -1931,7 +1982,8 @@ function runPython(code, out, status) {
   w.addEventListener('message', onMsg);
   w.onerror = (e) => { e.preventDefault(); w.terminate(); pyWorker = null; finish(t('pyFailed')); };
   if (pyReady) arm();
-  w.postMessage(code);
+  w.postMessage({ code, input });
+  return () => { clearTimeout(timer); w.removeEventListener('message', onMsg); w.terminate(); pyWorker = null; pyReady = false; };
 }
 function viewNotes() {
   const ids = liveIds();
@@ -2419,6 +2471,7 @@ function highlightCode() {
 }
 function render(keepScroll) {
   if (!DATA) return;
+  stopActiveProgram();
   let route = location.hash.slice(1) || 'home';
   if (route.startsWith('code/')) { const shared = decodeShared(route); if (shared) { state.pg = shared; state.viz = null; } history.replaceState(null, '', '#playground'); route = 'playground'; }
   if (route === 'profile' && !state.user && !state.authReady) { renderChrome(route); $('#main').innerHTML = `<div class="loading">${t('checkingSession')}</div>`; lastRoute = route; return; }
@@ -2516,6 +2569,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'quiz-timed') { state.quizTimed = !state.quizTimed; store.set('quizTimed', state.quizTimed); state.quiz = null; state.mixQuiz = null; render(true); }
   else if (a === 'quiz-retry') { state.quiz = null; state.mixQuiz = null; state.courseQuiz = null; render(true); }
   else if (a === 'try-it' || a === 'try-step') runExample(el, a === 'try-step');
+  else if (a === 'runner-stop') stopActiveProgram();
   else if (a === 'pg-run') runPlayground();
   else if (a === 'pg-lang') {
     state.viz = null;
@@ -2587,6 +2641,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'note-text') { const fresh = !(state.notes[state.noteModule] || '').trim(); state.notes[state.noteModule] = e.target.value; if (fresh && e.target.value.trim()) logActivity('note', state.noteModule); save(); const n = e.target.value.trim() ? e.target.value.trim().split(/\s+/).length : 0; $('#note-status').textContent = n ? `${state.user ? t('savedAccount') : t('savedDevice')} · ${n} ${t('words')}` : ''; }
   if (e.target.id === 'gloss-course') { state.glossCourse = e.target.value; state.glossLetter = 'all'; render(true); }
   if (e.target.id === 'gloss-q') { state.glossQuery = e.target.value; $('#gloss-grid').innerHTML = glossaryGrid(); }
+  if (e.target.classList.contains('runner-input') && e.target.closest('.pg-editor') && state.pg) state.pg.input = e.target.value;
   if (e.target.id === 'pg-code' && state.pg) state.pg.code = e.target.value;
 });
 document.addEventListener('change', (e) => {

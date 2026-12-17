@@ -22,6 +22,12 @@ module.exports = defineConfig({
         reuseExistingServer: !process.env.CI
     },
     projects: [
+        ...[
+            ['firefox', 'Desktop Firefox'],
+            ['webkit', 'Desktop Safari'],
+            ['mobile-chromium', 'Pixel 7'],
+            ['mobile-webkit', 'iPhone 13']
+        ].map(([name, device]) => ({ name, testMatch: /runner-controls\.spec\.js/, use: { ...devices[device] } })),
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] }

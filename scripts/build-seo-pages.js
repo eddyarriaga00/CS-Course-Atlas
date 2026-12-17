@@ -1529,6 +1529,8 @@ function main() {
         writeFile(path.join(MODULES_DIR, `${module.id}.html`), html);
     });
 
+    require('./version-assets').versionAssets(OUTPUT_DIR);
+
     const sitemapEntries = buildSitemapEntries(routePages, modules);
     writeFile(path.join(OUTPUT_DIR, 'sitemap.html'), sitemapPageHtml(sitemapEntries));
     writeFile(path.join(OUTPUT_DIR, 'sitemap.xml'), generateSitemap(sitemapEntries));
