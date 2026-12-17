@@ -1460,7 +1460,7 @@ function runExample(button, stepThrough = false) {
     button.closest('.code-card').append(panel);
   }
   startProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'), button.closest('.code-card').querySelector('.runner-controls'));
-  panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  panel.scrollIntoView({ block: 'nearest', behavior: motionPreference.matches ? 'auto' : 'smooth' });
 }
 
 function runPlayground() {
@@ -2532,6 +2532,47 @@ function highlightCode() {
   if (!hljsLoading) hljsLoading = loadScript(HLJS_URL);
   hljsLoading.then(() => { const wait = withAsm(); if (wait) wait.then(paint); else paint(); });
 }
+// Animate only newly rendered content. Nothing is hidden while waiting for a
+// scroll observer, so keyboard navigation and unsupported browsers remain usable.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let entranceObserver;
+const entranceAnimations = new Set();
+function clearEntranceMotion() {
+  entranceObserver?.disconnect();
+  entranceAnimations.forEach(animation => animation.cancel());
+  entranceAnimations.clear();
+}
+window.addEventListener('beforeprint', clearEntranceMotion);
+motionPreference.addEventListener('change', () => {
+  if (motionPreference.matches) clearEntranceMotion();
+});
+function animatePageEntrance(routeChanged) {
+  clearEntranceMotion();
+  if (!routeChanged || motionPreference.matches || !Element.prototype.animate) return;
+  const main = $('#main');
+  const reveal = (element, delay = 0) => {
+    const animation = element.animate([
+      { opacity: .35, transform: 'translateY(10px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 360, delay, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    entranceAnimations.add(animation);
+    animation.onfinish = animation.oncancel = () => entranceAnimations.delete(animation);
+  };
+  // Animate section groups rather than hundreds of individual catalog entries.
+  const selector = '.hero-text, .sort-lab, .language-start, .home-finder, .section-head, .cat-group, .planned-project';
+  const sections = [...main.querySelectorAll(selector)].filter(section => !section.parentElement.closest(selector));
+  if (!sections.length) { if (main.firstElementChild) reveal(main.firstElementChild); return; }
+  if (!('IntersectionObserver' in window)) return;
+  entranceObserver = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entranceObserver.unobserve(entry.target);
+      reveal(entry.target, Math.min(order++ * 45, 135));
+    });
+  }, { threshold: 0.05 });
+  sections.forEach(section => entranceObserver.observe(section));
+}
 function render(keepScroll) {
   if (!DATA) return;
   stopActiveProgram();
@@ -2559,11 +2600,12 @@ function render(keepScroll) {
   $('#main').innerHTML = html;
   armQuizTimer();
   fillShellSetups();
-  if (state.pendingCh != null && $('#ch-' + state.pendingCh)) { const el = $('#ch-' + state.pendingCh); state.pendingCh = null; setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50); el.classList.add('flash-target'); }
+  if (state.pendingCh != null && $('#ch-' + state.pendingCh)) { const el = $('#ch-' + state.pendingCh); state.pendingCh = null; setTimeout(() => el.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'auto' : 'smooth' }), 50); el.classList.add('flash-target'); }
   if (route === 'playground' && state.pgAutoStep) { state.pgAutoStep = false; traceProgram(); }
   highlightCode();
   document.body.classList.remove('drawer-open');
   if (route !== lastRoute && !keepScroll) window.scrollTo(0, 0);
+  animatePageEntrance(route !== lastRoute);
   lastRoute = route;
 }
 function openSignIn(mode = 'login') { const d = $('#signin'); state.signinMode = mode; renderSignIn(); if (!d.open) d.showModal(); }
@@ -2599,7 +2641,7 @@ document.addEventListener('click', (e) => {
   if (a === 'cat-filter') { const k = el.dataset.k; if (k === 'clear') { state.catStatus = 'all'; state.catLevel = 'all'; } else state[k === 'status' ? 'catStatus' : 'catLevel'] = el.dataset.v; render(true); const again = document.querySelector(`[data-action="cat-filter"][data-k="${k}"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
   if (a === 'go-subject') { state.pendingCat = el.dataset.v; location.hash = '#courses'; return; }
   if (a === 'home-cat') { state.homeCat = el.dataset.v; render(true); const head = document.querySelector('#catalog'); if (el.classList.contains('cat-more') && head) head.scrollIntoView({ block: 'start' }); const again = document.querySelector(`[data-action="home-cat"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
-  if (a === 'jump-step') { e.preventDefault(); $('#ch-' + el.dataset.i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (a === 'jump-step') { e.preventDefault(); $('#ch-' + el.dataset.i)?.scrollIntoView({ behavior: motionPreference.matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (a === 'cf-resend') { resendConfirm(); return; }
   if (a === 'cf-later') { state.confirmLater = true; updateConfirmBar(); return; }
   if (a === 'recover-email') { e.preventDefault(); recoverByEmail(); return; }
@@ -2690,7 +2732,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'flash-next' || a === 'flash-again') { flashStep(a === 'flash-next'); }
   else if (a === 'flash-shuffle') { const f = state.flash; f.shuffled = !f.shuffled; f.order = f.shuffled ? shuffled(f.order) : [...f.order].sort((x, y) => x - y); f.pos = 0; f.flipped = false; render(true); }
   else if (a === 'flash-reset') { const f = state.flash; deckCards(f.id).forEach((c) => state.cardsKnown.delete(cardKey(c.mod, c.i))); f.pos = 0; f.flipped = false; save(); render(true); }
-  else if (a === 'quiz-choose') { state.quizModule = el.dataset.id; state.quiz = null; render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (a === 'quiz-choose') { state.quizModule = el.dataset.id; state.quiz = null; render(true); window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'auto' : 'smooth' }); }
   else if (a === 'go-quiz') { state.quizModule = el.dataset.id; state.quiz = null; state.courseQuiz = null; if (location.hash === '#quizzes') render(true); else location.hash = '#quizzes'; }
   else if (a === 'go-flash') { state.flashModule = el.dataset.id; state.flash = null; if (location.hash === '#flashcards') render(true); else location.hash = '#flashcards'; }
   else if (a === 'set-lang') { state.lang = el.dataset.v; save(); render(true); }
