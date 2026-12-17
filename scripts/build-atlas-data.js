@@ -134,10 +134,7 @@ const TRACK_META = {
 };
 const ORDER = ['python', 'cli', 'web', 'sql', 'how-computers-work', 'cybersecurity', 'ai', 'java', 'discrete', 'git', 'dsa', 'networks', 'javascript', 'data-analysis', 'c', 'cpp', 'backend', 'software-engineering', 'docker', 'machine-learning', 'interview-prep', 'os', 'architecture', 'linear-algebra', 'statistics', 'compilers', 'distributed-systems', 'theory', 'calculus', 'digital-logic', 'oop-design', 'programming-languages', 'systems-programming', 'hci', 'ethics', 'numerical-computing', 'cloud-computing', 'computer-graphics', 'mobile-dev', 'game-dev', 'embedded-systems', 'algorithms', 'database-systems', 'parallel-programming', 'cryptography', 'deep-learning', 'nlp', 'computer-vision', 'capstone', 'game-design', 'game-math', 'game-engines', 'game-ai', 'multiplayer-games', 'assembly', 'information-retrieval', 'formal-methods', 'quantum-computing', 'robotics', 'bioinformatics'];
 // Courses not written yet, beginner-friendly first. Shown as cards on the Courses page.
-const P = (id, icon, level, en, es, blurbEn, blurbEs) => ({ id, icon, level, title: { en, es }, blurb: { en: blurbEn, es: blurbEs } });
-const PLANNED = [
-  // The rest of a typical computer science degree: remaining core courses, the math, and common electives.
-];
+const PLANNED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/planned-courses.json'), 'utf8'));
 
 // The recommended order for someone starting from zero. Each step is a course id
 // (a live track or a planned course) and the reason it comes at that point.
@@ -167,7 +164,21 @@ const CATEGORIES = [
   { id: 'systems', icon: '01', title: { en: 'Computer systems', es: 'Sistemas de cómputo' }, courses: ['how-computers-work', 'networks', 'digital-logic', 'os', 'architecture', 'assembly', 'systems-programming', 'embedded-systems', 'parallel-programming', 'compilers', 'distributed-systems', 'robotics'] },
   { id: 'security-ai', icon: '🛡', title: { en: 'Security & AI', es: 'Seguridad e IA' }, courses: ['cybersecurity', 'ai', 'machine-learning', 'cryptography', 'deep-learning', 'nlp', 'computer-vision'] }
 ];
+for (const course of PLANNED) {
+  const category = CATEGORIES.find(c => c.id === course.category);
+  if (!category) throw new Error(`planned course ${course.id}: unknown category`);
+  category.courses.push(course.id);
+}
 const known = new Set([...ORDER, ...PLANNED.map((p) => p.id)]);
+for (const p of PLANNED) {
+  if (ORDER.includes(p.id) || PLANNED.filter(c => c.id === p.id).length !== 1) throw new Error(`duplicate planned course ${p.id}`);
+  if (p.status !== 'planned' || p.outline?.length !== 8) throw new Error(`${p.id}: expected a planned course with eight modules`);
+  if (!p.prerequisites?.length || p.prerequisites.some(id => !known.has(id) || id === p.id)) throw new Error(`${p.id}: invalid prerequisites`);
+  for (const value of [p.title, p.blurb, p.finalProject?.title, p.finalProject?.description, ...p.outline.flatMap(m => [m.title, ...m.topics])]) {
+    if (!value?.en?.trim() || !value?.es?.trim()) throw new Error(`${p.id}: missing bilingual plan content`);
+  }
+}
+
 {
   const placed = CATEGORIES.flatMap((c) => c.courses);
   for (const id of known) if (placed.filter((x) => x === id).length !== 1) throw new Error(`course ${id} must be in exactly one category (CATEGORIES in build-atlas-data.js)`);

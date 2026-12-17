@@ -1,0 +1,1997 @@
+[
+  {
+    "id": "rust",
+    "icon": "Rs",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Rust Programming",
+      "es": "Programación en Rust"
+    },
+    "blurb": {
+      "en": "Build reliable command-line programs while learning ownership, borrowing, traits, and concurrency.",
+      "es": "Crea programas de línea de comandos fiables mientras aprendes propiedad, préstamos, traits y concurrencia."
+    },
+    "prerequisites": [
+      "python",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A recursive file-search tool",
+        "es": "Una herramienta de búsqueda de archivos"
+      },
+      "description": {
+        "en": "Build a CLI that searches directory trees, reports matching lines, handles unreadable files gracefully, and offers a bounded parallel mode. Deliver tests, usage documentation, and a benchmark comparing sequential and parallel runs.",
+        "es": "Crea una CLI que busque en directorios, muestre líneas coincidentes, gestione archivos sin permiso y ofrezca paralelismo limitado. Entrega pruebas, documentación y una comparación de rendimiento secuencial y paralelo."
+      }
+    },
+    "outline": [
+      {
+        "id": "rust-01",
+        "title": {
+          "en": "Getting Started with Rust and Cargo",
+          "es": "Primeros pasos con Rust y Cargo"
+        },
+        "topics": [
+          {
+            "en": "Cargo projects and toolchain",
+            "es": "Proyectos Cargo y herramientas"
+          },
+          {
+            "en": "Variables, types, and control flow",
+            "es": "Variables, tipos y control de flujo"
+          },
+          {
+            "en": "Functions, formatting, and compiler diagnostics",
+            "es": "Funciones, formato y diagnósticos del compilador"
+          }
+        ]
+      },
+      {
+        "id": "rust-02",
+        "title": {
+          "en": "Ownership and Borrowing",
+          "es": "Propiedad y préstamos"
+        },
+        "topics": [
+          {
+            "en": "Moves versus copies",
+            "es": "Movimientos frente a copias"
+          },
+          {
+            "en": "Shared and mutable references",
+            "es": "Referencias compartidas y mutables"
+          },
+          {
+            "en": "Slices and borrowing mistakes",
+            "es": "Slices y errores de préstamo"
+          }
+        ]
+      },
+      {
+        "id": "rust-03",
+        "title": {
+          "en": "Structs, Enums, and Pattern Matching",
+          "es": "Structs, enums y patrones"
+        },
+        "topics": [
+          {
+            "en": "Model data with structs and enums",
+            "es": "Modelar datos con structs y enums"
+          },
+          {
+            "en": "Match and destructuring",
+            "es": "Match y desestructuración"
+          },
+          {
+            "en": "Option and exhaustive handling",
+            "es": "Option y manejo exhaustivo"
+          }
+        ]
+      },
+      {
+        "id": "rust-04",
+        "title": {
+          "en": "Collections, Iterators, and Errors",
+          "es": "Colecciones, iteradores y errores"
+        },
+        "topics": [
+          {
+            "en": "Strings, vectors, and hash maps",
+            "es": "Strings, vectores y mapas hash"
+          },
+          {
+            "en": "Iterator adapters and closures",
+            "es": "Adaptadores de iteradores y closures"
+          },
+          {
+            "en": "Result and error propagation",
+            "es": "Result y propagación de errores"
+          }
+        ]
+      },
+      {
+        "id": "rust-05",
+        "title": {
+          "en": "Traits, Generics, and Lifetimes",
+          "es": "Traits, genéricos y tiempos de vida"
+        },
+        "topics": [
+          {
+            "en": "Trait implementations and bounds",
+            "es": "Implementaciones y límites de traits"
+          },
+          {
+            "en": "Generic functions and types",
+            "es": "Funciones y tipos genéricos"
+          },
+          {
+            "en": "Lifetime relationships in borrowed data",
+            "es": "Relaciones de tiempo de vida en datos prestados"
+          }
+        ]
+      },
+      {
+        "id": "rust-06",
+        "title": {
+          "en": "Build and Test a CLI",
+          "es": "Crear y probar una CLI"
+        },
+        "topics": [
+          {
+            "en": "Modules, crates, and dependency choices",
+            "es": "Módulos, crates y dependencias"
+          },
+          {
+            "en": "Arguments, files, and buffered I/O",
+            "es": "Argumentos, archivos y E/S con búfer"
+          },
+          {
+            "en": "Unit tests, integration tests, and documentation",
+            "es": "Pruebas unitarias, de integración y documentación"
+          }
+        ]
+      },
+      {
+        "id": "rust-07",
+        "title": {
+          "en": "Concurrency and Shared State",
+          "es": "Concurrencia y estado compartido"
+        },
+        "topics": [
+          {
+            "en": "Threads and message passing",
+            "es": "Hilos y paso de mensajes"
+          },
+          {
+            "en": "Arc, Mutex, Send, and Sync",
+            "es": "Arc, Mutex, Send y Sync"
+          },
+          {
+            "en": "Bounded work and measuring performance",
+            "es": "Trabajo limitado y medición del rendimiento"
+          }
+        ]
+      },
+      {
+        "id": "rust-08",
+        "title": {
+          "en": "Capstone: File Search",
+          "es": "Proyecto final: búsqueda de archivos"
+        },
+        "topics": [
+          {
+            "en": "Traverse directories and match lines",
+            "es": "Recorrer directorios y buscar líneas"
+          },
+          {
+            "en": "Test failure cases and deterministic output",
+            "es": "Probar fallos y salida determinista"
+          },
+          {
+            "en": "Compare sequential and parallel implementations",
+            "es": "Comparar implementaciones secuenciales y paralelas"
+          }
+        ]
+      }
+    ],
+    "nextUp": true
+  },
+  {
+    "id": "go",
+    "icon": "Go",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Go Programming",
+      "es": "Programación en Go"
+    },
+    "blurb": {
+      "en": "Write clear networked programs with interfaces, goroutines, channels, and practical testing.",
+      "es": "Escribe programas de red claros con interfaces, goroutines, canales y pruebas prácticas."
+    },
+    "prerequisites": [
+      "python",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A concurrent website-status monitor",
+        "es": "Un monitor concurrente de sitios web"
+      },
+      "description": {
+        "en": "Build a monitor with bounded concurrency, timeouts, cancellation, retries, and a status API. Test it against a local HTTP server and document its failure behavior.",
+        "es": "Crea un monitor con concurrencia limitada, tiempos de espera, cancelación, reintentos y una API de estado. Pruébalo con un servidor HTTP local y documenta su comportamiento ante fallos."
+      }
+    },
+    "outline": [
+      {
+        "id": "go-01",
+        "title": {
+          "en": "Go Tools and Fundamentals",
+          "es": "Herramientas y fundamentos de Go"
+        },
+        "topics": [
+          {
+            "en": "Modules and go commands",
+            "es": "Módulos y comandos go"
+          },
+          {
+            "en": "Values, functions, and control flow",
+            "es": "Valores, funciones y control de flujo"
+          },
+          {
+            "en": "Formatting and package structure",
+            "es": "Formato y estructura de paquetes"
+          }
+        ]
+      },
+      {
+        "id": "go-02",
+        "title": {
+          "en": "Collections and Data Modeling",
+          "es": "Colecciones y modelado de datos"
+        },
+        "topics": [
+          {
+            "en": "Arrays, slices, and maps",
+            "es": "Arreglos, slices y mapas"
+          },
+          {
+            "en": "Structs and pointers",
+            "es": "Structs y punteros"
+          },
+          {
+            "en": "JSON encoding and decoding",
+            "es": "Codificación y decodificación JSON"
+          }
+        ]
+      },
+      {
+        "id": "go-03",
+        "title": {
+          "en": "Methods, Interfaces, and Errors",
+          "es": "Métodos, interfaces y errores"
+        },
+        "topics": [
+          {
+            "en": "Method sets and interface satisfaction",
+            "es": "Conjuntos de métodos e interfaces"
+          },
+          {
+            "en": "Composition over embedding misuse",
+            "es": "Composición y uso del embedding"
+          },
+          {
+            "en": "Error wrapping and inspection",
+            "es": "Encapsular e inspeccionar errores"
+          }
+        ]
+      },
+      {
+        "id": "go-04",
+        "title": {
+          "en": "Testing and Tooling",
+          "es": "Pruebas y herramientas"
+        },
+        "topics": [
+          {
+            "en": "Table-driven tests and subtests",
+            "es": "Pruebas basadas en tablas y subpruebas"
+          },
+          {
+            "en": "Fuzzing and benchmarks",
+            "es": "Fuzzing y benchmarks"
+          },
+          {
+            "en": "Race detection and static checks",
+            "es": "Detección de carreras y análisis estático"
+          }
+        ]
+      },
+      {
+        "id": "go-05",
+        "title": {
+          "en": "Goroutines and Channels",
+          "es": "Goroutines y canales"
+        },
+        "topics": [
+          {
+            "en": "Launching and joining work",
+            "es": "Lanzar y esperar trabajo"
+          },
+          {
+            "en": "Channels, select, and worker pools",
+            "es": "Canales, select y pools de trabajadores"
+          },
+          {
+            "en": "Avoiding leaks and data races",
+            "es": "Evitar fugas y carreras de datos"
+          }
+        ]
+      },
+      {
+        "id": "go-06",
+        "title": {
+          "en": "HTTP Services and Clients",
+          "es": "Servicios y clientes HTTP"
+        },
+        "topics": [
+          {
+            "en": "Handlers, routing, and middleware",
+            "es": "Handlers, rutas y middleware"
+          },
+          {
+            "en": "JSON APIs and validation",
+            "es": "APIs JSON y validación"
+          },
+          {
+            "en": "HTTP client timeouts and connection reuse",
+            "es": "Tiempos de espera y reutilización de conexiones"
+          }
+        ]
+      },
+      {
+        "id": "go-07",
+        "title": {
+          "en": "Cancellation and Reliability",
+          "es": "Cancelación y fiabilidad"
+        },
+        "topics": [
+          {
+            "en": "Context propagation and deadlines",
+            "es": "Propagación de contexto y plazos"
+          },
+          {
+            "en": "Retry budgets and backoff",
+            "es": "Presupuestos de reintentos y espera gradual"
+          },
+          {
+            "en": "Graceful shutdown and observability",
+            "es": "Apagado ordenado y observabilidad"
+          }
+        ]
+      },
+      {
+        "id": "go-08",
+        "title": {
+          "en": "Capstone: Status Monitor",
+          "es": "Proyecto final: monitor de estado"
+        },
+        "topics": [
+          {
+            "en": "Schedule bounded health checks",
+            "es": "Programar comprobaciones limitadas"
+          },
+          {
+            "en": "Expose a status API",
+            "es": "Exponer una API de estado"
+          },
+          {
+            "en": "Test slow, failing, and recovering services",
+            "es": "Probar servicios lentos, fallidos y recuperados"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "typescript",
+    "icon": "TS",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "TypeScript",
+      "es": "TypeScript"
+    },
+    "blurb": {
+      "en": "Turn JavaScript knowledge into maintainable applications with precise types and runtime validation.",
+      "es": "Convierte tus conocimientos de JavaScript en aplicaciones mantenibles con tipos precisos y validación en ejecución."
+    },
+    "prerequisites": [
+      "javascript"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A typed API dashboard",
+        "es": "Un panel con API tipada"
+      },
+      "description": {
+        "en": "Build a dashboard around a typed API client. Validate external data, model loading and error states, and test malformed responses without relying on unsafe type assertions.",
+        "es": "Crea un panel con un cliente de API tipado. Valida datos externos, modela estados de carga y error y prueba respuestas inválidas sin depender de aserciones inseguras."
+      }
+    },
+    "outline": [
+      {
+        "id": "typescript-01",
+        "title": {
+          "en": "TypeScript Tooling and Core Types",
+          "es": "Herramientas y tipos básicos"
+        },
+        "topics": [
+          {
+            "en": "Compiler setup and strict mode",
+            "es": "Compilador y modo estricto"
+          },
+          {
+            "en": "Inference and annotations",
+            "es": "Inferencia y anotaciones"
+          },
+          {
+            "en": "Compile-time checks versus runtime behavior",
+            "es": "Comprobaciones estáticas frente a ejecución"
+          }
+        ]
+      },
+      {
+        "id": "typescript-02",
+        "title": {
+          "en": "Objects, Functions, and Collections",
+          "es": "Objetos, funciones y colecciones"
+        },
+        "topics": [
+          {
+            "en": "Object shapes and optional properties",
+            "es": "Formas de objetos y propiedades opcionales"
+          },
+          {
+            "en": "Function signatures and callbacks",
+            "es": "Firmas de funciones y callbacks"
+          },
+          {
+            "en": "Arrays, tuples, and readonly data",
+            "es": "Arreglos, tuplas y datos readonly"
+          }
+        ]
+      },
+      {
+        "id": "typescript-03",
+        "title": {
+          "en": "Unions and Narrowing",
+          "es": "Uniones y refinamiento"
+        },
+        "topics": [
+          {
+            "en": "Union and literal types",
+            "es": "Uniones y tipos literales"
+          },
+          {
+            "en": "Type guards and control-flow narrowing",
+            "es": "Guardas y refinamiento por flujo"
+          },
+          {
+            "en": "Discriminated unions and exhaustive checks",
+            "es": "Uniones discriminadas y comprobación exhaustiva"
+          }
+        ]
+      },
+      {
+        "id": "typescript-04",
+        "title": {
+          "en": "Generics and Reusable APIs",
+          "es": "Genéricos y APIs reutilizables"
+        },
+        "topics": [
+          {
+            "en": "Generic functions and constraints",
+            "es": "Funciones genéricas y restricciones"
+          },
+          {
+            "en": "keyof and indexed access",
+            "es": "keyof y acceso indexado"
+          },
+          {
+            "en": "Type-safe collection utilities",
+            "es": "Utilidades de colecciones con tipos seguros"
+          }
+        ]
+      },
+      {
+        "id": "typescript-05",
+        "title": {
+          "en": "Type Transformations",
+          "es": "Transformaciones de tipos"
+        },
+        "topics": [
+          {
+            "en": "Mapped and conditional types",
+            "es": "Tipos mapeados y condicionales"
+          },
+          {
+            "en": "Utility types and inference",
+            "es": "Tipos utilitarios e inferencia"
+          },
+          {
+            "en": "Readability limits and avoiding clever types",
+            "es": "Límites de legibilidad y tipos demasiado complejos"
+          }
+        ]
+      },
+      {
+        "id": "typescript-06",
+        "title": {
+          "en": "Async Code and External Data",
+          "es": "Código asíncrono y datos externos"
+        },
+        "topics": [
+          {
+            "en": "Typed promises and API clients",
+            "es": "Promesas tipadas y clientes de API"
+          },
+          {
+            "en": "unknown versus any",
+            "es": "unknown frente a any"
+          },
+          {
+            "en": "Runtime validation at boundaries",
+            "es": "Validación en los límites del sistema"
+          }
+        ]
+      },
+      {
+        "id": "typescript-07",
+        "title": {
+          "en": "Migration and Testing",
+          "es": "Migración y pruebas"
+        },
+        "topics": [
+          {
+            "en": "Incremental JavaScript migration",
+            "es": "Migración gradual de JavaScript"
+          },
+          {
+            "en": "Type tests and runtime tests",
+            "es": "Pruebas de tipos y de ejecución"
+          },
+          {
+            "en": "Module boundaries and declaration files",
+            "es": "Límites de módulos y archivos de declaración"
+          }
+        ]
+      },
+      {
+        "id": "typescript-08",
+        "title": {
+          "en": "Capstone: Typed Dashboard",
+          "es": "Proyecto final: panel tipado"
+        },
+        "topics": [
+          {
+            "en": "Validate and transform API responses",
+            "es": "Validar y transformar respuestas"
+          },
+          {
+            "en": "Model loading, empty, and error states",
+            "es": "Modelar estados de carga, vacío y error"
+          },
+          {
+            "en": "Test invalid data and document contracts",
+            "es": "Probar datos inválidos y documentar contratos"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react",
+    "icon": "Re",
+    "category": "web-data",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "React & Frontend Application Development",
+      "es": "React y desarrollo de aplicaciones frontend"
+    },
+    "blurb": {
+      "en": "Build accessible application interfaces with components, state, forms, routing, and tests.",
+      "es": "Crea interfaces accesibles con componentes, estado, formularios, rutas y pruebas."
+    },
+    "prerequisites": [
+      "web",
+      "javascript",
+      "typescript"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A study planner",
+        "es": "Un planificador de estudio"
+      },
+      "description": {
+        "en": "Build a responsive planner with reusable components, validated forms, persistent study sessions, routing, and keyboard-accessible interactions. Include component and browser tests.",
+        "es": "Crea un planificador adaptable con componentes reutilizables, formularios validados, sesiones persistentes, rutas e interacciones accesibles por teclado. Incluye pruebas de componentes y navegador."
+      }
+    },
+    "outline": [
+      {
+        "id": "react-01",
+        "title": {
+          "en": "Components and JSX",
+          "es": "Componentes y JSX"
+        },
+        "topics": [
+          {
+            "en": "Project structure and rendering",
+            "es": "Estructura del proyecto y renderizado"
+          },
+          {
+            "en": "Props and composition",
+            "es": "Props y composición"
+          },
+          {
+            "en": "Lists, keys, and conditional UI",
+            "es": "Listas, claves e interfaz condicional"
+          }
+        ]
+      },
+      {
+        "id": "react-02",
+        "title": {
+          "en": "State and Events",
+          "es": "Estado y eventos"
+        },
+        "topics": [
+          {
+            "en": "State updates and snapshots",
+            "es": "Actualizaciones y snapshots de estado"
+          },
+          {
+            "en": "Event handlers and controlled inputs",
+            "es": "Eventos y entradas controladas"
+          },
+          {
+            "en": "Lifting state to shared owners",
+            "es": "Elevar el estado compartido"
+          }
+        ]
+      },
+      {
+        "id": "react-03",
+        "title": {
+          "en": "Forms and Accessibility",
+          "es": "Formularios y accesibilidad"
+        },
+        "topics": [
+          {
+            "en": "Validation and error feedback",
+            "es": "Validación y mensajes de error"
+          },
+          {
+            "en": "Semantic controls and labels",
+            "es": "Controles semánticos y etiquetas"
+          },
+          {
+            "en": "Keyboard and focus behavior",
+            "es": "Teclado y gestión del foco"
+          }
+        ]
+      },
+      {
+        "id": "react-04",
+        "title": {
+          "en": "Effects and External Systems",
+          "es": "Efectos y sistemas externos"
+        },
+        "topics": [
+          {
+            "en": "Effects and cleanup",
+            "es": "Efectos y limpieza"
+          },
+          {
+            "en": "Fetching with cancellation",
+            "es": "Peticiones con cancelación"
+          },
+          {
+            "en": "Avoiding redundant derived state",
+            "es": "Evitar estado derivado redundante"
+          }
+        ]
+      },
+      {
+        "id": "react-05",
+        "title": {
+          "en": "Routing and Application Structure",
+          "es": "Rutas y estructura de aplicaciones"
+        },
+        "topics": [
+          {
+            "en": "URL-driven navigation",
+            "es": "Navegación mediante URL"
+          },
+          {
+            "en": "Nested layouts and route parameters",
+            "es": "Diseños anidados y parámetros"
+          },
+          {
+            "en": "Loading and not-found boundaries",
+            "es": "Estados de carga y rutas inexistentes"
+          }
+        ]
+      },
+      {
+        "id": "react-06",
+        "title": {
+          "en": "Shared State and Custom Hooks",
+          "es": "Estado compartido y hooks propios"
+        },
+        "topics": [
+          {
+            "en": "Reducers and context",
+            "es": "Reducers y contexto"
+          },
+          {
+            "en": "Custom hook contracts",
+            "es": "Contratos de hooks propios"
+          },
+          {
+            "en": "Persistent state and synchronization",
+            "es": "Estado persistente y sincronización"
+          }
+        ]
+      },
+      {
+        "id": "react-07",
+        "title": {
+          "en": "Testing and Performance",
+          "es": "Pruebas y rendimiento"
+        },
+        "topics": [
+          {
+            "en": "Component interaction tests",
+            "es": "Pruebas de interacción de componentes"
+          },
+          {
+            "en": "Browser and accessibility checks",
+            "es": "Comprobaciones de navegador y accesibilidad"
+          },
+          {
+            "en": "Profiling before memoization",
+            "es": "Medir antes de memoizar"
+          }
+        ]
+      },
+      {
+        "id": "react-08",
+        "title": {
+          "en": "Capstone: Study Planner",
+          "es": "Proyecto final: planificador de estudio"
+        },
+        "topics": [
+          {
+            "en": "Compose a responsive planning workflow",
+            "es": "Crear un flujo de planificación adaptable"
+          },
+          {
+            "en": "Persist and validate study sessions",
+            "es": "Persistir y validar sesiones"
+          },
+          {
+            "en": "Test keyboard navigation and recovery states",
+            "es": "Probar navegación por teclado y recuperación"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "swift-ios",
+    "icon": "Sw",
+    "category": "apps",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Swift & iOS Development",
+      "es": "Swift y desarrollo para iOS"
+    },
+    "blurb": {
+      "en": "Learn Swift and build accessible native iOS interfaces with persistent data and asynchronous networking.",
+      "es": "Aprende Swift y crea interfaces nativas accesibles para iOS con persistencia y redes asíncronas."
+    },
+    "prerequisites": [
+      "python",
+      "mobile-dev"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "An offline flashcard app",
+        "es": "Una app de tarjetas sin conexión"
+      },
+      "description": {
+        "en": "Build an iOS flashcard app with editable decks, saved review progress, accessible navigation, and offline operation. Test the study logic separately from the interface.",
+        "es": "Crea una app iOS con mazos editables, progreso guardado, navegación accesible y funcionamiento sin conexión. Prueba la lógica de estudio por separado de la interfaz."
+      }
+    },
+    "outline": [
+      {
+        "id": "swift-ios-01",
+        "title": {
+          "en": "Swift Fundamentals",
+          "es": "Fundamentos de Swift"
+        },
+        "topics": [
+          {
+            "en": "Tooling and playgrounds",
+            "es": "Herramientas y playgrounds"
+          },
+          {
+            "en": "Values, functions, and collections",
+            "es": "Valores, funciones y colecciones"
+          },
+          {
+            "en": "Optionals and safe unwrapping",
+            "es": "Opcionales y extracción segura"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-02",
+        "title": {
+          "en": "Modeling Data in Swift",
+          "es": "Modelado de datos en Swift"
+        },
+        "topics": [
+          {
+            "en": "Structs, enums, and classes",
+            "es": "Structs, enums y clases"
+          },
+          {
+            "en": "Protocols and generics",
+            "es": "Protocolos y genéricos"
+          },
+          {
+            "en": "Value and reference semantics",
+            "es": "Semántica de valor y referencia"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-03",
+        "title": {
+          "en": "SwiftUI Views and Layout",
+          "es": "Vistas y diseño con SwiftUI"
+        },
+        "topics": [
+          {
+            "en": "View composition and modifiers",
+            "es": "Composición de vistas y modificadores"
+          },
+          {
+            "en": "Stacks, lists, and adaptive layout",
+            "es": "Pilas, listas y diseño adaptable"
+          },
+          {
+            "en": "Previews and reusable components",
+            "es": "Vistas previas y componentes reutilizables"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-04",
+        "title": {
+          "en": "State and Navigation",
+          "es": "Estado y navegación"
+        },
+        "topics": [
+          {
+            "en": "State ownership and bindings",
+            "es": "Propiedad del estado y bindings"
+          },
+          {
+            "en": "Navigation paths and destinations",
+            "es": "Rutas y destinos de navegación"
+          },
+          {
+            "en": "Forms and validation",
+            "es": "Formularios y validación"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-05",
+        "title": {
+          "en": "Persistence and Offline Data",
+          "es": "Persistencia y datos sin conexión"
+        },
+        "topics": [
+          {
+            "en": "Codable and file storage",
+            "es": "Codable y archivos"
+          },
+          {
+            "en": "Local data models and migrations",
+            "es": "Modelos locales y migraciones"
+          },
+          {
+            "en": "Recovering from missing or corrupt data",
+            "es": "Recuperación de datos ausentes o dañados"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-06",
+        "title": {
+          "en": "Networking and Concurrency",
+          "es": "Redes y concurrencia"
+        },
+        "topics": [
+          {
+            "en": "URLSession and JSON",
+            "es": "URLSession y JSON"
+          },
+          {
+            "en": "Async tasks and cancellation",
+            "es": "Tareas asíncronas y cancelación"
+          },
+          {
+            "en": "Main-actor UI updates",
+            "es": "Actualizaciones de interfaz en el actor principal"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-07",
+        "title": {
+          "en": "Accessibility and Testing",
+          "es": "Accesibilidad y pruebas"
+        },
+        "topics": [
+          {
+            "en": "VoiceOver labels and reading order",
+            "es": "Etiquetas y orden de VoiceOver"
+          },
+          {
+            "en": "Dynamic Type and adaptable controls",
+            "es": "Dynamic Type y controles adaptables"
+          },
+          {
+            "en": "Unit tests and UI tests",
+            "es": "Pruebas unitarias y de interfaz"
+          }
+        ]
+      },
+      {
+        "id": "swift-ios-08",
+        "title": {
+          "en": "Capstone: Offline Flashcards",
+          "es": "Proyecto final: tarjetas sin conexión"
+        },
+        "topics": [
+          {
+            "en": "Create and edit decks",
+            "es": "Crear y editar mazos"
+          },
+          {
+            "en": "Persist review history offline",
+            "es": "Guardar el historial sin conexión"
+          },
+          {
+            "en": "Test study logic and accessible navigation",
+            "es": "Probar la lógica y la navegación accesible"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kotlin-android",
+    "icon": "Kt",
+    "category": "apps",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Kotlin & Android Development",
+      "es": "Kotlin y desarrollo para Android"
+    },
+    "blurb": {
+      "en": "Build native Android apps with Kotlin, Compose, structured concurrency, and local persistence.",
+      "es": "Crea apps nativas de Android con Kotlin, Compose, concurrencia estructurada y persistencia local."
+    },
+    "prerequisites": [
+      "java",
+      "mobile-dev"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A habit tracker with reminders",
+        "es": "Un registro de hábitos con recordatorios"
+      },
+      "description": {
+        "en": "Build an Android habit tracker with local history, configurable reminders, accessible Compose screens, and a clear separation between data and UI. Test date boundaries and denied notification permissions.",
+        "es": "Crea un registro Android con historial local, recordatorios configurables, pantallas Compose accesibles y separación entre datos e interfaz. Prueba los cambios de fecha y los permisos denegados."
+      }
+    },
+    "outline": [
+      {
+        "id": "kotlin-android-01",
+        "title": {
+          "en": "Kotlin Fundamentals",
+          "es": "Fundamentos de Kotlin"
+        },
+        "topics": [
+          {
+            "en": "Tooling and basic syntax",
+            "es": "Herramientas y sintaxis básica"
+          },
+          {
+            "en": "Null safety and collections",
+            "es": "Seguridad ante nulos y colecciones"
+          },
+          {
+            "en": "Functions, lambdas, and extensions",
+            "es": "Funciones, lambdas y extensiones"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-02",
+        "title": {
+          "en": "Kotlin Data Modeling",
+          "es": "Modelado de datos con Kotlin"
+        },
+        "topics": [
+          {
+            "en": "Data and sealed classes",
+            "es": "Clases data y sealed"
+          },
+          {
+            "en": "Interfaces and delegation",
+            "es": "Interfaces y delegación"
+          },
+          {
+            "en": "Generics and error modeling",
+            "es": "Genéricos y modelado de errores"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-03",
+        "title": {
+          "en": "Compose UI Fundamentals",
+          "es": "Interfaces con Compose"
+        },
+        "topics": [
+          {
+            "en": "Composables and modifiers",
+            "es": "Composables y modificadores"
+          },
+          {
+            "en": "Layouts, lists, and themes",
+            "es": "Diseños, listas y temas"
+          },
+          {
+            "en": "State hoisting and recomposition",
+            "es": "Elevación del estado y recomposición"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-04",
+        "title": {
+          "en": "Navigation and Lifecycle",
+          "es": "Navegación y ciclo de vida"
+        },
+        "topics": [
+          {
+            "en": "Screens and navigation arguments",
+            "es": "Pantallas y argumentos de navegación"
+          },
+          {
+            "en": "ViewModels and saved state",
+            "es": "ViewModels y estado guardado"
+          },
+          {
+            "en": "Configuration changes and process recreation",
+            "es": "Cambios de configuración y recreación del proceso"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-05",
+        "title": {
+          "en": "Coroutines and Networking",
+          "es": "Coroutines y redes"
+        },
+        "topics": [
+          {
+            "en": "Structured concurrency and cancellation",
+            "es": "Concurrencia estructurada y cancelación"
+          },
+          {
+            "en": "Flow and observable state",
+            "es": "Flow y estado observable"
+          },
+          {
+            "en": "Network requests and error recovery",
+            "es": "Peticiones de red y recuperación"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-06",
+        "title": {
+          "en": "Local Storage and Background Work",
+          "es": "Almacenamiento local y tareas de fondo"
+        },
+        "topics": [
+          {
+            "en": "Room and data migrations",
+            "es": "Room y migraciones"
+          },
+          {
+            "en": "Preferences and repositories",
+            "es": "Preferencias y repositorios"
+          },
+          {
+            "en": "Scheduling work and notification permissions",
+            "es": "Programación de tareas y permisos de notificación"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-07",
+        "title": {
+          "en": "Testing and Accessibility",
+          "es": "Pruebas y accesibilidad"
+        },
+        "topics": [
+          {
+            "en": "Unit and repository tests",
+            "es": "Pruebas unitarias y de repositorios"
+          },
+          {
+            "en": "Compose UI tests",
+            "es": "Pruebas de interfaz Compose"
+          },
+          {
+            "en": "TalkBack, semantics, and touch targets",
+            "es": "TalkBack, semántica y áreas táctiles"
+          }
+        ]
+      },
+      {
+        "id": "kotlin-android-08",
+        "title": {
+          "en": "Capstone: Habit Tracker",
+          "es": "Proyecto final: registro de hábitos"
+        },
+        "topics": [
+          {
+            "en": "Model streaks and date boundaries",
+            "es": "Modelar rachas y cambios de fecha"
+          },
+          {
+            "en": "Store history and schedule reminders",
+            "es": "Guardar historial y programar recordatorios"
+          },
+          {
+            "en": "Test denied permissions and process recreation",
+            "es": "Probar permisos denegados y recreación"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "data-engineering",
+    "icon": "DE",
+    "category": "web-data",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Data Engineering",
+      "es": "Ingeniería de datos"
+    },
+    "blurb": {
+      "en": "Build trustworthy data pipelines from ingestion through validation, transformation, and orchestration.",
+      "es": "Crea pipelines de datos fiables desde la ingesta hasta la validación, transformación y orquestación."
+    },
+    "prerequisites": [
+      "python",
+      "sql",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A repeatable public-data pipeline",
+        "es": "Un pipeline reproducible de datos públicos"
+      },
+      "description": {
+        "en": "Ingest a versioned public dataset, preserve raw data, validate schemas, transform it into analytical tables, and publish a reproducible report. Support incremental updates, retries, and backfills with documented lineage.",
+        "es": "Ingiere un conjunto público versionado, conserva datos originales, valida esquemas, crea tablas analíticas y publica un informe reproducible. Soporta actualizaciones incrementales, reintentos y reprocesamientos con trazabilidad."
+      }
+    },
+    "outline": [
+      {
+        "id": "data-engineering-01",
+        "title": {
+          "en": "Data Pipeline Foundations",
+          "es": "Fundamentos de pipelines"
+        },
+        "topics": [
+          {
+            "en": "Sources, sinks, and data contracts",
+            "es": "Fuentes, destinos y contratos"
+          },
+          {
+            "en": "Batch versus streaming workloads",
+            "es": "Procesamiento por lotes frente a streaming"
+          },
+          {
+            "en": "Reproducibility and lineage",
+            "es": "Reproducibilidad y trazabilidad"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-02",
+        "title": {
+          "en": "Ingestion and Storage Formats",
+          "es": "Ingesta y formatos de almacenamiento"
+        },
+        "topics": [
+          {
+            "en": "Files, APIs, and pagination",
+            "es": "Archivos, APIs y paginación"
+          },
+          {
+            "en": "CSV, JSON, and columnar formats",
+            "es": "CSV, JSON y formatos columnares"
+          },
+          {
+            "en": "Raw zones and immutable snapshots",
+            "es": "Zonas originales y snapshots inmutables"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-03",
+        "title": {
+          "en": "Data Quality and Schema Evolution",
+          "es": "Calidad y evolución de esquemas"
+        },
+        "topics": [
+          {
+            "en": "Validation rules and quarantine",
+            "es": "Reglas de validación y cuarentena"
+          },
+          {
+            "en": "Missing values and deduplication",
+            "es": "Valores ausentes y deduplicación"
+          },
+          {
+            "en": "Backward-compatible schema changes",
+            "es": "Cambios de esquema compatibles"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-04",
+        "title": {
+          "en": "Analytical Data Modeling",
+          "es": "Modelado de datos analíticos"
+        },
+        "topics": [
+          {
+            "en": "Facts, dimensions, and grain",
+            "es": "Hechos, dimensiones y granularidad"
+          },
+          {
+            "en": "Slowly changing dimensions",
+            "es": "Dimensiones que cambian lentamente"
+          },
+          {
+            "en": "SQL transformations and data tests",
+            "es": "Transformaciones SQL y pruebas de datos"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-05",
+        "title": {
+          "en": "Incremental and Idempotent Processing",
+          "es": "Procesamiento incremental e idempotente"
+        },
+        "topics": [
+          {
+            "en": "Watermarks and change capture",
+            "es": "Marcas de avance y captura de cambios"
+          },
+          {
+            "en": "Upserts and replay safety",
+            "es": "Upserts y repetición segura"
+          },
+          {
+            "en": "Backfills and late-arriving records",
+            "es": "Reprocesamientos y registros tardíos"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-06",
+        "title": {
+          "en": "Orchestration and Operations",
+          "es": "Orquestación y operaciones"
+        },
+        "topics": [
+          {
+            "en": "Dependency graphs and scheduling",
+            "es": "Grafos de dependencias y planificación"
+          },
+          {
+            "en": "Retries, alerts, and recovery",
+            "es": "Reintentos, alertas y recuperación"
+          },
+          {
+            "en": "Secrets, configuration, and deployment",
+            "es": "Secretos, configuración y despliegue"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-07",
+        "title": {
+          "en": "Streaming and Scale",
+          "es": "Streaming y escala"
+        },
+        "topics": [
+          {
+            "en": "Events, partitions, and ordering",
+            "es": "Eventos, particiones y orden"
+          },
+          {
+            "en": "Windows and delivery guarantees",
+            "es": "Ventanas y garantías de entrega"
+          },
+          {
+            "en": "Bottlenecks, cost, and monitoring",
+            "es": "Cuellos de botella, costo y monitoreo"
+          }
+        ]
+      },
+      {
+        "id": "data-engineering-08",
+        "title": {
+          "en": "Capstone: Public-Data Pipeline",
+          "es": "Proyecto final: pipeline de datos públicos"
+        },
+        "topics": [
+          {
+            "en": "Ingest and validate a versioned source",
+            "es": "Ingerir y validar una fuente versionada"
+          },
+          {
+            "en": "Build incremental analytical tables",
+            "es": "Crear tablas analíticas incrementales"
+          },
+          {
+            "en": "Demonstrate replay, recovery, and lineage",
+            "es": "Demostrar repetición, recuperación y trazabilidad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "web-app-security",
+    "icon": "Sec",
+    "category": "security-ai",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Web Application Security",
+      "es": "Seguridad de aplicaciones web"
+    },
+    "blurb": {
+      "en": "Practice secure application design and vulnerability remediation in isolated local labs.",
+      "es": "Practica el diseño seguro y la corrección de vulnerabilidades en laboratorios locales aislados."
+    },
+    "prerequisites": [
+      "web",
+      "backend",
+      "cybersecurity"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "Secure a vulnerable practice app",
+        "es": "Proteger una app de práctica vulnerable"
+      },
+      "description": {
+        "en": "Review an intentionally vulnerable local app, reproduce its flaws in an isolated lab, and implement fixes with regression tests. Deliver a threat model and a report explaining severity, evidence, and remediation.",
+        "es": "Revisa una app local vulnerable, reproduce sus fallos en un laboratorio aislado y corrígelos con pruebas de regresión. Entrega un modelo de amenazas y un informe de gravedad, evidencias y soluciones."
+      }
+    },
+    "outline": [
+      {
+        "id": "web-app-security-01",
+        "title": {
+          "en": "Web Threat Modeling and Lab Setup",
+          "es": "Amenazas web y preparación del laboratorio"
+        },
+        "topics": [
+          {
+            "en": "Trust boundaries and assets",
+            "es": "Límites de confianza y activos"
+          },
+          {
+            "en": "Attack surfaces and data flow",
+            "es": "Superficies de ataque y flujo de datos"
+          },
+          {
+            "en": "Isolated labs and authorized testing scope",
+            "es": "Laboratorios aislados y alcance autorizado"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-02",
+        "title": {
+          "en": "Authentication and Sessions",
+          "es": "Autenticación y sesiones"
+        },
+        "topics": [
+          {
+            "en": "Password storage and login flows",
+            "es": "Almacenamiento de contraseñas e inicio de sesión"
+          },
+          {
+            "en": "Session cookies and token lifecycle",
+            "es": "Cookies y ciclo de vida de tokens"
+          },
+          {
+            "en": "Recovery flows and rate limiting",
+            "es": "Recuperación y límites de solicitudes"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-03",
+        "title": {
+          "en": "Authorization and Tenant Isolation",
+          "es": "Autorización y aislamiento"
+        },
+        "topics": [
+          {
+            "en": "Object-level access checks",
+            "es": "Comprobaciones de acceso a objetos"
+          },
+          {
+            "en": "Roles, capabilities, and ownership",
+            "es": "Roles, capacidades y propiedad"
+          },
+          {
+            "en": "Cross-account access regression tests",
+            "es": "Pruebas de acceso entre cuentas"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-04",
+        "title": {
+          "en": "Injection and Input Boundaries",
+          "es": "Inyección y límites de entrada"
+        },
+        "topics": [
+          {
+            "en": "Parameterized database access",
+            "es": "Consultas parametrizadas"
+          },
+          {
+            "en": "Command and template injection defenses",
+            "es": "Defensas contra inyección en comandos y plantillas"
+          },
+          {
+            "en": "Validation and safe parsing",
+            "es": "Validación y parsing seguro"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-05",
+        "title": {
+          "en": "Browser Security",
+          "es": "Seguridad del navegador"
+        },
+        "topics": [
+          {
+            "en": "XSS and output encoding",
+            "es": "XSS y codificación de salida"
+          },
+          {
+            "en": "CSRF and cookie protections",
+            "es": "CSRF y protección de cookies"
+          },
+          {
+            "en": "CSP, origins, and CORS",
+            "es": "CSP, orígenes y CORS"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-06",
+        "title": {
+          "en": "Files, Requests, and Dependencies",
+          "es": "Archivos, peticiones y dependencias"
+        },
+        "topics": [
+          {
+            "en": "Upload validation and path handling",
+            "es": "Validación de archivos y rutas"
+          },
+          {
+            "en": "SSRF defenses and outbound policies",
+            "es": "Defensas SSRF y políticas de salida"
+          },
+          {
+            "en": "Dependency review and secret handling",
+            "es": "Revisión de dependencias y secretos"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-07",
+        "title": {
+          "en": "Security Testing and Remediation",
+          "es": "Pruebas de seguridad y corrección"
+        },
+        "topics": [
+          {
+            "en": "Code review and abuse cases",
+            "es": "Revisión de código y casos de abuso"
+          },
+          {
+            "en": "Reproducible local vulnerability tests",
+            "es": "Pruebas locales reproducibles"
+          },
+          {
+            "en": "Prioritization and secure deployment checks",
+            "es": "Priorización y comprobaciones de despliegue"
+          }
+        ]
+      },
+      {
+        "id": "web-app-security-08",
+        "title": {
+          "en": "Capstone: Secure the Practice App",
+          "es": "Proyecto final: proteger la app"
+        },
+        "topics": [
+          {
+            "en": "Reproduce scoped lab vulnerabilities",
+            "es": "Reproducir vulnerabilidades del laboratorio"
+          },
+          {
+            "en": "Implement and verify fixes",
+            "es": "Implementar y verificar soluciones"
+          },
+          {
+            "en": "Write a threat model and evidence report",
+            "es": "Redactar modelo de amenazas e informe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "software-testing",
+    "icon": "QA",
+    "category": "tools",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Software Testing & Quality Engineering",
+      "es": "Pruebas de software e ingeniería de calidad"
+    },
+    "blurb": {
+      "en": "Design tests that reveal real failures across functions, services, interfaces, and releases.",
+      "es": "Diseña pruebas que revelen fallos reales en funciones, servicios, interfaces y versiones."
+    },
+    "prerequisites": [
+      "python",
+      "git",
+      "software-engineering"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A fault-detecting test suite",
+        "es": "Una suite que detecta fallos"
+      },
+      "description": {
+        "en": "Build a test strategy for a small application and demonstrate that it catches seeded defects. Include unit, integration, browser, accessibility, and performance checks, with a reproducible CI run and a flaky-test investigation.",
+        "es": "Crea una estrategia de pruebas para una app y demuestra que detecta defectos introducidos. Incluye pruebas unitarias, de integración, navegador, accesibilidad y rendimiento, con CI reproducible e investigación de pruebas inestables."
+      }
+    },
+    "outline": [
+      {
+        "id": "software-testing-01",
+        "title": {
+          "en": "Testing Strategy and Risk",
+          "es": "Estrategia de pruebas y riesgo"
+        },
+        "topics": [
+          {
+            "en": "Observable behavior and test oracles",
+            "es": "Comportamiento observable y oráculos"
+          },
+          {
+            "en": "Risk-based coverage",
+            "es": "Cobertura basada en riesgo"
+          },
+          {
+            "en": "Test layers and maintainability",
+            "es": "Capas de pruebas y mantenibilidad"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-02",
+        "title": {
+          "en": "Unit Tests and Boundaries",
+          "es": "Pruebas unitarias y límites"
+        },
+        "topics": [
+          {
+            "en": "Equivalence classes and edge cases",
+            "es": "Clases de equivalencia y casos límite"
+          },
+          {
+            "en": "Fixtures and deterministic tests",
+            "es": "Fixtures y pruebas deterministas"
+          },
+          {
+            "en": "Test doubles and dependency boundaries",
+            "es": "Dobles y límites de dependencias"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-03",
+        "title": {
+          "en": "Integration and Contract Tests",
+          "es": "Pruebas de integración y contratos"
+        },
+        "topics": [
+          {
+            "en": "Database and API integration",
+            "es": "Integración de bases de datos y APIs"
+          },
+          {
+            "en": "Consumer-provider contracts",
+            "es": "Contratos entre consumidores y proveedores"
+          },
+          {
+            "en": "Isolation, cleanup, and realistic fixtures",
+            "es": "Aislamiento, limpieza y datos realistas"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-04",
+        "title": {
+          "en": "Property-Based and Mutation Testing",
+          "es": "Pruebas de propiedades y mutación"
+        },
+        "topics": [
+          {
+            "en": "Invariants and generated inputs",
+            "es": "Invariantes y entradas generadas"
+          },
+          {
+            "en": "Shrinking failure cases",
+            "es": "Reducción de casos fallidos"
+          },
+          {
+            "en": "Measuring tests with deliberate mutations",
+            "es": "Medir pruebas mediante mutaciones"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-05",
+        "title": {
+          "en": "Browser and Accessibility Testing",
+          "es": "Pruebas de navegador y accesibilidad"
+        },
+        "topics": [
+          {
+            "en": "User journeys and robust selectors",
+            "es": "Recorridos y selectores robustos"
+          },
+          {
+            "en": "Keyboard and semantic accessibility",
+            "es": "Accesibilidad semántica y por teclado"
+          },
+          {
+            "en": "Responsive and cross-browser checks",
+            "es": "Pruebas adaptables y entre navegadores"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-06",
+        "title": {
+          "en": "Performance and Resilience Testing",
+          "es": "Pruebas de rendimiento y resiliencia"
+        },
+        "topics": [
+          {
+            "en": "Latency distributions and load models",
+            "es": "Distribuciones de latencia y modelos de carga"
+          },
+          {
+            "en": "Resource limits and fault injection",
+            "es": "Límites de recursos e inyección de fallos"
+          },
+          {
+            "en": "Performance budgets and reproducible measurements",
+            "es": "Presupuestos y mediciones reproducibles"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-07",
+        "title": {
+          "en": "CI and Flaky-Test Diagnosis",
+          "es": "CI y pruebas inestables"
+        },
+        "topics": [
+          {
+            "en": "Fast feedback and test partitioning",
+            "es": "Respuesta rápida y partición de pruebas"
+          },
+          {
+            "en": "Timing, ordering, and shared-state failures",
+            "es": "Fallos de tiempo, orden y estado compartido"
+          },
+          {
+            "en": "Failure artifacts and actionable reports",
+            "es": "Evidencias e informes útiles"
+          }
+        ]
+      },
+      {
+        "id": "software-testing-08",
+        "title": {
+          "en": "Capstone: Catch Seeded Defects",
+          "es": "Proyecto final: detectar defectos"
+        },
+        "topics": [
+          {
+            "en": "Build a risk-based test suite",
+            "es": "Crear una suite basada en riesgo"
+          },
+          {
+            "en": "Verify detection of seeded bugs",
+            "es": "Verificar detección de fallos introducidos"
+          },
+          {
+            "en": "Diagnose a flaky test and publish CI evidence",
+            "es": "Diagnosticar una prueba inestable y publicar evidencias"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sre",
+    "icon": "SRE",
+    "category": "tools",
+    "status": "planned",
+    "level": "advanced",
+    "title": {
+      "en": "Site Reliability Engineering",
+      "es": "Ingeniería de fiabilidad de sitios"
+    },
+    "blurb": {
+      "en": "Operate services using measurable objectives, observability, incident response, and recovery exercises.",
+      "es": "Opera servicios con objetivos medibles, observabilidad, respuesta a incidentes y ejercicios de recuperación."
+    },
+    "prerequisites": [
+      "networks",
+      "docker",
+      "cloud-computing"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "Recover a failing simulated service",
+        "es": "Recuperar un servicio simulado"
+      },
+      "description": {
+        "en": "Instrument a small service, define an SLO, and run controlled latency, dependency, and capacity failures. Deliver alerts, a recovery runbook, a rollback demonstration, and a blameless incident review.",
+        "es": "Instrumenta un servicio, define un SLO y simula fallos controlados de latencia, dependencias y capacidad. Entrega alertas, una guía de recuperación, una reversión demostrada y una revisión del incidente sin culpabilización."
+      }
+    },
+    "outline": [
+      {
+        "id": "sre-01",
+        "title": {
+          "en": "Reliability and Service Objectives",
+          "es": "Fiabilidad y objetivos del servicio"
+        },
+        "topics": [
+          {
+            "en": "User journeys and reliability measures",
+            "es": "Recorridos y medidas de fiabilidad"
+          },
+          {
+            "en": "SLIs, SLOs, and error budgets",
+            "es": "SLI, SLO y presupuestos de error"
+          },
+          {
+            "en": "Toil and engineering priorities",
+            "es": "Trabajo repetitivo y prioridades técnicas"
+          }
+        ]
+      },
+      {
+        "id": "sre-02",
+        "title": {
+          "en": "Observability Foundations",
+          "es": "Fundamentos de observabilidad"
+        },
+        "topics": [
+          {
+            "en": "Metrics, logs, and traces",
+            "es": "Métricas, logs y trazas"
+          },
+          {
+            "en": "Correlation and useful dashboards",
+            "es": "Correlación y paneles útiles"
+          },
+          {
+            "en": "Cardinality and telemetry cost",
+            "es": "Cardinalidad y costo de telemetría"
+          }
+        ]
+      },
+      {
+        "id": "sre-03",
+        "title": {
+          "en": "Alerting and Incident Response",
+          "es": "Alertas y respuesta a incidentes"
+        },
+        "topics": [
+          {
+            "en": "Symptom-based alerts and burn rates",
+            "es": "Alertas por síntomas y consumo del presupuesto"
+          },
+          {
+            "en": "Triage, roles, and communication",
+            "es": "Diagnóstico, roles y comunicación"
+          },
+          {
+            "en": "Runbooks and escalation",
+            "es": "Guías y escalamiento"
+          }
+        ]
+      },
+      {
+        "id": "sre-04",
+        "title": {
+          "en": "Capacity and Performance",
+          "es": "Capacidad y rendimiento"
+        },
+        "topics": [
+          {
+            "en": "Load testing and saturation",
+            "es": "Pruebas de carga y saturación"
+          },
+          {
+            "en": "Queues, latency, and headroom",
+            "es": "Colas, latencia y margen"
+          },
+          {
+            "en": "Capacity forecasts and scaling limits",
+            "es": "Previsiones y límites de escalado"
+          }
+        ]
+      },
+      {
+        "id": "sre-05",
+        "title": {
+          "en": "Dependency and Overload Resilience",
+          "es": "Resiliencia ante dependencias y sobrecarga"
+        },
+        "topics": [
+          {
+            "en": "Timeouts and retry amplification",
+            "es": "Tiempos de espera y amplificación de reintentos"
+          },
+          {
+            "en": "Circuit breakers and load shedding",
+            "es": "Circuit breakers y descarte de carga"
+          },
+          {
+            "en": "Graceful degradation and isolation",
+            "es": "Degradación controlada y aislamiento"
+          }
+        ]
+      },
+      {
+        "id": "sre-06",
+        "title": {
+          "en": "Safe Releases and Configuration",
+          "es": "Versiones y configuración seguras"
+        },
+        "topics": [
+          {
+            "en": "Canary releases and rollback",
+            "es": "Despliegues canary y reversión"
+          },
+          {
+            "en": "Feature flags and configuration validation",
+            "es": "Feature flags y validación de configuración"
+          },
+          {
+            "en": "Change risk and deployment verification",
+            "es": "Riesgo y verificación del despliegue"
+          }
+        ]
+      },
+      {
+        "id": "sre-07",
+        "title": {
+          "en": "Recovery and Learning",
+          "es": "Recuperación y aprendizaje"
+        },
+        "topics": [
+          {
+            "en": "Backups and restore drills",
+            "es": "Copias de seguridad y simulacros"
+          },
+          {
+            "en": "Recovery objectives and failure exercises",
+            "es": "Objetivos y ejercicios de recuperación"
+          },
+          {
+            "en": "Blameless reviews and tracked follow-up",
+            "es": "Revisiones sin culpa y seguimiento"
+          }
+        ]
+      },
+      {
+        "id": "sre-08",
+        "title": {
+          "en": "Capstone: Reliability Game Day",
+          "es": "Proyecto final: simulacro de fiabilidad"
+        },
+        "topics": [
+          {
+            "en": "Instrument a service and define an SLO",
+            "es": "Instrumentar un servicio y definir un SLO"
+          },
+          {
+            "en": "Inject controlled failures and recover",
+            "es": "Inyectar fallos controlados y recuperar"
+          },
+          {
+            "en": "Publish a runbook and incident review",
+            "es": "Publicar una guía y revisión del incidente"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -249,3 +249,9 @@ Enter input before running: JavaScript exposes `prompt()` and `readline()` (retu
 `npm run build:site` stamps local script and stylesheet URLs with content hashes, including nested pages and imported stylesheets. Source URLs need no manual version bump. The service worker checks local scripts/styles online and falls back to cached copies offline.
 
 Install browsers with `npx playwright install chromium firefox webkit`, then run `npm run test:smoke`. Chromium runs the complete suite, including real Python/C/C++ stdin tests. Firefox, WebKit, and Android/iPhone-sized profiles run the focused runner, keyboard, language-preference, and responsive-layout tests. Run `node --test tests/unit/version-assets.test.js` for asset-versioning regression checks.
+
+### Planned course catalog
+
+The next ten courses are defined in `data/planned-courses.json`: Rust, Go, TypeScript, React, Swift/iOS, Kotlin/Android, Data Engineering, Web Application Security, Software Testing, and Site Reliability Engineering. Each has recommended prerequisite links, eight bilingual module outlines, and a final project brief. Rust is first in the development queue. Planned outlines do not create available lessons, exercises, or completion credit.
+
+`npm run build:data` validates and publishes these plans into the catalog index. Keep prerequisite IDs valid and assign each plan to an existing subject category. Browser tests cover all ten pages in both languages, catalog filtering, roadmap visibility, and search.

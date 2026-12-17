@@ -1523,3 +1523,7 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 }
 @media (max-width: 900px) { .home-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .home-course-grid { grid-template-columns: minmax(0, 1fr); } }
+.planned-project { margin-top: 28px; padding: 24px; }
+.planned-project h2 { margin-top: 12px; }
+.planned-project p { max-width: 75ch; color: var(--text-2); }
+.planned-prerequisites .course-links { flex-wrap: wrap; }

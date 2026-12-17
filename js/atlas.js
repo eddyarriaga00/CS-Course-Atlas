@@ -451,7 +451,7 @@ function courseCard(tr, big, step) {
 const voteBtn = (id) => `<button class="vote" data-action="vote" data-id="course-${id}" aria-pressed="${state.votes.has('course-' + id)}">${state.votes.has('course-' + id) ? t('voted') : t('vote')}</button>`;
 function plannedCard(p, step) {
   return `<div class="card planned-card">${step ? `<span class="step-tag">${t('stepN', step)}</span>` : ''}<div class="course-top"><span class="cicon" data-track="${p.id}">${esc(p.icon)}</span><div style="min-width:0"><h3><a class="stretch" href="#course-${p.id}">${esc(L(p.title))}</a></h3><span class="pill lvl-${p.level}">${t('difficulty')[p.level]}</span></div></div><p>${esc(L(p.blurb))}</p>
-    <div class="facts"><span class="pill soon">${t(p.outline && p.outline.length ? 'stepSoon' : 'planned')}</span>${voteBtn(p.id)}</div></div>`;
+    <div class="facts"><span class="pill soon">${t(p.status === 'planned' ? 'planned' : p.outline && p.outline.length ? 'stepSoon' : 'planned')}</span>${voteBtn(p.id)}</div></div>`;
 }
 // A course id from the path: a track (live or outlined) or a planned course.
 const anyCourse = (id) => track(id) || DATA.planned.find((p) => p.id === id);
@@ -512,7 +512,7 @@ function courseCatalog(full) {
     const tr = track(id), c = anyCourse(id), live = isLiveCourse(id), s = live ? trackStats(tr) : null, done = s && s.count && s.done === s.count;
     return `<a class="cat-tile${live ? '' : ' soon'}${done ? ' done' : ''}" href="#course-${id}">
       <span class="cicon" data-track="${id}">${esc(c.icon)}</span>
-      <span class="cat-tile-text"><b>${esc(L(c.title))}</b><small>${!live ? t('comingSoon') : done ? '✓ ' + t('stepDone') : s.done ? t('ofModules', s.done, s.count) : `${s.count} ${t('modules')} · ≈ ${s.hours} h`}</small></span>
+      <span class="cat-tile-text"><b>${esc(L(c.title))}</b><small>${!live ? t(c.status === 'planned' ? 'planned' : 'comingSoon') : done ? '✓ ' + t('stepDone') : s.done ? t('ofModules', s.done, s.count) : `${s.count} ${t('modules')} · ≈ ${s.hours} h`}</small></span>
       <span class="pill lvl-${c.level}">${t('difficulty')[c.level]}</span>
       ${live && s.done && !done ? `<span class="path-tile-bar"><span style="width:${pct(s.done, s.count)}%"></span></span>` : ''}</a>`;
   };
@@ -648,11 +648,13 @@ function viewPlanned(p) {
     <div class="course-hero" style="margin-top:12px"><span class="cicon" data-track="${p.id}">${esc(p.icon)}</span>
       <div style="min-width:0;flex:1"><h1 style="margin-top:0">${esc(L(p.title))}</h1><p class="lead">${esc(L(p.blurb))}</p></div></div>
     <div class="course-stats">${step >= 0 ? `<div><b>${step + 1}</b><span>${t('pathStep')}</span></div>` : ''}${mods.length ? `<div><b>${mods.length}</b><span>${t('modules')}</span></div><div><b>${topics}</b><span>${t('topics')}</span></div>` : ''}<div><b>${t('difficulty')[p.level]}</b><span>${t('levelWord')}</span></div></div>
-    <div class="notice"><span class="pill soon">${t(mods.length ? 'stepSoon' : 'planned')}</span><p>${t(mods.length ? 'outlineNotice' : 'soonNoticePlanned')}</p>
+    <div class="notice"><span class="pill soon">${t(p.status === 'planned' ? 'planned' : mods.length ? 'stepSoon' : 'planned')}</span>${p.nextUp ? `<span class="pill accent">${homeText('Next course to build', 'Próximo curso a desarrollar')}</span>` : ''}<p>${p.status === 'planned' ? homeText('The course is planned. Use the outline and prerequisites to prepare; lessons and exercises are not available yet.', 'El curso está planeado. Prepárate con el temario y los requisitos; las lecciones y los ejercicios aún no están disponibles.') : t(mods.length ? 'outlineNotice' : 'soonNoticePlanned')}</p>
       <button class="btn btn-sm${voted ? ' btn-ghost' : ''}" data-action="vote" data-id="course-${p.id}" aria-pressed="${voted}">${voted ? t('voted') : t('wantThis')}</button></div>
+    ${p.prerequisites?.length ? `<section class="planned-prerequisites"><div class="section-head"><h2>${homeText('Recommended prerequisites', 'Requisitos recomendados')}</h2></div><p class="muted">${homeText('Complete these courses or bring equivalent knowledge.', 'Completa estos cursos o cuenta con conocimientos equivalentes.')}</p><div class="course-links">${p.prerequisites.map(id => `<a class="chip-link" href="#course-${id}">${esc(L(anyCourse(id).title))}${anyCourse(id).status === 'planned' ? ` · ${t('planned')}` : ''} →</a>`).join('')}</div></section>` : ''}
     ${mods.length ? `<div class="section-head"><h2>${t('syllabus')}</h2></div>
-    <div class="outline">${mods.map((m, i) => `<div class="card outline-mod"><div class="outline-top"><span class="path-no">${i + 1}</span><div><h3>${esc(L(m.title))}</h3><p>${esc(L(m.description))}</p></div></div>
-      <ul class="outline-topics">${m.topics.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+    <div class="outline">${mods.map((m, i) => `<div class="card outline-mod"><div class="outline-top"><span class="path-no">${i + 1}</span><div><h3>${esc(L(m.title))}</h3>${m.description ? `<p>${esc(L(m.description))}</p>` : ''}</div></div>
+      <ul class="outline-topics">${m.topics.map((x) => `<li>${esc(typeof x === 'string' ? x : L(x))}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+    ${p.finalProject ? `<section class="card planned-project"><span class="pill">${homeText('Final project', 'Proyecto final')}</span><h2>${esc(L(p.finalProject.title))}</h2><p>${esc(L(p.finalProject.description))}</p></section>` : ''}
     ${step >= 0 ? `<div class="section-head"><h2>${t('meanwhile')}</h2></div><div class="courses">${DATA.path.slice(0, step).filter((st) => track(st.id)?.status === 'available').map((st) => courseCard(track(st.id))).join('')}</div>` : ''}
   </section>`;
 }
@@ -2133,6 +2135,7 @@ function viewRoadmap() {
       ${items.map(([st, id, title, desc, tags]) => `<div class="card feat"><h3>${esc(L(title))}</h3><p>${esc(L(desc))}</p><div class="tags">${tags.map((x) => `<span class="pill">${esc(x)}</span>`).join('')}</div>
         ${st !== 'live' ? `<button class="vote" data-action="vote" data-id="${id}" aria-pressed="${state.votes.has(id)}">${state.votes.has(id) ? t('voted') : t('vote')}</button>` : ''}</div>`).join('')}</div>`; };
   return `<section class="wrap" style="max-width:1200px"><h1>${t('roadmap')}</h1><p class="lead">${t('roadmapLead')}</p>
+    ${DATA.planned.length ? `<div class="section-head"><h2>${homeText('Planned courses', 'Cursos planeados')}</h2></div><p class="muted">${homeText('Rust is next. Explore the prerequisites, eight-module outlines, and final projects.', 'Rust es el siguiente. Explora los requisitos, los ocho módulos y los proyectos finales.')}</p><div class="courses">${DATA.planned.map(p => plannedCard(p)).join('')}</div>` : ''}
     <div class="road" style="margin-top:24px">${col('live', t('live'))}${col('building', t('building'))}${col('planned', t('planned'))}</div></section>`;
 }
 function achievements() {
@@ -2821,7 +2824,7 @@ $('#search-input').addEventListener('input', (e) => {
   const q = e.target.value.trim().toLowerCase(), box = $('#search-results');
   if (q.length < 2 || !DATA) { box.hidden = true; return; }
   const hits = [];
-  DATA.tracks.forEach((tr) => { if (L(tr.title).toLowerCase().includes(q)) hits.push({ kind: t('courses'), label: L(tr.title), href: '#course-' + tr.id, soon: tr.status !== 'available' }); });
+  [...DATA.tracks, ...DATA.planned].forEach((tr) => { if (L(tr.title).toLowerCase().includes(q)) hits.push({ kind: t('courses'), label: L(tr.title), href: '#course-' + tr.id, soon: tr.status !== 'available' }); });
   Object.entries(DATA.modules).forEach(([id, m]) => {
     if (L(m.title).toLowerCase().includes(q) || m.topics.some((x) => x.toLowerCase().includes(q))) hits.push({ kind: t('module'), label: L(m.title), href: isLive(id) ? '#m-' + id : '#course-' + m.track, soon: !isLive(id) });
   });
