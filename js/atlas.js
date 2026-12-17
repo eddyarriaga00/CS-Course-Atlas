@@ -690,8 +690,7 @@ function viewModule(id) {
       ${seriesFor(id) ? `<div class="sep"></div><h3>${t('fullSeries')}</h3>${vidCard(seriesFor(id), true)}` : ''}
       <div class="sep"></div><h3>${t('resources')}</h3><div class="res">${(c.resources || []).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(L(r.label))} ↗</a>`).join('')}</div></aside></div>`;
   } else if (state.tab === 'examples') {
-    const ex = state.exIndex === 0 ? c.examples.main : sets[state.exIndex - 1];
-    const langs = exampleLangs(ex), lang = langs.includes(state.codeLang) ? state.codeLang : langs[0];
+    const { ex, langs, lang } = selectedExample(id);
     const paper = lang === 'paper', code = paper ? '' : ex.code[lang], out = (ex.output && ex.output[lang]) || '';
     body = `<div class="chips" role="group" aria-label="${t('examples')}">${[terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram'), ...sets.map((s) => L(s.title) || s.topic)].map((label, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === state.exIndex}">${esc(label).replace(/`([^`]+)`/g, '<code>$1</code>')}</button>`).join('')}</div>
       <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
@@ -1326,6 +1325,37 @@ function runCpp(code, out, status, asC = false) {
   w.postMessage(asC ? { c: code } : code);
 }
 
+// Keep the displayed example and the executed source in sync.
+function selectedExample(id) {
+  const examples = DATA.full[id].examples;
+  const ex = state.exIndex === 0 ? examples.main : examples.sets[state.exIndex - 1];
+  const langs = exampleLangs(ex);
+  const lang = langs.includes(state.codeLang) ? state.codeLang : langs[0];
+  return { ex, langs, lang };
+}
+
+function runExample(button, stepThrough = false) {
+  const id = button.dataset.id;
+  const { ex, lang } = selectedExample(id);
+  const program = { lang, code: ex.code[lang], expected: ex.output?.[lang] || '', from: moduleTitle(id) };
+  if (stepThrough) {
+    state.pg = program;
+    state.pgAutoStep = lang === 'python';
+    location.hash = '#playground';
+    return;
+  }
+  let panel = $('#example-run');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'example-run';
+    panel.className = 'output';
+    panel.innerHTML = `<div class="output-label">${t('output')} <span id="example-status" class="pg-status" role="status"></span></div><pre id="example-out" tabindex="0" aria-live="polite"></pre>`;
+    button.closest('.code-card').append(panel);
+  }
+  runProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'));
+  panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
 function runPlayground() {
   if (state.viz) vizClose();
   const pg = state.pg, out = $('#pg-out'), status = $('#pg-status');
@@ -1338,31 +1368,37 @@ function runProgram(pg, out, status) {
   if (pg.lang === 'sql') { runSql(pg.code, out, status); return; }
   if (pg.lang === 'java') { runJava(pg.code, out, status); return; }
   if (pg.lang === 'cpp' || pg.lang === 'c') { runCpp(pg.code, out, status, pg.lang === 'c'); return; }
-  if (pg.lang === 'bash') {
-    out.innerHTML = `<span class="info">${t('loadingWord')}</span>`;
-    loadMiniShell().then((M) => {
-      const r = M.runChallengeShell(PG_TERM_SETUP, pg.code);
-      out.innerHTML = r.error ? `<span class="err">${esc(r.error)}</span>` : r.transcript.map((x) => `<span class="t-cmd"><span class="t-ps">$</span> ${esc(x.cmd)}</span>\n${esc(x.out)}${x.err ? `<span class="err">${esc(x.err)}</span>` : ''}`).join('') || `<span class="info">${t('pgEmpty')}</span>`;
-      status.textContent = t('termRan', r.transcript.length);
-    }, () => { out.innerHTML = `<span class="err">${t('shellFailed')}</span>`; });
-    return;
-  }
-  if (pg.lang === 'html') {
-    // Web pages render in a sandboxed frame: scripts run, but the page cannot reach this site.
-    let frame = out.parentElement.querySelector('iframe.pg-frame');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.id = out.id === 'pg-out' ? 'pg-frame' : 'example-frame'; frame.className = 'web-preview pg-frame'; frame.title = t('preview');
-      frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
-      out.hidden = true; out.after(frame);
-    }
-    showPreview(frame, pg.code); status.textContent = t('rendered');
-    return;
-  }
+  if (pg.lang === 'bash') { runTerminal(pg.code, out, status); return; }
+  if (pg.lang === 'html') { runHtml(pg.code, out, status); return; }
   if (pg.lang !== 'javascript') {
     out.innerHTML = `<span class="info">${esc(pg.expected ? t('pgServer') : t('pgServerNoExpected'))}</span>${pg.expected ? '\n\n' + esc(pg.expected) : ''}`;
     return;
   }
+  runJavaScript(pg.code, out, status);
+}
+
+function runTerminal(code, out, status) {
+  out.innerHTML = `<span class="info">${t('loadingWord')}</span>`;
+  loadMiniShell().then((M) => {
+    const r = M.runChallengeShell(PG_TERM_SETUP, code);
+    out.innerHTML = r.error ? `<span class="err">${esc(r.error)}</span>` : r.transcript.map((x) => `<span class="t-cmd"><span class="t-ps">$</span> ${esc(x.cmd)}</span>\n${esc(x.out)}${x.err ? `<span class="err">${esc(x.err)}</span>` : ''}`).join('') || `<span class="info">${t('pgEmpty')}</span>`;
+    status.textContent = t('termRan', r.transcript.length);
+  }, () => { out.innerHTML = `<span class="err">${t('shellFailed')}</span>`; });
+}
+
+function runHtml(code, out, status) {
+  // Web pages render in a sandboxed frame: scripts run, but the page cannot reach this site.
+  let frame = out.parentElement.querySelector('iframe.pg-frame');
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.id = out.id === 'pg-out' ? 'pg-frame' : 'example-frame'; frame.className = 'web-preview pg-frame'; frame.title = t('preview');
+    frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
+    out.hidden = true; out.after(frame);
+  }
+  showPreview(frame, code); status.textContent = t('rendered');
+}
+
+function runJavaScript(code, out, status) {
   if (pgWorker) pgWorker.terminate();
   out.textContent = ''; status.textContent = t('running');
   const prelude = "const __f=(v)=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch(e){return String(v)}})();"
@@ -1377,8 +1413,8 @@ function runProgram(pg, out, status) {
     + "self.clearInterval=(id)=>{ci(id);if(live.delete(id)&&!live.size)check();};return {check};})();";
   const started = performance.now();
   // A leading 'use strict' must stay the first statement, so it moves in front of the prelude.
-  const strict = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*(['"])use strict\1/.test(pg.code) ? "'use strict';" : '';
-  const w = pgWorker = new SandboxWorker(strict + prelude + '\n' + pg.code + "\n;__pg.check();");
+  const strict = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*(['"])use strict\1/.test(code) ? "'use strict';" : '';
+  const w = pgWorker = new SandboxWorker(strict + prelude + '\n' + code + "\n;__pg.check();");
   const finish = (msg) => { clearTimeout(timer); w.terminate(); if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`; status.textContent = msg; };
   const timer = setTimeout(() => { finish(t('pgTimeout')); }, 3000);
   w.onmessage = (e) => {
@@ -2341,6 +2377,26 @@ const HLJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/hig
 const HLJS_ASM_URL = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/x86asm.min.js';
 let hljsLoading = null, hljsAsmLoading = null;
 const loadScript = (src) => new Promise((resolve) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = resolve; document.head.append(s); });
+function addCommentToggle(code) {
+  if (!code.querySelector('.hljs-comment')) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'lang code-comments-toggle';
+  button.setAttribute('aria-pressed', 'true');
+  const label = () => button.textContent = state.lang === 'es'
+    ? (button.getAttribute('aria-pressed') === 'true' ? 'Ocultar comentarios' : 'Mostrar comentarios')
+    : (button.getAttribute('aria-pressed') === 'true' ? 'Hide comments' : 'Show comments');
+  button.addEventListener('click', () => {
+    const hidden = code.classList.toggle('comments-hidden');
+    // Keep visibility functional even when a returning visitor has older CSS.
+    code.querySelectorAll('.hljs-comment').forEach(comment => { comment.hidden = hidden; });
+    button.setAttribute('aria-pressed', String(!hidden));
+    label();
+  });
+  label();
+  code.parentElement.before(button);
+}
+
 function highlightCode() {
   // The example on screen plus any program shown in a predict-the-output challenge.
   const targets = () => [...document.querySelectorAll('pre.code > code')].filter((c) => !c.hidden && !c.dataset.highlighted);
@@ -2349,23 +2405,7 @@ function highlightCode() {
     if (!window.hljs) return;
     targets().forEach((code) => {
       window.hljs.highlightElement(code);
-      if (!code.querySelector('.hljs-comment')) return;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'lang code-comments-toggle';
-      button.setAttribute('aria-pressed', 'true');
-      const label = () => button.textContent = state.lang === 'es'
-        ? (button.getAttribute('aria-pressed') === 'true' ? 'Ocultar comentarios' : 'Mostrar comentarios')
-        : (button.getAttribute('aria-pressed') === 'true' ? 'Hide comments' : 'Show comments');
-      button.addEventListener('click', () => {
-        const hidden = code.classList.toggle('comments-hidden');
-        // Keep visibility functional even when a returning visitor has older CSS.
-        code.querySelectorAll('.hljs-comment').forEach(comment => { comment.hidden = hidden; });
-        button.setAttribute('aria-pressed', String(!hidden));
-        label();
-      });
-      label();
-      code.parentElement.before(button);
+      addCommentToggle(code);
     });
   };
   const withAsm = () => {
@@ -2475,20 +2515,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'ch-reset') { const i = Number(el.dataset.i), ch = DATA.full[state.chModule].challenges[i], area = $('#ch-code-' + i), drafts = store.get('chDrafts', {}); delete drafts[area.dataset.key]; store.set('chDrafts', drafts); area.value = ch.starter; $('#ch-res-' + i).innerHTML = ''; }
   else if (a === 'quiz-timed') { state.quizTimed = !state.quizTimed; store.set('quizTimed', state.quizTimed); state.quiz = null; state.mixQuiz = null; render(true); }
   else if (a === 'quiz-retry') { state.quiz = null; state.mixQuiz = null; state.courseQuiz = null; render(true); }
-  else if (a === 'try-it' || a === 'try-step') { const c = DATA.full[el.dataset.id], ex = state.exIndex === 0 ? c.examples.main : c.examples.sets[state.exIndex - 1];
-    const langs = exampleLangs(ex), lang = langs.includes(state.codeLang) ? state.codeLang : langs[0];
-    const program = { lang, code: ex.code[lang], expected: ex.output?.[lang] || '', from: moduleTitle(el.dataset.id) };
-    if (a === 'try-step') { state.pg = program; state.pgAutoStep = lang === 'python'; location.hash = '#playground'; }
-    else {
-      let panel = $('#example-run');
-      if (!panel) {
-        panel = document.createElement('div'); panel.id = 'example-run'; panel.className = 'output';
-        panel.innerHTML = `<div class="output-label">${t('output')} <span id="example-status" class="pg-status" role="status"></span></div><pre id="example-out" tabindex="0" aria-live="polite"></pre>`;
-        el.closest('.code-card').append(panel);
-      }
-      runProgram(program, $('#example-out'), $('#example-status'));
-      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    } }
+  else if (a === 'try-it' || a === 'try-step') runExample(el, a === 'try-step');
   else if (a === 'pg-run') runPlayground();
   else if (a === 'pg-lang') {
     state.viz = null;
