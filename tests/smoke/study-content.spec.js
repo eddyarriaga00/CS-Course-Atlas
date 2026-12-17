@@ -1,6 +1,11 @@
 const {test, expect} = require('@playwright/test');
 const {mockApi} = require('./helpers/api-mock');
-test('example comments toggle without changing source', async ({page}) => {
+test('example comments toggle even with a stale stylesheet, without changing source', async ({page}) => {
+  await page.route('**/css/atlas.css*', async route => {
+    const response = await route.fetch();
+    const css = (await response.text()).replace(/\.comments-hidden \.hljs-comment\s*\{[^}]*\}/g, '');
+    await route.fulfill({ response, body: css });
+  });
   await mockApi(page);
   await page.goto('/index.html#m-java-basics');
   await page.locator('[data-tab="examples"]').first().click();

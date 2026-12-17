@@ -2359,6 +2359,8 @@ function highlightCode() {
         : (button.getAttribute('aria-pressed') === 'true' ? 'Hide comments' : 'Show comments');
       button.addEventListener('click', () => {
         const hidden = code.classList.toggle('comments-hidden');
+        // Keep visibility functional even when a returning visitor has older CSS.
+        code.querySelectorAll('.hljs-comment').forEach(comment => { comment.hidden = hidden; });
         button.setAttribute('aria-pressed', String(!hidden));
         label();
       });
