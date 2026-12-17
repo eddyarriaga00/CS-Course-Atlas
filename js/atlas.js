@@ -1,6 +1,6 @@
 const UI = {
   en: {
-    signIn: 'Sign in', skip: 'Skip to content', search: 'Search courses, modules, terms', home: 'Home', courses: 'Courses', allCourses: 'All courses', practice: 'Practice', account: 'Account', profile: 'Profile',
+    signIn: 'Sign in', skip: 'Skip to content', search: 'Search courses, modules, terms', home: 'Home', languageCourses: 'Languages', courses: 'Courses', allCourses: 'All courses', practice: 'Practice', account: 'Account', profile: 'Profile',
     flashcards: 'Flashcards', quizzes: 'Quizzes', playground: 'Playground', notes: 'Notes', support: 'Support', more: 'More', otherCourses: 'Other courses',
     soon: 'Soon', comingSoon: 'Coming soon', available: 'Available', modules: 'modules', moduleLower: 'module', units: 'units', unitsTitle: 'Units', unit: 'Unit', hours: 'hours', min: 'min', module: 'Module', term: 'Term',
     heroTitle: 'Learn computer science from zero.',
@@ -70,7 +70,7 @@ const UI = {
     serverSlow: 'The server is waking up. Try again in a few seconds.', signedOut: 'Signed out', accountDeleted: 'Your account was deleted', savedAccount: 'Saved to your account'
   },
   es: {
-    signIn: 'Iniciar sesión', skip: 'Saltar al contenido', search: 'Busca cursos, módulos, términos', home: 'Inicio', courses: 'Cursos', allCourses: 'Todos los cursos', practice: 'Práctica', account: 'Cuenta', profile: 'Perfil',
+    signIn: 'Iniciar sesión', skip: 'Saltar al contenido', search: 'Busca cursos, módulos, términos', home: 'Inicio', languageCourses: 'Lenguajes', courses: 'Cursos', allCourses: 'Todos los cursos', practice: 'Práctica', account: 'Cuenta', profile: 'Perfil',
     flashcards: 'Tarjetas', quizzes: 'Cuestionarios', playground: 'Editor', notes: 'Notas', support: 'Soporte', more: 'Más', otherCourses: 'Otros cursos',
     soon: 'Pronto', comingSoon: 'Próximamente', available: 'Disponible', modules: 'módulos', moduleLower: 'módulo', units: 'unidades', unitsTitle: 'Unidades', unit: 'Unidad', hours: 'horas', min: 'min', module: 'Módulo', term: 'Término',
     heroTitle: 'Aprende ciencias de la computación desde cero.',
@@ -401,14 +401,15 @@ function renderChrome(route) {
   $('#lang-btn').setAttribute('aria-label', state.lang === 'en' ? 'ES: cambiar a español' : 'EN: switch to English');
   $('#signin-open').textContent = t('signIn');
   $('#skip-link').textContent = t('skip');
-  document.body.classList.toggle('discovery', route === 'home' || route === 'courses');
+  document.body.classList.toggle('discovery', route === 'home' || route === 'courses' || route === 'languages');
   document.body.classList.toggle('reading', route.startsWith('m-'));
   document.body.classList.toggle('focus-reading', route.startsWith('m-') && store.get('readerFocus', false));
-  $('#primary-links').innerHTML = [['home','home'],['courses','courses'],['practice','practice'],['playground','playground']].map(([url, label]) =>
+  $('#primary-links').innerHTML = [['home','home'],['languages','languageCourses'],['courses','courses'],['practice','practice'],['playground','playground']].map(([url, label]) =>
     `<a href="#${url}"${route === url ? ' aria-current="page"' : ''}>${t(label)}</a>`).join('');
   const is = (r) => (route === r ? ' active' : '');
   $('#sidebar').innerHTML = `
     <a class="nav-item${is('home')}" href="#home">${navIco('home')}${t('home')}</a>
+    <a class="nav-item${is('languages')}" href="#languages">${navIco('code')}${t('languageCourses')}</a>
     <a class="nav-item${is('courses')}" href="#courses">${navIco('grid')}${t('allCourses')}</a>
     <div class="nav-label">${t('sideBeginner')}</div>
     ${pathTracks().map((tr) => sideCourse(tr, route)).join('')}
@@ -431,7 +432,7 @@ function renderChrome(route) {
     <div class="side-foot"><a href="privacy-policy.html">${t('privacy')}</a><a href="terms-of-use.html">${t('terms')}</a><a href="contact-support.html">${t('contact')}</a><button class="link-btn" data-action="shortcuts">⌨ ${t('scShort')}</button><button class="link-btn" data-action="backup">⤓ ${t('bkShort')}</button></div>`;
   const tab = (href, ico, label, on) => `<a href="#${href}" class="${on ? 'active' : ''}"${on ? ' aria-current="page"' : ''}>${navIco(ico)}${label}</a>`;
   $('#bottom-nav').innerHTML = tab('home', 'home', t('home'), route === 'home')
-    + tab('courses', 'grid', t('courses'), route === 'courses' || route.startsWith('course-') || route.startsWith('m-'))
+    + tab('courses', 'grid', t('courses'), route === 'courses' || route === 'languages' || route.startsWith('course-') || route.startsWith('m-'))
     + tab('practice', 'check', t('practice'), ['practice', 'quizzes', 'flashcards', 'challenges'].includes(route)) + tab('profile', 'user', t('account'), route === 'profile');
 }
 
@@ -574,6 +575,30 @@ function refreshHomeCourses() {
   if (results) results.innerHTML = homeCourseResults();
 }
 
+// Language learning is a separate entry point from the subject catalog.
+const CORE_LANGUAGE_COURSES = [
+  ['python', 'Python', 'Your first language: readable syntax and practical problem solving.', 'Tu primer lenguaje: sintaxis clara y resolución práctica de problemas.'],
+  ['javascript', 'JavaScript', 'Make websites interactive and understand asynchronous code.', 'Crea sitios interactivos y comprende el código asíncrono.'],
+  ['java', 'Java', 'Learn object-oriented programming and build structured applications.', 'Aprende programación orientada a objetos y crea aplicaciones estructuradas.'],
+  ['c', 'C', 'Understand pointers, memory, and how programs work close to the machine.', 'Comprende los punteros, la memoria y los programas cercanos a la máquina.'],
+  ['cpp', 'C++', 'Build on the fundamentals with resource management, templates, and the STL.', 'Amplía los fundamentos con gestión de recursos, plantillas y la STL.']
+];
+const PLANNED_LANGUAGE_IDS = ['rust', 'go', 'typescript', 'swift-ios', 'kotlin-android'];
+function languageSection(standalone = false) {
+  const newlyAvailable = PLANNED_LANGUAGE_IDS.map(track).filter(tr => tr?.status === 'available').map(tr => [tr.id, L(tr.title), tr.blurb.en, tr.blurb.es]);
+  const core = CORE_LANGUAGE_COURSES.concat(newlyAvailable).filter(([id]) => track(id)?.status === 'available');
+  const planned = PLANNED_LANGUAGE_IDS.map(anyCourse).filter(c => c?.status === 'planned');
+  const tag = standalone ? 'h1' : 'h2';
+  return `<section class="language-start" aria-labelledby="language-start-title">
+    <div class="section-head"><div><p class="home-eyebrow">${homeText('Start with a language', 'Empieza con un lenguaje')}</p><${tag} id="language-start-title">${homeText('Learn to code. Build from here.', 'Aprende a programar. Construye desde aquí.')}</${tag}></div>${standalone ? `<a class="section-link" href="#courses">${t('allCourses')} →</a>` : `<a class="section-link" href="#languages">${homeText('Explore languages', 'Explorar lenguajes')} →</a>`}</div>
+    <p class="section-lead muted">${homeText('New to coding? Start with Python. Choose JavaScript for the web, Java for structured applications, or C and C++ to explore systems programming.', '¿Empiezas a programar? Comienza con Python. Elige JavaScript para la web, Java para aplicaciones estructuradas o C y C++ para explorar la programación de sistemas.')}</p>
+    <div class="language-grid">${core.map(([id, name, en, es]) => `<a class="card language-card${id === 'python' ? ' recommended' : ''}" href="#course-${id}"><div class="course-top"><span class="cicon" data-track="${id}">${esc(track(id).icon)}</span><h3>${esc(name)}</h3></div><span class="pill ${id === 'python' ? 'accent' : 'ok'}">${id === 'python' ? homeText('Recommended first', 'Recomendado para empezar') : t('available')}</span><p>${homeText(en, es)}</p><span class="start-cta">${homeText('Explore course', 'Explorar curso')} →</span></a>`).join('')}</div>
+    <div class="language-related"><h3>${homeText('Web, queries, scripting, and low-level code', 'Web, consultas, scripts y código de bajo nivel')}</h3><p class="muted">${homeText('Choose these for a specific task. HTML and CSS cover page structure and styling; SQL focuses on querying data.', 'Elige estos cursos para una tarea concreta. HTML y CSS cubren la estructura y el estilo; SQL se centra en consultar datos.')}</p><div class="course-links">${[['web', 'HTML & CSS'], ['sql', 'SQL'], ['cli', 'Bash / Linux'], ['assembly', 'x86-64 Assembly'], ['game-engines', 'GDScript / Godot']].filter(([id]) => track(id)?.status === 'available').map(([id, label]) => `<a class="chip-link" href="#course-${id}">${label} →</a>`).join('')}</div></div>
+    ${planned.length ? `<div class="language-planned"><h3>${homeText('Language courses coming next', 'Próximos cursos de lenguajes')}</h3><p class="muted">${homeText('Rust is our next focus. These outlines are planned, with lessons still to come.', 'Rust es nuestro próximo enfoque. Estos temarios están planeados; las lecciones llegarán después.')}</p><div class="course-links">${planned.map(p => `<a class="chip-link" href="#course-${p.id}">${esc(L(p.title))} · ${t('planned')} →</a>`).join('')}</div></div>` : ''}
+    ${standalone ? `<p class="muted language-theory">${homeText('Already know a language? Compare how languages work in', '¿Ya conoces un lenguaje? Compara cómo funcionan en')} <a class="section-link" href="#course-programming-languages">${esc(L(track('programming-languages').title))} →</a></p>` : ''}
+  </section>`;
+}
+
 function viewHome() {
   const live = liveIds(), started = DATA.tracks.find((tr) => tr.id === currentTrack() && trackStats(tr).done) || liveTracks().find((tr) => trackStats(tr).done);
   const s = started ? trackStats(started) : null, next = started ? nextModule(started.id) : null;
@@ -587,8 +612,8 @@ function viewHome() {
   };
   const how = (n, ico) => `<div class="how"><span class="how-ico">${ico}</span><div><b>${t('how' + n)}</b><p>${t('how' + n + 'Text')}</p></div></div>`;
   return `<section class="wrap campus-home">
-    <div class="hero"><div class="studio-stage"><div class="hero-text"><p class="home-eyebrow">${homeText(`${liveTracks().length} courses. Keep discovering.`, `${liveTracks().length} cursos. Sigue descubriendo.`)}</p><h1>${t('studioTitle')} <em>${homeText('your way.', 'a tu manera.')}</em></h1><p class="lead">${homeText('From your first line of code to AI, systems, and game development. Learn at your own pace with examples you can run and challenges you can solve.', 'Desde tu primera línea de código hasta la IA, los sistemas y los videojuegos. Aprende a tu ritmo con ejemplos que puedes ejecutar y retos que puedes resolver.')}</p>
-      <div class="hero-actions">${started && next ? `<a class="btn" href="#m-${next}">${t('continueCourse', esc(L(started.title)))}</a>` : `<a class="btn" href="#course-${first}">${t('startPython')}</a>`}<a class="btn btn-ghost" href="#courses">${t('browse')}</a></div>
+    <div class="hero"><div class="studio-stage"><div class="hero-text"><p class="home-eyebrow">${homeText(`${liveTracks().length} courses. Keep discovering.`, `${liveTracks().length} cursos. Sigue descubriendo.`)}</p><h1>${t('studioTitle')} <em>${homeText('your way.', 'a tu manera.')}</em></h1><p class="lead">${homeText('Start with a coding language. Practice with runnable examples, then explore apps, AI, systems, and game development at your own pace.', 'Empieza con un lenguaje de programación. Practica con ejemplos ejecutables y luego explora apps, IA, sistemas y videojuegos a tu ritmo.')}</p>
+      <div class="hero-actions">${started && next ? `<a class="btn" href="#m-${next}">${t('continueCourse', esc(L(started.title)))}</a>` : `<a class="btn" href="#course-${first}">${t('startPython')}</a>`}<a class="btn btn-ghost" href="#languages">${homeText('Explore languages', 'Explorar lenguajes')}</a><a class="section-link" href="#courses">${t('browse')}</a></div>
       ${started ? '' : `<p class="hero-note">${t('noExperience')}</p>`}
       </div>
       ${sortLab()}</div>
@@ -602,6 +627,7 @@ function viewHome() {
     ${!started ? '' : (() => { const p = buildPlan(); return p.finish ? `<div class="card plan-home"><span class="cicon" style="width:34px;height:34px;font-size:15px">▤</span><div class="info">${t('planHome', fmtDate(p.finish, { month: 'long', day: 'numeric' }), planTitle())}</div><a class="btn btn-ghost btn-sm" href="#plan">${t('editPlan')}</a></div>` : ''; })()}
     ${started ? dailyChallengeCard() : ''}
     ${dueCount() ? `<div class="card plan-home due-home"><span class="cicon" style="width:34px;height:34px;font-size:15px">⏰</span><div class="info">${t('dueChip', dueCount())}</div><button class="btn btn-sm" data-action="go-flash" data-id="${DUE}">${t('reviewCards')}</button></div>` : ''}
+    ${languageSection()}
     ${homeCourseFinder()}
     ${subjectGrid()}
     ${started ? '' : `<div class="section-head"><h2>${t('startFrom')}</h2></div>
@@ -2527,7 +2553,7 @@ function render(keepScroll) {
     : route === 'glossary' ? waitForGlossary() : route === 'projects' || route.startsWith('project-') ? waitForProjects() : waitForLessons(needTracks);
   // A module whose lessons are still downloading shows its header right away (from the small index), so the page paints fast.
   if (loading && route.startsWith('m-') && DATA.modules[route.slice(2)]) loading = moduleSkeleton(route.slice(2), loading);
-  const html = loading || (route === 'home' ? viewHome() : route === 'courses' ? viewCourses() : route === 'practice' ? viewPractice() : route === 'quizzes' ? viewQuizzes() : route === 'flashcards' ? viewFlashcards() : route === 'challenges' ? viewChallenges() : route === 'profile' ? viewProfile() : route === 'playground' ? viewPlayground() : route === 'notes' ? viewNotes() : route === 'glossary' ? viewGlossary() : route === 'roadmap' ? viewRoadmap() : route === 'plan' ? viewPlan()
+  const html = loading || (route === 'home' ? viewHome() : route === 'languages' ? `<section class="wrap">${languageSection(true)}</section>` : route === 'courses' ? viewCourses() : route === 'practice' ? viewPractice() : route === 'quizzes' ? viewQuizzes() : route === 'flashcards' ? viewFlashcards() : route === 'challenges' ? viewChallenges() : route === 'profile' ? viewProfile() : route === 'playground' ? viewPlayground() : route === 'notes' ? viewNotes() : route === 'glossary' ? viewGlossary() : route === 'roadmap' ? viewRoadmap() : route === 'plan' ? viewPlan()
     : route === 'projects' ? viewProjects() : route.startsWith('project-') ? viewProject(route.slice(8)) : route.startsWith('cert-') ? viewCert(route.slice(5)) : route.startsWith('sheet-') ? viewSheet(route.slice(6)) : route.startsWith('course-') ? viewCourse(route.slice(7)) : route.startsWith('m-') ? viewModule(route.slice(2)) : viewMissing());
   renderChrome(route);
   $('#main').innerHTML = html;
@@ -2828,7 +2854,7 @@ $('#search-input').addEventListener('input', (e) => {
   Object.entries(DATA.modules).forEach(([id, m]) => {
     if (L(m.title).toLowerCase().includes(q) || m.topics.some((x) => x.toLowerCase().includes(q))) hits.push({ kind: t('module'), label: L(m.title), href: isLive(id) ? '#m-' + id : '#course-' + m.track, soon: !isLive(id) });
   });
-  [['practice', t('practice')], ['quizzes', t('quizzes')], ['flashcards', t('flashcards')], ['challenges', t('challenges')], ['playground', t('playground')], ['notes', t('notes')], ['glossary', t('glossary')], ['plan', t('studyPlan')], ['roadmap', t('roadmap')]]
+  [['languages', t('languageCourses')], ['practice', t('practice')], ['quizzes', t('quizzes')], ['flashcards', t('flashcards')], ['challenges', t('challenges')], ['playground', t('playground')], ['notes', t('notes')], ['glossary', t('glossary')], ['plan', t('studyPlan')], ['roadmap', t('roadmap')]]
     .forEach(([r, label]) => { if (label && label.toLowerCase().includes(q)) hits.unshift({ kind: t('pageKind'), label, href: '#' + r }); });
   liveTracks().forEach((tr) => { const label = `${t('cheatSheet')} · ${L(tr.title)}`; if (label.toLowerCase().includes(q) || (t('cheatSheet').toLowerCase().includes(q) && q.length > 3)) hits.push({ kind: t('pageKind'), label, href: '#sheet-' + tr.id }); });
   const lx = (en, es) => (state.lang === 'es' ? es || en : en);

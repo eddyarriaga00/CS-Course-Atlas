@@ -1527,3 +1527,19 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 .planned-project h2 { margin-top: 12px; }
 .planned-project p { max-width: 75ch; color: var(--text-2); }
 .planned-prerequisites .course-links { flex-wrap: wrap; }
+
+.language-start { margin: 32px 0; padding: 24px; border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 18px; background: var(--surface); }
+.language-start .section-head { margin-top: 0; }
+.language-start .home-eyebrow { margin-bottom: 8px; }
+.language-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.language-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; min-width: 0; background: var(--bg); }
+.language-card.recommended { border: 2px solid var(--accent); }
+.language-card .course-top { flex-wrap: wrap; gap: 10px; }
+.language-card p { margin: 0; font-size: 13px; color: var(--text-2); }
+.language-card .start-cta { margin-top: auto; font-size: 13px; }
+.language-related, .language-planned { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.language-start .course-links { flex-wrap: wrap; }
+.language-start .chip-link { white-space: normal; }
+.language-theory { margin-top: 24px; }
+@media (max-width: 1100px) { .language-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .language-start { padding: 18px; } .language-grid { grid-template-columns: minmax(0, 1fr); } .language-start .section-head { align-items: flex-start; flex-direction: column; gap: 12px; } }

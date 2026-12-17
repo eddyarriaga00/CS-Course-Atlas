@@ -7,7 +7,7 @@ test('home exposes available courses, search, levels, and recovery from no resul
   const cards = page.locator('#home-course-results .course');
   await expect(cards).toHaveCount(6);
   const total = await page.evaluate(() => liveTracks().length);
-  await expect(page.locator('.home-eyebrow')).toContainText(String(total));
+  await expect(page.locator('.hero .home-eyebrow')).toContainText(String(total));
   if (testInfo.project.name === 'chromium' || testInfo.project.name === 'mobile-chromium') {
     await page.screenshot({ path: `/tmp/atlas-home-${testInfo.project.name}.png`, fullPage: true });
   }

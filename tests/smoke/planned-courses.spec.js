@@ -36,7 +36,7 @@ test('planned catalog, roadmap, and global search expose Rust without changing l
   await expect(page.locator('.planned-card')).toHaveCount(10);
   await expect(page.locator('.planned-card').first()).toContainText('Rust');
   await page.goto('/index.html#home');
-  await expect(page.locator('.home-eyebrow')).toContainText('60 courses');
+  await expect(page.locator('.hero .home-eyebrow')).toContainText('60 courses');
   if (await page.locator('#search-btn').isVisible()) await page.locator('#search-btn').click();
   await page.locator('#search-input').fill('rust');
   await page.locator('#search-results a[href="#course-rust"]').click();
