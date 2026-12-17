@@ -1993,5 +1993,1397 @@
         ]
       }
     ]
+  },
+  {
+    "id": "csharp",
+    "icon": "C#",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "C# & .NET",
+      "es": "C# y .NET"
+    },
+    "blurb": {
+      "en": "Build typed applications and web services with C#, the .NET toolchain, asynchronous programming, and automated tests.",
+      "es": "Crea aplicaciones tipadas y servicios web con C#, las herramientas de .NET, programación asíncrona y pruebas automatizadas."
+    },
+    "prerequisites": [
+      "python",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "An inventory API",
+        "es": "Una API de inventario"
+      },
+      "description": {
+        "en": "Build an inventory service with validated requests, persistent storage, asynchronous endpoints, and unit and integration tests. Document setup, API behavior, and failure cases.",
+        "es": "Crea un servicio de inventario con solicitudes validadas, almacenamiento persistente, endpoints asíncronos y pruebas unitarias y de integración. Documenta la instalación, la API y los casos de error."
+      }
+    },
+    "outline": [
+      {
+        "id": "csharp-01",
+        "title": {
+          "en": "C# and the .NET Toolchain",
+          "es": "C# y las herramientas de .NET"
+        },
+        "topics": [
+          {
+            "en": "Projects and the dotnet CLI",
+            "es": "Proyectos y la CLI dotnet"
+          },
+          {
+            "en": "Types, variables, and control flow",
+            "es": "Tipos, variables y control de flujo"
+          },
+          {
+            "en": "Methods and debugging",
+            "es": "Métodos y depuración"
+          }
+        ]
+      },
+      {
+        "id": "csharp-02",
+        "title": {
+          "en": "Classes, Records, and Interfaces",
+          "es": "Clases, records e interfaces"
+        },
+        "topics": [
+          {
+            "en": "Encapsulation and properties",
+            "es": "Encapsulación y propiedades"
+          },
+          {
+            "en": "Value and reference types",
+            "es": "Tipos de valor y referencia"
+          },
+          {
+            "en": "Interfaces and composition",
+            "es": "Interfaces y composición"
+          }
+        ]
+      },
+      {
+        "id": "csharp-03",
+        "title": {
+          "en": "Collections, Generics, and LINQ",
+          "es": "Colecciones, genéricos y LINQ"
+        },
+        "topics": [
+          {
+            "en": "Lists, dictionaries, and sets",
+            "es": "Listas, diccionarios y conjuntos"
+          },
+          {
+            "en": "Generic constraints",
+            "es": "Restricciones genéricas"
+          },
+          {
+            "en": "Queries, projections, and deferred execution",
+            "es": "Consultas, proyecciones y ejecución diferida"
+          }
+        ]
+      },
+      {
+        "id": "csharp-04",
+        "title": {
+          "en": "Errors and Resource Management",
+          "es": "Errores y gestión de recursos"
+        },
+        "topics": [
+          {
+            "en": "Nullable references and validation",
+            "es": "Referencias anulables y validación"
+          },
+          {
+            "en": "Exceptions and recovery",
+            "es": "Excepciones y recuperación"
+          },
+          {
+            "en": "IDisposable and using",
+            "es": "IDisposable y using"
+          }
+        ]
+      },
+      {
+        "id": "csharp-05",
+        "title": {
+          "en": "Asynchronous Programming",
+          "es": "Programación asíncrona"
+        },
+        "topics": [
+          {
+            "en": "Tasks and async/await",
+            "es": "Tasks y async/await"
+          },
+          {
+            "en": "Cancellation and timeouts",
+            "es": "Cancelación y tiempos de espera"
+          },
+          {
+            "en": "Avoiding shared-state races",
+            "es": "Evitar carreras de estado compartido"
+          }
+        ]
+      },
+      {
+        "id": "csharp-06",
+        "title": {
+          "en": "Files, JSON, and Persistence",
+          "es": "Archivos, JSON y persistencia"
+        },
+        "topics": [
+          {
+            "en": "Streams and serialization",
+            "es": "Streams y serialización"
+          },
+          {
+            "en": "Database access and transactions",
+            "es": "Acceso a bases de datos y transacciones"
+          },
+          {
+            "en": "Configuration and secret handling",
+            "es": "Configuración y gestión de secretos"
+          }
+        ]
+      },
+      {
+        "id": "csharp-07",
+        "title": {
+          "en": "Web APIs and Testing",
+          "es": "APIs web y pruebas"
+        },
+        "topics": [
+          {
+            "en": "Routing and dependency injection",
+            "es": "Rutas e inyección de dependencias"
+          },
+          {
+            "en": "Request validation and error responses",
+            "es": "Validación y respuestas de error"
+          },
+          {
+            "en": "Unit and integration tests",
+            "es": "Pruebas unitarias y de integración"
+          }
+        ]
+      },
+      {
+        "id": "csharp-08",
+        "title": {
+          "en": "Capstone: Inventory API",
+          "es": "Proyecto final: API de inventario"
+        },
+        "topics": [
+          {
+            "en": "Implement inventory operations",
+            "es": "Implementar operaciones de inventario"
+          },
+          {
+            "en": "Persist data and handle conflicts",
+            "es": "Persistir datos y gestionar conflictos"
+          },
+          {
+            "en": "Test and document the service",
+            "es": "Probar y documentar el servicio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "php",
+    "icon": "PHP",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "PHP Programming",
+      "es": "Programación en PHP"
+    },
+    "blurb": {
+      "en": "Learn server-side web programming with PHP, secure database access, sessions, dependency management, and testing.",
+      "es": "Aprende programación web del servidor con PHP, acceso seguro a bases de datos, sesiones, dependencias y pruebas."
+    },
+    "prerequisites": [
+      "web",
+      "sql"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A secure reading-list app",
+        "es": "Una app segura de listas de lectura"
+      },
+      "description": {
+        "en": "Build a reading-list application with accounts, ownership checks, validated forms, and parameterized database queries. Include session protections and tests for unauthorized access.",
+        "es": "Crea una app de listas de lectura con cuentas, comprobaciones de propiedad, formularios validados y consultas parametrizadas. Incluye protección de sesiones y pruebas de acceso no autorizado."
+      }
+    },
+    "outline": [
+      {
+        "id": "php-01",
+        "title": {
+          "en": "PHP Runtime and Syntax",
+          "es": "Entorno y sintaxis de PHP"
+        },
+        "topics": [
+          {
+            "en": "Local setup and request lifecycle",
+            "es": "Instalación y ciclo de las solicitudes"
+          },
+          {
+            "en": "Variables, expressions, and control flow",
+            "es": "Variables, expresiones y control de flujo"
+          },
+          {
+            "en": "Functions and type declarations",
+            "es": "Funciones y declaraciones de tipos"
+          }
+        ]
+      },
+      {
+        "id": "php-02",
+        "title": {
+          "en": "Strings, Arrays, and Data",
+          "es": "Strings, arreglos y datos"
+        },
+        "topics": [
+          {
+            "en": "Associative arrays and iteration",
+            "es": "Arreglos asociativos e iteración"
+          },
+          {
+            "en": "String processing and encoding",
+            "es": "Procesamiento de texto y codificación"
+          },
+          {
+            "en": "JSON and input normalization",
+            "es": "JSON y normalización de entradas"
+          }
+        ]
+      },
+      {
+        "id": "php-03",
+        "title": {
+          "en": "Forms and HTTP",
+          "es": "Formularios y HTTP"
+        },
+        "topics": [
+          {
+            "en": "Request methods and response codes",
+            "es": "Métodos y códigos HTTP"
+          },
+          {
+            "en": "Form validation and output encoding",
+            "es": "Validación y codificación de salida"
+          },
+          {
+            "en": "Redirects and file uploads",
+            "es": "Redirecciones y carga de archivos"
+          }
+        ]
+      },
+      {
+        "id": "php-04",
+        "title": {
+          "en": "Objects and Dependency Management",
+          "es": "Objetos y dependencias"
+        },
+        "topics": [
+          {
+            "en": "Classes, interfaces, and traits",
+            "es": "Clases, interfaces y traits"
+          },
+          {
+            "en": "Namespaces and autoloading",
+            "es": "Namespaces y carga automática"
+          },
+          {
+            "en": "Composer and package boundaries",
+            "es": "Composer y límites de paquetes"
+          }
+        ]
+      },
+      {
+        "id": "php-05",
+        "title": {
+          "en": "Databases with PDO",
+          "es": "Bases de datos con PDO"
+        },
+        "topics": [
+          {
+            "en": "Connections and prepared statements",
+            "es": "Conexiones y sentencias preparadas"
+          },
+          {
+            "en": "Transactions and constraints",
+            "es": "Transacciones y restricciones"
+          },
+          {
+            "en": "Pagination and data access boundaries",
+            "es": "Paginación y límites de acceso a datos"
+          }
+        ]
+      },
+      {
+        "id": "php-06",
+        "title": {
+          "en": "Authentication and Sessions",
+          "es": "Autenticación y sesiones"
+        },
+        "topics": [
+          {
+            "en": "Password hashing and verification",
+            "es": "Hashing y verificación de contraseñas"
+          },
+          {
+            "en": "Session lifecycle and cookie settings",
+            "es": "Sesiones y configuración de cookies"
+          },
+          {
+            "en": "Authorization and CSRF protection",
+            "es": "Autorización y protección CSRF"
+          }
+        ]
+      },
+      {
+        "id": "php-07",
+        "title": {
+          "en": "Testing and Deployment",
+          "es": "Pruebas y despliegue"
+        },
+        "topics": [
+          {
+            "en": "Unit and integration tests",
+            "es": "Pruebas unitarias y de integración"
+          },
+          {
+            "en": "Error logging and configuration",
+            "es": "Registro de errores y configuración"
+          },
+          {
+            "en": "Deployment and dependency updates",
+            "es": "Despliegue y actualización de dependencias"
+          }
+        ]
+      },
+      {
+        "id": "php-08",
+        "title": {
+          "en": "Capstone: Reading Lists",
+          "es": "Proyecto final: listas de lectura"
+        },
+        "topics": [
+          {
+            "en": "Build account-owned reading lists",
+            "es": "Crear listas por cuenta"
+          },
+          {
+            "en": "Validate forms and protect mutations",
+            "es": "Validar formularios y proteger cambios"
+          },
+          {
+            "en": "Test authorization and document setup",
+            "es": "Probar autorización y documentar instalación"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r",
+    "icon": "R",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "R Programming",
+      "es": "Programación en R"
+    },
+    "blurb": {
+      "en": "Explore statistical programming with vectors, data frames, visualization, modeling, and reproducible reports.",
+      "es": "Explora programación estadística con vectores, data frames, visualización, modelos e informes reproducibles."
+    },
+    "prerequisites": [
+      "python",
+      "statistics"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A reproducible data-analysis report",
+        "es": "Un informe de análisis reproducible"
+      },
+      "description": {
+        "en": "Analyze a public dataset with documented cleaning, visualizations, and an appropriately evaluated statistical model. Deliver a rerunnable report with data provenance, assumptions, and limitations.",
+        "es": "Analiza datos públicos con limpieza documentada, visualizaciones y un modelo estadístico evaluado adecuadamente. Entrega un informe reproducible con procedencia, supuestos y limitaciones."
+      }
+    },
+    "outline": [
+      {
+        "id": "r-01",
+        "title": {
+          "en": "R Fundamentals and Tooling",
+          "es": "Fundamentos y herramientas de R"
+        },
+        "topics": [
+          {
+            "en": "Projects and package libraries",
+            "es": "Proyectos y bibliotecas de paquetes"
+          },
+          {
+            "en": "Vectors, types, and indexing",
+            "es": "Vectores, tipos e índices"
+          },
+          {
+            "en": "Missing values and recycling rules",
+            "es": "Valores ausentes y reglas de reciclaje"
+          }
+        ]
+      },
+      {
+        "id": "r-02",
+        "title": {
+          "en": "Functions and Data Structures",
+          "es": "Funciones y estructuras de datos"
+        },
+        "topics": [
+          {
+            "en": "Functions, scope, and environments",
+            "es": "Funciones, alcance y entornos"
+          },
+          {
+            "en": "Lists, matrices, and data frames",
+            "es": "Listas, matrices y data frames"
+          },
+          {
+            "en": "Vectorized operations",
+            "es": "Operaciones vectorizadas"
+          }
+        ]
+      },
+      {
+        "id": "r-03",
+        "title": {
+          "en": "Importing and Cleaning Data",
+          "es": "Importación y limpieza de datos"
+        },
+        "topics": [
+          {
+            "en": "CSV and structured data import",
+            "es": "Importación de CSV y datos estructurados"
+          },
+          {
+            "en": "Types, dates, and categorical factors",
+            "es": "Tipos, fechas y factores"
+          },
+          {
+            "en": "Missing values and validation",
+            "es": "Valores ausentes y validación"
+          }
+        ]
+      },
+      {
+        "id": "r-04",
+        "title": {
+          "en": "Data Transformation",
+          "es": "Transformación de datos"
+        },
+        "topics": [
+          {
+            "en": "Filtering, grouping, and aggregation",
+            "es": "Filtrado, agrupación y agregación"
+          },
+          {
+            "en": "Joins and reshaping",
+            "es": "Joins y cambio de estructura"
+          },
+          {
+            "en": "Transparent transformation pipelines",
+            "es": "Pipelines transparentes de transformación"
+          }
+        ]
+      },
+      {
+        "id": "r-05",
+        "title": {
+          "en": "Visualization",
+          "es": "Visualización"
+        },
+        "topics": [
+          {
+            "en": "Plot composition and scales",
+            "es": "Composición de gráficos y escalas"
+          },
+          {
+            "en": "Distribution and relationship plots",
+            "es": "Distribuciones y relaciones"
+          },
+          {
+            "en": "Accessible labels and honest comparisons",
+            "es": "Etiquetas accesibles y comparaciones honestas"
+          }
+        ]
+      },
+      {
+        "id": "r-06",
+        "title": {
+          "en": "Statistical Models",
+          "es": "Modelos estadísticos"
+        },
+        "topics": [
+          {
+            "en": "Formulas and model fitting",
+            "es": "Fórmulas y ajuste de modelos"
+          },
+          {
+            "en": "Diagnostics and uncertainty",
+            "es": "Diagnóstico e incertidumbre"
+          },
+          {
+            "en": "Evaluation and avoiding leakage",
+            "es": "Evaluación y prevención de filtraciones"
+          }
+        ]
+      },
+      {
+        "id": "r-07",
+        "title": {
+          "en": "Reproducible Workflows",
+          "es": "Flujos reproducibles"
+        },
+        "topics": [
+          {
+            "en": "Reports combining prose and code",
+            "es": "Informes con texto y código"
+          },
+          {
+            "en": "Seeds and dependency records",
+            "es": "Semillas y registro de dependencias"
+          },
+          {
+            "en": "Tests and data provenance",
+            "es": "Pruebas y procedencia de los datos"
+          }
+        ]
+      },
+      {
+        "id": "r-08",
+        "title": {
+          "en": "Capstone: Analysis Report",
+          "es": "Proyecto final: informe de análisis"
+        },
+        "topics": [
+          {
+            "en": "Clean and explore a public dataset",
+            "es": "Limpiar y explorar datos públicos"
+          },
+          {
+            "en": "Fit and evaluate a justified model",
+            "es": "Ajustar y evaluar un modelo justificado"
+          },
+          {
+            "en": "Publish reproducible findings and limitations",
+            "es": "Publicar resultados reproducibles y limitaciones"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruby",
+    "icon": "Rb",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Ruby Programming",
+      "es": "Programación en Ruby"
+    },
+    "blurb": {
+      "en": "Learn expressive scripting and object-oriented design with Ruby, blocks, enumerators, gems, and tests.",
+      "es": "Aprende scripting expresivo y diseño orientado a objetos con Ruby, bloques, enumeradores, gems y pruebas."
+    },
+    "prerequisites": [
+      "python",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A command-line expense tracker",
+        "es": "Un registro de gastos por línea de comandos"
+      },
+      "description": {
+        "en": "Build a CLI that imports transactions, validates and categorizes entries, persists records, and generates summaries. Include tests for malformed files, duplicates, and currency rounding.",
+        "es": "Crea una CLI que importe transacciones, valide y clasifique entradas, guarde registros y genere resúmenes. Incluye pruebas de archivos inválidos, duplicados y redondeo monetario."
+      }
+    },
+    "outline": [
+      {
+        "id": "ruby-01",
+        "title": {
+          "en": "Ruby Fundamentals",
+          "es": "Fundamentos de Ruby"
+        },
+        "topics": [
+          {
+            "en": "Runtime, scripts, and interactive use",
+            "es": "Entorno, scripts y uso interactivo"
+          },
+          {
+            "en": "Objects, variables, and control flow",
+            "es": "Objetos, variables y control de flujo"
+          },
+          {
+            "en": "Methods and argument forms",
+            "es": "Métodos y formas de argumentos"
+          }
+        ]
+      },
+      {
+        "id": "ruby-02",
+        "title": {
+          "en": "Collections and Blocks",
+          "es": "Colecciones y bloques"
+        },
+        "topics": [
+          {
+            "en": "Arrays, hashes, and symbols",
+            "es": "Arreglos, hashes y símbolos"
+          },
+          {
+            "en": "Blocks and Enumerable",
+            "es": "Bloques y Enumerable"
+          },
+          {
+            "en": "Enumerators and lazy pipelines",
+            "es": "Enumeradores y pipelines diferidos"
+          }
+        ]
+      },
+      {
+        "id": "ruby-03",
+        "title": {
+          "en": "Object-Oriented Design",
+          "es": "Diseño orientado a objetos"
+        },
+        "topics": [
+          {
+            "en": "Classes and encapsulation",
+            "es": "Clases y encapsulación"
+          },
+          {
+            "en": "Modules and mixins",
+            "es": "Módulos y mixins"
+          },
+          {
+            "en": "Composition and duck typing",
+            "es": "Composición y duck typing"
+          }
+        ]
+      },
+      {
+        "id": "ruby-04",
+        "title": {
+          "en": "Text and File Processing",
+          "es": "Texto y archivos"
+        },
+        "topics": [
+          {
+            "en": "Strings and regular expressions",
+            "es": "Strings y expresiones regulares"
+          },
+          {
+            "en": "CSV and JSON",
+            "es": "CSV y JSON"
+          },
+          {
+            "en": "Files, paths, and encodings",
+            "es": "Archivos, rutas y codificaciones"
+          }
+        ]
+      },
+      {
+        "id": "ruby-05",
+        "title": {
+          "en": "Errors and Resource Safety",
+          "es": "Errores y seguridad de recursos"
+        },
+        "topics": [
+          {
+            "en": "Exceptions and ensure",
+            "es": "Excepciones y ensure"
+          },
+          {
+            "en": "Validation and domain errors",
+            "es": "Validación y errores del dominio"
+          },
+          {
+            "en": "Resource cleanup and safe external commands",
+            "es": "Limpieza de recursos y comandos seguros"
+          }
+        ]
+      },
+      {
+        "id": "ruby-06",
+        "title": {
+          "en": "Gems and Project Structure",
+          "es": "Gems y estructura de proyectos"
+        },
+        "topics": [
+          {
+            "en": "Bundler and dependency versions",
+            "es": "Bundler y versiones de dependencias"
+          },
+          {
+            "en": "Library and executable organization",
+            "es": "Organización de bibliotecas y ejecutables"
+          },
+          {
+            "en": "Configuration and documentation",
+            "es": "Configuración y documentación"
+          }
+        ]
+      },
+      {
+        "id": "ruby-07",
+        "title": {
+          "en": "Testing and Refactoring",
+          "es": "Pruebas y refactorización"
+        },
+        "topics": [
+          {
+            "en": "Unit tests and fixtures",
+            "es": "Pruebas unitarias y fixtures"
+          },
+          {
+            "en": "Integration tests for CLI behavior",
+            "es": "Pruebas de integración de la CLI"
+          },
+          {
+            "en": "Refactoring with behavioral guarantees",
+            "es": "Refactorización preservando comportamiento"
+          }
+        ]
+      },
+      {
+        "id": "ruby-08",
+        "title": {
+          "en": "Capstone: Expense Tracker",
+          "es": "Proyecto final: registro de gastos"
+        },
+        "topics": [
+          {
+            "en": "Import and validate transactions",
+            "es": "Importar y validar transacciones"
+          },
+          {
+            "en": "Persist entries and produce summaries",
+            "es": "Guardar entradas y producir resúmenes"
+          },
+          {
+            "en": "Test duplicates and rounding rules",
+            "es": "Probar duplicados y redondeo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dart",
+    "icon": "Da",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Dart Programming",
+      "es": "Programación en Dart"
+    },
+    "blurb": {
+      "en": "Build a foundation in Dart types, null safety, collections, asynchronous code, and reusable packages.",
+      "es": "Construye una base de tipos, seguridad ante nulos, colecciones, código asíncrono y paquetes reutilizables en Dart."
+    },
+    "prerequisites": [
+      "python",
+      "git"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A typed task-management library and CLI",
+        "es": "Una biblioteca tipada de tareas y su CLI"
+      },
+      "description": {
+        "en": "Create a task-management package and CLI with validated models, JSON persistence, asynchronous I/O, and tests. Keep business logic separate so a future Flutter interface can reuse it.",
+        "es": "Crea un paquete y una CLI de tareas con modelos validados, persistencia JSON, E/S asíncrona y pruebas. Separa la lógica para reutilizarla en una futura interfaz Flutter."
+      }
+    },
+    "outline": [
+      {
+        "id": "dart-01",
+        "title": {
+          "en": "Dart Tooling and Basics",
+          "es": "Herramientas y fundamentos de Dart"
+        },
+        "topics": [
+          {
+            "en": "SDK, packages, and analysis",
+            "es": "SDK, paquetes y análisis"
+          },
+          {
+            "en": "Variables, types, and control flow",
+            "es": "Variables, tipos y control de flujo"
+          },
+          {
+            "en": "Functions and named parameters",
+            "es": "Funciones y parámetros nombrados"
+          }
+        ]
+      },
+      {
+        "id": "dart-02",
+        "title": {
+          "en": "Null Safety and Collections",
+          "es": "Seguridad ante nulos y colecciones"
+        },
+        "topics": [
+          {
+            "en": "Nullable types and promotion",
+            "es": "Tipos anulables y promoción"
+          },
+          {
+            "en": "Lists, sets, and maps",
+            "es": "Listas, conjuntos y mapas"
+          },
+          {
+            "en": "Collection control flow and spreads",
+            "es": "Control de flujo y spreads en colecciones"
+          }
+        ]
+      },
+      {
+        "id": "dart-03",
+        "title": {
+          "en": "Classes and Reusable Models",
+          "es": "Clases y modelos reutilizables"
+        },
+        "topics": [
+          {
+            "en": "Constructors and immutable models",
+            "es": "Constructores y modelos inmutables"
+          },
+          {
+            "en": "Interfaces and mixins",
+            "es": "Interfaces y mixins"
+          },
+          {
+            "en": "Equality and object contracts",
+            "es": "Igualdad y contratos de objetos"
+          }
+        ]
+      },
+      {
+        "id": "dart-04",
+        "title": {
+          "en": "Generics, Records, and Patterns",
+          "es": "Genéricos, records y patrones"
+        },
+        "topics": [
+          {
+            "en": "Generic types and bounds",
+            "es": "Tipos genéricos y límites"
+          },
+          {
+            "en": "Records and destructuring",
+            "es": "Records y desestructuración"
+          },
+          {
+            "en": "Sealed models and exhaustive matching",
+            "es": "Modelos sealed y patrones exhaustivos"
+          }
+        ]
+      },
+      {
+        "id": "dart-05",
+        "title": {
+          "en": "Asynchronous Programming",
+          "es": "Programación asíncrona"
+        },
+        "topics": [
+          {
+            "en": "Futures and async/await",
+            "es": "Futures y async/await"
+          },
+          {
+            "en": "Streams and subscriptions",
+            "es": "Streams y suscripciones"
+          },
+          {
+            "en": "Timeouts, errors, and cancellation design",
+            "es": "Tiempos de espera, errores y cancelación"
+          }
+        ]
+      },
+      {
+        "id": "dart-06",
+        "title": {
+          "en": "I/O and Isolates",
+          "es": "E/S e isolates"
+        },
+        "topics": [
+          {
+            "en": "Files, HTTP, and JSON",
+            "es": "Archivos, HTTP y JSON"
+          },
+          {
+            "en": "Isolate message passing",
+            "es": "Mensajes entre isolates"
+          },
+          {
+            "en": "Keeping application logic platform-independent",
+            "es": "Lógica independiente de la plataforma"
+          }
+        ]
+      },
+      {
+        "id": "dart-07",
+        "title": {
+          "en": "Testing and Package Design",
+          "es": "Pruebas y diseño de paquetes"
+        },
+        "topics": [
+          {
+            "en": "Unit and asynchronous tests",
+            "es": "Pruebas unitarias y asíncronas"
+          },
+          {
+            "en": "Public APIs and dependency boundaries",
+            "es": "APIs públicas y límites de dependencias"
+          },
+          {
+            "en": "Formatting, linting, and documentation",
+            "es": "Formato, linting y documentación"
+          }
+        ]
+      },
+      {
+        "id": "dart-08",
+        "title": {
+          "en": "Capstone: Task Package and CLI",
+          "es": "Proyecto final: paquete de tareas y CLI"
+        },
+        "topics": [
+          {
+            "en": "Model and validate task workflows",
+            "es": "Modelar y validar tareas"
+          },
+          {
+            "en": "Persist JSON with asynchronous I/O",
+            "es": "Persistir JSON con E/S asíncrona"
+          },
+          {
+            "en": "Test the reusable core and command interface",
+            "es": "Probar el núcleo reutilizable y la CLI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lua",
+    "icon": "Lua",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Lua Programming",
+      "es": "Programación en Lua"
+    },
+    "blurb": {
+      "en": "Learn lightweight scripting with tables, closures, metatables, coroutines, and clean host-application boundaries.",
+      "es": "Aprende scripting ligero con tablas, closures, metatablas, coroutines y límites claros con la aplicación anfitriona."
+    },
+    "prerequisites": [
+      "python"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A scripted adventure engine",
+        "es": "Un motor de aventuras con scripts"
+      },
+      "description": {
+        "en": "Build a small text-adventure engine with table-driven scenes, inventory rules, coroutine-based dialogue, and saved state. Document the scripting API and test invalid commands and broken scene references.",
+        "es": "Crea un motor de aventuras de texto con escenas basadas en tablas, inventario, diálogos con coroutines y estado guardado. Documenta la API de scripts y prueba comandos inválidos y referencias rotas."
+      }
+    },
+    "outline": [
+      {
+        "id": "lua-01",
+        "title": {
+          "en": "Lua Fundamentals",
+          "es": "Fundamentos de Lua"
+        },
+        "topics": [
+          {
+            "en": "Interpreter and scripts",
+            "es": "Intérprete y scripts"
+          },
+          {
+            "en": "Values, scope, and control flow",
+            "es": "Valores, alcance y control de flujo"
+          },
+          {
+            "en": "Functions and multiple return values",
+            "es": "Funciones y múltiples retornos"
+          }
+        ]
+      },
+      {
+        "id": "lua-02",
+        "title": {
+          "en": "Tables and Data Modeling",
+          "es": "Tablas y modelado de datos"
+        },
+        "topics": [
+          {
+            "en": "Sequence and map conventions",
+            "es": "Convenciones de secuencias y mapas"
+          },
+          {
+            "en": "Nested tables and iteration",
+            "es": "Tablas anidadas e iteración"
+          },
+          {
+            "en": "Modeling scenes and inventories",
+            "es": "Modelado de escenas e inventarios"
+          }
+        ]
+      },
+      {
+        "id": "lua-03",
+        "title": {
+          "en": "Functions and Closures",
+          "es": "Funciones y closures"
+        },
+        "topics": [
+          {
+            "en": "First-class functions",
+            "es": "Funciones de primera clase"
+          },
+          {
+            "en": "Lexical scope and captured state",
+            "es": "Alcance léxico y estado capturado"
+          },
+          {
+            "en": "Callbacks and iterators",
+            "es": "Callbacks e iteradores"
+          }
+        ]
+      },
+      {
+        "id": "lua-04",
+        "title": {
+          "en": "Modules, Files, and Errors",
+          "es": "Módulos, archivos y errores"
+        },
+        "topics": [
+          {
+            "en": "Modules and package loading",
+            "es": "Módulos y carga de paquetes"
+          },
+          {
+            "en": "File I/O and serialization choices",
+            "es": "E/S y opciones de serialización"
+          },
+          {
+            "en": "Protected calls and error handling",
+            "es": "Llamadas protegidas y manejo de errores"
+          }
+        ]
+      },
+      {
+        "id": "lua-05",
+        "title": {
+          "en": "Metatables and Object Patterns",
+          "es": "Metatablas y patrones de objetos"
+        },
+        "topics": [
+          {
+            "en": "Metamethods and lookup rules",
+            "es": "Metamétodos y reglas de búsqueda"
+          },
+          {
+            "en": "Prototype-style object composition",
+            "es": "Composición de objetos por prototipos"
+          },
+          {
+            "en": "Avoiding surprising operator behavior",
+            "es": "Evitar operadores sorprendentes"
+          }
+        ]
+      },
+      {
+        "id": "lua-06",
+        "title": {
+          "en": "Coroutines and Cooperative Work",
+          "es": "Coroutines y trabajo cooperativo"
+        },
+        "topics": [
+          {
+            "en": "Yield and resume",
+            "es": "Yield y resume"
+          },
+          {
+            "en": "Dialogue and event sequencing",
+            "es": "Secuencias de diálogo y eventos"
+          },
+          {
+            "en": "Cooperative scheduling and failure handling",
+            "es": "Planificación cooperativa y manejo de fallos"
+          }
+        ]
+      },
+      {
+        "id": "lua-07",
+        "title": {
+          "en": "Host Integration and Testing",
+          "es": "Integración con anfitriones y pruebas"
+        },
+        "topics": [
+          {
+            "en": "Host APIs and capability boundaries",
+            "es": "APIs anfitrionas y límites de capacidades"
+          },
+          {
+            "en": "Testing script behavior",
+            "es": "Pruebas del comportamiento de scripts"
+          },
+          {
+            "en": "Profiling and allocation awareness",
+            "es": "Perfilado y asignación de memoria"
+          }
+        ]
+      },
+      {
+        "id": "lua-08",
+        "title": {
+          "en": "Capstone: Adventure Engine",
+          "es": "Proyecto final: motor de aventuras"
+        },
+        "topics": [
+          {
+            "en": "Build table-driven scenes and inventory",
+            "es": "Crear escenas e inventario con tablas"
+          },
+          {
+            "en": "Sequence dialogue with coroutines",
+            "es": "Secuenciar diálogos con coroutines"
+          },
+          {
+            "en": "Save progress and test broken references",
+            "es": "Guardar progreso y probar referencias rotas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haskell",
+    "icon": "Hs",
+    "category": "languages",
+    "status": "planned",
+    "level": "intermediate",
+    "title": {
+      "en": "Haskell Programming",
+      "es": "Programación en Haskell"
+    },
+    "blurb": {
+      "en": "Explore functional programming through pure functions, algebraic data types, laziness, type classes, and explicit effects.",
+      "es": "Explora programación funcional mediante funciones puras, tipos algebraicos, evaluación diferida, clases de tipos y efectos explícitos."
+    },
+    "prerequisites": [
+      "python",
+      "discrete"
+    ],
+    "finalProject": {
+      "title": {
+        "en": "A typed expression interpreter",
+        "es": "Un intérprete de expresiones tipado"
+      },
+      "description": {
+        "en": "Build an interpreter with an algebraic syntax tree, explicit parse and evaluation errors, and a small command-line interface. Add example-based and property-based tests for evaluation and simplification.",
+        "es": "Crea un intérprete con árbol sintáctico algebraico, errores explícitos de parsing y evaluación y una CLI pequeña. Añade pruebas por ejemplos y propiedades para evaluar y simplificar expresiones."
+      }
+    },
+    "outline": [
+      {
+        "id": "haskell-01",
+        "title": {
+          "en": "Haskell Tools and Pure Functions",
+          "es": "Herramientas y funciones puras"
+        },
+        "topics": [
+          {
+            "en": "Projects and interactive evaluation",
+            "es": "Proyectos y evaluación interactiva"
+          },
+          {
+            "en": "Function definitions and type signatures",
+            "es": "Funciones y firmas de tipos"
+          },
+          {
+            "en": "Expressions, scope, and immutability",
+            "es": "Expresiones, alcance e inmutabilidad"
+          }
+        ]
+      },
+      {
+        "id": "haskell-02",
+        "title": {
+          "en": "Lists, Recursion, and Higher-Order Functions",
+          "es": "Listas, recursión y funciones de orden superior"
+        },
+        "topics": [
+          {
+            "en": "Pattern matching and recursion",
+            "es": "Patrones y recursión"
+          },
+          {
+            "en": "Map, filter, and folds",
+            "es": "Map, filter y folds"
+          },
+          {
+            "en": "Function composition and partial application",
+            "es": "Composición y aplicación parcial"
+          }
+        ]
+      },
+      {
+        "id": "haskell-03",
+        "title": {
+          "en": "Algebraic Data Types",
+          "es": "Tipos de datos algebraicos"
+        },
+        "topics": [
+          {
+            "en": "Sum and product types",
+            "es": "Tipos suma y producto"
+          },
+          {
+            "en": "Recursive data structures",
+            "es": "Estructuras de datos recursivas"
+          },
+          {
+            "en": "Maybe and Either for explicit failures",
+            "es": "Maybe y Either para fallos explícitos"
+          }
+        ]
+      },
+      {
+        "id": "haskell-04",
+        "title": {
+          "en": "Type Classes and Polymorphism",
+          "es": "Clases de tipos y polimorfismo"
+        },
+        "topics": [
+          {
+            "en": "Parametric polymorphism",
+            "es": "Polimorfismo paramétrico"
+          },
+          {
+            "en": "Type-class instances and constraints",
+            "es": "Instancias y restricciones de clases de tipos"
+          },
+          {
+            "en": "Laws and principled abstractions",
+            "es": "Leyes y abstracciones fundamentadas"
+          }
+        ]
+      },
+      {
+        "id": "haskell-05",
+        "title": {
+          "en": "Laziness and Evaluation",
+          "es": "Evaluación diferida"
+        },
+        "topics": [
+          {
+            "en": "Demand-driven computation",
+            "es": "Cómputo según demanda"
+          },
+          {
+            "en": "Infinite structures and termination",
+            "es": "Estructuras infinitas y terminación"
+          },
+          {
+            "en": "Strictness and space usage",
+            "es": "Estrictez y uso de memoria"
+          }
+        ]
+      },
+      {
+        "id": "haskell-06",
+        "title": {
+          "en": "Effects and I/O",
+          "es": "Efectos y E/S"
+        },
+        "topics": [
+          {
+            "en": "Separating pure logic from I/O",
+            "es": "Separar lógica pura y E/S"
+          },
+          {
+            "en": "Functor, Applicative, and Monad",
+            "es": "Functor, Applicative y Monad"
+          },
+          {
+            "en": "Sequencing effects and handling errors",
+            "es": "Secuenciar efectos y gestionar errores"
+          }
+        ]
+      },
+      {
+        "id": "haskell-07",
+        "title": {
+          "en": "Parsing and Property Tests",
+          "es": "Parsing y pruebas de propiedades"
+        },
+        "topics": [
+          {
+            "en": "Composable parsers and syntax trees",
+            "es": "Parsers componibles y árboles sintácticos"
+          },
+          {
+            "en": "Example-based and generated tests",
+            "es": "Pruebas por ejemplos y generación"
+          },
+          {
+            "en": "Counterexamples and shrinking",
+            "es": "Contraejemplos y reducción"
+          }
+        ]
+      },
+      {
+        "id": "haskell-08",
+        "title": {
+          "en": "Capstone: Expression Interpreter",
+          "es": "Proyecto final: intérprete de expresiones"
+        },
+        "topics": [
+          {
+            "en": "Parse a small expression language",
+            "es": "Parsear un lenguaje de expresiones"
+          },
+          {
+            "en": "Evaluate with explicit error types",
+            "es": "Evaluar con tipos de error explícitos"
+          },
+          {
+            "en": "Test simplification laws and CLI behavior",
+            "es": "Probar leyes de simplificación y la CLI"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -12,7 +12,7 @@ test('language learning is the first homepage course section and has a dedicated
   await expect(page).toHaveURL(/#languages$/);
   await expect(page.locator('#main h1')).toBeVisible();
   await expect(page.locator('.language-related a')).toHaveCount(5);
-  await expect(page.locator('.language-planned a')).toHaveCount(5);
+  await expect(page.locator('.language-planned a')).toHaveCount(12);
   await page.locator('.language-planned a[href="#course-rust"]').click();
   await expect(page.locator('.notice .pill.soon')).toHaveText('Planned');
   await expect(page.locator('.notice')).toContainText('Next course to build');

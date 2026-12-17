@@ -252,6 +252,6 @@ Install browsers with `npx playwright install chromium firefox webkit`, then run
 
 ### Planned course catalog
 
-The next ten courses are defined in `data/planned-courses.json`: Rust, Go, TypeScript, React, Swift/iOS, Kotlin/Android, Data Engineering, Web Application Security, Software Testing, and Site Reliability Engineering. Each has recommended prerequisite links, eight bilingual module outlines, and a final project brief. Rust is first in the development queue. Planned outlines do not create available lessons, exercises, or completion credit.
+The next seventeen courses are defined in `data/planned-courses.json`: Rust, Go, TypeScript, React, Swift/iOS, Kotlin/Android, Data Engineering, Web Application Security, Software Testing, Site Reliability Engineering, C#/.NET, PHP, R, Ruby, Dart, Lua, and Haskell. Each has recommended prerequisite links, eight bilingual module outlines, and a final project brief. Rust is first in the development queue. Planned outlines do not create available lessons, exercises, or completion credit.
 
-`npm run build:data` validates and publishes these plans into the catalog index. Keep prerequisite IDs valid and assign each plan to an existing subject category. Browser tests cover all ten pages in both languages, catalog filtering, roadmap visibility, and search.
+`npm run build:data` validates and publishes these plans into the catalog index. Keep prerequisite IDs valid and assign each plan to an existing subject category. Browser tests cover all planned course pages in both languages, catalog filtering, roadmap visibility, and search.

@@ -583,7 +583,7 @@ const CORE_LANGUAGE_COURSES = [
   ['c', 'C', 'Understand pointers, memory, and how programs work close to the machine.', 'Comprende los punteros, la memoria y los programas cercanos a la máquina.'],
   ['cpp', 'C++', 'Build on the fundamentals with resource management, templates, and the STL.', 'Amplía los fundamentos con gestión de recursos, plantillas y la STL.']
 ];
-const PLANNED_LANGUAGE_IDS = ['rust', 'go', 'typescript', 'swift-ios', 'kotlin-android'];
+const PLANNED_LANGUAGE_IDS = ['rust', 'go', 'typescript', 'swift-ios', 'kotlin-android', 'csharp', 'php', 'r', 'ruby', 'dart', 'lua', 'haskell'];
 function languageSection(standalone = false) {
   const newlyAvailable = PLANNED_LANGUAGE_IDS.map(track).filter(tr => tr?.status === 'available').map(tr => [tr.id, L(tr.title), tr.blurb.en, tr.blurb.es]);
   const core = CORE_LANGUAGE_COURSES.concat(newlyAvailable).filter(([id]) => track(id)?.status === 'available');
