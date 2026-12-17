@@ -541,6 +541,39 @@ function subjectGrid() {
     <div class="subject-grid">${cats.map((c) => { const live = c.list.filter((id) => track(id)?.status === 'available').length;
       return `<button class="subject-tile" data-action="go-subject" data-v="${c.id}"><span class="subject-ico" aria-hidden="true">${esc(c.icon)}</span><b>${esc(L(c.title))}</b><span class="subject-n">${t('nCourses', c.list.length)}${live ? ' · ' + t('nLive', live) : ''}</span></button>`; }).join('')}</div>`;
 }
+const homeText = (en, es) => state.lang === 'es' ? es : en;
+const HOME_FEATURED = ['python', 'web', 'data-analysis', 'machine-learning', 'systems-programming', 'game-dev'];
+function homeCourseMatches() {
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const words = normalize((state.homeQuery || '').trim()).split(/\s+/).filter(Boolean);
+  return liveTracks().filter(tr => {
+    if (state.homeLevel && state.homeLevel !== 'all' && tr.level !== state.homeLevel) return false;
+    const text = normalize([tr.title.en, tr.title.es, tr.blurb.en, tr.blurb.es,
+      ...trackIds(tr.id).map(id => moduleTitle(id))].join(' '));
+    return words.every(word => text.includes(word));
+  });
+}
+function homeCourseResults() {
+  const matches = homeCourseMatches();
+  const filtered = (state.homeQuery || '').trim() || (state.homeLevel && state.homeLevel !== 'all');
+  const shown = filtered || state.homeShowAll ? matches : HOME_FEATURED.map(id => matches.find(tr => tr.id === id)).filter(Boolean);
+  return `<p class="muted home-result-count" role="status">${homeText(`Showing ${shown.length} of ${matches.length} available courses`, `Mostrando ${shown.length} de ${matches.length} cursos disponibles`)}</p>
+    ${shown.length ? `<div class="courses home-course-grid">${shown.map(tr => courseCard(tr)).join('')}</div>` : `<div class="card home-empty"><h3>${homeText('No courses match yet', 'No hay cursos que coincidan')}</h3><p>${homeText('Try a broader topic, such as Python, data, or games, or choose another level.', 'Prueba un tema más general, como Python, datos o juegos, o elige otro nivel.')}</p></div>`}
+    ${!filtered && !state.homeShowAll && shown.length < matches.length ? `<button class="btn btn-ghost home-show-all" data-action="home-show-all">${homeText(`Show all ${matches.length} courses`, `Mostrar los ${matches.length} cursos`)}</button>` : ''}`;
+}
+function homeCourseFinder() {
+  return `<section class="home-finder" aria-labelledby="home-find-title"><div class="section-head"><h2 id="home-find-title">${homeText('Find your next course', 'Encuentra tu próximo curso')}</h2><a class="section-link" href="#courses">${t('allCourses')} →</a></div>
+    <p class="section-lead muted">${homeText('Learn a first language, build something useful, or go deeper into computer science. Every course below is ready to study.', 'Aprende tu primer lenguaje, crea algo útil o profundiza en informática. Todos estos cursos están listos para estudiar.')}</p>
+    <div class="home-filters"><label class="home-search-label" for="home-course-search">${homeText('Search courses and topics', 'Buscar cursos y temas')}<input id="home-course-search" type="search" autocomplete="off" value="${esc(state.homeQuery || '')}" placeholder="${homeText('Try Python, networks, machine learning…', 'Prueba Python, redes, aprendizaje automático…')}"></label>
+    <label for="home-course-level">${homeText('Experience level', 'Nivel de experiencia')}<select id="home-course-level" class="select">${['all', 'beginner', 'intermediate', 'advanced'].map(level => `<option value="${level}" ${level === (state.homeLevel || 'all') ? 'selected' : ''}>${level === 'all' ? homeText('All levels', 'Todos los niveles') : t('difficulty')[level]}</option>`).join('')}</select></label>
+    <button class="btn btn-ghost" data-action="home-search-reset">${homeText('Clear filters', 'Borrar filtros')}</button></div>
+    <div id="home-course-results">${homeCourseResults()}</div></section>`;
+}
+function refreshHomeCourses() {
+  const results = $('#home-course-results');
+  if (results) results.innerHTML = homeCourseResults();
+}
+
 function viewHome() {
   const live = liveIds(), started = DATA.tracks.find((tr) => tr.id === currentTrack() && trackStats(tr).done) || liveTracks().find((tr) => trackStats(tr).done);
   const s = started ? trackStats(started) : null, next = started ? nextModule(started.id) : null;
@@ -554,7 +587,7 @@ function viewHome() {
   };
   const how = (n, ico) => `<div class="how"><span class="how-ico">${ico}</span><div><b>${t('how' + n)}</b><p>${t('how' + n + 'Text')}</p></div></div>`;
   return `<section class="wrap campus-home">
-    <div class="hero"><div class="studio-stage"><div class="hero-text"><h1>${t('studioTitle')} <em>${t('studioEm')}</em></h1><p class="lead">${t('heroLead')}</p>
+    <div class="hero"><div class="studio-stage"><div class="hero-text"><p class="home-eyebrow">${homeText(`${liveTracks().length} courses. Keep discovering.`, `${liveTracks().length} cursos. Sigue descubriendo.`)}</p><h1>${t('studioTitle')} <em>${homeText('your way.', 'a tu manera.')}</em></h1><p class="lead">${homeText('From your first line of code to AI, systems, and game development. Learn at your own pace with examples you can run and challenges you can solve.', 'Desde tu primera línea de código hasta la IA, los sistemas y los videojuegos. Aprende a tu ritmo con ejemplos que puedes ejecutar y retos que puedes resolver.')}</p>
       <div class="hero-actions">${started && next ? `<a class="btn" href="#m-${next}">${t('continueCourse', esc(L(started.title)))}</a>` : `<a class="btn" href="#course-${first}">${t('startPython')}</a>`}<a class="btn btn-ghost" href="#courses">${t('browse')}</a></div>
       ${started ? '' : `<p class="hero-note">${t('noExperience')}</p>`}
       </div>
@@ -569,12 +602,13 @@ function viewHome() {
     ${!started ? '' : (() => { const p = buildPlan(); return p.finish ? `<div class="card plan-home"><span class="cicon" style="width:34px;height:34px;font-size:15px">▤</span><div class="info">${t('planHome', fmtDate(p.finish, { month: 'long', day: 'numeric' }), planTitle())}</div><a class="btn btn-ghost btn-sm" href="#plan">${t('editPlan')}</a></div>` : ''; })()}
     ${started ? dailyChallengeCard() : ''}
     ${dueCount() ? `<div class="card plan-home due-home"><span class="cicon" style="width:34px;height:34px;font-size:15px">⏰</span><div class="info">${t('dueChip', dueCount())}</div><button class="btn btn-sm" data-action="go-flash" data-id="${DUE}">${t('reviewCards')}</button></div>` : ''}
+    ${homeCourseFinder()}
+    ${subjectGrid()}
     ${started ? '' : `<div class="section-head"><h2>${t('startFrom')}</h2></div>
     <div class="start-grid">${startCard(1, '#course-python')}${startCard(2, '#course-cli')}${startCard(3, '#course-java')}</div>`}
     <div class="section-head"><h2>${t('pathTitle')}</h2></div>
     <p class="muted section-lead">${t('pathLead')}</p>
     ${pathStepper()}
-    ${subjectGrid()}
     <div class="section-head"><h2>${t('howTitle')}</h2></div>
     <div class="how-grid">${how(1, '¶')}${how(2, '▶')}${how(3, '✓')}${how(4, '◉')}</div>
     </section>`;
@@ -2531,6 +2565,8 @@ document.addEventListener('click', (e) => {
     store.set('readerFocus',on); el.setAttribute('aria-pressed',String(on)); el.textContent=t(on?'readerExit':'readerFocus'); return;
   }
   if (a === 'reload') { location.reload(); return; }
+  if (a === 'home-show-all') { state.homeShowAll = true; refreshHomeCourses(); $('#home-course-results .course')?.focus(); return; }
+  if (a === 'home-search-reset') { state.homeQuery = ''; state.homeLevel = 'all'; state.homeShowAll = false; $('#home-course-search').value = ''; $('#home-course-level').value = 'all'; refreshHomeCourses(); $('#home-course-search').focus(); return; }
   if (a === 'cat-filter') { const k = el.dataset.k; if (k === 'clear') { state.catStatus = 'all'; state.catLevel = 'all'; } else state[k === 'status' ? 'catStatus' : 'catLevel'] = el.dataset.v; render(true); const again = document.querySelector(`[data-action="cat-filter"][data-k="${k}"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
   if (a === 'go-subject') { state.pendingCat = el.dataset.v; location.hash = '#courses'; return; }
   if (a === 'home-cat') { state.homeCat = el.dataset.v; render(true); const head = document.querySelector('#catalog'); if (el.classList.contains('cat-more') && head) head.scrollIntoView({ block: 'start' }); const again = document.querySelector(`[data-action="home-cat"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
@@ -2633,6 +2669,7 @@ document.addEventListener('click', (e) => {
 });
 function selectCode() { const r = document.createRange(); r.selectNodeContents($('#code-block')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'home-course-search') { state.homeQuery = e.target.value; state.homeShowAll = false; refreshHomeCourses(); return; }
   if (e.target.id === 'viz-range') { vizGo(+e.target.value); $('#viz-range').focus(); return; }
   if (e.target.id === 'cert-name') { store.set('certName', e.target.value.trim()); $('#cert-name-out').innerHTML = esc(e.target.value.trim()) || '&nbsp;'; return; }
   if (e.target.dataset?.scratch) { const pads = store.get('paperScratch', {}); pads[e.target.dataset.scratch] = e.target.value; store.set('paperScratch', pads); return; }
@@ -2645,6 +2682,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'pg-code' && state.pg) state.pg.code = e.target.value;
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'home-course-level') { state.homeLevel = e.target.value; state.homeShowAll = false; refreshHomeCourses(); return; }
   if (e.target.id === 'quiz-module') { state.quizModule = e.target.value; state.quiz = null; state.mixQuiz = null; render(true); }
   if (e.target.id === 'flash-module') { state.flashModule = e.target.value; state.flash = null; state.mixDeck = null; render(true); }
   if (e.target.id === 'note-module') { state.noteModule = e.target.value; render(true); }

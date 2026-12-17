@@ -27,7 +27,7 @@ module.exports = defineConfig({
             ['webkit', 'Desktop Safari'],
             ['mobile-chromium', 'Pixel 7'],
             ['mobile-webkit', 'iPhone 13']
-        ].map(([name, device]) => ({ name, testMatch: /runner-controls\.spec\.js/, use: { ...devices[device] } })),
+        ].map(([name, device]) => ({ name, testMatch: /(?:runner-controls|home-discovery)\.spec\.js/, use: { ...devices[device] } })),
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] }
