@@ -2,7 +2,8 @@
  *
  * - Pages: network first, falling back to the cached app shell (index.html).
  * - The course index (data/atlas-data.json): network first, so new content shows at once.
- * - Versioned files (?v=… or a content hash) and CDN libraries (Pyodide, sql.js, highlight.js):
+ * - Local scripts and styles: network first, with cached copies available offline.
+ * - Other versioned files and CDN libraries (Pyodide, sql.js, highlight.js):
  *   cache first, since a given URL never changes. When a file gets a new version, older
  *   copies of the same path are dropped so the cache does not grow forever.
  * - The account API (/api/) is never cached.
@@ -63,6 +64,7 @@ self.addEventListener('fetch', (event) => {
         if (url.pathname.includes('/api/')) return;
         if (request.mode === 'navigate') { event.respondWith(networkFirst(request, 'index.html')); return; }
         if (url.pathname.endsWith('/atlas-data.json')) { event.respondWith(networkFirst(request)); return; }
+        if (/\.(?:js|css)$/.test(url.pathname)) { event.respondWith(networkFirst(request)); return; }
         if (url.search || url.pathname.includes('/icons/')) { event.respondWith(cacheFirst(request)); return; }
         event.respondWith(networkFirst(request));
         return;
