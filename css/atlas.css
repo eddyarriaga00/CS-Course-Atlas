@@ -1582,3 +1582,34 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 @media print {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── Foldable phones (iPhone Duo: ≈466pt outer, ≈626pt inner portrait, ≈890pt inner landscape) ── */
+/* Heights follow Safari's collapsing toolbars. */
+@supports (height: 100dvh) {
+  .shell { min-height: calc(100dvh - var(--topbar)); }
+  .sidebar { height: calc(100dvh - var(--topbar) - env(safe-area-inset-top, 0px)); }
+}
+/* Touch: every control is at least 40pt tall; keyboard hints make no sense without a keyboard. */
+@media (pointer: coarse) {
+  .seg-btn, .btn-sm, .code-bar .lang, .deck-tools .lang, .chip, .lesson-studio .tab, .tab { min-height: 40px; }
+  .seg-btn, .btn-sm, .chip { display: inline-flex; align-items: center; justify-content: center; }
+  .letters button { min-width: 40px; min-height: 40px; }
+  .input, .select { min-height: 40px; }
+  .search kbd, .kbd-hint { display: none; }
+  .search input { padding-right: 12px; }
+  .pg-editor textarea, .paper-scratch textarea, textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"] { font-size: max(16px, 1em); }
+}
+/* Inner screen, portrait: wide enough for two columns where the outer screen has one. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .units, .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bottom-nav { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); }
+}
+/* Inner screen, landscape: wide but short. A slimmer sidebar and a shorter editor keep the output in view. */
+@media (min-width: 861px) and (max-width: 1080px) and (pointer: coarse) {
+  .shell { grid-template-columns: 220px minmax(0, 1fr); }
+  .pg-editor textarea { min-height: 220px; }
+  .pg-out pre { min-height: 110px; }
+}
+@media (max-height: 700px) and (min-width: 861px) and (pointer: coarse) {
+  .hero { padding-top: 28px; }
+}
