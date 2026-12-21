@@ -1678,7 +1678,10 @@ async function traceProgram() {
   out.hidden = true;
   out.insertAdjacentHTML('afterend', '<div class="viz" id="pg-viz" tabindex="0"></div>');
   renderViz();
-  $('#pg-viz').focus();
+  const viz = $('#pg-viz');
+  viz.focus({ preventScroll: true });
+  // Bring the stepper's controls into view just below the sticky header (scroll-padding-top).
+  viz.scrollIntoView({ block: 'start', behavior: motionPreference.matches ? 'auto' : 'smooth' });
 }
 function renderViz() {
   const v = state.viz, box = $('#pg-viz'); if (!v || !box) return;
@@ -1694,7 +1697,14 @@ function renderViz() {
         ${s.stack.map((fr, d) => { const pv = prevVars(fr.fn, d); return `<div class="viz-frame${d === s.stack.length - 1 ? ' top' : ''}"><div class="viz-fn">${fr.fn === '<module>' ? t('vizGlobals') : esc(fr.fn) + '()'}</div>
           ${fr.vars.length ? `<table>${fr.vars.map(([k, val, ty]) => `<tr class="${pv[k] !== val ? 'changed' : ''}"><th>${esc(k)}</th><td><code>${esc(val)}</code><span class="ty">${esc(ty)}</span></td></tr>`).join('')}</table>` : `<div class="muted viz-none">${t('vizNoVars')}</div>`}</div>`; }).join('')}
         <div class="viz-printed"><div class="viz-fn">${t('output')}</div><pre>${esc(printed) || `<span class="muted">${t('vizNothing')}</span>`}</pre>${last && v.trace.error && v.trace.error !== 'stopped' ? `<pre class="err">${esc(v.trace.error)}</pre>` : ''}${last && v.trace.error === 'stopped' ? `<p class="muted">${t('vizCapped')}</p>` : ''}</div></div></div>`;
-  box.querySelector('.viz-code .now, .viz-code .ret')?.scrollIntoView({ block: 'nearest' });
+  // Keep the current line visible by scrolling the code list only, never the page, so the
+  // Back / Next buttons stay where the learner's thumb is.
+  const list = box.querySelector('.viz-code'), cur = list?.querySelector('.now, .ret');
+  if (cur) {
+    const top = cur.offsetTop - list.offsetTop, bottom = top + cur.offsetHeight;
+    if (top < list.scrollTop + 8) list.scrollTop = Math.max(0, top - 8);
+    else if (bottom > list.scrollTop + list.clientHeight - 8) list.scrollTop = bottom - list.clientHeight + 8;
+  }
 }
 function vizGo(i) { const v = state.viz; if (!v) return; v.i = Math.max(0, Math.min(v.trace.steps.length - 1, i)); renderViz(); }
 function vizClose() { state.viz = null; $('#pg-viz')?.remove(); const out = $('#pg-out'); if (out) out.hidden = false; $('#pg-status').textContent = ''; }

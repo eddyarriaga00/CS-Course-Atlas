@@ -1646,3 +1646,24 @@ html.duo .toast { left: calc((100% - var(--duo-rail)) / 2); }
   html.duo .bottom-nav a { padding: 6px 0 4px; font-size: 11.5px; letter-spacing: .01em; }
 }
 html.duo dialog { right: var(--duo-rail); max-width: calc(100vw - var(--duo-rail) - 24px); }
+
+/* Anything scrolled into view lands below the sticky header (and above the phone tab bar). */
+html { scroll-padding-top: calc(var(--topbar) + env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+/* Step-through: the Back / Next bar stays pinned under the header while the learner scrolls the
+   code and variables (overflow: clip, unlike hidden, lets it stick to the page). */
+.pg-out { overflow: clip; }
+.viz-bar { position: sticky; top: calc(var(--topbar) + env(safe-area-inset-top, 0px)); z-index: 6; background: var(--code-bg); }
+@media (pointer: coarse) {
+  .viz-bar { gap: 4px; padding: 8px; }
+  .viz-bar .lang { min-height: 44px; min-width: 44px; padding: 0 14px; font-size: 14px; }
+  .viz-range { height: 28px; }
+}
+/* Sign-in window: its rows never grow wider than the window on narrow screens. */
+.signin-body { grid-template-columns: minmax(0, 1fr); }
+.signin-body .seg { max-width: 100%; }
+/* Courses: the subject chip row bleeds to the left edge only, never into the Duo's status rail. */
+html.duo .cat-chips { margin-right: 0; padding-right: 0; }
+.pw-wrap input { min-width: 0; }
+.signin-body .field { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.quiz-top { gap: 4px 12px; flex-wrap: wrap; }
