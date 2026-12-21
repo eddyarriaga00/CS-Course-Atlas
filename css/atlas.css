@@ -683,6 +683,7 @@ a.path-step.planned .path-go { color: var(--text-3); font-weight: 500; }
 .ch-tests li.bad { background: var(--danger-soft); }
 .ch-tests li.bad .mk { color: var(--danger); font-weight: 700; }
 .ch-tests .gw { color: var(--text-2); }
+.ch-tests li > code, .ch-tests .gw { min-width: 0; overflow-wrap: anywhere; }
 .ch-err, .ch-printed pre { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--code-bg); color: var(--code-text); font: 12.5px/1.5 var(--font-code); white-space: pre-wrap; }
 .ch-printed { margin-top: 10px; font-size: 13px; }
 .ch-help { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-start; margin-top: 12px; font-size: 14px; }
