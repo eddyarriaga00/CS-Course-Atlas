@@ -126,6 +126,21 @@ function main() {
             }
         });
 
+        // Extra glossary terms beyond the one-per-topic definitions: optional, bilingual, no repeats.
+        const extraTerms = entry.extraTerms === undefined ? [] : entry.extraTerms;
+        if (!Array.isArray(extraTerms)) fail(`${id}.extraTerms: expected a list`);
+        else {
+            if (extraTerms.length > 6) fail(`${id}.extraTerms: expected at most 6, found ${extraTerms.length}`);
+            const seen = new Set(definitions.map((d) => String(d.term?.en || '').toLowerCase()));
+            extraTerms.forEach((term, index) => {
+                checkText(`${id}.extraTerms[${index}].term`, term.term);
+                checkText(`${id}.extraTerms[${index}].definition`, term.definition);
+                const key = String(term.term?.en || '').toLowerCase();
+                if (seen.has(key)) fail(`${id}.extraTerms[${index}]: "${term.term?.en}" repeats a term in this module`);
+                seen.add(key);
+            });
+        }
+
         const resources = Array.isArray(entry.resources) ? entry.resources : [];
         if (resources.length < 1 || resources.length > 4) fail(`${id}.resources: expected 1-4, found ${resources.length}`);
         resources.forEach((resource, index) => {

@@ -217,7 +217,9 @@ for (const id of tracks.filter((t) => t.status === 'available').flatMap((t) => t
   full[id] = {
     prerequisites: c.prerequisites, whyItMatters: c.whyItMatters, objectives: c.objectives, skillsNeeded: c.skillsNeeded,
     keyTakeaways: c.keyTakeaways, pitfalls: c.pitfalls, practice: c.practice, selfCheck: c.selfCheck,
-    definitions: c.definitions, resources: c.resources, quiz: (c.quiz || []).map((q, i) => shuffleQuiz(q, `${id}:${i}`)),
+    // Topic terms first, then the module's extra glossary terms; every view (Terms tab, glossary,
+    // flashcards, search) reads this one list.
+    definitions: [...(c.definitions || []), ...(c.extraTerms || [])], resources: c.resources, quiz: (c.quiz || []).map((q, i) => shuffleQuiz(q, `${id}:${i}`)),
     examples: { main: strip(e.main), sets: e.sets.map((s) => ({ topic: s.topic, title: s.title, description: s.description, explanation: s.explanation, ...strip(s) })) }
   };
 }

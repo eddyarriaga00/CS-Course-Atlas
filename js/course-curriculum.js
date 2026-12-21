@@ -2875,6 +2875,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Type Casting",
+            "es": "Conversión de tipos (casting)"
+          },
+          "definition": {
+            "en": "Converting a value from one type to another. Widening conversions such as `int` to `double` happen automatically; narrowing ones need an explicit cast, as in `int n = (int) 3.9;`, which truncates to 3. Narrowing can lose information or overflow without any error.",
+            "es": "Convertir un valor de un tipo a otro. Las conversiones de ampliación, como de `int` a `double`, ocurren automáticamente; las de reducción necesitan un cast explícito, como en `int n = (int) 3.9;`, que trunca a 3. Reducir puede perder información o desbordarse sin ningún error."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -3210,6 +3222,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`break` immediately exits the innermost enclosing loop or `switch`, and `continue` skips the rest of the current iteration and proceeds to the next one (running the update step in a `for`). Both accept a label to target an outer loop.",
             "es": "`break` sale de inmediato del ciclo o `switch` más interno que lo contiene, y `continue` omite el resto de la iteración actual y pasa a la siguiente (ejecutando la actualización en un `for`). Ambos aceptan una etiqueta para apuntar a un ciclo externo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ternary Operator",
+            "es": "Operador ternario"
+          },
+          "definition": {
+            "en": "The expression `condition ? a : b` evaluates to `a` when the condition is true and to `b` otherwise, as in `String label = age >= 18 ? \"adult\" : \"minor\";`. Because it is an expression, its result can be assigned or returned directly. Nested ternaries quickly become hard to read; use `if` instead.",
+            "es": "La expresión `condición ? a : b` vale `a` cuando la condición es verdadera y `b` en caso contrario, como en `String etiqueta = edad >= 18 ? \"adulto\" : \"menor\";`. Como es una expresión, su resultado se puede asignar o devolver directamente. Los ternarios anidados se vuelven difíciles de leer; en ese caso usa `if`."
           }
         }
       ],
@@ -3570,6 +3594,28 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`git restore` undoes uncommitted changes in the working tree (or, with `--staged`, in the index), while `git revert <commit>` creates a new commit that applies the inverse of an existing one, so shared history is extended rather than rewritten.",
             "es": "`git restore` deshace cambios sin confirmar en el directorio de trabajo (o, con `--staged`, en el índice), mientras que `git revert <commit>` crea un nuevo commit que aplica el inverso de uno existente, de modo que el historial compartido se amplía en lugar de reescribirse."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "HEAD",
+            "es": "HEAD"
+          },
+          "definition": {
+            "en": "Git's pointer to what you have checked out, normally a branch name such as `main`, which in turn points at that branch's latest commit. A new commit moves the branch, and HEAD with it. `HEAD~1` names the parent of the current commit, as in `git diff HEAD~1`.",
+            "es": "El puntero de Git hacia lo que tienes activo, normalmente el nombre de una rama como `main`, que a su vez apunta al último commit de esa rama. Un commit nuevo mueve la rama, y HEAD con ella. `HEAD~1` nombra al padre del commit actual, como en `git diff HEAD~1`."
+          }
+        },
+        {
+          "term": {
+            "en": "Working Tree",
+            "es": "Árbol de trabajo"
+          },
+          "definition": {
+            "en": "The actual files in your project folder, the ones you edit. Git compares three places: the working tree, the staging area (index) and the last commit. `git status` lists working-tree changes that are not staged yet, and `git restore file.txt` throws them away.",
+            "es": "Los archivos reales de la carpeta del proyecto, los que editas. Git compara tres lugares: el árbol de trabajo, el área de preparación (índice) y el último commit. `git status` lista los cambios del árbol de trabajo que aún no están preparados, y `git restore archivo.txt` los descarta."
           }
         }
       ],
@@ -3986,6 +4032,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Method Overriding",
+            "es": "Sobrescritura de métodos"
+          },
+          "definition": {
+            "en": "A subclass redefining an inherited method with the same name and parameters, marked with `@Override`. The version that runs is chosen at run time from the object's actual class, so `Animal a = new Dog(); a.speak();` calls `Dog`'s `speak`. Overloading is different: same name, different parameters, resolved at compile time.",
+            "es": "Una subclase que redefine un método heredado con el mismo nombre y parámetros, marcado con `@Override`. La versión que se ejecuta se elige en tiempo de ejecución según la clase real del objeto, así que `Animal a = new Dog(); a.speak();` llama al `speak` de `Dog`. La sobrecarga es distinta: mismo nombre, otros parámetros, resuelta en tiempo de compilación."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -4321,6 +4379,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Rearranging elements into nondecreasing (or another) order. In Java, `Arrays.sort(int[])` uses dual-pivot quicksort and `Arrays.sort(Object[])` uses stable TimSort, both O(n log n); sorting first often enables two-pointer or binary-search solutions.",
             "es": "Reorganizar los elementos en orden no decreciente (u otro orden). En Java, `Arrays.sort(int[])` usa quicksort de doble pivote y `Arrays.sort(Object[])` usa TimSort estable, ambos O(n log n); ordenar primero suele habilitar soluciones con dos punteros o búsqueda binaria."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Off-by-One Error",
+            "es": "Error por uno"
+          },
+          "definition": {
+            "en": "A bug where a loop or index goes one step too far or stops one step short, such as `for (int i = 0; i <= arr.length; i++)`, which reads past the last element. Decide whether each bound is inclusive or exclusive, and test with empty and one-element arrays.",
+            "es": "Un error en el que un ciclo o un índice avanza un paso de más o se detiene un paso antes, como `for (int i = 0; i <= arr.length; i++)`, que lee más allá del último elemento. Decide si cada límite es inclusivo o exclusivo, y prueba con arreglos vacíos y de un solo elemento."
           }
         }
       ],
@@ -4662,6 +4732,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Midpoint Overflow",
+            "es": "Desbordamiento del punto medio"
+          },
+          "definition": {
+            "en": "In binary search, `mid = (lo + hi) / 2` can overflow when `lo + hi` exceeds the largest `int` (about 2.1 billion in Java), producing a negative index. Writing `mid = lo + (hi - lo) / 2` computes the same midpoint without overflowing.",
+            "es": "En la búsqueda binaria, `mid = (lo + hi) / 2` puede desbordarse cuando `lo + hi` supera el `int` más grande (unos 2100 millones en Java) y produce un índice negativo. Escribir `mid = lo + (hi - lo) / 2` calcula el mismo punto medio sin desbordarse."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -4997,6 +5079,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Stacks support method calls, undo, bracket matching, expression evaluation, and iterative DFS; queues support BFS, job scheduling, and buffering between producers and consumers; priority queues support Dijkstra's algorithm, event simulation, and top-k problems.",
             "es": "Las pilas sirven para las llamadas a métodos, la función de deshacer, la verificación de paréntesis, la evaluación de expresiones y el DFS iterativo; las colas, para el BFS, la planificación de tareas y los búferes entre productores y consumidores; las colas de prioridad, para el algoritmo de Dijkstra, la simulación de eventos y los problemas top-k."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "LIFO and FIFO",
+            "es": "LIFO y FIFO"
+          },
+          "definition": {
+            "en": "Last-In, First-Out describes a stack: the most recently added item leaves first, like a pile of plates. First-In, First-Out describes a queue: items leave in arrival order, like a checkout line. Adding 1, 2, 3 and then removing everything gives 3, 2, 1 from a stack and 1, 2, 3 from a queue.",
+            "es": "Último en entrar, primero en salir describe una pila: el elemento agregado más recientemente sale primero, como una pila de platos. Primero en entrar, primero en salir describe una cola: los elementos salen en orden de llegada, como la fila de una caja. Agregar 1, 2, 3 y luego sacar todo da 3, 2, 1 en una pila y 1, 2, 3 en una cola."
           }
         }
       ],
@@ -5338,6 +5432,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Checked vs Unchecked Exceptions",
+            "es": "Excepciones verificadas vs no verificadas"
+          },
+          "definition": {
+            "en": "Checked exceptions (subclasses of `Exception` that are not `RuntimeException`, such as `IOException`) must be caught or declared with `throws`, or the code does not compile. Unchecked exceptions (`RuntimeException` and its subclasses, such as `NullPointerException`) need no declaration and usually signal programming bugs.",
+            "es": "Las excepciones verificadas (subclases de `Exception` que no son `RuntimeException`, como `IOException`) deben capturarse o declararse con `throws`, o el código no compila. Las no verificadas (`RuntimeException` y sus subclases, como `NullPointerException`) no necesitan declararse y suelen indicar errores de programación."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -5674,6 +5780,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Combining two sorted lists into one sorted list by repeatedly detaching the smaller of the two current head nodes and appending it to a tail pointer. With a dummy head this takes O(n + m) time and reuses the existing nodes without allocating new ones.",
             "es": "Combinar dos listas ordenadas en una sola lista ordenada tomando repetidamente el menor de los dos nodos al frente y enlazándolo a un puntero de cola. Con una cabeza ficticia toma tiempo O(n + m) y reutiliza los nodos existentes sin crear nuevos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dummy Head Node",
+            "es": "Nodo cabeza ficticio"
+          },
+          "definition": {
+            "en": "A placeholder node placed before the real first node of a linked list, as in `ListNode dummy = new ListNode(0); dummy.next = head;`. Because every real node now has a predecessor, inserting or deleting at the front needs no special case; return `dummy.next` at the end.",
+            "es": "Un nodo de relleno colocado antes del primer nodo real de una lista enlazada, como en `ListNode dummy = new ListNode(0); dummy.next = head;`. Como ahora todo nodo real tiene un predecesor, insertar o eliminar al inicio no requiere un caso especial; al final se devuelve `dummy.next`."
           }
         }
       ],
@@ -6020,6 +6138,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Standard ways to prove p → q: direct (assume p, derive q), contrapositive (assume ¬q, derive ¬p), contradiction (assume p and ¬q, derive a falsehood) and cases (split p into exhaustive cases and prove each).",
             "es": "Formas estándar de demostrar p → q: directa (supón p, deduce q), contrarrecíproca (supón ¬q, deduce ¬p), contradicción (supón p y ¬q, deduce algo falso) y por casos (divide p en casos exhaustivos y demuestra cada uno)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Contrapositive",
+            "es": "Contrarrecíproco"
+          },
+          "definition": {
+            "en": "The contrapositive of p → q is ¬q → ¬p. It is logically equivalent to the original, so proving \"if n² is even then n is even\" can be done by proving \"if n is odd then n² is odd\". The converse q → p and the inverse ¬p → ¬q are not equivalent to p → q.",
+            "es": "El contrarrecíproco de p → q es ¬q → ¬p. Es lógicamente equivalente al original, así que probar \"si n² es par entonces n es par\" puede hacerse probando \"si n es impar entonces n² es impar\". El recíproco q → p y el inverso ¬p → ¬q no son equivalentes a p → q."
           }
         }
       ],
@@ -6444,6 +6574,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Call Stack",
+            "es": "Pila de llamadas"
+          },
+          "definition": {
+            "en": "The stack of frames the runtime keeps for active method calls; each frame holds that call's parameters, local variables and return address. A recursive call pushes a new frame and returning pops it, so recursion that never reaches its base case keeps growing the stack until Java throws `StackOverflowError`.",
+            "es": "La pila de marcos que el entorno de ejecución mantiene para las llamadas a métodos activas; cada marco guarda los parámetros, las variables locales y la dirección de retorno de esa llamada. Una llamada recursiva apila un marco nuevo y retornar lo desapila, así que una recursión que nunca llega a su caso base hace crecer la pila hasta que Java lanza `StackOverflowError`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -6783,6 +6925,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Stable Sort",
+            "es": "Ordenamiento estable"
+          },
+          "definition": {
+            "en": "A sort is stable if elements with equal keys keep their original relative order. Sorting `[(Ana, 90), (Ben, 85), (Cy, 90)]` by score with a stable sort keeps Ana before Cy. Merge sort and insertion sort are stable; the usual quick sort and heap sort are not.",
+            "es": "Un ordenamiento es estable si los elementos con claves iguales conservan su orden relativo original. Ordenar `[(Ana, 90), (Ben, 85), (Cy, 90)]` por puntaje con un ordenamiento estable mantiene a Ana antes que Cy. Merge sort e insertion sort son estables; el quick sort y el heap sort habituales no lo son."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -7118,6 +7272,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A bound restricts which types a type parameter may take: `<T extends Number>` allows only `Number` and its subtypes and lets you call `Number` methods such as `doubleValue()` on a `T`. Multiple bounds are written `<T extends A & B>` with at most one class, listed first.",
             "es": "Un límite restringe los tipos que puede tomar un parámetro de tipo: `<T extends Number>` solo admite `Number` y sus subtipos, y permite llamar métodos de `Number` como `doubleValue()` sobre un `T`. Los límites múltiples se escriben `<T extends A & B>`, con a lo sumo una clase, que va primero."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Diamond Operator",
+            "es": "Operador diamante"
+          },
+          "definition": {
+            "en": "The empty angle brackets `<>` in `List<String> names = new ArrayList<>();` tell the compiler to infer the type arguments from the declared type, so you do not repeat `<String>`. Leaving the brackets out entirely creates a raw type and turns off generic type checking.",
+            "es": "Los corchetes angulares vacíos `<>` en `List<String> nombres = new ArrayList<>();` le indican al compilador que infiera los argumentos de tipo a partir del tipo declarado, así no se repite `<String>`. Omitir los corchetes por completo crea un tipo crudo y desactiva la verificación de tipos genéricos."
           }
         }
       ],
@@ -7466,6 +7632,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A function f: A → B assigns exactly one element of B to each element of A. It is injective (one-to-one), surjective (onto) or bijective (both). Two sets have the same cardinality when a bijection exists between them.",
             "es": "Una función f: A → B asigna exactamente un elemento de B a cada elemento de A. Es inyectiva (uno a uno), sobreyectiva (sobre) o biyectiva (ambas). Dos conjuntos tienen la misma cardinalidad cuando existe una biyección entre ellos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bijection",
+            "es": "Biyección"
+          },
+          "definition": {
+            "en": "A function that is both one-to-one (no two inputs share an output) and onto (every element of the codomain is hit). A bijection pairs the two sets perfectly, so it has an inverse function, and finite sets joined by a bijection have the same size. Example: f(x) = 2x + 1 from ℝ to ℝ.",
+            "es": "Una función que es a la vez inyectiva (dos entradas nunca comparten salida) y sobreyectiva (todo elemento del codominio es alcanzado). Una biyección empareja perfectamente los dos conjuntos, por lo que tiene función inversa, y dos conjuntos finitos unidos por una biyección tienen el mismo tamaño. Ejemplo: f(x) = 2x + 1 de ℝ en ℝ."
           }
         }
       ],
@@ -7901,6 +8079,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Inductive Hypothesis",
+            "es": "Hipótesis inductiva"
+          },
+          "definition": {
+            "en": "The assumption, made in the inductive step, that the statement P(k) holds for an arbitrary k. You then use it to prove P(k + 1). For 1 + 2 + … + n = n(n + 1)/2, assume the formula for k and add k + 1 to both sides to get (k + 1)(k + 2)/2.",
+            "es": "La suposición, hecha en el paso inductivo, de que el enunciado P(k) se cumple para un k arbitrario. Luego se usa para probar P(k + 1). Para 1 + 2 + … + n = n(n + 1)/2, se supone la fórmula para k y se suma k + 1 a ambos lados para obtener (k + 1)(k + 2)/2."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -8331,6 +8521,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Modular Inverse",
+            "es": "Inverso modular"
+          },
+          "definition": {
+            "en": "An inverse of a modulo n is a number b with ab ≡ 1 (mod n). It exists exactly when gcd(a, n) = 1, and the extended Euclidean algorithm finds it. Since 3 · 5 = 15 ≡ 1 (mod 7), the inverse of 3 modulo 7 is 5; 2 has no inverse modulo 4.",
+            "es": "Un inverso de a módulo n es un número b con ab ≡ 1 (mod n). Existe exactamente cuando mcd(a, n) = 1, y el algoritmo de Euclides extendido lo encuentra. Como 3 · 5 = 15 ≡ 1 (mod 7), el inverso de 3 módulo 7 es 5; 2 no tiene inverso módulo 4."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -8753,6 +8955,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Flood Fill",
+            "es": "Relleno por inundación"
+          },
+          "definition": {
+            "en": "Starting from one cell, visit every connected cell that has the same value and change or mark it, like a paint-bucket tool. It is a DFS or BFS over the four (or eight) neighbours, and it is the standard way to count islands or regions in a grid.",
+            "es": "Partiendo de una celda, visitar cada celda conectada que tenga el mismo valor y cambiarla o marcarla, como la herramienta de bote de pintura. Es un DFS o BFS sobre los cuatro (u ocho) vecinos, y es la forma estándar de contar islas o regiones en una cuadrícula."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -9088,6 +9302,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Solving problems defined by variables, allowed values and constraints (Sudoku, N-Queens, graph coloring) by assigning one variable at a time and backtracking as soon as an assignment violates a constraint.",
             "es": "Resolver problemas definidos por variables, valores permitidos y restricciones (Sudoku, N reinas, coloreo de grafos) asignando una variable a la vez y retrocediendo en cuanto una asignación viola una restricción."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "N-Queens Problem",
+            "es": "Problema de las N reinas"
+          },
+          "definition": {
+            "en": "Place n queens on an n×n chessboard so that no two share a row, column or diagonal. The classic backtracking solution places one queen per row, tries each column, skips columns and diagonals already under attack, and removes the last queen when a row has no safe column. For n = 8 there are 92 solutions.",
+            "es": "Colocar n reinas en un tablero de n×n de modo que ninguna comparta fila, columna o diagonal. La solución clásica con backtracking coloca una reina por fila, prueba cada columna, salta las columnas y diagonales ya atacadas y retira la última reina cuando una fila no tiene columna segura. Para n = 8 hay 92 soluciones."
           }
         }
       ],
@@ -9439,6 +9665,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "equals and hashCode Contract",
+            "es": "Contrato de equals y hashCode"
+          },
+          "definition": {
+            "en": "If two objects are equal according to `equals`, they must return the same `hashCode`. `HashMap` and `HashSet` use the hash to pick a bucket and then `equals` to compare, so overriding `equals` without `hashCode` puts equal keys in different buckets and lookups fail. Unequal objects may still share a hash code.",
+            "es": "Si dos objetos son iguales según `equals`, deben devolver el mismo `hashCode`. `HashMap` y `HashSet` usan el hash para elegir una cubeta y luego `equals` para comparar, así que sobrescribir `equals` sin `hashCode` coloca claves iguales en cubetas distintas y las búsquedas fallan. Objetos distintos sí pueden compartir código hash."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -9775,6 +10013,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The ratio α = n / m of stored entries to buckets. Expected chain length (chaining) or probe count (open addressing) grows with α, so tables resize once α passes a threshold, 0.75 by default in `HashMap`.",
             "es": "La razón α = n / m entre entradas guardadas y buckets. La longitud esperada de las cadenas (encadenamiento) o la cantidad de sondeos (direccionamiento abierto) crece con α, por eso las tablas se redimensionan cuando α supera un umbral, 0.75 por defecto en `HashMap`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Open Addressing",
+            "es": "Direccionamiento abierto"
+          },
+          "definition": {
+            "en": "A collision strategy that stores every entry in the table array itself: when a slot is taken, the table probes other slots in a fixed sequence until it finds a free one. Linear probing checks `(h + 1) % m`, then `(h + 2) % m`, and so on. Deletions need tombstone markers so that later searches do not stop too early.",
+            "es": "Una estrategia de colisiones que guarda cada entrada en el propio arreglo de la tabla: cuando una casilla está ocupada, la tabla sondea otras casillas en una secuencia fija hasta hallar una libre. El sondeo lineal revisa `(h + 1) % m`, luego `(h + 2) % m`, y así sucesivamente. Los borrados necesitan marcas de lápida para que las búsquedas posteriores no se detengan antes de tiempo."
           }
         }
       ],
@@ -10117,6 +10367,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Level-Order Traversal",
+            "es": "Recorrido por niveles"
+          },
+          "definition": {
+            "en": "Visiting a tree's nodes level by level, left to right, with a queue: dequeue a node, process it, then enqueue its children. For a root 1 with children 2 and 3, it outputs 1, 2, 3 before moving to the next level. It is breadth-first search applied to a tree.",
+            "es": "Visitar los nodos de un árbol nivel por nivel, de izquierda a derecha, con una cola: se desencola un nodo, se procesa y se encolan sus hijos. Para una raíz 1 con hijos 2 y 3, produce 1, 2, 3 antes de pasar al siguiente nivel. Es la búsqueda en anchura aplicada a un árbol."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -10456,6 +10718,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Deciding how to slice work into commits so that each one is atomic (one logical change), builds and passes tests on its own, and has a message explaining why, which makes review, `git bisect` and `git revert` effective.",
             "es": "Decidir cómo dividir el trabajo en commits para que cada uno sea atómico (un solo cambio lógico), compile y pase las pruebas por sí mismo y tenga un mensaje que explique el porqué, lo que hace efectivos la revisión, `git bisect` y `git revert`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Fast-Forward Merge",
+            "es": "Fusión de avance rápido (fast-forward)"
+          },
+          "definition": {
+            "en": "When the branch you merge into has no new commits since the other branch split off, Git just moves its pointer forward to the other branch's tip: no merge commit is created and history stays linear. `git merge --no-ff feature` forces a merge commit anyway, and `--ff-only` refuses to merge unless a fast-forward is possible.",
+            "es": "Cuando la rama a la que fusionas no tiene commits nuevos desde que la otra rama se separó, Git solo mueve su puntero hasta la punta de la otra rama: no se crea un commit de fusión y el historial queda lineal. `git merge --no-ff feature` obliga a crear el commit de fusión, y `--ff-only` se niega a fusionar si no es posible avanzar rápido."
           }
         }
       ],
@@ -10878,6 +11152,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Saving uncommitted changes onto a stack with `git stash push [-m message] [-u]` so the working tree becomes clean, then listing (`git stash list`), inspecting (`git stash show -p`) and reapplying them later with `git stash pop` (apply and drop) or `git stash apply` (apply and keep).",
             "es": "Guardar cambios sin confirmar en una pila con `git stash push [-m mensaje] [-u]` para que el directorio de trabajo quede limpio, y luego listarlos (`git stash list`), revisarlos (`git stash show -p`) y volver a aplicarlos con `git stash pop` (aplica y descarta) o `git stash apply` (aplica y conserva)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "git bisect",
+            "es": "git bisect"
+          },
+          "definition": {
+            "en": "A binary search through history for the commit that introduced a bug. Run `git bisect start`, mark a broken commit with `git bisect bad` and a known good one with `git bisect good v1.2`; Git checks out the midpoint each round until it names the first bad commit. With 1,000 commits that takes about 10 steps, and `git bisect reset` takes you back.",
+            "es": "Una búsqueda binaria en el historial del commit que introdujo un error. Ejecuta `git bisect start`, marca un commit roto con `git bisect bad` y uno bueno conocido con `git bisect good v1.2`; Git activa el punto medio en cada ronda hasta nombrar el primer commit malo. Con 1,000 commits toma unos 10 pasos, y `git bisect reset` te regresa al inicio."
           }
         }
       ],
@@ -11310,6 +11596,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Force Push with Lease",
+            "es": "Push forzado con lease"
+          },
+          "definition": {
+            "en": "`git push --force-with-lease` overwrites the remote branch only if it still points where your local copy last saw it. If a teammate pushed in the meantime, the push is refused instead of silently erasing their commits, which makes it the safe way to update a shared branch after a rebase.",
+            "es": "`git push --force-with-lease` sobrescribe la rama remota solo si todavía apunta a donde tu copia local la vio por última vez. Si alguien del equipo hizo push mientras tanto, el push se rechaza en vez de borrar sus commits en silencio, por eso es la forma segura de actualizar una rama compartida después de un rebase."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -11728,6 +12026,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "An abstract data type whose removal operation always returns the highest-priority element (`offer`, `poll`, `peek`); Java's `PriorityQueue` implements it with a binary min-heap ordered by natural ordering or a supplied `Comparator`.",
             "es": "Un tipo abstracto de datos cuya operación de extracción siempre devuelve el elemento de mayor prioridad (`offer`, `poll`, `peek`); la `PriorityQueue` de Java lo implementa con un montículo mínimo binario ordenado por el orden natural o por un `Comparator` dado."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Complete Binary Tree",
+            "es": "Árbol binario completo"
+          },
+          "definition": {
+            "en": "A binary tree in which every level is full except possibly the last, which is filled from the left. This shape lets a heap live in an array with no gaps: with 0-based indexes, the children of index i are at 2i + 1 and 2i + 2, and its parent is at (i - 1) / 2.",
+            "es": "Un árbol binario en el que todos los niveles están llenos salvo quizá el último, que se llena desde la izquierda. Esta forma permite guardar un montículo en un arreglo sin huecos: con índices desde 0, los hijos del índice i están en 2i + 1 y 2i + 2, y su padre está en (i - 1) / 2."
           }
         }
       ],
@@ -12401,6 +12711,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Handshaking Lemma",
+            "es": "Lema del apretón de manos"
+          },
+          "definition": {
+            "en": "In every undirected graph, the sum of all vertex degrees equals twice the number of edges, because each edge adds 1 to the degree of each of its two endpoints. A consequence: the number of odd-degree vertices is always even, so no graph has exactly three vertices of degree 3 and the rest of degree 2.",
+            "es": "En todo grafo no dirigido, la suma de los grados de todos los vértices es el doble del número de aristas, porque cada arista suma 1 al grado de cada uno de sus dos extremos. Una consecuencia: la cantidad de vértices de grado impar siempre es par, así que ningún grafo tiene exactamente tres vértices de grado 3 y el resto de grado 2."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -12821,6 +13143,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A set of V − 1 edges that connects all vertices of a connected, weighted, undirected graph with minimum total weight; Kruskal adds the cheapest edge that does not form a cycle, and Prim grows one tree from a start vertex with a priority queue.",
             "es": "Un conjunto de V − 1 aristas que conecta todos los vértices de un grafo conexo, ponderado y no dirigido con peso total mínimo; Kruskal agrega la arista más barata que no forme un ciclo, y Prim hace crecer un único árbol desde un vértice inicial con una cola de prioridad."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Adjacency List",
+            "es": "Lista de adyacencia"
+          },
+          "definition": {
+            "en": "A graph representation that stores, for each vertex, a list of its neighbours, as in `List<List<Integer>> adj`. It uses O(V + E) space and makes iterating over a vertex's neighbours fast, which is why most BFS and DFS code uses it for sparse graphs instead of an adjacency matrix.",
+            "es": "Una representación de grafos que guarda, para cada vértice, una lista de sus vecinos, como en `List<List<Integer>> adj`. Usa espacio O(V + E) y permite recorrer rápido los vecinos de un vértice, por eso la mayoría del código de BFS y DFS la usa en grafos dispersos en lugar de una matriz de adyacencia."
           }
         }
       ],
@@ -13481,6 +13815,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Terminal Operation",
+            "es": "Operación terminal"
+          },
+          "definition": {
+            "en": "A stream operation such as `collect`, `count`, `forEach` or `reduce` that produces a result and ends the pipeline. Intermediate operations such as `filter` and `map` are lazy: nothing runs until a terminal operation is called. A stream can be consumed only once; reusing it throws `IllegalStateException`.",
+            "es": "Una operación de stream como `collect`, `count`, `forEach` o `reduce` que produce un resultado y cierra la canalización. Las operaciones intermedias como `filter` y `map` son perezosas: nada se ejecuta hasta que se llama a una operación terminal. Un stream solo se puede consumir una vez; reutilizarlo lanza `IllegalStateException`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -13816,6 +14162,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The NIO.2 API in `java.nio.file` (Java 7+) where a `Path` represents a file-system location without touching the disk, and the static `Files` methods perform the actual I/O: reading, writing, copying, moving, checking attributes and walking directory trees.",
             "es": "La API NIO.2 de `java.nio.file` (Java 7+) en la que un `Path` representa una ubicación del sistema de archivos sin acceder al disco, y los métodos estáticos de `Files` hacen la E/S real: leer, escribir, copiar, mover, consultar atributos y recorrer árboles de directorios."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "try-with-resources",
+            "es": "try con recursos"
+          },
+          "definition": {
+            "en": "A `try` statement that declares resources in parentheses, as in `try (BufferedReader r = Files.newBufferedReader(path)) { ... }`. Every resource declared there implements `AutoCloseable` and is closed automatically when the block ends, even if an exception is thrown, so no `finally` block is needed to close it.",
+            "es": "Una sentencia `try` que declara recursos entre paréntesis, como en `try (BufferedReader r = Files.newBufferedReader(path)) { ... }`. Cada recurso declarado ahí implementa `AutoCloseable` y se cierra automáticamente al terminar el bloque, incluso si se lanza una excepción, así que no hace falta un bloque `finally` para cerrarlo."
           }
         }
       ],
@@ -14164,6 +14522,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "On a finite sample space of equally likely outcomes, P(E) = |E|/|S|. Conditional probability P(A | B) = P(A ∩ B)/P(B); A and B are independent when P(A ∩ B) = P(A)P(B). The expected value E[X] = Σ x·P(X = x) is linear.",
             "es": "En un espacio muestral finito de resultados equiprobables, P(E) = |E|/|S|. Probabilidad condicional P(A | B) = P(A ∩ B)/P(B); A y B son independientes cuando P(A ∩ B) = P(A)P(B). El valor esperado E[X] = Σ x·P(X = x) es lineal."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Stars and Bars",
+            "es": "Estrellas y barras"
+          },
+          "definition": {
+            "en": "A counting method for distributing n identical items into k distinct boxes: arrange n stars and k − 1 bars in a row, giving C(n + k − 1, k − 1) ways. Sharing 3 identical candies between 2 children gives C(4, 1) = 4 ways: 0+3, 1+2, 2+1 and 3+0.",
+            "es": "Un método de conteo para repartir n objetos idénticos en k cajas distintas: se ordenan n estrellas y k − 1 barras en una fila, lo que da C(n + k − 1, k − 1) formas. Repartir 3 dulces idénticos entre 2 niños da C(4, 1) = 4 formas: 0+3, 1+2, 2+1 y 3+0."
           }
         }
       ],
@@ -14598,6 +14968,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Counterexample",
+            "es": "Contraejemplo"
+          },
+          "definition": {
+            "en": "A single specific case that makes a universal statement false. To refute ∀x P(x), it is enough to exhibit one x with ¬P(x): the claim \"every prime is odd\" fails at 2. Examples can never prove a universal statement, but one counterexample always disproves it.",
+            "es": "Un único caso concreto que hace falso un enunciado universal. Para refutar ∀x P(x), basta mostrar un x con ¬P(x): la afirmación \"todo primo es impar\" falla en 2. Los ejemplos nunca pueden probar un enunciado universal, pero un solo contraejemplo siempre lo refuta."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -15026,6 +15408,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A topological sort lists the elements of a partial order (or the vertices of a DAG) so that whenever a ≺ b, a comes before b. It is found by repeatedly removing a minimal element; it exists exactly when there is no directed cycle.",
             "es": "Un ordenamiento topológico enumera los elementos de un orden parcial (o los vértices de un DAG) de modo que siempre que a ≺ b, a aparece antes que b. Se obtiene quitando repetidamente un elemento minimal; existe exactamente cuando no hay ciclos dirigidos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hasse Diagram",
+            "es": "Diagrama de Hasse"
+          },
+          "definition": {
+            "en": "A drawing of a finite partial order that keeps only the essential links: an element is placed above another and joined by a line when it covers it directly. Loops (reflexivity) and edges implied by transitivity are left out, and all edges point upward. For divisibility on {1, 2, 3, 6}, 1 sits at the bottom, 2 and 3 in the middle and 6 on top.",
+            "es": "Un dibujo de un orden parcial finito que conserva solo los enlaces esenciales: un elemento se coloca encima de otro y se une con una línea cuando lo cubre directamente. Se omiten los lazos (reflexividad) y las aristas implicadas por la transitividad, y todas las aristas van hacia arriba. Para la divisibilidad en {1, 2, 3, 6}, el 1 queda abajo, el 2 y el 3 en medio y el 6 arriba."
           }
         }
       ],
@@ -15460,6 +15854,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Characteristic Equation",
+            "es": "Ecuación característica"
+          },
+          "definition": {
+            "en": "For a recurrence a_n = c₁a_(n−1) + c₂a_(n−2), substituting a_n = rⁿ gives r² = c₁r + c₂. If its roots r₁ ≠ r₂, every solution is a_n = αr₁ⁿ + βr₂ⁿ, with α and β fixed by the initial terms. For Fibonacci, r² = r + 1 has roots (1 ± √5)/2.",
+            "es": "Para una recurrencia a_n = c₁a_(n−1) + c₂a_(n−2), sustituir a_n = rⁿ da r² = c₁r + c₂. Si sus raíces r₁ ≠ r₂, toda solución es a_n = αr₁ⁿ + βr₂ⁿ, con α y β fijados por los términos iniciales. Para Fibonacci, r² = r + 1 tiene raíces (1 ± √5)/2."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -15888,6 +16294,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Cₙ = C(2n, n)/(n + 1) = C(2n, n) − C(2n, n + 1), with C₀ = 1 and Cₙ₊₁ = Σᵢ CᵢCₙ₋ᵢ. They count balanced strings of n pairs of parentheses, lattice paths that never cross the diagonal, binary trees with n nodes and many other structures.",
             "es": "Cₙ = C(2n, n)/(n + 1) = C(2n, n) − C(2n, n + 1), con C₀ = 1 y Cₙ₊₁ = Σᵢ CᵢCₙ₋ᵢ. Cuentan las cadenas balanceadas de n pares de paréntesis, los caminos en la cuadrícula que nunca cruzan la diagonal, los árboles binarios con n nodos y muchas otras estructuras."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Multinomial Coefficient",
+            "es": "Coeficiente multinomial"
+          },
+          "definition": {
+            "en": "The number of ways to arrange n objects where n₁ are of one kind, n₂ of another and so on: n! / (n₁! n₂! … n_k!). The letters of MISSISSIPPI (1 M, 4 I, 4 S, 2 P) can be arranged in 11! / (1! 4! 4! 2!) = 34,650 ways. With two kinds it reduces to the binomial coefficient.",
+            "es": "El número de formas de ordenar n objetos donde n₁ son de un tipo, n₂ de otro, y así sucesivamente: n! / (n₁! n₂! … n_k!). Las letras de MISSISSIPPI (1 M, 4 I, 4 S, 2 P) pueden ordenarse de 11! / (1! 4! 4! 2!) = 34,650 formas. Con dos tipos se reduce al coeficiente binomial."
           }
         }
       ],
@@ -16753,6 +17171,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Birthday Problem",
+            "es": "Problema del cumpleaños"
+          },
+          "definition": {
+            "en": "The probability that at least two of k people share a birthday is 1 − (365 · 364 · … · (365 − k + 1)) / 365^k. It passes 1/2 at only k = 23 (about 0.507), far fewer than most people guess, because there are C(23, 2) = 253 pairs. The same effect explains why hash collisions appear after about √N items.",
+            "es": "La probabilidad de que al menos dos de k personas compartan cumpleaños es 1 − (365 · 364 · … · (365 − k + 1)) / 365^k. Supera 1/2 con solo k = 23 (cerca de 0.507), muchas menos personas de lo que casi todos suponen, porque hay C(23, 2) = 253 parejas. El mismo efecto explica por qué las colisiones de hash aparecen tras unos √N elementos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -17165,6 +17595,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Fractional Knapsack",
+            "es": "Mochila fraccionaria"
+          },
+          "definition": {
+            "en": "A knapsack variant in which you may take any fraction of an item. Sorting items by value per unit of weight and taking the best ratio first is optimal and runs in O(n log n). The same greedy rule fails for the 0/1 knapsack, where items are all-or-nothing and dynamic programming is needed.",
+            "es": "Una variante de la mochila en la que se puede tomar cualquier fracción de un objeto. Ordenar los objetos por valor por unidad de peso y tomar primero la mejor razón es óptimo y tarda O(n log n). La misma regla voraz falla en la mochila 0/1, donde los objetos se toman completos o no se toman y se necesita programación dinámica."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -17491,6 +17933,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The situation where a recursive solution solves the same subproblem many times, as fib(n) and fib(n−1) both call fib(n−2); caching each answer once turns exponential work into polynomial work.",
             "es": "Situación en la que una solución recursiva resuelve el mismo subproblema muchas veces, como fib(n) y fib(n−1) que llaman ambos a fib(n−2); guardar cada respuesta una sola vez convierte trabajo exponencial en polinomial."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "DP State",
+            "es": "Estado de PD"
+          },
+          "definition": {
+            "en": "The set of parameters that identifies one subproblem, such as `dp[i]` = the best answer using the first i items, or `dp[i][w]` when the remaining capacity w also matters. Choosing the state is the main design step: it must hold everything needed for the next decision and nothing more, because the table has one entry per state.",
+            "es": "El conjunto de parámetros que identifica un subproblema, como `dp[i]` = la mejor respuesta usando los primeros i elementos, o `dp[i][w]` cuando también importa la capacidad restante w. Elegir el estado es el paso principal del diseño: debe contener todo lo necesario para la siguiente decisión y nada más, porque la tabla tiene una entrada por estado."
           }
         }
       ],
@@ -17830,6 +18284,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Test-Driven Development: a workflow of short cycles in which you write a failing test (red), write the minimum code to pass it (green), then clean up the design while keeping all tests passing (refactor).",
             "es": "Desarrollo guiado por pruebas: un flujo de ciclos cortos en el que escribes una prueba que falla (rojo), escribes el código mínimo para que pase (verde) y luego mejoras el diseño manteniendo todas las pruebas en verde (refactorizar)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Test Fixture",
+            "es": "Fixture de prueba"
+          },
+          "definition": {
+            "en": "The known state a test starts from: the objects, data and files it needs. In JUnit 5, a method annotated `@BeforeEach` rebuilds the fixture before every test so tests cannot affect each other, and `@AfterEach` releases resources afterwards.",
+            "es": "El estado conocido desde el que parte una prueba: los objetos, datos y archivos que necesita. En JUnit 5, un método anotado con `@BeforeEach` reconstruye el fixture antes de cada prueba para que las pruebas no se afecten entre sí, y `@AfterEach` libera los recursos después."
           }
         }
       ],
@@ -18181,6 +18647,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The kernel prints bytes, not numbers, so a number must become ASCII digits. Dividing by 10 gives the last digit as the remainder; adding `'0'` (48) gives its character. Repeating until the quotient is 0 produces the digits from right to left, so they are stored backwards into a buffer and written in one call.",
             "es": "El kernel imprime bytes, no números, así que un número debe convertirse en dígitos ASCII. Dividir entre 10 da el último dígito como residuo; sumarle `'0'` (48) da su carácter. Repetir hasta que el cociente sea 0 produce los dígitos de derecha a izquierda, así que se guardan al revés en un búfer y se escriben en una sola llamada."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Zero and Sign Extension",
+            "es": "Extensión con ceros y con signo"
+          },
+          "definition": {
+            "en": "Widening a small value into a larger register. `movzx eax, byte [buf]` fills the upper bits with zeros, while `movsx` copies the sign bit, so the byte 0xFF becomes 255 with movzx but −1 with movsx. Writing any 32-bit register such as `eax` also zeroes the upper 32 bits of `rax` automatically.",
+            "es": "Ampliar un valor pequeño a un registro más grande. `movzx eax, byte [buf]` llena los bits altos con ceros, mientras que `movsx` copia el bit de signo, así que el byte 0xFF vale 255 con movzx pero −1 con movsx. Además, escribir cualquier registro de 32 bits como `eax` pone automáticamente en cero los 32 bits altos de `rax`."
           }
         }
       ],
@@ -18579,6 +19057,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Arithmetic vs Logical Shift",
+            "es": "Desplazamiento aritmético vs lógico"
+          },
+          "definition": {
+            "en": "Shifting right moves bits toward the low end. An arithmetic shift copies the sign bit into the vacated positions, so in Java `-8 >> 1` is `-4`; a logical shift fills them with zeros, so `-8 >>> 1` is a large positive number. A left shift `x << k` multiplies by 2^k as long as nothing overflows.",
+            "es": "Desplazar a la derecha mueve los bits hacia el extremo bajo. Un desplazamiento aritmético copia el bit de signo en las posiciones vacías, así que en Java `-8 >> 1` es `-4`; uno lógico las llena con ceros, así que `-8 >>> 1` es un número positivo grande. Un desplazamiento a la izquierda `x << k` multiplica por 2^k mientras nada se desborde."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -18924,6 +19414,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A procedure is a labelled block of code ending in `ret`. `call label` pushes the address of the next instruction and jumps; `ret` pops that address into `rip`. By convention arguments arrive in `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` and the result returns in `rax`.",
             "es": "Un procedimiento es un bloque de código con etiqueta que termina en `ret`. `call etiqueta` apila la dirección de la siguiente instrucción y salta; `ret` saca esa dirección y la pone en `rip`. Por convención los argumentos llegan en `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` y el resultado regresa en `rax`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Return Address",
+            "es": "Dirección de retorno"
+          },
+          "definition": {
+            "en": "`call label` pushes the address of the instruction after the call onto the stack and then jumps; `ret` pops that address into `rip` and continues there. If a procedure leaves an extra value on the stack, `ret` pops the wrong value and jumps to a garbage address, usually crashing the program.",
+            "es": "`call etiqueta` apila la dirección de la instrucción que sigue a la llamada y luego salta; `ret` desapila esa dirección en `rip` y continúa ahí. Si un procedimiento deja un valor de más en la pila, `ret` desapila el valor equivocado y salta a una dirección basura, lo que normalmente bloquea el programa."
           }
         }
       ],
@@ -19332,6 +19834,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Red Zone",
+            "es": "Zona roja"
+          },
+          "definition": {
+            "en": "In the System V x86-64 ABI, the 128 bytes just below `rsp` that a function may use without moving the stack pointer; signal handlers and interrupts will not overwrite them. Leaf functions, which call nothing, often keep locals there with `mov [rsp - 8], rax`. Any function that makes a `call` cannot rely on it.",
+            "es": "En la ABI System V x86-64, los 128 bytes justo debajo de `rsp` que una función puede usar sin mover el puntero de pila; los manejadores de señales y las interrupciones no los sobrescriben. Las funciones hoja, que no llaman a nadie, suelen guardar ahí sus locales con `mov [rsp - 8], rax`. Una función que hace un `call` no puede depender de ella."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -19737,6 +20251,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Direction Flag",
+            "es": "Bandera de dirección"
+          },
+          "definition": {
+            "en": "The DF bit in RFLAGS controls string instructions such as `movsb` and `rep stosb`: when it is clear they advance `rsi`/`rdi` upward, when set they move downward. `cld` clears it and `std` sets it. The System V ABI requires DF to be clear on function entry and return, so code that sets it must clear it again.",
+            "es": "El bit DF de RFLAGS controla las instrucciones de cadena como `movsb` y `rep stosb`: cuando está en cero avanzan `rsi`/`rdi` hacia arriba, y cuando está en uno retroceden. `cld` lo pone en cero y `std` en uno. La ABI System V exige que DF esté en cero al entrar y salir de una función, así que el código que lo active debe limpiarlo de nuevo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -20133,6 +20659,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Auto-Commit Mode",
+            "es": "Modo de confirmación automática"
+          },
+          "definition": {
+            "en": "By default a JDBC `Connection` commits every statement as its own transaction. To group several statements so they succeed or fail together, call `conn.setAutoCommit(false)`, run them, then `conn.commit()`, or `conn.rollback()` if something throws.",
+            "es": "Por defecto, una `Connection` de JDBC confirma cada sentencia como su propia transacción. Para agrupar varias sentencias de modo que tengan éxito o fallen juntas, llama a `conn.setAutoCommit(false)`, ejecútalas y luego `conn.commit()`, o `conn.rollback()` si algo lanza una excepción."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -20459,6 +20997,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A class is thread-safe if it behaves correctly when used by several threads at once without extra coordination by the caller, achieved through immutability, confinement to one thread, synchronization or atomic/concurrent classes.",
             "es": "Una clase es segura para hilos si se comporta correctamente cuando varios hilos la usan a la vez sin coordinación adicional del llamador, lo que se logra con inmutabilidad, confinamiento a un solo hilo, sincronización o clases atómicas/concurrentes."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "ExecutorService",
+            "es": "ExecutorService"
+          },
+          "definition": {
+            "en": "A Java API that manages a pool of worker threads, so you submit tasks instead of creating a `Thread` for each. `ExecutorService pool = Executors.newFixedThreadPool(4);` followed by `Future<Integer> f = pool.submit(() -> 42);` returns a `Future` whose `get()` waits for the result. Call `shutdown()` when done so the threads can exit.",
+            "es": "Una API de Java que administra un grupo de hilos trabajadores, de modo que envías tareas en lugar de crear un `Thread` para cada una. `ExecutorService pool = Executors.newFixedThreadPool(4);` seguido de `Future<Integer> f = pool.submit(() -> 42);` devuelve un `Future` cuyo `get()` espera el resultado. Llama a `shutdown()` al terminar para que los hilos puedan finalizar."
           }
         }
       ],
@@ -20800,6 +21350,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "String Pool",
+            "es": "Pool de cadenas"
+          },
+          "definition": {
+            "en": "A JVM area where string literals are stored once and shared. Two literals `\"hi\"` refer to the same object, so `==` happens to be true, but `new String(\"hi\")` creates a separate object and `==` with the literal is false. Always compare strings with `equals`.",
+            "es": "Un área de la JVM donde los literales de cadena se guardan una sola vez y se comparten. Dos literales `\"hi\"` apuntan al mismo objeto, así que `==` resulta verdadero por casualidad, pero `new String(\"hi\")` crea un objeto aparte y `==` con el literal es falso. Compara siempre las cadenas con `equals`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -21129,6 +21691,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Identity Element",
+            "es": "Elemento neutro"
+          },
+          "definition": {
+            "en": "The value that leaves the tree's combine operation unchanged, returned for a node whose range lies completely outside the query: 0 for sums, `Integer.MAX_VALUE` for minimum, `Integer.MIN_VALUE` for maximum. Returning the wrong value silently corrupts every query that touches the boundary.",
+            "es": "El valor que no altera la operación de combinación del árbol y se devuelve para un nodo cuyo rango queda totalmente fuera de la consulta: 0 para sumas, `Integer.MAX_VALUE` para mínimos, `Integer.MIN_VALUE` para máximos. Devolver un valor equivocado corrompe en silencio toda consulta que toque el borde."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -21448,6 +22022,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "lowbit(i) = i & −i, the value of the least significant set bit of i (lowbit(12) = 4). It works because in two's complement −i = ~i + 1, so only that bit is set in both i and −i.",
             "es": "lowbit(i) = i & −i, el valor del bit encendido menos significativo de i (lowbit(12) = 4). Funciona porque en complemento a dos −i = ~i + 1, así que solo ese bit está encendido tanto en i como en −i."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "One-Based Indexing",
+            "es": "Indexación desde uno"
+          },
+          "definition": {
+            "en": "A binary indexed tree stores data at positions 1..n rather than 0..n-1, because its update and query loops step by `i & -i`, which is 0 at index 0 and would loop forever. Code usually shifts the input with `update(i + 1, value)` for a 0-based array.",
+            "es": "Un árbol indexado binario guarda los datos en las posiciones 1..n en lugar de 0..n-1, porque sus ciclos de actualización y consulta avanzan con `i & -i`, que vale 0 en el índice 0 y haría un ciclo infinito. El código suele desplazar la entrada con `update(i + 1, value)` para un arreglo que empieza en 0."
           }
         }
       ],
@@ -21789,6 +22375,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Balance Factor",
+            "es": "Factor de equilibrio"
+          },
+          "definition": {
+            "en": "In an AVL tree, a node's balance factor is the height of its left subtree minus the height of its right subtree. Every node must keep it at -1, 0 or +1; when an insertion or deletion pushes it to ±2, one or two rotations restore balance and keep the height O(log n).",
+            "es": "En un árbol AVL, el factor de equilibrio de un nodo es la altura de su subárbol izquierdo menos la de su subárbol derecho. Cada nodo debe mantenerlo en -1, 0 o +1; cuando una inserción o un borrado lo lleva a ±2, una o dos rotaciones restauran el equilibrio y mantienen la altura en O(log n)."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -22125,6 +22723,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Mapping a string to an integer, usually with the polynomial h(s) = Σ s[i]·B^(m−1−i) mod p; after O(n) preprocessing of prefix hashes, any two substrings can be compared in O(1) with a small probability of collision.",
             "es": "Asignar a una cadena un entero, normalmente con el polinomio h(s) = Σ s[i]·B^(m−1−i) mod p; tras un preprocesamiento O(n) de hashes prefijos, se pueden comparar dos subcadenas cualesquiera en O(1) con una pequeña probabilidad de colisión."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Failure Function",
+            "es": "Función de fallo"
+          },
+          "definition": {
+            "en": "In KMP, the failure function (also called the LPS array) stores, for each prefix of the pattern, the length of the longest proper prefix that is also a suffix. For `ABAB` it is `[0, 0, 1, 2]`. On a mismatch the search falls back to that length instead of restarting, which gives O(n + m) time.",
+            "es": "En KMP, la función de fallo (también llamada arreglo LPS) guarda, para cada prefijo del patrón, la longitud del prefijo propio más largo que también es sufijo. Para `ABAB` es `[0, 0, 1, 2]`. Ante un desajuste, la búsqueda retrocede a esa longitud en lugar de reiniciar, lo que da tiempo O(n + m)."
           }
         }
       ],
@@ -22811,6 +23421,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "f-string",
+            "es": "f-string (cadena f)"
+          },
+          "definition": {
+            "en": "A string literal prefixed with `f` that evaluates expressions written inside braces: `f'{name} is {age} years old'`. A format specification after a colon controls the output, as in `f'{price:.2f}'` for two decimal places. f-strings exist since Python 3.6.",
+            "es": "Un literal de cadena con el prefijo `f` que evalúa las expresiones escritas entre llaves: `f'{nombre} tiene {edad} años'`. Una especificación de formato después de dos puntos controla la salida, como en `f'{precio:.2f}'` para dos decimales. Las f-strings existen desde Python 3.6."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -23227,6 +23849,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Inside a loop, `break` stops the loop immediately and continues after it, while `continue` skips the rest of the current round and starts the next one. Both are useful for searching and for skipping invalid data.",
             "es": "Dentro de un ciclo, `break` detiene el ciclo de inmediato y sigue después de él, mientras que `continue` salta el resto de la vuelta actual y empieza la siguiente. Ambos sirven para buscar y para saltar datos inválidos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Infinite Loop",
+            "es": "Ciclo infinito"
+          },
+          "definition": {
+            "en": "A loop whose condition never becomes false, so it runs forever, such as `while count < 10:` with no line inside that changes `count`. Make sure every `while` body moves toward ending the loop, and press Ctrl+C to stop a runaway program. `while True:` with a `break` inside is the deliberate, controlled version.",
+            "es": "Un ciclo cuya condición nunca se vuelve falsa, así que se ejecuta para siempre, como `while contador < 10:` sin ninguna línea dentro que cambie `contador`. Asegúrate de que el cuerpo de cada `while` avance hacia el final del ciclo, y presiona Ctrl+C para detener un programa desbocado. `while True:` con un `break` adentro es la versión deliberada y controlada."
           }
         }
       ],
@@ -23649,6 +24283,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "None",
+            "es": "None"
+          },
+          "definition": {
+            "en": "Python's value meaning 'nothing here'. A function that ends without a `return` statement, or with a bare `return`, gives back `None`, so `result = print('hi')` stores `None`. Check for it with `x is None` rather than `x == None`.",
+            "es": "El valor de Python que significa 'aquí no hay nada'. Una función que termina sin una sentencia `return`, o con un `return` vacío, devuelve `None`, así que `resultado = print('hola')` guarda `None`. Compruébalo con `x is None` en lugar de `x == None`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -24065,6 +24711,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A set is an unordered collection with no duplicates: `{\"red\", \"blue\"}`. Adding an item that is already there does nothing. Sets support fast membership checks and math-style operations: union `|`, intersection `&` and difference `-`.",
             "es": "Un conjunto es una colección sin orden y sin duplicados: `{\"rojo\", \"azul\"}`. Agregar un elemento que ya está no hace nada. Los conjuntos permiten revisar pertenencia rápidamente y operaciones como en matemáticas: unión `|`, intersección `&` y diferencia `-`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Mutable vs Immutable",
+            "es": "Mutable vs inmutable"
+          },
+          "definition": {
+            "en": "A mutable object can be changed in place (lists, dictionaries, sets); an immutable one cannot (numbers, strings, tuples). After `b = a`, both names refer to the same list, so `b.append(4)` changes `a` too; use `a.copy()` for an independent copy. Dictionary keys must be immutable, so a tuple can be a key but a list cannot.",
+            "es": "Un objeto mutable se puede cambiar en su lugar (listas, diccionarios, conjuntos); uno inmutable no (números, cadenas, tuplas). Después de `b = a`, ambos nombres apuntan a la misma lista, así que `b.append(4)` también cambia `a`; usa `a.copy()` para una copia independiente. Las claves de un diccionario deben ser inmutables, así que una tupla puede ser clave pero una lista no."
           }
         }
       ],
@@ -24486,6 +25144,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A traceback is the report Python prints when an exception is not caught: the chain of calls from the main program down to the failing line, ending with the error type and message. Read it from the bottom up. Debugging means finding why the program does something different from what you expect: reproduce the problem, print the values you are assuming, fix one thing, and add `assert` checks so it stays fixed.",
             "es": "Un traceback es el informe que Python imprime cuando una excepción no se atrapa: la cadena de llamadas desde el programa principal hasta la línea que falla, terminando con el tipo y el mensaje del error. Se lee de abajo hacia arriba. Depurar es encontrar por qué el programa hace algo distinto de lo que esperas: reproducir el problema, imprimir los valores que estás suponiendo, corregir una cosa a la vez y agregar comprobaciones `assert` para que siga corregido."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Context Manager",
+            "es": "Gestor de contexto"
+          },
+          "definition": {
+            "en": "An object used with the `with` statement that sets something up and guarantees the cleanup afterwards. `with open('notes.txt') as f:` opens the file and closes it when the block ends, even if an error happens inside, so you never forget `f.close()`.",
+            "es": "Un objeto que se usa con la sentencia `with` para preparar algo y garantizar la limpieza posterior. `with open('notas.txt') as f:` abre el archivo y lo cierra al terminar el bloque, incluso si ocurre un error adentro, así nunca olvidas `f.close()`."
           }
         }
       ],
@@ -24917,6 +25587,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Tuple Unpacking",
+            "es": "Desempaquetado de tuplas"
+          },
+          "definition": {
+            "en": "Assigning the items of a sequence to several names at once: `name, age = ('Ana', 19)`. It powers loops such as `for i, word in enumerate(words):` and `for key, value in d.items():`, and swaps values with `a, b = b, a`. The number of names must match the number of items, or Python raises `ValueError`.",
+            "es": "Asignar los elementos de una secuencia a varios nombres a la vez: `nombre, edad = ('Ana', 19)`. Hace posibles ciclos como `for i, palabra in enumerate(palabras):` y `for clave, valor in d.items():`, e intercambia valores con `a, b = b, a`. La cantidad de nombres debe coincidir con la de elementos, o Python lanza `ValueError`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -25342,6 +26024,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Designing with classes means finding the nouns of a problem (book, member, library) and giving each one a class with clear responsibilities. Composition means one object holds others (a library has books), which is usually more flexible than inheritance. `@dataclass` from the `dataclasses` module writes `__init__`, `__repr__` and `__eq__` automatically for classes that mostly store data.",
             "es": "Diseñar con clases significa encontrar los sustantivos del problema (libro, socio, biblioteca) y darle a cada uno una clase con responsabilidades claras. La composición significa que un objeto guarda a otros (una biblioteca tiene libros), lo que suele ser más flexible que la herencia. `@dataclass` del módulo `dataclasses` escribe `__init__`, `__repr__` y `__eq__` automáticamente para clases que sobre todo guardan datos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Class vs Instance Attribute",
+            "es": "Atributo de clase vs de instancia"
+          },
+          "definition": {
+            "en": "An instance attribute belongs to one object and is usually set in `__init__` with `self.name = name`. A class attribute is defined in the class body, such as `species = 'dog'`, and is shared by every instance. Assigning `self.species = ...` hides the shared value for that one object only, and a mutable class attribute like a list is shared by all objects, a common bug.",
+            "es": "Un atributo de instancia pertenece a un objeto y suele asignarse en `__init__` con `self.nombre = nombre`. Un atributo de clase se define en el cuerpo de la clase, como `especie = 'perro'`, y lo comparten todas las instancias. Asignar `self.especie = ...` oculta el valor compartido solo para ese objeto, y un atributo de clase mutable como una lista lo comparten todos los objetos, un error frecuente."
           }
         }
       ],
@@ -26197,6 +26891,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Home Directory",
+            "es": "Directorio personal"
+          },
+          "definition": {
+            "en": "Your personal folder, such as `/home/ana` on Linux or `/Users/ana` on macOS, where your files and settings live. The shell expands `~` to it, so `cd ~/projects` works from anywhere, and `cd` with no argument takes you back home.",
+            "es": "Tu carpeta personal, como `/home/ana` en Linux o `/Users/ana` en macOS, donde viven tus archivos y configuraciones. El shell expande `~` a ella, así que `cd ~/proyectos` funciona desde cualquier lugar, y `cd` sin argumentos te regresa a casa."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -26616,6 +27322,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Standard Streams",
+            "es": "Flujos estándar"
+          },
+          "definition": {
+            "en": "Every process starts with three open streams: standard input (file descriptor 0), standard output (1) and standard error (2). A pipe connects one program's stdout to the next one's stdin, while error messages go to stderr so they still reach the screen; `2>&1` sends stderr wherever stdout is going.",
+            "es": "Todo proceso arranca con tres flujos abiertos: la entrada estándar (descriptor de archivo 0), la salida estándar (1) y el error estándar (2). Una tubería conecta el stdout de un programa con el stdin del siguiente, mientras que los mensajes de error van a stderr para que sigan llegando a la pantalla; `2>&1` envía stderr a donde vaya stdout."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -27032,6 +27750,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`find folder -name \"pattern\"` walks through a folder and everything inside it and prints matching paths. Add `-type f` for files or `-type d` for folders, and `-delete` or `-exec` to act on what it finds.",
             "es": "`find carpeta -name \"patrón\"` recorre una carpeta y todo lo que contiene e imprime las rutas que coinciden. Agrega `-type f` para archivos o `-type d` para carpetas, y `-delete` o `-exec` para actuar sobre lo que encuentra."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shebang Line",
+            "es": "Línea shebang"
+          },
+          "definition": {
+            "en": "The first line of a script, starting with `#!`, that tells the system which interpreter runs it, such as `#!/usr/bin/env bash` or `#!/usr/bin/env python3`. It takes effect when you run the file directly as `./script.sh` after `chmod +x`, not when you type `bash script.sh`.",
+            "es": "La primera línea de un script, que empieza con `#!` e indica al sistema qué intérprete lo ejecuta, como `#!/usr/bin/env bash` o `#!/usr/bin/env python3`. Tiene efecto cuando ejecutas el archivo directamente como `./script.sh` después de `chmod +x`, no cuando escribes `bash script.sh`."
           }
         }
       ],
@@ -27456,6 +28186,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Command Substitution",
+            "es": "Sustitución de comandos"
+          },
+          "definition": {
+            "en": "`$(command)` runs a command and puts its output in place, as in `today=$(date +%F)` or `echo \"Files: $(ls | wc -l)\"`. Wrap it in double quotes so spaces and newlines in the output are not split into separate words. The older backquote form does the same but nests badly.",
+            "es": "`$(comando)` ejecuta un comando y coloca su salida en ese lugar, como en `hoy=$(date +%F)` o `echo \"Archivos: $(ls | wc -l)\"`. Enciérralo entre comillas dobles para que los espacios y saltos de línea de la salida no se separen en palabras distintas. La forma antigua con comillas invertidas hace lo mismo pero se anida mal."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -27874,6 +28616,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A glob (`*.jpg`, `IMG_??.png`) is expanded by the shell into matching file names; a regex is a text pattern read by programs. Safe batch renames loop over a glob with quoted variables, build new names with `${f%suffix}`, `${f#prefix}`, `${f//old/new}` or `printf`, preview with `echo`, and move with `mv -n --`.",
             "es": "Un glob (`*.jpg`, `IMG_??.png`) lo expande la shell en los nombres de archivo que coinciden; una regex es un patrón de texto que leen los programas. Un renombrado en lote seguro recorre un glob con variables entre comillas, arma los nombres nuevos con `${f%sufijo}`, `${f#prefijo}`, `${f//viejo/nuevo}` o `printf`, revisa con `echo` y mueve con `mv -n --`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Null-Delimited Output",
+            "es": "Salida delimitada por NUL"
+          },
+          "definition": {
+            "en": "File names may contain spaces or even newlines, which break tools that split on whitespace. `find . -name '*.log' -print0 | xargs -0 rm` separates names with the NUL byte, the one character a path cannot contain, so every name arrives intact. `grep -Z` and `sort -z` speak the same format.",
+            "es": "Los nombres de archivo pueden contener espacios e incluso saltos de línea, que rompen las herramientas que separan por espacios en blanco. `find . -name '*.log' -print0 | xargs -0 rm` separa los nombres con el byte NUL, el único carácter que una ruta no puede contener, así cada nombre llega intacto. `grep -Z` y `sort -z` usan el mismo formato."
           }
         }
       ],
@@ -28305,6 +29059,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Field Separator",
+            "es": "Separador de campos"
+          },
+          "definition": {
+            "en": "The character awk uses to split each line into fields `$1`, `$2`, and so on. By default it is any run of spaces or tabs; `-F,` switches to commas, so `awk -F, '{print $2}' data.csv` prints the second column. `OFS` sets the separator used on output, and plain comma splitting breaks on quoted CSV fields that contain commas.",
+            "es": "El carácter que awk usa para dividir cada línea en los campos `$1`, `$2`, etcétera. Por defecto es cualquier secuencia de espacios o tabulaciones; `-F,` cambia a comas, así que `awk -F, '{print $2}' datos.csv` imprime la segunda columna. `OFS` define el separador de salida, y dividir solo por comas falla con campos CSV entre comillas que contienen comas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -28730,6 +29496,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`df -h` shows free space per file system and `du -sh DIR` how much a folder uses (`du -h --max-depth=1 | sort -h` finds the biggest). `tar -czf out.tar.gz DIR` creates a gzip-compressed archive, `tar -tzf` lists it and `tar -xzf FILE -C DEST` extracts it. `gzip -k FILE` compresses one file, `gunzip` or `zcat` read it back.",
             "es": "`df -h` muestra el espacio libre de cada sistema de archivos y `du -sh CARPETA` cuánto ocupa una carpeta (`du -h --max-depth=1 | sort -h` encuentra la más grande). `tar -czf salida.tar.gz CARPETA` crea un archivo comprimido con gzip, `tar -tzf` lo lista y `tar -xzf ARCHIVO -C DESTINO` lo extrae. `gzip -k ARCHIVO` comprime un archivo, y `gunzip` o `zcat` lo vuelven a leer."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Zombie Process",
+            "es": "Proceso zombi"
+          },
+          "definition": {
+            "en": "A process that has exited but whose parent has not yet collected its exit status with `wait`. It uses no CPU or memory beyond its process-table entry and shows state `Z` in `ps`. Zombies disappear when the parent waits for them or exits, because orphaned processes are adopted and reaped by `init`.",
+            "es": "Un proceso que ya terminó pero cuyo padre todavía no recogió su estado de salida con `wait`. No usa CPU ni memoria más allá de su entrada en la tabla de procesos y aparece con estado `Z` en `ps`. Los zombis desaparecen cuando el padre los espera o termina, porque los procesos huérfanos son adoptados y recogidos por `init`."
           }
         }
       ],
@@ -29589,6 +30367,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Attribute",
+            "es": "Atributo"
+          },
+          "definition": {
+            "en": "Extra information written inside an element's opening tag as `name=\"value\"`, such as `href` in `<a href=\"about.html\">` or `src` and `alt` in `<img>`. Some attributes are boolean, like `required` or `disabled`: they are switched on simply by being present.",
+            "es": "Información extra escrita dentro de la etiqueta de apertura de un elemento como `nombre=\"valor\"`, como `href` en `<a href=\"about.html\">` o `src` y `alt` en `<img>`. Algunos atributos son booleanos, como `required` o `disabled`: se activan con solo estar presentes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -30012,6 +30802,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Building pages that work at any screen size: the viewport meta tag makes phones use their real width, flexible widths (`max-width`, `%`) let content shrink, and `@media (max-width: 600px) { ... }` changes rules on small screens.",
             "es": "Construir páginas que funcionan en cualquier tamaño de pantalla: la etiqueta meta viewport hace que los teléfonos usen su ancho real, los anchos flexibles (`max-width`, `%`) dejan que el contenido se encoja y `@media (max-width: 600px) { ... }` cambia reglas en pantallas pequeñas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Specificity",
+            "es": "Especificidad"
+          },
+          "definition": {
+            "en": "The rule browsers use to choose between conflicting CSS declarations: inline styles beat IDs, IDs beat classes, attributes and pseudo-classes, and those beat element selectors. `#nav a` (one ID, one element) wins over `.menu a` (one class, one element) whatever their order; only when specificity ties does the later rule win.",
+            "es": "La regla que usan los navegadores para elegir entre declaraciones CSS en conflicto: los estilos en línea vencen a los IDs, los IDs a las clases, atributos y pseudoclases, y estos a los selectores de elemento. `#nav a` (un ID, un elemento) gana sobre `.menu a` (una clase, un elemento) sin importar el orden; solo cuando la especificidad empata gana la regla posterior."
           }
         }
       ],
@@ -30443,6 +31245,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "textContent vs innerHTML",
+            "es": "textContent vs innerHTML"
+          },
+          "definition": {
+            "en": "`el.textContent = value` inserts plain text, so any `<` characters appear literally. `el.innerHTML = value` parses the string as HTML, which builds markup but opens the door to cross-site scripting if the value came from a user. Use textContent for data, and `document.createElement` when you need new elements.",
+            "es": "`el.textContent = valor` inserta texto plano, así que cualquier carácter `<` aparece tal cual. `el.innerHTML = valor` interpreta la cadena como HTML, lo que construye marcado pero abre la puerta al cross-site scripting si el valor vino de un usuario. Usa textContent para datos, y `document.createElement` cuando necesites elementos nuevos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -30868,6 +31682,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A static site is just files, so any static host can serve it. With GitHub Pages you push the files (with an `index.html` at the top) to a repository, turn on Pages in the repository settings, and the site appears at `https://username.github.io/repository/`.",
             "es": "Un sitio estático son solo archivos, así que cualquier servicio de hosting estático puede servirlo. Con GitHub Pages subes los archivos (con un `index.html` en la raíz) a un repositorio, activas Pages en la configuración del repositorio y el sitio aparece en `https://usuario.github.io/repositorio/`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Relative URL",
+            "es": "URL relativa"
+          },
+          "definition": {
+            "en": "A link or file path written relative to the current page, such as `images/cat.jpg`, instead of a full address like `https://example.com/images/cat.jpg`. A leading slash, as in `/images/cat.jpg`, starts from the site root, which breaks when the site is published in a subfolder such as a GitHub Pages project URL.",
+            "es": "Un enlace o ruta de archivo escrita en relación con la página actual, como `images/gato.jpg`, en vez de una dirección completa como `https://example.com/images/gato.jpg`. Una barra inicial, como en `/images/gato.jpg`, parte de la raíz del sitio, lo que falla cuando el sitio se publica en una subcarpeta, como la URL de un proyecto en GitHub Pages."
           }
         }
       ],
@@ -31299,6 +32125,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Accessible Name",
+            "es": "Nombre accesible"
+          },
+          "definition": {
+            "en": "The text assistive technology announces for an element. Browsers compute it from `aria-labelledby`, then `aria-label`, then an associated `<label>`, the element's own text or attributes such as `alt`. An icon-only button has no accessible name, so a screen reader just says 'button'; adding `aria-label=\"Close\"` fixes it.",
+            "es": "El texto que la tecnología de asistencia anuncia para un elemento. Los navegadores lo calculan a partir de `aria-labelledby`, luego `aria-label`, luego un `<label>` asociado, el texto propio del elemento o atributos como `alt`. Un botón que solo tiene un ícono no tiene nombre accesible, así que un lector de pantalla solo dice 'botón'; agregar `aria-label=\"Cerrar\"` lo corrige."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -31727,6 +32565,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "fr Unit",
+            "es": "Unidad fr"
+          },
+          "definition": {
+            "en": "A CSS Grid unit meaning one fraction of the free space left in the grid container. `grid-template-columns: 200px 1fr 2fr;` gives the first column 200 px and splits the rest so that the third column is twice as wide as the second. Unlike percentages, fr units account for gaps automatically.",
+            "es": "Una unidad de CSS Grid que significa una fracción del espacio libre que queda en el contenedor. `grid-template-columns: 200px 1fr 2fr;` da 200 px a la primera columna y reparte el resto de modo que la tercera columna mida el doble que la segunda. A diferencia de los porcentajes, las unidades fr tienen en cuenta los espacios entre celdas automáticamente."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -32152,6 +33002,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`localStorage` keeps string key-value pairs in the browser for a site, across reloads and restarts (`sessionStorage` only for the tab). Use `setItem`, `getItem` and `removeItem`, store objects as JSON, and expect it to be empty, full or blocked; never store passwords or tokens there.",
             "es": "`localStorage` guarda pares clave-valor de texto en el navegador para un sitio, aunque recargues o reinicies (`sessionStorage` solo para la pestaña). Usa `setItem`, `getItem` y `removeItem`, guarda los objetos como JSON y espera que pueda estar vacío, lleno o bloqueado; nunca guardes ahí contraseñas ni tokens."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "preventDefault",
+            "es": "preventDefault"
+          },
+          "definition": {
+            "en": "`event.preventDefault()` stops the browser's built-in action for an event, such as a form submission reloading the page or a link navigating away, so your code can handle it: `form.addEventListener('submit', (e) => { e.preventDefault(); ... });`. It does not stop the event from bubbling; that is `stopPropagation()`.",
+            "es": "`event.preventDefault()` detiene la acción predeterminada del navegador para un evento, como el envío de un formulario que recarga la página o un enlace que navega a otro sitio, para que tu código lo maneje: `form.addEventListener('submit', (e) => { e.preventDefault(); ... });`. No impide que el evento se propague hacia arriba; eso lo hace `stopPropagation()`."
           }
         }
       ],
@@ -33011,6 +33873,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Alias (AS)",
+            "es": "Alias (AS)"
+          },
+          "definition": {
+            "en": "A temporary name given to a column or table inside a query: `SELECT price * qty AS total FROM sales;` names the calculated column total, and `FROM customers AS c` lets you write `c.name`. Column aliases work in `ORDER BY`; standard SQL evaluates `WHERE` before the select list, so most databases reject them there, although SQLite accepts them.",
+            "es": "Un nombre temporal que se da a una columna o tabla dentro de una consulta: `SELECT price * qty AS total FROM sales;` llama total a la columna calculada, y `FROM customers AS c` permite escribir `c.name`. Los alias de columna funcionan en `ORDER BY`; el SQL estándar evalúa `WHERE` antes de la lista del SELECT, así que la mayoría de las bases de datos los rechazan ahí, aunque SQLite los acepta."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -33434,6 +34308,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "`NULL` marks a missing or unknown value. Comparisons with it are never true, so use `IS NULL` / `IS NOT NULL`. Aggregates other than `COUNT(*)` skip it, and `COALESCE(x, default)` replaces it.",
             "es": "`NULL` marca un valor faltante o desconocido. Las comparaciones con él nunca son verdaderas, así que usa `IS NULL` / `IS NOT NULL`. Las agregaciones distintas de `COUNT(*)` lo ignoran, y `COALESCE(x, valor)` lo reemplaza."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "COUNT(*) vs COUNT(column)",
+            "es": "COUNT(*) vs COUNT(columna)"
+          },
+          "definition": {
+            "en": "`COUNT(*)` counts rows, even rows whose values are all NULL, while `COUNT(email)` counts only rows where `email` is not NULL and `COUNT(DISTINCT email)` counts the different non-NULL values. Comparing `COUNT(*)` with `COUNT(email)` is a quick way to see how many values are missing.",
+            "es": "`COUNT(*)` cuenta filas, incluso filas cuyos valores son todos NULL, mientras que `COUNT(email)` cuenta solo las filas donde `email` no es NULL y `COUNT(DISTINCT email)` cuenta los valores distintos que no son NULL. Comparar `COUNT(*)` con `COUNT(email)` es una forma rápida de ver cuántos valores faltan."
           }
         }
       ],
@@ -33863,6 +34749,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Self Join",
+            "es": "Autounión (self join)"
+          },
+          "definition": {
+            "en": "Joining a table to itself under two different aliases, as in `SELECT e.name, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;`. It answers questions about rows that point to other rows of the same table, such as employees and their managers; the LEFT JOIN keeps employees who have no manager.",
+            "es": "Unir una tabla consigo misma bajo dos alias distintos, como en `SELECT e.name, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;`. Responde preguntas sobre filas que apuntan a otras filas de la misma tabla, como empleados y sus jefes; el LEFT JOIN conserva a los empleados sin jefe."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -34286,6 +35184,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "An index (`CREATE INDEX`) is a sorted lookup structure that lets the database find rows by a column without scanning the whole table. A transaction (`BEGIN`, then `COMMIT` or `ROLLBACK`) applies a group of changes all together or not at all.",
             "es": "Un índice (`CREATE INDEX`) es una estructura de búsqueda ordenada que permite a la base de datos encontrar filas por una columna sin recorrer toda la tabla. Una transacción (`BEGIN`, luego `COMMIT` o `ROLLBACK`) aplica un grupo de cambios todos juntos o ninguno."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Composite Key",
+            "es": "Clave compuesta"
+          },
+          "definition": {
+            "en": "A primary key made of two or more columns whose combination must be unique, such as `PRIMARY KEY (student_id, course_id)` in an enrollments table. Each column may repeat on its own, but the pair may not, so a student can enroll in many courses but only once in each.",
+            "es": "Una clave primaria formada por dos o más columnas cuya combinación debe ser única, como `PRIMARY KEY (student_id, course_id)` en una tabla de inscripciones. Cada columna puede repetirse por sí sola, pero el par no, así que un estudiante puede inscribirse en muchos cursos pero solo una vez en cada uno."
           }
         }
       ],
@@ -34717,6 +35627,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Derived Table",
+            "es": "Tabla derivada"
+          },
+          "definition": {
+            "en": "A subquery used in the `FROM` clause as if it were a table: `SELECT AVG(total) FROM (SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id) AS t;` averages per-customer totals. Many databases require the alias (`AS t`). A CTE written with `WITH` does the same job with a name you can read first.",
+            "es": "Una subconsulta usada en la cláusula `FROM` como si fuera una tabla: `SELECT AVG(total) FROM (SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id) AS t;` promedia los totales por cliente. Muchas bases de datos exigen el alias (`AS t`). Una CTE escrita con `WITH` hace lo mismo con un nombre que se lee primero."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -35145,6 +36067,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "FIRST_VALUE and LAST_VALUE",
+            "es": "FIRST_VALUE y LAST_VALUE"
+          },
+          "definition": {
+            "en": "Window functions that return a value from the first or last row of the window frame, as in `FIRST_VALUE(price) OVER (PARTITION BY product ORDER BY day)`. With `ORDER BY`, the default frame ends at the current row, so `LAST_VALUE` just returns the current row's value; add `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` to get the partition's real last row.",
+            "es": "Funciones de ventana que devuelven un valor de la primera o la última fila del marco, como en `FIRST_VALUE(price) OVER (PARTITION BY product ORDER BY day)`. Con `ORDER BY`, el marco predeterminado termina en la fila actual, así que `LAST_VALUE` devuelve el valor de la fila actual; agrega `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` para obtener la verdadera última fila de la partición."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -35570,6 +36504,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A transaction (`BEGIN` ... `COMMIT`) makes several statements one all-or-nothing change; `ROLLBACK` undoes all of it. A savepoint (`SAVEPOINT name`) marks a point inside it: `ROLLBACK TO name` undoes only the work after that point, and `RELEASE name` keeps it.",
             "es": "Una transacción (`BEGIN` ... `COMMIT`) convierte varias sentencias en un solo cambio de todo o nada; `ROLLBACK` lo deshace por completo. Un punto de guardado (`SAVEPOINT nombre`) marca un punto dentro de ella: `ROLLBACK TO nombre` deshace solo el trabajo posterior a ese punto y `RELEASE nombre` lo conserva."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "RETURNING Clause",
+            "es": "Cláusula RETURNING"
+          },
+          "definition": {
+            "en": "A clause supported by PostgreSQL and SQLite (since 3.35) that makes `INSERT`, `UPDATE` or `DELETE` hand back the affected rows, as in `INSERT INTO users (name) VALUES ('Ana') RETURNING id;`. It returns generated keys or changed values from the same statement, with no second query.",
+            "es": "Una cláusula que admiten PostgreSQL y SQLite (desde 3.35) para que `INSERT`, `UPDATE` o `DELETE` devuelvan las filas afectadas, como en `INSERT INTO users (name) VALUES ('Ana') RETURNING id;`. Devuelve las claves generadas o los valores modificados en la misma sentencia, sin una segunda consulta."
           }
         }
       ],
@@ -36429,6 +37375,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Integer Overflow",
+            "es": "Desbordamiento de enteros"
+          },
+          "definition": {
+            "en": "What happens when a result needs more bits than are available. With 8 bits, unsigned 255 + 1 wraps around to 0, and signed 127 + 1 becomes −128 in two's complement. The hardware simply keeps the wrong answer unless software checks a flag or uses a wider type.",
+            "es": "Lo que ocurre cuando un resultado necesita más bits de los disponibles. Con 8 bits, el 255 sin signo más 1 da la vuelta a 0, y el 127 con signo más 1 se convierte en −128 en complemento a dos. El hardware simplemente se queda con la respuesta equivocada, a menos que el software revise una bandera o use un tipo más ancho."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -36857,6 +37815,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "ASCII",
+            "es": "ASCII"
+          },
+          "definition": {
+            "en": "A 7-bit character code from the 1960s that numbers 128 characters: English letters, digits, punctuation and control codes. 'A' is 65, 'a' is 97 and '0' is 48, so upper- and lowercase letters differ by exactly 32. UTF-8 stores these 128 characters as the same single bytes, so plain ASCII text is also valid UTF-8.",
+            "es": "Un código de caracteres de 7 bits de los años sesenta que numera 128 caracteres: letras del inglés, dígitos, puntuación y códigos de control. 'A' es 65, 'a' es 97 y '0' es 48, así que mayúsculas y minúsculas difieren exactamente en 32. UTF-8 guarda estos 128 caracteres con los mismos bytes únicos, por eso el texto ASCII simple también es UTF-8 válido."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -37282,6 +38252,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The loop every CPU runs billions of times a second: fetch the instruction the program counter points to, decode what it means, execute it, and advance the program counter, unless the instruction was a jump that set it somewhere else.",
             "es": "El ciclo que toda CPU ejecuta miles de millones de veces por segundo: busca la instrucción a la que apunta el contador de programa, decodifica qué significa, la ejecuta y avanza el contador de programa, a menos que la instrucción fuera un salto que lo puso en otro lugar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Clock Speed",
+            "es": "Velocidad de reloj"
+          },
+          "definition": {
+            "en": "How many cycles per second a processor's clock ticks, measured in hertz: a 3 GHz CPU ticks 3 billion times a second, so one cycle lasts about 0.33 nanoseconds. Instructions take one or more cycles, and modern cores can finish several per cycle, so clock speed alone does not decide how fast a program runs.",
+            "es": "Cuántos ciclos por segundo marca el reloj de un procesador, medido en hercios: una CPU de 3 GHz marca 3 mil millones de ciclos por segundo, así que un ciclo dura unos 0.33 nanosegundos. Las instrucciones tardan uno o más ciclos, y los núcleos modernos pueden terminar varias por ciclo, así que la velocidad de reloj por sí sola no decide qué tan rápido corre un programa."
           }
         }
       ],
@@ -38145,6 +39127,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "XOR Gate",
+            "es": "Compuerta XOR"
+          },
+          "definition": {
+            "en": "A gate that outputs 1 when its two inputs differ and 0 when they are equal: 0⊕0 = 0, 0⊕1 = 1, 1⊕0 = 1, 1⊕1 = 0. It produces the sum bit of a one-bit addition (the carry comes from AND), and a chain of XORs computes parity, the check behind simple error detection.",
+            "es": "Una compuerta que da 1 cuando sus dos entradas son distintas y 0 cuando son iguales: 0⊕0 = 0, 0⊕1 = 1, 1⊕0 = 1, 1⊕1 = 0. Produce el bit de suma de una suma de un bit (el acarreo sale de AND), y una cadena de XOR calcula la paridad, la comprobación detrás de la detección de errores simple."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -38567,6 +39561,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A pipeline splits each instruction into stages (fetch, decode, execute, write back) and overlaps them, finishing about one instruction per cycle; wrong branch guesses flush the pipeline. Multiple cores run separate instruction streams at once, limited by Amdahl's law: speedup = 1 / (serial part + parallel part / cores).",
             "es": "Un pipeline divide cada instrucción en etapas (buscar, decodificar, ejecutar, escribir) y las solapa, terminando cerca de una instrucción por ciclo; las predicciones de salto equivocadas vacían el pipeline. Varios núcleos ejecutan flujos de instrucciones distintos a la vez, con el límite de la ley de Amdahl: aceleración = 1 / (parte secuencial + parte paralela / núcleos)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Program Counter",
+            "es": "Contador de programa"
+          },
+          "definition": {
+            "en": "A CPU register that holds the memory address of the next instruction to fetch. After each fetch it normally advances to the following instruction; a jump or branch overwrites it with a new address, which is how loops and if statements work. On x86-64 it is called the instruction pointer, `rip`.",
+            "es": "Un registro de la CPU que guarda la dirección de memoria de la siguiente instrucción a buscar. Tras cada búsqueda normalmente avanza a la instrucción siguiente; un salto o una bifurcación lo sobrescribe con una nueva dirección, y así funcionan los ciclos y los if. En x86-64 se llama puntero de instrucción, `rip`."
           }
         }
       ],
@@ -39003,6 +40009,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Swap Space",
+            "es": "Espacio de intercambio (swap)"
+          },
+          "definition": {
+            "en": "An area of disk the operating system uses as overflow for RAM. When memory runs low, pages that have not been used recently are written out to swap and read back when needed. Disk is thousands of times slower than RAM, so a computer that swaps constantly feels frozen.",
+            "es": "Un área del disco que el sistema operativo usa como desborde de la RAM. Cuando la memoria escasea, las páginas que no se han usado recientemente se escriben en el swap y se leen de vuelta cuando hacen falta. El disco es miles de veces más lento que la RAM, así que una computadora que usa swap constantemente parece congelada."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -39435,6 +40453,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Router",
+            "es": "Enrutador (router)"
+          },
+          "definition": {
+            "en": "A device that connects networks and forwards each packet toward its destination by reading the destination IP address and consulting its routing table. Internet traffic passes through many routers, each choosing the next hop. A home router also bundles a switch, a Wi-Fi access point, NAT and DHCP into one box.",
+            "es": "Un dispositivo que conecta redes y reenvía cada paquete hacia su destino leyendo la dirección IP de destino y consultando su tabla de enrutamiento. El tráfico de internet pasa por muchos enrutadores, y cada uno elige el siguiente salto. Un router doméstico además combina un switch, un punto de acceso Wi-Fi, NAT y DHCP en un solo equipo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -39858,6 +40888,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Apps that generate a long random password for every site and store them in an encrypted vault unlocked by one strong master password. They make unique passwords practical and can refuse to fill in passwords on look-alike phishing sites.",
             "es": "Apps que generan una contraseña larga y aleatoria para cada sitio y las guardan en una bóveda cifrada que se abre con una contraseña maestra fuerte. Hacen práctico usar contraseñas únicas y pueden negarse a llenar contraseñas en sitios de phishing que imitan a los reales."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Credential Stuffing",
+            "es": "Relleno de credenciales"
+          },
+          "definition": {
+            "en": "An attack that takes username and password pairs leaked from one site and tries them automatically on many others. It works because people reuse passwords, so one breach unlocks accounts elsewhere. Unique passwords from a password manager, MFA and checking new passwords against breach lists defeat it.",
+            "es": "Un ataque que toma pares de usuario y contraseña filtrados de un sitio y los prueba automáticamente en muchos otros. Funciona porque la gente reutiliza contraseñas, así que una filtración abre cuentas en otros lugares. Las contraseñas únicas de un gestor, la MFA y comparar las contraseñas nuevas con listas de filtraciones lo frenan."
           }
         }
       ],
@@ -40289,6 +41331,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Key Length",
+            "es": "Longitud de clave"
+          },
+          "definition": {
+            "en": "The number of bits in a cryptographic key, which sets how many keys a brute-force attack must try: an n-bit key has 2^n possibilities, so each extra bit doubles the work. AES-128 has 2^128 keys, far beyond any computer, while the 56-bit keys of the old DES were brute-forced in 1998. Public-key systems need longer keys for similar strength, such as 3072-bit RSA for about 128-bit security.",
+            "es": "La cantidad de bits de una clave criptográfica, que fija cuántas claves debe probar un ataque de fuerza bruta: una clave de n bits tiene 2^n posibilidades, así que cada bit extra duplica el trabajo. AES-128 tiene 2^128 claves, mucho más de lo que cualquier computadora puede probar, mientras que las claves de 56 bits del viejo DES se rompieron por fuerza bruta en 1998. Los sistemas de clave pública necesitan claves más largas para una fuerza similar, como RSA de 3072 bits para unos 128 bits de seguridad."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -40717,6 +41771,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ransomware",
+            "es": "Ransomware"
+          },
+          "definition": {
+            "en": "Malware that encrypts a victim's files or locks their systems and demands payment, usually in cryptocurrency, for the key. Many gangs also steal data first and threaten to publish it. Paying does not guarantee recovery; offline, tested backups and prompt patching are the most effective defenses.",
+            "es": "Malware que cifra los archivos de una víctima o bloquea sus sistemas y exige un pago, normalmente en criptomonedas, a cambio de la clave. Muchas bandas además roban los datos antes y amenazan con publicarlos. Pagar no garantiza la recuperación; los respaldos desconectados y probados y la aplicación rápida de parches son las defensas más eficaces."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -41142,6 +42208,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Protecting information that identifies people. Collect only what you need (data minimization), restrict who can see it, delete it when no longer needed, and replace identifiers with pseudonyms or aggregates for analysis. Laws such as the GDPR and CCPA set rules for this.",
             "es": "Proteger la información que identifica a las personas. Recopila solo lo que necesitas (minimización de datos), restringe quién puede verla, bórrala cuando ya no la necesites y reemplaza los identificadores por seudónimos o agregados para el análisis. Leyes como el RGPD y la CCPA fijan reglas para esto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Defense in Depth",
+            "es": "Defensa en profundidad"
+          },
+          "definition": {
+            "en": "Layering several independent security controls so that one failure does not expose everything. A web app might combine a firewall, input validation, parameterized queries, a least-privilege database account and monitoring: an attacker who slips past one layer still meets the next.",
+            "es": "Apilar varios controles de seguridad independientes para que una sola falla no lo exponga todo. Una aplicación web puede combinar un firewall, validación de entradas, consultas parametrizadas, una cuenta de base de datos con mínimo privilegio y monitoreo: un atacante que supera una capa todavía se topa con la siguiente."
           }
         }
       ],
@@ -41578,6 +42656,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Content Security Policy",
+            "es": "Política de seguridad de contenido (CSP)"
+          },
+          "definition": {
+            "en": "An HTTP response header that tells the browser which sources of scripts, styles and other resources a page may load, such as `Content-Security-Policy: script-src 'self'`. With inline scripts and unknown domains blocked, an injected `<script>` does not run, so CSP limits the damage of XSS. It is a second layer, not a replacement for output encoding.",
+            "es": "Una cabecera de respuesta HTTP que le indica al navegador de qué orígenes puede cargar una página scripts, estilos y otros recursos, como `Content-Security-Policy: script-src 'self'`. Con los scripts en línea y los dominios desconocidos bloqueados, un `<script>` inyectado no se ejecuta, así que CSP limita el daño del XSS. Es una segunda capa, no un reemplazo de la codificación de salida."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -42011,6 +43101,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Refresh Token",
+            "es": "Token de actualización"
+          },
+          "definition": {
+            "en": "A long-lived credential used only to obtain new short-lived access tokens, so the access token sent with every request can expire after minutes. The refresh token is stored more carefully, sent only to the authorization server and can be revoked; many systems rotate it on each use so that a stolen copy is detected.",
+            "es": "Una credencial de larga duración que solo sirve para obtener nuevos tokens de acceso de corta duración, así el token de acceso que viaja en cada solicitud puede caducar en minutos. El token de actualización se guarda con más cuidado, solo se envía al servidor de autorización y puede revocarse; muchos sistemas lo rotan en cada uso para detectar una copia robada."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -42441,6 +43543,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Packet capture tools such as tcpdump and Wireshark record the raw bytes on a network interface and decode each layer's header: addresses and TTL in IP, ports and flags in TCP, then the payload. Defenders use captures to diagnose problems and spot attacks like port scans or data sent unencrypted.",
             "es": "Las herramientas de captura de paquetes como tcpdump y Wireshark registran los bytes crudos de una interfaz de red y decodifican el encabezado de cada capa: direcciones y TTL en IP, puertos y banderas en TCP, y luego el contenido. Los defensores usan las capturas para diagnosticar problemas y detectar ataques como escaneos de puertos o datos enviados sin cifrar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Man-in-the-Middle Attack",
+            "es": "Ataque de intermediario (man-in-the-middle)"
+          },
+          "definition": {
+            "en": "An attack in which someone secretly sits between two parties, relaying and possibly altering their messages, for example through a rogue Wi-Fi hotspot. TLS defeats it by authenticating the server with a certificate the browser verifies, which is why clicking through certificate warnings is dangerous.",
+            "es": "Un ataque en el que alguien se coloca en secreto entre dos partes, retransmitiendo y quizá alterando sus mensajes, por ejemplo mediante un punto de acceso Wi-Fi falso. TLS lo impide autenticando al servidor con un certificado que el navegador verifica, por eso es peligroso ignorar las advertencias de certificado."
           }
         }
       ],
@@ -43302,6 +44416,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Supervised Learning",
+            "es": "Aprendizaje supervisado"
+          },
+          "definition": {
+            "en": "Learning from examples that come with the right answer, called labels: emails marked spam or not spam, houses with their sale prices. The model learns a mapping from inputs to labels and is judged on new examples. Unsupervised learning, by contrast, looks for structure such as clusters in data that has no labels.",
+            "es": "Aprender a partir de ejemplos que traen la respuesta correcta, llamada etiqueta: correos marcados como spam o no spam, casas con su precio de venta. El modelo aprende una relación entre entradas y etiquetas y se evalúa con ejemplos nuevos. El aprendizaje no supervisado, en cambio, busca estructura, como grupos, en datos sin etiquetas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -43727,6 +44853,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Judging a model on data it did not train on, compared with a simple baseline (such as always predicting the most common answer). Cross-validation repeats the train/test split several ways and averages the results for a more reliable estimate.",
             "es": "Juzgar un modelo con datos con los que no entrenó, comparándolo con una línea base simple (como predecir siempre la respuesta más común). La validación cruzada repite la división de entrenamiento y prueba de varias formas y promedia los resultados para una estimación más confiable."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Confusion Matrix",
+            "es": "Matriz de confusión"
+          },
+          "definition": {
+            "en": "A table that counts a classifier's predictions against the true classes. For a yes/no task it has four cells: true positives, false positives, false negatives and true negatives. Accuracy, precision and recall are all computed from these counts, and the table shows which kind of mistake the model makes.",
+            "es": "Una tabla que cuenta las predicciones de un clasificador frente a las clases verdaderas. Para una tarea de sí/no tiene cuatro celdas: verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos. La exactitud, la precisión y la exhaustividad se calculan con estos conteos, y la tabla muestra qué tipo de error comete el modelo."
           }
         }
       ],
@@ -44158,6 +45296,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Learning Rate",
+            "es": "Tasa de aprendizaje"
+          },
+          "definition": {
+            "en": "The step size in gradient descent: how far the weights move against the gradient on each update, as in w = w − learning_rate × gradient. Too small and training crawls; too large and the loss jumps around or blows up. Typical starting values lie between 0.0001 and 0.1 and are tuned by experiment.",
+            "es": "El tamaño del paso en el descenso de gradiente: cuánto se mueven los pesos en contra del gradiente en cada actualización, como en w = w − tasa_de_aprendizaje × gradiente. Si es muy pequeña, el entrenamiento avanza muy lento; si es muy grande, la pérdida salta o se dispara. Los valores iniciales típicos están entre 0.0001 y 0.1 y se ajustan experimentando."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -44583,6 +45733,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Using AI in ways that are honest (follow the rules on AI use and disclose it), private (keep personal and confidential data out), accurate (verify before relying on output) and fair (watch for biased output), with a person accountable for the final result.",
             "es": "Usar la IA de formas que sean honestas (seguir las reglas sobre su uso y declararlo), privadas (dejar fuera los datos personales y confidenciales), precisas (verificar antes de confiar en la salida) y justas (estar atento a salidas sesgadas), con una persona responsable del resultado final."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Temperature",
+            "es": "Temperatura"
+          },
+          "definition": {
+            "en": "A setting that controls how random a language model's word choices are. The model's scores are divided by the temperature before being turned into probabilities: values near 0 almost always pick the most likely token, while values around 1 or higher give more varied, surprising and error-prone text.",
+            "es": "Un ajuste que controla qué tan aleatorias son las elecciones de palabras de un modelo de lenguaje. Las puntuaciones del modelo se dividen entre la temperatura antes de convertirse en probabilidades: los valores cercanos a 0 casi siempre eligen el token más probable, mientras que valores alrededor de 1 o mayores dan textos más variados, sorprendentes y propensos a errores."
           }
         }
       ],
@@ -45016,6 +46178,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hop",
+            "es": "Salto"
+          },
+          "definition": {
+            "en": "One step of a packet's journey from one router to the next. A packet crossing the internet typically takes 10 to 20 hops, and the IPv4 TTL field (hop limit in IPv6) drops by one at each, so looping packets eventually die. `traceroute` (`tracert` on Windows) lists the hops by provoking a reply from each one.",
+            "es": "Un tramo del viaje de un paquete de un enrutador al siguiente. Un paquete que cruza internet suele dar entre 10 y 20 saltos, y el campo TTL de IPv4 (hop limit en IPv6) baja en uno en cada salto, así que los paquetes que dan vueltas terminan descartados. `traceroute` (`tracert` en Windows) lista los saltos provocando una respuesta de cada uno."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -45443,6 +46617,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, RFC 1918) are not routed on the internet and can be reused in every home or office. NAT (network address translation) on the router rewrites outgoing packets to its public address and a port, and keeps a table to send replies back to the right device.",
             "es": "Los rangos privados (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, RFC 1918) no se enrutan en internet y se pueden reutilizar en cada casa u oficina. NAT (traducción de direcciones de red) en el enrutador reescribe los paquetes salientes con su dirección pública y un puerto, y guarda una tabla para devolver las respuestas al dispositivo correcto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Default Gateway",
+            "es": "Puerta de enlace predeterminada"
+          },
+          "definition": {
+            "en": "The router a host sends packets to when the destination is not on its own subnet, such as 192.168.1.1 on a home network. The host compares the destination with its subnet mask: local addresses are reached directly (via ARP), and everything else goes to the gateway. A wrong gateway gives you a working local network but no internet.",
+            "es": "El enrutador al que un equipo envía los paquetes cuando el destino no está en su propia subred, como 192.168.1.1 en una red doméstica. El equipo compara el destino con su máscara de subred: las direcciones locales se alcanzan directamente (mediante ARP) y todo lo demás va a la puerta de enlace. Una puerta de enlace equivocada deja la red local funcionando pero sin internet."
           }
         }
       ],
@@ -45876,6 +47062,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ephemeral Port",
+            "es": "Puerto efímero"
+          },
+          "definition": {
+            "en": "A temporary port number the operating system picks for the client side of a connection, such as 52344, while the server listens on a well-known port like 443. Each connection is identified by both addresses, both ports and the protocol, so one browser can keep many connections to the same server. IANA suggests 49152–65535; Linux uses 32768–60999 by default.",
+            "es": "Un número de puerto temporal que el sistema operativo elige para el lado cliente de una conexión, como 52344, mientras el servidor escucha en un puerto conocido como el 443. Cada conexión se identifica por ambas direcciones, ambos puertos y el protocolo, así que un navegador puede mantener muchas conexiones con el mismo servidor. IANA sugiere 49152–65535; Linux usa 32768–60999 por defecto."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -46303,6 +47501,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A REST API exposes resources at URLs (/todos, /todos/2) and uses HTTP methods on them: GET to read, POST to create, PUT to replace, PATCH to change part, DELETE to remove. Data travels as JSON, and status codes such as 200, 201, 204, 400 and 404 report the result.",
             "es": "Una API REST expone recursos en URL (/todos, /todos/2) y usa métodos HTTP sobre ellos: GET para leer, POST para crear, PUT para reemplazar, PATCH para cambiar una parte, DELETE para borrar. Los datos viajan como JSON, y códigos de estado como 200, 201, 204, 400 y 404 informan el resultado."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Persistent Connection",
+            "es": "Conexión persistente"
+          },
+          "definition": {
+            "en": "Reusing one TCP (and TLS) connection for many HTTP requests instead of opening a new one each time, which saves the handshake round trips. It is the default in HTTP/1.1, and HTTP/1.0 needed `Connection: keep-alive` to enable it. Either side closes the connection after an idle timeout or by sending `Connection: close`.",
+            "es": "Reutilizar una conexión TCP (y TLS) para muchas solicitudes HTTP en lugar de abrir una nueva cada vez, lo que ahorra los viajes de ida y vuelta del saludo inicial. Es el comportamiento predeterminado en HTTP/1.1, y HTTP/1.0 necesitaba `Connection: keep-alive` para activarlo. Cualquiera de los dos lados cierra la conexión tras un tiempo de inactividad o enviando `Connection: close`."
           }
         }
       ],
@@ -46735,6 +47945,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Rules for sharing one channel. Slotted ALOHA uses at most 1/e of the slots. Classic Ethernet used CSMA/CD: listen, send, and after a collision wait a random number of slots from a range that doubles each time. Wi-Fi uses CSMA/CA: wait for a quiet channel plus a random backoff, acknowledge every frame, and optionally reserve the air with RTS/CTS.",
             "es": "Reglas para compartir un canal. ALOHA ranurado aprovecha como máximo 1/e de las ranuras. Ethernet clásico usaba CSMA/CD: escuchar, enviar y, tras una colisión, esperar un número aleatorio de ranuras de un rango que se duplica cada vez. Wi-Fi usa CSMA/CA: esperar un canal en silencio más un retroceso aleatorio, confirmar cada trama y, si hace falta, reservar el aire con RTS/CTS."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "MTU",
+            "es": "MTU"
+          },
+          "definition": {
+            "en": "Maximum Transmission Unit: the largest packet a link can carry in one frame, 1500 bytes of payload on standard Ethernet. Bigger IP packets must be fragmented, or dropped with an ICMP error when the Don't Fragment bit is set; path MTU discovery finds the smallest MTU along a route. Tunnels and VPNs add headers and so shrink the usable MTU.",
+            "es": "Unidad máxima de transmisión: el paquete más grande que un enlace puede llevar en una trama, 1500 bytes de carga útil en Ethernet estándar. Los paquetes IP más grandes deben fragmentarse, o se descartan con un error ICMP si tienen activado el bit Don't Fragment; el descubrimiento de MTU de ruta encuentra la MTU más pequeña del camino. Los túneles y las VPN agregan cabeceras y por eso reducen la MTU utilizable."
           }
         }
       ],
@@ -47171,6 +48393,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Autonomous System",
+            "es": "Sistema autónomo"
+          },
+          "definition": {
+            "en": "A network or group of networks under one administration with a single routing policy, identified by an AS number: an ISP, a university or a cloud provider. Inside an AS, routers use protocols such as OSPF; between ASes, BGP exchanges which prefixes each can reach. The internet is a mesh of tens of thousands of them.",
+            "es": "Una red o grupo de redes bajo una sola administración con una política de enrutamiento única, identificado por un número de AS: un proveedor de internet, una universidad o un proveedor de nube. Dentro de un AS, los enrutadores usan protocolos como OSPF; entre AS, BGP intercambia qué prefijos puede alcanzar cada uno. Internet es una malla de decenas de miles de ellos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -47601,6 +48835,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "CUBIC (Linux's default) sets the window to C(t - K)^3 + W_max, growing by time since the last loss rather than per RTT. BBR estimates the bottleneck bandwidth and minimum RTT and paces packets to keep about one bandwidth-delay product in flight. QUIC is a transport over UDP that combines its handshake with TLS 1.3, carries independent streams and identifies connections by ID so they survive address changes.",
             "es": "CUBIC (el predeterminado de Linux) fija la ventana en C(t - K)^3 + W_max, creciendo según el tiempo desde la última pérdida en lugar de por RTT. BBR estima el ancho de banda del cuello de botella y el RTT mínimo y regula los paquetes para mantener cerca de un producto ancho de banda por retardo en vuelo. QUIC es un transporte sobre UDP que combina su saludo con TLS 1.3, lleva flujos independientes e identifica las conexiones por un ID para que sobrevivan a cambios de dirección."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Slow Start",
+            "es": "Arranque lento (slow start)"
+          },
+          "definition": {
+            "en": "The phase at the beginning of a TCP connection, and after a timeout, when the congestion window starts small (about 10 segments in modern stacks) and roughly doubles every round trip as acknowledgements return. Growth is exponential until a loss or the slow-start threshold, after which congestion avoidance grows the window linearly.",
+            "es": "La fase al inicio de una conexión TCP, y después de un tiempo de espera agotado, en la que la ventana de congestión empieza pequeña (unos 10 segmentos en las implementaciones modernas) y aproximadamente se duplica en cada viaje de ida y vuelta a medida que llegan los acuses. El crecimiento es exponencial hasta una pérdida o el umbral de arranque lento, después del cual la evitación de congestión hace crecer la ventana de forma lineal."
           }
         }
       ],
@@ -48467,6 +49713,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Nullish Coalescing",
+            "es": "Coalescencia nula (??)"
+          },
+          "definition": {
+            "en": "`a ?? b` returns `b` only when `a` is `null` or `undefined`, so `count ?? 10` keeps a real 0. The older `count || 10` replaces every falsy value, including 0, an empty string and false, which is often a bug. It pairs well with optional chaining: `user?.address?.city ?? 'unknown'`.",
+            "es": "`a ?? b` devuelve `b` solo cuando `a` es `null` o `undefined`, así que `count ?? 10` conserva un 0 real. El antiguo `count || 10` reemplaza todo valor falsy, incluidos 0, la cadena vacía y false, lo que a menudo es un error. Combina bien con el encadenamiento opcional: `user?.address?.city ?? 'desconocida'`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -48894,6 +50152,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "JavaScript Object Notation: a text format for data made of objects, arrays, strings, numbers, booleans and `null`, with double-quoted keys. `JSON.stringify` converts a value to JSON text and `JSON.parse` converts JSON text back into new values, throwing `SyntaxError` if the text is invalid.",
             "es": "JavaScript Object Notation: un formato de texto para datos formado por objetos, arreglos, cadenas, números, booleanos y `null`, con claves entre comillas dobles. `JSON.stringify` convierte un valor en texto JSON y `JSON.parse` convierte texto JSON otra vez en valores nuevos, y lanza `SyntaxError` si el texto no es válido."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shallow Copy",
+            "es": "Copia superficial"
+          },
+          "definition": {
+            "en": "A copy that duplicates only the top level: `const copy = { ...user }` or `[...list]` creates a new object or array, but nested objects inside are still shared with the original, so changing `copy.address.city` changes the original as well. `structuredClone(user)` makes a deep copy of plain data.",
+            "es": "Una copia que duplica solo el nivel superior: `const copia = { ...user }` o `[...lista]` crea un objeto o arreglo nuevo, pero los objetos anidados siguen compartidos con el original, así que cambiar `copia.address.city` también cambia el original. `structuredClone(user)` hace una copia profunda de datos simples."
           }
         }
       ],
@@ -49327,6 +50597,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Temporal Dead Zone",
+            "es": "Zona muerta temporal"
+          },
+          "definition": {
+            "en": "The stretch between entering a block and reaching a `let`, `const` or `class` declaration, during which the name exists but cannot be used. `console.log(x); let x = 1;` throws a `ReferenceError`, whereas with `var` it prints `undefined`, because `var` is hoisted and initialised to undefined.",
+            "es": "El tramo entre la entrada a un bloque y la declaración `let`, `const` o `class`, durante el cual el nombre existe pero no se puede usar. `console.log(x); let x = 1;` lanza un `ReferenceError`, mientras que con `var` imprime `undefined`, porque `var` se eleva y se inicializa en undefined."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -49754,6 +51036,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Starting several independent asynchronous operations before awaiting any of them, so their waits overlap. `Promise.all` waits for all (and rejects on the first failure), `Promise.allSettled` reports every outcome, `Promise.race` follows the first to settle and `Promise.any` takes the first success.",
             "es": "Iniciar varias operaciones asíncronas independientes antes de esperar cualquiera de ellas, para que sus esperas se superpongan. `Promise.all` espera a todas (y se rechaza con la primera falla), `Promise.allSettled` informa cada resultado, `Promise.race` sigue a la primera en terminar y `Promise.any` toma el primer éxito."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Unhandled Rejection",
+            "es": "Rechazo no manejado"
+          },
+          "definition": {
+            "en": "A promise that is rejected with no `.catch()` handler and no surrounding `try`/`await` to deal with the error. Browsers log it and fire an `unhandledrejection` event, and since Node.js 15 it crashes the process by default. Always return or await your promises so their errors reach a handler.",
+            "es": "Una promesa rechazada sin un manejador `.catch()` ni un `try`/`await` alrededor que se ocupe del error. Los navegadores la registran y disparan un evento `unhandledrejection`, y desde Node.js 15 hace que el proceso termine por defecto. Siempre devuelve o espera tus promesas para que sus errores lleguen a un manejador."
           }
         }
       ],
@@ -50187,6 +51481,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Header Row",
+            "es": "Fila de encabezado"
+          },
+          "definition": {
+            "en": "The first line of a CSV file that names the columns, as in `name,age,city`. `csv.DictReader` reads it automatically and uses the names as dictionary keys, so `row['age']` works; `csv.reader` returns it as an ordinary first row that you skip with `next(reader)`. For files without a header you supply the names yourself.",
+            "es": "La primera línea de un archivo CSV, que nombra las columnas, como en `name,age,city`. `csv.DictReader` la lee automáticamente y usa los nombres como claves del diccionario, así que `row['age']` funciona; `csv.reader` la devuelve como una primera fila normal que se salta con `next(reader)`. En archivos sin encabezado, tú das los nombres."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -50614,6 +51920,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Checking each row against rules that real data must follow, such as a value inside a range, a category from an allowed list or a required field present, and keeping the failures with a reason. Outliers are values far from the rest; the 1.5 x IQR rule flags values below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR.",
             "es": "Revisar cada fila con reglas que los datos reales deben cumplir, como un valor dentro de un rango, una categoría de una lista permitida o un campo obligatorio presente, y guardar los fallos con un motivo. Los valores atípicos son valores lejanos al resto; la regla de 1.5 x IQR señala los valores menores que Q1 - 1.5 x IQR o mayores que Q3 + 1.5 x IQR."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Outlier",
+            "es": "Valor atípico"
+          },
+          "definition": {
+            "en": "A value far from the rest of the data, such as an age of 230 or one $50,000 order among $20 orders. It may be a data-entry error to fix or a real and important event to keep, so investigate before deleting it. A common rule flags values more than 1.5 × IQR below the first quartile or above the third.",
+            "es": "Un valor muy alejado del resto de los datos, como una edad de 230 o un pedido de $50,000 entre pedidos de $20. Puede ser un error de captura que hay que corregir o un evento real e importante que hay que conservar, así que investígalo antes de borrarlo. Una regla común marca los valores que quedan más de 1.5 × IQR por debajo del primer cuartil o por encima del tercero."
           }
         }
       ],
@@ -51047,6 +52365,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Weighted Average",
+            "es": "Promedio ponderado"
+          },
+          "definition": {
+            "en": "An average in which each value counts in proportion to a weight: Σ(value × weight) / Σ weight. If 10 items sold at $2 and 30 at $4, the average price per item is (10·2 + 30·4) / 40 = $3.50, not the $3 you get by averaging the two prices. Averaging group averages without weighting by group size is a classic reporting error.",
+            "es": "Un promedio en el que cada valor cuenta en proporción a un peso: Σ(valor × peso) / Σ peso. Si se vendieron 10 artículos a $2 y 30 a $4, el precio promedio por artículo es (10·2 + 30·4) / 40 = $3.50, no los $3 que salen de promediar los dos precios. Promediar promedios de grupos sin ponderar por su tamaño es un error clásico en los reportes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -51474,6 +52804,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Turning an analysis into a short message others can act on: a headline that answers the question, the key numbers as evidence, a simple chart, the caveats that limit how far the result can be trusted (sample size, missing data, confounding factors) and a recommended next step.",
             "es": "Convertir un análisis en un mensaje breve a partir del cual otros puedan actuar: un titular que responde la pregunta, los números clave como evidencia, una gráfica sencilla, las advertencias que limitan cuánto se puede confiar en el resultado (tamaño de la muestra, datos faltantes, factores de confusión) y un siguiente paso recomendado."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Truncated Axis",
+            "es": "Eje truncado"
+          },
+          "definition": {
+            "en": "A bar chart axis that starts above zero, which exaggerates differences: bars for 96 and 100 drawn from a baseline of 95 make one look five times taller than the other. Bar lengths must start at zero to be honest; line charts may zoom in on a range as long as the axis is clearly labelled.",
+            "es": "Un eje de gráfica de barras que empieza por encima de cero, lo que exagera las diferencias: barras de 96 y 100 dibujadas desde una base de 95 hacen que una parezca cinco veces más alta que la otra. Las barras deben empezar en cero para ser honestas; las gráficas de líneas pueden acercarse a un rango siempre que el eje esté claramente rotulado."
           }
         }
       ],
@@ -51907,6 +53249,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Format Specifier",
+            "es": "Especificador de formato"
+          },
+          "definition": {
+            "en": "A `%` code in a `printf` or `scanf` format string that says how to read the matching argument: `%d` for int, `%ld` for long, `%f` for double in printf, `%c` for char, `%s` for strings and `%zu` for size_t. A specifier that does not match the argument's type is undefined behavior, and scanf needs `%lf` for a double.",
+            "es": "Un código `%` en la cadena de formato de `printf` o `scanf` que indica cómo leer el argumento correspondiente: `%d` para int, `%ld` para long, `%f` para double en printf, `%c` para char, `%s` para cadenas y `%zu` para size_t. Un especificador que no coincide con el tipo del argumento es comportamiento indefinido, y scanf necesita `%lf` para un double."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -52337,6 +53691,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Buffer Overflow",
+            "es": "Desbordamiento de búfer"
+          },
+          "definition": {
+            "en": "Writing past the end of an array, as in `char name[8]; strcpy(name, \"Alexandra\");`, which copies 10 bytes into 8. C does not check bounds, so the extra bytes overwrite neighbouring memory, corrupting data or even a return address, a classic security hole. Use bounded functions such as `snprintf` and always pass buffer sizes.",
+            "es": "Escribir más allá del final de un arreglo, como en `char nombre[8]; strcpy(nombre, \"Alexandra\");`, que copia 10 bytes en 8. C no revisa los límites, así que los bytes de más sobrescriben la memoria vecina y corrompen datos o incluso una dirección de retorno, un hueco de seguridad clásico. Usa funciones acotadas como `snprintf` y pasa siempre el tamaño del búfer."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -52764,6 +54130,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Leaks, dangling pointers, use-after-free, double frees and buffer overflows: undefined behaviour that AddressSanitizer (`-fsanitize=address`) and Valgrind detect.",
             "es": "Fugas, punteros colgantes, uso después de liberar, liberaciones dobles y desbordamientos de búfer: comportamiento indefinido que AddressSanitizer (`-fsanitize=address`) y Valgrind detectan."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dangling Pointer",
+            "es": "Puntero colgante"
+          },
+          "definition": {
+            "en": "A pointer that still holds the address of memory that is no longer valid: memory already passed to `free`, or a local variable of a function that has returned. Using it is undefined behavior that may seem to work and then fail later. Set pointers to `NULL` after freeing, and never return the address of a local variable.",
+            "es": "Un puntero que todavía guarda la dirección de memoria que ya no es válida: memoria ya pasada a `free`, o una variable local de una función que ya retornó. Usarlo es comportamiento indefinido que puede parecer funcionar y fallar después. Pon los punteros en `NULL` tras liberarlos y nunca devuelvas la dirección de una variable local."
           }
         }
       ],
@@ -53627,6 +55005,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "calloc",
+            "es": "calloc"
+          },
+          "definition": {
+            "en": "`calloc(n, size)` allocates an array of n elements of the given size and sets every byte to zero, unlike `malloc`, which leaves the memory uninitialised. Common implementations also check that `n * size` does not overflow before allocating. As with malloc, test the result for `NULL` and release it with `free`.",
+            "es": "`calloc(n, size)` reserva un arreglo de n elementos del tamaño dado y pone cada byte en cero, a diferencia de `malloc`, que deja la memoria sin inicializar. Las implementaciones comunes también comprueban que `n * size` no se desborde antes de reservar. Igual que con malloc, revisa si el resultado es `NULL` y libéralo con `free`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -54054,6 +55444,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Data structures that store elements as raw bytes with a known element size, copy them with `memcpy`, and receive type-specific operations (compare, print, free) as function pointers taking `void *`.",
             "es": "Estructuras de datos que guardan los elementos como bytes crudos con un tamaño de elemento conocido, los copian con `memcpy` y reciben las operaciones específicas del tipo (comparar, imprimir, liberar) como punteros a función que reciben `void *`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Opaque Pointer",
+            "es": "Puntero opaco"
+          },
+          "definition": {
+            "en": "A pointer to a struct whose fields are hidden from the module's users: the header only declares `typedef struct Stack Stack;` and functions such as `Stack *stack_new(void);`, while the full struct definition lives in the .c file. Callers cannot touch the fields directly, so the implementation can change without breaking them.",
+            "es": "Un puntero a una estructura cuyos campos quedan ocultos para quienes usan el módulo: el encabezado solo declara `typedef struct Stack Stack;` y funciones como `Stack *stack_new(void);`, mientras que la definición completa vive en el archivo .c. Quien llama no puede tocar los campos directamente, así que la implementación puede cambiar sin romper su código."
           }
         }
       ],
@@ -54487,6 +55889,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Unsequenced Modification",
+            "es": "Modificación no secuenciada"
+          },
+          "definition": {
+            "en": "Changing a variable twice, or reading and changing it, within one expression with no ordering between the two, as in `i = i++ + 1;` or `a[i] = i++;`. The C standard makes this undefined behavior, so different compilers or optimisation levels can give different results. Split such expressions into separate statements.",
+            "es": "Cambiar una variable dos veces, o leerla y cambiarla, dentro de una misma expresión sin un orden entre ambas cosas, como en `i = i++ + 1;` o `a[i] = i++;`. El estándar de C lo considera comportamiento indefinido, así que distintos compiladores o niveles de optimización pueden dar resultados distintos. Separa esas expresiones en sentencias independientes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -54914,6 +56328,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Producing and reading text with format strings: printf flags, width and precision; `snprintf` for bounded strings with truncation detection; `sscanf` with checked return values and `%n`; `strtol`/`strtoll` for validated number parsing with `errno`.",
             "es": "Producir y leer texto con cadenas de formato: banderas, ancho y precisión de printf; `snprintf` para cadenas acotadas con detección de truncamiento; `sscanf` revisando el valor de retorno y con `%n`; `strtol`/`strtoll` para convertir números con validación y `errno`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "fgets",
+            "es": "fgets"
+          },
+          "definition": {
+            "en": "`fgets(buf, sizeof buf, stdin)` reads one line, stopping at a newline, at end of file or after `sizeof buf - 1` characters, and always adds the terminating `'\\0'`. Unlike the removed `gets`, it cannot overflow the buffer. It keeps the newline when there is room, so code often strips it with `buf[strcspn(buf, \"\\n\")] = '\\0';`.",
+            "es": "`fgets(buf, sizeof buf, stdin)` lee una línea y se detiene en un salto de línea, al final del archivo o tras `sizeof buf - 1` caracteres, y siempre agrega el `'\\0'` final. A diferencia del eliminado `gets`, no puede desbordar el búfer. Conserva el salto de línea cuando hay espacio, por eso el código suele quitarlo con `buf[strcspn(buf, \"\\n\")] = '\\0';`."
           }
         }
       ],
@@ -55347,6 +56773,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Brace Initialization",
+            "es": "Inicialización con llaves"
+          },
+          "definition": {
+            "en": "Initialising with braces, as in `int count{0};` or `std::vector<int> v{1, 2, 3};`. It works the same way for every type and rejects narrowing conversions, so `int x{3.5};` is a compile error where `int x = 3.5;` silently truncates. For containers, braces prefer the list constructor: `std::vector<int> v{5}` holds one element, while `v(5)` holds five.",
+            "es": "Inicializar con llaves, como en `int count{0};` o `std::vector<int> v{1, 2, 3};`. Funciona igual para todos los tipos y rechaza las conversiones de reducción, así que `int x{3.5};` es un error de compilación donde `int x = 3.5;` trunca en silencio. En los contenedores, las llaves prefieren el constructor de lista: `std::vector<int> v{5}` tiene un elemento, mientras que `v(5)` tiene cinco."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -55774,6 +57212,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A derived class extends a base class. A `virtual` function called through a base pointer or reference runs the derived class's `override`; a polymorphic base needs a virtual destructor.",
             "es": "Una clase derivada extiende una clase base. Una función `virtual` llamada a través de un puntero o referencia a la base ejecuta el `override` de la clase derivada; una base polimórfica necesita un destructor virtual."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Virtual Destructor",
+            "es": "Destructor virtual"
+          },
+          "definition": {
+            "en": "A base-class destructor declared `virtual` so that `delete` through a base pointer runs the derived class's destructor first. Without it, `Base* p = new Derived; delete p;` is undefined behavior and typically skips the derived cleanup, leaking its resources. Any class meant to be used polymorphically should have one.",
+            "es": "Un destructor de clase base declarado `virtual` para que `delete` a través de un puntero base ejecute primero el destructor de la clase derivada. Sin él, `Base* p = new Derived; delete p;` es comportamiento indefinido y normalmente omite la limpieza de la derivada, fugando sus recursos. Toda clase pensada para usarse de forma polimórfica debería tenerlo."
           }
         }
       ],
@@ -56207,6 +57657,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "std::weak_ptr",
+            "es": "std::weak_ptr"
+          },
+          "definition": {
+            "en": "A non-owning smart pointer that observes an object managed by `std::shared_ptr` without keeping it alive. Calling `lock()` returns a `shared_ptr` that is empty if the object is already gone. It breaks reference cycles, such as a child pointing back to its parent, which would otherwise keep both objects alive forever.",
+            "es": "Un puntero inteligente sin propiedad que observa un objeto administrado por `std::shared_ptr` sin mantenerlo vivo. Llamar a `lock()` devuelve un `shared_ptr` que está vacío si el objeto ya no existe. Rompe los ciclos de referencias, como un hijo que apunta de vuelta a su padre, que de otro modo mantendrían vivos a ambos objetos para siempre."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -56634,6 +58096,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Function and class definitions parameterised by types or values (`template <typename T>`). The compiler generates a separate version for each set of arguments used.",
             "es": "Definiciones de funciones y de clases parametrizadas por tipos o valores (`template <typename T>`). El compilador genera una versión aparte para cada combinación de argumentos que se usa."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Iterator Invalidation",
+            "es": "Invalidación de iteradores"
+          },
+          "definition": {
+            "en": "When a container operation makes existing iterators, pointers or references into it unusable. Adding to a `std::vector` may reallocate its storage and invalidate all of them; erasing an element invalidates iterators at and after it. Erasing inside a loop must continue from the returned iterator: `it = v.erase(it);`.",
+            "es": "Cuando una operación sobre un contenedor deja inutilizables los iteradores, punteros o referencias que apuntaban a él. Agregar a un `std::vector` puede reubicar su almacenamiento e invalidarlos todos; borrar un elemento invalida los iteradores en esa posición y después. Al borrar dentro de un ciclo hay que seguir desde el iterador devuelto: `it = v.erase(it);`."
           }
         }
       ],
@@ -57067,6 +58541,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "SFINAE",
+            "es": "SFINAE"
+          },
+          "definition": {
+            "en": "Substitution Failure Is Not An Error: when substituting template arguments into a function template's signature produces an invalid type, that overload is quietly dropped from consideration instead of causing a compile error. Older code used it with `std::enable_if` to enable a function only for certain types; C++20 concepts express the same constraints far more readably.",
+            "es": "Substitution Failure Is Not An Error (un fallo de sustitución no es un error): cuando sustituir los argumentos de plantilla en la firma de una plantilla de función produce un tipo inválido, esa sobrecarga se descarta en silencio en lugar de causar un error de compilación. El código antiguo lo usaba con `std::enable_if` para habilitar una función solo para ciertos tipos; los conceptos de C++20 expresan las mismas restricciones de forma mucho más legible."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -57497,6 +58983,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Perfect Forwarding",
+            "es": "Reenvío perfecto"
+          },
+          "definition": {
+            "en": "Passing arguments through a template function while preserving whether each was an lvalue or an rvalue, so moves stay moves. It combines a forwarding reference `T&&` on a deduced template parameter with `std::forward<T>(arg)`, as in `template <class T> void wrap(T&& x) { use(std::forward<T>(x)); }`. `std::make_unique` and `emplace_back` work this way.",
+            "es": "Pasar argumentos a través de una función plantilla conservando si cada uno era un lvalue o un rvalue, para que los movimientos sigan siendo movimientos. Combina una referencia de reenvío `T&&` sobre un parámetro de plantilla deducido con `std::forward<T>(arg)`, como en `template <class T> void wrap(T&& x) { use(std::forward<T>(x)); }`. `std::make_unique` y `emplace_back` funcionan así."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -57924,6 +59422,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Matching a container to the operations a program performs most: `vector` by default, `deque` for both ends, `map`/`set` for sorted keys, `unordered_map`/`unordered_set` for fast lookup without order, `priority_queue` for repeatedly taking the largest item, and a sorted `vector` for read-mostly lookup tables.",
             "es": "Hacer coincidir un contenedor con las operaciones que más realiza un programa: `vector` por defecto, `deque` para ambos extremos, `map`/`set` para claves ordenadas, `unordered_map`/`unordered_set` para búsquedas rápidas sin orden, `priority_queue` para tomar repetidamente el elemento mayor, y un `vector` ordenado para tablas de consulta de mayormente lectura."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Erase-Remove Idiom",
+            "es": "Idioma erase-remove"
+          },
+          "definition": {
+            "en": "`std::remove` cannot change a container's size: it shifts the elements to keep toward the front and returns an iterator to the new logical end. Following it with `erase` deletes the leftovers: `v.erase(std::remove(v.begin(), v.end(), 0), v.end());`. Since C++20, `std::erase(v, 0)` does both steps in one call.",
+            "es": "`std::remove` no puede cambiar el tamaño de un contenedor: desplaza hacia el frente los elementos que se conservan y devuelve un iterador al nuevo final lógico. Seguirlo con `erase` elimina los sobrantes: `v.erase(std::remove(v.begin(), v.end(), 0), v.end());`. Desde C++20, `std::erase(v, 0)` hace ambos pasos en una sola llamada."
           }
         }
       ],
@@ -58789,6 +60299,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "CORS",
+            "es": "CORS"
+          },
+          "definition": {
+            "en": "Cross-Origin Resource Sharing: the browser rule that lets a page from one origin (scheme, host and port) read responses from another origin only if that server allows it with headers such as `Access-Control-Allow-Origin: https://app.example.com`. Requests with non-simple methods or headers first send an `OPTIONS` preflight. Browsers enforce CORS, so it does not protect an API from scripts or curl.",
+            "es": "Cross-Origin Resource Sharing (intercambio de recursos entre orígenes): la regla del navegador que permite a una página de un origen (esquema, host y puerto) leer respuestas de otro origen solo si ese servidor lo autoriza con cabeceras como `Access-Control-Allow-Origin: https://app.example.com`. Las solicitudes con métodos o cabeceras no simples envían antes una verificación previa `OPTIONS`. Los navegadores aplican CORS, así que no protege una API de scripts ni de curl."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -59216,6 +60738,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Query parameters that shape a list response: filters keep matching items, sort orders them (`sort=-year,title`), and pagination returns one bounded page (`page`, `limit`, or a cursor) with metadata such as the total count and links to other pages.",
             "es": "Parámetros de consulta que dan forma a una respuesta de lista: los filtros conservan los elementos que coinciden, el orden los acomoda (`sort=-year,title`) y la paginación devuelve una página acotada (`page`, `limit` o un cursor) con metadatos como el total y enlaces a otras páginas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "PUT vs PATCH",
+            "es": "PUT vs PATCH"
+          },
+          "definition": {
+            "en": "PUT replaces a resource with the complete representation sent in the body, so leaving out a field typically clears it, and repeating the same PUT gives the same result (it is idempotent). PATCH sends only the changes, as in `PATCH /users/7` with `{\"email\": \"new@example.com\"}`, and is not guaranteed to be idempotent.",
+            "es": "PUT reemplaza un recurso con la representación completa enviada en el cuerpo, así que omitir un campo normalmente lo borra, y repetir el mismo PUT da el mismo resultado (es idempotente). PATCH envía solo los cambios, como en `PATCH /users/7` con `{\"email\": \"nuevo@example.com\"}`, y no se garantiza que sea idempotente."
           }
         }
       ],
@@ -59650,6 +61184,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Role-Based Access Control",
+            "es": "Control de acceso basado en roles (RBAC)"
+          },
+          "definition": {
+            "en": "Permissions are granted to roles such as admin, editor and viewer, and users receive roles instead of individual permissions; a check like `if (!user.roles.includes('editor')) return res.status(403)` then guards an action. It is easy to audit, but rules that depend on ownership, such as 'only the author may edit', still need a check on each object.",
+            "es": "Los permisos se asignan a roles como administrador, editor y lector, y los usuarios reciben roles en lugar de permisos individuales; una comprobación como `if (!user.roles.includes('editor')) return res.status(403)` protege entonces una acción. Es fácil de auditar, pero las reglas que dependen de la propiedad, como 'solo el autor puede editar', siguen necesitando una comprobación sobre cada objeto."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -60077,6 +61623,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Running the app on a server or platform. Code stays the same while configuration (port, database URL, secrets) comes from environment variables, validated at startup. Platforms use health checks (liveness and readiness) and send SIGTERM before replacing an instance.",
             "es": "Ejecutar la app en un servidor o plataforma. El código no cambia mientras que la configuración (puerto, URL de la base de datos, secretos) viene de variables de entorno, validadas al arrancar. Las plataformas usan chequeos de salud (vida y disponibilidad) y envían SIGTERM antes de reemplazar una instancia."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Graceful Shutdown",
+            "es": "Apagado ordenado"
+          },
+          "definition": {
+            "en": "Stopping a server without dropping work: on a termination signal such as SIGTERM, stop accepting new connections, let in-flight requests finish, close database pools and queue connections, then exit. Orchestrators like Kubernetes send SIGTERM and wait a grace period, 30 seconds by default, before force-killing the process with SIGKILL.",
+            "es": "Detener un servidor sin perder trabajo: al recibir una señal de terminación como SIGTERM, deja de aceptar conexiones nuevas, permite que terminen las solicitudes en curso, cierra los pools de base de datos y las conexiones a colas, y luego sale. Orquestadores como Kubernetes envían SIGTERM y esperan un periodo de gracia, 30 segundos por defecto, antes de matar el proceso a la fuerza con SIGKILL."
           }
         }
       ],
@@ -60511,6 +62069,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Flaky Test",
+            "es": "Prueba inestable (flaky)"
+          },
+          "definition": {
+            "en": "A test that sometimes passes and sometimes fails without any code change, often because of timing, shared state, random data, test order or network calls. Flaky tests teach a team to ignore red builds, so quarantine and fix them quickly; replacing sleeps with explicit waits and isolating state are common cures.",
+            "es": "Una prueba que a veces pasa y a veces falla sin ningún cambio en el código, a menudo por cuestiones de tiempo, estado compartido, datos aleatorios, orden de las pruebas o llamadas de red. Las pruebas inestables enseñan al equipo a ignorar las compilaciones en rojo, así que hay que aislarlas y corregirlas pronto; reemplazar las esperas fijas por esperas explícitas y aislar el estado son remedios comunes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -60938,6 +62508,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Using exceptions so that problems cannot be ignored: raising specific types (often your own subclasses of `Exception` carrying useful attributes), catching only the exceptions you can actually handle, using `else` and `finally` for the success and clean-up paths, chaining with `raise ... from`, and never silencing errors with a bare `except: pass`.",
             "es": "Usar excepciones para que los problemas no se puedan ignorar: lanzar tipos específicos (a menudo subclases propias de `Exception` con atributos útiles), capturar solo las excepciones que realmente puedes manejar, usar `else` y `finally` para los caminos de éxito y de limpieza, encadenar con `raise ... from` y nunca silenciar errores con un `except: pass`."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Rubber Duck Debugging",
+            "es": "Depuración con patito de goma"
+          },
+          "definition": {
+            "en": "Explaining your code line by line, out loud, to someone or something that does not need to understand it, traditionally a rubber duck. Putting every assumption into words often exposes the bug before you finish. The name comes from the book The Pragmatic Programmer.",
+            "es": "Explicar tu código línea por línea, en voz alta, a alguien o algo que no necesita entenderlo, tradicionalmente un patito de goma. Poner cada suposición en palabras a menudo revela el error antes de terminar. El nombre viene del libro The Pragmatic Programmer."
           }
         }
       ],
@@ -61371,6 +62953,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Magic Number",
+            "es": "Número mágico"
+          },
+          "definition": {
+            "en": "An unexplained literal in code, such as `if status == 3:` or `price * 0.16`. Readers cannot tell what it means, and changing it requires finding every copy. Replace it with a named constant like `TAX_RATE = 0.16` or an enum value.",
+            "es": "Un literal sin explicación en el código, como `if status == 3:` o `price * 0.16`. Quien lee no sabe qué significa, y cambiarlo obliga a encontrar cada copia. Reemplázalo por una constante con nombre como `TASA_IMPUESTO = 0.16` o por un valor de enumeración."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -61798,6 +63392,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Teams estimate the relative size of stories in story points (often 1, 2, 3, 5, 8, 13), measure velocity as the points actually finished per sprint, and forecast how many sprints the backlog needs. A burndown chart plots the work remaining each day against an ideal straight line, showing early whether the sprint is on track.",
             "es": "Los equipos estiman el tamaño relativo de las historias en puntos de historia (a menudo 1, 2, 3, 5, 8, 13), miden la velocidad como los puntos realmente terminados por sprint y pronostican cuántos sprints necesita el backlog. Una gráfica de burndown muestra el trabajo pendiente de cada día frente a una línea recta ideal, y deja ver temprano si el sprint va bien encaminado."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Definition of Done",
+            "es": "Definición de terminado"
+          },
+          "definition": {
+            "en": "A team's shared checklist that every work item must meet before it counts as finished, for example: code reviewed, tests written and passing, documentation updated and deployed to staging. It prevents 'done except for…' and makes progress measurable. It applies to every item, unlike acceptance criteria, which belong to one story.",
+            "es": "La lista de verificación compartida del equipo que todo elemento de trabajo debe cumplir antes de contar como terminado, por ejemplo: código revisado, pruebas escritas y pasando, documentación actualizada y desplegado en staging. Evita el 'terminado excepto por…' y hace medible el avance. Se aplica a todos los elementos, a diferencia de los criterios de aceptación, que pertenecen a una historia."
           }
         }
       ],
@@ -62661,6 +64267,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shotgun Surgery",
+            "es": "Cirugía de escopeta"
+          },
+          "definition": {
+            "en": "A code smell in which one small change forces many small edits scattered across many classes, such as supporting a new currency requiring changes in a dozen files. It signals that one responsibility has been spread around; Move Method and Move Field gather it into one place. It is the opposite of Divergent Change, where one class changes for many unrelated reasons.",
+            "es": "Un olor de código en el que un cambio pequeño obliga a muchas ediciones pequeñas repartidas en muchas clases, como admitir una moneda nueva y tener que cambiar una docena de archivos. Indica que una responsabilidad está dispersa; Mover método y Mover campo la reúnen en un solo lugar. Es lo opuesto del Cambio divergente, en el que una clase cambia por muchas razones sin relación."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -63521,6 +65139,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Characterization Test",
+            "es": "Prueba de caracterización"
+          },
+          "definition": {
+            "en": "A test that records what existing code currently does, not what it should do, written before changing legacy code that has no tests. You call the code, capture its actual outputs and assert them; any refactoring that changes behavior then fails a test. The term comes from Michael Feathers' book Working Effectively with Legacy Code.",
+            "es": "Una prueba que registra lo que el código existente hace actualmente, no lo que debería hacer, escrita antes de cambiar código heredado sin pruebas. Se llama al código, se capturan sus salidas reales y se afirman; así cualquier refactorización que cambie el comportamiento hace fallar una prueba. El término viene del libro de Michael Feathers Working Effectively with Legacy Code."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -63949,6 +65579,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A container moves through created, running, paused, exited and removed. `docker stop` sends SIGTERM, then SIGKILL after a grace period; the exit code tells why it ended (0 success, 1 app error, 137 killed, 143 terminated). A restart policy (`no`, `on-failure`, `always`, `unless-stopped`) decides whether the daemon starts it again.",
             "es": "Un contenedor pasa por los estados creado, en ejecución, pausado, detenido (exited) y eliminado. `docker stop` envía SIGTERM y luego SIGKILL tras un periodo de gracia; el código de salida dice por qué terminó (0 éxito, 1 error de la app, 137 matado, 143 terminado). Una política de reinicio (`no`, `on-failure`, `always`, `unless-stopped`) decide si el daemon lo vuelve a iniciar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Detached Mode",
+            "es": "Modo desacoplado"
+          },
+          "definition": {
+            "en": "`docker run -d nginx` starts a container in the background and prints its ID instead of attaching your terminal to its output. Follow its output with `docker logs -f <name>`, list it with `docker ps` and stop it with `docker stop <name>`. Without `-d`, pressing Ctrl+C or closing the terminal usually stops the container.",
+            "es": "`docker run -d nginx` inicia un contenedor en segundo plano e imprime su ID en lugar de conectar tu terminal a su salida. Sigue su salida con `docker logs -f <nombre>`, lístalo con `docker ps` y detenlo con `docker stop <nombre>`. Sin `-d`, presionar Ctrl+C o cerrar la terminal normalmente detiene el contenedor."
           }
         }
       ],
@@ -64382,6 +66024,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "ENTRYPOINT vs CMD",
+            "es": "ENTRYPOINT vs CMD"
+          },
+          "definition": {
+            "en": "ENTRYPOINT sets the executable a container always runs; CMD supplies default arguments, or the default command when there is no ENTRYPOINT. With `ENTRYPOINT [\"python\", \"app.py\"]` and `CMD [\"--port\", \"8000\"]`, running `docker run img --port 9000` replaces only the CMD part. Prefer this JSON exec form so the process receives signals directly.",
+            "es": "ENTRYPOINT fija el ejecutable que un contenedor siempre corre; CMD aporta los argumentos predeterminados, o el comando predeterminado cuando no hay ENTRYPOINT. Con `ENTRYPOINT [\"python\", \"app.py\"]` y `CMD [\"--port\", \"8000\"]`, ejecutar `docker run img --port 9000` reemplaza solo la parte de CMD. Prefiere esta forma exec en JSON para que el proceso reciba las señales directamente."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -64809,6 +66463,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A healthcheck is a command Docker runs periodically inside a container; after `retries` consecutive failures the container is marked unhealthy. In Compose, `depends_on` with `condition: service_healthy` waits for a dependency's healthcheck to pass, and `service_completed_successfully` waits for a one-off job such as a migration to exit with code 0.",
             "es": "Un healthcheck es un comando que Docker ejecuta periódicamente dentro de un contenedor; después de `retries` fallos seguidos, el contenedor se marca como unhealthy. En Compose, `depends_on` con `condition: service_healthy` espera a que pase el healthcheck de una dependencia, y `service_completed_successfully` espera a que una tarea de una sola vez, como una migración, termine con código 0."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Port Publishing",
+            "es": "Publicación de puertos"
+          },
+          "definition": {
+            "en": "Mapping a port on the host to a port inside a container, written host:container: `docker run -p 8080:80 nginx`, or `ports: [\"8080:80\"]` in Compose, makes the container's port 80 reachable at localhost:8080. Services on the same Compose network reach each other's container ports directly without publishing. Writing `127.0.0.1:8080:80` limits access to the local machine.",
+            "es": "Asociar un puerto del host con un puerto dentro de un contenedor, escrito host:contenedor: `docker run -p 8080:80 nginx`, o `ports: [\"8080:80\"]` en Compose, hace que el puerto 80 del contenedor sea accesible en localhost:8080. Los servicios de la misma red de Compose alcanzan directamente los puertos de los demás contenedores sin publicarlos. Escribir `127.0.0.1:8080:80` limita el acceso a la máquina local."
           }
         }
       ],
@@ -65242,6 +66908,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Image Promotion",
+            "es": "Promoción de imágenes"
+          },
+          "definition": {
+            "en": "Building an image once in CI and moving that exact image, identified by its digest, through test, staging and production, changing only configuration such as environment variables. Rebuilding for each environment can pull different dependencies, so what you tested would not be what you ship.",
+            "es": "Construir una imagen una sola vez en CI y llevar exactamente esa imagen, identificada por su digest, a través de pruebas, staging y producción, cambiando solo la configuración, como las variables de entorno. Reconstruirla para cada entorno puede descargar dependencias distintas, así que lo que probaste no sería lo que entregas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -65670,6 +67348,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A software bill of materials lists every package and version in an image. Scanners match it against vulnerability advisories so CI can block images above a severity threshold, and tools such as cosign sign the image digest so deploys can verify who built exactly that content.",
             "es": "Una lista de materiales de software (SBOM) enumera cada paquete y versión de una imagen. Los escáneres la comparan con avisos de vulnerabilidades para que CI pueda bloquear imágenes por encima de un umbral de severidad, y herramientas como cosign firman el digest de la imagen para que los despliegues puedan verificar quién construyó exactamente ese contenido."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Distroless Image",
+            "es": "Imagen distroless"
+          },
+          "definition": {
+            "en": "A minimal base image that contains only the application's runtime and its dependencies, with no shell, package manager or standard Unix tools. Fewer files mean a smaller image and fewer vulnerabilities for scanners to report and attackers to use. The trade-off is debugging: there is no shell to `docker exec` into, so you use debug variants or ephemeral debug containers.",
+            "es": "Una imagen base mínima que contiene solo el entorno de ejecución de la aplicación y sus dependencias, sin shell, gestor de paquetes ni herramientas Unix estándar. Menos archivos significan una imagen más pequeña y menos vulnerabilidades que los escáneres reporten y los atacantes aprovechen. La contrapartida es la depuración: no hay shell para hacer `docker exec`, así que se usan variantes de depuración o contenedores de depuración efímeros."
           }
         }
       ],
@@ -66535,6 +68225,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "PID 1 Problem",
+            "es": "Problema del PID 1"
+          },
+          "definition": {
+            "en": "The first process in a container's PID namespace is treated specially: the kernel applies no default signal actions to it, so it ignores SIGTERM unless it installs a handler, and it must reap orphaned zombie processes. Apps not written for that role can hang on `docker stop` until they are killed after 10 seconds. `docker run --init` or a tiny init such as tini fixes both problems.",
+            "es": "El primer proceso del espacio de nombres de PID de un contenedor recibe un trato especial: el kernel no le aplica las acciones predeterminadas de las señales, así que ignora SIGTERM a menos que instale un manejador, y debe recoger los procesos zombi huérfanos. Las aplicaciones no escritas para ese papel pueden quedarse colgadas en `docker stop` hasta que las matan a los 10 segundos. `docker run --init` o un init diminuto como tini resuelve ambos problemas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -67397,6 +69099,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Stratified Split",
+            "es": "División estratificada"
+          },
+          "definition": {
+            "en": "Splitting data so each part keeps the same class proportions as the whole. With 5% positives, a random split of a small dataset may leave the test set with almost none; stratifying guarantees about 5% in every part. In scikit-learn this is `train_test_split(X, y, stratify=y)`, and `StratifiedKFold` does the same for cross-validation.",
+            "es": "Dividir los datos de modo que cada parte conserve las mismas proporciones de clases que el total. Con un 5% de positivos, una división aleatoria de un conjunto pequeño puede dejar el conjunto de prueba casi sin ellos; estratificar garantiza cerca de un 5% en cada parte. En scikit-learn es `train_test_split(X, y, stratify=y)`, y `StratifiedKFold` hace lo mismo en la validación cruzada."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -67827,6 +69541,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Residual",
+            "es": "Residuo"
+          },
+          "definition": {
+            "en": "The difference between an observed value and the model's prediction, y − ŷ. Linear regression picks the line that minimises the sum of squared residuals. A plot of residuals against predictions should look like random scatter; a curve or a funnel shape means the model misses a pattern or the error variance is not constant.",
+            "es": "La diferencia entre un valor observado y la predicción del modelo, y − ŷ. La regresión lineal elige la recta que minimiza la suma de los residuos al cuadrado. Una gráfica de residuos contra predicciones debería verse como una nube aleatoria; una curva o una forma de embudo indican que al modelo se le escapa un patrón o que la varianza del error no es constante."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -68254,6 +69980,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "When one class is much rarer than the other (fraud, disease, defects). Accuracy then rewards always predicting the common class. Remedies include judging by recall, precision and F1, class weights in the loss, oversampling the rare class or undersampling the common one, and moving the decision threshold.",
             "es": "Cuando una clase es mucho más rara que la otra (fraude, enfermedad, defectos). Entonces la exactitud premia predecir siempre la clase común. Las soluciones incluyen evaluar con exhaustividad, precisión y F1, pesos de clase en la pérdida, sobremuestrear la clase rara o submuestrear la común, y mover el umbral de decisión."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Sigmoid Function",
+            "es": "Función sigmoide"
+          },
+          "definition": {
+            "en": "The function σ(z) = 1 / (1 + e^(−z)), which squashes any real number into the interval (0, 1): σ(0) = 0.5, large positive z approaches 1 and large negative z approaches 0. Logistic regression applies it to a weighted sum to turn a score into a probability, and its derivative σ(z)(1 − σ(z)) is cheap to compute.",
+            "es": "La función σ(z) = 1 / (1 + e^(−z)), que comprime cualquier número real en el intervalo (0, 1): σ(0) = 0.5, los z positivos grandes se acercan a 1 y los negativos grandes a 0. La regresión logística la aplica a una suma ponderada para convertir una puntuación en una probabilidad, y su derivada σ(z)(1 − σ(z)) es barata de calcular."
           }
         }
       ],
@@ -69117,6 +70855,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Gini Impurity",
+            "es": "Impureza de Gini"
+          },
+          "definition": {
+            "en": "A measure of how mixed the classes in a node are: 1 − Σ p_k², where p_k is the fraction of class k. A pure node scores 0 and a 50/50 two-class node scores 0.5. CART trees choose the split that most reduces the weighted Gini impurity of the children; it behaves much like entropy but is cheaper to compute.",
+            "es": "Una medida de qué tan mezcladas están las clases en un nodo: 1 − Σ p_k², donde p_k es la fracción de la clase k. Un nodo puro vale 0 y un nodo de dos clases al 50/50 vale 0.5. Los árboles CART eligen la división que más reduce la impureza de Gini ponderada de los hijos; se comporta de forma muy parecida a la entropía pero es más barata de calcular."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -69544,6 +71294,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "kNN and RBF kernels depend on a distance: Euclidean (straight line), Manhattan (sum of absolute differences) or cosine (angle between vectors). Distances are only meaningful when features are on comparable scales. The curse of dimensionality is the set of problems that appear as the number of features grows: data becomes sparse, and the nearest and farthest points end up at almost the same distance.",
             "es": "kNN y los kernels RBF dependen de una distancia: euclidiana (línea recta), Manhattan (suma de diferencias absolutas) o coseno (ángulo entre vectores). Las distancias solo tienen sentido cuando las variables están en escalas comparables. La maldición de la dimensionalidad es el conjunto de problemas que aparecen al crecer el número de variables: los datos se vuelven dispersos y los puntos más cercano y más lejano terminan casi a la misma distancia."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Support Vectors",
+            "es": "Vectores de soporte"
+          },
+          "definition": {
+            "en": "The training points that lie on or inside the margin of a support vector machine. They alone determine the decision boundary: moving or removing any other point leaves the model unchanged. Prediction sums over the support vectors only, so a model with few of them is compact and fast, especially with kernels.",
+            "es": "Los puntos de entrenamiento que quedan sobre el margen de una máquina de vectores de soporte o dentro de él. Solo ellos determinan la frontera de decisión: mover o quitar cualquier otro punto deja el modelo igual. La predicción suma únicamente sobre los vectores de soporte, así que un modelo con pocos es compacto y rápido, sobre todo con kernels."
           }
         }
       ],
@@ -69977,6 +71739,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dendrogram",
+            "es": "Dendrograma"
+          },
+          "definition": {
+            "en": "A tree diagram that records the merges of hierarchical clustering: the leaves are data points and the height of each join is the distance at which two clusters merged. Cutting it with a horizontal line at some height gives a flat clustering, and a long vertical gap before a merge suggests a natural number of clusters.",
+            "es": "Un diagrama de árbol que registra las fusiones del agrupamiento jerárquico: las hojas son los puntos de datos y la altura de cada unión es la distancia a la que se fusionaron dos grupos. Cortarlo con una línea horizontal a cierta altura da un agrupamiento plano, y un tramo vertical largo antes de una fusión sugiere un número natural de grupos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -70404,6 +72178,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "With a rare positive class, accuracy rewards predicting the majority. Precision, recall and the area under the precision-recall curve (PR-AUC, average precision) describe performance on the rare class. Class weights or resampling push the model toward recall but inflate predicted probabilities. A model is calibrated if, among cases predicted at p, about a fraction p are positive; prior correction, Platt scaling or isotonic regression restore calibration.",
             "es": "Con una clase positiva rara, la exactitud premia predecir la mayoritaria. La precisión, la exhaustividad y el área bajo la curva precisión-exhaustividad (PR-AUC, precisión promedio) describen el desempeño en la clase rara. Los pesos de clase o el remuestreo empujan el modelo hacia la exhaustividad pero inflan las probabilidades predichas. Un modelo está calibrado si, entre los casos predichos con p, aproximadamente una fracción p son positivos; la corrección del prior, el escalado de Platt o la regresión isotónica restauran la calibración."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Learning Curve",
+            "es": "Curva de aprendizaje"
+          },
+          "definition": {
+            "en": "A plot of training and validation scores as the training set grows. If both level off at a poor score, the model has high bias and more data will not help; if a large gap remains between a high training score and a lower validation score, the model has high variance, and more data or more regularisation should help.",
+            "es": "Una gráfica de las puntuaciones de entrenamiento y validación a medida que crece el conjunto de entrenamiento. Si ambas se estancan en una puntuación pobre, el modelo tiene sesgo alto y más datos no ayudarán; si queda una brecha grande entre una puntuación de entrenamiento alta y una de validación más baja, el modelo tiene varianza alta, y más datos o más regularización deberían ayudar."
           }
         }
       ],
@@ -70840,6 +72626,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Clarifying Questions",
+            "es": "Preguntas de aclaración"
+          },
+          "definition": {
+            "en": "Questions asked before coding to pin the problem down: input size and value ranges, duplicates, negative numbers, empty input, whether the data is sorted, and what to return when there is no answer. They show judgement and prevent solving the wrong problem, and an answer such as n ≤ 10^5 tells you which complexity you need.",
+            "es": "Preguntas que se hacen antes de programar para precisar el problema: tamaño de la entrada y rangos de valores, duplicados, números negativos, entrada vacía, si los datos están ordenados y qué devolver cuando no hay respuesta. Demuestran criterio y evitan resolver el problema equivocado, y una respuesta como n ≤ 10^5 te dice qué complejidad necesitas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -71264,6 +73062,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Pointer patterns for linked lists: in-place reversal with prev/current/next, fast and slow pointers for middles and cycles, a gap of n nodes for \"n-th from the end\", and dummy heads to avoid special cases.",
             "es": "Patrones de punteros para listas enlazadas: inversión en el lugar con anterior/actual/siguiente, punteros rápido y lento para centros y ciclos, una distancia de n nodos para \"el n-ésimo desde el final\" y nodos ficticios para evitar casos especiales."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Monotonic Queue",
+            "es": "Cola monótona"
+          },
+          "definition": {
+            "en": "A deque kept in decreasing (or increasing) order by popping smaller values from the back before each push, and dropping the front once it slides out of the window. The front is then always the window's maximum, so the maximum of every window of size k takes O(n) in total. Store indexes rather than values so you know when the front expires.",
+            "es": "Una deque mantenida en orden decreciente (o creciente) sacando los valores menores por atrás antes de cada inserción, y quitando el frente cuando sale de la ventana. Así el frente siempre es el máximo de la ventana, y el máximo de cada ventana de tamaño k se obtiene en O(n) en total. Guarda índices en lugar de valores para saber cuándo caduca el frente."
           }
         }
       ],
@@ -71692,6 +73502,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Using a binary heap of bounded size k to keep the best k items seen so far, or the current heads of k sorted lists, so each update costs O(log k).",
             "es": "Usar un heap binario de tamaño limitado a k para guardar los k mejores elementos vistos hasta ahora, o las cabezas actuales de k listas ordenadas, de modo que cada actualización cuesta O(log k)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Multi-Source BFS",
+            "es": "BFS de múltiples fuentes"
+          },
+          "definition": {
+            "en": "Breadth-first search that starts with several sources in the queue at distance 0, as in 'rotting oranges' or 'distance to the nearest gate'. Each cell is reached first from its closest source, so a single O(rows × cols) pass replaces running a separate BFS from every source.",
+            "es": "Búsqueda en anchura que empieza con varias fuentes en la cola a distancia 0, como en 'naranjas podridas' o 'distancia a la puerta más cercana'. Cada celda se alcanza primero desde su fuente más cercana, así que una sola pasada de O(filas × columnas) reemplaza a correr un BFS separado desde cada fuente."
           }
         }
       ],
@@ -72129,6 +73951,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Rolling Array",
+            "es": "Arreglo rodante"
+          },
+          "definition": {
+            "en": "A space optimisation for dynamic programming: when row i of the table depends only on row i − 1, keep two rows, or one updated in the right order, instead of the whole table. The 0/1 knapsack drops from O(n·W) to O(W) memory by looping the capacity from high to low, so each item is used at most once.",
+            "es": "Una optimización de espacio para la programación dinámica: cuando la fila i de la tabla depende solo de la fila i − 1, se guardan dos filas, o una actualizada en el orden correcto, en vez de la tabla completa. La mochila 0/1 baja de O(n·W) a O(W) de memoria recorriendo la capacidad de mayor a menor, para que cada objeto se use como máximo una vez."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -72551,6 +74385,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Turning a property of a subarray into an equality between two running values (a prefix sum, a remainder or a balance) stored in a hash map, plus related tools such as 2D prefix sums and rolling hashes that update a substring's hash in O(1).",
             "es": "Convertir una propiedad de un subarreglo en una igualdad entre dos valores acumulados (una suma prefija, un residuo o un balance) guardados en un mapa hash, junto con herramientas relacionadas como las sumas prefijas 2D y los hashes rodantes que actualizan el hash de una subcadena en O(1)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Character Frequency Array",
+            "es": "Arreglo de frecuencias de caracteres"
+          },
+          "definition": {
+            "en": "An `int[26]` that counts each lowercase letter at index `c - 'a'`, a fast fixed-size alternative to a hash map in string problems. Two lowercase strings are anagrams exactly when their count arrays match, and sliding-window solutions update the counts in O(1) as characters enter and leave.",
+            "es": "Un `int[26]` que cuenta cada letra minúscula en el índice `c - 'a'`, una alternativa rápida y de tamaño fijo a un mapa hash en problemas de cadenas. Dos cadenas en minúsculas son anagramas exactamente cuando sus arreglos de conteo coinciden, y las soluciones de ventana deslizante actualizan los conteos en O(1) cuando los caracteres entran y salen."
           }
         }
       ],
@@ -73420,6 +75266,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Fan-Out on Write",
+            "es": "Distribución en escritura (fan-out on write)"
+          },
+          "definition": {
+            "en": "A feed design in which each new post is pushed into every follower's precomputed timeline as it is written, making reads cheap. It breaks down for accounts with millions of followers, so real systems mix it with fan-out on read: posts from very popular accounts are merged in when a feed is requested.",
+            "es": "Un diseño de feed en el que cada publicación nueva se inserta en la línea de tiempo precalculada de cada seguidor al momento de escribirse, lo que abarata las lecturas. Falla con cuentas de millones de seguidores, así que los sistemas reales lo mezclan con la distribución en lectura: las publicaciones de cuentas muy populares se combinan cuando se pide el feed."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -74283,6 +76141,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dual-Mode Operation",
+            "es": "Operación en modo dual"
+          },
+          "definition": {
+            "en": "The CPU runs in either user mode or kernel mode, recorded by a mode bit. Privileged instructions, such as disabling interrupts or changing page tables, work only in kernel mode; a user program that tries one traps to the operating system. System calls, interrupts and exceptions switch to kernel mode, and the kernel switches back before returning.",
+            "es": "La CPU funciona en modo usuario o en modo kernel, registrado en un bit de modo. Las instrucciones privilegiadas, como deshabilitar interrupciones o cambiar tablas de páginas, solo funcionan en modo kernel; un programa de usuario que intenta una provoca una trampa hacia el sistema operativo. Las llamadas al sistema, las interrupciones y las excepciones pasan a modo kernel, y el kernel vuelve a modo usuario antes de regresar."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -74701,6 +76571,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A multilevel feedback queue has several round-robin queues with growing quanta. Jobs start at the top; a job that uses its full quantum is demoted, and one that gives up the CPU early stays high, so interactive jobs stay responsive. Linux's Completely Fair Scheduler always ran the task with the smallest weighted virtual runtime; since kernel 6.6 the EEVDF scheduler keeps the same proportional-share idea.",
             "es": "Una cola multinivel con retroalimentación tiene varias colas round robin con quantums crecientes. Los trabajos empiezan arriba; uno que usa todo su quantum baja de nivel, y uno que suelta la CPU antes se queda arriba, así los trabajos interactivos siguen respondiendo rápido. El Completely Fair Scheduler de Linux ejecutaba siempre la tarea con el menor tiempo virtual ponderado; desde el kernel 6.6 el planificador EEVDF mantiene la misma idea de reparto proporcional."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Convoy Effect",
+            "es": "Efecto convoy"
+          },
+          "definition": {
+            "en": "Under FCFS scheduling, one long CPU-bound job makes many short jobs wait behind it, like cars stuck behind a slow truck. With bursts of 24, 3 and 3 arriving in that order, the average waiting time is (0 + 24 + 27) / 3 = 17; running the short jobs first gives (0 + 3 + 6) / 3 = 3.",
+            "es": "Con planificación FCFS, un trabajo largo que usa mucha CPU hace esperar detrás de él a muchos trabajos cortos, como autos atascados detrás de un camión lento. Con ráfagas de 24, 3 y 3 que llegan en ese orden, el tiempo de espera promedio es (0 + 24 + 27) / 3 = 17; ejecutar primero los trabajos cortos da (0 + 3 + 6) / 3 = 3."
           }
         }
       ],
@@ -75124,6 +77006,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Deadlock is a state where a set of threads each wait for a resource held by another in the set, so none can proceed. It requires mutual exclusion, hold-and-wait, no preemption and circular wait. It can be prevented (break a condition, for example lock ordering), avoided (the Banker's algorithm grants only requests that keep a safe state) or detected (a cycle in the wait-for graph) and recovered from.",
             "es": "El interbloqueo es un estado en el que cada hilo de un conjunto espera un recurso que tiene otro del mismo conjunto, así que ninguno puede avanzar. Requiere exclusión mutua, retener y esperar, no desalojo y espera circular. Se puede prevenir (romper una condición, por ejemplo con orden de candados), evitar (el algoritmo del banquero solo concede peticiones que mantienen un estado seguro) o detectar (un ciclo en el grafo de espera) y recuperarse."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Busy Waiting",
+            "es": "Espera activa"
+          },
+          "definition": {
+            "en": "Repeatedly checking a condition in a loop, as in `while (!flag) { }`, instead of blocking until it changes. It wastes CPU time, but on a multicore machine it can beat sleeping when the wait is shorter than a context switch, which is why spinlocks use it for very short critical sections.",
+            "es": "Revisar una condición una y otra vez en un ciclo, como en `while (!flag) { }`, en lugar de bloquearse hasta que cambie. Desperdicia tiempo de CPU, pero en una máquina multinúcleo puede ser mejor que dormir cuando la espera es más corta que un cambio de contexto, por eso los spinlocks la usan para secciones críticas muy cortas."
           }
         }
       ],
@@ -75557,6 +77451,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Belady's Anomaly",
+            "es": "Anomalía de Belady"
+          },
+          "definition": {
+            "en": "The surprising fact that FIFO page replacement can cause more page faults when given more frames. With the reference string 1 2 3 4 1 2 5 1 2 3 4 5, FIFO causes 9 faults with 3 frames but 10 with 4. LRU and OPT are stack algorithms and never show the anomaly.",
+            "es": "El hecho sorprendente de que el reemplazo de páginas FIFO puede causar más fallos de página cuando recibe más marcos. Con la cadena de referencias 1 2 3 4 1 2 5 1 2 3 4 5, FIFO produce 9 fallos con 3 marcos pero 10 con 4. LRU y OPT son algoritmos de pila y nunca muestran la anomalía."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -75984,6 +77890,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "With several resource types and instances, deadlock detection uses Available, Allocation and Request matrices: it repeatedly lets a process whose request fits finish and return its allocation; processes left over are deadlocked. The Banker's algorithm (Dijkstra) uses Max and Need instead and grants a request only if the resulting state is safe, meaning some order lets every process finish.",
             "es": "Con varios tipos de recursos y varias instancias, la detección de interbloqueos usa las matrices Disponible, Asignación y Solicitud: deja terminar una y otra vez a un proceso cuya solicitud cabe y le devuelve lo asignado; los procesos que sobran están interbloqueados. El algoritmo del banquero (Dijkstra) usa en cambio Máximo y Necesidad, y concede una solicitud solo si el estado resultante es seguro, es decir, si existe un orden en que todos los procesos pueden terminar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Spurious Wakeup",
+            "es": "Despertar espurio"
+          },
+          "definition": {
+            "en": "A thread waiting on a condition variable can return from `wait` even though nobody signalled, or the condition is false again because another thread got there first. That is why the wait belongs in a loop that rechecks the condition: `while (!ready) pthread_cond_wait(&cv, &m);` rather than `if`.",
+            "es": "Un hilo que espera en una variable de condición puede regresar de `wait` aunque nadie haya señalizado, o la condición puede volver a ser falsa porque otro hilo llegó primero. Por eso la espera va en un ciclo que vuelve a revisar la condición: `while (!ready) pthread_cond_wait(&cv, &m);` en lugar de `if`."
           }
         }
       ],
@@ -76417,6 +78335,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Page Table Entry",
+            "es": "Entrada de tabla de páginas"
+          },
+          "definition": {
+            "en": "One entry of a page table, mapping a virtual page to a physical frame. Besides the frame number it holds a valid bit (the page is in memory), a dirty bit (it was written and must be saved before eviction), a referenced bit (used recently, for clock replacement) and protection bits for read, write, execute and user access. Touching an invalid entry causes a page fault.",
+            "es": "Una entrada de una tabla de páginas, que asocia una página virtual con un marco físico. Además del número de marco guarda un bit de validez (la página está en memoria), un bit de modificación (se escribió y debe guardarse antes de desalojarla), un bit de referencia (se usó hace poco, para el reemplazo por reloj) y bits de protección para lectura, escritura, ejecución y acceso de usuario. Tocar una entrada inválida provoca un fallo de página."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -76844,6 +78774,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Disk scheduling orders pending requests to reduce head movement: FCFS, SSTF (nearest first), SCAN and LOOK (elevator sweeps) and their circular versions. RAID combines disks: level 0 stripes, 1 mirrors, 4 and 5 add one parity block per stripe (5 rotates it), 6 adds two. Parity is the XOR of the data blocks, so any single lost block can be rebuilt.",
             "es": "La planificación de disco ordena las solicitudes pendientes para reducir el movimiento del cabezal: FCFS, SSTF (la más cercana primero), SCAN y LOOK (barridos de ascensor) y sus versiones circulares. RAID combina discos: el nivel 0 reparte en franjas, el 1 duplica, el 4 y el 5 agregan un bloque de paridad por franja (el 5 lo rota) y el 6 agrega dos. La paridad es el XOR de los bloques de datos, así que cualquier bloque perdido puede reconstruirse."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Superblock",
+            "es": "Superbloque"
+          },
+          "definition": {
+            "en": "A block at a fixed place in a file system that describes the whole volume: its type and size, the block size, the number of inodes and free blocks, and where the inode table and bitmaps live. The OS reads it when mounting; losing it makes the volume unreadable, so file systems such as ext4 keep backup copies.",
+            "es": "Un bloque en una posición fija de un sistema de archivos que describe todo el volumen: su tipo y tamaño, el tamaño de bloque, la cantidad de inodos y de bloques libres, y dónde están la tabla de inodos y los mapas de bits. El sistema operativo lo lee al montar; perderlo deja el volumen ilegible, por eso sistemas de archivos como ext4 guardan copias de respaldo."
           }
         }
       ],
@@ -77711,6 +79653,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Load-Store Architecture",
+            "es": "Arquitectura de carga-almacenamiento"
+          },
+          "definition": {
+            "en": "An ISA design in which only load and store instructions access memory and arithmetic works on registers: `lw x5, 0(x10)`, then `add x5, x5, x6`, then `sw x5, 0(x10)`. RISC-V, ARM and MIPS follow it; x86 does not, since `add [rax], rbx` reads and writes memory in one instruction. Keeping memory access separate makes instructions simple to pipeline.",
+            "es": "Un diseño de ISA en el que solo las instrucciones de carga y almacenamiento acceden a memoria y la aritmética trabaja con registros: `lw x5, 0(x10)`, luego `add x5, x5, x6`, luego `sw x5, 0(x10)`. RISC-V, ARM y MIPS lo siguen; x86 no, ya que `add [rax], rbx` lee y escribe memoria en una sola instrucción. Separar el acceso a memoria hace que las instrucciones sean fáciles de segmentar."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -78140,6 +80094,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A hazard is a situation where the next instruction cannot run in its planned cycle. Data hazards occur when an instruction needs a result not yet written back; forwarding sends it directly between stages, and a stall (bubble) waits when even forwarding is too late. Control hazards come from branches whose outcome is not known yet; mispredicted instructions are flushed.",
             "es": "Un riesgo es una situación en la que la siguiente instrucción no puede ejecutarse en el ciclo previsto. Los riesgos de datos ocurren cuando una instrucción necesita un resultado que aún no se escribió; el adelantamiento lo envía directamente entre etapas, y una parada (burbuja) espera cuando ni siquiera adelantar alcanza. Los riesgos de control vienen de saltos cuyo resultado todavía no se conoce; las instrucciones mal predichas se descartan."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Pipeline Bubble",
+            "es": "Burbuja en el pipeline"
+          },
+          "definition": {
+            "en": "An empty slot, effectively a no-op, inserted into a pipeline while an instruction waits for a hazard to clear. Each bubble wastes one cycle of throughput, so stalls push CPI above the ideal of 1. Hardware creates a bubble by holding the earlier stages and zeroing the control signals of the stage behind them.",
+            "es": "Una ranura vacía, en la práctica una instrucción nula, que se inserta en el pipeline mientras una instrucción espera a que se resuelva un riesgo. Cada burbuja desperdicia un ciclo de rendimiento, así que las detenciones elevan el CPI por encima del ideal de 1. El hardware crea una burbuja reteniendo las etapas anteriores y poniendo en cero las señales de control de la etapa que les sigue."
           }
         }
       ],
@@ -78575,6 +80541,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Cache Line",
+            "es": "Línea de caché"
+          },
+          "definition": {
+            "en": "The unit of transfer between memory and cache, typically 64 bytes on modern CPUs. A miss loads the whole line that contains the requested byte, which is why reading `a[0]` makes `a[1]` through `a[15]` (4-byte ints) cheap to read next. The lowest address bits give the offset within the line.",
+            "es": "La unidad de transferencia entre la memoria y la caché, normalmente de 64 bytes en las CPU modernas. Un fallo carga la línea completa que contiene el byte pedido, por eso leer `a[0]` hace que `a[1]` hasta `a[15]` (ints de 4 bytes) sean baratos de leer después. Los bits más bajos de la dirección dan el desplazamiento dentro de la línea."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -79004,6 +80982,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Performance is measured as execution time on representative workloads (benchmarks such as SPEC CPU). Speedup = old time / new time; ratios across a suite are summarised with the geometric mean. Amdahl's law, 1 / ((1 - p) + p / s), bounds the gain from speeding up a fraction p; Gustafson's law, n - (1 - p)(n - 1), gives the scaled speedup when the problem grows with n processors.",
             "es": "El rendimiento se mide como tiempo de ejecución sobre cargas representativas (benchmarks como SPEC CPU). Aceleración = tiempo anterior / tiempo nuevo; las proporciones de un conjunto de pruebas se resumen con la media geométrica. La ley de Amdahl, 1 / ((1 - p) + p / s), acota la ganancia de acelerar una fracción p; la ley de Gustafson, n - (1 - p)(n - 1), da la aceleración escalada cuando el problema crece con n procesadores."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Branch Misprediction Penalty",
+            "es": "Penalización por predicción errónea de saltos"
+          },
+          "definition": {
+            "en": "The cycles lost when a predicted branch turns out wrong and the pipeline must flush the wrongly fetched instructions and restart on the correct path. On deep modern cores it is roughly 15 to 20 cycles, so a loop with an unpredictable branch on random data can run several times slower than the same loop over sorted data.",
+            "es": "Los ciclos perdidos cuando un salto predicho resulta equivocado y el pipeline debe vaciar las instrucciones buscadas por error y reiniciar en el camino correcto. En los núcleos modernos profundos ronda los 15 a 20 ciclos, así que un ciclo con un salto impredecible sobre datos aleatorios puede ir varias veces más lento que el mismo ciclo sobre datos ordenados."
           }
         }
       ],
@@ -79439,6 +81429,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Load-Use Hazard",
+            "es": "Riesgo de carga-uso"
+          },
+          "definition": {
+            "en": "A data hazard where an instruction needs a value that the load right before it has not yet brought from memory, as in `lw x1, 0(x2)` followed by `add x3, x1, x4`. In the classic five-stage pipeline, forwarding alone cannot fix it because the data only arrives at the end of MEM, so one stall cycle is required; compilers try to schedule an independent instruction in between.",
+            "es": "Un riesgo de datos en el que una instrucción necesita un valor que la carga justo anterior todavía no trae de memoria, como en `lw x1, 0(x2)` seguido de `add x3, x1, x4`. En el pipeline clásico de cinco etapas, el adelantamiento por sí solo no lo resuelve porque el dato llega hasta el final de MEM, así que se necesita un ciclo de detención; los compiladores intentan colocar una instrucción independiente en medio."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -79871,6 +81873,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Loop Unrolling",
+            "es": "Desenrollado de ciclos"
+          },
+          "definition": {
+            "en": "Replicating a loop body several times so each pass does more work, for example processing a[i], a[i+1], a[i+2] and a[i+3] per iteration. It cuts branch and counter overhead and exposes independent instructions the scheduler can overlap, at the cost of larger code and more registers; a short cleanup loop handles the leftover iterations.",
+            "es": "Replicar el cuerpo de un ciclo varias veces para que cada pasada haga más trabajo, por ejemplo procesar a[i], a[i+1], a[i+2] y a[i+3] por iteración. Reduce el costo de los saltos y del contador y expone instrucciones independientes que el planificador puede solapar, a cambio de código más grande y más registros; un ciclo corto de limpieza procesa las iteraciones sobrantes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -80300,6 +82314,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A coherence protocol keeps private caches consistent. In MSI each line is Modified, Shared or Invalid; MESI adds Exclusive (the only clean copy), so a later write needs no bus transaction. Snooping caches watch a shared bus; directory protocols track sharers per line and send invalidations only to them. False sharing is coherence traffic caused by different data in the same line.",
             "es": "Un protocolo de coherencia mantiene consistentes las cachés privadas. En MSI cada línea está Modificada, Compartida o Inválida; MESI agrega Exclusiva (la única copia limpia), así que una escritura posterior no necesita transacción de bus. Las cachés con fisgoneo observan un bus compartido; los protocolos de directorio registran quién comparte cada línea y envían invalidaciones solo a ellos. El falso compartimiento es tráfico de coherencia causado por datos distintos en la misma línea."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Victim Cache",
+            "es": "Caché de víctimas"
+          },
+          "definition": {
+            "en": "A small, fully associative cache that holds lines recently evicted from a direct-mapped or low-associativity cache. When a later miss finds the line there, the two are swapped quickly instead of going to the next level. Just a few entries remove a large share of conflict misses, as Norman Jouppi showed in 1990.",
+            "es": "Una caché pequeña y totalmente asociativa que guarda las líneas desalojadas recientemente de una caché de mapeo directo o de baja asociatividad. Cuando un fallo posterior encuentra ahí la línea, ambas se intercambian rápidamente en lugar de ir al siguiente nivel. Unas pocas entradas eliminan una gran parte de los fallos por conflicto, como mostró Norman Jouppi en 1990."
           }
         }
       ],
@@ -81168,6 +83194,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Cross Product",
+            "es": "Producto cruz"
+          },
+          "definition": {
+            "en": "For vectors in ℝ³, u × v is a vector perpendicular to both, with length |u||v| sin θ, the area of the parallelogram they span; its direction follows the right-hand rule. For example (1, 0, 0) × (0, 1, 0) = (0, 0, 1). It is anticommutative, u × v = −(v × u), and it is the zero vector exactly when u and v are parallel.",
+            "es": "Para vectores de ℝ³, u × v es un vector perpendicular a ambos, de longitud |u||v| sen θ, el área del paralelogramo que generan; su dirección sigue la regla de la mano derecha. Por ejemplo (1, 0, 0) × (0, 1, 0) = (0, 0, 1). Es anticonmutativo, u × v = −(v × u), y es el vector cero exactamente cuando u y v son paralelos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -81593,6 +83631,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Trace",
+            "es": "Traza"
+          },
+          "definition": {
+            "en": "The sum of the diagonal entries of a square matrix, tr(A) = a₁₁ + a₂₂ + … + aₙₙ. It equals the sum of the eigenvalues counted with multiplicity, satisfies tr(AB) = tr(BA) and is linear: tr(A + B) = tr(A) + tr(B). For A = [[2, 1], [0, 3]], tr(A) = 5.",
+            "es": "La suma de las entradas de la diagonal de una matriz cuadrada, tr(A) = a₁₁ + a₂₂ + … + aₙₙ. Es igual a la suma de los valores propios contados con multiplicidad, cumple tr(AB) = tr(BA) y es lineal: tr(A + B) = tr(A) + tr(B). Para A = [[2, 1], [0, 3]], tr(A) = 5."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -82013,6 +84063,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A method for overdetermined systems that finds the `x` minimising the sum of squared errors `|Ax - b|²`. The minimiser solves the normal equations `AᵀA x = Aᵀb`; fitting a line through data points this way is linear regression.",
             "es": "Un método para sistemas sobredeterminados que encuentra la `x` que minimiza la suma de errores al cuadrado `|Ax - b|²`. La solución cumple las ecuaciones normales `AᵀA x = Aᵀb`; ajustar así una recta a puntos de datos es la regresión lineal."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Reduced Row Echelon Form",
+            "es": "Forma escalonada reducida por filas"
+          },
+          "definition": {
+            "en": "The end result of Gauss–Jordan elimination: every pivot is 1, each pivot is the only nonzero entry in its column, each pivot lies to the right of the one above it, and zero rows sit at the bottom. Every matrix has exactly one reduced row echelon form, which shows the rank, the pivot and free variables and the complete solution of Ax = b at a glance.",
+            "es": "El resultado final de la eliminación de Gauss–Jordan: cada pivote es 1, cada pivote es la única entrada distinta de cero en su columna, cada pivote queda a la derecha del de arriba y las filas de ceros quedan al final. Toda matriz tiene exactamente una forma escalonada reducida, que muestra de un vistazo el rango, las variables pivote y libres y la solución completa de Ax = b."
           }
         }
       ],
@@ -82441,6 +84503,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dominant Eigenvalue",
+            "es": "Valor propio dominante"
+          },
+          "definition": {
+            "en": "The eigenvalue with the largest absolute value, |λ₁| > |λ₂| ≥ …. Repeated multiplication by A makes the λ₁ component of any starting vector take over, which is why power iteration converges to the dominant eigenvector at a rate set by the ratio |λ₂ / λ₁|. For a positive Markov matrix the dominant eigenvalue is 1 and its eigenvector is the steady state.",
+            "es": "El valor propio de mayor valor absoluto, |λ₁| > |λ₂| ≥ …. Multiplicar repetidamente por A hace que la componente de λ₁ de cualquier vector inicial domine, por eso la iteración de potencias converge al vector propio dominante a una velocidad que fija la razón |λ₂ / λ₁|. Para una matriz de Markov positiva, el valor propio dominante es 1 y su vector propio es el estado estacionario."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -82861,6 +84935,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "For any matrix with n columns, `rank(A) + dim N(A) = n`: every column is either a pivot column or a free column. For a linear map it says the dimension of the input space splits into the dimension of the image plus the dimension of the kernel. Applied to a graph's incidence matrix it counts connected components and independent loops.",
             "es": "Para cualquier matriz con n columnas, `rango(A) + dim N(A) = n`: cada columna es una columna pivote o una columna libre. Para una aplicación lineal dice que la dimensión del espacio de entrada se reparte en la dimensión de la imagen más la dimensión del núcleo. Aplicado a la matriz de incidencia de un grafo cuenta las componentes conexas y los ciclos independientes."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Particular Solution",
+            "es": "Solución particular"
+          },
+          "definition": {
+            "en": "One specific solution x_p of Ax = b. Every solution then has the form x = x_p + x_n, where x_n is any vector in the null space of A, so the solution set is the null space shifted by x_p. For x + y = 2, x_p = (2, 0) works, and the null space adds any multiple of (1, −1).",
+            "es": "Una solución específica x_p de Ax = b. Entonces toda solución tiene la forma x = x_p + x_n, donde x_n es cualquier vector del espacio nulo de A, así que el conjunto de soluciones es el espacio nulo desplazado por x_p. Para x + y = 2, x_p = (2, 0) sirve, y el espacio nulo agrega cualquier múltiplo de (1, −1)."
           }
         }
       ],
@@ -83721,6 +85807,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The least-squares solution `x̂` of an overdetermined `Ax = b` minimises `|Ax - b|²`; it solves the normal equations `AᵀAx̂ = Aᵀb`, or equivalently `Rx̂ = Qᵀb` with `A = QR`. The QR route depends on the condition number `κ(A)`, the normal equations on `κ(A)²`, so QR (or the SVD) is the numerically reliable method.",
             "es": "La solución por mínimos cuadrados `x̂` de un sistema sobredeterminado `Ax = b` minimiza `|Ax - b|²`; resuelve las ecuaciones normales `AᵀAx̂ = Aᵀb`, o de forma equivalente `Rx̂ = Qᵀb` con `A = QR`. El camino por QR depende del número de condición `κ(A)`, las ecuaciones normales de `κ(A)²`, así que QR (o la SVD) es el método numéricamente confiable."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Orthonormal Basis",
+            "es": "Base ortonormal"
+          },
+          "definition": {
+            "en": "A basis whose vectors all have length 1 and are mutually perpendicular, so qᵢ · qⱼ is 1 when i = j and 0 otherwise. Coordinates become plain dot products, since the coefficient of qᵢ in v is qᵢ · v, and a matrix Q with orthonormal columns satisfies QᵀQ = I. Gram–Schmidt turns any basis into one.",
+            "es": "Una base cuyos vectores tienen todos longitud 1 y son perpendiculares entre sí, así que qᵢ · qⱼ vale 1 cuando i = j y 0 en otro caso. Las coordenadas se vuelven simples productos punto, ya que el coeficiente de qᵢ en v es qᵢ · v, y una matriz Q con columnas ortonormales cumple QᵀQ = I. Gram–Schmidt convierte cualquier base en una ortonormal."
           }
         }
       ],
@@ -84587,6 +86685,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Complement Rule",
+            "es": "Regla del complemento"
+          },
+          "definition": {
+            "en": "P(not A) = 1 − P(A). It turns hard 'at least one' questions into easy 'none' questions: the probability of at least one six in four rolls of a die is 1 − (5/6)⁴ ≈ 0.518, much simpler than adding up every case with one, two, three or four sixes.",
+            "es": "P(no A) = 1 − P(A). Convierte las preguntas difíciles de 'al menos uno' en preguntas fáciles de 'ninguno': la probabilidad de sacar al menos un seis en cuatro tiradas de un dado es 1 − (5/6)⁴ ≈ 0.518, mucho más sencillo que sumar todos los casos con uno, dos, tres o cuatro seises."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -85016,6 +87126,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The mean of `n` independent, identically distributed values with finite variance is approximately normal for large `n`, with mean `mu` and standard deviation `sigma / sqrt(n)`, regardless of the shape of the original distribution.",
             "es": "La media de `n` valores independientes e idénticamente distribuidos con varianza finita es aproximadamente normal para `n` grande, con media `mu` y desviación estándar `sigma / sqrt(n)`, sin importar la forma de la distribución original."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Z-Score",
+            "es": "Puntuación z"
+          },
+          "definition": {
+            "en": "The number of standard deviations a value lies from the mean, z = (x − μ) / σ. A test score of 85 in a class with mean 70 and standard deviation 10 has z = 1.5. For a normal distribution about 68% of values have |z| < 1 and 95% have |z| < 1.96, so z-scores put values from different scales on a common footing.",
+            "es": "La cantidad de desviaciones estándar a la que un valor está de la media, z = (x − μ) / σ. Una calificación de 85 en un grupo con media 70 y desviación estándar 10 tiene z = 1.5. En una distribución normal, cerca del 68% de los valores tienen |z| < 1 y el 95% tienen |z| < 1.96, así que las puntuaciones z ponen en una misma escala valores de escalas distintas."
           }
         }
       ],
@@ -85451,6 +87573,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Margin of Error",
+            "es": "Margen de error"
+          },
+          "definition": {
+            "en": "The ± part of a confidence interval: critical value × standard error. A poll of 1,000 people showing 50% support has a 95% margin of error of about 1.96 × √(0.5 · 0.5 / 1000) ≈ 3.1 percentage points. Halving it takes four times the sample, and it covers only random sampling error, not biased questions or people who refuse to answer.",
+            "es": "La parte ± de un intervalo de confianza: valor crítico × error estándar. Una encuesta a 1,000 personas con 50% de apoyo tiene un margen de error al 95% de aproximadamente 1.96 × √(0.5 · 0.5 / 1000) ≈ 3.1 puntos porcentuales. Reducirlo a la mitad requiere cuatro veces la muestra, y solo cubre el error aleatorio del muestreo, no las preguntas sesgadas ni las personas que se niegan a responder."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -85880,6 +88014,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Simple linear regression fits a line `y = a x + b` by least squares and gives a slope with its own standard error. A confounder is a variable that affects both x and y and creates a correlation without causation; random assignment balances confounders and allows causal conclusions.",
             "es": "La regresión lineal simple ajusta una recta `y = a x + b` por mínimos cuadrados y da una pendiente con su propio error estándar. Un factor de confusión es una variable que afecta tanto a x como a y y crea una correlación sin causalidad; la asignación aleatoria equilibra los factores de confusión y permite conclusiones causales."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Effect Size",
+            "es": "Tamaño del efecto"
+          },
+          "definition": {
+            "en": "How large a difference or relationship is, separate from whether it is statistically significant. With a huge sample, a 0.1% lift in conversion can have a tiny p-value and still not matter; with a small sample, a big effect may miss significance. Report it in natural units, such as a difference in means, or standardised, such as Cohen's d = difference in means / pooled standard deviation.",
+            "es": "Qué tan grande es una diferencia o una relación, aparte de si es estadísticamente significativa. Con una muestra enorme, un aumento de 0.1% en la conversión puede tener un valor p diminuto y aun así no importar; con una muestra pequeña, un efecto grande puede no alcanzar la significancia. Repórtalo en unidades naturales, como una diferencia de medias, o estandarizado, como la d de Cohen = diferencia de medias / desviación estándar combinada."
           }
         }
       ],
@@ -87174,6 +89320,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "R-Squared",
+            "es": "R cuadrada"
+          },
+          "definition": {
+            "en": "The fraction of the variance in the response that a regression model explains: R² = 1 − SS_res / SS_tot, so R² = 0.8 means the model accounts for 80% of the variation around the mean. It never decreases when predictors are added, even useless ones, so adjusted R² or validation error is better for comparing models, and a high R² says nothing about causation.",
+            "es": "La fracción de la varianza de la respuesta que explica un modelo de regresión: R² = 1 − SC_res / SC_tot, así que R² = 0.8 significa que el modelo da cuenta del 80% de la variación alrededor de la media. Nunca disminuye al agregar predictores, aunque sean inútiles, por eso para comparar modelos es mejor la R² ajustada o el error de validación, y una R² alta no dice nada sobre causalidad."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -87601,6 +89759,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Among the hypotheses declared significant, the false discovery rate is the expected proportion that are actually null. The Benjamini–Hochberg procedure sorts the m p-values, finds the largest rank i with `p_(i) ≤ i q / m`, and rejects the i smallest; it controls the FDR at q for independent tests. It is less strict than family-wise methods such as Bonferroni (`p ≤ α/m`) and Holm.",
             "es": "Entre las hipótesis declaradas significativas, la tasa de falsos descubrimientos es la proporción esperada que en realidad son nulas. El procedimiento de Benjamini–Hochberg ordena los m valores p, encuentra el rango i más grande con `p_(i) ≤ i q / m` y rechaza los i más pequeños; controla la FDR en q para pruebas independientes. Es menos estricto que los métodos por familia como Bonferroni (`p ≤ α/m`) y Holm."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Credible Interval",
+            "es": "Intervalo de credibilidad"
+          },
+          "definition": {
+            "en": "A Bayesian interval that contains the parameter with a stated posterior probability. A 95% credible interval of [0.12, 0.18] for a conversion rate means that, given the prior and the data, there is a 95% probability the rate lies in that range. A frequentist confidence interval does not support that direct statement about a single interval.",
+            "es": "Un intervalo bayesiano que contiene al parámetro con una probabilidad posterior dada. Un intervalo de credibilidad del 95% de [0.12, 0.18] para una tasa de conversión significa que, dados la distribución previa y los datos, hay un 95% de probabilidad de que la tasa esté en ese rango. Un intervalo de confianza frecuentista no permite esa afirmación directa sobre un solo intervalo."
           }
         }
       ],
@@ -88037,6 +90207,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Maximal Munch",
+            "es": "Máximo bocado (maximal munch)"
+          },
+          "definition": {
+            "en": "The lexer rule of always taking the longest prefix that forms a valid token, so `>=` becomes one token rather than `>` and `=`, and `iffy` is an identifier rather than the keyword `if` followed by `fy`. When two rules match the same longest lexeme, the one listed first, usually the keyword, wins. It is why C reads `x+++y` as `x++ + y`.",
+            "es": "La regla del analizador léxico de tomar siempre el prefijo más largo que forme un token válido, así `>=` es un solo token y no `>` y `=`, e `iffy` es un identificador y no la palabra clave `if` seguida de `fy`. Cuando dos reglas reconocen el mismo lexema más largo, gana la que aparece primero, normalmente la palabra clave. Por eso C lee `x+++y` como `x++ + y`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -88457,6 +90639,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A syntax error is a token sequence the grammar cannot derive. Recovery strategies such as panic mode discard tokens up to a synchronisation point so parsing can continue and report further errors.",
             "es": "Un error de sintaxis es una secuencia de tokens que la gramática no puede derivar. Estrategias de recuperación como el modo pánico descartan tokens hasta un punto de sincronización para que el análisis continúe e informe más errores."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Left Recursion",
+            "es": "Recursión por la izquierda"
+          },
+          "definition": {
+            "en": "A grammar rule whose right-hand side starts with its own nonterminal, as in `expr → expr '+' term | term`. A recursive descent parser for it calls `expr()` again before consuming any input and loops forever. Rewriting it as iteration, `expr → term ('+' term)*`, fixes that and keeps the operator left-associative.",
+            "es": "Una regla gramatical cuyo lado derecho empieza con su propio no terminal, como en `expr → expr '+' term | term`. Un analizador descendente recursivo para ella llama de nuevo a `expr()` antes de consumir entrada y se cicla para siempre. Reescribirla como iteración, `expr → term ('+' term)*`, lo corrige y mantiene la asociatividad por la izquierda del operador."
           }
         }
       ],
@@ -88885,6 +91079,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shadowing",
+            "es": "Ocultamiento de variables (shadowing)"
+          },
+          "definition": {
+            "en": "A declaration in an inner scope that reuses a name from an outer scope, hiding the outer one inside that scope. In `let x = 1; { let x = 2; print(x); } print(x);` the program prints 2 and then 1. Symbol tables handle it by searching the innermost scope first and popping scopes as blocks end.",
+            "es": "Una declaración en un ámbito interno que reutiliza un nombre de un ámbito externo y oculta el externo dentro de ese ámbito. En `let x = 1; { let x = 2; print(x); } print(x);` el programa imprime 2 y luego 1. Las tablas de símbolos lo manejan buscando primero en el ámbito más interno y descartando ámbitos al terminar los bloques."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -89307,6 +91513,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Automatic reclamation of memory the program can no longer reach. Reference counting frees an object when its count reaches zero; tracing collectors such as mark-and-sweep mark everything reachable from the roots and free the rest.",
             "es": "La recuperación automática de la memoria que el programa ya no puede alcanzar. El conteo de referencias libera un objeto cuando su conteo llega a cero; los recolectores por rastreo como el marcado y barrido marcan todo lo alcanzable desde las raíces y liberan el resto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Stack Machine",
+            "es": "Máquina de pila"
+          },
+          "definition": {
+            "en": "A virtual machine whose instructions take their operands from a stack and push results back instead of naming registers: `1 + 2 * 3` compiles to `push 1, push 2, push 3, mul, add`. The code is compact and easy to generate from an AST with a post-order walk, which is why the JVM, CPython and WebAssembly use this design.",
+            "es": "Una máquina virtual cuyas instrucciones toman sus operandos de una pila y apilan los resultados en lugar de nombrar registros: `1 + 2 * 3` se compila como `push 1, push 2, push 3, mul, add`. El código es compacto y fácil de generar a partir de un AST con un recorrido en postorden, por eso la JVM, CPython y WebAssembly usan este diseño."
           }
         }
       ],
@@ -90170,6 +92388,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Critical Edge",
+            "es": "Arista crítica"
+          },
+          "definition": {
+            "en": "A control-flow edge from a block with several successors to a block with several predecessors. Code for that edge alone, such as the copies that replace phi functions when leaving SSA, cannot go at the end of the source block (it would run on other paths) or the start of the target (it would run for other predecessors). Compilers split it by inserting an empty block on the edge.",
+            "es": "Una arista de flujo de control que va de un bloque con varios sucesores a un bloque con varios predecesores. El código exclusivo de esa arista, como las copias que reemplazan a las funciones phi al salir de SSA, no puede ir al final del bloque origen (se ejecutaría en otros caminos) ni al inicio del destino (se ejecutaría para otros predecesores). Los compiladores la dividen insertando un bloque vacío en la arista."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -90597,6 +92827,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Common-subexpression elimination reuses a value already computed instead of computing it again; local value numbering does it inside a block by giving equal values the same number. Loop-invariant code motion moves computations whose operands do not change in a loop to a preheader, and strength reduction replaces multiplications of induction variables by additions.",
             "es": "La eliminación de subexpresiones comunes reutiliza un valor ya calculado en lugar de volver a calcularlo; la numeración de valores local lo hace dentro de un bloque dando el mismo número a valores iguales. La extracción de código invariante mueve a una pre-cabecera los cálculos cuyos operandos no cambian en el bucle, y la reducción de fuerza reemplaza las multiplicaciones de variables de inducción por sumas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Copy Propagation",
+            "es": "Propagación de copias"
+          },
+          "definition": {
+            "en": "Replacing uses of a variable that is merely a copy of another with the original: after `y = x`, a later `z = y + 1` becomes `z = x + 1`, provided neither x nor y is reassigned in between. It often leaves the copy unused, so dead code elimination can then remove it.",
+            "es": "Reemplazar los usos de una variable que es solo una copia de otra por la original: después de `y = x`, un `z = y + 1` posterior se vuelve `z = x + 1`, siempre que ni x ni y se reasignen en medio. A menudo deja la copia sin usar, y entonces la eliminación de código muerto puede quitarla."
           }
         }
       ],
@@ -91033,6 +93275,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Spilling",
+            "es": "Volcado a memoria (spilling)"
+          },
+          "definition": {
+            "en": "When more values are live at once than there are registers, the register allocator stores some of them in memory, usually the stack frame, and reloads them before each use. Spills add loads and stores, so allocators pick values that are used rarely or live across long stretches, guided by spill-cost estimates.",
+            "es": "Cuando hay más valores vivos a la vez que registros, el asignador de registros guarda algunos en memoria, normalmente en el marco de pila, y los recarga antes de cada uso. Los volcados agregan cargas y almacenamientos, así que los asignadores eligen valores que se usan poco o que viven durante tramos largos, guiados por estimaciones del costo de volcado."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -91463,6 +93717,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A vector of counters, one per process, merged element-wise with max on receive. Event a happened before b exactly when a's vector is less than or equal to b's in every position and different; otherwise, if neither dominates, they are concurrent.",
             "es": "Un vector de contadores, uno por proceso, que se combina posición por posición con el máximo al recibir. El evento a ocurrió antes que b exactamente cuando el vector de a es menor o igual que el de b en todas las posiciones y distinto; si ninguno domina al otro, son concurrentes."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Exponential Backoff",
+            "es": "Retroceso exponencial"
+          },
+          "definition": {
+            "en": "Waiting longer after each failed retry, typically doubling the delay (100 ms, 200 ms, 400 ms and so on) up to a cap, so that a struggling service is not hammered. Adding random jitter, such as a delay drawn uniformly between 0 and the current backoff, stops many clients that failed together from retrying in synchronized waves.",
+            "es": "Esperar más tras cada reintento fallido, normalmente duplicando la demora (100 ms, 200 ms, 400 ms, etcétera) hasta un tope, para no saturar a un servicio que ya tiene problemas. Agregar una variación aleatoria (jitter), como una demora elegida uniformemente entre 0 y el retroceso actual, evita que muchos clientes que fallaron juntos reintenten en oleadas sincronizadas."
           }
         }
       ],
@@ -91898,6 +94164,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Replication Lag",
+            "es": "Retraso de replicación"
+          },
+          "definition": {
+            "en": "The delay between a write being applied on the leader and becoming visible on a follower, from milliseconds to minutes under load. A user who writes and then reads from a lagging replica may not see their own change, so systems route such reads to the leader or wait until the replica has caught up to that write's log position.",
+            "es": "La demora entre que una escritura se aplica en el líder y se vuelve visible en un seguidor, de milisegundos a minutos bajo carga. Un usuario que escribe y luego lee de una réplica atrasada puede no ver su propio cambio, así que los sistemas envían esas lecturas al líder o esperan a que la réplica alcance la posición de esa escritura en el log."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -92327,6 +94605,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A distributed lock is usually a lease: it expires after a fixed time so a crashed holder cannot block others forever. Because a paused holder may not notice expiry, each grant carries a monotonically increasing fencing token that the protected resource checks.",
             "es": "Un candado distribuido suele ser un arrendamiento: vence después de un tiempo fijo para que un poseedor caído no bloquee a los demás para siempre. Como un poseedor pausado puede no notar el vencimiento, cada concesión lleva un token de cercado creciente que el recurso protegido revisa."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Split Brain",
+            "es": "Cerebro dividido (split brain)"
+          },
+          "definition": {
+            "en": "A failure in which two nodes both believe they are the leader, usually after a network partition, and both accept conflicting writes. Majority quorums prevent it, because only the side with more than half of the nodes can elect a leader, and fencing tokens stop a deposed leader's late writes from taking effect.",
+            "es": "Una falla en la que dos nodos creen ser el líder, normalmente tras una partición de red, y ambos aceptan escrituras en conflicto. Los quórums de mayoría la evitan, porque solo el lado con más de la mitad de los nodos puede elegir un líder, y los tokens de cercado impiden que surtan efecto las escrituras tardías de un líder destituido."
           }
         }
       ],
@@ -92762,6 +95052,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hot Spot",
+            "es": "Punto caliente (hot spot)"
+          },
+          "definition": {
+            "en": "A partition that receives a disproportionate share of traffic, such as a celebrity's user id or today's key in a time-ordered table, so one node is overloaded while others sit idle. Remedies include adding a random suffix to hot keys and merging on read, hashing instead of range partitioning, and splitting the hot range.",
+            "es": "Una partición que recibe una parte desproporcionada del tráfico, como el id de usuario de una celebridad o la clave del día actual en una tabla ordenada por tiempo, de modo que un nodo se sobrecarga mientras otros están ociosos. Entre los remedios están agregar un sufijo aleatorio a las claves calientes y combinar al leer, usar hash en lugar de particionar por rangos y dividir el rango caliente."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -93191,6 +95493,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A distributed snapshot records a consistent global state of a running system: the local state of every process plus the messages in transit on every channel, such that no recorded message is received without also being recorded as sent. The Chandy-Lamport algorithm achieves it on FIFO channels with marker messages: a process records its state when it starts the snapshot or first receives a marker, sends markers on all outgoing channels, and records each incoming channel's messages until that channel's marker arrives.",
             "es": "Una instantánea distribuida registra un estado global consistente de un sistema en marcha: el estado local de cada proceso más los mensajes en tránsito en cada canal, de modo que ningún mensaje registrado como recibido falte como enviado. El algoritmo de Chandy-Lamport lo logra sobre canales FIFO con mensajes marcadores: un proceso registra su estado cuando inicia la instantánea o recibe su primer marcador, envía marcadores por todos sus canales de salida y registra los mensajes de cada canal de entrada hasta que llega el marcador de ese canal."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Monotonic Clock",
+            "es": "Reloj monótono"
+          },
+          "definition": {
+            "en": "A clock that only moves forward and never jumps when NTP or a person resets the time of day, such as `CLOCK_MONOTONIC` on Linux or Java's `System.nanoTime()`. Use it to measure durations and timeouts; the wall clock can jump backwards, so an elapsed time computed from it can even come out negative.",
+            "es": "Un reloj que solo avanza y nunca salta cuando NTP o una persona cambian la hora del día, como `CLOCK_MONOTONIC` en Linux o `System.nanoTime()` en Java. Úsalo para medir duraciones y tiempos de espera; el reloj de pared puede saltar hacia atrás, así que un tiempo transcurrido calculado con él puede incluso salir negativo."
           }
         }
       ],
@@ -93626,6 +95940,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Strict Serializability",
+            "es": "Serializabilidad estricta"
+          },
+          "definition": {
+            "en": "The strongest common guarantee for transactions: the outcome equals some serial order of the transactions (serializability), and that order respects real time, so a transaction that commits before another starts appears before it (as in linearizability). Spanner provides it; many databases offer serializability without the real-time part.",
+            "es": "La garantía común más fuerte para transacciones: el resultado equivale a algún orden serial de las transacciones (serializabilidad), y ese orden respeta el tiempo real, así que una transacción que se confirma antes de que otra empiece aparece antes que ella (como en la linealizabilidad). Spanner la ofrece; muchas bases de datos ofrecen serializabilidad sin la parte de tiempo real."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -94055,6 +96381,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Spanner is Google's globally distributed database. Its TrueTime API returns an interval `[earliest, latest]` that is guaranteed to contain the true time, with an uncertainty `eps` of a few milliseconds kept small by GPS receivers and atomic clocks. A read-write transaction takes its commit timestamp `s = TT.now().latest` and performs commit wait: it does not release locks or acknowledge until `TT.now().earliest > s`. This makes timestamp order consistent with real-time order (external consistency) and enables lock-free snapshot reads at any timestamp.",
             "es": "Spanner es la base de datos distribuida a escala global de Google. Su API TrueTime devuelve un intervalo `[earliest, latest]` que con certeza contiene el tiempo real, con una incertidumbre `eps` de pocos milisegundos que se mantiene baja gracias a receptores GPS y relojes atómicos. Una transacción de lectura y escritura toma como marca de commit `s = TT.now().latest` y hace la espera de commit: no libera candados ni confirma hasta que `TT.now().earliest > s`. Así el orden de las marcas coincide con el orden en tiempo real (consistencia externa) y se pueden hacer lecturas de instantánea sin candados en cualquier marca."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "In-Doubt Transaction",
+            "es": "Transacción en duda"
+          },
+          "definition": {
+            "en": "In two-phase commit, a participant that has voted yes and entered the prepared state can no longer decide on its own: it must keep its locks and wait for the coordinator's commit or abort. If the coordinator crashes at that moment the transaction is in doubt, and its locks block other work until the coordinator recovers or an operator steps in.",
+            "es": "En el commit de dos fases, un participante que votó sí y entró en el estado preparado ya no puede decidir por su cuenta: debe conservar sus bloqueos y esperar el commit o el aborto del coordinador. Si el coordinador falla en ese momento, la transacción queda en duda y sus bloqueos frenan otros trabajos hasta que el coordinador se recupere o intervenga un operador."
           }
         }
       ],
@@ -94923,6 +97261,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Kleene Star",
+            "es": "Estrella de Kleene"
+          },
+          "definition": {
+            "en": "For a language L, L* is the set of all strings formed by concatenating zero or more strings from L, so it always contains the empty string ε. If L = {a, bc}, then L* contains ε, a, bc, aa, abc, bca, bcbc and so on. Σ* denotes every string over the alphabet Σ.",
+            "es": "Para un lenguaje L, L* es el conjunto de todas las cadenas formadas al concatenar cero o más cadenas de L, así que siempre contiene la cadena vacía ε. Si L = {a, bc}, entonces L* contiene ε, a, bc, aa, abc, bca, bcbc, etcétera. Σ* denota todas las cadenas sobre el alfabeto Σ."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -95345,6 +97695,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "CYK is a dynamic-programming algorithm that decides whether a string is generated by a grammar in Chomsky normal form (rules A → BC or A → a) in O(n³) time. The CFL pumping lemma splits long strings as uvxyz with |vxy| ≤ p and |vy| ≥ 1, pumping v and y together; it shows {aⁿbⁿcⁿ} is not context-free.",
             "es": "CYK es un algoritmo de programación dinámica que decide si una cadena la genera una gramática en forma normal de Chomsky (reglas A → BC o A → a) en tiempo O(n³). El lema de bombeo para lenguajes libres de contexto divide las cadenas largas como uvxyz con |vxy| ≤ p y |vy| ≥ 1, bombeando v e y juntas; con él se ve que {aⁿbⁿcⁿ} no es libre de contexto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Leftmost Derivation",
+            "es": "Derivación por la izquierda"
+          },
+          "definition": {
+            "en": "A derivation that replaces the leftmost nonterminal at every step. Each parse tree corresponds to exactly one leftmost derivation, so a grammar is ambiguous exactly when some string has two different leftmost derivations. Top-down parsers build leftmost derivations, while bottom-up LR parsers produce a rightmost derivation in reverse.",
+            "es": "Una derivación que reemplaza en cada paso el no terminal que está más a la izquierda. Cada árbol de derivación corresponde exactamente a una derivación por la izquierda, así que una gramática es ambigua exactamente cuando alguna cadena tiene dos derivaciones por la izquierda distintas. Los analizadores descendentes construyen derivaciones por la izquierda, mientras que los analizadores ascendentes LR producen una derivación por la derecha en orden inverso."
           }
         }
       ],
@@ -95773,6 +98135,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Universal Turing Machine",
+            "es": "Máquina de Turing universal"
+          },
+          "definition": {
+            "en": "A Turing machine U that takes as input the description ⟨M, w⟩ of any machine M and input w and simulates M on w, accepting if M accepts. Turing described one in 1936. It is the theoretical model of the stored-program computer, and the language it recognises, A_TM, is undecidable.",
+            "es": "Una máquina de Turing U que recibe como entrada la descripción ⟨M, w⟩ de cualquier máquina M y una entrada w, y simula M sobre w, aceptando si M acepta. Turing describió una en 1936. Es el modelo teórico de la computadora de programa almacenado, y el lenguaje que reconoce, A_TM, es indecidible."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -96198,6 +98572,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "NP-Hard",
+            "es": "NP-difícil"
+          },
+          "definition": {
+            "en": "A problem is NP-hard if every problem in NP reduces to it in polynomial time, so it is at least as hard as anything in NP. It need not belong to NP itself: the halting problem is NP-hard but undecidable, and the optimisation version of the travelling salesperson problem is NP-hard. A problem that is NP-hard and also in NP is NP-complete.",
+            "es": "Un problema es NP-difícil si todo problema de NP se reduce a él en tiempo polinomial, así que es al menos tan difícil como cualquier problema de NP. No tiene que pertenecer a NP: el problema de la parada es NP-difícil pero indecidible, y la versión de optimización del problema del viajante es NP-difícil. Un problema que es NP-difícil y además está en NP es NP-completo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -96618,6 +99004,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The derivative of a language L by a symbol a is { w : aw ∈ L }. For regular expressions it is computed by structural rules (for example d(r*) = d(r)·r*), a string w matches r when the derivative of r by all of w accepts ε, and the finitely many simplified derivatives of r form the states of a DFA.",
             "es": "La derivada de un lenguaje L respecto de un símbolo a es { w : aw ∈ L }. Para expresiones regulares se calcula con reglas estructurales (por ejemplo d(r*) = d(r)·r*), una cadena w coincide con r cuando la derivada de r respecto de toda w acepta ε, y las derivadas simplificadas de r, que son finitas, forman los estados de un AFD."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Product Construction",
+            "es": "Construcción producto"
+          },
+          "definition": {
+            "en": "A way to build a DFA for the intersection or union of two regular languages: its states are pairs (p, q) of states from the two DFAs, which run in parallel on the same input. For intersection, a pair accepts when both components accept; for union, when either does. With m and n states the product has at most m·n states.",
+            "es": "Una forma de construir un AFD para la intersección o la unión de dos lenguajes regulares: sus estados son pares (p, q) de estados de los dos AFD, que corren en paralelo sobre la misma entrada. Para la intersección, un par acepta cuando ambos componentes aceptan; para la unión, cuando acepta cualquiera. Con m y n estados, el producto tiene como máximo m·n estados."
           }
         }
       ],
@@ -97048,6 +99446,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "For CFGs, membership (CYK), emptiness (is the start symbol generating?) and finiteness (is there a growing cycle among useful variables?) are decidable, while equivalence, universality and ambiguity are undecidable. A deterministic PDA has at most one move in every configuration; DPDAs accept a proper subclass of the CFLs, the deterministic CFLs.",
             "es": "Para las GLC, la pertenencia (CYK), la vacuidad (¿el símbolo inicial genera algo?) y la finitud (¿hay un ciclo que crece entre las variables útiles?) son decidibles, mientras que la equivalencia, la universalidad y la ambigüedad son indecidibles. Un autómata de pila determinista tiene a lo sumo un movimiento en cada configuración; reconocen una subclase propia de los LLC, los LLC deterministas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Greibach Normal Form",
+            "es": "Forma normal de Greibach"
+          },
+          "definition": {
+            "en": "A form of context-free grammar in which every rule is A → aB₁B₂…B_k: a single terminal followed by zero or more nonterminals. Every context-free language without ε has a grammar in this form. Each derivation step then produces exactly one terminal, so a string of length n takes exactly n steps, which makes the conversion to a PDA direct.",
+            "es": "Una forma de gramática libre de contexto en la que cada regla es A → aB₁B₂…B_k: un solo terminal seguido de cero o más no terminales. Todo lenguaje libre de contexto sin ε tiene una gramática en esta forma. Cada paso de derivación produce entonces exactamente un terminal, así que una cadena de longitud n toma exactamente n pasos, lo que hace directa la conversión a un autómata de pila."
           }
         }
       ],
@@ -97913,6 +100323,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Vertex Cover",
+            "es": "Cubierta de vértices"
+          },
+          "definition": {
+            "en": "A set of vertices that touches every edge of a graph. Deciding whether a graph has a vertex cover of size at most k is NP-complete, by reduction from 3-SAT or from Independent Set, since S is a vertex cover exactly when V \\ S is an independent set. Taking both endpoints of every edge in a maximal matching gives a 2-approximation.",
+            "es": "Un conjunto de vértices que toca todas las aristas de un grafo. Decidir si un grafo tiene una cubierta de vértices de tamaño a lo más k es NP-completo, por reducción desde 3-SAT o desde Conjunto independiente, ya que S es una cubierta exactamente cuando V \\ S es un conjunto independiente. Tomar ambos extremos de cada arista de un emparejamiento maximal da una 2-aproximación."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -98342,6 +100764,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The formal definition of a limit: lim f(x) = L as x approaches a if for every epsilon > 0 there is a delta > 0 such that 0 < |x - a| < delta implies |f(x) - L| < epsilon.",
             "es": "La definición formal de límite: lim f(x) = L cuando x tiende a a si para todo épsilon > 0 existe un delta > 0 tal que 0 < |x - a| < delta implica |f(x) - L| < épsilon."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Squeeze Theorem",
+            "es": "Teorema del sándwich"
+          },
+          "definition": {
+            "en": "If g(x) ≤ f(x) ≤ h(x) near a, and g and h both approach the same limit L at a, then f(x) approaches L as well. It shows that x² sin(1/x) → 0 as x → 0, because −x² ≤ x² sin(1/x) ≤ x², and it is the standard way to prove the key limit sin(x)/x → 1.",
+            "es": "Si g(x) ≤ f(x) ≤ h(x) cerca de a, y g y h tienden al mismo límite L en a, entonces f(x) también tiende a L. Muestra que x² sen(1/x) → 0 cuando x → 0, porque −x² ≤ x² sen(1/x) ≤ x², y es la forma estándar de probar el límite clave sen(x)/x → 1."
           }
         }
       ],
@@ -98777,6 +101211,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Linear Approximation",
+            "es": "Aproximación lineal"
+          },
+          "definition": {
+            "en": "Near a point a, a differentiable function is close to its tangent line: f(x) ≈ f(a) + f′(a)(x − a). For example √4.1 ≈ 2 + (1/4)(0.1) = 2.025, against the true value 2.0248…. The error shrinks like (x − a)², which is why Newton's method and gradient descent rely on it.",
+            "es": "Cerca de un punto a, una función derivable se parece a su recta tangente: f(x) ≈ f(a) + f′(a)(x − a). Por ejemplo √4.1 ≈ 2 + (1/4)(0.1) = 2.025, frente al valor real 2.0248…. El error se reduce como (x − a)², por eso el método de Newton y el descenso de gradiente dependen de ella."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -99209,6 +101655,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Inflection Point",
+            "es": "Punto de inflexión"
+          },
+          "definition": {
+            "en": "A point where a curve's concavity changes, from bending upward to bending downward or the reverse. There f″ changes sign, so f″ = 0 or is undefined; but f″ = 0 alone is not enough, since f(x) = x⁴ has f″(0) = 0 and no inflection. f(x) = x³ has one at x = 0.",
+            "es": "Un punto donde cambia la concavidad de una curva, de curvarse hacia arriba a curvarse hacia abajo o al revés. Ahí f″ cambia de signo, así que f″ = 0 o no está definida; pero f″ = 0 por sí sola no basta, ya que f(x) = x⁴ tiene f″(0) = 0 y no tiene inflexión. f(x) = x³ tiene una en x = 0."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -99638,6 +102096,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A series is the sum of a sequence's terms; it converges if its partial sums approach a limit. Key examples: the geometric series Σ rᵏ = 1/(1 - r) for |r| < 1, the divergent harmonic series with H_n ≈ ln n, and Taylor series such as eˣ = Σ xᵏ/k!.",
             "es": "Una serie es la suma de los términos de una sucesión; converge si sus sumas parciales se acercan a un límite. Ejemplos clave: la serie geométrica Σ rᵏ = 1/(1 - r) para |r| < 1, la serie armónica divergente con H_n ≈ ln n, y las series de Taylor como eˣ = Σ xᵏ/k!."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Antiderivative",
+            "es": "Antiderivada"
+          },
+          "definition": {
+            "en": "A function F whose derivative is f, so F′ = f. Two antiderivatives of the same f differ only by a constant, which is why ∫ 2x dx = x² + C. By the fundamental theorem, any one of them evaluates a definite integral: ∫₀³ 2x dx = 3² − 0² = 9.",
+            "es": "Una función F cuya derivada es f, es decir F′ = f. Dos antiderivadas de la misma f difieren solo en una constante, por eso ∫ 2x dx = x² + C. Por el teorema fundamental, cualquiera de ellas sirve para evaluar una integral definida: ∫₀³ 2x dx = 3² − 0² = 9."
           }
         }
       ],
@@ -100503,6 +102973,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Harmonic Series",
+            "es": "Serie armónica"
+          },
+          "definition": {
+            "en": "The series 1 + 1/2 + 1/3 + 1/4 + …, which diverges even though its terms go to 0. Its partial sums grow like ln n, about ln n + 0.577 for the first n terms, so passing 10 takes more than 12,000 terms. It is the p-series with p = 1, the boundary between convergence and divergence.",
+            "es": "La serie 1 + 1/2 + 1/3 + 1/4 + …, que diverge aunque sus términos tiendan a 0. Sus sumas parciales crecen como ln n, cerca de ln n + 0.577 para los primeros n términos, así que superar 10 requiere más de 12,000 términos. Es la serie p con p = 1, la frontera entre convergencia y divergencia."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -100934,6 +103416,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "∬ over R of f(x, y) dA is the limit of sums of f times small areas: the volume under the surface, or the total mass or probability over the region. By Fubini's theorem it can be computed as an iterated integral, one variable at a time, with inner limits that may depend on the outer variable. In polar coordinates dA = r dr dθ.",
             "es": "∬ sobre R de f(x, y) dA es el límite de sumas de f por áreas pequeñas: el volumen bajo la superficie, o la masa o probabilidad total sobre la región. Por el teorema de Fubini se calcula como una integral iterada, una variable a la vez, con límites interiores que pueden depender de la variable exterior. En coordenadas polares dA = r dr dθ."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hessian Matrix",
+            "es": "Matriz hessiana"
+          },
+          "definition": {
+            "en": "The square matrix of second partial derivatives of f(x₁, …, xₙ), whose entry (i, j) is ∂²f/∂xᵢ∂xⱼ; it is symmetric when those derivatives are continuous. At a critical point, a positive definite Hessian means a local minimum, a negative definite one a local maximum, and eigenvalues of both signs a saddle point. Newton's method in several variables uses it.",
+            "es": "La matriz cuadrada de segundas derivadas parciales de f(x₁, …, xₙ), cuya entrada (i, j) es ∂²f/∂xᵢ∂xⱼ; es simétrica cuando esas derivadas son continuas. En un punto crítico, una hessiana definida positiva indica un mínimo local, una definida negativa un máximo local, y valores propios de ambos signos un punto silla. El método de Newton en varias variables la usa."
           }
         }
       ],
@@ -101803,6 +104297,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Minterm",
+            "es": "Mintérmino"
+          },
+          "definition": {
+            "en": "A product term that contains every input variable exactly once, plain or complemented, and is 1 for exactly one row of the truth table. For inputs A, B, C, the minterm A′BC is true only when A = 0, B = 1 and C = 1 (row 3, written m₃). Every function is the OR of the minterms of its 1-rows, its canonical sum of products.",
+            "es": "Un término producto que contiene cada variable de entrada exactamente una vez, normal o complementada, y vale 1 en exactamente una fila de la tabla de verdad. Para las entradas A, B, C, el mintérmino A′BC es verdadero solo cuando A = 0, B = 1 y C = 1 (la fila 3, escrita m₃). Toda función es el OR de los mintérminos de sus filas en 1, su suma de productos canónica."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -102232,6 +104738,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A hazard is a condition where unequal path delays can make an output briefly take a wrong value (a glitch) during a transition. A static-1 hazard in SOP logic is removed by adding the consensus term that covers the transition.",
             "es": "Un riesgo (hazard) es una condición en la que retardos desiguales en los caminos pueden hacer que una salida tome brevemente un valor incorrecto (un glitch) durante una transición. Un riesgo estático de 1 en lógica SOP se elimina agregando el término de consenso que cubre la transición."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Priority Encoder",
+            "es": "Codificador de prioridad"
+          },
+          "definition": {
+            "en": "An encoder that outputs the binary index of the highest-priority active input, ignoring all lower ones, together with a valid bit that says whether any input is active. In a 4-to-2 priority encoder with inputs D3…D0 and D3 highest, the inputs 0110 give the output 10, because D2 is the highest active line. Interrupt controllers use one to pick which request to serve.",
+            "es": "Un codificador que entrega el índice binario de la entrada activa de mayor prioridad, ignorando todas las menores, junto con un bit de validez que indica si hay alguna entrada activa. En un codificador de prioridad de 4 a 2 con entradas D3…D0 y D3 como la más alta, las entradas 0110 dan la salida 10, porque D2 es la línea activa más alta. Los controladores de interrupciones usan uno para elegir qué solicitud atender."
           }
         }
       ],
@@ -102667,6 +105185,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Synchronous Reset",
+            "es": "Reinicio síncrono"
+          },
+          "definition": {
+            "en": "A reset that takes effect only at an active clock edge: the flip-flop loads 0 when reset is asserted at the edge, like any other data input. An asynchronous reset clears the flip-flop immediately, regardless of the clock. Synchronous resets avoid glitches and timing surprises but need a running clock; asynchronous ones work without it but must be released in step with the clock.",
+            "es": "Un reinicio que surte efecto solo en un flanco activo del reloj: el flip-flop carga 0 cuando el reinicio está activo en el flanco, como cualquier otra entrada de datos. Un reinicio asíncrono pone el flip-flop en cero de inmediato, sin importar el reloj. Los reinicios síncronos evitan glitches y sorpresas de temporización pero necesitan un reloj funcionando; los asíncronos funcionan sin él pero deben liberarse sincronizados con el reloj."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -103096,6 +105626,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Hardware description languages such as Verilog describe circuits textually; synthesis turns them into gates and flip-flops. An FPGA implements the result with programmable look-up tables (small memories holding truth tables), flip-flops and routing.",
             "es": "Los lenguajes de descripción de hardware como Verilog describen circuitos en forma de texto; la síntesis los convierte en compuertas y flip-flops. Una FPGA implementa el resultado con tablas de búsqueda programables (pequeñas memorias que guardan tablas de verdad), flip-flops y enrutamiento."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "State Transition Table",
+            "es": "Tabla de transición de estados"
+          },
+          "definition": {
+            "en": "A table listing, for every current state and input combination, the next state and the outputs. It is the bridge between a state diagram and hardware: once a state encoding is chosen, each next-state bit becomes a Boolean function of the current state bits and the inputs, which can be minimised with Karnaugh maps.",
+            "es": "Una tabla que indica, para cada estado actual y combinación de entradas, el estado siguiente y las salidas. Es el puente entre un diagrama de estados y el hardware: una vez elegida la codificación de estados, cada bit del estado siguiente se vuelve una función booleana de los bits del estado actual y de las entradas, que se puede minimizar con mapas de Karnaugh."
           }
         }
       ],
@@ -103532,6 +106074,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Essential Prime Implicant",
+            "es": "Implicante primo esencial"
+          },
+          "definition": {
+            "en": "A prime implicant that is the only one covering some minterm of the function, so every minimal sum of products must include it. Minimisation takes all essential prime implicants first and then chooses among the remaining ones only for the minterms still uncovered, by inspection or with Petrick's method.",
+            "es": "Un implicante primo que es el único que cubre algún mintérmino de la función, así que toda suma de productos mínima debe incluirlo. La minimización toma primero todos los implicantes primos esenciales y luego elige entre los restantes solo para los mintérminos aún no cubiertos, por inspección o con el método de Petrick."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -103965,6 +106519,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ripple-Carry Adder",
+            "es": "Sumador con acarreo en cascada"
+          },
+          "definition": {
+            "en": "An n-bit adder built by chaining n full adders, each passing its carry-out to the next one's carry-in. It is small and simple, but the carry may have to travel through every stage, so its delay grows linearly with n; carry-lookahead and prefix adders cut that path to about log n levels.",
+            "es": "Un sumador de n bits construido encadenando n sumadores completos, cada uno de los cuales pasa su acarreo de salida a la entrada de acarreo del siguiente. Es pequeño y sencillo, pero el acarreo puede tener que recorrer todas las etapas, así que su retardo crece linealmente con n; los sumadores con acarreo anticipado y los de prefijos reducen ese camino a unos log n niveles."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -104395,6 +106961,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Programmable logic implements functions by storing them. A ROM with n address bits stores all 2^n output words of a truth table. A PLA has a programmable AND plane (product terms) and OR plane (sums), so it stores only the product terms needed and can share them between outputs. An FPGA look-up table (LUT) is a small 2^k-bit memory whose k address inputs are the logic inputs, configured by an INIT string.",
             "es": "La lógica programable implementa funciones guardándolas. Una ROM con n bits de dirección guarda las 2^n palabras de salida de una tabla de verdad. Un PLA tiene un plano AND programable (términos producto) y un plano OR (sumas), así que guarda solo los términos producto necesarios y puede compartirlos entre salidas. Una tabla de búsqueda (LUT) de FPGA es una memoria pequeña de 2^k bits cuyas k entradas de dirección son las entradas lógicas, configurada con una cadena INIT."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Slack",
+            "es": "Holgura (slack)"
+          },
+          "definition": {
+            "en": "In static timing analysis, the margin between when a signal must arrive and when it actually arrives: required time minus arrival time. Positive slack means the path meets timing with room to spare; negative slack means a setup violation, so the clock must slow down or the logic on that path must get faster. The path with the worst slack is the critical path.",
+            "es": "En el análisis estático de temporización, el margen entre el momento en que una señal debe llegar y el momento en que realmente llega: tiempo requerido menos tiempo de llegada. Una holgura positiva significa que el camino cumple la temporización con margen; una negativa indica una violación de setup, así que hay que bajar el reloj o acelerar la lógica de ese camino. El camino con la peor holgura es el camino crítico."
           }
         }
       ],
@@ -105265,6 +107843,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Multiplicity",
+            "es": "Multiplicidad"
+          },
+          "definition": {
+            "en": "The numbers at the ends of a UML association that say how many objects may take part: `1`, `0..1`, `*` (zero or more) or `1..*`. A line from Order to OrderLine marked `1` and `1..*` means every order has at least one line and each line belongs to exactly one order. Multiplicities become fields such as `List<OrderLine> lines` plus checks in constructors.",
+            "es": "Los números en los extremos de una asociación UML que indican cuántos objetos pueden participar: `1`, `0..1`, `*` (cero o más) o `1..*`. Una línea de Order a OrderLine marcada `1` y `1..*` significa que todo pedido tiene al menos una línea y cada línea pertenece exactamente a un pedido. Las multiplicidades se convierten en campos como `List<OrderLine> lines` y en comprobaciones dentro de los constructores."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -105697,6 +108287,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Open-Closed Principle",
+            "es": "Principio abierto-cerrado"
+          },
+          "definition": {
+            "en": "Software entities should be open for extension but closed for modification: adding a new behavior should mean adding a new class, not editing tested code. Instead of a growing `switch` over shipping types, each `ShippingRule` implementation supplies its own `cost()`, and a new rule is simply a new class. Apply it where change is actually expected.",
+            "es": "Las entidades de software deben estar abiertas a la extensión pero cerradas a la modificación: agregar un comportamiento nuevo debería significar agregar una clase nueva, no editar código ya probado. En vez de un `switch` cada vez más grande sobre tipos de envío, cada implementación de `ShippingRule` aporta su propio `cost()`, y una regla nueva es simplemente una clase nueva. Aplícalo donde realmente se esperan cambios."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -106126,6 +108728,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Common designs that cause more harm than good: the god object (one class with too many responsibilities), the anemic domain model (data-only domain classes with logic in services) and pattern overuse (indirection with no real variation).",
             "es": "Diseños comunes que causan más daño que beneficio: el objeto dios (una clase con demasiadas responsabilidades), el modelo de dominio anémico (clases de dominio solo con datos y la lógica en servicios) y el abuso de patrones (indirección sin una variación real)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Null Object Pattern",
+            "es": "Patrón Objeto nulo"
+          },
+          "definition": {
+            "en": "A class that implements an interface with harmless do-nothing behavior and is used instead of `null`, such as a `NoDiscount` whose `apply(price)` returns `price` unchanged. Callers no longer need `if (discount != null)` checks everywhere, and a forgotten check can no longer cause a `NullPointerException`.",
+            "es": "Una clase que implementa una interfaz con un comportamiento inofensivo que no hace nada y se usa en lugar de `null`, como un `NoDiscount` cuyo `apply(price)` devuelve `price` sin cambios. Quien llama ya no necesita comprobaciones `if (discount != null)` por todas partes, y una comprobación olvidada ya no puede causar un `NullPointerException`."
           }
         }
       ],
@@ -106993,6 +109607,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Flyweight Pattern",
+            "es": "Patrón Peso ligero (Flyweight)"
+          },
+          "definition": {
+            "en": "A structural pattern that shares objects holding common, immutable state among many users, while the varying state is kept outside and passed in. A text editor can share one `Glyph` per character and font instead of one object per character on the page, passing the position as a parameter. Java's `Integer.valueOf` cache for values from −128 to 127 works the same way.",
+            "es": "Un patrón estructural que comparte objetos con estado común e inmutable entre muchos usuarios, mientras el estado variable se guarda fuera y se pasa como parámetro. Un editor de texto puede compartir un `Glyph` por carácter y fuente en lugar de un objeto por cada carácter de la página, pasando la posición como parámetro. La caché de `Integer.valueOf` de Java para valores de −128 a 127 funciona igual."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -107422,6 +110048,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Iterator gives sequential access to a collection's elements without exposing its storage and can offer several traversals; Chain of Responsibility passes a request along linked handlers until one handles it.",
             "es": "Iterator da acceso secuencial a los elementos de una colección sin exponer su almacenamiento y puede ofrecer varios recorridos; Chain of Responsibility pasa una petición por manejadores enlazados hasta que uno la atiende."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Mediator Pattern",
+            "es": "Patrón Mediador"
+          },
+          "definition": {
+            "en": "A behavioral pattern in which objects communicate through a central mediator instead of referring to each other directly. In a dialog, the checkbox, text field and button report changes to a `DialogMediator`, which decides what to update, so the widgets stay independent and reusable. The risk is that the mediator itself grows into a god object.",
+            "es": "Un patrón de comportamiento en el que los objetos se comunican a través de un mediador central en lugar de referirse directamente entre sí. En un diálogo, la casilla, el campo de texto y el botón informan sus cambios a un `DialogMediator`, que decide qué actualizar, así los controles siguen siendo independientes y reutilizables. El riesgo es que el propio mediador se convierta en un objeto dios."
           }
         }
       ],
@@ -107858,6 +110496,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Anemic Domain Model",
+            "es": "Modelo de dominio anémico"
+          },
+          "definition": {
+            "en": "A design in which domain classes are just data with getters and setters while every business rule lives in separate service classes, such as an `Order` whose total and validity are computed by `OrderService`. Nothing stops code from putting an object into an invalid state; moving behavior like `order.addLine(...)` into the class lets it protect its own invariants.",
+            "es": "Un diseño en el que las clases del dominio son solo datos con getters y setters mientras todas las reglas de negocio viven en clases de servicio aparte, como un `Order` cuyo total y validez calcula `OrderService`. Nada impide que el código deje un objeto en un estado inválido; mover comportamientos como `order.addLine(...)` a la clase le permite proteger sus propias invariantes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -108288,6 +110938,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A complete small design built step by step: agreed requirements, validated value objects, an aggregate per room that forbids overlapping bookings, an application service with injected notifier and ids, and deterministic tests with a spy.",
             "es": "Un diseño pequeño y completo construido paso a paso: requisitos acordados, objetos valor validados, un agregado por sala que prohíbe reservas superpuestas, un servicio de aplicación con notificador e ids inyectados, y pruebas deterministas con un espía."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Service Locator",
+            "es": "Localizador de servicios"
+          },
+          "definition": {
+            "en": "A registry that objects ask for their dependencies at run time, as in `Mailer m = ServiceLocator.get(Mailer.class);`. Unlike dependency injection, the dependency is hidden inside a method body instead of visible in the constructor, so tests must configure global state and readers cannot see what a class needs. It is widely considered an anti-pattern in application code.",
+            "es": "Un registro al que los objetos piden sus dependencias en tiempo de ejecución, como en `Mailer m = ServiceLocator.get(Mailer.class);`. A diferencia de la inyección de dependencias, la dependencia queda oculta dentro del cuerpo de un método en lugar de verse en el constructor, así que las pruebas deben configurar estado global y quien lee no ve qué necesita la clase. Se considera ampliamente un antipatrón en el código de aplicaciones."
           }
         }
       ],
@@ -108724,6 +111386,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Side Effect",
+            "es": "Efecto secundario"
+          },
+          "definition": {
+            "en": "Any observable change a piece of code makes besides returning a value: assigning a global, mutating an argument, printing, writing a file or sending a request. `def add(a, b): return a + b` has none, while `def add_item(cart, x): cart.append(x)` changes its caller's list. Code without side effects is easier to test, reorder and run in parallel.",
+            "es": "Cualquier cambio observable que hace un fragmento de código además de devolver un valor: asignar una global, modificar un argumento, imprimir, escribir un archivo o enviar una solicitud. `def add(a, b): return a + b` no tiene ninguno, mientras que `def add_item(cart, x): cart.append(x)` cambia la lista de quien llama. El código sin efectos secundarios es más fácil de probar, reordenar y ejecutar en paralelo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -109149,6 +111823,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Referential Transparency",
+            "es": "Transparencia referencial"
+          },
+          "definition": {
+            "en": "An expression is referentially transparent if replacing it with its value never changes the program's behavior. `len('abc')` can always be replaced by 3, but `input()` or `random()` cannot, since each call may give a different result. Pure functions make their calls referentially transparent, which is what lets compilers cache, reorder or remove them.",
+            "es": "Una expresión es referencialmente transparente si reemplazarla por su valor nunca cambia el comportamiento del programa. `len('abc')` siempre se puede reemplazar por 3, pero `input()` o `random()` no, porque cada llamada puede dar un resultado distinto. Las funciones puras hacen que sus llamadas sean referencialmente transparentes, y eso permite a los compiladores guardarlas en caché, reordenarlas o eliminarlas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -109571,6 +112257,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Null safety is a type-system guarantee that a reference cannot be null unless its type says so, as in Kotlin's `String?`, Rust's `Option<T>`, Haskell's `Maybe a` or Swift's optionals. Code must handle the empty case before it can use the value.",
             "es": "La seguridad ante nulos es una garantía del sistema de tipos de que una referencia no puede ser nula a menos que su tipo lo indique, como `String?` en Kotlin, `Option<T>` en Rust, `Maybe a` en Haskell o los opcionales de Swift. El código debe manejar el caso vacío antes de poder usar el valor."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Duck Typing",
+            "es": "Tipado pato (duck typing)"
+          },
+          "definition": {
+            "en": "Judging an object by the methods it has rather than its declared type: if it walks like a duck and quacks like a duck, it is a duck. A Python function that calls `obj.read()` works with files, `io.StringIO` or any class with a `read` method. A missing method shows up only when it is called at run time; structural types such as Python's `Protocol` let a checker verify the same idea statically.",
+            "es": "Juzgar un objeto por los métodos que tiene y no por su tipo declarado: si camina como pato y grazna como pato, es un pato. Una función de Python que llama a `obj.read()` funciona con archivos, con `io.StringIO` o con cualquier clase que tenga un método `read`. Un método faltante solo aparece cuando se llama en tiempo de ejecución; los tipos estructurales como `Protocol` de Python permiten que un verificador compruebe la misma idea de forma estática."
           }
         }
       ],
@@ -110003,6 +112701,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Language design is the process of choosing features under trade-offs such as safety versus control, simplicity versus expressiveness and performance versus productivity. A domain-specific language (DSL) narrows its scope to one problem area, such as SQL, regular expressions or build files, to make that area simpler to express.",
             "es": "El diseño de lenguajes es el proceso de elegir características frente a disyuntivas como seguridad contra control, simplicidad contra expresividad y rendimiento contra productividad. Un lenguaje de dominio específico (DSL) reduce su alcance a un área de problemas, como SQL, las expresiones regulares o los archivos de compilación, para que esa área sea más fácil de expresar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Reference Counting",
+            "es": "Conteo de referencias"
+          },
+          "definition": {
+            "en": "Memory management in which each object stores how many references point to it, and is freed the moment that count drops to zero; CPython and Swift work this way. It is predictable and incremental, but every assignment updates a counter, and cycles, such as two objects that refer to each other, never reach zero, so CPython adds a separate cycle collector.",
+            "es": "Gestión de memoria en la que cada objeto guarda cuántas referencias apuntan a él, y se libera en el momento en que ese conteo llega a cero; CPython y Swift funcionan así. Es predecible e incremental, pero cada asignación actualiza un contador, y los ciclos, como dos objetos que se refieren entre sí, nunca llegan a cero, por eso CPython añade un recolector de ciclos aparte."
           }
         }
       ],
@@ -110895,6 +113605,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Church–Rosser Theorem",
+            "es": "Teorema de Church–Rosser"
+          },
+          "definition": {
+            "en": "The theorem that beta reduction in the lambda calculus is confluent: if a term reduces to two different terms, both can be reduced further to a common term. As a consequence a term has at most one normal form, whatever order of reductions is used; the order only affects whether that form is reached, and normal-order reduction reaches it whenever it exists.",
+            "es": "El teorema de que la reducción beta en el cálculo lambda es confluente: si un término se reduce a dos términos distintos, ambos pueden reducirse más hasta un término común. En consecuencia, un término tiene como máximo una forma normal, sin importar el orden de las reducciones; el orden solo afecta a si esa forma se alcanza, y la reducción en orden normal la alcanza siempre que existe."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -111324,6 +114046,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A type system is sound if well-typed programs cannot go wrong: they never reach a stuck state that no evaluation rule handles. It is usually proved as progress (a well-typed closed term is a value or can take a step) and preservation (if `e : T` and `e -> e'`, then `e' : T`). Soundness is relative to what \"going wrong\" means: exceptions such as division by zero may still be allowed.",
             "es": "Un sistema de tipos es sólido si los programas bien tipados no pueden fallar: nunca llegan a un estado atascado que ninguna regla de evaluación maneje. Suele demostrarse como progreso (un término cerrado bien tipado es un valor o puede dar un paso) y preservación (si `e : T` y `e -> e'`, entonces `e' : T`). La solidez es relativa a qué significa \"fallar\": excepciones como la división por cero pueden seguir permitidas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Unification",
+            "es": "Unificación"
+          },
+          "definition": {
+            "en": "Finding a substitution that makes two type expressions identical, the core step of Hindley–Milner inference. Unifying `List[α] → β` with `List[Int] → Bool` gives α = Int and β = Bool; unifying `Int` with `Bool` fails with a type error, and unifying α with `List[α]` fails the occurs check, since it would need an infinite type.",
+            "es": "Encontrar una sustitución que haga idénticas dos expresiones de tipo, el paso central de la inferencia de Hindley–Milner. Unificar `List[α] → β` con `List[Int] → Bool` da α = Int y β = Bool; unificar `Int` con `Bool` falla con un error de tipos, y unificar α con `List[α]` falla la comprobación de ocurrencia, porque requeriría un tipo infinito."
           }
         }
       ],
@@ -112240,6 +114974,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Object File",
+            "es": "Archivo objeto"
+          },
+          "definition": {
+            "en": "The output of compiling one source file, such as `main.o` from `gcc -c main.c`: machine code and data in sections, a symbol table of the names it defines and the names it still needs, and relocation entries telling the linker where to patch addresses. The linker combines object files and libraries into an executable.",
+            "es": "El resultado de compilar un archivo fuente, como `main.o` a partir de `gcc -c main.c`: código máquina y datos en secciones, una tabla de símbolos con los nombres que define y los que todavía necesita, y entradas de reubicación que indican al enlazador dónde corregir direcciones. El enlazador combina archivos objeto y bibliotecas en un ejecutable."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -112667,6 +115413,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Endianness is the order of a multi-byte value's bytes in memory: big-endian puts the most significant byte first (network order), little-endian the least significant. Portable formats specify the order and encode with shifts.",
             "es": "El orden de bytes (endianness) es el orden en memoria de los bytes de un valor de varios bytes: big-endian pone primero el byte más significativo (orden de red), little-endian el menos significativo. Los formatos portables especifican el orden y codifican con desplazamientos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Strict Aliasing Rule",
+            "es": "Regla de aliasing estricto"
+          },
+          "definition": {
+            "en": "The C rule that an object may be accessed only through an lvalue of a compatible type, with exceptions such as character types. Reading a float's bits with `*(uint32_t *)&f` breaks it, and an optimising compiler may then reorder or drop accesses and miscompile the program. Use `memcpy(&bits, &f, sizeof bits)` instead, which compilers turn into a plain move.",
+            "es": "La regla de C según la cual un objeto solo puede accederse mediante un lvalue de un tipo compatible, con excepciones como los tipos de carácter. Leer los bits de un float con `*(uint32_t *)&f` la rompe, y entonces un compilador optimizador puede reordenar o eliminar accesos y compilar mal el programa. Usa `memcpy(&bits, &f, sizeof bits)`, que los compiladores convierten en una simple copia."
           }
         }
       ],
@@ -113100,6 +115858,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Short Read",
+            "es": "Lectura corta"
+          },
+          "definition": {
+            "en": "`read` and `write` may transfer fewer bytes than requested without any error, for example when a pipe or socket has only part of the data ready, or when a signal interrupts the call. Robust code loops until the full count is done, treats a return of 0 from `read` as end of file, and checks for -1 with `errno`.",
+            "es": "`read` y `write` pueden transferir menos bytes de los pedidos sin ningún error, por ejemplo cuando una tubería o un socket solo tiene lista una parte de los datos, o cuando una señal interrumpe la llamada. El código robusto repite en un ciclo hasta completar la cantidad, trata un 0 devuelto por `read` como fin de archivo y revisa el -1 con `errno`."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -113527,6 +116297,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A socket is a descriptor for network communication. A TCP server calls `socket`, `bind`, `listen` and then `accept` for each client, exchanging data with `recv` and `send`; event loops use `poll` or `epoll` to serve many clients from one thread.",
             "es": "Un socket es un descriptor para la comunicación por red. Un servidor TCP llama a `socket`, `bind`, `listen` y luego a `accept` por cada cliente, e intercambia datos con `recv` y `send`; los ciclos de eventos usan `poll` o `epoll` para atender a muchos clientes desde un solo hilo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Close-on-Exec Flag",
+            "es": "Bandera close-on-exec"
+          },
+          "definition": {
+            "en": "A flag on a file descriptor, set with `O_CLOEXEC` when opening or with `fcntl(fd, F_SETFD, FD_CLOEXEC)`, that closes the descriptor automatically when the process calls `exec`. Without it, children started with fork and exec inherit every open file and socket, leaking resources and sometimes keeping a pipe from ever reaching end of file.",
+            "es": "Una bandera de un descriptor de archivo, que se activa con `O_CLOEXEC` al abrir o con `fcntl(fd, F_SETFD, FD_CLOEXEC)`, y que cierra el descriptor automáticamente cuando el proceso llama a `exec`. Sin ella, los hijos creados con fork y exec heredan todos los archivos y sockets abiertos, lo que fuga recursos y a veces impide que una tubería llegue al fin de archivo."
           }
         }
       ],
@@ -113961,6 +116743,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bump Allocator",
+            "es": "Asignador por desplazamiento (bump)"
+          },
+          "definition": {
+            "en": "The simplest allocator: keep a pointer into a large block and, for each request, round it up to the required alignment, return it and advance it by the requested size. Allocation takes a few instructions, but individual frees are impossible; the whole region is released at once, which suits per-request or per-frame arenas.",
+            "es": "El asignador más sencillo: mantiene un puntero dentro de un bloque grande y, en cada solicitud, lo redondea a la alineación requerida, lo devuelve y lo avanza el tamaño pedido. Asignar toma unas pocas instrucciones, pero liberar bloques individuales es imposible; toda la región se libera de una vez, lo que encaja con arenas por solicitud o por cuadro."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -114388,6 +117182,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "System calls that wait until one of many descriptors is ready. select and poll take the whole interest set on every call and scan it; epoll keeps it in the kernel and returns only ready descriptors. Level-triggered readiness repeats while data remains; edge-triggered reports only changes and requires non-blocking reads until EAGAIN.",
             "es": "Llamadas al sistema que esperan a que alguno de muchos descriptores esté listo. select y poll reciben todo el conjunto de interés en cada llamada y lo recorren; epoll lo guarda en el kernel y devuelve solo los descriptores listos. La disponibilidad por nivel se repite mientras queden datos; la de flanco reporta solo los cambios y exige lecturas no bloqueantes hasta EAGAIN."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Level-Triggered vs Edge-Triggered",
+            "es": "Disparo por nivel vs por flanco"
+          },
+          "definition": {
+            "en": "Two ways `epoll` can report readiness. Level-triggered mode, the default and the only mode of `select` and `poll`, keeps reporting a descriptor as ready as long as unread data remains. Edge-triggered mode (`EPOLLET`) reports only when new data arrives, so the program must use non-blocking descriptors and read until `EAGAIN`, or it may wait forever on data already buffered.",
+            "es": "Dos formas en que `epoll` puede informar que algo está listo. El modo por nivel, el predeterminado y el único de `select` y `poll`, sigue informando que un descriptor está listo mientras queden datos sin leer. El modo por flanco (`EPOLLET`) solo avisa cuando llegan datos nuevos, así que el programa debe usar descriptores no bloqueantes y leer hasta `EAGAIN`, o puede esperar para siempre por datos ya almacenados."
           }
         }
       ],
@@ -114819,6 +117625,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A lock-free stack updates its top with compare-and-swap in a retry loop, so no thread ever blocks others. ABA occurs when the top changes from A to something else and back to A between a thread's read and its CAS, making a stale CAS succeed; version tags, hazard pointers or epoch-based reclamation prevent it.",
             "es": "Una pila sin candados actualiza su cima con compare-and-swap en un ciclo de reintento, así que ningún hilo bloquea a los demás. ABA ocurre cuando la cima cambia de A a otra cosa y de vuelta a A entre la lectura de un hilo y su CAS, haciendo que un CAS con datos viejos tenga éxito; las etiquetas de versión, los hazard pointers o la recuperación por épocas lo evitan."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Thread-Local Storage",
+            "es": "Almacenamiento local de hilo"
+          },
+          "definition": {
+            "en": "Storage in which each thread gets its own independent copy of a variable, declared with `_Thread_local` in C11 (`thread_local` in C23 and C++). `errno` is thread-local, so one thread's failure does not overwrite another's error code. It avoids locking for per-thread state such as caches or random-number generators.",
+            "es": "Almacenamiento en el que cada hilo tiene su propia copia independiente de una variable, declarada con `_Thread_local` en C11 (`thread_local` en C23 y C++). `errno` es local de hilo, así que el fallo de un hilo no sobrescribe el código de error de otro. Evita los bloqueos para estado propio de cada hilo, como cachés o generadores de números aleatorios."
           }
         }
       ],
@@ -115680,6 +118498,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Gulfs of Execution and Evaluation",
+            "es": "Brechas de ejecución y evaluación"
+          },
+          "definition": {
+            "en": "Don Norman's two gaps between a person and a system. The gulf of execution is the difficulty of working out how to do what you want; the gulf of evaluation is the difficulty of telling what the system actually did. Clear signifiers and controls narrow the first, and visible, immediate feedback narrows the second.",
+            "es": "Las dos brechas de Don Norman entre una persona y un sistema. La brecha de ejecución es la dificultad de averiguar cómo hacer lo que quieres; la brecha de evaluación es la dificultad de saber qué hizo realmente el sistema. Los significantes y controles claros reducen la primera, y la retroalimentación visible e inmediata reduce la segunda."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -116107,6 +118937,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Every action needs a visible response, and every view needs designed states: loading (skeleton, spinner or progress bar), empty (explain and offer a next step), error (what failed and how to retry) and success. Microinteractions are the small animated responses that confirm an action.",
             "es": "Cada acción necesita una respuesta visible, y cada vista necesita estados diseñados: carga (esqueleto, indicador giratorio o barra de progreso), vacío (explicar y ofrecer un próximo paso), error (qué falló y cómo reintentar) y éxito. Las microinteracciones son las pequeñas respuestas animadas que confirman una acción."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "White Space",
+            "es": "Espacio en blanco"
+          },
+          "definition": {
+            "en": "Empty space between and around elements, also called negative space. It groups related items by proximity, separates unrelated ones and gives text room to breathe, so adding space is often a better fix for a cluttered screen than adding lines or boxes. Body text reads best with line spacing of about 1.5 times the font size.",
+            "es": "El espacio vacío entre los elementos y alrededor de ellos, también llamado espacio negativo. Agrupa por proximidad los elementos relacionados, separa los que no lo están y da aire al texto, así que agregar espacio suele arreglar mejor una pantalla saturada que agregar líneas o cajas. El texto corrido se lee mejor con un interlineado de cerca de 1.5 veces el tamaño de la fuente."
           }
         }
       ],
@@ -116540,6 +119382,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "WCAG",
+            "es": "WCAG"
+          },
+          "definition": {
+            "en": "The Web Content Accessibility Guidelines from the W3C, organised under four principles: content must be perceivable, operable, understandable and robust. Each success criterion has a level, A, AA or AAA, and level AA, which includes a 4.5:1 contrast ratio for normal text, is the usual legal and contractual target.",
+            "es": "Las Pautas de Accesibilidad para el Contenido Web del W3C, organizadas en cuatro principios: el contenido debe ser perceptible, operable, comprensible y robusto. Cada criterio de conformidad tiene un nivel, A, AA o AAA, y el nivel AA, que incluye una relación de contraste de 4.5:1 para el texto normal, es el objetivo legal y contractual habitual."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -116967,6 +119821,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Dark (deceptive) patterns are design choices that trick or pressure people into things they did not intend: pre-checked boxes, confirmshaming, hidden costs, roach motels that are easy to join and hard to leave. They are increasingly illegal (for example under EU and US consumer law) and erode trust.",
             "es": "Los patrones oscuros (engañosos) son decisiones de diseño que engañan o presionan a la gente para que haga cosas que no quería: casillas premarcadas, avergonzar al que rechaza, costos ocultos, \"trampas\" fáciles de entrar y difíciles de salir. Cada vez son más ilegales (por ejemplo según las leyes de consumo de la UE y de EE. UU.) y erosionan la confianza."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Persona",
+            "es": "Persona (arquetipo de usuario)"
+          },
+          "definition": {
+            "en": "A fictional but research-based profile of a typical user, with a name, goals, context, frustrations and skills, such as 'Rosa, a nurse who checks schedules on her phone between shifts'. It keeps a team designing for specific people instead of a vague, stretchable 'user'. Personas invented without research only mirror the team's own assumptions.",
+            "es": "Un perfil ficticio pero basado en investigación de un usuario típico, con nombre, metas, contexto, frustraciones y habilidades, como 'Rosa, una enfermera que revisa sus horarios en el teléfono entre turnos'. Mantiene al equipo diseñando para personas concretas en lugar de un 'usuario' vago y moldeable. Las personas inventadas sin investigación solo reflejan las suposiciones del propio equipo."
           }
         }
       ],
@@ -117400,6 +120266,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Value Sensitive Design",
+            "es": "Diseño sensible a los valores"
+          },
+          "definition": {
+            "en": "A design approach, developed by Batya Friedman and colleagues, that accounts for human values such as privacy, autonomy and fairness throughout the design process. It combines conceptual work (who is affected and which values are at stake), empirical work with stakeholders, and technical work on how the design supports or undermines those values.",
+            "es": "Un enfoque de diseño, desarrollado por Batya Friedman y colegas, que tiene en cuenta valores humanos como la privacidad, la autonomía y la equidad durante todo el proceso de diseño. Combina trabajo conceptual (a quién afecta y qué valores están en juego), trabajo empírico con las partes interesadas y trabajo técnico sobre cómo el diseño apoya o debilita esos valores."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -117827,6 +120705,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Legal frameworks that give people rights over their data. The EU's GDPR (in force since 2018) sets principles and rights such as access, erasure and portability; California's CCPA, amended by the CPRA, gives rights to know, delete, correct and opt out of sale or sharing; the US HIPAA protects health information held by covered entities and their business associates.",
             "es": "Marcos legales que dan a las personas derechos sobre sus datos. El RGPD de la UE (vigente desde 2018) fija principios y derechos como el acceso, la supresión y la portabilidad; la CCPA de California, modificada por la CPRA, da derechos a saber, eliminar, corregir y excluirse de la venta o el intercambio; la HIPAA de EE. UU. protege la información de salud en manos de entidades cubiertas y sus socios comerciales."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Data Minimisation",
+            "es": "Minimización de datos"
+          },
+          "definition": {
+            "en": "The principle of collecting and keeping only the personal data actually needed for a stated purpose, written into laws such as the GDPR. A newsletter sign-up needs an email address, not a birth date or phone number. Data that is never collected cannot leak, be misused or need protecting.",
+            "es": "El principio de recopilar y conservar solo los datos personales realmente necesarios para un propósito declarado, recogido en leyes como el RGPD. Suscribirse a un boletín requiere un correo electrónico, no una fecha de nacimiento ni un teléfono. Los datos que nunca se recopilan no pueden filtrarse, usarse mal ni necesitar protección."
           }
         }
       ],
@@ -118260,6 +121150,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Proxy Variable",
+            "es": "Variable sustituta (proxy)"
+          },
+          "definition": {
+            "en": "A feature that is not itself a protected attribute but is strongly correlated with one, such as a postcode standing in for race or a career gap standing in for gender. Removing the protected attribute from a model does not remove the bias, because the model can learn it back through proxies; fairness has to be checked on outcomes.",
+            "es": "Una característica que no es en sí un atributo protegido pero está fuertemente correlacionada con uno, como un código postal que sustituye a la raza o una pausa laboral que sustituye al género. Quitar el atributo protegido de un modelo no elimina el sesgo, porque el modelo puede volver a aprenderlo a través de los sustitutos; la equidad hay que comprobarla en los resultados."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -118687,6 +121589,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "How software changes jobs by automating some tasks and augmenting others, and the responsibility of professionals to raise concerns: internally first when possible, documenting facts, then through ethics channels, regulators or, as a last resort, publicly as a whistleblower.",
             "es": "Cómo el software cambia los empleos al automatizar algunas tareas y potenciar otras, y la responsabilidad de los profesionales de plantear sus preocupaciones: primero de forma interna cuando sea posible, documentando los hechos, luego por canales de ética, reguladores o, como último recurso, públicamente como denunciante."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dual-Use Technology",
+            "es": "Tecnología de doble uso"
+          },
+          "definition": {
+            "en": "Technology that can serve both beneficial and harmful ends: face recognition can find missing children or enable mass surveillance, and exploit code helps defenders test systems and attackers break them. Responsible practice weighs foreseeable misuse, limits access or capability where needed, and considers who will deploy the technology.",
+            "es": "Tecnología que puede servir tanto a fines beneficiosos como dañinos: el reconocimiento facial puede encontrar a niños desaparecidos o permitir la vigilancia masiva, y el código de exploits ayuda a quienes defienden a probar sistemas y a quienes atacan a romperlos. La práctica responsable sopesa el mal uso previsible, limita el acceso o la capacidad cuando hace falta y considera quién desplegará la tecnología."
           }
         }
       ],
@@ -119551,6 +122465,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Data Broker",
+            "es": "Corredor de datos (data broker)"
+          },
+          "definition": {
+            "en": "A company that collects personal data from many sources, such as apps, loyalty cards, public records and location SDKs, combines it into profiles and sells or licenses them, usually with no direct relationship with the people involved. Location data sold this way has been used to identify individuals and track visits to sensitive places such as clinics.",
+            "es": "Una empresa que recopila datos personales de muchas fuentes, como aplicaciones, tarjetas de lealtad, registros públicos y SDK de ubicación, los combina en perfiles y los vende o licencia, normalmente sin ninguna relación directa con las personas involucradas. Los datos de ubicación vendidos así se han usado para identificar a personas y rastrear visitas a lugares sensibles como clínicas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -119979,6 +122905,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A structured review, before and during deployment, of who an automated system could affect, how badly and how reversibly, and which safeguards are required. Canada's Directive on Automated Decision-Making (2019) uses a questionnaire that assigns impact levels I to IV with increasing requirements. The EU AI Act (EU, 2024) sorts uses into risk tiers: prohibited practices, high-risk systems with strict obligations, limited-risk systems with transparency duties, and minimal risk.",
             "es": "Una revisión estructurada, antes y durante el despliegue, de a quién podría afectar un sistema automatizado, con qué gravedad y qué tan reversible sería, y qué salvaguardas se exigen. La Directiva sobre la toma de decisiones automatizada de Canadá (2019) usa un cuestionario que asigna niveles de impacto del I al IV con requisitos crecientes. La Ley de IA de la UE (UE, 2024) clasifica los usos en niveles de riesgo: prácticas prohibidas, sistemas de alto riesgo con obligaciones estrictas, sistemas de riesgo limitado con deberes de transparencia y riesgo mínimo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Runaway Feedback Loop",
+            "es": "Bucle de retroalimentación desbocado"
+          },
+          "definition": {
+            "en": "When a system's outputs shape the data it later learns from, amplifying its own patterns. If predictive policing sends more patrols to a neighbourhood, more incidents are recorded there, which makes the model send even more patrols, whatever the true crime rates are. Audits must therefore ask how the data was generated, not only whether the model fits it.",
+            "es": "Cuando las salidas de un sistema moldean los datos de los que aprende después, amplificando sus propios patrones. Si la vigilancia predictiva envía más patrullas a un barrio, ahí se registran más incidentes, lo que hace que el modelo envíe todavía más patrullas, sin importar las tasas reales de delito. Por eso las auditorías deben preguntar cómo se generaron los datos, no solo si el modelo se ajusta a ellos."
           }
         }
       ],
@@ -120846,6 +123784,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Subnormal Number",
+            "es": "Número subnormal"
+          },
+          "definition": {
+            "en": "A floating-point number smaller in magnitude than the smallest normal number, stored with a zero exponent field and no hidden leading 1, so precision fades gradually toward zero instead of dropping straight to 0. In double precision, normal numbers stop near 2.2 × 10⁻³⁰⁸ and subnormals reach down to about 4.9 × 10⁻³²⁴. Arithmetic on them can be much slower on some CPUs.",
+            "es": "Un número de punto flotante de magnitud menor que el menor número normal, guardado con el campo de exponente en cero y sin el 1 inicial implícito, de modo que la precisión se pierde gradualmente hacia cero en vez de caer de golpe a 0. En doble precisión, los números normales terminan cerca de 2.2 × 10⁻³⁰⁸ y los subnormales llegan hasta unos 4.9 × 10⁻³²⁴. La aritmética con ellos puede ser mucho más lenta en algunas CPU."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -121275,6 +124225,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Piecewise polynomials joined smoothly at the data points (knots). A linear spline connects the dots; a cubic spline uses a cubic on each interval with matching first and second derivatives, and a natural spline sets the second derivative to 0 at both ends.",
             "es": "Polinomios a trozos unidos de forma suave en los puntos de datos (nodos). Un spline lineal une los puntos con rectas; uno cúbico usa una cúbica en cada intervalo con primeras y segundas derivadas que coinciden, y uno natural fija la segunda derivada en 0 en ambos extremos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Runge's Phenomenon",
+            "es": "Fenómeno de Runge"
+          },
+          "definition": {
+            "en": "The large oscillations near the ends of an interval when a single high-degree polynomial interpolates a smooth function at equally spaced points. For f(x) = 1/(1 + 25x²) on [−1, 1], the maximum error grows without bound as the degree increases. Chebyshev nodes, clustered near the ends, or piecewise splines avoid it.",
+            "es": "Las grandes oscilaciones cerca de los extremos de un intervalo cuando un solo polinomio de grado alto interpola una función suave en puntos equiespaciados. Para f(x) = 1/(1 + 25x²) en [−1, 1], el error máximo crece sin límite al aumentar el grado. Los nodos de Chebyshev, concentrados cerca de los extremos, o los splines por tramos lo evitan."
           }
         }
       ],
@@ -121710,6 +124672,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Back Substitution",
+            "es": "Sustitución hacia atrás"
+          },
+          "definition": {
+            "en": "Solving an upper triangular system Ux = b from the bottom up: the last equation gives xₙ = bₙ / uₙₙ, and each earlier unknown follows from the values already found. It costs about n² operations, against about (2/3)n³ for the elimination that produced U, so once A is factored each new right-hand side is cheap.",
+            "es": "Resolver un sistema triangular superior Ux = b de abajo hacia arriba: la última ecuación da xₙ = bₙ / uₙₙ, y cada incógnita anterior sale de los valores ya encontrados. Cuesta unas n² operaciones, frente a unas (2/3)n³ de la eliminación que produjo U, así que una vez factorizada A cada nuevo lado derecho es barato."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -122139,6 +125113,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A method is absolutely stable for y' = λy with step h if its numerical solution does not grow when the true one decays; explicit Euler needs |1 + hλ| <= 1. A stiff problem has very fast decaying components that force explicit methods to tiny steps; implicit methods such as backward Euler remain stable for any h.",
             "es": "Un método es absolutamente estable para y' = λy con paso h si su solución numérica no crece cuando la verdadera decae; Euler explícito necesita |1 + hλ| <= 1. Un problema rígido tiene componentes que decaen muy rápido y obligan a los métodos explícitos a usar pasos diminutos; los métodos implícitos como Euler hacia atrás siguen siendo estables con cualquier h."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Truncation Error",
+            "es": "Error de truncamiento"
+          },
+          "definition": {
+            "en": "The error from replacing an exact mathematical process with a finite approximation, such as cutting off a Taylor series or using a finite step h, as opposed to rounding error. The forward difference (f(x + h) − f(x)) / h has truncation error proportional to h. Shrinking h reduces it but increases rounding error, so the best h for doubles is around √ε ≈ 10⁻⁸.",
+            "es": "El error que surge al reemplazar un proceso matemático exacto por una aproximación finita, como cortar una serie de Taylor o usar un paso finito h, a diferencia del error de redondeo. La diferencia hacia adelante (f(x + h) − f(x)) / h tiene un error de truncamiento proporcional a h. Reducir h lo disminuye pero aumenta el error de redondeo, así que el mejor h para doubles ronda √ε ≈ 10⁻⁸."
           }
         }
       ],
@@ -122574,6 +125560,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Wilkinson's Polynomial",
+            "es": "Polinomio de Wilkinson"
+          },
+          "definition": {
+            "en": "The polynomial (x − 1)(x − 2)…(x − 20), whose roots are the well-separated integers 1 to 20; yet changing the coefficient of x¹⁹ by about 2⁻²³ ≈ 10⁻⁷ sends several roots far into the complex plane. James Wilkinson used it to show that computing roots from polynomial coefficients can be extremely ill-conditioned even when the roots look harmless.",
+            "es": "El polinomio (x − 1)(x − 2)…(x − 20), cuyas raíces son los enteros bien separados del 1 al 20; aun así, cambiar el coeficiente de x¹⁹ en unos 2⁻²³ ≈ 10⁻⁷ manda varias raíces lejos, al plano complejo. James Wilkinson lo usó para mostrar que calcular raíces a partir de los coeficientes de un polinomio puede estar extremadamente mal condicionado aunque las raíces parezcan inofensivas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -123003,6 +126001,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Preconditioning transforms Ax = b into an equivalent system such as M⁻¹Ax = M⁻¹b, where M approximates A but is cheap to apply as M⁻¹, so that the new matrix has a smaller condition number or clustered eigenvalues. Common choices are Jacobi (M = diag(A)), SSOR, incomplete Cholesky or LU, and multigrid.",
             "es": "Precondicionar transforma Ax = b en un sistema equivalente como M⁻¹Ax = M⁻¹b, donde M aproxima a A pero es barata de aplicar como M⁻¹, para que la nueva matriz tenga un número de condición menor o valores propios agrupados. Las opciones comunes son Jacobi (M = diag(A)), SSOR, Cholesky o LU incompletos y multimalla."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Spectral Radius",
+            "es": "Radio espectral"
+          },
+          "definition": {
+            "en": "The largest absolute value among a matrix's eigenvalues, ρ(M) = max |λᵢ|. A stationary iteration x_(k+1) = Mx_k + c converges from every starting guess exactly when ρ(M) < 1, and the error shrinks by roughly a factor ρ(M) per step, so ρ = 0.99 needs about 230 iterations for each extra correct digit.",
+            "es": "El mayor valor absoluto entre los valores propios de una matriz, ρ(M) = máx |λᵢ|. Una iteración estacionaria x_(k+1) = Mx_k + c converge desde cualquier punto inicial exactamente cuando ρ(M) < 1, y el error se reduce aproximadamente en un factor ρ(M) por paso, así que ρ = 0.99 necesita unas 230 iteraciones por cada dígito correcto adicional."
           }
         }
       ],
@@ -123436,6 +126446,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Constrained optimisation minimises f(x) subject to equalities g(x) = 0 or inequalities h(x) ≤ 0. Numerical methods turn it into unconstrained subproblems (quadratic penalty, augmented Lagrangian, barrier methods) or project iterates onto the feasible set; a solution must satisfy the Karush–Kuhn–Tucker (KKT) conditions: stationarity of the Lagrangian, feasibility, nonnegative multipliers for inequalities and complementary slackness.",
             "es": "La optimización con restricciones minimiza f(x) sujeto a igualdades g(x) = 0 o desigualdades h(x) ≤ 0. Los métodos numéricos la convierten en subproblemas sin restricciones (penalización cuadrática, lagrangiano aumentado, métodos de barrera) o proyectan las iteraciones sobre el conjunto factible; una solución debe cumplir las condiciones de Karush–Kuhn–Tucker (KKT): estacionariedad del lagrangiano, factibilidad, multiplicadores no negativos para las desigualdades y holgura complementaria."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Convex Function",
+            "es": "Función convexa"
+          },
+          "definition": {
+            "en": "A function whose graph lies on or below the straight segment between any two of its points: f(tx + (1 − t)y) ≤ t f(x) + (1 − t) f(y) for t in [0, 1]. Every local minimum of a convex function is a global minimum, so descent methods cannot get trapped in a worse valley. x², eˣ and |x| are convex; sin x is not.",
+            "es": "Una función cuya gráfica queda sobre o por debajo del segmento recto entre dos de sus puntos cualesquiera: f(tx + (1 − t)y) ≤ t f(x) + (1 − t) f(y) para t en [0, 1]. Todo mínimo local de una función convexa es un mínimo global, así que los métodos de descenso no pueden quedar atrapados en un valle peor. x², eˣ y |x| son convexas; sen x no lo es."
           }
         }
       ],
@@ -124305,6 +127327,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Elasticity",
+            "es": "Elasticidad"
+          },
+          "definition": {
+            "en": "The ability to add and remove resources automatically as demand changes and pay only for what is used, such as running 2 servers at night and 20 during a sale. It differs from scalability, which is the ability to handle more load at all; elasticity is about following the load both up and down quickly.",
+            "es": "La capacidad de agregar y quitar recursos automáticamente según cambia la demanda y pagar solo por lo que se usa, como tener 2 servidores en la noche y 20 durante una venta especial. Se distingue de la escalabilidad, que es la capacidad de soportar más carga en general; la elasticidad consiste en seguir la carga rápidamente tanto hacia arriba como hacia abajo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -124734,6 +127768,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Balanceadores de carga y DNS",
             "es": "Un balanceador de carga reparte las solicitudes entre un grupo de destinos sanos y usa chequeos de salud con umbrales de éxito y falla para agregarlos o retirarlos. El DNS asocia nombres con el balanceador; los registros de conmutación con chequeo de salud cambian a un respaldo, limitados por el TTL del registro."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bastion Host",
+            "es": "Host bastión"
+          },
+          "definition": {
+            "en": "A hardened, closely monitored server in a public subnet that is the only way to reach private instances by SSH or RDP. Engineers connect to the bastion first and hop from there, so private machines need no public addresses. Many teams now replace bastions with managed session services that need no open inbound ports, such as AWS Systems Manager Session Manager.",
+            "es": "Un servidor reforzado y vigilado de cerca en una subred pública que es la única vía para llegar por SSH o RDP a las instancias privadas. Los ingenieros se conectan primero al bastión y saltan desde ahí, así las máquinas privadas no necesitan direcciones públicas. Muchos equipos hoy reemplazan los bastiones por servicios de sesión administrados que no requieren puertos de entrada abiertos, como AWS Systems Manager Session Manager."
           }
         }
       ],
@@ -125169,6 +128215,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Vertical vs Horizontal Scaling",
+            "es": "Escalado vertical vs horizontal"
+          },
+          "definition": {
+            "en": "Scaling vertically (up) means moving to a bigger machine with more CPU and memory; it needs no code changes but has a ceiling and usually a restart. Scaling horizontally (out) means adding more machines behind a load balancer; it can grow much further and survives single failures, but the application must be stateless or keep shared state in an external store.",
+            "es": "Escalar verticalmente (hacia arriba) significa pasar a una máquina más grande con más CPU y memoria; no requiere cambios en el código pero tiene un techo y normalmente un reinicio. Escalar horizontalmente (hacia afuera) significa agregar más máquinas detrás de un balanceador de carga; puede crecer mucho más y sobrevive a fallas individuales, pero la aplicación debe ser sin estado o guardar el estado compartido en un almacén externo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -125601,6 +128659,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Configuration Drift",
+            "es": "Deriva de configuración"
+          },
+          "definition": {
+            "en": "When the real configuration of servers or cloud resources slowly diverges from what is defined in code, usually through manual console changes or hotfixes. Drift makes environments behave differently and makes the next `terraform apply` surprising. Running `terraform plan` regularly to detect it, and banning manual changes, keep infrastructure as code trustworthy.",
+            "es": "Cuando la configuración real de los servidores o recursos en la nube se aleja poco a poco de lo definido en el código, normalmente por cambios manuales en la consola o correcciones urgentes. La deriva hace que los entornos se comporten distinto y que el siguiente `terraform apply` dé sorpresas. Ejecutar `terraform plan` con regularidad para detectarla, y prohibir los cambios manuales, mantienen confiable la infraestructura como código."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -126029,6 +129099,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Multi-region data is either written in one home region per record and replicated out, or written anywhere and merged with a conflict rule such as last-writer-wins. Choosing storage means matching the access pattern (blobs, transactions, key lookups, scans, shared files), latency, size, cost and residency rules to a service.",
             "es": "Los datos multirregión se escriben en una región de origen por registro y se replican hacia fuera, o se escriben en cualquier región y se combinan con una regla de conflictos como last-writer-wins. Elegir almacenamiento significa emparejar el patrón de acceso (blobs, transacciones, búsquedas por clave, recorridos analíticos, archivos compartidos), la latencia, el tamaño, el costo y las reglas de residencia con un servicio."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Lifecycle Policy",
+            "es": "Política de ciclo de vida"
+          },
+          "definition": {
+            "en": "Rules on an object storage bucket that automatically move objects to cheaper storage classes or delete them as they age, for example moving logs to infrequent-access storage after 30 days, to archive storage after 90 and deleting them after a year. Archive classes are cheap to store but charge for retrieval and can take hours to restore.",
+            "es": "Reglas en un bucket de almacenamiento de objetos que mueven automáticamente los objetos a clases de almacenamiento más baratas o los borran a medida que envejecen, por ejemplo pasar los logs a almacenamiento de acceso poco frecuente a los 30 días, a archivo a los 90 y borrarlos al año. Las clases de archivo son baratas para guardar pero cobran por recuperar y pueden tardar horas en restaurar."
           }
         }
       ],
@@ -126892,6 +129974,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Network segmentation splits a virtual network into tiers whose traffic is limited by routes, security groups and private endpoints, so a compromise in one tier cannot reach the others freely. Compliance frameworks such as ISO 27001, SOC 2 or PCI DSS require evidence that such controls exist and keep working, usually gathered by automated checks over the resource inventory.",
             "es": "La segmentación de red divide una red virtual en capas cuyo tráfico está limitado por rutas, grupos de seguridad y endpoints privados, de modo que comprometer una capa no permite llegar libremente a las demás. Los marcos de cumplimiento como ISO 27001, SOC 2 o PCI DSS exigen evidencia de que esos controles existen y siguen funcionando, normalmente reunida con comprobaciones automáticas sobre el inventario de recursos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Instance Metadata Service",
+            "es": "Servicio de metadatos de instancia"
+          },
+          "definition": {
+            "en": "A link-local endpoint (169.254.169.254) through which a virtual machine reads information about itself, including temporary credentials for its IAM role. A server-side request forgery bug can trick an application into fetching those credentials for an attacker, as in the 2019 Capital One breach. AWS's IMDSv2 requires a session token obtained with a PUT request, which blocks most such attacks.",
+            "es": "Un endpoint de enlace local (169.254.169.254) mediante el cual una máquina virtual lee información sobre sí misma, incluidas credenciales temporales de su rol de IAM. Un fallo de falsificación de solicitudes del lado del servidor (SSRF) puede engañar a una aplicación para que obtenga esas credenciales para un atacante, como en la filtración de Capital One de 2019. IMDSv2 de AWS exige un token de sesión obtenido con una solicitud PUT, lo que bloquea la mayoría de esos ataques."
           }
         }
       ],
@@ -127760,6 +130854,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Alpha Compositing",
+            "es": "Composición alfa"
+          },
+          "definition": {
+            "en": "Combining a partly transparent color over a background using its alpha (opacity) value. The 'over' operator gives result = α·source + (1 − α)·destination for each channel, so a red pixel with α = 0.25 over white becomes (1, 0.75, 0.75). Overlapping transparent objects must be drawn back to front for the result to be correct.",
+            "es": "Combinar un color parcialmente transparente sobre un fondo usando su valor alfa (opacidad). El operador 'over' da resultado = α·origen + (1 − α)·destino en cada canal, así que un píxel rojo con α = 0.25 sobre blanco se vuelve (1, 0.75, 0.75). Los objetos transparentes que se superponen deben dibujarse de atrás hacia adelante para que el resultado sea correcto."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -128181,6 +131287,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A tree of nodes where each node holds a transform relative to its parent and possibly something to draw. A node's world transform is its parent's world transform times its local one, so articulated or orbiting objects (arms, wheels, moons) are modelled naturally.",
             "es": "Un árbol de nodos donde cada nodo guarda una transformación relativa a su padre y quizá algo que dibujar. La transformación de mundo de un nodo es la de su padre por la suya local, así que los objetos articulados u orbitales (brazos, ruedas, lunas) se modelan de forma natural."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Field of View",
+            "es": "Campo de visión"
+          },
+          "definition": {
+            "en": "The angle of the scene a camera can see, usually given vertically. It sets the scale in the perspective matrix: with f = 1 / tan(fov / 2), a 90° field of view gives f = 1. Narrow angles look zoomed in and flatten depth; wide angles fit more in but stretch objects near the edges. Typical values range from about 45° to 90°.",
+            "es": "El ángulo de la escena que una cámara puede ver, normalmente medido en vertical. Fija la escala en la matriz de perspectiva: con f = 1 / tan(fov / 2), un campo de visión de 90° da f = 1. Los ángulos estrechos se ven como un acercamiento y aplanan la profundidad; los amplios abarcan más pero estiran los objetos cerca de los bordes. Los valores típicos van de unos 45° a 90°."
           }
         }
       ],
@@ -128606,6 +131724,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The fixed sequence a GPU runs for each draw call: input assembly, the vertex shader (one run per vertex, outputs clip-space positions), primitive assembly, clipping and rasterisation, the fragment shader (one run per covered pixel, outputs a colour) and the output merger (depth test and blending). Shaders are small programs, often in GLSL, that run in parallel on thousands of cores.",
             "es": "La secuencia fija que ejecuta una GPU en cada llamada de dibujo: ensamblado de entrada, el vertex shader (una ejecución por vértice, produce posiciones en espacio de recorte), ensamblado de primitivas, recorte y rasterización, el fragment shader (una ejecución por píxel cubierto, produce un color) y la fusión de salida (prueba de profundidad y mezcla). Los shaders son programas pequeños, a menudo en GLSL, que corren en paralelo en miles de núcleos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Winding Order",
+            "es": "Orden de los vértices (winding)"
+          },
+          "definition": {
+            "en": "The order, clockwise or counterclockwise, in which a triangle's vertices appear on screen. Graphics APIs use it to decide which side is the front: in OpenGL counterclockwise is front by default, so a triangle that appears clockwise after projection faces away and can be culled. Exporters must keep the winding consistent across a mesh, or faces vanish.",
+            "es": "El orden, horario o antihorario, en el que aparecen en pantalla los vértices de un triángulo. Las API gráficas lo usan para decidir qué lado es el frente: en OpenGL el antihorario es el frente por defecto, así que un triángulo que aparece en sentido horario tras la proyección mira hacia atrás y puede descartarse. Los exportadores deben mantener un orden consistente en toda la malla, o desaparecen caras."
           }
         }
       ],
@@ -129039,6 +132169,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Keyframe",
+            "es": "Fotograma clave"
+          },
+          "definition": {
+            "en": "A pose or value set explicitly at a particular time, such as a character's position at frame 0 and at frame 30; the frames in between are computed by interpolation (tweening). Linear interpolation gives constant speed with abrupt starts and stops, while easing or spline curves make motion speed up and slow down naturally.",
+            "es": "Una pose o un valor fijado explícitamente en un momento concreto, como la posición de un personaje en el fotograma 0 y en el 30; los fotogramas intermedios se calculan por interpolación (tweening). La interpolación lineal da velocidad constante con arranques y paradas bruscos, mientras que las curvas de suavizado o los splines hacen que el movimiento acelere y frene con naturalidad."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -129466,6 +132608,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Clipping cuts primitives against the planes of the view volume, written in clip space as -w ≤ x, y, z ≤ w. Doing it before the perspective divide avoids dividing by zero or negative w for points behind the eye. Sutherland-Hodgman walks a polygon's edges and keeps inside vertices plus new intersection vertices whose attributes are interpolated linearly; real GPUs clip only against the near plane and rely on a large guard band for the sides.",
             "es": "El recorte corta las primitivas contra los planos del volumen de vista, que en espacio de recorte se escriben -w ≤ x, y, z ≤ w. Hacerlo antes de la división de perspectiva evita dividir entre cero o entre un w negativo para puntos detrás del ojo. Sutherland-Hodgman recorre las aristas de un polígono y conserva los vértices de adentro más nuevos vértices de intersección cuyos atributos se interpolan linealmente; las GPU reales solo recortan contra el plano cercano y confían en una banda de guarda amplia para los lados."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Z-Fighting",
+            "es": "Z-fighting"
+          },
+          "definition": {
+            "en": "Flickering stripes where two surfaces lie at nearly the same depth and the depth buffer cannot tell which is in front, so the winner changes from pixel to pixel and frame to frame. It is worst far from the camera, because perspective depth precision is concentrated near the near plane. Pushing the near plane out, using a reversed or 32-bit float depth buffer, or offsetting decals fixes it.",
+            "es": "Franjas parpadeantes donde dos superficies están casi a la misma profundidad y el búfer de profundidad no puede decidir cuál está delante, así que la ganadora cambia de un píxel a otro y de un fotograma a otro. Es peor lejos de la cámara, porque la precisión de profundidad en perspectiva se concentra cerca del plano cercano. Alejar el plano cercano, usar un búfer de profundidad invertido o de punto flotante de 32 bits, o desplazar las calcomanías lo corrige."
           }
         }
       ],
@@ -129899,6 +133053,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shadow Acne",
+            "es": "Acné de sombras"
+          },
+          "definition": {
+            "en": "Stripes or speckles of false self-shadowing on lit surfaces when using shadow maps, caused by the limited resolution and precision of the stored depth: a surface ends up compared against its own slightly closer sample. A small depth bias, often scaled by the surface slope, removes it, but too much bias detaches shadows from their objects, an artifact called peter-panning.",
+            "es": "Franjas o motas de autosombreado falso sobre superficies iluminadas al usar mapas de sombras, causadas por la resolución y precisión limitadas de la profundidad guardada: una superficie termina comparándose con su propia muestra un poco más cercana. Un pequeño sesgo de profundidad, a menudo escalado según la pendiente de la superficie, lo elimina, pero demasiado sesgo separa las sombras de sus objetos, un artefacto llamado peter-panning."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -130326,6 +133492,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Physically based rendering (PBR) describes materials with a BRDF that obeys energy conservation and reciprocity. The common Cook-Torrance model adds a Lambertian diffuse term to a microfacet specular term D·F·G / (4 (n·l)(n·v)): D (usually GGX) is the distribution of microfacet normals set by roughness, F is Fresnel (F0 = 0.04 for most dielectrics, the base colour for metals) and G accounts for microfacets shadowing each other.",
             "es": "El renderizado basado en la física (PBR) describe los materiales con un BRDF que cumple la conservación de la energía y la reciprocidad. El modelo común de Cook-Torrance suma un término difuso lambertiano a un término especular de microfacetas D·F·G / (4 (n·l)(n·v)): D (normalmente GGX) es la distribución de normales de las microfacetas fijada por la rugosidad, F es Fresnel (F0 = 0.04 para la mayoría de los dieléctricos, el color base para los metales) y G toma en cuenta que las microfacetas se hacen sombra entre sí."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Russian Roulette",
+            "es": "Ruleta rusa"
+          },
+          "definition": {
+            "en": "A way to end paths in Monte Carlo path tracing without adding bias: at each bounce the path continues with probability p and stops otherwise, and the contribution of surviving paths is divided by p. The estimate stays correct on average while effort is not wasted on paths that would contribute little; p is often tied to the path's remaining throughput.",
+            "es": "Una forma de terminar caminos en el trazado de caminos Monte Carlo sin introducir sesgo: en cada rebote el camino continúa con probabilidad p y se detiene en caso contrario, y la contribución de los caminos que sobreviven se divide entre p. La estimación sigue siendo correcta en promedio y no se desperdicia esfuerzo en caminos que aportarían poco; p suele ligarse a la energía que aún transporta el camino."
           }
         }
       ],
@@ -131191,6 +134369,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hot Reload",
+            "es": "Recarga en caliente"
+          },
+          "definition": {
+            "en": "Injecting changed code into a running app while keeping its current state, so after editing a widget you see the result in about a second without navigating back to the screen you were on. Flutter and React Native (as Fast Refresh) support it; changes to app startup or global state still need a full restart.",
+            "es": "Inyectar el código modificado en una aplicación en ejecución conservando su estado actual, así después de editar un widget ves el resultado en cerca de un segundo sin volver a navegar a la pantalla en la que estabas. Flutter y React Native (como Fast Refresh) lo admiten; los cambios en el arranque de la app o en el estado global siguen requiriendo un reinicio completo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -131618,6 +134808,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Mobile forms choose the keyboard (email, phone, numeric), autofill hints and the return key for each field, keep the focused field above the on-screen keyboard and give every control an accessible name, role and state for screen readers such as VoiceOver and TalkBack.",
             "es": "Los formularios móviles eligen el teclado (correo, teléfono, numérico), las pistas de autocompletado y la tecla de retorno de cada campo, mantienen el campo enfocado por encima del teclado en pantalla y dan a cada control un nombre, un rol y un estado accesibles para lectores de pantalla como VoiceOver y TalkBack."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Safe Area",
+            "es": "Área segura"
+          },
+          "definition": {
+            "en": "The part of the screen not covered by the notch or camera cutout, rounded corners, status bar or home indicator. Laying out interactive content inside it, with `SafeAreaView` in React Native, `SafeArea` in Flutter or the safe-area insets in native code, keeps buttons from hiding under hardware or system bars.",
+            "es": "La parte de la pantalla que no queda cubierta por el notch o el recorte de la cámara, las esquinas redondeadas, la barra de estado o el indicador de inicio. Colocar el contenido interactivo dentro de ella, con `SafeAreaView` en React Native, `SafeArea` en Flutter o los márgenes de área segura en código nativo, evita que los botones queden ocultos bajo el hardware o las barras del sistema."
           }
         }
       ],
@@ -132051,6 +135253,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Certificate Pinning",
+            "es": "Fijación de certificados (pinning)"
+          },
+          "definition": {
+            "en": "Making an app accept only a specific server certificate or public key built into the app, instead of any certificate signed by a trusted authority. It blocks interception even when a rogue CA certificate is installed on the device, but rotating the server key can lock every installed copy out, so teams pin backup keys and plan how to update.",
+            "es": "Hacer que una aplicación acepte solo un certificado o clave pública de servidor específicos incluidos en la app, en lugar de cualquier certificado firmado por una autoridad de confianza. Bloquea la interceptación aunque haya un certificado de CA malicioso instalado en el dispositivo, pero rotar la clave del servidor puede dejar fuera a todas las copias instaladas, por eso los equipos fijan claves de respaldo y planean cómo actualizar."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -132478,6 +135692,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Releasing through the App Store and Google Play: a user-facing semantic version plus an always-increasing build number, internal and beta test tracks (TestFlight, Play testing tracks), store review, staged or phased rollouts watched with crash reporting, and in-app checks that ask or force users to update.",
             "es": "Publicar a través de la App Store y Google Play: una versión semántica visible para el usuario más un número de compilación que siempre aumenta, canales de prueba internos y beta (TestFlight, canales de prueba de Play), revisión de la tienda, lanzamientos graduales o por fases vigilados con reportes de fallos, y comprobaciones dentro de la app que piden u obligan a actualizar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Staged Rollout",
+            "es": "Lanzamiento escalonado"
+          },
+          "definition": {
+            "en": "Releasing an update to a small percentage of users first, such as 1%, then 10%, 50% and 100%, while watching crash rates and reviews. Google Play's staged rollouts and Apple's phased releases support it, and if problems appear the rollout is paused so most users never get the bad version. Installed app versions cannot be rolled back, so this matters more than on the web.",
+            "es": "Publicar una actualización primero para un pequeño porcentaje de usuarios, como 1%, luego 10%, 50% y 100%, mientras se vigilan las tasas de fallos y las reseñas. Los lanzamientos escalonados de Google Play y los lanzamientos por fases de Apple lo permiten, y si aparecen problemas se pausa el lanzamiento para que la mayoría nunca reciba la versión defectuosa. Las versiones instaladas no se pueden revertir, así que esto importa más que en la web."
           }
         }
       ],
@@ -132909,6 +136135,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Giving objects the collaborators they need (usually as constructor parameters) from a container that knows how to build each type and how long each instance lives (singleton, screen-scoped, factory), so dependencies are explicit, shared correctly and replaceable in tests (for example Hilt, Koin or Riverpod).",
             "es": "Entregarles a los objetos los colaboradores que necesitan (normalmente como parámetros del constructor) desde un contenedor que sabe construir cada tipo y cuánto vive cada instancia (singleton, con alcance de pantalla, fábrica), para que las dependencias sean explícitas, se compartan bien y se puedan reemplazar en las pruebas (por ejemplo Hilt, Koin o Riverpod)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Configuration Change",
+            "es": "Cambio de configuración"
+          },
+          "definition": {
+            "en": "An event such as rotating the device, changing the language, switching dark mode or resizing a window. On Android the system destroys and recreates the visible Activity by default, so state kept only in its fields is lost; keep UI state in a ViewModel or in saved instance state so it survives.",
+            "es": "Un evento como girar el dispositivo, cambiar el idioma, activar el modo oscuro o cambiar el tamaño de una ventana. En Android, el sistema destruye y recrea por defecto la Activity visible, así que el estado guardado solo en sus campos se pierde; guarda el estado de la interfaz en un ViewModel o en el estado de instancia guardado para que sobreviva."
           }
         }
       ],
@@ -133773,6 +137011,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "ANR",
+            "es": "ANR (la aplicación no responde)"
+          },
+          "definition": {
+            "en": "Android's 'Application Not Responding' dialog, shown when the main thread is blocked, for example when an input event is not handled within 5 seconds. Common causes are network calls, database queries or heavy parsing on the main thread. Move that work to background threads or coroutines and keep each frame's main-thread work short.",
+            "es": "El diálogo 'La aplicación no responde' de Android, que aparece cuando el hilo principal está bloqueado, por ejemplo cuando un evento de entrada no se atiende en 5 segundos. Las causas comunes son llamadas de red, consultas a la base de datos o análisis pesados en el hilo principal. Mueve ese trabajo a hilos en segundo plano o corrutinas y mantén corto el trabajo del hilo principal en cada cuadro."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -134634,6 +137884,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Delta Time",
+            "es": "Delta de tiempo"
+          },
+          "definition": {
+            "en": "The time elapsed since the previous frame, usually in seconds, such as about 0.0167 at 60 frames per second. Multiplying movement by it, as in `x += speed * dt`, makes objects move at the same speed whatever the frame rate. Clamp very large values after a pause or a tab switch so objects do not jump through walls.",
+            "es": "El tiempo transcurrido desde el cuadro anterior, normalmente en segundos, como unos 0.0167 a 60 cuadros por segundo. Multiplicar el movimiento por él, como en `x += speed * dt`, hace que los objetos se muevan a la misma velocidad sin importar la tasa de cuadros. Limita los valores muy grandes tras una pausa o un cambio de pestaña para que los objetos no atraviesen paredes."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -135086,6 +138348,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A 2D camera is an offset subtracted from world coordinates when drawing. It usually follows the player with a dead zone and smoothing, is clamped to the level bounds, draws only the visible tiles and moves background layers more slowly (parallax) to suggest depth.",
             "es": "Una cámara 2D es un desplazamiento que se resta a las coordenadas del mundo al dibujar. Normalmente sigue al jugador con una zona muerta y suavizado, se limita a los bordes del nivel, dibuja solo los tiles visibles y mueve las capas del fondo más despacio (parallax) para sugerir profundidad."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "AABB",
+            "es": "AABB (caja delimitadora alineada a los ejes)"
+          },
+          "definition": {
+            "en": "Axis-Aligned Bounding Box: a rectangle, or box in 3D, whose sides are parallel to the axes. Two boxes overlap exactly when they overlap on every axis: `a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h`. The test is so cheap that games run it before any precise collision check.",
+            "es": "Axis-Aligned Bounding Box: un rectángulo, o una caja en 3D, cuyos lados son paralelos a los ejes. Dos cajas se superponen exactamente cuando se superponen en todos los ejes: `a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h`. La prueba es tan barata que los juegos la ejecutan antes de cualquier comprobación de colisión precisa."
           }
         }
       ],
@@ -135544,6 +138818,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Seeded Random Generator",
+            "es": "Generador aleatorio con semilla"
+          },
+          "definition": {
+            "en": "A pseudo-random number generator started from a chosen seed, so the same seed always produces the same sequence. Games use it for reproducible procedural levels, daily challenges shared by every player, replays and bug reports, since a seed regenerates the exact situation. JavaScript's `Math.random()` cannot be seeded, so games bring a small generator such as mulberry32.",
+            "es": "Un generador de números pseudoaleatorios iniciado con una semilla elegida, de modo que la misma semilla siempre produce la misma secuencia. Los juegos lo usan para niveles procedurales reproducibles, desafíos diarios compartidos por todos los jugadores, repeticiones y reportes de errores, ya que una semilla regenera la situación exacta. `Math.random()` de JavaScript no admite semilla, por eso los juegos incluyen un generador pequeño como mulberry32."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -135971,6 +139257,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The last stretch of a game: polish (feedback, transitions, pause on blur), performance (spatial partitioning instead of all-pairs checks, object pools, staying within the 16.7 ms frame budget, high-DPI canvases) and publishing a web build with an index.html at the root and relative paths on itch.io or GitHub Pages.",
             "es": "El último tramo de un juego: pulido (retroalimentación, transiciones, pausa al perder el foco), rendimiento (particionado espacial en lugar de revisar todos los pares, pools de objetos, mantenerse dentro del presupuesto de 16.7 ms por cuadro, canvas para alta densidad) y publicación de una versión web con un index.html en la raíz y rutas relativas en itch.io o GitHub Pages."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Vertical Slice",
+            "es": "Rebanada vertical"
+          },
+          "definition": {
+            "en": "A small but complete, polished piece of a game, such as one level with final-quality art, sound, interface and mechanics, built early to prove that the game is fun and to estimate the cost of the rest. It contrasts with a horizontal slice, which covers many features at rough quality.",
+            "es": "Una parte pequeña pero completa y pulida de un juego, como un nivel con arte, sonido, interfaz y mecánicas de calidad final, construida temprano para demostrar que el juego es divertido y estimar el costo del resto. Se contrapone a una rebanada horizontal, que abarca muchas funciones con calidad preliminar."
           }
         }
       ],
@@ -136427,6 +139725,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Camera effects that sell impacts and depth: shake driven by decaying trauma and smooth noise, a directional kick that springs back, consistent pixel rounding, and background layers that scroll at a fraction of the camera speed and wrap to tile forever.",
             "es": "Efectos de cámara que transmiten impactos y profundidad: una sacudida guiada por un trauma que decae y un ruido suave, un retroceso con dirección que vuelve como un resorte, un redondeo a píxeles coherente y capas de fondo que se desplazan a una fracción de la velocidad de la cámara y se repiten sin fin."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dead Zone",
+            "es": "Zona muerta"
+          },
+          "definition": {
+            "en": "A small region around an analog stick's centre where input is ignored, because worn or imperfect sticks rarely rest at exactly zero and would otherwise make characters drift. A radial dead zone checks the length of the stick vector, for example ignoring values below 0.15, and rescales the remaining range so movement still starts smoothly.",
+            "es": "Una pequeña región alrededor del centro de una palanca analógica donde la entrada se ignora, porque las palancas gastadas o imperfectas casi nunca reposan exactamente en cero y de otro modo harían que los personajes se desplacen solos. Una zona muerta radial revisa la longitud del vector de la palanca, por ejemplo ignorando valores menores a 0.15, y reescala el rango restante para que el movimiento siga empezando con suavidad."
           }
         }
       ],
@@ -137288,6 +140598,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Describing content (enemy kinds, items, levels) as validated data that the game loads, and turning world state into versioned plain data that can be saved, migrated from older versions and loaded back to an identical state.",
             "es": "Describir el contenido (tipos de enemigos, objetos, niveles) como datos validados que el juego carga, y convertir el estado del mundo en datos simples versionados que se pueden guardar, migrar desde versiones anteriores y volver a cargar en un estado idéntico."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dirty Flag",
+            "es": "Bandera de modificación (dirty flag)"
+          },
+          "definition": {
+            "en": "A boolean that marks cached derived data as out of date, so it is recomputed only when needed instead of every frame. A scene node sets `dirty = true` when its local transform changes, and its world transform is rebuilt the next time something reads it. It saves work when values change rarely but are read often.",
+            "es": "Un booleano que marca como desactualizados los datos derivados en caché, para recalcularlos solo cuando hace falta en lugar de en cada cuadro. Un nodo de escena pone `dirty = true` cuando cambia su transformación local, y su transformación global se reconstruye la próxima vez que algo la lee. Ahorra trabajo cuando los valores cambian poco pero se leen a menudo."
           }
         }
       ],
@@ -138155,6 +141477,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "volatile Qualifier",
+            "es": "Calificador volatile"
+          },
+          "definition": {
+            "en": "A C qualifier telling the compiler that a variable can change outside the normal program flow, such as a hardware register or a flag set by an interrupt handler, so every access must really read or write memory. Without it, `while (!flag) {}` may be optimised into a loop that never rereads `flag`. volatile does not make operations atomic or synchronise threads.",
+            "es": "Un calificador de C que le indica al compilador que una variable puede cambiar fuera del flujo normal del programa, como un registro de hardware o una bandera que pone un manejador de interrupciones, así que cada acceso debe leer o escribir realmente la memoria. Sin él, `while (!flag) {}` puede optimizarse en un ciclo que nunca vuelve a leer `flag`. volatile no hace atómicas las operaciones ni sincroniza hilos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -138585,6 +141919,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Prescaler",
+            "es": "Preescalador"
+          },
+          "definition": {
+            "en": "A divider in front of a timer that slows down the clock it counts. With a 16 MHz clock and a prescaler of 64, the timer ticks at 250 kHz, once every 4 µs, so an 8-bit counter overflows after 256 × 4 µs = 1.024 ms. Choosing the prescaler trades resolution against the longest interval the timer can measure.",
+            "es": "Un divisor colocado antes de un temporizador que hace más lento el reloj que cuenta. Con un reloj de 16 MHz y un preescalador de 64, el temporizador avanza a 250 kHz, una vez cada 4 µs, así que un contador de 8 bits se desborda tras 256 × 4 µs = 1.024 ms. Elegir el preescalador equilibra la resolución contra el intervalo más largo que el temporizador puede medir."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -139012,6 +142358,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Layering firmware so the application calls device drivers, drivers call a small bus interface, and only the lowest layer touches registers. A HAL (vendor or your own) lets the same driver run on different chips and against fakes in unit tests.",
             "es": "Organizar el firmware en capas para que la aplicación llame a los controladores de dispositivo, los controladores llamen a una interfaz de bus pequeña y solo la capa más baja toque registros. Un HAL (del fabricante o propio) permite que el mismo controlador funcione en distintos chips y con dobles en pruebas unitarias."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Baud Rate",
+            "es": "Tasa de baudios"
+          },
+          "definition": {
+            "en": "The number of signal symbols per second on a serial line; on a UART each symbol is one bit, so it equals bits per second. Both ends must agree, typically within about 2%, or bytes arrive garbled. At 115200 baud with the common 8N1 framing (a start bit, 8 data bits and a stop bit) each byte takes 10 bits, giving about 11,520 bytes per second.",
+            "es": "La cantidad de símbolos por segundo en una línea serial; en una UART cada símbolo es un bit, así que equivale a bits por segundo. Ambos extremos deben coincidir, normalmente con menos de 2% de diferencia, o los bytes llegan corruptos. A 115200 baudios con el formato común 8N1 (un bit de inicio, 8 bits de datos y un bit de parada) cada byte ocupa 10 bits, lo que da unos 11,520 bytes por segundo."
           }
         }
       ],
@@ -139447,6 +142805,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Brown-Out Detection",
+            "es": "Detección de caída de tensión (brown-out)"
+          },
+          "definition": {
+            "en": "A hardware feature that holds the microcontroller in reset while the supply voltage is below a safe threshold, such as 2.7 V. Without it, a sagging battery can make the CPU execute garbage or corrupt flash writes instead of stopping cleanly. Firmware can read the reset-cause register at startup to log that a brown-out happened.",
+            "es": "Una función de hardware que mantiene al microcontrolador en reinicio mientras el voltaje de alimentación está por debajo de un umbral seguro, como 2.7 V. Sin ella, una batería que se agota puede hacer que la CPU ejecute basura o corrompa escrituras en flash en lugar de detenerse limpiamente. El firmware puede leer al arrancar el registro de causa de reinicio para registrar que hubo una caída de tensión."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -139877,6 +143247,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Reentrant Function",
+            "es": "Función reentrante"
+          },
+          "definition": {
+            "en": "A function that works correctly even if it is interrupted partway through and called again, for example from an ISR, before the first call finishes. It must rely only on its parameters and local variables, never on unprotected static or global state. `strtok`, which keeps a hidden static pointer, is not reentrant; `strtok_r` is.",
+            "es": "Una función que funciona correctamente aunque se interrumpa a la mitad y se vuelva a llamar, por ejemplo desde una ISR, antes de que termine la primera llamada. Debe depender solo de sus parámetros y variables locales, nunca de estado estático o global sin protección. `strtok`, que guarda un puntero estático oculto, no es reentrante; `strtok_r` sí lo es."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -140304,6 +143686,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Each task stack must cover its deepest call path plus interrupt frames; overflow silently corrupts neighbouring memory, so stacks are painted, measured and guarded. Deadlock is a cycle of tasks each waiting for a lock another holds, prevented by acquiring locks in one global order.",
             "es": "Cada pila de tarea debe cubrir su camino de llamadas más profundo más los marcos de interrupción; un desborde corrompe en silencio la memoria vecina, así que las pilas se pintan, se miden y se protegen. El interbloqueo es un ciclo de tareas en el que cada una espera un candado que tiene otra, y se previene tomando los candados en un orden global."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Idle Task",
+            "es": "Tarea inactiva (idle)"
+          },
+          "definition": {
+            "en": "The lowest-priority task an RTOS creates itself, which runs only when no other task is ready. It typically cleans up after deleted tasks and puts the CPU into a low-power sleep until the next interrupt, and the share of time it gets measures the system's spare CPU capacity. Code added through an idle hook must never block.",
+            "es": "La tarea de menor prioridad que crea el propio RTOS, que solo se ejecuta cuando ninguna otra tarea está lista. Normalmente limpia lo que dejaron las tareas eliminadas y pone la CPU en un modo de bajo consumo hasta la siguiente interrupción, y la fracción de tiempo que recibe mide la capacidad de CPU sobrante del sistema. El código que se agrega mediante un gancho de inactividad nunca debe bloquearse."
           }
         }
       ],
@@ -141602,6 +144996,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Little-o Notation",
+            "es": "Notación o pequeña"
+          },
+          "definition": {
+            "en": "f(n) = o(g(n)) means f grows strictly slower than g: f(n)/g(n) → 0 as n → ∞. So n = o(n²) and log n = o(√n), while 2n² is O(n²) without being o(n²). It is the strict counterpart of big-O, just as little-omega is the strict counterpart of Ω.",
+            "es": "f(n) = o(g(n)) significa que f crece estrictamente más lento que g: f(n)/g(n) → 0 cuando n → ∞. Así, n = o(n²) y log n = o(√n), mientras que 2n² es O(n²) sin ser o(n²). Es la versión estricta de la O grande, igual que omega pequeña es la versión estricta de Ω."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -142032,6 +145438,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Bellman-Ford computes single-source distances with negative edges by DP over the number of edges, Θ(nm), and detects negative cycles. Floyd-Warshall computes all pairs by DP over allowed intermediate vertices, Θ(n³).",
             "es": "Bellman-Ford calcula distancias desde un origen con aristas negativas mediante PD sobre el número de aristas, Θ(nm), y detecta ciclos negativos. Floyd-Warshall calcula todos los pares mediante PD sobre los vértices intermedios permitidos, Θ(n³)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Longest Common Subsequence",
+            "es": "Subsecuencia común más larga"
+          },
+          "definition": {
+            "en": "The longest sequence that appears in both strings in the same order, not necessarily contiguously: for ABCBDAB and BDCABA one LCS is BCBA, of length 4. Dynamic programming fills a table with L[i][j] = L[i−1][j−1] + 1 when the characters match and max(L[i−1][j], L[i][j−1]) otherwise, in O(mn) time. File-comparison tools such as diff build on it.",
+            "es": "La secuencia más larga que aparece en ambas cadenas en el mismo orden, no necesariamente de forma contigua: para ABCBDAB y BDCABA una LCS es BCBA, de longitud 4. La programación dinámica llena una tabla con L[i][j] = L[i−1][j−1] + 1 cuando los caracteres coinciden y máx(L[i−1][j], L[i][j−1]) en caso contrario, en tiempo O(mn). Herramientas de comparación de archivos como diff se basan en ella."
           }
         }
       ],
@@ -142468,6 +145886,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bottleneck Capacity",
+            "es": "Capacidad de cuello de botella"
+          },
+          "definition": {
+            "en": "The smallest residual capacity along an augmenting path, which is exactly how much extra flow that path can carry. Ford–Fulkerson pushes that amount and updates the residual graph. Choosing paths with the largest bottleneck, or shortest paths as Edmonds–Karp does, bounds the number of augmentations.",
+            "es": "La menor capacidad residual a lo largo de un camino de aumento, que es exactamente cuánto flujo adicional puede llevar ese camino. Ford–Fulkerson empuja esa cantidad y actualiza el grafo residual. Elegir caminos con el mayor cuello de botella, o caminos más cortos como hace Edmonds–Karp, acota el número de aumentos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -142898,6 +146328,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Strategies for NP-hard problems (parameterised algorithms, branch and bound, local search, special cases) and proofs that no algorithm in a model can do better, such as Ω(n log n) for comparison sorting via decision trees.",
             "es": "Estrategias para problemas NP-difíciles (algoritmos parametrizados, ramificación y acotamiento, búsqueda local, casos especiales) y demostraciones de que ningún algoritmo de un modelo puede hacerlo mejor, como Ω(n log n) para ordenar por comparaciones mediante árboles de decisión."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Las Vegas vs Monte Carlo Algorithms",
+            "es": "Algoritmos Las Vegas vs Monte Carlo"
+          },
+          "definition": {
+            "en": "A Las Vegas algorithm always returns a correct answer but its running time is random, like randomized quicksort with expected O(n log n) time. A Monte Carlo algorithm runs in bounded time but may be wrong with small probability, like Karger's min cut or the Miller–Rabin primality test; independent repetitions drive the error probability down.",
+            "es": "Un algoritmo Las Vegas siempre devuelve una respuesta correcta pero su tiempo de ejecución es aleatorio, como quicksort aleatorizado con tiempo esperado O(n log n). Un algoritmo Monte Carlo corre en tiempo acotado pero puede equivocarse con una probabilidad pequeña, como el corte mínimo de Karger o la prueba de primalidad de Miller–Rabin; las repeticiones independientes reducen la probabilidad de error."
           }
         }
       ],
@@ -143332,6 +146774,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Quickselect",
+            "es": "Quickselect"
+          },
+          "definition": {
+            "en": "An algorithm that finds the k-th smallest element by partitioning around a pivot as quicksort does, then recursing only into the side that contains position k. With random pivots its expected running time is O(n), though the worst case is O(n²); choosing the pivot by median of medians makes it O(n) in the worst case.",
+            "es": "Un algoritmo que encuentra el k-ésimo elemento más pequeño particionando alrededor de un pivote como hace quicksort y luego recurriendo solo en el lado que contiene la posición k. Con pivotes aleatorios su tiempo esperado es O(n), aunque el peor caso es O(n²); elegir el pivote con la mediana de medianas lo vuelve O(n) en el peor caso."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -143760,6 +147214,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A disjoint-set forest where Union links the root of smaller rank under the root of larger rank and Find makes every node on its path point directly to the root. m operations on n elements take O(m α(n)) time, where α is the inverse Ackermann function.",
             "es": "Un bosque de conjuntos disjuntos donde Union cuelga la raíz de menor rango bajo la raíz de mayor rango y Find hace que cada nodo de su camino apunte directamente a la raíz. m operaciones sobre n elementos toman tiempo O(m α(n)), donde α es la inversa de la función de Ackermann."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Table Doubling",
+            "es": "Duplicación de tabla"
+          },
+          "definition": {
+            "en": "Growing a dynamic array by allocating one twice as large and copying the elements when it is full. A single append can cost O(n), but over n appends the copies total less than 2n, so each append costs O(1) amortized. Growing by a constant amount instead, such as 10 slots at a time, makes the total O(n²).",
+            "es": "Hacer crecer un arreglo dinámico reservando uno del doble de tamaño y copiando los elementos cuando se llena. Una sola inserción puede costar O(n), pero a lo largo de n inserciones las copias suman menos de 2n, así que cada inserción cuesta O(1) amortizado. Crecer en una cantidad constante, como 10 casillas a la vez, hace que el total sea O(n²)."
           }
         }
       ],
@@ -144625,6 +148091,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Simplex Method",
+            "es": "Método símplex"
+          },
+          "definition": {
+            "en": "An algorithm for linear programming that moves from vertex to adjacent vertex of the feasible region, improving the objective at each step, until no neighbouring vertex is better; by convexity that vertex is optimal. It is fast in practice, although Klee and Minty built examples on which it visits exponentially many vertices; interior-point methods are polynomial in the worst case.",
+            "es": "Un algoritmo de programación lineal que avanza de un vértice a otro adyacente de la región factible, mejorando el objetivo en cada paso, hasta que ningún vértice vecino es mejor; por convexidad ese vértice es óptimo. Es rápido en la práctica, aunque Klee y Minty construyeron ejemplos en los que visita una cantidad exponencial de vértices; los métodos de punto interior son polinomiales en el peor caso."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -145055,6 +148533,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "An index that maps a key to a bucket page with a hash function, giving about one page read per equality lookup but no support for ranges. Extendible hashing grows gracefully with a directory of 2^global depth pointers; linear hashing splits buckets one at a time in round-robin order.",
             "es": "Un índice que lleva una clave a una página cubeta con una función hash, con más o menos una lectura de página por búsqueda de igualdad pero sin soporte para rangos. El hashing extensible crece sin sobresaltos con un directorio de 2^profundidad global punteros; el hashing lineal divide las cubetas de a una en orden circular."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Heap File",
+            "es": "Archivo heap"
+          },
+          "definition": {
+            "en": "An unordered collection of pages holding a table's records, where new records go wherever there is free space. Finding one row without an index means scanning every page. A page directory or free-space map tracks which pages have room, and a record ID made of a page number and a slot number locates any record.",
+            "es": "Una colección desordenada de páginas que guarda los registros de una tabla, donde los registros nuevos van a cualquier lugar con espacio libre. Encontrar una fila sin índice obliga a recorrer todas las páginas. Un directorio de páginas o un mapa de espacio libre indica qué páginas tienen lugar, y un identificador de registro formado por un número de página y un número de ranura localiza cualquier registro."
           }
         }
       ],
@@ -145490,6 +148980,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Predicate Pushdown",
+            "es": "Empuje de predicados"
+          },
+          "definition": {
+            "en": "Applying a filter as early as possible in a query plan, ideally right where data is read, so later operators handle fewer rows. In `SELECT ... FROM orders JOIN customers ... WHERE customers.country = 'MX'`, the optimiser filters customers before the join. Column stores and file formats such as Parquet push predicates into the scan to skip whole blocks.",
+            "es": "Aplicar un filtro lo antes posible en un plan de consulta, idealmente justo donde se leen los datos, para que los operadores posteriores procesen menos filas. En `SELECT ... FROM orders JOIN customers ... WHERE customers.country = 'MX'`, el optimizador filtra los clientes antes del join. Los almacenes columnares y formatos de archivo como Parquet empujan los predicados hasta el escaneo para saltarse bloques completos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -145919,6 +149421,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Multi-version concurrency control stores several timestamped versions of each row. Under snapshot isolation a transaction reads the database as of its start time and may commit only if no concurrent committed transaction wrote the same rows (first committer wins).",
             "es": "El control de concurrencia multiversión guarda varias versiones con marca de tiempo de cada fila. Con aislamiento por instantánea una transacción lee la base de datos tal como estaba al empezar y solo puede confirmar si ninguna transacción concurrente ya confirmada escribió las mismas filas (gana el primero en confirmar)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Cascading Abort",
+            "es": "Aborto en cascada"
+          },
+          "definition": {
+            "en": "When one transaction aborts and others that read its uncommitted writes must abort too, possibly in a long chain. Basic two-phase locking allows it, because a transaction may release write locks before it commits; strict 2PL holds write locks until commit, so nobody reads uncommitted data and cascades cannot happen.",
+            "es": "Cuando una transacción aborta y otras que leyeron sus escrituras no confirmadas también deben abortar, posiblemente en una cadena larga. El bloqueo en dos fases básico lo permite, porque una transacción puede soltar sus bloqueos de escritura antes de confirmar; el 2PL estricto mantiene los bloqueos de escritura hasta el commit, así nadie lee datos no confirmados y no puede haber cascadas."
           }
         }
       ],
@@ -146354,6 +149868,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Checkpoint",
+            "es": "Punto de control (checkpoint)"
+          },
+          "definition": {
+            "en": "A point at which the database records recovery information so that crash recovery does not have to replay the log from the very beginning. A fuzzy checkpoint, as in ARIES, writes the active-transaction and dirty-page tables to the log without stopping the system, and recovery begins its analysis from the last checkpoint.",
+            "es": "Un punto en el que la base de datos registra información de recuperación para que la recuperación tras una caída no tenga que repetir el log desde el principio. Un checkpoint difuso, como en ARIES, escribe en el log la tabla de transacciones activas y la de páginas sucias sin detener el sistema, y la recuperación empieza su análisis desde el último checkpoint."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -146783,6 +150309,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Latches are short-term locks that protect in-memory data structures. Latch crabbing descends a B+ tree latching each child before releasing its parent, and releases all ancestors as soon as the current node is safe, meaning it cannot split (insert) or merge (delete).",
             "es": "Los latches son candados de corta duración que protegen estructuras de datos en memoria. El latch crabbing baja por un árbol B+ tomando el latch de cada hijo antes de soltar el del padre, y suelta a todos los ancestros en cuanto el nodo actual es seguro, es decir, no puede dividirse (inserción) ni fusionarse (borrado)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Clustered Index",
+            "es": "Índice agrupado (clustered)"
+          },
+          "definition": {
+            "en": "An index whose order determines the physical order of the table's rows, so rows with nearby keys share pages. A table can have only one; in MySQL's InnoDB it is the primary key and the table itself is stored in that B+ tree. Range scans on the clustered key are fast, while secondary indexes point to rows by primary key and need a second lookup.",
+            "es": "Un índice cuyo orden determina el orden físico de las filas de la tabla, así que las filas con claves cercanas comparten páginas. Una tabla solo puede tener uno; en InnoDB de MySQL es la clave primaria y la propia tabla se guarda en ese árbol B+. Los recorridos por rango sobre la clave agrupada son rápidos, mientras que los índices secundarios apuntan a las filas por clave primaria y necesitan una segunda búsqueda."
           }
         }
       ],
@@ -147219,6 +150757,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Selectivity",
+            "es": "Selectividad"
+          },
+          "definition": {
+            "en": "The fraction of rows a predicate keeps, between 0 and 1. If a column has 50 equally common values, `state = 'CA'` has an estimated selectivity of 1/50, so 10,000 rows yield about 200. Optimisers multiply selectivities to estimate result sizes, assuming independence, which goes badly wrong for correlated columns such as city and postal code.",
+            "es": "La fracción de filas que conserva un predicado, entre 0 y 1. Si una columna tiene 50 valores igual de frecuentes, `state = 'CA'` tiene una selectividad estimada de 1/50, así que 10,000 filas dan unas 200. Los optimizadores multiplican selectividades para estimar el tamaño de los resultados suponiendo independencia, lo que falla mucho con columnas correlacionadas como ciudad y código postal."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -147649,6 +151199,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "MVCC keeps several committed versions of each item so readers see a snapshot without blocking writers. Snapshot isolation adds first-committer-wins for write-write conflicts but allows write skew: two transactions read overlapping data and write different items, breaking an invariant. SSI (Cahill et al., used by PostgreSQL) detects transactions with both an incoming and an outgoing read-write antidependency and aborts one.",
             "es": "El MVCC guarda varias versiones confirmadas de cada ítem para que los lectores vean una instantánea sin bloquear a los escritores. El aislamiento por instantáneas agrega la regla de que gana el primero en confirmar en los conflictos de escritura con escritura, pero permite el write skew: dos transacciones leen datos superpuestos y escriben ítems distintos, rompiendo una invariante. El SSI (Cahill y otros, usado por PostgreSQL) detecta transacciones con una antidependencia de lectura-escritura entrante y otra saliente y aborta una."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Phantom",
+            "es": "Fantasma"
+          },
+          "definition": {
+            "en": "A row that appears or disappears when a transaction repeats a range query, because another transaction inserted or deleted a matching row in between. Locking only the rows that already exist cannot prevent it; databases use predicate locks, next-key or gap locks on an index, or serializable snapshot isolation.",
+            "es": "Una fila que aparece o desaparece cuando una transacción repite una consulta por rango, porque otra transacción insertó o borró una fila que cumple la condición entre ambas lecturas. Bloquear solo las filas que ya existen no lo evita; las bases de datos usan bloqueos de predicado, bloqueos de clave siguiente o de hueco en un índice, o aislamiento de instantánea serializable."
           }
         }
       ],
@@ -148518,6 +152080,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Embarrassingly Parallel",
+            "es": "Vergonzosamente paralelo"
+          },
+          "definition": {
+            "en": "A problem that splits into many independent tasks needing little or no communication, such as rendering separate frames, trying many hyperparameter settings or applying a filter to many images. It scales almost linearly with the number of workers, limited mainly by load balance and by the cost of distributing inputs and collecting results.",
+            "es": "Un problema que se divide en muchas tareas independientes que necesitan poca o ninguna comunicación, como renderizar fotogramas separados, probar muchas configuraciones de hiperparámetros o aplicar un filtro a muchas imágenes. Escala casi linealmente con la cantidad de trabajadores, limitado sobre todo por el balance de carga y por el costo de repartir las entradas y reunir los resultados."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -148947,6 +152521,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "False sharing: threads write different variables that sit in the same cache line, so the line ping-pongs between cores. Contention: many threads compete for the same lock or atomic. Both serialise execution; padding, lock striping and per-thread privatisation reduce them.",
             "es": "Falso compartimiento: los hilos escriben variables distintas que están en la misma línea de caché, así que la línea va y viene entre núcleos. Contención: muchos hilos compiten por el mismo candado o atómico. Ambos serializan la ejecución; el relleno, el particionado de candados y la privatización por hilo los reducen."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Global Interpreter Lock",
+            "es": "Bloqueo global del intérprete (GIL)"
+          },
+          "definition": {
+            "en": "A mutex in CPython that lets only one thread execute Python bytecode at a time. Threads still help with I/O-bound work, because the lock is released while waiting, but CPU-bound Python code does not get faster with threads; use `multiprocessing`, `ProcessPoolExecutor` or libraries such as NumPy that release the GIL. Python 3.13 added an optional experimental build without it.",
+            "es": "Un mutex de CPython que permite que solo un hilo ejecute bytecode de Python a la vez. Los hilos siguen ayudando en trabajo limitado por E/S, porque el bloqueo se libera mientras se espera, pero el código Python que usa mucha CPU no se acelera con hilos; usa `multiprocessing`, `ProcessPoolExecutor` o bibliotecas como NumPy que liberan el GIL. Python 3.13 agregó una compilación experimental opcional sin él."
           }
         }
       ],
@@ -149382,6 +152968,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Fork-Join",
+            "es": "Fork-join"
+          },
+          "definition": {
+            "en": "A pattern in which a task splits into subtasks that run in parallel (fork), then waits for all of them and combines their results (join), recursively, as in parallel merge sort. Work-stealing schedulers such as Java's ForkJoinPool or Cilk run it efficiently; below a cutoff size a task runs sequentially to avoid overhead.",
+            "es": "Un patrón en el que una tarea se divide en subtareas que corren en paralelo (fork) y luego espera a todas y combina sus resultados (join), de forma recursiva, como en el merge sort paralelo. Los planificadores con robo de trabajo como ForkJoinPool de Java o Cilk lo ejecutan eficientemente; por debajo de un tamaño de corte, la tarea se ejecuta secuencialmente para evitar sobrecosto."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -149814,6 +153412,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Backpressure",
+            "es": "Contrapresión (backpressure)"
+          },
+          "definition": {
+            "en": "A way for a slow consumer to make producers slow down instead of letting work pile up without limit. Bounded queues provide it: when the queue is full, `put` blocks or fails, so the producer waits. Without it, an unbounded queue in front of a slow stage grows until memory runs out.",
+            "es": "Una forma de que un consumidor lento haga que los productores bajen el ritmo en lugar de dejar que el trabajo se acumule sin límite. Las colas acotadas la proporcionan: cuando la cola está llena, `put` se bloquea o falla, y el productor espera. Sin ella, una cola sin límite delante de una etapa lenta crece hasta que se acaba la memoria."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -150243,6 +153853,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Graph algorithms whose rounds touch many vertices at once: frontier-based BFS, either top-down (the frontier scans its edges) or bottom-up (unvisited vertices look for a parent in the frontier), and the direction-optimizing hybrid that switches between them; and connected components by label propagation (one round per unit of diameter) or by hooking trees together and shortcutting them with pointer jumping (O(log n) rounds).",
             "es": "Algoritmos de grafos cuyas rondas tocan muchos vértices a la vez: BFS por fronteras, de arriba hacia abajo (la frontera recorre sus aristas) o de abajo hacia arriba (los vértices no visitados buscan un padre en la frontera), y el híbrido que optimiza la dirección cambiando entre ambos; y componentes conexas por propagación de etiquetas (una ronda por unidad de diámetro) o enganchando árboles y acortándolos con salto de punteros (O(log n) rondas)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Parallel Slackness",
+            "es": "Holgura paralela"
+          },
+          "definition": {
+            "en": "Having many more parallel tasks than processors, measured as the parallelism T₁ / T∞ divided by P. With plenty of slack, a greedy or work-stealing scheduler keeps every processor busy and achieves nearly linear speedup, because the T₁/P term dominates Brent's bound T_P ≤ T₁/P + T∞.",
+            "es": "Tener muchas más tareas paralelas que procesadores, medido como el paralelismo T₁ / T∞ dividido entre P. Con suficiente holgura, un planificador voraz o con robo de trabajo mantiene ocupados a todos los procesadores y logra una aceleración casi lineal, porque el término T₁/P domina la cota de Brent T_P ≤ T₁/P + T∞."
           }
         }
       ],
@@ -150679,6 +154301,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Memory Fence",
+            "es": "Barrera de memoria (fence)"
+          },
+          "definition": {
+            "en": "An instruction that orders memory operations: loads and stores before the fence become visible before those after it. CPUs and compilers otherwise reorder accesses for speed, which can break hand-written synchronisation such as a flag that guards data. In C11 and C++ you use `atomic_thread_fence` or acquire/release atomics rather than raw fence instructions.",
+            "es": "Una instrucción que ordena las operaciones de memoria: las cargas y almacenamientos anteriores a la barrera se vuelven visibles antes que los posteriores. Sin ella, las CPU y los compiladores reordenan los accesos por velocidad, lo que puede romper una sincronización hecha a mano, como una bandera que protege datos. En C11 y C++ se usa `atomic_thread_fence` o atómicos con adquisición/liberación en vez de instrucciones de barrera directas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -151109,6 +154743,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A parallel reduction combines n values with an associative operator in log n steps. On a GPU its speed depends on keeping active threads contiguous so whole warps retire instead of diverging, on access patterns free of bank conflicts, and on finishing inside a warp with shuffle instructions such as __shfl_down_sync, which exchange registers between lanes without shared memory or barriers.",
             "es": "Una reducción paralela combina n valores con un operador asociativo en log n pasos. En una GPU su velocidad depende de mantener contiguos los hilos activos para que se retiren warps completos en lugar de divergir, de patrones de acceso sin conflictos de bancos y de terminar dentro de un warp con instrucciones shuffle como __shfl_down_sync, que intercambian registros entre carriles sin memoria compartida ni barreras."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Host-Device Transfer",
+            "es": "Transferencia host-dispositivo"
+          },
+          "definition": {
+            "en": "Copying data between CPU (host) memory and GPU (device) memory over a bus such as PCIe, which is far slower than the GPU's own memory. A kernel that does little arithmetic per byte may finish sooner than the copy that feeds it, so programs keep data on the GPU across kernels, batch transfers and overlap copies with computation using streams.",
+            "es": "Copiar datos entre la memoria de la CPU (host) y la de la GPU (dispositivo) a través de un bus como PCIe, que es mucho más lento que la memoria propia de la GPU. Un kernel que hace poca aritmética por byte puede terminar antes que la copia que lo alimenta, así que los programas mantienen los datos en la GPU entre kernels, agrupan las transferencias y solapan copias con cómputo usando streams."
           }
         }
       ],
@@ -151978,6 +155624,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Nonce",
+            "es": "Nonce"
+          },
+          "definition": {
+            "en": "A 'number used once': a value that must never repeat under the same key, such as the 96-bit IV of AES-GCM or the starting counter in CTR mode. It need not be secret, but reuse can be catastrophic: in CTR or GCM, two messages encrypted with the same key and nonce leak the XOR of their plaintexts, and GCM also leaks its authentication key.",
+            "es": "Un 'número usado una vez': un valor que nunca debe repetirse con la misma clave, como el IV de 96 bits de AES-GCM o el contador inicial del modo CTR. No tiene que ser secreto, pero reutilizarlo puede ser catastrófico: en CTR o GCM, dos mensajes cifrados con la misma clave y el mismo nonce filtran el XOR de sus textos claros, y GCM además filtra su clave de autenticación."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -152407,6 +156065,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A padding oracle is any behaviour that reveals whether a decrypted CBC message has valid padding. By modifying the previous ciphertext block and watching the oracle, an attacker learns the block cipher's intermediate value byte by byte and decrypts the whole message with about 128 queries per byte, without the key.",
             "es": "Un oráculo de relleno es cualquier comportamiento que revela si un mensaje CBC descifrado tiene un relleno válido. Modificando el bloque cifrado anterior y observando el oráculo, un atacante aprende byte por byte el valor intermedio del cifrado por bloques y descifra todo el mensaje con unas 128 consultas por byte, sin la clave."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Constant-Time Comparison",
+            "es": "Comparación en tiempo constante"
+          },
+          "definition": {
+            "en": "Checking a MAC or token with code whose running time does not depend on where the first mismatch occurs. An ordinary `==` stops at the first differing byte, so by timing responses an attacker can guess a valid tag byte by byte. Use `hmac.compare_digest` in Python or `crypto.timingSafeEqual` in Node.js.",
+            "es": "Verificar un MAC o un token con código cuyo tiempo de ejecución no depende de dónde ocurre la primera diferencia. Un `==` normal se detiene en el primer byte distinto, así que midiendo los tiempos de respuesta un atacante puede adivinar una etiqueta válida byte por byte. Usa `hmac.compare_digest` en Python o `crypto.timingSafeEqual` en Node.js."
           }
         }
       ],
@@ -152842,6 +156512,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Forward Secrecy",
+            "es": "Secreto perfecto hacia adelante"
+          },
+          "definition": {
+            "en": "The property that stealing a server's long-term private key later does not decrypt past sessions, because each session key came from ephemeral Diffie–Hellman values that were deleted afterwards. TLS 1.3 requires it; the old RSA key transport did not, so recorded traffic could be decrypted once the key leaked.",
+            "es": "La propiedad de que robar más tarde la clave privada de largo plazo de un servidor no permita descifrar sesiones pasadas, porque cada clave de sesión provino de valores Diffie–Hellman efímeros que se borraron después. TLS 1.3 la exige; el antiguo transporte de claves con RSA no, así que el tráfico grabado podía descifrarse una vez filtrada la clave."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -153271,6 +156953,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Post-quantum cryptography uses problems believed hard even for quantum computers, such as Learning With Errors behind ML-KEM (FIPS 203) and ML-DSA (FIPS 204), because Shor's algorithm breaks RSA, DH and ECC. Common real-world failures are implementation and usage errors: weak randomness, side channels such as timing, nonce reuse and skipped validation.",
             "es": "La criptografía poscuántica usa problemas que se creen difíciles incluso para computadoras cuánticas, como el aprendizaje con errores (LWE) detrás de ML-KEM (FIPS 203) y ML-DSA (FIPS 204), porque el algoritmo de Shor rompe RSA, DH y ECC. Las fallas comunes del mundo real son errores de implementación y de uso: aleatoriedad débil, canales laterales como el tiempo, reutilización de nonces y validaciones omitidas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Certificate Transparency",
+            "es": "Transparencia de certificados"
+          },
+          "definition": {
+            "en": "A system of public, append-only logs in which certificate authorities record every certificate they issue, with browsers such as Chrome requiring proof of logging. Domain owners can monitor the logs to spot certificates issued for their names by mistake or by attackers, and the logs are built on Merkle trees so tampering is detectable.",
+            "es": "Un sistema de registros públicos de solo anexado en los que las autoridades de certificación anotan cada certificado que emiten, y navegadores como Chrome exigen prueba de ese registro. Los dueños de dominios pueden vigilar los registros para detectar certificados emitidos a su nombre por error o por atacantes, y los registros se basan en árboles de Merkle, así que la manipulación es detectable."
           }
         }
       ],
@@ -153706,6 +157400,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Avalanche Effect",
+            "es": "Efecto avalancha"
+          },
+          "definition": {
+            "en": "The property that flipping a single input bit, of the plaintext or the key, changes about half of the output bits in an unpredictable way. In AES it is reached after about two rounds through the combination of S-box substitution with the diffusion of ShiftRows and MixColumns. A cipher without it leaks how similar two inputs are.",
+            "es": "La propiedad de que invertir un solo bit de la entrada, del texto claro o de la clave, cambie cerca de la mitad de los bits de salida de forma impredecible. En AES se alcanza tras unas dos rondas gracias a la combinación de la sustitución de la S-box con la difusión de ShiftRows y MixColumns. Un cifrado sin ella revela qué tan parecidas son dos entradas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -154138,6 +157844,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Euler's Totient Function",
+            "es": "Función phi de Euler"
+          },
+          "definition": {
+            "en": "φ(n) counts the integers from 1 to n that are coprime to n; for a prime p, φ(p) = p − 1, and for an RSA modulus n = pq, φ(n) = (p − 1)(q − 1). Euler's theorem says a^φ(n) ≡ 1 (mod n) when gcd(a, n) = 1, which is why RSA chooses d with ed ≡ 1 (mod φ(n)). Computing φ(n) for an RSA modulus is as hard as factoring it.",
+            "es": "φ(n) cuenta los enteros de 1 a n que son coprimos con n; para un primo p, φ(p) = p − 1, y para un módulo RSA n = pq, φ(n) = (p − 1)(q − 1). El teorema de Euler dice que a^φ(n) ≡ 1 (mod n) cuando mcd(a, n) = 1, por eso RSA elige d con ed ≡ 1 (mod φ(n)). Calcular φ(n) para un módulo RSA es tan difícil como factorizarlo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -154567,6 +158285,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Ed25519 (RFC 8032) is the EdDSA signature scheme on the twisted Edwards form of Curve25519 with SHA-512: the nonce r = H(prefix || M), R = rB, k = H(R || A || M) and S = r + k*a mod L. Signatures are 64 bytes, public keys 32 bytes.",
             "es": "Ed25519 (RFC 8032) es el esquema de firmas EdDSA sobre la forma de Edwards torcida de Curve25519 con SHA-512: el nonce r = H(prefijo || M), R = rB, k = H(R || A || M) y S = r + k*a mod L. Las firmas ocupan 64 bytes y las claves públicas 32."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Point at Infinity",
+            "es": "Punto en el infinito"
+          },
+          "definition": {
+            "en": "The extra point O added to an elliptic curve to serve as the identity of the group: P + O = P for every point. Geometrically it is where all vertical lines meet, so a point plus its reflection, P + (−P), equals O. In projective coordinates it has an ordinary representation, such as (0 : 1 : 0), and implementations must handle it to avoid exceptions or leaks.",
+            "es": "El punto adicional O que se agrega a una curva elíptica para servir como identidad del grupo: P + O = P para todo punto. Geométricamente es donde se juntan todas las rectas verticales, así que un punto más su reflejo, P + (−P), es igual a O. En coordenadas proyectivas tiene una representación ordinaria, como (0 : 1 : 0), y las implementaciones deben manejarlo para evitar excepciones o fugas."
           }
         }
       ],
@@ -155436,6 +159166,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Softmax",
+            "es": "Softmax"
+          },
+          "definition": {
+            "en": "The function that turns a vector of scores z into probabilities: softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ). The outputs are positive and sum to 1, and larger scores get exponentially more weight, so scores (1, 2, 3) become about (0.09, 0.24, 0.67). Implementations subtract max(z) first so the exponentials cannot overflow.",
+            "es": "La función que convierte un vector de puntuaciones z en probabilidades: softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ). Las salidas son positivas y suman 1, y las puntuaciones mayores reciben un peso exponencialmente mayor, así que las puntuaciones (1, 2, 3) se convierten en aproximadamente (0.09, 0.24, 0.67). Las implementaciones restan primero máx(z) para que las exponenciales no se desborden."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -155893,6 +159635,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Learning Rate Warmup",
+            "es": "Calentamiento de la tasa de aprendizaje"
+          },
+          "definition": {
+            "en": "Starting training with a small learning rate and raising it linearly to the target value over the first few hundred or thousand steps. Early gradients and optimiser statistics, such as Adam's moment estimates, are unreliable, and large first steps can destabilise training, especially for transformers. Warmup is usually followed by a decay schedule such as cosine.",
+            "es": "Empezar el entrenamiento con una tasa de aprendizaje pequeña y subirla linealmente hasta el valor objetivo durante los primeros cientos o miles de pasos. Los primeros gradientes y las estadísticas del optimizador, como las estimaciones de momentos de Adam, son poco fiables, y los pasos grandes al inicio pueden desestabilizar el entrenamiento, sobre todo en transformers. Al calentamiento suele seguirle un programa de decaimiento como el coseno."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -156322,6 +160076,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "An embedding maps each discrete token to a learned dense vector, implemented as a lookup table equivalent to a one-hot vector times a matrix. Representation learning means letting training discover such features: word2vec-style objectives that predict context place words used in similar contexts near each other, and similarity is measured with the cosine of the angle between vectors.",
             "es": "Un embedding asigna a cada token discreto un vector denso aprendido, implementado como una tabla de consulta equivalente a un vector one-hot por una matriz. El aprendizaje de representaciones consiste en dejar que el entrenamiento descubra esas características: los objetivos al estilo word2vec, que predicen el contexto, colocan cerca las palabras usadas en contextos parecidos, y la similitud se mide con el coseno del ángulo entre los vectores."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Weight Sharing",
+            "es": "Compartición de pesos"
+          },
+          "definition": {
+            "en": "Using the same parameters at many positions: a convolutional layer slides one small filter across the whole image, and a recurrent network applies the same weights at every time step. It cuts the number of parameters dramatically and, in CNNs, lets a layer detect a pattern wherever it appears (translation equivariance).",
+            "es": "Usar los mismos parámetros en muchas posiciones: una capa convolucional desliza un mismo filtro pequeño por toda la imagen, y una red recurrente aplica los mismos pesos en cada paso de tiempo. Reduce drásticamente la cantidad de parámetros y, en las CNN, permite que una capa detecte un patrón dondequiera que aparezca (equivarianza a traslaciones)."
           }
         }
       ],
@@ -156757,6 +160523,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Causal Mask",
+            "es": "Máscara causal"
+          },
+          "definition": {
+            "en": "A mask in decoder self-attention that blocks each position from attending to later positions, by setting those attention scores to −∞ before the softmax. During training it lets the model predict every next token of a sequence in parallel without seeing the answers; it is what makes GPT-style models autoregressive.",
+            "es": "Una máscara en la autoatención del decodificador que impide que cada posición atienda a las posiciones posteriores, poniendo esas puntuaciones de atención en −∞ antes del softmax. Durante el entrenamiento permite que el modelo prediga en paralelo cada siguiente token de una secuencia sin ver las respuestas; es lo que hace autorregresivos a los modelos tipo GPT."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -157188,6 +160966,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Stop-Gradient",
+            "es": "Detención del gradiente (stop-gradient)"
+          },
+          "definition": {
+            "en": "An operation that passes a value through unchanged in the forward pass but blocks gradients in the backward pass, such as `x.detach()` in PyTorch or `tf.stop_gradient` in TensorFlow. It is used for target networks, for logging values without keeping the graph alive, and in tricks such as the straight-through estimator.",
+            "es": "Una operación que deja pasar un valor sin cambios en la pasada hacia adelante pero bloquea los gradientes en la pasada hacia atrás, como `x.detach()` en PyTorch o `tf.stop_gradient` en TensorFlow. Se usa en redes objetivo, para registrar valores sin mantener vivo el grafo y en trucos como el estimador straight-through."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -157616,6 +161406,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Blocks that compute y = x + F(x), usually with batch or group normalisation inside F, so that the identity path carries signal and gradient through very deep networks.",
             "es": "Bloques que calculan y = x + F(x), por lo general con normalización por lotes o por grupos dentro de F, para que el camino identidad lleve la señal y el gradiente a través de redes muy profundas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "1×1 Convolution",
+            "es": "Convolución 1×1"
+          },
+          "definition": {
+            "en": "A convolution whose kernel covers a single pixel but all input channels, so it acts like a small fully connected layer applied at every position. It changes the number of channels cheaply: reducing 256 channels to 64 before a 3×3 convolution, as in ResNet bottleneck blocks and Inception modules, makes that convolution several times cheaper.",
+            "es": "Una convolución cuyo kernel cubre un solo píxel pero todos los canales de entrada, así que actúa como una pequeña capa totalmente conectada aplicada en cada posición. Cambia la cantidad de canales con poco costo: reducir 256 canales a 64 antes de una convolución 3×3, como en los bloques cuello de botella de ResNet y los módulos Inception, hace esa convolución varias veces más barata."
           }
         }
       ],
@@ -158481,6 +162283,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Mode Collapse",
+            "es": "Colapso de modos"
+          },
+          "definition": {
+            "en": "A GAN failure in which the generator produces only a few kinds of output, such as the same handful of faces, because they reliably fool the current discriminator, instead of covering the variety in the training data. Repetitive sample grids and low diversity metrics reveal it; Wasserstein losses, minibatch discrimination and careful tuning reduce it.",
+            "es": "Una falla de las GAN en la que el generador produce solo unos pocos tipos de salida, como el mismo puñado de rostros, porque engañan de forma fiable al discriminador actual, en lugar de cubrir la variedad de los datos de entrenamiento. Las cuadrículas de muestras repetitivas y las métricas de diversidad bajas la revelan; las pérdidas de Wasserstein, la discriminación por minilotes y un ajuste cuidadoso la reducen."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -158911,6 +162725,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The minimum edit (Levenshtein) distance is the fewest insertions, deletions and substitutions turning one string into another, computed by dynamic programming over a table. A noisy-channel corrector picks the word w maximising P(w) * P(typo | w), using edit distance for the channel and a language model for P(w).",
             "es": "La distancia de edición mínima (de Levenshtein) es el menor número de inserciones, eliminaciones y sustituciones que convierten una cadena en otra, calculada con programación dinámica sobre una tabla. Un corrector de canal ruidoso elige la palabra w que maximiza P(w) * P(error | w), usando la distancia de edición para el canal y un modelo de lenguaje para P(w)."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Zipf's Law",
+            "es": "Ley de Zipf"
+          },
+          "definition": {
+            "en": "The observation that a word's frequency is roughly inversely proportional to its frequency rank: the second most common word appears about half as often as the first, and the tenth about a tenth as often. A few words like 'the' make up a large share of any text while most of the vocabulary is rare, which is why language models must cope with sparse counts.",
+            "es": "La observación de que la frecuencia de una palabra es aproximadamente inversamente proporcional a su posición en el ranking de frecuencias: la segunda palabra más común aparece cerca de la mitad de veces que la primera, y la décima cerca de una décima parte. Unas pocas palabras como 'de' forman una gran parte de cualquier texto mientras la mayor parte del vocabulario es rara, por eso los modelos de lenguaje deben lidiar con conteos dispersos."
           }
         }
       ],
@@ -159371,6 +163197,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Naive Bayes Classifier",
+            "es": "Clasificador Naive Bayes"
+          },
+          "definition": {
+            "en": "A classifier that applies Bayes' theorem while assuming every word is independent of the others given the class: P(class | doc) ∝ P(class) Π P(word | class). The assumption is false, yet the model trains in one counting pass, needs Laplace smoothing for unseen words, and is a strong baseline for spam and sentiment. Computing in log space avoids underflow.",
+            "es": "Un clasificador que aplica el teorema de Bayes suponiendo que cada palabra es independiente de las demás dada la clase: P(clase | doc) ∝ P(clase) Π P(palabra | clase). La suposición es falsa, pero el modelo se entrena en una sola pasada de conteo, necesita suavizado de Laplace para palabras no vistas y es una línea base fuerte para spam y sentimiento. Calcular en espacio logarítmico evita el subdesbordamiento."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -159803,6 +163641,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Out-of-Vocabulary Word",
+            "es": "Palabra fuera del vocabulario"
+          },
+          "definition": {
+            "en": "A word that does not appear in a model's fixed vocabulary, such as a new name, a typo or a rare inflection. Word-level models map all such words to one `<UNK>` token and lose their meaning; subword tokenizers and character n-gram models such as fastText build a representation from pieces of the word instead.",
+            "es": "Una palabra que no aparece en el vocabulario fijo de un modelo, como un nombre nuevo, una errata o una flexión poco común. Los modelos a nivel de palabra asignan todas esas palabras a un único token `<UNK>` y pierden su significado; los tokenizadores de subpalabras y los modelos de n-gramas de caracteres como fastText construyen en cambio una representación a partir de trozos de la palabra."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -160232,6 +164082,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The work of making models helpful, honest and harmless: instruction tuning on demonstrations, learning a reward model from human preference pairs and optimising the model against it with a KL penalty (RLHF) or directly (DPO), plus measuring remaining limits such as hallucination, bias and uneven quality across languages.",
             "es": "El trabajo de lograr que los modelos sean útiles, honestos e inofensivos: ajuste por instrucciones con demostraciones, aprendizaje de un modelo de recompensa a partir de pares de preferencias humanas y optimización del modelo contra él con una penalización KL (RLHF) o de forma directa (DPO), además de medir los límites que quedan, como las alucinaciones, los sesgos y la calidad desigual entre idiomas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Instruction Tuning",
+            "es": "Ajuste por instrucciones"
+          },
+          "definition": {
+            "en": "Fine-tuning a pretrained language model on many examples of instructions paired with good responses, so that it learns to follow requests instead of merely continuing text. It is usually followed by preference training such as RLHF. Given 'Translate to French: cat', a base model might continue the list of exercises, while an instruction-tuned one answers 'chat'.",
+            "es": "Ajustar un modelo de lenguaje preentrenado con muchos ejemplos de instrucciones acompañadas de buenas respuestas, para que aprenda a seguir peticiones en lugar de solo continuar el texto. Normalmente le sigue un entrenamiento por preferencias como RLHF. Ante 'Traduce al francés: gato', un modelo base podría continuar la lista de ejercicios, mientras que uno ajustado por instrucciones responde 'chat'."
           }
         }
       ],
@@ -160668,6 +164530,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Agglutinative Language",
+            "es": "Lengua aglutinante"
+          },
+          "definition": {
+            "en": "A language that builds words by chaining many morphemes, each carrying one meaning, as in Turkish evlerimizden, 'from our houses' (ev-ler-imiz-den: house-plural-our-from). One word can match a whole English phrase, so word-level vocabularies explode and subword or morphological segmentation becomes essential. Finnish, Hungarian and Swahili are other examples.",
+            "es": "Una lengua que forma palabras encadenando muchos morfemas, cada uno con un solo significado, como el turco evlerimizden, 'de nuestras casas' (ev-ler-imiz-den: casa-plural-nuestro-desde). Una palabra puede equivaler a una frase completa en español, así que los vocabularios a nivel de palabra se disparan y la segmentación en subpalabras o morfológica se vuelve esencial. El finés, el húngaro y el suajili son otros ejemplos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -161101,6 +164975,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Label Bias Problem",
+            "es": "Problema del sesgo de etiqueta"
+          },
+          "definition": {
+            "en": "A weakness of locally normalised taggers such as MEMMs: each state's outgoing probabilities must sum to 1, so a state with few possible successors passes its probability mass on almost regardless of the observed word. Paths through such states can win even when the words fit them poorly. Conditional random fields avoid it by normalising over whole label sequences.",
+            "es": "Una debilidad de los etiquetadores con normalización local como los MEMM: las probabilidades de salida de cada estado deben sumar 1, así que un estado con pocos sucesores posibles transmite su masa de probabilidad casi sin importar la palabra observada. Los caminos que pasan por esos estados pueden ganar aunque las palabras encajen mal. Los campos aleatorios condicionales lo evitan normalizando sobre secuencias completas de etiquetas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -161531,6 +165417,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "The task of grouping the mentions in a text (names, nominal phrases, pronouns) that refer to the same entity. Rule-based and learned resolvers use string match, gender, number and animacy agreement, syntax and recency to pick antecedents, then cluster. Systems are evaluated with several metrics, such as MUC (link-based) and B-cubed (mention-based), because each can be gamed alone.",
             "es": "La tarea de agrupar las menciones de un texto (nombres, frases nominales, pronombres) que se refieren a la misma entidad. Los resolvedores basados en reglas o aprendidos usan coincidencia de cadenas, concordancia de género, número y animacidad, sintaxis y cercanía para elegir antecedentes, y luego agrupan. Los sistemas se evalúan con varias métricas, como MUC (basada en enlaces) y B-cubed (basada en menciones), porque cada una sola se puede engañar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Projectivity",
+            "es": "Proyectividad"
+          },
+          "definition": {
+            "en": "A dependency tree is projective if no arcs cross when they are drawn above the sentence in word order; equivalently, every head together with all its descendants forms a contiguous span. Standard arc-standard transition parsers can only produce projective trees, a limitation for languages with freer word order such as Czech or Dutch, where non-projective structures are common.",
+            "es": "Un árbol de dependencias es proyectivo si ningún arco se cruza al dibujarlos sobre la oración en el orden de las palabras; de forma equivalente, cada núcleo junto con todos sus descendientes forma un tramo contiguo. Los analizadores por transiciones arc-standard solo pueden producir árboles proyectivos, una limitación en lenguas con orden de palabras más libre como el checo o el neerlandés, donde las estructuras no proyectivas son comunes."
           }
         }
       ],
@@ -162401,6 +166299,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bilinear Interpolation",
+            "es": "Interpolación bilineal"
+          },
+          "definition": {
+            "en": "Estimating a pixel value at a non-integer position from the four surrounding pixels, by interpolating linearly in x and then in y. Sampling exactly halfway between pixels with values 10, 20, 30 and 40 gives 25. It is the usual choice for resizing or warping images: smoother than nearest-neighbour and cheaper than bicubic.",
+            "es": "Estimar el valor de un píxel en una posición no entera a partir de los cuatro píxeles que la rodean, interpolando linealmente en x y luego en y. Muestrear justo a la mitad entre píxeles con valores 10, 20, 30 y 40 da 25. Es la opción habitual para redimensionar o deformar imágenes: más suave que el vecino más cercano y más barata que la bicúbica."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -162834,6 +166744,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Lowe's Ratio Test",
+            "es": "Prueba de razón de Lowe"
+          },
+          "definition": {
+            "en": "A filter for feature matches proposed by David Lowe for SIFT: accept a match only if the distance to the best candidate is clearly smaller than the distance to the second best, for example less than 0.8 times as large. Ambiguous features, such as repeated window corners, have two similar candidates and are discarded, removing most false matches before RANSAC.",
+            "es": "Un filtro de correspondencias de características propuesto por David Lowe para SIFT: aceptar una correspondencia solo si la distancia al mejor candidato es claramente menor que la distancia al segundo mejor, por ejemplo menos de 0.8 veces. Las características ambiguas, como esquinas de ventanas repetidas, tienen dos candidatos parecidos y se descartan, lo que elimina la mayoría de las correspondencias falsas antes de RANSAC."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -163264,6 +167186,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A vision transformer (ViT) splits an image into patches, embeds each one as a token, adds position embeddings and a class token, and processes the sequence with self-attention. Transfer learning reuses a network pretrained on a large dataset, freezing or fine-tuning its features, so a new task needs far fewer labelled images.",
             "es": "Un transformer de visión (ViT) divide una imagen en parches, convierte cada uno en un token, agrega embeddings de posición y un token de clase, y procesa la secuencia con autoatención. El aprendizaje por transferencia reutiliza una red preentrenada en un conjunto de datos grande, congelando o ajustando sus características, de modo que una tarea nueva necesita muchas menos imágenes etiquetadas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Global Average Pooling",
+            "es": "Agrupamiento promedio global"
+          },
+          "definition": {
+            "en": "Replacing the final fully connected layers of a CNN by averaging each feature map over all its spatial positions, which gives one number per channel. It removes millions of parameters, lets the network accept different input sizes and keeps each channel's map interpretable, which is the basis of class activation maps.",
+            "es": "Reemplazar las capas finales totalmente conectadas de una CNN promediando cada mapa de características sobre todas sus posiciones espaciales, lo que da un número por canal. Elimina millones de parámetros, permite que la red acepte distintos tamaños de entrada y mantiene interpretable el mapa de cada canal, que es la base de los mapas de activación de clase."
           }
         }
       ],
@@ -164132,6 +168066,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Image Gradient",
+            "es": "Gradiente de la imagen"
+          },
+          "definition": {
+            "en": "The vector of partial derivatives (∂I/∂x, ∂I/∂y) of image intensity, usually estimated with Sobel filters. Its magnitude is large at edges and its direction points across the edge, from dark toward bright. Edge detectors, HOG descriptors and corner detectors are all built on it.",
+            "es": "El vector de derivadas parciales (∂I/∂x, ∂I/∂y) de la intensidad de la imagen, normalmente estimado con filtros de Sobel. Su magnitud es grande en los bordes y su dirección apunta a través del borde, de lo oscuro hacia lo claro. Los detectores de bordes, los descriptores HOG y los detectores de esquinas se construyen sobre él."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -164563,6 +168509,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Triangulation recovers a 3D point from its images in two calibrated views, linearly by DLT or by minimising reprojection error. In a rectified stereo pair the match lies on the same row and depth is Z = f B / d, so precision falls quadratically with distance. Dense stereo computes a disparity for every pixel: block matching compares windows independently, while global methods such as dynamic programming along scanlines add smoothness costs, and a left-right consistency check flags occluded or unreliable pixels.",
             "es": "La triangulación recupera un punto 3D a partir de sus imágenes en dos vistas calibradas, de forma lineal con DLT o minimizando el error de reproyección. En un par estéreo rectificado la correspondencia está en la misma fila y la profundidad es Z = f B / d, así que la precisión cae de forma cuadrática con la distancia. El estéreo denso calcula una disparidad para cada píxel: el emparejamiento por bloques compara ventanas de forma independiente, mientras que los métodos globales como la programación dinámica por líneas agregan costos de suavidad, y la verificación de consistencia izquierda-derecha marca los píxeles ocluidos o poco confiables."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Reprojection Error",
+            "es": "Error de reproyección"
+          },
+          "definition": {
+            "en": "The pixel distance between where a 3D point is observed in an image and where the current camera model projects it. Calibration and bundle adjustment minimise the sum of squared reprojection errors over all points and views, and a final RMS error below about one pixel is usually considered a good calibration.",
+            "es": "La distancia en píxeles entre donde se observa un punto 3D en una imagen y donde lo proyecta el modelo de cámara actual. La calibración y el ajuste de haces minimizan la suma de los errores de reproyección al cuadrado sobre todos los puntos y vistas, y un error RMS final menor a un píxel aproximadamente suele considerarse una buena calibración."
           }
         }
       ],
@@ -164999,6 +168957,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Aperture Problem",
+            "es": "Problema de la apertura"
+          },
+          "definition": {
+            "en": "Seen through a small window, a moving straight edge reveals only the motion component perpendicular to the edge; motion along the edge is invisible. The single brightness-constancy equation per pixel has two unknowns, so methods such as Lucas–Kanade pool many pixels in a window and work best at corners, where gradients point in several directions.",
+            "es": "Vista a través de una ventana pequeña, un borde recto en movimiento solo revela la componente del movimiento perpendicular al borde; el movimiento a lo largo del borde es invisible. La única ecuación de constancia del brillo por píxel tiene dos incógnitas, así que métodos como Lucas–Kanade combinan muchos píxeles de una ventana y funcionan mejor en esquinas, donde los gradientes apuntan en varias direcciones."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -165429,6 +169399,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A benchmark score estimates performance on the data the system will meet only if the test set is independent of training and representative of deployment. Common failures are leakage (near-duplicates or frames of the same video on both sides of the split), shortcut learning (a feature such as the background that correlates with the label in the data but not in the world), and small or unrepresentative test sets whose confidence intervals are wider than the differences being reported. Perceptual hashes, counterfactual test sets and intervals expose them.",
             "es": "Una puntuación de un banco de pruebas estima el desempeño con los datos que el sistema va a encontrar solo si el conjunto de prueba es independiente del entrenamiento y representativo del despliegue. Las fallas comunes son la filtración (casi duplicados o cuadros del mismo video a ambos lados de la división), el aprendizaje por atajos (una característica como el fondo que se correlaciona con la etiqueta en los datos pero no en el mundo) y los conjuntos de prueba pequeños o poco representativos, cuyos intervalos de confianza son más anchos que las diferencias que se reportan. Los hashes perceptuales, los conjuntos de prueba contrafactuales y los intervalos las ponen en evidencia."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Intersection over Union",
+            "es": "Intersección sobre unión"
+          },
+          "definition": {
+            "en": "The area where a predicted box and a ground-truth box overlap divided by the area of their union, from 0 (disjoint) to 1 (identical). Detection benchmarks count a prediction as correct when IoU reaches a threshold such as 0.5. Two boxes of the same size shifted by half their width have an IoU of only 1/3.",
+            "es": "El área donde se superponen una caja predicha y una caja de referencia dividida entre el área de su unión, de 0 (disjuntas) a 1 (idénticas). Los benchmarks de detección cuentan una predicción como correcta cuando el IoU alcanza un umbral como 0.5. Dos cajas del mismo tamaño desplazadas la mitad de su ancho tienen un IoU de solo 1/3."
           }
         }
       ],
@@ -165863,6 +169845,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Scope Creep",
+            "es": "Desbordamiento del alcance (scope creep)"
+          },
+          "definition": {
+            "en": "The gradual, uncontrolled growth of a project's requirements as small 'while we're at it' features are added without adjusting time or resources. In a capstone it is the most common reason for an unfinished demo. A written scope, a prioritised backlog and a rule that every new item must displace an existing one keep it in check.",
+            "es": "El crecimiento gradual y descontrolado de los requisitos de un proyecto a medida que se agregan pequeñas funciones 'ya que estamos' sin ajustar el tiempo ni los recursos. En un proyecto final es la razón más común de una demo sin terminar. Un alcance por escrito, un backlog priorizado y la regla de que cada elemento nuevo debe desplazar a uno existente lo mantienen bajo control."
+          }
+        },
+        {
+          "term": {
+            "en": "MoSCoW Prioritization",
+            "es": "Priorización MoSCoW"
+          },
+          "definition": {
+            "en": "A way to sort requirements into Must have, Should have, Could have and Won't have (this time). The Must list alone should produce a working, demonstrable product; Should and Could items are added only as time allows, and the Won't list records ideas set aside on purpose so they stop resurfacing.",
+            "es": "Una forma de clasificar los requisitos en Debe tener (Must), Debería tener (Should), Podría tener (Could) y No tendrá esta vez (Won't). La lista Must por sí sola debe producir un producto funcional y demostrable; los elementos Should y Could se agregan solo si el tiempo alcanza, y la lista Won't registra las ideas descartadas a propósito para que dejen de reaparecer."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -166243,6 +170247,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Entity-Relationship Diagram",
+            "es": "Diagrama entidad-relación"
+          },
+          "definition": {
+            "en": "A diagram of a data model that shows entities, the future tables, as boxes with their attributes, and the relationships between them as lines marked with cardinality, such as one user to many posts. Drawing it before coding surfaces missing links, many-to-many relationships that need a join table, and fields that belong in a different entity.",
+            "es": "Un diagrama de un modelo de datos que muestra las entidades, las futuras tablas, como cajas con sus atributos, y las relaciones entre ellas como líneas marcadas con cardinalidad, como un usuario con muchas publicaciones. Dibujarlo antes de programar revela vínculos faltantes, relaciones de muchos a muchos que necesitan una tabla intermedia y campos que pertenecen a otra entidad."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -166620,6 +170636,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A structured look at what can go wrong. STRIDE lists six threat types (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) to check per component. The review also covers secrets in configuration, injection, authorization of every object access (IDOR) and data minimisation, such as pseudonymous identifiers in analytics.",
             "es": "Una mirada estructurada a lo que puede salir mal. STRIDE enumera seis tipos de amenaza (suplantación, manipulación, repudio, divulgación de información, denegación de servicio, elevación de privilegios) para revisar en cada componente. La revisión también abarca los secretos en la configuración, la inyección, la autorización de cada acceso a un objeto (IDOR) y la minimización de datos, como usar identificadores seudónimos en las analíticas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Feature Flag",
+            "es": "Bandera de funcionalidad (feature flag)"
+          },
+          "definition": {
+            "en": "A configuration switch that turns a feature on or off at run time without deploying new code, as in `if (flags.newCheckout) { ... }`. It lets unfinished work be merged and deployed safely while hidden, and enables gradual rollouts and instant rollback. Stale flags pile up as technical debt, so remove each one once its feature is fully launched.",
+            "es": "Un interruptor de configuración que activa o desactiva una funcionalidad en tiempo de ejecución sin desplegar código nuevo, como en `if (flags.newCheckout) { ... }`. Permite integrar y desplegar trabajo sin terminar de forma segura mientras está oculto, y hace posibles los lanzamientos graduales y la reversión instantánea. Las banderas viejas se acumulan como deuda técnica, así que hay que quitar cada una cuando su funcionalidad ya está completamente lanzada."
           }
         }
       ],
@@ -167004,6 +171032,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "README",
+            "es": "README"
+          },
+          "definition": {
+            "en": "The front-page document of a repository, usually README.md, that visitors read first. A good one says what the project does and for whom, shows a screenshot or demo link, gives exact steps to install, configure and run it, explains how to run the tests and names the licence. Reviewers and employers often judge a project by its README alone.",
+            "es": "El documento de portada de un repositorio, normalmente README.md, que los visitantes leen primero. Uno bueno dice qué hace el proyecto y para quién, muestra una captura o un enlace a una demo, da los pasos exactos para instalarlo, configurarlo y ejecutarlo, explica cómo correr las pruebas e indica la licencia. Quienes revisan y quienes contratan a menudo juzgan un proyecto solo por su README."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -167379,6 +171419,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A single page that states a game's pitch, target feeling, core loop, key rules, scope and open questions, kept short so the whole team reads it and keeps it current.",
             "es": "Una sola página que expone la idea central de un juego, la sensación buscada, el ciclo principal, las reglas clave, el alcance y las preguntas abiertas, breve para que todo el equipo la lea y la mantenga al día."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "MDA Framework",
+            "es": "Marco MDA"
+          },
+          "definition": {
+            "en": "Mechanics–Dynamics–Aesthetics, a framework by Hunicke, LeBlanc and Zubek: designers write mechanics (the rules), which produce dynamics (behavior that emerges in play), which create aesthetics (what players feel, such as challenge or fellowship). Designers work from mechanics outward while players meet the aesthetics first, so a change is judged by its effect on how play feels.",
+            "es": "Mecánicas–Dinámicas–Estética, un marco de Hunicke, LeBlanc y Zubek: quienes diseñan escriben mecánicas (las reglas), que producen dinámicas (el comportamiento que surge al jugar), que crean la estética (lo que sienten los jugadores, como desafío o compañerismo). El diseño parte de las mecánicas hacia afuera mientras los jugadores encuentran primero la estética, así que un cambio se juzga por su efecto en cómo se siente el juego."
           }
         }
       ],
@@ -167787,6 +171839,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dominant Strategy",
+            "es": "Estrategia dominante"
+          },
+          "definition": {
+            "en": "A choice that is at least as good as every alternative in every situation, such as one weapon that beats all the others. Once players find it, the other options become pointless and real decisions disappear. Designers remove it by adding counters, as in rock-paper-scissors relationships, costs or situational trade-offs.",
+            "es": "Una opción que es al menos tan buena como cualquier alternativa en toda situación, como un arma que supera a todas las demás. En cuanto los jugadores la encuentran, las otras opciones pierden sentido y las decisiones reales desaparecen. Se elimina agregando contrapesos, como relaciones de piedra-papel-tijera, costos o ventajas que dependen de la situación."
+          }
+        },
+        {
+          "term": {
+            "en": "Emergent Gameplay",
+            "es": "Jugabilidad emergente"
+          },
+          "definition": {
+            "en": "Complex, often unplanned situations that arise when simple rules interact, such as players stacking crates to reach places the designer never intended, or the deep strategy that comes from Go's few rules. Systemic design, which gives objects consistent properties such as wood burns and metal conducts, encourages it.",
+            "es": "Situaciones complejas, a menudo no planeadas, que surgen cuando interactúan reglas sencillas, como jugadores que apilan cajas para llegar a lugares que el diseño nunca previó, o la estrategia profunda que nace de las pocas reglas del Go. El diseño sistémico, que da a los objetos propiedades consistentes como que la madera arde y el metal conduce, la favorece."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -168189,6 +172263,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Designing so people with different abilities can play: redundant cues, remappable controls, adjustable timing and difficulty, subtitles and clear text, as catalogued by the Game Accessibility Guidelines.",
             "es": "Diseñar para que personas con distintas capacidades puedan jugar: señales redundantes, controles reasignables, tiempos y dificultad ajustables, subtítulos y texto claro, como recopilan las Game Accessibility Guidelines."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Gating",
+            "es": "Bloqueo de progreso (gating)"
+          },
+          "definition": {
+            "en": "Restricting access to part of a level or world until the player has a key, ability or skill, such as a high ledge reachable only after learning the double jump. Gates control pacing and teach mechanics in order; soft gates, like a tough enemy, can be bypassed by skilled players, while hard gates cannot.",
+            "es": "Restringir el acceso a una parte de un nivel o del mundo hasta que el jugador tenga una llave, una habilidad o cierta destreza, como una cornisa alta alcanzable solo después de aprender el doble salto. Los bloqueos controlan el ritmo y enseñan las mecánicas en orden; los bloqueos suaves, como un enemigo difícil, pueden saltárselos los jugadores hábiles, mientras que los duros no."
           }
         }
       ],
@@ -168597,6 +172683,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Kleenex Testing",
+            "es": "Pruebas Kleenex"
+          },
+          "definition": {
+            "en": "Playtesting with people who have never seen the game, each used only once, like a tissue, because after one session they know the puzzles and controls and can no longer show what a newcomer experiences. Fresh testers are essential for checking onboarding, tutorials and early difficulty.",
+            "es": "Pruebas de juego con personas que nunca han visto el juego, cada una usada una sola vez, como un pañuelo desechable, porque después de una sesión ya conocen los acertijos y los controles y ya no pueden mostrar lo que vive alguien nuevo. Los probadores nuevos son esenciales para revisar la introducción, los tutoriales y la dificultad inicial."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -169001,6 +173099,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "atan2",
+            "es": "atan2"
+          },
+          "definition": {
+            "en": "`atan2(y, x)` returns the angle of the vector (x, y) measured from the positive x-axis, in radians from −π to π, using the signs of both arguments to pick the right quadrant. Plain `atan(y / x)` cannot tell (1, 1) from (−1, −1) and fails when x = 0. Games use it to turn an object toward a target: `angle = atan2(target.y - y, target.x - x)`.",
+            "es": "`atan2(y, x)` devuelve el ángulo del vector (x, y) medido desde el eje x positivo, en radianes de −π a π, usando los signos de ambos argumentos para elegir el cuadrante correcto. El simple `atan(y / x)` no distingue (1, 1) de (−1, −1) y falla cuando x = 0. Los juegos lo usan para girar un objeto hacia un objetivo: `angle = atan2(target.y - y, target.x - x)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Degrees and Radians",
+            "es": "Grados y radianes"
+          },
+          "definition": {
+            "en": "Two units for angles: a full turn is 360 degrees or 2π radians, so radians = degrees × π / 180 and 90° = π/2 ≈ 1.571. Math libraries' `sin`, `cos` and `atan2` work in radians, while editors and designers usually show degrees, so forgetting to convert is a classic bug that makes objects spin wildly.",
+            "es": "Dos unidades para ángulos: una vuelta completa son 360 grados o 2π radianes, así que radianes = grados × π / 180 y 90° = π/2 ≈ 1.571. Las funciones `sin`, `cos` y `atan2` de las bibliotecas matemáticas trabajan en radianes, mientras que los editores y diseñadores suelen mostrar grados, así que olvidar la conversión es un error clásico que hace girar los objetos sin control."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -169369,6 +173489,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Keeping a simulation deterministic and from blowing up: a fixed timestep driven by an accumulator so results do not depend on the frame rate, sub-steps that split a tick into smaller moves, and continuous collision detection that solves for the time of impact so fast objects cannot tunnel through thin obstacles. Stiff springs need sqrt(k/m) dt < 2 with semi-implicit Euler.",
             "es": "Evitar que una simulación pierda el determinismo o explote: un paso de tiempo fijo controlado por un acumulador para que los resultados no dependan de la tasa de cuadros, subpasos que dividen un tick en movimientos más pequeños, y detección continua de colisiones que calcula el tiempo de impacto para que los objetos rápidos no atraviesen obstáculos delgados. Los resortes rígidos necesitan sqrt(k/m) dt < 2 con Euler semiimplícito."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Coefficient of Restitution",
+            "es": "Coeficiente de restitución"
+          },
+          "definition": {
+            "en": "A number e from 0 to 1 that says how bouncy a collision is: the ratio of separating speed to approaching speed along the contact normal. With e = 0 objects stop dead (perfectly inelastic); with e = 1 no energy is lost. A ball dropped with e = 0.5 rebounds at half its impact speed, so it climbs to a quarter of its original height.",
+            "es": "Un número e de 0 a 1 que indica qué tan elástico es un choque: la razón entre la rapidez de separación y la rapidez de acercamiento a lo largo de la normal de contacto. Con e = 0 los objetos se frenan en seco (perfectamente inelástico); con e = 1 no se pierde energía. Una pelota que cae con e = 0.5 rebota a la mitad de su rapidez de impacto, así que sube a un cuarto de su altura original."
           }
         }
       ],
@@ -169750,6 +173882,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Minimum Translation Vector",
+            "es": "Vector de traslación mínima"
+          },
+          "definition": {
+            "en": "The shortest vector that pushes two overlapping shapes apart. The separating axis test finds it almost for free: among all tested axes, the one with the smallest overlap gives its direction and that overlap gives its length. Moving one object by it, or each by half, resolves the penetration, and its direction serves as the collision normal.",
+            "es": "El vector más corto que separa dos formas superpuestas. La prueba del eje separador lo encuentra casi gratis: entre todos los ejes probados, el de menor superposición da su dirección y esa superposición da su longitud. Mover un objeto según él, o cada uno la mitad, resuelve la penetración, y su dirección sirve como normal de la colisión."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -170125,6 +174269,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Creating content with algorithms instead of by hand. Cellular automata turn random noise into caves by repeatedly applying a neighbour-count rule; random walks carve connected corridors; dart throwing or Poisson-disc sampling scatters objects with a minimum spacing. Generated content is then validated, for example with a flood fill that checks connectivity.",
             "es": "Crear contenido con algoritmos en lugar de a mano. Los autómatas celulares convierten ruido aleatorio en cuevas aplicando una y otra vez una regla que cuenta vecinos; las caminatas aleatorias excavan pasillos conectados; el lanzamiento de dardos o el muestreo de disco de Poisson reparten objetos con una separación mínima. Después el contenido generado se valida, por ejemplo con un relleno por inundación que comprueba la conectividad."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Fractal Brownian Motion",
+            "es": "Movimiento browniano fraccional (fBm)"
+          },
+          "definition": {
+            "en": "Adding up several octaves of a noise function, each with double the frequency and half the amplitude of the previous one (lacunarity 2, gain 0.5). The low octaves give large shapes such as hills and the high octaves add fine detail, producing natural-looking terrain, clouds and textures from plain Perlin or simplex noise.",
+            "es": "Sumar varias octavas de una función de ruido, cada una con el doble de frecuencia y la mitad de amplitud que la anterior (lacunaridad 2, ganancia 0.5). Las octavas bajas dan formas grandes como colinas y las altas agregan detalle fino, lo que produce terrenos, nubes y texturas de aspecto natural a partir de ruido Perlin o simplex simple."
           }
         }
       ],
@@ -170504,6 +174660,28 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A signal is a named event a node emits; connected callables run immediately, in connection order, and the emitter does not need to know who listens. Groups tag nodes so code can find or call all of them (get_nodes_in_group, call_group). An autoload is a scene or script Godot adds under /root before the main scene and keeps across scene changes, often used as a global event bus.",
             "es": "Una señal es un evento con nombre que emite un nodo; los callables conectados se ejecutan de inmediato, en el orden de conexión, y el emisor no necesita saber quién escucha. Los grupos etiquetan nodos para que el código pueda encontrarlos o llamarlos a todos (get_nodes_in_group, call_group). Un autoload es una escena o script que Godot agrega bajo /root antes de la escena principal y que se conserva entre cambios de escena; se usa a menudo como bus de eventos global."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "@export Annotation",
+            "es": "Anotación @export"
+          },
+          "definition": {
+            "en": "An annotation in Godot 4's GDScript that exposes a variable in the Inspector so it can be tuned per instance without editing code: `@export var speed: float = 200.0`. Variants such as `@export_range(0, 100)` add limits or special widgets. Values set in the Inspector are saved in the scene file and override the default written in the script.",
+            "es": "Una anotación de GDScript en Godot 4 que muestra una variable en el Inspector para ajustarla por instancia sin editar código: `@export var speed: float = 200.0`. Variantes como `@export_range(0, 100)` agregan límites o controles especiales. Los valores fijados en el Inspector se guardan en el archivo de escena y reemplazan el valor predeterminado escrito en el script."
+          }
+        },
+        {
+          "term": {
+            "en": "Resource",
+            "es": "Recurso (Resource)"
+          },
+          "definition": {
+            "en": "A data object in Godot that can be saved to disk as a `.tres` or `.res` file and shared between scenes, such as textures, audio, materials or your own classes that extend `Resource`. Loaded resources are cached and shared by default, so changing one at run time affects every user of it; call `duplicate()` when each instance needs its own copy.",
+            "es": "Un objeto de datos de Godot que se puede guardar en disco como archivo `.tres` o `.res` y compartir entre escenas, como texturas, audio, materiales o tus propias clases que extienden `Resource`. Los recursos cargados se guardan en caché y se comparten por defecto, así que cambiar uno en tiempo de ejecución afecta a todos los que lo usan; llama a `duplicate()` cuando cada instancia necesite su propia copia."
           }
         }
       ],
@@ -170910,6 +175088,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Y-Sort",
+            "es": "Ordenamiento por Y (Y-Sort)"
+          },
+          "definition": {
+            "en": "Drawing 2D objects in order of their y position so that those lower on the screen appear in front, which gives top-down and isometric games depth as characters walk behind trees. In Godot 4 you enable `y_sort_enabled` on a parent node or a tilemap layer, and each child's origin should sit at its feet.",
+            "es": "Dibujar los objetos 2D en orden según su posición y, de modo que los que están más abajo en la pantalla aparezcan delante, lo que da profundidad a los juegos cenitales e isométricos cuando los personajes pasan detrás de árboles. En Godot 4 se activa `y_sort_enabled` en un nodo padre o en una capa del tilemap, y el origen de cada hijo debe estar a la altura de sus pies."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -171288,6 +175478,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Theme",
+            "es": "Tema (Theme)"
+          },
+          "definition": {
+            "en": "A Godot resource that defines the look of Control nodes: fonts, colors, font sizes and StyleBoxes for states such as normal, hover and pressed. Assigning one Theme to a root Control styles every UI node below it, so the whole interface can be restyled in one place instead of node by node.",
+            "es": "Un recurso de Godot que define la apariencia de los nodos Control: fuentes, colores, tamaños de letra y StyleBoxes para estados como normal, al pasar el cursor y presionado. Asignar un Theme a un Control raíz da estilo a todos los nodos de interfaz que están debajo, así que toda la interfaz se puede rediseñar en un solo lugar en vez de nodo por nodo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -171663,6 +175865,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Turning a project into something players can run. Project > Export holds presets per platform (Web, Windows Desktop, Linux, macOS, Android...), saved in export_presets.cfg. Each needs export templates for the exact engine version. A preset chooses resources and include filters, options such as embedding the PCK or web thread support, and an output path; exports can also run from the command line with --export-release.",
             "es": "Convertir un proyecto en algo que los jugadores puedan ejecutar. Proyecto > Exportar guarda presets por plataforma (Web, Windows Desktop, Linux, macOS, Android...) en export_presets.cfg. Cada uno necesita plantillas de exportación de la misma versión exacta del motor. Un preset elige los recursos y los filtros de inclusión, opciones como incrustar el PCK o el soporte de hilos en la web, y una ruta de salida; las exportaciones también se pueden ejecutar desde la línea de comandos con --export-release."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Remote Scene Tree",
+            "es": "Árbol de escena remoto"
+          },
+          "definition": {
+            "en": "While a project runs from the Godot editor, the Remote tab of the Scene dock shows the live scene tree of the running game. You can select nodes and inspect or change their properties in real time, which helps find nodes that were never freed, wrong positions or unexpected state without adding print statements.",
+            "es": "Mientras un proyecto se ejecuta desde el editor de Godot, la pestaña Remoto del panel Escena muestra el árbol de escena en vivo del juego en ejecución. Puedes seleccionar nodos e inspeccionar o cambiar sus propiedades en tiempo real, lo que ayuda a encontrar nodos que nunca se liberaron, posiciones equivocadas o estados inesperados sin agregar sentencias print."
           }
         }
       ],
@@ -172045,6 +176259,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Blackboard",
+            "es": "Pizarra (blackboard)"
+          },
+          "definition": {
+            "en": "A shared data store that the parts of an AI read from and write to, holding facts such as the last known player position, the current target and the remaining ammo. Behaviour tree nodes, or several agents in a squad, communicate through it instead of referencing each other directly, which keeps the nodes reusable.",
+            "es": "Un almacén de datos compartido del que leen y en el que escriben las partes de una IA, con hechos como la última posición conocida del jugador, el objetivo actual y la munición restante. Los nodos de un árbol de comportamiento, o varios agentes de un escuadrón, se comunican a través de él en lugar de referirse directamente entre sí, lo que mantiene los nodos reutilizables."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -172423,6 +176649,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Arrive Behaviour",
+            "es": "Comportamiento de llegada (arrive)"
+          },
+          "definition": {
+            "en": "A steering behaviour like seek that slows the agent down as it approaches the target, so it stops on the target instead of overshooting and oscillating. Inside a slowing radius the desired speed is scaled by distance / radius, and the steering force is the desired velocity minus the current velocity.",
+            "es": "Un comportamiento de dirección como seek que frena al agente a medida que se acerca al objetivo, para que se detenga sobre él en lugar de pasarse y oscilar. Dentro de un radio de frenado, la rapidez deseada se escala por distancia / radio, y la fuerza de dirección es la velocidad deseada menos la velocidad actual."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -172791,6 +177029,28 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Levels that change while agents move: doors close, bridges fall, other characters block the way. Agents check the next part of their path and replan when it becomes invalid; incremental planners such as D* Lite reuse the previous search and repair only the costs that changed; and local avoidance steers around other moving agents without replanning.",
             "es": "Niveles que cambian mientras los agentes se mueven: se cierran puertas, caen puentes, otros personajes bloquean el paso. Los agentes revisan la siguiente parte de su camino y vuelven a planificar cuando deja de ser válida; los planificadores incrementales como D* Lite reutilizan la búsqueda anterior y reparan solo los costos que cambiaron; y la evasión local esquiva a otros agentes en movimiento sin volver a planificar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Navigation Mesh",
+            "es": "Malla de navegación"
+          },
+          "definition": {
+            "en": "A set of convex polygons covering the walkable surfaces of a level. Agents search paths over the polygons, far fewer nodes than a grid, can move in straight lines anywhere inside each one, and string pulling turns the resulting corridor of polygons into a smooth path. Engines such as Unity, Unreal and Godot generate them from level geometry.",
+            "es": "Un conjunto de polígonos convexos que cubren las superficies transitables de un nivel. Los agentes buscan caminos sobre los polígonos, muchos menos nodos que una cuadrícula, pueden moverse en línea recta en cualquier punto de cada uno, y el tensado de cuerda convierte el corredor de polígonos resultante en un camino suave. Motores como Unity, Unreal y Godot los generan a partir de la geometría del nivel."
+          }
+        },
+        {
+          "term": {
+            "en": "Octile Distance",
+            "es": "Distancia octil"
+          },
+          "definition": {
+            "en": "A heuristic for grids that allow diagonal moves costing √2: with dx and dy the absolute coordinate differences, h = max(dx, dy) + (√2 − 1) · min(dx, dy). It equals the cost of the shortest unobstructed path, so it is admissible and tighter than Euclidean distance, letting A* expand fewer nodes.",
+            "es": "Una heurística para cuadrículas que permiten movimientos diagonales de costo √2: con dx y dy las diferencias absolutas de coordenadas, h = máx(dx, dy) + (√2 − 1) · mín(dx, dy). Es igual al costo del camino más corto sin obstáculos, así que es admisible y más ajustada que la distancia euclidiana, lo que permite que A* expanda menos nodos."
           }
         }
       ],
@@ -173169,6 +177429,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Ways for game AI to change with experience. Reinforcement learning learns from rewards; tabular Q-learning keeps a value for every state and action and updates it towards the reward plus the discounted best next value, exploring with epsilon-greedy choices. Dynamic difficulty adjustment tunes the challenge to the player's performance, within limits that keep it fair and unobtrusive.",
             "es": "Formas en que la IA de un juego cambia con la experiencia. El aprendizaje por refuerzo aprende de las recompensas; el Q-learning tabular guarda un valor para cada estado y acción y lo actualiza hacia la recompensa más el mejor valor siguiente descontado, explorando con elecciones épsilon-voraces. El ajuste dinámico de dificultad adapta el desafío al desempeño del jugador, dentro de límites que lo mantienen justo y discreto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Rubber-Banding",
+            "es": "Efecto liga (rubber-banding)"
+          },
+          "definition": {
+            "en": "Dynamically helping players who fall behind and holding back those far ahead, such as AI racers speeding up when trailing and easing off when leading, or better items for whoever is in last place. It keeps races close and tense, but when players notice it, winning feels unearned and losing feels rigged.",
+            "es": "Ayudar de forma dinámica a los jugadores que se quedan atrás y frenar a los que van muy adelante, como corredores de IA que aceleran cuando van detrás y aflojan cuando van primero, u objetos mejores para quien va en último lugar. Mantiene las carreras reñidas y tensas, pero cuando los jugadores lo notan, ganar se siente inmerecido y perder se siente amañado."
           }
         }
       ],
@@ -173551,6 +177823,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Delta Compression",
+            "es": "Compresión delta"
+          },
+          "definition": {
+            "en": "Sending only what changed since a state the receiver has acknowledged, instead of the full world state on every tick. If the client confirmed snapshot 100, snapshot 105 is encoded as differences from it, and unchanged entities cost almost nothing. Basing deltas on acknowledged snapshots keeps the scheme working over unreliable UDP when packets are lost.",
+            "es": "Enviar solo lo que cambió desde un estado que el receptor ya confirmó, en lugar del estado completo del mundo en cada tick. Si el cliente confirmó la instantánea 100, la 105 se codifica como diferencias respecto a ella, y las entidades sin cambios casi no cuestan nada. Basar los deltas en instantáneas confirmadas mantiene el esquema funcionando sobre UDP no confiable cuando se pierden paquetes."
+          }
+        },
+        {
+          "term": {
+            "en": "Jitter Buffer",
+            "es": "Búfer de jitter"
+          },
+          "definition": {
+            "en": "A small queue that holds incoming packets for a short, fixed delay before using them, so variation in arrival times (jitter) is smoothed into a steady stream. A deeper buffer tolerates more jitter but adds latency. Clients apply the same idea to snapshot interpolation by rendering other players slightly in the past.",
+            "es": "Una cola pequeña que retiene los paquetes entrantes durante una demora corta y fija antes de usarlos, para suavizar la variación en los tiempos de llegada (jitter) y convertirla en un flujo constante. Un búfer más profundo tolera más jitter pero agrega latencia. Los clientes aplican la misma idea a la interpolación de instantáneas al dibujar a los demás jugadores un poco en el pasado."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -173926,6 +178220,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Extrapolation draws a remote entity at its last known position plus velocity times the time since, guessing the present instead of showing the past; it overshoots at every stop and turn. Dead reckoning also runs on the sender: the owner simulates the receivers' guess and only sends an update when the true state differs from it by more than a threshold, which saves bandwidth for vehicles and slow objects.",
             "es": "La extrapolación dibuja una entidad remota en su última posición conocida más la velocidad por el tiempo transcurrido, adivinando el presente en lugar de mostrar el pasado; se pasa de largo en cada parada y cada giro. La navegación por estima también corre en el emisor: el dueño simula la estimación de los receptores y solo envía una actualización cuando el estado real se aleja de ella más que un umbral, lo que ahorra ancho de banda para vehículos y objetos lentos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Input Delay",
+            "es": "Retraso de entrada"
+          },
+          "definition": {
+            "en": "Deliberately executing local inputs a few frames after they are pressed, so remote players' inputs for the same frame have time to arrive. Lockstep and fighting games use it: two or three frames, about 33–50 ms at 60 fps, are barely noticeable, while larger delays make controls feel sluggish, which is why rollback netcode combines a small delay with prediction.",
+            "es": "Ejecutar a propósito las entradas locales unos cuadros después de presionarlas, para que las entradas de los jugadores remotos para ese mismo cuadro tengan tiempo de llegar. Los juegos con lockstep y los de pelea lo usan: dos o tres cuadros, unos 33–50 ms a 60 fps, apenas se notan, mientras que retrasos mayores hacen que los controles se sientan lentos, por eso el netcode con rollback combina un retraso pequeño con predicción."
           }
         }
       ],
@@ -174307,6 +178613,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Desync",
+            "es": "Desincronización (desync)"
+          },
+          "definition": {
+            "en": "When the game states on two machines that should be identical drift apart, such as a unit alive on one screen and dead on another. In deterministic lockstep it comes from non-determinism: floating-point differences between CPUs, unordered iteration, or random numbers not drawn from a shared seeded generator. Games detect it by exchanging checksums of the state every few frames.",
+            "es": "Cuando los estados del juego en dos máquinas que deberían ser idénticos se separan, como una unidad viva en una pantalla y muerta en otra. En el lockstep determinista proviene del no determinismo: diferencias de punto flotante entre CPU, iteración sin orden fijo o números aleatorios que no salen de un generador compartido con semilla. Los juegos la detectan intercambiando sumas de verificación del estado cada pocos cuadros."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -174682,6 +179000,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Networked code is tested under controlled bad conditions: a network simulator adds latency, jitter and loss, bots play scripted matches, and automated checks assert invariants such as bounded corrections and agreement between client and server. Seeding every random choice makes each run reproducible, so fuzzing over many seeds finds rare bugs and a failing seed replays the exact run for debugging.",
             "es": "El código de red se prueba en malas condiciones controladas: un simulador de red agrega latencia, jitter y pérdida, los bots juegan partidas programadas y las comprobaciones automáticas verifican invariantes como correcciones acotadas y acuerdo entre cliente y servidor. Usar semilla en cada elección aleatoria hace que cada ejecución sea reproducible, así que el fuzzing sobre muchas semillas encuentra errores raros y una semilla que falla repite exactamente la ejecución para depurarla."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "NAT Traversal",
+            "es": "Atravesamiento de NAT"
+          },
+          "definition": {
+            "en": "Techniques that let two players behind home routers connect directly even though neither has a public address that accepts incoming connections. STUN tells each client its public address and port, UDP hole punching has both sides send packets at the same time to open mappings, and when that fails a TURN or relay server forwards the traffic at extra cost and latency.",
+            "es": "Técnicas que permiten que dos jugadores detrás de routers domésticos se conecten directamente aunque ninguno tenga una dirección pública que acepte conexiones entrantes. STUN le dice a cada cliente su dirección y puerto públicos, la perforación de huecos UDP hace que ambos lados envíen paquetes al mismo tiempo para abrir las asociaciones, y cuando eso falla un servidor TURN o de retransmisión reenvía el tráfico con costo y latencia extra."
           }
         }
       ],
@@ -175062,6 +179392,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "C places struct fields in declaration order, aligns each one to its natural size and pads the total to a multiple of the largest alignment. NASM's `struc`/`endstruc` defines named offsets (`item.qty`) and the size (`item_size`), `alignb` inserts the same padding, and `istruc`/`at`/`iend` builds initialised instances.",
             "es": "C coloca los campos de un struct en el orden de declaración, alinea cada uno a su tamaño natural y rellena el total hasta un múltiplo de la mayor alineación. `struc`/`endstruc` de NASM define desplazamientos con nombre (`item.qty`) y el tamaño (`item_size`), `alignb` inserta el mismo relleno, e `istruc`/`at`/`iend` construye instancias inicializadas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "AL for Variadic Calls",
+            "es": "AL en llamadas variádicas"
+          },
+          "definition": {
+            "en": "When calling a variadic C function such as `printf`, the System V ABI expects `al` to hold an upper bound on how many vector registers (`xmm0`–`xmm7`) carry arguments. With no floating-point arguments, write `xor eax, eax` just before `call printf`; leaving garbage there can make the call misbehave.",
+            "es": "Al llamar a una función variádica de C como `printf`, la ABI System V espera que `al` contenga una cota superior de cuántos registros vectoriales (`xmm0`–`xmm7`) llevan argumentos. Sin argumentos de punto flotante, escribe `xor eax, eax` justo antes de `call printf`; dejar basura ahí puede hacer que la llamada se comporte mal."
           }
         }
       ],
@@ -175471,6 +179813,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Skip Pointers",
+            "es": "Punteros de salto"
+          },
+          "definition": {
+            "en": "Extra links in a sorted postings list that jump ahead, typically about √L entries in a list of length L. When intersecting two lists for an AND query, if a skip target is still not past the other list's current document ID, the merge follows the skip and avoids comparing every posting in between. They help most when one list is much shorter than the other.",
+            "es": "Enlaces adicionales en una lista de postings ordenada que saltan hacia adelante, normalmente unas √L entradas en una lista de longitud L. Al intersecar dos listas para una consulta AND, si el destino del salto todavía no pasa el ID de documento actual de la otra lista, la mezcla sigue el salto y evita comparar todos los postings intermedios. Ayudan más cuando una lista es mucho más corta que la otra."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -175848,6 +180202,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Steps applied to a query before ranking. Spelling correction finds candidate terms sharing many character k-grams (Jaccard over a k-gram index) and picks by edit distance and frequency. Autocomplete walks a trie of past queries under the typed prefix and returns the most frequent completions. Query expansion adds synonyms or co-occurring terms to raise recall.",
             "es": "Pasos que se aplican a una consulta antes del ranking. La corrección ortográfica encuentra términos candidatos que comparten muchos k-gramas de caracteres (Jaccard sobre un índice de k-gramas) y elige por distancia de edición y frecuencia. El autocompletado recorre un trie de consultas pasadas bajo el prefijo escrito y devuelve las terminaciones más frecuentes. La expansión de consultas agrega sinónimos o términos que coaparecen para subir la exhaustividad."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Document Length Normalization",
+            "es": "Normalización por longitud del documento"
+          },
+          "definition": {
+            "en": "Adjusting term scores so that long documents do not win just because they contain more words and therefore more matches. Cosine similarity divides by vector length, and BM25's parameter b, typically 0.75, interpolates between no normalisation and full normalisation by the document's length relative to the average.",
+            "es": "Ajustar las puntuaciones de los términos para que los documentos largos no ganen solo por tener más palabras y, por tanto, más coincidencias. La similitud coseno divide entre la longitud del vector, y el parámetro b de BM25, normalmente 0.75, interpola entre ninguna normalización y la normalización completa por la longitud del documento respecto al promedio."
           }
         }
       ],
@@ -176231,6 +180597,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Judgment Pooling",
+            "es": "Agrupación de juicios (pooling)"
+          },
+          "definition": {
+            "en": "Building relevance judgements for a large collection by taking the top k results, often 100, from many different systems, merging them into a pool and having assessors judge only those documents. Unjudged documents are assumed non-relevant, which is why TREC-style collections can underrate a new system that finds relevant documents no pooled system retrieved.",
+            "es": "Construir juicios de relevancia para una colección grande tomando los primeros k resultados, a menudo 100, de muchos sistemas distintos, reuniéndolos en un pool y haciendo que los evaluadores juzguen solo esos documentos. Los documentos no juzgados se consideran no relevantes, por eso las colecciones tipo TREC pueden subestimar un sistema nuevo que encuentra documentos relevantes que ningún sistema del pool recuperó."
+          }
+        },
+        {
+          "term": {
+            "en": "Mean Reciprocal Rank",
+            "es": "Rango recíproco medio"
+          },
+          "definition": {
+            "en": "The average over queries of 1 / rank of the first relevant result: 1 if it comes first, 0.5 if second, 0.33 if third, and 0 if none is found. It suits tasks where users want one good answer, such as known-item search or question answering; for two queries whose first relevant results sit at ranks 1 and 4, MRR = (1 + 0.25) / 2 = 0.625.",
+            "es": "El promedio sobre las consultas de 1 / posición del primer resultado relevante: 1 si sale primero, 0.5 si sale segundo, 0.33 si sale tercero y 0 si no se encuentra. Es adecuado para tareas en las que se quiere una sola buena respuesta, como buscar un elemento conocido o responder preguntas; para dos consultas cuyos primeros resultados relevantes están en las posiciones 1 y 4, MRR = (1 + 0.25) / 2 = 0.625."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -176608,6 +180996,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Exact nearest-neighbour search compares the query with every vector. Approximate indexes avoid that: IVF clusters vectors with k-means and searches only the nprobe closest clusters; HNSW builds layered proximity graphs and walks greedily from a sparse top layer, widening the search with a beam of size ef. Quality is measured as recall@k against exact search. Hybrid search fuses lexical and dense rankings, for example with reciprocal rank fusion.",
             "es": "La búsqueda exacta de vecinos más cercanos compara la consulta con cada vector. Los índices aproximados lo evitan: IVF agrupa los vectores con k-medias y busca solo en los nprobe grupos más cercanos; HNSW construye grafos de proximidad por capas y camina de forma voraz desde una capa superior dispersa, ampliando la búsqueda con un haz de tamaño ef. La calidad se mide como recall@k frente a la búsqueda exacta. La búsqueda híbrida fusiona rankings léxicos y densos, por ejemplo con fusión por rango recíproco."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Anchor Text",
+            "es": "Texto ancla"
+          },
+          "definition": {
+            "en": "The clickable text of a link, such as 'cheap flights to Lima'. Search engines index it as part of the target page, because it describes that page in other people's words, often better than the page describes itself. It also lets a page rank for terms it never contains, which spammers have abused with link schemes.",
+            "es": "El texto en el que se hace clic en un enlace, como 'vuelos baratos a Lima'. Los buscadores lo indexan como parte de la página destino, porque describe esa página con palabras de otras personas, a menudo mejor de lo que la página se describe a sí misma. También permite que una página se posicione por términos que nunca contiene, algo de lo que los spammers han abusado con esquemas de enlaces."
           }
         }
       ],
@@ -176991,6 +181391,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A good specification allows every acceptable behaviour and nothing else: an underspecified one admits wrong implementations, an overspecified one constrains how rather than what and rejects correct ones.",
             "es": "Una buena especificación permite todo comportamiento aceptable y nada más: una subespecificada admite implementaciones incorrectas y una sobreespecificada restringe el cómo en lugar del qué y rechaza implementaciones correctas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Frame Condition",
+            "es": "Condición de marco"
+          },
+          "definition": {
+            "en": "The part of a specification that says what an operation may change, and therefore implicitly what it must leave alone, as in Dafny's `modifies a` clause. Without it, a postcondition about an array a says nothing about other variables, and a proof about the caller cannot assume they kept their values.",
+            "es": "La parte de una especificación que dice qué puede cambiar una operación y, por lo tanto, implícitamente qué debe dejar intacto, como la cláusula `modifies a` de Dafny. Sin ella, una poscondición sobre un arreglo a no dice nada de otras variables, y una prueba sobre quien llama no puede suponer que conservaron sus valores."
           }
         }
       ],
@@ -177401,6 +181813,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Assignment Axiom",
+            "es": "Axioma de asignación"
+          },
+          "definition": {
+            "en": "The Hoare-logic rule {Q[e/x]} x := e {Q}: to guarantee Q after assigning e to x, Q must hold beforehand with e substituted for x. For {?} x := x + 1 {x > 5}, the precondition is x + 1 > 5, that is x > 4. The rule works backwards from the postcondition, which is why weakest preconditions are computed in that direction.",
+            "es": "La regla de la lógica de Hoare {Q[e/x]} x := e {Q}: para garantizar Q después de asignar e a x, Q debe cumplirse antes con e sustituida en lugar de x. Para {?} x := x + 1 {x > 5}, la precondición es x + 1 > 5, es decir x > 4. La regla trabaja hacia atrás desde la poscondición, por eso las precondiciones más débiles se calculan en esa dirección."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -177808,6 +182232,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Safety vs Liveness Properties",
+            "es": "Propiedades de seguridad vs vivacidad"
+          },
+          "definition": {
+            "en": "A safety property says something bad never happens, such as two processes never being in the critical section at once; a violation is shown by a finite trace. A liveness property says something good eventually happens, such as every request eventually getting a response; a violation needs an infinite trace in which the response never comes. In LTL they look like G ¬bad and G (request → F response).",
+            "es": "Una propiedad de seguridad dice que algo malo nunca ocurre, como que dos procesos nunca estén a la vez en la sección crítica; una violación se muestra con una traza finita. Una propiedad de vivacidad dice que algo bueno ocurre en algún momento, como que toda solicitud reciba respuesta tarde o temprano; una violación requiere una traza infinita en la que la respuesta nunca llega. En LTL se ven como G ¬malo y G (solicitud → F respuesta)."
+          }
+        },
+        {
+          "term": {
+            "en": "State Explosion",
+            "es": "Explosión de estados"
+          },
+          "definition": {
+            "en": "The exponential growth of a system's state space with the number of components: n processes with k local states each can reach up to kⁿ global states, and every added variable multiplies the count. It is the main limit of explicit-state model checking; partial-order reduction, symmetry reduction, symbolic representations such as BDDs and bounded model checking all fight it.",
+            "es": "El crecimiento exponencial del espacio de estados de un sistema con el número de componentes: n procesos con k estados locales cada uno pueden alcanzar hasta kⁿ estados globales, y cada variable agregada multiplica la cuenta. Es el límite principal de la verificación de modelos con estados explícitos; la reducción de orden parcial, la reducción por simetría, las representaciones simbólicas como los BDD y la verificación acotada la combaten."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -178205,6 +182651,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "By Rice's theorem no tool decides non-trivial program properties in general, so verification techniques trade automation, completeness and precision; testing shows bugs, proofs and sound analyses show their absence.",
             "es": "Por el teorema de Rice ninguna herramienta decide en general propiedades no triviales de los programas, así que las técnicas de verificación equilibran automatización, completitud y precisión; las pruebas muestran errores y las demostraciones y los análisis correctos muestran su ausencia."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Unsat Core",
+            "es": "Núcleo insatisfacible"
+          },
+          "definition": {
+            "en": "A subset of the constraints given to a SAT or SMT solver that is already unsatisfiable on its own. When verification fails because assumptions contradict each other, or a configuration problem has no solution, the core points to the few clauses responsible. Solvers can report one, and a minimal core is one where removing any clause makes it satisfiable.",
+            "es": "Un subconjunto de las restricciones dadas a un solucionador SAT o SMT que ya es insatisfacible por sí solo. Cuando una verificación falla porque las suposiciones se contradicen, o un problema de configuración no tiene solución, el núcleo señala las pocas cláusulas responsables. Los solucionadores pueden reportar uno, y un núcleo mínimo es aquel en el que quitar cualquier cláusula lo vuelve satisfacible."
           }
         }
       ],
@@ -178614,6 +183072,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Global Phase",
+            "es": "Fase global"
+          },
+          "definition": {
+            "en": "A factor e^(iθ) multiplying a whole state vector. It has no observable effect, because every measurement probability |amplitude|² is unchanged, so |ψ⟩ and −|ψ⟩ are the same physical state. A relative phase between components, as in (|0⟩ + |1⟩)/√2 versus (|0⟩ − |1⟩)/√2, does matter, since later gates can turn it into different measurement outcomes.",
+            "es": "Un factor e^(iθ) que multiplica todo un vector de estado. No tiene efecto observable, porque ninguna probabilidad de medición |amplitud|² cambia, así que |ψ⟩ y −|ψ⟩ son el mismo estado físico. Una fase relativa entre componentes, como en (|0⟩ + |1⟩)/√2 frente a (|0⟩ − |1⟩)/√2, sí importa, porque compuertas posteriores pueden convertirla en resultados de medición distintos."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -178984,6 +183454,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "No-cloning theorem: no unitary maps |psi>|0> to |psi>|psi> for all states, because it would need <a|b> = <a|b>^2. Measuring a subset of qubits gives each outcome with the summed probability of its slice and leaves the rest in that slice, renormalised; a subsystem alone is described by a reduced density matrix.",
             "es": "Teorema de no clonación: ninguna unitaria lleva |psi>|0> a |psi>|psi> para todos los estados, porque requeriría <a|b> = <a|b>^2. Medir un subconjunto de qubits da cada resultado con la probabilidad sumada de su rebanada y deja al resto en esa rebanada, renormalizada; un subsistema por sí solo se describe con una matriz de densidad reducida."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Product State",
+            "es": "Estado producto"
+          },
+          "definition": {
+            "en": "A multi-qubit state that can be written as a tensor product of single-qubit states, such as |0⟩ ⊗ |+⟩. Each qubit then has its own state, and measuring one tells you nothing about the others. A state that cannot be factored this way, such as the Bell state (|00⟩ + |11⟩)/√2, is entangled.",
+            "es": "Un estado de varios qubits que se puede escribir como producto tensorial de estados de un qubit, como |0⟩ ⊗ |+⟩. Entonces cada qubit tiene su propio estado, y medir uno no dice nada sobre los demás. Un estado que no se puede factorizar así, como el estado de Bell (|00⟩ + |11⟩)/√2, está entrelazado."
           }
         }
       ],
@@ -179361,6 +183843,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Quantum Oracle",
+            "es": "Oráculo cuántico"
+          },
+          "definition": {
+            "en": "A black-box gate that encodes the function an algorithm queries, typically as U_f|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, or as a phase oracle that maps |x⟩ to (−1)^f(x)|x⟩. Query complexity counts oracle calls: Grover's search needs about (π/4)√N of them, where classical search needs about N/2 on average. A real oracle requires a reversible circuit for f.",
+            "es": "Una compuerta de caja negra que codifica la función que consulta un algoritmo, normalmente como U_f|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, o como un oráculo de fase que lleva |x⟩ a (−1)^f(x)|x⟩. La complejidad de consultas cuenta las llamadas al oráculo: la búsqueda de Grover necesita unas (π/4)√N, mientras que la búsqueda clásica necesita unas N/2 en promedio. Un oráculo real requiere un circuito reversible para f."
+          }
+        },
+        {
+          "term": {
+            "en": "Uncomputation",
+            "es": "Descómputo (uncomputation)"
+          },
+          "definition": {
+            "en": "Running part of a circuit in reverse to return ancilla (scratch) qubits to |0⟩ after their value has been used. Leftover garbage qubits stay entangled with the result and would destroy the interference an algorithm relies on, so reversible circuits compute, copy the answer out with CNOT gates, then uncompute.",
+            "es": "Ejecutar en reversa parte de un circuito para devolver los qubits auxiliares (ancillas) a |0⟩ después de usar su valor. Los qubits basura que quedan siguen entrelazados con el resultado y destruirían la interferencia de la que depende un algoritmo, así que los circuitos reversibles calculan, copian la respuesta con compuertas CNOT y luego descomputan."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -179731,6 +184235,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Large fault-tolerant machines would break RSA and elliptic-curve cryptography (Shor) and weaken symmetric keys quadratically (Grover); post-quantum algorithms such as ML-KEM and ML-DSA replace the former. BQP is not believed to contain NP-complete problems, and advantage claims so far concern specialised sampling tasks.",
             "es": "Las máquinas grandes tolerantes a fallas romperían RSA y la criptografía de curvas elípticas (Shor) y debilitarían cuadráticamente las claves simétricas (Grover); algoritmos poscuánticos como ML-KEM y ML-DSA reemplazan a los primeros. No se cree que BQP contenga problemas NP-completos, y las afirmaciones de ventaja hasta ahora se refieren a tareas de muestreo especializadas."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Logical Qubit",
+            "es": "Qubit lógico"
+          },
+          "definition": {
+            "en": "A qubit encoded redundantly across many noisy physical qubits by an error-correcting code, so errors can be detected and corrected faster than they accumulate. With today's error rates a surface code may need hundreds to over a thousand physical qubits per logical qubit, which is why useful fault-tolerant machines need far more physical qubits than current devices have.",
+            "es": "Un qubit codificado de forma redundante en muchos qubits físicos ruidosos mediante un código de corrección de errores, para que los errores se detecten y corrijan más rápido de lo que se acumulan. Con las tasas de error actuales, un código de superficie puede necesitar de cientos a más de mil qubits físicos por qubit lógico, por eso las máquinas tolerantes a fallos útiles necesitan muchos más qubits físicos de los que tienen los dispositivos actuales."
           }
         }
       ],
@@ -180115,6 +184631,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Workspace",
+            "es": "Espacio de trabajo"
+          },
+          "definition": {
+            "en": "The set of all positions, and sometimes orientations, that a robot's end effector can reach. A planar arm with links of lengths 2 and 1 reaches every point whose distance from the base is between 1 and 3, a ring. On the workspace boundary the arm is fully stretched or folded, singular configurations where it cannot move in some directions.",
+            "es": "El conjunto de todas las posiciones, y a veces orientaciones, que puede alcanzar el efector final de un robot. Un brazo plano con eslabones de longitudes 2 y 1 alcanza todo punto cuya distancia a la base esté entre 1 y 3, un anillo. En el borde del espacio de trabajo el brazo está totalmente estirado o plegado, configuraciones singulares en las que no puede moverse en algunas direcciones."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -180495,6 +185023,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Integral Windup",
+            "es": "Saturación del integrador (windup)"
+          },
+          "definition": {
+            "en": "When an actuator saturates, such as a motor already at full power, the integral term of a PID controller keeps accumulating error it cannot act on; once the target is reached, the huge stored integral causes a long overshoot. Anti-windup fixes include clamping the integral, pausing integration while the output is saturated, and back-calculation.",
+            "es": "Cuando un actuador se satura, como un motor que ya está a máxima potencia, el término integral de un controlador PID sigue acumulando un error sobre el que no puede actuar; al alcanzar el objetivo, la enorme integral acumulada provoca un sobreimpulso largo. Las soluciones anti-windup incluyen limitar la integral, pausar la integración mientras la salida está saturada y el cálculo hacia atrás."
+          }
+        },
+        {
+          "term": {
+            "en": "Steady-State Error",
+            "es": "Error en estado estacionario"
+          },
+          "definition": {
+            "en": "The difference between the target and the value a control system settles at once transients die out. A proportional-only controller holding an arm against gravity settles slightly below the target, because some error is needed to produce the holding torque; adding an integral term removes this constant error.",
+            "es": "La diferencia entre el objetivo y el valor en el que se estabiliza un sistema de control una vez que pasan los transitorios. Un controlador solo proporcional que sostiene un brazo contra la gravedad se estabiliza un poco por debajo del objetivo, porque se necesita algo de error para producir el par que lo sostiene; agregar un término integral elimina este error constante."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -180869,6 +185419,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Sensor Fusion",
+            "es": "Fusión de sensores"
+          },
+          "definition": {
+            "en": "Combining readings from several sensors to get an estimate better than any one alone, such as wheel odometry (smooth but drifting) with GPS (absolute but noisy), or a gyroscope with an accelerometer for orientation. A Kalman filter weights each source by its uncertainty; a simpler complementary filter trusts one sensor at high frequencies and the other at low ones.",
+            "es": "Combinar las lecturas de varios sensores para obtener una estimación mejor que la de cualquiera por separado, como la odometría de las ruedas (suave pero con deriva) con el GPS (absoluto pero ruidoso), o un giroscopio con un acelerómetro para la orientación. Un filtro de Kalman pondera cada fuente según su incertidumbre; un filtro complementario, más sencillo, confía en un sensor en las frecuencias altas y en el otro en las bajas."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -181240,6 +185802,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Robots working near people need a risk assessment and safety functions such as protective stops, speed and separation monitoring and power and force limiting, described in standards like ISO 10218 and ISO/TS 15066. Beyond safety, deployment raises questions of accountability, privacy, labour and trust that engineers share responsibility for.",
             "es": "Los robots que trabajan cerca de personas necesitan una evaluación de riesgos y funciones de seguridad como paros de protección, monitoreo de velocidad y separación y limitación de potencia y fuerza, descritas en normas como ISO 10218 e ISO/TS 15066. Más allá de la seguridad, el despliegue plantea preguntas de responsabilidad, privacidad, trabajo y confianza de las que los ingenieros también son responsables."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Obstacle Inflation",
+            "es": "Inflado de obstáculos"
+          },
+          "definition": {
+            "en": "Growing every obstacle in a map by the robot's radius, plus a safety margin, so the robot can be planned for as a single point. A path that stays out of the inflated cells keeps the real robot's body clear of the real obstacles. ROS 2 costmaps go further and add a cost that decreases with distance, so paths prefer to keep away from walls.",
+            "es": "Agrandar cada obstáculo de un mapa según el radio del robot, más un margen de seguridad, para poder planificar como si el robot fuera un solo punto. Un camino que se mantiene fuera de las celdas infladas mantiene el cuerpo real del robot lejos de los obstáculos reales. Los mapas de costos de ROS 2 van más allá y agregan un costo que disminuye con la distancia, para que los caminos prefieran alejarse de las paredes."
           }
         }
       ],
@@ -181624,6 +186198,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hamming Distance",
+            "es": "Distancia de Hamming"
+          },
+          "definition": {
+            "en": "The number of positions at which two equal-length strings differ: GGGCCGTTGGT and GGACCGTTGAC have distance 3. Finding approximate occurrences of a motif means finding substrings within Hamming distance d of it, since point mutations substitute bases. It ignores insertions and deletions, which edit distance handles.",
+            "es": "La cantidad de posiciones en las que difieren dos cadenas de igual longitud: GGGCCGTTGGT y GGACCGTTGAC tienen distancia 3. Encontrar apariciones aproximadas de un motivo significa encontrar subcadenas a distancia de Hamming a lo más d de él, ya que las mutaciones puntuales sustituyen bases. Ignora las inserciones y eliminaciones, que maneja la distancia de edición."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -182001,6 +186587,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "BLAST indexes short words, finds exact or high-scoring word hits (seeds) between the query and the database, extends each seed without gaps until the score drops X below its best (X-drop), and then refines with gapped alignment. The E-value, E = K m n e^(-lambda S), estimates how many hits of score S or better are expected by chance in a search space of size m x n.",
             "es": "BLAST indexa palabras cortas, encuentra coincidencias exactas o de alto puntaje (semillas) entre la consulta y la base de datos, extiende cada semilla sin huecos hasta que el puntaje cae X por debajo de su mejor valor (caída X) y luego refina con alineación con huecos. El valor E, E = K m n e^(-lambda S), estima cuántos resultados con puntaje S o mejor se esperan por azar en un espacio de búsqueda de tamaño m x n."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "E-value",
+            "es": "Valor E"
+          },
+          "definition": {
+            "en": "In BLAST, the number of alignments scoring at least as well as the one found that would be expected by chance in a database of that size. An E-value of 10⁻³⁰ means the match is almost certainly not random, while one near 1 is what unrelated sequences produce; unlike a raw score, it accounts for query and database length.",
+            "es": "En BLAST, la cantidad de alineamientos con una puntuación al menos tan buena como la encontrada que se esperaría por azar en una base de datos de ese tamaño. Un valor E de 10⁻³⁰ significa que la coincidencia casi seguro no es aleatoria, mientras que uno cercano a 1 es lo que producen secuencias sin relación; a diferencia de la puntuación cruda, tiene en cuenta la longitud de la consulta y de la base de datos."
           }
         }
       ],
@@ -182384,6 +186982,28 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Contig",
+            "es": "Contig"
+          },
+          "definition": {
+            "en": "A contiguous sequence assembled from overlapping reads with no gaps, the main output of genome assembly. Repeats longer than the reads and low-coverage regions break an assembly into many contigs; paired-end or long reads then order and orient them into scaffolds, with gaps of estimated size between them.",
+            "es": "Una secuencia contigua ensamblada a partir de lecturas superpuestas, sin huecos, el resultado principal del ensamblaje de genomas. Las repeticiones más largas que las lecturas y las regiones con poca cobertura rompen un ensamblaje en muchos contigs; luego las lecturas pareadas o largas los ordenan y orientan en andamios (scaffolds), con huecos de tamaño estimado entre ellos."
+          }
+        },
+        {
+          "term": {
+            "en": "N50",
+            "es": "N50"
+          },
+          "definition": {
+            "en": "An assembly statistic: sort the contigs from longest to shortest and add up their lengths; N50 is the length of the contig at which the running total first reaches half of the assembly size. With contigs of 80, 70, 50, 40, 30 and 20 kb (290 kb in total), the running sums are 80 and then 150 ≥ 145, so N50 = 70 kb. Higher means less fragmented, but it says nothing about correctness.",
+            "es": "Una estadística de ensamblaje: se ordenan los contigs del más largo al más corto y se suman sus longitudes; N50 es la longitud del contig con el que la suma acumulada alcanza por primera vez la mitad del tamaño del ensamblaje. Con contigs de 80, 70, 50, 40, 30 y 20 kb (290 kb en total), las sumas acumuladas son 80 y luego 150 ≥ 145, así que N50 = 70 kb. Un valor mayor indica menos fragmentación, pero no dice nada sobre la exactitud."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -182755,6 +187375,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A variant is a position where individuals differ from a reference, such as a single-nucleotide polymorphism (SNP). Variant calling estimates genotypes from read pileups using likelihoods. A genome-wide association study (GWAS) tests many variants for differences in frequency between cases and controls, with strict multiple-testing thresholds. Genomes identify people and their relatives, so genomic data needs consent, security and careful sharing.",
             "es": "Una variante es una posición donde los individuos difieren de una referencia, como un polimorfismo de un solo nucleótido (SNP). La determinación de variantes estima genotipos a partir de apilamientos de lecturas usando verosimilitudes. Un estudio de asociación del genoma completo (GWAS) prueba muchas variantes buscando diferencias de frecuencia entre casos y controles, con umbrales estrictos por pruebas múltiples. Los genomas identifican a las personas y a sus familiares, así que los datos genómicos necesitan consentimiento, seguridad y un intercambio cuidadoso."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Molecular Clock",
+            "es": "Reloj molecular"
+          },
+          "definition": {
+            "en": "The hypothesis that mutations accumulate in a gene at a roughly constant rate, so the number of differences between two species' sequences is proportional to the time since they diverged. Calibrated with fossil dates, it estimates divergence times. Real rates vary between lineages and genes, which relaxed-clock models allow for, while UPGMA assumes a strict clock.",
+            "es": "La hipótesis de que las mutaciones se acumulan en un gen a un ritmo aproximadamente constante, de modo que la cantidad de diferencias entre las secuencias de dos especies es proporcional al tiempo desde que divergieron. Calibrado con fechas de fósiles, estima tiempos de divergencia. Las tasas reales varían entre linajes y genes, algo que permiten los modelos de reloj relajado, mientras que UPGMA supone un reloj estricto."
           }
         }
       ],
@@ -183135,6 +187767,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Comparing a model's results across groups of people, for example accuracy, recall (equal opportunity) and selection rate (demographic parity) per group. Different fairness measures can conflict, so choosing one is a decision about values as well as math.",
             "es": "Comparar los resultados de un modelo entre grupos de personas, por ejemplo la exactitud, la sensibilidad (igualdad de oportunidades) y la tasa de selección (paridad demográfica) de cada grupo. Las distintas medidas de equidad pueden contradecirse, así que elegir una es una decisión de valores además de matemática."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ground Truth",
+            "es": "Verdad de referencia (ground truth)"
+          },
+          "definition": {
+            "en": "The correct answers a model is trained and evaluated against, usually human labels or real measured outcomes. It is only as good as the process that produced it: tired labelers, unclear guidelines or disagreement between annotators put errors into the ground truth itself, which caps how well any model can score.",
+            "es": "Las respuestas correctas con las que se entrena y evalúa un modelo, normalmente etiquetas humanas o resultados medidos en la realidad. Solo es tan buena como el proceso que la produjo: etiquetadores cansados, instrucciones poco claras o desacuerdos entre anotadores meten errores en la propia verdad de referencia, lo que limita la puntuación que cualquier modelo puede alcanzar."
           }
         }
       ],
@@ -183568,6 +188212,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Alpha-Beta Pruning",
+            "es": "Poda alfa-beta"
+          },
+          "definition": {
+            "en": "An optimisation of minimax that skips branches which cannot change the final decision. It tracks alpha, the best score the maximiser can already guarantee, and beta, the best the minimiser can guarantee, and stops exploring a move as soon as alpha ≥ beta. It picks exactly the same move as plain minimax, and with good move ordering searches about twice as deep in the same time.",
+            "es": "Una optimización de minimax que omite las ramas que no pueden cambiar la decisión final. Lleva alfa, la mejor puntuación que el maximizador ya puede garantizar, y beta, la mejor que puede garantizar el minimizador, y deja de explorar una jugada en cuanto alfa ≥ beta. Elige exactamente la misma jugada que minimax, y con un buen orden de jugadas busca cerca del doble de profundidad en el mismo tiempo."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -183995,6 +188651,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "A generative model learns the patterns in its training data so it can produce new samples. A diffusion model is trained to remove noise from images; to generate, it starts from random noise and denoises it step by step into an image, often guided by a text prompt.",
             "es": "Un modelo generativo aprende los patrones de sus datos de entrenamiento para poder producir muestras nuevas. Un modelo de difusión se entrena para quitar ruido de las imágenes; para generar, parte de ruido aleatorio y lo limpia paso a paso hasta obtener una imagen, a menudo guiado por un prompt de texto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Cosine Similarity",
+            "es": "Similitud coseno"
+          },
+          "definition": {
+            "en": "A measure of how closely two vectors point in the same direction: their dot product divided by the product of their lengths. It ranges from −1 (opposite) through 0 (unrelated) to 1 (same direction) and ignores length. Search and recommendation systems use it to compare embeddings, so 'cat' and 'kitten' score high.",
+            "es": "Una medida de qué tanto apuntan dos vectores en la misma dirección: su producto punto dividido entre el producto de sus longitudes. Va de −1 (opuestos) pasando por 0 (sin relación) hasta 1 (misma dirección) e ignora la longitud. Los sistemas de búsqueda y recomendación la usan para comparar embeddings, así 'gato' y 'gatito' obtienen un valor alto."
           }
         }
       ],
@@ -185288,6 +189956,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Lazy Evaluation",
+            "es": "Evaluación perezosa"
+          },
+          "definition": {
+            "en": "Computing values only when they are requested. A generator pauses at each `yield`, so `function* naturals() { let n = 0; while (true) yield n++; }` describes an infinite sequence safely: a consumer that takes only the first five values makes the loop run only five times.",
+            "es": "Calcular valores solo cuando se piden. Un generador se pausa en cada `yield`, así que `function* naturales() { let n = 0; while (true) yield n++; }` describe una secuencia infinita sin peligro: un consumidor que toma solo los primeros cinco valores hace que el ciclo se ejecute solo cinco veces."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -185715,6 +190395,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Automated checks written as code: an assertion throws when a condition fails (`equal`, `deepEqual`, `throws`), and a runner calls each named test, catches failures and reports them with expected and actual values. Frameworks such as `node:test` or Jest add conveniences on top of the same idea.",
             "es": "Comprobaciones automáticas escritas como código: una aserción lanza un error cuando una condición falla (`equal`, `deepEqual`, `throws`), y un ejecutor llama a cada prueba con nombre, atrapa las fallas y las informa con los valores esperado y obtenido. Los frameworks como `node:test` o Jest agregan comodidades sobre la misma idea."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Named vs Default Export",
+            "es": "Exportación con nombre vs por defecto"
+          },
+          "definition": {
+            "en": "A module can have many named exports, imported with braces and their exact names (`import { parse, format } from './date.js'`), and at most one default export, imported under any name without braces (`import Chart from './chart.js'`). Tools catch typos and renames more easily with named exports, so many style guides prefer them.",
+            "es": "Un módulo puede tener muchas exportaciones con nombre, que se importan con llaves y su nombre exacto (`import { parse, format } from './date.js'`), y como máximo una exportación por defecto, que se importa con cualquier nombre y sin llaves (`import Chart from './chart.js'`). Las herramientas detectan erratas y renombres más fácilmente con exportaciones con nombre, por eso muchas guías de estilo las prefieren."
           }
         }
       ],
@@ -186149,6 +190841,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Partial Application",
+            "es": "Aplicación parcial"
+          },
+          "definition": {
+            "en": "Fixing some of a function's arguments to get a new function that takes the rest. With `const add = (a, b) => a + b`, the function `const add5 = (b) => add(5, b)`, or `add.bind(null, 5)`, adds 5 to anything. Unlike currying, which turns a function into a chain of one-argument functions, partial application can fix any number of arguments at once.",
+            "es": "Fijar algunos argumentos de una función para obtener una nueva función que recibe el resto. Con `const sumar = (a, b) => a + b`, la función `const sumar5 = (b) => sumar(5, b)`, o `sumar.bind(null, 5)`, suma 5 a cualquier valor. A diferencia del currying, que convierte una función en una cadena de funciones de un argumento, la aplicación parcial puede fijar cualquier cantidad de argumentos a la vez."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -186579,6 +191283,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Lookup Table",
+            "es": "Tabla de búsqueda"
+          },
+          "definition": {
+            "en": "A small table that maps codes to descriptive values, such as country codes to country names or product ids to categories, attached to the main data with a left join. Keep its key unique: a duplicated code in the lookup silently multiplies the matching rows in the result.",
+            "es": "Una tabla pequeña que asocia códigos con valores descriptivos, como códigos de país con nombres de país o ids de producto con categorías, y se une a los datos principales con un left join. Mantén su clave única: un código duplicado en la tabla de búsqueda multiplica en silencio las filas coincidentes del resultado."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -187006,6 +191722,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Two components of a time series. The trend is the long-run direction (growing, flat, falling); seasonality is a pattern that repeats with a fixed period, such as weekday versus weekend or summer versus winter. A seasonal index expresses each period's typical level relative to the average, and dividing by it (deseasonalising) makes different periods comparable.",
             "es": "Dos componentes de una serie de tiempo. La tendencia es la dirección de largo plazo (creciente, estable, decreciente); la estacionalidad es un patrón que se repite con un periodo fijo, como los días hábiles frente al fin de semana o el verano frente al invierno. Un índice estacional expresa el nivel típico de cada periodo en relación con el promedio, y dividir entre él (desestacionalizar) hace comparables los distintos periodos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "ISO 8601",
+            "es": "ISO 8601"
+          },
+          "definition": {
+            "en": "The international date and time format `YYYY-MM-DD`, optionally followed by a time and an offset, as in `2024-03-15T14:30:00+01:00`. It removes the ambiguity of 03/04/2024 (March 4 or April 3?), and dates written this way sort correctly as plain text. Python parses it with `datetime.fromisoformat()`.",
+            "es": "El formato internacional de fecha y hora `YYYY-MM-DD`, seguido opcionalmente de una hora y un desfase, como en `2024-03-15T14:30:00+01:00`. Elimina la ambigüedad de 03/04/2024 (¿3 de abril o 4 de marzo?), y las fechas escritas así se ordenan correctamente como texto simple. Python lo interpreta con `datetime.fromisoformat()`."
           }
         }
       ],
@@ -188303,6 +193031,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Soft Delete",
+            "es": "Borrado lógico"
+          },
+          "definition": {
+            "en": "Marking a row as deleted, usually by setting a `deleted_at` timestamp, instead of removing it, so it can be restored or audited. Every query must then filter with `WHERE deleted_at IS NULL`, unique constraints must account for deleted rows, and personal data may still need a real delete to satisfy privacy laws.",
+            "es": "Marcar una fila como borrada, normalmente asignando una fecha en `deleted_at`, en lugar de eliminarla, para poder restaurarla o auditarla. Entonces cada consulta debe filtrar con `WHERE deleted_at IS NULL`, las restricciones de unicidad deben tener en cuenta las filas borradas, y los datos personales pueden necesitar un borrado real para cumplir las leyes de privacidad."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -188732,6 +193472,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "An operation is idempotent if repeating it has the same effect as doing it once. Idempotency keys make non-idempotent requests safe to retry; clients retry transient failures with capped exponential backoff, jitter and a retry budget.",
             "es": "Una operación es idempotente si repetirla tiene el mismo efecto que hacerla una vez. Las claves de idempotencia vuelven seguras de reintentar las peticiones no idempotentes; los clientes reintentan las fallas transitorias con retroceso exponencial con tope, variación aleatoria y un presupuesto de reintentos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Dead-Letter Queue",
+            "es": "Cola de mensajes muertos"
+          },
+          "definition": {
+            "en": "A separate queue that receives messages after they fail processing a set number of times, so one poison message cannot block the main queue or be retried forever. Engineers inspect it, fix the bug or the data, and replay the messages. Alert on its size, because a growing dead-letter queue means silent failures.",
+            "es": "Una cola aparte que recibe los mensajes después de que fallan al procesarse una cantidad fija de veces, para que un mensaje envenenado no bloquee la cola principal ni se reintente para siempre. Los ingenieros la revisan, corrigen el error o los datos y reenvían los mensajes. Configura alertas sobre su tamaño, porque una cola de mensajes muertos que crece significa fallos silenciosos."
           }
         }
       ],
@@ -190029,6 +194781,18 @@ window.COURSE_CURRICULUM = {
           }
         }
       ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Change Blindness",
+            "es": "Ceguera al cambio"
+          },
+          "definition": {
+            "en": "The failure to notice a significant change in a scene, especially when it happens during a blink, a page reload or while attention is elsewhere. Users can miss a total that updated or an error message that appeared far from where they were looking, so interfaces place feedback near the point of action and use motion or highlighting to draw attention to changes.",
+            "es": "No notar un cambio importante en una escena, sobre todo cuando ocurre durante un parpadeo, una recarga de página o mientras la atención está en otro lado. Los usuarios pueden pasar por alto un total que se actualizó o un mensaje de error que apareció lejos de donde miraban, por eso las interfaces colocan la retroalimentación cerca del punto de acción y usan movimiento o resaltado para llamar la atención sobre los cambios."
+          }
+        }
+      ],
       "resources": [
         {
           "label": {
@@ -190456,6 +195220,18 @@ window.COURSE_CURRICULUM = {
           "definition": {
             "en": "Turning card-sort data into a similarity matrix and a dendrogram by hierarchical clustering, cutting it into proposed groups, then tree testing the resulting text-only menu with tasks and measuring success and directness.",
             "es": "Convertir los datos de una clasificación de tarjetas en una matriz de similitud y un dendrograma con agrupamiento jerárquico, cortarlo en grupos propuestos y luego poner a prueba el menú resultante, solo con texto, mediante tareas, midiendo el éxito y la ruta directa."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Optimistic UI",
+            "es": "Interfaz optimista"
+          },
+          "definition": {
+            "en": "Updating the interface immediately as if an action had succeeded, such as filling in the like button at once, while the request is still on its way to the server. The app feels instant; if the request fails, the interface must roll the change back and say so clearly. Use it only for actions that almost always succeed.",
+            "es": "Actualizar la interfaz de inmediato como si una acción hubiera tenido éxito, como rellenar el botón de me gusta al instante, mientras la solicitud todavía va camino al servidor. La aplicación se siente instantánea; si la solicitud falla, la interfaz debe revertir el cambio y decirlo con claridad. Úsala solo para acciones que casi siempre tienen éxito."
           }
         }
       ],
