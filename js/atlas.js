@@ -1,6 +1,6 @@
 // iPhone Duo: the phone's status capsule (time, battery, Wi-Fi) floats over the top-right corner of
 // the page, so on the Duo the header keeps its buttons clear of it. Detected from the screen's shape
-// (about 453 x 667 points, wider than other iPhones); ?duo=1 or ?duo=0 forces it on or off.
+// (wider for its height than other iPhones); ?duo=1 or ?duo=0 forces it on or off.
 (function detectDuo() {
   const q = new URLSearchParams(location.search).get('duo');
   try { if (q === '1' || q === '0') localStorage.setItem('atlas-duo', q); } catch (e) { /* storage blocked */ }
@@ -8,7 +8,10 @@
   try { pref = localStorage.getItem('atlas-duo'); } catch (e) { /* storage blocked */ }
   const short = Math.min(screen.width, screen.height), long = Math.max(screen.width, screen.height);
   const ios = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const auto = /iPhone ?Duo/i.test(navigator.userAgent) || (ios && short >= 430 && short <= 480 && short / long > 0.62);
+  // Outer screen about 453 x 667pt; the unfolded inner screen about 640 x 910pt. No other iPhone is
+  // that wide for its height, and the smallest iPad is 744pt across.
+  const outer = short >= 430 && short <= 480, inner = short >= 580 && short <= 720 && long < 1000;
+  const auto = /iPhone ?Duo/i.test(navigator.userAgent) || (ios && (outer || inner) && short / long > 0.62);
   document.documentElement.classList.toggle('duo', pref === '1' || (pref !== '0' && auto));
 })();
 

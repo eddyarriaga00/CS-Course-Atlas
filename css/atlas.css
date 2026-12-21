@@ -1622,6 +1622,9 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 :root { --duo-rail: 0px; }
 .duo-prefs { display: none; }
 @media (orientation: portrait) { html.duo { --duo-rail: max(82px, env(safe-area-inset-right, 0px)); } }
+/* In landscape (the unfolded inner screen turned sideways) the capsule sits in the top-right corner
+   instead, about 52 x 77pt; the header and pages keep the same clear strip so nothing scrolls under it. */
+@media (orientation: landscape) { html.duo { --duo-rail: max(84px, env(safe-area-inset-right, 0px)); } }
 html.duo .topbar { padding-right: var(--duo-rail); }
 html.duo main, html.duo .discovery main { padding-right: max(var(--duo-rail), 16px); }
 html.duo .bottom-nav { padding-right: var(--duo-rail); }
@@ -1671,4 +1674,15 @@ html.duo .cat-chips { margin-right: 0; padding-right: 0; }
 @media (max-width: 860px) {
   pre.code, pre.code.term, .output pre, .viz-code li, .pg-out pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .viz-code li code { min-width: 0; }
+}
+/* Home hero: the "Browse courses" link lines up with the two buttons beside it. */
+.hero-actions { align-items: center; }
+/* Duo inner screen in landscape: with the corner kept clear, search becomes a button (as on phones)
+   and the logo stands in for the Home link, so the header has room to breathe. */
+@media (orientation: landscape) and (min-width: 861px) {
+  html.duo .topbar .search:not(.open) { display: none; }
+  html.duo .topbar .search.open { display: block; position: fixed; top: calc(var(--topbar) + 8px); left: 12px; right: var(--duo-rail); margin: 0; max-width: none; z-index: 45; }
+  html.duo .search-btn { display: inline-grid !important; place-items: center; }
+  html.duo #primary-links a[href="#home"] { display: none; }
+  html.duo .top-actions { margin-left: auto; }
 }
