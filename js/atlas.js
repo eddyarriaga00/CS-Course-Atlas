@@ -1,3 +1,17 @@
+// iPhone Duo: the phone's status capsule (time, battery, Wi-Fi) floats over the top-right corner of
+// the page, so on the Duo the header keeps its buttons clear of it. Detected from the screen's shape
+// (about 453 x 667 points, wider than other iPhones); ?duo=1 or ?duo=0 forces it on or off.
+(function detectDuo() {
+  const q = new URLSearchParams(location.search).get('duo');
+  try { if (q === '1' || q === '0') localStorage.setItem('atlas-duo', q); } catch (e) { /* storage blocked */ }
+  let pref = null;
+  try { pref = localStorage.getItem('atlas-duo'); } catch (e) { /* storage blocked */ }
+  const short = Math.min(screen.width, screen.height), long = Math.max(screen.width, screen.height);
+  const ios = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const auto = /iPhone ?Duo/i.test(navigator.userAgent) || (ios && short >= 430 && short <= 480 && short / long > 0.62);
+  document.documentElement.classList.toggle('duo', pref === '1' || (pref !== '0' && auto));
+})();
+
 const UI = {
   en: {
     signIn: 'Sign in', skip: 'Skip to content', search: 'Search courses, modules, terms', home: 'Home', languageCourses: 'Languages', courses: 'Courses', allCourses: 'All courses', practice: 'Practice', account: 'Account', profile: 'Profile',
@@ -407,7 +421,10 @@ function renderChrome(route) {
   $('#primary-links').innerHTML = [['home','home'],['languages','languageCourses'],['courses','courses'],['practice','practice'],['playground','playground']].map(([url, label]) =>
     `<a href="#${url}"${route === url ? ' aria-current="page"' : ''}>${t(label)}</a>`).join('');
   const is = (r) => (route === r ? ' active' : '');
+  const themeNow = document.documentElement.dataset.theme || 'system';
+  const duoSeg = (opts, cur, action, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button aria-pressed="${v === cur}" data-action="${action}" data-v="${v}">${l}</button>`).join('')}</div>`;
   $('#sidebar').innerHTML = `
+    ${document.documentElement.classList.contains('duo') ? `<div class="duo-prefs">${duoSeg([['en', 'English'], ['es', 'Español']], state.lang, 'set-lang', t('language'))}${duoSeg([['system', t('system')], ['light', t('light')], ['dark', t('dark')]], themeNow, 'set-theme', t('theme'))}</div>` : ''}
     <a class="nav-item${is('home')}" href="#home">${navIco('home')}${t('home')}</a>
     <a class="nav-item${is('languages')}" href="#languages">${navIco('code')}${t('languageCourses')}</a>
     <a class="nav-item${is('courses')}" href="#courses">${navIco('grid')}${t('allCourses')}</a>
