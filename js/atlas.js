@@ -1465,13 +1465,9 @@ function runExample(button, stepThrough = false) {
   const id = button.dataset.id;
   const { ex, lang } = selectedExample(id);
   const program = { lang, code: ex.code[lang], expected: ex.output?.[lang] || '', from: moduleTitle(id) };
-  if (stepThrough) {
-    state.pg = program;
-    state.pgAutoStep = lang === 'python';
-    location.hash = '#playground';
-    return;
-  }
   let panel = $('#example-run');
+  // A panel from another example on the page belongs to that example: start a fresh one here.
+  if (panel && panel.closest('.code-card') !== button.closest('.code-card')) { if (state.viz) vizClose(); panel = null; }
   if (!panel) {
     panel = document.createElement('div');
     panel.id = 'example-run';
@@ -1481,6 +1477,12 @@ function runExample(button, stepThrough = false) {
     const recorded = button.closest('.code-card').querySelector('.output:not(.preview)');
     if (recorded) recorded.replaceWith(panel); else button.closest('.code-card').append(panel);
   }
+  if (stepThrough) {
+    // Step through right here in the example, without leaving the lesson.
+    traceProgram({ code: program.code, out: panel.querySelector('#example-out'), status: panel.querySelector('#example-status') });
+    return;
+  }
+  if (state.viz) vizClose();
   startProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'), button.closest('.code-card').querySelector('.runner-controls'));
   panel.scrollIntoView({ block: 'nearest', behavior: motionPreference.matches ? 'auto' : 'smooth' });
 }
@@ -1667,10 +1669,13 @@ finally:
     sys.stdout = __real
 print('__ATLAS_TRACE__' + json.dumps({'steps': __steps, 'out': __out.getvalue(), 'error': __err}))
 `;
-async function traceProgram() {
-  const pg = state.pg, out = $('#pg-out'), status = $('#pg-status');
-  pg.code = $('#pg-code').value;
-  out.hidden = false; $('#pg-viz')?.remove();
+// Steps through Python line by line, in the playground by default or inside a module example
+// (target: { code, out, status }).
+async function traceProgram(target) {
+  if (state.viz) vizClose();
+  if (!target) { state.pg.code = $('#pg-code').value; target = { code: state.pg.code, out: $('#pg-out'), status: $('#pg-status') }; }
+  const { out, status } = target, pg = { code: target.code };
+  out.hidden = false;
   const r = await runPythonCapture(`__SRC = ${JSON.stringify(pg.code)}\n${TRACE_PY}`, (s) => { status.textContent = s === 'loading' ? t('pyLoading') : t('running'); });
   if (r.failed) { status.textContent = t('pyFailed'); return; }
   if (r.timeout) { status.textContent = t('pyTimeout'); return; }
@@ -1678,7 +1683,7 @@ async function traceProgram() {
   if (!line) { out.innerHTML = `<span class="err">${esc((r.err || r.out).trim())}</span>`; status.textContent = ''; return; }
   const trace = JSON.parse(line.slice('__ATLAS_TRACE__'.length));
   if (!trace.steps.length) { out.innerHTML = `<span class="err">${esc(trace.error || t('pgEmpty'))}</span>`; status.textContent = ''; return; }
-  state.viz = { trace, i: 0, lines: pg.code.replace(/\s+$/, '').split('\n') };
+  state.viz = { trace, i: 0, lines: pg.code.replace(/\s+$/, '').split('\n'), out, status };
   status.textContent = t('vizSteps', trace.steps.length);
   out.hidden = true;
   out.insertAdjacentHTML('afterend', '<div class="viz" id="pg-viz" tabindex="0"></div>');
@@ -1712,7 +1717,7 @@ function renderViz() {
   }
 }
 function vizGo(i) { const v = state.viz; if (!v) return; v.i = Math.max(0, Math.min(v.trace.steps.length - 1, i)); renderViz(); }
-function vizClose() { state.viz = null; $('#pg-viz')?.remove(); const out = $('#pg-out'); if (out) out.hidden = false; $('#pg-status').textContent = ''; }
+function vizClose() { const v = state.viz; state.viz = null; $('#pg-viz')?.remove(); const out = v?.out || $('#pg-out'), status = v?.status || $('#pg-status'); if (out) out.hidden = false; if (status) status.textContent = ''; }
 const chKey = (id, ch) => `${id}/${ch.id}`;
 const chDraft = (id, ch) => (store.get('chDrafts', {})[chKey(id, ch)] ?? ch.starter);
 // Paper courses (math and theory): worked problems written out step by step on a ruled notepad.

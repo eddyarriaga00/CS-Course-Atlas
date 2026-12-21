@@ -1686,3 +1686,4 @@ html.duo .cat-chips { margin-right: 0; padding-right: 0; }
   html.duo #primary-links a[href="#home"] { display: none; }
   html.duo .top-actions { margin-left: auto; }
 }
+.code-card { overflow: clip; }
