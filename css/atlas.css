@@ -1667,3 +1667,8 @@ html.duo .cat-chips { margin-right: 0; padding-right: 0; }
 .pw-wrap input { min-width: 0; }
 .signin-body .field { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .quiz-top { gap: 4px 12px; flex-wrap: wrap; }
+/* Phones: code wraps to the screen instead of scrolling sideways; wrapped lines keep their indent. */
+@media (max-width: 860px) {
+  pre.code, pre.code.term, .output pre, .viz-code li, .pg-out pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .viz-code li code { min-width: 0; }
+}

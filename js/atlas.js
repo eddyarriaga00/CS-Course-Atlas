@@ -1474,7 +1474,9 @@ function runExample(button, stepThrough = false) {
     panel.id = 'example-run';
     panel.className = 'output';
     panel.innerHTML = `<div class="output-label">${t('output')} <span id="example-status" class="pg-status" role="status"></span></div><pre id="example-out" tabindex="0" aria-live="polite"></pre>`;
-    button.closest('.code-card').append(panel);
+    // Running replaces the recorded output (and its "guess first" veil) instead of adding a second box.
+    const recorded = button.closest('.code-card').querySelector('.output:not(.preview)');
+    if (recorded) recorded.replaceWith(panel); else button.closest('.code-card').append(panel);
   }
   startProgram(program, panel.querySelector('#example-out'), panel.querySelector('#example-status'), button.closest('.code-card').querySelector('.runner-controls'));
   panel.scrollIntoView({ block: 'nearest', behavior: motionPreference.matches ? 'auto' : 'smooth' });
