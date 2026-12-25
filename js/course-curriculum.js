@@ -2724,6 +2724,28 @@ window.COURSE_CURRICULUM = {
           "mp-sync",
           "mp-production"
         ]
+      },
+      {
+        "id": "mp-protocols",
+        "title": {
+          "en": "Protocols and Determinism in Depth",
+          "es": "Protocolos y determinismo a fondo"
+        },
+        "modules": [
+          "mp-wire-reliability",
+          "mp-deterministic"
+        ]
+      },
+      {
+        "id": "mp-worlds-live",
+        "title": {
+          "en": "Large Worlds and Fair Play",
+          "es": "Mundos grandes y juego limpio"
+        },
+        "modules": [
+          "mp-large-worlds",
+          "mp-fair-play"
+        ]
       }
     ],
     "information-retrieval": [
@@ -187836,12 +187858,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the main example raise client B's link to 150 ms and predict how long B's own move takes to appear before running it.",
           "Core: in the measurement example add a fourth link (satellite: 300 ms, jitter 30, 1% loss) and report its numbers; which ones change most?",
           "Core: give the snapshot encoder a 6-bit health field instead of 7 (health in steps of 2) and recompute the bytes for quantised and delta encodings.",
+          "Core: in the packing example send the events of the transport example (a pickup, a goal, a door) inside the snapshot, repeated in 3 packets each. How many bytes per second do they add, and how likely is it that all 3 copies are lost at 5% loss?",
           "Stretch: implement real acks for the reliable events over UDP: the client acknowledges the highest packet it received, and the sender drops an event once a packet that carried it is acknowledged."
         ],
         "es": [
           "Calentamiento: en el ejemplo principal sube el enlace del cliente B a 150 ms y predice cuánto tarda en aparecer el movimiento propio de B antes de ejecutarlo.",
           "Núcleo: en el ejemplo de medición agrega un cuarto enlace (satelital: 300 ms, jitter 30, 1% de pérdida) y reporta sus números; ¿cuáles cambian más?",
           "Núcleo: dale al codificador de snapshots un campo de salud de 6 bits en lugar de 7 (salud en pasos de 2) y recalcula los bytes de las codificaciones cuantizada y delta.",
+          "Núcleo: en el ejemplo de empaquetado, envía dentro del snapshot los eventos del ejemplo de transporte (un objeto, un gol, una puerta), repetidos en 3 paquetes cada uno. ¿Cuántos bytes por segundo agregan y qué tan probable es que se pierdan las 3 copias con 5% de pérdida?",
           "Desafío: implementa confirmaciones reales para los eventos confiables sobre UDP: el cliente confirma el paquete más alto que recibió y el emisor descarta un evento cuando se confirma un paquete que lo llevaba."
         ]
       },
@@ -188163,6 +188187,81 @@ window.COURSE_CURRICULUM = {
             "en": "Network Architectures: How the machines in a match are connected and who decides what is true. In a peer-to-peer mesh every player sends to every other player; in client-server everyone talks to one server, which is usually authoritative (it runs the simulation and clients send inputs); a relay forwards packets between peers without deciding anything, which helps with NAT but not with cheating. The other choices describe Latency, Jitter and Loss, Transport: UDP, TCP and Reliability, Ticks, Snapshots and the Server Loop.",
             "es": "Arquitecturas de red: Cómo se conectan las máquinas de una partida y quién decide qué es verdad. En una malla entre pares cada jugador envía a todos los demás; en cliente-servidor todos hablan con un servidor, que normalmente es autoritativo (ejecuta la simulación y los clientes envían entradas); un relé reenvía paquetes entre pares sin decidir nada, lo que ayuda con NAT pero no con las trampas. Las otras opciones describen Latencia, jitter y pérdida, Transporte: UDP, TCP y confiabilidad, Ticks, snapshots y el ciclo del servidor."
           }
+        },
+        {
+          "question": {
+            "en": "A server sends 30 snapshots per second with 20 bytes of payload each. You double the payload to 40 bytes. How much does the traffic grow, with 28 bytes of headers?",
+            "es": "Un servidor envía 30 snapshots por segundo con 20 bytes de contenido cada uno. Duplicas el contenido a 40 bytes. ¿Cuánto crece el tráfico, con 28 bytes de cabeceras?"
+          },
+          "options": {
+            "en": [
+              "It doubles",
+              "By about 42%",
+              "It does not change",
+              "By about 90%"
+            ],
+            "es": [
+              "Se duplica",
+              "Cerca del 42%",
+              "No cambia",
+              "Cerca del 90%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "48 bytes become 68, a factor of 1.42. With small payloads the headers dominate, so fewer and fuller packets are often better than many tiny ones.",
+            "es": "48 bytes pasan a ser 68, un factor de 1.42. Con contenidos pequeños dominan las cabeceras, así que suele convenir enviar menos paquetes y más llenos que muchos diminutos."
+          }
+        },
+        {
+          "question": {
+            "en": "Two players behind home routers cannot reach each other directly. What is the usual solution in a peer-to-peer game?",
+            "es": "Dos jugadores detrás de routers domésticos no pueden alcanzarse directamente. ¿Cuál es la solución habitual en un juego entre pares?"
+          },
+          "options": {
+            "en": [
+              "A higher tick rate",
+              "TCP instead of UDP",
+              "NAT punch-through, with a relay as the fallback",
+              "Smaller packets"
+            ],
+            "es": [
+              "Una tasa de ticks más alta",
+              "TCP en lugar de UDP",
+              "Perforación de NAT, con un relé como respaldo",
+              "Paquetes más pequeños"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A public server tells both sides their outside addresses, and they send to each other at the same time to open their routers. Some router types refuse, so a relay has to forward the packets.",
+            "es": "Un servidor público le dice a cada lado su dirección externa y ambos se envían paquetes a la vez para abrir sus routers. Algunos tipos de router no lo permiten, y entonces un relé reenvía los paquetes."
+          }
+        },
+        {
+          "question": {
+            "en": "A server loop runs one tick per wake-up, and the operating system sometimes wakes it 30 ms late. What do the players see?",
+            "es": "El ciclo de un servidor ejecuta un tick por cada despertar, y el sistema operativo a veces lo despierta 30 ms tarde. ¿Qué ven los jugadores?"
+          },
+          "options": {
+            "en": [
+              "The game world runs slower than real time",
+              "Nothing, ticks are always equally long",
+              "Positions are rounded",
+              "Packets arrive twice"
+            ],
+            "es": [
+              "El mundo del juego va más lento que el tiempo real",
+              "Nada, los ticks siempre duran lo mismo",
+              "Las posiciones se redondean",
+              "Los paquetes llegan dos veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every late wake-up loses simulated time. An accumulator remembers the missing milliseconds and runs an extra tick as soon as they add up to one.",
+            "es": "Cada despertar tardío pierde tiempo simulado. Un acumulador recuerda los milisegundos que faltan y ejecuta un tick extra en cuanto suman uno."
+          }
         }
       ]
     },
@@ -188236,12 +188335,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the prediction example change the round trip to 300 ms and predict both \"starts moving\" numbers before running it.",
           "Core: in the reconciliation example make the glue cover x 60 to 130 and explain why the reconcile row now shows more corrections.",
           "Core: add a 150 ms interpolation buffer to the interpolation example and find the smallest buffer with zero empty frames for this link.",
+          "Core: draw a third line in the interpolation example that extrapolates only when the buffer is empty, for at most 100 ms, and then holds. Count the visible jumps and compare them with pure interpolation.",
           "Stretch: in the duel, add a second shot by B at A and print both rewinds; which player gains more from lag compensation and why?"
         ],
         "es": [
           "Calentamiento: en el ejemplo de predicción cambia la ida y vuelta a 300 ms y predice los dos valores de \"starts moving\" antes de ejecutarlo.",
           "Núcleo: en el ejemplo de reconciliación haz que el pegamento cubra de x 60 a 130 y explica por qué la fila de reconcile ahora muestra más correcciones.",
           "Núcleo: agrega un búfer de interpolación de 150 ms al ejemplo de interpolación y encuentra el búfer más pequeño sin cuadros vacíos para este enlace.",
+          "Núcleo: dibuja en el ejemplo de interpolación una tercera línea que extrapole solo cuando el búfer está vacío, durante un máximo de 100 ms, y luego se quede quieta. Cuenta los saltos visibles y compáralos con la interpolación pura.",
           "Desafío: en el duelo agrega un segundo disparo de B hacia A e imprime ambos rebobinados; ¿qué jugador gana más con la compensación de lag y por qué?"
         ]
       },
@@ -188553,6 +188654,81 @@ window.COURSE_CURRICULUM = {
             "en": "Server Reconciliation: Correcting a prediction without losing responsiveness. The client numbers its inputs and keeps those the server has not acknowledged. When a snapshot arrives with the last processed sequence number, the client resets to the server's state, drops acknowledged inputs and replays the rest. Any remaining difference is a real misprediction, often hidden by blending the visual position over a few frames. The other choices describe Client-Side Prediction, Entity Interpolation, Lag Compensation.",
             "es": "Reconciliación con el servidor: Corregir una predicción sin perder capacidad de respuesta. El cliente numera sus entradas y guarda las que el servidor no confirmó. Cuando llega un snapshot con el último número de secuencia procesado, el cliente vuelve al estado del servidor, descarta las entradas confirmadas y reproduce las demás. Cualquier diferencia que quede es un error real de predicción, que suele esconderse mezclando la posición visual durante algunos cuadros. Las otras opciones describen Predicción del lado del cliente, Interpolación de entidades, Compensación de lag."
           }
+        },
+        {
+          "question": {
+            "en": "A client predicts its own movement but sends no sequence numbers. What is it unable to do when a snapshot arrives?",
+            "es": "Un cliente predice su propio movimiento pero no envía números de secuencia. ¿Qué no puede hacer cuando llega un snapshot?"
+          },
+          "options": {
+            "en": [
+              "Draw the other players",
+              "Know which of its inputs are already included and which must be replayed",
+              "Read the tick number",
+              "Move at all"
+            ],
+            "es": [
+              "Dibujar a los demás jugadores",
+              "Saber cuáles de sus entradas ya están incluidas y cuáles debe repetir",
+              "Leer el número de tick",
+              "Moverse"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without \"last processed input\" the client can only snap back to the old position or ignore the server. Both are wrong most of the time.",
+            "es": "Sin \"última entrada procesada\", el cliente solo puede saltar a la posición vieja o ignorar al servidor. Ambas cosas están mal la mayoría de las veces."
+          }
+        },
+        {
+          "question": {
+            "en": "A player opens a chest. Should the client predict the item that falls out?",
+            "es": "Un jugador abre un cofre. ¿Debe el cliente predecir el objeto que sale?"
+          },
+          "options": {
+            "en": [
+              "Yes, everything should be predicted",
+              "Yes, but only on fast connections",
+              "No, chests cannot be networked",
+              "No: play the opening at once, but wait for the server to say what is inside"
+            ],
+            "es": [
+              "Sí, todo se debe predecir",
+              "Sí, pero solo con conexiones rápidas",
+              "No, los cofres no se pueden sincronizar",
+              "No: reproduce la apertura de inmediato, pero espera a que el servidor diga qué hay dentro"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Predict what you can compute and what is cheap to take back. The content is decided by the server's random numbers, and removing a legendary item from someone's hands is the worst correction there is.",
+            "es": "Predice lo que puedes calcular y lo que es barato deshacer. El contenido lo deciden los números aleatorios del servidor, y quitarle de las manos un objeto legendario a alguien es la peor corrección que existe."
+          }
+        },
+        {
+          "question": {
+            "en": "After reconciliation your own character is 0.4 units away from where it was drawn. What is the best thing to do on screen?",
+            "es": "Después de la reconciliación tu personaje está a 0.4 unidades de donde se dibujó. ¿Qué conviene hacer en pantalla?"
+          },
+          "options": {
+            "en": [
+              "Correct the simulation at once and let the drawn position glide there within a few frames",
+              "Jump immediately",
+              "Ignore the difference for good",
+              "Pause the game"
+            ],
+            "es": [
+              "Corregir la simulación de inmediato y dejar que la posición dibujada se deslice hasta ahí en unos cuadros",
+              "Saltar de inmediato",
+              "Ignorar la diferencia para siempre",
+              "Pausar el juego"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Simulation and drawing are separate. The simulation must be right at once, or the next predictions are wrong too; the eye accepts a small slide much better than a jump. Large errors should still jump.",
+            "es": "La simulación y el dibujo están separados. La simulación debe quedar bien de inmediato o las siguientes predicciones también fallarán; el ojo acepta mucho mejor un pequeño deslizamiento que un salto. Los errores grandes sí deben saltar."
+          }
         }
       ]
     },
@@ -188626,12 +188802,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the lockstep example change the turn of the cosmetic random call from 20 to 45 and predict the first turn where checksums differ.",
           "Core: in the rollback example give player B a 100 ms one-way link instead of 50 ms and report how the deepest rollback and the resimulated frames change.",
           "Core: in the interest example raise the byte budget until near entities are refreshed every 2 ticks; what does that cost per client?",
+          "Core: in the ownership example let the server take the ball back when its owner has been silent for 300 ms. Which epoch does the ball get, and what happens to the late packets of the old owner?",
           "Stretch: in the main example compare checksums every turn instead of every 10 and resync the peer as soon as a mismatch is seen; how many turns of wrong state remain?"
         ],
         "es": [
           "Calentamiento: en el ejemplo de lockstep cambia el turno de la llamada aleatoria cosmética de 20 a 45 y predice el primer turno en que las sumas de verificación difieren.",
           "Núcleo: en el ejemplo de rollback dale al jugador B un enlace de 100 ms de ida en lugar de 50 ms y reporta cómo cambian el rollback más profundo y los cuadros resimulados.",
           "Núcleo: en el ejemplo de interés sube el presupuesto de bytes hasta que las entidades cercanas se actualicen cada 2 ticks; ¿cuánto cuesta eso por cliente?",
+          "Núcleo: en el ejemplo de propiedad, haz que el servidor recupere la pelota cuando su dueño lleva 300 ms en silencio. ¿Qué época recibe la pelota y qué pasa con los paquetes tardíos del dueño anterior?",
           "Desafío: en el ejemplo principal compara las sumas de verificación en cada turno en lugar de cada 10 y resincroniza al par en cuanto aparezca una diferencia; ¿cuántos turnos de estado incorrecto quedan?"
         ]
       },
@@ -188943,6 +189121,81 @@ window.COURSE_CURRICULUM = {
             "en": "Rollback Netcode: A peer-to-peer model popularised by GGPO and used in fighting games. Each frame the game runs with the local input and a prediction of the remote input (usually the last one received), saving the state. When the real remote input for a past frame arrives and differs, the game restores that frame's state and resimulates up to the present in a single frame. A small input delay reduces how far it has to roll back. The other choices describe Deterministic Lockstep, State Sync and Interest Management, Authority and Ownership.",
             "es": "Netcode con rollback: Un modelo entre pares popularizado por GGPO y usado en juegos de peleas. En cada cuadro el juego corre con la entrada local y una predicción de la entrada remota (normalmente la última recibida), guardando el estado. Cuando llega la entrada remota real de un cuadro pasado y es distinta, el juego restaura el estado de ese cuadro y vuelve a simular hasta el presente dentro de un solo cuadro. Un pequeño retraso de entrada reduce cuánto tiene que retroceder. Las otras opciones describen Lockstep determinista, Sincronización de estado y gestión de interés, Autoridad y propiedad."
           }
+        },
+        {
+          "question": {
+            "en": "Your game has 8 players, a server, and boats pushed around by physics with thousands of floating-point operations per tick. Which model fits best?",
+            "es": "Tu juego tiene 8 jugadores, un servidor y barcos movidos por una física con miles de operaciones de punto flotante por tick. ¿Qué modelo conviene más?"
+          },
+          "options": {
+            "en": [
+              "Lockstep with inputs only",
+              "Rollback of the whole world on every client",
+              "State synchronisation from the server",
+              "No synchronisation"
+            ],
+            "es": [
+              "Lockstep solo con entradas",
+              "Rollback de todo el mundo en cada cliente",
+              "Sincronización de estado desde el servidor",
+              "Ninguna sincronización"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Eight boats are few enough to send as states, and no client has to compute the same bits as another one. Lockstep and rollback would demand a deterministic physics engine.",
+            "es": "Ocho barcos son pocos y se pueden enviar como estados, y ningún cliente tiene que calcular los mismos bits que otro. Lockstep y rollback exigirían un motor de física determinista."
+          }
+        },
+        {
+          "question": {
+            "en": "In a lockstep match one player has a very slow connection. What do the others notice?",
+            "es": "En una partida en lockstep una persona tiene una conexión muy lenta. ¿Qué notan las demás?"
+          },
+          "options": {
+            "en": [
+              "Only that player's units jump",
+              "The whole game waits for the commands of that player",
+              "Nothing",
+              "Their own bandwidth doubles"
+            ],
+            "es": [
+              "Solo saltan las unidades de esa persona",
+              "Todo el juego espera los comandos de esa persona",
+              "Nada",
+              "Su propio ancho de banda se duplica"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "No turn may start before all commands for it are known, so the slowest connection sets the pace for everybody. That is why the input delay is chosen for the worst link and silent players are dropped after a while.",
+            "es": "Ningún turno puede empezar antes de conocer todos sus comandos, así que la conexión más lenta marca el ritmo de todos. Por eso el retraso de entrada se elige según el peor enlace y a quien calla demasiado se le retira."
+          }
+        },
+        {
+          "question": {
+            "en": "With a budget of 160 bytes per tick, a far entity had priority 1 per tick and a near one 4. The near ones never leave the list. Can the far one starve?",
+            "es": "Con un presupuesto de 160 bytes por tick, una entidad lejana suma prioridad 1 por tick y una cercana 4. Las cercanas nunca salen de la lista. ¿Puede la lejana quedarse sin turno?"
+          },
+          "options": {
+            "en": [
+              "Yes, near ones always win",
+              "Yes, unless the budget is doubled",
+              "No, far entities are sent first",
+              "No, its priority grows every tick until it is the highest, while the others are reset when sent"
+            ],
+            "es": [
+              "Sí, las cercanas siempre ganan",
+              "Sí, a menos que se duplique el presupuesto",
+              "No, las lejanas se envían primero",
+              "No, su prioridad crece en cada tick hasta ser la más alta, mientras que las otras vuelven a cero al enviarse"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Accumulation is what separates this from sorting by distance. In the example every far entity was refreshed at least every 15 ticks.",
+            "es": "La acumulación es lo que lo distingue de ordenar por distancia. En el ejemplo, cada entidad lejana se actualizó al menos cada 15 ticks."
+          }
         }
       ]
     },
@@ -189016,12 +189269,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: compute by hand the Elo change when a 1800 player loses to a 1600 player with K = 32, then check it against the matchmaking example's formula.",
           "Core: in the queue simulation make the window grow 5 rating points per second instead of 10 and compare the average wait and the widest match.",
           "Core: in the cheating example add a fifth cheat (a client that claims hits on enemies outside its area of interest) and decide which server check catches it.",
+          "Core: in the launch night let 3 friends queue as a party. Treat the party as one entry with its highest rating and compare its waiting time with that of single players.",
           "Stretch: in the testing example add a profile with 30% loss and find the smallest number of repeated inputs per packet that keeps every fuzzed seed passing."
         ],
         "es": [
           "Calentamiento: calcula a mano el cambio de Elo cuando un jugador de 1800 pierde contra uno de 1600 con K = 32 y compruébalo con la fórmula del ejemplo de emparejamiento.",
           "Núcleo: en la simulación de la cola haz que la ventana crezca 5 puntos de rating por segundo en lugar de 10 y compara la espera promedio y la partida más desigual.",
           "Núcleo: en el ejemplo de trampas agrega una quinta trampa (un cliente que afirma impactos sobre enemigos fuera de su área de interés) y decide qué comprobación del servidor la atrapa.",
+          "Núcleo: en la noche de estreno haz que 3 amigos entren en la cola como grupo. Trata al grupo como una sola entrada con su rating más alto y compara su espera con la de quienes juegan solos.",
           "Desafío: en el ejemplo de pruebas agrega un perfil con 30% de pérdida y encuentra la menor cantidad de entradas repetidas por paquete que mantiene todas las semillas del fuzzing en verde."
         ]
       },
@@ -189332,6 +189587,1744 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Lobbies, Sessions and Dedicated Servers: A lobby gathers players before a match; a session is one match from allocation to results. Dedicated servers are game-server processes run by the developer in data-centre regions, packed several per machine and allocated from a ready pool. Fleets autoscale with demand through the day, keeping headroom because booting a new machine takes minutes. The other choices describe Matchmaking and Skill Ratings, Cheating and Security, Reliability and Operations.",
             "es": "Lobbies, sesiones y servidores dedicados: Un lobby reúne a los jugadores antes de una partida; una sesión es una partida desde la asignación hasta los resultados. Los servidores dedicados son procesos de servidor de juego que el desarrollador ejecuta en regiones de centros de datos, varios por máquina, y que se asignan desde un grupo de procesos listos. Las flotas se autoescalan con la demanda a lo largo del día, manteniendo margen porque arrancar una máquina nueva tarda minutos. Las otras opciones describen Emparejamiento y ratings de habilidad, Trampas y seguridad, Confiabilidad y operación."
+          }
+        },
+        {
+          "question": {
+            "en": "After an outage 50000 clients try to reconnect. All of them use a fixed wait of 5 seconds. What happens?",
+            "es": "Después de una caída, 50000 clientes intentan reconectarse. Todos usan una espera fija de 5 segundos. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "They hit the server together every 5 seconds and may bring it down again",
+              "They reconnect smoothly",
+              "Only the first one gets in",
+              "The server increases the wait by itself"
+            ],
+            "es": [
+              "Llegan juntos al servidor cada 5 segundos y pueden tumbarlo otra vez",
+              "Se reconectan sin problemas",
+              "Solo entra el primero",
+              "El servidor aumenta solo la espera"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Exponential backoff spreads the attempts over time, and a random part in each wait (jitter) keeps clients from marching in step.",
+            "es": "El retroceso exponencial reparte los intentos en el tiempo, y una parte aleatoria en cada espera (jitter) evita que los clientes marchen al mismo paso."
+          }
+        },
+        {
+          "question": {
+            "en": "A new server machine needs 4 minutes to boot, and at 7 pm the number of matches grows by 5 per minute. How many free match slots must the fleet always keep ready?",
+            "es": "Una máquina nueva tarda 4 minutos en arrancar y a las 7 pm el número de partidas crece en 5 por minuto. ¿Cuántos lugares libres para partidas debe tener siempre lista la flota?"
+          },
+          "options": {
+            "en": [
+              "0, new machines are ordered when needed",
+              "4",
+              "At least 20",
+              "5"
+            ],
+            "es": [
+              "0, las máquinas nuevas se piden cuando hacen falta",
+              "4",
+              "Al menos 20",
+              "5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "During the 4 minutes 20 new matches start. Headroom is growth times boot time, plus a reserve for a machine that fails.",
+            "es": "Durante los 4 minutos empiezan 20 partidas nuevas. El margen es crecimiento por tiempo de arranque, más una reserva por si falla una máquina."
+          }
+        },
+        {
+          "question": {
+            "en": "A bug report says \"sometimes my shots do not count\". Which feature of your test setup helps most?",
+            "es": "Un informe dice \"a veces mis disparos no cuentan\". ¿Qué característica de tu entorno de pruebas ayuda más?"
+          },
+          "options": {
+            "en": [
+              "A faster test computer",
+              "More screenshots",
+              "A test on the local network",
+              "Seeded network conditions that replay the same bad match again and again"
+            ],
+            "es": [
+              "Una computadora de pruebas más rápida",
+              "Más capturas de pantalla",
+              "Una prueba en la red local",
+              "Condiciones de red con semilla que repiten la misma mala partida una y otra vez"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "\"Sometimes\" means that it depends on timing and loss. With a seed the rare case becomes a test that fails every time, until it is fixed.",
+            "es": "\"A veces\" significa que depende de los tiempos y las pérdidas. Con una semilla, el caso raro se vuelve una prueba que falla siempre, hasta que se corrige."
+          }
+        }
+      ]
+    },
+    "mp-wire-reliability": {
+      "minutes": 145,
+      "prerequisites": [
+        "mp-production"
+      ],
+      "whyItMatters": {
+        "en": "In the first module a snapshot shrank from 1593 bytes to 32, and it looked as if the job was done. In a real game that code would fail within a minute: a receipt gets lost, the sequence number wraps around, the client has thrown away the baseline, or a level download fills the queue in the router and everybody's ping climbs to two seconds. The protocol between client and server is the one part of a multiplayer game that has to survive every bad network in the world, and most teams end up writing or at least debugging it. The ideas are few and old (Quake 3 already used most of them in 1999): number everything, repeat information instead of asking for it, never depend on a packet you cannot be sure about, and slow down before the network forces you to.",
+        "es": "En el primer módulo un snapshot se redujo de 1593 bytes a 32 y parecía que el trabajo estaba hecho. En un juego real ese código fallaría en menos de un minuto: se pierde un acuse, el número de secuencia da la vuelta, el cliente ya tiró la base, o la descarga de un nivel llena la cola del router y el ping de todos sube a dos segundos. El protocolo entre cliente y servidor es la única parte de un juego multijugador que tiene que sobrevivir a todas las malas redes del mundo, y la mayoría de los equipos termina escribiéndolo o al menos depurándolo. Las ideas son pocas y viejas (Quake 3 ya usaba casi todas en 1999): numerar todo, repetir la información en lugar de pedirla, no depender nunca de un paquete del que no estás seguro y bajar el ritmo antes de que la red te obligue."
+      },
+      "objectives": {
+        "en": [
+          "Encode small signed values with zigzag codes and size classes, compare the result with the entropy limit, and pack a rotation into 32 bits.",
+          "Choose the baseline of a delta snapshot so that losses never make later snapshots unreadable.",
+          "Compare wrapping sequence numbers and confirm packets with an ack plus a 32-bit field.",
+          "Assign each kind of message to a channel: latest only, reliable and ordered, or fire and forget.",
+          "Split large messages into fragments, resend only what is missing, and adapt the send rate to a crowded link."
+        ],
+        "es": [
+          "Codificar valores pequeños con signo mediante zigzag y clases de tamaño, comparar el resultado con el límite de entropía y empaquetar una rotación en 32 bits.",
+          "Elegir la base de un snapshot delta de modo que las pérdidas nunca vuelvan ilegibles los snapshots posteriores.",
+          "Comparar números de secuencia que dan la vuelta y confirmar paquetes con un ack más un campo de 32 bits.",
+          "Asignar cada tipo de mensaje a un canal: solo el más nuevo, confiable y ordenado, o enviar y olvidar.",
+          "Dividir mensajes grandes en fragmentos, reenviar solo lo que falta y adaptar la tasa de envío a un enlace saturado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Bit packing, quantisation and simple deltas (Networking for Games)",
+          "How TCP confirms and resends data (The Transport Layer)"
+        ],
+        "es": [
+          "Empaquetado de bits, cuantización y deltas simples (Redes para videojuegos)",
+          "Cómo TCP confirma y reenvía datos (La capa de transporte)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Look at the values before you choose a code. Most changes are tiny, so a 2-bit size class in front of each one beats any fixed width.",
+          "Encode deltas against a snapshot the client has confirmed. \"The previous one\" is only safe on a network that never loses anything.",
+          "One receipt with 32 extra bits repeats the news about every packet many times, so lost receipts do not matter.",
+          "Reliability is a promise per message, not per connection. Only messages that need order should wait for each other.",
+          "A full queue is worse than a lost packet: watch the round trip and send less before the queue is full."
+        ],
+        "es": [
+          "Mira los valores antes de elegir un código. La mayoría de los cambios son diminutos, así que una clase de tamaño de 2 bits delante de cada uno le gana a cualquier ancho fijo.",
+          "Codifica los deltas contra un snapshot que el cliente confirmó. \"El anterior\" solo es seguro en una red que nunca pierde nada.",
+          "Un acuse con 32 bits extra repite muchas veces la noticia sobre cada paquete, así que los acuses perdidos no importan.",
+          "La confiabilidad es una promesa por mensaje, no por conexión. Solo los mensajes que necesitan orden deben esperarse entre sí.",
+          "Una cola llena es peor que un paquete perdido: vigila la ida y vuelta y envía menos antes de que la cola se llene."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing sequence numbers with `>`. It works for 18 minutes at 60 packets per second and then freezes the game.",
+          "Resending an old position reliably. By the time it arrives, three newer ones have made it useless.",
+          "Letting the client delete snapshots the server may still use as a baseline, without a fallback to a full one.",
+          "Reacting to congestion by sending every lost packet again at once, which makes the queue even longer."
+        ],
+        "es": [
+          "Comparar números de secuencia con `>`. Funciona 18 minutos a 60 paquetes por segundo y luego congela el juego.",
+          "Reenviar de forma confiable una posición vieja. Cuando llega, tres más nuevas ya la volvieron inútil.",
+          "Dejar que el cliente borre snapshots que el servidor todavía puede usar como base, sin tener un snapshot completo como respaldo.",
+          "Reaccionar a la congestión reenviando de golpe todo lo perdido, lo que alarga todavía más la cola."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on paper, write the zigzag codes of 0, -1, 1, -20 and 60, and say which size class (0, 4, 8 or 15 bits) each one lands in.",
+          "Core: change the size classes in the kite example to 0, 3, 7 and 15 bits. Does the average get closer to the entropy? Try to find the best set of four.",
+          "Core: in the receipt example send receipts only 5 times per second. How many delivered packets are now wrongly judged lost, and how many bits would the field need?",
+          "Core: add a fourth channel \"reliable but unordered\" to the kite-fishing game for item pickups, and compare its worst delay with the ordered one.",
+          "Stretch: give the harbour connection an adaptive packet rate like the sender in the last example, and let the chart download pause while the round trip is high."
+        ],
+        "es": [
+          "Calentamiento: en papel, escribe los códigos zigzag de 0, -1, 1, -20 y 60, y di en qué clase de tamaño (0, 4, 8 o 15 bits) cae cada uno.",
+          "Núcleo: cambia las clases de tamaño del ejemplo de las cometas a 0, 3, 7 y 15 bits. ¿Se acerca el promedio a la entropía? Intenta encontrar el mejor juego de cuatro.",
+          "Núcleo: en el ejemplo de los acuses, envía solo 5 acuses por segundo. ¿Cuántos paquetes entregados se dan ahora por perdidos y cuántos bits necesitaría el campo?",
+          "Núcleo: agrega al juego de pesca con cometas un cuarto canal \"confiable pero sin orden\" para recoger objetos y compara su peor retraso con el ordenado.",
+          "Desafío: dale a la conexión del puerto una tasa de paquetes adaptativa como la del último ejemplo y haz que la descarga del mapa se detenga mientras la ida y vuelta sea alta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the harbour, the whistle of tug 7 was sent only once and arrived at once, yet it was heard after 349 ms. Why?",
+          "Why does the delta against the acknowledged snapshot grow when the round trip gets longer?",
+          "With one number per receipt, 175 delivered packets were judged lost although only 33 receipts disappeared. Where do the others come from?",
+          "The fixed sender kept sending 30 packets per second into the narrow link. Why did its round trip stop growing near two seconds?"
+        ],
+        "es": [
+          "En el puerto, el silbato del remolcador 7 se envió una sola vez y llegó de inmediato, pero se oyó después de 349 ms. ¿Por qué?",
+          "¿Por qué crece el delta contra el snapshot confirmado cuando la ida y vuelta es más larga?",
+          "Con un solo número por acuse, 175 paquetes entregados se dieron por perdidos aunque solo desaparecieron 33 acuses. ¿De dónde salen los demás?",
+          "El emisor fijo siguió enviando 30 paquetes por segundo al enlace angosto. ¿Por qué su ida y vuelta dejó de crecer cerca de los dos segundos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Smart Bit Encodings",
+            "es": "Codificaciones de bits inteligentes"
+          },
+          "definition": {
+            "en": "Codes that give frequent values short representations: zigzag maps small negative and positive numbers to small codes, a size class says how many bits follow, and the smallest-three method stores a rotation as three quantised components plus the index of the dropped one.",
+            "es": "Códigos que dan representaciones cortas a los valores frecuentes: el zigzag convierte números pequeños negativos y positivos en códigos pequeños, una clase de tamaño dice cuántos bits siguen, y el método de los tres menores guarda una rotación como tres componentes cuantizados más el índice del que se omitió."
+          }
+        },
+        {
+          "term": {
+            "en": "Baselines and Delta Snapshots",
+            "es": "Bases y snapshots delta"
+          },
+          "definition": {
+            "en": "A delta snapshot stores only the differences from an older snapshot, its baseline. The sender must pick a baseline that the receiver certainly has, normally the newest acknowledged one, name it in the packet, and send a full snapshot when no usable baseline exists.",
+            "es": "Un snapshot delta guarda solo las diferencias respecto a un snapshot anterior, su base. El emisor debe elegir una base que el receptor tenga con seguridad, normalmente la más nueva confirmada, nombrarla en el paquete y enviar un snapshot completo cuando no exista una base utilizable."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequence Numbers and Ack Bitfields",
+            "es": "Números de secuencia y campos de acks"
+          },
+          "definition": {
+            "en": "Every packet carries a number that wraps around and is compared on a circle. The receiver answers with the newest number plus a bitfield about the 32 packets before it, so one small receipt reports on 33 packets and lost receipts are covered by the next ones.",
+            "es": "Cada paquete lleva un número que da la vuelta y se compara sobre un círculo. El receptor responde con el número más nuevo más un campo de bits sobre los 32 paquetes anteriores, así que un acuse pequeño informa sobre 33 paquetes y los acuses perdidos quedan cubiertos por los siguientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Message Channels",
+            "es": "Canales de mensajes"
+          },
+          "definition": {
+            "en": "Independent streams inside one connection, each with its own numbering and promise: unreliable sequenced (only newer messages count), reliable ordered (all arrive, in order) or plain unreliable. A loss in one channel does not delay the others.",
+            "es": "Flujos independientes dentro de una conexión, cada uno con su propia numeración y promesa: no confiable con secuencia (solo cuentan los mensajes más nuevos), confiable y ordenado (llegan todos y en orden) o simplemente no confiable. Una pérdida en un canal no retrasa a los demás."
+          }
+        },
+        {
+          "term": {
+            "en": "Fragmentation and Congestion",
+            "es": "Fragmentación y congestión"
+          },
+          "definition": {
+            "en": "Messages larger than about 1200 bytes are cut into numbered fragments that are confirmed and resent one by one. Congestion means that more is sent than the slowest link can carry: queues grow, delay rises and packets are dropped, so the sender lowers its rate and raises it again slowly.",
+            "es": "Los mensajes de más de unos 1200 bytes se cortan en fragmentos numerados que se confirman y reenvían uno por uno. Hay congestión cuando se envía más de lo que el enlace más lento puede llevar: crecen las colas, sube el retraso y se descartan paquetes, así que el emisor baja su tasa y la sube de nuevo poco a poco."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Zigzag Encoding",
+            "es": "Codificación zigzag"
+          },
+          "definition": {
+            "en": "A mapping from signed to unsigned integers that alternates between the signs: 0, -1, 1, -2, 2 become 0, 1, 2, 3, 4. Values close to zero get short codes whatever their sign.",
+            "es": "Una correspondencia de enteros con signo a enteros sin signo que alterna los signos: 0, -1, 1, -2, 2 pasan a ser 0, 1, 2, 3, 4. Los valores cercanos a cero reciben códigos cortos sin importar su signo."
+          }
+        },
+        {
+          "term": {
+            "en": "Bufferbloat",
+            "es": "Bufferbloat (colas infladas)"
+          },
+          "definition": {
+            "en": "High delay caused by a large queue in a router that is kept full by a sender which does not slow down. Nothing is lost for a long time, but every packet waits, including those of other programs.",
+            "es": "Retraso alto causado por una cola grande en un router que un emisor mantiene llena porque no baja el ritmo. Durante mucho tiempo no se pierde nada, pero cada paquete espera, incluidos los de otros programas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Glenn Fiedler: Reliable Ordered Messages",
+            "es": "Glenn Fiedler: Reliable Ordered Messages (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/reliable_ordered_messages/"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: Packet Fragmentation and Reassembly",
+            "es": "Glenn Fiedler: Packet Fragmentation and Reassembly (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/packet_fragmentation_and_reassembly/"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: Reliability and Congestion Avoidance over UDP",
+            "es": "Glenn Fiedler: Reliability and Congestion Avoidance over UDP (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/reliability_ordering_and_congestion_avoidance_over_udp/"
+        },
+        {
+          "label": {
+            "en": "Protocol Buffers: Encoding (varints and zigzag)",
+            "es": "Protocol Buffers: Encoding, varints y zigzag (en inglés)"
+          },
+          "url": "https://protobuf.dev/programming-guides/encoding/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Position changes are between -5 and 5 most of the time but can reach 16383. Which encoding fits best?",
+            "es": "Los cambios de posición están casi siempre entre -5 y 5, pero pueden llegar a 16383. ¿Qué codificación conviene más?"
+          },
+          "options": {
+            "en": [
+              "15 bits for every value",
+              "A 32-bit float",
+              "Two bits that announce the size, then just enough bits",
+              "Text with commas"
+            ],
+            "es": [
+              "15 bits para cada valor",
+              "Un float de 32 bits",
+              "Dos bits que anuncian el tamaño y luego solo los bits necesarios",
+              "Texto con comas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The common values take 2 + 4 bits and the rare ones 2 + 15. On average that is far below any fixed width, because the fixed width has to be ready for the largest value every time.",
+            "es": "Los valores comunes ocupan 2 + 4 bits y los raros 2 + 15. En promedio queda muy por debajo de cualquier ancho fijo, porque el ancho fijo tiene que estar listo para el valor más grande cada vez."
+          }
+        },
+        {
+          "question": {
+            "en": "Which two values share almost the same short zigzag code length?",
+            "es": "¿Qué dos valores reciben códigos zigzag igual de cortos?"
+          },
+          "options": {
+            "en": [
+              "-3 and 3",
+              "3 and 3000",
+              "-3 and -3000",
+              "0 and 4096"
+            ],
+            "es": [
+              "-3 y 3",
+              "3 y 3000",
+              "-3 y -3000",
+              "0 y 4096"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Zigzag turns -3 into 5 and 3 into 6. Without it, a negative number in two's complement starts with many ones and looks huge to a variable-length code.",
+            "es": "El zigzag convierte -3 en 5 y 3 en 6. Sin él, un número negativo en complemento a dos empieza con muchos unos y parece enorme para un código de longitud variable."
+          }
+        },
+        {
+          "question": {
+            "en": "Snapshot 81 is a delta against 80, and 80 was lost. What can the client do with 81?",
+            "es": "El snapshot 81 es un delta contra el 80, y el 80 se perdió. ¿Qué puede hacer el cliente con el 81?"
+          },
+          "options": {
+            "en": [
+              "Apply it to 79; the difference is small",
+              "Nothing: it needs a full snapshot or a delta against one it has",
+              "Decode only the header",
+              "Ask for 81 again"
+            ],
+            "es": [
+              "Aplicarlo al 79; la diferencia es pequeña",
+              "Nada: necesita un snapshot completo o un delta contra uno que tenga",
+              "Decodificar solo la cabecera",
+              "Volver a pedir el 81"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An unchanged entity is written as \"same as in 80\", which the client does not know. Applying it to 79 would silently show wrong positions. That is why the server uses acknowledged baselines.",
+            "es": "Una entidad sin cambios se escribe como \"igual que en el 80\", que el cliente no conoce. Aplicarlo al 79 mostraría posiciones equivocadas sin avisar. Por eso el servidor usa bases confirmadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Sequence numbers have 16 bits. The newest one received is 65533 and a packet with number 4 arrives. What is it?",
+            "es": "Los números de secuencia tienen 16 bits. El más nuevo recibido es 65533 y llega un paquete con el número 4. ¿Qué es?"
+          },
+          "options": {
+            "en": [
+              "A very old packet",
+              "A corrupted packet",
+              "A duplicate",
+              "A new one, 7 steps ahead across the wrap"
+            ],
+            "es": [
+              "Un paquete muy viejo",
+              "Un paquete dañado",
+              "Un duplicado",
+              "Uno nuevo, 7 pasos adelante después de dar la vuelta"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "(4 - 65533) modulo 65536 is 7, which is less than half the circle, so 4 is newer. A plain comparison would throw away this packet and every later one.",
+            "es": "(4 - 65533) módulo 65536 es 7, menos de medio círculo, así que 4 es más nuevo. Una comparación simple tiraría este paquete y todos los siguientes."
+          }
+        },
+        {
+          "question": {
+            "en": "A receipt says ack = 500 and its bitfield has bits 0 and 2 set (bit i stands for 499 - i). Which packets are confirmed?",
+            "es": "Un acuse dice ack = 500 y su campo tiene activos los bits 0 y 2 (el bit i representa 499 - i). ¿Qué paquetes quedan confirmados?"
+          },
+          "options": {
+            "en": [
+              "500, 499 and 497",
+              "500, 501 and 503",
+              "0 and 2",
+              "498 and 500"
+            ],
+            "es": [
+              "500, 499 y 497",
+              "500, 501 y 503",
+              "0 y 2",
+              "498 y 500"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The number itself is confirmed, bit 0 is 499 and bit 2 is 497. Nothing is said about 498 being lost for good: it may still arrive and appear in the next receipt.",
+            "es": "El número mismo queda confirmado, el bit 0 es 499 y el bit 2 es 497. No significa que 498 se haya perdido para siempre: todavía puede llegar y aparecer en el siguiente acuse."
+          }
+        },
+        {
+          "question": {
+            "en": "Which channel suits \"the player bought the red kite\"?",
+            "es": "¿Qué canal conviene para \"el jugador compró la cometa roja\"?"
+          },
+          "options": {
+            "en": [
+              "Latest only",
+              "Fire and forget",
+              "Reliable and ordered",
+              "Repeat it in every snapshot for the whole match"
+            ],
+            "es": [
+              "Solo el más nuevo",
+              "Enviar y olvidar",
+              "Confiable y ordenado",
+              "Repetirlo en cada snapshot durante todo el partido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It must arrive exactly once, and before \"the player sold the red kite\". Positions are different: a newer one makes the old one useless, so waiting for it only costs time.",
+            "es": "Tiene que llegar exactamente una vez y antes de \"el jugador vendió la cometa roja\". Las posiciones son distintas: una más nueva vuelve inútil la vieja, así que esperarla solo cuesta tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "A 24-fragment message goes over a link with 5% loss. Roughly how often do all fragments arrive in the first round?",
+            "es": "Un mensaje de 24 fragmentos pasa por un enlace con 5% de pérdida. ¿Con qué frecuencia llegan todos en la primera ronda?"
+          },
+          "options": {
+            "en": [
+              "95% of the time",
+              "About 29% of the time",
+              "5% of the time",
+              "Always, UDP repeats them"
+            ],
+            "es": [
+              "95% de las veces",
+              "Cerca del 29% de las veces",
+              "5% de las veces",
+              "Siempre, UDP los repite"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0.95 to the power of 24 is about 0.29. That is why fragments are confirmed one by one: resending the whole message would usually fail again.",
+            "es": "0.95 elevado a 24 es alrededor de 0.29. Por eso los fragmentos se confirman uno por uno: reenviar el mensaje completo casi siempre volvería a fallar."
+          }
+        },
+        {
+          "question": {
+            "en": "The round trip of a client climbs from 60 to 400 ms within two seconds, and nothing is lost. What is the best reaction of the server?",
+            "es": "La ida y vuelta de un cliente sube de 60 a 400 ms en dos segundos y no se pierde nada. ¿Cuál es la mejor reacción del servidor?"
+          },
+          "options": {
+            "en": [
+              "Send more, so that something gets through",
+              "Close the connection",
+              "Nothing, without loss there is no problem",
+              "Send fewer or smaller packets until the queue has drained"
+            ],
+            "es": [
+              "Enviar más para que algo llegue",
+              "Cerrar la conexión",
+              "Nada, sin pérdida no hay problema",
+              "Enviar menos paquetes o más chicos hasta que se vacíe la cola"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A rising round trip without loss is the signature of a growing queue. By the time packets are dropped, the player has already suffered for seconds.",
+            "es": "Una ida y vuelta que sube sin pérdida es la firma de una cola que crece. Cuando empiezan a descartarse paquetes, el jugador ya sufrió varios segundos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the sender in the last example cut its rate by 30% but raise it by only half a packet per second at a time?",
+            "es": "¿Por qué el emisor del último ejemplo baja su tasa un 30% pero la sube solo medio paquete por segundo cada vez?"
+          },
+          "options": {
+            "en": [
+              "Because increasing is not allowed in UDP",
+              "Too fast costs everybody on the link, too slow costs only a little smoothness",
+              "To save electricity",
+              "So that the numbers stay whole"
+            ],
+            "es": [
+              "Porque UDP no permite aumentar",
+              "Ir demasiado rápido perjudica a todos en el enlace, ir lento solo cuesta un poco de suavidad",
+              "Para ahorrar electricidad",
+              "Para que los números queden enteros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The two mistakes are not equally expensive. Fast retreat and careful probing is the same idea as in TCP congestion control, applied to a sender that would rather drop detail than wait.",
+            "es": "Los dos errores no cuestan lo mismo. Retirarse rápido y tantear con cuidado es la misma idea del control de congestión de TCP, aplicada a un emisor que prefiere perder detalle antes que esperar."
+          }
+        }
+      ]
+    },
+    "mp-deterministic": {
+      "minutes": 150,
+      "prerequisites": [
+        "mp-wire-reliability",
+        "mp-sync"
+      ],
+      "whyItMatters": {
+        "en": "Sending inputs instead of states is almost magical: a battle with thousands of units, or a fight that is judged frame by frame, needs less bandwidth than a voice call. The magic has a condition. Two machines that never see each other's world must compute exactly the same one, for half an hour, with different processors, different frame rates and a network that keeps changing its mind. Synchronisation Models showed that this works in small. This module is about everything that makes it hold in a product: who waits for whom, what a rollback may cost, which harmless-looking line of code breaks the match in minute 19, and how you find it with nothing but two logs. The reward is large. A deterministic game gets replays, spectators, exact bug reports and automated tests nearly for free.",
+        "es": "Enviar entradas en lugar de estados es casi mágico: una batalla con miles de unidades, o una pelea que se juzga cuadro por cuadro, necesita menos ancho de banda que una llamada de voz. La magia tiene una condición. Dos máquinas que nunca ven el mundo de la otra tienen que calcular exactamente el mismo, durante media hora, con procesadores distintos, tasas de cuadros distintas y una red que cambia de opinión todo el tiempo. Modelos de sincronización mostró que esto funciona en pequeño. Este módulo trata de todo lo que lo hace aguantar en un producto: quién espera a quién, cuánto puede costar un rollback, qué línea de código de apariencia inocente rompe la partida en el minuto 19 y cómo la encuentras con solo dos registros. La recompensa es grande. Un juego determinista obtiene repeticiones, espectadores, informes de errores exactos y pruebas automáticas casi gratis."
+      },
+      "objectives": {
+        "en": [
+          "Adjust the input delay of a lockstep match at an agreed turn and remove a silent player without a desync.",
+          "Balance rollbacks between two peers with frame advantage, and choose a rollback window that fits the frame budget.",
+          "Write fixed-point multiplication, integer roots and sines, ordered iteration and separate random streams.",
+          "Catch incomplete save states with a sync test and locate a desync with checksum logs, keyframes and a tree of hashes.",
+          "Store and seek replays, protect them with a rules version, and let spectators join late."
+        ],
+        "es": [
+          "Ajustar el retraso de entrada de una partida en lockstep en un turno acordado y retirar a un jugador en silencio sin desincronizar.",
+          "Equilibrar los rollbacks entre dos pares con la ventaja de cuadros y elegir una ventana de rollback que quepa en el presupuesto del cuadro.",
+          "Escribir multiplicación en punto fijo, raíces y senos enteros, recorridos ordenados y flujos aleatorios separados.",
+          "Detectar estados guardados incompletos con una prueba de sincronía y localizar una desincronización con registros de sumas, cuadros clave y un árbol de hashes.",
+          "Guardar repeticiones y saltar dentro de ellas, protegerlas con una versión de reglas y dejar que entren espectadores tarde."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lockstep, checksums and basic rollback (Synchronisation Models)",
+          "Repeating unconfirmed data until it is acknowledged (Wire Formats and Reliable Channels)"
+        ],
+        "es": [
+          "Lockstep, sumas de verificación y rollback básico (Modelos de sincronización)",
+          "Repetir los datos sin confirmar hasta recibir el acuse (Formatos de red y canales confiables)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In lockstep every change of the rules, even the delay itself or the removal of a player, is a command with a turn number.",
+          "Without time sync the machine that started earlier does all the rolling back. Let the leader wait a frame now and then.",
+          "Same bits need the same operations in the same order: integers, sorted iteration, one random stream for the rules only.",
+          "Whatever influences the next step belongs in the saved state and in the checksum. Test it by saving and loading in every frame.",
+          "A replay is the start state, the inputs and the version of the rules. Without the version it is only noise."
+        ],
+        "es": [
+          "En lockstep todo cambio de reglas, incluso el propio retraso o la salida de un jugador, es un comando con número de turno.",
+          "Sin sincronía de tiempo, la máquina que empezó antes hace todos los rollbacks. Haz que la que va adelante espere un cuadro de vez en cuando.",
+          "Los mismos bits exigen las mismas operaciones en el mismo orden: enteros, recorridos ordenados y un flujo aleatorio solo para las reglas.",
+          "Todo lo que influye en el siguiente paso pertenece al estado guardado y a la suma de verificación. Compruébalo guardando y cargando en cada cuadro.",
+          "Una repetición es el estado inicial, las entradas y la versión de las reglas. Sin la versión es solo ruido."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Changing the delay on the machine that noticed the problem first. The other one still waits for commands of a turn that never comes.",
+          "Playing sounds and particles directly inside the simulation step, so that every rollback plays them again.",
+          "Multiplying two fixed-point numbers with ordinary numbers. Beyond 2^53 the lowest bits silently disappear.",
+          "Checksumming only positions. The desync starts in a cooldown or a random seed and becomes visible long after its cause."
+        ],
+        "es": [
+          "Cambiar el retraso en la máquina que notó primero el problema. La otra sigue esperando los comandos de un turno que nunca llega.",
+          "Reproducir sonidos y partículas directamente dentro del paso de simulación, de modo que cada rollback los repite.",
+          "Multiplicar dos números de punto fijo con números normales. Más allá de 2^53 los bits más bajos desaparecen sin aviso.",
+          "Calcular la suma solo sobre posiciones. La desincronización empieza en un enfriamiento o una semilla y se ve mucho después de su causa."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: the slowest command of the last turns took 230 ms, a turn lasts 100 ms and the margin is 15 ms. Which delay does the host choose? And for 184 ms?",
+          "Core: let the adjusted lockstep match start with a delay of 4 turns and shrink it only after 10 calm seconds. Compare freezes and average delay with the version in the example.",
+          "Core: in the snail match set `DELAY` to 0, 1, 2 and 4 and write down rollbacks, deepest rollback and replayed frames. Which value would you ship for a round trip of 110 ms?",
+          "Core: hide a bug of your own in the snail farm (a forgotten field, an extra random call, a Map in another order) and let a friend find it with the sync test and the logs.",
+          "Stretch: add spectators to the snail match. Send them confirmed inputs only, 5 seconds late, with a keyframe for late arrivals, and check that their final checksum matches the judge's."
+        ],
+        "es": [
+          "Calentamiento: el comando más lento de los últimos turnos tardó 230 ms, un turno dura 100 ms y el margen es de 15 ms. ¿Qué retraso elige el anfitrión? ¿Y con 184 ms?",
+          "Núcleo: haz que la partida ajustada empiece con 4 turnos de retraso y lo reduzca solo después de 10 segundos tranquilos. Compara congelamientos y retraso medio con la versión del ejemplo.",
+          "Núcleo: en el combate de caracoles pon `DELAY` en 0, 1, 2 y 4 y anota rollbacks, el rollback más profundo y los cuadros repetidos. ¿Qué valor publicarías con una ida y vuelta de 110 ms?",
+          "Núcleo: esconde un error tuyo en la granja de caracoles (un campo olvidado, una llamada aleatoria de más, un Map en otro orden) y deja que alguien lo encuentre con la prueba de sincronía y los registros.",
+          "Desafío: agrega espectadores al combate de caracoles. Envíales solo entradas confirmadas, con 5 segundos de retraso y un cuadro clave para quienes llegan tarde, y comprueba que su suma final coincide con la del juez."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The adjusted lockstep match still froze 11 times when the weather turned bad. Could a better rule have avoided that completely?",
+          "Without time sync Ben never rolled back a single frame. Why is that not a good result for Ben?",
+          "Why does the buggy save state pass all tests until turn 67?",
+          "Binary search found the first wrong turn with 11 comparisons. Which property of a desync makes that possible?"
+        ],
+        "es": [
+          "La partida en lockstep ajustada igual se congeló 11 veces cuando empeoró la red. ¿Una regla mejor lo habría evitado del todo?",
+          "Sin sincronía de tiempo, Ben no retrocedió ni un cuadro. ¿Por qué no es un buen resultado para Ben?",
+          "¿Por qué el estado guardado con error pasa todas las pruebas hasta el turno 67?",
+          "La búsqueda binaria encontró el primer turno equivocado con 11 comparaciones. ¿Qué propiedad de una desincronización lo permite?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Adaptive Lockstep Turns",
+            "es": "Turnos de lockstep adaptativos"
+          },
+          "definition": {
+            "en": "Lockstep whose input delay follows the measured network: the host announces a new delay together with the turn in which it takes effect, so all machines change at the same moment. A player who stays silent too long is removed in the same way, at an agreed turn.",
+            "es": "Lockstep cuyo retraso de entrada sigue a la red medida: el anfitrión anuncia un nuevo retraso junto con el turno en que entra en vigor, así que todas las máquinas cambian en el mismo momento. A quien guarda silencio demasiado tiempo se le retira igual, en un turno acordado."
+          }
+        },
+        {
+          "term": {
+            "en": "Rollback Windows and Time Sync",
+            "es": "Ventanas de rollback y sincronía de tiempo"
+          },
+          "definition": {
+            "en": "The window is the largest number of frames a game may predict ahead before it must wait, limited by the time available for replaying them. Time sync compares how far each side is ahead of the other and lets the leading machine skip a frame until both share the rollbacks.",
+            "es": "La ventana es la mayor cantidad de cuadros que un juego puede predecir antes de tener que esperar, limitada por el tiempo disponible para repetirlos. La sincronía de tiempo compara cuánto va adelante cada lado y hace que la máquina adelantada omita un cuadro hasta que ambas comparten los rollbacks."
+          }
+        },
+        {
+          "term": {
+            "en": "Deterministic Arithmetic",
+            "es": "Aritmética determinista"
+          },
+          "definition": {
+            "en": "Calculations that give the same bits on every machine: integers or fixed-point numbers with a defined rounding, own versions of roots and sines, loops in a fixed order, and random numbers from a generator that belongs to the rules alone and is part of the game state.",
+            "es": "Cálculos que dan los mismos bits en toda máquina: enteros o números de punto fijo con un redondeo definido, versiones propias de raíces y senos, ciclos en un orden fijo y números aleatorios de un generador que pertenece solo a las reglas y es parte del estado del juego."
+          }
+        },
+        {
+          "term": {
+            "en": "Hunting Desyncs",
+            "es": "Cazar desincronizaciones"
+          },
+          "definition": {
+            "en": "The systematic search for the first difference between two worlds: compare checksum logs to find the turn, replay from the last keyframe before it, and compare checksums per object and per field until the wrong value is found. A sync test finds many such bugs on a single machine.",
+            "es": "La búsqueda sistemática de la primera diferencia entre dos mundos: comparar registros de sumas para hallar el turno, repetir desde el último cuadro clave anterior y comparar sumas por objeto y por campo hasta encontrar el valor equivocado. Una prueba de sincronía halla muchos de esos errores en una sola máquina."
+          }
+        },
+        {
+          "term": {
+            "en": "Replays and Spectators",
+            "es": "Repeticiones y espectadores"
+          },
+          "definition": {
+            "en": "A deterministic match can be stored as its start state, its inputs and the version of its rules, and played again exactly. Keyframes make it possible to jump inside it, and spectators are players without inputs who load a keyframe, simulate faster than real time and usually watch with a delay.",
+            "es": "Una partida determinista se puede guardar como su estado inicial, sus entradas y la versión de sus reglas, y reproducirse exactamente. Los cuadros clave permiten saltar dentro de ella, y los espectadores son jugadores sin entradas que cargan un cuadro clave, simulan más rápido que el tiempo real y suelen mirar con retraso."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Frame Advantage",
+            "es": "Ventaja de cuadros"
+          },
+          "definition": {
+            "en": "In rollback netcode, how many frames the local machine is ahead of the newest frame it knows from the other side. When one side has a larger advantage it predicts more, so it should slow down for a moment.",
+            "es": "En el netcode con rollback, cuántos cuadros va adelante la máquina local respecto al cuadro más nuevo que conoce del otro lado. El lado con mayor ventaja predice más, así que debería frenar un momento."
+          }
+        },
+        {
+          "term": {
+            "en": "Sync Test",
+            "es": "Prueba de sincronía"
+          },
+          "definition": {
+            "en": "A test that saves, steps, loads and steps again in every frame on one machine and compares the results. It finds forgotten fields and hidden inputs of a simulation without any network.",
+            "es": "Una prueba que en cada cuadro guarda, avanza, carga y vuelve a avanzar en una sola máquina y compara los resultados. Encuentra campos olvidados y entradas ocultas de una simulación sin usar la red."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Glenn Fiedler: Floating Point Determinism",
+            "es": "Glenn Fiedler: Floating Point Determinism (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/floating_point_determinism/"
+        },
+        {
+          "label": {
+            "en": "Infil: a visual guide to delay-based and rollback netcode",
+            "es": "Infil: guía visual del netcode con retraso y con rollback (en inglés)"
+          },
+          "url": "https://words.infil.net/w02-netcode.html"
+        },
+        {
+          "label": {
+            "en": "Factorio Friday Facts 188: how the team finds and fixes desyncs",
+            "es": "Factorio Friday Facts 188: cómo el equipo encuentra y corrige desincronizaciones (en inglés)"
+          },
+          "url": "https://www.factorio.com/blog/post/fff-188"
+        },
+        {
+          "label": {
+            "en": "Factorio Friday Facts 149: hiding lag in a lockstep game",
+            "es": "Factorio Friday Facts 149: ocultar el lag en un juego con lockstep (en inglés)"
+          },
+          "url": "https://www.factorio.com/blog/post/fff-149"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Peer A notices bad network and sets its own input delay from 2 to 4 turns at once. What happens?",
+            "es": "El par A nota mala red y cambia de inmediato su propio retraso de entrada de 2 a 4 turnos. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The game becomes smoother for A",
+              "The others wait for commands of A for two turns that were never sent",
+              "Nothing changes",
+              "The checksums still match, only slower"
+            ],
+            "es": [
+              "El juego se vuelve más fluido para A",
+              "Los demás esperan comandos de A para dos turnos que nunca se enviaron",
+              "No cambia nada",
+              "Las sumas siguen coincidiendo, solo que más despacio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Everybody must know that two turns will have no commands. That works only if the change itself is agreed on, with the turn in which it starts.",
+            "es": "Todos deben saber que dos turnos no tendrán comandos. Eso solo funciona si el cambio mismo se acuerda, con el turno en que empieza."
+          }
+        },
+        {
+          "question": {
+            "en": "One simulation step takes 2 ms, saving a state 0.5 ms, drawing 4 ms, and a frame lasts 16.7 ms. How many frames can be replayed in one frame?",
+            "es": "Un paso de simulación tarda 2 ms, guardar un estado 0.5 ms, dibujar 4 ms y un cuadro dura 16.7 ms. ¿Cuántos cuadros se pueden repetir en un cuadro?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "6",
+              "4",
+              "2"
+            ],
+            "es": [
+              "8",
+              "6",
+              "4",
+              "2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "16.7 - 4 leaves 12.7 ms, which is five steps of 2.5 ms. One of them is the current frame, so 4 remain for the replay. A longer window needs a faster step.",
+            "es": "16.7 - 4 deja 12.7 ms, que son cinco pasos de 2.5 ms. Uno de ellos es el cuadro actual, así que quedan 4 para repetir. Una ventana más larga necesita un paso más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "Both players have the same connection, but only one of them sees the opponent teleport. What is the likely cause?",
+            "es": "Las dos personas tienen la misma conexión, pero solo una ve al rival teletransportarse. ¿Cuál es la causa probable?"
+          },
+          "options": {
+            "en": [
+              "Its simulation runs a few frames ahead of the other one",
+              "Its monitor is too fast",
+              "The checksums are wrong",
+              "The other one uses fixed-point numbers"
+            ],
+            "es": [
+              "Su simulación va unos cuadros adelante de la otra",
+              "Su monitor es demasiado rápido",
+              "Las sumas de verificación están mal",
+              "La otra usa números de punto fijo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The machine that is ahead has to predict more frames, and long predictions are wrong more often. Time sync removes the lead by letting it wait.",
+            "es": "La máquina que va adelante tiene que predecir más cuadros, y las predicciones largas fallan más. La sincronía de tiempo elimina la ventaja haciéndola esperar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a hit sound not be played from inside `step()` in a rollback game?",
+            "es": "¿Por qué no se debe reproducir un sonido de golpe desde dentro de `step()` en un juego con rollback?"
+          },
+          "options": {
+            "en": [
+              "Sound is too slow for 60 fps",
+              "Sounds change the random generator",
+              "`step()` has no access to the speakers",
+              "The step runs again for replayed frames, and some predicted hits never happen"
+            ],
+            "es": [
+              "El sonido es demasiado lento para 60 fps",
+              "Los sonidos cambian el generador aleatorio",
+              "`step()` no tiene acceso a los altavoces",
+              "El paso corre de nuevo en los cuadros repetidos y algunos golpes predichos nunca ocurren"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Let the step only return events with their frame. Another layer decides: play once per event, merge neighbours, or wait for confirmation when the sound is important.",
+            "es": "Haz que el paso solo devuelva eventos con su cuadro. Otra capa decide: reproducir una vez por evento, juntar vecinos o esperar la confirmación cuando el sonido es importante."
+          }
+        },
+        {
+          "question": {
+            "en": "Two Q16.16 numbers are multiplied as `Math.floor(a * b / 65536)`. When does this go wrong?",
+            "es": "Dos números Q16.16 se multiplican como `Math.floor(a * b / 65536)`. ¿Cuándo falla?"
+          },
+          "options": {
+            "en": [
+              "For negative numbers",
+              "Always",
+              "When the product passes 2^53 and no longer fits exactly",
+              "When one of them is 1"
+            ],
+            "es": [
+              "Con números negativos",
+              "Siempre",
+              "Cuando el producto pasa de 2^53 y ya no cabe con exactitud",
+              "Cuando uno de ellos es 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A JavaScript number has 53 bits of precision, the full product may need 62. The example found only 4 wrong results in 4000 pairs, exactly the kind of bug that appears once a month.",
+            "es": "Un número de JavaScript tiene 53 bits de precisión y el producto completo puede necesitar 62. El ejemplo encontró solo 4 resultados malos en 4000 pares, justo el tipo de error que aparece una vez al mes."
+          }
+        },
+        {
+          "question": {
+            "en": "A peer reconnects and rebuilds its `Map` of units from a list sorted by distance. The game desyncs minutes later. Why?",
+            "es": "Un par se reconecta y reconstruye su `Map` de unidades a partir de una lista ordenada por distancia. Minutos después el juego se desincroniza. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "A Map keeps insertion order, so units are now processed in another order",
+              "Maps are not allowed in games",
+              "The list was too long",
+              "Sorting changes the values"
+            ],
+            "es": [
+              "Un Map conserva el orden de inserción, así que las unidades se procesan en otro orden",
+              "Los Map no están permitidos en juegos",
+              "La lista era demasiado larga",
+              "Ordenar cambia los valores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "As long as units do not compete the order does not matter. The first time two of them want the same thing, the machines decide differently. Iterate by id.",
+            "es": "Mientras las unidades no compitan, el orden no importa. La primera vez que dos quieren lo mismo, las máquinas deciden distinto. Recorre por id."
+          }
+        },
+        {
+          "question": {
+            "en": "A lockstep game checksums only unit positions every turn. Which bug will be reported much too late?",
+            "es": "Un juego en lockstep calcula en cada turno la suma solo de las posiciones. ¿Qué error se informará demasiado tarde?"
+          },
+          "options": {
+            "en": [
+              "A unit that moves twice as fast",
+              "A unit that teleports",
+              "A unit that is missing",
+              "A cooldown that is one turn too long on one machine"
+            ],
+            "es": [
+              "Una unidad que se mueve al doble de velocidad",
+              "Una unidad que se teletransporta",
+              "Una unidad que falta",
+              "Un enfriamiento un turno más largo en una de las máquinas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The positions stay equal until the cooldown leads to a different action. By then hundreds of turns may have passed and the cause is out of sight. Include every field.",
+            "es": "Las posiciones siguen iguales hasta que el enfriamiento lleva a una acción distinta. Para entonces pueden haber pasado cientos de turnos y la causa ya no se ve. Incluye todos los campos."
+          }
+        },
+        {
+          "question": {
+            "en": "Players complain that old replays show nonsense since the last balance patch. What was forgotten?",
+            "es": "La gente se queja de que las repeticiones viejas muestran disparates desde el último parche de balance. ¿Qué se olvidó?"
+          },
+          "options": {
+            "en": [
+              "To compress the files",
+              "To store the rules version and keep the old rules available",
+              "To record at 120 fps",
+              "To add more keyframes"
+            ],
+            "es": [
+              "Comprimir los archivos",
+              "Guardar la versión de las reglas y conservar las reglas viejas",
+              "Grabar a 120 fps",
+              "Agregar más cuadros clave"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The same inputs under different rules are a different match. Either the game can still run version 1, or it must refuse the file politely.",
+            "es": "Las mismas entradas con otras reglas son otra partida. O el juego todavía puede ejecutar la versión 1, o debe rechazar el archivo con amabilidad."
+          }
+        }
+      ]
+    },
+    "mp-large-worlds": {
+      "minutes": 150,
+      "prerequisites": [
+        "mp-wire-reliability",
+        "mp-sync"
+      ],
+      "whyItMatters": {
+        "en": "A match of eight players fits into one process and one memory. A world with thousands does not, and suddenly questions appear that no netcode article mentions: which server owns the boat that is crossing the border right now? What does a player lose when that server dies? Why did two identical swords appear after yesterday's crash? Who gets the last free place in a team? The answers come from distributed systems, but games add their own twist: everything has to happen within a few milliseconds, players notice each mistake personally, and some of them will try to provoke it on purpose. This module builds the smallest versions of the mechanisms behind large online worlds, breaks each of them deliberately and measures the damage before repairing it.",
+        "es": "Una partida de ocho personas cabe en un proceso y en una memoria. Un mundo con miles no, y de pronto aparecen preguntas que ningún artículo de netcode menciona: ¿qué servidor es dueño del barco que está cruzando la frontera en este momento? ¿Qué pierde un jugador cuando ese servidor muere? ¿Por qué aparecieron dos espadas idénticas después de la caída de ayer? ¿Quién obtiene el último lugar libre de un equipo? Las respuestas vienen de los sistemas distribuidos, pero los juegos agregan lo suyo: todo tiene que pasar en pocos milisegundos, la gente nota cada error en carne propia y algunas personas intentarán provocarlo a propósito. Este módulo construye las versiones más pequeñas de los mecanismos que hay detrás de los grandes mundos en línea, rompe cada una deliberadamente y mide el daño antes de repararlo."
+      },
+      "objectives": {
+        "en": [
+          "Control what a client knows with separate enter and leave distances, lingering, dormancy and distance-based rates.",
+          "Compare dedicated, listen and relayed servers by host advantage, upload and what happens when the host leaves.",
+          "Transfer an entity between servers exactly once with a repeated message and an epoch number.",
+          "Choose what to write at once and what to write later, make trades atomic, and resume a lost session.",
+          "Rate players with a value and an uncertainty, and split a lobby into teams with an even chance."
+        ],
+        "es": [
+          "Controlar lo que sabe un cliente con distancias distintas de entrada y salida, permanencia, reposo y tasas según la distancia.",
+          "Comparar servidores dedicados, alojados por un jugador y con relé según la ventaja del anfitrión, la subida y lo que pasa cuando se va el anfitrión.",
+          "Transferir una entidad entre servidores exactamente una vez con un mensaje repetido y un número de época.",
+          "Elegir qué escribir de inmediato y qué más tarde, hacer atómicos los intercambios y reanudar una sesión perdida.",
+          "Calificar jugadores con un valor y una incertidumbre, y dividir una sala en equipos con probabilidades parejas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Areas of interest and object ownership with epochs (Synchronisation Models)",
+          "Elo ratings, queues and server fleets (Running Online Games)"
+        ],
+        "es": [
+          "Áreas de interés y propiedad de objetos con épocas (Modelos de sincronización)",
+          "Ratings Elo, colas y flotas de servidores (Operar juegos en línea)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Entering and leaving need different distances. One shared border makes entities flicker, one server border makes owners flicker.",
+          "The machine that decides should be equally far from everyone. If a player hosts, delay that player's own input.",
+          "Repeat the message, recognise the repetition: that is how something happens exactly once over a network that loses messages.",
+          "Write valuable changes at once, everything else in batches, and changes to two players in one transaction.",
+          "A rating without its uncertainty treats a stranger like an old friend. Take big steps for newcomers and small ones for regulars."
+        ],
+        "es": [
+          "Entrar y salir necesitan distancias distintas. Una sola frontera hace parpadear a las entidades; una sola frontera entre servidores hace parpadear a los dueños.",
+          "La máquina que decide debería estar igual de lejos de todos. Si un jugador aloja, retrasa sus propias entradas.",
+          "Repite el mensaje y reconoce la repetición: así algo ocurre exactamente una vez en una red que pierde mensajes.",
+          "Escribe de inmediato los cambios valiosos, todo lo demás por lotes, y los cambios de dos jugadores en una sola transacción.",
+          "Un rating sin su incertidumbre trata a un desconocido como a un viejo amigo. Da pasos grandes con quien llega y pequeños con los habituales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Sending \"removed\" and \"created\" for the same rock ten times because the player stands on the edge of the circle.",
+          "Deleting a player on the old server before the new one has confirmed the arrival.",
+          "Saving both sides of a trade separately. After the first crash the forum explains how to copy items.",
+          "Accepting the same reconnect token twice, so that a stolen one opens a second door into the account."
+        ],
+        "es": [
+          "Enviar \"eliminado\" y \"creado\" diez veces para la misma roca porque el jugador está parado en el borde del círculo.",
+          "Borrar a un jugador en el servidor viejo antes de que el nuevo haya confirmado la llegada.",
+          "Guardar por separado los dos lados de un intercambio. Después de la primera caída, el foro explica cómo copiar objetos.",
+          "Aceptar dos veces el mismo token de reconexión, de modo que uno robado abra una segunda puerta a la cuenta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: entities enter at 240 and leave at 290 units. An entity stands at 260. In which situation does the client know it, and in which not?",
+          "Core: measure what a leave distance of 330 instead of 290 does to flicker and bytes per second in the relevancy example. Where would you stop?",
+          "Core: let the listen server hold the host's input for exactly the average lag of all guests. Test guests at 20 and at 90 ms and decide whether this is fair to everyone.",
+          "Core: crash zone 2 of the Gull Isles without its journal (use only the save). How many boats exist twice or not at all afterwards, and which rule could repair the world?",
+          "Stretch: extend the rating example to teams of two. Update each member by the team's surprise, scaled by the member's own uncertainty, and check whether 40 games are still enough."
+        ],
+        "es": [
+          "Calentamiento: las entidades entran a 240 y salen a 290 unidades. Una entidad está a 260. ¿En qué situación la conoce el cliente y en cuál no?",
+          "Núcleo: mide qué efecto tiene una distancia de salida de 330 en lugar de 290 sobre el parpadeo y los bytes por segundo en el ejemplo de relevancia. ¿Dónde te detendrías?",
+          "Núcleo: haz que el servidor alojado retenga las entradas del anfitrión justo el retraso medio de todos los invitados. Prueba invitados a 20 y a 90 ms y decide si es justo para todos.",
+          "Núcleo: haz caer la zona 2 de las Islas Gaviota sin su diario (usa solo el guardado). ¿Cuántos barcos existen dos veces o ninguna después, y qué regla podría reparar el mundo?",
+          "Desafío: amplía el ejemplo de ratings a equipos de dos. Actualiza a cada integrante según la sorpresa del equipo, escalada por su propia incertidumbre, y comprueba si 40 partidas siguen siendo suficientes."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Leaving at 290 instead of 240 raised the traffic from 6242 to 7722 bytes per second. Why is it still worth it?",
+          "A dedicated server that is 10 ms from one player and 45 ms from the other is as unfair as a listen server. Why?",
+          "Repeating until answered doubled 420 players, repeating with an epoch none, although exactly the same messages were lost. What made the difference?",
+          "After the crash no gold was missing, but one boat was set back by 375 units. How can both be true?"
+        ],
+        "es": [
+          "Salir a 290 en lugar de 240 subió el tráfico de 6242 a 7722 bytes por segundo. ¿Por qué igual vale la pena?",
+          "Un servidor dedicado a 10 ms de un jugador y a 45 ms del otro es tan injusto como uno alojado por un jugador. ¿Por qué?",
+          "Repetir hasta recibir respuesta duplicó a 420 jugadores; repetir con una época, a ninguno, aunque se perdieron exactamente los mismos mensajes. ¿Qué hizo la diferencia?",
+          "Después de la caída no faltaba oro, pero un barco retrocedió 375 unidades. ¿Cómo pueden ser ciertas las dos cosas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Relevancy, Dormancy and Hysteresis",
+            "es": "Relevancia, reposo e histéresis"
+          },
+          "definition": {
+            "en": "Relevancy decides which entities a client knows, dormancy stops updates for entities that do not change, and hysteresis uses a larger distance for leaving than for entering so that something at the border does not appear and vanish all the time.",
+            "es": "La relevancia decide qué entidades conoce un cliente, el reposo detiene las actualizaciones de las que no cambian y la histéresis usa una distancia mayor para salir que para entrar, de modo que algo en el borde no aparezca y desaparezca todo el tiempo."
+          }
+        },
+        {
+          "term": {
+            "en": "Listen Servers and Relays",
+            "es": "Servidores alojados y relés"
+          },
+          "definition": {
+            "en": "On a listen server one player's machine is also the server: free, but with zero lag for the host, a limited home upload and an end when the host leaves. A relay only forwards packets, which solves connection problems and hides addresses but adds a detour.",
+            "es": "En un servidor alojado, la máquina de un jugador es también el servidor: gratis, pero con cero lag para el anfitrión, una subida doméstica limitada y un final cuando se va. Un relé solo reenvía paquetes, lo que resuelve problemas de conexión y oculta direcciones, pero agrega un rodeo."
+          }
+        },
+        {
+          "term": {
+            "en": "Zones and Handoff",
+            "es": "Zonas y traspaso"
+          },
+          "definition": {
+            "en": "A large world is divided into zones that different servers simulate. When a player crosses a border the state is handed to the neighbour: sent repeatedly until confirmed, with an increasing epoch so that exactly one server owns the player. Entities near a border are mirrored for the neighbour.",
+            "es": "Un mundo grande se divide en zonas que simulan distintos servidores. Cuando un jugador cruza una frontera, su estado se entrega al vecino: se envía repetidamente hasta que se confirma, con una época creciente para que exactamente un servidor sea su dueño. Las entidades cercanas a la frontera se reflejan en el vecino."
+          }
+        },
+        {
+          "term": {
+            "en": "Saving Worlds and Reconnecting",
+            "es": "Guardar mundos y reconectar"
+          },
+          "definition": {
+            "en": "Persistence that balances load and loss: periodic saves for cheap state, an immediate journal for valuable events, and one transaction for changes that belong together. A returning player presents a one-time token and receives either the missed events or a full state.",
+            "es": "Persistencia que equilibra carga y pérdida: guardados periódicos para el estado barato, un diario inmediato para los eventos valiosos y una sola transacción para los cambios que van juntos. Quien regresa presenta un token de un solo uso y recibe los eventos perdidos o un estado completo."
+          }
+        },
+        {
+          "term": {
+            "en": "Ratings with Uncertainty and Fair Teams",
+            "es": "Ratings con incertidumbre y equipos justos"
+          },
+          "definition": {
+            "en": "Systems such as Glicko and TrueSkill store a rating and how uncertain it is. Uncertain players move in big steps, well-known ones in small steps, and absence makes the uncertainty grow. Team builders then look for the split of a lobby whose predicted win chance is closest to one half.",
+            "es": "Sistemas como Glicko y TrueSkill guardan un rating y su incertidumbre. Los jugadores inciertos se mueven a pasos grandes, los conocidos a pasos pequeños, y la ausencia hace crecer la incertidumbre. Al formar equipos se busca la división de la sala cuya probabilidad de victoria prevista esté más cerca de un medio."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Rating Deviation",
+            "es": "Desviación del rating"
+          },
+          "definition": {
+            "en": "The uncertainty of a rating in the Glicko system. The true strength lies within about two deviations of the rating in most cases; it shrinks with each game and grows during long breaks.",
+            "es": "La incertidumbre de un rating en el sistema Glicko. La fuerza real está casi siempre a menos de unas dos desviaciones del rating; se reduce con cada partida y crece durante las pausas largas."
+          }
+        },
+        {
+          "term": {
+            "en": "Write-Behind",
+            "es": "Escritura diferida"
+          },
+          "definition": {
+            "en": "Changing data in memory first and writing it to the database later in batches. It saves most of the writes, and a crash loses whatever changed since the last batch.",
+            "es": "Cambiar los datos primero en memoria y escribirlos después en la base de datos por lotes. Ahorra la mayoría de las escrituras, y una caída pierde lo que haya cambiado desde el último lote."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Unreal Engine documentation: Actor Relevancy",
+            "es": "Documentación de Unreal Engine: Actor Relevancy (en inglés)"
+          },
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-relevancy-in-unreal-engine"
+        },
+        {
+          "label": {
+            "en": "Unity Netcode: Network topologies",
+            "es": "Unity Netcode: topologías de red (en inglés)"
+          },
+          "url": "https://docs-multiplayer.unity3d.com/netcode/current/terms-concepts/network-topologies/"
+        },
+        {
+          "label": {
+            "en": "Mark Glickman: The Glicko System (PDF)",
+            "es": "Mark Glickman: The Glicko System (PDF, en inglés)"
+          },
+          "url": "https://www.glicko.net/glicko/glicko.pdf"
+        },
+        {
+          "label": {
+            "en": "Open Match: open-source matchmaking framework",
+            "es": "Open Match: framework de emparejamiento de código abierto (en inglés)"
+          },
+          "url": "https://openmatch.dev/site/docs/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Treasure chests cause half of the update traffic although they hardly ever change. What helps most?",
+            "es": "Los cofres causan la mitad del tráfico de actualizaciones aunque casi nunca cambian. ¿Qué ayuda más?"
+          },
+          "options": {
+            "en": [
+              "A smaller radius for everything",
+              "Compress their positions",
+              "Send nothing for an entity until it changes",
+              "Remove the chests from the game"
+            ],
+            "es": [
+              "Un radio menor para todo",
+              "Comprimir sus posiciones",
+              "No enviar nada de una entidad hasta que cambie",
+              "Quitar los cofres del juego"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Dormancy halved the traffic in the example (8193 to 3867 bytes per second) without hiding anything. The client already knows the chest; repeating it adds no information.",
+            "es": "El reposo redujo el tráfico a la mitad en el ejemplo (de 8193 a 3867 bytes por segundo) sin ocultar nada. El cliente ya conoce el cofre; repetirlo no agrega información."
+          }
+        },
+        {
+          "question": {
+            "en": "Your team mate is on the other side of the map. The relevancy circle does not include them, but the minimap should show them. What do you do?",
+            "es": "Tu compañera de equipo está al otro lado del mapa. El círculo de relevancia no la incluye, pero el minimapa debería mostrarla. ¿Qué haces?"
+          },
+          "options": {
+            "en": [
+              "Make friends always relevant, at a low rate",
+              "Enlarge the circle to the whole map",
+              "Let the client guess the position",
+              "Send the whole world once per second"
+            ],
+            "es": [
+              "Hacer que los amigos siempre sean relevantes, a baja tasa",
+              "Ampliar el círculo a todo el mapa",
+              "Dejar que el cliente adivine la posición",
+              "Enviar todo el mundo una vez por segundo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Distance is only one reason for relevancy. Teams, quest targets and loud events are others. Two extra friends cost 33 bytes per second.",
+            "es": "La distancia es solo una razón de relevancia. Los equipos, los objetivos de misión y los eventos ruidosos son otras. Dos amigos más cuestan 33 bytes por segundo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a friendly game one player hosts and wins almost every reaction duel. Which change makes it fair without a new server?",
+            "es": "En un juego entre amigos, una persona aloja la partida y gana casi todos los duelos de reacción. ¿Qué cambio lo hace justo sin otro servidor?"
+          },
+          "options": {
+            "en": [
+              "Give the guests more health",
+              "Hold the host's own input as long as the guests' round trip",
+              "Raise the tick rate",
+              "Let the guests decide their own hits"
+            ],
+            "es": [
+              "Dar más vida a los invitados",
+              "Retener las entradas del anfitrión tanto como la ida y vuelta de los invitados",
+              "Subir la tasa de ticks",
+              "Dejar que los invitados decidan sus propios impactos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Holding it for 70 ms brought the share from 95.0% to 50.1%. The host now feels what the guests feel. Trusting guests would open the door to cheating instead.",
+            "es": "Retenerla 70 ms llevó la proporción de 95.0% a 50.1%. El anfitrión siente ahora lo mismo que los invitados. Confiar en los invitados abriría la puerta a las trampas."
+          }
+        },
+        {
+          "question": {
+            "en": "Server West sends a player to East, gets no answer and sends again. East already has the player. What should East do?",
+            "es": "El servidor Oeste envía un jugador al Este, no recibe respuesta y vuelve a enviar. El Este ya tiene al jugador. ¿Qué debe hacer el Este?"
+          },
+          "options": {
+            "en": [
+              "Create a second copy to be safe",
+              "Ignore the message silently",
+              "Send the player back to West",
+              "Answer \"received\" again and change nothing"
+            ],
+            "es": [
+              "Crear una segunda copia por seguridad",
+              "Ignorar el mensaje en silencio",
+              "Devolver el jugador al Oeste",
+              "Responder \"recibido\" otra vez y no cambiar nada"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The first answer was lost. Without a second answer West would repeat forever and could never delete its copy, so silence is wrong, too. The epoch tells East that nothing new happened.",
+            "es": "La primera respuesta se perdió. Sin una segunda, el Oeste repetiría para siempre y nunca podría borrar su copia, así que el silencio también está mal. La época le dice al Este que no pasó nada nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "Four zone servers have equal areas, but one of them is overloaded because of a market town. What is the usual cure?",
+            "es": "Cuatro servidores de zona tienen áreas iguales, pero uno está sobrecargado por un pueblo con mercado. ¿Cuál es el remedio habitual?"
+          },
+          "options": {
+            "en": [
+              "Cut the zones by number of players instead of area",
+              "Lower the tick rate of all servers",
+              "Ask the players to leave",
+              "Merge all zones into one"
+            ],
+            "es": [
+              "Cortar las zonas por número de jugadores en lugar de por área",
+              "Bajar la tasa de ticks de todos los servidores",
+              "Pedir a los jugadores que se vayan",
+              "Unir todas las zonas en una"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cutting at the median gave 150 players per server instead of 310 on one. It is not free: borders now run through the crowd, and many more players must be mirrored for the neighbour.",
+            "es": "Cortar en la mediana dio 150 jugadores por servidor en lugar de 310 en uno. No es gratis: las fronteras pasan ahora por la multitud y hay que reflejar muchos más jugadores en el vecino."
+          }
+        },
+        {
+          "question": {
+            "en": "After a crash both players of a trade own the same sword. Which design caused it?",
+            "es": "Después de una caída, los dos jugadores de un intercambio tienen la misma espada. ¿Qué diseño lo causó?"
+          },
+          "options": {
+            "en": [
+              "The journal was too long",
+              "The sword had no epoch",
+              "The two inventories were saved at different times",
+              "The database used a transaction"
+            ],
+            "es": [
+              "El diario era demasiado largo",
+              "La espada no tenía época",
+              "Los dos inventarios se guardaron en momentos distintos",
+              "La base de datos usó una transacción"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The buyer was saved after the trade, the seller only before it. In the other order the sword vanishes. One transaction for both makes the trade happen completely or not at all.",
+            "es": "Quien compró se guardó después del intercambio; quien vendió, solo antes. En el orden contrario la espada desaparece. Una transacción para ambos hace que el intercambio ocurra completo o no ocurra."
+          }
+        },
+        {
+          "question": {
+            "en": "A player is away for 5 seconds and missed 45 events. Another was away for 80 seconds and missed 720; the server keeps 400. What do they receive?",
+            "es": "Un jugador se ausenta 5 segundos y pierde 45 eventos. Otro se ausenta 80 segundos y pierde 720; el servidor conserva 400. ¿Qué reciben?"
+          },
+          "options": {
+            "en": [
+              "Both a full state",
+              "Both all missed events",
+              "The first a full state, the second nothing",
+              "The first the missed events, the second a full state"
+            ],
+            "es": [
+              "Ambos un estado completo",
+              "Ambos todos los eventos perdidos",
+              "El primero un estado completo, el segundo nada",
+              "El primero los eventos perdidos, el segundo un estado completo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Replaying events is cheap and exact, but only possible while the server still has all of them. Beyond that a full state is the only correct answer.",
+            "es": "Repetir eventos es barato y exacto, pero solo es posible mientras el servidor los tenga todos. Más allá de eso, un estado completo es la única respuesta correcta."
+          }
+        },
+        {
+          "question": {
+            "en": "A newcomer (1500, uncertainty 350) and a regular (1500, uncertainty 60) both beat the same strong player. Why does the newcomer gain 305 points and the regular 15?",
+            "es": "Una persona nueva (1500, incertidumbre 350) y una habitual (1500, incertidumbre 60) vencen a la misma persona fuerte. ¿Por qué la nueva gana 305 puntos y la habitual 15?"
+          },
+          "options": {
+            "en": [
+              "Newcomers get a bonus to keep them playing",
+              "One game says a lot about a stranger and little about somebody with hundreds of games",
+              "The regular played badly",
+              "It is a rounding effect"
+            ],
+            "es": [
+              "Quienes llegan reciben un bono para que sigan jugando",
+              "Una partida dice mucho sobre alguien desconocido y poco sobre alguien con cientos de partidas",
+              "La persona habitual jugó mal",
+              "Es un efecto del redondeo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The step size follows from the uncertainty. That is why the uncertain system reached an average error of 74 after 20 games, while Elo with K = 16 was still at 180.",
+            "es": "El tamaño del paso se deriva de la incertidumbre. Por eso el sistema con incertidumbre llegó a un error medio de 74 después de 20 partidas, mientras que Elo con K = 16 seguía en 180."
+          }
+        }
+      ]
+    },
+    "mp-fair-play": {
+      "minutes": 160,
+      "prerequisites": [
+        "mp-large-worlds",
+        "mp-deterministic"
+      ],
+      "whyItMatters": {
+        "en": "Players forgive a low frame rate sooner than the feeling of being cheated. That feeling has many sources: a rival who uses a forbidden program, a hit that counts although you were already behind the wall, a server that stutters on Saturday night, a match that ends because the studio wanted to update, or a chat that makes you mute the whole game. Technically these topics have little in common. What unites them is that each has a tempting simple solution which hurts honest people, and that you can only choose well with numbers. So this module measures: false accusations, head starts in milliseconds, metres behind cover, tick times at the 99th percentile, matches cut off, reports that came from the same group of friends. In the end everything you have built in this course runs together in one match.",
+        "es": "La gente perdona antes una baja tasa de cuadros que la sensación de que le hicieron trampa. Esa sensación tiene muchas fuentes: un rival que usa un programa prohibido, un impacto que cuenta aunque ya estabas detrás del muro, un servidor que se traba el sábado por la noche, una partida que termina porque el estudio quería actualizar, o un chat que te hace silenciar todo el juego. Técnicamente estos temas tienen poco en común. Los une que cada uno tiene una solución simple y tentadora que daña a gente honesta, y que solo puedes elegir bien con números. Por eso este módulo mide: acusaciones falsas, ventajas en milisegundos, metros detrás de la cobertura, tiempos de tick en el percentil 99, partidas interrumpidas, denuncias que vinieron del mismo grupo de amigos. Al final, todo lo que construiste en este curso corre junto en una sola partida."
+      },
+      "objectives": {
+        "en": [
+          "Assign each kind of cheat to a defence, and compute how many honest players a detection rule accuses.",
+          "Quantify peeker's advantage, choose a rewind limit, and decide how crossing shots are resolved.",
+          "Find the capacity of a server with realistic bots, and combine measurements from many servers with histograms.",
+          "Drain servers for an update, negotiate protocol versions, and judge a canary release with a simple statistic.",
+          "Combine filters, limits, mutes, weighted reports and human review into a moderation process that can be appealed."
+        ],
+        "es": [
+          "Asignar a cada tipo de trampa una defensa y calcular a cuántos jugadores honestos acusa una regla de detección.",
+          "Cuantificar la ventaja de quien asoma, elegir un límite de rebobinado y decidir cómo se resuelven los disparos cruzados.",
+          "Encontrar la capacidad de un servidor con bots realistas y combinar mediciones de muchos servidores con histogramas.",
+          "Vaciar servidores para una actualización, negociar versiones de protocolo y juzgar un lanzamiento canario con una estadística simple.",
+          "Combinar filtros, límites, silencios, denuncias ponderadas y revisión humana en un proceso de moderación que se pueda apelar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lag compensation and interpolation delay (Hiding Latency)",
+          "Server-side validation and tick-time percentiles (Running Online Games)",
+          "Pure step functions and replays (Rollback and Determinism in Depth)"
+        ],
+        "es": [
+          "Compensación de lag y retraso de interpolación (Ocultar la latencia)",
+          "Validación en el servidor y percentiles del tiempo de tick (Operar juegos en línea)",
+          "Funciones de paso puras y repeticiones (Rollback y determinismo a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Impossible actions are refused by the server at once. Suspicious ones are evidence, and evidence is judged by a person.",
+          "If cheaters are rare, even a very good detector accuses mostly honest players. Always ask how many people it will be used on.",
+          "Lag compensation does not remove unfairness, it moves it to the target. The rewind limit decides how much.",
+          "Test with bots that behave like players, and add histograms, never percentiles.",
+          "During an update two versions are always alive. Plan for it in the handshake and in every message."
+        ],
+        "es": [
+          "El servidor rechaza de inmediato las acciones imposibles. Las sospechosas son indicios, y los indicios los juzga una persona.",
+          "Si los tramposos son pocos, hasta un detector muy bueno acusa sobre todo a gente honesta. Pregunta siempre sobre cuántas personas se va a usar.",
+          "La compensación de lag no elimina la injusticia, la pasa a quien recibe el disparo. El límite de rebobinado decide cuánta.",
+          "Prueba con bots que se comporten como jugadores, y suma histogramas, nunca percentiles.",
+          "Durante una actualización siempre hay dos versiones vivas. Prevelo en el saludo inicial y en cada mensaje."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Banning automatically on one signal. The best honest player of the world looks exactly like a weak cheat.",
+          "Running the load test with bots that stand still. The server looks 50% stronger than it is.",
+          "Counting reports. Twelve friends of the loser are louder than four strangers who are right.",
+          "Renaming or reusing a message field between versions, so that old clients read nonsense instead of skipping it."
+        ],
+        "es": [
+          "Expulsar automáticamente por una sola señal. El mejor jugador honesto del mundo se ve igual que una trampa débil.",
+          "Hacer la prueba de carga con bots inmóviles. El servidor parece un 50% más fuerte de lo que es.",
+          "Contar denuncias. Doce amigos de quien perdió hacen más ruido que cuatro desconocidos que tienen razón.",
+          "Renombrar o reutilizar un campo de mensaje entre versiones, de modo que los clientes viejos leen disparates en lugar de saltarlo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: 1 in 500 players cheats. A rule finds 90% of them and accuses 1% of the honest ones. What share of the accused really cheats? Calculate it on paper with 50000 players.",
+          "Core: find the interpolation delay and tick rate that bring Ivy's advantage below 80 ms for two players with 40 ms round trip. What do they cost in bandwidth and smoothness?",
+          "Core: write down three questions about Lantern Run that telemetry should answer (for example \"which lantern is never collected?\"), and the smallest event that answers each. Which personal data do you not need?",
+          "Core: give Lantern Run a second bad line for Bo (150 ms, 10% loss) and compare corrections, score and refused commands before and after. Is the game still fair to Bo?",
+          "Stretch: add a fifth player who joins Lantern Run after 20 seconds, and a spectator who watches 10 seconds late from the replay log. Both must end with the server's checksum."
+        ],
+        "es": [
+          "Calentamiento: 1 de cada 500 jugadores hace trampa. Una regla encuentra al 90% de ellos y acusa al 1% de los honestos. ¿Qué parte de los acusados hace trampa de verdad? Calcúlalo en papel con 50000 jugadores.",
+          "Núcleo: encuentra el retraso de interpolación y la tasa de ticks que bajan la ventaja de Ivy a menos de 80 ms para dos jugadores con 40 ms de ida y vuelta. ¿Qué cuestan en ancho de banda y suavidad?",
+          "Núcleo: anota tres preguntas sobre Carrera de Linternas que la telemetría debería responder (por ejemplo, \"¿qué linterna nunca se recoge?\") y el evento más pequeño que responde cada una. ¿Qué datos personales no necesitas?",
+          "Núcleo: dale a Bo una mala conexión en Carrera de Linternas (150 ms, 10% de pérdida) y compara correcciones, puntos y comandos rechazados antes y después. ¿Sigue siendo justo el juego para Bo?",
+          "Desafío: agrega una quinta persona que entra a Carrera de Linternas después de 20 segundos y un espectador que mira con 10 segundos de retraso desde el registro. Ambos deben terminar con la suma del servidor."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Dov's program produced twice as many commands, yet Dov did not move faster on the server. Why did Dov's own screen jump 577 times?",
+          "The rule \"reaction below 200 ms\" finds 94% of the programs. Why is it still useless for automatic punishment?",
+          "Ivy's own round trip changes nothing about the advantage, Jan's does. How can that be?",
+          "Why did the average of the four 99th percentiles (36.5 ms) underestimate the real value (40.6 ms)?"
+        ],
+        "es": [
+          "El programa de Dov generaba el doble de comandos, pero Dov no se movió más rápido en el servidor. ¿Por qué su propia pantalla saltó 577 veces?",
+          "La regla \"reacción menor que 200 ms\" encuentra el 94% de los programas. ¿Por qué no sirve para castigar automáticamente?",
+          "La ida y vuelta de Ivy no cambia nada en la ventaja, la de Jan sí. ¿Cómo puede ser?",
+          "¿Por qué el promedio de los cuatro percentiles 99 (36.5 ms) subestimó el valor real (40.6 ms)?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Cheat Detection and False Positives",
+            "es": "Detección de trampas y falsos positivos"
+          },
+          "definition": {
+            "en": "Judging evidence for cheating without harming honest players. Hard rules refuse impossible actions; statistical signals such as reaction times only raise a suspicion. Because cheaters are rare, a false positive rate of a few percent accuses more honest than dishonest players, so signals are combined and reviewed by people.",
+            "es": "Evaluar indicios de trampas sin dañar a gente honesta. Las reglas duras rechazan acciones imposibles; las señales estadísticas, como los tiempos de reacción, solo despiertan una sospecha. Como los tramposos son pocos, una tasa de falsos positivos de unos pocos puntos acusa a más honestos que tramposos, así que las señales se combinan y las revisan personas."
+          }
+        },
+        {
+          "term": {
+            "en": "Lag Compensation Trade-Offs",
+            "es": "Compromisos de la compensación de lag"
+          },
+          "definition": {
+            "en": "The choices about who bears the cost of latency. Rewinding favours the shooter, so targets are hit behind cover; a limit moves part of the cost back to slow shooters. The player who moves first around a corner has an advantage of the other one's round trip plus interpolation and tick wait.",
+            "es": "Las decisiones sobre quién carga con el costo de la latencia. Rebobinar favorece a quien dispara, así que hay impactos detrás de la cobertura; un límite devuelve parte del costo a quienes tienen lag. Quien asoma por una esquina tiene una ventaja igual a la ida y vuelta de la otra persona más la interpolación y la espera del tick."
+          }
+        },
+        {
+          "term": {
+            "en": "Load Tests and Telemetry",
+            "es": "Pruebas de carga y telemetría"
+          },
+          "definition": {
+            "en": "A load test adds realistic bots until a chosen percentile of the tick time reaches the limit, which gives the safe number of players. Telemetry sends compact measurements from live servers; histograms can be added across servers, percentiles cannot be averaged.",
+            "es": "Una prueba de carga agrega bots realistas hasta que un percentil elegido del tiempo de tick llega al límite, lo que da el número seguro de jugadores. La telemetría envía mediciones compactas desde los servidores en vivo; los histogramas se pueden sumar entre servidores, los percentiles no se pueden promediar."
+          }
+        },
+        {
+          "term": {
+            "en": "Live Updates and Versioning",
+            "es": "Actualizaciones en vivo y versiones"
+          },
+          "definition": {
+            "en": "Replacing the software of a running game: servers finish their matches before they restart (draining), a handshake finds a protocol version both sides understand, messages allow unknown fields to be skipped, and a new build is tried on a few players first and switched off if it is significantly worse.",
+            "es": "Reemplazar el software de un juego en marcha: los servidores terminan sus partidas antes de reiniciar (vaciado), un saludo encuentra una versión de protocolo que ambos entienden, los mensajes permiten saltar campos desconocidos y una versión nueva se prueba primero con pocas personas y se apaga si es significativamente peor."
+          }
+        },
+        {
+          "term": {
+            "en": "Chat Safety and Moderation",
+            "es": "Seguridad y moderación del chat"
+          },
+          "definition": {
+            "en": "The tools that keep communication in a game bearable: filters that compare whole normalised words, limits against flooding, mutes that take effect at once, reports weighted by independence and past accuracy, human decisions with growing and expiring sanctions, and an appeal.",
+            "es": "Las herramientas que mantienen soportable la comunicación en un juego: filtros que comparan palabras completas normalizadas, límites contra el spam, silencios inmediatos, denuncias ponderadas por independencia y aciertos anteriores, decisiones humanas con sanciones que crecen y caducan, y una apelación."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Peeker's Advantage",
+            "es": "Ventaja de quien asoma"
+          },
+          "definition": {
+            "en": "The head start of a player who moves around a corner over one who waits behind it: the network, the server tick and the interpolation delay show the moving player to the waiting one later than the other way round.",
+            "es": "La ventaja de tiempo de quien se asoma por una esquina sobre quien espera detrás: la red, el tick del servidor y el retraso de interpolación muestran a quien se mueve más tarde que al revés."
+          }
+        },
+        {
+          "term": {
+            "en": "Canary Release",
+            "es": "Lanzamiento canario"
+          },
+          "definition": {
+            "en": "Giving a new version to a small share of the players first and comparing its error rates with the old version before everyone receives it.",
+            "es": "Dar una versión nueva primero a una pequeña parte de los jugadores y comparar sus tasas de error con la versión vieja antes de que la reciba todo el mundo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Riot Games Technology: Peeking into VALORANT's Netcode",
+            "es": "Riot Games Technology: Peeking into VALORANT's Netcode (en inglés)"
+          },
+          "url": "https://technology.riotgames.com/news/peeking-valorants-netcode"
+        },
+        {
+          "label": {
+            "en": "Google SRE Workbook: Canarying Releases",
+            "es": "Google SRE Workbook: Canarying Releases (en inglés)"
+          },
+          "url": "https://sre.google/workbook/canarying-releases/"
+        },
+        {
+          "label": {
+            "en": "Google SRE Book: Monitoring Distributed Systems",
+            "es": "Google SRE Book: Monitoring Distributed Systems (en inglés)"
+          },
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": {
+            "en": "Protocol Buffers: updating a message type",
+            "es": "Protocol Buffers: actualizar un tipo de mensaje (en inglés)"
+          },
+          "url": "https://protobuf.dev/programming-guides/proto3/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A client reports a hit on an opponent who is behind a mountain. Which defence belongs here?",
+            "es": "Un cliente informa un impacto sobre un rival que está detrás de una montaña. ¿Qué defensa corresponde?"
+          },
+          "options": {
+            "en": [
+              "Statistics over 200 matches",
+              "The server repeats the line-of-sight check and refuses the hit",
+              "A stricter chat filter",
+              "Player reports"
+            ],
+            "es": [
+              "Estadísticas de 200 partidas",
+              "El servidor repite la comprobación de línea de visión y rechaza el impacto",
+              "Un filtro de chat más estricto",
+              "Denuncias de jugadores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The action is impossible under the rules, so no judgement is needed: refuse it, for everybody and at once. Statistics are for things that are possible but unlikely.",
+            "es": "La acción es imposible según las reglas, así que no hace falta juzgar: se rechaza, para cualquiera y de inmediato. La estadística es para lo posible pero improbable."
+          }
+        },
+        {
+          "question": {
+            "en": "In a game with 100000 players 100 use a program. A detector finds 99 of them and wrongly flags 1% of the others. Somebody is flagged. How likely is guilt?",
+            "es": "En un juego con 100000 jugadores, 100 usan un programa. Un detector encuentra a 99 y marca por error al 1% de los demás. Alguien queda marcado. ¿Qué tan probable es que sea culpable?"
+          },
+          "options": {
+            "en": [
+              "99%",
+              "About 50%",
+              "About 9%",
+              "1%"
+            ],
+            "es": [
+              "99%",
+              "Cerca del 50%",
+              "Cerca del 9%",
+              "1%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "99 guilty against about 999 innocent: 99 / 1098 is 9%. The rarer cheating is, the more a flag has to be confirmed by other evidence.",
+            "es": "99 culpables contra unos 999 inocentes: 99 / 1098 es 9%. Cuanto más rara es la trampa, más hay que confirmar una marca con otros indicios."
+          }
+        },
+        {
+          "question": {
+            "en": "Two players have 40 ms round trip each, 100 ms interpolation and 60 ticks per second. Roughly how long does the one who steps out see the other first?",
+            "es": "Dos jugadores tienen 40 ms de ida y vuelta cada uno, 100 ms de interpolación y 60 ticks por segundo. ¿Cuánto tiempo antes ve al otro quien asoma?"
+          },
+          "options": {
+            "en": [
+              "0 ms, both have the same ping",
+              "40 ms",
+              "100 ms",
+              "About 150 ms"
+            ],
+            "es": [
+              "0 ms, ambos tienen el mismo ping",
+              "40 ms",
+              "100 ms",
+              "Unos 150 ms"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The other one's round trip (40) plus interpolation (100) plus half a tick (8). Interpolation is the largest part, which is why competitive games shorten it with higher send rates.",
+            "es": "La ida y vuelta de la otra persona (40) más la interpolación (100) más medio tick (8). La interpolación es la mayor parte; por eso los juegos competitivos la acortan con tasas de envío más altas."
+          }
+        },
+        {
+          "question": {
+            "en": "The rewind limit is lowered from 400 to 150 ms. Who notices?",
+            "es": "El límite de rebobinado baja de 400 a 150 ms. ¿Quién lo nota?"
+          },
+          "options": {
+            "en": [
+              "Slow shooters have to aim ahead, and targets are hit less often behind cover",
+              "Only players with a fast connection",
+              "Nobody, the server hides it",
+              "Targets are hit behind cover more often"
+            ],
+            "es": [
+              "Quienes tienen lag deben apuntar por delante, y hay menos impactos detrás de la cobertura",
+              "Solo quienes tienen una conexión rápida",
+              "Nadie, el servidor lo oculta",
+              "Hay más impactos detrás de la cobertura"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The cost of latency does not disappear, it changes sides. A limit says that beyond a certain point the slow player has to carry it.",
+            "es": "El costo de la latencia no desaparece, cambia de lado. Un límite dice que a partir de cierto punto lo carga quien tiene lag."
+          }
+        },
+        {
+          "question": {
+            "en": "A load test with 180 idle bots runs perfectly. On release day the server fails with 130 players. What was wrong with the test?",
+            "es": "Una prueba de carga con 180 bots inactivos funciona perfecto. El día del estreno el servidor falla con 130 jugadores. ¿Qué tenía de malo la prueba?"
+          },
+          "options": {
+            "en": [
+              "Bots use more bandwidth than people",
+              "The test was too long",
+              "Real players gather in one place, and the cost of pairs grows with crowding",
+              "The tick rate was too low"
+            ],
+            "es": [
+              "Los bots usan más ancho de banda que la gente",
+              "La prueba fue demasiado larga",
+              "La gente real se junta en un lugar, y el costo de los pares crece con la aglomeración",
+              "La tasa de ticks era muy baja"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The example gives a safe limit of 180 for spread bots, 120 for wandering ones and 80 at one bonfire. Record real matches and let the bots replay them.",
+            "es": "El ejemplo da un límite seguro de 180 con bots dispersos, 120 con bots que deambulan y 80 en una sola fogata. Graba partidas reales y haz que los bots las repitan."
+          }
+        },
+        {
+          "question": {
+            "en": "Which data can be added over all servers and still give a correct 99th percentile (up to the bucket width)?",
+            "es": "¿Qué datos se pueden sumar entre todos los servidores y aun así dan un percentil 99 correcto (salvo el ancho de la cubeta)?"
+          },
+          "options": {
+            "en": [
+              "The 99th percentile of each server",
+              "Counts per time bucket",
+              "The averages",
+              "The slowest tick of each server"
+            ],
+            "es": [
+              "El percentil 99 de cada servidor",
+              "Conteos por cubeta de tiempo",
+              "Los promedios",
+              "El tick más lento de cada servidor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Counts are additive: the sum of the histograms is the histogram of everything. A percentile has already thrown away how many values it stands for.",
+            "es": "Los conteos se suman: la suma de los histogramas es el histograma de todo. Un percentil ya tiró cuántos valores representa."
+          }
+        },
+        {
+          "question": {
+            "en": "An update has to go out. Matches last up to 25 minutes. Which plan disturbs the fewest players?",
+            "es": "Hay que publicar una actualización. Las partidas duran hasta 25 minutos. ¿Qué plan molesta a menos gente?"
+          },
+          "options": {
+            "en": [
+              "Restart everything at 4 in the morning without warning",
+              "Restart half of the servers now, half later",
+              "Let clients update during the match",
+              "Let each server finish its match, restart it, and send new matches to updated servers"
+            ],
+            "es": [
+              "Reiniciar todo a las 4 de la mañana sin avisar",
+              "Reiniciar la mitad de los servidores ahora y la otra mitad después",
+              "Dejar que los clientes se actualicen durante la partida",
+              "Dejar que cada servidor termine su partida, reiniciarlo y enviar las partidas nuevas a servidores actualizados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Draining cut off 0 matches instead of 39 and always kept at least 27 of 40 servers running. The price is 26 minutes in which both versions must be able to live side by side.",
+            "es": "El vaciado interrumpió 0 partidas en lugar de 39 y siempre mantuvo activos al menos 27 de 40 servidores. El precio son 26 minutos en los que ambas versiones deben poder convivir."
+          }
+        },
+        {
+          "question": {
+            "en": "A player gets twelve reports within a minute, all from one group that just lost. What should the system do?",
+            "es": "Un jugador recibe doce denuncias en un minuto, todas de un grupo que acaba de perder. ¿Qué debe hacer el sistema?"
+          },
+          "options": {
+            "en": [
+              "Count them as one voice and weigh it by how often the group was right before",
+              "Ban the player for an hour to be safe",
+              "Delete the reports and punish the group",
+              "Ignore all reports from now on"
+            ],
+            "es": [
+              "Contarlas como una sola voz y ponderarla según cuántas veces tuvo razón antes el grupo",
+              "Expulsar al jugador una hora por seguridad",
+              "Borrar las denuncias y castigar al grupo",
+              "Ignorar todas las denuncias a partir de ahora"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Reports are useful evidence as long as they are independent. A system that counts heads becomes a weapon for groups, and the target pays.",
+            "es": "Las denuncias son indicios útiles mientras sean independientes. Un sistema que cuenta cabezas se vuelve un arma para los grupos, y paga la persona denunciada."
+          }
+        },
+        {
+          "question": {
+            "en": "A chat filter blocks the village name \"Zorfheim\" because it contains a banned word. What is the right repair?",
+            "es": "Un filtro de chat bloquea el nombre del pueblo \"Zorfheim\" porque contiene una palabra prohibida. ¿Cuál es el arreglo correcto?"
+          },
+          "options": {
+            "en": [
+              "Rename the village",
+              "Remove the word from the list",
+              "Compare whole words after normalising the text",
+              "Turn the chat off"
+            ],
+            "es": [
+              "Cambiar el nombre del pueblo",
+              "Quitar la palabra de la lista",
+              "Comparar palabras completas después de normalizar el texto",
+              "Apagar el chat"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Substring search punishes innocent words. Whole words plus normalisation (digits for letters, stretched or spaced letters) stops more and offends less. Hurtful sentences without a bad word still need people.",
+            "es": "Buscar subcadenas castiga palabras inocentes. Palabras completas más normalización (dígitos por letras, letras estiradas o separadas) detiene más y ofende menos. Las frases hirientes sin una mala palabra siguen necesitando personas."
           }
         }
       ]

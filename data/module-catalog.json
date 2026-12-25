@@ -513,6 +513,10 @@
   "mp-lag",
   "mp-sync",
   "mp-production",
+  "mp-wire-reliability",
+  "mp-deterministic",
+  "mp-large-worlds",
+  "mp-fair-play",
   "ir-indexing",
   "ir-ranking",
   "ir-evaluation",
@@ -933,6 +937,10 @@
   "mp-lag": "multiplayer-games",
   "mp-sync": "multiplayer-games",
   "mp-production": "multiplayer-games",
+  "mp-wire-reliability": "multiplayer-games",
+  "mp-deterministic": "multiplayer-games",
+  "mp-large-worlds": "multiplayer-games",
+  "mp-fair-play": "multiplayer-games",
   "assembly-c-interop": "assembly",
   "ir-indexing": "information-retrieval",
   "ir-ranking": "information-retrieval",
@@ -8668,6 +8676,74 @@
    "es": {
     "title": "Operar juegos en línea",
     "description": "Todo lo que rodea al código de red y que necesita un juego multijugador en vivo: emparejamiento con ratings Elo, colas cuya ventana de rating se amplía con el tiempo de espera y elección de región por ping; lobbies, sesiones y flotas de servidores dedicados escaladas a lo largo de un día de tráfico; trampas y seguridad, donde el servidor valida la velocidad, la cadencia de disparo y los pedidos de rebobinado, limita la tasa con un cubo de fichas y acepta que la ofuscación y la validación no pueden detener todas las trampas; confiabilidad y operación con percentiles del tiempo de tick, alertas, reconexiones con período de gracia y migración de anfitrión; y pruebas con condiciones de red simuladas, bots, fuzzing sobre semillas y repeticiones deterministas."
+   }
+  },
+  {
+   "id": "mp-wire-reliability",
+   "title": "Wire Formats and Reliable Channels",
+   "description": "What really travels between a game and its server, down to the bit. Spend bits where the values are with zigzag codes, size classes and the smallest-three trick for rotations, keep delta snapshots decodable when packets vanish, confirm 33 packets with a single receipt, give positions, events and sounds a channel with the promise each one needs, and send a whole level through a pipe that suddenly gets narrow. A small harbour game puts all of it into one packet format.",
+   "difficulty": "advanced",
+   "topics": [
+    "Smart Bit Encodings",
+    "Baselines and Delta Snapshots",
+    "Sequence Numbers and Ack Bitfields",
+    "Message Channels",
+    "Fragmentation and Congestion"
+   ],
+   "es": {
+    "title": "Formatos de red y canales confiables",
+    "description": "Lo que de verdad viaja entre un juego y su servidor, hasta el último bit. Gasta bits donde están los valores con códigos zigzag, clases de tamaño y el truco de los tres menores para las rotaciones, mantén decodificables los snapshots delta cuando se pierden paquetes, confirma 33 paquetes con un solo acuse, dale a posiciones, eventos y sonidos un canal con la promesa que cada uno necesita, y envía un nivel entero por un enlace que de pronto se vuelve angosto. Un pequeño juego de puerto lo reúne todo en un solo formato de paquete."
+   }
+  },
+  {
+   "id": "mp-deterministic",
+   "title": "Rollback and Determinism in Depth",
+   "description": "The engineering behind games that send only button presses. Let a lockstep match change its input delay while it runs and survive a player who disappears, share the work of rolling back fairly between two machines, write arithmetic, loops and random numbers that give the same bits everywhere, hunt a desync down to the single wrong field, and store a five-minute match in a few hundred bytes. The main program is a complete rollback match between two snails over a bad connection.",
+   "difficulty": "advanced",
+   "topics": [
+    "Adaptive Lockstep Turns",
+    "Rollback Windows and Time Sync",
+    "Deterministic Arithmetic",
+    "Hunting Desyncs",
+    "Replays and Spectators"
+   ],
+   "es": {
+    "title": "Rollback y determinismo a fondo",
+    "description": "La ingeniería detrás de los juegos que solo envían pulsaciones de botones. Haz que una partida en lockstep cambie su retraso de entrada mientras corre y sobreviva a una persona que desaparece, reparte de forma justa el trabajo de retroceder entre dos máquinas, escribe aritmética, ciclos y números aleatorios que den los mismos bits en todas partes, persigue una desincronización hasta el único campo equivocado y guarda una partida de cinco minutos en unos cientos de bytes. El programa principal es un combate completo con rollback entre dos caracoles sobre una mala conexión."
+   }
+  },
+  {
+   "id": "mp-large-worlds",
+   "title": "Large Worlds and Good Matches",
+   "description": "What changes when a game outgrows one server and one group of friends. Decide which of hundreds of entities a client hears about and how often, measure how unfair it is when a player hosts the match, hand players from one zone server to the next without losing or copying them, save a world so that a crash costs seconds instead of treasures, bring back people who lost their connection, and rate players with a number that knows how sure it is. An evening on an archipelago runs all of it, including a server crash.",
+   "difficulty": "advanced",
+   "topics": [
+    "Relevancy, Dormancy and Hysteresis",
+    "Listen Servers and Relays",
+    "Zones and Handoff",
+    "Saving Worlds and Reconnecting",
+    "Ratings with Uncertainty and Fair Teams"
+   ],
+   "es": {
+    "title": "Mundos grandes y buenas partidas",
+    "description": "Lo que cambia cuando un juego ya no cabe en un servidor ni en un grupo de amigos. Decide de cuáles de cientos de entidades se entera un cliente y con qué frecuencia, mide qué tan injusto es que un jugador aloje la partida, pasa jugadores de un servidor de zona al siguiente sin perderlos ni duplicarlos, guarda un mundo de modo que una caída cueste segundos y no tesoros, trae de vuelta a quienes perdieron la conexión y califica a los jugadores con un número que sabe qué tan seguro está. Una tarde en un archipiélago lo ejecuta todo, incluida la caída de un servidor."
+   }
+  },
+  {
+   "id": "mp-fair-play",
+   "title": "Fair Play, Live Operations and a Full Match",
+   "description": "The last step from working netcode to a game people trust. Separate impossible actions from merely suspicious ones and see why a detector that is 98% right accuses mostly innocent players, measure who wins when somebody steps around a corner, find the limit of a server with bots before the players do, replace the version on 40 servers without interrupting a match, and keep a chat friendly without punishing the wrong people. The capstone is Lantern Run: a complete four-player match with prediction, delta snapshots, lag compensation, a disconnect, a cheater, a replay check and ratings.",
+   "difficulty": "advanced",
+   "topics": [
+    "Cheat Detection and False Positives",
+    "Lag Compensation Trade-Offs",
+    "Load Tests and Telemetry",
+    "Live Updates and Versioning",
+    "Chat Safety and Moderation"
+   ],
+   "es": {
+    "title": "Juego limpio, operación en vivo y una partida completa",
+    "description": "El último paso entre un netcode que funciona y un juego en el que la gente confía. Separa las acciones imposibles de las que solo son sospechosas y descubre por qué un detector que acierta el 98% acusa sobre todo a inocentes, mide quién gana cuando alguien asoma por una esquina, encuentra con bots el límite de un servidor antes de que lo hagan los jugadores, cambia la versión de 40 servidores sin interrumpir una partida y mantén amable un chat sin castigar a quien no debes. El proyecto final es Carrera de Linternas: una partida completa de cuatro jugadores con predicción, snapshots delta, compensación de lag, una desconexión, un tramposo, una comprobación con repetición y ratings."
    }
   },
   {

@@ -17440,6 +17440,142 @@
     }
    }
   },
+  "mp-wire-reliability": {
+   "topics": {
+    "Smart Bit Encodings": {
+     "id": "4YuL-r7DFBU",
+     "type": "video",
+     "title": "Optimize Networking In Games",
+     "channel": "Logic Hive"
+    },
+    "Baselines and Delta Snapshots": {
+     "id": "b8J7fidxC8s",
+     "type": "video",
+     "title": "Why 1999 Quake 3 Netcode Belongs in Every CS Degree",
+     "channel": "Tariq10x"
+    },
+    "Sequence Numbers and Ack Bitfields": {
+     "id": "sD6odUEGELE",
+     "type": "video",
+     "title": "TCP SelectiveAcknowledgements SACK",
+     "channel": "Rick Graziani"
+    },
+    "Message Channels": {
+     "id": "OuijfuDaKSk",
+     "type": "video",
+     "title": "Why Games Choose the Unreliable Protocol - TCP vs UDP",
+     "channel": "LearnThatStack"
+    },
+    "Fragmentation and Congestion": {
+     "id": "vdajb14Lcu0",
+     "type": "video",
+     "title": "How IP FRAGMENTATION Works",
+     "channel": "Chris Greer"
+    }
+   }
+  },
+  "mp-deterministic": {
+   "topics": {
+    "Adaptive Lockstep Turns": {
+     "id": "qripQD2vKSk",
+     "type": "video",
+     "title": "Factorio's Lockstep Multiplayer: Determinism at Factory Scale (C# Breakdown)",
+     "channel": "How do games do it?"
+    },
+    "Rollback Windows and Time Sync": {
+     "id": "q2cTCQI31NY",
+     "type": "video",
+     "title": "How to implement rollback netcode | Exploring Fighting Games 22",
+     "channel": "novriltataki"
+    },
+    "Deterministic Arithmetic": {
+     "id": "ZMsrZvBmQnU",
+     "type": "video",
+     "title": "Back To Basics! Fixed Point Numbers in C++",
+     "channel": "javidx9"
+    },
+    "Hunting Desyncs": {
+     "id": "oztm8LuYK_A",
+     "type": "video",
+     "title": "Fighting Game Networking - Finding and Fixing Desyncs",
+     "channel": "Zinac"
+    },
+    "Replays and Spectators": {
+     "id": "HV3Fh7nsVQA",
+     "type": "video",
+     "title": "Rewind and replay systems in games ** command pattern, deterministic gameplay and more",
+     "channel": "Tutemic"
+    }
+   }
+  },
+  "mp-large-worlds": {
+   "topics": {
+    "Relevancy, Dormancy and Hysteresis": {
+     "id": "EvlV-Axg4k4",
+     "type": "video",
+     "title": "Networking tricks in an MMO - using Area of Interest management [Project IMP devlog]",
+     "channel": "Ricardo Valério GameDev"
+    },
+    "Listen Servers and Relays": {
+     "id": "Tt3ZLHKcP2U",
+     "type": "video",
+     "title": "P2P or Dedicated Servers? What's the best for your unity game?",
+     "channel": "Jason Weimann (GameDev)"
+    },
+    "Zones and Handoff": {
+     "id": "D5RQ2m_-NT8",
+     "type": "video",
+     "title": "MMO Architecture overview with Unreal Engine",
+     "channel": "Unreal game dev with Yaz"
+    },
+    "Saving Worlds and Reconnecting": {
+     "id": "-GhNDYCchqc",
+     "type": "video",
+     "title": "SpacetimeDB → Inverting the Backend: Why We Built our MMORPG Inside a Database (Tyler Cloutier)",
+     "channel": "CMU Database Group"
+    },
+    "Ratings with Uncertainty and Fair Teams": {
+     "id": "-pglxege-gU",
+     "type": "video",
+     "title": "Skill, Matchmaking, and Ranking Systems Design",
+     "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
+  "mp-fair-play": {
+   "topics": {
+    "Cheat Detection and False Positives": {
+     "id": "kTiP0zKF9bc",
+     "type": "video",
+     "title": "Robocalypse Now: Using Deep Learning to Combat Cheating in Counter-Strike: Global Offensive",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Lag Compensation Trade-Offs": {
+     "id": "vTH2ZPgYujQ",
+     "type": "video",
+     "title": "Developer Update | Let's Talk Netcode | Overwatch",
+     "channel": "PlayOverwatch"
+    },
+    "Load Tests and Telemetry": {
+     "id": "bcXxyKqgV0c",
+     "type": "video",
+     "title": "Game Server Performance on Tom Clancy's The Division 2",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Live Updates and Versioning": {
+     "id": "AWVTKBUnoIg",
+     "type": "video",
+     "title": "Top 5 Most-Used Deployment Strategies",
+     "channel": "ByteByteGo"
+    },
+    "Chat Safety and Moderation": {
+     "id": "o1g717iGMqg",
+     "type": "video",
+     "title": "Keeping Online Communities Healthy",
+     "channel": "XBOX Game Dev"
+    }
+   }
+  },
   "assembly-c-interop": {
    "series": {
     "id": "PLRU_t-SgTrYgfHZyIyVX4o8drBY7zFXvS",
