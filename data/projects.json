@@ -7834,6 +7834,233 @@
      }
     }
    ]
+  },
+  {
+   "id": "cap-control-room",
+   "track": "capstone",
+   "icon": "🎛",
+   "level": "advanced",
+   "minutes": 75,
+   "title": {
+    "en": "Build a capstone control room",
+    "es": "Construye el centro de control de tu proyecto final"
+   },
+   "blurb": {
+    "en": "Turn a plain-text plan into a one-page status report: parse tasks and prerequisites, compute dates and detect cycles, find slack and the critical path, draw a Gantt chart, replan when something slips and show a RED, AMBER or GREEN light. Paste in your own semester at the end.",
+    "es": "Convierte un plan en texto plano en un informe de estado de una página: interpreta tareas y requisitos, calcula fechas y detecta ciclos, encuentra la holgura y la ruta crítica, dibuja un diagrama de Gantt, replanifica cuando algo se atrasa y muestra una luz RED, AMBER o GREEN. Al final, pega tu propio semestre."
+   },
+   "steps": [
+    {
+     "id": "parse",
+     "title": {
+      "en": "Read the plan",
+      "es": "Lee el plan"
+     },
+     "prompt": {
+      "en": "Every capstone needs one page that says where it stands. You will build that page from a plain-text plan. Write `parse_plan(text)`: each line is `task | weeks | needs`, where `needs` is empty or a list of task names separated by commas. Skip blank lines and lines that start with `#`. Return a dictionary `task -> (weeks, [needs])` with `weeks` as an `int`, in the order of the text.",
+      "es": "Todo proyecto final necesita una página que diga cómo va. Vas a construirla a partir de un plan en texto plano. Escribe `parse_plan(text)`: cada línea es `tarea | semanas | requisitos`, donde los requisitos están vacíos o son nombres de tareas separados por comas. Omite las líneas vacías y las que empiezan con `#`. Devuelve un diccionario `tarea -> (semanas, [requisitos])` con `semanas` como `int`, en el orden del texto."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    return tasks\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n",
+     "tests": [
+      [
+       "parse_plan('a | 2 |\\nb | 1 | a')",
+       "{'a': (2, []), 'b': (1, ['a'])}"
+      ],
+      [
+       "parse_plan(PLAN)['matching']",
+       "(2, ['schema+api', 'interviews'])"
+      ],
+      [
+       "len(parse_plan(PLAN))",
+       "7"
+      ],
+      [
+       "parse_plan('# only a comment\\n\\n')",
+       "{}"
+      ]
+     ],
+     "hint": {
+      "en": "`line.split(\"|\")` gives three parts, even when the last one is empty. `''.split(',')` returns `['']`, so filter out empty names.",
+      "es": "`line.split(\"|\")` da tres partes, aunque la última esté vacía. `''.split(',')` devuelve `['']`, así que filtra los nombres vacíos."
+     }
+    },
+    {
+     "id": "schedule",
+     "title": {
+      "en": "Find the dates",
+      "es": "Encuentra las fechas"
+     },
+     "prompt": {
+      "en": "Add `schedule(tasks)`. A task starts when its last prerequisite finishes, or in week 0 if it has none. Return `task -> (start, finish)` in the order of `tasks`, which may list a task **before** its prerequisites. Raise `ValueError` with `\"NAME needs unknown task X\"` for a missing prerequisite, and `\"cycle: a, b\"` with the sorted names that can never start when tasks wait for each other.",
+      "es": "Agrega `schedule(tasks)`. Una tarea empieza cuando termina su último requisito, o en la semana 0 si no tiene ninguno. Devuelve `tarea -> (inicio, fin)` en el orden de `tasks`, que puede listar una tarea **antes** que sus requisitos. Lanza `ValueError` con `\"NOMBRE needs unknown task X\"` si falta un requisito, y con `\"cycle: a, b\"`, con los nombres ordenados que nunca pueden empezar, cuando las tareas se esperan entre sí."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    times = {}\n    for name, (weeks, needs) in tasks.items():\n        times[name] = (0, weeks)   # TODO: wait for the prerequisites\n    return times\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n",
+     "tests": [
+      [
+       "schedule({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])})",
+       "{'design': (0, 2), 'api': (2, 5), 'ui': (2, 3), 'test': (5, 6)}"
+      ],
+      [
+       "schedule({'b': (1, ['a']), 'a': (2, [])})",
+       "{'b': (2, 3), 'a': (0, 2)}"
+      ],
+      [
+       "schedule(parse_plan(PLAN))['report']",
+       "(11, 13)"
+      ],
+      [
+       "error_of(schedule, {'x': (1, ['y']), 'y': (1, ['x']), 'ok': (1, [])})",
+       "'cycle: x, y'"
+      ],
+      [
+       "error_of(schedule, {'x': (1, ['zz'])})",
+       "'x needs unknown task zz'"
+      ]
+     ],
+     "hint": {
+      "en": "Repeat: collect the tasks whose prerequisites all have dates and give them dates too. If a round finds none while tasks are left, there is a cycle.",
+      "es": "Repite: reúne las tareas cuyos requisitos ya tienen fecha y ponles fecha. Si una ronda no encuentra ninguna y todavía quedan tareas, hay un ciclo."
+     }
+    },
+    {
+     "id": "slack",
+     "title": {
+      "en": "Find the slack",
+      "es": "Encuentra la holgura"
+     },
+     "prompt": {
+      "en": "Which tasks may slip? Add `slack(tasks)`: for each task, the number of weeks it can finish late without moving the end of the project. A task must be done before the latest possible start of every task that needs it; a task nobody needs must be done by the end. Return `task -> weeks` in the order of `tasks`. Tasks with 0 form the critical path.",
+      "es": "¿Qué tareas pueden atrasarse? Agrega `slack(tasks)`: para cada tarea, cuántas semanas puede terminar tarde sin mover el final del proyecto. Una tarea debe estar lista antes del inicio más tardío posible de cada tarea que la necesita; una tarea que nadie necesita debe estar lista al final. Devuelve `tarea -> semanas` en el orden de `tasks`. Las tareas con 0 forman la ruta crítica."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    return {name: 0 for name in tasks}\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n",
+     "tests": [
+      [
+       "slack({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])})",
+       "{'design': 0, 'api': 0, 'ui': 2, 'test': 0}"
+      ],
+      [
+       "slack(parse_plan(PLAN))",
+       "{'proposal': 0, 'interviews': 2, 'schema+api': 0, 'scheduler': 0, 'matching': 1, 'pilot': 0, 'report': 0}"
+      ],
+      [
+       "slack({'b': (1, ['a']), 'a': (2, []), 'c': (1, [])})",
+       "{'b': 0, 'a': 0, 'c': 2}"
+      ]
+     ],
+     "hint": {
+      "en": "Go through the tasks from the latest finish to the earliest. `latest[name]` is the smallest `latest[t] - weeks of t` over the tasks `t` that need it, or the end of the project.",
+      "es": "Recorre las tareas desde la que termina más tarde hasta la que termina antes. `latest[name]` es el menor `latest[t] - semanas de t` entre las tareas `t` que la necesitan, o el final del proyecto."
+     }
+    },
+    {
+     "id": "gantt",
+     "title": {
+      "en": "Draw the timeline",
+      "es": "Dibuja la línea de tiempo"
+     },
+     "prompt": {
+      "en": "Add `gantt(tasks)`: one line per task, `NAME |BAR`, with the names padded to the longest one. The bar has one space per week before the start, then one character per week of work (`#` if the slack is 0, `=` otherwise), then one `.` per week of slack.",
+      "es": "Agrega `gantt(tasks)`: una línea por tarea, `NOMBRE |BARRA`, con los nombres rellenados hasta el más largo. La barra lleva un espacio por cada semana antes del inicio, luego un carácter por semana de trabajo (`#` si la holgura es 0, `=` si no) y después un `.` por cada semana de holgura."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    return [f\"{name} |\" for name in times]\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    width = max(len(name) for name in tasks)\n    lines = []\n    for name, (start, finish) in times.items():\n        mark = \"#\" if spare[name] == 0 else \"=\"\n        bar = \" \" * start + mark * (finish - start) + \".\" * spare[name]\n        lines.append(f\"{name.ljust(width)} |{bar}\")\n    return lines\n",
+     "tests": [
+      [
+       "gantt({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])})",
+       "['design |##', 'api    |  ###', 'ui     |  =..', 'test   |     #']"
+      ],
+      [
+       "gantt(parse_plan(PLAN))[4]",
+       "'matching   |     ==.'"
+      ],
+      [
+       "gantt({'solo': (3, [])})",
+       "['solo |###']"
+      ]
+     ],
+     "hint": {
+      "en": "Multiply strings: `\" \" * start + mark * (finish - start) + \".\" * spare[name]`. `name.ljust(width)` pads the name.",
+      "es": "Multiplica cadenas: `\" \" * start + mark * (finish - start) + \".\" * spare[name]`. `name.ljust(width)` rellena el nombre."
+     }
+    },
+    {
+     "id": "replan",
+     "title": {
+      "en": "When things slip",
+      "es": "Cuando algo se atrasa"
+     },
+     "prompt": {
+      "en": "Reality arrives. Add `replan(tasks, delays)` where `delays` maps some tasks to extra weeks. Return `(late, slip, newly)`: a new task dictionary with the longer durations (do not change `tasks`), the number of weeks the end moves, and the tasks, in order, that had slack before and have none now.",
+      "es": "Llega la realidad. Agrega `replan(tasks, delays)`, donde `delays` relaciona algunas tareas con semanas extra. Devuelve `(late, slip, newly)`: un nuevo diccionario de tareas con las duraciones más largas (sin modificar `tasks`), cuántas semanas se mueve el final y las tareas, en orden, que antes tenían holgura y ahora no."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    width = max(len(name) for name in tasks)\n    lines = []\n    for name, (start, finish) in times.items():\n        mark = \"#\" if spare[name] == 0 else \"=\"\n        bar = \" \" * start + mark * (finish - start) + \".\" * spare[name]\n        lines.append(f\"{name.ljust(width)} |{bar}\")\n    return lines\n\n\ndef replan(tasks, delays):\n    return tasks, sum(delays.values()), []\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    width = max(len(name) for name in tasks)\n    lines = []\n    for name, (start, finish) in times.items():\n        mark = \"#\" if spare[name] == 0 else \"=\"\n        bar = \" \" * start + mark * (finish - start) + \".\" * spare[name]\n        lines.append(f\"{name.ljust(width)} |{bar}\")\n    return lines\n\n\ndef replan(tasks, delays):\n    late = {name: (weeks + delays.get(name, 0), needs)\n            for name, (weeks, needs) in tasks.items()}\n    before = max(finish for _, finish in schedule(tasks).values())\n    after = max(finish for _, finish in schedule(late).values())\n    old, new = slack(tasks), slack(late)\n    newly = [name for name in tasks if old[name] > 0 and new[name] == 0]\n    return late, after - before, newly\n",
+     "tests": [
+      [
+       "replan({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])}, {'ui': 1})[1:]",
+       "(0, [])"
+      ],
+      [
+       "replan({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])}, {'ui': 3})[1:]",
+       "(1, ['ui'])"
+      ],
+      [
+       "replan(parse_plan(PLAN), {'scheduler': 1})[1:]",
+       "(1, [])"
+      ],
+      [
+       "replan(parse_plan(PLAN), {'interviews': 2})[1:]",
+       "(0, ['interviews', 'matching'])"
+      ],
+      [
+       "replan({'a': (2, []), 'b': (1, ['a'])}, {'b': 1})[0]",
+       "{'a': (2, []), 'b': (2, ['a'])}"
+      ]
+     ],
+     "hint": {
+      "en": "Build `late` with a dictionary comprehension and `delays.get(name, 0)`. Then compare the ends and the slacks of the two versions. A delay on a task with slack may cost nothing.",
+      "es": "Construye `late` con una comprensión de diccionario y `delays.get(name, 0)`. Luego compara los finales y las holguras de las dos versiones. Un atraso en una tarea con holgura puede no costar nada."
+     }
+    },
+    {
+     "id": "status",
+     "title": {
+      "en": "The status page",
+      "es": "La página de estado"
+     },
+     "prompt": {
+      "en": "Put it on one page for your advisor. Add `status_page(tasks, delays, week, deadline)`, computed from the replanned tasks, that returns these lines: `\"Week W of D: LIGHT\"`; `\"Finish: week E (slip S, spare P)\"` with `P = D - E`; `\"Done: N of M tasks\"` (finish <= week); `\"Now: a, b\"` with the tasks running this week (start <= week < finish), or `nothing`; `\"Newly critical: ...\"` only if there are any; an empty line; and the Gantt lines. LIGHT is `RED` if the spare is negative, `AMBER` if it is below 2 or there is any slip, else `GREEN`.",
+      "es": "Ponlo en una página para tu asesor. Agrega `status_page(tasks, delays, week, deadline)`, calculada con las tareas replanificadas, que devuelva estas líneas: `\"Week W of D: LIGHT\"`; `\"Finish: week E (slip S, spare P)\"` con `P = D - E`; `\"Done: N of M tasks\"` (fin <= semana); `\"Now: a, b\"` con las tareas en marcha esta semana (inicio <= semana < fin), o `nothing`; `\"Newly critical: ...\"` solo si hay alguna; una línea vacía; y las líneas del Gantt. LIGHT es `RED` si el margen es negativo, `AMBER` si es menor que 2 o hay algún atraso, y si no `GREEN`."
+     },
+     "starter": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    width = max(len(name) for name in tasks)\n    lines = []\n    for name, (start, finish) in times.items():\n        mark = \"#\" if spare[name] == 0 else \"=\"\n        bar = \" \" * start + mark * (finish - start) + \".\" * spare[name]\n        lines.append(f\"{name.ljust(width)} |{bar}\")\n    return lines\n\n\ndef replan(tasks, delays):\n    late = {name: (weeks + delays.get(name, 0), needs)\n            for name, (weeks, needs) in tasks.items()}\n    before = max(finish for _, finish in schedule(tasks).values())\n    after = max(finish for _, finish in schedule(late).values())\n    old, new = slack(tasks), slack(late)\n    newly = [name for name in tasks if old[name] > 0 and new[name] == 0]\n    return late, after - before, newly\n\n\ndef status_page(tasks, delays, week, deadline):\n    late, slip, newly = replan(tasks, delays)\n    lines = [f\"Week {week} of {deadline}: GREEN\"]\n    return lines + gantt(late)\n\n\nprint(\"\\n\".join(status_page(parse_plan(PLAN), {\"scheduler\": 1}, 7, 15)))\n",
+     "solution": "# StudyBuddy's plan. Replace it with your own semester when you finish.\nPLAN = \"\"\"\n# task       | weeks | needs\nproposal     | 2 |\ninterviews   | 2 | proposal\nschema+api   | 3 | proposal\nscheduler    | 3 | schema+api\nmatching     | 2 | schema+api, interviews\npilot        | 3 | scheduler, matching\nreport       | 2 | pilot\n\"\"\"\n\n\ndef parse_plan(text):\n    tasks = {}\n    for line in text.splitlines():\n        line = line.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        name, weeks, needs = [part.strip() for part in line.split(\"|\")]\n        tasks[name] = (int(weeks), [n.strip() for n in needs.split(\",\") if n.strip()])\n    return tasks\n\n\ndef schedule(tasks):\n    for name, (_, needs) in tasks.items():\n        for need in needs:\n            if need not in tasks:\n                raise ValueError(f\"{name} needs unknown task {need}\")\n    times = {}\n    while len(times) < len(tasks):\n        ready = [n for n in tasks\n                 if n not in times and all(d in times for d in tasks[n][1])]\n        if not ready:\n            stuck = sorted(n for n in tasks if n not in times)\n            raise ValueError(\"cycle: \" + \", \".join(stuck))\n        for name in ready:\n            weeks, needs = tasks[name]\n            start = max((times[d][1] for d in needs), default=0)\n            times[name] = (start, start + weeks)\n    return {name: times[name] for name in tasks}\n\n\ndef error_of(fn, *args):           # used by the tests\n    try:\n        fn(*args)\n    except ValueError as e:\n        return str(e)\n\n\ndef slack(tasks):\n    times = schedule(tasks)\n    end = max(finish for _, finish in times.values())\n    latest = {}\n    for name in sorted(tasks, key=lambda n: times[n][1], reverse=True):\n        after = [latest[t] - tasks[t][0] for t in tasks if name in tasks[t][1]]\n        latest[name] = min(after, default=end)\n    return {name: latest[name] - times[name][1] for name in tasks}\n\n\ndef gantt(tasks):\n    times, spare = schedule(tasks), slack(tasks)\n    width = max(len(name) for name in tasks)\n    lines = []\n    for name, (start, finish) in times.items():\n        mark = \"#\" if spare[name] == 0 else \"=\"\n        bar = \" \" * start + mark * (finish - start) + \".\" * spare[name]\n        lines.append(f\"{name.ljust(width)} |{bar}\")\n    return lines\n\n\ndef replan(tasks, delays):\n    late = {name: (weeks + delays.get(name, 0), needs)\n            for name, (weeks, needs) in tasks.items()}\n    before = max(finish for _, finish in schedule(tasks).values())\n    after = max(finish for _, finish in schedule(late).values())\n    old, new = slack(tasks), slack(late)\n    newly = [name for name in tasks if old[name] > 0 and new[name] == 0]\n    return late, after - before, newly\n\n\ndef status_page(tasks, delays, week, deadline):\n    late, slip, newly = replan(tasks, delays)\n    times = schedule(late)\n    end = max(finish for _, finish in times.values())\n    spare = deadline - end\n    light = \"RED\" if spare < 0 else \"AMBER\" if spare < 2 or slip > 0 else \"GREEN\"\n    lines = [f\"Week {week} of {deadline}: {light}\",\n             f\"Finish: week {end} (slip {slip}, spare {spare})\"]\n    done = sum(finish <= week for _, finish in times.values())\n    lines.append(f\"Done: {done} of {len(tasks)} tasks\")\n    now = [name for name, (start, finish) in times.items() if start <= week < finish]\n    lines.append(\"Now: \" + (\", \".join(now) or \"nothing\"))\n    if newly:\n        lines.append(\"Newly critical: \" + \", \".join(newly))\n    return lines + [\"\"] + gantt(late)\n\n\nprint(\"\\n\".join(status_page(parse_plan(PLAN), {\"scheduler\": 1}, 7, 15)))\n",
+     "tests": [
+      [
+       "status_page(parse_plan(PLAN), {'scheduler': 1}, 7, 15)[:4]",
+       "['Week 7 of 15: AMBER', 'Finish: week 14 (slip 1, spare 1)', 'Done: 4 of 7 tasks', 'Now: scheduler']"
+      ],
+      [
+       "status_page({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])}, {}, 2, 8)",
+       "['Week 2 of 8: GREEN', 'Finish: week 6 (slip 0, spare 2)', 'Done: 1 of 4 tasks', 'Now: api, ui', '', 'design |##', 'api    |  ###', 'ui     |  =..', 'test   |     #']"
+      ],
+      [
+       "status_page({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])}, {'ui': 3}, 6, 6)[:5]",
+       "['Week 6 of 6: RED', 'Finish: week 7 (slip 1, spare -1)', 'Done: 3 of 4 tasks', 'Now: test', 'Newly critical: ui']"
+      ],
+      [
+       "status_page({'a': (1, [])}, {}, 5, 9)[3]",
+       "'Now: nothing'"
+      ]
+     ],
+     "hint": {
+      "en": "Everything you need comes from `replan`, `schedule` and `gantt`. Compute `end` and `spare` first, then choose the light with one conditional expression, testing for `RED` first.",
+      "es": "Todo lo que necesitas sale de `replan`, `schedule` y `gantt`. Calcula primero `end` y `spare`, y luego elige la luz con una expresión condicional, comprobando antes `RED`."
+     }
+    }
+   ]
   }
  ]
 }

@@ -473,6 +473,10 @@
   "cap-design",
   "cap-building",
   "cap-shipping",
+  "cap-research-proposal",
+  "cap-teamwork-pm",
+  "cap-quality-evaluation",
+  "cap-presenting-career",
   "gdes-foundations",
   "gdes-mechanics",
   "gdes-levels",
@@ -873,6 +877,10 @@
   "cap-design": "capstone",
   "cap-building": "capstone",
   "cap-shipping": "capstone",
+  "cap-research-proposal": "capstone",
+  "cap-teamwork-pm": "capstone",
+  "cap-quality-evaluation": "capstone",
+  "cap-presenting-career": "capstone",
   "gdes-foundations": "game-design",
   "gdes-mechanics": "game-design",
   "gdes-levels": "game-design",
@@ -7948,6 +7956,74 @@
    "es": {
     "title": "Entregar y presentar",
     "description": "Poner el proyecto en manos de los usuarios y contar su historia: un pipeline de CI/CD que se detiene en la primera falla, entornos que solo difieren en una configuración validada, logs estructurados, métricas y un SLO con presupuesto de errores que puede disparar una reversión; documentación generada desde el código con controles de desfase y un runbook; una charla que cabe en su tiempo y una demo en vivo con datos sembrados y planes de respaldo; una retrospectiva que compara los resultados con las métricas de la propuesta y las estimaciones con lo real; y convertir el proyecto final en viñetas de currículum, un repositorio de código abierto y una historia para entrevistas. StudyBuddy v1.0 sale a producción."
+   }
+  },
+  {
+   "id": "cap-research-proposal",
+   "title": "Research and the Capstone Proposal",
+   "description": "The first three weeks of a capstone in depth: interviews that collect past behaviour instead of compliments, an opportunity score for ranking problems, a small literature and prior-art review with a search log, screening criteria and a comparison table, a proposal that answers the Heilmeier questions with a critical-path timeline, riskiest-assumption tests, a pre-mortem and success criteria with agreed thresholds, and running advisor or client meetings with a decision log and feedback triage. It ends with StudyBuddy's proposal gate.",
+   "difficulty": "advanced",
+   "topics": [
+    "Finding a Problem Worth Solving",
+    "Prior Art and Literature Review",
+    "Writing a Convincing Proposal",
+    "Assumptions and Success Criteria",
+    "Working with an Advisor or Client"
+   ],
+   "es": {
+    "title": "Investigación y propuesta del proyecto final",
+    "description": "Las primeras tres semanas de un proyecto final a fondo: entrevistas que recogen comportamiento pasado y no cumplidos, una puntuación de oportunidad para ordenar problemas, una pequeña revisión de la literatura y de las soluciones existentes con registro de búsquedas, criterios de selección y tabla comparativa, una propuesta que responde las preguntas de Heilmeier con un cronograma de ruta crítica, pruebas del supuesto más riesgoso, un pre-mortem y criterios de éxito con umbrales acordados, y reuniones con el asesor o el cliente con registro de decisiones y clasificación de comentarios. Termina con el control de salida de la propuesta de StudyBuddy."
+   }
+  },
+  {
+   "id": "cap-teamwork-pm",
+   "title": "Teamwork and Project Management",
+   "description": "Running a small student team for a whole semester: a RACI matrix and working agreements that a log can check, sprint planning from real capacity and a burn-up chart that shows scope growth, estimate calibration with ratios, 90% ranges and planning poker, spotting uneven contribution early with several signals, peer evaluation factors and an escalation ladder, and a communication cadence with async standups, blocker ages, meeting budgets and a weekly digest. It ends with StudyBuddy's sprint 3 review and a realistic plan for sprint 4.",
+   "difficulty": "advanced",
+   "topics": [
+    "Team Roles and Working Agreements",
+    "Sprint Planning and Burn-up Charts",
+    "Calibrating Estimates",
+    "Uneven Contribution and Conflict",
+    "Communication Cadence"
+   ],
+   "es": {
+    "title": "Trabajo en equipo y gestión del proyecto",
+    "description": "Cómo llevar un equipo pequeño de estudiantes durante todo un semestre: una matriz RACI y acuerdos de trabajo que un registro puede comprobar, planificación de sprints desde la capacidad real y un gráfico burn-up que muestra el crecimiento del alcance, calibración de estimaciones con proporciones, rangos del 90% y planning poker, detección temprana de aportes desiguales con varias señales, factores de evaluación entre pares y una escalera de escalamiento, y un ritmo de comunicación con standups asíncronos, antigüedad de bloqueos, presupuesto de reuniones y un resumen semanal. Termina con la revisión del sprint 3 de StudyBuddy y un plan realista para el sprint 4."
+   }
+  },
+  {
+   "id": "cap-quality-evaluation",
+   "title": "Quality and Evaluation",
+   "description": "Finding out whether the project really works, and saying so honestly: testing effort placed by risk and checked with mutation testing, user studies whose notes are coded by two people, compared with Cohen's kappa and turned into a fix list and a second round, success metrics judged with bootstrap intervals that may answer 'inconclusive', a seeded load test with a regression budget and an HTML accessibility scan, and threats to validity with numbers: attrition bounds, friends in the sample, novelty and remembered baselines. It ends with a results chapter whose wording is limited by its evidence.",
+   "difficulty": "advanced",
+   "topics": [
+    "Risk-Based Test Strategy",
+    "User Studies and Feedback",
+    "Measuring Against Success Metrics",
+    "Performance and Accessibility Audits",
+    "Threats to Validity"
+   ],
+   "es": {
+    "title": "Calidad y evaluación",
+    "description": "Averiguar si el proyecto funciona de verdad y decirlo con honestidad: esfuerzo de pruebas repartido según el riesgo y verificado con pruebas de mutación, estudios con usuarios cuyas notas codifican dos personas, se comparan con la kappa de Cohen y se convierten en una lista de arreglos y una segunda ronda, métricas de éxito juzgadas con intervalos bootstrap que pueden responder «no concluyente», una prueba de carga con semilla y límite de regresión y un análisis de accesibilidad del HTML, y amenazas a la validez con números: límites por abandono, amigos en la muestra, novedad y líneas base recordadas. Termina con un capítulo de resultados cuya redacción está limitada por su evidencia."
+   }
+  },
+  {
+   "id": "cap-presenting-career",
+   "title": "Presenting the Work and Your Career",
+   "description": "The last weeks of a capstone and what comes after: a final report checked for missing sections, long passive sentences, unsupported numbers and broken citations, slides with messages as titles and a script timed by speaking speed, questions rehearsed by risk, posters sized for reading distance and videos with storyboards and captions, opening the code with compatible licences, a clean history and community files, and turning the project into honest contribution statements, a small set of interview stories and a portfolio page. The main program replays the whole 15-week StudyBuddy timeline, from interviews to demo day.",
+   "difficulty": "advanced",
+   "topics": [
+    "Technical Writing and the Final Report",
+    "Demo and Presentation Design",
+    "Posters and Videos",
+    "Open-Sourcing and Licensing",
+    "Portfolio and Interview Stories"
+   ],
+   "es": {
+    "title": "Presentar el trabajo y tu carrera",
+    "description": "Las últimas semanas de un proyecto final y lo que viene después: un informe revisado en busca de secciones ausentes, frases pasivas y largas, números sin respaldo y citas rotas, diapositivas con mensajes como títulos y un guion medido por la velocidad al hablar, preguntas ensayadas según su riesgo, pósteres con letra según la distancia de lectura y videos con storyboard y subtítulos, abrir el código con licencias compatibles, un historial limpio y archivos de comunidad, y convertir el proyecto en declaraciones honestas de tu aporte, unas pocas historias de entrevista y una página de portafolio. El programa principal repite la línea de tiempo completa de 15 semanas de StudyBuddy, de las entrevistas al día de la demo."
    }
   },
   {

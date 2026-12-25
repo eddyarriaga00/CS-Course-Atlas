@@ -77999,6 +77999,76 @@
      "[('scope creep', 14.0), ('slow scheduler', 6.0), ('flaky CI', 3.0)]"
     ]
    ]
+  },
+  {
+   "id": "cap-fit-musts",
+   "title": {
+    "en": "Make the must-haves fit",
+    "es": "Haz que quepan los imprescindibles"
+   },
+   "prompt": {
+    "en": "Write `fit_musts(features, capacity, share)`. `features` is a list of `(name, value, hours)`, all currently must-haves. While their total hours exceed `capacity * share`, demote the feature with the lowest `value / hours` (on a tie, the one with more hours). Return `(kept names in the original order, demoted names in the order you demoted them)`.",
+    "es": "Escribe `fit_musts(features, capacity, share)`. `features` es una lista de `(nombre, valor, horas)`, todas imprescindibles por ahora. Mientras el total de horas supere `capacity * share`, baja de prioridad la funcionalidad con menor `valor / horas` (si hay empate, la de más horas). Devuelve `(nombres conservados en el orden original, nombres rebajados en el orden en que los rebajaste)`."
+   },
+   "starter": "def fit_musts(features, capacity, share):\n    kept, used = [], 0\n    for name, value, hours in features:\n        if used + hours <= capacity * share:\n            kept.append(name)\n            used += hours\n    return kept, [f[0] for f in features if f[0] not in kept]\n",
+   "solution": "def fit_musts(features, capacity, share):\n    kept, demoted = list(features), []\n    while sum(f[2] for f in kept) > capacity * share:\n        worst = min(kept, key=lambda f: (f[1] / f[2], -f[2]))\n        kept.remove(worst)\n        demoted.append(worst[0])\n    return [f[0] for f in kept], demoted\n",
+   "hint": {
+    "en": "Loop while the total is too high and remove one feature each time. `min` with the key `(value / hours, -hours)` handles the tie.",
+    "es": "Repite mientras el total sea demasiado alto y quita una funcionalidad cada vez. `min` con la clave `(valor / horas, -horas)` resuelve el empate."
+   },
+   "tests": [
+    [
+     "fit_musts([('login', 5, 20), ('scheduler', 9, 60), ('sync', 2, 52), ('partners', 6, 56)], 288, 0.6)",
+     "(['login', 'scheduler', 'partners'], ['sync'])"
+    ],
+    [
+     "fit_musts([('a', 1, 10), ('b', 2, 20), ('c', 9, 30)], 80, 0.5)",
+     "(['a', 'c'], ['b'])"
+    ],
+    [
+     "fit_musts([('a', 3, 10)], 100, 0.6)",
+     "(['a'], [])"
+    ],
+    [
+     "fit_musts([('a', 1, 50), ('b', 5, 40), ('c', 9, 30)], 50, 0.6)",
+     "(['c'], ['a', 'b'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-bus-factor",
+   "title": {
+    "en": "Who else knows this code?",
+    "es": "¿Quién más conoce este código?"
+   },
+   "prompt": {
+    "en": "Write `fragile(changes, minimum)` where `changes` is a list of `(author, path)`. The area of a path is the part before the first `/` (or `'root'` when there is none). A person knows an area after changing it at least `minimum` times. Return a sorted list of `(area, people who know it)` for the areas known by **fewer than two** people, with the names in a sorted list.",
+    "es": "Escribe `fragile(changes, minimum)`, donde `changes` es una lista de `(autor, ruta)`. El área de una ruta es la parte antes de la primera `/` (o `'root'` si no hay ninguna). Una persona conoce un área después de cambiarla al menos `minimum` veces. Devuelve una lista ordenada de `(area, personas que la conocen)` para las áreas que conocen **menos de dos** personas, con los nombres en una lista ordenada."
+   },
+   "starter": "def fragile(changes, minimum):\n    people = {}\n    for author, path in changes:\n        area = path.split('/')[0]\n        people.setdefault(area, set()).add(author)\n    return [(area, sorted(who)) for area, who in people.items() if len(who) < 2]\n",
+   "solution": "def fragile(changes, minimum):\n    counts = {}\n    for author, path in changes:\n        area = path.split('/')[0] if '/' in path else 'root'\n        by_author = counts.setdefault(area, {})\n        by_author[author] = by_author.get(author, 0) + 1\n    result = []\n    for area in sorted(counts):\n        who = sorted(a for a, n in counts[area].items() if n >= minimum)\n        if len(who) < 2:\n            result.append((area, who))\n    return result\n",
+   "hint": {
+    "en": "Count changes per author inside each area, then keep the authors who reach the minimum. An area that nobody knows well enough has an empty list and is fragile too.",
+    "es": "Cuenta los cambios por autor dentro de cada área y conserva a quienes llegan al mínimo. Un área que nadie conoce lo suficiente tiene una lista vacía y también es frágil."
+   },
+   "tests": [
+    [
+     "fragile([('ana', 'db/a.sql'), ('ana', 'db/b.sql'), ('ben', 'api/x.py'), ('ben', 'api/y.py'), ('caro', 'api/x.py'), ('caro', 'api/z.py')], 2)",
+     "[('db', ['ana'])]"
+    ],
+    [
+     "fragile([('ana', 'README.md'), ('ben', 'ui/a.js')], 2)",
+     "[('root', []), ('ui', [])]"
+    ],
+    [
+     "fragile([('ana', 'x/1'), ('ben', 'x/2')], 1)",
+     "[]"
+    ],
+    [
+     "fragile([('ana', 'z/1'), ('ben', 'a/2'), ('ana', 'z/1')], 1)",
+     "[('a', ['ben']), ('z', ['ana'])]"
+    ]
+   ]
   }
  ],
  "cap-design": [
@@ -78169,6 +78239,76 @@
      "1.0"
     ]
    ]
+  },
+  {
+   "id": "cap-decision-matrix",
+   "title": {
+    "en": "Would another weight change the winner?",
+    "es": "¿Otro peso cambiaría al ganador?"
+   },
+   "prompt": {
+    "en": "Write `sensitivity(options, weights)` where `options` maps a name to a dict from criterion to score and `weights` maps the criteria to whole-number weights. The best option has the highest sum of `weight * score` (ties: alphabetical order). Return `(winner, fragile)` where `fragile` is the sorted list of criteria whose weight, when **doubled on its own**, gives a different winner.",
+    "es": "Escribe `sensitivity(options, weights)`, donde `options` relaciona un nombre con un diccionario de criterio a puntuación y `weights` relaciona los criterios con pesos enteros. La mejor opción tiene la mayor suma de `peso * puntuacion` (empates: orden alfabético). Devuelve `(ganador, fragiles)`, donde `fragiles` es la lista ordenada de criterios cuyo peso, al **duplicarse por sí solo**, da un ganador distinto."
+   },
+   "starter": "def sensitivity(options, weights):\n    def total(name):\n        return sum(options[name].values())\n    winner = max(options, key=total)\n    return winner, []\n",
+   "solution": "def sensitivity(options, weights):\n    def best(w):\n        def total(name):\n            return sum(w[c] * options[name][c] for c in w)\n        return min(options, key=lambda name: (-total(name), name))\n\n    winner = best(weights)\n    fragile = [c for c in sorted(weights)\n               if best({**weights, c: weights[c] * 2}) != winner]\n    return winner, fragile\n",
+   "hint": {
+    "en": "Put the scoring in a function `best(w)` that takes the weights, then call it again with `{**weights, c: weights[c] * 2}` for each criterion.",
+    "es": "Pon el cálculo en una función `best(w)` que reciba los pesos, y vuelve a llamarla con `{**weights, c: weights[c] * 2}` para cada criterio."
+   },
+   "tests": [
+    [
+     "sensitivity({'monolith': {'speed': 5, 'scale': 2}, 'services': {'speed': 2, 'scale': 5}}, {'speed': 3, 'scale': 2})",
+     "('monolith', ['scale'])"
+    ],
+    [
+     "sensitivity({'a': {'x': 5, 'y': 5}, 'b': {'x': 1, 'y': 1}}, {'x': 1, 'y': 1})",
+     "('a', [])"
+    ],
+    [
+     "sensitivity({'b': {'x': 1, 'y': 3}, 'a': {'x': 3, 'y': 1}}, {'x': 1, 'y': 1})",
+     "('a', ['y'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-cursor-page",
+   "title": {
+    "en": "Pages with a cursor",
+    "es": "Páginas con cursor"
+   },
+   "prompt": {
+    "en": "Write `page(sessions, after, limit)` where `sessions` is a list of dicts with a unique integer `'id'`, in any order. Return `{'data': [...], 'next': cursor}`: up to `limit` sessions sorted by id whose id is greater than `after` (`None` means from the start), and in `'next'` the id of the last one returned, or `None` if nothing is left after this page.",
+    "es": "Escribe `page(sessions, after, limit)`, donde `sessions` es una lista de diccionarios con un `'id'` entero único, en cualquier orden. Devuelve `{'data': [...], 'next': cursor}`: hasta `limit` sesiones ordenadas por id cuyo id sea mayor que `after` (`None` significa desde el principio), y en `'next'` el id de la última devuelta, o `None` si no queda nada después de esta página."
+   },
+   "starter": "def page(sessions, after, limit):\n    start = after or 0\n    data = sessions[start:start + limit]\n    return {'data': data, 'next': start + limit}\n",
+   "solution": "def page(sessions, after, limit):\n    ordered = sorted(sessions, key=lambda s: s['id'])\n    rest = [s for s in ordered if after is None or s['id'] > after]\n    data = rest[:limit]\n    more = len(rest) > limit\n    return {'data': data, 'next': data[-1]['id'] if more else None}\n",
+   "hint": {
+    "en": "The cursor is an id and not a position. Filter by `id > after`, take `limit` items and compare the length of the rest with `limit`.",
+    "es": "El cursor es un id y no una posición. Filtra por `id > after`, toma `limit` elementos y compara la longitud del resto con `limit`."
+   },
+   "tests": [
+    [
+     "page([{'id': 7}, {'id': 3}, {'id': 9}], None, 2)",
+     "{'data': [{'id': 3}, {'id': 7}], 'next': 7}"
+    ],
+    [
+     "page([{'id': 7}, {'id': 3}, {'id': 9}], 7, 2)",
+     "{'data': [{'id': 9}], 'next': None}"
+    ],
+    [
+     "page([{'id': 3}, {'id': 9}], 7, 2)",
+     "{'data': [{'id': 9}], 'next': None}"
+    ],
+    [
+     "page([{'id': 1}, {'id': 2}], None, 2)",
+     "{'data': [{'id': 1}, {'id': 2}], 'next': None}"
+    ],
+    [
+     "page([], None, 5)",
+     "{'data': [], 'next': None}"
+    ]
+   ]
   }
  ],
  "cap-building": [
@@ -78335,6 +78475,68 @@
      "(1000, 0.1, 0.026)"
     ]
    ]
+  },
+  {
+   "id": "cap-idempotent-replay",
+   "title": {
+    "en": "Retry without doing it twice",
+    "es": "Reintentar sin hacerlo dos veces"
+   },
+   "prompt": {
+    "en": "Write a class `Bookings` with a method `book(key, slot)`. A new key books the slot and returns `(201, booking_number)`, numbered from 1; if the slot is already taken it returns `(409, None)`. If the **same key** arrives again with the same slot, return the stored first response and change nothing. The same key with a different slot returns `(422, None)`. The attribute `taken` is the list of booked slots in order.",
+    "es": "Escribe una clase `Bookings` con un método `book(key, slot)`. Una clave nueva reserva el horario y devuelve `(201, numero_de_reserva)`, numeradas desde 1; si el horario ya está ocupado devuelve `(409, None)`. Si llega otra vez la **misma clave** con el mismo horario, devuelve la primera respuesta guardada y no cambies nada. La misma clave con otro horario devuelve `(422, None)`. El atributo `taken` es la lista de horarios reservados en orden."
+   },
+   "starter": "class Bookings:\n    def __init__(self):\n        self.taken = []\n\n    def book(self, key, slot):\n        if slot in self.taken:\n            return (409, None)\n        self.taken.append(slot)\n        return (201, len(self.taken))\n\ndef run(calls):\n    b = Bookings()\n    return [b.book(*c) for c in calls], b.taken\n",
+   "solution": "class Bookings:\n    def __init__(self):\n        self.taken = []\n        self.answers = {}\n\n    def book(self, key, slot):\n        if key in self.answers:\n            first_slot, response = self.answers[key]\n            return response if slot == first_slot else (422, None)\n        if slot in self.taken:\n            response = (409, None)\n        else:\n            self.taken.append(slot)\n            response = (201, len(self.taken))\n        self.answers[key] = (slot, response)\n        return response\n\ndef run(calls):\n    b = Bookings()\n    return [b.book(*c) for c in calls], b.taken\n",
+   "hint": {
+    "en": "Keep a dictionary from key to `(slot, response)` and look there before anything else. Store the 409 answers too. The helper `run` is used by the tests: leave it as it is.",
+    "es": "Guarda un diccionario de clave a `(horario, respuesta)` y mira ahí antes que nada. Guarda también las respuestas 409. La función `run` la usan las pruebas: déjala como está."
+   },
+   "tests": [
+    [
+     "run([('k1', 'Mon 18'), ('k1', 'Mon 18'), ('k2', 'Mon 18'), ('k3', 'Tue 18')])",
+     "([(201, 1), (201, 1), (409, None), (201, 2)], ['Mon 18', 'Tue 18'])"
+    ],
+    [
+     "run([('k1', 'Mon 18'), ('k1', 'Tue 18')])",
+     "([(201, 1), (422, None)], ['Mon 18'])"
+    ],
+    [
+     "run([('a', 'x'), ('b', 'x'), ('b', 'x')])",
+     "([(201, 1), (409, None), (409, None)], ['x'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-trace-criteria",
+   "title": {
+    "en": "Criteria without a passing test",
+    "es": "Criterios sin una prueba que pase"
+   },
+   "prompt": {
+    "en": "Write `untested(criteria, tests)` where `criteria` is a list of ids and `tests` is a list of `(name, passed, covers)` with `covers` a list of ids. Return `(gaps, unknown)`: the criteria, in the given order, that are covered by **no passing** test, and the sorted list of ids that tests mention but that are not in `criteria` (each once).",
+    "es": "Escribe `untested(criteria, tests)`, donde `criteria` es una lista de ids y `tests` es una lista de `(nombre, paso, cubre)` con `cubre` como lista de ids. Devuelve `(huecos, desconocidos)`: los criterios, en el orden dado, que **ninguna prueba que pase** cubre, y la lista ordenada de ids que las pruebas mencionan pero que no están en `criteria` (cada uno una vez)."
+   },
+   "starter": "def untested(criteria, tests):\n    covered = []\n    for name, passed, covers in tests:\n        covered += covers\n    return [c for c in criteria if c not in covered], []\n",
+   "solution": "def untested(criteria, tests):\n    good, mentioned = set(), set()\n    for name, passed, covers in tests:\n        mentioned.update(covers)\n        if passed:\n            good.update(covers)\n    gaps = [c for c in criteria if c not in good]\n    return gaps, sorted(mentioned - set(criteria))\n",
+   "hint": {
+    "en": "Keep two sets: ids covered by passing tests and ids mentioned by any test. A failing test covers nothing.",
+    "es": "Usa dos conjuntos: los ids cubiertos por pruebas que pasan y los ids mencionados por cualquier prueba. Una prueba que falla no cubre nada."
+   },
+   "tests": [
+    [
+     "untested(['AC1', 'AC2', 'AC3'], [('t1', True, ['AC1']), ('t2', False, ['AC2']), ('t3', True, ['AC9'])])",
+     "(['AC2', 'AC3'], ['AC9'])"
+    ],
+    [
+     "untested(['AC1'], [('a', False, ['AC1']), ('b', True, ['AC1'])])",
+     "([], [])"
+    ],
+    [
+     "untested(['AC2', 'AC1'], [])",
+     "(['AC2', 'AC1'], [])"
+    ]
+   ]
   }
  ],
  "cap-shipping": [
@@ -78483,6 +78685,896 @@
     [
      "bullet_issues('Shipped a CI pipeline with 140 tests.')",
      "['ends-with-period']"
+    ]
+   ]
+  },
+  {
+   "id": "cap-error-budget",
+   "title": {
+    "en": "Spend the error budget",
+    "es": "Gasta el presupuesto de errores"
+   },
+   "prompt": {
+    "en": "Write `error_budget(requests, failures, slo, day, period)` where `slo` is a percentage such as `99.5`, `requests` is the traffic expected in the whole period, and `failures` have happened up to `day` of `period` days. The budget is `requests * (100 - slo) / 100`, rounded to a whole number. Return `(budget, used, decision)`: `used` is the whole percentage of the budget spent, and `decision` is `'stop'` at 100 or more, `'slow down'` if `used` is greater than the percentage of the period that has passed, else `'ship'`.",
+    "es": "Escribe `error_budget(requests, failures, slo, day, period)`, donde `slo` es un porcentaje como `99.5`, `requests` es el tráfico esperado en todo el período y han ocurrido `failures` fallos hasta el día `day` de `period` días. El presupuesto es `requests * (100 - slo) / 100`, redondeado a entero. Devuelve `(presupuesto, usado, decision)`: `usado` es el porcentaje entero gastado del presupuesto, y `decision` es `'stop'` si llega a 100 o más, `'slow down'` si `usado` es mayor que el porcentaje transcurrido del período, y si no `'ship'`."
+   },
+   "starter": "def error_budget(requests, failures, slo, day, period):\n    budget = requests * slo / 100\n    used = failures / budget * 100\n    return budget, used, 'ship' if used < 100 else 'stop'\n",
+   "solution": "def error_budget(requests, failures, slo, day, period):\n    budget = round(requests * (100 - slo) / 100)\n    used = round(failures / budget * 100)\n    if used >= 100:\n        decision = 'stop'\n    elif used > day / period * 100:\n        decision = 'slow down'\n    else:\n        decision = 'ship'\n    return budget, used, decision\n",
+   "hint": {
+    "en": "The budget comes from what the SLO allows to fail, `100 - slo`. Compare the percentage used with the percentage of time that has passed.",
+    "es": "El presupuesto sale de lo que el SLO permite que falle, `100 - slo`. Compara el porcentaje usado con el porcentaje de tiempo transcurrido."
+   },
+   "tests": [
+    [
+     "error_budget(235000, 1000, 99.5, 14, 28)",
+     "(1175, 85, 'slow down')"
+    ],
+    [
+     "error_budget(235000, 300, 99.5, 14, 28)",
+     "(1175, 26, 'ship')"
+    ],
+    [
+     "error_budget(10000, 120, 99, 20, 28)",
+     "(100, 120, 'stop')"
+    ],
+    [
+     "error_budget(10000, 50, 99, 14, 28)",
+     "(100, 50, 'ship')"
+    ]
+   ]
+  },
+  {
+   "id": "cap-config-check",
+   "title": {
+    "en": "Check the config before the deploy",
+    "es": "Revisa la configuración antes de desplegar"
+   },
+   "prompt": {
+    "en": "Write `config_errors(schema, config)`. `schema` maps a setting to `(type, required)` where type is `'int'`, `'bool'` or `'str'`; the values in `config` are strings, as in environment variables. Return a sorted list of messages: `'missing NAME'` for required settings that are absent or empty, `'bad int NAME'` when `int(value)` fails, `'bad bool NAME'` unless the value is `'true'` or `'false'`, and `'unknown NAME'` for settings that are not in the schema. Ignore optional settings that are absent or empty.",
+    "es": "Escribe `config_errors(schema, config)`. `schema` relaciona cada ajuste con `(tipo, obligatorio)`, donde tipo es `'int'`, `'bool'` o `'str'`; los valores de `config` son cadenas, como en las variables de entorno. Devuelve una lista ordenada de mensajes: `'missing NOMBRE'` para ajustes obligatorios ausentes o vacíos, `'bad int NOMBRE'` cuando `int(valor)` falla, `'bad bool NOMBRE'` salvo que el valor sea `'true'` o `'false'`, y `'unknown NOMBRE'` para ajustes que no están en el esquema. Ignora los opcionales ausentes o vacíos."
+   },
+   "starter": "def config_errors(schema, config):\n    errors = []\n    for name, (kind, required) in schema.items():\n        if required and name not in config:\n            errors.append(f'missing {name}')\n    return errors\n",
+   "solution": "def config_errors(schema, config):\n    errors = [f'unknown {name}' for name in config if name not in schema]\n    for name, (kind, required) in schema.items():\n        value = config.get(name, '')\n        if value == '':\n            if required:\n                errors.append(f'missing {name}')\n        elif kind == 'int':\n            try:\n                int(value)\n            except ValueError:\n                errors.append(f'bad int {name}')\n        elif kind == 'bool' and value not in ('true', 'false'):\n            errors.append(f'bad bool {name}')\n    return sorted(errors)\n",
+   "hint": {
+    "en": "Treat a missing setting as an empty string with `config.get(name, '')`. A typo such as `DEBGU` shows up as an unknown name, which is why that rule is worth having.",
+    "es": "Trata un ajuste ausente como cadena vacía con `config.get(name, '')`. Un error de tipeo como `DEBGU` aparece como nombre desconocido, y por eso vale la pena esa regla."
+   },
+   "tests": [
+    [
+     "config_errors({'PORT': ('int', True), 'DEBUG': ('bool', False), 'SECRET_KEY': ('str', True)}, {'PORT': '80a', 'DEBUG': 'yes', 'SECRET_KEY': ''})",
+     "['bad bool DEBUG', 'bad int PORT', 'missing SECRET_KEY']"
+    ],
+    [
+     "config_errors({'PORT': ('int', True), 'DEBUG': ('bool', False)}, {'PORT': '8000', 'DEBGU': 'true'})",
+     "['unknown DEBGU']"
+    ],
+    [
+     "config_errors({'PORT': ('int', False)}, {})",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "cap-research-proposal": [
+  {
+   "id": "cap-count-evidence",
+   "title": {
+    "en": "Count people, not quotes",
+    "es": "Cuenta personas, no citas"
+   },
+   "prompt": {
+    "en": "Write `rank_problems(notes)` where each note is `(participant, problem, kind)` and `kind` is `'past'`, `'opinion'` or `'hypothetical'`. Count only `'past'` notes, and count each participant once per problem. Return a list of `(problem, people)` sorted by people from highest to lowest, then by problem name.",
+    "es": "Escribe `rank_problems(notes)`, donde cada nota es `(participante, problema, tipo)` y `tipo` es `'past'`, `'opinion'` o `'hypothetical'`. Cuenta solo las notas `'past'` y cuenta a cada participante una vez por problema. Devuelve una lista de `(problema, personas)` ordenada por personas de mayor a menor y luego por nombre del problema."
+   },
+   "starter": "def rank_problems(notes):\n    counts = {}\n    for who, problem, kind in notes:\n        counts[problem] = counts.get(problem, 0) + 1\n    return sorted(counts.items(), key=lambda kv: -kv[1])\n",
+   "solution": "def rank_problems(notes):\n    people = {}\n    for who, problem, kind in notes:\n        if kind == 'past':\n            people.setdefault(problem, set()).add(who)\n    counts = [(problem, len(who)) for problem, who in people.items()]\n    return sorted(counts, key=lambda kv: (-kv[1], kv[0]))\n",
+   "hint": {
+    "en": "Keep a set of participants per problem; a set ignores repeats. Sort with the key `(-people, name)`.",
+    "es": "Guarda un conjunto de participantes por problema; un conjunto ignora las repeticiones. Ordena con la clave `(-personas, nombre)`."
+   },
+   "tests": [
+    [
+     "rank_problems([('P1','time','past'),('P1','time','past'),('P2','time','past'),('P3','rooms','past'),('P4','notes','hypothetical')])",
+     "[('time', 2), ('rooms', 1)]"
+    ],
+    [
+     "rank_problems([('P1','rooms','past'),('P2','notes','past')])",
+     "[('notes', 1), ('rooms', 1)]"
+    ],
+    [
+     "rank_problems([('P1','time','opinion'),('P2','time','hypothetical')])",
+     "[]"
+    ],
+    [
+     "rank_problems([('P1','a','past'),('P2','b','past'),('P3','b','past'),('P1','b','opinion')])",
+     "[('b', 2), ('a', 1)]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-opportunity-rank",
+   "title": {
+    "en": "Rank by opportunity",
+    "es": "Ordena por oportunidad"
+   },
+   "prompt": {
+    "en": "Write `opportunities(survey, minimum)` where `survey` maps a need to `(importance, satisfaction)`. The score is `importance + max(importance - satisfaction, 0)`, rounded to 1 decimal. Return the needs whose score is at least `minimum` as `(need, score)`, from highest to lowest score, with ties in alphabetical order.",
+    "es": "Escribe `opportunities(survey, minimum)`, donde `survey` relaciona una necesidad con `(importancia, satisfaccion)`. La puntuación es `importancia + max(importancia - satisfaccion, 0)`, redondeada a 1 decimal. Devuelve las necesidades cuya puntuación sea al menos `minimum` como `(necesidad, puntuacion)`, de mayor a menor, con los empates en orden alfabético."
+   },
+   "starter": "def opportunities(survey, minimum):\n    scored = [(need, imp + (imp - sat)) for need, (imp, sat) in survey.items()]\n    return sorted(scored, key=lambda s: -s[1])\n",
+   "solution": "def opportunities(survey, minimum):\n    scored = [(need, round(imp + max(imp - sat, 0), 1))\n              for need, (imp, sat) in survey.items()]\n    kept = [s for s in scored if s[1] >= minimum]\n    return sorted(kept, key=lambda s: (-s[1], s[0]))\n",
+   "hint": {
+    "en": "A need that is already satisfied must not go below its importance: that is what `max(..., 0)` does. Round before you filter.",
+    "es": "Una necesidad ya satisfecha no debe bajar de su importancia: eso hace `max(..., 0)`. Redondea antes de filtrar."
+   },
+   "tests": [
+    [
+     "opportunities({'time': (8.6, 3.1), 'partners': (7.2, 4.0), 'rooms': (6.1, 5.8), 'notes': (4.0, 6.5)}, 10)",
+     "[('time', 14.1), ('partners', 10.4)]"
+    ],
+    [
+     "opportunities({'notes': (4.0, 6.5)}, 4)",
+     "[('notes', 4.0)]"
+    ],
+    [
+     "opportunities({'b': (6, 4), 'a': (5, 2)}, 0)",
+     "[('a', 8), ('b', 8)]"
+    ],
+    [
+     "opportunities({'x': (3, 1)}, 9)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-dedupe-records",
+   "title": {
+    "en": "Merge search results",
+    "es": "Une los resultados de búsqueda"
+   },
+   "prompt": {
+    "en": "Write `dedupe(records)` for a list of `(title, doi)` where `doi` may be `None`. A record is a duplicate if an earlier **kept** record has the same DOI, or the same title after lower-casing and replacing every run of characters other than `a-z0-9` with one space (then stripping). Return the list of kept records in order.",
+    "es": "Escribe `dedupe(records)` para una lista de `(titulo, doi)`, donde `doi` puede ser `None`. Un registro es duplicado si uno anterior **conservado** tiene el mismo DOI, o el mismo título tras pasarlo a minúsculas y reemplazar cada grupo de caracteres distintos de `a-z0-9` por un espacio (y quitar los de los extremos). Devuelve la lista de registros conservados en orden."
+   },
+   "starter": "def dedupe(records):\n    seen, kept = set(), []\n    for title, doi in records:\n        if doi in seen:\n            continue\n        seen.add(doi)\n        kept.append((title, doi))\n    return kept\n",
+   "solution": "import re\n\ndef dedupe(records):\n    dois, titles, kept = set(), set(), []\n    for title, doi in records:\n        key = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()\n        if key in titles or (doi is not None and doi in dois):\n            continue\n        titles.add(key)\n        if doi is not None:\n            dois.add(doi)\n        kept.append((title, doi))\n    return kept\n",
+   "hint": {
+    "en": "Two records with `doi=None` are not duplicates of each other. Keep two sets, one for DOIs and one for normalised titles.",
+    "es": "Dos registros con `doi=None` no son duplicados entre sí. Usa dos conjuntos, uno para los DOI y otro para los títulos normalizados."
+   },
+   "tests": [
+    [
+     "dedupe([('Study Groups: A Review', '10.1/a'), ('study groups - a review', None), ('Other', None)])",
+     "[('Study Groups: A Review', '10.1/a'), ('Other', None)]"
+    ],
+    [
+     "dedupe([('A', None), ('B', None)])",
+     "[('A', None), ('B', None)]"
+    ],
+    [
+     "dedupe([('Preprint title', '10.1/x'), ('Final title', '10.1/x')])",
+     "[('Preprint title', '10.1/x')]"
+    ],
+    [
+     "dedupe([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-critical-path",
+   "title": {
+    "en": "Find the critical path",
+    "es": "Encuentra la ruta crítica"
+   },
+   "prompt": {
+    "en": "Write `critical_path(tasks)` where `tasks` maps a name to `(weeks, [prerequisites])` and every task is listed after its prerequisites. Return `(end, names)`: the total number of weeks and the list, in the given order, of the tasks with zero slack (earliest start equals latest start).",
+    "es": "Escribe `critical_path(tasks)`, donde `tasks` relaciona un nombre con `(semanas, [requisitos])` y cada tarea aparece después de sus requisitos. Devuelve `(fin, nombres)`: el total de semanas y la lista, en el orden dado, de las tareas con holgura cero (el inicio más temprano es igual al más tardío)."
+   },
+   "starter": "def critical_path(tasks):\n    start = {}\n    finish = {}\n    for name, (weeks, deps) in tasks.items():\n        start[name] = max((finish[d] for d in deps), default=0)\n        finish[name] = start[name] + weeks\n    end = max(finish.values())\n    # TODO: backward pass, then keep the tasks with no slack\n    return end, list(tasks)\n",
+   "solution": "def critical_path(tasks):\n    start = {}\n    finish = {}\n    for name, (weeks, deps) in tasks.items():\n        start[name] = max((finish[d] for d in deps), default=0)\n        finish[name] = start[name] + weeks\n    end = max(finish.values())\n    latest = {}\n    for name in reversed(list(tasks)):\n        after = [latest[t] for t, (_, deps) in tasks.items() if name in deps]\n        latest[name] = min(after, default=end) - tasks[name][0]\n    return end, [name for name in tasks if latest[name] == start[name]]\n",
+   "hint": {
+    "en": "Walk the tasks backwards. The latest finish of a task is the smallest latest start among the tasks that depend on it, or `end` if there are none.",
+    "es": "Recorre las tareas hacia atrás. El fin más tardío de una tarea es el menor inicio más tardío entre las tareas que dependen de ella, o `end` si no hay ninguna."
+   },
+   "tests": [
+    [
+     "critical_path({'design': (2, []), 'api': (3, ['design']), 'ui': (1, ['design']), 'test': (1, ['api', 'ui'])})",
+     "(6, ['design', 'api', 'test'])"
+    ],
+    [
+     "critical_path({'a': (1, []), 'b': (2, []), 'c': (2, ['a', 'b'])})",
+     "(4, ['b', 'c'])"
+    ],
+    [
+     "critical_path({'only': (3, [])})",
+     "(3, ['only'])"
+    ],
+    [
+     "critical_path({'a': (2, []), 'b': (2, []), 'c': (1, ['a', 'b'])})",
+     "(3, ['a', 'b', 'c'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-test-first",
+   "title": {
+    "en": "What must we test first?",
+    "es": "¿Qué hay que probar primero?"
+   },
+   "prompt": {
+    "en": "Write `test_first(assumptions)` where each assumption is `(id, importance, evidence, tested)`. Keep those with importance of 4 or more, evidence of 2 or less and `tested` false. Return their ids sorted by risk `importance * (6 - evidence)` from highest to lowest, then by id.",
+    "es": "Escribe `test_first(assumptions)`, donde cada supuesto es `(id, importancia, evidencia, probado)`. Conserva los que tengan importancia de 4 o más, evidencia de 2 o menos y `probado` falso. Devuelve sus ids ordenados por riesgo `importancia * (6 - evidencia)` de mayor a menor y luego por id."
+   },
+   "starter": "def test_first(assumptions):\n    risky = [a for a in assumptions if a[1] > 4 or a[2] < 2]\n    return [a[0] for a in sorted(risky, key=lambda a: a[1] * a[2])]\n",
+   "solution": "def test_first(assumptions):\n    risky = [a for a in assumptions if a[1] >= 4 and a[2] <= 2 and not a[3]]\n    risky.sort(key=lambda a: (-a[1] * (6 - a[2]), a[0]))\n    return [a[0] for a in risky]\n",
+   "hint": {
+    "en": "All three conditions must hold, so join them with `and`. Put a minus sign before the risk to sort from high to low while ids stay ascending.",
+    "es": "Deben cumplirse las tres condiciones, así que únelas con `and`. Pon un signo menos delante del riesgo para ordenar de mayor a menor mientras los ids siguen ascendentes."
+   },
+   "tests": [
+    [
+     "test_first([('A1', 5, 2, False), ('A2', 4, 2, False), ('A3', 5, 4, False), ('A4', 3, 1, False)])",
+     "['A1', 'A2']"
+    ],
+    [
+     "test_first([('A1', 5, 2, True), ('A2', 4, 1, False), ('A3', 5, 1, False)])",
+     "['A3', 'A2']"
+    ],
+    [
+     "test_first([('B', 4, 1, False), ('A', 5, 2, False), ('C', 4, 1, False)])",
+     "['A', 'B', 'C']"
+    ],
+    [
+     "test_first([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-overdue-items",
+   "title": {
+    "en": "Overdue before the meeting",
+    "es": "Atrasos antes de la reunión"
+   },
+   "prompt": {
+    "en": "Write `overdue(actions, week)` where each action is `(owner, what, due, done)` and `done` is the week it was finished or `None`. An item is overdue if it is not done and `due < week`. Return a dict from owner to the list of overdue items, earliest due first (keep the original order for equal weeks). Owners appear in the order of their earliest overdue item; leave out owners with nothing overdue.",
+    "es": "Escribe `overdue(actions, week)`, donde cada acción es `(responsable, que, entrega, hecho)` y `hecho` es la semana en que se terminó o `None`. Una tarea está atrasada si no está hecha y `entrega < week`. Devuelve un diccionario de responsable a la lista de tareas atrasadas, primero la de entrega más temprana (con el orden original si la semana es igual). Los responsables aparecen en el orden de su tarea atrasada más antigua; omite a quienes no tengan atrasos."
+   },
+   "starter": "def overdue(actions, week):\n    late = {}\n    for owner, what, due, done in actions:\n        if due <= week:\n            late[owner] = [what]\n    return late\n",
+   "solution": "def overdue(actions, week):\n    late = {}\n    for owner, what, due, done in sorted(actions, key=lambda a: a[2]):\n        if done is None and due < week:\n            late.setdefault(owner, []).append(what)\n    return late\n",
+   "hint": {
+    "en": "`sorted` is stable, so sorting by due week keeps the original order for ties. Then append to a list per owner with `setdefault`.",
+    "es": "`sorted` es estable, así que ordenar por semana de entrega conserva el orden original en los empates. Después agrega a una lista por responsable con `setdefault`."
+   },
+   "tests": [
+    [
+     "overdue([('ana', 'script', 3, 3), ('ben', 'room', 6, None), ('caro', 'speed', 5, None)], 7)",
+     "{'caro': ['speed'], 'ben': ['room']}"
+    ],
+    [
+     "overdue([('ben', 'b', 4, None), ('ben', 'a', 2, None), ('ana', 'c', 7, None)], 7)",
+     "{'ben': ['a', 'b']}"
+    ],
+    [
+     "list(overdue([('ana', 'x', 5, None), ('ben', 'y', 2, None)], 9))",
+     "['ben', 'ana']"
+    ],
+    [
+     "overdue([], 3)",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "cap-teamwork-pm": [
+  {
+   "id": "cap-check-raci",
+   "title": {
+    "en": "Check a RACI matrix",
+    "es": "Revisa una matriz RACI"
+   },
+   "prompt": {
+    "en": "Write `check_raci(matrix)` where `matrix` maps each task to a dict from person to `'R'`, `'A'`, `'C'`, `'I'` or `'-'`. Return a dict with only the tasks that have problems, mapped to a list with `'no accountable'` or `'many accountable'` when there is not exactly one `'A'`, followed by `'no responsible'` when there is no `'R'`.",
+    "es": "Escribe `check_raci(matrix)`, donde `matrix` relaciona cada tarea con un diccionario de persona a `'R'`, `'A'`, `'C'`, `'I'` o `'-'`. Devuelve un diccionario solo con las tareas que tienen problemas, con una lista que contiene `'no accountable'` o `'many accountable'` si no hay exactamente una `'A'`, seguida de `'no responsible'` si no hay ninguna `'R'`."
+   },
+   "starter": "def check_raci(matrix):\n    problems = {}\n    for task, roles in matrix.items():\n        if 'A' not in roles.values():\n            problems[task] = ['no accountable']\n    return problems\n",
+   "solution": "def check_raci(matrix):\n    problems = {}\n    for task, roles in matrix.items():\n        letters = list(roles.values())\n        found = []\n        if letters.count('A') == 0:\n            found.append('no accountable')\n        elif letters.count('A') > 1:\n            found.append('many accountable')\n        if 'R' not in letters:\n            found.append('no responsible')\n        if found:\n            problems[task] = found\n    return problems\n",
+   "hint": {
+    "en": "Turn the values into a list and use `count('A')`. Add the task to the result only if its list of problems is not empty.",
+    "es": "Convierte los valores en una lista y usa `count('A')`. Agrega la tarea al resultado solo si su lista de problemas no está vacía."
+   },
+   "tests": [
+    [
+     "check_raci({'api': {'ana': 'R', 'ben': 'A'}, 'pilot': {'ana': 'R', 'ben': 'R'}, 'report': {'ana': 'A', 'ben': 'A'}})",
+     "{'pilot': ['no accountable'], 'report': ['many accountable', 'no responsible']}"
+    ],
+    [
+     "check_raci({'demo': {'ana': 'C', 'ben': '-'}})",
+     "{'demo': ['no accountable', 'no responsible']}"
+    ],
+    [
+     "check_raci({'ui': {'ana': 'A', 'ben': 'R', 'caro': 'R'}})",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-fill-sprint",
+   "title": {
+    "en": "Fill the sprint",
+    "es": "Llena el sprint"
+   },
+   "prompt": {
+    "en": "Write `plan_sprint(hours, absences, focus, backlog)`. `hours` and `absences` map people to hours (people without absences are missing from the second). Capacity is `(total hours - total absences) * focus`. Go through `backlog`, a list of `(story, estimate)` in priority order, and take each story that still fits. Return `(capacity rounded to 1 decimal, [stories taken])`.",
+    "es": "Escribe `plan_sprint(hours, absences, focus, backlog)`. `hours` y `absences` relacionan personas con horas (quien no tiene ausencias no aparece en el segundo). La capacidad es `(total de horas - total de ausencias) * focus`. Recorre `backlog`, una lista de `(historia, estimacion)` en orden de prioridad, y toma cada historia que todavía quepa. Devuelve `(capacidad redondeada a 1 decimal, [historias tomadas])`."
+   },
+   "starter": "def plan_sprint(hours, absences, focus, backlog):\n    capacity = sum(hours.values()) * focus\n    taken = []\n    for story, estimate in backlog:\n        if estimate > capacity:\n            break\n        taken.append(story)\n    return round(capacity, 1), taken\n",
+   "solution": "def plan_sprint(hours, absences, focus, backlog):\n    capacity = (sum(hours.values()) - sum(absences.values())) * focus\n    taken, used = [], 0\n    for story, estimate in backlog:\n        if used + estimate <= capacity:\n            taken.append(story)\n            used += estimate\n    return round(capacity, 1), taken\n",
+   "hint": {
+    "en": "Track the hours already used. Do not `break` when a story does not fit: a smaller one later in the list may.",
+    "es": "Lleva la cuenta de las horas ya usadas. No hagas `break` cuando una historia no cabe: una más pequeña que venga después puede caber."
+   },
+   "tests": [
+    [
+     "plan_sprint({'ana': 16, 'ben': 16, 'caro': 16}, {'ben': 6}, 0.7, [('S4', 12), ('S5', 8), ('S6', 10), ('S7', 9), ('S8', 3)])",
+     "(29.4, ['S4', 'S5', 'S7'])"
+    ],
+    [
+     "plan_sprint({'ana': 10}, {}, 0.5, [('big', 8), ('small', 5)])",
+     "(5.0, ['small'])"
+    ],
+    [
+     "plan_sprint({'ana': 10, 'ben': 10}, {'ana': 10}, 0.8, [('a', 4), ('b', 4), ('c', 1)])",
+     "(8.0, ['a', 'b'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-burnup-read",
+   "title": {
+    "en": "Read a burn-up",
+    "es": "Lee un burn-up"
+   },
+   "prompt": {
+    "en": "Write `read_burnup(scope, done)` for two lists with one value per day (same length, at least 1). Return `(growth, days_left)`: `growth` is the percentage the scope grew from the first to the last day, rounded to a whole number; `days_left` is the remaining work divided by the average pace (`done[-1] / number of days`), rounded **up**. Use `0` when nothing remains and `None` when the pace is 0 but work remains.",
+    "es": "Escribe `read_burnup(scope, done)` para dos listas con un valor por día (misma longitud, al menos 1). Devuelve `(crecimiento, dias_restantes)`: `crecimiento` es el porcentaje que creció el alcance del primer al último día, redondeado a entero; `dias_restantes` es el trabajo pendiente dividido entre el ritmo medio (`done[-1] / cantidad de dias`), redondeado **hacia arriba**. Usa `0` si no queda nada y `None` si el ritmo es 0 pero queda trabajo."
+   },
+   "starter": "def read_burnup(scope, done):\n    growth = scope[-1] - scope[0]\n    pace = done[-1] / len(done)\n    return growth, round((scope[-1] - done[-1]) / pace)\n",
+   "solution": "import math\n\ndef read_burnup(scope, done):\n    growth = round((scope[-1] - scope[0]) / scope[0] * 100)\n    left = scope[-1] - done[-1]\n    if left <= 0:\n        return growth, 0\n    if done[-1] == 0:\n        return growth, None\n    pace = done[-1] / len(done)\n    return growth, math.ceil(left / pace)\n",
+   "hint": {
+    "en": "Handle the two special cases before you divide. `math.ceil` rounds up, because part of a day still needs a day.",
+    "es": "Resuelve los dos casos especiales antes de dividir. `math.ceil` redondea hacia arriba, porque una parte de un día también ocupa un día."
+   },
+   "tests": [
+    [
+     "read_burnup([33, 33, 33, 41, 41, 41, 44, 44, 44, 44], [0, 3, 7, 9, 14, 17, 21, 25, 28, 31])",
+     "(33, 5)"
+    ],
+    [
+     "read_burnup([20, 20], [10, 20])",
+     "(0, 0)"
+    ],
+    [
+     "read_burnup([20, 30], [0, 0])",
+     "(50, None)"
+    ],
+    [
+     "read_burnup([40, 40, 40, 40], [4, 8, 12, 16])",
+     "(0, 6)"
+    ]
+   ]
+  },
+  {
+   "id": "cap-calibrate",
+   "title": {
+    "en": "Correct by area",
+    "es": "Corrige por área"
+   },
+   "prompt": {
+    "en": "Write `calibrate(history, upcoming)`. `history` is a list of `(area, estimate, actual)` and `upcoming` a list of `(task, area, estimate)`. For each upcoming task multiply the estimate by the **median** of `actual / estimate` for its area; if the area has no history, use the median over all of the history. Return a dict from task to the corrected hours, rounded to 1 decimal.",
+    "es": "Escribe `calibrate(history, upcoming)`. `history` es una lista de `(area, estimado, real)` y `upcoming` una lista de `(tarea, area, estimado)`. Para cada tarea futura multiplica lo estimado por la **mediana** de `real / estimado` de su área; si el área no tiene historia, usa la mediana de toda la historia. Devuelve un diccionario de tarea a las horas corregidas, redondeadas a 1 decimal."
+   },
+   "starter": "def calibrate(history, upcoming):\n    total = sum(actual for _, _, actual in history) / sum(est for _, est, _ in history)\n    return {task: round(est * total, 1) for task, area, est in upcoming}\n",
+   "solution": "from statistics import median\n\ndef calibrate(history, upcoming):\n    ratios = {}\n    for area, estimate, actual in history:\n        ratios.setdefault(area, []).append(actual / estimate)\n    overall = median(r for rs in ratios.values() for r in rs)\n    result = {}\n    for task, area, estimate in upcoming:\n        factor = median(ratios[area]) if area in ratios else overall\n        result[task] = round(estimate * factor, 1)\n    return result\n",
+   "hint": {
+    "en": "Group the ratios by area in a dictionary of lists, and compute the overall median once as a fallback.",
+    "es": "Agrupa las proporciones por área en un diccionario de listas y calcula una vez la mediana global como respaldo."
+   },
+   "tests": [
+    [
+     "calibrate([('data', 4, 8), ('data', 2, 3), ('data', 5, 10), ('ui', 4, 5)], [('import', 'data', 3), ('page', 'ui', 4)])",
+     "{'import': 6.0, 'page': 5.0}"
+    ],
+    [
+     "calibrate([('data', 4, 8), ('ui', 4, 4), ('ui', 2, 3)], [('docs', 'writing', 2)])",
+     "{'docs': 3.0}"
+    ],
+    [
+     "calibrate([('ui', 10, 10), ('ui', 10, 10), ('ui', 1, 9)], [('form', 'ui', 7)])",
+     "{'form': 7.0}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-peer-factors",
+   "title": {
+    "en": "Peer evaluation factors",
+    "es": "Factores de evaluación entre pares"
+   },
+   "prompt": {
+    "en": "Write `peer_factors(ratings, cap)` where `ratings` maps each rater to a dict from teammate to score. **Ignore scores that people give themselves.** Compute the average received by each person, divide it by the mean of those averages and limit it to `cap`. Return a dict from person to factor rounded to 2 decimals, with names in alphabetical order.",
+    "es": "Escribe `peer_factors(ratings, cap)`, donde `ratings` relaciona a cada evaluador con un diccionario de compañero a puntuación. **Ignora las puntuaciones que alguien se da a sí mismo.** Calcula el promedio recibido por cada persona, divídelo entre la media de esos promedios y limítalo a `cap`. Devuelve un diccionario de persona a factor redondeado a 2 decimales, con los nombres en orden alfabético."
+   },
+   "starter": "def peer_factors(ratings, cap):\n    received = {}\n    for rater, given in ratings.items():\n        for mate, score in given.items():\n            received.setdefault(mate, []).append(score)\n    return {name: round(sum(s) / len(s), 2) for name, s in received.items()}\n",
+   "solution": "def peer_factors(ratings, cap):\n    received = {}\n    for rater, given in ratings.items():\n        for mate, score in given.items():\n            if mate != rater:\n                received.setdefault(mate, []).append(score)\n    average = {name: sum(s) / len(s) for name, s in received.items()}\n    team = sum(average.values()) / len(average)\n    return {name: round(min(average[name] / team, cap), 2) for name in sorted(average)}\n",
+   "hint": {
+    "en": "Skip a score when `mate == rater`. Compute all the averages first, then the team mean, then `min(average / team, cap)`.",
+    "es": "Salta la puntuación cuando `mate == rater`. Calcula primero todos los promedios, luego la media del equipo y después `min(promedio / equipo, cap)`."
+   },
+   "tests": [
+    [
+     "peer_factors({'ana': {'ben': 2, 'caro': 5}, 'ben': {'ana': 4, 'caro': 4}, 'caro': {'ana': 5, 'ben': 2}}, 1.05)",
+     "{'ana': 1.05, 'ben': 0.55, 'caro': 1.05}"
+    ],
+    [
+     "peer_factors({'ana': {'ana': 5, 'ben': 4}, 'ben': {'ana': 4, 'ben': 5}}, 1.05)",
+     "{'ana': 1.0, 'ben': 1.0}"
+    ],
+    [
+     "peer_factors({'zoe': {'al': 3}, 'al': {'zoe': 5}}, 2)",
+     "{'al': 0.75, 'zoe': 1.25}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-stuck-days",
+   "title": {
+    "en": "Who is stuck, and for how long?",
+    "es": "¿Quién está atascado y desde cuándo?"
+   },
+   "prompt": {
+    "en": "Write `stuck(standups, limit)` for a list of lines like `'Mon ben | next: tests | blocked: SMTP account'`, in day order. The last field is the blocker and `-` means none. Return a dict from person to the length of the **current** run of consecutive standups by that person with the same blocker, but only for runs of at least `limit`. A different blocker starts a new run.",
+    "es": "Escribe `stuck(standups, limit)` para una lista de líneas como `'Mon ben | next: tests | blocked: SMTP account'`, en orden de días. El último campo es el bloqueo y `-` significa ninguno. Devuelve un diccionario de persona a la longitud de su racha **actual** de standups seguidos con el mismo bloqueo, pero solo para rachas de al menos `limit`. Un bloqueo distinto inicia una racha nueva."
+   },
+   "starter": "def stuck(standups, limit):\n    days = {}\n    for line in standups:\n        who = line.split()[1]\n        if 'blocked: -' not in line:\n            days[who] = days.get(who, 0) + 1\n    return {who: n for who, n in days.items() if n > limit}\n",
+   "solution": "def stuck(standups, limit):\n    current = {}\n    for line in standups:\n        fields = [part.strip() for part in line.split('|')]\n        who = fields[0].split()[1]\n        blocker = fields[-1].removeprefix('blocked:').strip()\n        if blocker == '-':\n            current.pop(who, None)\n        else:\n            old, days = current.get(who, (None, 0))\n            current[who] = (blocker, days + 1 if blocker == old else 1)\n    return {who: days for who, (_, days) in current.items() if days >= limit}\n",
+   "hint": {
+    "en": "Store `(blocker, days)` per person. Remove the entry when the blocker is `-`, and restart at 1 when the text changes.",
+    "es": "Guarda `(bloqueo, dias)` por persona. Elimina la entrada cuando el bloqueo es `-` y vuelve a 1 cuando cambia el texto."
+   },
+   "tests": [
+    [
+     "stuck(['Mon ben | next: tests | blocked: SMTP account', 'Mon ana | next: api | blocked: -', 'Tue ben | next: tests | blocked: SMTP account'], 2)",
+     "{'ben': 2}"
+    ],
+    [
+     "stuck(['Mon ben | next: a | blocked: x', 'Tue ben | next: a | blocked: x', 'Wed ben | next: a | blocked: -'], 1)",
+     "{}"
+    ],
+    [
+     "stuck(['Mon ana | next: a | blocked: x', 'Tue ana | next: a | blocked: y'], 1)",
+     "{'ana': 1}"
+    ],
+    [
+     "stuck(['Mon ana | next: a | blocked: x', 'Tue ana | next: a | blocked: y'], 2)",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "cap-quality-evaluation": [
+  {
+   "id": "cap-mutation-score",
+   "title": {
+    "en": "Kill the mutants",
+    "es": "Elimina a los mutantes"
+   },
+   "prompt": {
+    "en": "Write `mutation_score(mutants, tests)`. `mutants` maps a name to a function (a slightly broken version of the code) and `tests` is a list of `(args, expected)` with `args` a tuple. A mutant is killed if at least one test gives a different result **or raises an exception**. Return `(killed, survivors)` with the number killed and the sorted names of the survivors.",
+    "es": "Escribe `mutation_score(mutants, tests)`. `mutants` relaciona un nombre con una función (una versión ligeramente rota del código) y `tests` es una lista de `(args, esperado)` con `args` como tupla. Un mutante muere si al menos una prueba da un resultado distinto **o lanza una excepción**. Devuelve `(eliminados, sobrevivientes)` con la cantidad de eliminados y los nombres ordenados de los sobrevivientes."
+   },
+   "starter": "def mutation_score(mutants, tests):\n    survivors = []\n    for name, fn in mutants.items():\n        args, expected = tests[0]\n        if fn(*args) == expected:\n            survivors.append(name)\n    return len(mutants) - len(survivors), survivors\n",
+   "solution": "def mutation_score(mutants, tests):\n    def survives(fn):\n        for args, expected in tests:\n            try:\n                if fn(*args) != expected:\n                    return False\n            except Exception:\n                return False\n        return True\n\n    survivors = sorted(name for name, fn in mutants.items() if survives(fn))\n    return len(mutants) - len(survivors), survivors\n",
+   "hint": {
+    "en": "Write a helper `survives(fn)` that returns `False` at the first wrong answer or exception, and `True` only after all the tests.",
+    "es": "Escribe una función auxiliar `survives(fn)` que devuelva `False` ante la primera respuesta equivocada o excepción, y `True` solo después de todas las pruebas."
+   },
+   "tests": [
+    [
+     "mutation_score({'le': lambda a, b: a <= b, 'gt': lambda a, b: a > b}, [((1, 2), True), ((3, 2), False)])",
+     "(1, ['le'])"
+    ],
+    [
+     "mutation_score({'le': lambda a, b: a <= b, 'gt': lambda a, b: a > b}, [((1, 2), True), ((2, 2), False)])",
+     "(2, [])"
+    ],
+    [
+     "mutation_score({'crash': lambda x: 1 / x, 'same': lambda x: x}, [((2,), 2), ((0,), 0)])",
+     "(1, ['same'])"
+    ],
+    [
+     "mutation_score({'b': lambda: 1, 'a': lambda: 1}, [((), 1)])",
+     "(0, ['a', 'b'])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-cohen-kappa",
+   "title": {
+    "en": "Agreement beyond luck",
+    "es": "Acuerdo más allá de la suerte"
+   },
+   "prompt": {
+    "en": "Write `kappa(a, b)` for two lists of tags of equal length given by two coders to the same notes. Observed agreement `po` is the share of positions with equal tags; chance agreement `pe` is the sum, over all tags, of (share of the tag in `a`) times (share in `b`). Return `(po - pe) / (1 - pe)` rounded to 2 decimals, or `1.0` when `pe` is 1.",
+    "es": "Escribe `kappa(a, b)` para dos listas de etiquetas de igual longitud que dos personas dieron a las mismas notas. El acuerdo observado `po` es la proporción de posiciones con etiquetas iguales; el acuerdo por azar `pe` es la suma, para todas las etiquetas, de (proporción en `a`) por (proporción en `b`). Devuelve `(po - pe) / (1 - pe)` redondeado a 2 decimales, o `1.0` cuando `pe` es 1."
+   },
+   "starter": "def kappa(a, b):\n    same = sum(x == y for x, y in zip(a, b))\n    return round(same / len(a), 2)\n",
+   "solution": "def kappa(a, b):\n    n = len(a)\n    po = sum(x == y for x, y in zip(a, b)) / n\n    pe = sum(a.count(t) * b.count(t) for t in set(a) | set(b)) / n ** 2\n    if pe == 1:\n        return 1.0\n    return round((po - pe) / (1 - pe), 2)\n",
+   "hint": {
+    "en": "Loop over the set of all tags and use `count` on both lists. Dividing the sum of products by `n ** 2` turns counts into shares.",
+    "es": "Recorre el conjunto de todas las etiquetas y usa `count` en ambas listas. Dividir la suma de productos entre `n ** 2` convierte los conteos en proporciones."
+   },
+   "tests": [
+    [
+     "kappa(['x','x','y','y'], ['x','x','y','x'])",
+     "0.5"
+    ],
+    [
+     "kappa(['x','y'], ['y','x'])",
+     "-1.0"
+    ],
+    [
+     "kappa(['x','x','x'], ['x','x','x'])",
+     "1.0"
+    ],
+    [
+     "kappa(['a','a','b','b','c'], ['a','b','b','b','c'])",
+     "0.69"
+    ]
+   ]
+  },
+  {
+   "id": "cap-metric-verdict",
+   "title": {
+    "en": "Three possible verdicts",
+    "es": "Tres veredictos posibles"
+   },
+   "prompt": {
+    "en": "Write `verdict(target, low, high, lower_is_better)` for an interval from `low` to `high`. When higher is better: `'met'` if the whole interval is at or above the target, `'not met'` if all of it is below. When lower is better: `'met'` if the whole interval is at or below the target, `'not met'` if all of it is above. In every other case return `'inconclusive'`.",
+    "es": "Escribe `verdict(target, low, high, lower_is_better)` para un intervalo de `low` a `high`. Si más es mejor: `'met'` si todo el intervalo está en la meta o por encima, `'not met'` si todo está por debajo. Si menos es mejor: `'met'` si todo el intervalo está en la meta o por debajo, `'not met'` si todo está por encima. En cualquier otro caso devuelve `'inconclusive'`."
+   },
+   "starter": "def verdict(target, low, high, lower_is_better):\n    middle = (low + high) / 2\n    return 'met' if middle >= target else 'not met'\n",
+   "solution": "def verdict(target, low, high, lower_is_better):\n    if lower_is_better:\n        if high <= target:\n            return 'met'\n        return 'not met' if low > target else 'inconclusive'\n    if low >= target:\n        return 'met'\n    return 'not met' if high < target else 'inconclusive'\n",
+   "hint": {
+    "en": "Look at the end of the interval that is worst for you. If even that end reaches the target, the metric is met.",
+    "es": "Mira el extremo del intervalo que menos te conviene. Si incluso ese extremo llega a la meta, la métrica está cumplida."
+   },
+   "tests": [
+    [
+     "verdict(10, 5, 9.5, True)",
+     "'met'"
+    ],
+    [
+     "verdict(70, 45, 85, False)",
+     "'inconclusive'"
+    ],
+    [
+     "verdict(300, 310, 420, True)",
+     "'not met'"
+    ],
+    [
+     "verdict(70, 70, 90, False)",
+     "'met'"
+    ],
+    [
+     "verdict(70, 40, 69, False)",
+     "'not met'"
+    ]
+   ]
+  },
+  {
+   "id": "cap-p95-gate",
+   "title": {
+    "en": "Block the slow release",
+    "es": "Bloquea la versión lenta"
+   },
+   "prompt": {
+    "en": "Write `gate(times, baseline, tolerance, budget)`. Compute the 95th percentile with the nearest-rank rule: sort the times and take the value at position `ceil(0.95 * n)`, counting from 1 (compute it as `ceil(95 * n / 100)`). Return `(p95, result)` where `result` is `'over budget'` if p95 is above `budget`, otherwise `'regression'` if it is above `baseline * tolerance`, otherwise `'pass'`.",
+    "es": "Escribe `gate(times, baseline, tolerance, budget)`. Calcula el percentil 95 con la regla del rango más cercano: ordena los tiempos y toma el valor en la posición `ceil(0.95 * n)`, contando desde 1 (calcúlala como `ceil(95 * n / 100)`). Devuelve `(p95, resultado)`, donde `resultado` es `'over budget'` si el p95 supera `budget`, si no `'regression'` si supera `baseline * tolerance`, y si no `'pass'`."
+   },
+   "starter": "def gate(times, baseline, tolerance, budget):\n    p95 = sum(times) / len(times)\n    return p95, 'pass' if p95 <= budget else 'over budget'\n",
+   "solution": "import math\n\ndef gate(times, baseline, tolerance, budget):\n    ordered = sorted(times)\n    p95 = ordered[math.ceil(95 * len(ordered) / 100) - 1]\n    if p95 > budget:\n        return p95, 'over budget'\n    if p95 > baseline * tolerance:\n        return p95, 'regression'\n    return p95, 'pass'\n",
+   "hint": {
+    "en": "Position counts from 1 but list indexes start at 0, so subtract 1. Check the budget before the regression.",
+    "es": "La posición cuenta desde 1 pero los índices de la lista empiezan en 0, así que resta 1. Comprueba el límite antes que la regresión."
+   },
+   "tests": [
+    [
+     "gate(list(range(1, 101)), 90, 1.1, 300)",
+     "(95, 'pass')"
+    ],
+    [
+     "gate([50] * 18 + [120, 400], 62, 1.1, 300)",
+     "(120, 'regression')"
+    ],
+    [
+     "gate([100, 900], 62, 1.1, 300)",
+     "(900, 'over budget')"
+    ],
+    [
+     "gate([30, 10, 20], 30, 1.0, 300)",
+     "(30, 'pass')"
+    ]
+   ]
+  },
+  {
+   "id": "cap-unlabelled-inputs",
+   "title": {
+    "en": "Inputs without a label",
+    "es": "Campos sin etiqueta"
+   },
+   "prompt": {
+    "en": "Write `unlabelled(html)` that returns the `id` of every `<input>` with no accessible label, in document order. An input is labelled if some `<label for=\"...\">` anywhere in the page names its id, or if it has a non-empty `aria-label`. Skip inputs of type `hidden` and `submit`. A placeholder does not count. Every input in the tests has an id. Use `html.parser.HTMLParser`.",
+    "es": "Escribe `unlabelled(html)`, que devuelva el `id` de cada `<input>` sin etiqueta accesible, en el orden del documento. Un campo está etiquetado si algún `<label for=\"...\">` en cualquier parte de la página nombra su id, o si tiene un `aria-label` no vacío. Omite los campos de tipo `hidden` y `submit`. Un placeholder no cuenta. Todos los campos de las pruebas tienen id. Usa `html.parser.HTMLParser`."
+   },
+   "starter": "from html.parser import HTMLParser\n\nclass Scan(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.inputs = []\n\n    def handle_starttag(self, tag, attrs):\n        a = dict(attrs)\n        if tag == 'input' and not a.get('placeholder'):\n            self.inputs.append(a['id'])\n\ndef unlabelled(html):\n    scan = Scan()\n    scan.feed(html)\n    return scan.inputs\n",
+   "solution": "from html.parser import HTMLParser\n\nclass Scan(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.inputs = []\n        self.labels = set()\n\n    def handle_starttag(self, tag, attrs):\n        a = dict(attrs)\n        if tag == 'label':\n            self.labels.add(a.get('for'))\n        elif tag == 'input' and a.get('type') not in ('hidden', 'submit'):\n            if not a.get('aria-label'):\n                self.inputs.append(a['id'])\n\ndef unlabelled(html):\n    scan = Scan()\n    scan.feed(html)\n    return [i for i in scan.inputs if i not in scan.labels]\n",
+   "hint": {
+    "en": "A label may come after its input, so collect both while parsing and compare them at the end.",
+    "es": "Una etiqueta puede venir después de su campo, así que recoge ambos durante el análisis y compáralos al final."
+   },
+   "tests": [
+    [
+     "unlabelled('<label for=\"n\">Name</label><input id=\"n\"><input id=\"c\" placeholder=\"Course\">')",
+     "['c']"
+    ],
+    [
+     "unlabelled('<input id=\"q\" aria-label=\"Search\"><input id=\"t\" type=\"hidden\"><input id=\"go\" type=\"submit\">')",
+     "[]"
+    ],
+    [
+     "unlabelled('<input id=\"late\"><label for=\"late\">Day</label><input id=\"x\" aria-label=\"\">')",
+     "['x']"
+    ],
+    [
+     "unlabelled('<p>No form here</p>')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-attrition-bounds",
+   "title": {
+    "en": "What if the dropouts had stayed?",
+    "es": "¿Y si se hubieran quedado?"
+   },
+   "prompt": {
+    "en": "Write `bounds(started, finished, success)` for a pilot in which `success` of the `finished` participants reached a goal. Return three whole percentages `(observed, worst, best)`: the rate among finishers, the rate if every dropout is counted as a failure, and the rate if every dropout is counted as a success. Round only at the end.",
+    "es": "Escribe `bounds(started, finished, success)` para un piloto en el que `success` de los participantes que terminaron (`finished`) alcanzó una meta. Devuelve tres porcentajes enteros `(observado, peor, mejor)`: la tasa entre quienes terminaron, la tasa si cada abandono cuenta como fracaso y la tasa si cada abandono cuenta como éxito. Redondea solo al final."
+   },
+   "starter": "def bounds(started, finished, success):\n    observed = round(success / finished * 100)\n    lost = round((started - finished) / started * 100)\n    return observed, observed - lost, observed + lost\n",
+   "solution": "def bounds(started, finished, success):\n    gone = started - finished\n    observed = round(success / finished * 100)\n    worst = round(success / started * 100)\n    best = round((success + gone) / started * 100)\n    return observed, worst, best\n",
+   "hint": {
+    "en": "Both bounds divide by the people who **started**. Only the numerator changes.",
+    "es": "Ambos límites se dividen entre las personas que **empezaron**. Solo cambia el numerador."
+   },
+   "tests": [
+    [
+     "bounds(24, 20, 13)",
+     "(65, 54, 71)"
+    ],
+    [
+     "bounds(30, 24, 18)",
+     "(75, 60, 80)"
+    ],
+    [
+     "bounds(10, 10, 7)",
+     "(70, 70, 70)"
+    ],
+    [
+     "bounds(50, 25, 25)",
+     "(100, 50, 100)"
+    ]
+   ]
+  }
+ ],
+ "cap-presenting-career": [
+  {
+   "id": "cap-citation-check",
+   "title": {
+    "en": "Broken citations",
+    "es": "Citas rotas"
+   },
+   "prompt": {
+    "en": "Write `citations(text, references)` where citations look like `[3]` or `[2, 5]` and `references` is a list of the numbers on the reference list. Return `(missing, unused)`: the sorted numbers cited but not listed, and the sorted numbers listed but never cited. Text such as `[note]` is not a citation.",
+    "es": "Escribe `citations(text, references)`, donde las citas tienen la forma `[3]` o `[2, 5]` y `references` es una lista con los números de la bibliografía. Devuelve `(faltantes, sin_usar)`: los números citados pero no listados, ordenados, y los listados pero nunca citados, ordenados. Un texto como `[note]` no es una cita."
+   },
+   "starter": "import re\n\ndef citations(text, references):\n    cited = [int(n) for n in re.findall(r'\\[(\\d)\\]', text)]\n    missing = [n for n in cited if n not in references]\n    return missing, []\n",
+   "solution": "import re\n\ndef citations(text, references):\n    cited = set()\n    for group in re.findall(r'\\[(\\d+(?:,\\s*\\d+)*)\\]', text):\n        cited.update(int(n) for n in group.split(','))\n    listed = set(references)\n    return sorted(cited - listed), sorted(listed - cited)\n",
+   "hint": {
+    "en": "Match the whole group inside the brackets first, then split it at the commas. `int(' 5')` ignores the space. Set differences do the rest.",
+    "es": "Primero captura todo el grupo entre corchetes y después divídelo por las comas. `int(' 5')` ignora el espacio. Las diferencias de conjuntos hacen el resto."
+   },
+   "tests": [
+    [
+     "citations('Polls help [2]. Groups fail [1, 4].', [1, 2, 3])",
+     "([4], [3])"
+    ],
+    [
+     "citations('See [note] and [12].', [12])",
+     "([], [])"
+    ],
+    [
+     "citations('Twice [7] and [7], then [5,6].', [])",
+     "([5, 6, 7], [])"
+    ],
+    [
+     "citations('No sources.', [2, 1])",
+     "([], [1, 2])"
+    ]
+   ]
+  },
+  {
+   "id": "cap-cue-sheet",
+   "title": {
+    "en": "A cue sheet for the talk",
+    "es": "Una hoja de tiempos para la charla"
+   },
+   "prompt": {
+    "en": "Write `cue_sheet(sections, wpm)` for a list of `(title, words)`. Each section lasts `words / wpm` minutes; work in whole seconds with `round(words / wpm * 60)`. Return a list of strings `'M:SS title'` with the start time of each section, followed by `'M:SS end'`. Seconds always have two digits.",
+    "es": "Escribe `cue_sheet(sections, wpm)` para una lista de `(titulo, palabras)`. Cada sección dura `palabras / wpm` minutos; trabaja en segundos enteros con `round(palabras / wpm * 60)`. Devuelve una lista de cadenas `'M:SS titulo'` con el inicio de cada sección, seguida de `'M:SS end'`. Los segundos siempre llevan dos dígitos."
+   },
+   "starter": "def cue_sheet(sections, wpm):\n    lines, clock = [], 0\n    for title, words in sections:\n        clock += words / wpm\n        lines.append(f'{clock:.2f} {title}')\n    return lines\n",
+   "solution": "def cue_sheet(sections, wpm):\n    lines, clock = [], 0\n    for title, words in sections + [('end', 0)]:\n        lines.append(f'{clock // 60}:{clock % 60:02} {title}')\n        clock += round(words / wpm * 60)\n    return lines\n",
+   "hint": {
+    "en": "Print the clock **before** you add the length of the section. `clock // 60` gives the minutes and `clock % 60:02` the padded seconds.",
+    "es": "Imprime el reloj **antes** de sumar la duración de la sección. `clock // 60` da los minutos y `clock % 60:02` los segundos con cero delante."
+   },
+   "tests": [
+    [
+     "cue_sheet([('Hook', 130), ('Demo', 260), ('Results', 65)], 130)",
+     "['0:00 Hook', '1:00 Demo', '3:00 Results', '3:30 end']"
+    ],
+    [
+     "cue_sheet([('Hi', 10)], 120)",
+     "['0:00 Hi', '0:05 end']"
+    ],
+    [
+     "cue_sheet([], 130)",
+     "['0:00 end']"
+    ]
+   ]
+  },
+  {
+   "id": "cap-caption-lines",
+   "title": {
+    "en": "Captions people can read",
+    "es": "Subtítulos que se pueden leer"
+   },
+   "prompt": {
+    "en": "Write `cues(text, width, cps)`. Fill lines greedily with whole words so that no line is longer than `width` characters (no single word is longer than that). Each line stays on screen `max(1.5, len(line) / cps)` seconds, one after the other from 0. Return a list of `(start, end, line)` with times rounded to 1 decimal; add up the unrounded durations.",
+    "es": "Escribe `cues(text, width, cps)`. Llena las líneas con palabras enteras, tantas como quepan, de modo que ninguna supere `width` caracteres (ninguna palabra es más larga que eso). Cada línea permanece `max(1.5, len(linea) / cps)` segundos en pantalla, una tras otra desde 0. Devuelve una lista de `(inicio, fin, linea)` con los tiempos redondeados a 1 decimal; suma las duraciones sin redondear."
+   },
+   "starter": "def cues(text, width, cps):\n    out, t = [], 0\n    for i in range(0, len(text), width):\n        line = text[i:i + width]\n        end = t + len(line) / cps\n        out.append((round(t, 1), round(end, 1), line))\n        t = end\n    return out\n",
+   "solution": "def cues(text, width, cps):\n    lines = []\n    for word in text.split():\n        if lines and len(lines[-1]) + 1 + len(word) <= width:\n            lines[-1] += ' ' + word\n        else:\n            lines.append(word)\n    out, t = [], 0.0\n    for line in lines:\n        end = t + max(1.5, len(line) / cps)\n        out.append((round(t, 1), round(end, 1), line))\n        t = end\n    return out\n",
+   "hint": {
+    "en": "Build the lines first: add a word to the last line if the line, a space and the word fit. Then walk through the lines with a running time.",
+    "es": "Arma primero las líneas: agrega una palabra a la última si caben la línea, un espacio y la palabra. Luego recorre las líneas con un tiempo acumulado."
+   },
+   "tests": [
+    [
+     "cues('Everyone marks a free week once', 16, 8)",
+     "[(0.0, 2.0, 'Everyone marks a'), (2.0, 3.8, 'free week once')]"
+    ],
+    [
+     "cues('Hi', 20, 10)",
+     "[(0.0, 1.5, 'Hi')]"
+    ],
+    [
+     "cues('one two', 3, 10)",
+     "[(0.0, 1.5, 'one'), (1.5, 3.0, 'two')]"
+    ],
+    [
+     "cues('', 10, 10)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-licence-gate",
+   "title": {
+    "en": "May we publish it?",
+    "es": "¿Podemos publicarlo?"
+   },
+   "prompt": {
+    "en": "Write `licence_problems(project, deps)` where `project` is the licence you want and `deps` is a list of `(name, licence, distributed)`. Only distributed dependencies matter. Use `'no licence'` when the licence is `None`, `'copyleft'` when it is `'GPL-3.0'` and the project is not, and `'unknown'` when it is not one of `'MIT'`, `'BSD-3-Clause'`, `'Apache-2.0'`, `'GPL-3.0'`. Return a list of `(name, problem)` in the given order. (A simplified model for study, not legal advice.)",
+    "es": "Escribe `licence_problems(project, deps)`, donde `project` es la licencia que quieres y `deps` es una lista de `(nombre, licencia, distribuida)`. Solo importan las dependencias distribuidas. Usa `'no licence'` cuando la licencia es `None`, `'copyleft'` cuando es `'GPL-3.0'` y la del proyecto no lo es, y `'unknown'` cuando no es una de `'MIT'`, `'BSD-3-Clause'`, `'Apache-2.0'`, `'GPL-3.0'`. Devuelve una lista de `(nombre, problema)` en el orden dado. (Es un modelo simplificado para estudiar, no asesoría legal.)"
+   },
+   "starter": "def licence_problems(project, deps):\n    out = []\n    for name, licence, distributed in deps:\n        if licence == 'GPL-3.0':\n            out.append((name, 'copyleft'))\n        elif licence != 'MIT':\n            out.append((name, 'unknown'))\n    return out\n",
+   "solution": "KNOWN = {'MIT', 'BSD-3-Clause', 'Apache-2.0', 'GPL-3.0'}\n\ndef licence_problems(project, deps):\n    out = []\n    for name, licence, distributed in deps:\n        if not distributed:\n            continue\n        if licence is None:\n            out.append((name, 'no licence'))\n        elif licence not in KNOWN:\n            out.append((name, 'unknown'))\n        elif licence == 'GPL-3.0' and project != 'GPL-3.0':\n            out.append((name, 'copyleft'))\n    return out\n",
+   "hint": {
+    "en": "Skip what you do not distribute with `continue`. Test for `None` first, because `None` is not in the set of known licences either.",
+    "es": "Salta con `continue` lo que no distribuyes. Comprueba `None` primero, porque `None` tampoco está en el conjunto de licencias conocidas."
+   },
+   "tests": [
+    [
+     "licence_problems('MIT', [('web', 'BSD-3-Clause', True), ('match', 'GPL-3.0', True), ('test', 'GPL-3.0', False), ('icons', None, True)])",
+     "[('match', 'copyleft'), ('icons', 'no licence')]"
+    ],
+    [
+     "licence_problems('GPL-3.0', [('match', 'GPL-3.0', True), ('ical', 'Apache-2.0', True)])",
+     "[]"
+    ],
+    [
+     "licence_problems('MIT', [('font', 'Free for students', True), ('tool', None, False)])",
+     "[('font', 'unknown')]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-story-set",
+   "title": {
+    "en": "The fewest stories",
+    "es": "Las menos historias posibles"
+   },
+   "prompt": {
+    "en": "Write `story_set(stories, themes)` where `stories` maps a title to a set of themes and `themes` is the set you want to cover. Return the smallest list of story titles that covers all of them. Among sets of equal size, choose the first in alphabetical order (compare the sorted lists of titles). Return `None` if the themes cannot be covered. There are at most 10 stories.",
+    "es": "Escribe `story_set(stories, themes)`, donde `stories` relaciona un título con un conjunto de temas y `themes` es el conjunto que quieres cubrir. Devuelve la lista más pequeña de títulos que los cubre todos. Entre conjuntos del mismo tamaño, elige el primero en orden alfabético (comparando las listas ordenadas de títulos). Devuelve `None` si no se pueden cubrir. Hay como máximo 10 historias."
+   },
+   "starter": "def story_set(stories, themes):\n    chosen, left = [], set(themes)\n    for title, shows in stories.items():\n        if left & shows:\n            chosen.append(title)\n            left -= shows\n    return chosen\n",
+   "solution": "from itertools import combinations\n\ndef story_set(stories, themes):\n    for size in range(len(stories) + 1):\n        for combo in combinations(sorted(stories), size):\n            covered = set().union(*(stories[title] for title in combo))\n            if themes <= covered:\n                return list(combo)\n    return None\n",
+   "hint": {
+    "en": "Try sizes 0, 1, 2, ... in order. `combinations(sorted(stories), size)` produces the sets in alphabetical order, so the first one that works is the answer.",
+    "es": "Prueba los tamaños 0, 1, 2, ... en orden. `combinations(sorted(stories), size)` produce los conjuntos en orden alfabético, así que el primero que sirve es la respuesta."
+   },
+   "tests": [
+    [
+     "story_set({'pilot': {'failure', 'data'}, 'rollback': {'failure', 'pressure'}, 'scheduler': {'trade-off', 'data'}, 'all in one': {'failure', 'data', 'pressure'}}, {'failure', 'data', 'pressure', 'trade-off'})",
+     "['all in one', 'scheduler']"
+    ],
+    [
+     "story_set({'b': {1}, 'a': {1}}, {1})",
+     "['a']"
+    ],
+    [
+     "story_set({'a': {1}}, {1, 2})",
+     "None"
+    ],
+    [
+     "story_set({'a': {1}, 'b': {2}, 'c': {3}, 'd': {1, 2}}, {1, 2, 3})",
+     "['c', 'd']"
+    ]
+   ]
+  },
+  {
+   "id": "cap-replay-buffer",
+   "title": {
+    "en": "Replay the semester",
+    "es": "Repite el semestre"
+   },
+   "prompt": {
+    "en": "Write `replay(capacity, planned, log)` where `log` is a list of `(week, event, cost)` in time order and a negative cost gives hours back. The buffer starts at `capacity - planned`. Return `(final_buffer, first_negative_week, worst_event)`: the week in which the buffer first drops below 0 (or `None`), and the event with the highest cost (the earliest one if tied, `None` for an empty log).",
+    "es": "Escribe `replay(capacity, planned, log)`, donde `log` es una lista de `(semana, evento, costo)` en orden de tiempo y un costo negativo devuelve horas. El margen empieza en `capacity - planned`. Devuelve `(margen_final, primera_semana_negativa, peor_evento)`: la semana en la que el margen baja de 0 por primera vez (o `None`) y el evento con el costo más alto (el más temprano si hay empate, `None` si el registro está vacío)."
+   },
+   "starter": "def replay(capacity, planned, log):\n    buffer = capacity - planned\n    negative = None\n    for week, event, cost in log:\n        buffer -= cost\n        if buffer < 0:\n            negative = week\n    return buffer, negative, log[-1][1]\n",
+   "solution": "def replay(capacity, planned, log):\n    buffer = capacity - planned\n    negative = None\n    for week, event, cost in log:\n        buffer -= cost\n        if buffer < 0 and negative is None:\n            negative = week\n    worst = max(log, key=lambda item: item[2])[1] if log else None\n    return buffer, negative, worst\n",
+   "hint": {
+    "en": "Set `negative` only while it is still `None`. `max` returns the first of several equal maxima, which is exactly the tie rule.",
+    "es": "Asigna `negative` solo mientras siga siendo `None`. `max` devuelve el primero de varios máximos iguales, que es justo la regla de desempate."
+   },
+   "tests": [
+    [
+     "replay(405, 340, [(3, 'ethics', 6), (5, 'schema', 14), (8, 'late', 20), (8, 'cut', -12), (10, 'outage', 10)])",
+     "(27, None, 'late')"
+    ],
+    [
+     "replay(100, 90, [(2, 'a', 8), (4, 'b', 8), (5, 'c', 1), (6, 'd', -20)])",
+     "(13, 4, 'a')"
+    ],
+    [
+     "replay(50, 50, [])",
+     "(0, None, None)"
     ]
    ]
   }

@@ -621,9 +621,9 @@ const ROUTE_PAGES = [
         route: '/capstone',
         filename: 'capstone.html',
         title: 'Senior Capstone Project | CS Course Atlas',
-        description: 'Plan, build, test, ship and present a substantial software project, following one realistic capstone from idea to demo day in Python: choosing a project, user stories and acceptance tests, proposals and success metrics, estimates, risks and burn-downs, architecture decision records, schema migrations, API design, scheduling and recommendation algorithms, accessibility, vertical slices, feature flags, testing strategy, security reviews, CI/CD, SLOs, documentation, demos, retrospectives and your portfolio.',
+        description: 'Plan, build, test, ship and present a substantial software project, following one realistic capstone from idea to demo day in Python: choosing a project, user stories and acceptance tests, proposals and success metrics, estimates, risks and burn-downs, architecture decision records, schema migrations, API design, scheduling and recommendation algorithms, accessibility, vertical slices, feature flags, testing strategy, security reviews, CI/CD, SLOs, documentation, demos and retrospectives, then interviews and literature reviews, critical-path proposals, RACI, burn-up charts, estimate calibration, team conflict, mutation testing, user studies, bootstrap intervals, load and accessibility audits, threats to validity, the final report, posters, open-source licensing, interview stories and a full 15-week timeline.',
         heading: 'Senior Capstone Project',
-        lead: 'The final course of the degree: one realistic project, StudyBuddy, taken from proposal to design, build, release and final presentation.',
+        lead: 'The final course of the degree: one realistic project, StudyBuddy, taken from proposal to design, build, release and final presentation, then studied again in depth: research, teamwork, evaluation and career.',
         moduleCategory: 'capstone'
     },
     {

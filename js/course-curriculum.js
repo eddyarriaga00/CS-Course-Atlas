@@ -2494,6 +2494,28 @@ window.COURSE_CURRICULUM = {
           "cap-building",
           "cap-shipping"
         ]
+      },
+      {
+        "id": "cap-research-team",
+        "title": {
+          "en": "Research and Teamwork",
+          "es": "Investigación y trabajo en equipo"
+        },
+        "modules": [
+          "cap-research-proposal",
+          "cap-teamwork-pm"
+        ]
+      },
+      {
+        "id": "cap-evaluate-present",
+        "title": {
+          "en": "Evaluation and Presentation",
+          "es": "Evaluación y presentación"
+        },
+        "modules": [
+          "cap-quality-evaluation",
+          "cap-presenting-career"
+        ]
       }
     ],
     "game-design": [
@@ -169770,12 +169792,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: score your own three project ideas with the rubric in the first example. Change the weights to what your instructor values and see whether the winner changes.",
           "Core: write five user stories for your project, each with two or three Given/When/Then criteria, and run the story linter from the second example on them until all are ready.",
           "Core: build the risk register for your project with at least six risks, estimate probability and impact honestly, and check whether your buffer covers the total exposure.",
+          "Core: take one must-have from your own plan, estimate it with three points, then break it into tasks of at most a day and estimate those. Which total is larger, and what did the first estimate forget?",
           "Stretch: extend the main example's walking skeleton with the S2 route (common slots for a group) until its acceptance test passes, then update the burn-down."
         ],
         "es": [
           "Calentamiento: puntúa tus propias tres ideas de proyecto con la rúbrica del primer ejemplo. Cambia los pesos según lo que valora tu profesor y observa si cambia la ganadora.",
           "Núcleo: escribe cinco historias de usuario para tu proyecto, cada una con dos o tres criterios Given/When/Then, y pásalas por el revisor de historias del segundo ejemplo hasta que todas estén listas.",
           "Núcleo: arma el registro de riesgos de tu proyecto con al menos seis riesgos, estima con honestidad la probabilidad y el impacto, y comprueba si tu margen cubre la exposición total.",
+          "Núcleo: toma un imprescindible de tu propio plan, estímalo con tres puntos, luego divídelo en tareas de un día como máximo y estima esas tareas. ¿Qué total es mayor y qué había olvidado la primera estimación?",
           "Reto: extiende el esqueleto funcional del ejemplo principal con la ruta de S2 (horarios comunes de un grupo) hasta que pase su prueba de aceptación, y luego actualiza el burn-down."
         ]
       },
@@ -170097,6 +170121,81 @@ window.COURSE_CURRICULUM = {
             "en": "Requirements and User Stories: A user story ('As a <role>, I want <goal>, so that <benefit>') describes value for a user, not a task. Its acceptance criteria, written as Given/When/Then, define when it is done and map one-to-one to acceptance tests. Vague words (fast, easy) must be replaced by measurable conditions. The other choices describe Choosing a Capstone Project, Proposals and Success Metrics, Milestones and Risk Management.",
             "es": "Requisitos e historias de usuario: Una historia de usuario («Como <rol>, quiero <objetivo>, para <beneficio>») describe valor para un usuario, no una tarea. Sus criterios de aceptación, escritos como Given/When/Then (Dado/Cuando/Entonces), definen cuándo está terminada y se corresponden uno a uno con pruebas de aceptación. Las palabras vagas (rápido, fácil) deben reemplazarse por condiciones medibles. Las otras opciones describen Elegir un proyecto final, Propuestas y métricas de éxito, Hitos y gestión de riesgos."
           }
+        },
+        {
+          "question": {
+            "en": "The proposal says 'success metric: students love the app'. Which rewrite can be checked in week 12?",
+            "es": "La propuesta dice «métrica de éxito: a los estudiantes les encanta la app». ¿Qué versión se puede comprobar en la semana 12?"
+          },
+          "options": {
+            "en": [
+              "Students are very satisfied with the app",
+              "At least 14 of 20 pilot students attend two or more sessions in weeks 9 to 11",
+              "The app becomes popular on campus",
+              "The team is proud of the result"
+            ],
+            "es": [
+              "Los estudiantes están muy satisfechos con la app",
+              "Al menos 14 de 20 estudiantes del piloto asisten a dos o más sesiones en las semanas 9 a 11",
+              "La app se vuelve popular en el campus",
+              "El equipo está orgulloso del resultado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It has a number, a group, a behaviour to count and a period. The others leave room for any answer.",
+            "es": "Tiene un número, un grupo, una conducta que se cuenta y un período. Las otras admiten cualquier respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "The team has 55 points and finished 5, 7 and 6 in the first three weeks. In which week does the average velocity forecast the end?",
+            "es": "El equipo tiene 55 puntos y terminó 5, 7 y 6 en las tres primeras semanas. ¿En qué semana pronostica el final la velocidad media?"
+          },
+          "options": {
+            "en": [
+              "Week 9",
+              "Week 7",
+              "Week 10",
+              "Week 12"
+            ],
+            "es": [
+              "Semana 9",
+              "Semana 7",
+              "Semana 10",
+              "Semana 12"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "18 points are done, 37 remain and the velocity is 6. 37 / 6 = 6.2, rounded up to 7 more weeks: 3 + 7 = 10.",
+            "es": "Hay 18 puntos hechos, quedan 37 y la velocidad es 6. 37 / 6 = 6,2, que se redondea a 7 semanas más: 3 + 7 = 10."
+          }
+        },
+        {
+          "question": {
+            "en": "A pull request changes 1,200 lines and its author has merged it alone 'to save time'. Which convention was broken first?",
+            "es": "Un pull request cambia 1.200 líneas y su autor lo fusionó solo «para ahorrar tiempo». ¿Qué convención se rompió primero?"
+          },
+          "options": {
+            "en": [
+              "Small changes reviewed by someone other than the author",
+              "Commit messages must be in English",
+              "Only the team lead may write code",
+              "Every branch needs its own milestone"
+            ],
+            "es": [
+              "Cambios pequeños revisados por alguien que no sea el autor",
+              "Los mensajes de commit deben estar en inglés",
+              "Solo quien lidera el equipo puede escribir código",
+              "Cada rama necesita su propio hito"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Nobody can review 1,200 lines well, and nobody was asked to. Small PRs with one approval protect the main branch and spread knowledge.",
+            "es": "Nadie puede revisar bien 1.200 líneas, y a nadie se lo pidieron. Los PR pequeños con una aprobación protegen la rama principal y reparten el conocimiento."
+          }
         }
       ]
     },
@@ -170172,12 +170271,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the weights in the decision-matrix example to those of a 20-person team expecting 500 requests per second, and rewrite the ADR for the new winner.",
           "Core: add migration v5 to the schema example that creates a session table with a foreign key to student and a CHECK on its times; prove that rerunning all migrations is a no-op.",
           "Core: add a POST route for sessions to the API example that returns 201 with a Location field, 422 with the field name on bad input, and update the generated API summary.",
+          "Core: write a one-page ADR for a decision your own project already made without discussing it (language, database or framework). Include two rejected options and one consequence you do not like.",
           "Stretch: extend the scheduler to require at least m of k members (not all), and measure how the step count grows with k compared with the minute grid."
         ],
         "es": [
           "Calentamiento: cambia los pesos del ejemplo de la matriz de decisión a los de un equipo de 20 personas que espera 500 peticiones por segundo, y reescribe el ADR para la nueva ganadora.",
           "Núcleo: agrega al ejemplo del esquema una migración v5 que cree una tabla de sesiones con clave foránea a student y un CHECK sobre sus horas; demuestra que volver a correr todas las migraciones no hace nada.",
           "Núcleo: agrega al ejemplo de la API una ruta POST para sesiones que devuelva 201 con un campo Location, 422 con el nombre del campo cuando la entrada es inválida, y actualiza el resumen de la API generado.",
+          "Núcleo: escribe un ADR de una página sobre una decisión que tu propio proyecto ya tomó sin discutirla (lenguaje, base de datos o framework). Incluye dos opciones descartadas y una consecuencia que no te guste.",
           "Reto: extiende el planificador para que exija al menos m de k integrantes (no todos) y mide cómo crece la cantidad de pasos con k en comparación con la cuadrícula de minutos."
         ]
       },
@@ -170489,6 +170590,81 @@ window.COURSE_CURRICULUM = {
             "en": "Data Modelling and Schema Migrations: Data modelling identifies entities (with identity, like Student), value objects (like a time Slot) and their relationships, then maps them to tables with keys and constraints. A migration is a numbered, ordered change to the schema (and sometimes the data) applied in a transaction, with the current version recorded so each environment can be upgraded safely and repeatably. The other choices describe Architecture and Decision Records, API Design for the Project, Core Algorithms and Complexity.",
             "es": "Modelado de datos y migraciones de esquema: El modelado de datos identifica entidades (con identidad, como Student), objetos de valor (como un horario Slot) y sus relaciones, y luego las lleva a tablas con claves y restricciones. Una migración es un cambio numerado y ordenado del esquema (y a veces de los datos) aplicado en una transacción, con la versión actual registrada para que cada entorno se pueda actualizar de forma segura y repetible. Las otras opciones describen Arquitectura y registros de decisiones, Diseño de la API del proyecto, Algoritmos centrales y complejidad."
           }
+        },
+        {
+          "question": {
+            "en": "ADR-003 chose SQLite. In week 9 the team moves to PostgreSQL. What happens to ADR-003?",
+            "es": "El ADR-003 eligió SQLite. En la semana 9 el equipo pasa a PostgreSQL. ¿Qué pasa con el ADR-003?"
+          },
+          "options": {
+            "en": [
+              "It is deleted, because it is no longer true",
+              "It stays, marked as superseded by a new ADR that explains the change",
+              "It is edited so that it says PostgreSQL was chosen in week 2",
+              "Nothing: ADRs are only for the first week"
+            ],
+            "es": [
+              "Se borra, porque ya no es cierto",
+              "Se conserva, marcado como reemplazado por un ADR nuevo que explica el cambio",
+              "Se edita para que diga que se eligió PostgreSQL en la semana 2",
+              "Nada: los ADR son solo para la primera semana"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ADRs are a history of decisions. The old context explains why SQLite made sense, and the new record explains what changed.",
+            "es": "Los ADR son una historia de decisiones. El contexto anterior explica por qué SQLite tenía sentido, y el registro nuevo explica qué cambió."
+          }
+        },
+        {
+          "question": {
+            "en": "While a client pages through sessions with ?page=2, someone deletes an item from page 1. What can go wrong that a cursor avoids?",
+            "es": "Mientras un cliente recorre las sesiones con ?page=2, alguien borra un elemento de la página 1. ¿Qué puede fallar que un cursor evita?"
+          },
+          "options": {
+            "en": [
+              "The total number of pages grows",
+              "The server returns every item twice",
+              "One item shifts to page 1 and the client never sees it",
+              "The client is logged out"
+            ],
+            "es": [
+              "Aumenta la cantidad total de páginas",
+              "El servidor devuelve dos veces cada elemento",
+              "Un elemento se corre a la página 1 y el cliente nunca lo ve",
+              "Se cierra la sesión del cliente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Offsets count from the start, so a deletion moves everything after it. A cursor says 'after this item' and is not affected.",
+            "es": "Los desplazamientos cuentan desde el inicio, así que un borrado mueve todo lo que sigue. Un cursor dice «después de este elemento» y no se ve afectado."
+          }
+        },
+        {
+          "question": {
+            "en": "Two members are free 9:00-10:30 and 10:00-12:00, and the meeting needs 45 minutes. What should the scheduler return?",
+            "es": "Dos integrantes están libres 9:00-10:30 y 10:00-12:00, y la reunión necesita 45 minutos. ¿Qué debería devolver el planificador?"
+          },
+          "options": {
+            "en": [
+              "Nothing: they share only 30 minutes",
+              "10:00-10:30",
+              "9:00-12:00",
+              "10:00-10:45"
+            ],
+            "es": [
+              "Nada: solo comparten 30 minutos",
+              "10:00-10:30",
+              "9:00-12:00",
+              "10:00-10:45"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The intersection is max of the starts to min of the ends, 10:00-10:30. That is shorter than 45 minutes and is filtered out.",
+            "es": "La intersección va del máximo de los inicios al mínimo de los finales, 10:00-10:30. Es más corta que 45 minutos y se descarta."
+          }
         }
       ]
     },
@@ -170564,12 +170740,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add a fifth feature to the slicing example and change WORK_PER_SPRINT to 3; compare when the first usable feature appears in each strategy.",
           "Core: add a test for the uncovered 'too early' branch in the coverage example and a test for AC2.4 ('a member with no slots means no common time'), then rerun until both reports are clean.",
           "Core: in the robustness example, add a 'remove_slot' operation that is idempotent and atomic, and prove with a restore that the backup taken before it is still valid.",
+          "Core: choose the riskiest feature of your own project, write its acceptance criteria as a list, and build the traceability table that shows which test covers each one.",
           "Stretch: add a 'T' (tampering) fix to the security example: store an owner on each slot and make every update check it, with a test that ben cannot edit ana's week."
         ],
         "es": [
           "Calentamiento: agrega una quinta funcionalidad al ejemplo de rebanadas y cambia WORK_PER_SPRINT a 3; compara cuándo aparece la primera funcionalidad usable en cada estrategia.",
           "Núcleo: agrega una prueba para la rama sin cubrir «too early» en el ejemplo de cobertura y una prueba para AC2.4 («un integrante sin horarios significa que no hay tiempo en común»), y vuelve a correr hasta que ambos informes queden limpios.",
           "Núcleo: en el ejemplo de robustez, agrega una operación «remove_slot» que sea idempotente y atómica, y demuestra con una restauración que el respaldo tomado antes sigue siendo válido.",
+          "Núcleo: elige la funcionalidad más riesgosa de tu propio proyecto, escribe sus criterios de aceptación como lista y arma la tabla de trazabilidad que muestra qué prueba cubre cada uno.",
           "Reto: agrega una corrección para la «T» (tampering) en el ejemplo de seguridad: guarda un dueño en cada horario y haz que cada actualización lo verifique, con una prueba de que ben no puede editar la semana de ana."
         ]
       },
@@ -170881,6 +171059,81 @@ window.COURSE_CURRICULUM = {
             "en": "Testing Strategy at Project Scale: A plan for which tests to write and why: many fast unit tests, fewer integration tests across modules and the database, and a few end-to-end tests through the API, all deterministic. Line coverage measures which code ran during the tests; requirement traceability maps each acceptance criterion to at least one test. The other choices describe Iterative Development and MVP, Robust Data and Error Handling, Performance and Scalability Checks.",
             "es": "Estrategia de pruebas a escala de proyecto: Un plan de qué pruebas escribir y por qué: muchas pruebas unitarias rápidas, menos pruebas de integración entre módulos y con la base de datos, y unas pocas pruebas de punta a punta a través de la API, todas deterministas. La cobertura de líneas mide qué código se ejecutó durante las pruebas; la trazabilidad de requisitos vincula cada criterio de aceptación con al menos una prueba. Las otras opciones describen Desarrollo iterativo y MVP, Datos robustos y manejo de errores, Controles de rendimiento y escalabilidad."
           }
+        },
+        {
+          "question": {
+            "en": "A script writes slots.json directly and the laptop loses power halfway. Which habit would have saved the old data?",
+            "es": "Un script escribe slots.json directamente y el portátil se queda sin batería a la mitad. ¿Qué hábito habría salvado los datos anteriores?"
+          },
+          "options": {
+            "en": [
+              "Write the file twice in a row",
+              "Write to a temporary file, then replace the original in one step",
+              "Open the file in append mode",
+              "Print the data before writing it"
+            ],
+            "es": [
+              "Escribir el archivo dos veces seguidas",
+              "Escribir en un archivo temporal y luego reemplazar el original en un solo paso",
+              "Abrir el archivo en modo append",
+              "Imprimir los datos antes de escribirlos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Replacing a file (`os.replace`) is atomic: readers see the old version or the new one, never half of it.",
+            "es": "Reemplazar un archivo (`os.replace`) es atómico: quien lee ve la versión vieja o la nueva, nunca la mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "A nightly backup has run for eight weeks without errors. When do you know that it works?",
+            "es": "Una copia de seguridad nocturna lleva ocho semanas sin errores. ¿Cuándo sabes que funciona?"
+          },
+          "options": {
+            "en": [
+              "When the file has a reasonable size",
+              "When the log says 'backup complete'",
+              "After restoring it somewhere else and checking the data",
+              "When it has run for a whole semester"
+            ],
+            "es": [
+              "Cuando el archivo tiene un tamaño razonable",
+              "Cuando el registro dice «backup complete»",
+              "Después de restaurarla en otro lugar y comprobar los datos",
+              "Cuando ha corrido todo un semestre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only a restore proves that the copy is complete and readable. Do one before the pilot starts.",
+            "es": "Solo una restauración demuestra que la copia está completa y se puede leer. Haz una antes de que empiece el piloto."
+          }
+        },
+        {
+          "question": {
+            "en": "Ben changes the URL from /students/7/week to /students/8/week and sees Ana's schedule. Which STRIDE category is this, and what is missing?",
+            "es": "Ben cambia la URL de /students/7/week a /students/8/week y ve el horario de Ana. ¿Qué categoría de STRIDE es y qué falta?"
+          },
+          "options": {
+            "en": [
+              "Information disclosure: the server never checks who owns the resource",
+              "Denial of service: a rate limit is missing",
+              "Repudiation: a log is missing",
+              "Spoofing: Ben needs a longer password"
+            ],
+            "es": [
+              "Divulgación de información: el servidor nunca comprueba de quién es el recurso",
+              "Denegación de servicio: falta un límite de peticiones",
+              "Repudio: falta un registro",
+              "Suplantación: Ben necesita una contraseña más larga"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Ben is logged in correctly, so authentication is fine. Authorization has to compare the owner on every request.",
+            "es": "Ben inició sesión correctamente, así que la autenticación está bien. La autorización debe comparar al propietario en cada petición."
+          }
         }
       ]
     },
@@ -170891,8 +171144,8 @@ window.COURSE_CURRICULUM = {
         "dk-deploying"
       ],
       "whyItMatters": {
-        "en": "A capstone is judged on what other people can see: a running system, documentation someone else can follow, a twelve-minute presentation and the answers you give afterwards. Many strong projects lose marks in the last two weeks because the deploy breaks on demo day, the README stops at 'run main.py', the live demo depends on conference wifi, or the team cannot explain whether the project succeeded. Docker & Deployment taught you containers, pipelines and health checks; this module applies them to releasing and operating your own project, and then goes beyond the code. You will watch StudyBuddy v1.0 go through a pipeline, write structured logs, miss its SLO because of a slow dependency and roll back, which is exactly the kind of story a jury remembers. You will generate API docs from the code so they cannot drift, plan a talk that fits its slot, rehearse a demo with fallbacks, run a retrospective that measures the results against the proposal from module 1, and turn the whole project into resume bullets, a public repository and a two-minute interview story. This is the last module of the degree, so it ends with what comes next.",
-        "es": "Un proyecto final se juzga por lo que otras personas pueden ver: un sistema funcionando, documentación que otra persona puede seguir, una presentación de doce minutos y las respuestas que das después. Muchos proyectos sólidos pierden puntos en las últimas dos semanas porque el despliegue se rompe el día de la demo, el README se queda en «corre main.py», la demo en vivo depende del wifi del auditorio o el equipo no sabe explicar si el proyecto tuvo éxito. Docker y despliegue te enseñó contenedores, pipelines y chequeos de salud; este módulo los aplica a liberar y operar tu propio proyecto y luego va más allá del código. Verás a StudyBuddy v1.0 pasar por un pipeline, escribir logs estructurados, incumplir su SLO por una dependencia lenta y revertirse, justo el tipo de historia que un jurado recuerda. Vas a generar la documentación de la API desde el código para que no pueda desfasarse, planificar una charla que quepa en su tiempo, ensayar una demo con planes de respaldo, hacer una retrospectiva que mide los resultados frente a la propuesta del módulo 1 y convertir todo el proyecto en viñetas de currículum, un repositorio público y una historia de dos minutos para entrevistas. Este es el último módulo de la carrera, así que termina con lo que viene después."
+        "en": "A capstone is judged on what other people can see: a running system, documentation someone else can follow, a twelve-minute presentation and the answers you give afterwards. Many strong projects lose marks in the last two weeks because the deploy breaks on demo day, the README stops at 'run main.py', the live demo depends on conference wifi, or the team cannot explain whether the project succeeded. Docker & Deployment taught you containers, pipelines and health checks; this module applies them to releasing and operating your own project, and then goes beyond the code. You will watch StudyBuddy v1.0 go through a pipeline, write structured logs, miss its SLO because of a slow dependency and roll back, which is exactly the kind of story a jury remembers. You will generate API docs from the code so they cannot drift, plan a talk that fits its slot, rehearse a demo with fallbacks, run a retrospective that measures the results against the proposal from module 1, and turn the whole project into resume bullets, a public repository and a two-minute interview story. It closes the first lap of the course; the next four modules go back over the same project in more depth.",
+        "es": "Un proyecto final se juzga por lo que otras personas pueden ver: un sistema funcionando, documentación que otra persona puede seguir, una presentación de doce minutos y las respuestas que das después. Muchos proyectos sólidos pierden puntos en las últimas dos semanas porque el despliegue se rompe el día de la demo, el README se queda en «corre main.py», la demo en vivo depende del wifi del auditorio o el equipo no sabe explicar si el proyecto tuvo éxito. Docker y despliegue te enseñó contenedores, pipelines y chequeos de salud; este módulo los aplica a liberar y operar tu propio proyecto y luego va más allá del código. Verás a StudyBuddy v1.0 pasar por un pipeline, escribir logs estructurados, incumplir su SLO por una dependencia lenta y revertirse, justo el tipo de historia que un jurado recuerda. Vas a generar la documentación de la API desde el código para que no pueda desfasarse, planificar una charla que quepa en su tiempo, ensayar una demo con planes de respaldo, hacer una retrospectiva que mide los resultados frente a la propuesta del módulo 1 y convertir todo el proyecto en viñetas de currículum, un repositorio público y una historia de dos minutos para entrevistas. Con él se cierra la primera vuelta del curso; los cuatro módulos siguientes recorren el mismo proyecto con más profundidad."
       },
       "objectives": {
         "en": [
@@ -170957,12 +171210,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: change the SLO in the main example to 5xx <= 3% and p95 <= 150 ms. Which condition now fails, and what would you do about it?",
           "Core: add a docstring to the partners handler in the documentation example and a 'Configuration' and 'License' section to the README until the drift and README checks are clean.",
           "Core: write the outline of your own capstone talk as data, make it fit 10 minutes, and add a recorded fallback for every live demo step.",
+          "Core: give your README to someone who has never seen the project and watch in silence while they try to run it. Write down every place where they stop, and fix those lines.",
           "Stretch: rewrite three bullets about your own projects until the bullet checker reports none as weak, and record yourself telling one STAR story in under two minutes."
         ],
         "es": [
           "Calentamiento: cambia el SLO del ejemplo principal a 5xx <= 3% y p95 <= 150 ms. ¿Qué condición falla ahora y qué harías al respecto?",
           "Núcleo: agrega un docstring al manejador de compañeros en el ejemplo de documentación y las secciones «Configuration» y «License» al README hasta que los controles de desfase y del README queden limpios.",
           "Núcleo: escribe como datos el esquema de la charla de tu propio proyecto final, haz que quepa en 10 minutos y agrega un respaldo grabado para cada paso de la demo en vivo.",
+          "Núcleo: da tu README a alguien que nunca haya visto el proyecto y observa en silencio mientras intenta ejecutarlo. Anota cada lugar donde se detiene y corrige esas líneas.",
           "Reto: reescribe tres viñetas sobre tus propios proyectos hasta que el revisor no marque ninguna como débil, y grábate contando una historia STAR en menos de dos minutos."
         ]
       },
@@ -171273,6 +171528,1700 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Documentation: The written material that lets others use, run and change the project: a README (what it is, quick start, tests, configuration, architecture, license), architecture decision records, an API reference ideally generated from the code, and a runbook that tells an operator how to detect, check and fix known problems. The other choices describe Deployment and Operations, Demos and Technical Presentations, Retrospectives and Measuring Success.",
             "es": "Documentación: El material escrito que permite a otras personas usar, ejecutar y cambiar el proyecto: un README (qué es, inicio rápido, pruebas, configuración, arquitectura, licencia), registros de decisiones de arquitectura, una referencia de la API idealmente generada desde el código y un runbook que le dice a quien opera cómo detectar, verificar y resolver los problemas conocidos. Las otras opciones describen Despliegue y operación, Demos y presentaciones técnicas, Retrospectivas y medición del éxito."
+          }
+        },
+        {
+          "question": {
+            "en": "Production fails at startup with 'SECRET_KEY missing', although staging works. What is the healthiest reading?",
+            "es": "Producción falla al arrancar con «SECRET_KEY missing», aunque staging funciona. ¿Cuál es la lectura más sana?"
+          },
+          "options": {
+            "en": [
+              "The validation should be removed, because it blocks the deploy",
+              "Config validation did its job: it stopped a broken release before any user met it",
+              "The key should be written into the code",
+              "Staging and production should share one secret"
+            ],
+            "es": [
+              "Hay que quitar la validación, porque bloquea el despliegue",
+              "La validación de la configuración hizo su trabajo: detuvo una versión rota antes de que la viera un usuario",
+              "Hay que escribir la clave en el código",
+              "Staging y producción deberían compartir un secreto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Failing fast at startup is much cheaper than failing at the first login. Set the variable in that environment and deploy again.",
+            "es": "Fallar pronto al arrancar es mucho más barato que fallar en el primer inicio de sesión. Define la variable en ese entorno y vuelve a desplegar."
+          }
+        },
+        {
+          "question": {
+            "en": "The SLO allows 1,175 failed requests in four weeks, and 1,000 have failed after two. What does the error budget suggest?",
+            "es": "El SLO permite 1.175 peticiones fallidas en cuatro semanas, y a las dos ya fallaron 1.000. ¿Qué sugiere el presupuesto de errores?"
+          },
+          "options": {
+            "en": [
+              "Continue as normal, because the budget is not used up",
+              "Raise the SLO so that the budget grows",
+              "Pause risky features and work on reliability until the trend changes",
+              "Stop counting errors until next month"
+            ],
+            "es": [
+              "Seguir como siempre, porque el presupuesto no se agotó",
+              "Subir el SLO para que crezca el presupuesto",
+              "Pausar las funcionalidades riesgosas y trabajar en la fiabilidad hasta que cambie la tendencia",
+              "Dejar de contar errores hasta el mes próximo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "85% of the budget is gone in half of the time. Waiting until it is empty means missing the objective. A stricter SLO would shrink the budget, not grow it.",
+            "es": "Se gastó el 85% del presupuesto en la mitad del tiempo. Esperar a que se agote es incumplir el objetivo. Un SLO más estricto reduciría el presupuesto, no lo aumentaría."
+          }
+        },
+        {
+          "question": {
+            "en": "Which runbook entry helps a teammate at 2 a.m.?",
+            "es": "¿Qué entrada del runbook ayuda a alguien del equipo a las 2 de la mañana?"
+          },
+          "options": {
+            "en": [
+              "'Alert: 503 on /partners. Check: partner service status page. Fix: turn off flag partners_v2, confirm errors stop.'",
+              "'The partner service can sometimes be unreliable.'",
+              "'If something breaks, call Ana.'",
+              "'See the architecture chapter of the report.'"
+            ],
+            "es": [
+              "«Alerta: 503 en /partners. Revisar: página de estado del servicio. Solución: apagar el flag partners_v2 y confirmar que cesan los errores.»",
+              "«El servicio de compañeros a veces no es confiable.»",
+              "«Si algo se rompe, llama a Ana.»",
+              "«Ver el capítulo de arquitectura del informe.»"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It says how the problem shows, what to check, what to do and how to know that it worked.",
+            "es": "Dice cómo se ve el problema, qué revisar, qué hacer y cómo saber que funcionó."
+          }
+        }
+      ]
+    },
+    "cap-research-proposal": {
+      "minutes": 115,
+      "prerequisites": [
+        "cap-planning",
+        "cap-shipping"
+      ],
+      "whyItMatters": {
+        "en": "The first four modules took StudyBuddy from an idea to a release in one lap. The next four go round the same track again, slowly, and stop where real capstones are won or lost. This one is about the first three weeks. In that time a team decides which problem to solve, finds out what already exists, writes a proposal other people must approve, and learns to work with an advisor or a client. None of it is code, and all of it is hard to change later: a pilot that needs ethics approval, a success metric nobody can measure or a problem that only the team cares about will still be there in week 10. You will practise the habits that protect you. You will separate facts from compliments in interview notes, run a small review that someone else could repeat, compute which tasks cannot slip, find the assumption that could sink the project and test it cheaply, and turn advisor meetings into decisions. Everything is modelled with small programs so that you can replace StudyBuddy's data with your own and reuse them for your proposal.",
+        "es": "Los primeros cuatro módulos llevaron a StudyBuddy de una idea a una versión publicada en una vuelta. Los cuatro siguientes recorren la misma pista otra vez, despacio, y se detienen donde los proyectos reales se ganan o se pierden. Este trata de las primeras tres semanas. En ese tiempo un equipo decide qué problema resolver, averigua qué existe ya, escribe una propuesta que otras personas deben aprobar y aprende a trabajar con un asesor o un cliente. Nada de eso es código y todo es difícil de cambiar después: un piloto que necesita aprobación ética, una métrica de éxito que nadie puede medir o un problema que solo le importa al equipo seguirán ahí en la semana 10. Vas a practicar los hábitos que te protegen. Separarás hechos de cumplidos en notas de entrevista, harás una pequeña revisión que otra persona podría repetir, calcularás qué tareas no se pueden atrasar, encontrarás el supuesto que podría hundir el proyecto y lo probarás barato, y convertirás las reuniones con el asesor en decisiones. Todo está modelado con programas pequeños para que cambies los datos de StudyBuddy por los tuyos y los uses en tu propuesta."
+      },
+      "objectives": {
+        "en": [
+          "Run interviews that collect past behaviour, count evidence per person and rank problems by importance and satisfaction.",
+          "Carry out and document a small literature and prior-art review, and state your contribution as a gap in a comparison table.",
+          "Write a proposal that answers the Heilmeier questions and back its timeline with a critical path.",
+          "Rank assumptions, plan a cheap test for the riskiest one, run a pre-mortem and agree on success thresholds in advance.",
+          "Prepare advisor or client meetings, triage feedback, and report status honestly."
+        ],
+        "es": [
+          "Hacer entrevistas que recojan comportamiento pasado, contar la evidencia por persona y ordenar problemas por importancia y satisfacción.",
+          "Realizar y documentar una pequeña revisión de literatura y de soluciones existentes, y expresar tu contribución como un hueco en una tabla comparativa.",
+          "Escribir una propuesta que responda las preguntas de Heilmeier y respaldar su cronograma con una ruta crítica.",
+          "Ordenar supuestos, planear una prueba barata para el más riesgoso, hacer un pre-mortem y acordar umbrales de éxito de antemano.",
+          "Preparar reuniones con el asesor o el cliente, clasificar comentarios e informar el estado con honestidad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The planning vocabulary from Choosing and Planning a Project: MoSCoW, PERT, risk register",
+          "Dictionaries, sets, sorting with a key and f-strings in Python"
+        ],
+        "es": [
+          "El vocabulario de Elegir y planificar un proyecto: MoSCoW, PERT, registro de riesgos",
+          "Diccionarios, conjuntos, ordenar con una clave y f-strings en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Count people who already had the problem, not people who like your idea. Ask about the last time, not about the future.",
+          "A review is credible when someone else can repeat it: save queries, dates, criteria and counts, and group sources by question.",
+          "The critical path decides the end date. Protect tasks with zero slack and let the others move.",
+          "Test the assumption that is most important and least proven, with the cheapest test that could prove you wrong.",
+          "An advisor meeting should produce decisions. Send the agenda before and the decisions after, and report trouble early."
+        ],
+        "es": [
+          "Cuenta a las personas que ya tuvieron el problema, no a las que les gusta tu idea. Pregunta por la última vez, no por el futuro.",
+          "Una revisión es creíble cuando otra persona puede repetirla: guarda consultas, fechas, criterios y conteos, y agrupa las fuentes por pregunta.",
+          "La ruta crítica decide la fecha final. Protege las tareas con holgura cero y deja que las demás se muevan.",
+          "Prueba el supuesto más importante y menos demostrado, con la prueba más barata que podría darte la contraria.",
+          "Una reunión con el asesor debe producir decisiones. Envía la agenda antes y las decisiones después, y avisa pronto de los problemas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Pitching your solution in the interview and counting polite answers as demand.",
+          "Writing 'there is nothing like it' after a single web search, or citing papers you have not opened.",
+          "Leaving ethics approval, client data or hardware orders until the week you need them.",
+          "Setting success thresholds after seeing the results."
+        ],
+        "es": [
+          "Vender tu solución en la entrevista y contar respuestas amables como demanda.",
+          "Escribir «no existe nada igual» tras una sola búsqueda web, o citar artículos que no has abierto.",
+          "Dejar la aprobación ética, los datos del cliente o los pedidos de hardware para la semana en que los necesitas.",
+          "Fijar los umbrales de éxito después de ver los resultados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change P4's note in the first example to past behaviour and severity 5. Which numbers change, and does the chosen problem change?",
+          "Core: interview three people about the problem of your own project, enter the notes as data, and check how many describe something that really happened.",
+          "Core: log three searches for your project in the prior-art example, write your own screening rules and fill in a comparison table with at least four existing approaches.",
+          "Core: replace the tasks in the proposal example with yours, find the critical path, and shorten the end date by one week without cutting a feature.",
+          "Stretch: write one page that answers the Heilmeier questions for your project, give it to someone outside the course, and ask that person to tell you what you are building."
+        ],
+        "es": [
+          "Calentamiento: cambia la nota de P4 del primer ejemplo a comportamiento pasado con gravedad 5. ¿Qué números cambian? ¿Cambia el problema elegido?",
+          "Núcleo: entrevista a tres personas sobre el problema de tu propio proyecto, escribe las notas como datos y revisa cuántas describen algo que ocurrió de verdad.",
+          "Núcleo: registra tres búsquedas de tu proyecto en el ejemplo de revisión, escribe tus propias reglas de selección y llena una tabla comparativa con al menos cuatro enfoques existentes.",
+          "Núcleo: reemplaza las tareas del ejemplo de la propuesta por las tuyas, encuentra la ruta crítica y adelanta una semana la fecha final sin quitar ninguna funcionalidad.",
+          "Reto: escribe una página que responda las preguntas de Heilmeier para tu proyecto, dásela a alguien ajeno al curso y pídele que te explique qué estás construyendo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Nine of ten students you interviewed said they 'would definitely use' your app. Why is that weak evidence, and what would you ask instead?",
+          "A committee member names a product that does most of what you propose. How do you answer, and what should your proposal have contained?",
+          "The matching task (1 week of slack) and the scheduler (0 slack) are both running one week late. What happens to the end date in each case?",
+          "Your client emails a 'tiny' extra feature in week 6. What do you do before writing any code?"
+        ],
+        "es": [
+          "Nueve de los diez estudiantes que entrevistaste dijeron que «seguro usarían» tu app. ¿Por qué es evidencia débil y qué preguntarías en su lugar?",
+          "Un miembro del jurado menciona un producto que hace casi todo lo que propones. ¿Cómo respondes y qué debería haber incluido tu propuesta?",
+          "La tarea de emparejamiento (1 semana de holgura) y el planificador (holgura 0) van una semana atrasados. ¿Qué pasa con la fecha final en cada caso?",
+          "Tu cliente pide por correo una funcionalidad extra «chiquita» en la semana 6. ¿Qué haces antes de escribir código?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Finding a Problem Worth Solving",
+            "es": "Encontrar un problema que valga la pena"
+          },
+          "definition": {
+            "en": "Choosing a problem from evidence that specific people already have it: stories of past behaviour, the workarounds they use today and what those cost, counted per person. Compliments and promises about the future are recorded but not counted.",
+            "es": "Elegir un problema a partir de evidencia de que personas concretas ya lo tienen: relatos de comportamiento pasado, las soluciones improvisadas que usan hoy y lo que les cuestan, contados por persona. Los cumplidos y las promesas sobre el futuro se anotan pero no se cuentan."
+          }
+        },
+        {
+          "term": {
+            "en": "Prior Art and Literature Review",
+            "es": "Soluciones existentes y revisión de literatura"
+          },
+          "definition": {
+            "en": "A documented search for what is already known and built. It records sources, queries, dates, inclusion and exclusion criteria and the number of items at each step, then groups the findings by question and ends in a comparison table that shows the gap your project fills.",
+            "es": "Una búsqueda documentada de lo que ya se sabe y ya se construyó. Registra fuentes, consultas, fechas, criterios de inclusión y exclusión y la cantidad de elementos en cada paso; luego agrupa los hallazgos por pregunta y termina en una tabla comparativa que muestra el hueco que llena tu proyecto."
+          }
+        },
+        {
+          "term": {
+            "en": "Writing a Convincing Proposal",
+            "es": "Escribir una propuesta convincente"
+          },
+          "definition": {
+            "en": "Writing the document that lets others decide whether the project should go ahead: the aim in plain words, today's practice and its limits, what is new, who cares, risks, cost, time, and how success will be checked. Its timeline is supported by the critical path, the chain of dependent tasks with no slack.",
+            "es": "Escribir el documento que permite a otros decidir si el proyecto debe seguir adelante: el objetivo en palabras sencillas, la práctica actual y sus límites, qué hay de nuevo, a quién le importa, riesgos, costo, tiempo y cómo se comprobará el éxito. Su cronograma se apoya en la ruta crítica, la cadena de tareas dependientes sin holgura."
+          }
+        },
+        {
+          "term": {
+            "en": "Assumptions and Success Criteria",
+            "es": "Supuestos y criterios de éxito"
+          },
+          "definition": {
+            "en": "Assumptions are statements that must be true for the project to work; the ones that are important and unproven are tested first and cheaply. Success criteria are measurable thresholds (minimum, target, stretch) and a pivot rule, agreed before any result is known.",
+            "es": "Los supuestos son afirmaciones que deben ser verdaderas para que el proyecto funcione; los importantes y no demostrados se prueban primero y de forma barata. Los criterios de éxito son umbrales medibles (mínimo, meta, sobresaliente) y una regla para cambiar de rumbo, acordados antes de conocer ningún resultado."
+          }
+        },
+        {
+          "term": {
+            "en": "Working with an Advisor or Client",
+            "es": "Trabajar con un asesor o cliente"
+          },
+          "definition": {
+            "en": "Managing the relationship with the person who guides or commissions the project: a fixed rhythm, an agenda with decisions first, a log of decisions and owned action items, feedback sorted by urgency, written confirmation of scope changes and early, honest status reports.",
+            "es": "Gestionar la relación con la persona que guía o encarga el proyecto: un ritmo fijo, una agenda con las decisiones primero, un registro de decisiones y de tareas con responsable, comentarios ordenados por urgencia, confirmación por escrito de los cambios de alcance e informes de estado tempranos y honestos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Grey Literature",
+            "es": "Literatura gris"
+          },
+          "definition": {
+            "en": "Useful sources that did not go through academic publishing: theses, technical reports, company engineering blogs, standards, documentation. They often describe practice better than papers do, but nobody reviewed them, so check who wrote them, why and when, and label them as such.",
+            "es": "Fuentes útiles que no pasaron por la publicación académica: tesis, informes técnicos, blogs de ingeniería de empresas, estándares, documentación. A menudo describen la práctica mejor que los artículos, pero nadie las revisó, así que comprueba quién las escribió, por qué y cuándo, y señálalas como tales."
+          }
+        },
+        {
+          "term": {
+            "en": "Opportunity Score",
+            "es": "Puntuación de oportunidad"
+          },
+          "definition": {
+            "en": "A way to rank user needs from two survey answers on a 0-10 scale: importance + max(importance - satisfaction, 0). Needs that matter a lot and are badly served today score highest. It is useful for ordering ideas, not as a precise measurement.",
+            "es": "Una forma de ordenar necesidades de los usuarios con dos respuestas de encuesta en una escala de 0 a 10: importancia + max(importancia - satisfacción, 0). Las necesidades que importan mucho y hoy están mal atendidas puntúan más alto. Sirve para ordenar ideas, no como una medición precisa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Heilmeier Catechism (DARPA)",
+            "es": "El catecismo de Heilmeier (DARPA)"
+          },
+          "url": "https://www.darpa.mil/about/heilmeier-catechism"
+        },
+        {
+          "label": {
+            "en": "Literature Reviews (UNC Writing Center)",
+            "es": "Revisiones de literatura (Centro de Escritura de la UNC)"
+          },
+          "url": "https://writingcenter.unc.edu/tips-and-tools/literature-reviews/"
+        },
+        {
+          "label": {
+            "en": "PRISMA 2020 flow diagram",
+            "es": "Diagrama de flujo PRISMA 2020"
+          },
+          "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram"
+        },
+        {
+          "label": {
+            "en": "Performing a Project Premortem (Harvard Business Review)",
+            "es": "Cómo hacer un pre-mortem de proyecto (Harvard Business Review)"
+          },
+          "url": "https://hbr.org/2007/09/performing-a-project-premortem"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which interview note is the strongest evidence that a problem is real?",
+            "es": "¿Qué nota de entrevista es la evidencia más fuerte de que un problema es real?"
+          },
+          "options": {
+            "en": [
+              "'Last week I walked to three buildings before I found a free room.'",
+              "'Finding a room is always so annoying.'",
+              "'I would pay for an app that finds rooms.'",
+              "'My friends would love this idea.'"
+            ],
+            "es": [
+              "«La semana pasada fui a tres edificios antes de encontrar un aula libre.»",
+              "«Encontrar un aula siempre es un fastidio.»",
+              "«Pagaría por una app que encuentre aulas.»",
+              "«A mis amigos les encantaría esta idea.»"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It describes something the person did, with a cost. The others are an opinion, a promise about the future and a guess about someone else.",
+            "es": "Describe algo que la persona hizo, con un costo. Las otras son una opinión, una promesa sobre el futuro y una suposición sobre otras personas."
+          }
+        },
+        {
+          "question": {
+            "en": "Importance is 7.0 and satisfaction with today's solution is 8.0. What is the opportunity score?",
+            "es": "La importancia es 7,0 y la satisfacción con la solución actual es 8,0. ¿Cuál es la puntuación de oportunidad?"
+          },
+          "options": {
+            "en": [
+              "8.0",
+              "6.0",
+              "7.0",
+              "15.0"
+            ],
+            "es": [
+              "8,0",
+              "6,0",
+              "7,0",
+              "15,0"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The gap is negative, so `max(7 - 8, 0)` is 0 and the score is just the importance, 7.0. The need is already served well.",
+            "es": "La diferencia es negativa, así que `max(7 - 8, 0)` es 0 y la puntuación es solo la importancia, 7,0. La necesidad ya está bien atendida."
+          }
+        },
+        {
+          "question": {
+            "en": "A search finds 40 records. 12 are duplicates and 20 are excluded at screening. How many are included, and what else must the review report?",
+            "es": "Una búsqueda encuentra 40 registros. 12 son duplicados y 20 se excluyen en la selección. ¿Cuántos se incluyen y qué más debe informar la revisión?"
+          },
+          "options": {
+            "en": [
+              "8, but exclusions should stay out of the report",
+              "20, and the names of the databases only",
+              "28, and nothing else",
+              "8, and the reasons for the exclusions"
+            ],
+            "es": [
+              "8, pero las exclusiones no deben aparecer en el informe",
+              "20, y solo los nombres de las bases de datos",
+              "28, y nada más",
+              "8, y los motivos de las exclusiones"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "40 - 12 - 20 = 8. The counts and reasons are what let a reader judge whether you dropped something inconvenient.",
+            "es": "40 - 12 - 20 = 8. Los conteos y los motivos permiten que el lector juzgue si descartaste algo incómodo."
+          }
+        },
+        {
+          "question": {
+            "en": "Design (2 weeks) must finish before both the API (3 weeks) and the UI (1 week); testing (1 week) needs both. Which statement is right?",
+            "es": "El diseño (2 semanas) debe terminar antes de la API (3 semanas) y de la interfaz (1 semana); las pruebas (1 semana) necesitan ambas. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "The project takes 7 weeks and nothing has slack",
+              "The project takes 6 weeks and the UI has 2 weeks of slack",
+              "The project takes 6 weeks and the API has 2 weeks of slack",
+              "The project takes 4 weeks because the API and UI overlap"
+            ],
+            "es": [
+              "El proyecto tarda 7 semanas y nada tiene holgura",
+              "El proyecto tarda 6 semanas y la interfaz tiene 2 semanas de holgura",
+              "El proyecto tarda 6 semanas y la API tiene 2 semanas de holgura",
+              "El proyecto tarda 4 semanas porque la API y la interfaz se solapan"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The critical path is design, API, testing: 2 + 3 + 1 = 6. The UI needs 1 of the 3 weeks available, so it can slip by 2.",
+            "es": "La ruta crítica es diseño, API y pruebas: 2 + 3 + 1 = 6. La interfaz necesita 1 de las 3 semanas disponibles, así que puede atrasarse 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which assumption should you test first? (importance, evidence; both 1-5)",
+            "es": "¿Qué supuesto deberías probar primero? (importancia, evidencia; ambas de 1 a 5)"
+          },
+          "options": {
+            "en": [
+              "People prefer the blue theme (1, 1)",
+              "Users have a phone with a browser (5, 5)",
+              "The clinic will share anonymised data (5, 1)",
+              "Nurses check the dashboard daily (3, 2)"
+            ],
+            "es": [
+              "La gente prefiere el tema azul (1, 1)",
+              "Los usuarios tienen un teléfono con navegador (5, 5)",
+              "La clínica compartirá datos anonimizados (5, 1)",
+              "El personal de enfermería revisa el panel a diario (3, 2)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It is essential and unproven: 5 * (6 - 1) = 25. The theme is unproven too, but nothing depends on it.",
+            "es": "Es esencial y no está demostrado: 5 * (6 - 1) = 25. El tema tampoco está demostrado, pero nada depende de él."
+          }
+        },
+        {
+          "question": {
+            "en": "In week 11 attendance reaches 65%. The agreed levels were minimum 50%, target 70%. A teammate suggests changing the target to 60% in the report. What should you do?",
+            "es": "En la semana 11 la asistencia llega al 65%. Los niveles acordados eran mínimo 50% y meta 70%. Alguien del equipo sugiere cambiar la meta a 60% en el informe. ¿Qué deberías hacer?"
+          },
+          "options": {
+            "en": [
+              "Report 65% as above the minimum and below the target, and explain why",
+              "Change the target, because 60% is more realistic",
+              "Leave attendance out of the report",
+              "Report only the metrics that were met"
+            ],
+            "es": [
+              "Informar el 65% como superior al mínimo e inferior a la meta, y explicar por qué",
+              "Cambiar la meta, porque 60% es más realista",
+              "Omitir la asistencia en el informe",
+              "Informar solo las métricas cumplidas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Moving a threshold after seeing the data makes it meaningless. A missed target with an explanation is a legitimate result.",
+            "es": "Mover un umbral después de ver los datos lo vuelve inútil. Una meta incumplida con explicación es un resultado legítimo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a pre-mortem add that a normal 'what are the risks?' discussion often misses?",
+            "es": "¿Qué aporta un pre-mortem que suele faltar en una discusión normal de «cuáles son los riesgos»?"
+          },
+          "options": {
+            "en": [
+              "It lets the leader decide which risks are real",
+              "It replaces the risk register with exact probabilities",
+              "It is held after the project, when the facts are known",
+              "It assumes failure already happened, so people feel free to explain why"
+            ],
+            "es": [
+              "Permite que el líder decida qué riesgos son reales",
+              "Reemplaza el registro de riesgos con probabilidades exactas",
+              "Se hace después del proyecto, cuando se conocen los hechos",
+              "Supone que el fracaso ya ocurrió, así que la gente se siente libre de explicar por qué"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The imagined failure removes the social cost of sounding negative. The stories then feed the risk register and the assumption list.",
+            "es": "El fracaso imaginado elimina el costo social de sonar negativo. Las historias alimentan después el registro de riesgos y la lista de supuestos."
+          }
+        },
+        {
+          "question": {
+            "en": "Your advisor's email contains four comments. Which one do you act on before all others?",
+            "es": "El correo de tu asesor contiene cuatro comentarios. ¿Cuál atiendes antes que todos los demás?"
+          },
+          "options": {
+            "en": [
+              "'Figure 2 would look better in colour.'",
+              "'You need consent forms before anyone signs up on Monday.'",
+              "'Have you considered a second database?'",
+              "'The introduction could mention the survey earlier.'"
+            ],
+            "es": [
+              "«La figura 2 se vería mejor en color.»",
+              "«Necesitan formularios de consentimiento antes de que alguien se registre el lunes.»",
+              "«¿Han pensado en una segunda base de datos?»",
+              "«La introducción podría mencionar antes la encuesta.»"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It blocks dated work and concerns people's rights. The others are improvements or questions that can be planned.",
+            "es": "Bloquea trabajo con fecha y afecta los derechos de las personas. Los demás son mejoras o preguntas que se pueden planificar."
+          }
+        }
+      ]
+    },
+    "cap-teamwork-pm": {
+      "minutes": 110,
+      "prerequisites": [
+        "cap-research-proposal",
+        "se-teamwork"
+      ],
+      "whyItMatters": {
+        "en": "Ask graduates what went wrong in their capstone and few will name an algorithm. They will tell you about the teammate who vanished, the task that everyone thought someone else had, and the sprint that was '90% done' for a month. Software Engineering taught you Git, reviews and pipelines, and the first module of this course gave you roles, a risk register and a burn-down. Here you live with them for a semester. You will check whether responsibilities are really assigned, plan from the hours you have rather than the ones you wish for, and use a burn-up to tell a slow team from a growing scope. You will measure your own optimism and correct it. You will also meet the uncomfortable part: noticing early that somebody is falling behind, asking before judging, and knowing when to involve the instructor. The programs use StudyBuddy's three-person team, whose problems are deliberately ordinary. Numbers alone do not make a team work, but they let you start a conversation with facts instead of accusations, which is most of what a good project lead does.",
+        "es": "Pregunta a personas graduadas qué salió mal en su proyecto final y pocas mencionarán un algoritmo. Te hablarán del compañero que desapareció, de la tarea que todos creían que tenía otro y del sprint que estuvo «al 90%» durante un mes. Ingeniería de software te enseñó Git, revisiones y pipelines, y el primer módulo de este curso te dio roles, un registro de riesgos y un burn-down. Aquí convives con ellos durante un semestre. Comprobarás si las responsabilidades están asignadas de verdad, planificarás con las horas que tienes y no con las que quisieras, y usarás un burn-up para distinguir un equipo lento de un alcance que crece. Medirás tu propio optimismo y lo corregirás. También conocerás la parte incómoda: notar pronto que alguien se está quedando atrás, preguntar antes de juzgar y saber cuándo involucrar al profesor. Los programas usan al equipo de tres personas de StudyBuddy, cuyos problemas son comunes a propósito. Los números por sí solos no hacen funcionar a un equipo, pero permiten empezar una conversación con hechos y no con acusaciones, que es buena parte de lo que hace quien lidera bien un proyecto."
+      },
+      "objectives": {
+        "en": [
+          "Assign responsibility with a RACI matrix and write working agreements that can be checked.",
+          "Plan a sprint from capacity and read a burn-up chart to separate slow progress from scope growth.",
+          "Measure estimate bias and overconfidence, correct future estimates and run planning poker.",
+          "Notice uneven contribution early, respond in proportionate steps and use peer evaluation fairly.",
+          "Design a communication cadence with async standups, short meetings and a useful weekly digest."
+        ],
+        "es": [
+          "Asignar responsabilidades con una matriz RACI y escribir acuerdos de trabajo que se puedan comprobar.",
+          "Planificar un sprint según la capacidad y leer un gráfico burn-up para separar el avance lento del crecimiento del alcance.",
+          "Medir el sesgo y el exceso de confianza de las estimaciones, corregir las futuras y hacer planning poker.",
+          "Notar pronto el aporte desigual, responder con pasos proporcionados y usar la evaluación entre pares con justicia.",
+          "Diseñar un ritmo de comunicación con standups asíncronos, reuniones cortas y un resumen semanal útil."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pull requests, code review and definition of done from Software Engineering",
+          "Burn-down and estimation basics from Choosing and Planning a Project",
+          "Dictionaries, `statistics.median` and string parsing in Python"
+        ],
+        "es": [
+          "Pull requests, revisión de código y definición de terminado de Ingeniería de software",
+          "Burn-down y bases de estimación de Elegir y planificar un proyecto",
+          "Diccionarios, `statistics.median` y análisis de texto en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every task has exactly one accountable person. Two is the same as none.",
+          "Plan from capacity: hours minus absences, times a focus factor. Adding a story means removing one.",
+          "Compare estimates with actuals every sprint and correct by area; widen the ranges that keep missing.",
+          "React to a pattern, not to one number, and start with a private question.",
+          "Write status, meet for decisions. A blocker older than a day needs a person, not a note."
+        ],
+        "es": [
+          "Cada tarea tiene exactamente una persona que rinde cuentas. Dos equivale a ninguna.",
+          "Planifica según la capacidad: horas menos ausencias, por un factor de foco. Agregar una historia implica quitar otra.",
+          "Compara lo estimado con lo real en cada sprint y corrige por área; amplía los rangos que siguen fallando.",
+          "Reacciona ante un patrón, no ante un número, y empieza con una pregunta en privado.",
+          "Escribe el avance y reúnete para decidir. Un bloqueo de más de un día necesita a una persona, no una nota."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Measuring people by commits or lines of code, which rewards generated files and tiny commits.",
+          "Accepting new work into a running sprint because each request looks small.",
+          "Waiting until the peer evaluation to tell a teammate there is a problem.",
+          "Taking decisions in a private chat that the rest of the team never sees."
+        ],
+        "es": [
+          "Medir a las personas por commits o líneas de código, lo que premia los archivos generados y los commits minúsculos.",
+          "Aceptar trabajo nuevo en un sprint en marcha porque cada pedido parece pequeño.",
+          "Esperar a la evaluación entre pares para decirle a alguien del equipo que hay un problema.",
+          "Tomar decisiones en un chat privado que el resto del equipo nunca ve."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: fix the RACI matrix in the first example so that every task passes and nobody is above 120% of the fair share.",
+          "Warm-up: change the focus factor in the sprint example to 0.6. Which story leaves the plan, and is the sprint goal still reachable?",
+          "Core: write your team's agreements as three checkable rules with a number in each, and decide together what happens when one is broken.",
+          "Core: record estimates and actual hours for your next ten tasks, then compute your own ratio per area with the calibration example.",
+          "Stretch: write the first three sentences you would say to a teammate who missed two deadlines, then ask a friend to play that role and react."
+        ],
+        "es": [
+          "Calentamiento: corrige la matriz RACI del primer ejemplo para que todas las tareas pasen y nadie supere el 120% de lo que le toca.",
+          "Calentamiento: cambia el factor de foco del ejemplo del sprint a 0,6. ¿Qué historia sale del plan? ¿Se puede lograr todavía el objetivo del sprint?",
+          "Núcleo: escribe los acuerdos de tu equipo como tres reglas comprobables, cada una con un número, y decidan juntos qué pasa cuando se incumple una.",
+          "Núcleo: registra lo estimado y las horas reales de tus próximas diez tareas y calcula tu propia proporción por área con el ejemplo de calibración.",
+          "Reto: escribe las tres primeras frases que le dirías a alguien del equipo que incumplió dos fechas, y pide a una amistad que haga ese papel y reaccione."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your burn-down has been flat for a week. Which two very different causes could explain it, and which chart tells them apart?",
+          "Your team's 90% ranges contain the actual result 6 times out of 10. What does that mean, and what do you change?",
+          "A teammate has 14% of the commits this month. List three innocent explanations and your next step.",
+          "The team wants a daily 20-minute call with four people, each with 10 capstone hours a week. Work out the cost and propose an alternative."
+        ],
+        "es": [
+          "Tu burn-down lleva una semana plano. ¿Qué dos causas muy distintas podrían explicarlo y qué gráfico las distingue?",
+          "Los rangos del 90% de tu equipo contienen el resultado real 6 de cada 10 veces. ¿Qué significa y qué cambias?",
+          "Alguien del equipo tiene el 14% de los commits de este mes. Enumera tres explicaciones inocentes y tu siguiente paso.",
+          "El equipo quiere una llamada diaria de 20 minutos entre cuatro personas, cada una con 10 horas semanales para el proyecto. Calcula el costo y propón una alternativa."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Team Roles and Working Agreements",
+            "es": "Roles del equipo y acuerdos de trabajo"
+          },
+          "definition": {
+            "en": "Making ownership explicit. A RACI matrix marks who is Responsible (does the work), Accountable (exactly one person who answers for it), Consulted and Informed for each task. Working agreements are a few observable rules, such as 'reviews within 24 hours', that the team writes for itself and revisits.",
+            "es": "Hacer explícito quién se ocupa de qué. Una matriz RACI marca para cada tarea quién la hace (Responsible), quién rinde cuentas por ella (Accountable, exactamente una persona), a quién se consulta (Consulted) y a quién se informa (Informed). Los acuerdos de trabajo son unas pocas reglas observables, como «revisar en 24 horas», que el equipo escribe para sí mismo y revisa."
+          }
+        },
+        {
+          "term": {
+            "en": "Sprint Planning and Burn-up Charts",
+            "es": "Planificación de sprints y gráficos burn-up"
+          },
+          "definition": {
+            "en": "Choosing work for a fixed period from the team's real capacity, in priority order, towards one goal. A burn-up chart plots completed work and total scope as separate lines, so growth of the scope is visible, unlike in a burn-down, which shows only what remains.",
+            "es": "Elegir trabajo para un período fijo según la capacidad real del equipo, en orden de prioridad y hacia un objetivo. Un gráfico burn-up muestra el trabajo terminado y el alcance total como líneas separadas, así se ve el crecimiento del alcance, a diferencia de un burn-down, que solo muestra lo pendiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Calibrating Estimates",
+            "es": "Calibrar estimaciones"
+          },
+          "definition": {
+            "en": "Comparing past estimates with actual effort to find systematic error. The median actual/estimate ratio corrects bias, and the share of actuals inside the stated ranges reveals overconfidence: 90% ranges should contain about 90% of the results. Planning poker reduces anchoring by revealing all votes at once.",
+            "es": "Comparar estimaciones pasadas con el esfuerzo real para encontrar errores sistemáticos. La mediana de real/estimado corrige el sesgo, y la proporción de resultados dentro de los rangos declarados revela el exceso de confianza: los rangos del 90% deberían contener cerca del 90% de los resultados. El planning poker reduce el anclaje al mostrar todos los votos a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Uneven Contribution and Conflict",
+            "es": "Aporte desigual y conflicto"
+          },
+          "definition": {
+            "en": "Handling differences in how much teammates contribute. Several signals are read together and lead to a private conversation; if that fails, the team moves up in agreed steps to written plans, the advisor and the instructor. Peer evaluations adjust grades within limits and should never be a surprise.",
+            "es": "Manejar las diferencias en cuánto aporta cada integrante. Se leen varias señales juntas y llevan a una conversación en privado; si no funciona, el equipo sube por pasos acordados: planes por escrito, asesor y profesor. Las evaluaciones entre pares ajustan la nota dentro de límites y nunca deberían ser una sorpresa."
+          }
+        },
+        {
+          "term": {
+            "en": "Communication Cadence",
+            "es": "Ritmo de comunicación"
+          },
+          "definition": {
+            "en": "The agreed rhythm and channels for information: short written standups, a few meetings kept for decisions, a time limit after which a blocker is raised directly, decisions recorded in one place, and a weekly digest for the team and the advisor.",
+            "es": "El ritmo y los canales acordados para la información: standups escritos y breves, pocas reuniones reservadas para decidir, un plazo tras el cual un bloqueo se plantea directamente, decisiones registradas en un solo lugar y un resumen semanal para el equipo y el asesor."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Planning Fallacy",
+            "es": "Falacia de la planificación"
+          },
+          "definition": {
+            "en": "The tendency to underestimate how long our own tasks will take even when we know that similar tasks ran late. We imagine the steps going well (the inside view) instead of asking how long such tasks usually take (the outside view). Using past data is the main remedy.",
+            "es": "La tendencia a subestimar cuánto tardarán nuestras propias tareas aunque sepamos que otras parecidas se atrasaron. Imaginamos que los pasos salen bien (la visión desde dentro) en vez de preguntar cuánto suelen tardar esas tareas (la visión desde fuera). El mejor remedio es usar datos pasados."
+          }
+        },
+        {
+          "term": {
+            "en": "Social Loafing",
+            "es": "Holgazanería social"
+          },
+          "definition": {
+            "en": "The tendency of people to make less effort in a group than alone, especially when individual contributions cannot be seen and tasks feel unimportant. Small teams, named owners and visible, meaningful tasks reduce it.",
+            "es": "La tendencia de las personas a esforzarse menos en grupo que a solas, sobre todo cuando los aportes individuales no se ven y las tareas parecen poco importantes. Los equipos pequeños, los responsables con nombre y las tareas visibles y con sentido la reducen."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Scrum Guide",
+            "es": "La guía de Scrum"
+          },
+          "url": "https://scrumguides.org/scrum-guide.html"
+        },
+        {
+          "label": {
+            "en": "RACI chart (Atlassian)",
+            "es": "Matriz RACI (Atlassian)"
+          },
+          "url": "https://www.atlassian.com/work-management/project-management/raci-chart"
+        },
+        {
+          "label": {
+            "en": "Evidence Based Scheduling (Joel on Software)",
+            "es": "Planificación basada en evidencia (Joel on Software)"
+          },
+          "url": "https://www.joelonsoftware.com/2007/10/26/evidence-based-scheduling/"
+        },
+        {
+          "label": {
+            "en": "GitLab Handbook: Communication",
+            "es": "Manual de GitLab: comunicación"
+          },
+          "url": "https://handbook.gitlab.com/handbook/communication/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a RACI matrix the final report has roles A, R and A for Ana, Ben and Caro. What is wrong?",
+            "es": "En una matriz RACI el informe final tiene los roles A, R y A para Ana, Ben y Caro. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "Two people are accountable, so nobody has the final word",
+              "Only one person is responsible for the work",
+              "Nobody is marked as consulted",
+              "Nothing: shared accountability is safer"
+            ],
+            "es": [
+              "Dos personas rinden cuentas, así que nadie tiene la última palabra",
+              "Solo una persona es responsable de hacer el trabajo",
+              "Nadie está marcado para ser consultado",
+              "Nada: rendir cuentas entre varios es más seguro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Exactly one person must be accountable. One R and no C are both perfectly valid.",
+            "es": "Debe rendir cuentas exactamente una persona. Una sola R y ninguna C son perfectamente válidas."
+          }
+        },
+        {
+          "question": {
+            "en": "Four people have 12 hours each this sprint, one is away for 8 of them, and the focus factor is 0.7. How much work should they plan?",
+            "es": "Cuatro personas tienen 12 horas cada una en este sprint, una estará ausente 8 de ellas y el factor de foco es 0,7. ¿Cuánto trabajo deberían planificar?"
+          },
+          "options": {
+            "en": [
+              "40 hours",
+              "33.6 hours",
+              "28 hours",
+              "48 hours"
+            ],
+            "es": [
+              "40 horas",
+              "33,6 horas",
+              "28 horas",
+              "48 horas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "(48 - 8) * 0.7 = 28. Forgetting the absence gives 33.6 and forgetting the focus factor gives 40.",
+            "es": "(48 - 8) * 0,7 = 28. Olvidar la ausencia da 33,6 y olvidar el factor de foco da 40."
+          }
+        },
+        {
+          "question": {
+            "en": "On the burn-up, 'done' rises steadily by 3 hours a day while 'scope' jumps from 40 to 55. What should the team discuss?",
+            "es": "En el burn-up, «hecho» sube 3 horas por día de forma constante mientras el «alcance» salta de 40 a 55. ¿Qué debería discutir el equipo?"
+          },
+          "options": {
+            "en": [
+              "Which teammate is not contributing",
+              "How to make people work faster",
+              "Whether to stop tracking the scope",
+              "Who added 15 hours of work, and what leaves the sprint in exchange"
+            ],
+            "es": [
+              "Qué integrante no está aportando",
+              "Cómo hacer que la gente trabaje más rápido",
+              "Si conviene dejar de medir el alcance",
+              "Quién agregó 15 horas de trabajo y qué sale del sprint a cambio"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The pace is constant, so the forecast moved because the scope did.",
+            "es": "El ritmo es constante, así que el pronóstico cambió porque cambió el alcance."
+          }
+        },
+        {
+          "question": {
+            "en": "The median actual/estimate ratio for data tasks is 1.8. You estimate a new data task at 5 hours. What goes into the plan?",
+            "es": "La proporción mediana real/estimado de las tareas de datos es 1,8. Estimas una tarea de datos nueva en 5 horas. ¿Qué va en el plan?"
+          },
+          "options": {
+            "en": [
+              "5 hours, because this one is different",
+              "About 9 hours",
+              "About 2.8 hours",
+              "6.8 hours"
+            ],
+            "es": [
+              "5 horas, porque esta es diferente",
+              "Unas 9 horas",
+              "Unas 2,8 horas",
+              "6,8 horas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "5 * 1.8 = 9. 'This one is different' is exactly the thought that produced the ratio of 1.8.",
+            "es": "5 * 1,8 = 9. «Esta es diferente» es justo el pensamiento que produjo la proporción de 1,8."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do all players in planning poker reveal their cards at the same time?",
+            "es": "¿Por qué en el planning poker todos muestran su carta al mismo tiempo?"
+          },
+          "options": {
+            "en": [
+              "So that the most senior person decides",
+              "So that the average can be computed faster",
+              "So that the first number spoken does not pull the others towards it",
+              "So that nobody has to explain a vote"
+            ],
+            "es": [
+              "Para que decida la persona con más experiencia",
+              "Para que el promedio se calcule más rápido",
+              "Para que el primer número dicho no arrastre a los demás",
+              "Para que nadie tenga que explicar su voto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Simultaneous votes avoid anchoring. The differences are then explained, which is where the learning happens.",
+            "es": "Los votos simultáneos evitan el anclaje. Después se explican las diferencias, y ahí ocurre el aprendizaje."
+          }
+        },
+        {
+          "question": {
+            "en": "A teammate has 75% of the changed lines but 6% of the reviews and 11% of the points. What is the best reading?",
+            "es": "Un integrante tiene el 75% de las líneas cambiadas, pero el 6% de las revisiones y el 11% de los puntos. ¿Cuál es la mejor lectura?"
+          },
+          "options": {
+            "en": [
+              "Check what the lines are, then ask in private how things are going",
+              "That person did most of the project",
+              "That person should fail the course",
+              "The points must have been counted wrongly"
+            ],
+            "es": [
+              "Revisar qué son esas líneas y luego preguntar en privado cómo va todo",
+              "Esa persona hizo la mayor parte del proyecto",
+              "Esa persona debería reprobar el curso",
+              "Los puntos seguramente se contaron mal"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Lines are easily inflated by generated files. Signals start a conversation; they do not end one.",
+            "es": "Las líneas se inflan fácilmente con archivos generados. Las señales inician una conversación, no la cierran."
+          }
+        },
+        {
+          "question": {
+            "en": "After a private talk a teammate again misses two agreed dates. What is the next proportionate step?",
+            "es": "Después de una conversación en privado, alguien del equipo vuelve a incumplir dos fechas acordadas. ¿Cuál es el siguiente paso proporcionado?"
+          },
+          "options": {
+            "en": [
+              "Announce the problem in front of the client",
+              "Do the work yourself and say nothing",
+              "Ask the instructor to remove the person today",
+              "Agree on smaller tasks with clear dates and write them down"
+            ],
+            "es": [
+              "Anunciar el problema delante del cliente",
+              "Hacer el trabajo tú y no decir nada",
+              "Pedir hoy al profesor que saque a la persona",
+              "Acordar tareas más pequeñas con fechas claras y dejarlas por escrito"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The ladder goes one step at a time. If the written plan fails too, the team goes to the advisor with facts.",
+            "es": "La escalera sube de a un peldaño. Si el plan escrito también falla, el equipo acude al asesor con hechos."
+          }
+        },
+        {
+          "question": {
+            "en": "The same blocker appears in a teammate's written standup on Monday and Tuesday. What should have happened?",
+            "es": "El mismo bloqueo aparece en el standup escrito de alguien el lunes y el martes. ¿Qué debería haber pasado?"
+          },
+          "options": {
+            "en": [
+              "The standup should become a one-hour meeting",
+              "Someone should have been asked directly by the end of Monday",
+              "The blocker should wait for the weekly digest",
+              "The task should be deleted from the sprint"
+            ],
+            "es": [
+              "El standup debería convertirse en una reunión de una hora",
+              "Alguien debería haber recibido una pregunta directa al terminar el lunes",
+              "El bloqueo debería esperar al resumen semanal",
+              "La tarea debería borrarse del sprint"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A written standup makes a blocker visible but does not solve it. After a day, address one person by name.",
+            "es": "Un standup escrito hace visible un bloqueo pero no lo resuelve. Después de un día, dirígete a una persona por su nombre."
+          }
+        }
+      ]
+    },
+    "cap-quality-evaluation": {
+      "minutes": 125,
+      "prerequisites": [
+        "cap-teamwork-pm",
+        "cap-building",
+        "st-inference"
+      ],
+      "whyItMatters": {
+        "en": "'Does it work?' sounds like one question and hides at least four. Does the code do what the team thinks it does? Can people who did not build it use it? Did it reach what the proposal promised? And how much should anyone believe the answer? Many capstones reply to the first with a demo and to the rest with adjectives. This module replaces the adjectives. You will decide where tests matter and plant bugs to see whether they are noticed, turn a handful of user sessions into a ranked list of fixes and test again, and judge success metrics with intervals instead of single numbers. You will add performance and accessibility checks that run on every release, and then attack your own results the way a good committee would, putting a number on every weakness. The statistics are light, and you have met them in Statistics for CS; what is new is using them on 20 people, with friends in the sample and a deadline. The final program writes StudyBuddy's results chapter, in which weak evidence is only allowed weak words.",
+        "es": "«¿Funciona?» suena a una sola pregunta y esconde al menos cuatro. ¿El código hace lo que el equipo cree? ¿Pueden usarlo personas que no lo construyeron? ¿Alcanzó lo que prometía la propuesta? ¿Y cuánto debería creerse la respuesta? Muchos proyectos finales contestan la primera con una demo y las demás con adjetivos. Este módulo reemplaza los adjetivos. Decidirás dónde importan las pruebas y plantarás errores para ver si se notan, convertirás un puñado de sesiones con usuarios en una lista ordenada de arreglos y volverás a probar, y juzgarás las métricas de éxito con intervalos y no con números sueltos. Agregarás controles de rendimiento y accesibilidad que se ejecutan en cada versión, y luego atacarás tus propios resultados como lo haría un buen jurado, poniendo un número a cada debilidad. La estadística es ligera y ya la viste en Estadística para computación; lo nuevo es usarla con 20 personas, con amigos en la muestra y con fecha de entrega. El programa final escribe el capítulo de resultados de StudyBuddy, donde a la evidencia débil solo se le permiten palabras débiles."
+      },
+      "objectives": {
+        "en": [
+          "Distribute testing effort by risk and use mutation testing to judge whether a suite detects bugs.",
+          "Code user-study notes with two people, compute Cohen's kappa, prioritise fixes and run a second round.",
+          "Judge success metrics against a baseline with bootstrap intervals and report 'inconclusive' when it applies.",
+          "Automate a load test, a performance regression check and a basic accessibility scan, and list what needs a human.",
+          "Identify construct, internal, external and conclusion threats and estimate how far each could move a result."
+        ],
+        "es": [
+          "Repartir el esfuerzo de pruebas según el riesgo y usar pruebas de mutación para juzgar si una batería detecta errores.",
+          "Codificar notas de un estudio con usuarios entre dos personas, calcular la kappa de Cohen, priorizar arreglos y hacer una segunda ronda.",
+          "Juzgar métricas de éxito frente a una línea base con intervalos bootstrap e informar «no concluyente» cuando corresponda.",
+          "Automatizar una prueba de carga, un control de regresión de rendimiento y un análisis básico de accesibilidad, y enumerar lo que necesita una persona.",
+          "Identificar amenazas de constructo, internas, externas y de conclusión, y estimar cuánto podría mover cada una un resultado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Test levels, coverage and load estimates from Building It Right",
+          "Medians, percentiles and confidence intervals from Statistics for CS",
+          "Functions as values, `random.Random(seed)` and simple classes in Python"
+        ],
+        "es": [
+          "Niveles de prueba, cobertura y estimación de carga de Construirlo bien",
+          "Medianas, percentiles e intervalos de confianza de Estadística para computación",
+          "Funciones como valores, `random.Random(seed)` y clases sencillas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Coverage says which lines ran; mutation testing says whether anyone would notice if they were wrong.",
+          "Study early, fix, and study again. Two rounds of six people beat one round of twelve.",
+          "A metric needs a baseline, a target set in advance and an interval. 'Inconclusive' is an honest verdict.",
+          "Put performance and accessibility checks in the pipeline, and keep a short manual list for what tools cannot see.",
+          "State each threat with a number and a direction, and let the strength of the evidence choose the wording."
+        ],
+        "es": [
+          "La cobertura dice qué líneas se ejecutaron; las pruebas de mutación dicen si alguien notaría que están mal.",
+          "Prueba pronto con usuarios, arregla y vuelve a probar. Dos rondas de seis personas superan a una de doce.",
+          "Una métrica necesita una línea base, una meta fijada de antemano y un intervalo. «No concluyente» es un veredicto honesto.",
+          "Pon los controles de rendimiento y accesibilidad en el pipeline y conserva una lista manual corta para lo que las herramientas no ven.",
+          "Expresa cada amenaza con un número y una dirección, y deja que la fuerza de la evidencia elija las palabras."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing what is easy, such as getters, while the riskiest rule has one happy-path test.",
+          "Running the only user study in the last week, with friends as participants and no time to fix anything.",
+          "Reporting one number from a small sample as if it were a property of all students.",
+          "Leaving out the people who dropped out of the pilot."
+        ],
+        "es": [
+          "Probar lo fácil, como los getters, mientras la regla más riesgosa tiene una sola prueba del caso feliz.",
+          "Hacer el único estudio con usuarios en la última semana, con amigos como participantes y sin tiempo para arreglar nada.",
+          "Informar un número de una muestra pequeña como si fuera una propiedad de todos los estudiantes.",
+          "No mencionar a las personas que abandonaron el piloto."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: remove one of the three new tests from suite v2 in the mutation example. Predict which mutant survives, then run it.",
+          "Core: list the features of your own project with likelihood and impact, choose a test depth for each and write down what you decide **not** to test.",
+          "Core: observe two people using your project for ten minutes each, tag the notes with a teammate separately, and compute your kappa.",
+          "Core: replace the pilot data in the success-metric example with 40 values that repeat the current 20 twice. How do the intervals change, and why is duplicating real data not allowed?",
+          "Stretch: write the 'threats to validity' section of your report as data (type, threat, size, direction, answer) and ask another team to find one you missed."
+        ],
+        "es": [
+          "Calentamiento: quita una de las tres pruebas nuevas de la batería v2 del ejemplo de mutación. Predice qué mutante sobrevive y luego ejecútalo.",
+          "Núcleo: enumera las funcionalidades de tu propio proyecto con probabilidad e impacto, elige la profundidad de prueba de cada una y anota qué decides **no** probar.",
+          "Núcleo: observa a dos personas usar tu proyecto diez minutos cada una, etiqueta las notas por separado con alguien del equipo y calculen su kappa.",
+          "Núcleo: reemplaza los datos del piloto del ejemplo de métricas por 40 valores que repitan dos veces los 20 actuales. ¿Cómo cambian los intervalos y por qué no está permitido duplicar datos reales?",
+          "Reto: escribe como datos la sección «amenazas a la validez» de tu informe (tipo, amenaza, tamaño, dirección, respuesta) y pide a otro equipo que encuentre una que falte."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A suite covers 100% of the lines of `can_book` but its mutation score is 25%. How is that possible, and what kind of tests are missing?",
+          "Two coders agree on 90% of the notes, but almost every note is tagged 'feedback'. Why might kappa be low, and what does it tell you?",
+          "Your p95 is 185 ms on a laptop with one user. Which claims about the release can you make, and what test would allow more?",
+          "Your pilot had 24 volunteers, 4 left, and 9 were friends. Write two sentences for the report that state the result and its limits."
+        ],
+        "es": [
+          "Una batería cubre el 100% de las líneas de `can_book`, pero su puntuación de mutación es 25%. ¿Cómo es posible y qué tipo de pruebas faltan?",
+          "Dos personas coinciden en el 90% de las notas, pero casi todas llevan la etiqueta «feedback». ¿Por qué podría ser baja la kappa y qué te dice?",
+          "Tu p95 es de 185 ms en un portátil con un solo usuario. ¿Qué puedes afirmar sobre la versión y qué prueba te permitiría afirmar más?",
+          "Tu piloto tuvo 24 voluntarios, 4 se fueron y 9 eran amigos. Escribe dos frases para el informe con el resultado y sus límites."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Risk-Based Test Strategy",
+            "es": "Estrategia de pruebas basada en el riesgo"
+          },
+          "definition": {
+            "en": "Deciding how deeply to test each feature from how likely it is to contain bugs and how much a bug would hurt. High-risk logic gets unit, boundary, property and end-to-end tests. Mutation testing then checks the suite itself by planting small changes and counting how many make a test fail.",
+            "es": "Decidir con qué profundidad probar cada funcionalidad según la probabilidad de que tenga errores y el daño que causarían. La lógica de alto riesgo recibe pruebas unitarias, de límites, de propiedades y de extremo a extremo. Las pruebas de mutación comprueban después la propia batería: plantan cambios pequeños y cuentan cuántos hacen fallar alguna prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "User Studies and Feedback",
+            "es": "Estudios con usuarios y retroalimentación"
+          },
+          "definition": {
+            "en": "Watching representative people attempt real tasks, turning notes into agreed categories, counting affected people, ranking fixes by benefit per hour, and repeating the study with new participants to see whether the fixes helped. Participants give consent and appear under anonymous ids.",
+            "es": "Observar a personas representativas mientras intentan tareas reales, convertir las notas en categorías acordadas, contar a las personas afectadas, ordenar los arreglos por beneficio por hora y repetir el estudio con participantes nuevos para ver si ayudaron. Los participantes dan su consentimiento y aparecen con identificadores anónimos."
+          }
+        },
+        {
+          "term": {
+            "en": "Measuring Against Success Metrics",
+            "es": "Medir frente a las métricas de éxito"
+          },
+          "definition": {
+            "en": "Comparing results with the targets written in the proposal, against a baseline measured the same way. An interval shows how much a small sample could vary, which gives three possible verdicts: met, not met or inconclusive.",
+            "es": "Comparar los resultados con las metas escritas en la propuesta, frente a una línea base medida de la misma forma. Un intervalo muestra cuánto podría variar una muestra pequeña, lo que da tres veredictos posibles: cumplida, no cumplida o no concluyente."
+          }
+        },
+        {
+          "term": {
+            "en": "Performance and Accessibility Audits",
+            "es": "Auditorías de rendimiento y accesibilidad"
+          },
+          "definition": {
+            "en": "Repeatable checks run on every release. A load test measures latency percentiles as traffic grows and compares them with a budget and with the previous release; an accessibility scan finds barriers such as missing labels, alternatives and names. Manual checks with a keyboard and a screen reader complete them.",
+            "es": "Controles repetibles que se ejecutan en cada versión. Una prueba de carga mide percentiles de latencia al crecer el tráfico y los compara con un límite y con la versión anterior; un análisis de accesibilidad encuentra barreras como etiquetas, alternativas y nombres ausentes. Se completan con revisiones manuales con teclado y lector de pantalla."
+          }
+        },
+        {
+          "term": {
+            "en": "Threats to Validity",
+            "es": "Amenazas a la validez"
+          },
+          "definition": {
+            "en": "Reasons why a conclusion might be wrong. Construct: are we measuring what we claim? Internal: did our change cause the effect? External: does it hold for other people and places? Conclusion: is the evidence strong enough statistically? Each threat should come with an estimate of its size and direction.",
+            "es": "Razones por las que una conclusión podría ser errónea. De constructo: ¿medimos lo que decimos? Interna: ¿nuestro cambio causó el efecto? Externa: ¿vale para otras personas y lugares? De conclusión: ¿la evidencia es estadísticamente suficiente? Cada amenaza debería traer una estimación de su tamaño y dirección."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Attrition Bias",
+            "es": "Sesgo por abandono"
+          },
+          "definition": {
+            "en": "Distortion that appears when the people who leave a study differ from those who stay, for example because the unhappy users quit. Report how many started and finished, and recompute the result assuming the worst and the best case for those who left.",
+            "es": "Distorsión que aparece cuando las personas que abandonan un estudio difieren de las que se quedan, por ejemplo porque se van las descontentas. Informa cuántas empezaron y terminaron, y recalcula el resultado suponiendo el peor y el mejor caso para quienes se fueron."
+          }
+        },
+        {
+          "term": {
+            "en": "Novelty Effect",
+            "es": "Efecto de novedad"
+          },
+          "definition": {
+            "en": "A temporary rise in use or enthusiasm because something is new, not because it is better. It fades, so short pilots overstate long-term use. Plot use per week and avoid claims that go beyond the length of the study.",
+            "es": "Un aumento temporal del uso o del entusiasmo porque algo es nuevo, no porque sea mejor. Se desvanece, así que los pilotos cortos exageran el uso a largo plazo. Grafica el uso por semana y evita afirmaciones que vayan más allá de la duración del estudio."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "mutmut: mutation testing for Python",
+            "es": "mutmut: pruebas de mutación para Python"
+          },
+          "url": "https://mutmut.readthedocs.io/"
+        },
+        {
+          "label": {
+            "en": "Why You Only Need to Test with 5 Users (NN/g)",
+            "es": "Por qué basta con probar con 5 usuarios (NN/g)"
+          },
+          "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+        },
+        {
+          "label": {
+            "en": "Easy Checks: A First Review of Web Accessibility (W3C)",
+            "es": "Controles sencillos: una primera revisión de accesibilidad (W3C)"
+          },
+          "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/"
+        },
+        {
+          "label": {
+            "en": "Internal Validity (Research Methods Knowledge Base)",
+            "es": "Validez interna (Research Methods Knowledge Base)"
+          },
+          "url": "https://conjointly.com/kb/internal-validity/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A mutation tool changes `end - start < 30` to `end - start <= 30` and every test still passes. Which test is missing?",
+            "es": "Una herramienta de mutación cambia `end - start < 30` por `end - start <= 30` y todas las pruebas siguen pasando. ¿Qué prueba falta?"
+          },
+          "options": {
+            "en": [
+              "A booking of exactly 30 minutes",
+              "A booking of 60 minutes",
+              "A booking of 10 minutes",
+              "A booking that ends before it starts"
+            ],
+            "es": [
+              "Una reserva de exactamente 30 minutos",
+              "Una reserva de 60 minutos",
+              "Una reserva de 10 minutos",
+              "Una reserva que termina antes de empezar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The two versions differ only at 30: the original accepts it and the mutant rejects it. The other inputs give the same answer in both.",
+            "es": "Las dos versiones solo difieren en 30: la original lo acepta y la mutante lo rechaza. Las otras entradas dan la misma respuesta en ambas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which feature deserves the deepest tests? (likelihood of bugs, impact)",
+            "es": "¿Qué funcionalidad merece las pruebas más profundas? (probabilidad de errores, impacto)"
+          },
+          "options": {
+            "en": [
+              "Password reset (2, 5)",
+              "Theme colours (3, 1)",
+              "Payment split between members (4, 5)",
+              "Search history (4, 2)"
+            ],
+            "es": [
+              "Restablecer la contraseña (2, 5)",
+              "Colores del tema (3, 1)",
+              "Reparto de pagos entre integrantes (4, 5)",
+              "Historial de búsqueda (4, 2)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "4 * 5 = 20 is the highest risk, ahead of 10, 8 and 3.",
+            "es": "4 * 5 = 20 es el riesgo más alto, por delante de 10, 8 y 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Two coders agree on 80% of the notes, and 60% agreement would be expected by chance. What is Cohen's kappa?",
+            "es": "Dos personas coinciden en el 80% de las notas, y por azar se esperaría un 60%. ¿Cuál es la kappa de Cohen?"
+          },
+          "options": {
+            "en": [
+              "0.80",
+              "0.20",
+              "0.75",
+              "0.50"
+            ],
+            "es": [
+              "0,80",
+              "0,20",
+              "0,75",
+              "0,50"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "(0.8 - 0.6) / (1 - 0.6) = 0.5: half of the agreement that chance leaves open was achieved.",
+            "es": "(0,8 - 0,6) / (1 - 0,6) = 0,5: se logró la mitad del acuerdo que el azar deja disponible."
+          }
+        },
+        {
+          "question": {
+            "en": "The target is at least 70%. The result is 74% with a 95% interval of 58% to 88%. Which verdict is honest?",
+            "es": "La meta es al menos 70%. El resultado es 74% con un intervalo del 95% de 58% a 88%. ¿Qué veredicto es honesto?"
+          },
+          "options": {
+            "en": [
+              "Met with certainty, because 74 is more than 70",
+              "The measured value reaches the target, but the data are inconclusive",
+              "Not met, because 58 is less than 70",
+              "The study is invalid and must be left out"
+            ],
+            "es": [
+              "Cumplida con certeza, porque 74 es más que 70",
+              "El valor medido llega a la meta, pero los datos no son concluyentes",
+              "No cumplida, porque 58 es menos que 70",
+              "El estudio es inválido y hay que omitirlo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The interval contains 70, so the true rate could be on either side. Report the value and the uncertainty.",
+            "es": "El intervalo contiene el 70, así que la tasa real podría estar de cualquier lado. Informa el valor y la incertidumbre."
+          }
+        },
+        {
+          "question": {
+            "en": "Each request takes 40 ms of work, yet p95 rises from 60 to 700 ms as traffic grows. What happened?",
+            "es": "Cada petición necesita 40 ms de trabajo, pero el p95 sube de 60 a 700 ms cuando crece el tráfico. ¿Qué pasó?"
+          },
+          "options": {
+            "en": [
+              "The percentile was computed with too many samples",
+              "The code of each request became slower",
+              "Requests wait in a queue because the worker is almost always busy",
+              "The network drops most requests"
+            ],
+            "es": [
+              "El percentil se calculó con demasiadas muestras",
+              "El código de cada petición se volvió más lento",
+              "Las peticiones esperan en una cola porque el proceso está casi siempre ocupado",
+              "La red descarta la mayoría de las peticiones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Waiting time explodes as utilisation approaches 100%. Adding a worker or shortening the work helps; micro-optimising the tail does not.",
+            "es": "El tiempo de espera se dispara cuando la utilización se acerca al 100%. Ayuda agregar un proceso o reducir el trabajo, no retocar los casos extremos."
+          }
+        },
+        {
+          "question": {
+            "en": "An automatic accessibility scan reports 0 issues. What may you conclude?",
+            "es": "Un análisis automático de accesibilidad informa 0 problemas. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "The barriers this tool can detect are absent; manual checks are still needed",
+              "The page meets every accessibility guideline",
+              "Blind users can complete all tasks",
+              "Keyboard navigation works everywhere"
+            ],
+            "es": [
+              "No hay barreras de las que esta herramienta detecta; faltan las revisiones manuales",
+              "La página cumple todas las pautas de accesibilidad",
+              "Las personas ciegas pueden completar todas las tareas",
+              "La navegación con teclado funciona en todas partes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tools cannot judge whether an alt text is meaningful or a focus order makes sense.",
+            "es": "Las herramientas no pueden juzgar si un texto alternativo tiene sentido o si el orden del foco es lógico."
+          }
+        },
+        {
+          "question": {
+            "en": "30 people started a pilot, 24 finished, and 18 of those succeeded. What is the worst-case success rate?",
+            "es": "30 personas empezaron un piloto, 24 terminaron y 18 de ellas tuvieron éxito. ¿Cuál es la tasa de éxito en el peor caso?"
+          },
+          "options": {
+            "en": [
+              "53%",
+              "75%",
+              "80%",
+              "60%"
+            ],
+            "es": [
+              "53%",
+              "75%",
+              "80%",
+              "60%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Count every dropout as a failure: 18 / 30 = 60%. Among finishers it is 75%, and the best case is 24 / 30 = 80%.",
+            "es": "Cuenta cada abandono como un fracaso: 18 / 30 = 60%. Entre quienes terminaron es 75%, y el mejor caso es 24 / 30 = 80%."
+          }
+        },
+        {
+          "question": {
+            "en": "'Productivity rose' is measured by the number of commits. Which kind of validity is most at risk?",
+            "es": "«La productividad subió» se mide con la cantidad de commits. ¿Qué tipo de validez corre más peligro?"
+          },
+          "options": {
+            "en": [
+              "External validity: other teams use other editors",
+              "Construct validity: commits may not measure productivity",
+              "Conclusion validity: commits are whole numbers",
+              "None: commits are objective"
+            ],
+            "es": [
+              "Validez externa: otros equipos usan otros editores",
+              "Validez de constructo: los commits quizá no miden la productividad",
+              "Validez de conclusión: los commits son números enteros",
+              "Ninguna: los commits son objetivos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An exact number can still measure the wrong thing. People can also split commits to raise it.",
+            "es": "Un número exacto también puede medir lo que no es. Además, la gente puede dividir los commits para subirlo."
+          }
+        }
+      ]
+    },
+    "cap-presenting-career": {
+      "minutes": 115,
+      "prerequisites": [
+        "cap-quality-evaluation",
+        "cap-shipping"
+      ],
+      "whyItMatters": {
+        "en": "By week 13 the project works and the team is tired, and yet a large part of the grade and almost all of the lasting value is still to be made. A committee sees the project through a report and a talk. A visitor at the exhibition sees a poster for five seconds. A stranger on the internet sees a README and a licence, and an interviewer hears one story that lasts a minute. Shipping and Presenting gave you a first version of the talk, the documentation and the resume line. This module turns them into finished pieces, and treats each one like code: with requirements, checks and a review. You will lint a report, audit slides, compute letter sizes, generate captions, check licences and history before opening the repository, and choose the few stories that will carry your interviews. The main program closes the course. It replays StudyBuddy's 15 weeks, with the plan, the surprises, the decisions and the buffer that remained, so that you can lay your own semester over it. If you are about to start a capstone, read that timeline first and keep it nearby.",
+        "es": "En la semana 13 el proyecto funciona y el equipo está cansado, y sin embargo falta por hacer una gran parte de la nota y casi todo el valor duradero. El jurado ve el proyecto a través de un informe y una charla. Quien visita la muestra ve un póster durante cinco segundos. Una persona desconocida en internet ve un README y una licencia, y quien te entrevista oye una historia de un minuto. Entregar y presentar te dio una primera versión de la charla, la documentación y la línea del currículum. Este módulo las convierte en piezas terminadas y trata cada una como código: con requisitos, controles y revisión. Vas a revisar un informe con un linter, auditar diapositivas, calcular tamaños de letra, generar subtítulos, comprobar licencias e historial antes de abrir el repositorio y elegir las pocas historias que sostendrán tus entrevistas. El programa principal cierra el curso. Repite las 15 semanas de StudyBuddy, con el plan, las sorpresas, las decisiones y el margen que quedó, para que pongas tu propio semestre encima. Si estás por empezar un proyecto final, lee primero esa línea de tiempo y tenla cerca."
+      },
+      "objectives": {
+        "en": [
+          "Write a final report whose claims, numbers, figures and citations are consistent, with an abstract that stands alone.",
+          "Design slides around messages, time a talk by speaking pace and prepare for likely questions.",
+          "Lay out a poster for its reading distance and plan a short captioned video from a storyboard.",
+          "Open-source a project responsibly: ownership, licence compatibility, clean history and community files.",
+          "Describe your own contribution honestly and choose a few stories that cover common interview themes."
+        ],
+        "es": [
+          "Escribir un informe final con afirmaciones, números, figuras y citas coherentes, y un resumen que se entienda solo.",
+          "Diseñar diapositivas alrededor de mensajes, medir una charla por el ritmo al hablar y prepararse para las preguntas probables.",
+          "Componer un póster según su distancia de lectura y planear un video corto con subtítulos a partir de un storyboard.",
+          "Publicar un proyecto como open source con responsabilidad: autoría, compatibilidad de licencias, historial limpio y archivos de comunidad.",
+          "Describir tu propio aporte con honestidad y elegir unas pocas historias que cubran temas comunes de entrevista."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The release, talk outline and STAR basics from Shipping and Presenting",
+          "Results with intervals and limits from Quality and Evaluation",
+          "Regular expressions, sets and `itertools.combinations` in Python"
+        ],
+        "es": [
+          "La versión publicada, el esquema de la charla y las bases de STAR de Entregar y presentar",
+          "Resultados con intervalos y límites de Calidad y evaluación",
+          "Expresiones regulares, conjuntos e `itertools.combinations` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Keep results in one place and check the report against it. Write the evaluation first and the abstract last.",
+          "A slide title is a sentence with a verb. If the titles alone tell the story, the talk works.",
+          "Design for distance and attention: big letters, one key finding, few words, captions always.",
+          "No licence means no permission, copyleft travels with what you distribute, and git remembers deleted secrets.",
+          "Say 'I' for your work and 'we' for the team's. Four good stories, two of them about trouble, cover most interviews."
+        ],
+        "es": [
+          "Guarda los resultados en un solo lugar y comprueba el informe contra ellos. Escribe primero la evaluación y al final el resumen.",
+          "El título de una diapositiva es una frase con verbo. Si los títulos solos cuentan la historia, la charla funciona.",
+          "Diseña para la distancia y la atención: letras grandes, un hallazgo principal, pocas palabras y subtítulos siempre.",
+          "Sin licencia no hay permiso, el copyleft viaja con lo que distribuyes y git recuerda los secretos borrados.",
+          "Di «yo» para tu trabajo y «nosotros» para el del equipo. Cuatro buenas historias, dos de ellas sobre problemas, cubren la mayoría de las entrevistas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting the report in week 14, when nobody remembers why decisions were made.",
+          "Reading full sentences off the slides, or finishing the rehearsal exactly on time with no margin.",
+          "Publishing pilot data or a secret that is still in an old commit.",
+          "Claiming the whole project in an interview, or hiding behind 'we' until nobody knows what you did."
+        ],
+        "es": [
+          "Empezar el informe en la semana 14, cuando nadie recuerda por qué se tomaron las decisiones.",
+          "Leer frases completas de las diapositivas, o terminar el ensayo justo en el límite sin ningún margen.",
+          "Publicar datos del piloto o un secreto que sigue en un commit viejo.",
+          "Atribuirte todo el proyecto en una entrevista, o esconderte detrás de «nosotros» hasta que nadie sepa qué hiciste."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: repair the report in the first example until every check is clean. Rewrite the 43-word sentence as two active ones.",
+          "Core: replace the timeline in the main program with your own semester: phases, hours, gates and one likely surprise. How much buffer is left?",
+          "Core: write only the slide titles of your talk, as full sentences, and ask someone to retell the project from them.",
+          "Core: list the licences of all the dependencies of a project of yours, and decide under which licence you could publish it.",
+          "Stretch: record a 90-second video of your project with captions, watch it without sound and note what is no longer clear."
+        ],
+        "es": [
+          "Calentamiento: repara el informe del primer ejemplo hasta que todos los controles queden limpios. Reescribe la frase de 43 palabras como dos frases activas.",
+          "Núcleo: reemplaza la línea de tiempo del programa principal por tu propio semestre: fases, horas, puntos de control y una sorpresa probable. ¿Cuánto margen queda?",
+          "Núcleo: escribe solo los títulos de las diapositivas de tu charla, como frases completas, y pide a alguien que cuente el proyecto a partir de ellos.",
+          "Núcleo: enumera las licencias de todas las dependencias de un proyecto tuyo y decide con qué licencia podrías publicarlo.",
+          "Reto: graba un video de 90 segundos de tu proyecto con subtítulos, míralo sin sonido y anota qué deja de entenderse."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Turn these slide titles into messages: 'Evaluation', 'Database', 'Future work'. What makes the new versions better?",
+          "Your app bundles an MIT library and a GPL-3.0 library, and the team wants to publish it under MIT. Explain the problem and give two solutions.",
+          "In the timeline, which single decision protected the pilot date most, and what would have happened without it?",
+          "An interviewer asks: 'What was the hardest part of your capstone?' Outline a one-minute answer from your own project or from StudyBuddy."
+        ],
+        "es": [
+          "Convierte en mensajes estos títulos de diapositiva: «Evaluación», «Base de datos», «Trabajo futuro». ¿Qué hace mejores a las nuevas versiones?",
+          "Tu app incluye una biblioteca MIT y otra GPL-3.0, y el equipo quiere publicarla con MIT. Explica el problema y da dos soluciones.",
+          "En la línea de tiempo, ¿qué decisión protegió más la fecha del piloto y qué habría pasado sin ella?",
+          "En una entrevista te preguntan: «¿Qué fue lo más difícil de tu proyecto final?». Esboza una respuesta de un minuto con tu propio proyecto o con StudyBuddy."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Technical Writing and the Final Report",
+            "es": "Redacción técnica e informe final"
+          },
+          "definition": {
+            "en": "Explaining the project to a reader who was not there: problem, related work, design with reasons, evaluation, limits and conclusion, in short active sentences. Every number comes from the recorded results, every figure is mentioned, every claim has a source, and the abstract can be read alone.",
+            "es": "Explicar el proyecto a un lector que no estuvo ahí: problema, trabajos relacionados, diseño con sus razones, evaluación, límites y conclusión, en frases cortas y activas. Cada número sale de los resultados registrados, cada figura se menciona, cada afirmación tiene una fuente y el resumen se puede leer solo."
+          }
+        },
+        {
+          "term": {
+            "en": "Demo and Presentation Design",
+            "es": "Diseño de demos y presentaciones"
+          },
+          "definition": {
+            "en": "Building a talk from messages: each slide states one conclusion in its title and shows evidence for it, the script is timed at a calm pace with some margin, the demo has its place early on, and likely questions are ranked and rehearsed.",
+            "es": "Construir una charla a partir de mensajes: cada diapositiva expresa una conclusión en su título y muestra la evidencia, el guion se mide a un ritmo tranquilo y con margen, la demo ocupa su lugar pronto, y las preguntas probables se ordenan y se ensayan."
+          }
+        },
+        {
+          "term": {
+            "en": "Posters and Videos",
+            "es": "Pósteres y videos"
+          },
+          "definition": {
+            "en": "Formats for viewers who give you little time. A poster puts one key finding in letters sized for the reading distance, supported by pictures, few words and empty space. A video follows a storyboard of timed scenes and has captions that stay on screen long enough to be read.",
+            "es": "Formatos para un público que te da poco tiempo. Un póster pone un hallazgo principal con letras del tamaño adecuado a la distancia de lectura, apoyado en imágenes, pocas palabras y espacio vacío. Un video sigue un storyboard de escenas medidas y lleva subtítulos que permanecen lo suficiente para leerse."
+          }
+        },
+        {
+          "term": {
+            "en": "Open-Sourcing and Licensing",
+            "es": "Publicar como open source y licencias"
+          },
+          "definition": {
+            "en": "Giving others permission to use, change and share your code. It needs the agreement of everyone who holds rights, a licence compatible with the dependencies you distribute, their notices, a history free of secrets and personal data, and files that tell people how to use and contribute to the project.",
+            "es": "Dar permiso a otros para usar, cambiar y compartir tu código. Requiere el acuerdo de todos los que tienen derechos, una licencia compatible con las dependencias que distribuyes, sus avisos, un historial sin secretos ni datos personales, y archivos que expliquen cómo usar el proyecto y contribuir a él."
+          }
+        },
+        {
+          "term": {
+            "en": "Portfolio and Interview Stories",
+            "es": "Portafolio e historias de entrevista"
+          },
+          "definition": {
+            "en": "Showing what you can do through one project: a page with a one-sentence summary, a video or live link, your role, a hard decision and a measured result, plus a few prepared stories that state your own part honestly and together cover the common interview themes.",
+            "es": "Mostrar lo que sabes hacer a través de un proyecto: una página con un resumen de una frase, un video o enlace en vivo, tu papel, una decisión difícil y un resultado medido, más unas pocas historias preparadas que dicen con honestidad cuál fue tu parte y juntas cubren los temas comunes de entrevista."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Copyleft License",
+            "es": "Licencia copyleft"
+          },
+          "definition": {
+            "en": "An open-source licence that allows use, change and distribution on the condition that distributed derivative works stay under the same licence. The GPL covers combined programs, the LGPL is milder for libraries, and the AGPL also covers use over a network. Permissive licences such as MIT have no such condition.",
+            "es": "Una licencia open source que permite usar, modificar y distribuir con la condición de que las obras derivadas que se distribuyan sigan bajo la misma licencia. La GPL abarca los programas combinados, la LGPL es más suave para bibliotecas y la AGPL también cubre el uso a través de una red. Las licencias permisivas como MIT no imponen esa condición."
+          }
+        },
+        {
+          "term": {
+            "en": "Assertion-Evidence Slide",
+            "es": "Diapositiva de afirmación y evidencia"
+          },
+          "definition": {
+            "en": "A slide design in which the title is a full-sentence claim and the body is visual evidence for it, such as a chart, photo or diagram, instead of a topic word above a list of bullets. The audience gets the point at once and listens for the explanation.",
+            "es": "Un diseño de diapositiva en el que el título es una afirmación en una frase completa y el cuerpo es evidencia visual, como un gráfico, una foto o un diagrama, en lugar de una palabra temática sobre una lista de viñetas. El público capta la idea de inmediato y escucha para entender la explicación."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Google Technical Writing courses",
+            "es": "Cursos de redacción técnica de Google"
+          },
+          "url": "https://developers.google.com/tech-writing"
+        },
+        {
+          "label": {
+            "en": "Open Source Guides: The Legal Side",
+            "es": "Guías de open source: el lado legal"
+          },
+          "url": "https://opensource.guide/legal/"
+        },
+        {
+          "label": {
+            "en": "Choose a License: comparison table",
+            "es": "Choose a License: tabla comparativa"
+          },
+          "url": "https://choosealicense.com/appendix/"
+        },
+        {
+          "label": {
+            "en": "Captions and subtitles (W3C)",
+            "es": "Subtítulos (W3C)"
+          },
+          "url": "https://www.w3.org/WAI/media/av/captions/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The report says p95 is 210 ms; the results file says 185 ms. What is the best fix?",
+            "es": "El informe dice que el p95 es 210 ms; el archivo de resultados dice 185 ms. ¿Cuál es el mejor arreglo?"
+          },
+          "options": {
+            "en": [
+              "Find out which run is the final one, correct the text and check numbers automatically",
+              "Write 'about 200 ms' to cover both",
+              "Keep 210, because the worse value looks more honest",
+              "Delete the latency section"
+            ],
+            "es": [
+              "Averiguar cuál es la ejecución final, corregir el texto y comprobar los números automáticamente",
+              "Escribir «unos 200 ms» para cubrir ambos",
+              "Dejar 210, porque el valor peor parece más honesto",
+              "Borrar la sección de latencia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Honesty means reporting what the final measurement says. A check against one results file prevents the next mismatch.",
+            "es": "Ser honesto es informar lo que dice la medición final. Un control contra un solo archivo de resultados evita el próximo desajuste."
+          }
+        },
+        {
+          "question": {
+            "en": "Which slide title is a message?",
+            "es": "¿Qué título de diapositiva es un mensaje?"
+          },
+          "options": {
+            "en": [
+              "Results (1/3)",
+              "Search performance",
+              "Caching cut the search time in half",
+              "Our approach to caching"
+            ],
+            "es": [
+              "Resultados (1/3)",
+              "Rendimiento de la búsqueda",
+              "La caché redujo a la mitad el tiempo de búsqueda",
+              "Nuestro enfoque de caché"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It states a conclusion that the chart below can prove. The others only name a topic.",
+            "es": "Expresa una conclusión que el gráfico de abajo puede demostrar. Los otros solo nombran un tema."
+          }
+        },
+        {
+          "question": {
+            "en": "Your script has 1,040 words, you speak 130 words per minute, and there are 3 minutes of demo. The slot is 12 minutes including 2 minutes of questions. What do you do?",
+            "es": "Tu guion tiene 1.040 palabras, hablas 130 palabras por minuto y hay 3 minutos de demo. El turno es de 12 minutos con 2 minutos de preguntas. ¿Qué haces?"
+          },
+          "options": {
+            "en": [
+              "Skip the demo",
+              "Nothing: it takes exactly 12 minutes",
+              "Speak faster",
+              "Cut at least 130 words, and more for some margin"
+            ],
+            "es": [
+              "Saltarte la demo",
+              "Nada: dura exactamente 12 minutos",
+              "Hablar más rápido",
+              "Recortar al menos 130 palabras, y más para tener margen"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "1040 / 130 = 8 minutes, plus 3 and 2 gives 13. You are a minute over, which is 130 words, and a talk needs margin as well.",
+            "es": "1040 / 130 = 8 minutos, más 3 y 2 da 13. Te pasas un minuto, que son 130 palabras, y una charla también necesita margen."
+          }
+        },
+        {
+          "question": {
+            "en": "A poster heading will be read from 3 metres. With the 1/200 rule, how tall should its letters be?",
+            "es": "Un encabezado de póster se leerá desde 3 metros. Con la regla de 1/200, ¿qué altura deberían tener sus letras?"
+          },
+          "options": {
+            "en": [
+              "About 6 mm",
+              "About 15 mm",
+              "About 1.5 mm",
+              "About 60 mm"
+            ],
+            "es": [
+              "Unos 6 mm",
+              "Unos 15 mm",
+              "Unos 1,5 mm",
+              "Unos 60 mm"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "3000 mm / 200 = 15 mm.",
+            "es": "3000 mm / 200 = 15 mm."
+          }
+        },
+        {
+          "question": {
+            "en": "A teammate deletes a committed API key in a new commit and says the repository can now be public. What is still wrong?",
+            "es": "Alguien del equipo borra una clave de API en un commit nuevo y dice que el repositorio ya puede ser público. ¿Qué sigue mal?"
+          },
+          "options": {
+            "en": [
+              "Only the README has to mention it",
+              "Nothing, because the latest version has no key",
+              "The key is still in the history: revoke it, then clean the history",
+              "The licence no longer applies"
+            ],
+            "es": [
+              "Solo hay que mencionarlo en el README",
+              "Nada, porque la última versión no tiene la clave",
+              "La clave sigue en el historial: revócala y luego limpia el historial",
+              "La licencia deja de aplicarse"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Every clone contains all past commits. Revoking comes first because copies may already exist.",
+            "es": "Cada clon contiene todos los commits anteriores. Revocar es lo primero porque quizá ya existan copias."
+          }
+        },
+        {
+          "question": {
+            "en": "A project uses a GPL-3.0 test tool that is never distributed with the app. Must the app be GPL?",
+            "es": "Un proyecto usa una herramienta de pruebas GPL-3.0 que nunca se distribuye con la app. ¿La app debe ser GPL?"
+          },
+          "options": {
+            "en": [
+              "No, using the tool in development does not affect the app's licence",
+              "Yes, any contact with GPL code changes the licence",
+              "Yes, but only if the repository is public",
+              "No, because the GPL applies only to operating systems"
+            ],
+            "es": [
+              "No, usar la herramienta en el desarrollo no afecta la licencia de la app",
+              "Sí, cualquier contacto con código GPL cambia la licencia",
+              "Sí, pero solo si el repositorio es público",
+              "No, porque la GPL solo se aplica a sistemas operativos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The GPL's conditions concern distributing the covered work or something derived from it. Running a tool is not that.",
+            "es": "Las condiciones de la GPL se refieren a distribuir la obra cubierta o algo derivado de ella. Ejecutar una herramienta no lo es."
+          }
+        },
+        {
+          "question": {
+            "en": "Ana wrote 45% of the booking API with Ben. Which sentence is best in an interview?",
+            "es": "Ana escribió con Ben el 45% de la API de reservas. ¿Qué frase es la mejor en una entrevista?"
+          },
+          "options": {
+            "en": [
+              "'I was responsible for some things in the backend.'",
+              "'I built the booking API.'",
+              "'We did the backend.'",
+              "'I worked on the booking API with a teammate and wrote the overlap rule.'"
+            ],
+            "es": [
+              "«Fui responsable de algunas cosas del backend.»",
+              "«Construí la API de reservas.»",
+              "«Hicimos el backend.»",
+              "«Trabajé en la API de reservas con un compañero y escribí la regla de solapamiento.»"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It is true, shows teamwork and names a concrete part that she can explain in depth.",
+            "es": "Es verdad, muestra trabajo en equipo y nombra una parte concreta que puede explicar a fondo."
+          }
+        },
+        {
+          "question": {
+            "en": "In StudyBuddy's timeline the booking slice is 20 hours late in week 8. Why did cutting the email reminders work better than working more hours?",
+            "es": "En la línea de tiempo de StudyBuddy, la rebanada de reservas va 20 horas atrasada en la semana 8. ¿Por qué funcionó mejor quitar los recordatorios por correo que trabajar más horas?"
+          },
+          "options": {
+            "en": [
+              "It made the lost 20 hours disappear",
+              "It gave back 12 hours without touching a must-have or the pilot date",
+              "Email reminders were already finished",
+              "The buffer was already empty in week 8"
+            ],
+            "es": [
+              "Hizo desaparecer las 20 horas perdidas",
+              "Devolvió 12 horas sin tocar un imprescindible ni la fecha del piloto",
+              "Los recordatorios ya estaban terminados",
+              "El margen ya estaba vacío en la semana 8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Scope was the only thing that could move. The buffer had 17 hours left and grew to 29 after the cut, which later paid for the outage in week 10.",
+            "es": "El alcance era lo único que podía moverse. Al margen le quedaban 17 horas y subió a 29 tras el recorte, lo que después pagó la caída de la semana 10."
           }
         }
       ]

@@ -16080,6 +16080,142 @@
     }
    }
   },
+  "cap-research-proposal": {
+   "topics": {
+    "Finding a Problem Worth Solving": {
+     "id": "MT4Ig2uqjTc",
+     "type": "video",
+     "title": "Eric Migicovsky - How to Talk to Users",
+     "channel": "Y Combinator"
+    },
+    "Prior Art and Literature Review": {
+     "id": "zIYC6zG265E",
+     "type": "video",
+     "title": "How to Write a Literature Review: 3 Minute Step-by-step Guide | Scribbr 🎓",
+     "channel": "Scribbr"
+    },
+    "Writing a Convincing Proposal": {
+     "id": "_mfv9NftReQ",
+     "type": "video",
+     "title": "How to write a strong research proposal - and almost anything - using the Heilmeier catechism",
+     "channel": "Nikolaus Correll"
+    },
+    "Assumptions and Success Criteria": {
+     "id": "x97IzhB5bPo",
+     "type": "video",
+     "title": "Pre-Mortem: Avoid Project Failure with This Simple Trick!",
+     "channel": "Online PM Courses - Mike Clayton"
+    },
+    "Working with an Advisor or Client": {
+     "id": "xvPH9g7aEyU",
+     "type": "video",
+     "title": "PhD Supervisor Meeting Mistakes | PhD tips",
+     "channel": "Andy Stapleton"
+    }
+   }
+  },
+  "cap-teamwork-pm": {
+   "topics": {
+    "Team Roles and Working Agreements": {
+     "id": "1U2gngDxFkc",
+     "type": "video",
+     "title": "RACI explained its simple yet powerful - The most watched RACI matrix video on YouTube",
+     "channel": "RACI"
+    },
+    "Sprint Planning and Burn-up Charts": {
+     "id": "2K84aZn9AY8",
+     "type": "video",
+     "title": "What are a Burndown Chart, a Burnup Chart, and Velocity?",
+     "channel": "Online PM Courses - Mike Clayton"
+    },
+    "Calibrating Estimates": {
+     "id": "gE7srp2BzoM",
+     "type": "video",
+     "title": "Planning Poker Explained: How Agile Teams Estimate Story Points",
+     "channel": "Mountain Goat Software: Agile & Scrum Mastery"
+    },
+    "Uneven Contribution and Conflict": {
+     "id": "BpaChja09lc",
+     "type": "video",
+     "title": "What is Social Loafing? (Definition + Examples)",
+     "channel": "Practical Psychology"
+    },
+    "Communication Cadence": {
+     "id": "XCX9hsdt-v8",
+     "type": "video",
+     "title": "Project Communication Plan [STEP-BY-STEP INSTRUCTIONS]",
+     "channel": "Adriana Girdler"
+    }
+   }
+  },
+  "cap-quality-evaluation": {
+   "topics": {
+    "Risk-Based Test Strategy": {
+     "id": "uoxT2pRenQs",
+     "type": "video",
+     "title": "Mutation testing: Who tests the testers?",
+     "channel": "Society of Research Software Engineering"
+    },
+    "User Studies and Feedback": {
+     "id": "RhgUirqki50",
+     "type": "video",
+     "title": "Usability Testing w. 5 Users: Design Process (video 1 of 3)",
+     "channel": "NNgroup"
+    },
+    "Measuring Against Success Metrics": {
+     "id": "Xz0x-8-cgaQ",
+     "type": "video",
+     "title": "Bootstrapping Main Ideas!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Performance and Accessibility Audits": {
+     "id": "zy7Of9WO5JM",
+     "type": "video",
+     "title": "Getting started with aXe - automated accessibility testing",
+     "channel": "axe DevTools®"
+    },
+    "Threats to Validity": {
+     "id": "p_mKHGwvOk8",
+     "type": "video",
+     "title": "Threats to Validity: Construct, Statistical, Internal, and External Validity",
+     "channel": "Dr. Elliott Jardin"
+    }
+   }
+  },
+  "cap-presenting-career": {
+   "topics": {
+    "Technical Writing and the Final Report": {
+     "id": "1AYxMbYZQ1Y",
+     "type": "video",
+     "title": "PhD: How to write a great research paper",
+     "channel": "Microsoft Research"
+    },
+    "Demo and Presentation Design": {
+     "id": "Hp7Id3Yb9XQ",
+     "type": "video",
+     "title": "Susan McConnell (Stanford): Designing effective scientific presentations",
+     "channel": "Science Communication Lab"
+    },
+    "Posters and Videos": {
+     "id": "1RwJbhkCA58",
+     "type": "video",
+     "title": "How to create a better research poster in less time",
+     "channel": "Mike Morrison, Ph.D"
+    },
+    "Open-Sourcing and Licensing": {
+     "id": "9kGrKBOytYM",
+     "type": "video",
+     "title": "Felix Crux   What You Need to Know About Open Source Licenses   PyCon 2016",
+     "channel": "PyCon 2016"
+    },
+    "Portfolio and Interview Stories": {
+     "id": "T25I2FQ9Mok",
+     "type": "video",
+     "title": "Top 10 Behavioral Software Engineering Interview Questions",
+     "channel": "Aced (formerly Exponent)"
+    }
+   }
+  },
   "gdes-foundations": {
    "topics": {
     "Games as Systems": {
