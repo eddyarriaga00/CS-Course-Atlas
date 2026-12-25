@@ -3784,6 +3784,46 @@
     { "en": "Each octave doubles the frequency to add finer detail and halves the amplitude so the detail does not drown the large shapes (gain 0.5). Their maximum total is 1.875, so dividing by it keeps the result within the range of a single octave and the thresholds for water, grass and rock keep working.",
       "es": "Cada octava duplica la frecuencia para agregar detalle más fino y reduce la amplitud a la mitad para que el detalle no tape las formas grandes (ganancia 0.5). Su máximo total es 1.875, así que dividir entre ese número mantiene el resultado dentro del rango de una sola octava y los umbrales para agua, pasto y roca siguen funcionando." }
   ],
+  "gm-matrices-spaces": [
+    { "en": "local = inverse(P) * W. From W = P * local, multiply both sides on the left by the inverse of P. The order matters: W * inverse(P) is a different matrix.",
+      "es": "local = inversa(P) * W. De W = P * local, multiplica ambos lados por la izquierda por la inversa de P. El orden importa: W * inversa(P) es otra matriz." },
+    { "en": "Its rows (or columns) are unit vectors at right angles, so R times R transposed gives dot products of 1 with themselves and 0 with each other: the identity. The translation still has to be handled separately by subtracting the eye first.",
+      "es": "Sus filas (o columnas) son vectores unitarios en ángulo recto, así que R por R transpuesta da productos punto de 1 consigo mismos y 0 entre sí: la identidad. La traslación se maneja aparte, restando primero la posición del ojo." },
+    { "en": "(120, 50). The pixel is 40 px to the right of the centre (160, 100) and on the same height; 40 / 2 = 20 world units to the right of the camera at (100, 50).",
+      "es": "(120, 50). El píxel está 40 px a la derecha del centro (160, 100) y a la misma altura; 40 / 2 = 20 unidades del mundo a la derecha de la cámara en (100, 50)." },
+    { "en": "80 px/s. \"Straight up\" is true in the platform's frame, where the relative horizontal speed is 0. In world space the platform's own velocity must be added, otherwise the platform leaves the player behind.",
+      "es": "80 px/s. \"En vertical\" es cierto en el marco de la plataforma, donde la rapidez horizontal relativa es 0. En el espacio del mundo hay que sumar la velocidad de la plataforma; si no, la plataforma deja atrás al jugador." }
+  ],
+  "gm-rigid-bodies": [
+    { "en": "The disc. The acceleration is g sin(angle) / (1 + I / (m r^2)): 1.5 in the denominator for the disc and 2 for the ring. Mass and radius cancel, only the shape's mass distribution matters.",
+      "es": "El disco. La aceleración es g sen(ángulo) / (1 + I / (m r^2)): 1.5 en el denominador para el disco y 2 para el anillo. La masa y el radio se cancelan; solo importa cómo está repartida la masa." },
+    { "en": "Coulomb's limit is 0.4 * 10 = 4, so 4 is applied. That removes only part of the sliding speed and the contact keeps slipping.",
+      "es": "El límite de Coulomb es 0.4 * 10 = 4, así que se aplica 4. Eso quita solo una parte de la rapidez de deslizamiento y el contacto sigue resbalando." },
+    { "en": "Each link is corrected against its neighbours. A light link gives way almost completely when it is tied to a heavy weight, so each pass moves the weight only a little and the information needs many passes to travel up the chain.",
+      "es": "Cada eslabón se corrige contra sus vecinos. Un eslabón ligero cede casi por completo si está atado a un peso grande, así que cada pasada mueve muy poco el peso y la información necesita muchas pasadas para subir por la cadena." },
+    { "en": "Everything rests on the ground, so counting it as a link would join all bodies into one island, and one rolling ball would keep the whole level awake. A static body cannot pass motion from one side to the other.",
+      "es": "Todo descansa sobre el suelo; si contara como enlace, todos los cuerpos formarían una sola isla y una pelota rodando mantendría despierto todo el nivel. Un cuerpo estático no puede pasar movimiento de un lado a otro." }
+  ],
+  "gm-advanced-collision": [
+    { "en": "The reference face is the face with the largest (least negative) separation; its normal becomes the contact normal. The incident edge is the edge of the other shape that faces it most directly. The incident edge is clipped by the side planes of the reference face, and the points below that face are the contacts.",
+      "es": "La cara de referencia es la que tiene la mayor separación (la menos negativa); su normal es la normal del contacto. La arista incidente es la arista de la otra figura que la enfrenta más de frente. Se recorta la arista incidente con los planos laterales de la cara de referencia, y los puntos que quedan debajo de esa cara son los contactos." },
+    { "en": "Its core is a segment, whose support function only compares two points. Run GJK on the core and subtract the radius from the distance; no curved surface is needed.",
+      "es": "Su núcleo es un segmento, cuya función de soporte solo compara dos puntos. Ejecuta GJK sobre el núcleo y resta el radio a la distancia; no hace falta ninguna superficie curva." },
+    { "en": "200 + 10 * 80 = 1000 px/s: the speed of the ball plus the speed of the fastest point of the bar, the tip. The real approach may be slower, which only costs extra iterations.",
+      "es": "200 + 10 * 80 = 1000 px/s: la rapidez de la pelota más la del punto más rápido de la barra, la punta. El acercamiento real puede ser más lento, y eso solo cuesta más iteraciones." },
+    { "en": "You gain fewer removals and insertions, because an object stays inside its fat box for longer. You lose precision: bigger boxes overlap more, so queries visit more nodes and the narrow phase gets more false candidates.",
+      "es": "Ganas menos eliminaciones e inserciones, porque un objeto permanece más tiempo dentro de su caja holgada. Pierdes precisión: las cajas más grandes se solapan más, así que las consultas visitan más nodos y la fase estrecha recibe más candidatos falsos." }
+  ],
+  "gm-motion-probability": [
+    { "en": "It evaluates the true solution of the spring equation over dt instead of adding small approximate steps. Two steps of dt give exactly the same state as one step of 2 dt, so the frame rate only decides how often you look.",
+      "es": "Evalúa la solución verdadera de la ecuación del resorte durante dt en lugar de sumar pasos aproximados. Dos pasos de dt dan exactamente el mismo estado que uno de 2 dt, así que la tasa de cuadros solo decide cada cuánto miras." },
+    { "en": "When the discriminant is negative or no root is positive, usually because the target flies away at least as fast as the shot. Hold fire, or aim along the target's path anyway if the design wants wasted shots; never use the NaN angle.",
+      "es": "Cuando el discriminante es negativo o ninguna raíz es positiva, normalmente porque el blanco se aleja al menos tan rápido como el proyectil. No dispares, o apunta de todos modos hacia su trayectoria si el diseño acepta tiros perdidos; nunca uses el ángulo NaN." },
+    { "en": "3d6. Its standard deviation is 2.96 against 4.61, because many combinations give middle values and only one gives 3 or 18. The single die makes every result equally likely, so extreme hits are common.",
+      "es": "3d6. Su desviación estándar es 2.96 contra 4.61, porque muchas combinaciones dan valores medios y solo una da 3 o 18. El dado único hace igual de probables todos los resultados, así que los golpes extremos son comunes." },
+    { "en": "For example: momentum stays constant without outside forces; energy never grows in collisions with e <= 1; free fall matches 1/2 g t^2; a crate holds on a slope with tan(angle) < mu; a tower stands still; the same input gives the same state hash.",
+      "es": "Por ejemplo: el momento se conserva sin fuerzas externas; la energía nunca crece en choques con e <= 1; la caída libre coincide con 1/2 g t^2; una caja se sostiene en una pendiente con tan(ángulo) < mu; una torre se queda quieta; la misma entrada da el mismo hash del estado." }
+  ],
   "godot-basics": [
     { "en": "Sprite2D, Player, HUD, Main. _ready is called children first (post-order): Player waits for Sprite2D, Main waits for both Player and HUD, so Main is last and can safely use all of them.",
       "es": "Sprite2D, Player, HUD, Main. _ready se llama primero en los hijos (en postorden): Player espera a Sprite2D y Main espera a Player y a HUD, así que Main es el último y puede usarlos a todos sin riesgo." },

@@ -489,6 +489,10 @@
   "gm-physics",
   "gm-collision",
   "gm-curves-procedural",
+  "gm-matrices-spaces",
+  "gm-rigid-bodies",
+  "gm-advanced-collision",
+  "gm-motion-probability",
   "godot-basics",
   "godot-2d",
   "godot-systems",
@@ -897,6 +901,10 @@
   "gm-physics": "game-math",
   "gm-collision": "game-math",
   "gm-curves-procedural": "game-math",
+  "gm-matrices-spaces": "game-math",
+  "gm-rigid-bodies": "game-math",
+  "gm-advanced-collision": "game-math",
+  "gm-motion-probability": "game-math",
   "godot-basics": "game-engines",
   "godot-2d": "game-engines",
   "godot-systems": "game-engines",
@@ -8236,6 +8244,74 @@
    "es": {
     "title": "Curvas, aleatoriedad y matemáticas procedurales",
     "description": "Las matemáticas detrás del movimiento suave y de los mundos generados: curvas de Bézier con de Casteljau, splines de Catmull-Rom que pasan por puntos de ruta y cómo recorrerlas a rapidez constante con una tabla de longitud de arco, funciones de suavizado e interpolaciones animadas (tweens), generadores de números aleatorios con semilla, distribuciones de dados, mezclas de Fisher-Yates, bolsas de mezcla, tablas de botín ponderadas y contadores de lástima, ruido de valor y de gradiente con octavas para terrenos, y generación procedural con cuevas de autómatas celulares, caminatas aleatorias y puntos espaciados de forma pareja, todo reproducible a partir de una semilla."
+   }
+  },
+  {
+   "id": "gm-matrices-spaces",
+   "title": "Transforms, Spaces and Cameras",
+   "description": "Everything in a game lives in some frame of reference, and most placement bugs are a value used in the wrong one. Build and invert affine matrices, move normals correctly, chain and re-parent transforms without jumps, construct look-at frames that survive the straight-down view, turn a mouse pixel into a world position or a 3D ray, and handle moving platforms and worlds too big for 32-bit floats.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Affine Transforms and Their Inverses",
+    "Transform Hierarchies and Re-Parenting",
+    "Look-At Frames and the Up Problem",
+    "Unprojection and Mouse Picking",
+    "Moving Frames and Floating Origins"
+   ],
+   "es": {
+    "title": "Transformaciones, espacios y cámaras",
+    "description": "En un juego todo vive en algún marco de referencia, y la mayoría de los errores de posición son un valor usado en el marco equivocado. Construye e invierte matrices afines, mueve normales correctamente, encadena transformaciones y cambia de padre sin saltos, construye marcos look-at que resisten la vista directa hacia abajo, convierte un píxel del mouse en una posición del mundo o en un rayo 3D, y maneja plataformas móviles y mundos demasiado grandes para números float de 32 bits."
+   }
+  },
+  {
+   "id": "gm-rigid-bodies",
+   "title": "Rigid Bodies, Friction and Joints",
+   "description": "From bouncing balls to a real solver: compute the centre of mass and moment of inertia of any polygon, apply impulses that also spin bodies, limit friction with Coulomb's cone, hold bodies together with rods, ropes, pins and chains, make stacks stand with accumulated and warm-started impulses, and let quiet islands sleep. The main program is a wrecking ball that knocks down a sleeping pyramid.",
+   "difficulty": "advanced",
+   "topics": [
+    "Torque and Moment of Inertia",
+    "Impulses with Spin and Friction",
+    "Joints and Constraints",
+    "Sequential Impulses and Stacking",
+    "Islands, Sleeping and Waking"
+   ],
+   "es": {
+    "title": "Cuerpos rígidos, fricción y uniones",
+    "description": "De pelotas que rebotan a un solucionador de verdad: calcula el centro de masa y el momento de inercia de cualquier polígono, aplica impulsos que también hacen girar, limita la fricción con el cono de Coulomb, une cuerpos con barras, cuerdas, pernos y cadenas, logra que las pilas se mantengan en pie con impulsos acumulados y arranque en caliente, y deja dormir a las islas tranquilas. El programa principal es una bola de demolición que derriba una pirámide dormida."
+   }
+  },
+  {
+   "id": "gm-advanced-collision",
+   "title": "Contacts, GJK and Continuous Collision",
+   "description": "What a physics engine needs beyond \"do they overlap?\": contact points found by clipping faces, one algorithm (GJK) that measures the distance between any two convex shapes, time of impact for spinning bodies, broad phases that remember the previous tick with fat boxes in a dynamic tree, and a capsule that slides around corners without jitter. The main program sends a field of asteroids through the whole pipeline with collision layers.",
+   "difficulty": "advanced",
+   "topics": [
+    "Contact Manifolds",
+    "Minkowski Differences and GJK",
+    "Continuous Collision for Rotating Bodies",
+    "Dynamic AABB Trees",
+    "Capsules and Collide-and-Slide"
+   ],
+   "es": {
+    "title": "Contactos, GJK y colisión continua",
+    "description": "Lo que un motor de física necesita además de \"¿se solapan?\": puntos de contacto hallados recortando caras, un solo algoritmo (GJK) que mide la distancia entre dos figuras convexas cualesquiera, el momento del impacto de cuerpos que giran, fases amplias que recuerdan el tick anterior con cajas holgadas en un árbol dinámico, y una cápsula que se desliza por las esquinas sin temblar. El programa principal hace pasar un campo de asteroides por todo el proceso con capas de colisión."
+   }
+  },
+  {
+   "id": "gm-motion-probability",
+   "title": "Springs, Prediction, Chance and a Sandbox",
+   "description": "The math that makes motion feel alive and luck feel fair, ending in a capstone. Use exact critically damped springs that no frame spike can break, lead moving targets and guide homing missiles, shape random numbers into the distributions a game needs, compute dice and damage odds exactly instead of guessing, and assemble a tested physics sandbox with crates, a rope, a predictive cannon and damage rolls.",
+   "difficulty": "advanced",
+   "topics": [
+    "Critically Damped Springs",
+    "Interception and Homing",
+    "Shaping Random Distributions",
+    "Dice and Damage Math",
+    "Testing a Physics Sandbox"
+   ],
+   "es": {
+    "title": "Resortes, predicción, azar y un sandbox",
+    "description": "Las matemáticas que hacen que el movimiento se sienta vivo y la suerte se sienta justa, con un proyecto final. Usa resortes exactos con amortiguamiento crítico que ningún tirón de cuadros puede romper, adelanta el tiro a blancos móviles y guía misiles, da a los números aleatorios la distribución que el juego necesita, calcula de forma exacta las probabilidades de dados y daño en lugar de adivinar, y arma un sandbox de física probado, con cajas, una cuerda, un cañón que predice y tiradas de daño."
    }
   },
   {

@@ -8061,6 +8061,239 @@
      }
     }
    ]
+  },
+  {
+   "id": "gm-marble-run",
+   "track": "game-math",
+   "icon": "🔮",
+   "level": "intermediate",
+   "minutes": 90,
+   "title": {
+    "en": "Build a marble run",
+    "es": "Construye una pista de canicas"
+   },
+   "blurb": {
+    "en": "Write a small physics engine in six steps: falling balls, the nearest point of a wall, bounces with restitution, marbles that knock each other, a fixed time step with a finish line, and a race you can watch frame by frame in text.",
+    "es": "Escribe un pequeño motor de física en seis pasos: canicas que caen, el punto más cercano de una pared, rebotes con restitución, canicas que se golpean entre sí, un paso de tiempo fijo con línea de meta y una carrera que puedes ver cuadro por cuadro en texto."
+   },
+   "steps": [
+    {
+     "id": "fall",
+     "lang": "js",
+     "title": {
+      "en": "Let it fall",
+      "es": "Déjala caer"
+     },
+     "prompt": {
+      "en": "Build a marble run from the physics up. A ball is `{ name, x, y, vx, vy, r }` and y grows downward. Write `fall(ball, dt)` that returns a NEW ball after one semi-implicit Euler step: first `vy` grows by `GRAVITY * dt`, then the ball moves by its NEW velocity times `dt`.",
+      "es": "Construye una pista de canicas desde la física. Una canica es `{ name, x, y, vx, vy, r }` e y crece hacia abajo. Escribe `fall(ball, dt)` que devuelva una canica NUEVA después de un paso de Euler semiimplícito: primero `vy` crece en `GRAVITY * dt` y luego la canica se mueve con su velocidad NUEVA por `dt`."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  // change vy first, then x and y\n  return { ...ball };\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n",
+     "tests": [
+      [
+       "fall({ name: \"A\", x: 2, y: 1, vx: 4, vy: 0, r: 0.5 }, 0.5)",
+       "{\"name\":\"A\",\"x\":4,\"y\":6,\"vx\":4,\"vy\":10,\"r\":0.5}"
+      ],
+      [
+       "(() => { const b = { x: 0, y: 0, vx: 1, vy: 2, r: 1 }; fall(b, 0.1); return b.vy; })()",
+       "2"
+      ],
+      [
+       "(() => { let b = START[0]; for (let i = 0; i < 60; i++) b = fall(b, 1 / 60); return +b.y.toFixed(2); })()",
+       "11.17"
+      ]
+     ],
+     "hint": {
+      "en": "`const vy = ball.vy + GRAVITY * dt;` then `return { ...ball, x: ..., y: ball.y + vy * dt, vy };`.",
+      "es": "`const vy = ball.vy + GRAVITY * dt;` y luego `return { ...ball, x: ..., y: ball.y + vy * dt, vy };`."
+     }
+    },
+    {
+     "id": "closest",
+     "lang": "js",
+     "title": {
+      "en": "The nearest point of a wall",
+      "es": "El punto más cercano de una pared"
+     },
+     "prompt": {
+      "en": "Walls are segments `[x1, y1, x2, y2]`. Add `closest(wall, x, y)` that returns the point `[px, py]` of the segment nearest to `(x, y)`: project the point onto the line with a dot product and clamp the parameter to 0..1 so the answer stays on the segment.",
+      "es": "Las paredes son segmentos `[x1, y1, x2, y2]`. Agrega `closest(wall, x, y)` que devuelva el punto `[px, py]` del segmento más cercano a `(x, y)`: proyecta el punto sobre la recta con un producto punto y limita el parámetro a 0..1 para que la respuesta quede dentro del segmento."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall;\n  return [x1, y1];\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n",
+     "tests": [
+      [
+       "closest([0, 0, 10, 0], 4, 3)",
+       "[4,0]"
+      ],
+      [
+       "closest([0, 0, 10, 0], 14, 3)",
+       "[10,0]"
+      ],
+      [
+       "closest([0, 0, 10, 0], -5, -5)",
+       "[0,0]"
+      ],
+      [
+       "closest([0, 0, 4, 4], 4, 0)",
+       "[2,2]"
+      ],
+      [
+       "closest([3, 1, 3, 9], 7, 5)",
+       "[3,5]"
+      ]
+     ],
+     "hint": {
+      "en": "With `d` from the first end to the second, `t = ((p - p1) . d) / (d . d)`. The answer is `p1 + d * t` after clamping t.",
+      "es": "Con `d` del primer extremo al segundo, `t = ((p - p1) . d) / (d . d)`. La respuesta es `p1 + d * t` después de limitar t."
+     }
+    },
+    {
+     "id": "bounce",
+     "lang": "js",
+     "title": {
+      "en": "Bounce off the walls",
+      "es": "Rebota en las paredes"
+     },
+     "prompt": {
+      "en": "Add `bounce(ball, wall, e)`. Find the closest point of the wall and the distance `d` to it. When `d >= ball.r` (or `d` is 0) return the ball as it is. Otherwise the normal `n` points from the wall to the ball: place the ball at `closest + n * r`, and if it moves into the wall (`vn = v.n < 0`) subtract `(1 + e) * vn * n` from its velocity.",
+      "es": "Agrega `bounce(ball, wall, e)`. Busca el punto más cercano de la pared y la distancia `d` a él. Cuando `d >= ball.r` (o `d` es 0) devuelve la canica tal cual. Si no, la normal `n` apunta de la pared a la canica: coloca la canica en `closest + n * r` y, si se mueve hacia la pared (`vn = v.n < 0`), resta `(1 + e) * vn * n` a su velocidad."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  return ball;\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n",
+     "tests": [
+      [
+       "bounce({ x: 5, y: -0.4, vx: 3, vy: 10, r: 0.5 }, [0, 0, 10, 0], 0.5)",
+       "{\"x\":5,\"y\":-0.5,\"vx\":3,\"vy\":-5,\"r\":0.5}"
+      ],
+      [
+       "bounce({ x: 5, y: -2, vx: 3, vy: 10, r: 0.5 }, [0, 0, 10, 0], 0.5)",
+       "{\"x\":5,\"y\":-2,\"vx\":3,\"vy\":10,\"r\":0.5}"
+      ],
+      [
+       "bounce({ x: 5, y: -0.25, vx: 3, vy: -4, r: 0.5 }, [0, 0, 10, 0], 0.5)",
+       "{\"x\":5,\"y\":-0.5,\"vx\":3,\"vy\":-4,\"r\":0.5}"
+      ],
+      [
+       "(() => { const b = bounce({ x: 5, y: 4.5, vx: 0, vy: 10, r: 1 }, [0, 0, 10, 10], 0); return [b.x, b.y, b.vx, b.vy].map((v) => +v.toFixed(3)); })()",
+       "[5.457,4.043,5,5]"
+      ]
+     ],
+     "hint": {
+      "en": "`nx = dx / d`, `ny = dy / d`, `vn = vx * nx + vy * ny`. Use `j = vn < 0 ? (1 + e) * vn : 0` and subtract `j * nx` and `j * ny`.",
+      "es": "`nx = dx / d`, `ny = dy / d`, `vn = vx * nx + vy * ny`. Usa `j = vn < 0 ? (1 + e) * vn : 0` y resta `j * nx` y `j * ny`."
+     }
+    },
+    {
+     "id": "knock",
+     "lang": "js",
+     "title": {
+      "en": "Marbles that collide",
+      "es": "Canicas que chocan"
+     },
+     "prompt": {
+      "en": "Add `knock(a, b, e)` for two marbles of equal mass that returns the pair `[a, b]`. If they do not overlap return them unchanged. Otherwise move each one half of the overlap apart along the normal from a to b, and when they approach (`vn = (vb - va).n < 0`) apply `j = -(1 + e) * vn / 2`: a loses `j * n` and b gains it.",
+      "es": "Agrega `knock(a, b, e)` para dos canicas de igual masa, que devuelva el par `[a, b]`. Si no se solapan, devuélvelas sin cambios. Si no, separa cada una la mitad del solapamiento a lo largo de la normal de a hacia b y, cuando se acercan (`vn = (vb - va).n < 0`), aplica `j = -(1 + e) * vn / 2`: a pierde `j * n` y b lo gana."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  return [a, b];\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  if (overlap <= 0 || d === 0) return [a, b];\n  const nx = dx / d, ny = dy / d;\n  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;\n  const j = vn < 0 ? -(1 + e) * vn / 2 : 0, p = overlap / 2;\n  return [\n    { ...a, x: a.x - nx * p, y: a.y - ny * p, vx: a.vx - j * nx, vy: a.vy - j * ny },\n    { ...b, x: b.x + nx * p, y: b.y + ny * p, vx: b.vx + j * nx, vy: b.vy + j * ny }\n  ];\n}\n",
+     "tests": [
+      [
+       "knock({ x: 0, y: 0, vx: 4, vy: 1, r: 1 }, { x: 1.5, y: 0, vx: 0, vy: 0, r: 1 }, 1)",
+       "[{\"x\":-0.25,\"y\":0,\"vx\":0,\"vy\":1,\"r\":1},{\"x\":1.75,\"y\":0,\"vx\":4,\"vy\":0,\"r\":1}]"
+      ],
+      [
+       "knock({ x: 0, y: 0, vx: 4, vy: 0, r: 1 }, { x: 3, y: 0, vx: 0, vy: 0, r: 1 }, 1)",
+       "[{\"x\":0,\"y\":0,\"vx\":4,\"vy\":0,\"r\":1},{\"x\":3,\"y\":0,\"vx\":0,\"vy\":0,\"r\":1}]"
+      ],
+      [
+       "knock({ x: 0, y: 0, vx: -1, vy: 0, r: 1 }, { x: 0, y: 1, vx: 0, vy: 2, r: 1 }, 0.5)",
+       "[{\"x\":0,\"y\":-0.5,\"vx\":-1,\"vy\":0,\"r\":1},{\"x\":0,\"y\":1.5,\"vx\":0,\"vy\":2,\"r\":1}]"
+      ],
+      [
+       "(() => { const [a, b] = knock({ x: 0, y: 0, vx: 4, vy: 0, r: 1 }, { x: 1.5, y: 0, vx: 0, vy: 0, r: 1 }, 0); return [a.vx, b.vx]; })()",
+       "[2,2]"
+      ]
+     ],
+     "hint": {
+      "en": "Compute `n`, `vn` and `j` first. Then `a` moves by `-n * overlap / 2` and gets `v - j * n`; `b` moves by `+n * overlap / 2` and gets `v + j * n`.",
+      "es": "Calcula primero `n`, `vn` y `j`. Luego `a` se mueve `-n * overlap / 2` y queda con `v - j * n`; `b` se mueve `+n * overlap / 2` y queda con `v + j * n`."
+     }
+    },
+    {
+     "id": "tick",
+     "lang": "js",
+     "title": {
+      "en": "One tick of the world",
+      "es": "Un tick del mundo"
+     },
+     "prompt": {
+      "en": "A world is `{ walls, finish, time, order, balls }`. Add `tick(world)` with the fixed step `dt = 1 / 240`: let every ball `fall`, `knock` every pair (i before k, with e = 0.6), `bounce` every ball off every wall in order (e = 0.3), then move the names of balls with `y > finish` to the end of `order` and drop them from `balls`. Return a new world with `time + dt`.",
+      "es": "Un mundo es `{ walls, finish, time, order, balls }`. Agrega `tick(world)` con el paso fijo `dt = 1 / 240`: haz caer (`fall`) cada canica, choca (`knock`) cada par (i antes que k, con e = 0.6), rebota (`bounce`) cada canica en cada pared en orden (e = 0.3), y luego pasa los nombres de las canicas con `y > finish` al final de `order` y quítalas de `balls`. Devuelve un mundo nuevo con `time + dt`."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  if (overlap <= 0 || d === 0) return [a, b];\n  const nx = dx / d, ny = dy / d;\n  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;\n  const j = vn < 0 ? -(1 + e) * vn / 2 : 0, p = overlap / 2;\n  return [\n    { ...a, x: a.x - nx * p, y: a.y - ny * p, vx: a.vx - j * nx, vy: a.vy - j * ny },\n    { ...b, x: b.x + nx * p, y: b.y + ny * p, vx: b.vx + j * nx, vy: b.vy + j * ny }\n  ];\n}\n\nfunction tick(world) {\n  const dt = 1 / 240, balls = world.balls.map((b) => fall(b, dt));\n  // pairs, walls, finish line\n  return { ...world, balls };\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  if (overlap <= 0 || d === 0) return [a, b];\n  const nx = dx / d, ny = dy / d;\n  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;\n  const j = vn < 0 ? -(1 + e) * vn / 2 : 0, p = overlap / 2;\n  return [\n    { ...a, x: a.x - nx * p, y: a.y - ny * p, vx: a.vx - j * nx, vy: a.vy - j * ny },\n    { ...b, x: b.x + nx * p, y: b.y + ny * p, vx: b.vx + j * nx, vy: b.vy + j * ny }\n  ];\n}\n\nfunction tick(world) {\n  const dt = 1 / 240, balls = world.balls.map((b) => fall(b, dt));\n  for (let i = 0; i < balls.length; i++)\n    for (let k = i + 1; k < balls.length; k++)\n      [balls[i], balls[k]] = knock(balls[i], balls[k], 0.6);\n  const moved = balls.map((b) => world.walls.reduce((m, w) => bounce(m, w, 0.3), b));\n  const out = moved.filter((b) => b.y > world.finish).map((b) => b.name);\n  return { ...world, time: world.time + dt, order: [...world.order, ...out],\n    balls: moved.filter((b) => b.y <= world.finish) };\n}\n",
+     "tests": [
+      [
+       "(() => { let w = { walls: WALLS, finish: 18, time: 0, order: [], balls: START }; for (let i = 0; i < 120; i++) w = tick(w); return w.balls.map((b) => [b.name, +b.x.toFixed(2), +b.y.toFixed(2)]); })()",
+       "[[\"A\",2.15,2.83],[\"B\",4.05,3.31],[\"C\",6,3.52]]"
+      ],
+      [
+       "(() => { let w = { walls: [], finish: 5, time: 0, order: [\"Z\"], balls: START }; for (let i = 0; i < 240; i++) w = tick(w); return [w.order, w.balls.length, +w.time.toFixed(3)]; })()",
+       "[[\"Z\",\"A\",\"B\",\"C\"],0,1]"
+      ],
+      [
+       "(() => { let w = { walls: [[0, 5, 20, 5]], finish: 9, time: 0, order: [], balls: [START[0]] }; for (let i = 0; i < 960; i++) w = tick(w); return +w.balls[0].y.toFixed(1); })()",
+       "4.5"
+      ]
+     ],
+     "hint": {
+      "en": "`[balls[i], balls[k]] = knock(balls[i], balls[k], 0.6);` inside two loops. For the walls, `world.walls.reduce((m, w) => bounce(m, w, 0.3), b)` passes the ball from wall to wall.",
+      "es": "`[balls[i], balls[k]] = knock(balls[i], balls[k], 0.6);` dentro de dos ciclos. Para las paredes, `world.walls.reduce((m, w) => bounce(m, w, 0.3), b)` pasa la canica de pared en pared."
+     }
+    },
+    {
+     "id": "race",
+     "lang": "js",
+     "title": {
+      "en": "Film the race",
+      "es": "Filma la carrera"
+     },
+     "prompt": {
+      "en": "Finish it! `draw(world)` is given and turns a world into rows of text. Write `race(start, walls)`: make a world with `finish: 18`, `time: 0` and an empty `order`, and film it. `film` starts with a drawing of the start and gets one more after every 240 ticks. Tick until no balls are left (at most 240 * 20 ticks) and return `{ order, time, film }` with the time rounded to 2 decimals. Then print `race(START, WALLS).film` frame by frame and change WALLS to design your own run.",
+      "es": "¡Termínala! `draw(world)` ya está dada y convierte un mundo en filas de texto. Escribe `race(start, walls)`: crea un mundo con `finish: 18`, `time: 0` y `order` vacío, y fílmalo. `film` empieza con un dibujo de la salida y recibe otro después de cada 240 ticks. Avanza hasta que no queden canicas (como máximo 240 * 20 ticks) y devuelve `{ order, time, film }` con el tiempo redondeado a 2 decimales. Después imprime `race(START, WALLS).film` cuadro por cuadro y cambia WALLS para diseñar tu propia pista."
+     },
+     "starter": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  if (overlap <= 0 || d === 0) return [a, b];\n  const nx = dx / d, ny = dy / d;\n  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;\n  const j = vn < 0 ? -(1 + e) * vn / 2 : 0, p = overlap / 2;\n  return [\n    { ...a, x: a.x - nx * p, y: a.y - ny * p, vx: a.vx - j * nx, vy: a.vy - j * ny },\n    { ...b, x: b.x + nx * p, y: b.y + ny * p, vx: b.vx + j * nx, vy: b.vy + j * ny }\n  ];\n}\n\nfunction tick(world) {\n  const dt = 1 / 240, balls = world.balls.map((b) => fall(b, dt));\n  for (let i = 0; i < balls.length; i++)\n    for (let k = i + 1; k < balls.length; k++)\n      [balls[i], balls[k]] = knock(balls[i], balls[k], 0.6);\n  const moved = balls.map((b) => world.walls.reduce((m, w) => bounce(m, w, 0.3), b));\n  const out = moved.filter((b) => b.y > world.finish).map((b) => b.name);\n  return { ...world, time: world.time + dt, order: [...world.order, ...out],\n    balls: moved.filter((b) => b.y <= world.finish) };\n}\n\nfunction draw(world) {\n  const rows = Array.from({ length: 18 }, () => Array(23).fill(' '));\n  for (const [x1, y1, x2, y2] of world.walls) {\n    const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));\n    for (let i = 0; i <= n; i++) {\n      const x = Math.round(x1 + (x2 - x1) * i / n), y = Math.round(y1 + (y2 - y1) * i / n);\n      if (rows[y]) rows[y][x] = '#';\n    }\n  }\n  for (const b of world.balls) {\n    const row = rows[Math.floor(b.y)];\n    if (row) row[Math.round(b.x)] = b.name;\n  }\n  return rows.map((r) => r.join('').trimEnd());\n}\nfunction race(start, walls) {\n  let world = { balls: start, walls, finish: 18, time: 0, order: [] };\n  const film = [draw(world)];\n  return { order: world.order, time: world.time, film };\n}\n",
+     "solution": "// The marble run: walls are [x1, y1, x2, y2], y grows downward, 1 unit = 1 character.\nconst GRAVITY = 20;\nconst WALLS = [\n  [0, 3, 14, 6], [22, 7, 8, 10], [0, 11, 14, 14],\n  [0, 0, 0, 18], [22, 0, 22, 18]\n];\nconst START = [\n  { name: 'A', x: 2, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'B', x: 4, y: 1, vx: 0, vy: 0, r: 0.5 },\n  { name: 'C', x: 6, y: 1, vx: 0, vy: 0, r: 0.5 }\n];\n\nfunction fall(ball, dt) {\n  const vy = ball.vy + GRAVITY * dt;\n  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + vy * dt, vy };\n}\n\nfunction closest(wall, x, y) {\n  const [x1, y1, x2, y2] = wall, dx = x2 - x1, dy = y2 - y1;\n  const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);\n  const k = Math.max(0, Math.min(1, t));\n  return [x1 + dx * k, y1 + dy * k];\n}\n\nfunction bounce(ball, wall, e) {\n  const [cx, cy] = closest(wall, ball.x, ball.y);\n  const dx = ball.x - cx, dy = ball.y - cy, d = Math.sqrt(dx * dx + dy * dy);\n  if (d >= ball.r || d === 0) return ball;\n  const nx = dx / d, ny = dy / d, vn = ball.vx * nx + ball.vy * ny;\n  const j = vn < 0 ? (1 + e) * vn : 0;\n  return { ...ball, x: cx + nx * ball.r, y: cy + ny * ball.r,\n    vx: ball.vx - j * nx, vy: ball.vy - j * ny };\n}\n\nfunction knock(a, b, e) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const overlap = a.r + b.r - d;\n  if (overlap <= 0 || d === 0) return [a, b];\n  const nx = dx / d, ny = dy / d;\n  const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;\n  const j = vn < 0 ? -(1 + e) * vn / 2 : 0, p = overlap / 2;\n  return [\n    { ...a, x: a.x - nx * p, y: a.y - ny * p, vx: a.vx - j * nx, vy: a.vy - j * ny },\n    { ...b, x: b.x + nx * p, y: b.y + ny * p, vx: b.vx + j * nx, vy: b.vy + j * ny }\n  ];\n}\n\nfunction tick(world) {\n  const dt = 1 / 240, balls = world.balls.map((b) => fall(b, dt));\n  for (let i = 0; i < balls.length; i++)\n    for (let k = i + 1; k < balls.length; k++)\n      [balls[i], balls[k]] = knock(balls[i], balls[k], 0.6);\n  const moved = balls.map((b) => world.walls.reduce((m, w) => bounce(m, w, 0.3), b));\n  const out = moved.filter((b) => b.y > world.finish).map((b) => b.name);\n  return { ...world, time: world.time + dt, order: [...world.order, ...out],\n    balls: moved.filter((b) => b.y <= world.finish) };\n}\n\nfunction draw(world) {\n  const rows = Array.from({ length: 18 }, () => Array(23).fill(' '));\n  for (const [x1, y1, x2, y2] of world.walls) {\n    const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));\n    for (let i = 0; i <= n; i++) {\n      const x = Math.round(x1 + (x2 - x1) * i / n), y = Math.round(y1 + (y2 - y1) * i / n);\n      if (rows[y]) rows[y][x] = '#';\n    }\n  }\n  for (const b of world.balls) {\n    const row = rows[Math.floor(b.y)];\n    if (row) row[Math.round(b.x)] = b.name;\n  }\n  return rows.map((r) => r.join('').trimEnd());\n}\nfunction race(start, walls) {\n  let world = { balls: start, walls, finish: 18, time: 0, order: [] };\n  const film = [draw(world)];\n  for (let n = 1; world.balls.length && n <= 240 * 20; n++) {\n    world = tick(world);\n    if (n % 240 === 0) film.push(draw(world));\n  }\n  return { order: world.order, time: +world.time.toFixed(2), film };\n}\n",
+     "tests": [
+      [
+       "race(START, WALLS).order",
+       "[\"C\",\"B\",\"A\"]"
+      ],
+      [
+       "race(START, WALLS).time",
+       "9.45"
+      ],
+      [
+       "race(START, WALLS).film[0]",
+       "[\"#                     #\",\"# A B C               #\",\"#                     #\",\"###                   #\",\"#  ####               #\",\"#      #####          #\",\"#           ###       #\",\"#                   ###\",\"#               ####  #\",\"#          #####      #\",\"#       ###           #\",\"###                   #\",\"#  ####               #\",\"#      #####          #\",\"#           ###       #\",\"#                     #\",\"#                     #\",\"#                     #\"]"
+      ],
+      [
+       "race(START, WALLS).film[2]",
+       "[\"#                     #\",\"#                     #\",\"#                     #\",\"###                   #\",\"#  ####   A           #\",\"#      #####B C       #\",\"#           ###       #\",\"#                   ###\",\"#               ####  #\",\"#          #####      #\",\"#       ###           #\",\"###                   #\",\"#  ####               #\",\"#      #####          #\",\"#           ###       #\",\"#                     #\",\"#                     #\",\"#                     #\"]"
+      ],
+      [
+       "race([START[0]], []).order",
+       "[\"A\"]"
+      ]
+     ],
+     "hint": {
+      "en": "Use `for (let n = 1; world.balls.length && n <= 240 * 20; n++)`, call `world = tick(world)` and push a drawing when `n % 240 === 0`.",
+      "es": "Usa `for (let n = 1; world.balls.length && n <= 240 * 20; n++)`, llama a `world = tick(world)` y agrega un dibujo cuando `n % 240 === 0`."
+     }
+    }
+   ]
   }
  ]
 }

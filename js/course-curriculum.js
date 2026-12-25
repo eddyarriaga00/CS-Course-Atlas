@@ -2586,6 +2586,28 @@ window.COURSE_CURRICULUM = {
           "gm-collision",
           "gm-curves-procedural"
         ]
+      },
+      {
+        "id": "gm-spaces-bodies",
+        "title": {
+          "en": "Spaces and Rigid Bodies",
+          "es": "Espacios y cuerpos rígidos"
+        },
+        "modules": [
+          "gm-matrices-spaces",
+          "gm-rigid-bodies"
+        ]
+      },
+      {
+        "id": "gm-contacts-sandbox",
+        "title": {
+          "en": "Contacts, Chance and a Capstone",
+          "es": "Contactos, azar y proyecto final"
+        },
+        "modules": [
+          "gm-advanced-collision",
+          "gm-motion-probability"
+        ]
       }
     ],
     "game-engines": [
@@ -177103,12 +177125,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the guard example, narrow the field of view to 60 degrees and predict which of A to F are still seen before running it.",
           "Core: give the Watchtower turret a proper intercept: solve |p + v t - turret| = boltSpeed * t for t instead of using distance / speed, and compare the shots needed.",
           "Core: make the bouncing ball lose 10% of its normal speed on every bounce (e = 0.9) and print the speed after each of the first five bounces.",
+          "On paper: a = (3, 4) and b = (4, 0). Work out both lengths, a.b, the angle between them and the projection of a onto b, then check them with `atan2`.",
           "Stretch: add a gun to the moon of the sun-planet-moon chain and compute the world position of its muzzle at t = 1.5 s with one matrix product."
         ],
         "es": [
           "Calentamiento: en el ejemplo del guardia, reduce el campo de visión a 60 grados y predice cuáles de A a F se siguen viendo antes de ejecutarlo.",
           "Núcleo: dale a la torreta de Watchtower una intercepción de verdad: resuelve |p + v t - torreta| = velocidadBala * t para t en lugar de usar distancia / velocidad, y compara cuántos disparos necesita.",
           "Núcleo: haz que la pelota pierda el 10% de su velocidad normal en cada rebote (e = 0.9) e imprime la rapidez después de cada uno de los primeros cinco rebotes.",
+          "En papel: a = (3, 4) y b = (4, 0). Calcula las dos longitudes, a.b, el ángulo entre ellos y la proyección de a sobre b, y luego compruébalos con `atan2`.",
           "Desafío: agrega un cañón a la luna de la cadena sol-planeta-luna y calcula la posición en el mundo de su boca en t = 1.5 s con un solo producto de matrices."
         ]
       },
@@ -177423,6 +177447,81 @@ window.COURSE_CURRICULUM = {
             "en": "Angles and Trigonometry: Converting between angles and directions: (cos a, sin a) turns an angle into a unit vector, atan2(dy, dx) turns a direction back into an angle over the full circle, and wrapping a difference into [-180, 180) gives the shortest turn. Rotating a point by a uses x cos a - y sin a and x sin a + y cos a; orbits and polar movement advance an angle over time. The other choices describe Vector Operations in Practice, Projection and Reflection, Interpolation and Smoothing.",
             "es": "Ángulos y trigonometría: Convertir entre ángulos y direcciones: (cos a, sen a) convierte un ángulo en un vector unitario, atan2(dy, dx) convierte una dirección de vuelta en un ángulo en toda la circunferencia, y ajustar una diferencia al rango [-180, 180) da el giro más corto. Rotar un punto un ángulo a usa x cos a - y sen a y x sen a + y cos a; las órbitas y el movimiento polar avanzan un ángulo con el tiempo. Las otras opciones describen Operaciones con vectores en la práctica, Proyección y reflexión, Interpolación y suavizado."
           }
+        },
+        {
+          "question": {
+            "en": "A turret faces 350 degrees and the target is at 20 degrees. How should it turn?",
+            "es": "Una torreta mira a 350 grados y el blanco está a 20 grados. ¿Cómo debe girar?"
+          },
+          "options": {
+            "en": [
+              "-330 degrees",
+              "+370 degrees",
+              "-30 degrees",
+              "+30 degrees"
+            ],
+            "es": [
+              "-330 grados",
+              "+370 grados",
+              "-30 grados",
+              "+30 grados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "20 - 350 = -330; wrapping it into [-180, 180) by adding 360 gives +30, the short way through 0. Without the wrap the turret swings almost a full circle.",
+            "es": "20 - 350 = -330; al llevarlo al rango [-180, 180) sumando 360 queda +30, el camino corto pasando por 0. Sin ese ajuste la torreta da casi una vuelta completa."
+          }
+        },
+        {
+          "question": {
+            "en": "Diagonal movement adds (1, 0) and (0, 1) and then multiplies by the speed. What goes wrong?",
+            "es": "El movimiento en diagonal suma (1, 0) y (0, 1) y luego multiplica por la rapidez. ¿Qué sale mal?"
+          },
+          "options": {
+            "en": [
+              "The player cannot move diagonally",
+              "The player moves about 41% faster on diagonals",
+              "The player moves at half speed",
+              "The direction is wrong by 45 degrees"
+            ],
+            "es": [
+              "El jugador no puede moverse en diagonal",
+              "El jugador se mueve cerca de un 41% más rápido en diagonal",
+              "El jugador se mueve a la mitad de la rapidez",
+              "La dirección está equivocada por 45 grados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The vector (1, 1) has length sqrt(2) = 1.414. Normalise the direction before multiplying, but only when its length is above 0 (and for an analogue stick only when it is above 1).",
+            "es": "El vector (1, 1) mide sqrt(2) = 1.414. Normaliza la dirección antes de multiplicar, pero solo si su longitud es mayor que 0 (y con un stick analógico, solo si es mayor que 1)."
+          }
+        },
+        {
+          "question": {
+            "en": "A character runs into a wall with unit normal n. You keep only v - (v.n)n when v.n < 0. What does the player see?",
+            "es": "Un personaje corre contra una pared con normal unitaria n. Cuando v.n < 0 conservas solo v - (v.n)n. ¿Qué ve el jugador?"
+          },
+          "options": {
+            "en": [
+              "The character stops dead",
+              "The character bounces back",
+              "The character slides along the wall",
+              "The character climbs the wall"
+            ],
+            "es": [
+              "El personaje se detiene en seco",
+              "El personaje rebota hacia atrás",
+              "El personaje se desliza a lo largo de la pared",
+              "El personaje trepa la pared"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only the part of the velocity into the wall is removed; the part along it stays. That is the bounce formula with e = 0.",
+            "es": "Solo se quita la parte de la velocidad que va hacia la pared; la parte paralela se queda. Es la fórmula del rebote con e = 0."
+          }
         }
       ]
     },
@@ -177496,12 +177595,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the integrator example change the step to 1/120 s and predict, before running, whether explicit Euler's energy growth gets better or worse.",
           "Core: add a seventh ball with mass 0.5 to the break shot and update the positional correction so it uses inverse masses.",
           "Core: make the cannon choose the high arc when a wall is between it and the target (test the low arc against the wall's box first).",
+          "On paper: with dt = 0.1, a = -40x, x = 1 and v = 0, do two steps of explicit Euler and two of semi-implicit Euler. Compare v * v + 40 * x * x for both, which should stay at 40.",
           "Stretch: replace the bullet sub-steps in the stability example with a swept test against every wall, and count how many checks each method performs."
         ],
         "es": [
           "Calentamiento: en el ejemplo de los integradores cambia el paso a 1/120 s y predice, antes de ejecutarlo, si el crecimiento de energía de Euler explícito mejora o empeora.",
           "Núcleo: agrega una séptima bola de masa 0.5 a la salida del billar y actualiza la corrección de posición para que use masas inversas.",
           "Núcleo: haz que el cañón elija el arco alto cuando hay una pared entre él y el blanco (prueba primero el arco bajo contra la caja de la pared).",
+          "En papel: con dt = 0.1, a = -40x, x = 1 y v = 0, haz dos pasos de Euler explícito y dos de Euler semiimplícito. Compara v * v + 40 * x * x en ambos, que debería mantenerse en 40.",
           "Desafío: reemplaza los subpasos de la bala del ejemplo de estabilidad por una prueba de barrido contra cada pared, y cuenta cuántas comprobaciones hace cada método."
         ]
       },
@@ -177813,6 +177914,81 @@ window.COURSE_CURRICULUM = {
             "en": "Forces, Mass and Impulses: A force changes velocity over time through a = F / m (gravity, springs F = -kx - cv, drag); an impulse J changes it instantly by J / m (a hit, a jump, a knockback). A force applied for a time t adds up to the impulse F t. Critical damping c = 2 sqrt(km) returns a spring to rest fastest without overshooting. The other choices describe Integration Methods, Projectile Motion and Aiming, Rigid-Body Collision Response.",
             "es": "Fuerzas, masa e impulsos: Una fuerza cambia la velocidad con el tiempo mediante a = F / m (gravedad, resortes F = -kx - cv, resistencia del aire); un impulso J la cambia al instante en J / m (un golpe, un salto, un retroceso). Una fuerza aplicada durante un tiempo t equivale al impulso F t. El amortiguamiento crítico c = 2 sqrt(km) devuelve un resorte al reposo lo más rápido posible sin pasarse. Las otras opciones describen Métodos de integración, Movimiento de proyectiles y puntería, Respuesta a colisiones de cuerpos rígidos."
           }
+        },
+        {
+          "question": {
+            "en": "A spring door has mass 1 and stiffness k = 100. Which damping closes it fastest without swinging past?",
+            "es": "Una puerta con resorte tiene masa 1 y rigidez k = 100. ¿Qué amortiguamiento la cierra más rápido sin que se pase?"
+          },
+          "options": {
+            "en": [
+              "c = 20",
+              "c = 5",
+              "c = 100",
+              "c = 0"
+            ],
+            "es": [
+              "c = 20",
+              "c = 5",
+              "c = 100",
+              "c = 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Critical damping is 2 * sqrt(k * m) = 2 * sqrt(100) = 20. Less damping swings through, more damping closes slowly.",
+            "es": "El amortiguamiento crítico es 2 * sqrt(k * m) = 2 * sqrt(100) = 20. Con menos se pasa de largo y con más cierra despacio."
+          }
+        },
+        {
+          "question": {
+            "en": "A 2 kg ball at 6 m/s hits a resting 4 kg ball head-on and they stick together. What is their speed?",
+            "es": "Una bola de 2 kg a 6 m/s choca de frente con una de 4 kg en reposo y quedan pegadas. ¿Cuál es su rapidez?"
+          },
+          "options": {
+            "en": [
+              "3 m/s",
+              "6 m/s",
+              "2 m/s",
+              "1.5 m/s"
+            ],
+            "es": [
+              "3 m/s",
+              "6 m/s",
+              "2 m/s",
+              "1.5 m/s"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Momentum is conserved: 2 * 6 = 12 = (2 + 4) * v, so v = 2. Sticking together is e = 0, which loses kinetic energy (36 J become 12 J).",
+            "es": "El momento se conserva: 2 * 6 = 12 = (2 + 4) * v, así que v = 2. Quedar pegadas es e = 0, lo que pierde energía cinética (36 J pasan a 12 J)."
+          }
+        },
+        {
+          "question": {
+            "en": "A falling body feels quadratic drag F = k v^2 against its weight m g. What is its terminal speed?",
+            "es": "Un cuerpo que cae siente un arrastre cuadrático F = k v^2 contra su peso m g. ¿Cuál es su rapidez terminal?"
+          },
+          "options": {
+            "en": [
+              "m g / k",
+              "k / (m g)",
+              "It has none, it keeps accelerating",
+              "sqrt(m g / k)"
+            ],
+            "es": [
+              "m g / k",
+              "k / (m g)",
+              "No tiene, sigue acelerando",
+              "sqrt(m g / k)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "At terminal speed the forces cancel: k v^2 = m g, so v = sqrt(m g / k). With linear drag F = k v the answer would be m g / k.",
+            "es": "A la rapidez terminal las fuerzas se cancelan: k v^2 = m g, así que v = sqrt(m g / k). Con arrastre lineal F = k v la respuesta sería m g / k."
+          }
         }
       ]
     },
@@ -177886,12 +178062,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the SAT example move the triangle to (200, 140) and predict which axis will separate the shapes before you run it.",
           "Core: add a \"ray vs convex polygon\" function that returns the hit normal as well as t, and draw the normal at the laser's hit point in the asteroid field.",
           "Core: make the broad-phase example print, for cell sizes 8, 16, 32 and 64, both the number of circle tests and the number of cell insertions, and find the best size.",
+          "On paper: use the slab method for a ray from (0, 0) along (2, 1) against the box x 4..8, y 1..5. Write the t-interval of each axis, intersect them, and say which side is hit.",
           "Stretch: let the character controller jump (an upward impulse) and use a short downward raycast to decide when it is grounded again."
         ],
         "es": [
           "Calentamiento: en el ejemplo de SAT mueve el triángulo a (200, 140) y predice qué eje separará las figuras antes de ejecutarlo.",
           "Núcleo: agrega una función \"rayo contra polígono convexo\" que devuelva la normal del impacto además de t, y dibuja la normal en el punto donde pega el láser en el campo de asteroides.",
           "Núcleo: haz que el ejemplo de la fase amplia imprima, para celdas de 8, 16, 32 y 64, la cantidad de pruebas entre círculos y la de inserciones en celdas, y encuentra el mejor tamaño.",
+          "En papel: usa el método de las franjas (slabs) con un rayo desde (0, 0) en la dirección (2, 1) contra la caja x 4..8, y 1..5. Escribe el intervalo de t de cada eje, interséctalos y di qué lado se golpea.",
           "Desafío: permite que el controlador de personaje salte (un impulso hacia arriba) y usa un rayo corto hacia abajo para decidir cuándo vuelve a estar en el suelo."
         ]
       },
@@ -178203,6 +178381,81 @@ window.COURSE_CURRICULUM = {
             "en": "Raycasting: Finding where a ray o + t d (t >= 0) first meets a shape: a quadratic for circles, the slab method (intersecting the t-intervals of each axis) for boxes, and cross products for segments. Used for line of sight, hitscan weapons, picking and ground checks; DDA walks the cells of a tile grid in the order the ray crosses them. The other choices describe The Separating Axis Theorem, Broad Phase, Swept Collisions and Time of Impact.",
             "es": "Lanzamiento de rayos: Encontrar dónde un rayo o + t d (t >= 0) toca primero una figura: una ecuación cuadrática para los círculos, el método de franjas (intersecar los intervalos de t de cada eje) para las cajas y productos cruz para los segmentos. Se usa para la línea de visión, armas de impacto instantáneo, selección y comprobar el suelo; DDA recorre las celdas de una cuadrícula de tiles en el orden en que el rayo las cruza. Las otras opciones describen El teorema del eje separador, Fase amplia, Colisiones de barrido y tiempo de impacto."
           }
+        },
+        {
+          "question": {
+            "en": "Two boxes overlap by 6 px on x and by 2 px on y. Which push separates them with the least movement?",
+            "es": "Dos cajas se solapan 6 px en x y 2 px en y. ¿Qué empujón las separa con el menor movimiento?"
+          },
+          "options": {
+            "en": [
+              "6 px along x",
+              "2 px along y",
+              "8 px along the diagonal",
+              "Both pushes, one after the other"
+            ],
+            "es": [
+              "6 px en x",
+              "2 px en y",
+              "8 px en diagonal",
+              "Los dos empujones, uno después del otro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The minimum translation vector uses the axis with the smallest overlap. Pushing on x instead makes a character standing on a floor shoot out of its side.",
+            "es": "El vector de traslación mínima usa el eje con menor solapamiento. Empujar en x hace que un personaje parado en el piso salga disparado por un lado."
+          }
+        },
+        {
+          "question": {
+            "en": "A ray meets a box for t from 3 to 7 on x and from 8 to 12 on y. What is the result?",
+            "es": "Un rayo cruza una caja para t de 3 a 7 en x y de 8 a 12 en y. ¿Cuál es el resultado?"
+          },
+          "options": {
+            "en": [
+              "A hit at t = 3",
+              "A hit at t = 8",
+              "A hit at t = 7",
+              "No hit"
+            ],
+            "es": [
+              "Impacto en t = 3",
+              "Impacto en t = 8",
+              "Impacto en t = 7",
+              "No hay impacto"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The ray is inside the box only while it is inside both slabs. The intervals do not overlap (7 < 8), so it passes by the corner.",
+            "es": "El rayo está dentro de la caja solo mientras está dentro de las dos franjas. Los intervalos no se cruzan (7 < 8), así que pasa junto a la esquina."
+          }
+        },
+        {
+          "question": {
+            "en": "Sort and sweep on the x axis works badly in one of these levels. Which one?",
+            "es": "Ordenar y barrer en el eje x funciona mal en uno de estos niveles. ¿En cuál?"
+          },
+          "options": {
+            "en": [
+              "A tall tower where most objects share the same x range",
+              "A long side-scrolling level",
+              "A level with only ten objects",
+              "A level where nothing moves"
+            ],
+            "es": [
+              "Una torre alta donde casi todos los objetos comparten el mismo rango de x",
+              "Un nivel largo de desplazamiento lateral",
+              "Un nivel con solo diez objetos",
+              "Un nivel donde nada se mueve"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "When all x intervals overlap every pair is a candidate. Sweep along the axis with the largest spread (here the y axis) or use a grid.",
+            "es": "Cuando todos los intervalos en x se solapan, cada par es candidato. Barre por el eje con mayor dispersión (aquí, el eje y) o usa una cuadrícula."
+          }
         }
       ]
     },
@@ -178276,12 +178529,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the easing example add easeInOutQuad and predict its value at t = 0.25 before running it.",
           "Core: give the island's road a cart that moves along it at 60 px/s using the arc-length table, and print its position every second.",
           "Core: add a pity rule to the loot table that doubles the legendary weight after every 20 opens without one, and measure the new longest drought.",
+          "On paper: find the point at t = 0.5 of the cubic Bézier with control points (0,0), (0,8), (8,8), (8,0) with de Casteljau's construction, and write the direction of the curve there.",
           "Stretch: after the cave smoothing, connect every region to the largest one by carving straight tunnels between their closest cells, then re-run the flood fill to confirm one region."
         ],
         "es": [
           "Calentamiento: en el ejemplo de suavizado agrega easeInOutQuad y predice su valor en t = 0.25 antes de ejecutarlo.",
           "Núcleo: ponle a la carretera de la isla un carrito que la recorra a 60 px/s usando la tabla de longitud de arco, e imprime su posición cada segundo.",
           "Núcleo: agrega a la tabla de botín una regla de lástima que duplique el peso del legendario cada 20 aperturas sin obtenerlo, y mide la nueva sequía más larga.",
+          "En papel: encuentra el punto en t = 0.5 de la Bézier cúbica con puntos de control (0,0), (0,8), (8,8), (8,0) con la construcción de De Casteljau, y escribe la dirección de la curva en ese punto.",
           "Desafío: después de suavizar la cueva, conecta cada región con la más grande excavando túneles rectos entre sus celdas más cercanas, y vuelve a hacer el relleno por inundación para confirmar que queda una sola región."
         ]
       },
@@ -178592,6 +178847,1692 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Easing and Tweening: An easing function maps linear progress t in [0, 1] to eased progress: ease-in starts slowly, ease-out ends slowly, in-out does both, and back or bounce overshoot or rebound. A tween animates a value from a start to an end over a duration by applying an easing function to the elapsed fraction of time. The other choices describe Bézier and Catmull-Rom Curves, Randomness for Games, Noise.",
             "es": "Suavizado e interpolación animada: Una función de suavizado convierte el avance lineal t en [0, 1] en un avance suavizado: ease-in empieza despacio, ease-out termina despacio, in-out hace ambas cosas, y back o bounce se pasan o rebotan. Un tween anima un valor desde un inicio hasta un final durante cierto tiempo aplicando una función de suavizado a la fracción de tiempo transcurrida. Las otras opciones describen Curvas de Bézier y de Catmull-Rom, Aleatoriedad para videojuegos, Ruido."
+          }
+        },
+        {
+          "question": {
+            "en": "A loot table has weights common 70, rare 25, legendary 5. What is the chance of at least one legendary in 10 opens?",
+            "es": "Una tabla de botín tiene pesos común 70, raro 25, legendario 5. ¿Cuál es la probabilidad de al menos un legendario en 10 aperturas?"
+          },
+          "options": {
+            "en": [
+              "50%",
+              "5%",
+              "About 40%",
+              "About 95%"
+            ],
+            "es": [
+              "50%",
+              "5%",
+              "Cerca del 40%",
+              "Cerca del 95%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The chance of none is 0.95^10 = 0.599, so at least one is 40.1%. Adding 5% ten times counts the lucky runs with two or more several times.",
+            "es": "La probabilidad de ninguno es 0.95^10 = 0.599, así que al menos uno es 40.1%. Sumar 5% diez veces cuenta varias veces los casos con dos o más."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do level generators take a seed instead of calling `Math.random()` directly?",
+            "es": "¿Por qué los generadores de niveles reciben una semilla en lugar de llamar directamente a `Math.random()`?"
+          },
+          "options": {
+            "en": [
+              "Seeded numbers are more random",
+              "The same seed rebuilds the same level, so bugs can be reproduced and levels shared",
+              "`Math.random()` cannot return fractions",
+              "It uses less memory"
+            ],
+            "es": [
+              "Los números con semilla son más aleatorios",
+              "La misma semilla reconstruye el mismo nivel, así que los errores se pueden reproducir y los niveles compartir",
+              "`Math.random()` no puede devolver fracciones",
+              "Usa menos memoria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`Math.random()` cannot be seeded, so a broken level is gone after a reload. A seeded generator turns a whole world into one number.",
+            "es": "`Math.random()` no acepta semilla, así que un nivel roto desaparece al recargar. Un generador con semilla convierte un mundo entero en un solo número."
+          }
+        },
+        {
+          "question": {
+            "en": "You sum 5 octaves of noise, each with twice the frequency and half the amplitude of the one before. What does the fifth octave add?",
+            "es": "Sumas 5 octavas de ruido, cada una con el doble de frecuencia y la mitad de amplitud que la anterior. ¿Qué aporta la quinta octava?"
+          },
+          "options": {
+            "en": [
+              "The large hills",
+              "Nothing, it cancels out",
+              "A constant offset",
+              "Small, fine detail about 1/16 as high as the first"
+            ],
+            "es": [
+              "Las colinas grandes",
+              "Nada, se cancela",
+              "Un desplazamiento constante",
+              "Detalle pequeño y fino, de cerca de 1/16 de la altura de la primera"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Its amplitude is 0.5^4 = 1/16 and its frequency 2^4 = 16 times the first. When the sample spacing is too coarse to show it, it only adds flicker, so far terrain uses fewer octaves.",
+            "es": "Su amplitud es 0.5^4 = 1/16 y su frecuencia es 2^4 = 16 veces la de la primera. Si el espaciado de las muestras es demasiado grueso para mostrarla, solo agrega parpadeo; por eso el terreno lejano usa menos octavas."
+          }
+        }
+      ]
+    },
+    "gm-matrices-spaces": {
+      "minutes": 130,
+      "prerequisites": [
+        "gm-vectors-trig"
+      ],
+      "whyItMatters": {
+        "en": "The sword floats two metres from the hand, the click selects the unit next to the one under the pointer, the player slides off the elevator, the camera spins when it looks straight down, and everything starts to shake twenty kilometres from the start. These look like five different bugs, but they are the same one: a position, direction or velocity was read in one space and used in another. This module gives you the habit that prevents them: name the space of every value, convert with a matrix or its inverse, and know which quantities (points, directions, normals, velocities) follow which rule. Computer Graphics showed the matrix chain that draws a triangle; here the same matrices answer gameplay questions, and mostly run backwards.",
+        "es": "La espada flota a dos metros de la mano, el clic selecciona la unidad que está al lado de la que tienes bajo el puntero, el jugador se resbala del elevador, la cámara gira cuando mira directo hacia abajo y todo empieza a temblar a veinte kilómetros del inicio. Parecen cinco errores distintos, pero son el mismo: una posición, una dirección o una velocidad se leyó en un espacio y se usó en otro. Este módulo te da el hábito que los evita: nombrar el espacio de cada valor, convertir con una matriz o su inversa y saber qué cantidades (puntos, direcciones, normales, velocidades) siguen cada regla. Gráficos por computadora mostró la cadena de matrices que dibuja un triángulo; aquí las mismas matrices responden preguntas del juego, y casi siempre se usan al revés."
+      },
+      "objectives": {
+        "en": [
+          "Build, invert and decompose 2D affine matrices, and transform points, directions and normals each with the right rule.",
+          "Keep an object in place while changing its parent, recognise shear, and update hierarchies with dirty flags.",
+          "Construct an orthonormal look-at frame and keep it stable when the view passes through the up direction.",
+          "Convert mouse pixels to world points in 2D and to rays in 3D, and zoom about the cursor.",
+          "Diagnose frame-of-reference bugs: inherited velocity, rotating frames and float precision far from the origin."
+        ],
+        "es": [
+          "Construir, invertir y descomponer matrices afines 2D, y transformar puntos, direcciones y normales con la regla correcta para cada uno.",
+          "Mantener un objeto en su lugar al cambiarlo de padre, reconocer la inclinación (shear) y actualizar jerarquías con marcas de cambio (dirty flags).",
+          "Construir un marco look-at ortonormal y mantenerlo estable cuando la vista pasa por la dirección \"arriba\".",
+          "Convertir píxeles del mouse en puntos del mundo en 2D y en rayos en 3D, y hacer zoom alrededor del cursor.",
+          "Diagnosticar errores de marco de referencia: velocidad heredada, marcos que giran y precisión de los float lejos del origen."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Rotation, atan2, dot and cross products (Vectors and Trigonometry for Games)",
+          "Multiplying small matrices by vectors (Linear Algebra helps but is not required)"
+        ],
+        "es": [
+          "Rotación, atan2, productos punto y cruz (Vectores y trigonometría para videojuegos)",
+          "Multiplicar matrices pequeñas por vectores (Álgebra lineal ayuda, pero no es obligatoria)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A matrix name like `worldFromLocal` says what goes in and what comes out; neighbouring names must match when you multiply.",
+          "Points use the translation, directions do not, and normals need the inverse transpose when the scale is not uniform.",
+          "Re-parenting without a jump is `newLocal = inverse(newParentWorld) * world`.",
+          "Drawing goes local to world to screen; picking is the same chain inverted, step by step.",
+          "Velocity also belongs to a frame: add the platform's velocity when you leave it, and keep coordinates small near the player."
+        ],
+        "es": [
+          "Un nombre como `worldFromLocal` dice qué entra y qué sale de la matriz; al multiplicar, los nombres vecinos deben coincidir.",
+          "Los puntos usan la traslación, las direcciones no, y las normales necesitan la inversa transpuesta cuando la escala no es uniforme.",
+          "Cambiar de padre sin saltos es `nuevoLocal = inversa(mundoDelNuevoPadre) * mundo`.",
+          "Dibujar va de local a mundo y a pantalla; seleccionar con el mouse es la misma cadena invertida, paso a paso.",
+          "La velocidad también pertenece a un marco: suma la velocidad de la plataforma al dejarla, y mantén pequeñas las coordenadas cerca del jugador."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing a screen position from a mouse event with a world position: it works until the camera moves or zooms.",
+          "Transforming a direction as if it were a point, so the translation is added to a velocity or a normal.",
+          "Scaling a parent differently in x and y and rotating the children: the result has shear and cannot be split into rotation and scale.",
+          "Building a look-at frame with a fixed up vector and letting the camera look exactly along it."
+        ],
+        "es": [
+          "Comparar una posición de pantalla de un evento del mouse con una posición del mundo: funciona hasta que la cámara se mueve o hace zoom.",
+          "Transformar una dirección como si fuera un punto, con lo que la traslación se suma a una velocidad o a una normal.",
+          "Escalar un padre distinto en x y en y, y rotar a los hijos: el resultado queda inclinado y no se puede separar en rotación y escala.",
+          "Construir un marco look-at con un vector \"arriba\" fijo y permitir que la cámara mire justo en esa dirección."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the crane example set the hook's local rotation to 0 and predict its world angle at t = 1.5 before running it.",
+          "On paper: M scales by 2 and then moves by (10, 0). Write M and its inverse, and check the round trip of the point (3, 4) by hand.",
+          "Core: add dragging to the zoom example: while the pointer is held, move the camera so the world point grabbed at the start stays under it.",
+          "Core: extend `pick` in the 3D example so it also returns the hit point, project that point back to the screen and print the distance in pixels to the click.",
+          "Stretch: give the carousel in the last example a rider who lets go at t = 1 s, draw the straight path the rider follows, and explain why it is tangent to the circle."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de la grúa pon en 0 la rotación local del gancho y predice su ángulo en el mundo en t = 1.5 antes de ejecutarlo.",
+          "En papel: M escala por 2 y luego mueve (10, 0). Escribe M y su inversa, y comprueba a mano la ida y vuelta del punto (3, 4).",
+          "Núcleo: agrega arrastre al ejemplo del zoom: mientras se mantiene el puntero, mueve la cámara para que el punto del mundo que se agarró al inicio siga debajo de él.",
+          "Núcleo: amplía `pick` en el ejemplo 3D para que también devuelva el punto del impacto, proyecta ese punto de vuelta a la pantalla e imprime la distancia en píxeles al clic.",
+          "Desafío: agrega al carrusel del último ejemplo un pasajero que se suelta en t = 1 s, dibuja la trayectoria recta que sigue y explica por qué es tangente al círculo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A bone's world matrix is W and its parent's world matrix is P. What is the bone's local matrix?",
+          "Why can the view matrix of a camera without scale be inverted by transposing its rotation part?",
+          "The camera is at (100, 50) with zoom 2 on a 320 x 200 canvas. Which world point is under the pixel (200, 100)?",
+          "A character stands on a platform that moves at 80 px/s and jumps straight up. What horizontal velocity must it have in world space, and why?"
+        ],
+        "es": [
+          "La matriz de mundo de un hueso es W y la de su padre es P. ¿Cuál es la matriz local del hueso?",
+          "¿Por qué la matriz de vista de una cámara sin escala se puede invertir transponiendo su parte de rotación?",
+          "La cámara está en (100, 50) con zoom 2 en un canvas de 320 x 200. ¿Qué punto del mundo está bajo el píxel (200, 100)?",
+          "Un personaje está parado sobre una plataforma que se mueve a 80 px/s y salta en vertical. ¿Qué velocidad horizontal debe tener en el espacio del mundo y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Affine Transforms and Their Inverses",
+            "es": "Transformaciones afines y sus inversas"
+          },
+          "definition": {
+            "en": "An affine transform is a linear part (rotation, scale, shear) plus a translation, stored in 2D as six numbers. Its inverse undoes it, which converts values the other way between two spaces. Points use the translation, directions ignore it, and normals are moved by the inverse transpose so they stay perpendicular to the surface.",
+            "es": "Una transformación afín es una parte lineal (rotación, escala, inclinación) más una traslación, y en 2D se guarda en seis números. Su inversa la deshace, es decir, convierte valores en el sentido contrario entre dos espacios. Los puntos usan la traslación, las direcciones la ignoran y las normales se mueven con la inversa transpuesta para seguir siendo perpendiculares a la superficie."
+          }
+        },
+        {
+          "term": {
+            "en": "Transform Hierarchies and Re-Parenting",
+            "es": "Jerarquías de transformaciones y cambio de padre"
+          },
+          "definition": {
+            "en": "Every node stores a local transform relative to its parent; its world transform is the parent's world times its local. To move a node to a new parent without a visible jump, the new local is the inverse of the new parent's world times the old world. Dirty flags recompute only the branches that changed.",
+            "es": "Cada nodo guarda una transformación local relativa a su padre; su transformación de mundo es la del padre por la local. Para pasar un nodo a otro padre sin un salto visible, la nueva local es la inversa del mundo del nuevo padre por el mundo anterior. Las marcas de cambio recalculan solo las ramas que cambiaron."
+          }
+        },
+        {
+          "term": {
+            "en": "Look-At Frames and the Up Problem",
+            "es": "Marcos look-at y el problema de \"arriba\""
+          },
+          "definition": {
+            "en": "A look-at frame is three perpendicular unit vectors: forward from eye to target, right = forward x up, and the true up = right x forward. When forward is parallel to the chosen up vector the cross product is zero and the frame is undefined; near that direction it flips. Carrying the previous up vector avoids both.",
+            "es": "Un marco look-at son tres vectores unitarios perpendiculares: adelante, del ojo al objetivo; derecha = adelante x arriba; y el arriba verdadero = derecha x adelante. Cuando adelante es paralelo al vector \"arriba\" elegido, el producto cruz es cero y el marco no está definido; cerca de esa dirección, se voltea. Conservar el vector \"arriba\" anterior evita ambos problemas."
+          }
+        },
+        {
+          "term": {
+            "en": "Unprojection and Mouse Picking",
+            "es": "Desproyección y selección con el mouse"
+          },
+          "definition": {
+            "en": "Turning a pixel back into the world. With a 2D camera it is one inverse transform. With a 3D perspective camera a pixel is a whole ray: convert it to normalised device coordinates, scale by the field of view, rotate by the camera frame, and intersect the ray with the scene, keeping the nearest positive hit.",
+            "es": "Convertir un píxel de vuelta al mundo. Con una cámara 2D es una transformación inversa. Con una cámara 3D en perspectiva un píxel es un rayo completo: conviértelo a coordenadas normalizadas de dispositivo, escálalo según el campo de visión, gíralo con el marco de la cámara e interseca el rayo con la escena, quedándote con el impacto positivo más cercano."
+          }
+        },
+        {
+          "term": {
+            "en": "Moving Frames and Floating Origins",
+            "es": "Marcos móviles y origen flotante"
+          },
+          "definition": {
+            "en": "Velocities are relative to a frame: leaving a moving platform means adding its velocity, and a point on a rotating body moves at v + omega x r. Coordinates also depend on where the origin is: 32-bit floats have about 7 digits, so far from the origin small steps are lost, and large worlds shift the origin back to the player.",
+            "es": "Las velocidades son relativas a un marco: dejar una plataforma móvil implica sumar su velocidad, y un punto de un cuerpo que gira se mueve a v + omega x r. Las coordenadas también dependen de dónde está el origen: los float de 32 bits tienen unos 7 dígitos, así que lejos del origen se pierden los pasos pequeños, y los mundos grandes vuelven a poner el origen cerca del jugador."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Inverse transpose",
+            "es": "Inversa transpuesta"
+          },
+          "definition": {
+            "en": "The matrix (M^-1)^T that moves surface normals correctly. For a pure rotation it equals the rotation itself, which is why the mistake of using M only shows up once something is scaled unevenly.",
+            "es": "La matriz (M^-1)^T que mueve correctamente las normales de una superficie. Para una rotación pura es igual a la propia rotación; por eso el error de usar M solo aparece cuando algo se escala de forma desigual."
+          }
+        },
+        {
+          "term": {
+            "en": "Orthonormal frame",
+            "es": "Marco ortonormal"
+          },
+          "definition": {
+            "en": "A set of unit vectors at right angles to each other, used as the axes of a camera or an object. Coordinates in the frame are plain dot products with its axes, and its inverse is its transpose.",
+            "es": "Un conjunto de vectores unitarios perpendiculares entre sí, usados como ejes de una cámara o de un objeto. Las coordenadas en el marco son simples productos punto con sus ejes, y su inversa es su transpuesta."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot docs: matrices and transforms",
+            "es": "Documentación de Godot: matrices y transformaciones"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/math/matrices_and_transforms.html"
+        },
+        {
+          "label": {
+            "en": "MDN: canvas setTransform and its six numbers",
+            "es": "MDN: setTransform de canvas y sus seis números"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform"
+        },
+        {
+          "label": {
+            "en": "Anton Gerdelan: mouse picking with ray casting",
+            "es": "Anton Gerdelan: selección con el mouse mediante rayos"
+          },
+          "url": "https://antongerdelan.net/opengl/raycasting.html"
+        },
+        {
+          "label": {
+            "en": "Godot docs: large world coordinates",
+            "es": "Documentación de Godot: coordenadas de mundos grandes"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/physics/large_world_coordinates.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A turret (local matrix T) sits on a tank (world matrix K). An enemy is at world position e. Which expression gives the enemy's position in turret space?",
+            "es": "Una torreta (matriz local T) está sobre un tanque (matriz de mundo K). Un enemigo está en la posición de mundo e. ¿Qué expresión da la posición del enemigo en el espacio de la torreta?"
+          },
+          "options": {
+            "en": [
+              "K * T * e",
+              "inverse(K * T) * e",
+              "inverse(K) * T * e",
+              "e - T"
+            ],
+            "es": [
+              "K * T * e",
+              "inversa(K * T) * e",
+              "inversa(K) * T * e",
+              "e - T"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "K * T goes from turret space to world space. The enemy is in world space, so the chain must run backwards: inverse(K * T), which equals inverse(T) * inverse(K).",
+            "es": "K * T va del espacio de la torreta al del mundo. El enemigo está en el espacio del mundo, así que la cadena se recorre al revés: inversa(K * T), que es igual a inversa(T) * inversa(K)."
+          }
+        },
+        {
+          "question": {
+            "en": "A wall is scaled by 3 in x only. Its normals are multiplied by the same matrix, and the reflections look wrong. What should be used instead?",
+            "es": "Un muro se escala por 3 solo en x. Sus normales se multiplican por la misma matriz y los rebotes se ven mal. ¿Qué se debe usar?"
+          },
+          "options": {
+            "en": [
+              "The same matrix with the translation included",
+              "The matrix applied twice",
+              "The inverse transpose of the linear part, then normalise",
+              "The determinant of the matrix"
+            ],
+            "es": [
+              "La misma matriz con la traslación incluida",
+              "La matriz aplicada dos veces",
+              "La inversa transpuesta de la parte lineal, y luego normalizar",
+              "El determinante de la matriz"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Stretching along x makes the surface flatter in x, so the normal must lean away from x, the opposite of what M does. The inverse transpose keeps normal and surface perpendicular for every matrix.",
+            "es": "Estirar en x aplana la superficie en x, así que la normal debe alejarse de x, lo contrario de lo que hace M. La inversa transpuesta mantiene perpendiculares la normal y la superficie con cualquier matriz."
+          }
+        },
+        {
+          "question": {
+            "en": "You attach a sword to a hand with `sword.parent = hand` and nothing else, and the sword jumps. Why?",
+            "es": "Unes una espada a una mano con `sword.parent = hand` y nada más, y la espada salta. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Its old local transform is now interpreted in the hand's space",
+              "The hand has no matrix",
+              "The sword needs a larger scale",
+              "Matrices cannot be multiplied in 2D"
+            ],
+            "es": [
+              "Su transformación local anterior ahora se interpreta en el espacio de la mano",
+              "La mano no tiene matriz",
+              "La espada necesita una escala mayor",
+              "Las matrices no se pueden multiplicar en 2D"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The numbers did not change but their frame did. Either compute the local that keeps the world pose (inverse(hand) * swordWorld) or set the exact grip offset on purpose.",
+            "es": "Los números no cambiaron, pero su marco sí. O calculas la local que conserva la pose en el mundo (inversa(mano) * mundoDeLaEspada) o pones a propósito la posición exacta del agarre."
+          }
+        },
+        {
+          "question": {
+            "en": "A camera orbits over a planet. Exactly above the pole the picture spins 180 degrees in one frame. What is happening?",
+            "es": "Una cámara orbita sobre un planeta. Justo encima del polo la imagen gira 180 grados en un cuadro. ¿Qué ocurre?"
+          },
+          "options": {
+            "en": [
+              "The near plane is too close",
+              "The planet rotates too fast",
+              "The float precision is too low",
+              "forward x up changes sign as forward passes through the up direction"
+            ],
+            "es": [
+              "El plano cercano está demasiado cerca",
+              "El planeta gira demasiado rápido",
+              "La precisión de los float es muy baja",
+              "adelante x arriba cambia de signo cuando adelante pasa por la dirección \"arriba\""
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The right vector comes from a cross product with a fixed up. On one side of the pole it points one way, on the other side the opposite way. Use the previous frame's up vector, or clamp the pitch below 90 degrees.",
+            "es": "El vector derecho sale de un producto cruz con un \"arriba\" fijo. A un lado del polo apunta en un sentido y al otro lado, en el opuesto. Usa el vector \"arriba\" del cuadro anterior o limita la inclinación a menos de 90 grados."
+          }
+        },
+        {
+          "question": {
+            "en": "The camera is at world (400, 300), zoom 2, canvas 320 x 200. What is the world position under the pixel (0, 0)?",
+            "es": "La cámara está en (400, 300) del mundo, con zoom 2 y un canvas de 320 x 200. ¿Qué posición del mundo está bajo el píxel (0, 0)?"
+          },
+          "options": {
+            "en": [
+              "(80, 100)",
+              "(240, 200)",
+              "(320, 250)",
+              "(400, 300)"
+            ],
+            "es": [
+              "(80, 100)",
+              "(240, 200)",
+              "(320, 250)",
+              "(400, 300)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "world = (pixel - centre) / zoom + camera = (-160 / 2 + 400, -100 / 2 + 300) = (320, 250). The answer (240, 200) forgets to divide by the zoom.",
+            "es": "mundo = (píxel - centro) / zoom + cámara = (-160 / 2 + 400, -100 / 2 + 300) = (320, 250). La respuesta (240, 200) olvida dividir entre el zoom."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 3D strategy game, a click is tested against several unit spheres and three of them are hit by the ray. Which one is selected?",
+            "es": "En un juego de estrategia 3D, un clic se prueba contra varias esferas de unidades y el rayo toca tres. ¿Cuál se selecciona?"
+          },
+          "options": {
+            "en": [
+              "The one with the smallest positive distance t along the ray",
+              "The first one in the array",
+              "The one whose centre is closest to the camera's target",
+              "The one with the largest radius"
+            ],
+            "es": [
+              "La que tiene la menor distancia positiva t a lo largo del rayo",
+              "La primera del arreglo",
+              "La que tiene el centro más cerca del objetivo de la cámara",
+              "La de mayor radio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The smallest positive t is the surface the player actually sees at that pixel. Negative values are behind the camera and must be ignored.",
+            "es": "La menor t positiva es la superficie que el jugador ve realmente en ese píxel. Los valores negativos están detrás de la cámara y se deben ignorar."
+          }
+        },
+        {
+          "question": {
+            "en": "A seat is 40 px from the centre of a carousel that spins at 2 rad/s and does not move. How fast does the seat move, and in which direction?",
+            "es": "Un asiento está a 40 px del centro de un carrusel que gira a 2 rad/s y no se desplaza. ¿A qué rapidez y en qué dirección se mueve el asiento?"
+          },
+          "options": {
+            "en": [
+              "2 px/s, outwards",
+              "80 px/s, at a right angle to the line from the centre",
+              "20 px/s, towards the centre",
+              "80 px/s, straight away from the centre"
+            ],
+            "es": [
+              "2 px/s, hacia afuera",
+              "80 px/s, en ángulo recto con la línea que sale del centro",
+              "20 px/s, hacia el centro",
+              "80 px/s, alejándose del centro en línea recta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "v = omega x r has length 2 * 40 = 80 and is perpendicular to r. That is why a rider who lets go flies off along the tangent, not outwards.",
+            "es": "v = omega x r mide 2 * 40 = 80 y es perpendicular a r. Por eso un pasajero que se suelta sale por la tangente y no hacia afuera."
+          }
+        },
+        {
+          "question": {
+            "en": "A character walks 0.02 units per tick. At x = 1 000 000 with 32-bit floats it does not move at all. Why?",
+            "es": "Un personaje camina 0.02 unidades por tick. En x = 1 000 000, con float de 32 bits, no se mueve nada. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The speed was rounded to 0 before adding",
+              "The collision system blocks it",
+              "32-bit floats cannot store one million",
+              "The gap between neighbouring floats there is 0.0625, so adding 0.02 rounds back to the same number"
+            ],
+            "es": [
+              "La velocidad se redondeó a 0 antes de sumar",
+              "El sistema de colisiones lo bloquea",
+              "Los float de 32 bits no pueden guardar un millón",
+              "La distancia entre float vecinos ahí es 0.0625, así que sumar 0.02 redondea al mismo número"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The step is less than half of the spacing, so the sum rounds back. Moving the origin near the player (or using 64-bit positions) restores the precision.",
+            "es": "El paso es menor que la mitad del espaciado, así que la suma se redondea de vuelta. Poner el origen cerca del jugador (o usar posiciones de 64 bits) recupera la precisión."
+          }
+        }
+      ]
+    },
+    "gm-rigid-bodies": {
+      "minutes": 140,
+      "prerequisites": [
+        "gm-physics",
+        "gm-matrices-spaces"
+      ],
+      "whyItMatters": {
+        "en": "Game Physics treated bodies as points or balls that never spin. Real crates tip over, a ball with backspin returns, a door is hard to push near its hinge, and a tower of boxes has to stand still for as long as the player looks at it. That last one is the hardest problem in game physics, and it is where most home-made engines give up. The ideas here are the ones inside Box2D, Bullet and the physics of Unity and Godot: effective mass, a friction cone, velocity constraints solved one after another, and sleeping. Knowing them tells you why a heavy crate crushes a light one, why a rope stretches, what \"solver iterations\" does in the settings panel, and which of those numbers to change.",
+        "es": "Física de juegos trataba los cuerpos como puntos o pelotas que nunca giran. Las cajas de verdad se vuelcan, una pelota con efecto regresa, una puerta es difícil de empujar cerca de la bisagra y una torre de cajas debe quedarse quieta todo el tiempo que el jugador la mire. Eso último es el problema más difícil de la física de juegos, y ahí se rinden casi todos los motores caseros. Las ideas de este módulo son las que hay dentro de Box2D, Bullet y la física de Unity y Godot: masa efectiva, un cono de fricción, restricciones de velocidad resueltas una tras otra y cuerpos que duermen. Conocerlas te explica por qué una caja pesada aplasta a una ligera, por qué se estira una cuerda, qué hace \"iteraciones del solucionador\" en el panel de ajustes y cuál de esos números cambiar."
+      },
+      "objectives": {
+        "en": [
+          "Compute mass, centre of mass and moment of inertia for a polygon, and predict the spin caused by a torque or an off-centre impulse.",
+          "Resolve a contact with effective mass, restitution and Coulomb friction, including spin.",
+          "Write rods, ropes and pins as velocity constraints, and correct their drift with a Baumgarte term.",
+          "Explain and use accumulated clamping, iterations and warm starting to keep a stack standing.",
+          "Group bodies into islands and put them to sleep and wake them safely."
+        ],
+        "es": [
+          "Calcular la masa, el centro de masa y el momento de inercia de un polígono, y predecir el giro que causa un torque o un impulso fuera del centro.",
+          "Resolver un contacto con masa efectiva, restitución y fricción de Coulomb, incluido el giro.",
+          "Escribir barras, cuerdas y pernos como restricciones de velocidad y corregir su deriva con un término de Baumgarte.",
+          "Explicar y usar el límite acumulado, las iteraciones y el arranque en caliente para mantener una pila en pie.",
+          "Agrupar cuerpos en islas, dormirlos y despertarlos de forma segura."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Impulses, restitution and semi-implicit Euler (Game Physics)",
+          "Velocity of a point on a spinning body (Transforms, Spaces and Cameras)"
+        ],
+        "es": [
+          "Impulsos, restitución y Euler semiimplícito (Física de juegos)",
+          "Velocidad de un punto de un cuerpo que gira (Transformaciones, espacios y cámaras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Moment of inertia is to spin what mass is to motion: it grows with the square of the distance to the axis.",
+          "Away from the centre a body feels lighter: `1/m_eff = 1/m + (r x n)^2 / I`.",
+          "Friction may cancel sliding but never exceed `mu` times the normal impulse.",
+          "Solve velocity constraints one by one, clamp the running total, and start from last tick's answer.",
+          "A body sleeps only with its whole island, after being slow for a while; the ground never joins islands."
+        ],
+        "es": [
+          "El momento de inercia es al giro lo que la masa es al movimiento: crece con el cuadrado de la distancia al eje.",
+          "Lejos del centro, un cuerpo se siente más ligero: `1/m_ef = 1/m + (r x n)^2 / I`.",
+          "La fricción puede anular el deslizamiento, pero nunca superar `mu` por el impulso normal.",
+          "Resuelve las restricciones de velocidad una por una, limita el total acumulado y parte de la respuesta del tick anterior.",
+          "Un cuerpo duerme solo junto con toda su isla y después de estar lento un rato; el suelo nunca une islas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Applying impulses at the contact but computing the relative velocity at the centres, which ignores spin.",
+          "Clamping each small impulse to be positive instead of clamping the accumulated impulse.",
+          "Pushing out the whole overlap in one tick, which adds energy and makes stacks jump.",
+          "Putting a body to sleep the first tick it is slow, so a ball at the top of its flight freezes in the air."
+        ],
+        "es": [
+          "Aplicar los impulsos en el contacto pero calcular la velocidad relativa en los centros, lo que ignora el giro.",
+          "Limitar a positivo cada impulso pequeño en lugar de limitar el impulso acumulado.",
+          "Sacar todo el solapamiento en un solo tick, lo que agrega energía y hace saltar las pilas.",
+          "Dormir un cuerpo en el primer tick en que va lento: una pelota en el punto más alto de su vuelo se congela en el aire."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict which reaches the bottom first in the rolling race, a hollow ball (I = 2/3 m r2) or a solid disc, then add the ball to the list and check.",
+          "On paper: a rod of mass 3 and length 2 has I = m L^2 / 12 about its centre. Use the parallel axis theorem to get I about one end and check that it equals m L^2 / 3.",
+          "Core: give the wrecking ball a mass of 1 and then of 100 and record the worst chain stretch. Raise `ITER` until it is below 1 px in both cases.",
+          "Core: solve the ten-box stack from top to bottom instead of bottom to top and compare the load on the bottom contact after 1 and 5 iterations. Explain the difference.",
+          "Stretch: turn the rod into a soft spring joint: add the terms gamma and bias for a chosen frequency and damping ratio (see the Box2D article) and print how far a mass hangs below its rest length."
+        ],
+        "es": [
+          "Calentamiento: predice cuál llega primero abajo en la carrera, una pelota hueca (I = 2/3 m r2) o un disco macizo, y luego agrega la pelota a la lista y compruébalo.",
+          "En papel: una barra de masa 3 y longitud 2 tiene I = m L^2 / 12 respecto a su centro. Usa el teorema de los ejes paralelos para obtener I respecto a un extremo y comprueba que es m L^2 / 3.",
+          "Núcleo: dale a la bola de demolición una masa de 1 y luego de 100, y anota el peor estiramiento de la cadena. Sube `ITER` hasta que quede por debajo de 1 px en ambos casos.",
+          "Núcleo: resuelve la pila de diez cajas de arriba hacia abajo en lugar de abajo hacia arriba y compara la carga del contacto inferior después de 1 y 5 iteraciones. Explica la diferencia.",
+          "Desafío: convierte la barra en un resorte suave: agrega los términos gamma y bias para una frecuencia y una razón de amortiguamiento elegidas (mira el artículo de Box2D) e imprime cuánto cuelga una masa por debajo de su longitud de reposo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A solid disc and a ring of the same mass and radius roll down a ramp. Which wins, and does the mass matter?",
+          "A contact has jn = 10 and mu = 0.4. Stopping the sliding completely would take a tangential impulse of 6. What is applied and what happens?",
+          "Why does a chain with a heavy weight need more iterations than one with a light weight?",
+          "Why must the ground be left out when islands are built?"
+        ],
+        "es": [
+          "Un disco macizo y un anillo de la misma masa y radio ruedan por una rampa. ¿Cuál gana, y la masa importa?",
+          "Un contacto tiene jn = 10 y mu = 0.4. Detener por completo el deslizamiento necesitaría un impulso tangencial de 6. ¿Qué se aplica y qué pasa?",
+          "¿Por qué una cadena con un peso grande necesita más iteraciones que una con un peso pequeño?",
+          "¿Por qué hay que dejar fuera el suelo al construir las islas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Torque and Moment of Inertia",
+            "es": "Torque y momento de inercia"
+          },
+          "definition": {
+            "en": "Torque is the turning effect of a force: r x F, the lever arm from the centre of mass crossed with the force. It changes the spin by angular acceleration = torque / I, where the moment of inertia I adds up mass times squared distance to the axis. The parallel axis theorem moves I to a point d away by adding m d^2.",
+            "es": "El torque es el efecto de giro de una fuerza: r x F, el brazo de palanca desde el centro de masa en producto cruz con la fuerza. Cambia el giro según aceleración angular = torque / I, donde el momento de inercia I suma masa por distancia al cuadrado al eje. El teorema de los ejes paralelos lleva I a un punto a distancia d sumando m d^2."
+          }
+        },
+        {
+          "term": {
+            "en": "Impulses with Spin and Friction",
+            "es": "Impulsos con giro y fricción"
+          },
+          "definition": {
+            "en": "A contact impulse changes linear velocity by j/m and spin by (r x j)/I, so the contact point resists with an effective mass smaller than m. After the normal impulse jn, friction applies the tangential impulse that would stop the sliding, limited to mu * jn: inside that cone the contact grips, at its edge it slips.",
+            "es": "Un impulso de contacto cambia la velocidad lineal en j/m y el giro en (r x j)/I, así que el punto de contacto resiste con una masa efectiva menor que m. Después del impulso normal jn, la fricción aplica el impulso tangencial que detendría el deslizamiento, limitado a mu * jn: dentro de ese cono el contacto se agarra y en el borde resbala."
+          }
+        },
+        {
+          "term": {
+            "en": "Joints and Constraints",
+            "es": "Uniones y restricciones"
+          },
+          "definition": {
+            "en": "A joint is an equation about velocities that must hold every tick: no speed along a rod, no relative velocity at a pin. Solving it gives an impulse. A rope or a contact is an inequality, so its impulse may have only one sign. Small position errors remain after integration and are fed back a fraction at a time (Baumgarte).",
+            "es": "Una unión es una ecuación sobre velocidades que debe cumplirse en cada tick: nada de rapidez a lo largo de una barra, nada de velocidad relativa en un perno. Resolverla da un impulso. Una cuerda o un contacto es una desigualdad, así que su impulso solo puede tener un signo. Tras integrar quedan pequeños errores de posición que se corrigen una fracción a la vez (Baumgarte)."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequential Impulses and Stacking",
+            "es": "Impulsos secuenciales y pilas"
+          },
+          "definition": {
+            "en": "An iterative solver that visits every contact and joint in turn, fixing each one while disturbing its neighbours, and repeats. It clamps the accumulated impulse of each contact, not each change, and warm starts from the previous tick. A stack converges slowly because the load must travel from contact to contact, and large mass ratios make it slower.",
+            "es": "Un solucionador iterativo que visita cada contacto y unión por turno, arregla uno mientras perturba a sus vecinos, y repite. Limita el impulso acumulado de cada contacto, no cada cambio, y arranca en caliente desde el tick anterior. Una pila converge despacio porque la carga debe viajar de contacto en contacto, y las grandes diferencias de masa la hacen aún más lenta."
+          }
+        },
+        {
+          "term": {
+            "en": "Islands, Sleeping and Waking",
+            "es": "Islas, dormir y despertar"
+          },
+          "definition": {
+            "en": "An island is a group of dynamic bodies connected by contacts or joints. When every body in an island has been slow for some time the whole island sleeps and costs nothing. A new contact with an awake body, a removed support or a gameplay force must wake it.",
+            "es": "Una isla es un grupo de cuerpos dinámicos conectados por contactos o uniones. Cuando todos los cuerpos de una isla llevan un tiempo lentos, la isla entera duerme y no cuesta nada. Un contacto nuevo con un cuerpo despierto, un apoyo que se quita o una fuerza del juego deben despertarla."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Effective mass",
+            "es": "Masa efectiva"
+          },
+          "definition": {
+            "en": "How strongly a contact point resists an impulse in a direction n: 1 / (1/m + (r x n)^2 / I), plus the same terms for the other body. At the corner of a box it can be less than a third of the real mass.",
+            "es": "Cuánto se resiste un punto de contacto a un impulso en la dirección n: 1 / (1/m + (r x n)^2 / I), más los mismos términos del otro cuerpo. En la esquina de una caja puede ser menos de un tercio de la masa real."
+          }
+        },
+        {
+          "term": {
+            "en": "Warm starting",
+            "es": "Arranque en caliente"
+          },
+          "definition": {
+            "en": "Starting the solver with the impulses found in the previous tick. A resting stack then begins almost solved, so a few iterations are enough; it needs contacts that keep the same identity from tick to tick.",
+            "es": "Iniciar el solucionador con los impulsos hallados en el tick anterior. Una pila en reposo empieza casi resuelta y bastan pocas iteraciones; requiere contactos que conserven su identidad de un tick a otro."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Chris Hecker: rigid body dynamics articles",
+            "es": "Chris Hecker: artículos sobre dinámica de cuerpos rígidos"
+          },
+          "url": "https://chrishecker.com/Rigid_Body_Dynamics"
+        },
+        {
+          "label": {
+            "en": "Erin Catto: Sequential Impulses (GDC 2006, PDF)",
+            "es": "Erin Catto: Sequential Impulses (GDC 2006, PDF)"
+          },
+          "url": "https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf"
+        },
+        {
+          "label": {
+            "en": "Erin Catto: comparing 2D solvers",
+            "es": "Erin Catto: comparación de solucionadores 2D"
+          },
+          "url": "https://box2d.org/posts/2024/02/solver2d/"
+        },
+        {
+          "label": {
+            "en": "Box2D documentation: simulation",
+            "es": "Documentación de Box2D: simulación"
+          },
+          "url": "https://box2d.org/documentation/md_simulation.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two flywheels have the same mass. In A it is spread evenly over the disc, in B nearly all of it is at the rim. The same torque acts on both. Which spins up faster?",
+            "es": "Dos volantes tienen la misma masa. En A está repartida por todo el disco y en B casi toda está en el borde. El mismo torque actúa sobre ambos. ¿Cuál acelera su giro más rápido?"
+          },
+          "options": {
+            "en": [
+              "Both the same, since the masses are equal",
+              "B, because its mass is far from the axis",
+              "A, because its moment of inertia is about half as large",
+              "Neither, a torque does not change the spin"
+            ],
+            "es": [
+              "Los dos igual, porque las masas son iguales",
+              "B, porque su masa está lejos del eje",
+              "A, porque su momento de inercia es más o menos la mitad",
+              "Ninguno, un torque no cambia el giro"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A solid disc has I = m r^2 / 2 and a ring has m r^2. Angular acceleration is torque / I, so the disc gains speed twice as fast.",
+            "es": "Un disco macizo tiene I = m r^2 / 2 y un anillo, m r^2. La aceleración angular es torque / I, así que el disco gana velocidad el doble de rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "A free box floating in space gets the same impulse once through its centre and once at a corner. How do the results compare?",
+            "es": "Una caja libre que flota en el espacio recibe el mismo impulso una vez en el centro y otra en una esquina. ¿Cómo se comparan los resultados?"
+          },
+          "options": {
+            "en": [
+              "The centre of mass gets the same speed; the corner hit adds spin",
+              "The corner hit gives less speed because part of it becomes spin",
+              "The corner hit gives only spin",
+              "The centre hit gives more spin"
+            ],
+            "es": [
+              "El centro de masa obtiene la misma rapidez; el golpe en la esquina agrega giro",
+              "El golpe en la esquina da menos rapidez porque una parte se vuelve giro",
+              "El golpe en la esquina solo da giro",
+              "El golpe en el centro da más giro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "dv = J / m does not depend on where J acts. The spin is extra energy: the hand or explosion that delivers the same impulse at a corner does more work.",
+            "es": "dv = J / m no depende de dónde actúe J. El giro es energía adicional: la mano o la explosión que entrega el mismo impulso en una esquina hace más trabajo."
+          }
+        },
+        {
+          "question": {
+            "en": "A box lands on one corner with speed 300. Your code uses jn = -(1 + e) * vn * m. What will you see?",
+            "es": "Una caja cae sobre una esquina con rapidez 300. Tu código usa jn = -(1 + e) * vn * m. ¿Qué verás?"
+          },
+          "options": {
+            "en": [
+              "The box sinks into the floor",
+              "Nothing unusual",
+              "The box stops without turning",
+              "A push that is far too strong: the box is thrown up spinning"
+            ],
+            "es": [
+              "La caja se hunde en el piso",
+              "Nada raro",
+              "La caja se detiene sin girar",
+              "Un empujón demasiado fuerte: la caja sale disparada girando"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The corner resists with the effective mass 1 / (1/m + rx^2 / I), 2.35 instead of 8 in the example. Using the full mass applies more than three times the needed impulse and creates energy.",
+            "es": "La esquina resiste con la masa efectiva 1 / (1/m + rx^2 / I), 2.35 en lugar de 8 en el ejemplo. Usar la masa completa aplica más del triple del impulso necesario y crea energía."
+          }
+        },
+        {
+          "question": {
+            "en": "A bowling ball (treated as a disc) is thrown at 300 px/s without spin. With more friction, what changes?",
+            "es": "Una bola de boliche (tratada como disco) se lanza a 300 px/s sin giro. Con más fricción, ¿qué cambia?"
+          },
+          "options": {
+            "en": [
+              "It ends up slower than with less friction",
+              "It starts rolling sooner, but still at 200 px/s",
+              "It stops completely",
+              "It ends up faster"
+            ],
+            "es": [
+              "Termina más lenta que con menos fricción",
+              "Empieza a rodar antes, pero igual a 200 px/s",
+              "Se detiene por completo",
+              "Termina más rápida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Friction acts at the contact point, so the angular momentum about that point is conserved and the rolling speed is 2/3 of the initial speed for any mu > 0. Friction only decides how long the sliding lasts.",
+            "es": "La fricción actúa en el punto de contacto, así que el momento angular respecto a ese punto se conserva y la rapidez al rodar es 2/3 de la inicial para cualquier mu > 0. La fricción solo decide cuánto dura el deslizamiento."
+          }
+        },
+        {
+          "question": {
+            "en": "A grappling hook is coded like a rigid rod, and it pushes the player away when they fly towards the anchor. What is the fix?",
+            "es": "Un gancho se programa como una barra rígida y empuja al jugador cuando vuela hacia el punto de anclaje. ¿Cómo se arregla?"
+          },
+          "options": {
+            "en": [
+              "Increase the Baumgarte factor",
+              "Use more solver iterations",
+              "Allow only a pulling impulse, and none while the rope is slack",
+              "Make the player heavier"
+            ],
+            "es": [
+              "Aumentar el factor de Baumgarte",
+              "Usar más iteraciones",
+              "Permitir solo un impulso que jale, y ninguno mientras la cuerda está floja",
+              "Hacer más pesado al jugador"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A rope is an inequality: distance <= length. Its impulse must have one sign, and it does nothing while the distance is shorter than the rope.",
+            "es": "Una cuerda es una desigualdad: distancia <= longitud. Su impulso debe tener un solo signo y no hace nada mientras la distancia sea menor que la cuerda."
+          }
+        },
+        {
+          "question": {
+            "en": "In a tower of 10 boxes the lower ones sink into each other. Which change helps most for the same cost per tick?",
+            "es": "En una torre de 10 cajas las de abajo se hunden unas en otras. ¿Qué cambio ayuda más con el mismo costo por tick?"
+          },
+          "options": {
+            "en": [
+              "Warm start each contact with last tick's impulse",
+              "Give the boxes more friction",
+              "Raise the gravity",
+              "Sort the boxes by colour"
+            ],
+            "es": [
+              "Arrancar cada contacto con el impulso del tick anterior",
+              "Dar más fricción a las cajas",
+              "Aumentar la gravedad",
+              "Ordenar las cajas por color"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The load of a resting tower hardly changes between ticks, so yesterday's answer is nearly right. In the example 5 warm iterations leave 1.4 px of error while 20 cold ones leave 10.7.",
+            "es": "La carga de una torre en reposo casi no cambia entre ticks, así que la respuesta anterior es casi correcta. En el ejemplo, 5 iteraciones en caliente dejan 1.4 px de error y 20 en frío dejan 10.7."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a solver clamp `accumulated + change` to be at least 0 instead of clamping `change`?",
+            "es": "¿Por qué un solucionador limita `acumulado + cambio` a un mínimo de 0 en lugar de limitar `cambio`?"
+          },
+          "options": {
+            "en": [
+              "It is faster to compute",
+              "It lets contacts pull when needed",
+              "It removes the need for friction",
+              "A later pass may take back part of an earlier push, as long as the total still pushes"
+            ],
+            "es": [
+              "Se calcula más rápido",
+              "Permite que los contactos jalen si hace falta",
+              "Hace innecesaria la fricción",
+              "Una pasada posterior puede devolver parte de un empujón anterior, siempre que el total siga empujando"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The first contact visited often pushes too hard because it does not know about the others. Negative corrections must be allowed; only the sum has to be a push. With the wrong clamp the plank in the example leaves the ground spinning.",
+            "es": "El primer contacto que se visita suele empujar de más porque no sabe nada de los otros. Hay que permitir correcciones negativas; solo la suma debe ser un empujón. Con el límite equivocado, la tabla del ejemplo sale girando del suelo."
+          }
+        },
+        {
+          "question": {
+            "en": "A player shoots away the bottom crate of a sleeping tower and the rest stays floating. What was forgotten?",
+            "es": "Un jugador destruye la caja de abajo de una torre dormida y el resto se queda flotando. ¿Qué se olvidó?"
+          },
+          "options": {
+            "en": [
+              "The tower needs more iterations",
+              "Removing a body must wake everything that was touching it",
+              "Sleeping bodies need gravity",
+              "The crate should have been static"
+            ],
+            "es": [
+              "La torre necesita más iteraciones",
+              "Quitar un cuerpo debe despertar a todo lo que lo tocaba",
+              "Los cuerpos dormidos necesitan gravedad",
+              "La caja debió ser estática"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Sleeping bodies skip gravity and contacts completely, so nothing notices that the support is gone. Waking is part of removing, teleporting or changing a body.",
+            "es": "Los cuerpos dormidos se saltan la gravedad y los contactos por completo, así que nada nota que el apoyo ya no está. Despertar es parte de quitar, teletransportar o cambiar un cuerpo."
+          }
+        }
+      ]
+    },
+    "gm-advanced-collision": {
+      "minutes": 140,
+      "prerequisites": [
+        "gm-collision",
+        "gm-rigid-bodies"
+      ],
+      "whyItMatters": {
+        "en": "Collision Detection in Depth answered yes-or-no questions and gave the shortest push. A solver needs more. A crate resting on the floor touches it along a whole edge, and if the engine reports a single point the crate rocks forever. Fast spinning swords pass through enemies even when bullets are handled. A thousand debris pieces that barely move should not cost a full rebuild of the broad phase every tick. And a character pushed into a corner must not tremble. This module builds those missing parts and checks each one against a slower method that is obviously right, a habit worth keeping, because collision bugs are rare, visual and hard to reproduce.",
+        "es": "Detección de colisiones a fondo respondía preguntas de sí o no y daba el empujón más corto. Un solucionador necesita más. Una caja apoyada en el piso lo toca a lo largo de una arista entera, y si el motor informa un solo punto la caja se balancea para siempre. Las espadas que giran rápido atraviesan enemigos aunque las balas estén resueltas. Mil escombros que apenas se mueven no deberían costar una reconstrucción completa de la fase amplia en cada tick. Y un personaje empujado contra una esquina no debe temblar. Este módulo construye esas piezas que faltan y comprueba cada una contra un método más lento y evidentemente correcto, un hábito que vale la pena, porque los errores de colisión son raros, visuales y difíciles de reproducir."
+      },
+      "objectives": {
+        "en": [
+          "Turn an SAT result into a contact manifold by clipping the incident edge against the reference face.",
+          "Use support functions and GJK to test and measure the distance between any two convex shapes.",
+          "Find the time of impact of moving and rotating bodies with conservative advancement, and know when speculative contacts are enough.",
+          "Maintain a dynamic AABB tree with fat boxes and choose its margin from measurements.",
+          "Write a capsule controller that resolves several contacts per tick, slides and respects a slope limit."
+        ],
+        "es": [
+          "Convertir un resultado de SAT en un conjunto de contactos (manifold) recortando la arista incidente contra la cara de referencia.",
+          "Usar funciones de soporte y GJK para comprobar y medir la distancia entre dos figuras convexas cualesquiera.",
+          "Hallar el momento del impacto de cuerpos que se mueven y giran con avance conservador, y saber cuándo bastan los contactos especulativos.",
+          "Mantener un árbol dinámico de AABB con cajas holgadas y elegir su margen a partir de mediciones.",
+          "Escribir un controlador de cápsula que resuelva varios contactos por tick, se deslice y respete un límite de pendiente."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "SAT, AABBs and swept tests (Collision Detection in Depth)",
+          "Contact impulses and warm starting (Rigid Bodies, Friction and Joints)"
+        ],
+        "es": [
+          "SAT, AABB y pruebas de barrido (Detección de colisiones a fondo)",
+          "Impulsos de contacto y arranque en caliente (Cuerpos rígidos, fricción y uniones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Overlap is a yes or no; a manifold is a normal plus one or two points with depths, and resting contact needs two.",
+          "Two convex shapes overlap exactly when their Minkowski difference contains the origin, and GJK searches it with support points only.",
+          "Advance by distance divided by the fastest possible approach speed and you can never pass the first contact.",
+          "Objects move little per tick: fat boxes and nearly sorted lists turn that into speed.",
+          "In a corner one push undoes another, so resolve the deepest contact and look again, a few times."
+        ],
+        "es": [
+          "El solapamiento es un sí o no; un manifold es una normal más uno o dos puntos con sus profundidades, y para apoyarse hacen falta dos.",
+          "Dos figuras convexas se solapan justo cuando su diferencia de Minkowski contiene el origen, y GJK la explora solo con puntos de soporte.",
+          "Avanza la distancia dividida entre la mayor rapidez de acercamiento posible y nunca pasarás de largo el primer contacto.",
+          "Los objetos se mueven poco por tick: las cajas holgadas y las listas casi ordenadas lo convierten en rapidez.",
+          "En una esquina un empujón deshace otro, así que resuelve el contacto más profundo y vuelve a mirar, unas pocas veces."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Returning only the deepest point of a resting box, which makes it rock from corner to corner.",
+          "Letting the reference face flip between the two shapes from tick to tick when their separations are nearly equal.",
+          "Including only the linear velocity in the bound of a continuous test and forgetting the spin of a long object.",
+          "Feeding GJK a concave shape: it silently treats it as its convex hull."
+        ],
+        "es": [
+          "Devolver solo el punto más profundo de una caja en reposo, lo que la hace balancearse de una esquina a otra.",
+          "Dejar que la cara de referencia cambie de una figura a otra en cada tick cuando sus separaciones son casi iguales.",
+          "Incluir solo la velocidad lineal en la cota de una prueba continua y olvidar el giro de un objeto largo.",
+          "Darle a GJK una figura cóncava: la trata sin avisar como su envolvente convexa."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict how many contact points a box tilted by 3 degrees and resting 1 px deep has, then add the case to the manifold example.",
+          "On paper: draw the Minkowski difference of the square with corners (0,0) and (2,2) and the square with corners (1,1) and (3,3), and read the shortest push from it.",
+          "Core: use the `gjk` function to test every pair in the asteroid field as well, and count the ticks on which it disagrees with `manifold`. Explain any disagreement by looking at the depths.",
+          "Core: let the capsule jump, and carry it with a platform that moves up and down by adding the platform's velocity while it is grounded there.",
+          "Stretch: add tree rotations: after an insertion, swap a child with its uncle when that makes the parent box smaller, and compare the visits per query."
+        ],
+        "es": [
+          "Calentamiento: predice cuántos puntos de contacto tiene una caja inclinada 3 grados y hundida 1 px, y luego agrega el caso al ejemplo del manifold.",
+          "En papel: dibuja la diferencia de Minkowski del cuadrado con esquinas (0,0) y (2,2) y el cuadrado con esquinas (1,1) y (3,3), y lee en ella el empujón más corto.",
+          "Núcleo: usa la función `gjk` para probar también cada par del campo de asteroides y cuenta los ticks en que no coincide con `manifold`. Explica las diferencias mirando las profundidades.",
+          "Núcleo: permite que la cápsula salte y llévala con una plataforma que sube y baja, sumando la velocidad de la plataforma mientras esté apoyada en ella.",
+          "Desafío: agrega rotaciones al árbol: después de insertar, intercambia un hijo con su tío cuando eso reduzca la caja del padre, y compara las visitas por consulta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What are the reference face and the incident edge, and which one is clipped?",
+          "Why is a capsule cheap to handle with GJK?",
+          "A bar 80 px from pivot to tip spins at 10 rad/s, its pivot is still, and the ball it may hit moves at 200 px/s. What is a safe bound for the approach speed?",
+          "What do you gain and what do you lose by using a larger margin in a dynamic AABB tree?"
+        ],
+        "es": [
+          "¿Qué son la cara de referencia y la arista incidente, y cuál se recorta?",
+          "¿Por qué es barato manejar una cápsula con GJK?",
+          "Una barra de 80 px del pivote a la punta gira a 10 rad/s, su pivote está quieto y la pelota que puede golpear se mueve a 200 px/s. ¿Cuál es una cota segura para la rapidez de acercamiento?",
+          "¿Qué ganas y qué pierdes al usar un margen mayor en un árbol dinámico de AABB?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Contact Manifolds",
+            "es": "Conjuntos de contactos (manifolds)"
+          },
+          "definition": {
+            "en": "The description of a touch that a solver needs: a normal, a depth, and the points where the shapes press on each other. For polygons, SAT picks the reference face, the opposite edge is clipped against its sides, and the remaining points below the face are the contacts, one or two in 2D. Naming them by their features lets impulses be reused.",
+            "es": "La descripción de un contacto que necesita un solucionador: una normal, una profundidad y los puntos donde las figuras se presionan. En polígonos, SAT elige la cara de referencia, la arista opuesta se recorta contra sus lados y los puntos que quedan debajo de la cara son los contactos, uno o dos en 2D. Nombrarlos por sus elementos permite reutilizar los impulsos."
+          }
+        },
+        {
+          "term": {
+            "en": "Minkowski Differences and GJK",
+            "es": "Diferencias de Minkowski y GJK"
+          },
+          "definition": {
+            "en": "The Minkowski difference A - B is the set of all a - b. The shapes overlap exactly when it contains the origin, and otherwise its closest point to the origin gives their distance. GJK finds that point without building the set, asking each shape only for its farthest point in a direction (its support function).",
+            "es": "La diferencia de Minkowski A - B es el conjunto de todos los a - b. Las figuras se solapan justo cuando contiene el origen y, si no, su punto más cercano al origen da la distancia entre ellas. GJK encuentra ese punto sin construir el conjunto, preguntando a cada figura solo por su punto más lejano en una dirección (su función de soporte)."
+          }
+        },
+        {
+          "term": {
+            "en": "Continuous Collision for Rotating Bodies",
+            "es": "Colisión continua de cuerpos que giran"
+          },
+          "definition": {
+            "en": "Finding when, within a tick, two moving shapes first touch. Conservative advancement measures the gap, divides it by an upper bound of the approach speed (including |omega| times the radius), moves forward by that time and repeats. Speculative contacts are a cheaper option: they limit the closing speed to gap / dt.",
+            "es": "Hallar en qué momento de un tick se tocan por primera vez dos figuras en movimiento. El avance conservador mide el espacio entre ellas, lo divide entre una cota superior de la rapidez de acercamiento (que incluye |omega| por el radio), avanza ese tiempo y repite. Los contactos especulativos son una opción más barata: limitan la rapidez de acercamiento a espacio / dt."
+          }
+        },
+        {
+          "term": {
+            "en": "Dynamic AABB Trees",
+            "es": "Árboles dinámicos de AABB"
+          },
+          "definition": {
+            "en": "A binary tree of bounding boxes for objects that move. Each leaf stores a box enlarged by a margin, and is removed and inserted again only when the object leaves that fat box. Insertion walks down to the sibling that enlarges the total perimeter least. Pairs, rays and area queries all walk the same tree.",
+            "es": "Un árbol binario de cajas envolventes para objetos que se mueven. Cada hoja guarda una caja agrandada con un margen y solo se quita y se vuelve a insertar cuando el objeto sale de esa caja holgada. La inserción baja hasta el hermano que menos aumenta el perímetro total. Los pares, los rayos y las consultas de área recorren el mismo árbol."
+          }
+        },
+        {
+          "term": {
+            "en": "Capsules and Collide-and-Slide",
+            "es": "Cápsulas y chocar y deslizar"
+          },
+          "definition": {
+            "en": "A capsule is all points within a radius of a segment. As a character shape it has no corners to catch on steps. Collide-and-slide moves it, finds the deepest contact, pushes it out, removes only the velocity into that surface, and repeats a few times so that corners with two surfaces settle.",
+            "es": "Una cápsula son todos los puntos a menos de un radio de un segmento. Como forma de personaje no tiene esquinas que se atoren en los escalones. Chocar y deslizar la mueve, busca el contacto más profundo, la empuja hacia afuera, quita solo la velocidad hacia esa superficie y repite unas pocas veces para que las esquinas con dos superficies se estabilicen."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Support function",
+            "es": "Función de soporte"
+          },
+          "definition": {
+            "en": "For a direction d, the point of a shape that lies farthest along d. It is one line for circles, boxes, segments and point clouds, and it is all that GJK needs to know about a shape.",
+            "es": "Para una dirección d, el punto de una figura que está más lejos en esa dirección. Es una sola línea para círculos, cajas, segmentos y nubes de puntos, y es todo lo que GJK necesita saber de una figura."
+          }
+        },
+        {
+          "term": {
+            "en": "Fat AABB",
+            "es": "AABB holgada"
+          },
+          "definition": {
+            "en": "A bounding box enlarged by a margin so that small movements stay inside it and the broad-phase structure does not have to change.",
+            "es": "Una caja envolvente agrandada con un margen para que los movimientos pequeños queden dentro y la estructura de la fase amplia no tenga que cambiar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "dyn4j: contact points using clipping",
+            "es": "dyn4j: puntos de contacto con recorte"
+          },
+          "url": "https://dyn4j.org/2011/11/contact-points-using-clipping/"
+        },
+        {
+          "label": {
+            "en": "dyn4j: GJK explained",
+            "es": "dyn4j: GJK explicado"
+          },
+          "url": "https://dyn4j.org/2010/04/gjk-gilbert-johnson-keerthi/"
+        },
+        {
+          "label": {
+            "en": "Erin Catto: Continuous Collision (GDC 2013, PDF)",
+            "es": "Erin Catto: Continuous Collision (GDC 2013, PDF)"
+          },
+          "url": "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf"
+        },
+        {
+          "label": {
+            "en": "Erin Catto: Dynamic Bounding Volume Hierarchies (GDC 2019, PDF)",
+            "es": "Erin Catto: Dynamic Bounding Volume Hierarchies (GDC 2019, PDF)"
+          },
+          "url": "https://box2d.org/files/ErinCatto_DynamicBVH_GDC2019.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A crate lying flat on the floor never comes to rest: it keeps rocking a little. The manifold function returns the deepest corner. What is wrong?",
+            "es": "Una caja plana sobre el piso nunca se queda quieta: sigue balanceándose un poco. La función del manifold devuelve la esquina más profunda. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "The gravity is too strong",
+              "One point cannot balance the weight; it needs both ends of the touching edge",
+              "The friction is too low",
+              "The normal should point down"
+            ],
+            "es": [
+              "La gravedad es muy fuerte",
+              "Un punto no puede equilibrar el peso; necesita los dos extremos de la arista que toca",
+              "La fricción es muy baja",
+              "La normal debería apuntar hacia abajo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A push at one corner creates a torque that tips the crate onto the other corner, and so on. Clipping the incident edge returns both ends, whose torques cancel.",
+            "es": "Un empujón en una esquina crea un torque que inclina la caja hacia la otra, y así sucesivamente. Recortar la arista incidente devuelve los dos extremos, cuyos torques se cancelan."
+          }
+        },
+        {
+          "question": {
+            "en": "A box 60 px wide hangs 5 px past the right end of a platform. Where are the two contact points?",
+            "es": "Una caja de 60 px de ancho sobresale 5 px del extremo derecho de una plataforma. ¿Dónde están los dos puntos de contacto?"
+          },
+          "options": {
+            "en": [
+              "At both bottom corners of the box",
+              "Both at the centre of the box",
+              "At the platform's two ends",
+              "At the box's left corner and at the edge of the platform"
+            ],
+            "es": [
+              "En las dos esquinas inferiores de la caja",
+              "Los dos en el centro de la caja",
+              "En los dos extremos de la plataforma",
+              "En la esquina izquierda de la caja y en el borde de la plataforma"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The incident edge is clipped by the side planes of the reference face, so the right point moves in to where the platform ends. Without clipping the platform would push the box in the empty air.",
+            "es": "La arista incidente se recorta con los planos laterales de la cara de referencia, así que el punto derecho se mueve hacia donde termina la plataforma. Sin recorte, la plataforma empujaría a la caja en el aire."
+          }
+        },
+        {
+          "question": {
+            "en": "The Minkowski difference of two shapes does not contain the origin and its closest point to it is (3, 4). What does that tell you?",
+            "es": "La diferencia de Minkowski de dos figuras no contiene el origen y su punto más cercano a él es (3, 4). ¿Qué te dice eso?"
+          },
+          "options": {
+            "en": [
+              "The shapes are 5 units apart",
+              "The shapes overlap by 5 units",
+              "The shapes are 7 units apart",
+              "One shape contains the other"
+            ],
+            "es": [
+              "Las figuras están a 5 unidades de distancia",
+              "Las figuras se solapan 5 unidades",
+              "Las figuras están a 7 unidades de distancia",
+              "Una figura contiene a la otra"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each point is a difference a - b, so the shortest one is the vector between the two closest points: length sqrt(9 + 16) = 5.",
+            "es": "Cada punto es una diferencia a - b, así que el más corto es el vector entre los dos puntos más cercanos: mide sqrt(9 + 16) = 5."
+          }
+        },
+        {
+          "question": {
+            "en": "You want to add an egg-shaped collider to an engine that uses GJK. What do you have to write?",
+            "es": "Quieres agregar un colisionador con forma de huevo a un motor que usa GJK. ¿Qué tienes que escribir?"
+          },
+          "options": {
+            "en": [
+              "A special test against every other shape",
+              "A list of its edge normals",
+              "A function that returns its farthest point in a given direction",
+              "Its area and its perimeter"
+            ],
+            "es": [
+              "Una prueba especial contra cada una de las demás figuras",
+              "Una lista de las normales de sus aristas",
+              "Una función que devuelva su punto más lejano en una dirección dada",
+              "Su área y su perímetro"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The support function is the only thing GJK asks for. SAT would need edge normals, which a curved shape has infinitely many of.",
+            "es": "La función de soporte es lo único que pide GJK. SAT necesitaría las normales de las aristas, y una figura curva tiene infinitas."
+          }
+        },
+        {
+          "question": {
+            "en": "A thin sword spins at 30 rad/s. The end-of-tick test finds no overlap with a small enemy. Why can that be wrong?",
+            "es": "Una espada delgada gira a 30 rad/s. La prueba al final del tick no encuentra solapamiento con un enemigo pequeño. ¿Por qué puede estar mal?"
+          },
+          "options": {
+            "en": [
+              "Thin shapes have no normals",
+              "Between the two ticks the tip travels a long arc and may have passed over the enemy",
+              "Rotation cannot be tested with GJK",
+              "The enemy is too small to have an AABB"
+            ],
+            "es": [
+              "Las figuras delgadas no tienen normales",
+              "Entre los dos ticks la punta recorre un arco largo y pudo pasar sobre el enemigo",
+              "La rotación no se puede probar con GJK",
+              "El enemigo es demasiado pequeño para tener una AABB"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is tunnelling by rotation: the test only sees the start and the end. A time-of-impact search, or sub-steps chosen from the tip speed, covers the path between them.",
+            "es": "Es efecto túnel por rotación: la prueba solo ve el inicio y el final. Una búsqueda del momento del impacto, o subpasos elegidos según la rapidez de la punta, cubre el camino intermedio."
+          }
+        },
+        {
+          "question": {
+            "en": "In conservative advancement the bound on the approach speed is accidentally ten times too large. What happens?",
+            "es": "En el avance conservador, la cota de la rapidez de acercamiento es por error diez veces mayor de lo necesario. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Hits are missed",
+              "The time of impact comes out ten times too early",
+              "The bodies overlap at the end",
+              "The answer is still right but takes many more iterations"
+            ],
+            "es": [
+              "Se pierden impactos",
+              "El momento del impacto sale diez veces antes",
+              "Los cuerpos terminan solapados",
+              "La respuesta sigue siendo correcta, pero toma muchas más iteraciones"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A larger bound means smaller, safer steps. A bound that is too small is the dangerous error, since a step could then jump past the contact.",
+            "es": "Una cota mayor significa pasos más pequeños y seguros. Lo peligroso es una cota demasiado pequeña, porque entonces un paso puede saltarse el contacto."
+          }
+        },
+        {
+          "question": {
+            "en": "Objects in your game move about 1 px per tick. A dynamic tree with margin 0 spends most of its time inserting leaves. What do you try first?",
+            "es": "Los objetos de tu juego se mueven alrededor de 1 px por tick. Un árbol dinámico con margen 0 pasa la mayor parte del tiempo insertando hojas. ¿Qué pruebas primero?"
+          },
+          "options": {
+            "en": [
+              "A margin of a few pixels, then measure updates against candidates",
+              "A margin as large as the level",
+              "Rebuilding the tree twice per tick",
+              "Removing the tree and testing all pairs"
+            ],
+            "es": [
+              "Un margen de unos pocos píxeles, y luego medir actualizaciones contra candidatos",
+              "Un margen tan grande como el nivel",
+              "Reconstruir el árbol dos veces por tick",
+              "Quitar el árbol y probar todos los pares"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A margin of a few ticks of movement removes most updates while the boxes stay tight. A huge margin makes everything a candidate again: in the example margin 15 gives 543 candidates instead of 82.",
+            "es": "Un margen de unos cuantos ticks de movimiento elimina la mayoría de las actualizaciones y las cajas siguen ajustadas. Un margen enorme vuelve a convertir todo en candidato: en el ejemplo, un margen de 15 da 543 candidatos en lugar de 82."
+          }
+        },
+        {
+          "question": {
+            "en": "A capsule character pushed into a corner between floor and wall shakes by 2 px. Each tick resolves only the deepest contact. What is the fix?",
+            "es": "Un personaje cápsula empujado contra la esquina entre el piso y la pared tiembla 2 px. Cada tick resuelve solo el contacto más profundo. ¿Cómo se arregla?"
+          },
+          "options": {
+            "en": [
+              "Make the capsule wider",
+              "Turn off gravity near walls",
+              "After resolving one contact, search again and resolve the next, a few times per tick",
+              "Move the wall away"
+            ],
+            "es": [
+              "Hacer más ancha la cápsula",
+              "Apagar la gravedad cerca de las paredes",
+              "Después de resolver un contacto, buscar de nuevo y resolver el siguiente, unas pocas veces por tick",
+              "Alejar la pared"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "One pass leaves the other surface still overlapping, and it is only corrected on the next tick, when gravity or input has broken the first one again. Two passes are enough for two surfaces.",
+            "es": "Una sola pasada deja el solapamiento con la otra superficie, que se corrige hasta el siguiente tick, cuando la gravedad o el control ya rompieron de nuevo la primera. Dos pasadas bastan para dos superficies."
+          }
+        }
+      ]
+    },
+    "gm-motion-probability": {
+      "minutes": 150,
+      "prerequisites": [
+        "gm-curves-procedural",
+        "gm-advanced-collision"
+      ],
+      "whyItMatters": {
+        "en": "Two games can have the same rules and feel completely different, and much of the difference is here. A camera or menu that follows a spring reacts smoothly when the goal changes halfway; an enemy that leads its shots looks clever; a critical-hit system with the right distribution stops players from writing angry posts about 26 misses in a row; and a designer who knows the exact number of hits to kill does not balance by feeling. The last part joins everything this course has built into one sandbox and, just as important, into a set of tests with known answers, because a physics engine without tests breaks silently the day you improve it.",
+        "es": "Dos juegos pueden tener las mismas reglas y sentirse completamente distintos, y buena parte de la diferencia está aquí. Una cámara o un menú que sigue un resorte reacciona con suavidad cuando la meta cambia a medio camino; un enemigo que adelanta sus tiros parece astuto; un sistema de golpes críticos con la distribución correcta evita que los jugadores se quejen de 26 fallos seguidos; y quien diseña sabiendo el número exacto de golpes para derrotar a un enemigo no balancea por intuición. La última parte une todo lo que construyó este curso en un solo sandbox y, igual de importante, en un conjunto de pruebas con respuestas conocidas, porque un motor de física sin pruebas se rompe en silencio el día que lo mejoras."
+      },
+      "objectives": {
+        "en": [
+          "Animate values with an exact damped spring, choosing it by half-life and damping ratio.",
+          "Solve for the interception point of a moving target, and compare pure pursuit with proportional navigation.",
+          "Generate triangular, normal, exponential and streak-limited random values, and uniform points in a disc.",
+          "Compute exact distributions of dice sums, advantage and hits to kill with convolution and dynamic programming.",
+          "Assemble a rigid-body sandbox and protect it with invariant, theory and replay tests."
+        ],
+        "es": [
+          "Animar valores con un resorte amortiguado exacto, elegido por su vida media y su razón de amortiguamiento.",
+          "Calcular el punto de intercepción de un blanco móvil y comparar la persecución pura con la navegación proporcional.",
+          "Generar valores aleatorios triangulares, normales, exponenciales y con rachas limitadas, y puntos uniformes en un disco.",
+          "Calcular distribuciones exactas de sumas de dados, ventaja y golpes para derrotar con convolución y programación dinámica.",
+          "Armar un sandbox de cuerpos rígidos y protegerlo con pruebas de invariantes, de teoría y de repetición."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Easing, seeded randomness and loot tables (Curves, Randomness and Procedural Math)",
+          "Contact solvers and manifolds (the two previous modules)"
+        ],
+        "es": [
+          "Suavizado, aleatoriedad con semilla y tablas de botín (Curvas, aleatoriedad y matemática procedural)",
+          "Solucionadores de contacto y manifolds (los dos módulos anteriores)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Use an easing when start, end and duration are known; use a spring when the goal can change at any moment.",
+          "Interception in a straight line is a quadratic; for curved paths, guess the time, look where the target will be, and repeat.",
+          "The average is not the experience: spread and streaks are what players notice.",
+          "Small discrete chances can be computed exactly with a few loops, so do not simulate what you can add up.",
+          "Test physics against formulas and invariants, and replays against a state hash."
+        ],
+        "es": [
+          "Usa un suavizado cuando conoces inicio, fin y duración; usa un resorte cuando la meta puede cambiar en cualquier momento.",
+          "La intercepción en línea recta es una ecuación cuadrática; con trayectorias curvas, supón el tiempo, mira dónde estará el blanco y repite.",
+          "El promedio no es la experiencia: lo que notan los jugadores es la dispersión y las rachas.",
+          "Las probabilidades discretas pequeñas se calculan exactas con unos pocos ciclos: no simules lo que puedes sumar.",
+          "Prueba la física contra fórmulas e invariantes, y las repeticiones contra un hash del estado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Integrating a stiff spring with the frame time: one long frame and the menu flies to infinity.",
+          "Aiming at where the target will be after `distance / speed` using its current distance, and calling the misses \"difficulty\".",
+          "Dividing health by average damage to get the number of hits, which ignores overkill and misses.",
+          "Accepting a physics change because it looks right in one scene."
+        ],
+        "es": [
+          "Integrar un resorte rígido con el tiempo del cuadro: un cuadro largo y el menú sale volando al infinito.",
+          "Apuntar a donde estará el blanco después de `distancia / rapidez` usando su distancia actual, y llamar \"dificultad\" a los fallos.",
+          "Dividir la vida entre el daño promedio para obtener el número de golpes, lo que ignora el daño sobrante y los fallos.",
+          "Aceptar un cambio en la física porque se ve bien en una escena."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: the goal of a critical spring is 100 away. Using the half-life formula, choose omega so that it covers half the way in 0.25 s, and check it in the spring example.",
+          "On paper: write the distribution of the sum of two four-sided dice as a table, then compute its mean and the chance of 6 or more.",
+          "Core: compute the hits-to-kill distribution for a fast dagger (1d6 + 2, 90% hit) and a slow hammer (3d6 + 4, 70% hit, attacks at half the rate) against armour 0 and 4, and say when each one is better.",
+          "Core: add a test to the sandbox: a crate hanging from a rope must keep its distance to the anchor within 1 px for 10 seconds.",
+          "Stretch: add sleeping with islands to the sandbox engine, make every existing test still pass, and print how many contact solves it saves in the capstone scene."
+        ],
+        "es": [
+          "Calentamiento: la meta de un resorte crítico está a 100 de distancia. Con la fórmula de la vida media elige omega para que recorra la mitad del camino en 0.25 s, y compruébalo en el ejemplo del resorte.",
+          "En papel: escribe como tabla la distribución de la suma de dos dados de cuatro caras y calcula su media y la probabilidad de 6 o más.",
+          "Núcleo: calcula la distribución de golpes para derrotar de una daga rápida (1d6 + 2, 90% de acierto) y un martillo lento (3d6 + 4, 70% de acierto, ataca a la mitad del ritmo) contra armadura 0 y 4, y di cuándo conviene cada uno.",
+          "Núcleo: agrega una prueba al sandbox: una caja que cuelga de una cuerda debe mantener su distancia al anclaje con un error menor de 1 px durante 10 segundos.",
+          "Desafío: agrega el sueño con islas al motor del sandbox, haz que todas las pruebas existentes sigan pasando e imprime cuántas resoluciones de contactos ahorra en la escena final."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the exact spring give the same position at 10 and at 144 frames per second?",
+          "When does the interception equation have no solution, and what should the turret do?",
+          "3d6 and 1d16 + 2 have the same range and the same mean. Which one gives a more reliable weapon and why?",
+          "Name three properties of a physics engine that you can test without looking at the screen."
+        ],
+        "es": [
+          "¿Por qué el resorte exacto da la misma posición a 10 y a 144 cuadros por segundo?",
+          "¿Cuándo no tiene solución la ecuación de intercepción y qué debería hacer la torreta?",
+          "3d6 y 1d16 + 2 tienen el mismo rango y la misma media. ¿Cuál da un arma más confiable y por qué?",
+          "Nombra tres propiedades de un motor de física que puedas probar sin mirar la pantalla."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Critically Damped Springs",
+            "es": "Resortes con amortiguamiento crítico"
+          },
+          "definition": {
+            "en": "A spring that reaches its goal as fast as possible without overshooting (damping ratio 1). It stores position and velocity, so it stays smooth when the goal moves. Its equation can be solved exactly for any time step, which makes it stable and independent of the frame rate; below ratio 1 it overshoots by a known amount.",
+            "es": "Un resorte que llega a su meta lo más rápido posible sin pasarse (razón de amortiguamiento 1). Guarda posición y velocidad, así que sigue siendo suave cuando la meta se mueve. Su ecuación se resuelve de forma exacta para cualquier paso de tiempo, lo que lo hace estable e independiente de los cuadros por segundo; con una razón menor que 1 se pasa una cantidad conocida."
+          }
+        },
+        {
+          "term": {
+            "en": "Interception and Homing",
+            "es": "Intercepción y guiado"
+          },
+          "definition": {
+            "en": "Interception solves |r + v t| = s t for the time when a shot of speed s meets a target moving at constant velocity, and aims at that future point. Homing corrects the course in flight: pure pursuit turns towards the target, while proportional navigation turns in proportion to the rotation of the line of sight and flies a shorter path.",
+            "es": "La intercepción resuelve |r + v t| = s t para hallar cuándo un proyectil de rapidez s encuentra a un blanco con velocidad constante, y apunta a ese punto futuro. El guiado corrige el rumbo en vuelo: la persecución pura gira hacia el blanco, mientras que la navegación proporcional gira en proporción a la rotación de la línea de visión y sigue un camino más corto."
+          }
+        },
+        {
+          "term": {
+            "en": "Shaping Random Distributions",
+            "es": "Dar forma a distribuciones aleatorias"
+          },
+          "definition": {
+            "en": "Turning uniform random numbers into the spread a game needs: sums of uniforms for values near the middle, Box-Muller for a normal curve, minus the logarithm for waiting times, a square root for even points in a disc, and a chance that grows with each failure to shorten bad streaks.",
+            "es": "Convertir números aleatorios uniformes en la dispersión que un juego necesita: sumas de uniformes para valores cercanos al centro, Box-Muller para una curva normal, menos el logaritmo para tiempos de espera, una raíz cuadrada para puntos parejos en un disco y una probabilidad que crece con cada fallo para acortar las malas rachas."
+          }
+        },
+        {
+          "term": {
+            "en": "Dice and Damage Math",
+            "es": "Matemática de dados y daño"
+          },
+          "definition": {
+            "en": "Working with whole distributions instead of averages. Adding independent dice is a convolution of their probability lists; the best of n rolls raises the cumulative chances to the power n; and the number of hits to kill comes from carrying the distribution of remaining health from one attack to the next.",
+            "es": "Trabajar con distribuciones completas en lugar de promedios. Sumar dados independientes es una convolución de sus listas de probabilidades; el mejor de n tiros eleva las probabilidades acumuladas a la potencia n; y el número de golpes para derrotar sale de llevar la distribución de la vida restante de un ataque al siguiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing a Physics Sandbox",
+            "es": "Probar un sandbox de física"
+          },
+          "definition": {
+            "en": "Checking a physics engine with scenes whose answer is known: formulas (free fall, sliding distance), invariants (momentum, energy that never grows), behaviour (a tower that stands) and determinism (two runs with the same input end in the same state hash). The tests run without drawing and use a fixed time step.",
+            "es": "Comprobar un motor de física con escenas cuya respuesta se conoce: fórmulas (caída libre, distancia de deslizamiento), invariantes (momento, energía que nunca crece), comportamiento (una torre que se sostiene) y determinismo (dos ejecuciones con la misma entrada terminan con el mismo hash del estado). Las pruebas corren sin dibujar y con un paso de tiempo fijo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Damping ratio",
+            "es": "Razón de amortiguamiento"
+          },
+          "definition": {
+            "en": "The number zeta that says how a spring settles: below 1 it overshoots and swings, at 1 it arrives fastest without overshooting, above 1 it creeps in slowly.",
+            "es": "El número zeta que dice cómo se asienta un resorte: con menos de 1 se pasa y oscila, con 1 llega lo más rápido posible sin pasarse y con más de 1 llega despacio."
+          }
+        },
+        {
+          "term": {
+            "en": "Pseudo-random distribution",
+            "es": "Distribución pseudoaleatoria con memoria"
+          },
+          "definition": {
+            "en": "A chance that starts low, rises after every failure and resets after a success. The average stays at the advertised value while long droughts and lucky chains become rare.",
+            "es": "Una probabilidad que empieza baja, sube después de cada fallo y se reinicia tras un acierto. El promedio se mantiene en el valor anunciado, mientras que las sequías largas y las cadenas de suerte se vuelven raras."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Orange Duck: Spring-It-On, a guide to game springs",
+            "es": "The Orange Duck: Spring-It-On, guía de resortes para juegos"
+          },
+          "url": "https://theorangeduck.com/page/spring-roll-call"
+        },
+        {
+          "label": {
+            "en": "Ryan Juckett: damped springs and their exact solution",
+            "es": "Ryan Juckett: resortes amortiguados y su solución exacta"
+          },
+          "url": "https://www.ryanjuckett.com/damped-springs/"
+        },
+        {
+          "label": {
+            "en": "Red Blob Games: probability and damage rolls",
+            "es": "Red Blob Games: probabilidad y tiradas de daño"
+          },
+          "url": "https://www.redblobgames.com/articles/probability/damage-rolls.html"
+        },
+        {
+          "label": {
+            "en": "Gaffer On Games: floating point determinism",
+            "es": "Gaffer On Games: determinismo en punto flotante"
+          },
+          "url": "https://gafferongames.com/post/floating_point_determinism/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A health bar slides to its new value. The player is often hit again while it is still moving. Which tool fits best?",
+            "es": "Una barra de vida se desliza a su nuevo valor. A menudo el jugador recibe otro golpe mientras todavía se mueve. ¿Qué herramienta conviene más?"
+          },
+          "options": {
+            "en": [
+              "A spring, because it keeps its velocity when the target changes",
+              "An easing of fixed duration restarted at each hit",
+              "A linear move at constant speed",
+              "Setting the value at once"
+            ],
+            "es": [
+              "Un resorte, porque conserva su velocidad cuando cambia la meta",
+              "Un suavizado de duración fija que se reinicia en cada golpe",
+              "Un movimiento lineal a rapidez constante",
+              "Poner el valor de inmediato"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Restarting an easing sets the speed back to zero, so quick hits make the bar stutter. A spring needs only its current state and the new goal.",
+            "es": "Reiniciar un suavizado pone la rapidez en cero, así que los golpes seguidos hacen que la barra avance a tirones. Un resorte solo necesita su estado actual y la nueva meta."
+          }
+        },
+        {
+          "question": {
+            "en": "A designer wants a menu panel to overshoot its place by about 5% and settle. Which damping ratio is the closest?",
+            "es": "Se quiere que un panel del menú se pase de su lugar alrededor de un 5% y se asiente. ¿Qué razón de amortiguamiento se acerca más?"
+          },
+          "options": {
+            "en": [
+              "0.3",
+              "1",
+              "0.7",
+              "1.5"
+            ],
+            "es": [
+              "0.3",
+              "1",
+              "0.7",
+              "1.5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The overshoot is exp(-pi * zeta / sqrt(1 - zeta^2)): 37% for 0.3, 4.6% for 0.7 and none from 1 upwards. Omega changes how fast it happens, not how far.",
+            "es": "El exceso es exp(-pi * zeta / sqrt(1 - zeta^2)): 37% con 0.3, 4.6% con 0.7 y nada a partir de 1. Omega cambia qué tan rápido ocurre, no cuánto se pasa."
+          }
+        },
+        {
+          "question": {
+            "en": "A turret's interception quadratic gives t = -0.4 and t = 1.6. What should it do?",
+            "es": "La ecuación cuadrática de intercepción de una torreta da t = -0.4 y t = 1.6. ¿Qué debería hacer?"
+          },
+          "options": {
+            "en": [
+              "Aim at the target's present position",
+              "Use the average, 0.6",
+              "Not fire, there is no solution",
+              "Aim at where the target will be in 1.6 s"
+            ],
+            "es": [
+              "Apuntar a la posición actual del blanco",
+              "Usar el promedio, 0.6",
+              "No disparar, no hay solución",
+              "Apuntar a donde estará el blanco dentro de 1.6 s"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Negative times are meetings in the past. Of the positive roots, take the smallest: here 1.6 s.",
+            "es": "Los tiempos negativos son encuentros en el pasado. De las raíces positivas se toma la menor: aquí, 1.6 s."
+          }
+        },
+        {
+          "question": {
+            "en": "You scatter grass in a circle with radius = random() * R and an angle that is uniform. What will it look like?",
+            "es": "Repartes pasto en un círculo con radio = random() * R y un ángulo uniforme. ¿Cómo se verá?"
+          },
+          "options": {
+            "en": [
+              "Even everywhere",
+              "Crowded near the centre",
+              "Crowded near the edge",
+              "Arranged in rings"
+            ],
+            "es": [
+              "Parejo en todas partes",
+              "Amontonado cerca del centro",
+              "Amontonado cerca del borde",
+              "Ordenado en anillos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Half of the points fall in the inner half radius, which is only a quarter of the area. Use R * sqrt(random()).",
+            "es": "La mitad de los puntos cae dentro de la mitad del radio, que es solo una cuarta parte del área. Usa R * sqrt(random())."
+          }
+        },
+        {
+          "question": {
+            "en": "Meteors arrive at random, on average one every 5 s. What does the exponential distribution tell you about the gaps?",
+            "es": "Los meteoritos llegan al azar, en promedio uno cada 5 s. ¿Qué dice la distribución exponencial sobre los intervalos?"
+          },
+          "options": {
+            "en": [
+              "Every gap is between 4 and 6 s",
+              "After 5 s without a meteor one must come immediately",
+              "Short gaps are the most common, and about 18% are under 1 s",
+              "All gaps from 0 to 10 s are equally likely"
+            ],
+            "es": [
+              "Todos los intervalos están entre 4 y 6 s",
+              "Tras 5 s sin meteorito, uno debe llegar de inmediato",
+              "Los intervalos cortos son los más comunes, y cerca del 18% dura menos de 1 s",
+              "Todos los intervalos de 0 a 10 s son igual de probables"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "P(gap < 1) = 1 - e^(-1/5) = 18.1%. Independent arrivals have no memory, so waiting 5 s does not make the next one more likely. Add a minimum gap if the bursts feel unfair.",
+            "es": "P(intervalo < 1) = 1 - e^(-1/5) = 18.1%. Las llegadas independientes no tienen memoria, así que esperar 5 s no hace más probable la siguiente. Agrega un intervalo mínimo si las ráfagas se sienten injustas."
+          }
+        },
+        {
+          "question": {
+            "en": "An attack needs an 11 or more on a d20 (50%). With advantage (best of two rolls), what is the chance?",
+            "es": "Un ataque necesita 11 o más en un d20 (50%). Con ventaja (el mejor de dos tiros), ¿cuál es la probabilidad?"
+          },
+          "options": {
+            "en": [
+              "75%",
+              "100%",
+              "55%",
+              "50%"
+            ],
+            "es": [
+              "75%",
+              "100%",
+              "55%",
+              "50%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It fails only when both rolls fail: 0.5 * 0.5 = 25%. The bonus is largest near 50% and small at the extremes: a natural 20 goes from 5% to 9.75%.",
+            "es": "Falla solo si fallan los dos tiros: 0.5 * 0.5 = 25%. La ventaja es mayor cerca del 50% y pequeña en los extremos: un 20 natural pasa de 5% a 9.75%."
+          }
+        },
+        {
+          "question": {
+            "en": "Average damage is 10 and the enemy has 11 HP. A spreadsheet says 1.1 hits to kill. With no misses and damage of exactly 10, what is the real number?",
+            "es": "El daño promedio es 10 y el enemigo tiene 11 de vida. Una hoja de cálculo dice 1.1 golpes para derrotarlo. Sin fallos y con daño de exactamente 10, ¿cuál es el número real?"
+          },
+          "options": {
+            "en": [
+              "1.1 is right",
+              "1",
+              "11",
+              "2"
+            ],
+            "es": [
+              "1.1 es correcto",
+              "1",
+              "11",
+              "2"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Hits are whole, and the second one wastes 9 damage. Small changes of health around such thresholds matter a lot, while changes between them do nothing.",
+            "es": "Los golpes son enteros y el segundo desperdicia 9 de daño. Los cambios pequeños de vida alrededor de esos umbrales importan mucho, y entre umbrales no hacen nada."
+          }
+        },
+        {
+          "question": {
+            "en": "After you speed up your contact solver, the game still looks fine. Which test would catch that crates now slowly gain speed on their own?",
+            "es": "Después de acelerar tu solucionador de contactos, el juego se sigue viendo bien. ¿Qué prueba detectaría que ahora las cajas ganan rapidez poco a poco por sí solas?"
+          },
+          "options": {
+            "en": [
+              "A screenshot comparison of the first frame",
+              "A check that energy never grows in a closed scene",
+              "A test of the menu",
+              "Counting the bodies"
+            ],
+            "es": [
+              "Comparar una captura del primer cuadro",
+              "Comprobar que la energía nunca crece en una escena cerrada",
+              "Una prueba del menú",
+              "Contar los cuerpos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Slow gains are invisible at first but break the invariant at once. Tests with a known answer also tell you the size of the error, which a picture does not.",
+            "es": "Las ganancias lentas no se ven al principio, pero rompen el invariante de inmediato. Las pruebas con respuesta conocida también te dicen el tamaño del error, y una imagen no."
           }
         }
       ]

@@ -639,9 +639,9 @@ const ROUTE_PAGES = [
         route: '/game-math',
         filename: 'game-math.html',
         title: 'Math and Physics for Games | CS Course Atlas',
-        description: 'Learn the math and physics behind 2D games in JavaScript with live canvas pages: dot and cross products for field of view and facing, atan2 aiming, projection and reflection, interpolation and frame-rate-independent smoothing, local and world space, Euler, semi-implicit Euler and Verlet integration, springs, drag and impulses, launch angles, impulse-based collision response, fixed timesteps and tunnelling, the separating axis theorem, raycasting, broad phases, swept collisions, character controllers, Bezier and Catmull-Rom curves, easing, seeded randomness, noise and procedural generation.',
+        description: 'Learn the math and physics behind 2D games in JavaScript with live canvas pages: dot and cross products for field of view and facing, atan2 aiming, projection and reflection, interpolation and frame-rate-independent smoothing, local and world space, Euler, semi-implicit Euler and Verlet integration, springs, drag and impulses, launch angles, impulse-based collision response, fixed timesteps and tunnelling, the separating axis theorem, raycasting, broad phases, swept collisions, character controllers, Bezier and Catmull-Rom curves, easing, seeded randomness, noise and procedural generation, then affine transforms, look-at cameras, mouse picking, torque, friction, joints, stacking, contact manifolds, GJK, continuous collision, dynamic AABB trees, damped springs, interception, dice math and a tested physics sandbox.',
         heading: 'Math and Physics for Games',
-        lead: 'The math game code runs every frame: vectors and angles, physics that stays stable, collisions in depth, and curves, randomness and procedural worlds.',
+        lead: 'The math game code runs every frame: vectors and angles, physics that stays stable, collisions in depth, curves, randomness and procedural worlds, then transforms, rigid bodies, contacts and a physics sandbox.',
         moduleCategory: 'game-math'
     },
     {

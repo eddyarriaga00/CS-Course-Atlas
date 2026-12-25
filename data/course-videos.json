@@ -16624,6 +16624,142 @@
     }
    }
   },
+  "gm-matrices-spaces": {
+   "topics": {
+    "Affine Transforms and Their Inverses": {
+     "id": "zxwLN2blwbQ",
+     "type": "video",
+     "title": "2D Sprite Affine Transformations",
+     "channel": "javidx9"
+    },
+    "Transform Hierarchies and Re-Parenting": {
+     "id": "1QDsBgkahY8",
+     "type": "video",
+     "title": "Fun with WebGL 2.0 : 035 : Scene Graph / Transformation Hierarchy",
+     "channel": "SketchpunkLabs"
+    },
+    "Look-At Frames and the Up Problem": {
+     "id": "3ZmqJb7J5wE",
+     "type": "video",
+     "title": "Math for Game Developers - The Camera View Transform Matrix",
+     "channel": "Jorge Rodriguez"
+    },
+    "Unprojection and Mouse Picking": {
+     "id": "DLKN0jExRIM",
+     "type": "video",
+     "title": "OpenGL 3D Game Tutorial 29: Mouse Picking",
+     "channel": "ThinMatrix"
+    },
+    "Moving Frames and Floating Origins": {
+     "id": "qYdcynW94vM",
+     "type": "video",
+     "title": "3D World Generation #8: Floating Origins for Bigger Worlds (JavaScript/Three.js)",
+     "channel": "SimonDev"
+    }
+   }
+  },
+  "gm-rigid-bodies": {
+   "topics": {
+    "Torque and Moment of Inertia": {
+     "id": "ZIG5YV_4IYQ",
+     "type": "video",
+     "title": "Rotational Inertia - Let's Make a Physics Engine [21]",
+     "channel": "Two-Bit Coding"
+    },
+    "Impulses with Spin and Friction": {
+     "id": "VbvdoLQQUPs",
+     "type": "video",
+     "title": "Rotational Physics - Let's Make a Physics Engine [23]",
+     "channel": "Two-Bit Coding"
+    },
+    "Joints and Constraints": {
+     "id": "YVaQxeWGlJA",
+     "type": "video",
+     "title": "Joint Simulation made simple",
+     "channel": "Ten Minute Physics"
+    },
+    "Sequential Impulses and Stacking": {
+     "id": "SG6hHeg6B-s",
+     "type": "video",
+     "title": "Sequential Impulse Solver",
+     "channel": "MFTSpirit"
+    },
+    "Islands, Sleeping and Waking": {
+     "id": "euypZDssYxE",
+     "type": "video",
+     "title": "22  - How to write a rigid body simulator",
+     "channel": "Ten Minute Physics"
+    }
+   }
+  },
+  "gm-advanced-collision": {
+   "topics": {
+    "Contact Manifolds": {
+     "id": "V2JI_P9bvik",
+     "type": "video",
+     "title": "Contact Points (Circle/Polygon) - Let's Make a Physics Engine [19]",
+     "channel": "Two-Bit Coding"
+    },
+    "Minkowski Differences and GJK": {
+     "id": "ajv46BSqcK4",
+     "type": "video",
+     "title": "A Strange But Elegant Approach to a Surprisingly Hard Problem (GJK Algorithm)",
+     "channel": "Reducible"
+    },
+    "Continuous Collision for Rotating Bodies": {
+     "id": "nh37K1UMe_s",
+     "type": "video",
+     "title": "Continuous Collision Detection (Swept AABB) - No More Tunneling",
+     "channel": "Dylan Falconer"
+    },
+    "Dynamic AABB Trees": {
+     "id": "eED4bSkYCB8",
+     "type": "video",
+     "title": "Building Collision Simulations: An Introduction to Computer Graphics",
+     "channel": "Reducible"
+    },
+    "Capsules and Collide-and-Slide": {
+     "id": "YR6Q7dUz2uk",
+     "type": "video",
+     "title": "Collide And Slide - *Actually Decent* Character Collision From Scratch",
+     "channel": "Poke Dev"
+    }
+   }
+  },
+  "gm-motion-probability": {
+   "topics": {
+    "Critically Damped Springs": {
+     "id": "KPoeNZZ6H4s",
+     "type": "video",
+     "title": "Giving Personality to Procedural Animations using Math",
+     "channel": "t3ssel8r"
+    },
+    "Interception and Homing": {
+     "id": "cXDyyQrfY5M",
+     "type": "video",
+     "title": "Proportional Navigation Qualitative Intro - Section 2 Module 1 - Guidance Fundamentals",
+     "channel": "Ben Dickinson"
+    },
+    "Shaping Random Distributions": {
+     "id": "hvAFXU9gNcI",
+     "type": "video",
+     "title": "Secret Gamedev Tricks - Gaussian Random Numbers",
+     "channel": "Zulubo Productions"
+    },
+    "Dice and Damage Math": {
+     "id": "KuXjwB4LzSA",
+     "type": "video",
+     "title": "But what is a convolution?",
+     "channel": "3Blue1Brown"
+    },
+    "Testing a Physics Sandbox": {
+     "id": "nXrEX6j-Mws",
+     "type": "video",
+     "title": "Coding a Physics Engine from scratch!",
+     "channel": "Zanzlanz"
+    }
+   }
+  },
   "godot-basics": {
    "topics": {
     "The Editor and Project Structure": {
