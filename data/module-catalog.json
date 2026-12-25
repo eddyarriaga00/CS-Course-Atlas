@@ -497,6 +497,10 @@
   "godot-2d",
   "godot-systems",
   "godot-ship",
+  "godot-animation",
+  "godot-worlds",
+  "godot-shaders",
+  "godot-architecture",
   "gai-decisions",
   "gai-movement",
   "gai-pathfinding",
@@ -909,6 +913,10 @@
   "godot-2d": "game-engines",
   "godot-systems": "game-engines",
   "godot-ship": "game-engines",
+  "godot-animation": "game-engines",
+  "godot-worlds": "game-engines",
+  "godot-shaders": "game-engines",
+  "godot-architecture": "game-engines",
   "gai-decisions": "game-ai",
   "gai-movement": "game-ai",
   "gai-pathfinding": "game-ai",
@@ -8380,6 +8388,74 @@
    "es": {
     "title": "Pulir y publicar",
     "description": "Termina un juego y ponlo en manos de los jugadores: enemigos que patrullan, detectan al jugador con un rayo, lo persiguen con un NavigationAgent2D y se rinden, los cuatro cuerpos físicos 2D (StaticBody2D, AnimatableBody2D, RigidBody2D, CharacterBody2D) y cuándo usar cada uno, el Input Map con eventos de teclado y gamepad, Input.get_vector con zonas muertas y la reasignación de controles durante el juego, rendimiento y depuración con Monitores, Profiler y el árbol de escena remoto (fugas, nodos huérfanos, pools), y presets de exportación, plantillas y una lista de verificación para publicar versiones web y de escritorio en itch.io. El ejemplo principal es un juego original pequeño y completo, Lantern Keeper, jugado sin ventana."
+   }
+  },
+  {
+   "id": "godot-animation",
+   "title": "Animation, Blending and Sequencing",
+   "description": "Make characters move the way Godot was built to move them: key interpolation, update modes, cross-fades and the RESET animation; AnimationTree state machines with travel(), At End transitions and Advance Expressions; 2D blend spaces and filtered one-shots; tweens and awaited cutscenes that can be skipped safely; and bones with skin weights and two-bone inverse kinematics. The module ends with a walking robot that plants its feet, posts a letter and never slides.",
+   "difficulty": "advanced",
+   "topics": [
+    "Animation Tracks and Cross-Fades",
+    "AnimationTree State Machines",
+    "Blend Spaces and One-Shots",
+    "Tween Sequences and Awaited Signals",
+    "Skeletal Animation and IK"
+   ],
+   "es": {
+    "title": "Animación, mezclas y secuencias",
+    "description": "Mueve personajes como Godot fue pensado para hacerlo: interpolación de claves, modos de actualización, fundidos entre animaciones y la animación RESET; máquinas de estados de AnimationTree con travel(), transiciones At End y Advance Expressions; espacios de mezcla 2D y one-shots con filtro; tweens y cinemáticas con await que se pueden saltar sin romper nada; y huesos con pesos de piel y cinemática inversa de dos huesos. El módulo termina con un robot que camina apoyando bien los pies, entrega una carta y nunca patina."
+   }
+  },
+  {
+   "id": "godot-worlds",
+   "title": "Bigger Worlds: Tiles, Navigation and 3D",
+   "description": "Build places instead of screens. Terrain sets with peering bits and custom data layers that give tiles behaviour; navigation regions with costs, layers, links and avoidance; the step to 3D with Node3D, cameras, lights and materials; levels blocked out with CSG and built with GridMap and MultiMesh; and physics layers, overlapping gravity areas and direct space queries. The module ends with a small 3D island where a keeper walks home and lights the lamp.",
+   "difficulty": "advanced",
+   "topics": [
+    "Terrain Sets and Tile Data",
+    "Navigation Regions, Links and Avoidance",
+    "Node3D, Cameras and Lights",
+    "CSG, GridMap and MultiMesh",
+    "Physics Layers, Areas and Space Queries"
+   ],
+   "es": {
+    "title": "Mundos más grandes: tiles, navegación y 3D",
+    "description": "Construye lugares en vez de pantallas. Conjuntos de terreno con bits de vecindad y capas de datos personalizados que dan comportamiento a los tiles; regiones de navegación con costos, capas, enlaces y evasión; el paso a 3D con Node3D, cámaras, luces y materiales; niveles bosquejados con CSG y construidos con GridMap y MultiMesh; y capas de física, áreas de gravedad que se superponen y consultas directas al espacio. El módulo termina con una pequeña isla en 3D donde una guardiana camina a casa y enciende el faro."
+   }
+  },
+  {
+   "id": "godot-shaders",
+   "title": "Shaders, Particles, Viewports and Sound",
+   "description": "Give a scene atmosphere and know what it costs. Write canvas_item and spatial shaders in Godot's shading language: textures, uniforms, outlines, dissolves, swaying vertices, toon bands and rims. Budget GPU and CPU particles with amount, lifetime and visibility rectangles; render a minimap in a SubViewport and read the screen back in a shader; and mix sound through buses, effects, sidechain ducking and distance. The module ends with rain on a lantern pond that uses all of it.",
+   "difficulty": "advanced",
+   "topics": [
+    "Canvas Item Shaders",
+    "Vertex, Light and Spatial Shaders",
+    "GPU and CPU Particles",
+    "SubViewports and Screen Textures",
+    "Audio Buses and Effects"
+   ],
+   "es": {
+    "title": "Shaders, partículas, viewports y sonido",
+    "description": "Da atmósfera a una escena y conoce lo que cuesta. Escribe shaders canvas_item y spatial en el lenguaje de sombreado de Godot: texturas, uniforms, contornos, disoluciones, vértices que se mecen, bandas de luz y bordes brillantes. Presupuesta partículas en GPU y CPU con cantidad, vida y rectángulos de visibilidad; dibuja un minimapa en un SubViewport y vuelve a leer la pantalla en un shader; y mezcla sonido con buses, efectos, ducking por sidechain y distancia. El módulo termina con lluvia sobre un estanque con un farol que usa todo a la vez."
+   }
+  },
+  {
+   "id": "godot-architecture",
+   "title": "Engine Architecture and a Capstone Game",
+   "description": "Build a Godot project that survives growing. Describe content with custom resources and know when they are shared; decide what deserves an autoload and hand everything else in; write @tool scripts with warnings and an editor plugin with undo; save a whole changing world with stable ids and safe writes; and run headless tests, read frame times and load in the background before a release. The capstone is Tidewright, an original game about planting lilies on a tidal flat, assembled scene by scene and checked by its own tests.",
+   "difficulty": "advanced",
+   "topics": [
+    "Custom Resources and Data-Driven Design",
+    "Autoloads and Dependency Patterns",
+    "Tool Scripts and Editor Plugins",
+    "Persistent World State",
+    "Testing, Profiling and Release Builds"
+   ],
+   "es": {
+    "title": "Arquitectura del motor y un juego final",
+    "description": "Construye un proyecto de Godot que sobreviva al crecimiento. Describe el contenido con recursos personalizados y aprende cuándo se comparten; decide qué merece un autoload y entrega todo lo demás desde fuera; escribe scripts @tool con advertencias y un plugin del editor con deshacer; guarda un mundo entero que cambia, con ids estables y escrituras seguras; y ejecuta pruebas sin ventana, lee tiempos de cuadro y carga en segundo plano antes de publicar. El proyecto final es Tidewright, un juego original sobre plantar lirios en una llanura de marea, armado escena por escena y comprobado con sus propias pruebas."
    }
   },
   {

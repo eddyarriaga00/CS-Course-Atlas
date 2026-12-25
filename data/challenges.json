@@ -83192,6 +83192,78 @@
      "[2,3]"
     ]
    ]
+  },
+  {
+   "id": "godot-instance-values",
+   "lang": "js",
+   "title": {
+    "en": "Defaults and overrides",
+    "es": "Valores por defecto y cambios"
+   },
+   "prompt": {
+    "en": "Write `instances(sceneDefaults, overrides)`: `sceneDefaults` is an object with the properties saved in a scene file and `overrides` a list with one object per instance (the properties changed on that instance). Return the list of final property objects. Do not change the inputs.",
+    "es": "Escribe `instances(sceneDefaults, overrides)`: `sceneDefaults` es un objeto con las propiedades guardadas en un archivo de escena y `overrides` una lista con un objeto por instancia (las propiedades cambiadas en esa instancia). Devuelve la lista de objetos con las propiedades finales. No modifiques los argumentos."
+   },
+   "starter": "function instances(sceneDefaults, overrides) {\n  return overrides.map((o) => Object.assign(sceneDefaults, o));\n}\n",
+   "solution": "function instances(sceneDefaults, overrides) {\n  return overrides.map((o) => ({ ...sceneDefaults, ...o }));\n}\n",
+   "hint": {
+    "en": "`Object.assign(a, b)` changes `a`. Build a new object for every instance.",
+    "es": "`Object.assign(a, b)` cambia `a`. Construye un objeto nuevo para cada instancia."
+   },
+   "tests": [
+    [
+     "instances({ value: 1, spin: true }, [{}, { value: 5 }, {}])",
+     "[{\"value\":1,\"spin\":true},{\"value\":5,\"spin\":true},{\"value\":1,\"spin\":true}]"
+    ],
+    [
+     "instances({ value: 2 }, [])",
+     "[]"
+    ],
+    [
+     "(() => { const d = { hp: 3 }; instances(d, [{ hp: 9 }]); return d; })()",
+     "{\"hp\":3}"
+    ],
+    [
+     "instances({ a: 1 }, [{ b: 2 }, { a: 0 }])",
+     "[{\"a\":1,\"b\":2},{\"a\":0}]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-call-group",
+   "lang": "js",
+   "title": {
+    "en": "Call a group",
+    "es": "Llama a un grupo"
+   },
+   "prompt": {
+    "en": "Write `callGroup(tree, group)` for nodes `{ name, groups, children }` (`groups` and `children` may be missing). Return the names of all nodes in the group in scene tree order: a node before its children, children from top to bottom. That is the order of `get_nodes_in_group()`.",
+    "es": "Escribe `callGroup(tree, group)` para nodos `{ name, groups, children }` (`groups` y `children` pueden faltar). Devuelve los nombres de todos los nodos del grupo en el orden del árbol de escena: un nodo antes que sus hijos y los hijos de arriba hacia abajo. Es el orden de `get_nodes_in_group()`."
+   },
+   "starter": "function callGroup(tree, group) {\n  return tree.children.filter((c) => c.groups.includes(group)).map((c) => c.name);\n}\n",
+   "solution": "function callGroup(tree, group) {\n  const out = [];\n  const visit = (n) => {\n    if ((n.groups || []).includes(group)) out.push(n.name);\n    (n.children || []).forEach(visit);\n  };\n  visit(tree);\n  return out;\n}\n",
+   "hint": {
+    "en": "A recursive visit: first the node itself, then each child.",
+    "es": "Un recorrido recursivo: primero el nodo y luego cada hijo."
+   },
+   "tests": [
+    [
+     "callGroup({ name: \"Main\", children: [{ name: \"A\", groups: [\"enemy\"] }, { name: \"B\", children: [{ name: \"C\", groups: [\"enemy\", \"boss\"] }] }] }, \"enemy\")",
+     "[\"A\",\"C\"]"
+    ],
+    [
+     "callGroup({ name: \"Main\", groups: [\"enemy\"], children: [{ name: \"A\", groups: [\"enemy\"] }] }, \"enemy\")",
+     "[\"Main\",\"A\"]"
+    ],
+    [
+     "callGroup({ name: \"Main\" }, \"enemy\")",
+     "[]"
+    ],
+    [
+     "callGroup({ name: \"R\", children: [{ name: \"X\", groups: [\"g\"], children: [{ name: \"Y\", groups: [\"g\"] }] }, { name: \"Z\", groups: [\"g\"] }] }, \"g\")",
+     "[\"X\",\"Y\",\"Z\"]"
+    ]
+   ]
   }
  ],
  "godot-2d": [
@@ -83352,6 +83424,78 @@
     [
      "[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((t) => spriteFrame(t, 6, 4, true)).join(\"\")",
      "\"001123\""
+    ]
+   ]
+  },
+  {
+   "id": "godot-map-to-local",
+   "lang": "js",
+   "title": {
+    "en": "Cells and positions",
+    "es": "Celdas y posiciones"
+   },
+   "prompt": {
+    "en": "Write `snapToCell(tile, origin, point)` for a TileMapLayer with square tiles of size `tile` whose node sits at `origin` `[x, y]`. `point` is a global position. Return `[cell, centre]`: the cell `[cx, cy]` that contains the point (`local_to_map(to_local(point))`) and the global centre of that cell.",
+    "es": "Escribe `snapToCell(tile, origin, point)` para un TileMapLayer con tiles cuadrados de tamaño `tile` cuyo nodo está en `origin` `[x, y]`. `point` es una posición global. Devuelve `[celda, centro]`: la celda `[cx, cy]` que contiene el punto (`local_to_map(to_local(point))`) y el centro global de esa celda."
+   },
+   "starter": "function snapToCell(tile, origin, point) {\n  const cell = point.map((v) => Math.trunc(v / tile));\n  return [cell, cell.map((c) => c * tile)];\n}\n",
+   "solution": "function snapToCell(tile, origin, point) {\n  const cell = point.map((v, i) => Math.floor((v - origin[i]) / tile));\n  return [cell, cell.map((c, i) => origin[i] + c * tile + tile / 2)];\n}\n",
+   "hint": {
+    "en": "Subtract the origin first, use `Math.floor` (not trunc) for negative positions, and add half a tile for the centre.",
+    "es": "Resta primero el origen, usa `Math.floor` (no trunc) para posiciones negativas y suma medio tile para el centro."
+   },
+   "tests": [
+    [
+     "snapToCell(16, [0, 0], [47.9, 120])",
+     "[[2,7],[40,120]]"
+    ],
+    [
+     "snapToCell(16, [0, 0], [-1, 5])",
+     "[[-1,0],[-8,8]]"
+    ],
+    [
+     "snapToCell(16, [100, 0], [100, 16])",
+     "[[0,1],[108,24]]"
+    ],
+    [
+     "snapToCell(32, [-8, 8], [0, 0])",
+     "[[0,-1],[8,-8]]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-jump-numbers",
+   "lang": "js",
+   "title": {
+    "en": "Gravity from a jump height",
+    "es": "Gravedad a partir de la altura"
+   },
+   "prompt": {
+    "en": "A designer gives the jump height `h` in px and the times to the top `up` and back down `down` in seconds. Write `jumpNumbers(h, up, down)` returning `[jumpVelocity, riseGravity, fallGravity]`, rounded to whole numbers, with y pointing down (so the jump velocity is negative). Use `g = 2h / t^2` for each half and `v = -2h / up`.",
+    "es": "Un diseñador da la altura del salto `h` en px y los tiempos de subida `up` y de bajada `down` en segundos. Escribe `jumpNumbers(h, up, down)` que devuelva `[velocidadDeSalto, gravedadAlSubir, gravedadAlBajar]`, redondeadas a enteros, con y hacia abajo (así que la velocidad de salto es negativa). Usa `g = 2h / t^2` en cada mitad y `v = -2h / up`."
+   },
+   "starter": "function jumpNumbers(h, up, down) {\n  return [-h / up, 980, 980];\n}\n",
+   "solution": "function jumpNumbers(h, up, down) {\n  return [Math.round(-2 * h / up), Math.round(2 * h / (up * up)), Math.round(2 * h / (down * down))];\n}\n",
+   "hint": {
+    "en": "The two gravities use the same formula with different times.",
+    "es": "Las dos gravedades usan la misma fórmula con tiempos distintos."
+   },
+   "tests": [
+    [
+     "jumpNumbers(72, 0.4, 0.4)",
+     "[-360,900,900]"
+    ],
+    [
+     "jumpNumbers(64, 0.4, 0.25)",
+     "[-320,800,2048]"
+    ],
+    [
+     "jumpNumbers(100, 0.5, 0.5)",
+     "[-400,800,800]"
+    ],
+    [
+     "jumpNumbers(48, 0.3, 0.2)",
+     "[-320,1067,2400]"
     ]
    ]
   }
@@ -83516,6 +83660,86 @@
      "{\"a\":{\"b\":1}}"
     ]
    ]
+  },
+  {
+   "id": "godot-state-machine-log",
+   "lang": "js",
+   "title": {
+    "en": "Run a state machine",
+    "es": "Ejecuta una máquina de estados"
+   },
+   "prompt": {
+    "en": "Write `runMachine(table, start, events)`. `table[state][event]` is the next state (missing entries ignore the event). Return the log a node-based machine produces: first `\"enter start\"`; for each change `\"exit old\"` and `\"enter new\"`. An event that leads to the current state is ignored.",
+    "es": "Escribe `runMachine(table, start, events)`. `table[estado][evento]` es el siguiente estado (si falta la entrada, el evento se ignora). Devuelve el registro que produce una máquina basada en nodos: primero `\"enter inicio\"`; en cada cambio `\"exit viejo\"` y `\"enter nuevo\"`. Un evento que lleva al estado actual se ignora."
+   },
+   "starter": "function runMachine(table, start, events) {\n  const log = [\"enter \" + start];\n  for (const e of events) log.push(\"enter \" + table[start][e]);\n  return log;\n}\n",
+   "solution": "function runMachine(table, start, events) {\n  let state = start;\n  const log = [\"enter \" + state];\n  for (const e of events) {\n    const next = (table[state] || {})[e];\n    if (!next || next === state) continue;\n    log.push(\"exit \" + state, \"enter \" + next);\n    state = next;\n  }\n  return log;\n}\n",
+   "hint": {
+    "en": "Keep the current state in a variable and look the event up in ITS row of the table.",
+    "es": "Guarda el estado actual en una variable y busca el evento en SU fila de la tabla."
+   },
+   "tests": [
+    [
+     "runMachine({ idle: { move: \"run\" }, run: { stop: \"idle\", jump: \"air\" }, air: { land: \"idle\" } }, \"idle\", [\"move\", \"jump\", \"land\"])",
+     "[\"enter idle\",\"exit idle\",\"enter run\",\"exit run\",\"enter air\",\"exit air\",\"enter idle\"]"
+    ],
+    [
+     "runMachine({ idle: { move: \"run\" }, run: {} }, \"idle\", [\"jump\", \"move\", \"move\"])",
+     "[\"enter idle\",\"exit idle\",\"enter run\"]"
+    ],
+    [
+     "runMachine({ a: { x: \"a\" } }, \"a\", [\"x\", \"x\"])",
+     "[\"enter a\"]"
+    ],
+    [
+     "runMachine({ a: { x: \"b\" } }, \"a\", [\"x\", \"x\"])",
+     "[\"enter a\",\"exit a\",\"enter b\"]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-bus-slider",
+   "lang": "js",
+   "title": {
+    "en": "A volume slider",
+    "es": "Un control de volumen"
+   },
+   "prompt": {
+    "en": "Write `busVolume(slider, minDb)` for an options slider from 0 to 1. Return `{ db, mute }`: `db` is `20 * log10(slider)` rounded to 1 decimal and never below `minDb`; `mute` is true when the slider is 0 or less (then `db` is `minDb`). Values above 1 count as 1.",
+    "es": "Escribe `busVolume(slider, minDb)` para un control de opciones de 0 a 1. Devuelve `{ db, mute }`: `db` es `20 * log10(slider)` redondeado a 1 decimal y nunca menor que `minDb`; `mute` es true cuando el control vale 0 o menos (entonces `db` es `minDb`). Los valores mayores que 1 cuentan como 1."
+   },
+   "starter": "function busVolume(slider, minDb) {\n  return { db: slider * 80 - 80, mute: false };\n}\n",
+   "solution": "function busVolume(slider, minDb) {\n  if (slider <= 0) return { db: minDb, mute: true };\n  const db = 20 * Math.log10(Math.min(1, slider));\n  return { db: Math.max(minDb, Math.round(db * 10) / 10) + 0, mute: false };\n}\n",
+   "hint": {
+    "en": "`Math.log10(0)` is -Infinity, so handle 0 before the formula.",
+    "es": "`Math.log10(0)` es -Infinity, así que atiende el 0 antes de la fórmula."
+   },
+   "tests": [
+    [
+     "busVolume(1, -60)",
+     "{\"db\":0,\"mute\":false}"
+    ],
+    [
+     "busVolume(0.5, -60)",
+     "{\"db\":-6,\"mute\":false}"
+    ],
+    [
+     "busVolume(0.1, -60)",
+     "{\"db\":-20,\"mute\":false}"
+    ],
+    [
+     "busVolume(0, -60)",
+     "{\"db\":-60,\"mute\":true}"
+    ],
+    [
+     "busVolume(0.0001, -60)",
+     "{\"db\":-60,\"mute\":false}"
+    ],
+    [
+     "busVolume(2, -40)",
+     "{\"db\":0,\"mute\":false}"
+    ]
+   ]
   }
  ],
  "godot-ship": [
@@ -83668,6 +83892,1078 @@
     [
      "simulateBullets(2, 5, 10, true)",
      "{\"created\":10,\"alive\":10,\"pooled\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-guard-mode",
+   "lang": "js",
+   "title": {
+    "en": "The next mode of a guard",
+    "es": "El siguiente modo de un guardia"
+   },
+   "prompt": {
+    "en": "Write `guardMode(mode, seen, lostTime, arrived)`. If the player is `seen`, the mode is `\"chase\"`. Otherwise: `\"chase\"` becomes `\"search\"` once `lostTime` is above 0.25 s; `\"search\"` becomes `\"patrol\"` when the guard has `arrived` at the last seen place; in every other case the mode stays.",
+    "es": "Escribe `guardMode(mode, seen, lostTime, arrived)`. Si el jugador es visto (`seen`), el modo es `\"chase\"`. Si no: `\"chase\"` pasa a `\"search\"` cuando `lostTime` supera 0.25 s; `\"search\"` pasa a `\"patrol\"` cuando el guardia llegó (`arrived`) al último lugar visto; en los demás casos el modo se conserva."
+   },
+   "starter": "function guardMode(mode, seen, lostTime, arrived) {\n  return seen ? \"chase\" : \"patrol\";\n}\n",
+   "solution": "function guardMode(mode, seen, lostTime, arrived) {\n  if (seen) return \"chase\";\n  if (mode === \"chase\" && lostTime > 0.25) return \"search\";\n  if (mode === \"search\" && arrived) return \"patrol\";\n  return mode;\n}\n",
+   "hint": {
+    "en": "The short memory of 0.25 s belongs to the chase; arriving matters only while searching.",
+    "es": "La memoria corta de 0.25 s pertenece a la persecución; llegar importa solo durante la búsqueda."
+   },
+   "tests": [
+    [
+     "guardMode(\"patrol\", true, 0, false)",
+     "\"chase\""
+    ],
+    [
+     "guardMode(\"chase\", false, 0.1, false)",
+     "\"chase\""
+    ],
+    [
+     "guardMode(\"chase\", false, 0.3, true)",
+     "\"search\""
+    ],
+    [
+     "guardMode(\"search\", false, 2, false)",
+     "\"search\""
+    ],
+    [
+     "guardMode(\"search\", false, 2, true)",
+     "\"patrol\""
+    ],
+    [
+     "guardMode(\"patrol\", false, 9, true)",
+     "\"patrol\""
+    ]
+   ]
+  },
+  {
+   "id": "godot-rebind",
+   "lang": "js",
+   "title": {
+    "en": "Rebind an action",
+    "es": "Reasigna una acción"
+   },
+   "prompt": {
+    "en": "Write `rebind(map, action, key)` for an Input Map such as `{ jump: [\"Space\"], fire: [\"X\"] }` with one key per action. Return a NEW map in which `action` uses `[key]`. If another action used that key, it gets the old key of `action` (a swap). Binding the key an action already has changes nothing.",
+    "es": "Escribe `rebind(map, action, key)` para un Input Map como `{ jump: [\"Space\"], fire: [\"X\"] }` con una tecla por acción. Devuelve un mapa NUEVO en el que `action` usa `[key]`. Si otra acción usaba esa tecla, recibe la tecla vieja de `action` (un intercambio). Asignar la tecla que la acción ya tiene no cambia nada."
+   },
+   "starter": "function rebind(map, action, key) {\n  map[action] = [key];\n  return map;\n}\n",
+   "solution": "function rebind(map, action, key) {\n  const old = map[action][0], out = {};\n  for (const a of Object.keys(map)) out[a] = map[a][0] === key ? [old] : [...map[a]];\n  out[action] = [key];\n  return out;\n}\n",
+   "hint": {
+    "en": "Copy all actions; whoever holds `key` receives the old key; then set the action itself.",
+    "es": "Copia todas las acciones; quien tenga `key` recibe la tecla vieja; luego asigna la propia acción."
+   },
+   "tests": [
+    [
+     "rebind({ jump: [\"Space\"], fire: [\"X\"] }, \"jump\", \"Z\")",
+     "{\"jump\":[\"Z\"],\"fire\":[\"X\"]}"
+    ],
+    [
+     "rebind({ jump: [\"Space\"], fire: [\"X\"] }, \"jump\", \"X\")",
+     "{\"jump\":[\"X\"],\"fire\":[\"Space\"]}"
+    ],
+    [
+     "rebind({ jump: [\"Space\"], fire: [\"X\"] }, \"fire\", \"X\")",
+     "{\"jump\":[\"Space\"],\"fire\":[\"X\"]}"
+    ],
+    [
+     "(() => { const m = { jump: [\"Space\"], fire: [\"X\"] }; rebind(m, \"jump\", \"X\"); return m; })()",
+     "{\"jump\":[\"Space\"],\"fire\":[\"X\"]}"
+    ]
+   ]
+  }
+ ],
+ "godot-animation": [
+  {
+   "id": "godot-sample-track",
+   "lang": "js",
+   "title": {
+    "en": "Sample a value track",
+    "es": "Muestrea una pista de valor"
+   },
+   "prompt": {
+    "en": "Write `sample(keys, time, mode)`. `keys` is a list of `[time, value]` sorted by time. Before the first key return the first value and after the last key the last value. Between two keys, `\"nearest\"` returns the value of the earlier key and `\"linear\"` interpolates.",
+    "es": "Escribe `sample(keys, time, mode)`. `keys` es una lista de `[tiempo, valor]` ordenada por tiempo. Antes de la primera clave devuelve el primer valor y después de la última, el último. Entre dos claves, `\"nearest\"` devuelve el valor de la clave anterior y `\"linear\"` interpola."
+   },
+   "starter": "function sample(keys, time, mode) {\n  // clamp at both ends, then find the pair of keys around time\n  return keys[0][1];\n}\n",
+   "solution": "function sample(keys, time, mode) {\n  if (time <= keys[0][0]) return keys[0][1];\n  for (let i = 0; i + 1 < keys.length; i++) {\n    const [t0, v0] = keys[i], [t1, v1] = keys[i + 1];\n    if (time < t1) {\n      if (mode === \"nearest\") return v0;\n      return v0 + (v1 - v0) * (time - t0) / (t1 - t0);\n    }\n  }\n  return keys[keys.length - 1][1];\n}\n",
+   "hint": {
+    "en": "The first key whose time is greater than `time` ends the pair you need.",
+    "es": "La primera clave cuyo tiempo es mayor que `time` cierra el par que necesitas."
+   },
+   "tests": [
+    [
+     "sample([[0, 0], [1, 10]], 0.5, \"linear\")",
+     "5"
+    ],
+    [
+     "sample([[0, 0], [1, 10]], 0.5, \"nearest\")",
+     "0"
+    ],
+    [
+     "sample([[0, 4], [2, 8], [3, 0]], 2.5, \"linear\")",
+     "4"
+    ],
+    [
+     "sample([[0, 4], [2, 8], [3, 0]], 2, \"nearest\")",
+     "8"
+    ],
+    [
+     "sample([[1, 5], [2, 7]], 0, \"linear\")",
+     "5"
+    ],
+    [
+     "sample([[1, 5], [2, 7]], 9, \"nearest\")",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "godot-crossfade",
+   "lang": "js",
+   "title": {
+    "en": "Cross-fade two poses",
+    "es": "Funde dos poses"
+   },
+   "prompt": {
+    "en": "Write `crossfade(oldPose, newPose, elapsed, blendTime)`. Poses are objects such as `{ y: 4, rot: 10 }`. The weight of the new pose is `elapsed / blendTime`, limited to 0..1 (and 1 when `blendTime` is 0). Return an object with every property that appears in either pose; a property that exists in only one pose keeps its value.",
+    "es": "Escribe `crossfade(oldPose, newPose, elapsed, blendTime)`. Las poses son objetos como `{ y: 4, rot: 10 }`. El peso de la pose nueva es `elapsed / blendTime`, limitado a 0..1 (y 1 cuando `blendTime` es 0). Devuelve un objeto con todas las propiedades que aparecen en alguna de las poses; una propiedad que existe en una sola pose conserva su valor."
+   },
+   "starter": "function crossfade(oldPose, newPose, elapsed, blendTime) {\n  const w = elapsed / blendTime;\n  const out = {};\n  for (const k in newPose) out[k] = oldPose[k] + (newPose[k] - oldPose[k]) * w;\n  return out;\n}\n",
+   "solution": "function crossfade(oldPose, newPose, elapsed, blendTime) {\n  const w = blendTime <= 0 ? 1 : Math.max(0, Math.min(1, elapsed / blendTime));\n  const out = { ...oldPose };\n  for (const k in newPose) {\n    out[k] = k in oldPose ? oldPose[k] + (newPose[k] - oldPose[k]) * w : newPose[k];\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Start from a copy of the old pose, then visit the properties of the new one.",
+    "es": "Empieza con una copia de la pose vieja y luego recorre las propiedades de la nueva."
+   },
+   "tests": [
+    [
+     "crossfade({ y: 0 }, { y: 10 }, 0.1, 0.4)",
+     "{\"y\":2.5}"
+    ],
+    [
+     "crossfade({ y: 4, tint: 0.5 }, { y: 8 }, 0.5, 0.2)",
+     "{\"y\":8,\"tint\":0.5}"
+    ],
+    [
+     "crossfade({ y: 4 }, { y: 8, rot: 90 }, 0.1, 0.2)",
+     "{\"y\":6,\"rot\":90}"
+    ],
+    [
+     "crossfade({ y: 4 }, { y: 8 }, 0, 0)",
+     "{\"y\":8}"
+    ],
+    [
+     "crossfade({ y: 4 }, { y: 8 }, -1, 0.2)",
+     "{\"y\":4}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-travel",
+   "lang": "js",
+   "title": {
+    "en": "Find the travel path",
+    "es": "Encuentra el camino de travel"
+   },
+   "prompt": {
+    "en": "Write `travel(transitions, from, to)` where `transitions` is a list of `[a, b]` pairs (one direction each). Return the list of states to visit after `from` on a path with the fewest transitions, trying transitions in the order given. Return `[to]` when there is no path (a teleport) and `[]` when `from` equals `to`.",
+    "es": "Escribe `travel(transitions, from, to)`, donde `transitions` es una lista de pares `[a, b]` (en un solo sentido). Devuelve la lista de estados que se visitan después de `from` por un camino con el menor número de transiciones, probándolas en el orden dado. Devuelve `[to]` cuando no hay camino (salto directo) y `[]` cuando `from` es igual a `to`."
+   },
+   "starter": "function travel(transitions, from, to) {\n  return [to];\n}\n",
+   "solution": "function travel(transitions, from, to) {\n  const prev = { [from]: null }, queue = [from];\n  while (queue.length) {\n    const s = queue.shift();\n    if (s === to) {\n      const path = [];\n      for (let n = to; n !== from; n = prev[n]) path.unshift(n);\n      return path;\n    }\n    for (const [a, b] of transitions) {\n      if (a === s && !(b in prev)) { prev[b] = s; queue.push(b); }\n    }\n  }\n  return [to];\n}\n",
+   "hint": {
+    "en": "A breadth-first search that remembers where each state was reached from.",
+    "es": "Una búsqueda en anchura que recuerda desde dónde se llegó a cada estado."
+   },
+   "tests": [
+    [
+     "travel([[\"idle\", \"crouch\"], [\"crouch\", \"leap\"], [\"leap\", \"glide\"]], \"idle\", \"glide\")",
+     "[\"crouch\",\"leap\",\"glide\"]"
+    ],
+    [
+     "travel([[\"a\", \"b\"], [\"b\", \"c\"], [\"a\", \"c\"]], \"a\", \"c\")",
+     "[\"c\"]"
+    ],
+    [
+     "travel([[\"a\", \"b\"]], \"b\", \"a\")",
+     "[\"a\"]"
+    ],
+    [
+     "travel([[\"a\", \"b\"]], \"a\", \"a\")",
+     "[]"
+    ],
+    [
+     "travel([[\"a\", \"b\"], [\"a\", \"c\"], [\"b\", \"d\"], [\"c\", \"d\"], [\"d\", \"a\"]], \"c\", \"b\")",
+     "[\"d\",\"a\",\"b\"]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-blend1d",
+   "lang": "js",
+   "title": {
+    "en": "Weights of a BlendSpace1D",
+    "es": "Pesos de un BlendSpace1D"
+   },
+   "prompt": {
+    "en": "Write `blend1d(points, value)`. `points` is a list of `{ name, at }` sorted by `at`. Return an object with the weight of each animation that contributes, rounded to 2 decimals. Below the first or above the last point only that point counts, with weight 1; exactly on a point only that one counts.",
+    "es": "Escribe `blend1d(points, value)`. `points` es una lista de `{ name, at }` ordenada por `at`. Devuelve un objeto con el peso de cada animación que participa, redondeado a 2 decimales. Por debajo del primer punto o por encima del último solo cuenta ese punto, con peso 1; justo sobre un punto solo cuenta ese."
+   },
+   "starter": "function blend1d(points, value) {\n  return { [points[0].name]: 1 };\n}\n",
+   "solution": "function blend1d(points, value) {\n  if (value <= points[0].at) return { [points[0].name]: 1 };\n  for (let i = 0; i + 1 < points.length; i++) {\n    const a = points[i], b = points[i + 1];\n    if (value === b.at) return { [b.name]: 1 };\n    if (value < b.at) {\n      const w = Math.round((value - a.at) / (b.at - a.at) * 100) / 100;\n      return { [a.name]: Math.round((1 - w) * 100) / 100, [b.name]: w };\n    }\n  }\n  return { [points[points.length - 1].name]: 1 };\n}\n",
+   "hint": {
+    "en": "Find the pair of points around the value; the weight of the right one is how far along you are.",
+    "es": "Busca el par de puntos alrededor del valor; el peso del derecho es qué tan avanzado estás."
+   },
+   "tests": [
+    [
+     "blend1d([{ name: \"idle\", at: 0 }, { name: \"run\", at: 200 }], 50)",
+     "{\"idle\":0.75,\"run\":0.25}"
+    ],
+    [
+     "blend1d([{ name: \"idle\", at: 0 }, { name: \"walk\", at: 60 }, { name: \"run\", at: 200 }], 95)",
+     "{\"walk\":0.75,\"run\":0.25}"
+    ],
+    [
+     "blend1d([{ name: \"idle\", at: 0 }, { name: \"walk\", at: 60 }, { name: \"run\", at: 200 }], 60)",
+     "{\"walk\":1}"
+    ],
+    [
+     "blend1d([{ name: \"idle\", at: 0 }, { name: \"run\", at: 200 }], 900)",
+     "{\"run\":1}"
+    ],
+    [
+     "blend1d([{ name: \"left\", at: -1 }, { name: \"right\", at: 1 }], -3)",
+     "{\"left\":1}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-tween-timeline",
+   "lang": "js",
+   "title": {
+    "en": "Timeline of a tween",
+    "es": "Línea de tiempo de un tween"
+   },
+   "prompt": {
+    "en": "Write `timeline(tweeners)`. Each tweener is `{ name, dur, delay, parallel }` (`delay` and `parallel` may be missing). A tweener with `parallel: true` starts together with the previous step; any other starts when every tweener of the previous step has finished. Return a list of `[name, start, end]`, where start includes the delay.",
+    "es": "Escribe `timeline(tweeners)`. Cada tweener es `{ name, dur, delay, parallel }` (`delay` y `parallel` pueden faltar). Un tweener con `parallel: true` empieza junto con el paso anterior; los demás empiezan cuando terminan todos los tweeners del paso anterior. Devuelve una lista de `[nombre, inicio, fin]`, donde el inicio incluye el delay."
+   },
+   "starter": "function timeline(tweeners) {\n  let t = 0;\n  return tweeners.map((w) => {\n    const start = t;\n    t += w.dur;\n    return [w.name, start, t];\n  });\n}\n",
+   "solution": "function timeline(tweeners) {\n  let stepStart = 0, stepEnd = 0;\n  return tweeners.map((w) => {\n    if (!w.parallel) stepStart = stepEnd;\n    const start = stepStart + (w.delay || 0), end = start + w.dur;\n    stepEnd = Math.max(stepEnd, end);\n    return [w.name, start, end];\n  });\n}\n",
+   "hint": {
+    "en": "Keep two numbers: when the current step started and when its longest tweener ends.",
+    "es": "Guarda dos números: cuándo empezó el paso actual y cuándo termina su tweener más largo."
+   },
+   "tests": [
+    [
+     "timeline([{ name: \"a\", dur: 2 }, { name: \"b\", dur: 3 }])",
+     "[[\"a\",0,2],[\"b\",2,5]]"
+    ],
+    [
+     "timeline([{ name: \"move\", dur: 4 }, { name: \"fade\", dur: 1, parallel: true }, { name: \"free\", dur: 0 }])",
+     "[[\"move\",0,4],[\"fade\",0,1],[\"free\",4,4]]"
+    ],
+    [
+     "timeline([{ name: \"a\", dur: 1 }, { name: \"b\", dur: 1, delay: 5, parallel: true }, { name: \"c\", dur: 2 }])",
+     "[[\"a\",0,1],[\"b\",5,6],[\"c\",6,8]]"
+    ],
+    [
+     "timeline([])",
+     "[]"
+    ],
+    [
+     "timeline([{ name: \"a\", dur: 1, delay: 1 }, { name: \"b\", dur: 1 }])",
+     "[[\"a\",1,2],[\"b\",2,3]]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-two-bone-ik",
+   "lang": "js",
+   "title": {
+    "en": "Two-bone inverse kinematics",
+    "es": "Cinemática inversa de dos huesos"
+   },
+   "prompt": {
+    "en": "Write `solveLeg(a, b, x, y)` for a hip at the origin, a thigh of length `a`, a shin of length `b` and a target `(x, y)` that is not the origin. Use bend +1. Limit the distance to `|a - b|`..`a + b`. Return `[thigh, shin]` in whole degrees: `thigh` is the direction of the target plus the hip angle, and `shin` is the knee angle minus 180.",
+    "es": "Escribe `solveLeg(a, b, x, y)` para una cadera en el origen, un muslo de longitud `a`, una pantorrilla de longitud `b` y un objetivo `(x, y)` que no es el origen. Usa bend +1. Limita la distancia a `|a - b|`..`a + b`. Devuelve `[muslo, pantorrilla]` en grados enteros: el muslo es la dirección del objetivo más el ángulo de la cadera, y la pantorrilla es el ángulo de la rodilla menos 180."
+   },
+   "starter": "function solveLeg(a, b, x, y) {\n  const deg = 180 / Math.PI;\n  const d = Math.sqrt(x * x + y * y);\n  // law of cosines: cos(hip) = (a*a + d*d - b*b) / (2*a*d)\n  return [Math.round(Math.atan2(y, x) * deg), 0];\n}\n",
+   "solution": "function solveLeg(a, b, x, y) {\n  const deg = 180 / Math.PI;\n  const d = Math.max(Math.abs(a - b), Math.min(a + b, Math.sqrt(x * x + y * y)));\n  const cos = (v) => Math.acos(Math.max(-1, Math.min(1, v)));\n  const hip = cos((a * a + d * d - b * b) / (2 * a * d));\n  const knee = cos((a * a + b * b - d * d) / (2 * a * b));\n  return [Math.round((Math.atan2(y, x) + hip) * deg), Math.round(knee * deg) - 180];\n}\n",
+   "hint": {
+    "en": "The knee uses the same formula with the sides swapped: `(a*a + b*b - d*d) / (2*a*b)`. Clamp the argument of `acos` to -1..1.",
+    "es": "La rodilla usa la misma fórmula con los lados cambiados: `(a*a + b*b - d*d) / (2*a*b)`. Limita el argumento de `acos` a -1..1."
+   },
+   "tests": [
+    [
+     "solveLeg(40, 40, 40, 0)",
+     "[60,-120]"
+    ],
+    [
+     "solveLeg(30, 40, 0, 50)",
+     "[143,-90]"
+    ],
+    [
+     "solveLeg(40, 36, 0, 500)",
+     "[90,0]"
+    ],
+    [
+     "solveLeg(50, 50, 10, 60)",
+     "[133,-105]"
+    ],
+    [
+     "solveLeg(3, 4, 5, 0)",
+     "[53,-90]"
+    ]
+   ]
+  }
+ ],
+ "godot-worlds": [
+  {
+   "id": "godot-peering-mask",
+   "lang": "js",
+   "title": {
+    "en": "Reduce a neighbour mask",
+    "es": "Reduce una máscara de vecinos"
+   },
+   "prompt": {
+    "en": "Bits: 1 N, 2 E, 4 S, 8 W, 16 NE, 32 SE, 64 SW, 128 NW. Write `peering(rows, x, y)`: `rows` are strings, and a neighbour counts when it is the same character as the cell at column `x`, row `y`. Return the mask, but count a corner only when both sides next to it count. Cells outside the map never count.",
+    "es": "Bits: 1 N, 2 E, 4 S, 8 W, 16 NE, 32 SE, 64 SW, 128 NW. Escribe `peering(rows, x, y)`: `rows` son cadenas, y un vecino cuenta cuando es el mismo carácter que la celda de la columna `x` y fila `y`. Devuelve la máscara, pero cuenta una esquina solo cuando cuentan los dos lados junto a ella. Las celdas fuera del mapa nunca cuentan."
+   },
+   "starter": "function peering(rows, x, y) {\n  const same = (dx, dy) => (rows[y + dy] || \"\")[x + dx] === rows[y][x];\n  let m = 0;\n  if (same(0, -1)) m |= 1;\n  return m;\n}\n",
+   "solution": "function peering(rows, x, y) {\n  const same = (dx, dy) => (rows[y + dy] || \"\")[x + dx] === rows[y][x];\n  let m = 0;\n  if (same(0, -1)) m |= 1;\n  if (same(1, 0)) m |= 2;\n  if (same(0, 1)) m |= 4;\n  if (same(-1, 0)) m |= 8;\n  if ((m & 3) === 3 && same(1, -1)) m |= 16;\n  if ((m & 6) === 6 && same(1, 1)) m |= 32;\n  if ((m & 12) === 12 && same(-1, 1)) m |= 64;\n  if ((m & 9) === 9 && same(-1, -1)) m |= 128;\n  return m;\n}\n",
+   "hint": {
+    "en": "First the four sides; then each corner with a test such as `(m & 3) === 3` for north and east.",
+    "es": "Primero los cuatro lados; luego cada esquina con una prueba como `(m & 3) === 3` para norte y este."
+   },
+   "tests": [
+    [
+     "peering([\"###\", \"###\", \"###\"], 1, 1)",
+     "255"
+    ],
+    [
+     "peering([\"..#\", \".#.\", \"#..\"], 1, 1)",
+     "0"
+    ],
+    [
+     "peering([\"##\", \"##\"], 0, 0)",
+     "38"
+    ],
+    [
+     "peering([\".##\", \"###\", \"###\"], 1, 1)",
+     "127"
+    ],
+    [
+     "peering([\"#\"], 0, 0)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "godot-tile-speed",
+   "lang": "js",
+   "title": {
+    "en": "Speed from tile data",
+    "es": "Velocidad según los datos del tile"
+   },
+   "prompt": {
+    "en": "Write `speedAt(layers, tileData, x, y, base)`. `layers` lists TileMapLayers from bottom to top, each an array of row strings where `.` is empty. `tileData` maps a character to an object that may have `speed_scale`. The topmost non-empty tile at pixel `(x, y)` (tiles are 16 x 16) decides: return `base * speed_scale`, or `base` when the tile has no such value or there is no tile.",
+    "es": "Escribe `speedAt(layers, tileData, x, y, base)`. `layers` lista TileMapLayers de abajo hacia arriba, cada uno un arreglo de filas donde `.` es vacío. `tileData` relaciona un carácter con un objeto que puede tener `speed_scale`. Decide el tile no vacío más alto en el pixel `(x, y)` (los tiles son de 16 x 16): devuelve `base * speed_scale`, o `base` cuando el tile no tiene ese valor o no hay tile."
+   },
+   "starter": "function speedAt(layers, tileData, x, y, base) {\n  const c = layers[0][Math.floor(y / 16)][Math.floor(x / 16)];\n  return base * tileData[c].speed_scale;\n}\n",
+   "solution": "function speedAt(layers, tileData, x, y, base) {\n  const cx = Math.floor(x / 16), cy = Math.floor(y / 16);\n  for (let i = layers.length - 1; i >= 0; i--) {\n    const c = (layers[i][cy] || \"\")[cx];\n    if (!c || c === \".\") continue;\n    const d = tileData[c] || {};\n    return d.speed_scale === undefined ? base : base * d.speed_scale;\n  }\n  return base;\n}\n",
+   "hint": {
+    "en": "Loop from the last layer to the first and stop at the first tile you find.",
+    "es": "Recorre desde la última capa hasta la primera y detente en el primer tile que encuentres."
+   },
+   "tests": [
+    [
+     "speedAt([[\"gm\"]], { g: { speed_scale: 1 }, m: { speed_scale: 0.5 } }, 20, 3, 80)",
+     "40"
+    ],
+    [
+     "speedAt([[\"gg\"], [\".i\"]], { g: { speed_scale: 1 }, i: { speed_scale: 1.5 } }, 17, 0, 100)",
+     "150"
+    ],
+    [
+     "speedAt([[\"mm\"], [\"w.\"]], { m: { speed_scale: 0.5 }, w: {} }, 5, 5, 60)",
+     "60"
+    ],
+    [
+     "speedAt([[\"m\"]], { m: { speed_scale: 0.5 } }, 40, 0, 60)",
+     "60"
+    ],
+    [
+     "speedAt([[\"m\"]], { m: { speed_scale: 0.5 } }, -1, 0, 60)",
+     "60"
+    ],
+    [
+     "speedAt([[\"g\"], [\"s\"]], { g: { speed_scale: 1 }, s: { speed_scale: 0 } }, 1, 1, 60)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "godot-route-cost",
+   "lang": "js",
+   "title": {
+    "en": "Choose a route by cost",
+    "es": "Elige una ruta por costo"
+   },
+   "prompt": {
+    "en": "Write `bestRoute(routes, agentLayers)`. Each route is `{ name, pieces }`, and each piece is `{ length, travel, enter, layer }` (`travel` defaults to 1, `enter` to 0, `layer` to 1). An agent may use a route only if the layer of every piece is in `agentLayers`. Return `[name, cost]` of the cheapest usable route (the first one on a tie) or `null`.",
+    "es": "Escribe `bestRoute(routes, agentLayers)`. Cada ruta es `{ name, pieces }` y cada tramo `{ length, travel, enter, layer }` (`travel` vale 1 por defecto, `enter` 0 y `layer` 1). Un agente puede usar una ruta solo si la capa de todos sus tramos está en `agentLayers`. Devuelve `[nombre, costo]` de la ruta más barata que pueda usar (la primera si hay empate) o `null`."
+   },
+   "starter": "function bestRoute(routes, agentLayers) {\n  const cost = (r) => r.pieces.reduce((s, p) => s + p.length, 0);\n  const best = routes[0];\n  return [best.name, cost(best)];\n}\n",
+   "solution": "function bestRoute(routes, agentLayers) {\n  let best = null;\n  for (const r of routes) {\n    if (!r.pieces.every((p) => agentLayers.includes(p.layer || 1))) continue;\n    const cost = r.pieces.reduce((s, p) => s + p.length * (p.travel === undefined ? 1 : p.travel) + (p.enter || 0), 0);\n    if (!best || cost < best[1]) best = [r.name, cost];\n  }\n  return best;\n}\n",
+   "hint": {
+    "en": "Filter first, then compare `length * travel + enter` summed over the pieces.",
+    "es": "Primero filtra y luego compara `length * travel + enter` sumado en todos los tramos."
+   },
+   "tests": [
+    [
+     "bestRoute([{ name: \"swamp\", pieces: [{ length: 100, travel: 4 }] }, { name: \"detour\", pieces: [{ length: 350 }] }], [1])",
+     "[\"detour\",350]"
+    ],
+    [
+     "bestRoute([{ name: \"walk\", pieces: [{ length: 300 }] }, { name: \"zip\", pieces: [{ length: 90 }, { length: 120, enter: 20, layer: 2 }] }], [1, 2])",
+     "[\"zip\",230]"
+    ],
+    [
+     "bestRoute([{ name: \"walk\", pieces: [{ length: 300 }] }, { name: \"zip\", pieces: [{ length: 90, layer: 2 }] }], [1])",
+     "[\"walk\",300]"
+    ],
+    [
+     "bestRoute([{ name: \"zip\", pieces: [{ length: 90, layer: 2 }] }], [1])",
+     "null"
+    ],
+    [
+     "bestRoute([{ name: \"a\", pieces: [{ length: 10, enter: 5 }] }, { name: \"b\", pieces: [{ length: 15 }] }], [1])",
+     "[\"a\",15]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-forward",
+   "lang": "js",
+   "title": {
+    "en": "Forward in 3D",
+    "es": "Adelante en 3D"
+   },
+   "prompt": {
+    "en": "Write `forward(yawDeg, pitchDeg)` for a camera whose rotation.y is `yawDeg` and rotation.x is `pitchDeg` (yaw first, then pitch around its own X axis). Return the direction `[x, y, z]` it looks at, that is -Z, rounded to 2 decimals. Yaw 0 and pitch 0 give `[0, 0, -1]`; a positive pitch looks up.",
+    "es": "Escribe `forward(yawDeg, pitchDeg)` para una cámara cuya rotation.y es `yawDeg` y cuya rotation.x es `pitchDeg` (primero el giro horizontal y luego la inclinación sobre su propio eje X). Devuelve la dirección `[x, y, z]` hacia la que mira, es decir -Z, redondeada a 2 decimales. Giro 0 e inclinación 0 dan `[0, 0, -1]`; una inclinación positiva mira hacia arriba."
+   },
+   "starter": "function forward(yawDeg, pitchDeg) {\n  const yaw = yawDeg * Math.PI / 180, pitch = pitchDeg * Math.PI / 180;\n  const r = (v) => Math.round(v * 100) / 100 + 0;\n  return [0, 0, -1];\n}\n",
+   "solution": "function forward(yawDeg, pitchDeg) {\n  const yaw = yawDeg * Math.PI / 180, pitch = pitchDeg * Math.PI / 180;\n  const r = (v) => Math.round(v * 100) / 100 + 0;\n  const flat = Math.cos(pitch);\n  return [r(-Math.sin(yaw) * flat), r(Math.sin(pitch)), r(-Math.cos(yaw) * flat)];\n}\n",
+   "hint": {
+    "en": "The height is sin(pitch); what is left, cos(pitch), is shared between x and z by the yaw.",
+    "es": "La altura es sin(pitch); lo que queda, cos(pitch), se reparte entre x y z según el giro."
+   },
+   "tests": [
+    [
+     "forward(0, 0)",
+     "[0,0,-1]"
+    ],
+    [
+     "forward(90, 0)",
+     "[-1,0,0]"
+    ],
+    [
+     "forward(180, 0)",
+     "[0,0,1]"
+    ],
+    [
+     "forward(0, 90)",
+     "[0,1,0]"
+    ],
+    [
+     "forward(-90, -30)",
+     "[0.87,-0.5,0]"
+    ],
+    [
+     "forward(45, 0)",
+     "[-0.71,0,-0.71]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-octant-count",
+   "lang": "js",
+   "title": {
+    "en": "Count GridMap draws",
+    "es": "Cuenta los dibujos de un GridMap"
+   },
+   "prompt": {
+    "en": "A GridMap draws the equal items of one octant together. Write `gridDraws(cells, octant)` where each cell is `[x, y, z, item]` (integers, possibly negative) and an octant is a cube of `octant` cells per side. Return `[draws, bodies]`: the number of different (octant, item) pairs and the number of different octants.",
+    "es": "Un GridMap dibuja juntos los elementos iguales de un octante. Escribe `gridDraws(cells, octant)`, donde cada celda es `[x, y, z, item]` (enteros, quizá negativos) y un octante es un cubo de `octant` celdas por lado. Devuelve `[dibujos, cuerpos]`: el número de parejas (octante, elemento) distintas y el número de octantes distintos."
+   },
+   "starter": "function gridDraws(cells, octant) {\n  return [cells.length, cells.length];\n}\n",
+   "solution": "function gridDraws(cells, octant) {\n  const draws = new Set(), bodies = new Set();\n  for (const [x, y, z, item] of cells) {\n    const o = [x, y, z].map((v) => Math.floor(v / octant)).join(\",\");\n    bodies.add(o);\n    draws.add(o + \":\" + item);\n  }\n  return [draws.size, bodies.size];\n}\n",
+   "hint": {
+    "en": "Use `Math.floor` so that cell -1 falls into octant -1, and two Sets.",
+    "es": "Usa `Math.floor` para que la celda -1 caiga en el octante -1, y dos Set."
+   },
+   "tests": [
+    [
+     "gridDraws([[0, 0, 0, 1], [1, 0, 0, 1], [2, 0, 0, 2]], 8)",
+     "[2,1]"
+    ],
+    [
+     "gridDraws([[0, 0, 0, 1], [8, 0, 0, 1]], 8)",
+     "[2,2]"
+    ],
+    [
+     "gridDraws([[-1, 0, 0, 1], [0, 0, 0, 1]], 4)",
+     "[2,2]"
+    ],
+    [
+     "gridDraws([[0, 0, 0, 1], [0, 4, 0, 1], [0, 5, 0, 3]], 4)",
+     "[3,2]"
+    ],
+    [
+     "gridDraws([], 8)",
+     "[0,0]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-area-gravity",
+   "lang": "js",
+   "title": {
+    "en": "Combine gravity areas",
+    "es": "Combina áreas de gravedad"
+   },
+   "prompt": {
+    "en": "Write `gravityIn(areas, world)`. Each area is `{ priority, mode, g }`. Visit the areas from high to low priority, starting with a total of 0. `\"combine\"` adds g and goes on, `\"combine_replace\"` adds g and stops, `\"replace\"` sets g and stops, `\"replace_combine\"` sets g and goes on, `\"disabled\"` does nothing. If nothing stopped the walk, add `world` at the end. Return the total.",
+    "es": "Escribe `gravityIn(areas, world)`. Cada área es `{ priority, mode, g }`. Recorre las áreas de mayor a menor prioridad, empezando con un total de 0. `\"combine\"` suma g y sigue, `\"combine_replace\"` suma g y se detiene, `\"replace\"` asigna g y se detiene, `\"replace_combine\"` asigna g y sigue, `\"disabled\"` no hace nada. Si nada detuvo el recorrido, suma `world` al final. Devuelve el total."
+   },
+   "starter": "function gravityIn(areas, world) {\n  let total = world;\n  for (const a of areas) total += a.g;\n  return total;\n}\n",
+   "solution": "function gravityIn(areas, world) {\n  let total = 0;\n  for (const a of [...areas].sort((p, q) => q.priority - p.priority)) {\n    if (a.mode === \"disabled\") continue;\n    total = a.mode.startsWith(\"combine\") ? total + a.g : a.g;\n    if (a.mode === \"combine_replace\" || a.mode === \"replace\") return total;\n  }\n  return total + world;\n}\n",
+   "hint": {
+    "en": "Sort a copy of the list; the two modes that end in \"replace\" return at once.",
+    "es": "Ordena una copia de la lista; los dos modos que terminan en \"replace\" regresan de inmediato."
+   },
+   "tests": [
+    [
+     "gravityIn([], 980)",
+     "980"
+    ],
+    [
+     "gravityIn([{ priority: 1, mode: \"combine\", g: -600 }], 980)",
+     "380"
+    ],
+    [
+     "gravityIn([{ priority: 1, mode: \"combine\", g: -600 }, { priority: 2, mode: \"combine_replace\", g: 120 }], 980)",
+     "120"
+    ],
+    [
+     "gravityIn([{ priority: 0, mode: \"replace\", g: 160 }, { priority: 5, mode: \"combine\", g: 40 }], 980)",
+     "160"
+    ],
+    [
+     "gravityIn([{ priority: 3, mode: \"replace_combine\", g: 100 }, { priority: 1, mode: \"disabled\", g: 7 }], 980)",
+     "1080"
+    ]
+   ]
+  }
+ ],
+ "godot-shaders": [
+  {
+   "id": "godot-outline-count",
+   "lang": "js",
+   "title": {
+    "en": "Pixels of an outline",
+    "es": "Pixeles de un contorno"
+   },
+   "prompt": {
+    "en": "Write `outline(rows, inside)`. `rows` are strings where `.` is transparent. Count the transparent cells that touch an opaque cell on one of the four sides. With `inside` true, only cells inside the texture count (what a shader can draw); with `inside` false, cells just outside the texture count too.",
+    "es": "Escribe `outline(rows, inside)`. `rows` son cadenas donde `.` es transparente. Cuenta las celdas transparentes que tocan una celda opaca por uno de los cuatro lados. Con `inside` true solo cuentan las celdas dentro de la textura (lo que un shader puede dibujar); con `inside` false también cuentan las que están justo fuera de la textura."
+   },
+   "starter": "function outline(rows, inside) {\n  const solid = (x, y) => { const c = (rows[y] || \"\")[x]; return !!c && c !== \".\"; };\n  let n = 0;\n  return n;\n}\n",
+   "solution": "function outline(rows, inside) {\n  const solid = (x, y) => { const c = (rows[y] || \"\")[x]; return !!c && c !== \".\"; };\n  const w = rows[0].length, h = rows.length, m = inside ? 0 : 1;\n  let n = 0;\n  for (let y = -m; y < h + m; y++) for (let x = -m; x < w + m; x++) {\n    if (solid(x, y)) continue;\n    if (solid(x + 1, y) || solid(x - 1, y) || solid(x, y + 1) || solid(x, y - 1)) n++;\n  }\n  return n;\n}\n",
+   "hint": {
+    "en": "`solid` already returns false outside the texture, so you may start the loops at -1.",
+    "es": "`solid` ya devuelve false fuera de la textura, así que puedes empezar los ciclos en -1."
+   },
+   "tests": [
+    [
+     "outline([\"...\", \".x.\", \"...\"], true)",
+     "4"
+    ],
+    [
+     "outline([\"x\"], true)",
+     "0"
+    ],
+    [
+     "outline([\"x\"], false)",
+     "4"
+    ],
+    [
+     "outline([\"xx\", \"x.\"], true)",
+     "1"
+    ],
+    [
+     "outline([\"xx\", \"x.\"], false)",
+     "7"
+    ],
+    [
+     "outline([\"....\", \".xx.\", \"....\"], true)",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "godot-flash-mix",
+   "lang": "js",
+   "title": {
+    "en": "mix() for a hit flash",
+    "es": "mix() para un destello de golpe"
+   },
+   "prompt": {
+    "en": "Write `flash(color, amount)` for a colour `[r, g, b, a]` with values 0 to 1: mix red, green and blue towards 1 by `amount` (limited to 0..1) and leave alpha as it is. Fully transparent pixels must be returned unchanged. Round to 3 decimals.",
+    "es": "Escribe `flash(color, amount)` para un color `[r, g, b, a]` con valores de 0 a 1: mezcla rojo, verde y azul hacia 1 según `amount` (limitado a 0..1) y deja alfa como está. Los pixeles totalmente transparentes deben devolverse sin cambios. Redondea a 3 decimales."
+   },
+   "starter": "function flash(color, amount) {\n  return color.map((c) => c + amount);\n}\n",
+   "solution": "function flash(color, amount) {\n  if (color[3] === 0) return color;\n  const t = Math.max(0, Math.min(1, amount));\n  const mix = (c) => Math.round((c + (1 - c) * t) * 1000) / 1000;\n  return [mix(color[0]), mix(color[1]), mix(color[2]), color[3]];\n}\n",
+   "hint": {
+    "en": "`mix(a, b, t)` is `a + (b - a) * t`; here b is 1.",
+    "es": "`mix(a, b, t)` es `a + (b - a) * t`; aquí b es 1."
+   },
+   "tests": [
+    [
+     "flash([0.2, 0.4, 0.6, 1], 0.5)",
+     "[0.6,0.7,0.8,1]"
+    ],
+    [
+     "flash([0.2, 0.4, 0.6, 0.5], 1)",
+     "[1,1,1,0.5]"
+    ],
+    [
+     "flash([0.2, 0.4, 0.6, 1], 0)",
+     "[0.2,0.4,0.6,1]"
+    ],
+    [
+     "flash([0, 0, 0, 0], 1)",
+     "[0,0,0,0]"
+    ],
+    [
+     "flash([0.5, 0, 1, 1], 3)",
+     "[1,1,1,1]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-toon",
+   "lang": "js",
+   "title": {
+    "en": "Toon light bands",
+    "es": "Bandas de luz"
+   },
+   "prompt": {
+    "en": "Write `toon(normal, light, bands)` for two unit vectors `[x, y, z]`: compute the dot product, limit it to 0..1, round it to the nearest of `bands` equal steps (`floor(d * bands + 0.5) / bands`) and return the result rounded to 2 decimals.",
+    "es": "Escribe `toon(normal, light, bands)` para dos vectores unitarios `[x, y, z]`: calcula el producto punto, limítalo a 0..1, redondéalo al más cercano de `bands` escalones iguales (`floor(d * bands + 0.5) / bands`) y devuelve el resultado redondeado a 2 decimales."
+   },
+   "starter": "function toon(normal, light, bands) {\n  const d = normal[0] * light[0];\n  return d;\n}\n",
+   "solution": "function toon(normal, light, bands) {\n  const d = normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2];\n  const c = Math.max(0, Math.min(1, d));\n  return Math.round(Math.floor(c * bands + 0.5) / bands * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Clamp before you round to a band; a surface facing away must be 0, not negative.",
+    "es": "Limita antes de redondear a una banda; una superficie que da la espalda debe dar 0, no un negativo."
+   },
+   "tests": [
+    [
+     "toon([0, 1, 0], [0, 1, 0], 3)",
+     "1"
+    ],
+    [
+     "toon([0, 1, 0], [0.8, 0.6, 0], 3)",
+     "0.67"
+    ],
+    [
+     "toon([0, 1, 0], [0, -1, 0], 3)",
+     "0"
+    ],
+    [
+     "toon([1, 0, 0], [0.8, 0.6, 0], 2)",
+     "1"
+    ],
+    [
+     "toon([0, 0, 1], [0.6, 0.7, 0.387], 4)",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "godot-particle-births",
+   "lang": "js",
+   "title": {
+    "en": "When are the particles born?",
+    "es": "¿Cuándo nacen las partículas?"
+   },
+   "prompt": {
+    "en": "Particle i of `amount` is born at `i / amount * (1 - explosiveness) * lifetime` in every cycle of `lifetime` seconds and lives for `lifetime`. Write `alive(amount, lifetime, explosiveness, t, oneShot)`: how many particles are alive at time `t` (born at or before t, and age below lifetime)? A one-shot system emits only the first cycle.",
+    "es": "La partícula i de `amount` nace en `i / amount * (1 - explosiveness) * lifetime` en cada ciclo de `lifetime` segundos y vive `lifetime`. Escribe `alive(amount, lifetime, explosiveness, t, oneShot)`: ¿cuántas partículas están vivas en el tiempo `t` (nacidas en t o antes, y con edad menor que lifetime)? Un sistema one-shot emite solo el primer ciclo."
+   },
+   "starter": "function alive(amount, lifetime, explosiveness, t, oneShot) {\n  return Math.min(amount, Math.floor(t / lifetime * amount));\n}\n",
+   "solution": "function alive(amount, lifetime, explosiveness, t, oneShot) {\n  let n = 0;\n  for (let i = 0; i < amount; i++) {\n    const birth = i / amount * (1 - explosiveness) * lifetime;\n    if (birth > t) continue;\n    if (!oneShot || t - birth < lifetime) n++;\n  }\n  return n;\n}\n",
+   "hint": {
+    "en": "In a looping system a particle is reborn the moment its life ends, so once born it is always alive.",
+    "es": "En un sistema en bucle una partícula renace en cuanto termina su vida, así que una vez nacida siempre está viva."
+   },
+   "tests": [
+    [
+     "alive(8, 1, 0, 0.5, false)",
+     "5"
+    ],
+    [
+     "alive(8, 1, 1, 0, false)",
+     "8"
+    ],
+    [
+     "alive(8, 1, 0, 5, false)",
+     "8"
+    ],
+    [
+     "alive(8, 1, 1, 1, true)",
+     "0"
+    ],
+    [
+     "alive(8, 2, 0, 3, true)",
+     "3"
+    ],
+    [
+     "alive(10, 1, 0.5, 0.2, false)",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "godot-bus-level",
+   "lang": "js",
+   "title": {
+    "en": "Level at the speakers",
+    "es": "Nivel en las bocinas"
+   },
+   "prompt": {
+    "en": "`buses` maps a name to `{ db, send, mute }`; Master has no `send`. Write `levelAt(buses, bus, volumeDb)`: add the decibels of every bus on the way to Master and return the linear amplitude `10 ** (db / 20)` rounded to 3 decimals. Return 0 if a bus on the way is muted. An unknown bus name falls back to `\"Master\"`.",
+    "es": "`buses` relaciona un nombre con `{ db, send, mute }`; Master no tiene `send`. Escribe `levelAt(buses, bus, volumeDb)`: suma los decibeles de todos los buses camino a Master y devuelve la amplitud lineal `10 ** (db / 20)` redondeada a 3 decimales. Devuelve 0 si algún bus del camino está silenciado. Un nombre de bus desconocido usa `\"Master\"`."
+   },
+   "starter": "function levelAt(buses, bus, volumeDb) {\n  const db = volumeDb + buses[bus].db;\n  return Math.round(10 ** (db / 20) * 1000) / 1000;\n}\n",
+   "solution": "function levelAt(buses, bus, volumeDb) {\n  let name = buses[bus] ? bus : \"Master\", db = volumeDb;\n  while (name) {\n    const b = buses[name];\n    if (b.mute) return 0;\n    db += b.db;\n    name = b.send;\n  }\n  return Math.round(10 ** (db / 20) * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Follow `send` in a loop until it is undefined.",
+    "es": "Sigue `send` en un ciclo hasta que sea undefined."
+   },
+   "tests": [
+    [
+     "levelAt({ Master: { db: 0 } }, \"Master\", 0)",
+     "1"
+    ],
+    [
+     "levelAt({ Master: { db: 0 }, SFX: { db: -6, send: \"Master\" }, Steps: { db: -4, send: \"SFX\" } }, \"Steps\", -10)",
+     "0.1"
+    ],
+    [
+     "levelAt({ Master: { db: 0 }, SFX: { db: -6, send: \"Master\", mute: true }, Steps: { db: 0, send: \"SFX\" } }, \"Steps\", 0)",
+     "0"
+    ],
+    [
+     "levelAt({ Master: { db: -6 } }, \"Musik\", 0)",
+     "0.501"
+    ],
+    [
+     "levelAt({ Master: { db: 0 }, Music: { db: -20, send: \"Master\" } }, \"Music\", 0)",
+     "0.1"
+    ]
+   ]
+  },
+  {
+   "id": "godot-screen-copies",
+   "lang": "js",
+   "title": {
+    "en": "How many screen copies?",
+    "es": "¿Cuántas copias de pantalla?"
+   },
+   "prompt": {
+    "en": "Write `screenCopies(nodes)` for the 2D nodes of one frame in drawing order: `\"sprite\"`, `\"copy\"` (a BackBufferCopy of the whole viewport) or `\"reader\"` (its shader uses `hint_screen_texture`). Every `\"copy\"` copies the screen. The first reader triggers an automatic copy, but only if no copy has been made before. Return `[copies, stale]`, where stale counts the readers that miss another reader drawn after the last copy.",
+    "es": "Escribe `screenCopies(nodes)` para los nodos 2D de un cuadro en orden de dibujo: `\"sprite\"`, `\"copy\"` (un BackBufferCopy de todo el viewport) o `\"reader\"` (su shader usa `hint_screen_texture`). Cada `\"copy\"` copia la pantalla. El primer lector provoca una copia automática, pero solo si no se había hecho ninguna. Devuelve `[copias, atrasados]`, donde atrasados cuenta los lectores que no ven a otro lector dibujado después de la última copia."
+   },
+   "starter": "function screenCopies(nodes) {\n  return [nodes.filter((n) => n === \"reader\").length, 0];\n}\n",
+   "solution": "function screenCopies(nodes) {\n  let copies = 0, stale = 0, readersSinceCopy = 0;\n  for (const n of nodes) {\n    if (n === \"copy\") { copies++; readersSinceCopy = 0; }\n    if (n === \"reader\") {\n      if (copies === 0) copies = 1;\n      if (readersSinceCopy > 0) stale++;\n      readersSinceCopy++;\n    }\n  }\n  return [copies, stale];\n}\n",
+   "hint": {
+    "en": "Count the readers since the last copy; a reader is stale when that number is not 0.",
+    "es": "Cuenta los lectores desde la última copia; un lector está atrasado cuando ese número no es 0."
+   },
+   "tests": [
+    [
+     "screenCopies([\"sprite\", \"reader\"])",
+     "[1,0]"
+    ],
+    [
+     "screenCopies([\"sprite\", \"reader\", \"reader\"])",
+     "[1,1]"
+    ],
+    [
+     "screenCopies([\"sprite\", \"reader\", \"copy\", \"reader\"])",
+     "[2,0]"
+    ],
+    [
+     "screenCopies([\"sprite\", \"sprite\"])",
+     "[0,0]"
+    ],
+    [
+     "screenCopies([\"copy\", \"reader\", \"sprite\", \"reader\", \"reader\"])",
+     "[1,2]"
+    ]
+   ]
+  }
+ ],
+ "godot-architecture": [
+  {
+   "id": "godot-resource-cache",
+   "lang": "js",
+   "title": {
+    "en": "A resource cache",
+    "es": "Una caché de recursos"
+   },
+   "prompt": {
+    "en": "Write `makeLoader(files)`, which returns an object with `load(path)` and `reads()`. `load` returns the data of `files[path]` as an object; loading the same path again returns the SAME object. An unknown path returns `null`. `reads()` returns how many files were read. The objects in `files` must never be changed by whoever uses the loader.",
+    "es": "Escribe `makeLoader(files)`, que devuelve un objeto con `load(path)` y `reads()`. `load` devuelve los datos de `files[path]` como objeto; cargar otra vez la misma ruta devuelve el MISMO objeto. Una ruta desconocida devuelve `null`. `reads()` devuelve cuántos archivos se leyeron. Quien use el cargador nunca debe poder cambiar los objetos de `files`."
+   },
+   "starter": "function makeLoader(files) {\n  return {\n    load(path) { return files[path]; },\n    reads() { return 0; }\n  };\n}\n",
+   "solution": "function makeLoader(files) {\n  const cache = {};\n  let count = 0;\n  return {\n    load(path) {\n      if (!(path in files)) return null;\n      if (!(path in cache)) {\n        count++;\n        cache[path] = JSON.parse(JSON.stringify(files[path]));\n      }\n      return cache[path];\n    },\n    reads() { return count; }\n  };\n}\n",
+   "hint": {
+    "en": "Copy the file's data the first time, store the copy, and hand out the stored object afterwards.",
+    "es": "Copia los datos del archivo la primera vez, guarda la copia y después entrega el objeto guardado."
+   },
+   "tests": [
+    [
+     "(() => { const l = makeLoader({ a: { hp: 5 } }); return l.load(\"a\") === l.load(\"a\"); })()",
+     "true"
+    ],
+    [
+     "(() => { const l = makeLoader({ a: { hp: 5 } }); l.load(\"a\").hp = 1; return l.load(\"a\").hp; })()",
+     "1"
+    ],
+    [
+     "(() => { const f = { a: { hp: 5 } }; makeLoader(f).load(\"a\").hp = 1; return f.a.hp; })()",
+     "5"
+    ],
+    [
+     "(() => { const l = makeLoader({ a: {}, b: {} }); l.load(\"a\"); l.load(\"a\"); l.load(\"b\"); l.load(\"zzz\"); return l.reads(); })()",
+     "2"
+    ],
+    [
+     "makeLoader({}).load(\"missing\")",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "godot-autoload-order",
+   "lang": "js",
+   "title": {
+    "en": "Order the autoloads",
+    "es": "Ordena los autoloads"
+   },
+   "prompt": {
+    "en": "Write `autoloadOrder(needs)`, where `needs` maps the name of each autoload to a list of autoloads it uses in `_ready()`. Return a list in which everything comes after what it needs. When several could come next, take the alphabetically first. Return `null` if there is a cycle.",
+    "es": "Escribe `autoloadOrder(needs)`, donde `needs` relaciona el nombre de cada autoload con una lista de los autoloads que usa en `_ready()`. Devuelve una lista en la que todo aparece después de lo que necesita. Cuando varios podrían seguir, toma el primero en orden alfabético. Devuelve `null` si hay un ciclo."
+   },
+   "starter": "function autoloadOrder(needs) {\n  return Object.keys(needs).sort();\n}\n",
+   "solution": "function autoloadOrder(needs) {\n  const left = Object.keys(needs).sort(), order = [];\n  while (left.length) {\n    const i = left.findIndex((n) => needs[n].every((m) => order.includes(m)));\n    if (i < 0) return null;\n    order.push(left.splice(i, 1)[0]);\n  }\n  return order;\n}\n",
+   "hint": {
+    "en": "Repeat: from the sorted rest, take the first name whose needs are all in the result already.",
+    "es": "Repite: del resto ordenado, toma el primer nombre cuyas necesidades ya estén todas en el resultado."
+   },
+   "tests": [
+    [
+     "autoloadOrder({ Clock: [\"Events\"], Events: [], Audio: [\"Events\"] })",
+     "[\"Events\",\"Audio\",\"Clock\"]"
+    ],
+    [
+     "autoloadOrder({ A: [\"B\"], B: [\"C\"], C: [] })",
+     "[\"C\",\"B\",\"A\"]"
+    ],
+    [
+     "autoloadOrder({ A: [\"B\"], B: [\"A\"] })",
+     "null"
+    ],
+    [
+     "autoloadOrder({})",
+     "[]"
+    ],
+    [
+     "autoloadOrder({ Save: [\"Clock\", \"Events\"], Clock: [], Events: [] })",
+     "[\"Clock\",\"Events\",\"Save\"]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-undo-history",
+   "lang": "js",
+   "title": {
+    "en": "An undo history",
+    "es": "Un historial para deshacer"
+   },
+   "prompt": {
+    "en": "Write `runEditor(start, ops)` for one number. Operations: `[\"set\", v]` changes the value, `[\"undo\"]` goes back one step, `[\"redo\"]` goes forward again. A new `set` throws the redo steps away, and undo or redo without anything to do changes nothing. Setting the value it already has creates no step. Return `[value, undoSteps, redoSteps]`.",
+    "es": "Escribe `runEditor(start, ops)` para un número. Operaciones: `[\"set\", v]` cambia el valor, `[\"undo\"]` retrocede un paso, `[\"redo\"]` avanza otra vez. Un `set` nuevo descarta los pasos por rehacer, y deshacer o rehacer sin nada pendiente no cambia nada. Asignar el valor que ya tiene no crea un paso. Devuelve `[valor, pasosDeshacer, pasosRehacer]`."
+   },
+   "starter": "function runEditor(start, ops) {\n  let value = start;\n  for (const [op, v] of ops) if (op === \"set\") value = v;\n  return [value, 0, 0];\n}\n",
+   "solution": "function runEditor(start, ops) {\n  let value = start, undo = [], redo = [];\n  for (const [op, v] of ops) {\n    if (op === \"set\" && v !== value) { undo.push(value); redo = []; value = v; }\n    if (op === \"undo\" && undo.length) { redo.push(value); value = undo.pop(); }\n    if (op === \"redo\" && redo.length) { undo.push(value); value = redo.pop(); }\n  }\n  return [value, undo.length, redo.length];\n}\n",
+   "hint": {
+    "en": "Two stacks: undo moves the current value to the redo stack and takes the last one from the undo stack.",
+    "es": "Dos pilas: deshacer pasa el valor actual a la pila de rehacer y toma el último de la pila de deshacer."
+   },
+   "tests": [
+    [
+     "runEditor(1, [[\"set\", 2], [\"set\", 3], [\"undo\"]])",
+     "[2,1,1]"
+    ],
+    [
+     "runEditor(1, [[\"set\", 2], [\"undo\"], [\"redo\"]])",
+     "[2,1,0]"
+    ],
+    [
+     "runEditor(1, [[\"set\", 2], [\"set\", 3], [\"undo\"], [\"set\", 9], [\"redo\"]])",
+     "[9,2,0]"
+    ],
+    [
+     "runEditor(5, [[\"undo\"], [\"redo\"]])",
+     "[5,0,0]"
+    ],
+    [
+     "runEditor(5, [[\"set\", 5], [\"set\", 6]])",
+     "[6,1,0]"
+    ],
+    [
+     "runEditor(0, [[\"set\", 1], [\"set\", 2], [\"undo\"], [\"undo\"], [\"undo\"]])",
+     "[0,0,2]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-world-diff",
+   "lang": "js",
+   "title": {
+    "en": "Save only what changed",
+    "es": "Guarda solo lo que cambió"
+   },
+   "prompt": {
+    "en": "`scene` and `world` map ids to flat state objects. Write `diffWorld(scene, world)` returning `{ changed, removed, spawned }`: `changed` maps an id to the properties whose value differs from the scene (ids without differences are left out), `removed` lists the ids of the scene that no longer exist in the world, and `spawned` maps the ids that exist only in the world to their full state.",
+    "es": "`scene` y `world` relacionan ids con objetos de estado planos. Escribe `diffWorld(scene, world)` que devuelva `{ changed, removed, spawned }`: `changed` relaciona un id con las propiedades cuyo valor difiere de la escena (sin los ids que no tienen diferencias), `removed` lista los ids de la escena que ya no existen en el mundo, y `spawned` relaciona los ids que solo existen en el mundo con su estado completo."
+   },
+   "starter": "function diffWorld(scene, world) {\n  return { changed: world, removed: [], spawned: {} };\n}\n",
+   "solution": "function diffWorld(scene, world) {\n  const out = { changed: {}, removed: [], spawned: {} };\n  for (const id of Object.keys(scene)) if (!(id in world)) out.removed.push(id);\n  for (const id of Object.keys(world)) {\n    if (!(id in scene)) { out.spawned[id] = world[id]; continue; }\n    const diff = {};\n    for (const k of Object.keys(world[id])) if (world[id][k] !== scene[id][k]) diff[k] = world[id][k];\n    if (Object.keys(diff).length) out.changed[id] = diff;\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Three cases per id: only in the scene, only in the world, or in both (then compare property by property).",
+    "es": "Tres casos por id: solo en la escena, solo en el mundo, o en ambos (entonces compara propiedad por propiedad)."
+   },
+   "tests": [
+    [
+     "diffWorld({ chest: { open: false, gold: 20 } }, { chest: { open: true, gold: 20 } })",
+     "{\"changed\":{\"chest\":{\"open\":true}},\"removed\":[],\"spawned\":{}}"
+    ],
+    [
+     "diffWorld({ coin1: {}, coin2: {} }, { coin2: {} })",
+     "{\"changed\":{},\"removed\":[\"coin1\"],\"spawned\":{}}"
+    ],
+    [
+     "diffWorld({}, { lamp: { x: 4 } })",
+     "{\"changed\":{},\"removed\":[],\"spawned\":{\"lamp\":{\"x\":4}}}"
+    ],
+    [
+     "diffWorld({ a: { x: 1 } }, { a: { x: 1 } })",
+     "{\"changed\":{},\"removed\":[],\"spawned\":{}}"
+    ],
+    [
+     "diffWorld({ a: { x: 1 }, b: { hp: 3 } }, { b: { hp: 0 }, c: { x: 9 } })",
+     "{\"changed\":{\"b\":{\"hp\":0}},\"removed\":[\"a\"],\"spawned\":{\"c\":{\"x\":9}}}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-frame-report",
+   "lang": "js",
+   "title": {
+    "en": "Read frame times",
+    "es": "Lee tiempos de cuadro"
+   },
+   "prompt": {
+    "en": "Write `frameReport(times, budget)` for a list of frame times in ms. Return `{ median, p99, over, longest }`: the values at positions `floor(0.5 * n)` and `floor(0.99 * n)` of the sorted list, the number of frames over `budget`, and the longest run of consecutive frames over `budget`.",
+    "es": "Escribe `frameReport(times, budget)` para una lista de tiempos de cuadro en ms. Devuelve `{ median, p99, over, longest }`: los valores en las posiciones `floor(0.5 * n)` y `floor(0.99 * n)` de la lista ordenada, el número de cuadros por encima de `budget` y la racha más larga de cuadros seguidos por encima de `budget`."
+   },
+   "starter": "function frameReport(times, budget) {\n  const sorted = times.sort();\n  return { median: sorted[Math.floor(times.length / 2)], p99: 0, over: 0, longest: 0 };\n}\n",
+   "solution": "function frameReport(times, budget) {\n  const sorted = [...times].sort((a, b) => a - b), n = times.length;\n  let over = 0, run = 0, longest = 0;\n  for (const t of times) {\n    run = t > budget ? run + 1 : 0;\n    if (run) over++;\n    longest = Math.max(longest, run);\n  }\n  return { median: sorted[Math.floor(0.5 * n)], p99: sorted[Math.floor(0.99 * n)], over, longest };\n}\n",
+   "hint": {
+    "en": "Sort a COPY with `(a, b) => a - b`; the runs need the original order.",
+    "es": "Ordena una COPIA con `(a, b) => a - b`; las rachas necesitan el orden original."
+   },
+   "tests": [
+    [
+     "frameReport([10, 9, 40, 11, 10], 16)",
+     "{\"median\":10,\"p99\":40,\"over\":1,\"longest\":1}"
+    ],
+    [
+     "frameReport([20, 21, 9, 30, 31, 32], 16)",
+     "{\"median\":30,\"p99\":32,\"over\":5,\"longest\":3}"
+    ],
+    [
+     "frameReport([8], 16)",
+     "{\"median\":8,\"p99\":8,\"over\":0,\"longest\":0}"
+    ],
+    [
+     "frameReport([16, 16, 17], 16)",
+     "{\"median\":16,\"p99\":17,\"over\":1,\"longest\":1}"
+    ],
+    [
+     "frameReport([100, 9, 9, 9], 16)",
+     "{\"median\":9,\"p99\":100,\"over\":1,\"longest\":1}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-lily",
+   "lang": "js",
+   "title": {
+    "en": "A lily on the tidal flat",
+    "es": "Un lirio en la llanura de marea"
+   },
+   "prompt": {
+    "en": "Write `grow(data, wetTicks)` for one lily of Tidewright. `wetTicks` is a list of booleans, one per tick (true = under water). `data` is `{ wet_need, dry_need, max_under }`. Return `[\"ripe\", tick]` for the first tick (counting from 1) at which both needs are met, `[\"drowned\", tick]` when it has been under water for more than `max_under` ticks in a row, or `[\"growing\", ticks]`. Check drowning before ripeness.",
+    "es": "Escribe `grow(data, wetTicks)` para un lirio de Tidewright. `wetTicks` es una lista de booleanos, uno por tick (true = bajo el agua). `data` es `{ wet_need, dry_need, max_under }`. Devuelve `[\"ripe\", tick]` en el primer tick (contando desde 1) en que se cumplen ambas necesidades, `[\"drowned\", tick]` cuando lleva más de `max_under` ticks seguidos bajo el agua, o `[\"growing\", ticks]`. Revisa el ahogamiento antes que la madurez."
+   },
+   "starter": "function grow(data, wetTicks) {\n  let wet = 0, dry = 0, under = 0;\n  return [\"growing\", wetTicks.length];\n}\n",
+   "solution": "function grow(data, wetTicks) {\n  let wet = 0, dry = 0, under = 0;\n  for (let i = 0; i < wetTicks.length; i++) {\n    if (wetTicks[i]) { wet++; under++; } else { dry++; under = 0; }\n    if (under > data.max_under) return [\"drowned\", i + 1];\n    if (wet >= data.wet_need && dry >= data.dry_need) return [\"ripe\", i + 1];\n  }\n  return [\"growing\", wetTicks.length];\n}\n",
+   "hint": {
+    "en": "`under` counts only the current run of wet ticks, so set it back to 0 on every dry one.",
+    "es": "`under` cuenta solo la racha actual de ticks bajo el agua, así que ponlo en 0 en cada tick seco."
+   },
+   "tests": [
+    [
+     "grow({ wet_need: 2, dry_need: 1, max_under: 5 }, [true, false, true, true])",
+     "[\"ripe\",3]"
+    ],
+    [
+     "grow({ wet_need: 2, dry_need: 1, max_under: 2 }, [true, true, true, false])",
+     "[\"drowned\",3]"
+    ],
+    [
+     "grow({ wet_need: 2, dry_need: 2, max_under: 9 }, [true, false])",
+     "[\"growing\",2]"
+    ],
+    [
+     "grow({ wet_need: 0, dry_need: 1, max_under: 0 }, [true])",
+     "[\"drowned\",1]"
+    ],
+    [
+     "grow({ wet_need: 1, dry_need: 3, max_under: 1 }, [false, false, true, false, true])",
+     "[\"ripe\",4]"
     ]
    ]
   }

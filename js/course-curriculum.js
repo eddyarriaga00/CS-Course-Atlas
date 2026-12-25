@@ -2632,6 +2632,28 @@ window.COURSE_CURRICULUM = {
           "godot-systems",
           "godot-ship"
         ]
+      },
+      {
+        "id": "ge-motion-worlds",
+        "title": {
+          "en": "Living Characters and Bigger Worlds",
+          "es": "Personajes vivos y mundos más grandes"
+        },
+        "modules": [
+          "godot-animation",
+          "godot-worlds"
+        ]
+      },
+      {
+        "id": "ge-craft-architecture",
+        "title": {
+          "en": "Atmosphere, Architecture and a Capstone",
+          "es": "Atmósfera, arquitectura y juego final"
+        },
+        "modules": [
+          "godot-shaders",
+          "godot-architecture"
+        ]
       }
     ],
     "game-ai": [
@@ -180608,12 +180630,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: create a new Godot 4 project, add a Node2D as the main scene, attach a script that prints in _enter_tree and _ready, add two children with the same script and predict the printed order before pressing F6.",
           "Core: build coin.tscn (Area2D, Sprite2D, CollisionShape2D) with an @export var value, place three instances, override the value on one, then change the default in the scene file and check which instances follow.",
           "Core: add a GameEvents autoload with a score_changed signal and rebuild Coin Rush so the HUD never references the main scene; then add a sound player that also listens.",
+          "On paper: draw the scene tree of a small shop (counter, keeper, three items, HUD). Mark which scenes you would save as separate files, and write the node path from the HUD to the second item. Then redesign it so that the HUD needs no path at all.",
           "Stretch: give the Health component an invulnerability window after each hit (a Timer child, one_shot) and a healed signal, and test it from a small test scene."
         ],
         "es": [
           "Calentamiento: crea un proyecto nuevo de Godot 4, pon un Node2D como escena principal, adjunta un script que imprima en _enter_tree y en _ready, agrega dos hijos con el mismo script y predice el orden antes de presionar F6.",
           "Núcleo: crea coin.tscn (Area2D, Sprite2D, CollisionShape2D) con un @export var value, coloca tres instancias, sobrescribe el valor en una y luego cambia el valor por defecto en el archivo de la escena y revisa cuáles lo siguen.",
           "Núcleo: agrega un autoload GameEvents con una señal score_changed y rehace Coin Rush para que el HUD nunca haga referencia a la escena principal; después agrega un reproductor de sonido que también escuche.",
+          "En papel: dibuja el árbol de escena de una tienda pequeña (mostrador, vendedor, tres artículos, HUD). Marca qué escenas guardarías como archivos separados y escribe la ruta del HUD al segundo artículo. Luego rediséñalo para que el HUD no necesite ninguna ruta.",
           "Desafío: dale al componente Health una ventana de invulnerabilidad después de cada golpe (un Timer hijo con one_shot) y una señal healed, y pruébalo desde una escena de prueba pequeña."
         ]
       },
@@ -180960,6 +180984,81 @@ window.COURSE_CURRICULUM = {
             "en": "Nodes and Scenes: A node is the smallest building block, with a type (Sprite2D, Area2D, Timer...), properties and an optional script. A scene is a tree of nodes saved to a file. Instancing a scene creates a new copy of its nodes; instances follow later edits to the scene except for the properties they override. Bigger scenes are composed from smaller ones. The other choices describe The Editor and Project Structure, The Scene Tree and Node Lifecycle, GDScript Essentials.",
             "es": "Nodos y escenas: Un nodo es el bloque más pequeño, con un tipo (Sprite2D, Area2D, Timer...), propiedades y un script opcional. Una escena es un árbol de nodos guardado en un archivo. Instanciar una escena crea una copia nueva de sus nodos; las instancias siguen los cambios posteriores de la escena salvo en las propiedades que sobrescriben. Las escenas grandes se componen de otras más pequeñas. Las otras opciones describen El editor y la estructura del proyecto, El árbol de escena y el ciclo de vida de los nodos, Lo esencial de GDScript."
           }
+        },
+        {
+          "question": {
+            "en": "A script reads `speed` from the Inspector (value 300) but the code says `@export var speed := 200.0`. What does `print(speed)` show in `_ready()`?",
+            "es": "Un script toma `speed` del Inspector (valor 300), pero el código dice `@export var speed := 200.0`. ¿Qué muestra `print(speed)` en `_ready()`?"
+          },
+          "options": {
+            "en": [
+              "200.0, the script always wins",
+              "500.0, the values are added",
+              "300.0, the value stored in the scene overrides the default",
+              "null, until the game is saved"
+            ],
+            "es": [
+              "200.0, el script siempre gana",
+              "500.0, los valores se suman",
+              "300.0, el valor guardado en la escena reemplaza al predeterminado",
+              "null, hasta que se guarde el juego"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The script gives the default. A value changed in the Inspector is saved in the .tscn file and applied before _ready(). That is why editing the number in the script later seems to have no effect.",
+            "es": "El script da el valor predeterminado. Un valor cambiado en el Inspector se guarda en el archivo .tscn y se aplica antes de _ready(). Por eso, editar después el número en el script parece no tener efecto."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside `for enemy in get_children():` you call `enemy.queue_free()` and then `print(get_child_count())` right after the loop. There were 4 enemies. What is printed?",
+            "es": "Dentro de `for enemy in get_children():` llamas a `enemy.queue_free()` y luego a `print(get_child_count())` justo después del ciclo. Había 4 enemigos. ¿Qué se imprime?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "0",
+              "2, because every second one is skipped",
+              "An error, because the list changed"
+            ],
+            "es": [
+              "4",
+              "0",
+              "2, porque se salta uno de cada dos",
+              "Un error, porque la lista cambió"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "queue_free() only marks the nodes; they leave the tree at the end of the frame. Until then they still count and can still be found.",
+            "es": "queue_free() solo marca los nodos; salen del árbol al final del cuadro. Hasta entonces siguen contando y se pueden encontrar."
+          }
+        },
+        {
+          "question": {
+            "en": "`var hp: int = \"ten\"` in a typed GDScript file. When do you learn about the mistake?",
+            "es": "`var hp: int = \"ten\"` en un archivo de GDScript con tipos. ¿Cuándo te enteras del error?"
+          },
+          "options": {
+            "en": [
+              "When the player loses health for the first time",
+              "Never, GDScript converts it to 10",
+              "In the exported game only",
+              "In the script editor, before the game runs"
+            ],
+            "es": [
+              "Cuando el jugador pierde salud por primera vez",
+              "Nunca, GDScript lo convierte en 10",
+              "Solo en el juego exportado",
+              "En el editor de scripts, antes de ejecutar el juego"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Static types let the editor check the script while you type. Without the type, the string would travel through the game until some arithmetic failed far away from the cause.",
+            "es": "Los tipos estáticos permiten que el editor revise el script mientras escribes. Sin el tipo, la cadena viajaría por el juego hasta que alguna cuenta fallara lejos de la causa."
+          }
         }
       ]
     },
@@ -181033,12 +181132,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the animation example, set the attack animation to 15 FPS and predict the game frame on which animation_finished fires before running it.",
           "Core: add coyote time (0.1 s) and jump buffering (0.1 s) to the Moss Cave controller with two Timer nodes or float countdowns, and check that the run still collects every coin.",
           "Core: add an enemy on layer 3 that patrols between two cells; give the spikes mask 2 and 3 and confirm in the report that both the player and the enemy can be hurt but coins ignore the enemy.",
+          "On paper: a jump should reach 72 px and take 0.4 s to the top. Work out the gravity and the jump velocity (`g = 2h / t^2`, `v = g t`), put them into the controller of this module and check the height in the report.",
           "Stretch: paint a second TileMapLayer for one-way platforms (one_way_collision on the tile's collision polygon) and let the player drop through with down + jump."
         ],
         "es": [
           "Calentamiento: en el ejemplo de animación, pon la animación attack a 15 FPS y predice en qué cuadro del juego se dispara animation_finished antes de ejecutarlo.",
           "Núcleo: agrega tiempo coyote (0.1 s) y búfer de salto (0.1 s) al controlador de Moss Cave con dos nodos Timer o con contadores de tipo float, y comprueba que el recorrido siga recogiendo todas las monedas.",
           "Núcleo: agrega un enemigo en la capa 3 que patrulle entre dos celdas; dale a las espinas la máscara 2 y 3 y confirma en el reporte que tanto el jugador como el enemigo pueden lastimarse pero las monedas ignoran al enemigo.",
+          "En papel: un salto debe alcanzar 72 px y tardar 0.4 s en llegar arriba. Calcula la gravedad y la velocidad de salto (`g = 2h / t^2`, `v = g t`), ponlas en el controlador de este módulo y comprueba la altura en el reporte.",
           "Desafío: pinta un segundo TileMapLayer para plataformas de un solo sentido (one_way_collision en el polígono de colisión del tile) y deja que el jugador las atraviese hacia abajo con abajo + salto."
         ]
       },
@@ -181350,6 +181451,81 @@ window.COURSE_CURRICULUM = {
             "en": "CharacterBody2D Movement: A physics body moved by your code. You set its velocity property and call move_and_slide(), which moves it by velocity times the physics delta, stops and slides along collisions, updates velocity, and reports contacts with is_on_floor(), is_on_wall(), is_on_ceiling() and get_slide_collision(). up_direction, floor_max_angle and floor_snap_length decide what counts as a floor. The other choices describe Sprites and Animation, Collision Layers, Masks and Areas, Tilemaps and Level Building.",
             "es": "Movimiento con CharacterBody2D: Un cuerpo físico que mueve tu código. Asignas su propiedad velocity y llamas a move_and_slide(), que lo mueve según velocity por el delta de física, se detiene y se desliza en las colisiones, actualiza velocity y reporta los contactos con is_on_floor(), is_on_wall(), is_on_ceiling() y get_slide_collision(). up_direction, floor_max_angle y floor_snap_length deciden qué cuenta como piso. Las otras opciones describen Sprites y animación, Capas, máscaras de colisión y áreas, Mapas de tiles y construcción de niveles."
           }
+        },
+        {
+          "question": {
+            "en": "A script calls `sprite.play(\"run\")` in every physics frame while the player runs. Does that restart the animation each time?",
+            "es": "Un script llama a `sprite.play(\"run\")` en cada cuadro de física mientras el jugador corre. ¿Reinicia eso la animación cada vez?"
+          },
+          "options": {
+            "en": [
+              "Yes, so only frame 0 is ever visible",
+              "No, playing the animation that is already playing just lets it go on",
+              "Only if the animation loops",
+              "Yes, but AnimatedSprite2D hides it"
+            ],
+            "es": [
+              "Sí, así que solo se ve el cuadro 0",
+              "No, reproducir la animación que ya está en curso solo la deja seguir",
+              "Solo si la animación está en bucle",
+              "Sí, pero AnimatedSprite2D lo disimula"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "play() with the current name continues. It matters for one-shot animations: once \"attack\" has finished, the next call does start it again, so a held button attacks for ever.",
+            "es": "play() con el nombre actual continúa. Importa en las animaciones de una sola vez: cuando \"attack\" ya terminó, la siguiente llamada sí la empieza de nuevo, así que un botón mantenido ataca para siempre."
+          }
+        },
+        {
+          "question": {
+            "en": "A platformer body has velocity (120, 300) and lands on flat ground. What is `velocity` right after `move_and_slide()`?",
+            "es": "Un cuerpo de plataformas tiene velocity (120, 300) y aterriza en suelo plano. ¿Cuánto vale `velocity` justo después de `move_and_slide()`?"
+          },
+          "options": {
+            "en": [
+              "(0, 0)",
+              "(120, -300)",
+              "(120, 300)",
+              "(120, 0)"
+            ],
+            "es": [
+              "(0, 0)",
+              "(120, -300)",
+              "(120, 300)",
+              "(120, 0)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Only the part that goes into the floor is removed; the part along the floor stays. That is why running continues after a landing without any extra code.",
+            "es": "Solo se quita la parte que va hacia el suelo; la parte a lo largo del suelo se queda. Por eso el jugador sigue corriendo después de aterrizar sin código adicional."
+          }
+        },
+        {
+          "question": {
+            "en": "The player respawns 2000 px away and the camera glides across the whole level. Which call belongs after the teleport?",
+            "es": "El jugador reaparece a 2000 px y la cámara recorre todo el nivel. ¿Qué llamada va después del salto de posición?"
+          },
+          "options": {
+            "en": [
+              "`camera.reset_smoothing()`",
+              "`camera.queue_free()`",
+              "`move_and_slide()` twice",
+              "`camera.zoom = Vector2.ZERO`"
+            ],
+            "es": [
+              "`camera.reset_smoothing()`",
+              "`camera.queue_free()`",
+              "`move_and_slide()` dos veces",
+              "`camera.zoom = Vector2.ZERO`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Smoothing keeps moving from the old position to the new target. reset_smoothing() places the camera at its target at once and leaves smoothing on for normal movement.",
+            "es": "El suavizado sigue moviéndose desde la posición vieja hacia el nuevo objetivo. reset_smoothing() pone la cámara en su objetivo de inmediato y deja activo el suavizado para el movimiento normal."
+          }
         }
       ]
     },
@@ -181423,12 +181599,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the UI example, change the CoinLabel to the Bottom Right preset with 16 px margins and predict its rectangle at 1152 x 648 before running it.",
           "Core: add a Dash state to the player state machine that can only be entered from Run, lasts 12 ticks and has a 0.5 s cooldown tracked by the machine, not by the state.",
           "Core: add a \"best_time\" entry to the save data and a version 3 migration that renames \"level\" to \"chapter\"; test it on a version 1 file, a version 2 file and a corrupt file.",
+          "On paper: write the anchors and offsets (left, top, right, bottom) for a health bar that is 200 x 20 px and stays 12 px from the bottom-left corner, and for a dialogue box that always covers the lower third of the screen. Check both with the UI example.",
           "Stretch: build an options menu (HSlider for music and SFX, CheckButton for fullscreen) that writes to user://settings.cfg with ConfigFile and applies the bus volumes with linear_to_db."
         ],
         "es": [
           "Calentamiento: en el ejemplo de interfaz, cambia el CoinLabel al preset Bottom Right con márgenes de 16 px y predice su rectángulo a 1152 x 648 antes de ejecutarlo.",
           "Núcleo: agrega a la máquina de estados del jugador un estado Dash al que solo se pueda entrar desde Run, que dure 12 pasos y tenga un enfriamiento de 0.5 s que lleve la máquina y no el estado.",
           "Núcleo: agrega una entrada \"best_time\" a los datos guardados y una migración a la versión 3 que renombre \"level\" a \"chapter\"; pruébala con un archivo de la versión 1, uno de la versión 2 y uno dañado.",
+          "En papel: escribe las anclas y los offsets (izquierda, arriba, derecha, abajo) de una barra de salud de 200 x 20 px que se queda a 12 px de la esquina inferior izquierda, y de un cuadro de diálogo que siempre cubre el tercio inferior de la pantalla. Comprueba ambos con el ejemplo de interfaz.",
           "Desafío: construye un menú de opciones (HSlider para música y efectos, CheckButton para pantalla completa) que escriba en user://settings.cfg con ConfigFile y aplique los volúmenes de los buses con linear_to_db."
         ]
       },
@@ -181740,6 +181918,81 @@ window.COURSE_CURRICULUM = {
             "en": "UI with Control Nodes: The UI branch of Godot's nodes (Label, Button, TextureRect, ProgressBar, PanelContainer...). Each Control is placed by four anchors (fractions of the parent rectangle) plus four offsets in pixels. Containers such as HBoxContainer, VBoxContainer, GridContainer and MarginContainer arrange their children automatically using minimum sizes, size flags (Fill, Expand) and stretch ratios. A Theme sets fonts, colours and constants for a whole UI. The other choices describe State Machines, Scene Management and Transitions, Saving and Loading.",
             "es": "Interfaz con nodos Control: La rama de nodos de interfaz de Godot (Label, Button, TextureRect, ProgressBar, PanelContainer...). Cada Control se coloca con cuatro anclas (fracciones del rectángulo del padre) más cuatro offsets en píxeles. Los contenedores como HBoxContainer, VBoxContainer, GridContainer y MarginContainer acomodan a sus hijos automáticamente usando tamaños mínimos, size flags (Fill, Expand) y stretch ratios. Un Theme define fuentes, colores y constantes para toda una interfaz. Las otras opciones describen Máquinas de estados, Manejo de escenas y transiciones, Guardar y cargar."
           }
+        },
+        {
+          "question": {
+            "en": "The game is paused with `get_tree().paused = true`, but the pause menu does not react to clicks. What is missing?",
+            "es": "El juego está en pausa con `get_tree().paused = true`, pero el menú de pausa no reacciona a los clics. ¿Qué falta?"
+          },
+          "options": {
+            "en": [
+              "A second camera",
+              "A higher z_index",
+              "`process_mode` When Paused (or Always) on the menu",
+              "`paused` must be set on the menu instead"
+            ],
+            "es": [
+              "Una segunda cámara",
+              "Un z_index mayor",
+              "`process_mode` When Paused (o Always) en el menú",
+              "`paused` debe ponerse en el menú"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Pausing stops every node whose process mode is inherited, the menu included. Nodes set to When Paused or Always keep receiving input and running animations.",
+            "es": "La pausa detiene todos los nodos con modo de proceso heredado, incluido el menú. Los nodos en When Paused o Always siguen recibiendo entrada y ejecutando animaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "`JSON.parse_string(text)` gives back a save in which `level` was 3. What does `data.level` contain, and why does it matter?",
+            "es": "`JSON.parse_string(text)` devuelve una partida en la que `level` era 3. ¿Qué contiene `data.level` y por qué importa?"
+          },
+          "options": {
+            "en": [
+              "3.0, a float; convert it with int() before building a file name from it",
+              "\"3\", a string",
+              "3, exactly as saved",
+              "null, because JSON cannot store numbers"
+            ],
+            "es": [
+              "3.0, un float; conviértelo con int() antes de armar con él un nombre de archivo",
+              "\"3\", una cadena",
+              "3, exactamente como se guardó",
+              "null, porque JSON no puede guardar números"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "JSON has one number type and Godot reads it as float. \"level_%s.tscn\" % data.level would then look for level_3.0.tscn.",
+            "es": "JSON tiene un solo tipo de número y Godot lo lee como float. \"level_%s.tscn\" % data.level buscaría entonces level_3.0.tscn."
+          }
+        },
+        {
+          "question": {
+            "en": "Which tween line lets a score label count up from its current value to 500 in half a second?",
+            "es": "¿Qué línea de tween hace que una etiqueta de puntaje suba de su valor actual a 500 en medio segundo?"
+          },
+          "options": {
+            "en": [
+              "`tween.tween_property(label, \"text\", 500, 0.5)`",
+              "`label.text = tween(500, 0.5)`",
+              "`tween.tween_interval(500)`",
+              "`tween.tween_method(show_score, score, 500, 0.5)`"
+            ],
+            "es": [
+              "`tween.tween_property(label, \"text\", 500, 0.5)`",
+              "`label.text = tween(500, 0.5)`",
+              "`tween.tween_interval(500)`",
+              "`tween.tween_method(show_score, score, 500, 0.5)`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A text cannot be interpolated like a number. tween_method calls your function with every value in between, and the function formats it.",
+            "es": "Un texto no se puede interpolar como un número. tween_method llama a tu función con cada valor intermedio, y la función le da formato."
+          }
         }
       ]
     },
@@ -181813,12 +182066,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the guard example, raise the spotting range to 160 px and predict whether the guard notices the player earlier, and whether the player still escapes.",
           "Core: give the Lantern Keeper wisp a second state: when the player holds the lantern still for 2 seconds near a shrine, the wisp flees to its lair; log the transitions.",
           "Core: add a controller remap screen with three buttons (\"press a key for jump...\"): wait in _unhandled_input for the next InputEventKey or InputEventJoypadButton, rebind the action and save the bindings with ConfigFile.",
+          "On paper: choose the body type (static, animatable, rigid, character) or an area for a swinging lantern, a falling icicle, a conveyor belt, a rolling barrel, a shopkeeper and a doorbell mat. Write one sentence for each choice.",
           "Stretch: export your own small Godot game for the Web with thread support off, upload it to itch.io as a draft, and write the release checklist you actually needed."
         ],
         "es": [
           "Calentamiento: en el ejemplo del guardia, sube el rango de detección a 160 px y predice si el guardia nota antes al jugador y si el jugador todavía escapa.",
           "Núcleo: dale al espectro de Lantern Keeper un segundo estado: cuando el jugador mantiene la linterna quieta 2 segundos cerca de un santuario, el espectro huye a su guarida; registra las transiciones.",
           "Núcleo: agrega una pantalla para reasignar controles con tres botones (\"presiona una tecla para saltar...\"): espera en _unhandled_input el siguiente InputEventKey o InputEventJoypadButton, reasigna la acción y guarda las asignaciones con ConfigFile.",
+          "En papel: elige el tipo de cuerpo (estático, animable, rígido, personaje) o un área para un farol que se balancea, un carámbano que cae, una banda transportadora, un barril que rueda, un tendero y un tapete que toca el timbre. Escribe una frase para cada elección.",
           "Desafío: exporta tu propio juego pequeño de Godot para la Web con el soporte de hilos desactivado, súbelo a itch.io como borrador y escribe la lista de verificación que de verdad necesitaste."
         ]
       },
@@ -182129,6 +182384,1791 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Physics Bodies: The 2D collision objects that take part in physics. StaticBody2D never moves; AnimatableBody2D is moved by code or animation and pushes and carries what touches it; RigidBody2D is simulated by the physics engine with mass, gravity, friction and bounce and is driven by forces and impulses; CharacterBody2D is moved by your script with move_and_slide(). The other choices describe Enemies and Navigation, Input Maps and Controllers, Performance and Debugging.",
             "es": "Cuerpos físicos: Los objetos de colisión 2D que participan en la física. StaticBody2D nunca se mueve; AnimatableBody2D se mueve por código o animación y empuja y carga lo que lo toca; RigidBody2D lo simula el motor de física con masa, gravedad, fricción y rebote y se mueve con fuerzas e impulsos; CharacterBody2D lo mueve tu script con move_and_slide(). Las otras opciones describen Enemigos y navegación, Mapas de entrada y controles, Rendimiento y depuración."
+          }
+        },
+        {
+          "question": {
+            "en": "An agent calls `agent.get_next_path_position()` in `_ready()` right after setting the target and gets its own position back. Why?",
+            "es": "Un agente llama a `agent.get_next_path_position()` en `_ready()` justo después de poner el objetivo y recibe su propia posición. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The target is unreachable",
+              "The navigation map is synchronised with the physics frames, so it is still empty at that moment",
+              "The agent needs a RayCast2D",
+              "`target_position` must be local"
+            ],
+            "es": [
+              "El objetivo es inalcanzable",
+              "El mapa de navegación se sincroniza con los cuadros de física, así que en ese momento sigue vacío",
+              "El agente necesita un RayCast2D",
+              "`target_position` debe ser local"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Regions register with the NavigationServer, which updates the map at the physics step. Wait for the first physics frame before asking for a path.",
+            "es": "Las regiones se registran en el NavigationServer, que actualiza el mapa en el paso de física. Espera al primer cuadro de física antes de pedir un camino."
+          }
+        },
+        {
+          "question": {
+            "en": "You set `crate.position.x = 300` on a RigidBody2D every frame and it jitters. What is the better tool?",
+            "es": "Pones `crate.position.x = 300` en un RigidBody2D en cada cuadro y tiembla. ¿Cuál es la mejor herramienta?"
+          },
+          "options": {
+            "en": [
+              "A higher frame rate",
+              "Two crates on top of each other",
+              "Setting `rotation` as well",
+              "Forces or impulses, or `_integrate_forces()` when the state really must be set"
+            ],
+            "es": [
+              "Una tasa de cuadros mayor",
+              "Dos cajas, una sobre otra",
+              "Poner también `rotation`",
+              "Fuerzas o impulsos, o `_integrate_forces()` cuando de verdad hay que asignar el estado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A rigid body belongs to the solver. If you overwrite its position, solver and script undo each other's work. Speak its language: impulses for a kick, forces for a push, freeze for full control.",
+            "es": "Un cuerpo rígido pertenece al solucionador. Si sobrescribes su posición, el solucionador y el script deshacen el trabajo del otro. Habla su idioma: impulsos para una patada, fuerzas para un empuje, freeze para control total."
+          }
+        },
+        {
+          "question": {
+            "en": "A stick rests at (0.12, 0.05) although nobody touches it, and the player creeps to the right. What should you change?",
+            "es": "Un stick descansa en (0.12, 0.05) aunque nadie lo toque, y el jugador se desliza a la derecha. ¿Qué cambias?"
+          },
+          "options": {
+            "en": [
+              "Use a dead zone around 0.2, in the Input Map or as the last argument of `Input.get_vector()`",
+              "Normalise the vector",
+              "Read the stick only every second frame",
+              "Multiply the speed by 0.88"
+            ],
+            "es": [
+              "Usar una zona muerta de cerca de 0.2, en el Input Map o como último argumento de `Input.get_vector()`",
+              "Normalizar el vector",
+              "Leer el stick solo cada dos cuadros",
+              "Multiplicar la velocidad por 0.88"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Worn sticks do not return exactly to zero. A dead zone treats small values as no input; normalising would make it worse and run at full speed.",
+            "es": "Los sticks gastados no regresan exactamente a cero. Una zona muerta trata los valores pequeños como ausencia de entrada; normalizar lo empeoraría y correría a toda velocidad."
+          }
+        }
+      ]
+    },
+    "godot-animation": {
+      "minutes": 140,
+      "prerequisites": [
+        "godot-ship"
+      ],
+      "whyItMatters": {
+        "en": "In Making a 2D Game you played animations; here you make them cooperate. Most animation bugs are not about drawing: a character that keeps a red tint after being hit, a jump that starts before the crouch has finished, legs that slide over the ground, a cutscene that locks the controls for ever because somebody pressed skip. Each of them has a precise cause in how Godot evaluates tracks, transitions, blends and tweens. When you know those rules, you can move the timing out of `_process` code and into animation resources that a designer can edit, and your scripts shrink to a few decisions.",
+        "es": "En Crear un juego 2D reprodujiste animaciones; aquí haces que cooperen. Casi ningún error de animación tiene que ver con el dibujo: un personaje que se queda teñido de rojo después de un golpe, un salto que empieza antes de que termine de agacharse, piernas que patinan sobre el suelo, una cinemática que bloquea los controles para siempre porque alguien la saltó. Cada uno tiene una causa precisa en cómo Godot evalúa pistas, transiciones, mezclas y tweens. Cuando conoces esas reglas, puedes sacar los tiempos del código de `_process` y ponerlos en recursos de animación que un diseñador puede editar, y tus scripts se reducen a unas pocas decisiones."
+      },
+      "objectives": {
+        "en": [
+          "Choose interpolation and update modes for a track, cross-fade animations and clean up with RESET.",
+          "Predict what `travel()`, At End transitions and Advance Expressions do in an AnimationTree state machine.",
+          "Drive a blend space from the velocity and layer a filtered one-shot on top of it.",
+          "Write a sequence with tweens and `await` that finishes correctly when it is skipped or interrupted.",
+          "Pose a bone chain, understand skin weights, and place a foot with two-bone inverse kinematics."
+        ],
+        "es": [
+          "Elegir los modos de interpolación y actualización de una pista, fundir animaciones y limpiar con RESET.",
+          "Predecir qué hacen `travel()`, las transiciones At End y las Advance Expressions en una máquina de estados de AnimationTree.",
+          "Controlar un espacio de mezcla con la velocidad y superponer un one-shot con filtro.",
+          "Escribir una secuencia con tweens y `await` que termine bien aunque se salte o se interrumpa.",
+          "Posar una cadena de huesos, entender los pesos de la piel y colocar un pie con cinemática inversa de dos huesos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "AnimatedSprite2D, AnimationPlayer and state machines (Making a 2D Game, Game Systems in Godot)",
+          "Angles, `atan2` and vectors (Vectors and Trigonometry for Games)"
+        ],
+        "es": [
+          "AnimatedSprite2D, AnimationPlayer y máquinas de estados (Crear un juego 2D, Sistemas de juego en Godot)",
+          "Ángulos, `atan2` y vectores (Vectores y trigonometría para videojuegos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Interpolation decides the path between keys; update mode decides whether anything happens between them. Angles need Linear Angle.",
+          "An animation only touches the properties it has tracks for, so give every animated property a rest value in RESET.",
+          "`travel()` walks the transitions you drew; if there is no path it teleports to the state without playing anything in between.",
+          "A blend space turns a number or vector into weights; a one-shot with a filter replaces only the tracks you tick.",
+          "`kill()` never emits `finished`. Skip a sequence by running it to its end, not by killing it."
+        ],
+        "es": [
+          "La interpolación decide el camino entre claves; el modo de actualización decide si ocurre algo entre ellas. Los ángulos necesitan Linear Angle.",
+          "Una animación solo toca las propiedades para las que tiene pistas, así que da a cada propiedad animada un valor de reposo en RESET.",
+          "`travel()` recorre las transiciones que dibujaste; si no hay camino, salta al estado sin reproducir nada intermedio.",
+          "Un espacio de mezcla convierte un número o vector en pesos; un one-shot con filtro reemplaza solo las pistas que marcas.",
+          "`kill()` nunca emite `finished`. Para saltar una secuencia, llévala hasta su final en lugar de matarla."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Waiting on `await tween.finished` while another function kills that tween: the waiting function never continues.",
+          "Calling `play()` on an AnimationPlayer whose AnimationTree is active and wondering why the pose does not change: the tree is in charge, so give your orders to the tree.",
+          "Using plain Linear on a rotation track that crosses 0 degrees, so the part spins almost a full turn.",
+          "Playing a walk cycle at a fixed speed while the body speeds up and slows down: the feet slide."
+        ],
+        "es": [
+          "Esperar con `await tween.finished` mientras otra función mata ese tween: la función que espera nunca continúa.",
+          "Llamar a `play()` en un AnimationPlayer cuyo AnimationTree está activo y extrañarse de que la pose no cambie: manda el árbol, así que dale las órdenes a él.",
+          "Usar Linear simple en una pista de rotación que cruza los 0 grados, de modo que la pieza gira casi una vuelta completa.",
+          "Reproducir el ciclo de caminar a velocidad fija mientras el cuerpo acelera y frena: los pies patinan."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the cross-fade example, change the blend time from 0.2 s to 0.4 s, predict the value at +0.10 s, then run it.",
+          "On paper: a foot stays planted for half of a 0.6 s cycle and moves 27 px backwards relative to the body in that time. At what body speed does it not slide? What should happen to the animation speed at half that speed?",
+          "Core: in Godot, build an AnimationTree state machine with idle, run, crouch, jump and land for one of your own characters. Use Advance Expressions for everything except the jump, which must use `travel()`.",
+          "Core: write a three-step cutscene with one tween and an `await`. Make it skippable at any moment and check with a print that the code after the `await` always runs exactly once.",
+          "Stretch: add the IK solver to the Stilt example as an arm that points at the mouse, blended in over 0.3 s when the player holds a key. Do it in Godot with Bone2D nodes, or in the page with the pointer position."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del fundido, cambia el tiempo de mezcla de 0.2 s a 0.4 s, predice el valor en +0.10 s y luego ejecútalo.",
+          "En papel: un pie queda apoyado durante la mitad de un ciclo de 0.6 s y en ese tiempo retrocede 27 px respecto al cuerpo. ¿A qué velocidad del cuerpo no patina? ¿Qué debe pasar con la velocidad de la animación a la mitad de esa velocidad?",
+          "Núcleo: en Godot, construye una máquina de estados de AnimationTree con idle, run, crouch, jump y land para un personaje tuyo. Usa Advance Expressions para todo menos el salto, que debe usar `travel()`.",
+          "Núcleo: escribe una cinemática de tres pasos con un tween y un `await`. Haz que se pueda saltar en cualquier momento y comprueba con un print que el código después del `await` se ejecuta siempre exactamente una vez.",
+          "Desafío: agrega el solucionador de IK al ejemplo de Stilt como un brazo que apunta al mouse, mezclado durante 0.3 s mientras el jugador mantiene una tecla. Hazlo en Godot con nodos Bone2D, o en la página con la posición del puntero."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A `hurt` animation sets modulate to red and back. It is interrupted by `run`. Why does the character stay red, and what are two ways to fix it?",
+          "Your state machine has idle -> crouch -> leap, with crouch -> leap set to At End. What happens if crouch is a looping animation?",
+          "Why does a wave played with `travel(\"wave\")` stop the legs, while a filtered OneShot does not?",
+          "The IK target is 100 px from the hip and the leg is 76 px long. What does the solver do, and what does the player see?"
+        ],
+        "es": [
+          "Una animación `hurt` pone modulate en rojo y lo regresa. `run` la interrumpe. ¿Por qué el personaje se queda rojo y cuáles son dos formas de arreglarlo?",
+          "Tu máquina de estados tiene idle -> crouch -> leap, y crouch -> leap está en At End. ¿Qué pasa si crouch es una animación en bucle?",
+          "¿Por qué un saludo reproducido con `travel(\"wave\")` detiene las piernas y un OneShot con filtro no?",
+          "El objetivo del IK está a 100 px de la cadera y la pierna mide 76 px. ¿Qué hace el solucionador y qué ve el jugador?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Animation Tracks and Cross-Fades",
+            "es": "Pistas de animación y fundidos"
+          },
+          "definition": {
+            "en": "An Animation is a resource made of tracks; each track has a node path, a type and keys. A value track also has an interpolation (Nearest, Linear, Cubic and the angle versions) and an update mode (Continuous, Discrete or Capture). A cross-fade plays two animations at once for the blend time while the weight moves from the old one to the new one.",
+            "es": "Una Animation es un recurso hecho de pistas; cada pista tiene una ruta de nodo, un tipo y claves. Una pista de valor tiene además una interpolación (Nearest, Linear, Cubic y las versiones para ángulos) y un modo de actualización (Continuous, Discrete o Capture). Un fundido reproduce dos animaciones a la vez durante el tiempo de mezcla mientras el peso pasa de la vieja a la nueva."
+          }
+        },
+        {
+          "term": {
+            "en": "AnimationTree State Machines",
+            "es": "Máquinas de estados de AnimationTree"
+          },
+          "definition": {
+            "en": "An AnimationNodeStateMachine is a graph of animation states and transitions evaluated by an AnimationTree. A transition can switch immediately, keep the playback position (Sync) or wait for the end (At End), can cross-fade, and can advance by itself when a condition or expression is true. Its playback object offers `travel()`, `start()` and `get_current_node()`.",
+            "es": "Un AnimationNodeStateMachine es un grafo de estados de animación y transiciones que evalúa un AnimationTree. Una transición puede cambiar de inmediato, conservar la posición de reproducción (Sync) o esperar al final (At End), puede fundir y puede avanzar sola cuando una condición o expresión es verdadera. Su objeto playback ofrece `travel()`, `start()` y `get_current_node()`."
+          }
+        },
+        {
+          "term": {
+            "en": "Blend Spaces and One-Shots",
+            "es": "Espacios de mezcla y one-shots"
+          },
+          "definition": {
+            "en": "A blend space places animations at points on a line (1D) or in a plane (2D) and mixes the neighbours of the current position; in 2D these are the three corners of the triangle that contains it. A OneShot node plays an animation over another one and returns, with fade times and a filter that limits it to chosen tracks.",
+            "es": "Un espacio de mezcla coloca animaciones en puntos de una línea (1D) o de un plano (2D) y mezcla las vecinas de la posición actual; en 2D son las tres esquinas del triángulo que la contiene. Un nodo OneShot reproduce una animación sobre otra y regresa, con tiempos de fundido y un filtro que la limita a las pistas elegidas."
+          }
+        },
+        {
+          "term": {
+            "en": "Tween Sequences and Awaited Signals",
+            "es": "Secuencias de tweens y señales con await"
+          },
+          "definition": {
+            "en": "A Tween is a list of steps that run one after another; `parallel()` adds a tweener to the previous step. Steps can change properties, wait, or call functions. `await tween.finished` pauses a function until the whole list is done, which lets you write a cutscene from top to bottom without a state variable.",
+            "es": "Un Tween es una lista de pasos que se ejecutan uno tras otro; `parallel()` agrega un tweener al paso anterior. Los pasos pueden cambiar propiedades, esperar o llamar funciones. `await tween.finished` pausa una función hasta que termina toda la lista, lo que te permite escribir una cinemática de arriba hacia abajo sin una variable de estado."
+          }
+        },
+        {
+          "term": {
+            "en": "Skeletal Animation and IK",
+            "es": "Animación esquelética e IK"
+          },
+          "definition": {
+            "en": "A skeleton is a tree of bones; rotating a bone moves all its children. A skinned polygon or mesh stores for each vertex how much every bone moves it (its weights). Forward kinematics goes from angles to positions; inverse kinematics finds the angles that bring the end of the chain to a target.",
+            "es": "Un esqueleto es un árbol de huesos; al rotar un hueso se mueven todos sus hijos. Un polígono o malla con piel guarda, para cada vértice, cuánto lo mueve cada hueso (sus pesos). La cinemática directa va de ángulos a posiciones; la cinemática inversa encuentra los ángulos que llevan el extremo de la cadena a un objetivo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "RESET Animation",
+            "es": "Animación RESET"
+          },
+          "definition": {
+            "en": "A special animation named `RESET` that holds the rest value of every animated property. The editor applies it before saving a scene, so a half-played pose is not stored, and a script can play it to undo what an interrupted animation left behind.",
+            "es": "Una animación especial llamada `RESET` que guarda el valor de reposo de cada propiedad animada. El editor la aplica antes de guardar una escena, para que no quede guardada una pose a medias, y un script puede reproducirla para deshacer lo que dejó una animación interrumpida."
+          }
+        },
+        {
+          "term": {
+            "en": "Root Motion",
+            "es": "Movimiento de raíz"
+          },
+          "definition": {
+            "en": "A technique, mostly for 3D, in which the movement of the character comes from the animation itself: the AnimationMixer takes the motion of one chosen track out of the pose and gives it to your script, which moves the body with it. Feet cannot slide, but the animation now decides the speed.",
+            "es": "Una técnica, sobre todo para 3D, en la que el movimiento del personaje sale de la propia animación: el AnimationMixer separa de la pose el movimiento de una pista elegida y se lo entrega a tu script, que mueve el cuerpo con él. Los pies no pueden patinar, pero ahora la animación decide la velocidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Using AnimationTree",
+            "es": "Documentación de Godot: usar AnimationTree"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: 2D skeletons",
+            "es": "Documentación de Godot: esqueletos 2D"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/animation/2d_skeletons.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Tween class reference",
+            "es": "Documentación de Godot: referencia de la clase Tween"
+          },
+          "url": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Introduction to the animation features",
+            "es": "Documentación de Godot: introducción a la animación"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A door track has keys rotation 350 at 0 s and 10 at 1 s with Linear interpolation. What does the player see?",
+            "es": "Una pista de puerta tiene claves de rotación 350 en 0 s y 10 en 1 s con interpolación Linear. ¿Qué ve el jugador?"
+          },
+          "options": {
+            "en": [
+              "The door turns 20 degrees through zero",
+              "The door jumps to 10 at the end",
+              "The door swings 340 degrees the long way",
+              "Godot reports an error"
+            ],
+            "es": [
+              "La puerta gira 20 grados pasando por cero",
+              "La puerta salta a 10 al final",
+              "La puerta gira 340 grados por el camino largo",
+              "Godot muestra un error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Linear treats the values as plain numbers and goes 350, 180, 10. Linear Angle takes the short way through 0.",
+            "es": "Linear trata los valores como números simples y pasa por 350, 180, 10. Linear Angle toma el camino corto pasando por 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Which update mode fits a track that changes `Sprite2D.frame` through 0, 1, 2, 3?",
+            "es": "¿Qué modo de actualización conviene a una pista que cambia `Sprite2D.frame` por 0, 1, 2, 3?"
+          },
+          "options": {
+            "en": [
+              "Discrete: the value is set at each key and nothing happens in between",
+              "Continuous with Cubic, so the frames look smooth",
+              "Capture, so that it starts from the current frame",
+              "Any of them, because frames are integers"
+            ],
+            "es": [
+              "Discrete: el valor se pone en cada clave y entre ellas no pasa nada",
+              "Continuous con Cubic, para que los cuadros se vean suaves",
+              "Capture, para que empiece en el cuadro actual",
+              "Cualquiera, porque los cuadros son enteros"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There is no frame 1.5. Discrete changes the property only when the playhead passes a key, which is exactly what sprite frames, visibility and texture swaps need.",
+            "es": "No existe el cuadro 1.5. Discrete cambia la propiedad solo cuando el cursor pasa por una clave, que es justo lo que necesitan los cuadros, la visibilidad y los cambios de textura."
+          }
+        },
+        {
+          "question": {
+            "en": "`playback.travel(\"glide\")` is called in idle. The only path is idle, crouch, leap, glide, and crouch -> leap is At End. When does leap start?",
+            "es": "Se llama a `playback.travel(\"glide\")` estando en idle. El único camino es idle, crouch, leap, glide, y crouch -> leap es At End. ¿Cuándo empieza leap?"
+          },
+          "options": {
+            "en": [
+              "Immediately, travel() skips the states in between",
+              "After the idle loop has finished",
+              "It never starts, because travel() needs a direct transition",
+              "When the crouch animation has played to its end"
+            ],
+            "es": [
+              "De inmediato, travel() se salta los estados intermedios",
+              "Cuando termina el ciclo de idle",
+              "Nunca, porque travel() necesita una transición directa",
+              "Cuando la animación crouch llega a su final"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "travel() follows the path state by state and respects the switch mode of every transition, so crouch plays fully before leap.",
+            "es": "travel() sigue el camino estado por estado y respeta el modo de cada transición, así que crouch se reproduce completa antes de leap."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Advance Expression lets the tree go from fall to land without any code in your script?",
+            "es": "¿Qué Advance Expression permite que el árbol pase de fall a land sin código en tu script?"
+          },
+          "options": {
+            "en": [
+              "`!falling` in the Advance Condition field",
+              "`is_on_floor()`, with the character as the expression base node",
+              "`travel(\"land\")`",
+              "`Input.is_action_pressed(\"land\")` in the RESET animation"
+            ],
+            "es": [
+              "`!falling` en el campo Advance Condition",
+              "`is_on_floor()`, con el personaje como nodo base de la expresión",
+              "`travel(\"land\")`",
+              "`Input.is_action_pressed(\"land\")` en la animación RESET"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Expressions are evaluated on advance_expression_base_node, so any method or property of the character works. An Advance Condition is only the name of a boolean and cannot contain `!`.",
+            "es": "Las expresiones se evalúan sobre advance_expression_base_node, así que sirve cualquier método o propiedad del personaje. Una Advance Condition es solo el nombre de un booleano y no puede contener `!`."
+          }
+        },
+        {
+          "question": {
+            "en": "In a BlendSpace1D, idle sits at 0 and run at 200. The blend position is 50. What is shown?",
+            "es": "En un BlendSpace1D, idle está en 0 y run en 200. La posición de mezcla es 50. ¿Qué se muestra?"
+          },
+          "options": {
+            "en": [
+              "75% idle and 25% run",
+              "50% of each",
+              "Only idle, because 50 is closer to 0",
+              "25% idle and 75% run"
+            ],
+            "es": [
+              "75% idle y 25% run",
+              "50% de cada una",
+              "Solo idle, porque 50 está más cerca de 0",
+              "25% idle y 75% run"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The weight of run is 50 / 200 = 0.25. Showing only the closest animation is the Discrete blend mode, useful for frame-by-frame sprites.",
+            "es": "El peso de run es 50 / 200 = 0.25. Mostrar solo la animación más cercana es el modo Discrete, útil para sprites cuadro por cuadro."
+          }
+        },
+        {
+          "question": {
+            "en": "A function runs `await tween.finished` and then gives the controls back. The player presses skip and your code calls `tween.kill()`. What happens?",
+            "es": "Una función ejecuta `await tween.finished` y luego devuelve los controles. El jugador salta la escena y tu código llama a `tween.kill()`. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "finished is emitted at once and the controls return",
+              "Godot restarts the tween",
+              "The function never continues and the controls stay locked",
+              "The function continues in the next frame with an error"
+            ],
+            "es": [
+              "finished se emite de inmediato y vuelven los controles",
+              "Godot reinicia el tween",
+              "La función nunca continúa y los controles quedan bloqueados",
+              "La función continúa en el siguiente cuadro con un error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "kill() only stops the tween; it emits nothing. Finish it with `custom_step()` and a large time, or emit your own ended signal from the skip code.",
+            "es": "kill() solo detiene el tween; no emite nada. Termínalo con `custom_step()` y un tiempo grande, o emite tu propia señal de final desde el código que salta la escena."
+          }
+        },
+        {
+          "question": {
+            "en": "Two tweens move the same `position` at the same time. What is the usual result and the usual fix?",
+            "es": "Dos tweens mueven la misma `position` al mismo tiempo. ¿Cuál es el resultado habitual y la solución habitual?"
+          },
+          "options": {
+            "en": [
+              "They add up; divide both by two",
+              "They fight over the value every frame; keep the tween in a variable and kill the old one before creating a new one",
+              "The older one is stopped automatically; nothing to fix",
+              "Godot merges them into a parallel step"
+            ],
+            "es": [
+              "Se suman; divide ambos entre dos",
+              "Se pelean por el valor en cada cuadro; guarda el tween en una variable y mata el anterior antes de crear otro",
+              "El más antiguo se detiene solo; no hay nada que arreglar",
+              "Godot los une en un paso paralelo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every running tween writes the property each frame, so the last writer wins and the object jitters. `if tween: tween.kill()` before `create_tween()` is the standard pattern; just make sure nobody awaits the old one.",
+            "es": "Cada tween activo escribe la propiedad en cada cuadro, así que gana el último y el objeto tiembla. El patrón estándar es `if tween: tween.kill()` antes de `create_tween()`; solo asegúrate de que nadie espere al anterior."
+          }
+        },
+        {
+          "question": {
+            "en": "A skin vertex at the elbow has weights 0.5 upper arm and 0.5 forearm. The bones place it at (10, 0) and (6, 4). Where is it drawn?",
+            "es": "Un vértice de piel en el codo tiene pesos 0.5 brazo y 0.5 antebrazo. Los huesos lo ponen en (10, 0) y (6, 4). ¿Dónde se dibuja?"
+          },
+          "options": {
+            "en": [
+              "(10, 0)",
+              "(16, 4)",
+              "(6, 4)",
+              "(8, 2)"
+            ],
+            "es": [
+              "(10, 0)",
+              "(16, 4)",
+              "(6, 4)",
+              "(8, 2)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Skinning is a weighted average: 0.5 x (10, 0) + 0.5 x (6, 4) = (8, 2). Weights that do not add up to 1 would pull the vertex out of place.",
+            "es": "El skinning es un promedio ponderado: 0.5 x (10, 0) + 0.5 x (6, 4) = (8, 2). Si los pesos no suman 1, el vértice se sale de su lugar."
+          }
+        },
+        {
+          "question": {
+            "en": "An IK script and an AnimationPlayer both rotate the same thigh bone every frame. How do you make the foot reach the ground reliably?",
+            "es": "Un script de IK y un AnimationPlayer rotan el mismo hueso del muslo en cada cuadro. ¿Cómo logras que el pie llegue siempre al suelo?"
+          },
+          "options": {
+            "en": [
+              "Run the IK after the animation, for example with a higher `process_priority`",
+              "Run the IK in `_ready()`",
+              "Delete the thigh track, so the leg no longer moves",
+              "Give the animation a longer blend time"
+            ],
+            "es": [
+              "Ejecuta el IK después de la animación, por ejemplo con una `process_priority` mayor",
+              "Ejecuta el IK en `_ready()`",
+              "Borra la pista del muslo, para que la pierna ya no se mueva",
+              "Da a la animación un tiempo de mezcla mayor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The last write of the frame is the one you see. Nodes with a lower process_priority run first, so the corrector needs a higher value than the animation.",
+            "es": "La última escritura del cuadro es la que se ve. Los nodos con process_priority menor se ejecutan primero, así que el corrector necesita un valor mayor que la animación."
+          }
+        }
+      ]
+    },
+    "godot-worlds": {
+      "minutes": 145,
+      "prerequisites": [
+        "godot-animation",
+        "gm-matrices-spaces"
+      ],
+      "whyItMatters": {
+        "en": "A single room can be placed by hand and tested by eye. A world cannot. As soon as a level has three thousand tiles, two kinds of travellers and a third dimension, the questions change: how does the ground tell the player that it is ice, why does the cart take the long way round, which way is forward, what is the renderer actually submitting, who may see whom? Godot has an answer to each of them, usually a property in a dock rather than code, but only somebody who understands the rule behind the property can predict the result. This module gives you those rules with numbers you can check, and it takes the fear out of the first 3D scene: almost everything you know from 2D has a direct counterpart.",
+        "es": "Una sola habitación se puede colocar a mano y probar a ojo. Un mundo no. En cuanto un nivel tiene tres mil tiles, dos tipos de viajeros y una tercera dimensión, las preguntas cambian: ¿cómo le dice el suelo al jugador que es hielo?, ¿por qué la carreta toma el camino largo?, ¿hacia dónde es adelante?, ¿qué está enviando en realidad el renderizador?, ¿quién puede ver a quién? Godot tiene una respuesta para cada una, casi siempre una propiedad en un panel y no código, pero solo quien entiende la regla detrás de la propiedad puede predecir el resultado. Este módulo te da esas reglas con números que puedes comprobar y le quita el miedo a la primera escena en 3D: casi todo lo que sabes de 2D tiene un equivalente directo."
+      },
+      "objectives": {
+        "en": [
+          "Set up terrain sets and custom data layers, and read a tile's data from a script.",
+          "Predict which route a navigation agent takes from travel costs, enter costs, layers and links, and add avoidance.",
+          "Use Godot's 3D conventions: axes, `look_at()`, a camera rig, `unproject_position()` and light direction.",
+          "Block out a level with CSG, build it with GridMap, and decide when MultiMesh pays off.",
+          "Plan named collision layers, combine gravity areas by priority, and run ray and shape queries."
+        ],
+        "es": [
+          "Configurar conjuntos de terreno y capas de datos personalizados, y leer los datos de un tile desde un script.",
+          "Predecir qué ruta toma un agente de navegación a partir de costos de recorrido y de entrada, capas y enlaces, y agregar evasión.",
+          "Usar las convenciones 3D de Godot: ejes, `look_at()`, un soporte de cámara, `unproject_position()` y dirección de la luz.",
+          "Bosquejar un nivel con CSG, construirlo con GridMap y decidir cuándo conviene MultiMesh.",
+          "Planear capas de colisión con nombre, combinar áreas de gravedad por prioridad y ejecutar consultas de rayo y de forma."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "TileMapLayer, collision layers and NavigationAgent2D (Making a 2D Game, Polish and Shipping)",
+          "Transforms and look-at frames (Transforms, Spaces and Cameras)"
+        ],
+        "es": [
+          "TileMapLayer, capas de colisión y NavigationAgent2D (Crear un juego 2D, Pulir y publicar)",
+          "Transformaciones y marcos look-at (Transformaciones, espacios y cámaras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Put what a tile IS into the TileSet (terrain, collision, custom data); scripts ask the cell, never a list of coordinates.",
+          "Path cost is distance times travel cost plus enter costs. Layers decide what an agent may use at all; avoidance only changes velocities.",
+          "In 3D, +Y is up, -Z is forward, one unit is one metre, and a DirectionalLight3D only has a direction.",
+          "CSG is for sketching. GridMap draws equal tiles of an octant together; MultiMesh draws thousands of copies at once but culls them as one object.",
+          "Name your physics layers, and give every query the smallest mask that answers its question."
+        ],
+        "es": [
+          "Pon lo que un tile ES en el TileSet (terreno, colisión, datos personalizados); los scripts le preguntan a la celda, nunca a una lista de coordenadas.",
+          "El costo de un camino es distancia por costo de recorrido más costos de entrada. Las capas deciden qué puede usar un agente; la evasión solo cambia velocidades.",
+          "En 3D, +Y es arriba, -Z es adelante, una unidad es un metro y una DirectionalLight3D solo tiene dirección.",
+          "CSG es para bosquejar. GridMap dibuja juntos los tiles iguales de un octante; MultiMesh dibuja miles de copias a la vez, pero las descarta como un solo objeto.",
+          "Pon nombre a tus capas de física y da a cada consulta la máscara más pequeña que responda su pregunta."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting that `get_cell_tile_data()` returns null on an empty cell, so the game crashes at the edge of the map.",
+          "Turning avoidance on and still calling `move_and_slide()` with the wanted velocity instead of the one from `velocity_computed`.",
+          "Modelling a character that faces +Z and wondering why `look_at()` turns its back to the target.",
+          "Using `direct_space_state` from `_process()` or `_input()`, where the physics space may be locked."
+        ],
+        "es": [
+          "Olvidar que `get_cell_tile_data()` devuelve null en una celda vacía, de modo que el juego falla en el borde del mapa.",
+          "Activar la evasión y seguir llamando a `move_and_slide()` con la velocidad deseada en vez de la que llega con `velocity_computed`.",
+          "Modelar un personaje que mira hacia +Z y extrañarse de que `look_at()` le dé la espalda al objetivo.",
+          "Usar `direct_space_state` desde `_process()` o `_input()`, donde el espacio de física puede estar bloqueado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the marsh example, change the speed scale of mud from 0.5 to 0.25. Predict the new number of mud ticks and the total, then run it.",
+          "On paper: write the layer and mask of every object in a game of your own with a player, enemies, player bullets, enemy bullets, pickups and one-way glass. Mark each pair that detects each other and check that no bullet can hit its own side.",
+          "Core: in Godot, paint a level with two terrains, add a custom data layer `footstep : String`, and print the right word every time the player takes a step on a different surface.",
+          "Core: build a room with CSG, walk through it with a CharacterBody3D and a camera rig, then replace the CSG by a GridMap with four tiles. Write down how the number of draw calls in the Monitors tab changes.",
+          "Stretch: give the island a second path. Add a rowing boat as a NavigationLink3D with an enter cost, and make the keeper choose it only when the bridge is closed."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del pantano, cambia la escala de velocidad del lodo de 0.5 a 0.25. Predice los nuevos ticks de lodo y el total, y luego ejecútalo.",
+          "En papel: escribe la capa y la máscara de cada objeto de un juego tuyo con jugador, enemigos, balas del jugador, balas enemigas, objetos y vidrio de una sola dirección. Marca cada pareja que se detecta y comprueba que ninguna bala pueda golpear a su propio bando.",
+          "Núcleo: en Godot, pinta un nivel con dos terrenos, agrega una capa de datos personalizados `footstep : String` e imprime la palabra correcta cada vez que el jugador pisa una superficie distinta.",
+          "Núcleo: construye una habitación con CSG, recórrela con un CharacterBody3D y un soporte de cámara, y luego reemplaza el CSG por un GridMap con cuatro tiles. Anota cómo cambia el número de draw calls en la pestaña Monitors.",
+          "Desafío: da a la isla un segundo camino. Agrega un bote como NavigationLink3D con un costo de entrada y haz que la guardiana lo elija solo cuando el puente esté cerrado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two TileMapLayers show the same grass tile. You change the tile's custom data in one TileSet. When does the other layer change too?",
+          "A swamp is 100 px wide with travel_cost 4. A dry detour is 350 px. Which way does the agent go, and at what cost would it change its mind?",
+          "You move a DirectionalLight3D ten metres up. What changes on the screen?",
+          "Why can a MultiMesh of 100,000 blades of grass spread over a whole map be slower than ten MultiMeshes of 10,000?"
+        ],
+        "es": [
+          "Dos TileMapLayer muestran el mismo tile de pasto. Cambias los datos personalizados del tile en un TileSet. ¿Cuándo cambia también la otra capa?",
+          "Un pantano mide 100 px de ancho con travel_cost 4. Un desvío seco mide 350 px. ¿Por dónde va el agente y con qué costo cambiaría de opinión?",
+          "Mueves una DirectionalLight3D diez metros hacia arriba. ¿Qué cambia en la pantalla?",
+          "¿Por qué un MultiMesh de 100 000 briznas de pasto repartidas por todo el mapa puede ser más lento que diez MultiMesh de 10 000?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Terrain Sets and Tile Data",
+            "es": "Conjuntos de terreno y datos de tiles"
+          },
+          "definition": {
+            "en": "A terrain set is a rule in a TileSet that picks tiles by their neighbours: every tile declares, in its peering bits, which terrain it expects on each side or corner. Custom data layers add typed values of your own, such as a speed or a damage, to each tile; a script reads them through the TileData of a cell.",
+            "es": "Un conjunto de terreno es una regla de un TileSet que elige los tiles según sus vecinos: cada tile declara, en sus bits de vecindad, qué terreno espera en cada lado o esquina. Las capas de datos personalizados agregan a cada tile valores tuyos con tipo, como una velocidad o un daño; un script los lee con el TileData de una celda."
+          }
+        },
+        {
+          "term": {
+            "en": "Navigation Regions, Links and Avoidance",
+            "es": "Regiones, enlaces y evasión en navegación"
+          },
+          "definition": {
+            "en": "A NavigationRegion holds a walkable mesh with a travel cost, an enter cost and layers; nearby regions connect at their edges. A NavigationLink joins two points without ground between them, such as a ladder or a jump. Avoidance is separate from path-finding: it takes the wanted velocities of nearby agents and returns safe ones.",
+            "es": "Una NavigationRegion contiene una malla transitable con un costo de recorrido, un costo de entrada y capas; las regiones cercanas se conectan por sus bordes. Un NavigationLink une dos puntos sin suelo entre ellos, como una escalera o un salto. La evasión es aparte de la búsqueda de caminos: toma las velocidades deseadas de los agentes cercanos y devuelve velocidades seguras."
+          }
+        },
+        {
+          "term": {
+            "en": "Node3D, Cameras and Lights",
+            "es": "Node3D, cámaras y luces"
+          },
+          "definition": {
+            "en": "Node3D is the base of everything with a 3D transform: a basis (three axes with rotation and scale) and an origin. Godot uses a right-handed system with +Y up and -Z forward. A Camera3D looks along its -Z with a vertical field of view, and the three light nodes shine from a direction, a point or a cone.",
+            "es": "Node3D es la base de todo lo que tiene una transformación 3D: una base (tres ejes con rotación y escala) y un origen. Godot usa un sistema de mano derecha con +Y hacia arriba y -Z hacia adelante. Una Camera3D mira hacia su -Z con un campo de visión vertical, y los tres nodos de luz iluminan desde una dirección, un punto o un cono."
+          }
+        },
+        {
+          "term": {
+            "en": "CSG, GridMap and MultiMesh",
+            "es": "CSG, GridMap y MultiMesh"
+          },
+          "definition": {
+            "en": "Three ways to make 3D geometry in the engine. CSG nodes combine simple solids by union, subtraction and intersection, in tree order, for quick prototypes. A GridMap places meshes from a MeshLibrary on a 3D grid, like tiles. A MultiMesh draws very many copies of one mesh in a single draw.",
+            "es": "Tres formas de crear geometría 3D dentro del motor. Los nodos CSG combinan sólidos simples por unión, resta e intersección, en el orden del árbol, para prototipos rápidos. Un GridMap coloca mallas de una MeshLibrary en una cuadrícula 3D, como tiles. Un MultiMesh dibuja muchísimas copias de una malla en un solo dibujo."
+          }
+        },
+        {
+          "term": {
+            "en": "Physics Layers, Areas and Space Queries",
+            "es": "Capas de física, áreas y consultas al espacio"
+          },
+          "definition": {
+            "en": "Layers say what an object is and masks say what it looks for. An Area can also change gravity and damping inside itself, and overlapping areas combine by priority and override mode. A space query asks the physics world a question right now, without a node: what does this ray hit, what does this shape overlap, how far may it move?",
+            "es": "Las capas dicen qué es un objeto y las máscaras dicen qué busca. Un Area también puede cambiar la gravedad y la amortiguación en su interior, y las áreas superpuestas se combinan según su prioridad y su modo. Una consulta al espacio le pregunta algo al mundo físico en este momento, sin un nodo: ¿qué golpea este rayo?, ¿qué toca esta forma?, ¿cuánto se puede mover?"
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Peering Bit",
+            "es": "Bit de vecindad"
+          },
+          "definition": {
+            "en": "In a Godot TileSet, one of up to eight markers around a tile that says which terrain the neighbour on that side or corner must have. When you paint with a terrain, the editor picks for each cell the tile whose bits match its surroundings.",
+            "es": "En un TileSet de Godot, una de hasta ocho marcas alrededor de un tile que indica qué terreno debe tener el vecino de ese lado o esquina. Cuando pintas con un terreno, el editor elige para cada celda el tile cuyos bits coinciden con lo que la rodea."
+          }
+        },
+        {
+          "term": {
+            "en": "Culling Octant",
+            "es": "Octante de descarte"
+          },
+          "definition": {
+            "en": "In a GridMap, a block of cells (8 per side by default, `cell_octant_size`) that is updated and drawn as a unit: equal items in it share one MultiMesh, and an octant outside the camera is skipped. Bigger octants mean fewer draws but more work whenever one cell changes.",
+            "es": "En un GridMap, un bloque de celdas (8 por lado por defecto, `cell_octant_size`) que se actualiza y se dibuja como una unidad: los elementos iguales comparten un MultiMesh y un octante fuera de la cámara se omite. Octantes más grandes significan menos dibujos, pero más trabajo cada vez que cambia una celda."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Using TileSets",
+            "es": "Documentación de Godot: usar TileSets"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Using NavigationLinks",
+            "es": "Documentación de Godot: usar NavigationLinks"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_using_navigationlinks.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Introduction to 3D",
+            "es": "Documentación de Godot: introducción a 3D"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Ray-casting",
+            "es": "Documentación de Godot: ray-casting"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Lava tiles should hurt the player. Which solution keeps working when the level designer paints more lava?",
+            "es": "Los tiles de lava deben dañar al jugador. ¿Qué solución sigue funcionando cuando el diseñador pinta más lava?"
+          },
+          "options": {
+            "en": [
+              "An array with the coordinates of all lava cells in player.gd",
+              "A custom data layer `damage` in the TileSet, read from the cell under the player",
+              "An Area2D placed by hand over each lava tile",
+              "Comparing the colour of the pixel under the player"
+            ],
+            "es": [
+              "Un arreglo con las coordenadas de todas las celdas de lava en player.gd",
+              "Una capa de datos personalizados `damage` en el TileSet, leída en la celda bajo el jugador",
+              "Un Area2D colocada a mano sobre cada tile de lava",
+              "Comparar el color del pixel bajo el jugador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The value belongs to the tile, so every painted cell brings it along. Lists of coordinates and hand-placed areas break with the first edit of the level.",
+            "es": "El valor pertenece al tile, así que cada celda pintada lo trae consigo. Las listas de coordenadas y las áreas a mano se rompen con la primera edición del nivel."
+          }
+        },
+        {
+          "question": {
+            "en": "A terrain set in Match Sides mode looks wrong in the inner corners of a lake. What is missing?",
+            "es": "Un conjunto de terreno en modo Match Sides se ve mal en las esquinas interiores de un lago. ¿Qué falta?"
+          },
+          "options": {
+            "en": [
+              "A second TileMapLayer",
+              "A higher rendering_quadrant_size",
+              "A bigger tile size",
+              "Corner information: 16 side patterns cannot tell a filled corner from an empty one"
+            ],
+            "es": [
+              "Un segundo TileMapLayer",
+              "Un rendering_quadrant_size mayor",
+              "Un tamaño de tile mayor",
+              "Información de las esquinas: 16 patrones de lados no distinguen una esquina llena de una vacía"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With sides only, a cell with four neighbours always gets the same tile, even when a diagonal neighbour is missing. Match Corners and Sides solves it at the price of up to 47 tiles.",
+            "es": "Solo con lados, una celda con cuatro vecinos recibe siempre el mismo tile, aunque falte un vecino en diagonal. Match Corners and Sides lo resuelve al precio de hasta 47 tiles."
+          }
+        },
+        {
+          "question": {
+            "en": "An agent must cross a region with travel_cost 2 for 60 px, or use a link of 90 px with enter_cost 20. The rest of the way is equal. What does it choose?",
+            "es": "Un agente debe cruzar 60 px de una región con travel_cost 2 o usar un enlace de 90 px con enter_cost 20. El resto del camino es igual. ¿Qué elige?"
+          },
+          "options": {
+            "en": [
+              "The link, 90 is less than 120",
+              "It alternates between both",
+              "The link, 110 is less than 120",
+              "The region, because 60 px is shorter"
+            ],
+            "es": [
+              "El enlace, 90 es menor que 120",
+              "Alterna entre ambos",
+              "El enlace, 110 es menor que 120",
+              "La región, porque 60 px es más corto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Region: 60 x 2 = 120. Link: 90 x 1 + 20 = 110. Enter costs are added once, travel costs multiply the distance.",
+            "es": "Región: 60 x 2 = 120. Enlace: 90 x 1 + 20 = 110. Los costos de entrada se suman una vez; los de recorrido multiplican la distancia."
+          }
+        },
+        {
+          "question": {
+            "en": "Guards with avoidance enabled still walk through a crate that was dropped on their path. Why?",
+            "es": "Los guardias con evasión activada siguen atravesando una caja que cayó en su camino. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Avoidance only knows agents and navigation obstacles; the crate is not in the baked navigation mesh and is no obstacle for it",
+              "The crate needs a higher mass",
+              "avoidance_priority must be 0",
+              "Avoidance works only in 3D"
+            ],
+            "es": [
+              "La evasión solo conoce agentes y obstáculos de navegación; la caja no está en la malla horneada ni es un obstáculo para ella",
+              "La caja necesita más masa",
+              "avoidance_priority debe ser 0",
+              "La evasión solo funciona en 3D"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Paths, avoidance and collisions are three separate systems. Give the crate a NavigationObstacle2D or bake the region again, and a collision shape so that nobody can walk through it.",
+            "es": "Los caminos, la evasión y las colisiones son tres sistemas separados. Da a la caja un NavigationObstacle2D o vuelve a hornear la región, y una forma de colisión para que nadie la atraviese."
+          }
+        },
+        {
+          "question": {
+            "en": "A character has rotation.y = 90 degrees and no other rotation. In which direction does `-global_basis.z` point?",
+            "es": "Un personaje tiene rotation.y = 90 grados y ninguna otra rotación. ¿Hacia dónde apunta `-global_basis.z`?"
+          },
+          "options": {
+            "en": [
+              "(0, 0, -1)",
+              "(-1, 0, 0)",
+              "(1, 0, 0)",
+              "(0, 1, 0)"
+            ],
+            "es": [
+              "(0, 0, -1)",
+              "(-1, 0, 0)",
+              "(1, 0, 0)",
+              "(0, 1, 0)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Forward starts at (0, 0, -1). A positive turn around +Y is counter-clockwise seen from above, so it goes to the left, to (-1, 0, 0).",
+            "es": "Adelante empieza en (0, 0, -1). Un giro positivo alrededor de +Y es antihorario visto desde arriba, así que va hacia la izquierda, a (-1, 0, 0)."
+          }
+        },
+        {
+          "question": {
+            "en": "A name tag placed with `unproject_position()` also appears when the enemy is behind the player. What is the fix?",
+            "es": "Una etiqueta colocada con `unproject_position()` también aparece cuando el enemigo está detrás del jugador. ¿Cómo se arregla?"
+          },
+          "options": {
+            "en": [
+              "Use `project_ray_normal()` instead",
+              "Increase the far plane",
+              "Multiply the result by -1",
+              "Hide the tag while `is_position_behind()` is true"
+            ],
+            "es": [
+              "Usar `project_ray_normal()` en su lugar",
+              "Aumentar el plano lejano",
+              "Multiplicar el resultado por -1",
+              "Ocultar la etiqueta mientras `is_position_behind()` sea verdadero"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Points behind the camera also get a screen position after the division by depth, a mirrored one. The camera offers `is_position_behind()` for exactly this test.",
+            "es": "Los puntos detrás de la cámara también reciben una posición en pantalla al dividir entre la profundidad, reflejada. La cámara ofrece `is_position_behind()` justo para esta prueba."
+          }
+        },
+        {
+          "question": {
+            "en": "In a CSGCombiner3D you have Wall, then Beam (Union), then Window (Subtraction). The beam should run across the open window. What do you do?",
+            "es": "En un CSGCombiner3D tienes Wall, luego Beam (Union) y luego Window (Subtraction). La viga debe cruzar la ventana abierta. ¿Qué haces?"
+          },
+          "options": {
+            "en": [
+              "Move Beam below Window in the tree",
+              "Set Beam to Intersection",
+              "Make Window smaller",
+              "Turn on use_collision"
+            ],
+            "es": [
+              "Mover Beam debajo de Window en el árbol",
+              "Poner Beam en Intersection",
+              "Hacer Window más pequeña",
+              "Activar use_collision"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "CSG children are applied in tree order. The window cuts everything that exists at that moment, so the beam has to be added after the cut.",
+            "es": "Los hijos CSG se aplican en el orden del árbol. La ventana corta todo lo que existe en ese momento, así que la viga debe agregarse después del corte."
+          }
+        },
+        {
+          "question": {
+            "en": "A forest has 5,000 identical trees all over a large map, as separate MeshInstance3D nodes. What is a sensible first improvement?",
+            "es": "Un bosque tiene 5000 árboles idénticos por todo un mapa grande, como nodos MeshInstance3D separados. ¿Cuál es una primera mejora sensata?"
+          },
+          "options": {
+            "en": [
+              "One MultiMesh with all 5,000 trees",
+              "Convert the trees to CSG",
+              "Several MultiMeshes, one for each area of the map",
+              "Give every tree its own material"
+            ],
+            "es": [
+              "Un MultiMesh con los 5000 árboles",
+              "Convertir los árboles a CSG",
+              "Varios MultiMesh, uno por cada zona del mapa",
+              "Dar a cada árbol su propio material"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "MultiMesh removes the per-object cost, and splitting it by area keeps culling useful. One giant MultiMesh is always drawn completely; CSG and separate materials make things worse.",
+            "es": "MultiMesh elimina el costo por objeto, y dividirlo por zonas conserva la utilidad del descarte. Un MultiMesh gigante se dibuja siempre completo; CSG y los materiales separados empeoran las cosas."
+          }
+        },
+        {
+          "question": {
+            "en": "A ray query from the centre of the player towards the mouse always reports the player itself. What is the cleanest fix?",
+            "es": "Una consulta de rayo desde el centro del jugador hacia el mouse siempre reporta al propio jugador. ¿Cuál es la solución más limpia?"
+          },
+          "options": {
+            "en": [
+              "Start the ray 100 px away",
+              "Pass the player's RID in `exclude`, or leave the player layer out of the mask",
+              "Disable the player's collision shape for one frame",
+              "Set hit_from_inside to true"
+            ],
+            "es": [
+              "Empezar el rayo a 100 px",
+              "Pasar el RID del jugador en `exclude`, o dejar la capa del jugador fuera de la máscara",
+              "Desactivar la forma de colisión del jugador durante un cuadro",
+              "Poner hit_from_inside en true"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both tell the query what not to look for. Starting far away misses near walls, and switching shapes off has side effects in the same physics step.",
+            "es": "Ambas le dicen a la consulta qué no debe buscar. Empezar lejos ignora paredes cercanas, y apagar formas tiene efectos secundarios en el mismo paso de física."
+          }
+        }
+      ]
+    },
+    "godot-shaders": {
+      "minutes": 140,
+      "prerequisites": [
+        "godot-worlds"
+      ],
+      "whyItMatters": {
+        "en": "Players remember how a place felt: the light on the water, the rain, the way the music stepped back when the thunder came. None of that is in your game rules, and all of it runs on hardware with its own logic. A shader is a tiny program executed for hundreds of thousands of pixels at once; a particle system is a fixed budget spent over a lifetime; a viewport is a second camera with a second bill; an audio bus is a mixing desk in decibels. People who do not know these rules copy effects from the internet until the frame rate drops and then delete them at random. In this module you run each of them slowly, in numbers, so that you can write your own effects and predict their price.",
+        "es": "Los jugadores recuerdan cómo se sentía un lugar: la luz en el agua, la lluvia, la forma en que la música dio un paso atrás cuando llegó el trueno. Nada de eso está en las reglas del juego, y todo corre en hardware con su propia lógica. Un shader es un programa diminuto que se ejecuta para cientos de miles de pixeles a la vez; un sistema de partículas es un presupuesto fijo que se gasta durante una vida; un viewport es una segunda cámara con una segunda factura; un bus de audio es una mesa de mezclas en decibeles. Quien no conoce estas reglas copia efectos de internet hasta que bajan los cuadros por segundo y luego los borra al azar. En este módulo ejecutas cada uno despacio, en números, para que puedas escribir tus propios efectos y predecir su precio."
+      },
+      "objectives": {
+        "en": [
+          "Write a canvas_item shader with uniforms, neighbour reads and a dissolve, and drive it from GDScript.",
+          "Move vertices with TIME and shade a 3D surface with a rim and a custom light function.",
+          "Plan a particle system from amount, lifetime, explosiveness and preprocess, and avoid culling surprises.",
+          "Render a second view with a SubViewport at a sensible cost, and use screen textures in the right order.",
+          "Lay out audio buses, compute levels in decibels, and duck music with a sidechain compressor."
+        ],
+        "es": [
+          "Escribir un shader canvas_item con uniforms, lecturas de vecinos y una disolución, y controlarlo desde GDScript.",
+          "Mover vértices con TIME y sombrear una superficie 3D con un borde brillante y una función de luz propia.",
+          "Planear un sistema de partículas con amount, lifetime, explosiveness y preprocess, y evitar sorpresas de descarte.",
+          "Dibujar una segunda vista con un SubViewport a un costo razonable y usar texturas de pantalla en el orden correcto.",
+          "Organizar buses de audio, calcular niveles en decibeles y bajar la música con un compresor con sidechain."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Tweens, CPUParticles2D and bus volumes (Game Systems in Godot)",
+          "Node3D, cameras and lights (the previous module)"
+        ],
+        "es": [
+          "Tweens, CPUParticles2D y volumen de los buses (Sistemas de juego en Godot)",
+          "Node3D, cámaras y luces (el módulo anterior)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A fragment shader runs once per covered SCREEN pixel, cannot see the result of its neighbours, and writes one colour.",
+          "Change uniforms from GDScript; use per-instance data when many objects share one material but need different values.",
+          "A particle system emits amount x amount_ratio / lifetime per second, and is culled by its visibility rectangle, not by its particles.",
+          "Every SubViewport is rendered again: make it small, and update it only as often as it is needed.",
+          "Decibels add along the bus path. Route by purpose (Music, Voice, SFX) and let effects, not scripts, balance them."
+        ],
+        "es": [
+          "Un shader de fragmentos corre una vez por cada pixel de PANTALLA cubierto, no puede ver el resultado de sus vecinos y escribe un color.",
+          "Cambia los uniforms desde GDScript; usa datos por instancia cuando muchos objetos comparten un material pero necesitan valores distintos.",
+          "Un sistema de partículas emite amount x amount_ratio / lifetime por segundo y se descarta por su rectángulo de visibilidad, no por sus partículas.",
+          "Cada SubViewport se dibuja otra vez: hazlo pequeño y actualízalo solo cuando haga falta.",
+          "Los decibeles se suman a lo largo de los buses. Dirige por propósito (Music, Voice, SFX) y deja que los efectos, no los scripts, los equilibren."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Editing the uniform of a material that several sprites share: all of them flash when one is hit.",
+          "Drawing an outline around a sprite whose image touches the edge of its texture: the outline is cut off there.",
+          "Changing `amount` at run time to make the rain stronger, which restarts the whole system; use `amount_ratio`.",
+          "Testing sound only in the editor: on the web, bus effects need the Stream playback mode, and no sound starts before the first click."
+        ],
+        "es": [
+          "Cambiar el uniform de un material que comparten varios sprites: todos destellan cuando golpean a uno.",
+          "Dibujar un contorno en un sprite cuya imagen toca el borde de su textura: ahí el contorno queda cortado.",
+          "Cambiar `amount` durante el juego para que llueva más, lo que reinicia todo el sistema; usa `amount_ratio`.",
+          "Probar el sonido solo en el editor: en la web, los efectos de bus necesitan el modo de reproducción Stream y nada suena antes del primer clic."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the moth example, change the outline so that it also counts the four diagonal neighbours. Predict whether the number of visible pixels grows or shrinks, then run it.",
+          "On paper: a campfire needs about 40 sparks in the air, each living 0.8 s. Which amount and lifetime do you set, how many sparks are born per second, and what changes with explosiveness 1?",
+          "Core: write a canvas_item shader that turns a sprite grey as its health drops, with a uniform `health` from 0 to 1, and drive it with a tween. Make sure two enemies can have different health.",
+          "Core: set up the bus layout of the audio example in a Godot project, play a voice line over music and tune threshold, ratio and release until the words are clear and nobody notices the ducking.",
+          "Stretch: add fireflies to the pond: twelve particles that drift slowly, blink with a phase of their own, and are mirrored in the water because the Water node is drawn after them."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de la polilla, cambia el contorno para que cuente también los cuatro vecinos en diagonal. Predice si el número de pixeles visibles crece o baja y luego ejecútalo.",
+          "En papel: una fogata necesita unas 40 chispas en el aire, y cada una vive 0.8 s. ¿Qué amount y lifetime pones, cuántas chispas nacen por segundo y qué cambia con explosiveness 1?",
+          "Núcleo: escribe un shader canvas_item que vuelva gris un sprite conforme baja su salud, con un uniform `health` de 0 a 1, y contrólalo con un tween. Asegúrate de que dos enemigos puedan tener salud distinta.",
+          "Núcleo: configura los buses del ejemplo de audio en un proyecto de Godot, reproduce una línea de voz sobre la música y ajusta threshold, ratio y release hasta que se entiendan las palabras y nadie note la bajada.",
+          "Desafío: agrega luciérnagas al estanque: doce partículas que flotan despacio, parpadean con su propia fase y se reflejan en el agua porque el nodo Water se dibuja después de ellas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 32 x 32 sprite is shown at 10 times its size. How often does its fragment shader run per frame, and what does that say about full-screen effects?",
+          "Why does the outline shader read the texture instead of reading COLOR of the neighbouring pixel?",
+          "Your snow disappears when the player walks right, although snowflakes should still be on the screen. What do you check?",
+          "The guide speaks at -12 dB and the threshold of the music compressor is -30 dB with ratio 6. By how much does a textbook compressor lower the music?"
+        ],
+        "es": [
+          "Un sprite de 32 x 32 se muestra a 10 veces su tamaño. ¿Cuántas veces corre su shader de fragmentos por cuadro y qué dice eso sobre los efectos de pantalla completa?",
+          "¿Por qué el shader de contorno lee la textura en lugar de leer el COLOR del pixel vecino?",
+          "Tu nieve desaparece cuando el jugador camina a la derecha, aunque todavía debería haber copos en pantalla. ¿Qué revisas?",
+          "La guía habla a -12 dB y el umbral del compresor de la música es -30 dB con ratio 6. ¿Cuánto baja la música un compresor de manual?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Canvas Item Shaders",
+            "es": "Shaders de canvas item"
+          },
+          "definition": {
+            "en": "A small program in Godot's GLSL-like language, starting with `shader_type canvas_item;`, that decides how a 2D node is drawn. Its `fragment()` function runs for every pixel the node covers, reads built-ins such as UV, TEXTURE and COLOR, and writes the final COLOR. Values from outside arrive as uniforms.",
+            "es": "Un programa pequeño en el lenguaje de Godot, parecido a GLSL, que empieza con `shader_type canvas_item;` y decide cómo se dibuja un nodo 2D. Su función `fragment()` corre para cada pixel que cubre el nodo, lee valores integrados como UV, TEXTURE y COLOR, y escribe el COLOR final. Los valores de fuera llegan como uniforms."
+          }
+        },
+        {
+          "term": {
+            "en": "Vertex, Light and Spatial Shaders",
+            "es": "Shaders de vértices, luz y espaciales"
+          },
+          "definition": {
+            "en": "A `spatial` shader draws 3D surfaces in up to three functions: `vertex()` moves the corners of the mesh, `fragment()` describes the material (ALBEDO, ROUGHNESS, EMISSION), and `light()` runs once per light and pixel to turn that material into brightness. 2D shaders have the same three functions.",
+            "es": "Un shader `spatial` dibuja superficies 3D en hasta tres funciones: `vertex()` mueve las esquinas de la malla, `fragment()` describe el material (ALBEDO, ROUGHNESS, EMISSION) y `light()` corre una vez por luz y pixel para convertir ese material en brillo. Los shaders 2D tienen las mismas tres funciones."
+          }
+        },
+        {
+          "term": {
+            "en": "GPU and CPU Particles",
+            "es": "Partículas en GPU y CPU"
+          },
+          "definition": {
+            "en": "Nodes that draw many short-lived copies of a texture or mesh. GPUParticles run their motion in a shader and handle thousands; CPUParticles do the same work on the processor and are a safe choice for small effects and weak devices. Both reuse a fixed number of particles in cycles of one lifetime.",
+            "es": "Nodos que dibujan muchas copias de vida corta de una textura o malla. GPUParticles calculan el movimiento en un shader y manejan miles; CPUParticles hacen el mismo trabajo en el procesador y son una opción segura para efectos pequeños y equipos modestos. Ambos reutilizan un número fijo de partículas en ciclos de una vida."
+          }
+        },
+        {
+          "term": {
+            "en": "SubViewports and Screen Textures",
+            "es": "SubViewports y texturas de pantalla"
+          },
+          "definition": {
+            "en": "A SubViewport renders its own picture, which a SubViewportContainer or a ViewportTexture shows somewhere else: a minimap, a split screen, a security camera. A screen texture goes the other way: a uniform with `hint_screen_texture` gives a shader a copy of what has been drawn so far.",
+            "es": "Un SubViewport dibuja su propia imagen, que un SubViewportContainer o una ViewportTexture muestra en otro lugar: un minimapa, una pantalla dividida, una cámara de seguridad. Una textura de pantalla va en sentido contrario: un uniform con `hint_screen_texture` da al shader una copia de lo que se ha dibujado hasta ahora."
+          }
+        },
+        {
+          "term": {
+            "en": "Audio Buses and Effects",
+            "es": "Buses de audio y efectos"
+          },
+          "definition": {
+            "en": "A bus is a channel that sounds pass through on their way to the speakers. Each bus has a volume in decibels and a chain of effects such as filters, reverb and compressors, and sends its output to another bus until it reaches Master. Players choose a bus by name; areas can redirect positional sounds to another one.",
+            "es": "Un bus es un canal por el que pasan los sonidos camino a las bocinas. Cada bus tiene un volumen en decibeles y una cadena de efectos como filtros, reverberación y compresores, y envía su salida a otro bus hasta llegar a Master. Los reproductores eligen un bus por nombre; las áreas pueden desviar los sonidos con posición a otro."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Shader Uniform",
+            "es": "Uniform de shader"
+          },
+          "definition": {
+            "en": "An input of a shader that has the same value for every pixel of a draw, such as a flash amount or a noise texture. In Godot it appears in the Inspector of the ShaderMaterial, and scripts change it with `set_shader_parameter()` or by tweening `shader_parameter/name`.",
+            "es": "Una entrada de un shader que tiene el mismo valor para todos los pixeles de un dibujo, como la fuerza de un destello o una textura de ruido. En Godot aparece en el Inspector del ShaderMaterial, y los scripts la cambian con `set_shader_parameter()` o animando `shader_parameter/nombre` con un tween."
+          }
+        },
+        {
+          "term": {
+            "en": "Audio Ducking",
+            "es": "Ducking de audio"
+          },
+          "definition": {
+            "en": "Lowering one sound automatically while another one is important, for example the music while somebody speaks. In Godot, put a compressor on the Music bus and set its sidechain to the Voice bus: the voice level then controls the gain of the music.",
+            "es": "Bajar un sonido automáticamente mientras otro es importante, por ejemplo la música mientras alguien habla. En Godot, pon un compresor en el bus Music y elige el bus Voice como sidechain: el nivel de la voz controla entonces la ganancia de la música."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Your first 2D shader",
+            "es": "Documentación de Godot: tu primer shader 2D"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/your_first_shader/your_first_2d_shader.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Screen-reading shaders",
+            "es": "Documentación de Godot: shaders que leen la pantalla"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: 2D particle systems",
+            "es": "Documentación de Godot: sistemas de partículas 2D"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/2d/particle_systems_2d.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Audio buses",
+            "es": "Documentación de Godot: buses de audio"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Ten moths use the same ShaderMaterial. One is hit and its script tweens `shader_parameter/flash`. What happens, and what fixes it?",
+            "es": "Diez polillas usan el mismo ShaderMaterial. Golpean a una y su script anima `shader_parameter/flash`. ¿Qué pasa y cómo se arregla?"
+          },
+          "options": {
+            "en": [
+              "Only that moth flashes; nothing to fix",
+              "Godot reports a locked resource; unlock it in the Inspector",
+              "The flash is ten times weaker; multiply it by ten",
+              "All ten flash; make the material local to the scene or use a per-instance value"
+            ],
+            "es": [
+              "Solo destella esa polilla; no hay nada que arreglar",
+              "Godot avisa de un recurso bloqueado; desbloquéalo en el Inspector",
+              "El destello es diez veces más débil; multiplícalo por diez",
+              "Destellan las diez; haz el material local a la escena o usa un valor por instancia"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A material is a shared resource. `resource_local_to_scene` gives each instance its own copy; per-instance uniforms keep one material with separate values.",
+            "es": "Un material es un recurso compartido. `resource_local_to_scene` da a cada instancia su propia copia; los uniforms por instancia conservan un material con valores separados."
+          }
+        },
+        {
+          "question": {
+            "en": "A shader writes `COLOR = texture(TEXTURE, UV);` and the sprite no longer reacts to `modulate`. Why?",
+            "es": "Un shader escribe `COLOR = texture(TEXTURE, UV);` y el sprite ya no reacciona a `modulate`. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "modulate is stored in the texture",
+              "COLOR arrived already multiplied by modulate and the texture, and the line throws that away",
+              "modulate works only on 3D nodes",
+              "UV is wrong, so the texture is empty"
+            ],
+            "es": [
+              "modulate se guarda en la textura",
+              "COLOR llegó ya multiplicado por modulate y la textura, y la línea descarta eso",
+              "modulate solo funciona en nodos 3D",
+              "UV es incorrecto, así que la textura está vacía"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "At the start of fragment(), COLOR contains texture x vertex colour x modulate. Work from COLOR when you want to keep the tint, and sample TEXTURE only for other places.",
+            "es": "Al empezar fragment(), COLOR contiene textura x color de vértice x modulate. Trabaja a partir de COLOR si quieres conservar el tinte y muestrea TEXTURE solo para otros lugares."
+          }
+        },
+        {
+          "question": {
+            "en": "Grass bends with `VERTEX.x += sin(TIME * 2.0) * 0.25 * pow(1.0 - UV.y, 2.0)`. All blades move in step, which looks artificial. What is the best change?",
+            "es": "El pasto se dobla con `VERTEX.x += sin(TIME * 2.0) * 0.25 * pow(1.0 - UV.y, 2.0)`. Todas las briznas se mueven a la vez y se ve artificial. ¿Cuál es el mejor cambio?"
+          },
+          "options": {
+            "en": [
+              "Add a phase per instance inside the sine",
+              "Use a separate material with another speed for every blade",
+              "Move the blades from GDScript",
+              "Remove the power, so that the root moves too"
+            ],
+            "es": [
+              "Agregar una fase por instancia dentro del seno",
+              "Usar un material distinto con otra velocidad para cada brizna",
+              "Mover las briznas desde GDScript",
+              "Quitar la potencia, para que la raíz también se mueva"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A phase from INSTANCE_CUSTOM (or from the world position) keeps one draw for the whole meadow. Separate materials or script movement destroy exactly that advantage.",
+            "es": "Una fase tomada de INSTANCE_CUSTOM (o de la posición en el mundo) conserva un solo dibujo para todo el prado. Materiales separados o moverlo con scripts destruyen justo esa ventaja."
+          }
+        },
+        {
+          "question": {
+            "en": "In a spatial shader, where is `pow(1.0 - dot(NORMAL, VIEW), 3.0)` largest?",
+            "es": "En un shader spatial, ¿dónde es mayor `pow(1.0 - dot(NORMAL, VIEW), 3.0)`?"
+          },
+          "options": {
+            "en": [
+              "On the side that faces the sun",
+              "In the centre of the object",
+              "At the silhouette, where the surface turns away from the camera",
+              "On the back of the object, which is not drawn"
+            ],
+            "es": [
+              "En el lado que mira al sol",
+              "En el centro del objeto",
+              "En la silueta, donde la superficie se aparta de la cámara",
+              "En la parte de atrás del objeto, que no se dibuja"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At the silhouette the normal is perpendicular to the view, the dot product is 0 and the term is 1. The sun plays no part, which is why the rim belongs in EMISSION and not in light().",
+            "es": "En la silueta la normal es perpendicular a la vista, el producto punto es 0 y el término vale 1. El sol no interviene, y por eso el borde va en EMISSION y no en light()."
+          }
+        },
+        {
+          "question": {
+            "en": "GPUParticles2D with amount 90, lifetime 1.5 s and amount_ratio 0.5. How many particles are born per second?",
+            "es": "GPUParticles2D con amount 90, lifetime 1.5 s y amount_ratio 0.5. ¿Cuántas partículas nacen por segundo?"
+          },
+          "options": {
+            "en": [
+              "90",
+              "60",
+              "45",
+              "30"
+            ],
+            "es": [
+              "90",
+              "60",
+              "45",
+              "30"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "90 x 0.5 / 1.5 = 30. The number alive at once is 45. A longer lifetime with the same amount makes the effect thinner, not denser.",
+            "es": "90 x 0.5 / 1.5 = 30. El número vivo a la vez es 45. Una vida más larga con la misma cantidad hace el efecto más ralo, no más denso."
+          }
+        },
+        {
+          "question": {
+            "en": "An explosion should leave no node behind. Which setup does that?",
+            "es": "Una explosión no debe dejar ningún nodo. ¿Qué configuración lo logra?"
+          },
+          "options": {
+            "en": [
+              "one_shot on, explosiveness 1, and `finished` connected to `queue_free`",
+              "one_shot off and `finished` connected to `queue_free`",
+              "lifetime 0",
+              "emitting off in `_ready()`"
+            ],
+            "es": [
+              "one_shot activado, explosiveness 1 y `finished` conectada a `queue_free`",
+              "one_shot desactivado y `finished` conectada a `queue_free`",
+              "lifetime 0",
+              "emitting desactivado en `_ready()`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`finished` is emitted only by one-shot systems, after the last particle is gone. A looping system never finishes, so the node would stay.",
+            "es": "`finished` solo la emiten los sistemas one-shot, cuando desaparece la última partícula. Un sistema en bucle nunca termina, así que el nodo se quedaría."
+          }
+        },
+        {
+          "question": {
+            "en": "A minimap SubViewport of 1280 x 720 updates every frame and is shown at 128 x 72. Which change saves the most without a visible loss?",
+            "es": "Un SubViewport de minimapa de 1280 x 720 se actualiza en cada cuadro y se muestra a 128 x 72. ¿Qué cambio ahorra más sin una pérdida visible?"
+          },
+          "options": {
+            "en": [
+              "Make its background transparent",
+              "Hide the HUD",
+              "Render it at 128 x 72, which is 1% of the pixels",
+              "Use a second minimap for enemies"
+            ],
+            "es": [
+              "Hacer transparente su fondo",
+              "Ocultar el HUD",
+              "Dibujarlo a 128 x 72, que es el 1% de los pixeles",
+              "Usar un segundo minimapa para los enemigos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A tenth of the width and a tenth of the height is a hundredth of the work. Updating ten times per second instead of sixty saves another factor of six.",
+            "es": "Una décima parte del ancho y una décima del alto es una centésima del trabajo. Actualizar diez veces por segundo en lugar de sesenta ahorra otro factor de seis."
+          }
+        },
+        {
+          "question": {
+            "en": "Two heat-haze sprites overlap, and where they do, only one of them has an effect. What is going on?",
+            "es": "Dos sprites con efecto de calor se superponen y, donde lo hacen, solo uno tiene efecto. ¿Qué ocurre?"
+          },
+          "options": {
+            "en": [
+              "The second one needs a higher z_index",
+              "Both read the same screen copy, made before the first was drawn; put a BackBufferCopy between them",
+              "Screen textures can be used only once per project",
+              "The filter mode must be nearest"
+            ],
+            "es": [
+              "El segundo necesita un z_index mayor",
+              "Ambos leen la misma copia de la pantalla, hecha antes de dibujar el primero; pon un BackBufferCopy entre ellos",
+              "Las texturas de pantalla solo pueden usarse una vez por proyecto",
+              "El modo de filtro debe ser nearest"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In 2D Godot copies the screen automatically only for the first node that needs it. Each BackBufferCopy makes a fresh copy, at a cost, so add them only where effects overlap.",
+            "es": "En 2D Godot copia la pantalla automáticamente solo para el primer nodo que la necesita. Cada BackBufferCopy hace una copia nueva, con un costo, así que agrégalos solo donde los efectos se superponen."
+          }
+        },
+        {
+          "question": {
+            "en": "A sound plays at -6 dB on bus Steps (-4 dB), which sends to SFX (-2 dB), which sends to Master (0 dB). At what level does it reach the speakers?",
+            "es": "Un sonido suena a -6 dB en el bus Steps (-4 dB), que envía a SFX (-2 dB), que envía a Master (0 dB). ¿Con qué nivel llega a las bocinas?"
+          },
+          "options": {
+            "en": [
+              "-48 dB",
+              "-6 dB",
+              "-4 dB",
+              "-12 dB, a quarter of the amplitude"
+            ],
+            "es": [
+              "-48 dB",
+              "-6 dB",
+              "-4 dB",
+              "-12 dB, un cuarto de la amplitud"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Decibels add up: -6 - 4 - 2 + 0 = -12. Every 6 dB halves the amplitude, so -12 dB is about 0.25.",
+            "es": "Los decibeles se suman: -6 - 4 - 2 + 0 = -12. Cada 6 dB reducen la amplitud a la mitad, así que -12 dB es cerca de 0.25."
+          }
+        }
+      ]
+    },
+    "godot-architecture": {
+      "minutes": 160,
+      "prerequisites": [
+        "godot-shaders",
+        "gd-architecture"
+      ],
+      "whyItMatters": {
+        "en": "Most hobby games do not die because of a hard bug. They die in month four, when every change breaks two other things, the level designer waits for the programmer to add a number, and nobody dares to touch the save system. The cure is not a big framework but a few habits that Godot supports directly: data in resources, scenes that work alone, one place that wires them together, tools inside the editor for the work you repeat, and tests that run without a window. This module practises each habit on something small and then uses all of them in a complete original game, so that you finish the course with a structure you can copy for your own project.",
+        "es": "La mayoría de los juegos de aficionados no mueren por un error difícil. Mueren en el cuarto mes, cuando cada cambio rompe otras dos cosas, el diseñador de niveles espera a que el programador agregue un número y nadie se atreve a tocar el sistema de guardado. La cura no es un gran framework sino unos pocos hábitos que Godot apoya directamente: datos en recursos, escenas que funcionan solas, un único lugar que las conecta, herramientas dentro del editor para el trabajo repetido y pruebas que corren sin ventana. Este módulo practica cada hábito con algo pequeño y luego los usa todos en un juego original completo, para que termines el curso con una estructura que puedas copiar en tu propio proyecto."
+      },
+      "objectives": {
+        "en": [
+          "Model game content as custom resources, and predict when changing one affects others.",
+          "Decide between autoload, export, signal and group, and keep every scene runnable on its own.",
+          "Write `@tool` scripts with configuration warnings, and an EditorPlugin that supports undo and cleans up.",
+          "Save and restore a world of objects by id, across chunks and across crashes.",
+          "Run tests from the command line, read frame-time percentiles, and load scenes without freezing."
+        ],
+        "es": [
+          "Modelar el contenido del juego como recursos personalizados y predecir cuándo cambiar uno afecta a otros.",
+          "Decidir entre autoload, export, señal y grupo, y mantener cada escena ejecutable por sí sola.",
+          "Escribir scripts `@tool` con advertencias de configuración y un EditorPlugin que admite deshacer y limpia al salir.",
+          "Guardar y restaurar un mundo de objetos por id, entre zonas y a pesar de fallos.",
+          "Ejecutar pruebas desde la línea de comandos, leer percentiles de tiempo de cuadro y cargar escenas sin congelar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Signals, autoloads, saving and exporting (the first four modules of this course)",
+          "Event buses, serialization and data-driven design in general (Game Architecture)"
+        ],
+        "es": [
+          "Señales, autoloads, guardado y exportación (los primeros cuatro módulos de este curso)",
+          "Buses de eventos, serialización y diseño guiado por datos en general (Arquitectura de videojuegos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Nodes hold state, resources hold data. A loaded resource is shared, so copy it before you change it for one object.",
+          "Call down, signal up, and let one parent scene do the wiring. An autoload is for what is truly global.",
+          "Editor code edits your files: guard it with `Engine.is_editor_hint()`, set `owner`, and register undo steps.",
+          "Save by stable id and only what differs from the scene file; write to a temporary file and rename it.",
+          "Rules without nodes can be tested in milliseconds; judge performance by the slow frames, not by the average."
+        ],
+        "es": [
+          "Los nodos guardan estado y los recursos guardan datos. Un recurso cargado se comparte, así que cópialo antes de cambiarlo para un solo objeto.",
+          "Llama hacia abajo, emite señales hacia arriba y deja que una escena padre haga las conexiones. Un autoload es para lo verdaderamente global.",
+          "El código del editor modifica tus archivos: protégelo con `Engine.is_editor_hint()`, asigna `owner` y registra pasos de deshacer.",
+          "Guarda por id estable y solo lo que difiere del archivo de escena; escribe en un archivo temporal y renómbralo.",
+          "Las reglas sin nodos se prueban en milisegundos; juzga el rendimiento por los cuadros lentos, no por el promedio."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Lowering `data.health` on a shared resource: every enemy of that kind is hurt, and from a tool script the change can even end up in the file.",
+          "Turning every manager into an autoload until no scene can be started with F6 any more.",
+          "Adding nodes from a tool script without setting `owner`: they are visible now and gone after reopening the scene.",
+          "Loading a `.tres` file that came from another player: resource files can contain scripts, so use JSON or plain variants for anything shared."
+        ],
+        "es": [
+          "Bajar `data.health` en un recurso compartido: todos los enemigos de ese tipo salen heridos, y desde un script de herramienta el cambio incluso puede acabar en el archivo.",
+          "Convertir cada gestor en un autoload hasta que ya no se puede iniciar ninguna escena con F6.",
+          "Agregar nodos desde un script de herramienta sin asignar `owner`: se ven ahora y desaparecen al reabrir la escena.",
+          "Cargar un archivo `.tres` que viene de otro jugador: los archivos de recursos pueden contener scripts, así que usa JSON o variantes simples para todo lo que se comparte."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Tidewright, add a third kind of lily to DATA and one plot for it, and check with the tests that it can ripen within two tides.",
+          "On paper: draw the scene tree of a game you want to make. Mark each connection as a call down, a signal up, an export or an autoload, and justify every autoload in one sentence.",
+          "Core: write a `Persistent` component for a small level with a chest, a door and three coins. Quit in the middle, start again and check that everything is as you left it.",
+          "Core: move the rules of one of your games into a script without nodes, write five checks in `run_tests.gd`, and run them with `godot --headless --script`.",
+          "Stretch: build Tidewright in Godot from the scene tree on the page: placeholder shapes first, then real input for the keeper, then the water shader and the sounds of the last module. Export it for the web."
+        ],
+        "es": [
+          "Calentamiento: en Tidewright, agrega un tercer tipo de lirio a DATA y una parcela para él, y comprueba con las pruebas que puede madurar en dos mareas.",
+          "En papel: dibuja el árbol de escenas de un juego que quieras hacer. Marca cada conexión como llamada hacia abajo, señal hacia arriba, export o autoload, y justifica cada autoload en una frase.",
+          "Núcleo: escribe un componente `Persistent` para un nivel pequeño con un cofre, una puerta y tres monedas. Sal a la mitad, vuelve a empezar y comprueba que todo está como lo dejaste.",
+          "Núcleo: mueve las reglas de uno de tus juegos a un script sin nodos, escribe cinco comprobaciones en `run_tests.gd` y ejecútalas con `godot --headless --script`.",
+          "Desafío: construye Tidewright en Godot a partir del árbol de escenas de la página: primero con formas provisionales, luego con entrada real para la guardiana y después con el shader de agua y los sonidos del módulo anterior. Expórtalo para la web."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two enemies use `slug.tres`. One script runs `data = data.duplicate()` and then `data.loot.gold = 99`, where `loot` is another resource, a LootTable. What does the other enemy drop?",
+          "When is an autoload the right choice, and what is the test for it?",
+          "Why is the node path a bad id for a saved object?",
+          "Average frame time is 12 ms, the 99th percentile is 48 ms. Is the game smooth, and where do you look first?"
+        ],
+        "es": [
+          "Dos enemigos usan `slug.tres`. Un script ejecuta `data = data.duplicate()` y luego `data.loot.gold = 99`, donde `loot` es otro recurso, un LootTable. ¿Qué suelta el otro enemigo?",
+          "¿Cuándo es un autoload la elección correcta y cuál es la prueba para saberlo?",
+          "¿Por qué la ruta del nodo es un mal id para un objeto guardado?",
+          "El tiempo promedio de cuadro es 12 ms y el percentil 99 es 48 ms. ¿El juego va fluido y dónde miras primero?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Custom Resources and Data-Driven Design",
+            "es": "Recursos personalizados y diseño guiado por datos"
+          },
+          "definition": {
+            "en": "A script that extends Resource and exports variables becomes a file type of your own, edited in the Inspector and saved as `.tres`. Plants, weapons or waves are then data that designers add without code. Loaded resources are cached and shared by everybody who uses the same path.",
+            "es": "Un script que extiende Resource y exporta variables se convierte en un tipo de archivo propio, que se edita en el Inspector y se guarda como `.tres`. Las plantas, armas u oleadas son entonces datos que los diseñadores agregan sin código. Los recursos cargados se guardan en caché y los comparten todos los que usan la misma ruta."
+          }
+        },
+        {
+          "term": {
+            "en": "Autoloads and Dependency Patterns",
+            "es": "Autoloads y patrones de dependencia"
+          },
+          "definition": {
+            "en": "Ways for scenes to reach each other. A parent calls its children, children emit signals, a node receives what it needs through exports, and an autoload offers something to the whole game. The parent that creates and connects the parts is the composition root; the fewer arrows between parts, the easier they are to change and test.",
+            "es": "Formas en que las escenas se comunican. Un padre llama a sus hijos, los hijos emiten señales, un nodo recibe lo que necesita por exports, y un autoload ofrece algo a todo el juego. El padre que crea y conecta las partes es la raíz de composición; cuantas menos flechas haya entre las partes, más fácil es cambiarlas y probarlas."
+          }
+        },
+        {
+          "term": {
+            "en": "Tool Scripts and Editor Plugins",
+            "es": "Scripts de herramienta y plugins del editor"
+          },
+          "definition": {
+            "en": "A script marked `@tool` also runs inside the editor, for previews, validation and automatic setup. An EditorPlugin is a tool script in `addons/` that adds menus, docks or inspectors while it is enabled and removes them when it is disabled. Both change real files, so owner, undo and the editor check matter.",
+            "es": "Un script marcado con `@tool` también corre dentro del editor, para vistas previas, validación y configuración automática. Un EditorPlugin es un script de herramienta en `addons/` que agrega menús, paneles o inspectores mientras está activado y los quita al desactivarse. Ambos cambian archivos reales, así que importan owner, deshacer y la comprobación del editor."
+          }
+        },
+        {
+          "term": {
+            "en": "Persistent World State",
+            "es": "Estado persistente del mundo"
+          },
+          "definition": {
+            "en": "The saved difference between the scene files and what the player has done to them. Every object that can change has a stable id; its state is stored when it leaves the tree or when the game is saved, and applied again when it returns. Objects created during play are stored with their scene path.",
+            "es": "La diferencia guardada entre los archivos de escena y lo que el jugador les hizo. Cada objeto que puede cambiar tiene un id estable; su estado se guarda cuando sale del árbol o cuando se guarda la partida, y se vuelve a aplicar cuando regresa. Los objetos creados durante el juego se guardan con la ruta de su escena."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing, Profiling and Release Builds",
+            "es": "Pruebas, perfilado y versiones de lanzamiento"
+          },
+          "definition": {
+            "en": "The routine that turns a project into a product. Rules are checked by scripts that run without a window and report through an exit code; the Profiler and monitors show which frames are slow and why; background loading hides waiting times; and export presets with feature tags produce the demo, web and desktop builds from one project.",
+            "es": "La rutina que convierte un proyecto en un producto. Las reglas se comprueban con scripts que corren sin ventana y avisan con un código de salida; el Profiler y los monitores muestran qué cuadros son lentos y por qué; la carga en segundo plano oculta las esperas; y los presets de exportación con etiquetas producen la demo, la web y el escritorio desde un solo proyecto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Composition Root",
+            "es": "Raíz de composición"
+          },
+          "definition": {
+            "en": "The one place in a program that knows all the parts and connects them, so that the parts do not need to know each other. In a Godot game it is usually the script of the main scene: it connects signals, fills exported references and starts the first level.",
+            "es": "El único lugar de un programa que conoce todas las partes y las conecta, para que las partes no necesiten conocerse entre sí. En un juego de Godot suele ser el script de la escena principal: conecta señales, llena referencias exportadas e inicia el primer nivel."
+          }
+        },
+        {
+          "term": {
+            "en": "Feature Tag",
+            "es": "Etiqueta de característica"
+          },
+          "definition": {
+            "en": "A name such as `web`, `debug`, `windows` or your own `demo` that describes a Godot build. Scripts test it with `OS.has_feature()`, project settings can have a different value for a tag, and custom tags are added in the export preset.",
+            "es": "Un nombre como `web`, `debug`, `windows` o tu propio `demo` que describe una versión exportada de Godot. Los scripts la consultan con `OS.has_feature()`, los ajustes del proyecto pueden tener un valor distinto para una etiqueta, y las etiquetas propias se agregan en el preset de exportación."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Resources",
+            "es": "Documentación de Godot: recursos"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Scene organization",
+            "es": "Documentación de Godot: organización de escenas"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Making plugins",
+            "es": "Documentación de Godot: crear plugins"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/plugins/editor/making_plugins.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Command line tutorial",
+            "es": "Documentación de Godot: tutorial de la línea de comandos"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Five slugs export the same `slug.tres`. Slug 1 runs `data.max_health = 50` in its `_ready()`. The file says 20. What do the others see?",
+            "es": "Cinco babosas exportan el mismo `slug.tres`. La babosa 1 ejecuta `data.max_health = 50` en su `_ready()`. El archivo dice 20. ¿Qué ven las demás?"
+          },
+          "options": {
+            "en": [
+              "20, because each node loads its own copy",
+              "50, because they all hold the same object",
+              "An error, because resources are read-only",
+              "20 until the scene is reloaded"
+            ],
+            "es": [
+              "20, porque cada nodo carga su propia copia",
+              "50, porque todas tienen el mismo objeto",
+              "Un error, porque los recursos son de solo lectura",
+              "20 hasta que se recargue la escena"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A path is loaded once and cached, and every reference points to that object. Keep changing values in the node, or duplicate the resource first.",
+            "es": "Una ruta se carga una vez y queda en caché, y todas las referencias apuntan a ese objeto. Guarda en el nodo los valores que cambian, o duplica antes el recurso."
+          }
+        },
+        {
+          "question": {
+            "en": "Which value belongs in the node and not in the PlantData resource?",
+            "es": "¿Qué valor pertenece al nodo y no al recurso PlantData?"
+          },
+          "options": {
+            "en": [
+              "The price of a ripe plant",
+              "The texture of each stage",
+              "The number of stages",
+              "The current stage of this plant"
+            ],
+            "es": [
+              "El precio de una planta madura",
+              "La textura de cada etapa",
+              "El número de etapas",
+              "La etapa actual de esta planta"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The first three are the same for every plant of the kind. The current stage is state: it differs per plant and changes while playing.",
+            "es": "Las tres primeras son iguales para todas las plantas del mismo tipo. La etapa actual es estado: difiere en cada planta y cambia durante el juego."
+          }
+        },
+        {
+          "question": {
+            "en": "The HUD must show the player's health. Which design lets you run both scenes alone with F6?",
+            "es": "El HUD debe mostrar la salud del jugador. ¿Qué diseño te permite ejecutar ambas escenas solas con F6?"
+          },
+          "options": {
+            "en": [
+              "The player emits health_changed; the level connects it to a HUD method",
+              "The HUD calls get_node(\"../Player\") every frame",
+              "The player writes to get_node(\"/root/Main/HUD/Label\")",
+              "Both become autoloads"
+            ],
+            "es": [
+              "El jugador emite health_changed; el nivel la conecta con un método del HUD",
+              "El HUD llama a get_node(\"../Player\") en cada cuadro",
+              "El jugador escribe en get_node(\"/root/Main/HUD/Label\")",
+              "Ambos se vuelven autoloads"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Neither scene knows the other; only the parent that owns both does. Fixed paths break as soon as one scene runs alone or moves in the tree.",
+            "es": "Ninguna escena conoce a la otra; solo el padre que contiene a ambas. Las rutas fijas se rompen en cuanto una escena corre sola o cambia de lugar en el árbol."
+          }
+        },
+        {
+          "question": {
+            "en": "Autoload A is listed above autoload B and uses B in its `_ready()`. What is true?",
+            "es": "El autoload A está arriba del autoload B en la lista y usa B en su `_ready()`. ¿Qué es cierto?"
+          },
+          "options": {
+            "en": [
+              "The project does not start",
+              "Godot sorts the list by dependency",
+              "B has not run its own `_ready()` yet, so its state may be empty; change the order or wait",
+              "B runs first because it is needed"
+            ],
+            "es": [
+              "El proyecto no arranca",
+              "Godot ordena la lista por dependencias",
+              "B todavía no ejecuta su propio `_ready()`, así que su estado puede estar vacío; cambia el orden o espera",
+              "B corre primero porque se necesita"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Autoloads become ready in list order, and all of them before the main scene. The order in Project Settings is therefore part of your design.",
+            "es": "Los autoloads quedan listos en el orden de la lista, y todos antes de la escena principal. Por eso el orden en Project Settings es parte de tu diseño."
+          }
+        },
+        {
+          "question": {
+            "en": "A plugin adds five Marker2D nodes. They appear in the 2D view, but after reopening the scene they are gone. What was forgotten?",
+            "es": "Un plugin agrega cinco nodos Marker2D. Aparecen en la vista 2D, pero al reabrir la escena ya no están. ¿Qué se olvidó?"
+          },
+          "options": {
+            "en": [
+              "queue_redraw()",
+              "Setting `owner` to the root of the edited scene",
+              "update_configuration_warnings()",
+              "A class_name"
+            ],
+            "es": [
+              "queue_redraw()",
+              "Asignar `owner` a la raíz de la escena editada",
+              "update_configuration_warnings()",
+              "Un class_name"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Saving a scene packs the root and the nodes it owns. A child without an owner is treated as temporary.",
+            "es": "Guardar una escena empaqueta la raíz y los nodos que le pertenecen. Un hijo sin owner se trata como temporal."
+          }
+        },
+        {
+          "question": {
+            "en": "A `@tool` enemy moves in `_process()`. The next morning every enemy in the level file stands somewhere else. What happened?",
+            "es": "Un enemigo `@tool` se mueve en `_process()`. A la mañana siguiente, cada enemigo del archivo del nivel está en otro lugar. ¿Qué pasó?"
+          },
+          "options": {
+            "en": [
+              "Version control merged the scene badly",
+              "The physics engine is not deterministic",
+              "Godot stores the last position played",
+              "The script also moved them in the editor, and the scene was saved like that"
+            ],
+            "es": [
+              "El control de versiones combinó mal la escena",
+              "El motor de física no es determinista",
+              "Godot guarda la última posición jugada",
+              "El script también los movió en el editor, y la escena se guardó así"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Tool code edits the open scene for real. Start with `if Engine.is_editor_hint(): return` in every callback that is meant for the game only.",
+            "es": "El código de herramienta modifica de verdad la escena abierta. Empieza con `if Engine.is_editor_hint(): return` en cada callback que solo es para el juego."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the save code write `world.save.tmp` first and then rename it?",
+            "es": "¿Por qué el código de guardado escribe primero `world.save.tmp` y luego lo renombra?"
+          },
+          "options": {
+            "en": [
+              "If the game dies while writing, the old complete save is still there",
+              "Renaming compresses the file",
+              "Godot cannot overwrite files in user://",
+              "It hides the save from cheaters"
+            ],
+            "es": [
+              "Si el juego muere mientras escribe, el guardado anterior completo sigue ahí",
+              "Renombrar comprime el archivo",
+              "Godot no puede sobrescribir archivos en user://",
+              "Esconde el guardado de los tramposos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Opening the real file for writing empties it at once. With a temporary file the only step that touches the good save is a short rename.",
+            "es": "Abrir el archivo real para escribir lo vacía de inmediato. Con un archivo temporal, el único paso que toca el guardado bueno es un renombrado breve."
+          }
+        },
+        {
+          "question": {
+            "en": "Your CI runs `godot --headless --script res://tests/run_tests.gd`. How does it learn that a test failed?",
+            "es": "Tu CI ejecuta `godot --headless --script res://tests/run_tests.gd`. ¿Cómo se entera de que falló una prueba?"
+          },
+          "options": {
+            "en": [
+              "It reads the pixels of the window",
+              "Godot opens the Debugger",
+              "The script calls `quit(1)`, so the process ends with a non-zero exit code",
+              "print() makes the build red"
+            ],
+            "es": [
+              "Lee los pixeles de la ventana",
+              "Godot abre el Debugger",
+              "El script llama a `quit(1)`, así que el proceso termina con un código de salida distinto de cero",
+              "print() pone la compilación en rojo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Command-line tools agree on one convention: 0 is success, everything else is failure. Text is for people; the exit code is for the machine.",
+            "es": "Las herramientas de línea de comandos comparten una convención: 0 es éxito y todo lo demás es fallo. El texto es para las personas; el código de salida, para la máquina."
+          }
+        },
+        {
+          "question": {
+            "en": "Entering a level with `change_scene_to_file()` freezes the game for 0.9 s. What is the engine's answer?",
+            "es": "Entrar a un nivel con `change_scene_to_file()` congela el juego 0.9 s. ¿Cuál es la respuesta del motor?"
+          },
+          "options": {
+            "en": [
+              "Raise physics_ticks_per_second",
+              "Request the scene with `ResourceLoader.load_threaded_request()`, show progress, then `change_scene_to_packed()`",
+              "Call it from `_physics_process()`",
+              "Use a smaller window"
+            ],
+            "es": [
+              "Subir physics_ticks_per_second",
+              "Pedir la escena con `ResourceLoader.load_threaded_request()`, mostrar el progreso y luego `change_scene_to_packed()`",
+              "Llamarlo desde `_physics_process()`",
+              "Usar una ventana más pequeña"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The work is the same, but it happens on another thread while the main thread keeps drawing. Check `load_threaded_get_status()` each frame and also handle a failed load.",
+            "es": "El trabajo es el mismo, pero ocurre en otro hilo mientras el principal sigue dibujando. Consulta `load_threaded_get_status()` en cada cuadro y maneja también una carga fallida."
           }
         }
       ]

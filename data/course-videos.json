@@ -16896,6 +16896,142 @@
     }
    }
   },
+  "godot-animation": {
+   "topics": {
+    "Animation Tracks and Cross-Fades": {
+     "id": "GMyw3eHDw7s",
+     "type": "video",
+     "title": "A Guide to the ANIMATION PLAYER in Godot 4.4+",
+     "channel": "DevWorm"
+    },
+    "AnimationTree State Machines": {
+     "id": "-pAj2Cje9PY",
+     "type": "video",
+     "title": "How to Use AnimationTree in Godot  (Beginner Friendly State Machine Guide)",
+     "channel": "MrWonderHow"
+    },
+    "Blend Spaces and One-Shots": {
+     "id": "WrMORzl3g1U",
+     "type": "video",
+     "title": "Animation Tree State Machine Setup w/ Conditions & BlendSpace2D - Godot 4 Resource Gatherer Tutorial",
+     "channel": "Chris' Tutorials"
+    },
+    "Tween Sequences and Awaited Signals": {
+     "id": "3vLENcJWafU",
+     "type": "video",
+     "title": "Everything You need to Know about Tweens in Godot 4.5 | Step by Step Guide",
+     "channel": "KiriSoft Games"
+    },
+    "Skeletal Animation and IK": {
+     "id": "GQLL7laFqQY",
+     "type": "video",
+     "title": "Godot 4 Tutorials: Inverse Kinematics in 2D | Part 1 - The Rig",
+     "channel": "JDDoesDev"
+    }
+   }
+  },
+  "godot-worlds": {
+   "topics": {
+    "Terrain Sets and Tile Data": {
+     "id": "M1ri3Zli2g0",
+     "type": "video",
+     "title": "Using Godot 4's TileMaps and Custom Data Layers - Godot Fundamentals",
+     "channel": "Game Dev Artisan"
+    },
+    "Navigation Regions, Links and Avoidance": {
+     "id": "7ZAF_fn3VOc",
+     "type": "video",
+     "title": "2D TileMapLayer Navigation + Avoiding Obstacles || Godot 4.3 Tutorial",
+     "channel": "Coding Quests"
+    },
+    "Node3D, Cameras and Lights": {
+     "id": "ke5KpqcoiIU",
+     "type": "video",
+     "title": "How to make 3D Games in Godot",
+     "channel": "Brackeys"
+    },
+    "CSG, GridMap and MultiMesh": {
+     "id": "gIK02BgCCBI",
+     "type": "video",
+     "title": "Level Prototyping To Finalization - Godot 4 Workflow Tutorial",
+     "channel": "Four Games"
+    },
+    "Physics Layers, Areas and Space Queries": {
+     "id": "VqyxnKuAUH8",
+     "type": "video",
+     "title": "How to use Raycast2D in Godot!",
+     "channel": "Queble"
+    }
+   }
+  },
+  "godot-shaders": {
+   "topics": {
+    "Canvas Item Shaders": {
+     "id": "JM09avtMlmE",
+     "type": "video",
+     "title": "Godot Shaders : An Introduction",
+     "channel": "Code It All"
+    },
+    "Vertex, Light and Spatial Shaders": {
+     "id": "edITKOiqpHE",
+     "type": "video",
+     "title": "Godot Spatial Shaders - A Gentle Introduction",
+     "channel": "Age of Asparagus"
+    },
+    "GPU and CPU Particles": {
+     "id": "yWIH7hHfWyU",
+     "type": "video",
+     "title": "Everything to Know About PARTICLES in Godot 4",
+     "channel": "DevWorm"
+    },
+    "SubViewports and Screen Textures": {
+     "id": "x6dOxJa3zXY",
+     "type": "video",
+     "title": "Godot full screen shader tutorial",
+     "channel": "Bramwell"
+    },
+    "Audio Buses and Effects": {
+     "id": "jJIJ_Q-d7Ks",
+     "type": "video",
+     "title": "How to Use Audio Buses in Godot - Godot 4 Tutorial",
+     "channel": "Omogonix"
+    }
+   }
+  },
+  "godot-architecture": {
+   "topics": {
+    "Custom Resources and Data-Driven Design": {
+     "id": "zbAKzM-Odb4",
+     "type": "video",
+     "title": "Custom Resource are a MUST KNOW in Godot | Complete Tutorial",
+     "channel": "DevWorm"
+    },
+    "Autoloads and Dependency Patterns": {
+     "id": "jQvcTiVwUgw",
+     "type": "video",
+     "title": "Declutter Your Godot 4 Project: Singletons/Autoloads All Over The Place...",
+     "channel": "GDQuest"
+    },
+    "Tool Scripts and Editor Plugins": {
+     "id": "VyTys5oCdN8",
+     "type": "video",
+     "title": "How to Build Godot Editor Tools Like a Pro",
+     "channel": "Firebelley Games"
+    },
+    "Persistent World State": {
+     "id": "TGdQ57qCCF0",
+     "type": "video",
+     "title": "How to Easily Save Games with Resources in Godot (demo and guide)",
+     "channel": "GDQuest"
+    },
+    "Testing, Profiling and Release Builds": {
+     "id": "ImqhHLlPfZg",
+     "type": "video",
+     "title": "Unit Testing Games - TDD/Godot/GUT – Butch Wesley – GodotCon 2025",
+     "channel": "Godot Engine"
+    }
+   }
+  },
   "gai-decisions": {
    "topics": {
     "What Game AI Is": {

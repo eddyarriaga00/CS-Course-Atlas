@@ -648,9 +648,9 @@ const ROUTE_PAGES = [
         route: '/game-engines',
         filename: 'game-engines.html',
         title: 'Building Games with Godot | CS Course Atlas',
-        description: 'Learn to make 2D games in Godot 4 with real GDScript 2.0 and scene trees beside live JavaScript models of each engine idea: the editor and project structure, nodes, scenes and instancing, the scene tree and node lifecycle, @export and @onready, signals, groups and autoloads, AnimatedSprite2D and AnimationPlayer, CharacterBody2D and move_and_slide, collision layers and masks, Area2D, TileMapLayer, Camera2D, state machines, Control anchors and containers, scene transitions, saving with FileAccess and JSON, tweens, audio and particles, NavigationAgent2D, RigidBody2D, input maps and gamepads, profiling and exporting to the Web and itch.io.',
+        description: 'Learn to make games in Godot 4 with real GDScript 2.0 and scene trees beside live JavaScript models of each engine idea: the editor and project structure, nodes, scenes and instancing, the scene tree and node lifecycle, @export and @onready, signals, groups and autoloads, AnimatedSprite2D and AnimationPlayer, CharacterBody2D and move_and_slide, collision layers and masks, Area2D, TileMapLayer, Camera2D, state machines, Control anchors and containers, scene transitions, saving with FileAccess and JSON, tweens, audio and particles, NavigationAgent2D, RigidBody2D, input maps and gamepads, profiling and exporting to the Web and itch.io, then AnimationTree, blend spaces, tweens and inverse kinematics, terrains and custom tile data, navigation links and avoidance, Node3D, CSG and GridMap, shaders, particles, SubViewports, audio buses, custom resources, tool scripts and plugins, world saves, headless tests and an original capstone game.',
         heading: 'Building Games with Godot',
-        lead: 'Make 2D games in Godot 4: nodes, scenes and signals, a complete 2D level, the systems around it, and polish and shipping.',
+        lead: 'Make games in Godot 4: nodes, scenes and signals, a complete 2D level, the systems around it and shipping, then animation trees, 3D worlds, shaders, editor tools and a capstone game.',
         moduleCategory: 'game-engines'
     },
     {

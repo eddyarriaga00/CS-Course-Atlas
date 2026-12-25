@@ -8294,6 +8294,243 @@
      }
     }
    ]
+  },
+  {
+   "id": "ge-mini-engine",
+   "track": "game-engines",
+   "icon": "⚙️",
+   "level": "intermediate",
+   "minutes": 90,
+   "title": {
+    "en": "Build a tiny Godot-style engine",
+    "es": "Construye un motor diminuto al estilo de Godot"
+   },
+   "blurb": {
+    "en": "Write the heart of a scene-based engine in six steps: nodes and paths, get_node, ready order and signals, the frame with queue_free, scene instancing with overrides, and a small original game, Spark Keeper, that runs on it.",
+    "es": "Escribe el corazón de un motor basado en escenas en seis pasos: nodos y rutas, get_node, orden de ready y señales, el cuadro con queue_free, instanciar escenas con cambios y un pequeño juego original, Guardián de chispas, que corre sobre él."
+   },
+   "steps": [
+    {
+     "id": "nodes",
+     "lang": "js",
+     "title": {
+      "en": "Nodes and paths",
+      "es": "Nodos y rutas"
+     },
+     "prompt": {
+      "en": "Build a tiny engine in the style of Godot. A node is `{ name, script, parent, children, freed }`. `makeNode(name, script)` and the signature of `addChild(parent, child)` are given: make `addChild` set `child.parent`, append the child and return it. Then write `pathOf(node)`, which returns a path such as `\"/Main/Player/Sprite\"`.",
+      "es": "Construye un motor diminuto al estilo de Godot. Un nodo es `{ name, script, parent, children, freed }`. Ya tienes `makeNode(name, script)` y la firma de `addChild(parent, child)`: haz que `addChild` asigne `child.parent`, agregue el hijo y lo devuelva. Luego escribe `pathOf(node)`, que devuelve una ruta como `\"/Main/Player/Sprite\"`."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  // link both ways, then return the child\n  return child;\n}\nfunction pathOf(node) {\n  return '/' + node.name;\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n",
+     "tests": [
+      [
+       "pathOf(addChild(makeNode(\"Main\"), makeNode(\"Player\")))",
+       "\"/Main/Player\""
+      ],
+      [
+       "(() => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")); addChild(p, makeNode(\"Sprite\")); addChild(m, makeNode(\"HUD\")); return [m.children.map((c) => c.name), pathOf(p.children[0])]; })()",
+       "[[\"Player\",\"HUD\"],\"/Main/Player/Sprite\"]"
+      ],
+      [
+       "pathOf(makeNode(\"Main\"))",
+       "\"/Main\""
+      ]
+     ],
+     "hint": {
+      "en": "`pathOf` is recursive: the path of the parent (or an empty string) plus `\"/\" + node.name`.",
+      "es": "`pathOf` es recursiva: la ruta del padre (o una cadena vacía) más `\"/\" + node.name`."
+     }
+    },
+    {
+     "id": "get-node",
+     "lang": "js",
+     "title": {
+      "en": "get_node with relative paths",
+      "es": "get_node con rutas relativas"
+     },
+     "prompt": {
+      "en": "Add `getNode(node, path)`. A relative path such as `\"Sprite\"`, `\"../HUD\"` or `\"../HUD/Score\"` starts at `node`; a path that starts with `/`, such as `\"/Main/HUD\"`, starts at the root of the tree and its first part must be the name of the root. Return the node, or `null` when any part does not exist.",
+      "es": "Agrega `getNode(node, path)`. Una ruta relativa como `\"Sprite\"`, `\"../HUD\"` o `\"../HUD/Score\"` empieza en `node`; una ruta que empieza con `/`, como `\"/Main/HUD\"`, empieza en la raíz del árbol y su primera parte debe ser el nombre de la raíz. Devuelve el nodo, o `null` cuando alguna parte no exista."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  return node.children.find((c) => c.name === path) || null;\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n",
+     "tests": [
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return pathOf(getNode(T(), \"Sprite\")); })()",
+       "\"/Main/Player/Sprite\""
+      ],
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return pathOf(getNode(T(), \"../HUD/Score\")); })()",
+       "\"/Main/HUD/Score\""
+      ],
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return pathOf(getNode(T(), \"/Main/HUD\")); })()",
+       "\"/Main/HUD\""
+      ],
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return getNode(T(), \"../Shop\"); })()",
+       "null"
+      ],
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return getNode(T(), \"../../..\"); })()",
+       "null"
+      ],
+      [
+       "(() => { const T = () => { const m = makeNode(\"Main\"), p = addChild(m, makeNode(\"Player\")), h = addChild(m, makeNode(\"HUD\")); addChild(p, makeNode(\"Sprite\")); addChild(h, makeNode(\"Score\")); return p; }; return getNode(T(), \"/Player\"); })()",
+       "null"
+      ]
+     ],
+     "hint": {
+      "en": "Split the path at `/`, walk part by part, and let `..` mean `n.parent`. For an absolute path climb to the root first.",
+      "es": "Separa la ruta por `/`, avanza parte por parte y haz que `..` signifique `n.parent`. Para una ruta absoluta sube primero hasta la raíz."
+     }
+    },
+    {
+     "id": "signals",
+     "lang": "js",
+     "title": {
+      "en": "Ready order and signals",
+      "es": "Orden de ready y señales"
+     },
+     "prompt": {
+      "en": "Scripts are objects such as `{ ready(node) { ... } }`. Write `enterTree(node)`, which calls `script.ready(node)` for all children first and then for the node itself, as Godot does. Then write `connect(node, signal, handler)` and `emit(node, signal, ...args)`: handlers run at once, in the order they were connected, and a signal nobody listens to does nothing.",
+      "es": "Los scripts son objetos como `{ ready(node) { ... } }`. Escribe `enterTree(node)`, que llama a `script.ready(node)` primero en todos los hijos y luego en el propio nodo, como hace Godot. Después escribe `connect(node, signal, handler)` y `emit(node, signal, ...args)`: los manejadores corren de inmediato, en el orden en que se conectaron, y una señal que nadie escucha no hace nada."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  // keep a list of handlers per signal name in node.signals\n}\nfunction emit(node, signal, ...args) {\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n",
+     "tests": [
+      [
+       "(() => { const log = [], s = { ready: (n) => log.push(n.name) }; const m = makeNode(\"Main\", s), p = addChild(m, makeNode(\"Player\", s)); addChild(p, makeNode(\"Sprite\", s)); addChild(m, makeNode(\"HUD\", s)); enterTree(m); return log; })()",
+       "[\"Sprite\",\"Player\",\"HUD\",\"Main\"]"
+      ],
+      [
+       "(() => { const n = makeNode(\"Coin\"), log = []; connect(n, \"taken\", (v) => log.push(\"score \" + v)); connect(n, \"taken\", (v) => log.push(\"sound \" + v)); emit(n, \"taken\", 5); emit(n, \"other\"); return log; })()",
+       "[\"score 5\",\"sound 5\"]"
+      ],
+      [
+       "(() => { const n = makeNode(\"Coin\"); let hits = 0; connect(n, \"a\", () => { hits++; connect(n, \"a\", () => { hits += 10; }); }); emit(n, \"a\"); return hits; })()",
+       "1"
+      ]
+     ],
+     "hint": {
+      "en": "Emit to a COPY of the list (`[...list]`), so that a handler connected during the emit waits for the next one.",
+      "es": "Emite sobre una COPIA de la lista (`[...list]`), para que un manejador conectado durante la emisión espere a la siguiente."
+     }
+    },
+    {
+     "id": "frame",
+     "lang": "js",
+     "title": {
+      "en": "The frame and queue_free",
+      "es": "El cuadro y queue_free"
+     },
+     "prompt": {
+      "en": "Write `queueFree(node)`, which only sets `node.freed = true`, and `frame(root, delta)`: call `script.process(node, delta)` on every node, parent before children, and only AFTER all of them remove the nodes marked as freed from their parents. Nodes added during the frame are not processed until the next one.",
+      "es": "Escribe `queueFree(node)`, que solo pone `node.freed = true`, y `frame(root, delta)`: llama a `script.process(node, delta)` en cada nodo, el padre antes que los hijos, y solo DESPUÉS de todos quita de sus padres los nodos marcados. Los nodos agregados durante el cuadro no se procesan hasta el siguiente."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.parent.children.splice(node.parent.children.indexOf(node), 1);\n}\nfunction frame(root, delta) {\n  if (root.script.process) root.script.process(root, delta);\n  for (const child of root.children) frame(child, delta);\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.freed = true;\n}\nfunction frame(root, delta) {\n  const all = [];\n  const visit = (n) => { all.push(n); n.children.forEach(visit); };\n  const sweep = (n) => {\n    n.children = n.children.filter((c) => !c.freed);\n    n.children.forEach(sweep);\n  };\n  visit(root);\n  for (const n of all) if (n.script.process) n.script.process(n, delta);\n  sweep(root);\n}\n",
+     "tests": [
+      [
+       "(() => { const log = [], s = { process: (n, d) => { log.push(n.name + d); if (n.name === \"A\") queueFree(n); } }; const m = makeNode(\"M\", s); [\"A\", \"B\", \"C\"].forEach((x) => addChild(m, makeNode(x, s))); frame(m, 1); return [log, m.children.map((c) => c.name)]; })()",
+       "[[\"M1\",\"A1\",\"B1\",\"C1\"],[\"B\",\"C\"]]"
+      ],
+      [
+       "(() => { let seen = 0; const bullet = { process: () => { seen++; } }; const m = makeNode(\"M\", { process: (n) => { if (n.children.length < 2) addChild(n, makeNode(\"B\" + n.children.length, bullet)); } }); const c = addChild(m, makeNode(\"C\", { process: (n) => { addChild(n, makeNode(\"X\", bullet)); } })); frame(m, 1); return [m.children.length, seen, c.children.length]; })()",
+       "[2,0,1]"
+      ],
+      [
+       "(() => { const m = makeNode(\"M\"), a = addChild(m, makeNode(\"A\")); queueFree(a); const before = m.children.length; frame(m, 1); return [before, m.children.length]; })()",
+       "[1,0]"
+      ]
+     ],
+     "hint": {
+      "en": "Collect all nodes in a list first, then call `process` on that list, then walk again and keep only the children with `!c.freed`.",
+      "es": "Primero junta todos los nodos en una lista, luego llama a `process` sobre esa lista y después recorre otra vez y conserva solo los hijos con `!c.freed`."
+     }
+    },
+    {
+     "id": "scenes",
+     "lang": "js",
+     "title": {
+      "en": "Instancing scenes",
+      "es": "Instanciar escenas"
+     },
+     "prompt": {
+      "en": "A scene is a description: `{ name, script, props, children }`; a child may instead be `{ instance: \"file\", name, props }`. Write `instantiate(scenes, file, overrides)`: build fresh nodes, copy `props` onto each node, build the children recursively (an instanced child uses its own scene, with `props` as overrides and `name` if given), and finally apply `overrides` to the root of the scene.",
+      "es": "Una escena es una descripción: `{ name, script, props, children }`; un hijo también puede ser `{ instance: \"archivo\", name, props }`. Escribe `instantiate(scenes, file, overrides)`: construye nodos nuevos, copia `props` en cada nodo, construye los hijos de forma recursiva (un hijo instanciado usa su propia escena, con `props` como cambios y `name` si se indica) y al final aplica `overrides` a la raíz de la escena."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.freed = true;\n}\nfunction frame(root, delta) {\n  const all = [];\n  const visit = (n) => { all.push(n); n.children.forEach(visit); };\n  const sweep = (n) => {\n    n.children = n.children.filter((c) => !c.freed);\n    n.children.forEach(sweep);\n  };\n  visit(root);\n  for (const n of all) if (n.script.process) n.script.process(n, delta);\n  sweep(root);\n}\n\nfunction instantiate(scenes, file, overrides = {}) {\n  const d = scenes[file];\n  return { ...makeNode(d.name, d.script), ...d.props };\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.freed = true;\n}\nfunction frame(root, delta) {\n  const all = [];\n  const visit = (n) => { all.push(n); n.children.forEach(visit); };\n  const sweep = (n) => {\n    n.children = n.children.filter((c) => !c.freed);\n    n.children.forEach(sweep);\n  };\n  visit(root);\n  for (const n of all) if (n.script.process) n.script.process(n, delta);\n  sweep(root);\n}\n\nfunction instantiate(scenes, file, overrides = {}) {\n  const build = (d) => {\n    if (d.instance) {\n      const made = instantiate(scenes, d.instance, d.props);\n      if (d.name) made.name = d.name;\n      return made;\n    }\n    const node = { ...makeNode(d.name, d.script), ...d.props };\n    for (const c of d.children || []) addChild(node, build(c));\n    return node;\n  };\n  return Object.assign(build(scenes[file]), overrides);\n}\n",
+     "tests": [
+      [
+       "(() => { const S = { coin: { name: \"Coin\", props: { value: 1 } }, level: { name: \"Level\", children: [{ instance: \"coin\" }, { instance: \"coin\", name: \"Big\", props: { value: 5 } }, { name: \"HUD\", props: { text: \"\" } }] } }; return instantiate(S, \"coin\", { value: 9 }).value; })()",
+       "9"
+      ],
+      [
+       "(() => { const S = { coin: { name: \"Coin\", props: { value: 1 } }, level: { name: \"Level\", children: [{ instance: \"coin\" }, { instance: \"coin\", name: \"Big\", props: { value: 5 } }, { name: \"HUD\", props: { text: \"\" } }] } }; return (() => { const l = instantiate(S, \"level\"); return l.children.map((c) => [pathOf(c), c.value === undefined ? null : c.value]); })(); })()",
+       "[[\"/Level/Coin\",1],[\"/Level/Big\",5],[\"/Level/HUD\",null]]"
+      ],
+      [
+       "(() => { const S = { coin: { name: \"Coin\", props: { value: 1 } }, level: { name: \"Level\", children: [{ instance: \"coin\" }, { instance: \"coin\", name: \"Big\", props: { value: 5 } }, { name: \"HUD\", props: { text: \"\" } }] } }; return (() => { const a = instantiate(S, \"coin\"); a.value = 50; return instantiate(S, \"coin\").value; })(); })()",
+       "1"
+      ],
+      [
+       "(() => { const S = { coin: { name: \"Coin\", props: { value: 1 } }, level: { name: \"Level\", children: [{ instance: \"coin\" }, { instance: \"coin\", name: \"Big\", props: { value: 5 } }, { name: \"HUD\", props: { text: \"\" } }] } }; return instantiate(S, \"level\").children.every((c) => c.parent && c.parent.name === \"Level\"); })()",
+       "true"
+      ]
+     ],
+     "hint": {
+      "en": "Write an inner function `build(description)` that either calls `instantiate` again or makes a node and adds `build(child)` for every child.",
+      "es": "Escribe una función interna `build(description)` que llame otra vez a `instantiate` o que cree un nodo y agregue `build(child)` por cada hijo."
+     }
+    },
+    {
+     "id": "game",
+     "lang": "js",
+     "title": {
+      "en": "Spark Keeper",
+      "es": "Guardián de chispas"
+     },
+     "prompt": {
+      "en": "Now a whole game runs on your engine. Sparks sink through the dark; the keeper `U` must stand under a spark (`*`) when it reaches row 5. The scenes `spark`, `keeper` and `main` and the function `draw` are given. Write `playGame(seconds)`: instantiate `main`, call `enterTree`, run `seconds * 8` frames with a delta of 1/8, add `draw(main)` to `film` after every 8th frame, and return `{ lit, lost, nodes, film }`, where `nodes` counts Main and its remaining children. Print the film frame by frame, then make the keeper smarter or the rain of sparks harder.",
+      "es": "Ahora un juego completo corre sobre tu motor. Las chispas bajan en la oscuridad; el guardián `U` debe estar debajo de una chispa (`*`) cuando llega a la fila 5. Ya tienes las escenas `spark`, `keeper` y `main` y la función `draw`. Escribe `playGame(seconds)`: instancia `main`, llama a `enterTree`, ejecuta `seconds * 8` cuadros con un delta de 1/8, agrega `draw(main)` a `film` después de cada octavo cuadro y devuelve `{ lit, lost, nodes, film }`, donde `nodes` cuenta a Main y a los hijos que le quedan. Imprime la película cuadro por cuadro y luego haz más listo al guardián o más difícil la lluvia de chispas."
+     },
+     "starter": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.freed = true;\n}\nfunction frame(root, delta) {\n  const all = [];\n  const visit = (n) => { all.push(n); n.children.forEach(visit); };\n  const sweep = (n) => {\n    n.children = n.children.filter((c) => !c.freed);\n    n.children.forEach(sweep);\n  };\n  visit(root);\n  for (const n of all) if (n.script.process) n.script.process(n, delta);\n  sweep(root);\n}\n\nfunction instantiate(scenes, file, overrides = {}) {\n  const build = (d) => {\n    if (d.instance) {\n      const made = instantiate(scenes, d.instance, d.props);\n      if (d.name) made.name = d.name;\n      return made;\n    }\n    const node = { ...makeNode(d.name, d.script), ...d.props };\n    for (const c of d.children || []) addChild(node, build(c));\n    return node;\n  };\n  return Object.assign(build(scenes[file]), overrides);\n}\n\nconst SCENES = {\n  spark: { name: 'Spark', props: { x: 0, y: 0, speed: 1 }, script: {\n    process(n, dt) {\n      n.y += n.speed * dt;\n      const keeper = getNode(n, '../Keeper');\n      if (Math.abs(keeper.x - n.x) < 1 && n.y >= 5) { emit(n, 'caught'); queueFree(n); }\n      else if (n.y >= 6) { emit(n, 'lost'); queueFree(n); }\n    }\n  } },\n  keeper: { name: 'Keeper', props: { x: 8, speed: 4 }, script: {\n    process(n, dt) {\n      const sparks = n.parent.children.filter((c) => c.name === 'Spark' && !c.freed);\n      const goal = sparks.sort((a, b) => b.y - a.y)[0];\n      if (!goal) return;\n      const step = Math.max(-n.speed * dt, Math.min(n.speed * dt, goal.x - n.x));\n      n.x += step;\n    }\n  } },\n  main: { name: 'Main', props: { time: 0, next: 0, lit: 0, lost: 0 }, script: {\n    process(n, dt) {\n      n.time += dt;\n      if (n.next < COLUMNS.length && n.time >= n.next) {\n        const spark = instantiate(SCENES, 'spark', { x: COLUMNS[n.next] });\n        connect(spark, 'caught', () => { n.lit++; });\n        connect(spark, 'lost', () => { n.lost++; });\n        addChild(n, spark);\n        n.next++;\n      }\n    }\n  }, children: [{ instance: 'keeper' }] }\n};\nconst COLUMNS = [2, 6, 12, 15, 3, 9, 1, 14];\nfunction draw(main) {\n  const rows = Array.from({ length: 7 }, () => Array(17).fill(' '));\n  for (const c of main.children) {\n    if (c.name === 'Spark') rows[Math.floor(c.y)][c.x] = '*';\n    if (c.name === 'Keeper') rows[6][Math.round(c.x)] = 'U';\n  }\n  return [...rows.map((r) => '|' + r.join('') + '|'), 'lit ' + main.lit + '  lost ' + main.lost];\n}\nfunction playGame(seconds) {\n  const main = instantiate(SCENES, 'main'), film = [];\n  return { lit: main.lit, lost: main.lost, nodes: 0, film };\n}\n",
+     "solution": "// A tiny engine in the style of Godot: nodes, a tree, signals and scenes.\n\nfunction makeNode(name, script = {}) {\n  return { name, script, parent: null, children: [], freed: false };\n}\nfunction addChild(parent, child) {\n  child.parent = parent;\n  parent.children.push(child);\n  return child;\n}\nfunction pathOf(node) {\n  return (node.parent ? pathOf(node.parent) : '') + '/' + node.name;\n}\n\nfunction getNode(node, path) {\n  let n = path.startsWith('/') ? null : node;\n  for (const part of path.split('/').filter((p) => p)) {\n    if (n === null) {\n      let root = node;\n      while (root.parent) root = root.parent;\n      n = root.name === part ? root : undefined;\n    } else n = part === '..' ? n.parent : n.children.find((c) => c.name === part);\n    if (!n) return null;\n  }\n  return n;\n}\n\nfunction enterTree(node) {\n  for (const child of node.children) enterTree(child);\n  if (node.script.ready) node.script.ready(node);\n}\nfunction connect(node, signal, handler) {\n  node.signals = node.signals || {};\n  (node.signals[signal] = node.signals[signal] || []).push(handler);\n}\nfunction emit(node, signal, ...args) {\n  const list = (node.signals && node.signals[signal]) || [];\n  for (const handler of [...list]) handler(...args);\n}\n\nfunction queueFree(node) {\n  node.freed = true;\n}\nfunction frame(root, delta) {\n  const all = [];\n  const visit = (n) => { all.push(n); n.children.forEach(visit); };\n  const sweep = (n) => {\n    n.children = n.children.filter((c) => !c.freed);\n    n.children.forEach(sweep);\n  };\n  visit(root);\n  for (const n of all) if (n.script.process) n.script.process(n, delta);\n  sweep(root);\n}\n\nfunction instantiate(scenes, file, overrides = {}) {\n  const build = (d) => {\n    if (d.instance) {\n      const made = instantiate(scenes, d.instance, d.props);\n      if (d.name) made.name = d.name;\n      return made;\n    }\n    const node = { ...makeNode(d.name, d.script), ...d.props };\n    for (const c of d.children || []) addChild(node, build(c));\n    return node;\n  };\n  return Object.assign(build(scenes[file]), overrides);\n}\n\nconst SCENES = {\n  spark: { name: 'Spark', props: { x: 0, y: 0, speed: 1 }, script: {\n    process(n, dt) {\n      n.y += n.speed * dt;\n      const keeper = getNode(n, '../Keeper');\n      if (Math.abs(keeper.x - n.x) < 1 && n.y >= 5) { emit(n, 'caught'); queueFree(n); }\n      else if (n.y >= 6) { emit(n, 'lost'); queueFree(n); }\n    }\n  } },\n  keeper: { name: 'Keeper', props: { x: 8, speed: 4 }, script: {\n    process(n, dt) {\n      const sparks = n.parent.children.filter((c) => c.name === 'Spark' && !c.freed);\n      const goal = sparks.sort((a, b) => b.y - a.y)[0];\n      if (!goal) return;\n      const step = Math.max(-n.speed * dt, Math.min(n.speed * dt, goal.x - n.x));\n      n.x += step;\n    }\n  } },\n  main: { name: 'Main', props: { time: 0, next: 0, lit: 0, lost: 0 }, script: {\n    process(n, dt) {\n      n.time += dt;\n      if (n.next < COLUMNS.length && n.time >= n.next) {\n        const spark = instantiate(SCENES, 'spark', { x: COLUMNS[n.next] });\n        connect(spark, 'caught', () => { n.lit++; });\n        connect(spark, 'lost', () => { n.lost++; });\n        addChild(n, spark);\n        n.next++;\n      }\n    }\n  }, children: [{ instance: 'keeper' }] }\n};\nconst COLUMNS = [2, 6, 12, 15, 3, 9, 1, 14];\nfunction draw(main) {\n  const rows = Array.from({ length: 7 }, () => Array(17).fill(' '));\n  for (const c of main.children) {\n    if (c.name === 'Spark') rows[Math.floor(c.y)][c.x] = '*';\n    if (c.name === 'Keeper') rows[6][Math.round(c.x)] = 'U';\n  }\n  return [...rows.map((r) => '|' + r.join('') + '|'), 'lit ' + main.lit + '  lost ' + main.lost];\n}\nfunction playGame(seconds) {\n  const main = instantiate(SCENES, 'main'), film = [];\n  enterTree(main);\n  for (let i = 1; i <= seconds * 8; i++) {\n    frame(main, 1 / 8);\n    if (i % 8 === 0) film.push(draw(main));\n  }\n  return { lit: main.lit, lost: main.lost, nodes: main.children.length + 1, film };\n}\n",
+     "tests": [
+      [
+       "playGame(16).lit",
+       "6"
+      ],
+      [
+       "playGame(16).lost",
+       "2"
+      ],
+      [
+       "playGame(16).nodes",
+       "2"
+      ],
+      [
+       "playGame(3).film[2]",
+       "[\"|               * |\",\"|            *    |\",\"|  *   *          |\",\"|                 |\",\"|                 |\",\"|                 |\",\"|  U              |\",\"lit 0  lost 0\"]"
+      ],
+      [
+       "playGame(5).nodes",
+       "8"
+      ],
+      [
+       "playGame(16).film.length",
+       "16"
+      ]
+     ],
+     "hint": {
+      "en": "Loop with `for (let i = 1; i <= seconds * 8; i++)`, call `frame(main, 1 / 8)` and push a drawing when `i % 8 === 0`.",
+      "es": "Usa `for (let i = 1; i <= seconds * 8; i++)`, llama a `frame(main, 1 / 8)` y agrega un dibujo cuando `i % 8 === 0`."
+     }
+    }
+   ]
   }
  ]
 }

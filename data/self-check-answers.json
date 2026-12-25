@@ -3864,6 +3864,46 @@
     { "en": "Objects are created and never freed, typically bullets or effects that leave the screen. Free them with queue_free() when they leave (VisibleOnScreenNotifier2D.screen_exited) or after a lifetime, or reuse them from a pool; then the count goes flat.",
       "es": "Se crean objetos que nunca se liberan, por lo general balas o efectos que salen de la pantalla. Libéralos con queue_free() cuando salen (VisibleOnScreenNotifier2D.screen_exited) o después de un tiempo de vida, o reutilízalos desde un pool; entonces la cantidad se mantiene plana." }
   ],
+  "godot-animation": [
+    { "en": "An animation writes only the properties it has tracks for. `run` has no modulate track, so the last value written by `hurt` stays. Either play RESET (or set modulate back) when `hurt` is interrupted, or add a modulate track with the normal colour to the other animations.",
+      "es": "Una animación escribe solo las propiedades para las que tiene pistas. `run` no tiene pista de modulate, así que queda el último valor que escribió `hurt`. Puedes reproducir RESET (o restaurar modulate) cuando se interrumpe `hurt`, o agregar una pista de modulate con el color normal a las demás animaciones." },
+    { "en": "At End waits for the end of the animation, and a loop has no end, so the machine stays in crouch for ever. Turn looping off for crouch, or enable break_loop_at_end on the transition.",
+      "es": "At End espera al final de la animación y un bucle no tiene final, así que la máquina se queda en crouch para siempre. Desactiva el bucle de crouch o activa break_loop_at_end en la transición." },
+    { "en": "A state machine shows one state at a time, so entering wave replaces the whole pose. A OneShot sits on top of the movement: its filter names the arm tracks, and every other track keeps coming from the walk.",
+      "es": "Una máquina de estados muestra un estado a la vez, así que entrar en wave reemplaza la pose completa. Un OneShot se coloca encima del movimiento: su filtro nombra las pistas del brazo y todas las demás siguen viniendo de la caminata." },
+    { "en": "It clamps the distance to the reach of the leg, so the leg is stretched almost straight towards the target and the foot ends 24 px short. Without the clamp `acos` would receive a value above 1 and return NaN, and the leg would disappear.",
+      "es": "Limita la distancia al alcance de la pierna, así que la pierna queda casi recta hacia el objetivo y el pie se queda a 24 px. Sin ese límite, `acos` recibiría un valor mayor que 1 y devolvería NaN, y la pierna desaparecería." }
+  ],
+  "godot-worlds": [
+    { "en": "When both layers use the same TileSet resource, for example the same saved `.tres` file. A TileSet is a shared resource: tile data belongs to the TileSet, not to the layer or the cell. If each scene holds its own built-in copy, only one changes.",
+      "es": "Cuando ambas capas usan el mismo recurso TileSet, por ejemplo el mismo archivo `.tres` guardado. Un TileSet es un recurso compartido: los datos del tile pertenecen al TileSet, no a la capa ni a la celda. Si cada escena tiene su propia copia incrustada, solo cambia una." },
+    { "en": "The swamp costs 100 x 4 = 400, the detour 350, so it takes the detour. Below a travel cost of 3.5 the swamp becomes cheaper.",
+      "es": "El pantano cuesta 100 x 4 = 400 y el desvío 350, así que toma el desvío. Con un costo de recorrido menor que 3.5 el pantano sale más barato." },
+    { "en": "Nothing. Its rays are parallel and only the direction, the -Z of its basis, matters. Rotate it to change the time of day; use an OmniLight3D or SpotLight3D if the position should count.",
+      "es": "Nada. Sus rayos son paralelos y solo importa la dirección, el -Z de su base. Rótala para cambiar la hora del día; usa una OmniLight3D o SpotLight3D si la posición debe contar." },
+    { "en": "A MultiMesh is visible or hidden as a whole. If one blade is on screen, all 100,000 are processed. With ten patches, the patches outside the camera are culled.",
+      "es": "Un MultiMesh se ve o se oculta como un todo. Si una brizna está en pantalla, se procesan las 100 000. Con diez parcelas, las que quedan fuera de la cámara se descartan." }
+  ],
+  "godot-shaders": [
+    { "en": "320 x 320 = 102,400 times: the cost depends on covered screen pixels, not on texture size. A full-screen effect at 1920 x 1080 runs about two million times, so keep it short and avoid stacking several of them.",
+      "es": "320 x 320 = 102 400 veces: el costo depende de los pixeles de pantalla cubiertos, no del tamaño de la textura. Un efecto de pantalla completa en 1920 x 1080 corre unos dos millones de veces, así que mantenlo corto y evita apilar varios." },
+    { "en": "All fragments are computed independently and in parallel, so the neighbour may not have a result yet. What a fragment may read is its input: textures, uniforms and varyings, including a copy of the screen made earlier.",
+      "es": "Todos los fragmentos se calculan de forma independiente y en paralelo, así que el vecino quizá aún no tiene resultado. Un fragmento puede leer sus entradas: texturas, uniforms y varyings, incluida una copia de la pantalla hecha antes." },
+    { "en": "The visibility rectangle. When it leaves the screen the whole system is switched off, even if particles have drifted beyond it. Use Generate Visibility Rect or enlarge it to cover everything the particles can reach.",
+      "es": "El rectángulo de visibilidad. Cuando sale de la pantalla se apaga todo el sistema, aunque haya partículas más allá. Usa Generate Visibility Rect o agrándalo para cubrir todo lo que las partículas pueden alcanzar." },
+    { "en": "The voice is 18 dB over the threshold. With ratio 6 only 18 / 6 = 3 dB of that may remain, so the gain is reduced by 15 dB. Real compressors shape the curve a little differently, so finish the tuning by ear.",
+      "es": "La voz está 18 dB por encima del umbral. Con ratio 6 solo pueden quedar 18 / 6 = 3 dB, así que la ganancia baja 15 dB. Los compresores reales dan forma a la curva de manera un poco distinta, así que termina el ajuste de oído." }
+  ],
+  "godot-architecture": [
+    { "en": "Also 99 gold. A plain `duplicate()` copies the slug data, but the nested LootTable is still the same object. Duplicate it as well (`data.loot = data.loot.duplicate()`) before changing it.",
+      "es": "También 99 de oro. Un `duplicate()` simple copia los datos de la babosa, pero el LootTable anidado sigue siendo el mismo objeto. Duplícalo también (`data.loot = data.loot.duplicate()`) antes de cambiarlo." },
+    { "en": "When something must exist exactly once, live longer than any scene and be useful to many unrelated scenes: the save file, scene transitions, an event bus. The test: can I still start each scene alone with F6? If not, the scene should receive the thing through an export or a signal.",
+      "es": "Cuando algo debe existir exactamente una vez, vivir más que cualquier escena y servir a muchas escenas sin relación: el archivo de guardado, las transiciones, un bus de eventos. La prueba: ¿todavía puedo iniciar cada escena sola con F6? Si no, la escena debería recibirlo por un export o una señal." },
+    { "en": "Paths change whenever somebody renames or moves a node, and nodes spawned at run time get generated names. Old saves then restore nothing or the wrong object. An id chosen once and checked for duplicates survives refactoring.",
+      "es": "Las rutas cambian cuando alguien renombra o mueve un nodo, y los nodos creados durante el juego reciben nombres generados. Entonces los guardados viejos no restauran nada o restauran el objeto equivocado. Un id elegido una vez y revisado contra duplicados sobrevive a las reorganizaciones." },
+    { "en": "No: one frame in a hundred takes three times the 16.67 ms budget, and players feel it as a hitch. Find what happens in those frames, usually a timer, a load, an instantiate or a shader being compiled, with the Profiler or a custom monitor, and spread or prepare that work.",
+      "es": "No: uno de cada cien cuadros tarda tres veces el presupuesto de 16.67 ms, y los jugadores lo sienten como un tirón. Encuentra qué pasa en esos cuadros, normalmente un temporizador, una carga, un instantiate o un shader que se compila, con el Profiler o un monitor propio, y reparte o prepara ese trabajo." }
+  ],
   "gai-decisions": [
     { "en": "It reads the scripted movement directly and solves for the exact landing point, so no throw can miss and the player is down at 16.0 s whatever they do. That is perfect play but terrible design: the player has no information to react to and no way to improve. The fun golem senses late, telegraphs for 0.4 s and aims with error, landing 8 of 26, which leaves room for skill.",
       "es": "Lee directamente el movimiento programado y calcula el punto exacto de impacto, así que ningún lanzamiento puede fallar y el jugador cae a los 16.0 s haga lo que haga. Es un juego perfecto pero un pésimo diseño: el jugador no tiene información a la que reaccionar ni forma de mejorar. El gólem divertido percibe tarde, avisa durante 0.4 s y apunta con error, y acierta 8 de 26, lo que deja espacio para la habilidad." },
