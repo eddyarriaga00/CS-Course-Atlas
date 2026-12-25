@@ -207,9 +207,9 @@ const ROUTE_PAGES = [
         route: '/assembly',
         filename: 'assembly.html',
         title: 'x86-64 Assembly | CS Course Atlas',
-        description: 'Learn x86-64 assembly with complete NASM programs for Linux: system calls, registers and little-endian memory, flags and jumps, procedures and the stack, addressing modes, stack frames and recursion under the System V ABI, arrays, C strings and buffered output, and calling printf and qsort from assembly.',
+        description: 'Learn x86-64 assembly with complete NASM programs for Linux: system calls, registers and little-endian memory, flags and jumps, procedures and the stack, addressing modes, stack frames and recursion under the System V ABI, arrays, C strings and buffered output, calling printf and qsort from assembly, UTF-8 and safe number parsing, insertion sort and quicksort, bit manipulation, 128- and 256-bit arithmetic, branchless code, SSE2 floating point and SIMD, files, fork, pipes, brk and mmap, argc and argv, ELF and position-independent code, gcc -O0 and -O2 output, tail calls, loop unrolling, gdb, stack canaries, NX and ASLR, and a bytecode virtual machine.',
         heading: 'x86-64 Assembly',
-        lead: 'What your C code really turns into, written by hand.',
+        lead: 'What your C code really turns into, written by hand: from the first system call to big integers, SIMD, processes and a virtual machine.',
         moduleCategory: 'assembly'
     },
     {

@@ -88972,6 +88972,46 @@
     "en": "The first write starts 2 bytes into the message and prints 3 bytes. `$ - msg` counts the newline too; the array has five 8-byte elements.",
     "es": "El primer write empieza 2 bytes dentro del mensaje e imprime 3 bytes. `$ - msg` también cuenta el salto de línea; el arreglo tiene cinco elementos de 8 bytes."
    }
+  },
+  {
+   "id": "asm-xchg-extend",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Extending and exchanging bytes",
+    "es": "Extender e intercambiar bytes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 0x1F0\n        movsx   esi, al\n        movzx   edx, al\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     eax, 300\n        mov     ecx, 7\n        xchg    al, cl                  ; only the low bytes change places\n        mov     esi, eax\n        mov     edx, ecx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "-16 240\n263 44\n",
+   "hint": {
+    "en": "The low byte of 0x1F0 is 0xF0: -16 signed, 240 unsigned. 300 = 0x12C, so exchanging the low bytes gives 0x107 and 0x2C.",
+    "es": "El byte bajo de 0x1F0 es 0xF0: -16 con signo, 240 sin signo. 300 = 0x12C, así que intercambiar los bytes bajos da 0x107 y 0x2C."
+   }
+  },
+  {
+   "id": "asm-digit-order",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Digits printed too early",
+    "es": "Dígitos impresos demasiado pronto"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\nfmts:   db      \"%c\", 0\nnl:     db      10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     ebx, 4096\n.next:  mov     eax, ebx\n        xor     edx, edx\n        mov     ecx, 10\n        div     ecx\n        mov     ebx, eax\n        lea     esi, [rdx + '0']        ; printed at once, no buffer\n        lea     rdi, [rel fmts]\n        xor     eax, eax\n        call    printf\n        test    ebx, ebx\n        jnz     .next\n        lea     rdi, [rel nl]\n        xor     eax, eax\n        call    printf\n        mov     esi, '7'\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "6904\n55\n",
+   "hint": {
+    "en": "Dividing by 10 gives the last digit first, so 4096 comes out reversed. The last line prints the character code of 7.",
+    "es": "Dividir entre 10 da primero el último dígito, así que 4096 sale invertido. La última línea imprime el código del carácter 7."
+   }
   }
  ],
  "assembly-control-flow-procedures": [
@@ -89053,6 +89093,46 @@
    "hint": {
     "en": "The result in `rax` of the first call becomes the argument of the second: 3 → 10 → ?. `power` multiplies `rax` by the base once per unit of the exponent.",
     "es": "El resultado en `rax` de la primera llamada se vuelve el argumento de la segunda: 3 → 10 → ?. `power` multiplica `rax` por la base una vez por cada unidad del exponente."
+   }
+  },
+  {
+   "id": "asm-continue-break",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Which numbers are added?",
+    "es": "¿Qué números se suman?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        xor     esi, esi\n        xor     ecx, ecx\n.loop:  inc     ecx\n        cmp     ecx, 10\n        ja      .end\n        test    ecx, 1\n        jz      .loop\n        cmp     ecx, 7\n        je      .end\n        add     esi, ecx\n        jmp     .loop\n.end:   mov     edx, ecx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "9 7\n",
+   "hint": {
+    "en": "Even numbers jump back to the top (continue) and 7 leaves the loop (break) before being added.",
+    "es": "Los pares saltan de vuelta al inicio (continue) y el 7 sale del ciclo (break) antes de sumarse."
+   }
+  },
+  {
+   "id": "asm-overflow-flags",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Carry or overflow?",
+    "es": "¿Acarreo o desbordamiento?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"CF=%d OF=%d SF=%d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     al, 127\n        add     al, 1\n        call    show\n        mov     al, 255\n        add     al, 1\n        call    show\n        mov     al, 5\n        sub     al, 6\n        call    show\n        xor     eax, eax\n        pop     rbx\n        ret\n\nshow:   setc    sil                     ; setcc and call do not change the flags\n        seto    dl\n        sets    cl\n        movzx   esi, sil\n        movzx   edx, dl\n        movzx   ecx, cl\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        sub     rsp, 8\n        call    printf\n        add     rsp, 8\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "CF=0 OF=1 SF=1\nCF=1 OF=0 SF=0\nCF=1 OF=0 SF=1\n",
+   "hint": {
+    "en": "CF is about unsigned results (above 255 or below 0), OF about signed ones (outside -128..127), and SF copies the top bit of the result.",
+    "es": "CF se refiere a resultados sin signo (más de 255 o menos de 0), OF a los resultados con signo (fuera de -128..127), y SF copia el bit alto del resultado."
    }
   }
  ],
@@ -89136,6 +89216,46 @@
     "en": "Work upward from the base case: g(0) = 1, g(1) = 2·1 + 1 = 3, and so on. `lea rax, [rax*2 + rbx]` computes 2 × g(n - 1) + n.",
     "es": "Avanza hacia arriba desde el caso base: g(0) = 1, g(1) = 2·1 + 1 = 3, y así. `lea rax, [rax*2 + rbx]` calcula 2 × g(n - 1) + n."
    }
+  },
+  {
+   "id": "asm-matrix-cell",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Cells and a diagonal",
+    "es": "Celdas y una diagonal"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\nm:      dd      1, 2, 3, 4\n        dd      5, 6, 7, 8\n        dd      9, 10, 11, 12\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel m]            ; int m[3][4]\n        mov     ecx, 2                  ; i\n        mov     edx, 1                  ; j\n        lea     rax, [rdx + rcx*4]\n        mov     esi, [rbx + rax*4]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     esi, esi\n        xor     ecx, ecx\n.diag:  lea     rax, [rcx + rcx*4]\n        add     esi, [rbx + rax*4]\n        inc     ecx\n        cmp     ecx, 3\n        jb      .diag\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "10\n18\n",
+   "hint": {
+    "en": "Element number = i × 4 + j. On the diagonal the number is i × 5, so the cells are 0, 5 and 10.",
+    "es": "Número de elemento = i × 4 + j. En la diagonal el número es i × 5, así que las celdas son 0, 5 y 10."
+   }
+  },
+  {
+   "id": "asm-hanoi-calls",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Counting recursive calls",
+    "es": "Contar llamadas recursivas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d moves, %d calls\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        xor     ebx, ebx\n        mov     edi, 3\n        call    hanoi\n        mov     esi, eax\n        mov     edx, ebx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n; int hanoi(int n): moves needed for n discs\nhanoi:  inc     ebx\n        xor     eax, eax\n        test    edi, edi\n        jz      .ret\n        push    rdi\n        dec     edi\n        call    hanoi\n        pop     rdi\n        push    rax\n        dec     edi\n        call    hanoi\n        pop     rcx\n        lea     eax, [rax + rcx + 1]\n.ret:   ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "7 moves, 15 calls\n",
+   "hint": {
+    "en": "moves(n) = 2 × moves(n - 1) + 1, and every call, including those with n = 0, increments the counter.",
+    "es": "movimientos(n) = 2 × movimientos(n - 1) + 1, y cada llamada, incluidas las de n = 0, incrementa el contador."
+   }
   }
  ],
  "assembly-arrays-strings-io": [
@@ -89218,6 +89338,46 @@
     "en": "Compare each neighbouring pair from left to right and swap when the left one is larger. The largest value ends the pass in the last position.",
     "es": "Compara cada par de vecinos de izquierda a derecha e intercámbialos cuando el de la izquierda sea mayor. El valor más grande termina la pasada en la última posición."
    }
+  },
+  {
+   "id": "asm-two-pointers",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Reversing in place",
+    "es": "Invertir en el mismo lugar"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%s\", 10, 0\n\n        section .data\ns:      db      \"desserts\", 0\nLEN     equ     $ - s - 1\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel s]\n        lea     rdx, [rel s + LEN - 1]\n.swap:  mov     al, [rbx]\n        mov     cl, [rdx]\n        mov     [rbx], cl\n        mov     [rdx], al\n        inc     rbx\n        dec     rdx\n        cmp     rbx, rdx\n        jb      .swap\n        lea     rsi, [rel s]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        lea     rsi, [rel s + 3]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "stressed\nessed\n",
+   "hint": {
+    "en": "Each step swaps the two ends and moves both pointers inward. The second line prints the string starting at index 3.",
+    "es": "Cada paso intercambia los dos extremos y mueve ambos punteros hacia adentro. La segunda línea imprime la cadena desde el índice 3."
+   }
+  },
+  {
+   "id": "asm-binary-search-trace",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Every probe of a binary search",
+    "es": "Cada consulta de una búsqueda binaria"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"check a[%ld] = %d\", 10, 0\na:      dd      3, 8, 12, 20, 31, 45, 52, 60, 77\nN       equ     ($ - a) / 4\n\n        section .text\nmain:\n        push    rbx\n        push    r12\n        push    r13\n        xor     ebx, ebx                ; lo\n        mov     r12d, N - 1             ; hi\n.next:  cmp     ebx, r12d\n        jg      .done\n        lea     r13d, [rbx + r12]\n        shr     r13d, 1                 ; mid\n        lea     rax, [rel a]\n        mov     edx, [rax + r13*4]\n        mov     rsi, r13\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        lea     rax, [rel a]\n        mov     edx, [rax + r13*4]\n        cmp     edx, 50                 ; the target\n        je      .done\n        jg      .left\n        lea     ebx, [r13 + 1]\n        jmp     .next\n.left:  lea     r12d, [r13 - 1]\n        jmp     .next\n.done:  xor     eax, eax\n        pop     r13\n        pop     r12\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "check a[4] = 31\ncheck a[6] = 52\ncheck a[5] = 45\n",
+   "hint": {
+    "en": "The target, 50, is not in the array. mid = (lo + hi) / 2 rounded down: the first probe is index 4, and then lo becomes 5.",
+    "es": "El valor buscado, 50, no está en el arreglo. mid = (lo + hi) / 2 redondeado hacia abajo: la primera consulta es el índice 4 y luego lo pasa a ser 5."
+   }
   }
  ],
  "assembly-c-interop": [
@@ -89299,6 +89459,656 @@
    "hint": {
     "en": "`rbx` counts 3, 2, 1 and `r12` starts at 1. Each line prints the values before the update `r12 = 2 * r12 + rbx`.",
     "es": "`rbx` cuenta 3, 2, 1 y `r12` empieza en 1. Cada línea imprime los valores antes de la actualización `r12 = 2 * r12 + rbx`."
+   }
+  },
+  {
+   "id": "asm-seven-arguments",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Arguments on the stack",
+    "es": "Argumentos en la pila"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d %d %d %d %d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rdi, [rel fmt]\n        mov     esi, 1\n        mov     edx, 2\n        mov     ecx, 3\n        mov     r8d, 4\n        mov     r9d, 5\n        push    60                      ; arguments 7 and 8 travel on the stack\n        push    70\n        xor     eax, eax\n        call    printf\n        add     rsp, 16\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "1 2 3 4 5 70 60\n",
+   "hint": {
+    "en": "The five registers print 1 to 5. The last value pushed is at the lowest address, so it is the next argument.",
+    "es": "Los cinco registros imprimen 1 a 5. El último valor guardado está en la dirección más baja, así que es el siguiente argumento."
+   }
+  },
+  {
+   "id": "asm-atoi-strlen",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Two library calls in a row",
+    "es": "Dos llamadas a la biblioteca seguidas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf, strlen, atoi\n\n        section .rodata\nfmt:    db      \"%d %ld\", 10, 0\ns:      db      \"  42abc\", 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rdi, [rel s]\n        call    strlen\n        mov     rbx, rax\n        lea     rdi, [rel s]\n        call    atoi\n        mov     esi, eax\n        mov     rdx, rbx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "42 7\n",
+   "hint": {
+    "en": "`atoi` skips leading spaces and stops at the first character that is not a digit. `strlen` counts everything, spaces included.",
+    "es": "`atoi` salta los espacios iniciales y se detiene en el primer carácter que no es dígito. `strlen` cuenta todo, incluidos los espacios."
+   }
+  }
+ ],
+ "assembly-text-sorting-records": [
+  {
+   "id": "asm-utf8-count",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Bytes against characters",
+    "es": "Bytes contra caracteres"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d bytes, %d characters\", 10, 0\ntext:   db      \"caf\", 0xC3, 0xA9, \" \", 0xE2, 0x82, 0xAC, \"5\", 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel text]\n        xor     esi, esi\n        xor     edx, edx\n.next:  mov     al, [rbx + rsi]\n        test    al, al\n        jz      .done\n        inc     esi\n        and     al, 0xC0\n        cmp     al, 0x80\n        je      .next\n        inc     edx\n        jmp     .next\n.done:\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "10 bytes, 7 characters\n",
+   "hint": {
+    "en": "The loop counts every byte, and counts a character only when the top two bits are not `10`. \"caf\" is 3 bytes, é is 2, the space is 1, € is 3 and 5 is 1.",
+    "es": "El ciclo cuenta cada byte, y cuenta un carácter solo cuando los dos bits altos no son `10`. \"caf\" son 3 bytes, é son 2, el espacio es 1, € son 3 y 5 es 1."
+   }
+  },
+  {
+   "id": "asm-parse-stop",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Where the parser stops",
+    "es": "Dónde se detiene el analizador"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"value %d, stopped at %c\", 10, 0\ntext:   db      \"307kg\", 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel text]\n        xor     esi, esi\n.next:  movzx   edx, byte [rbx]\n        lea     ecx, [rdx - '0']\n        cmp     ecx, 9\n        ja      .done\n        lea     esi, [rsi + rsi*4]\n        lea     esi, [rcx + rsi*2]\n        inc     rbx\n        jmp     .next\n.done:\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "value 307, stopped at k\n",
+   "hint": {
+    "en": "Each digit does esi = esi × 10 + digit. The first character that is not a digit is still in `edx` when the loop ends.",
+    "es": "Cada dígito hace esi = esi × 10 + dígito. El primer carácter que no es dígito sigue en `edx` cuando termina el ciclo."
+   }
+  },
+  {
+   "id": "asm-to-base",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Which base is this?",
+    "es": "¿Qué base es esta?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%s\", 10, 0\ndig:    db      \"0123456789abcdef\"\n\n        section .bss\nbuf:    resb    9\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel buf + 8]      ; buf is all zeros: the text ends there\n        mov     eax, 0x2D\n        lea     rdx, [rel dig]\n.next:  mov     ecx, eax\n        and     ecx, 3\n        mov     cl, [rdx + rcx]\n        dec     rbx\n        mov     [rbx], cl\n        shr     eax, 2\n        jnz     .next\n        mov     rsi, rbx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "231\n",
+   "hint": {
+    "en": "The mask 3 and the shift by 2 take two bits per digit, so the base is 4. 0x2D = 10 11 01 in pairs of bits.",
+    "es": "La máscara 3 y el desplazamiento de 2 toman dos bits por dígito, así que la base es 4. 0x2D = 10 11 01 en pares de bits."
+   }
+  },
+  {
+   "id": "asm-insertion-trace",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "An insertion sort with a bug",
+    "es": "Un ordenamiento por inserción con un error"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d %d %d %d\", 10, 0\n\n        section .data\na:      dd      9, 4, 7, 1, 3\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel a]\n        mov     ecx, 1\n.outer: mov     eax, [rbx + rcx*4]\n        mov     edx, ecx\n.shift: test    edx, edx\n        jz      .place\n        mov     esi, [rbx + rdx*4 - 4]\n        cmp     esi, eax\n        jle     .place\n        mov     [rbx + rdx*4], esi\n        dec     edx\n        jmp     .shift\n.place: mov     [rbx + rdx*4], eax\n        inc     ecx\n        cmp     ecx, 4                  ; look closely at this limit\n        jb      .outer\n        mov     esi, [rbx]\n        mov     edx, [rbx + 4]\n        mov     ecx, [rbx + 8]\n        mov     r8d, [rbx + 12]\n        mov     r9d, [rbx + 16]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "1 4 7 9 3\n",
+   "hint": {
+    "en": "The array has 5 elements but the outer loop stops at index 4, so the last element is never inserted.",
+    "es": "El arreglo tiene 5 elementos, pero el ciclo externo se detiene en el índice 4, así que el último nunca se inserta."
+   }
+  },
+  {
+   "id": "asm-overlap-copy",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Forward and backward copies",
+    "es": "Copias hacia adelante y hacia atrás"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%s\", 10, 0\n\n        section .data\ns1:     db      \"abcdef\", 0\ns2:     db      \"abcdef\", 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rsi, [rel s1]\n        lea     rdi, [rel s1 + 2]\n        mov     ecx, 4\n        cld\n        rep movsb                       ; forward\n        lea     rsi, [rel s2 + 3]\n        lea     rdi, [rel s2 + 5]\n        mov     ecx, 4\n        std\n        rep movsb                       ; backward\n        cld\n        lea     rsi, [rel s1]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        lea     rsi, [rel s2]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "ababab\nababcd\n",
+   "hint": {
+    "en": "The forward copy reads bytes it has already overwritten, so \"ab\" repeats. The backward copy starts with the highest byte and preserves the original four.",
+    "es": "La copia hacia adelante lee bytes que ya sobrescribió, así que \"ab\" se repite. La copia hacia atrás empieza por el byte más alto y conserva los cuatro originales."
+   }
+  },
+  {
+   "id": "asm-record-stride",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Walking an array of records",
+    "es": "Recorrer un arreglo de registros"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"size %d, total %d, longest %c\", 10, 0\n        align   8\nrecs:\n        db      \"a\"\n        align   4, db 0\n        dd      30\n        dw      2\n        align   4, db 0\n        db      \"b\"\n        align   4, db 0\n        dd      50\n        dw      9\n        align   4, db 0\n        db      \"c\"\n        align   4, db 0\n        dd      20\n        dw      4\n        align   4, db 0\nend:\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel recs]         ; struct { char id; int qty; short len; }\n        xor     edx, edx\n        xor     r8d, r8d\n        mov     esi, (end - recs) / 3\n.next:  add     edx, [rbx + 4]\n        movzx   eax, word [rbx + 8]\n        cmp     eax, r8d\n        jbe     .skip\n        mov     r8d, eax\n        movzx   ecx, byte [rbx]\n.skip:  add     rbx, rsi\n        lea     rax, [rel end]\n        cmp     rbx, rax\n        jb      .next\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "size 12, total 100, longest b\n",
+   "hint": {
+    "en": "id at 0, qty at 4, len at 8, padded to 12. NASM computes the stride from the three records. `movzx` reads len as a 16-bit field.",
+    "es": "id en 0, qty en 4, len en 8, con relleno hasta 12. NASM calcula el paso a partir de los tres registros. `movzx` lee len como un campo de 16 bits."
+   }
+  }
+ ],
+ "assembly-bits-multiword": [
+  {
+   "id": "asm-shift-rotate",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Three ways to move one bit",
+    "es": "Tres maneras de mover un bit"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%x\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     ebx, 0xC0000003\n        mov     esi, ebx\n        shr     esi, 1\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     esi, ebx\n        sar     esi, 1\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     esi, ebx\n        rol     esi, 1\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "60000001\ne0000001\n80000007\n",
+   "hint": {
+    "en": "0xC0000003 has the top two and the bottom two bits set. `shr` brings in 0, `sar` brings in 1, and `rol` wraps the top bit around to bit 0.",
+    "es": "0xC0000003 tiene encendidos los dos bits altos y los dos bajos. `shr` mete un 0, `sar` mete un 1 y `rol` lleva el bit más alto al bit 0."
+   }
+  },
+  {
+   "id": "asm-adc-chain",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Carry in, borrow out",
+    "es": "Acarreo y préstamo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%lx %lx\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     rax, -1\n        mov     rdx, 4\n        add     rax, 3                  ; low half\n        adc     rdx, 10                 ; high half\n        mov     rsi, rdx\n        mov     rdx, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        mov     edx, 1\n        sub     rax, 1\n        sbb     rdx, 0\n        mov     rsi, rdx\n        mov     rdx, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "f 2\n0 ffffffffffffffff\n",
+   "hint": {
+    "en": "-1 + 3 = 2 with a carry, so the high half is 4 + 10 + 1 = 15. In the second part 2^64 - 1 borrows from the high half. The output is in hexadecimal.",
+    "es": "-1 + 3 = 2 con acarreo, así que la mitad alta es 4 + 10 + 1 = 15. En la segunda parte, 2^64 - 1 le pide prestado a la mitad alta. La salida está en hexadecimal."
+   }
+  },
+  {
+   "id": "asm-mul-high",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Beyond 64 bits",
+    "es": "Más allá de 64 bits"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%lu %lu\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     rax, 1\n        shl     rax, 63                 ; 2^63\n        mov     ecx, 6\n        mul     rcx\n        mov     rsi, rdx\n        mov     rdx, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     edx, 2                  ; dividend = 2 * 2^64 + 0\n        xor     eax, eax\n        mov     ecx, 4\n        div     rcx\n        mov     rsi, rdx\n        xor     edx, edx\n        mov     rcx, 1\n        shl     rcx, 62\n        div     rcx\n        mov     rdx, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "3 0\n0 2\n",
+   "hint": {
+    "en": "2^63 × 6 = 3 × 2^64. Then 2 × 2^64 / 4 = 2^63 with remainder 0; the last division is 2^63 / 2^62.",
+    "es": "2^63 × 6 = 3 × 2^64. Después, 2 × 2^64 / 4 = 2^63 con residuo 0; la última división es 2^63 / 2^62."
+   }
+  },
+  {
+   "id": "asm-sar-vs-idiv",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Two ideas of -13 / 4",
+    "es": "Dos ideas de -13 / 4"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     esi, -13\n        sar     esi, 2\n        mov     eax, -13\n        cdq\n        mov     ecx, 4\n        idiv    ecx\n        mov     edx, eax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     eax, -13\n        and     eax, 3\n        mov     esi, eax\n        mov     eax, -13\n        cdq\n        mov     ecx, 4\n        idiv    ecx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "-4 -3\n3 -1\n",
+   "hint": {
+    "en": "`sar` rounds down to -4, `idiv` truncates to -3. `and` with 3 gives the non-negative residue, while the remainder left by `idiv` in `edx` has the sign of the dividend.",
+    "es": "`sar` redondea hacia abajo a -4 e `idiv` trunca a -3. El `and` con 3 da el residuo no negativo, mientras que el residuo que deja `idiv` en `edx` tiene el signo del dividendo."
+   }
+  },
+  {
+   "id": "asm-clear-lowest-bit",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Bits and their positions",
+    "es": "Bits y sus posiciones"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     ecx, 0xB4\n        xor     esi, esi\n        xor     edx, edx\n.next:  bsf     eax, ecx\n        add     edx, eax\n        inc     esi\n        lea     eax, [rcx - 1]\n        and     ecx, eax\n        jnz     .next\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "4 18\n",
+   "hint": {
+    "en": "0xB4 = 1011 0100: bits 2, 4, 5 and 7 are set. The loop counts them and adds up their positions.",
+    "es": "0xB4 = 1011 0100: están encendidos los bits 2, 4, 5 y 7. El ciclo los cuenta y suma sus posiciones."
+   }
+  },
+  {
+   "id": "asm-branchless-mask",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "A mask from the carry",
+    "es": "Una máscara a partir del acarreo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     ebx, 5\n.next:  lea     eax, [rbx*4 - 6]        ; 14, 10, 6, 2, -2\n        cmp     eax, 8\n        sbb     esi, esi\n        and     esi, eax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        dec     ebx\n        jnz     .next\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "0\n0\n6\n2\n0\n",
+   "hint": {
+    "en": "The mask is all ones only when eax is below 8 as an unsigned number. -2 looks like a huge unsigned value, so it is erased too.",
+    "es": "La máscara es de puros unos solo cuando eax es menor que 8 como número sin signo. -2 parece un valor enorme sin signo, así que también se borra."
+   }
+  }
+ ],
+ "assembly-floating-point-simd": [
+  {
+   "id": "asm-horner-double",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "A polynomial by Horner",
+    "es": "Un polinomio con Horner"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%.3f\", 10, 0\nc:      dq      2.0, -1.0, 0.5\nx:      dq      3.0\n\n        section .text\nmain:\n        push    rbx\n        movsd   xmm0, [rel c]\n        mulsd   xmm0, [rel x]\n        addsd   xmm0, [rel c + 8]\n        mulsd   xmm0, [rel x]\n        addsd   xmm0, [rel c + 16]\n        lea     rdi, [rel fmt]\n        mov     eax, 1\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "15.500\n",
+   "hint": {
+    "en": "((2.0 × 3) - 1.0) × 3 + 0.5, printed with three decimals.",
+    "es": "((2.0 × 3) - 1.0) × 3 + 0.5, impreso con tres decimales."
+   }
+  },
+  {
+   "id": "asm-cvt-rounding",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Truncate or round?",
+    "es": "¿Truncar o redondear?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\nv:      dq      6.5, 7.5, -6.5, -7.9\n\n        section .text\nmain:\n        push    rbx\n        xor     ebx, ebx\n.next:  lea     rax, [rel v]\n        cvttsd2si esi, [rax + rbx*8]\n        cvtsd2si edx, [rax + rbx*8]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        inc     ebx\n        cmp     ebx, 4\n        jb      .next\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "6 6\n7 8\n-6 -6\n-7 -8\n",
+   "hint": {
+    "en": "`cvttsd2si` drops the fraction. `cvtsd2si` rounds to nearest, and a tie goes to the even number: 6.5 → 6, 7.5 → 8.",
+    "es": "`cvttsd2si` descarta la fracción. `cvtsd2si` redondea al más cercano y un empate va al número par: 6.5 → 6, 7.5 → 8."
+   }
+  },
+  {
+   "id": "asm-nan-compare",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Flags after comparing a NaN",
+    "es": "Banderas al comparar un NaN"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d %d\", 10, 0\none:    dq      1.0\nnan:    dq      __QNaN__\n\n        section .text\nmain:\n        push    rbx\n        movsd   xmm0, [rel nan]\n        ucomisd xmm0, [rel one]\n        setb    al                      ; CF = 1\n        setp    dl                      ; PF = 1\n        seta    cl                      ; CF = 0 and ZF = 0\n        movzx   esi, al\n        movzx   edx, dl\n        movzx   ecx, cl\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "1 1 0\n",
+   "hint": {
+    "en": "An unordered result sets ZF, PF and CF to 1. `seta` needs CF = 0 and ZF = 0.",
+    "es": "Un resultado no ordenado pone ZF, PF y CF en 1. `seta` necesita CF = 0 y ZF = 0."
+   }
+  },
+  {
+   "id": "asm-lanes-shuffle",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Follow the lanes",
+    "es": "Sigue los carriles"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%.2f %.2f\", 10, 0\n        align   16\na:      dq      1.0, 3.0\nb:      dq      10.0, 20.0\n\n        section .text\nmain:\n        push    rbx\n        movapd  xmm0, [rel a]\n        movapd  xmm1, [rel b]\n        addpd   xmm0, xmm1\n        shufpd  xmm1, xmm1, 1\n        mulpd   xmm0, xmm1\n        movapd  xmm1, xmm0\n        unpckhpd xmm1, xmm1\n        lea     rdi, [rel fmt]\n        mov     eax, 2\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "220.00 230.00\n",
+   "hint": {
+    "en": "After `addpd` the lanes are {11, 23}. `shufpd` with 1 swaps b to {20, 10}. The low lane is printed first.",
+    "es": "Después de `addpd` los carriles son {11, 23}. `shufpd` con 1 deja b como {20, 10}. Primero se imprime el carril bajo."
+   }
+  },
+  {
+   "id": "asm-pmovmskb",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Commas in a block",
+    "es": "Comas en un bloque"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%x %d\", 10, 0\n        align   16\ns:      db      \"a,bb,,cccc,ddddd\"\ncomma:  times 16 db \",\"\n\n        section .text\nmain:\n        push    rbx\n        movdqa  xmm0, [rel s]\n        pcmpeqb xmm0, [rel comma]\n        pmovmskb esi, xmm0\n        bsf     edx, esi\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "432 1\n",
+   "hint": {
+    "en": "Bit k of the mask is 1 when byte k is a comma. The commas are at positions 1, 4, 5 and 10; write the mask in hexadecimal.",
+    "es": "El bit k de la máscara es 1 cuando el byte k es una coma. Las comas están en las posiciones 1, 4, 5 y 10; escribe la máscara en hexadecimal."
+   }
+  },
+  {
+   "id": "asm-saturate-bytes",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Sticking at the limits",
+    "es": "Quedarse en los límites"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d %d %d\", 10, 0\na:      db      250, 100, 7, 128\nb:      db      10, 100, 9, 128\n\n        section .bss\nout:    resd    1\n\n        section .text\nmain:\n        push    rbx\n        movd    xmm0, [rel a]\n        movd    xmm1, [rel b]\n        movdqa  xmm2, xmm0\n        paddusb xmm2, xmm1              ; saturating add\n        movd    [rel out], xmm2\n        call    show\n        movd    xmm0, [rel a]\n        movd    xmm1, [rel b]\n        psubusb xmm0, xmm1              ; saturating subtract\n        movd    [rel out], xmm0\n        call    show\n        xor     eax, eax\n        pop     rbx\n        ret\n\nshow:   sub     rsp, 8\n        movzx   esi, byte [rel out]\n        movzx   edx, byte [rel out + 1]\n        movzx   ecx, byte [rel out + 2]\n        movzx   r8d, byte [rel out + 3]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        add     rsp, 8\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "255 200 16 255\n240 0 0 0\n",
+   "hint": {
+    "en": "Unsigned saturation stops at 255 when adding and at 0 when subtracting, separately for each byte.",
+    "es": "La saturación sin signo se detiene en 255 al sumar y en 0 al restar, por separado en cada byte."
+   }
+  }
+ ],
+ "assembly-syscalls-linking": [
+  {
+   "id": "asm-syscall-errors",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Raw results of failed calls",
+    "es": "Resultados directos de llamadas fallidas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%ld\", 10, 0\npath:   db      \"missing-file\", 0\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 3                  ; close(77)\n        mov     edi, 77\n        syscall\n        mov     rsi, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        mov     eax, 2                  ; open(path, O_RDONLY)\n        lea     rdi, [rel path]\n        xor     esi, esi\n        syscall\n        cmp     rax, -4095\n        setae   sil\n        movzx   esi, sil\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "-9\n1\n",
+   "hint": {
+    "en": "EBADF is error 9 and the raw call returns it negated. The second line prints 1 if the result is in the error range.",
+    "es": "EBADF es el error 9 y la llamada directa lo devuelve con signo negativo. La segunda línea imprime 1 si el resultado está en el rango de errores."
+   }
+  },
+  {
+   "id": "asm-read-chunks",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Reading until the end",
+    "es": "Leer hasta el final"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%ld \", 0\nnl:     db      \"end\", 10, 0\ntext:   db      \"abcdefghij\"\n\n        section .bss\nfds:    resd    2\nbuf:    resb    4\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 22                 ; pipe(fds)\n        lea     rdi, [rel fds]\n        syscall\n        mov     eax, 1                  ; write 10 bytes into the pipe\n        mov     edi, [rel fds + 4]\n        lea     rsi, [rel text]\n        mov     edx, 10\n        syscall\n        mov     eax, 3                  ; close the write end\n        mov     edi, [rel fds + 4]\n        syscall\n.next:  xor     eax, eax                ; read at most 4 bytes\n        mov     edi, [rel fds]\n        lea     rsi, [rel buf]\n        mov     edx, 4\n        syscall\n        mov     rbx, rax\n        mov     rsi, rax\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        test    rbx, rbx\n        jnz     .next\n        lea     rdi, [rel nl]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "4 4 2 0 end\n",
+   "hint": {
+    "en": "10 bytes through a 4-byte buffer, and one more `read` that returns 0 because the write end is closed. All the counts go on one line.",
+    "es": "10 bytes a través de un búfer de 4, y un `read` más que devuelve 0 porque el extremo de escritura está cerrado. Todas las cantidades van en una línea."
+   }
+  },
+  {
+   "id": "asm-fork-copies",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Whose variable is it?",
+    "es": "¿De quién es la variable?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"x = %d, status = %d\", 10, 0\n\n        section .data\nx:      dd      5\n\n        section .bss\nstatus: resd    1\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 57                 ; fork\n        syscall\n        test    eax, eax\n        jnz     .parent\n        add     dword [rel x], 10       ; the child\n        mov     eax, 60                 ; exit(x)\n        mov     edi, [rel x]\n        syscall\n.parent:\n        mov     eax, 61                 ; wait4(-1, &status, 0, NULL)\n        mov     rdi, -1\n        lea     rsi, [rel status]\n        xor     edx, edx\n        xor     r10d, r10d\n        syscall\n        add     dword [rel x], 1\n        mov     esi, [rel x]\n        mov     edx, [rel status]\n        shr     edx, 8\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "x = 6, status = 15\n",
+   "hint": {
+    "en": "The child changes its own copy to 15 and exits with that status. The parent adds 1 to its own 5.",
+    "es": "El hijo cambia su propia copia a 15 y sale con ese estado. El padre suma 1 a su propio 5."
+   }
+  },
+  {
+   "id": "asm-bump-align",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Where each block starts",
+    "es": "Dónde empieza cada bloque"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        xor     ebx, ebx                ; offset inside the arena\n        mov     edi, 5\n        call    alloc\n        mov     edi, 16\n        call    alloc\n        mov     edi, 17\n        call    alloc\n        mov     edi, 1\n        call    alloc\n        xor     eax, eax\n        pop     rbx\n        ret\n\n; alloc(edi = size): prints where the block starts\nalloc:  mov     esi, ebx\n        add     edi, 15\n        and     edi, -16\n        add     ebx, edi\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        sub     rsp, 8\n        call    printf\n        add     rsp, 8\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "0\n16\n32\n64\n",
+   "hint": {
+    "en": "Every size is rounded up to a multiple of 16: 5 takes 16 bytes, 16 takes 16 and 17 takes 32.",
+    "es": "Cada tamaño se redondea hacia arriba a un múltiplo de 16: 5 ocupa 16 bytes, 16 ocupa 16 y 17 ocupa 32."
+   }
+  },
+  {
+   "id": "asm-lseek-append",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "One position for reading and writing",
+    "es": "Una sola posición para leer y escribir"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%s\", 10, 0\npath:   db      \"seek-demo.txt\", 0\nw1:     db      \"abcdef\"\nw2:     db      \"XY\"\n\n        section .bss\nbuf:    resb    16\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 2                  ; open(path, O_RDWR|O_CREAT|O_TRUNC, 0600)\n        lea     rdi, [rel path]\n        mov     esi, 0o1102\n        mov     edx, 0o600\n        syscall\n        mov     ebx, eax\n        mov     eax, 1\n        mov     edi, ebx\n        lea     rsi, [rel w1]\n        mov     edx, 6\n        syscall\n        mov     eax, 8                  ; lseek(fd, 2, SEEK_SET)\n        mov     edi, ebx\n        mov     esi, 2\n        xor     edx, edx\n        syscall\n        mov     eax, 1\n        mov     edi, ebx\n        lea     rsi, [rel w2]\n        mov     edx, 2\n        syscall\n        xor     eax, eax                ; read(fd, buf, 15): from where?\n        mov     edi, ebx\n        lea     rsi, [rel buf]\n        mov     edx, 15\n        syscall\n        mov     eax, 87                 ; unlink(path)\n        lea     rdi, [rel path]\n        syscall\n        lea     rsi, [rel buf]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "ef\n",
+   "hint": {
+    "en": "The file becomes abXYef. Writing two bytes at position 2 leaves the position at 4, and `read` starts there.",
+    "es": "El archivo queda como abXYef. Escribir dos bytes en la posición 2 deja la posición en 4, y `read` empieza ahí."
+   }
+  },
+  {
+   "id": "asm-offset-table",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "A switch with fall-through",
+    "es": "Un switch que continúa al siguiente caso"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\ntable:  dd      c0 - table, c1 - table, c2 - table, c1 - table\n\n        section .text\nmain:\n        push    rbx\n        xor     ebx, ebx\n.next:  mov     esi, ebx\n        lea     rdx, [rel table]\n        movsxd  rax, dword [rdx + rbx*4]\n        add     rax, rdx\n        jmp     rax\nc0:     add     esi, 100\nc1:     add     esi, 10                 ; c0 falls through to here\n        jmp     join\nc2:     imul    esi, esi, 7\njoin:\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        inc     ebx\n        cmp     ebx, 4\n        jb      main.next\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "110\n11\n14\n13\n",
+   "hint": {
+    "en": "Entry 0 runs c0 and then continues into c1. Entries 1 and 3 point to c1, and entry 2 multiplies by 7.",
+    "es": "La entrada 0 ejecuta c0 y luego continúa en c1. Las entradas 1 y 3 apuntan a c1, y la entrada 2 multiplica por 7."
+   }
+  }
+ ],
+ "assembly-compiler-output": [
+  {
+   "id": "asm-magic-division",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "A division in disguise",
+    "es": "Una división disfrazada"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     eax, 95                 ; what does gcc compute here?\n        mov     ecx, 0xAAAAAAAB\n        imul    rax, rcx\n        shr     rax, 33\n        mov     esi, eax\n        lea     edx, [rax + rax*2]\n        neg     edx\n        add     edx, 95\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "31 2\n",
+   "hint": {
+    "en": "0xAAAAAAAB is 2^33 / 3 rounded up, so the first number is 95 / 3. The second is 95 minus three times that.",
+    "es": "0xAAAAAAAB es 2^33 / 3 redondeado hacia arriba, así que el primer número es 95 / 3. El segundo es 95 menos tres veces ese valor."
+   }
+  },
+  {
+   "id": "asm-switch-bitmask",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Days of the month, compiled",
+    "es": "Días del mes, compilados"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        mov     ebx, 2                  ; month\n.next:  mov     ecx, ebx\n        mov     eax, 1\n        shl     eax, cl\n        mov     esi, 30\n        test    eax, 2640               ; 101001010000 in binary\n        jnz     .show\n        xor     esi, esi\n        cmp     ebx, 2\n        setne   sil\n        lea     esi, [rsi + rsi*2 + 28]\n.show:\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        add     ebx, 3\n        cmp     ebx, 11\n        jbe     .next\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "28\n31\n31\n30\n",
+   "hint": {
+    "en": "2640 has bits 4, 6, 9 and 11 set, the months with 30 days. The others give 28 + 3 × (month is not 2). The loop visits months 2, 5, 8 and 11.",
+    "es": "2640 tiene encendidos los bits 4, 6, 9 y 11, los meses de 30 días. Los demás dan 28 + 3 × (el mes no es 2). El ciclo visita los meses 2, 5, 8 y 11."
+   }
+  },
+  {
+   "id": "asm-tail-gcd",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Stack use of a tail call",
+    "es": "Uso de pila de una llamada de cola"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"gcd %d after %d jumps, depth %d\", 10, 0\n\n        section .text\nmain:\n        push    rbx\n        xor     ebx, ebx\n        mov     edi, 84\n        mov     esi, 36\n        mov     r8, rsp\n        call    gcd\n        mov     esi, eax\n        mov     edx, ebx\n        mov     ecx, r9d\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\ngcd:    mov     r9, r8\n        sub     r9, rsp                 ; bytes of stack in use here\n        mov     eax, edi\n        test    esi, esi\n        jz      .done\n        xor     edx, edx\n        div     esi\n        mov     edi, esi\n        mov     esi, edx\n        inc     ebx\n        jmp     gcd                     ; not a call\n.done:  ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "gcd 12 after 2 jumps, depth 8\n",
+   "hint": {
+    "en": "84 mod 36 = 12, then 36 mod 12 = 0: two jumps. The depth counts only the return address pushed by the first `call`.",
+    "es": "84 mod 36 = 12 y luego 36 mod 12 = 0: dos saltos. La profundidad cuenta solo la dirección de retorno que guardó el primer `call`."
+   }
+  },
+  {
+   "id": "asm-unroll-remainder",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Groups and leftovers",
+    "es": "Grupos y sobrantes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"sum %d, wide %d, single %d\", 10, 0\na:      dd      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\nN       equ     ($ - a) / 4\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel a]\n        xor     esi, esi\n        xor     edx, edx\n        xor     ecx, ecx\n        xor     eax, eax\n.wide:  add     esi, [rbx + rax*4]\n        add     esi, [rbx + rax*4 + 4]\n        add     esi, [rbx + rax*4 + 8]\n        add     esi, [rbx + rax*4 + 12]\n        inc     edx\n        add     eax, 4\n        cmp     eax, N - 3\n        jb      .wide\n.one:   cmp     eax, N\n        jae     .done\n        add     esi, [rbx + rax*4]\n        inc     ecx\n        inc     eax\n        jmp     .one\n.done:\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "sum 66, wide 2, single 3\n",
+   "hint": {
+    "en": "11 elements: groups start at 0 and 4, because a group starting at 8 would need 4 elements and only 3 remain.",
+    "es": "11 elementos: los grupos empiezan en 0 y 4, porque un grupo que empezara en 8 necesitaría 4 elementos y solo quedan 3."
+   }
+  },
+  {
+   "id": "asm-stack-code",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "Run the bytecode by hand",
+    "es": "Ejecuta el bytecode a mano"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%ld\", 10, 0\ncode:   db      1, 9, 1, 4, 3, 5, 1, 2, 4, 0\n; 0 = print and stop, 1 n = push n, 3 = subtract, 4 = multiply, 5 = duplicate\n\n        section .bss\nstack:  resq    8\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel code]\n        lea     rdx, [rel stack]        ; rdx = next free slot\n.next:  movzx   eax, byte [rbx]\n        inc     rbx\n        test    eax, eax\n        jz      .stop\n        cmp     eax, 1\n        je      .push\n        cmp     eax, 5\n        je      .dup\n        sub     rdx, 8                  ; two operands: the top one is popped\n        mov     rcx, [rdx]\n        cmp     eax, 4\n        je      .mul\n        sub     [rdx - 8], rcx\n        jmp     .next\n.mul:   imul    rcx, [rdx - 8]\n        mov     [rdx - 8], rcx\n        jmp     .next\n.push:  movzx   ecx, byte [rbx]\n        inc     rbx\n        jmp     .store\n.dup:   mov     rcx, [rdx - 8]\n.store: mov     [rdx], rcx\n        add     rdx, 8\n        jmp     .next\n.stop:  sub     rdx, 8\n        mov     rsi, [rdx]\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        xor     eax, eax\n        pop     rbx\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "10\n",
+   "hint": {
+    "en": "push 9, push 4, subtract → 5; duplicate; push 2, multiply the top two; then print the value on top of the stack.",
+    "es": "push 9, push 4, restar → 5; duplicar; push 2, multiplicar los dos de arriba; luego se imprime el valor que está en la cima de la pila."
+   }
+  },
+  {
+   "id": "asm-guard-value",
+   "lang": "predict",
+   "codeLang": "assembly",
+   "title": {
+    "en": "One byte too many",
+    "es": "Un byte de más"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "; What does this program print?\n        global  main\n        extern  printf\n\n        section .rodata\nfmt:    db      \"%s: guard %s\", 10, 0\nok:     db      \"intact\", 0\nbad:    db      \"changed\", 0\nw1:     db      \"seven77\", 0\nw2:     db      \"eight888\", 0\n\n        section .text\nmain:\n        push    rbx\n        lea     rbx, [rel w1]\n        call    fill\n        lea     rbx, [rel w2]\n        call    fill\n        xor     eax, eax\n        pop     rbx\n        ret\n\n; char buf[8] at [rsp + 8], guard value at [rsp + 16]\nfill:   sub     rsp, 40\n        mov     qword [rsp + 16], 0x55AA55\n        xor     ecx, ecx\n.copy:  mov     al, [rbx + rcx]\n        mov     [rsp + 8 + rcx], al     ; copies the 0 too\n        inc     ecx\n        test    al, al\n        jnz     .copy\n        lea     rdx, [rel ok]\n        lea     rax, [rel bad]\n        cmp     qword [rsp + 16], 0x55AA55\n        cmovne  rdx, rax\n        mov     rsi, rbx\n        lea     rdi, [rel fmt]\n        xor     eax, eax\n        call    printf\n        add     rsp, 40\n        ret\n\n        section .note.GNU-stack noalloc noexec nowrite progbits\n",
+   "starter": "",
+   "solution": "seven77: guard intact\neight888: guard changed\n",
+   "hint": {
+    "en": "\"seven77\" plus its terminator is exactly 8 bytes. \"eight888\" needs 9, and the ninth byte, a 0, lands on the guard.",
+    "es": "\"seven77\" con su terminador ocupa exactamente 8 bytes. \"eight888\" necesita 9, y el noveno byte, un 0, cae sobre el valor de guarda."
    }
   }
  ],

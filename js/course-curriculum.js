@@ -284,6 +284,38 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "assembly-c-interop"
         ]
+      },
+      {
+        "id": "asm-data-depth",
+        "title": {
+          "en": "Data and Numbers in Depth",
+          "es": "Datos y números a fondo"
+        },
+        "modules": [
+          "assembly-text-sorting-records",
+          "assembly-bits-multiword"
+        ]
+      },
+      {
+        "id": "asm-vectors-kernel",
+        "title": {
+          "en": "Vectors and the Operating System",
+          "es": "Vectores y el sistema operativo"
+        },
+        "modules": [
+          "assembly-floating-point-simd",
+          "assembly-syscalls-linking"
+        ]
+      },
+      {
+        "id": "asm-compilers-vm",
+        "title": {
+          "en": "Performance, Tools and a Virtual Machine",
+          "es": "Rendimiento, herramientas y una máquina virtual"
+        },
+        "modules": [
+          "assembly-compiler-output"
+        ]
       }
     ],
     "python": [
@@ -19049,6 +19081,56 @@ window.COURSE_CURRICULUM = {
             "en": "Registers and Sub-registers: The 16 general-purpose 64-bit registers are `rax rbx rcx rdx rsi rdi rbp rsp r8`–`r15`. Each has smaller names for its low part: `eax` (32 bits), `ax` (16), `al` (8) and, for the first four, `ah` (bits 15–8). A 32-bit write zero-extends to 64 bits; 8- and 16-bit writes keep the other bits. The other choices describe Program Structure and System Calls, Data Directives and Little-Endian Layout, Integer Arithmetic and Division.",
             "es": "Registros y subregistros: Los 16 registros de propósito general de 64 bits son `rax rbx rcx rdx rsi rdi rbp rsp r8`–`r15`. Cada uno tiene nombres más pequeños para su parte baja: `eax` (32 bits), `ax` (16), `al` (8) y, en los cuatro primeros, `ah` (bits 15–8). Una escritura de 32 bits extiende con ceros a 64 bits; las de 8 y 16 bits conservan los demás bits. Las otras opciones describen Estructura del programa y llamadas al sistema, Directivas de datos y disposición little-endian, Aritmética entera y división."
           }
+        },
+        {
+          "question": {
+            "en": "`rax` holds 0x00000000000001F0. After `movsx ecx, al`, what is `ecx`?",
+            "es": "`rax` contiene 0x00000000000001F0. Después de `movsx ecx, al`, ¿cuánto vale `ecx`?"
+          },
+          "options": {
+            "en": [
+              "0x000000F0",
+              "0xFFFFFFF0",
+              "0x000001F0",
+              "0xFFFFFFFF"
+            ],
+            "es": [
+              "0x000000F0",
+              "0xFFFFFFF0",
+              "0x000001F0",
+              "0xFFFFFFFF"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`al` is 0xF0, whose top bit is 1, so sign extension fills with ones: -16. `movzx` would give 0x000000F0.",
+            "es": "`al` es 0xF0, cuyo bit alto es 1, así que la extensión de signo rellena con unos: -16. `movzx` daría 0x000000F0."
+          }
+        },
+        {
+          "question": {
+            "en": "`mov rax, [rel total]` should read a variable declared as `total: dd 7`. What is wrong?",
+            "es": "`mov rax, [rel total]` debería leer una variable declarada como `total: dd 7`. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "`rel` is not allowed with `mov`",
+              "`dd` variables cannot be read",
+              "`dd` stores the bytes in big-endian order",
+              "It reads 8 bytes, 4 of them from whatever follows the variable"
+            ],
+            "es": [
+              "`rel` no se permite con `mov`",
+              "Las variables `dd` no se pueden leer",
+              "`dd` guarda los bytes en orden big-endian",
+              "Lee 8 bytes, 4 de ellos de lo que haya después de la variable"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The register decides the size of the access. Use `mov eax, [rel total]` for an unsigned value or `movsxd rax, dword [rel total]` for a signed one.",
+            "es": "El registro decide el tamaño del acceso. Usa `mov eax, [rel total]` con un valor sin signo o `movsxd rax, dword [rel total]` con uno con signo."
+          }
         }
       ]
     },
@@ -19816,6 +19898,56 @@ window.COURSE_CURRICULUM = {
             "en": "Signed and Unsigned Jumps: A conditional jump (`jcc`) goes to a label only if its condition holds. Signed conditions are less/greater (`jl`, `jle`, `jg`, `jge`) and unsigned ones below/above (`jb`, `jbe`, `ja`, `jae`); `cmovcc` copies a value under the same conditions without jumping. The other choices describe Flags, CMP and TEST, Loops, The Stack: push and pop.",
             "es": "Saltos con y sin signo: Un salto condicional (`jcc`) va a una etiqueta solo si su condición se cumple. Las condiciones con signo son menor/mayor (`jl`, `jle`, `jg`, `jge`) y las sin signo debajo/encima (`jb`, `jbe`, `ja`, `jae`); `cmovcc` copia un valor bajo las mismas condiciones sin saltar. Las otras opciones describen Banderas, CMP y TEST, Ciclos, La pila: push y pop."
           }
+        },
+        {
+          "question": {
+            "en": "In 8 bits, `mov al, 127` and then `add al, 1`. Which flags are set?",
+            "es": "En 8 bits, `mov al, 127` y luego `add al, 1`. ¿Qué banderas quedan activas?"
+          },
+          "options": {
+            "en": [
+              "OF and SF, but not CF",
+              "CF and ZF",
+              "CF and OF",
+              "Only SF"
+            ],
+            "es": [
+              "OF y SF, pero no CF",
+              "CF y ZF",
+              "CF y OF",
+              "Solo SF"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "127 + 1 = 128 fits unsigned, so CF = 0, but as signed it becomes -128: signed overflow (OF) and a negative result (SF).",
+            "es": "127 + 1 = 128 cabe sin signo, así que CF = 0, pero con signo se vuelve -128: desbordamiento con signo (OF) y resultado negativo (SF)."
+          }
+        },
+        {
+          "question": {
+            "en": "A procedure starts with `push rbx / push r12`. In which order must it restore them before `ret`?",
+            "es": "Un procedimiento empieza con `push rbx / push r12`. ¿En qué orden debe restaurarlos antes de `ret`?"
+          },
+          "options": {
+            "en": [
+              "`pop rbx`, `pop r12`",
+              "Any order, because the names are written in the code",
+              "`pop r12`, `pop rbx`",
+              "It is enough to do `add rsp, 16`"
+            ],
+            "es": [
+              "`pop rbx`, `pop r12`",
+              "En cualquier orden, porque los nombres están en el código",
+              "`pop r12`, `pop rbx`",
+              "Basta con hacer `add rsp, 16`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The stack is last in, first out. In the other order the two values are exchanged, and `add rsp, 16` drops them without restoring the registers.",
+            "es": "En la pila lo último que entra es lo primero que sale. En el otro orden los dos valores quedan intercambiados, y `add rsp, 16` los descarta sin restaurar los registros."
+          }
         }
       ]
     },
@@ -20233,6 +20365,56 @@ window.COURSE_CURRICULUM = {
             "en": "Effective Addresses: Base, Index, Scale: The effective address of a memory operand is base + index × scale + displacement, where base and index are registers, scale is 1, 2, 4 or 8 and the displacement is a signed 32-bit constant. It maps directly to `a[i]` (scale = element size), `p->field` (displacement = field offset) and combinations of both. The other choices describe Immediate, Register and Memory Operands, LEA for Address Arithmetic, Stack Frames and Local Variables.",
             "es": "Direcciones efectivas: base, índice, escala: La dirección efectiva de un operando de memoria es base + índice × escala + desplazamiento, donde base e índice son registros, la escala es 1, 2, 4 u 8 y el desplazamiento es una constante de 32 bits con signo. Corresponde directamente a `a[i]` (escala = tamaño del elemento), `p->campo` (desplazamiento = posición del campo) y combinaciones de ambos. Las otras opciones describen Operandos inmediatos, de registro y de memoria, LEA para aritmética de direcciones, Marcos de pila y variables locales."
           }
+        },
+        {
+          "question": {
+            "en": "`int m[3][4]` starts at `rbx`. With i in `rcx` and j in `rdx`, what does `lea rax, [rdx + rcx*4]` followed by `mov esi, [rbx + rax*4]` read?",
+            "es": "`int m[3][4]` empieza en `rbx`. Con i en `rcx` y j en `rdx`, ¿qué lee `lea rax, [rdx + rcx*4]` seguido de `mov esi, [rbx + rax*4]`?"
+          },
+          "options": {
+            "en": [
+              "`m[j][i]`",
+              "`m[i][j]`",
+              "`m[i][0] + j`",
+              "`m[4*i][j]`"
+            ],
+            "es": [
+              "`m[j][i]`",
+              "`m[i][j]`",
+              "`m[i][0] + j`",
+              "`m[4*i][j]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Row-major order: the element number is i × 4 columns + j, and each int takes 4 bytes. The two factors of 4 have different meanings.",
+            "es": "Orden por filas: el número de elemento es i × 4 columnas + j, y cada int ocupa 4 bytes. Los dos factores 4 significan cosas distintas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which computation can a single `lea` NOT do?",
+            "es": "¿Qué cálculo NO puede hacer un solo `lea`?"
+          },
+          "options": {
+            "en": [
+              "rdi × 9",
+              "rdi + rsi × 8 + 100",
+              "rdi + rsi",
+              "rdi × 7"
+            ],
+            "es": [
+              "rdi × 9",
+              "rdi + rsi × 8 + 100",
+              "rdi + rsi",
+              "rdi × 7"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "base + index × {1, 2, 4, 8} gives factors 2, 3, 4, 5, 8 and 9 with one register. 7 needs a second instruction, such as `lea rax, [rdi*8]` and `sub rax, rdi`.",
+            "es": "base + índice × {1, 2, 4, 8} da los factores 2, 3, 4, 5, 8 y 9 con un solo registro. 7 necesita otra instrucción, como `lea rax, [rdi*8]` y `sub rax, rdi`."
+          }
         }
       ]
     },
@@ -20649,6 +20831,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Linear and Binary Search: Linear search compares the target with each element in turn: up to n comparisons, on any data. Binary search keeps a range lo..hi of a sorted array, compares the middle element and discards half the range each step: about log2(n) comparisons, but only on sorted data. The other choices describe Array Traversal with Pointers, Null-Terminated Strings, String Instructions.",
             "es": "Búsqueda lineal y binaria: La búsqueda lineal compara el objetivo con cada elemento por turno: hasta n comparaciones, con cualquier dato. La búsqueda binaria mantiene un rango lo..hi de un arreglo ordenado, compara el elemento del medio y descarta la mitad del rango en cada paso: unas log2(n) comparaciones, pero solo con datos ordenados. Las otras opciones describen Recorrido de arreglos con punteros, Cadenas terminadas en nulo, Instrucciones de cadenas."
+          }
+        },
+        {
+          "question": {
+            "en": "Two pointers start at the ends of a 9-character string and swap bytes until they meet, using `cmp rsi, rdi / jb`. How many swaps are made?",
+            "es": "Dos punteros empiezan en los extremos de una cadena de 9 caracteres e intercambian bytes hasta encontrarse, con `cmp rsi, rdi / jb`. ¿Cuántos intercambios se hacen?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "5",
+              "4",
+              "8"
+            ],
+            "es": [
+              "9",
+              "5",
+              "4",
+              "8"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Four pairs are exchanged and the middle character stays. When both pointers are on it, `jb` (strictly below) ends the loop.",
+            "es": "Se intercambian cuatro pares y el carácter central se queda. Cuando ambos punteros están sobre él, `jb` (estrictamente menor) termina el ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about `repne scasb` with `al = 0` is true?",
+            "es": "¿Qué afirmación sobre `repne scasb` con `al = 0` es verdadera?"
+          },
+          "options": {
+            "en": [
+              "It stops when it finds a 0 byte or when `rcx` reaches 0, with `rdi` one past the last byte examined",
+              "It copies bytes until it finds a 0",
+              "It leaves `rdi` pointing at the 0 byte",
+              "It ignores `rcx`"
+            ],
+            "es": [
+              "Se detiene al encontrar un byte 0 o cuando `rcx` llega a 0, con `rdi` una posición después del último byte revisado",
+              "Copia bytes hasta encontrar un 0",
+              "Deja `rdi` apuntando al byte 0",
+              "Ignora `rcx`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`rdi` advances after every comparison, including the successful one. That is why string lengths computed this way subtract 1.",
+            "es": "`rdi` avanza después de cada comparación, incluida la que tuvo éxito. Por eso las longitudes calculadas así restan 1."
           }
         }
       ]
@@ -191742,6 +191974,2077 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The 16-Byte Stack Alignment Rule: The System V AMD64 ABI requires `rsp` to be a multiple of 16 whenever a `call` executes, so the callee starts with `rsp % 16 == 8`. Library code relies on it for aligned SSE loads and stores; a misaligned call may work by luck and then crash inside the library. The other choices describe Calling printf from Assembly, Callee-Saved Registers in Practice, Callbacks: qsort with an Assembly Comparator.",
             "es": "La regla de alineación de la pila a 16 bytes: La ABI System V AMD64 exige que `rsp` sea múltiplo de 16 cada vez que se ejecuta un `call`, así que la función llamada empieza con `rsp % 16 == 8`. El código de biblioteca depende de eso para cargas y escrituras SSE alineadas; una llamada desalineada puede funcionar por suerte y luego fallar dentro de la biblioteca. Las otras opciones describen Llamar a printf desde ensamblador, Registros que se conservan, en la práctica, Retrollamadas: qsort con una función de comparación en ensamblador."
+          }
+        },
+        {
+          "question": {
+            "en": "A call to `printf` has a format and seven integers. Where does the last integer go?",
+            "es": "Una llamada a `printf` tiene un formato y siete enteros. ¿Dónde va el último entero?"
+          },
+          "options": {
+            "en": [
+              "In `r10`",
+              "In `rax`",
+              "In `r9`",
+              "On the stack"
+            ],
+            "es": [
+              "En `r10`",
+              "En `rax`",
+              "En `r9`",
+              "En la pila"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The format uses `rdi`, so five integers fit in rsi, rdx, rcx, r8 and r9. The sixth and seventh are pushed in reverse order, keeping rsp aligned at the call, and the caller removes them afterwards.",
+            "es": "El formato usa `rdi`, así que caben cinco enteros en rsi, rdx, rcx, r8 y r9. El sexto y el séptimo se guardan en la pila en orden inverso, con rsp alineado en el call, y quien llama los quita después."
+          }
+        },
+        {
+          "question": {
+            "en": "`strlen` returned a length in `rax`, and the program then calls `atoi` before using the length. What must it do?",
+            "es": "`strlen` devolvió una longitud en `rax`, y el programa llama luego a `atoi` antes de usarla. ¿Qué debe hacer?"
+          },
+          "options": {
+            "en": [
+              "Nothing, because `atoi` returns in `edi`",
+              "Copy `rax` to `rbx`, having saved `rbx` in its own prologue",
+              "Copy `rax` to `r11`",
+              "Copy `rax` to `rcx` and set `al` to 0"
+            ],
+            "es": [
+              "Nada, porque `atoi` devuelve en `edi`",
+              "Copiar `rax` a `rbx`, habiendo guardado `rbx` en su propio prólogo",
+              "Copiar `rax` a `r11`",
+              "Copiar `rax` a `rcx` y poner `al` en 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`atoi` returns in `eax` and may change every caller-saved register, including rcx and r11. Only rbx, rbp, r12–r15 or the stack keep the value.",
+            "es": "`atoi` devuelve en `eax` y puede cambiar todos los registros que no se conservan, incluidos rcx y r11. Solo rbx, rbp, r12–r15 o la pila conservan el valor."
+          }
+        }
+      ]
+    },
+    "assembly-text-sorting-records": {
+      "minutes": 130,
+      "prerequisites": [
+        "assembly-c-interop"
+      ],
+      "whyItMatters": {
+        "en": "Almost every real program turns text into numbers, numbers into text, and lists into sorted lists. High-level languages hide the hard parts: a character may take four bytes, a digit string may not fit in 64 bits, a sort may quietly need n² comparisons, and one record field in the wrong order can make a table 50% larger. Writing these routines yourself, with every edge case visible, is the best preparation for reading `strtol`, `qsort` and JSON parsers in a debugger, and for understanding the bugs that make those routines famous.",
+        "es": "Casi todo programa real convierte texto en números, números en texto y listas en listas ordenadas. Los lenguajes de alto nivel esconden lo difícil: un carácter puede ocupar cuatro bytes, una cadena de dígitos puede no caber en 64 bits, un ordenamiento puede necesitar n² comparaciones sin avisar, y un campo en el orden equivocado puede hacer que una tabla ocupe 50% más. Escribir estas rutinas tú mismo, con cada caso límite a la vista, es la mejor preparación para leer `strtol`, `qsort` o un analizador de JSON en un depurador, y para entender los errores que los hicieron famosos."
+      },
+      "objectives": {
+        "en": [
+          "Decode and encode UTF-8 with shifts and masks, count characters, and detect malformed input.",
+          "Parse signed decimal text and report syntax errors and 64-bit overflow separately.",
+          "Print numbers in any power-of-two base and as fixed-width, right-aligned columns.",
+          "Implement insertion sort and quicksort, and explain when each one needs fewer comparisons.",
+          "Lay out records with correct alignment and stride, and move overlapping blocks in the right direction."
+        ],
+        "es": [
+          "Decodificar y codificar UTF-8 con desplazamientos y máscaras, contar caracteres y detectar entradas mal formadas.",
+          "Leer texto decimal con signo y reportar por separado los errores de sintaxis y el desbordamiento de 64 bits.",
+          "Imprimir números en cualquier base que sea potencia de dos y en columnas de ancho fijo alineadas a la derecha.",
+          "Implementar el ordenamiento por inserción y quicksort, y explicar cuándo cada uno necesita menos comparaciones.",
+          "Organizar registros con alineación y paso correctos, y mover bloques que se traslapan en la dirección adecuada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Loops, procedures and pointer walks from the earlier modules",
+          "Integer-to-text conversion by repeated division",
+          "`struc`, field offsets and padding"
+        ],
+        "es": [
+          "Ciclos, procedimientos y recorridos con punteros de los módulos anteriores",
+          "Conversión de entero a texto con divisiones repetidas",
+          "`struc`, desplazamientos de campos y relleno"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In UTF-8 every byte of the form `10xxxxxx` continues a character; counting the other bytes counts code points.",
+          "`lea ecx, [rax - '0']` followed by `cmp ecx, 9 / ja` tests for a digit with a single unsigned comparison.",
+          "A safe parser checks `jo` after the multiplication and after the addition, and accumulates negative values so that -2^63 is accepted.",
+          "Insertion sort is unbeatable on nearly sorted or tiny arrays; quicksort wins on large ones, about n log n comparisons on average.",
+          "Sorting fields from largest to smallest removes internal padding; overlapping moves toward higher addresses must copy backwards."
+        ],
+        "es": [
+          "En UTF-8 todo byte de la forma `10xxxxxx` continúa un carácter; contar los demás bytes cuenta los puntos de código.",
+          "`lea ecx, [rax - '0']` seguido de `cmp ecx, 9 / ja` comprueba si hay un dígito con una sola comparación sin signo.",
+          "Un analizador seguro revisa `jo` después de multiplicar y después de sumar, y acumula valores negativos para que -2^63 se acepte.",
+          "El ordenamiento por inserción es imbatible en arreglos casi ordenados o diminutos; quicksort gana en los grandes, con unas n log n comparaciones en promedio.",
+          "Ordenar los campos de mayor a menor elimina el relleno interno; los movimientos traslapados hacia direcciones mayores deben copiar hacia atrás."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming one byte is one character: slicing or reversing UTF-8 text by bytes cuts characters in half.",
+          "Checking for overflow only once at the end of the parse; a wrapped value can look perfectly normal.",
+          "Leaving the direction flag set after `std`: the next `rep movsb` in any function, including the C library, runs backwards.",
+          "Using `scale = 8` for 16- or 24-byte records: the hardware scale stops at 8, so multiply the index first or advance a pointer by the record size."
+        ],
+        "es": [
+          "Suponer que un byte es un carácter: cortar o invertir texto UTF-8 byte por byte parte caracteres a la mitad.",
+          "Revisar el desbordamiento solo una vez al final; un valor que dio la vuelta puede parecer perfectamente normal.",
+          "Dejar activada la bandera de dirección después de `std`: el siguiente `rep movsb` de cualquier función, incluso de la biblioteca de C, avanza al revés.",
+          "Usar `escala = 8` con registros de 16 o 24 bytes: la escala del hardware llega hasta 8, así que multiplica antes el índice o avanza un puntero por el tamaño del registro."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: decode by hand the bytes `C2 BF 51 75 C3 A9 3F`. Write each code point in the form U+XXXX, then check it by changing the string in the UTF-8 example.",
+          "Extend `parse_int` to accept a `0x` prefix followed by hexadecimal digits in either case, with its own overflow check (the top 4 bits must be 0 before each `shl rax, 4`).",
+          "Combine both sorts: make quicksort stop on parts of fewer than 8 elements and finish with one insertion sort over the whole array. Count comparisons for 200 pseudo-random numbers and find the best cutoff.",
+          "Write `memmove(rdi = dst, rsi = src, rdx = n)` that chooses the direction by comparing the pointers, and test it with overlaps in both directions and with n = 0.",
+          "Exam-style: a record has fields char, double, short, int, char in that order. Give every offset, the size, the best order of fields and the size it saves for one million records."
+        ],
+        "es": [
+          "Calentamiento: decodifica a mano los bytes `C2 BF 51 75 C3 A9 3F`. Escribe cada punto de código en la forma U+XXXX y compruébalo cambiando la cadena del ejemplo de UTF-8.",
+          "Extiende `parse_int` para aceptar el prefijo `0x` seguido de dígitos hexadecimales en mayúsculas o minúsculas, con su propia revisión de desbordamiento (los 4 bits altos deben valer 0 antes de cada `shl rax, 4`).",
+          "Combina ambos ordenamientos: haz que quicksort se detenga en partes de menos de 8 elementos y termina con una sola pasada de inserción sobre todo el arreglo. Cuenta comparaciones con 200 números pseudoaleatorios y busca el mejor límite.",
+          "Escribe `memmove(rdi = destino, rsi = origen, rdx = n)` que elija la dirección comparando los punteros, y pruébala con traslapes en ambos sentidos y con n = 0.",
+          "Tipo examen: un registro tiene los campos char, double, short, int, char en ese orden. Da cada desplazamiento, el tamaño, el mejor orden de los campos y cuánto se ahorra con un millón de registros."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can you find the start of a UTF-8 character from any byte in the middle of a text?",
+          "Why does `parse_int` build negative values and negate at the end instead of the other way round?",
+          "What input makes insertion sort need only n - 1 comparisons, and what input is its worst case?",
+          "When must an overlapping copy run backwards, and what happens if it runs forwards?"
+        ],
+        "es": [
+          "¿Por qué se puede encontrar el inicio de un carácter UTF-8 desde cualquier byte en medio de un texto?",
+          "¿Por qué `parse_int` construye valores negativos y cambia el signo al final, y no al revés?",
+          "¿Con qué entrada el ordenamiento por inserción necesita solo n - 1 comparaciones, y cuál es su peor caso?",
+          "¿Cuándo debe hacerse hacia atrás una copia traslapada, y qué pasa si se hace hacia adelante?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "UTF-8 Bytes and Code Points",
+            "es": "Bytes UTF-8 y puntos de código"
+          },
+          "definition": {
+            "en": "Unicode gives every character a number, its code point (U+00F1 is ñ). UTF-8 stores it in 1 to 4 bytes: ASCII keeps its single byte `0xxxxxxx`; longer characters start with `110xxxxx`, `1110xxxx` or `11110xxx`, and each following byte is `10xxxxxx` and carries 6 more bits.",
+            "es": "Unicode le da a cada carácter un número, su punto de código (U+00F1 es ñ). UTF-8 lo guarda en 1 a 4 bytes: ASCII conserva su único byte `0xxxxxxx`; los caracteres más largos empiezan con `110xxxxx`, `1110xxxx` o `11110xxx`, y cada byte siguiente es `10xxxxxx` y lleva 6 bits más."
+          }
+        },
+        {
+          "term": {
+            "en": "Parsing Numbers with Overflow Checks",
+            "es": "Leer números revisando el desbordamiento"
+          },
+          "definition": {
+            "en": "Turning digits into an integer with value = value × 10 + digit, while rejecting characters that are not digits and testing the overflow flag after each multiplication and addition, so that text too large for 64 bits is reported instead of silently wrapping.",
+            "es": "Convertir dígitos en un entero con valor = valor × 10 + dígito, rechazando los caracteres que no son dígitos y revisando la bandera de desbordamiento después de cada multiplicación y suma, para que un texto que no cabe en 64 bits se reporte en lugar de dar la vuelta en silencio."
+          }
+        },
+        {
+          "term": {
+            "en": "Hexadecimal, Binary and Padded Output",
+            "es": "Salida hexadecimal, binaria y con relleno"
+          },
+          "definition": {
+            "en": "In a base that is a power of two each digit is a fixed group of bits, so a mask and a shift replace the division: 1 bit per binary digit, 3 per octal and 4 per hexadecimal. Padding fixes the number of characters, with leading zeros or spaces, so that columns line up.",
+            "es": "En una base que es potencia de dos cada dígito es un grupo fijo de bits, así que una máscara y un desplazamiento sustituyen a la división: 1 bit por dígito binario, 3 por octal y 4 por hexadecimal. El relleno fija la cantidad de caracteres, con ceros o espacios a la izquierda, para que las columnas queden alineadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Insertion Sort and Quicksort",
+            "es": "Ordenamiento por inserción y quicksort"
+          },
+          "definition": {
+            "en": "Insertion sort lifts each element and shifts larger ones right until its place appears: up to n²/2 comparisons, but only n - 1 on sorted data. Quicksort partitions around a pivot and sorts both sides: about n log₂ n comparisons on average, n² in the worst case.",
+            "es": "El ordenamiento por inserción toma cada elemento y desplaza los mayores a la derecha hasta que aparece su lugar: hasta n²/2 comparaciones, pero solo n - 1 con datos ordenados. Quicksort divide alrededor de un pivote y ordena ambos lados: unas n log₂ n comparaciones en promedio, n² en el peor caso."
+          }
+        },
+        {
+          "term": {
+            "en": "Arrays of Records and Alignment",
+            "es": "Arreglos de registros y alineación"
+          },
+          "definition": {
+            "en": "A record groups fields at fixed offsets. Each field sits at a multiple of its own size, padding fills the gaps, and the total is rounded up so that the next record is aligned too. The distance between consecutive records, the stride, equals that padded size.",
+            "es": "Un registro agrupa campos en desplazamientos fijos. Cada campo va en un múltiplo de su propio tamaño, el relleno llena los huecos y el total se redondea hacia arriba para que el siguiente registro también quede alineado. La distancia entre registros consecutivos, el paso, es igual a ese tamaño con relleno."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Continuation Byte",
+            "es": "Byte de continuación"
+          },
+          "definition": {
+            "en": "In UTF-8, a byte of the form `10xxxxxx` (0x80 to 0xBF) that carries 6 bits of a character started earlier. Because no character starts with such a byte, a program can resynchronise after an error by skipping them.",
+            "es": "En UTF-8, un byte de la forma `10xxxxxx` (0x80 a 0xBF) que lleva 6 bits de un carácter iniciado antes. Como ningún carácter empieza con un byte así, un programa puede resincronizarse después de un error saltándoselos."
+          }
+        },
+        {
+          "term": {
+            "en": "Array Stride",
+            "es": "Paso de un arreglo"
+          },
+          "definition": {
+            "en": "The number of bytes from the start of one element to the start of the next, including padding. Address of element i = base + i × stride; when the stride is not 1, 2, 4 or 8 the multiplication needs its own instruction.",
+            "es": "La cantidad de bytes desde el inicio de un elemento hasta el inicio del siguiente, incluido el relleno. Dirección del elemento i = base + i × paso; cuando el paso no es 1, 2, 4 u 8, la multiplicación necesita su propia instrucción."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+            "es": "RFC 3629: UTF-8, un formato de transformación de ISO 10646 (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc3629"
+        },
+        {
+          "label": {
+            "en": "MOVS and the direction flag (x86 instruction reference)",
+            "es": "MOVS y la bandera de dirección (referencia de instrucciones x86, en inglés)"
+          },
+          "url": "https://www.felixcloutier.com/x86/movs:movsb:movsw:movsd:movsq"
+        },
+        {
+          "label": {
+            "en": "Quicksort, Algorithms 4th edition (Princeton)",
+            "es": "Quicksort, Algorithms 4.ª edición (Princeton, en inglés)"
+          },
+          "url": "https://algs4.cs.princeton.edu/23quicksort/"
+        },
+        {
+          "label": {
+            "en": "NASM manual: macros, struc and alignb",
+            "es": "Manual de NASM: macros, struc y alignb (en inglés)"
+          },
+          "url": "https://www.nasm.us/doc/nasmdoc5.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A UTF-8 text contains the bytes `48 C3 B3 6C 61`. How many characters does it have?",
+            "es": "Un texto UTF-8 contiene los bytes `48 C3 B3 6C 61`. ¿Cuántos caracteres tiene?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "4",
+              "3",
+              "It cannot be known without a length"
+            ],
+            "es": [
+              "5",
+              "4",
+              "3",
+              "No se puede saber sin una longitud"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`B3` is `10110011`, a continuation byte, so it does not start a character. The other four bytes do: H, ó, l, a.",
+            "es": "`B3` es `10110011`, un byte de continuación, así que no inicia un carácter. Los otros cuatro sí: H, ó, l, a."
+          }
+        },
+        {
+          "question": {
+            "en": "Which test accepts exactly the characters `0` to `9` in `al`?",
+            "es": "¿Qué prueba acepta exactamente los caracteres `0` a `9` en `al`?"
+          },
+          "options": {
+            "en": [
+              "`sub al, '0'` / `cmp al, 9` / `jg bad`",
+              "`cmp al, '9'` / `ja bad`",
+              "`sub al, '0'` / `cmp al, 9` / `ja bad`",
+              "`and al, 15` / `cmp al, 9` / `ja bad`"
+            ],
+            "es": [
+              "`sub al, '0'` / `cmp al, 9` / `jg malo`",
+              "`cmp al, '9'` / `ja malo`",
+              "`sub al, '0'` / `cmp al, 9` / `ja malo`",
+              "`and al, 15` / `cmp al, 9` / `ja malo`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Characters below `0` wrap to large unsigned values, so one unsigned `ja` rejects both sides. With the signed `jg`, a space (32 - 48 = -16) would be accepted.",
+            "es": "Los caracteres menores que `0` dan la vuelta a valores grandes sin signo, así que un solo `ja` sin signo rechaza ambos lados. Con `jg`, que es con signo, un espacio (32 - 48 = -16) se aceptaría."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the safe parser compute `rax = rax * 10 - digit` instead of adding?",
+            "es": "¿Por qué el analizador seguro calcula `rax = rax * 10 - dígito` en vez de sumar?"
+          },
+          "options": {
+            "en": [
+              "Because `sub` is faster than `add`",
+              "Because the digits arrive in reverse order",
+              "Because `imul` only works on negative numbers",
+              "Because -2^63 is representable and +2^63 is not, so the negative side covers every valid input"
+            ],
+            "es": [
+              "Porque `sub` es más rápido que `add`",
+              "Porque los dígitos llegan en orden inverso",
+              "Porque `imul` solo funciona con números negativos",
+              "Porque -2^63 se puede representar y +2^63 no, así que el lado negativo cubre toda entrada válida"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The negative range has one value more. Accumulating negatives accepts \"-9223372036854775808\"; only positive inputs are negated at the end, and that single `neg` can be checked with `jo`.",
+            "es": "El rango negativo tiene un valor más. Acumular negativos acepta \"-9223372036854775808\"; solo las entradas positivas cambian de signo al final, y ese único `neg` se revisa con `jo`."
+          }
+        },
+        {
+          "question": {
+            "en": "How many bits does one octal digit consume when a number is printed with masks and shifts?",
+            "es": "¿Cuántos bits consume un dígito octal al imprimir un número con máscaras y desplazamientos?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "8",
+              "4",
+              "1"
+            ],
+            "es": [
+              "3",
+              "8",
+              "4",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "8 = 2³, so each digit is `value & 7` followed by `shr value, 3`.",
+            "es": "8 = 2³, así que cada dígito es `valor & 7` seguido de `shr valor, 3`."
+          }
+        },
+        {
+          "question": {
+            "en": "An array of 10 000 elements is already sorted except for its last element. Which statement is true?",
+            "es": "Un arreglo de 10 000 elementos ya está ordenado, salvo el último. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "Insertion sort needs about 50 million comparisons",
+              "Insertion sort needs at most about 20 000 comparisons",
+              "Both algorithms need exactly n log n comparisons",
+              "Quicksort needs only n - 1 comparisons"
+            ],
+            "es": [
+              "El ordenamiento por inserción necesita unos 50 millones de comparaciones",
+              "El ordenamiento por inserción necesita como máximo unas 20 000 comparaciones",
+              "Ambos algoritmos necesitan exactamente n log n comparaciones",
+              "Quicksort necesita solo n - 1 comparaciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each element already in place costs one comparison, and the last one can travel at most 9 999 positions: under 20 000 in total.",
+            "es": "Cada elemento que ya está en su lugar cuesta una comparación, y el último puede recorrer como máximo 9 999 posiciones: menos de 20 000 en total."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the quicksort in this module recurse only into the smaller part and loop on the larger one?",
+            "es": "¿Por qué el quicksort de este módulo hace la recursión solo en la parte menor y sigue en ciclo con la mayor?"
+          },
+          "options": {
+            "en": [
+              "To make the sort stable",
+              "To avoid choosing a pivot",
+              "To keep the recursion depth below log₂ n even with bad pivots",
+              "To need fewer swaps"
+            ],
+            "es": [
+              "Para que el ordenamiento sea estable",
+              "Para no tener que elegir un pivote",
+              "Para que la profundidad de la recursión no pase de log₂ n aunque los pivotes sean malos",
+              "Para necesitar menos intercambios"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The part that uses the stack has at most half the elements, so the depth is logarithmic. Bad pivots can still cost n² comparisons, but not a stack overflow.",
+            "es": "La parte que usa la pila tiene como máximo la mitad de los elementos, así que la profundidad es logarítmica. Los malos pivotes aún pueden costar n² comparaciones, pero no un desbordamiento de pila."
+          }
+        },
+        {
+          "question": {
+            "en": "`struct { char a; long b; char c; int d; }`: what is the size, and what is it after ordering the fields b, d, a, c?",
+            "es": "`struct { char a; long b; char c; int d; }`: ¿cuál es el tamaño y cuánto mide al ordenar los campos como b, d, a, c?"
+          },
+          "options": {
+            "en": [
+              "14 and 14",
+              "16 and 16",
+              "24 and 14",
+              "24 and 16"
+            ],
+            "es": [
+              "14 y 14",
+              "16 y 16",
+              "24 y 14",
+              "24 y 16"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Declared order: a at 0, b at 8, c at 16, d at 20, total 24. Reordered: b 0, d 8, a 12, c 13, rounded up to 16.",
+            "es": "Orden declarado: a en 0, b en 8, c en 16, d en 20, total 24. Reordenado: b 0, d 8, a 12, c 13, redondeado a 16."
+          }
+        },
+        {
+          "question": {
+            "en": "You need to move 100 qwords from `a` to `a + 8`. Which setup is correct?",
+            "es": "Necesitas mover 100 qwords de `a` a `a + 8`. ¿Qué preparación es correcta?"
+          },
+          "options": {
+            "en": [
+              "`std`, `rsi = a + 792`, `rdi = a + 800`, `rcx = 100`, `rep movsq`, `cld`",
+              "`cld`, `rsi = a`, `rdi = a + 8`, `rcx = 100`, `rep movsq`",
+              "`std`, `rsi = a`, `rdi = a + 8`, `rcx = 100`, `rep movsq`",
+              "`cld`, `rsi = a + 792`, `rdi = a + 800`, `rcx = 100`, `rep movsq`"
+            ],
+            "es": [
+              "`std`, `rsi = a + 792`, `rdi = a + 800`, `rcx = 100`, `rep movsq`, `cld`",
+              "`cld`, `rsi = a`, `rdi = a + 8`, `rcx = 100`, `rep movsq`",
+              "`std`, `rsi = a`, `rdi = a + 8`, `rcx = 100`, `rep movsq`",
+              "`cld`, `rsi = a + 792`, `rdi = a + 800`, `rcx = 100`, `rep movsq`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The destination is higher and overlaps, so start at the last qword (offset 99 × 8 = 792) and go down. The forward version would copy the first qword over every other one.",
+            "es": "El destino está más arriba y se traslapa, así que se empieza en el último qword (desplazamiento 99 × 8 = 792) y se baja. La versión hacia adelante copiaría el primer qword sobre todos los demás."
+          }
+        }
+      ]
+    },
+    "assembly-bits-multiword": {
+      "minutes": 130,
+      "prerequisites": [
+        "assembly-text-sorting-records"
+      ],
+      "whyItMatters": {
+        "en": "Cryptography multiplies numbers of thousands of bits on a machine whose registers hold 64. File formats, colours, network headers and permissions pack several values into one word. Compilers replace almost every division by a constant with a multiplication that looks like nonsense until you know the trick. All of it rests on a few instructions and one flag, the carry, that high-level languages barely expose. This is the area where assembly can still do in one instruction what C needs several lines to express.",
+        "es": "La criptografía multiplica números de miles de bits en una máquina cuyos registros guardan 64. Los formatos de archivo, los colores, los encabezados de red y los permisos empaquetan varios valores en una palabra. Los compiladores cambian casi toda división entre una constante por una multiplicación que parece un disparate hasta que conoces el truco. Todo eso se apoya en unas pocas instrucciones y en una bandera, el acarreo, que los lenguajes de alto nivel casi no muestran. En este terreno el ensamblador todavía hace en una instrucción lo que en C toma varias líneas."
+      },
+      "objectives": {
+        "en": [
+          "Choose between `shl`, `shr`, `sar`, `rol` and `ror`, and extract, clear and insert bit fields with masks.",
+          "Add, subtract, negate and compare numbers of any width with `adc` and `sbb`, keeping the carry alive in a loop.",
+          "Use the 128-bit forms of `mul`, `imul` and `div`, and predict when `div` would fault.",
+          "Recognise and verify the `lea`, shift and magic-number sequences that replace multiplication and division.",
+          "Rewrite small decisions without jumps, and judge when that helps."
+        ],
+        "es": [
+          "Elegir entre `shl`, `shr`, `sar`, `rol` y `ror`, y extraer, borrar e insertar campos de bits con máscaras.",
+          "Sumar, restar, negar y comparar números de cualquier ancho con `adc` y `sbb`, conservando el acarreo dentro de un ciclo.",
+          "Usar las formas de 128 bits de `mul`, `imul` y `div`, y predecir cuándo fallaría `div`.",
+          "Reconocer y verificar las secuencias con `lea`, desplazamientos y números mágicos que sustituyen a la multiplicación y la división.",
+          "Reescribir decisiones pequeñas sin saltos y juzgar cuándo conviene."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Flags after `cmp`, `test`, `add` and `sub`",
+          "Two's complement and hexadecimal notation",
+          "Procedures and loops over arrays"
+        ],
+        "es": [
+          "Banderas después de `cmp`, `test`, `add` y `sub`",
+          "Complemento a dos y notación hexadecimal",
+          "Procedimientos y ciclos sobre arreglos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`shr` fills with zeros, `sar` with copies of the sign bit; rotates lose nothing.",
+          "`add` then `adc` carries from one word to the next; between them only instructions that leave CF alone are allowed, such as `mov`, `lea`, `inc` and `dec`.",
+          "`mul r64` produces 128 bits in `rdx:rax`; `div r64` faults exactly when `rdx >= divisor`.",
+          "Division by a constant becomes a multiplication by a scaled reciprocal and a shift; signed division by 2^k needs a correction before `sar`.",
+          "`sbb r, r` turns the carry into a mask of all zeros or all ones, the basis of many branchless tricks."
+        ],
+        "es": [
+          "`shr` rellena con ceros, `sar` con copias del bit de signo; las rotaciones no pierden nada.",
+          "`add` y luego `adc` llevan el acarreo de una palabra a la siguiente; entre ambas solo se permiten instrucciones que no toquen CF, como `mov`, `lea`, `inc` y `dec`.",
+          "`mul r64` produce 128 bits en `rdx:rax`; `div r64` falla exactamente cuando `rdx >= divisor`.",
+          "La división entre una constante se vuelve una multiplicación por un recíproco escalado y un desplazamiento; la división con signo entre 2^k necesita una corrección antes de `sar`.",
+          "`sbb r, r` convierte el acarreo en una máscara de puros ceros o puros unos, la base de muchos trucos sin saltos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Shifting by 32 or more on a 32-bit register: the CPU uses only the low 5 bits of the count (6 bits for 64-bit registers), so `shl eax, cl` with cl = 32 changes nothing.",
+          "Advancing pointers with `add` inside an `adc` loop, which overwrites the carry that the next limb needs.",
+          "Using `sar` for signed division: -7 `sar` 1 is -4, but -7 / 2 in C is -3.",
+          "Making everything branchless: `cmov` always computes both values and waits for both, so a well-predicted jump is often faster."
+        ],
+        "es": [
+          "Desplazar 32 o más en un registro de 32 bits: la CPU usa solo los 5 bits bajos de la cuenta (6 bits en registros de 64), así que `shl eax, cl` con cl = 32 no cambia nada.",
+          "Avanzar punteros con `add` dentro de un ciclo con `adc`, lo que borra el acarreo que necesita la siguiente palabra.",
+          "Usar `sar` como división con signo: -7 `sar` 1 es -4, pero -7 / 2 en C es -3.",
+          "Quitar todos los saltos: `cmov` siempre calcula ambos valores y espera a los dos, así que un salto bien predicho suele ser más rápido."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for `eax = 0x90000005`, write the results of `shl eax, 1`, `shr eax, 1`, `sar eax, 1`, `rol eax, 4` and `ror eax, 4`, with the carry flag after each one.",
+          "Compute Fibonacci numbers with 256-bit addition and print F(300). Find the first Fibonacci number that does not fit in 256 bits.",
+          "Write `mul256(rdi = result, rsi = a, rdx = b)`, schoolbook multiplication of two 4-limb numbers into 8 limbs, and check it with (2^256 - 1)², whose limbs you can work out by hand.",
+          "Compile `unsigned f(unsigned x) { return x / 7; }` with `gcc -O2 -S` or on Compiler Explorer. Translate the result to NASM and test it against `div` for 100 000 values.",
+          "Exam-style: write a sequence without jumps that leaves in `eax` the number of values among edi, esi and edx that are negative, and explain each flag you use."
+        ],
+        "es": [
+          "Calentamiento: con `eax = 0x90000005`, escribe el resultado de `shl eax, 1`, `shr eax, 1`, `sar eax, 1`, `rol eax, 4` y `ror eax, 4`, con la bandera de acarreo después de cada una.",
+          "Calcula números de Fibonacci con sumas de 256 bits e imprime F(300). Encuentra el primero que no cabe en 256 bits.",
+          "Escribe `mul256(rdi = resultado, rsi = a, rdx = b)`, la multiplicación escolar de dos números de 4 palabras en 8 palabras, y compruébala con (2^256 - 1)², cuyas palabras puedes deducir a mano.",
+          "Compila `unsigned f(unsigned x) { return x / 7; }` con `gcc -O2 -S` o en Compiler Explorer. Traduce el resultado a NASM y pruébalo contra `div` con 100 000 valores.",
+          "Tipo examen: escribe una secuencia sin saltos que deje en `eax` cuántos de los valores edi, esi y edx son negativos, y explica cada bandera que uses."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why may a carry-chain loop use `lea` and `dec` between two `adc` instructions, but not `add` or `cmp`?",
+          "How can you tell, before executing it, that `div rcx` will raise an exception?",
+          "Why does signed division by 8 add 7 to negative numbers before `sar`?",
+          "What does `cmp rax, 256` followed by `sbb rdx, rdx` leave in `rdx`?"
+        ],
+        "es": [
+          "¿Por qué un ciclo con cadena de acarreo puede usar `lea` y `dec` entre dos `adc`, pero no `add` ni `cmp`?",
+          "¿Cómo puedes saber, antes de ejecutarla, que `div rcx` provocará una excepción?",
+          "¿Por qué la división con signo entre 8 suma 7 a los números negativos antes del `sar`?",
+          "¿Qué deja en `rdx` la secuencia `cmp rax, 256` y luego `sbb rdx, rdx`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Shifts, Rotates and Masks",
+            "es": "Desplazamientos, rotaciones y máscaras"
+          },
+          "definition": {
+            "en": "A shift moves all the bits of a register: `shl` and `shr` bring in zeros, `sar` copies of the sign bit. A rotate (`rol`, `ror`) brings the bits that leave back in at the other end. A mask is a pattern used with `and`, `or` or `xor` to keep, set or flip chosen bits.",
+            "es": "Un desplazamiento mueve todos los bits de un registro: `shl` y `shr` meten ceros, `sar` copias del bit de signo. Una rotación (`rol`, `ror`) hace entrar por el otro extremo los bits que salen. Una máscara es un patrón que se usa con `and`, `or` o `xor` para conservar, encender o invertir ciertos bits."
+          }
+        },
+        {
+          "term": {
+            "en": "Carry Chains with ADC and SBB",
+            "es": "Cadenas de acarreo con ADC y SBB"
+          },
+          "definition": {
+            "en": "A way to add or subtract numbers wider than a register: `add` handles the lowest words and leaves the carry in CF, and each `adc` adds the next pair of words plus CF. `sub` and `sbb` do the same with the borrow. The final CF tells whether the result overflowed.",
+            "es": "Una manera de sumar o restar números más anchos que un registro: `add` procesa las palabras más bajas y deja el acarreo en CF, y cada `adc` suma el siguiente par de palabras más CF. `sub` y `sbb` hacen lo mismo con el préstamo. El CF final indica si el resultado se desbordó."
+          }
+        },
+        {
+          "term": {
+            "en": "128-Bit Multiplication and Division",
+            "es": "Multiplicación y división de 128 bits"
+          },
+          "definition": {
+            "en": "The one-operand `mul` and `imul` leave the full 128-bit product of `rax` and the operand in `rdx:rax`. `div` and `idiv` go the other way, dividing `rdx:rax` by a 64-bit value; if the quotient does not fit in 64 bits the CPU raises a divide error.",
+            "es": "`mul` e `imul` con un operando dejan en `rdx:rax` el producto completo de 128 bits de `rax` por el operando. `div` e `idiv` van en sentido contrario y dividen `rdx:rax` entre un valor de 64 bits; si el cociente no cabe en 64 bits, la CPU provoca un error de división."
+          }
+        },
+        {
+          "term": {
+            "en": "Compiler Tricks for Multiply and Divide",
+            "es": "Trucos del compilador para multiplicar y dividir"
+          },
+          "definition": {
+            "en": "Cheap sequences that replace `mul` and `div` when one operand is a constant: `lea` and `shl` for products such as x·13, an exact shift for unsigned division by 2^k, a corrected `sar` for signed division, and multiplication by a rounded reciprocal (a \"magic number\") followed by a shift for other divisors.",
+            "es": "Secuencias baratas que sustituyen a `mul` y `div` cuando un operando es constante: `lea` y `shl` para productos como x·13, un desplazamiento exacto para dividir sin signo entre 2^k, un `sar` corregido para la división con signo, y la multiplicación por un recíproco redondeado (un \"número mágico\") seguida de un desplazamiento para otros divisores."
+          }
+        },
+        {
+          "term": {
+            "en": "Branchless Code with SETcc and CMOV",
+            "es": "Código sin saltos con SETcc y CMOV"
+          },
+          "definition": {
+            "en": "Code that turns a condition into data instead of a jump: `setcc` writes 1 or 0 in a byte, `cmovcc` copies a register only if the condition holds, and `sbb r, r` or `sar r, 63` build masks. It avoids branch mispredictions at the price of always doing all the work.",
+            "es": "Código que convierte una condición en un dato en vez de un salto: `setcc` escribe 1 o 0 en un byte, `cmovcc` copia un registro solo si se cumple la condición, y `sbb r, r` o `sar r, 63` construyen máscaras. Evita los errores de predicción de saltos a cambio de hacer siempre todo el trabajo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Limb",
+            "es": "Limb (palabra de un entero grande)"
+          },
+          "definition": {
+            "en": "One machine word of a multiword integer, usually 64 bits. A 256-bit number has four limbs, normally stored with the least significant one first so that carries travel toward higher addresses.",
+            "es": "Una palabra de máquina de un entero de varias palabras, por lo general de 64 bits. Un número de 256 bits tiene cuatro, guardadas normalmente con la menos significativa primero para que el acarreo viaje hacia direcciones mayores."
+          }
+        },
+        {
+          "term": {
+            "en": "Carry Flag",
+            "es": "Bandera de acarreo"
+          },
+          "definition": {
+            "en": "The CF bit of `rflags`. An addition sets it when the unsigned result does not fit, a subtraction when it needs a borrow, and a shift or rotate stores in it the last bit moved out. `adc`, `sbb`, `setc` and `jc` read it.",
+            "es": "El bit CF de `rflags`. Una suma lo activa cuando el resultado sin signo no cabe, una resta cuando necesita pedir prestado, y un desplazamiento o rotación guarda en él el último bit que salió. Lo leen `adc`, `sbb`, `setc` y `jc`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "ADC: add with carry (x86 instruction reference)",
+            "es": "ADC: suma con acarreo (referencia de instrucciones x86, en inglés)"
+          },
+          "url": "https://www.felixcloutier.com/x86/adc"
+        },
+        {
+          "label": {
+            "en": "Bit Twiddling Hacks (Sean Eron Anderson, Stanford)",
+            "es": "Bit Twiddling Hacks: trucos con bits (Sean Eron Anderson, Stanford, en inglés)"
+          },
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html"
+        },
+        {
+          "label": {
+            "en": "Division by Invariant Integers using Multiplication (Granlund and Montgomery, PDF)",
+            "es": "División entre enteros constantes por medio de multiplicaciones (Granlund y Montgomery, PDF, en inglés)"
+          },
+          "url": "https://gmplib.org/~tege/divcnst-pldi94.pdf"
+        },
+        {
+          "label": {
+            "en": "Agner Fog: Optimizing subroutines in assembly language (PDF)",
+            "es": "Agner Fog: optimización de subrutinas en ensamblador (PDF, en inglés)"
+          },
+          "url": "https://www.agner.org/optimize/optimizing_assembly.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "`eax = 0x80000010`. What is `eax` after `sar eax, 4`?",
+            "es": "`eax = 0x80000010`. ¿Cuánto vale `eax` después de `sar eax, 4`?"
+          },
+          "options": {
+            "en": [
+              "0x08000001",
+              "0xF8000001",
+              "0x00000100",
+              "0x08000000"
+            ],
+            "es": [
+              "0x08000001",
+              "0xF8000001",
+              "0x00000100",
+              "0x08000000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`sar` fills with copies of the sign bit, which is 1 here. 0x08000001 would be the result of `shr`.",
+            "es": "`sar` rellena con copias del bit de signo, que aquí es 1. 0x08000001 sería el resultado de `shr`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which sequence replaces bits 8 to 11 of `eax` with the 4-bit value in `edx`?",
+            "es": "¿Qué secuencia reemplaza los bits 8 a 11 de `eax` por el valor de 4 bits que hay en `edx`?"
+          },
+          "options": {
+            "en": [
+              "`shl edx, 8` / `or eax, edx`",
+              "`and eax, 0xF00` / `shl edx, 8` / `or eax, edx`",
+              "`shl edx, 8` / `xor eax, edx`",
+              "`and eax, ~0xF00` / `shl edx, 8` / `or eax, edx`"
+            ],
+            "es": [
+              "`shl edx, 8` / `or eax, edx`",
+              "`and eax, 0xF00` / `shl edx, 8` / `or eax, edx`",
+              "`shl edx, 8` / `xor eax, edx`",
+              "`and eax, ~0xF00` / `shl edx, 8` / `or eax, edx`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Clear the field first, then insert. Without the `and`, old bits stay mixed with the new ones.",
+            "es": "Primero se borra el campo y luego se inserta. Sin el `and`, los bits viejos quedan mezclados con los nuevos."
+          }
+        },
+        {
+          "question": {
+            "en": "In a loop of `adc` instructions over an array, which way of advancing the pointer keeps the program correct?",
+            "es": "En un ciclo de instrucciones `adc` sobre un arreglo, ¿qué forma de avanzar el puntero mantiene correcto el programa?"
+          },
+          "options": {
+            "en": [
+              "`lea rsi, [rsi + 8]`",
+              "`add rsi, 8`",
+              "`sub rsi, -8`",
+              "`xor rsi, 8`"
+            ],
+            "es": [
+              "`lea rsi, [rsi + 8]`",
+              "`add rsi, 8`",
+              "`sub rsi, -8`",
+              "`xor rsi, 8`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`lea` changes no flags. The other three write CF, destroying the carry that the next `adc` needs.",
+            "es": "`lea` no cambia ninguna bandera. Las otras tres escriben CF y destruyen el acarreo que necesita el siguiente `adc`."
+          }
+        },
+        {
+          "question": {
+            "en": "`rdx = 3`, `rax = 0` and `rcx = 3`. What does `div rcx` do?",
+            "es": "`rdx = 3`, `rax = 0` y `rcx = 3`. ¿Qué hace `div rcx`?"
+          },
+          "options": {
+            "en": [
+              "Leaves 1 in `rax`",
+              "Leaves 0 in `rax` and 3 in `rdx`",
+              "Raises a divide error, because the quotient 2^64 does not fit",
+              "Sets the carry flag and continues"
+            ],
+            "es": [
+              "Deja 1 en `rax`",
+              "Deja 0 en `rax` y 3 en `rdx`",
+              "Provoca un error de división, porque el cociente 2^64 no cabe",
+              "Activa la bandera de acarreo y continúa"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The dividend is 3 × 2^64. The quotient fits in 64 bits only when `rdx < divisor`; here they are equal. Linux delivers the exception as SIGFPE.",
+            "es": "El dividendo es 3 × 2^64. El cociente cabe en 64 bits solo cuando `rdx < divisor`; aquí son iguales. Linux entrega la excepción como SIGFPE."
+          }
+        },
+        {
+          "question": {
+            "en": "A disassembly shows `mov ecx, 0xCCCCCCCD / imul rax, rcx / shr rax, 35` on a zero-extended 32-bit value. What does it compute?",
+            "es": "Un desensamblado muestra `mov ecx, 0xCCCCCCCD / imul rax, rcx / shr rax, 35` sobre un valor de 32 bits extendido con ceros. ¿Qué calcula?"
+          },
+          "options": {
+            "en": [
+              "x × 10",
+              "x mod 10",
+              "A hash of x",
+              "x / 10, unsigned"
+            ],
+            "es": [
+              "x × 10",
+              "x mod 10",
+              "Un hash de x",
+              "x / 10, sin signo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "0xCCCCCCCD is 2^35 / 10 rounded up. Multiplying and dropping 35 bits gives the exact quotient for every 32-bit value.",
+            "es": "0xCCCCCCCD es 2^35 / 10 redondeado hacia arriba. Multiplicar y descartar 35 bits da el cociente exacto para todo valor de 32 bits."
+          }
+        },
+        {
+          "question": {
+            "en": "With `x = -9`, what do `sar x, 1` and the C expression `x / 2` give?",
+            "es": "Con `x = -9`, ¿qué dan `sar x, 1` y la expresión de C `x / 2`?"
+          },
+          "options": {
+            "en": [
+              "-5 and -4",
+              "-4 and -4",
+              "-4 and -5",
+              "-5 and -5"
+            ],
+            "es": [
+              "-5 y -4",
+              "-4 y -4",
+              "-4 y -5",
+              "-5 y -5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`sar` rounds toward minus infinity, C truncates toward zero. They agree only when the division is exact or x is not negative.",
+            "es": "`sar` redondea hacia menos infinito; C trunca hacia cero. Coinciden solo cuando la división es exacta o x no es negativo."
+          }
+        },
+        {
+          "question": {
+            "en": "Right after `cmp rdi, rsi`, which pair leaves the smaller of the two signed values in `rax`?",
+            "es": "Justo después de `cmp rdi, rsi`, ¿qué par deja en `rax` el menor de los dos valores con signo?"
+          },
+          "options": {
+            "en": [
+              "`mov rax, rdi` / `cmovl rax, rsi`",
+              "`mov rax, rdi` / `cmovg rax, rsi`",
+              "`mov rax, rsi` / `cmovg rax, rdi`",
+              "`mov rax, rdi` / `cmova rax, rsi`"
+            ],
+            "es": [
+              "`mov rax, rdi` / `cmovl rax, rsi`",
+              "`mov rax, rdi` / `cmovg rax, rsi`",
+              "`mov rax, rsi` / `cmovg rax, rdi`",
+              "`mov rax, rdi` / `cmova rax, rsi`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Start with rdi and replace it with rsi if rdi is greater. `mov` does not touch the flags; `cmova` would compare as unsigned.",
+            "es": "Se empieza con rdi y se reemplaza por rsi si rdi es mayor. `mov` no toca las banderas; `cmova` compararía sin signo."
+          }
+        },
+        {
+          "question": {
+            "en": "When is a jump likely to beat a `cmov`?",
+            "es": "¿Cuándo es probable que un salto le gane a un `cmov`?"
+          },
+          "options": {
+            "en": [
+              "When the condition is random",
+              "When both values are already in registers",
+              "When the condition almost always goes the same way and one side is expensive to compute",
+              "Never: `cmov` is always at least as fast"
+            ],
+            "es": [
+              "Cuando la condición es aleatoria",
+              "Cuando ambos valores ya están en registros",
+              "Cuando la condición casi siempre va hacia el mismo lado y calcular uno de los valores es caro",
+              "Nunca: `cmov` siempre es al menos igual de rápido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A well-predicted jump costs almost nothing and skips the expensive side. `cmov` needs both values computed before it can choose.",
+            "es": "Un salto bien predicho casi no cuesta y se salta el lado caro. `cmov` necesita que ambos valores estén calculados antes de elegir."
+          }
+        }
+      ]
+    },
+    "assembly-floating-point-simd": {
+      "minutes": 135,
+      "prerequisites": [
+        "assembly-bits-multiword"
+      ],
+      "whyItMatters": {
+        "en": "Every `double` in a compiled C, Rust or JavaScript program passes through the `xmm` registers, and every fast image filter, audio mixer, JSON parser and neural network relies on doing the same operation on many values at once. SSE2 is part of the x86-64 baseline, so code written with it runs on any 64-bit PC. Learning it explains results that surprise programmers in every language, such as 0.1 + 0.2, NaN not being equal to itself and 2.5 rounding to 2, and it is the foundation for AVX and for reading vectorised compiler output.",
+        "es": "Todo `double` de un programa compilado de C, Rust o JavaScript pasa por los registros `xmm`, y todo filtro de imagen rápido, mezclador de audio, analizador de JSON o red neuronal depende de hacer la misma operación con muchos valores a la vez. SSE2 es parte de la base de x86-64, así que el código escrito con él corre en cualquier PC de 64 bits. Aprenderlo explica resultados que sorprenden en todos los lenguajes, como 0.1 + 0.2, que NaN no sea igual a sí mismo y que 2.5 se redondee a 2, y es la base para AVX y para leer código vectorizado por un compilador."
+      },
+      "objectives": {
+        "en": [
+          "Load, combine and store doubles with `movsd`, `addsd`, `mulsd`, `divsd` and `sqrtsd`.",
+          "Pass and return doubles mixed with integers, and compare them correctly when a NaN may appear.",
+          "Convert between integers and doubles, choosing truncation or a rounding mode and recognising overflow.",
+          "Process two doubles per instruction, reduce the lanes to one result and handle left-over elements.",
+          "Compare and add 16 bytes at a time, and turn a vector comparison into an integer with `pmovmskb`."
+        ],
+        "es": [
+          "Cargar, combinar y guardar doubles con `movsd`, `addsd`, `mulsd`, `divsd` y `sqrtsd`.",
+          "Pasar y devolver doubles mezclados con enteros, y compararlos bien cuando puede aparecer un NaN.",
+          "Convertir entre enteros y doubles, eligiendo truncar o un modo de redondeo y reconociendo el desbordamiento.",
+          "Procesar dos doubles por instrucción, reducir los carriles a un resultado y tratar los elementos sobrantes.",
+          "Comparar y sumar 16 bytes a la vez, y convertir una comparación vectorial en un entero con `pmovmskb`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Calling `printf` with `al` and an aligned stack",
+          "How IEEE 754 stores sign, exponent and fraction (helpful)",
+          "Masks, `bsf` and unsigned conditions"
+        ],
+        "es": [
+          "Llamar a `printf` con `al` y la pila alineada",
+          "Cómo guarda IEEE 754 el signo, el exponente y la fracción (ayuda)",
+          "Máscaras, `bsf` y condiciones sin signo"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The suffix says what is processed: `sd` one double, `ss` one float, `pd` two doubles, `ps` four floats, and a `p` prefix packed integers.",
+          "Doubles travel in `xmm0`–`xmm7`, numbered separately from the integer arguments, return in `xmm0`, and no `xmm` register survives a call.",
+          "`ucomisd` sets flags like an unsigned comparison: use `ja`, `jb`, `je`, and test `jp` first because NaN sets ZF, PF and CF.",
+          "`cvttsd2si` truncates like a C cast; `cvtsd2si` rounds to nearest with ties to even; both give 0x8000000000000000 when the value does not fit.",
+          "A vector loop has three parts: whole vectors, a horizontal reduction, and a scalar tail for what is left."
+        ],
+        "es": [
+          "El sufijo dice qué se procesa: `sd` un double, `ss` un float, `pd` dos doubles, `ps` cuatro floats, y el prefijo `p` enteros empaquetados.",
+          "Los doubles viajan en `xmm0`–`xmm7`, numerados aparte de los argumentos enteros, regresan en `xmm0`, y ningún registro `xmm` sobrevive a una llamada.",
+          "`ucomisd` activa las banderas como una comparación sin signo: usa `ja`, `jb`, `je`, y revisa antes `jp`, porque NaN activa ZF, PF y CF.",
+          "`cvttsd2si` trunca como un cast de C; `cvtsd2si` redondea al más cercano con empates al par; ambas dan 0x8000000000000000 si el valor no cabe.",
+          "Un ciclo vectorial tiene tres partes: vectores completos, una reducción horizontal y un resto escalar para lo que sobra."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using `jl` or `jg` after `ucomisd`: they read SF and OF, which it always clears, so the branch is wrong half of the time.",
+          "Using `movapd` or a packed memory operand on an address that is not a multiple of 16, which kills the program with a segmentation fault.",
+          "Keeping a running sum in an `xmm` register across `printf` or any other call.",
+          "Forgetting the elements that do not fill a whole vector, or reading past the end of the array to load them."
+        ],
+        "es": [
+          "Usar `jl` o `jg` después de `ucomisd`: leen SF y OF, que siempre quedan en 0, así que el salto se equivoca la mitad de las veces.",
+          "Usar `movapd` o un operando de memoria empaquetado con una dirección que no es múltiplo de 16, lo que mata el programa con una falla de segmentación.",
+          "Conservar una suma acumulada en un registro `xmm` a través de `printf` o de cualquier otra llamada.",
+          "Olvidar los elementos que no llenan un vector completo, o leer más allá del final del arreglo para cargarlos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict the flags ZF, PF and CF after `ucomisd xmm0, xmm1` for (3.0, 3.0), (-0.0, 0.0), (1.0, infinity) and (NaN, NaN), then check them by adding those pairs to the comparison example.",
+          "Write `double poly(double x, const double *c, long n)` with Horner's rule following the ABI, and call it from a C program linked with your object file.",
+          "Write a packed function that converts an array of temperatures from Celsius to Fahrenheit in place, for any length, and compare it with a scalar version element by element.",
+          "Write `memchr` with SSE2: align the pointer down to 16 bytes, discard the matches before the start with a shift, and return the address or 0.",
+          "Exam-style: `xmm0 = {1.0, 4.0}` and `xmm1 = {2.0, 8.0}`. Give both lanes of xmm0 after each step of `mulpd xmm0, xmm1 / shufpd xmm0, xmm0, 1 / subsd xmm0, xmm1`."
+        ],
+        "es": [
+          "Calentamiento: predice las banderas ZF, PF y CF después de `ucomisd xmm0, xmm1` con (3.0, 3.0), (-0.0, 0.0), (1.0, infinito) y (NaN, NaN), y compruébalas agregando esos pares al ejemplo de comparaciones.",
+          "Escribe `double poly(double x, const double *c, long n)` con la regla de Horner según la ABI, y llámala desde un programa en C enlazado con tu archivo objeto.",
+          "Escribe una función empaquetada que convierta en su lugar un arreglo de temperaturas de Celsius a Fahrenheit, de cualquier longitud, y compárala elemento por elemento con una versión escalar.",
+          "Escribe `memchr` con SSE2: alinea el puntero hacia abajo a 16 bytes, descarta con un desplazamiento las coincidencias anteriores al inicio y devuelve la dirección o 0.",
+          "Tipo examen: `xmm0 = {1.0, 4.0}` y `xmm1 = {2.0, 8.0}`. Da ambos carriles de xmm0 después de cada paso de `mulpd xmm0, xmm1 / shufpd xmm0, xmm0, 1 / subsd xmm0, xmm1`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A function has the prototype `double f(int a, double x, long b, double y)`. Which register holds each argument?",
+          "Why must `jp` be tested before `je` after `ucomisd`?",
+          "What is the difference between `cvttsd2si` and `cvtsd2si` for 2.5 and 3.5?",
+          "How do `pcmpeqb` and `pmovmskb` find the first zero byte in a block of 16?"
+        ],
+        "es": [
+          "Una función tiene el prototipo `double f(int a, double x, long b, double y)`. ¿Qué registro contiene cada argumento?",
+          "¿Por qué hay que revisar `jp` antes que `je` después de `ucomisd`?",
+          "¿Qué diferencia hay entre `cvttsd2si` y `cvtsd2si` con 2.5 y 3.5?",
+          "¿Cómo encuentran `pcmpeqb` y `pmovmskb` el primer byte cero de un bloque de 16?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Scalar Doubles with SSE2",
+            "es": "Doubles escalares con SSE2"
+          },
+          "definition": {
+            "en": "SSE2 has sixteen 128-bit registers, `xmm0` to `xmm15`. Scalar instructions such as `movsd`, `addsd`, `mulsd` and `sqrtsd` use only the low 64 bits, one IEEE 754 double. This is how x86-64 compilers do all ordinary floating-point arithmetic.",
+            "es": "SSE2 tiene dieciséis registros de 128 bits, `xmm0` a `xmm15`. Las instrucciones escalares como `movsd`, `addsd`, `mulsd` y `sqrtsd` usan solo los 64 bits bajos, un double IEEE 754. Así hacen los compiladores de x86-64 toda la aritmética normal de punto flotante."
+          }
+        },
+        {
+          "term": {
+            "en": "Floating-Point Arguments, Comparisons and NaN",
+            "es": "Argumentos de punto flotante, comparaciones y NaN"
+          },
+          "definition": {
+            "en": "System V passes the first eight floating-point arguments in `xmm0`–`xmm7` and returns the result in `xmm0`. `ucomisd` compares two doubles and sets ZF, PF and CF; if either is NaN (not a number) the result is unordered and all three are 1.",
+            "es": "System V pasa los primeros ocho argumentos de punto flotante en `xmm0`–`xmm7` y devuelve el resultado en `xmm0`. `ucomisd` compara dos doubles y actualiza ZF, PF y CF; si alguno es NaN (no es un número), el resultado es no ordenado y las tres valen 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Conversions and Rounding Modes",
+            "es": "Conversiones y modos de redondeo"
+          },
+          "definition": {
+            "en": "`cvtsi2sd` turns a signed integer into a double. `cvttsd2si` goes back by truncating toward zero, and `cvtsd2si` by rounding with the mode stored in the MXCSR register: to nearest even, down, up or toward zero.",
+            "es": "`cvtsi2sd` convierte un entero con signo en double. `cvttsd2si` regresa truncando hacia cero, y `cvtsd2si` redondeando con el modo guardado en el registro MXCSR: al par más cercano, hacia abajo, hacia arriba o hacia cero."
+          }
+        },
+        {
+          "term": {
+            "en": "Packed Doubles, Shuffles and Alignment",
+            "es": "Doubles empaquetados, reordenamientos y alineación"
+          },
+          "definition": {
+            "en": "Packed instructions (`addpd`, `mulpd`) operate on two doubles, called lanes, at once. `shufpd` and `unpckhpd` move values between lanes. `movapd` and packed memory operands require addresses that are multiples of 16; `movupd` accepts any address.",
+            "es": "Las instrucciones empaquetadas (`addpd`, `mulpd`) operan a la vez con dos doubles, llamados carriles. `shufpd` y `unpckhpd` mueven valores entre carriles. `movapd` y los operandos de memoria empaquetados exigen direcciones múltiplos de 16; `movupd` acepta cualquiera."
+          }
+        },
+        {
+          "term": {
+            "en": "Packed Integers and Byte Masks",
+            "es": "Enteros empaquetados y máscaras de bytes"
+          },
+          "definition": {
+            "en": "An `xmm` register can also hold 16 bytes, 8 words, 4 dwords or 2 qwords. Comparisons such as `pcmpeqb` fill each matching element with ones, and `pmovmskb` collects the top bit of every byte into a 16-bit integer mask that ordinary code can test.",
+            "es": "Un registro `xmm` también puede guardar 16 bytes, 8 words, 4 dwords o 2 qwords. Las comparaciones como `pcmpeqb` llenan de unos cada elemento que coincide, y `pmovmskb` reúne el bit alto de cada byte en una máscara entera de 16 bits que el código normal puede revisar."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "MXCSR Register",
+            "es": "Registro MXCSR"
+          },
+          "definition": {
+            "en": "The 32-bit control and status register of SSE. Bits 13 and 14 choose the rounding mode, other bits mask exceptions or record that one happened. `ldmxcsr` loads it, `stmxcsr` stores it, and the default value is 0x1F80.",
+            "es": "El registro de control y estado de 32 bits de SSE. Los bits 13 y 14 eligen el modo de redondeo; otros enmascaran excepciones o registran que ocurrió una. `ldmxcsr` lo carga, `stmxcsr` lo guarda, y su valor normal es 0x1F80."
+          }
+        },
+        {
+          "term": {
+            "en": "Horizontal Reduction",
+            "es": "Reducción horizontal"
+          },
+          "definition": {
+            "en": "Combining the lanes of one vector register into a single value, such as a sum or a maximum. It is done once at the end of a vector loop, because it needs shuffles and is slower than lane-by-lane work.",
+            "es": "Combinar los carriles de un registro vectorial en un solo valor, como una suma o un máximo. Se hace una vez al final de un ciclo vectorial, porque necesita reordenamientos y es más lento que el trabajo carril por carril."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "x86 and amd64 instruction reference",
+            "es": "Referencia de instrucciones x86 y amd64 (en inglés)"
+          },
+          "url": "https://www.felixcloutier.com/x86/"
+        },
+        {
+          "label": {
+            "en": "What Every Computer Scientist Should Know About Floating-Point Arithmetic (David Goldberg)",
+            "es": "Lo que todo científico de la computación debería saber sobre aritmética de punto flotante (David Goldberg, en inglés)"
+          },
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+        },
+        {
+          "label": {
+            "en": "PMOVMSKB: move byte mask",
+            "es": "PMOVMSKB: extraer la máscara de bytes (en inglés)"
+          },
+          "url": "https://www.felixcloutier.com/x86/pmovmskb"
+        },
+        {
+          "label": {
+            "en": "x64 intrinsics list (Microsoft)",
+            "es": "Lista de funciones intrínsecas de x64 (Microsoft, en inglés)"
+          },
+          "url": "https://learn.microsoft.com/en-us/cpp/intrinsics/x64-amd64-intrinsics-list"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `movq rsi, xmm0` do when `xmm0` holds the double 1.0?",
+            "es": "¿Qué hace `movq rsi, xmm0` cuando `xmm0` contiene el double 1.0?"
+          },
+          "options": {
+            "en": [
+              "Leaves 1 in `rsi`",
+              "Copies the bit pattern 0x3FF0000000000000 into `rsi`",
+              "Rounds to the nearest even integer",
+              "Is not a valid instruction"
+            ],
+            "es": [
+              "Deja 1 en `rsi`",
+              "Copia el patrón de bits 0x3FF0000000000000 en `rsi`",
+              "Redondea al entero par más cercano",
+              "No es una instrucción válida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`movq` copies bits. To convert the value to an integer use `cvttsd2si` or `cvtsd2si`.",
+            "es": "`movq` copia bits. Para convertir el valor a entero se usa `cvttsd2si` o `cvtsd2si`."
+          }
+        },
+        {
+          "question": {
+            "en": "For `void log_it(long id, double t, const char *tag, double v)`, where are `tag` and `v`?",
+            "es": "En `void log_it(long id, double t, const char *tag, double v)`, ¿dónde están `tag` y `v`?"
+          },
+          "options": {
+            "en": [
+              "`rdx` and `xmm3`",
+              "`rsi` and `xmm3`",
+              "`rdx` and `xmm1`",
+              "`rsi` and `xmm1`"
+            ],
+            "es": [
+              "`rdx` y `xmm3`",
+              "`rsi` y `xmm3`",
+              "`rdx` y `xmm1`",
+              "`rsi` y `xmm1`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The two sequences are independent: integers and pointers take rdi, rsi, ...; doubles take xmm0, xmm1, ...",
+            "es": "Las dos secuencias son independientes: enteros y punteros usan rdi, rsi, ...; los doubles usan xmm0, xmm1, ..."
+          }
+        },
+        {
+          "question": {
+            "en": "After `ucomisd xmm0, xmm1`, which jump is taken when xmm0 is less than xmm1 and also when one of them is NaN?",
+            "es": "Después de `ucomisd xmm0, xmm1`, ¿qué salto se toma cuando xmm0 es menor que xmm1 y también cuando alguno es NaN?"
+          },
+          "options": {
+            "en": [
+              "`jb`",
+              "`ja`",
+              "`jl`",
+              "`jnp`"
+            ],
+            "es": [
+              "`jb`",
+              "`ja`",
+              "`jl`",
+              "`jnp`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`jb` reads CF, which is 1 for \"less\" and for \"unordered\". That is why code that may see NaN swaps the operands and uses `ja`, which is false for NaN.",
+            "es": "`jb` lee CF, que vale 1 con \"menor\" y con \"no ordenado\". Por eso el código que puede ver un NaN intercambia los operandos y usa `ja`, que es falso con NaN."
+          }
+        },
+        {
+          "question": {
+            "en": "With the default rounding mode, what does `cvtsd2si` give for 4.5 and 5.5?",
+            "es": "Con el modo de redondeo normal, ¿qué da `cvtsd2si` con 4.5 y 5.5?"
+          },
+          "options": {
+            "en": [
+              "5 and 6",
+              "4 and 5",
+              "4 and 6",
+              "5 and 5"
+            ],
+            "es": [
+              "5 y 6",
+              "4 y 5",
+              "4 y 6",
+              "5 y 5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Round to nearest, ties to even: 4.5 is halfway between 4 and 5 and goes to 4; 5.5 goes to 6. This avoids a systematic upward bias.",
+            "es": "Redondeo al más cercano, empates al par: 4.5 está a la mitad entre 4 y 5 y va a 4; 5.5 va a 6. Así se evita un sesgo sistemático hacia arriba."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop does `movapd xmm1, [rsi]` and crashes only for some arrays. What is the most likely cause?",
+            "es": "Un ciclo hace `movapd xmm1, [rsi]` y falla solo con algunos arreglos. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "The array contains a NaN",
+              "`rsi` is not a multiple of 16 for those arrays",
+              "The array has more than 16 elements",
+              "`xmm1` is a callee-saved register"
+            ],
+            "es": [
+              "El arreglo contiene un NaN",
+              "`rsi` no es múltiplo de 16 en esos arreglos",
+              "El arreglo tiene más de 16 elementos",
+              "`xmm1` es un registro que se conserva entre llamadas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`movapd` faults on a misaligned address. Use `movupd`, or align the data; on current CPUs the unaligned load is just as fast when the address happens to be aligned.",
+            "es": "`movapd` falla con una dirección desalineada. Usa `movupd` o alinea los datos; en las CPU actuales la carga no alineada es igual de rápida cuando la dirección resulta estar alineada."
+          }
+        },
+        {
+          "question": {
+            "en": "`xmm0 = {1.0, 2.0}` (low lane first). What is it after `unpckhpd xmm0, xmm0`?",
+            "es": "`xmm0 = {1.0, 2.0}` (primero el carril bajo). ¿Cuánto vale después de `unpckhpd xmm0, xmm0`?"
+          },
+          "options": {
+            "en": [
+              "{1.0, 1.0}",
+              "{2.0, 1.0}",
+              "{3.0, 3.0}",
+              "{2.0, 2.0}"
+            ],
+            "es": [
+              "{1.0, 1.0}",
+              "{2.0, 1.0}",
+              "{3.0, 3.0}",
+              "{2.0, 2.0}"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It takes the high lane of both operands. Followed by `addsd` with the original, it gives the horizontal sum.",
+            "es": "Toma el carril alto de ambos operandos. Seguido de un `addsd` con el original, da la suma horizontal."
+          }
+        },
+        {
+          "question": {
+            "en": "A byte of an image holds 240. What does adding 30 give with `paddb` and with `paddusb`?",
+            "es": "Un byte de una imagen vale 240. ¿Qué da sumarle 30 con `paddb` y con `paddusb`?"
+          },
+          "options": {
+            "en": [
+              "14 and 255",
+              "255 and 14",
+              "270 and 255",
+              "14 and 14"
+            ],
+            "es": [
+              "14 y 255",
+              "255 y 14",
+              "270 y 255",
+              "14 y 14"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "270 - 256 = 14: the ordinary addition wraps and a bright pixel turns nearly black. Saturating addition stops at 255.",
+            "es": "270 - 256 = 14: la suma normal da la vuelta y un píxel claro queda casi negro. La suma con saturación se detiene en 255."
+          }
+        },
+        {
+          "question": {
+            "en": "`pmovmskb ecx, xmm1` leaves `ecx = 0x0120` after a `pcmpeqb` against a comma. Where is the first comma of the block?",
+            "es": "`pmovmskb ecx, xmm1` deja `ecx = 0x0120` después de un `pcmpeqb` contra una coma. ¿Dónde está la primera coma del bloque?"
+          },
+          "options": {
+            "en": [
+              "At byte 8",
+              "At byte 1",
+              "At byte 5",
+              "There is none"
+            ],
+            "es": [
+              "En el byte 8",
+              "En el byte 1",
+              "En el byte 5",
+              "No hay ninguna"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0x0120 = bits 5 and 8. Bit k corresponds to byte k, so `bsf` returns 5, the first match.",
+            "es": "0x0120 = bits 5 y 8. El bit k corresponde al byte k, así que `bsf` devuelve 5, la primera coincidencia."
+          }
+        }
+      ]
+    },
+    "assembly-syscalls-linking": {
+      "minutes": 135,
+      "prerequisites": [
+        "assembly-floating-point-simd",
+        "os-processes"
+      ],
+      "whyItMatters": {
+        "en": "`printf`, `malloc`, `fopen` and `main` are conveniences built by the C library on top of a very small interface: put a number in `rax`, execute `syscall`, look at `rax`. Knowing that interface lets you read an `strace` log, write a program with no dependencies, understand what a container or sandbox filters, and debug crashes that happen before `main` runs. The other half of the story is the file format: how an ELF executable tells the kernel which bytes to load, where, and with which permissions.",
+        "es": "`printf`, `malloc`, `fopen` y `main` son comodidades que la biblioteca de C construye sobre una interfaz muy pequeña: poner un número en `rax`, ejecutar `syscall`, mirar `rax`. Conocer esa interfaz te permite leer un registro de `strace`, escribir un programa sin dependencias, entender qué filtra un contenedor o sandbox y depurar fallas que ocurren antes de `main`. La otra mitad de la historia es el formato del archivo: cómo un ejecutable ELF le dice al kernel qué bytes cargar, dónde y con qué permisos."
+      },
+      "objectives": {
+        "en": [
+          "Detect failed system calls from the range -4095 to -1, and write loops that survive short writes and EINTR.",
+          "Create, append to, read, seek and delete files, and read them through a buffer of your own.",
+          "Obtain memory with `brk` and `mmap`, build a simple allocator on it and release pages.",
+          "Locate argc, argv, envp and the auxiliary vector on the stack at `_start`, and start programs with `execve`.",
+          "Relate sections to segments and permissions, and write position-independent data access and jump tables."
+        ],
+        "es": [
+          "Detectar llamadas al sistema fallidas con el rango -4095 a -1 y escribir ciclos que resistan escrituras cortas y EINTR.",
+          "Crear, ampliar, leer, recorrer y borrar archivos, y leerlos a través de tu propio búfer.",
+          "Obtener memoria con `brk` y `mmap`, construir sobre ella un asignador sencillo y liberar páginas.",
+          "Ubicar argc, argv, envp y el vector auxiliar en la pila al llegar a `_start`, e iniciar programas con `execve`.",
+          "Relacionar las secciones con segmentos y permisos, y escribir accesos a datos y tablas de saltos independientes de la posición."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "`write` and `exit` through `syscall`",
+          "What a process, a pipe and a file are (Operating Systems helps)",
+          "Structures, offsets and pointer arithmetic"
+        ],
+        "es": [
+          "`write` y `exit` mediante `syscall`",
+          "Qué son un proceso, una tubería y un archivo (ayuda Sistemas operativos)",
+          "Estructuras, desplazamientos y aritmética de punteros"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A system call returns a value from -4095 to -1 on failure: the negated errno. There is no global `errno` at this level.",
+          "`syscall` takes its fourth argument in `r10`, and destroys `rcx` and `r11`; every other register is preserved except `rax`.",
+          "`read` and `write` may transfer fewer bytes than asked. Always use the returned count and loop until done.",
+          "At `_start` there is no return address: `[rsp]` is argc, followed by the argv pointers, NULL, the envp pointers, NULL and the auxiliary vector.",
+          "The linker groups sections into segments with the same permissions: code is read and execute, constants are read only, data is read and write, and `.bss` takes no space in the file."
+        ],
+        "es": [
+          "Una llamada al sistema devuelve un valor de -4095 a -1 cuando falla: el errno con signo negativo. En este nivel no existe la variable global `errno`.",
+          "`syscall` recibe el cuarto argumento en `r10` y destruye `rcx` y `r11`; todos los demás registros se conservan, salvo `rax`.",
+          "`read` y `write` pueden transferir menos bytes de los pedidos. Usa siempre la cantidad devuelta y repite hasta terminar.",
+          "En `_start` no hay dirección de retorno: `[rsp]` es argc, seguido de los punteros de argv, NULL, los punteros de envp, NULL y el vector auxiliar.",
+          "El enlazador agrupa las secciones en segmentos con los mismos permisos: el código se lee y se ejecuta, las constantes solo se leen, los datos se leen y se escriben, y `.bss` no ocupa espacio en el archivo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing only `cmp rax, -1`: that is what the C wrapper returns. The raw call returns -2, -9, -14 and so on.",
+          "Passing the fourth argument in `rcx`, as in a function call; `syscall` overwrites `rcx` with the return address.",
+          "Forgetting to close the write end of a pipe in the reader: `read` then waits forever instead of returning 0.",
+          "Storing absolute addresses in a table of a library or PIE program and expecting them to be valid without relocation."
+        ],
+        "es": [
+          "Revisar solo `cmp rax, -1`: eso es lo que devuelve la función de C. La llamada directa devuelve -2, -9, -14, etcétera.",
+          "Pasar el cuarto argumento en `rcx`, como en una llamada a función; `syscall` sobrescribe `rcx` con la dirección de retorno.",
+          "Olvidar cerrar el extremo de escritura de una tubería en el proceso lector: `read` espera para siempre en vez de devolver 0.",
+          "Guardar direcciones absolutas en una tabla de una biblioteca o un programa PIE y esperar que sean válidas sin reubicación."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `strace ./program` on the file example. Match each line with the instructions that caused it, and find the `read` that returned 0.",
+          "Write `cat` in assembly: copy each file named in argv to standard output with a 4096-byte buffer, or standard input when there are no arguments, reporting failures on descriptor 2 with exit status 1.",
+          "Extend the bump allocator with a free list for blocks of one size: `free` pushes the block on a linked list stored inside the free blocks, and `alloc` tries that list first.",
+          "Build a program from two NASM files, one with `global` functions and the other with `extern` declarations. Inspect both objects with `nm` and `objdump -r`, then explain which entries the linker filled in.",
+          "Exam-style: a program is started as `./sum 4 5` with 20 environment variables. Give the offset from `rsp` at `_start` of argc, of argv[2], of the NULL that ends argv and of the first envp pointer."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `strace ./programa` con el ejemplo de archivos. Relaciona cada línea con las instrucciones que la causaron y encuentra el `read` que devolvió 0.",
+          "Escribe `cat` en ensamblador: copia a la salida estándar cada archivo nombrado en argv con un búfer de 4096 bytes, o la entrada estándar si no hay argumentos, y reporta los errores en el descriptor 2 con estado de salida 1.",
+          "Amplía el asignador con una lista de bloques libres de un solo tamaño: `free` agrega el bloque a una lista enlazada guardada dentro de los propios bloques libres, y `alloc` prueba primero esa lista.",
+          "Construye un programa con dos archivos NASM, uno con funciones `global` y otro con declaraciones `extern`. Examina ambos objetos con `nm` y `objdump -r` y explica qué entradas completó el enlazador.",
+          "Tipo examen: un programa se inicia como `./sum 4 5` con 20 variables de entorno. Da el desplazamiento desde `rsp` en `_start` de argc, de argv[2], del NULL que termina argv y del primer puntero de envp."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How does a program distinguish an error from a valid result after `syscall`, and why is `mmap` the reason for the exact limit?",
+          "What does `read` returning 0 mean on a pipe, and what must happen first?",
+          "Why is there no return address on the stack at `_start`, and what follows from that?",
+          "Why does a position-independent jump table store distances instead of addresses?"
+        ],
+        "es": [
+          "¿Cómo distingue un programa un error de un resultado válido después de `syscall`, y por qué `mmap` explica el límite exacto?",
+          "¿Qué significa que `read` devuelva 0 en una tubería, y qué debe pasar antes?",
+          "¿Por qué no hay una dirección de retorno en la pila al llegar a `_start`, y qué consecuencia tiene?",
+          "¿Por qué una tabla de saltos independiente de la posición guarda distancias en vez de direcciones?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "System Call Errors and Short Writes",
+            "es": "Errores de las llamadas al sistema y escrituras cortas"
+          },
+          "definition": {
+            "en": "A failed Linux system call returns the negated error number, from -4095 to -1, in `rax`: -2 is ENOENT, -9 is EBADF, -14 is EFAULT. A short write is a successful `write` that accepted fewer bytes than requested, so the caller must send the rest.",
+            "es": "Una llamada al sistema de Linux que falla devuelve en `rax` el número de error con signo negativo, de -4095 a -1: -2 es ENOENT, -9 es EBADF, -14 es EFAULT. Una escritura corta es un `write` exitoso que aceptó menos bytes de los pedidos, así que quien llama debe enviar el resto."
+          }
+        },
+        {
+          "term": {
+            "en": "Files and Buffered Input",
+            "es": "Archivos y entrada con búfer"
+          },
+          "definition": {
+            "en": "`open` turns a path into a file descriptor, `read` and `write` move bytes at the current position, `lseek` changes that position and `close` releases the descriptor. Buffered input reads a block at a time and hands out characters from memory, making one system call per block instead of one per byte.",
+            "es": "`open` convierte una ruta en un descriptor de archivo, `read` y `write` mueven bytes en la posición actual, `lseek` cambia esa posición y `close` libera el descriptor. La entrada con búfer lee un bloque a la vez y entrega los caracteres desde memoria, con una llamada al sistema por bloque en vez de una por byte."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory from brk and mmap",
+            "es": "Memoria de brk y mmap"
+          },
+          "definition": {
+            "en": "`brk` moves the program break, the end of the heap that follows `.bss`. `mmap` creates a new mapping of whole 4096-byte pages, zero-filled when it is anonymous, and `munmap` removes it. `malloc` asks for memory with these two calls and divides it into blocks.",
+            "es": "`brk` mueve el program break, el final del heap que sigue a `.bss`. `mmap` crea una región nueva de páginas completas de 4096 bytes, llena de ceros cuando es anónima, y `munmap` la elimina. `malloc` pide memoria con estas dos llamadas y la reparte en bloques."
+          }
+        },
+        {
+          "term": {
+            "en": "The Initial Stack: argc, argv and envp",
+            "es": "La pila inicial: argc, argv y envp"
+          },
+          "definition": {
+            "en": "When a program starts, the kernel has already written its arguments on the stack: `[rsp]` holds argc, then come argc pointers to strings, a null pointer, the environment pointers, another null pointer and the auxiliary vector. The C start-up code passes them to `main`.",
+            "es": "Cuando un programa arranca, el kernel ya escribió sus argumentos en la pila: `[rsp]` contiene argc, luego vienen argc punteros a cadenas, un puntero nulo, los punteros del entorno, otro puntero nulo y el vector auxiliar. El código de arranque de C se los pasa a `main`."
+          }
+        },
+        {
+          "term": {
+            "en": "ELF Segments and Position-Independent Code",
+            "es": "Segmentos ELF y código independiente de la posición"
+          },
+          "definition": {
+            "en": "ELF is the format of Linux executables. Its section table serves the linker; its program headers describe the segments the kernel maps, with permissions. Position-independent code refers to everything by distance from `rip`, so it works at whatever address it is loaded.",
+            "es": "ELF es el formato de los ejecutables de Linux. Su tabla de secciones sirve al enlazador; sus encabezados de programa describen los segmentos que el kernel carga, con sus permisos. El código independiente de la posición se refiere a todo por su distancia a `rip`, así que funciona en cualquier dirección donde se cargue."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Program Break",
+            "es": "Program break (final del heap)"
+          },
+          "definition": {
+            "en": "The address where the heap of a process ends. `brk(0)` reports it and `brk(address)` moves it, giving or returning memory in whole pages. On failure the raw system call returns the unchanged break.",
+            "es": "La dirección donde termina el heap de un proceso. `brk(0)` la informa y `brk(dirección)` la mueve, con lo que entrega o devuelve memoria en páginas completas. Si falla, la llamada directa devuelve la dirección sin cambios."
+          }
+        },
+        {
+          "term": {
+            "en": "Auxiliary Vector",
+            "es": "Vector auxiliar"
+          },
+          "definition": {
+            "en": "A list of (type, value) pairs that the kernel places on the stack after the environment. It tells the program its page size (AT_PAGESZ), where its program headers are (AT_PHDR) and the address of 16 random bytes (AT_RANDOM), and ends with type 0.",
+            "es": "Una lista de pares (tipo, valor) que el kernel pone en la pila después del entorno. Le informa al programa el tamaño de página (AT_PAGESZ), dónde están sus encabezados de programa (AT_PHDR) y la dirección de 16 bytes aleatorios (AT_RANDOM), y termina con el tipo 0."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "syscall(2): registers and conventions for every architecture",
+            "es": "syscall(2): registros y convenciones de cada arquitectura (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/syscall.2.html"
+        },
+        {
+          "label": {
+            "en": "Searchable table of Linux x86-64 system calls",
+            "es": "Tabla de llamadas al sistema de Linux x86-64 con buscador (en inglés)"
+          },
+          "url": "https://filippo.io/linux-syscall-table/"
+        },
+        {
+          "label": {
+            "en": "elf(5): format of executable files",
+            "es": "elf(5): formato de los archivos ejecutables (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man5/elf.5.html"
+        },
+        {
+          "label": {
+            "en": "getauxval(3): entries of the auxiliary vector",
+            "es": "getauxval(3): entradas del vector auxiliar (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man3/getauxval.3.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "After `syscall`, `rax = -2`. What happened?",
+            "es": "Después de `syscall`, `rax = -2`. ¿Qué pasó?"
+          },
+          "options": {
+            "en": [
+              "The call failed with ENOENT",
+              "The call succeeded and returned 2 bytes",
+              "The program should read the variable `errno`",
+              "The call was interrupted and must be repeated"
+            ],
+            "es": [
+              "La llamada falló con ENOENT",
+              "La llamada tuvo éxito y devolvió 2 bytes",
+              "El programa debe leer la variable `errno`",
+              "La llamada fue interrumpida y hay que repetirla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The kernel returns the negated error number: 2 is ENOENT, no such file or directory. `errno` is a variable of the C library, and EINTR would be -4.",
+            "es": "El kernel devuelve el número de error con signo negativo: 2 es ENOENT, no existe el archivo o directorio. `errno` es una variable de la biblioteca de C, y EINTR sería -4."
+          }
+        },
+        {
+          "question": {
+            "en": "Where does `mmap` expect its fourth argument, the flags, when called with `syscall`?",
+            "es": "¿Dónde espera `mmap` su cuarto argumento, las banderas, cuando se llama con `syscall`?"
+          },
+          "options": {
+            "en": [
+              "`rcx`",
+              "On the stack",
+              "`r10`",
+              "`r11`"
+            ],
+            "es": [
+              "`rcx`",
+              "En la pila",
+              "`r10`",
+              "`r11`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`syscall` saves the return address in `rcx` and the flags in `r11`, so the kernel interface uses `r10` instead of `rcx`.",
+            "es": "`syscall` guarda la dirección de retorno en `rcx` y las banderas en `r11`, así que la interfaz del kernel usa `r10` en lugar de `rcx`."
+          }
+        },
+        {
+          "question": {
+            "en": "`write(fd, buf, 5000)` returns 1200. What should the program do?",
+            "es": "`write(fd, buf, 5000)` devuelve 1200. ¿Qué debe hacer el programa?"
+          },
+          "options": {
+            "en": [
+              "Report an error and exit",
+              "Write again from `buf + 1200` with length 3800",
+              "Write the 5000 bytes again from the start",
+              "Nothing: the kernel finishes the rest later"
+            ],
+            "es": [
+              "Reportar un error y salir",
+              "Escribir otra vez desde `buf + 1200` con longitud 3800",
+              "Escribir otra vez los 5000 bytes desde el principio",
+              "Nada: el kernel termina el resto más tarde"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is a short write. Only the first 1200 bytes were accepted; sending everything again would duplicate them.",
+            "es": "Es una escritura corta. Solo se aceptaron los primeros 1200 bytes; enviar todo de nuevo los duplicaría."
+          }
+        },
+        {
+          "question": {
+            "en": "A file of 100 000 bytes is read with an 8192-byte buffer until end of file. How many `read` calls are made, if none is short?",
+            "es": "Un archivo de 100 000 bytes se lee con un búfer de 8192 bytes hasta el final. ¿Cuántas llamadas a `read` se hacen, si ninguna es corta?"
+          },
+          "options": {
+            "en": [
+              "100 000",
+              "13",
+              "12",
+              "14"
+            ],
+            "es": [
+              "100 000",
+              "13",
+              "12",
+              "14"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "12 full blocks (98 304 bytes), one of 1696 bytes and the last call, which returns 0 to say there is no more: 14.",
+            "es": "12 bloques completos (98 304 bytes), uno de 1696 bytes y la última llamada, que devuelve 0 para decir que no hay más: 14."
+          }
+        },
+        {
+          "question": {
+            "en": "At `_start`, which instruction loads the pointer argv[1]?",
+            "es": "En `_start`, ¿qué instrucción carga el puntero argv[1]?"
+          },
+          "options": {
+            "en": [
+              "`mov rax, [rsp + 16]`",
+              "`mov rax, [rsp + 8]`",
+              "`mov rax, [rsi + 8]`",
+              "`mov rax, [rsp + 1]`"
+            ],
+            "es": [
+              "`mov rax, [rsp + 16]`",
+              "`mov rax, [rsp + 8]`",
+              "`mov rax, [rsi + 8]`",
+              "`mov rax, [rsp + 1]`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "argc is at [rsp], argv[0] at [rsp + 8] and argv[1] at [rsp + 16]. `[rsi + 8]` is right inside `main`, where the start-up code has put argv in `rsi`.",
+            "es": "argc está en [rsp], argv[0] en [rsp + 8] y argv[1] en [rsp + 16]. `[rsi + 8]` es lo correcto dentro de `main`, donde el código de arranque ya puso argv en `rsi`."
+          }
+        },
+        {
+          "question": {
+            "en": "A program declares `buffer: resb 1000000` in `.bss`. By about how much does its executable file grow?",
+            "es": "Un programa declara `buffer: resb 1000000` en `.bss`. ¿Cuánto crece aproximadamente su archivo ejecutable?"
+          },
+          "options": {
+            "en": [
+              "1 000 000 bytes",
+              "4 096 bytes per page used",
+              "500 000 bytes, because zeros are compressed",
+              "Practically nothing: only the size is recorded"
+            ],
+            "es": [
+              "1 000 000 bytes",
+              "4 096 bytes por página usada",
+              "500 000 bytes, porque los ceros se comprimen",
+              "Prácticamente nada: solo se registra el tamaño"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The program header has a memory size larger than its file size, and the kernel supplies zero-filled pages for the difference.",
+            "es": "El encabezado de programa tiene un tamaño en memoria mayor que su tamaño en el archivo, y el kernel entrega páginas llenas de ceros para la diferencia."
+          }
+        },
+        {
+          "question": {
+            "en": "A child process adds 1 to a variable in `.data` after `fork`. What does the parent see?",
+            "es": "Un proceso hijo suma 1 a una variable de `.data` después de `fork`. ¿Qué ve el padre?"
+          },
+          "options": {
+            "en": [
+              "The new value, because they share memory",
+              "The new value, but only after `wait4`",
+              "Its own unchanged value",
+              "An EFAULT error when reading it"
+            ],
+            "es": [
+              "El valor nuevo, porque comparten la memoria",
+              "El valor nuevo, pero solo después de `wait4`",
+              "Su propio valor sin cambios",
+              "Un error EFAULT al leerla"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`fork` gives the child a private copy; pages are copied when one of the two writes. Sharing needs a pipe, a file or a shared mapping.",
+            "es": "`fork` le da al hijo una copia privada; las páginas se copian cuando uno de los dos escribe. Compartir necesita una tubería, un archivo o una región compartida."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `lea rsi, [rel msg]` preferred over `mov rsi, msg` in modern code?",
+            "es": "¿Por qué se prefiere `lea rsi, [rel msg]` en lugar de `mov rsi, msg` en el código moderno?"
+          },
+          "options": {
+            "en": [
+              "It reads the message from memory in advance",
+              "It stores the distance from `rip`, so it works at any load address and is shorter",
+              "`mov` cannot load a 64-bit constant",
+              "It sets the flags according to the address"
+            ],
+            "es": [
+              "Lee el mensaje de memoria por adelantado",
+              "Guarda la distancia desde `rip`, así que funciona en cualquier dirección de carga y es más corta",
+              "`mov` no puede cargar una constante de 64 bits",
+              "Actualiza las banderas según la dirección"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The absolute form needs a relocation, 10 bytes of code, and is wrong if the program moves without fixing it. Position-independent executables, the default today, rely on the relative form.",
+            "es": "La forma absoluta necesita una reubicación y 10 bytes de código, y es incorrecta si el programa se mueve sin corregirla. Los ejecutables independientes de la posición, lo normal hoy, dependen de la forma relativa."
+          }
+        }
+      ]
+    },
+    "assembly-compiler-output": {
+      "minutes": 140,
+      "prerequisites": [
+        "assembly-syscalls-linking"
+      ],
+      "whyItMatters": {
+        "en": "Few people write whole programs in assembly, but many read it: to find out why a loop is slow, whether the compiler vectorised it, what a crash dump means or how a security patch works. That skill is mostly pattern recognition, and this module gives you the patterns together with the reasons behind them. The capstone closes the circle: an interpreter such as the ones inside Python or Lua is a loop, a table and a stack, and you now have all the pieces to build one.",
+        "es": "Pocas personas escriben programas completos en ensamblador, pero muchas lo leen: para saber por qué un ciclo es lento, si el compilador lo vectorizó, qué significa un volcado de memoria o cómo funciona un parche de seguridad. Esa habilidad es sobre todo reconocer patrones, y este módulo te da los patrones junto con sus razones. El proyecto final cierra el círculo: un intérprete como los que llevan dentro Python o Lua es un ciclo, una tabla y una pila, y ya tienes todas las piezas para construir uno."
+      },
+      "objectives": {
+        "en": [
+          "Match C constructs with their -O0 and -O2 machine code and explain what the optimiser changed.",
+          "Predict stack use, convert a recursion into a tail call, and say when the red zone is safe.",
+          "Unroll a loop correctly and estimate its speed from latency, throughput and dependency chains.",
+          "Diagnose a crash with gdb: stop, inspect registers and memory, step, and turn the finding into a test.",
+          "Explain what stack canaries, NX and ASLR protect, and what each one does not."
+        ],
+        "es": [
+          "Relacionar construcciones de C con su código de máquina en -O0 y -O2 y explicar qué cambió el optimizador.",
+          "Predecir el uso de la pila, convertir una recursión en llamada de cola y decir cuándo es segura la zona roja.",
+          "Desenrollar bien un ciclo y estimar su velocidad a partir de la latencia, el rendimiento y las cadenas de dependencia.",
+          "Diagnosticar una falla con gdb: detener, revisar registros y memoria, avanzar paso a paso y convertir el hallazgo en una prueba.",
+          "Explicar qué protegen los canarios de pila, NX y ASLR, y qué no protege cada uno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The System V ABI, stack frames and recursion",
+          "Magic-number division, `cmov` and `setcc` patterns",
+          "Jump tables and the initial stack"
+        ],
+        "es": [
+          "La ABI System V, marcos de pila y recursión",
+          "Los patrones de división con número mágico, `cmov` y `setcc`",
+          "Tablas de saltos y la pila inicial"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "At -O0 every variable has a home in memory and is reloaded for each use; at -O2 values live in registers and whole constructs disappear.",
+          "A call in tail position can become a `jmp`, which makes the recursion a loop with constant stack use.",
+          "Unrolling alone removes branches; splitting the work into independent chains is what beats the latency of an instruction.",
+          "In gdb, ask three questions in order: which instruction, with which operands, and who called it.",
+          "Canaries detect an overwritten return address before `ret`, NX stops injected data from running as code, and ASLR hides where everything is. They complement bounds checks and do not replace them."
+        ],
+        "es": [
+          "En -O0 cada variable vive en memoria y se vuelve a cargar en cada uso; en -O2 los valores viven en registros y desaparecen construcciones enteras.",
+          "Una llamada en posición de cola puede volverse un `jmp`, lo que convierte la recursión en un ciclo con uso constante de pila.",
+          "Desenrollar solo quita saltos; repartir el trabajo en cadenas independientes es lo que vence la latencia de una instrucción.",
+          "En gdb, haz tres preguntas en orden: qué instrucción, con qué operandos y quién la llamó.",
+          "Los canarios detectan que se sobrescribió la dirección de retorno antes del `ret`, NX impide que los datos inyectados se ejecuten como código y ASLR oculta dónde está cada cosa. Complementan la revisión de límites, no la reemplazan."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Judging performance from -O0 code, where most instructions only move variables to and from memory.",
+          "Turning a call into `jmp` while locals or saved registers are still on the stack: the callee's `ret` would pop one of them as an address.",
+          "Unrolling without handling the remainder, which skips the last elements or reads past the end of the array.",
+          "Disabling protections (`-fno-stack-protector`, executable stacks) to silence a crash: the overflow is still there, now undetected."
+        ],
+        "es": [
+          "Juzgar el rendimiento con código de -O0, donde la mayoría de las instrucciones solo mueven variables hacia y desde la memoria.",
+          "Convertir una llamada en `jmp` cuando aún hay locales o registros guardados en la pila: el `ret` de la función llamada sacaría uno de ellos como dirección.",
+          "Desenrollar sin tratar el resto, lo que omite los últimos elementos o lee más allá del final del arreglo.",
+          "Desactivar protecciones (`-fno-stack-protector`, pilas ejecutables) para callar una falla: el desbordamiento sigue ahí, pero ya nadie lo detecta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: paste `int f(int x) { return x * 8 + x / 4; }` into Compiler Explorer (godbolt.org) with gcc -O0 and -O2. Label every instruction with the part of the expression it computes.",
+          "Rewrite the dot product of the SIMD module with two packed accumulators, state its longest dependency chain for n = 1000, and time both versions with `perf stat` on your machine.",
+          "Break one of your earlier programs on purpose by removing a `pop`. Find the fault with gdb using only `run`, `bt`, `x/4gx $rsp`, `break` and `stepi`, and write down each step.",
+          "Extend the virtual machine with `call` and `ret` opcodes and a separate stack of return addresses, then write the bytecode of a recursive factorial. Also reject jumps outside the program.",
+          "Exam-style: a loop does `mulsd` (latency 4) on one accumulator, 800 times. Estimate its cycles, then with 2, 4 and 8 independent accumulators on a CPU that starts 2 multiplications per cycle, and say when adding more stops helping."
+        ],
+        "es": [
+          "Calentamiento: pega `int f(int x) { return x * 8 + x / 4; }` en Compiler Explorer (godbolt.org) con gcc -O0 y -O2. Etiqueta cada instrucción con la parte de la expresión que calcula.",
+          "Reescribe el producto punto del módulo de SIMD con dos acumuladores empaquetados, di cuál es su cadena de dependencia más larga con n = 1000 y mide ambas versiones con `perf stat` en tu máquina.",
+          "Rompe a propósito uno de tus programas anteriores quitando un `pop`. Encuentra la falla con gdb usando solo `run`, `bt`, `x/4gx $rsp`, `break` y `stepi`, y anota cada paso.",
+          "Amplía la máquina virtual con los códigos `call` y `ret` y una pila aparte de direcciones de retorno, y luego escribe el bytecode de un factorial recursivo. Rechaza también los saltos fuera del programa.",
+          "Tipo examen: un ciclo hace `mulsd` (latencia 4) sobre un acumulador, 800 veces. Estima sus ciclos, y luego con 2, 4 y 8 acumuladores independientes en una CPU que inicia 2 multiplicaciones por ciclo, y di cuándo deja de ayudar agregar más."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does -O0 code reload a variable from memory on every use, and what is that good for?",
+          "What must be true for `call f / ret` to be replaced by `jmp f`?",
+          "A loop with one accumulator is limited to 4 cycles per addition although the CPU can start 2 per cycle. Why?",
+          "Which attack step does each defence interrupt: canary, NX, ASLR?"
+        ],
+        "es": [
+          "¿Por qué el código de -O0 vuelve a cargar una variable de memoria en cada uso, y para qué sirve eso?",
+          "¿Qué debe cumplirse para reemplazar `call f / ret` por `jmp f`?",
+          "Un ciclo con un acumulador está limitado a 4 ciclos por suma aunque la CPU puede iniciar 2 por ciclo. ¿Por qué?",
+          "¿Qué paso de un ataque interrumpe cada defensa: canario, NX, ASLR?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "From C to -O0 and -O2",
+            "es": "De C a -O0 y -O2"
+          },
+          "definition": {
+            "en": "gcc -O0 translates each statement on its own and keeps variables in memory, so the code is long but follows the source line by line. gcc -O2 works on the whole function: it keeps values in registers, removes repeated work and picks cheaper instructions that give the same visible result.",
+            "es": "gcc -O0 traduce cada sentencia por separado y mantiene las variables en memoria, así que el código es largo pero sigue el fuente línea por línea. gcc -O2 trabaja con la función completa: mantiene los valores en registros, elimina trabajo repetido y elige instrucciones más baratas que dan el mismo resultado visible."
+          }
+        },
+        {
+          "term": {
+            "en": "Frames, the Red Zone and Tail Calls",
+            "es": "Marcos, la zona roja y llamadas de cola"
+          },
+          "definition": {
+            "en": "A frame holds what a call must remember. The red zone is the 128 bytes below `rsp` that a System V leaf function may use without reserving them. A tail call is a call that is the last action of a function; it needs no frame of its own and can be compiled as a jump.",
+            "es": "Un marco guarda lo que una llamada debe recordar. La zona roja son los 128 bytes debajo de `rsp` que una función hoja de System V puede usar sin reservarlos. Una llamada de cola es la última acción de una función; no necesita un marco propio y puede compilarse como un salto."
+          }
+        },
+        {
+          "term": {
+            "en": "Unrolling, Latency and Throughput",
+            "es": "Desenrollado, latencia y rendimiento"
+          },
+          "definition": {
+            "en": "Latency is the number of cycles until a result can be used; throughput is how many operations of a kind can start per cycle. Unrolling repeats the loop body to execute fewer branches, and separate accumulators let several operations overlap instead of waiting for each other.",
+            "es": "La latencia es la cantidad de ciclos hasta que un resultado se puede usar; el rendimiento es cuántas operaciones de un tipo pueden empezar por ciclo. Desenrollar repite el cuerpo del ciclo para ejecutar menos saltos, y los acumuladores separados permiten que varias operaciones se traslapen en vez de esperarse."
+          }
+        },
+        {
+          "term": {
+            "en": "Debugging Assembly with gdb",
+            "es": "Depurar ensamblador con gdb"
+          },
+          "definition": {
+            "en": "gdb runs a program under control. `run` and `bt` show where it stopped, `x/i $rip` the current instruction, `info registers` the operands, `x/4gx $rsp` the stack, `break` and `stepi` advance one instruction at a time, and `display` repeats a value after every step.",
+            "es": "gdb ejecuta un programa bajo control. `run` y `bt` muestran dónde se detuvo, `x/i $rip` la instrucción actual, `info registers` los operandos, `x/4gx $rsp` la pila, `break` y `stepi` avanzan de instrucción en instrucción, y `display` repite un valor después de cada paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Stack Canaries, NX and ASLR",
+            "es": "Canarios de pila, NX y ASLR"
+          },
+          "definition": {
+            "en": "Three defences against memory bugs. A canary is a random value placed above the local buffers and checked before returning. NX marks the stack and data as not executable. ASLR loads the stack, heap, libraries and PIE programs at random addresses in every run.",
+            "es": "Tres defensas contra errores de memoria. Un canario es un valor aleatorio colocado encima de los búferes locales y revisado antes de regresar. NX marca la pila y los datos como no ejecutables. ASLR carga la pila, el heap, las bibliotecas y los programas PIE en direcciones aleatorias en cada ejecución."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Jump Table",
+            "es": "Tabla de saltos"
+          },
+          "definition": {
+            "en": "An array of code addresses, or of distances to them, indexed by a case number. A `switch` with dense cases and the dispatch loop of an interpreter use one: a range check, a load and an indirect jump replace a long chain of comparisons.",
+            "es": "Un arreglo de direcciones de código, o de distancias a ellas, indexado por un número de caso. Lo usan un `switch` con casos seguidos y el ciclo de despacho de un intérprete: una revisión de rango, una carga y un salto indirecto sustituyen a una larga cadena de comparaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Dependency Chain",
+            "es": "Cadena de dependencia"
+          },
+          "definition": {
+            "en": "A sequence of instructions in which each one needs the result of the previous one, so they cannot overlap. The longest chain, multiplied by the latencies along it, is a lower bound for the running time however many execution units the CPU has.",
+            "es": "Una secuencia de instrucciones en la que cada una necesita el resultado de la anterior, así que no pueden traslaparse. La cadena más larga, multiplicada por sus latencias, es una cota inferior del tiempo de ejecución por muchas unidades de ejecución que tenga la CPU."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Compiler Explorer (Matt Godbolt)",
+            "es": "Compiler Explorer (Matt Godbolt, en inglés)"
+          },
+          "url": "https://godbolt.org/"
+        },
+        {
+          "label": {
+            "en": "uops.info: measured latency and throughput of x86 instructions",
+            "es": "uops.info: latencia y rendimiento medidos de las instrucciones x86 (en inglés)"
+          },
+          "url": "https://uops.info/"
+        },
+        {
+          "label": {
+            "en": "Debugging with GDB (official manual)",
+            "es": "Depuración con GDB (manual oficial, en inglés)"
+          },
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/"
+        },
+        {
+          "label": {
+            "en": "GCC instrumentation options, including -fstack-protector",
+            "es": "Opciones de instrumentación de GCC, incluida -fstack-protector (en inglés)"
+          },
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A function in a disassembly starts by storing `edi` at `[rbp - 4]` and loads it back into `eax` in the very next instruction. What does that suggest?",
+            "es": "Una función desensamblada empieza guardando `edi` en `[rbp - 4]` y lo vuelve a cargar en `eax` en la instrucción siguiente. ¿Qué sugiere eso?"
+          },
+          "options": {
+            "en": [
+              "The code is protected with a canary",
+              "The compiler ran out of registers",
+              "It was compiled without optimisation",
+              "The variable is a constant"
+            ],
+            "es": [
+              "El código está protegido con un canario",
+              "El compilador se quedó sin registros",
+              "Se compiló sin optimización",
+              "La variable es una constante"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Giving every variable a memory home and reloading it is the signature of -O0. It lets a debugger read and change any variable between two source lines.",
+            "es": "Darle a cada variable un lugar en memoria y volver a cargarla es la firma de -O0. Permite que un depurador lea y cambie cualquier variable entre dos líneas del fuente."
+          }
+        },
+        {
+          "question": {
+            "en": "gcc -O2 compiles `x >= 10 && x <= 20` as `sub edi, 10 / cmp edi, 10 / setbe al`. Why is one comparison enough?",
+            "es": "gcc -O2 compila `x >= 10 && x <= 20` como `sub edi, 10 / cmp edi, 10 / setbe al`. ¿Por qué basta una comparación?"
+          },
+          "options": {
+            "en": [
+              "Values below 10 become huge unsigned numbers after the subtraction",
+              "`setbe` performs two comparisons internally",
+              "The first condition is always true",
+              "The compiler assumes x is positive"
+            ],
+            "es": [
+              "Los valores menores que 10 se vuelven números enormes sin signo después de la resta",
+              "`setbe` hace dos comparaciones por dentro",
+              "La primera condición siempre es verdadera",
+              "El compilador supone que x es positivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "x - 10 is in 0..10 exactly when x is in 10..20. Smaller x wraps around and fails the unsigned test.",
+            "es": "x - 10 está en 0..10 exactamente cuando x está en 10..20. Un x menor da la vuelta y no pasa la prueba sin signo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these functions ends in a real tail call?",
+            "es": "¿Cuál de estas funciones termina en una verdadera llamada de cola?"
+          },
+          "options": {
+            "en": [
+              "`return n * fact(n - 1);`",
+              "`return 1 + len(p->next);`",
+              "`long r = f(x); return r + 1;`",
+              "`return gcd(b, a % b);`"
+            ],
+            "es": [
+              "`return n * fact(n - 1);`",
+              "`return 1 + len(p->next);`",
+              "`long r = f(x); return r + 1;`",
+              "`return gcd(b, a % b);`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Only gcd returns the result of the call unchanged. The others still have a multiplication or an addition to do afterwards.",
+            "es": "Solo gcd devuelve sin cambios el resultado de la llamada. A las demás todavía les queda una multiplicación o una suma por hacer."
+          }
+        },
+        {
+          "question": {
+            "en": "Why may a function that calls others not keep a local at `[rsp - 8]`?",
+            "es": "¿Por qué una función que llama a otras no puede guardar un local en `[rsp - 8]`?"
+          },
+          "options": {
+            "en": [
+              "Addresses below `rsp` are read only",
+              "`call` pushes the return address exactly there",
+              "The red zone starts at `[rsp - 128]`",
+              "The kernel clears that area in every system call"
+            ],
+            "es": [
+              "Las direcciones debajo de `rsp` son de solo lectura",
+              "`call` guarda la dirección de retorno exactamente ahí",
+              "La zona roja empieza en `[rsp - 128]`",
+              "El kernel borra esa área en cada llamada al sistema"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`call` stores 8 bytes at `[rsp - 8]`, and the callee's own frame goes below. The red zone is only for leaf functions.",
+            "es": "`call` guarda 8 bytes en `[rsp - 8]`, y el marco de la función llamada va debajo. La zona roja es solo para funciones hoja."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop adds 1000 doubles with one `addsd` accumulator (latency 4, two can start per cycle). Unrolling by 4 with the same accumulator leaves the time almost unchanged. Why?",
+            "es": "Un ciclo suma 1000 doubles con un acumulador `addsd` (latencia 4, pueden empezar dos por ciclo). Desenrollar por 4 con el mismo acumulador casi no cambia el tiempo. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Unrolled code never fits in the cache",
+              "`addsd` cannot read from memory",
+              "The 1000 additions still form a single dependency chain",
+              "The remainder loop takes most of the time"
+            ],
+            "es": [
+              "El código desenrollado nunca cabe en la caché",
+              "`addsd` no puede leer de memoria",
+              "Las 1000 sumas siguen formando una sola cadena de dependencia",
+              "El ciclo del resto se lleva la mayor parte del tiempo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each addition waits for the previous result: about 1000 × 4 cycles. Four accumulators split the chain into four of about 250.",
+            "es": "Cada suma espera el resultado anterior: unos 1000 × 4 ciclos. Cuatro acumuladores reparten la cadena en cuatro de unas 250."
+          }
+        },
+        {
+          "question": {
+            "en": "A program stops with SIGFPE at a `div`. Which gdb command should come next?",
+            "es": "Un programa se detiene con SIGFPE en un `div`. ¿Qué comando de gdb conviene usar después?"
+          },
+          "options": {
+            "en": [
+              "`info registers rax rdx`, plus the divisor",
+              "`continue`",
+              "`set $rip = $rip + 3`",
+              "`delete breakpoints`"
+            ],
+            "es": [
+              "`info registers rax rdx`, más el divisor",
+              "`continue`",
+              "`set $rip = $rip + 3`",
+              "`delete breakpoints`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "SIGFPE at `div` means a divisor of 0 or a quotient that does not fit, that is `rdx >= divisor`. The operands decide which.",
+            "es": "SIGFPE en un `div` significa divisor 0 o un cociente que no cabe, es decir, `rdx >= divisor`. Los operandos dicen cuál de los dos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a stack canary detect?",
+            "es": "¿Qué detecta un canario de pila?"
+          },
+          "options": {
+            "en": [
+              "Every read past the end of an array",
+              "Memory that was never freed",
+              "An attempt to execute data",
+              "A write that ran past a local buffer and over the canary, before the function returns"
+            ],
+            "es": [
+              "Toda lectura más allá del final de un arreglo",
+              "Memoria que nunca se liberó",
+              "Un intento de ejecutar datos",
+              "Una escritura que rebasó un búfer local y pasó sobre el canario, antes de que la función regrese"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It is checked only in the epilogue and only notices contiguous writes that reach it. Reads, heap errors and writes that jump over it go unnoticed.",
+            "es": "Se revisa solo en el epílogo y solo nota escrituras contiguas que lo alcanzan. Las lecturas, los errores en el heap y las escrituras que lo saltan pasan inadvertidos."
+          }
+        },
+        {
+          "question": {
+            "en": "In the virtual machine, why are the operand-stack limits checked in one place before the jump?",
+            "es": "En la máquina virtual, ¿por qué los límites de la pila de operandos se revisan en un solo lugar antes del salto?"
+          },
+          "options": {
+            "en": [
+              "Because handlers cannot use `cmp`",
+              "Because two small tables describe every opcode, so no handler can forget its check",
+              "To make the bytecode shorter",
+              "Because indirect jumps clear the flags"
+            ],
+            "es": [
+              "Porque los manejadores no pueden usar `cmp`",
+              "Porque dos tablas pequeñas describen cada código de operación, así que ningún manejador puede olvidar su revisión",
+              "Para que el bytecode sea más corto",
+              "Porque los saltos indirectos borran las banderas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`needs` and `gives` say how many values each opcode pops and pushes. Validating data in one central place is safer than repeating the test in twelve handlers.",
+            "es": "`needs` y `gives` dicen cuántos valores saca y mete cada código. Validar los datos en un lugar central es más seguro que repetir la prueba en doce manejadores."
           }
         }
       ]

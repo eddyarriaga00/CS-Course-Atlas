@@ -269,6 +269,11 @@
   "assembly-addressing-modes",
   "assembly-arrays-strings-io",
   "assembly-c-interop",
+  "assembly-text-sorting-records",
+  "assembly-bits-multiword",
+  "assembly-floating-point-simd",
+  "assembly-syscalls-linking",
+  "assembly-compiler-output",
   "la-vectors",
   "la-matrices",
   "la-systems",
@@ -1013,7 +1018,12 @@
   "cry-block-ciphers": "cryptography",
   "cry-number-theory-rsa": "cryptography",
   "cry-elliptic-curves": "cryptography",
-  "cry-advanced-protocols": "cryptography"
+  "cry-advanced-protocols": "cryptography",
+  "assembly-text-sorting-records": "assembly",
+  "assembly-bits-multiword": "assembly",
+  "assembly-floating-point-simd": "assembly",
+  "assembly-syscalls-linking": "assembly",
+  "assembly-compiler-output": "assembly"
  },
  "modules": [
   {
@@ -1569,6 +1579,91 @@
    "es": {
     "title": "Ensamblador y C: convenciones de llamada en la práctica",
     "description": "Ensamblador trabajando junto con C en Linux: llamar a printf con argumentos enteros, cadenas y de punto flotante, la regla de alineación de la pila a 16 bytes, los registros que se conservan a través de llamadas a la biblioteca, escribir una función de comparación a la que qsort llama de vuelta, y reproducir la disposición y el relleno de los structs de C con struc de NASM. Los programas definen main y se enlazan con gcc contra la biblioteca de C."
+   }
+  },
+  {
+   "id": "assembly-text-sorting-records",
+   "title": "Text Conversion, Sorting and Records",
+   "description": "The next level of data processing by hand: decoding and encoding UTF-8, parsing signed numbers with overflow detection, printing binary, octal, hexadecimal and padded columns, hex dumps, insertion sort and quicksort with counted comparisons, and arrays of records with alignment, stride and overlapping block moves. The main program parses CSV text into records, sorts them and prints an aligned report.",
+   "difficulty": "advanced",
+   "topics": [
+    "UTF-8 Bytes and Code Points",
+    "Parsing Numbers with Overflow Checks",
+    "Hexadecimal, Binary and Padded Output",
+    "Insertion Sort and Quicksort",
+    "Arrays of Records and Alignment"
+   ],
+   "es": {
+    "title": "Conversión de texto, ordenamiento y registros",
+    "description": "El siguiente nivel del procesamiento de datos a mano: decodificar y codificar UTF-8, leer números con signo detectando desbordamientos, imprimir en binario, octal, hexadecimal y columnas con relleno, volcados hexadecimales, ordenamiento por inserción y quicksort contando comparaciones, y arreglos de registros con alineación, paso y copias de bloques que se traslapan. El programa principal convierte texto CSV en registros, los ordena e imprime un reporte alineado."
+   }
+  },
+  {
+   "id": "assembly-bits-multiword",
+   "title": "Bits, Flags and Multiword Arithmetic",
+   "description": "Working below and beyond the 64-bit register: shifts, rotates, masks and bit-test instructions, carry chains with adc and sbb for 128- and 256-bit numbers, full-width multiplication and safe 128-by-64 division, the shift, lea and magic-number tricks compilers use instead of mul and div, and branchless code with setcc, cmov and masks. The main program computes factorials with 256-bit integers and detects the overflow.",
+   "difficulty": "advanced",
+   "topics": [
+    "Shifts, Rotates and Masks",
+    "Carry Chains with ADC and SBB",
+    "128-Bit Multiplication and Division",
+    "Compiler Tricks for Multiply and Divide",
+    "Branchless Code with SETcc and CMOV"
+   ],
+   "es": {
+    "title": "Bits, banderas y aritmética de varias palabras",
+    "description": "Trabajar por debajo y más allá del registro de 64 bits: desplazamientos, rotaciones, máscaras e instrucciones de prueba de bits, cadenas de acarreo con adc y sbb para números de 128 y 256 bits, multiplicación de ancho completo y división segura de 128 entre 64, los trucos con desplazamientos, lea y números mágicos que usan los compiladores en lugar de mul y div, y código sin saltos con setcc, cmov y máscaras. El programa principal calcula factoriales con enteros de 256 bits y detecta el desbordamiento."
+   }
+  },
+  {
+   "id": "assembly-floating-point-simd",
+   "title": "Floating Point and SIMD with SSE2",
+   "description": "Floating-point and vector code with SSE2, which every x86-64 processor has: scalar doubles, Horner and Newton, passing and returning doubles under the System V ABI, comparisons and NaN, conversions, rounding modes and overflow, two doubles per register with shuffles, horizontal sums and alignment, and sixteen bytes at a time for searching, saturating and summing. The main program computes statistics two readings at a time with a scalar tail.",
+   "difficulty": "advanced",
+   "topics": [
+    "Scalar Doubles with SSE2",
+    "Floating-Point Arguments, Comparisons and NaN",
+    "Conversions and Rounding Modes",
+    "Packed Doubles, Shuffles and Alignment",
+    "Packed Integers and Byte Masks"
+   ],
+   "es": {
+    "title": "Punto flotante y SIMD con SSE2",
+    "description": "Código de punto flotante y vectorial con SSE2, que todo procesador x86-64 tiene: doubles escalares, Horner y Newton, pasar y devolver doubles según la ABI System V, comparaciones y NaN, conversiones, modos de redondeo y desbordamiento, dos doubles por registro con reordenamientos, sumas horizontales y alineación, y dieciséis bytes a la vez para buscar, saturar y sumar. El programa principal calcula estadísticas de dos en dos lecturas con un resto escalar."
+   }
+  },
+  {
+   "id": "assembly-syscalls-linking",
+   "title": "System Calls, Processes and Linking",
+   "description": "Programs that talk to Linux with no library in between: error codes returned by system calls, short writes and retries, files with buffered input, memory from brk and mmap, argc, argv and the environment read from the initial stack, execve, pipes, fork and wait, and what the linker and loader do with ELF sections, segments, symbols and position-independent jump tables. The main program is a two-process pipeline that counts lines, words and bytes.",
+   "difficulty": "advanced",
+   "topics": [
+    "System Call Errors and Short Writes",
+    "Files and Buffered Input",
+    "Memory from brk and mmap",
+    "The Initial Stack: argc, argv and envp",
+    "ELF Segments and Position-Independent Code"
+   ],
+   "es": {
+    "title": "Llamadas al sistema, procesos y enlazado",
+    "description": "Programas que hablan con Linux sin ninguna biblioteca de por medio: los códigos de error que devuelven las llamadas al sistema, escrituras cortas y reintentos, archivos con entrada por búfer, memoria de brk y mmap, argc, argv y el entorno leídos de la pila inicial, execve, tuberías, fork y wait, y lo que hacen el enlazador y el cargador con las secciones, segmentos y símbolos de ELF y con tablas de saltos independientes de la posición. El programa principal es una tubería de dos procesos que cuenta líneas, palabras y bytes."
+   }
+  },
+  {
+   "id": "assembly-compiler-output",
+   "title": "Compiler Output, Performance and a Bytecode VM",
+   "description": "Reading and judging real machine code: the same C functions at -O0 and -O2, stack frames, the red zone and tail calls, loop unrolling with independent dependency chains and a latency model, a debugging session with gdb, and the defences compilers and kernels add, namely stack canaries, a non-executable stack and address randomisation. The capstone is a bytecode virtual machine with its own stack, a jump-table dispatcher and full error checking.",
+   "difficulty": "advanced",
+   "topics": [
+    "From C to -O0 and -O2",
+    "Frames, the Red Zone and Tail Calls",
+    "Unrolling, Latency and Throughput",
+    "Debugging Assembly with gdb",
+    "Stack Canaries, NX and ASLR"
+   ],
+   "es": {
+    "title": "Código del compilador, rendimiento y una máquina virtual",
+    "description": "Leer y evaluar código de máquina real: las mismas funciones de C con -O0 y -O2, marcos de pila, la zona roja y las llamadas de cola, el desenrollado de ciclos con cadenas de dependencia independientes y un modelo de latencia, una sesión de depuración con gdb, y las defensas que agregan los compiladores y el kernel: canarios de pila, pila no ejecutable y direcciones aleatorias. El proyecto final es una máquina virtual de bytecode con su propia pila, un despachador con tabla de saltos y revisión completa de errores."
    }
   },
   {

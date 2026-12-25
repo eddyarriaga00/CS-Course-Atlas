@@ -17616,6 +17616,206 @@
     }
    }
   },
+  "assembly-text-sorting-records": {
+   "series": {
+    "id": "PLIWqn0hEvlS_11SRbAV8rYOInW9dR9DMQ",
+    "type": "playlist",
+    "title": "Assembly x86-64",
+    "channel": "NetSecProf"
+   },
+   "topics": {
+    "UTF-8 Bytes and Code Points": {
+     "id": "MijmeoH9LT4",
+     "type": "video",
+     "title": "Characters, Symbols and the Unicode Miracle - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Parsing Numbers with Overflow Checks": {
+     "id": "_eAy5d7IC4g",
+     "type": "video",
+     "title": "x86-64 Assembly - Write an atoi function",
+     "channel": "NetSecProf"
+    },
+    "Hexadecimal, Binary and Padded Output": {
+     "id": "fTBbf_tJBMA",
+     "type": "video",
+     "title": "Displaying 32bit hexadecimal numbers in assembly language",
+     "channel": "Computing Mongoose"
+    },
+    "Insertion Sort and Quicksort": {
+     "id": "Hoixgm4-P4M",
+     "type": "video",
+     "title": "Quick sort in 4 minutes",
+     "channel": "Michael Sambol"
+    },
+    "Arrays of Records and Alignment": {
+     "id": "CfCGkG8yJ78",
+     "type": "video",
+     "title": "x64 Assembly and C++ Tutorial 52: Structures",
+     "channel": "Creel"
+    }
+   }
+  },
+  "assembly-bits-multiword": {
+   "series": {
+    "id": "PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",
+    "type": "playlist",
+    "title": "MIT 6.172 Performance Engineering of Software Systems, Fall 2018",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Shifts, Rotates and Masks": {
+     "id": "wXGZ7o9HNss",
+     "type": "video",
+     "title": "Modern x64 Assembly 8: Shift, Rotate and Bit Manipulation Instructions",
+     "channel": "Creel"
+    },
+    "Carry Chains with ADC and SBB": {
+     "id": "0uEJ-c4o5LU",
+     "type": "video",
+     "title": "Chapter 7 Part 6 Extended Addition and Subtraction",
+     "channel": "Professor Serrano-Correa"
+    },
+    "128-Bit Multiplication and Division": {
+     "id": "SyQZ9v8dd2s",
+     "type": "video",
+     "title": "How to Multiply & Divide in Assembly | Beginner Tutorial | x86-64 Assembly Programming Course",
+     "channel": "Mxy"
+    },
+    "Compiler Tricks for Multiply and Divide": {
+     "id": "V9Pvv1tkocM",
+     "type": "video",
+     "title": "[AoCO 7/25] Division by a Constant",
+     "channel": "Matt Godbolt"
+    },
+    "Branchless Code with SETcc and CMOV": {
+     "id": "bVJ-mWWL7cE",
+     "type": "video",
+     "title": "Branchless Programming: Why \"If\" is Sloowww... and what we can do about it!",
+     "channel": "Creel"
+    }
+   }
+  },
+  "assembly-floating-point-simd": {
+   "series": {
+    "id": "PL0C5C980A28FEE68D",
+    "type": "playlist",
+    "title": "Practical x64 Assembly and C++ Tutorials",
+    "channel": "Creel"
+   },
+   "topics": {
+    "Scalar Doubles with SSE2": {
+     "id": "0Wcu_7LDw_w",
+     "type": "video",
+     "title": "x86-64 Assembly: Floating Point Registers Basics with YASM (MOVSD, MULSD, CVTSI2SD)",
+     "channel": "Neural Lantern"
+    },
+    "Floating-Point Arguments, Comparisons and NaN": {
+     "id": "ZAY3srLRx8c",
+     "type": "video",
+     "title": "Mixed Function Arguments in x86-64 Assembly - Integers & Floats Explained",
+     "channel": "Neural Lantern"
+    },
+    "Conversions and Rounding Modes": {
+     "id": "g7ktVAyToSc",
+     "type": "video",
+     "title": "x64 Assembly Tutorial 50: SSE Conversion Instructions",
+     "channel": "Creel"
+    },
+    "Packed Doubles, Shuffles and Alignment": {
+     "id": "WQtbnaSAAu4",
+     "type": "video",
+     "title": "x64 Assembly Tutorial 48: SSE Data Movement and Data Alignment",
+     "channel": "Creel"
+    },
+    "Packed Integers and Byte Masks": {
+     "id": "cbL88Ic6uPw",
+     "type": "video",
+     "title": "x64 Assembly Tutorial 38: Intro to Single Instruction Multiple Data",
+     "channel": "Creel"
+    }
+   }
+  },
+  "assembly-syscalls-linking": {
+   "series": {
+    "id": "PLfqABt5AS4FkW5mOn2Tn9ZZLLDwA3kZUY",
+    "type": "playlist",
+    "title": "Unix Processes in C",
+    "channel": "CodeVault"
+   },
+   "topics": {
+    "System Call Errors and Short Writes": {
+     "id": "JdVn3RMLU_Q",
+     "type": "video",
+     "title": "Linux System Calls Explained",
+     "channel": "Nir Lichtman"
+    },
+    "Files and Buffered Input": {
+     "id": "oRjLQ8_aPZ8",
+     "type": "video",
+     "title": "Learning x86 with NASM - Opening and Reading Files",
+     "channel": "OliveStem"
+    },
+    "Memory from brk and mmap": {
+     "id": "XV5sRaSVtXQ",
+     "type": "video",
+     "title": "How processes get more memory. (mmap, brk)",
+     "channel": "Jacob Sorber"
+    },
+    "The Initial Stack: argc, argv and envp": {
+     "id": "Ue1arORVXfg",
+     "type": "video",
+     "title": "x86-64 Assembly - Command Line Arguments",
+     "channel": "NetSecProf"
+    },
+    "ELF Segments and Position-Independent Code": {
+     "id": "nC1U1LJQL8o",
+     "type": "video",
+     "title": "In-depth: ELF - The Extensible & Linkable Format",
+     "channel": "stacksmashing"
+    }
+   }
+  },
+  "assembly-compiler-output": {
+   "series": {
+    "id": "PL2HVqYf7If8cY4wLk7JUQ2f0JXY_xMQm2",
+    "type": "playlist",
+    "title": "Advent of Compiler Optimisations 2025",
+    "channel": "Matt Godbolt"
+   },
+   "topics": {
+    "From C to -O0 and -O2": {
+     "id": "bSkpMdDe4g4",
+     "type": "video",
+     "title": "CppCon 2017: Matt Godbolt “What Has My Compiler Done for Me Lately? Unbolting the Compiler's Lid”",
+     "channel": "CppCon"
+    },
+    "Frames, the Red Zone and Tail Calls": {
+     "id": "J1vtP0QDLLU",
+     "type": "video",
+     "title": "[AoCO 19/25] Tail Call Optimisation",
+     "channel": "Matt Godbolt"
+    },
+    "Unrolling, Latency and Throughput": {
+     "id": "HvF3tF2efEA",
+     "type": "video",
+     "title": "[AoCO 10/25] Unrolling Loops",
+     "channel": "Matt Godbolt"
+    },
+    "Debugging Assembly with gdb": {
+     "id": "WwP8pFGWl14",
+     "type": "video",
+     "title": "x86-64 Assembly #10 — Debug with GDB: Breakpoints & Registers",
+     "channel": "Software Nuggets"
+    },
+    "Stack Canaries, NX and ASLR": {
+     "id": "xSQxaie_h1o",
+     "type": "video",
+     "title": "3. Buffer Overflow Exploits and Defenses",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
   "ir-indexing": {
    "topics": {
     "Documents, Terms and Tokenisation": {
