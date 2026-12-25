@@ -17952,6 +17952,142 @@
     }
    }
   },
+  "ir-index-engineering": {
+   "topics": {
+    "Block Postings and Cursors": {
+     "id": "iHHqnyThrqE",
+     "type": "video",
+     "title": "Inverted Index - The Data Structure Behind Search Engines",
+     "channel": "Arpit Bhayani"
+    },
+    "Advanced Postings Compression": {
+     "id": "PbcSUnnTlw8",
+     "type": "video",
+     "title": "Elias-Fano Encoding: A Very Effective Algorithm for Random Access to Sorted Integer Sequences",
+     "channel": "Bits & Bytes with Eliza"
+    },
+    "Dynamic Pruning: MaxScore and WAND": {
+     "id": "xxzmEJ2GF6U",
+     "type": "video",
+     "title": "WAND vs MaxScore vs Block-Max WAND in Python: Speed Up Top-k Search",
+     "channel": "Professor Py: Information Retrieval with Python"
+    },
+    "Index Updates and Segment Merging": {
+     "id": "FmnYPv1cMjg",
+     "type": "video",
+     "title": "The Lucene Scalpel: Tuning Low-Level Segments for Multi-Lingual Concurrency - Divyanshu Mishra",
+     "channel": "OpenSearch"
+    },
+    "Sharding, Caching and Tail Latency": {
+     "id": "9uJNksCj2f8",
+     "type": "video",
+     "title": "Nodes, clusters, and shards in Elasticsearch - S1E3:Mini Beginner's Crash Course",
+     "channel": "Official Elastic Community"
+    }
+   }
+  },
+  "ir-query-understanding": {
+   "topics": {
+    "Analysis Chains and Multilingual Text": {
+     "id": "_P8N56znVSI",
+     "type": "video",
+     "title": "Elasticsearch Defining Mappings and Creating Custom Analyzers",
+     "channel": "Adam Djellouli"
+    },
+    "Noisy-Channel Spelling Correction": {
+     "id": "HmcolVdXVpE",
+     "type": "video",
+     "title": "Lecture 8: Noisy Channel Model for Spelling Correction",
+     "channel": "Natural Language Processing"
+    },
+    "Query Autocompletion": {
+     "id": "LLBrV5qRT3o",
+     "type": "video",
+     "title": "Search Autocomplete - System Design",
+     "channel": "Code with Lucian"
+    },
+    "Query Expansion: RM3 and Synonyms": {
+     "id": "MBBHv1AQQJ0",
+     "type": "video",
+     "title": "PRF 13: pseudo-relevance feedback",
+     "channel": "Victor Lavrenko"
+    },
+    "Faceted and Fielded Search": {
+     "id": "YNm2eZuJ258",
+     "type": "video",
+     "title": "Elasticsearch Part 7: Aggregations (Faceted Search)",
+     "channel": "AgentOps Show"
+    }
+   }
+  },
+  "ir-learned-ranking": {
+   "topics": {
+    "Pairwise and Listwise Learning to Rank": {
+     "id": "oXfFqAKf4Ac",
+     "type": "video",
+     "title": "Practical Learning-to-Rank: Deep, Fast, Precise - Roman Grebennikov",
+     "channel": "DataTalksClub ⬛"
+    },
+    "Click Models and Position Bias": {
+     "id": "dN_t0VnqtIs",
+     "type": "video",
+     "title": "Recent Advances in Unbiased Learning to Rank from Position-Biased Click Feedback",
+     "channel": "Harrie Oosterhuis"
+    },
+    "Training Dense Retrievers": {
+     "id": "eyen_Tezsg8",
+     "type": "video",
+     "title": "SIGIR21- Optimizing Dense Retrieval Model Training with Hard Negatives",
+     "channel": "Jingtao Zhan"
+    },
+    "LSH and Product Quantisation": {
+     "id": "t9mRf2S5vDI",
+     "type": "video",
+     "title": "Product Quantization for Vector Similarity Search (+ Python)",
+     "channel": "James Briggs"
+    },
+    "Reranking and Late Interaction": {
+     "id": "xTzUn3G9YA0",
+     "type": "video",
+     "title": "Supercharge Your RAG with Contextualized Late Interactions",
+     "channel": "Prompt Engineering"
+    }
+   }
+  },
+  "ir-search-products": {
+   "topics": {
+    "Evaluation Statistics and Incomplete Judgements": {
+     "id": "YEmiWfk9KRo",
+     "type": "video",
+     "title": "MSCI 541 : Statistical Significant Testing CIKM",
+     "channel": "MSCI 541 - Search Engines"
+    },
+    "Recommenders and Matrix Factorisation": {
+     "id": "ZspR5PZemcs",
+     "type": "video",
+     "title": "How does Netflix recommend movies? Matrix Factorization",
+     "channel": "Luis Serrano Academy"
+    },
+    "Diversity and Fair Exposure": {
+     "id": "uwd5t6mJahQ",
+     "type": "video",
+     "title": "Maximal Marginal Relevance (MMR)",
+     "channel": "Deep AI with Niraj"
+    },
+    "Spam, Freshness and Query Privacy": {
+     "id": "QyVZzQWsD1Q",
+     "type": "video",
+     "title": "8   11   Web Spam  Introduction 6 50",
+     "channel": "Mining Massive Datasets"
+    },
+    "Capstone: An Engine Judged Layer by Layer": {
+     "id": "cY7pE7vX6MU",
+     "type": "video",
+     "title": "Building A Python-Based Search Engine",
+     "channel": "Next Day Video"
+    }
+   }
+  },
   "fm-specification": {
    "topics": {
     "Why Formal Methods": {

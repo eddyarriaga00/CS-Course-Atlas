@@ -526,6 +526,10 @@
   "ir-ranking",
   "ir-evaluation",
   "ir-web",
+  "ir-index-engineering",
+  "ir-query-understanding",
+  "ir-learned-ranking",
+  "ir-search-products",
   "fm-specification",
   "fm-hoare",
   "fm-model-checking",
@@ -951,6 +955,10 @@
   "ir-ranking": "information-retrieval",
   "ir-evaluation": "information-retrieval",
   "ir-web": "information-retrieval",
+  "ir-index-engineering": "information-retrieval",
+  "ir-query-understanding": "information-retrieval",
+  "ir-learned-ranking": "information-retrieval",
+  "ir-search-products": "information-retrieval",
   "fm-specification": "formal-methods",
   "fm-hoare": "formal-methods",
   "fm-model-checking": "formal-methods",
@@ -8907,6 +8915,74 @@
    "es": {
     "title": "Búsqueda web y recuperación moderna",
     "description": "Qué cambia cuando la colección es la web y la consulta es una oración, construido desde cero en Python con la biblioteca estándar sobre una web en memoria y vectores con semilla: un rastreador cortés con normalización de URL, robots.txt, esperas por servidor y huellas de contenido, detección de casi duplicados con shingles, firmas MinHash y bandas LSH, análisis de enlaces con PageRank (teletransporte, páginas sin salida, granjas de enlaces) y concentradores y autoridades de HITS, recuperación densa con un bi-codificador de juguete y similitud coseno, búsqueda aproximada de vecinos más cercanos con un índice IVF y un grafo navegable de dos capas medida con recall@10, y búsqueda híbrida que fusiona los rankings de BM25 y densos con fusión por rango recíproco antes de una etapa de reordenamiento."
+   }
+  },
+  {
+   "id": "ir-index-engineering",
+   "title": "Index Engineering",
+   "description": "What turns a textbook inverted index into one that serves thousands of queries per second, built from scratch in standard-library Python: postings stored in blocks with skip headers and cursors that open only the blocks they need, Elias-delta, PForDelta and Elias-Fano compression measured in bits per posting, dynamic pruning with MaxScore, WAND and block-max scores that returns the exact top k while scoring a fraction of the postings, live updates with immutable segments, tombstones and tiered merges, and sharding with global statistics, result caches and tail latency.",
+   "difficulty": "advanced",
+   "topics": [
+    "Block Postings and Cursors",
+    "Advanced Postings Compression",
+    "Dynamic Pruning: MaxScore and WAND",
+    "Index Updates and Segment Merging",
+    "Sharding, Caching and Tail Latency"
+   ],
+   "es": {
+    "title": "Ingeniería de índices",
+    "description": "Lo que convierte un índice invertido de libro de texto en uno que atiende miles de consultas por segundo, construido desde cero en Python con la biblioteca estándar: postings guardados en bloques con encabezados de salto y cursores que abren solo los bloques que necesitan, compresión con Elias-delta, PForDelta y Elias-Fano medida en bits por posting, poda dinámica con MaxScore, WAND y puntajes máximos por bloque que devuelve el top k exacto puntuando una fracción de los postings, actualizaciones en vivo con segmentos inmutables, lápidas y fusiones por niveles, y fragmentación con estadísticas globales, cachés de resultados y latencia de cola."
+   }
+  },
+  {
+   "id": "ir-query-understanding",
+   "title": "Query Understanding",
+   "description": "Everything a search engine does with a query before and around ranking, built from scratch in standard-library Python: analysis chains with character filters, tokenisers, compound splitting, synonyms and edge n-grams, including Chinese and Japanese bigrams, a noisy-channel spelling corrector trained on query logs with deletion-based candidates and context, autocompletion with a top-k trie, time decay and fuzzy prefixes, RM3 query expansion and query drift, synonyms scored as one concept, and fielded search with a query parser, BM25F, bitmap filters and multi-select facets.",
+   "difficulty": "advanced",
+   "topics": [
+    "Analysis Chains and Multilingual Text",
+    "Noisy-Channel Spelling Correction",
+    "Query Autocompletion",
+    "Query Expansion: RM3 and Synonyms",
+    "Faceted and Fielded Search"
+   ],
+   "es": {
+    "title": "Comprensión de consultas",
+    "description": "Todo lo que hace un buscador con una consulta antes del ranking y alrededor de él, construido desde cero en Python con la biblioteca estándar: cadenas de análisis con filtros de caracteres, tokenizadores, división de compuestos, sinónimos y n-gramas de prefijo, incluidos bigramas para chino y japonés, un corrector ortográfico de canal ruidoso entrenado con registros de consultas, con candidatos por borrado y contexto, autocompletado con un trie de mejores k, decaimiento en el tiempo y prefijos con errores, expansión de consultas con RM3 y su deriva, sinónimos puntuados como un solo concepto, y búsqueda por campos con un analizador de consultas, BM25F, filtros con mapas de bits y facetas de selección múltiple."
+   }
+  },
+  {
+   "id": "ir-learned-ranking",
+   "title": "Learned Ranking and Dense Retrieval",
+   "description": "Search that learns from data, built from scratch in standard-library Python: pairwise and listwise learning to rank with RankNet, ListNet and LambdaRank gradients on one linear model, click models with position bias, propensities from swap experiments, inverse propensity scoring and EM, a two-tower dense retriever trained with in-batch and hard negatives, vector compression with random-hyperplane LSH and product quantisation measured by recall, and multi-stage reranking that compares single vectors, late interaction and a cross-scorer by quality and cost.",
+   "difficulty": "advanced",
+   "topics": [
+    "Pairwise and Listwise Learning to Rank",
+    "Click Models and Position Bias",
+    "Training Dense Retrievers",
+    "LSH and Product Quantisation",
+    "Reranking and Late Interaction"
+   ],
+   "es": {
+    "title": "Ranking aprendido y recuperación densa",
+    "description": "Búsqueda que aprende de los datos, construida desde cero en Python con la biblioteca estándar: aprendizaje de ranking por pares y por listas con los gradientes de RankNet, ListNet y LambdaRank sobre un mismo modelo lineal, modelos de clics con sesgo de posición, propensiones obtenidas con intercambios, ponderación por propensión inversa y EM, un recuperador denso de dos torres entrenado con negativos del lote y negativos difíciles, compresión de vectores con LSH de hiperplanos aleatorios y cuantización por productos medida con recall, y reordenamiento en varias etapas que compara vectores únicos, interacción tardía y un puntuador cruzado por calidad y costo."
+   }
+  },
+  {
+   "id": "ir-search-products",
+   "title": "Search Quality and Products",
+   "description": "Running search as a product, built from scratch in standard-library Python: evaluation statistics in depth with nDCG, RBP and ERR, bootstrap intervals, randomisation tests, Holm correction, power and unjudged documents, recommenders with bias models, item neighbours, matrix factorisation and cold start, diversity with MMR and intent-aware metrics, fair exposure, spam detection with TrustRank, query-dependent freshness and differentially private query statistics, a launch review that combines offline metrics, A/B tests and guardrails, and a capstone engine evaluated layer by layer.",
+   "difficulty": "advanced",
+   "topics": [
+    "Evaluation Statistics and Incomplete Judgements",
+    "Recommenders and Matrix Factorisation",
+    "Diversity and Fair Exposure",
+    "Spam, Freshness and Query Privacy",
+    "Capstone: An Engine Judged Layer by Layer"
+   ],
+   "es": {
+    "title": "Calidad de búsqueda y productos",
+    "description": "La búsqueda como producto, construida desde cero en Python con la biblioteca estándar: estadística de la evaluación a fondo con nDCG, RBP y ERR, intervalos bootstrap, pruebas de aleatorización, corrección de Holm, potencia y documentos sin juzgar, recomendadores con modelos de sesgo, vecinos por artículo, factorización de matrices y arranque en frío, diversidad con MMR y métricas por intención, exposición justa, detección de spam con TrustRank, frescura según la consulta y estadísticas de consultas con privacidad diferencial, una revisión de lanzamiento que combina métricas fuera de línea, pruebas A/B y salvaguardas, y un motor de cierre evaluado capa por capa."
    }
   },
   {

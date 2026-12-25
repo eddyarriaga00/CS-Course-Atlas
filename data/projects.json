@@ -9202,6 +9202,229 @@
      }
     }
    ]
+  },
+  {
+   "id": "ir-animal-search",
+   "track": "information-retrieval",
+   "icon": "🔎",
+   "level": "advanced",
+   "minutes": 100,
+   "title": {
+    "en": "Build a search engine for an animal encyclopedia",
+    "es": "Construye un buscador para una enciclopedia de animales"
+   },
+   "blurb": {
+    "en": "Turn text into terms, build a positional index, rank with BM25, support \"phrases\" and -exclusions, fix typos with 'did you mean' and print a results page with highlighted snippets.",
+    "es": "Convierte texto en términos, construye un índice posicional, ordena con BM25, admite \"frases\" y -exclusiones, corrige errores con «quisiste decir» e imprime una página de resultados con fragmentos resaltados."
+   },
+   "steps": [
+    {
+     "id": "tokens",
+     "title": {
+      "en": "Turn text into terms",
+      "es": "Convierte texto en términos"
+     },
+     "prompt": {
+      "en": "You will build a search engine for a small animal encyclopedia, stored in `PAGES`. First decide what a term is. Write `stem(word)`: 'mice' becomes 'mouse', and a word of more than 3 letters that ends in 's' but not in 'ss' loses the 's'. Then write `tokens(text)`: lowercase the text, take the runs of letters and digits (`[a-z0-9]+`) and stem each one.",
+      "es": "Vas a construir un buscador para una pequeña enciclopedia de animales, guardada en `PAGES`. Primero decide qué es un término. Escribe `stem(word)`: «mice» se convierte en «mouse», y una palabra de más de 3 letras que termina en «s» pero no en «ss» pierde la «s». Luego escribe `tokens(text)`: pasa el texto a minúsculas, toma las secuencias de letras y dígitos (`[a-z0-9]+`) y aplica `stem` a cada una."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    return word\n\n\ndef tokens(text):\n    return text.split()\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n",
+     "tests": [
+      [
+       "tokens('Owls hunt MICE, at night.')",
+       "['owl', 'hunt', 'mouse', 'at', 'night']"
+      ],
+      [
+       "[stem(w) for w in ['bees', 'its', 'grass', 'bat']]",
+       "['bee', 'its', 'grass', 'bat']"
+      ],
+      [
+       "tokens('')",
+       "[]"
+      ]
+     ],
+     "hint": {
+      "en": "Use `re.findall(r\"[a-z0-9]+\", text.lower())` in `tokens`. In `stem`, handle 'mice' first and check the length before you cut.",
+      "es": "Usa `re.findall(r\"[a-z0-9]+\", text.lower())` en `tokens`. En `stem`, trata primero «mice» y revisa la longitud antes de cortar."
+     }
+    },
+    {
+     "id": "index",
+     "title": {
+      "en": "Build the index",
+      "es": "Construye el índice"
+     },
+     "prompt": {
+      "en": "Write `build(pages)` that returns a positional inverted index: `index[term][page_number]` is the list of positions of the term, counted from 0 over the tokens of the title followed by the text. The last line stores the index of the whole collection in `INDEX`.",
+      "es": "Escribe `build(pages)` que devuelva un índice invertido posicional: `index[término][número_de_página]` es la lista de posiciones del término, contadas desde 0 sobre los tokens del título seguido del texto. La última línea guarda en `INDEX` el índice de toda la colección."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    return index\n\n\nINDEX = build(PAGES)\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n",
+     "tests": [
+      [
+       "build([('Red fox', 'A fox runs')])",
+       "{'red': {0: [0]}, 'fox': {0: [1, 3]}, 'a': {0: [2]}, 'run': {0: [4]}}"
+      ],
+      [
+       "sorted(INDEX['mouse'])",
+       "[0, 2, 6]"
+      ],
+      [
+       "INDEX['owl']",
+       "{0: [1, 4], 1: [1, 4], 6: [11]}"
+      ]
+     ],
+     "hint": {
+      "en": "Loop with `enumerate` over the pages and again over `tokens(title + \" \" + text)`. Two `setdefault` calls create the inner dictionary and the list.",
+      "es": "Recorre con `enumerate` las páginas y luego `tokens(title + \" \" + text)`. Dos llamadas a `setdefault` crean el diccionario interno y la lista."
+     }
+    },
+    {
+     "id": "rank",
+     "title": {
+      "en": "Rank with BM25",
+      "es": "Ordena con BM25"
+     },
+     "prompt": {
+      "en": "Write `bm25(words, d, k1=1.2, b=0.75)`: for every word that page `d` contains, add `idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))` with `idf = ln(1 + (N - df + 0.5) / (df + 0.5))`. Then write `rank(words, docs=None)`: sort the page numbers in `docs` by score, best first, with ties by number (round the scores to 6 decimals). If `docs` is None, use all the pages that contain at least one of the words.",
+      "es": "Escribe `bm25(words, d, k1=1.2, b=0.75)`: por cada palabra que contiene la página `d`, suma `idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))` con `idf = ln(1 + (N - df + 0.5) / (df + 0.5))`. Luego escribe `rank(words, docs=None)`: ordena los números de página de `docs` por puntaje, primero el mejor, con los empates por número (redondea los puntajes a 6 decimales). Si `docs` es None, usa todas las páginas que contienen al menos una de las palabras."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    return 0.0\n\n\ndef rank(words, docs=None):\n    return []\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n",
+     "tests": [
+      [
+       "round(bm25(['owl'], 0), 3)",
+       "1.269"
+      ],
+      [
+       "rank(['owl', 'mouse'])",
+       "[6, 0, 1, 2]"
+      ],
+      [
+       "rank(['bat', 'sound'], {0, 3, 4})",
+       "[4, 3, 0]"
+      ],
+      [
+       "rank(['zebra'])",
+       "[]"
+      ]
+     ],
+     "hint": {
+      "en": "`len(INDEX[word])` is the document frequency and `len(INDEX[word][d])` the term frequency. Sort with the key `(-round(score, 6), d)`.",
+      "es": "`len(INDEX[word])` es la frecuencia de documento y `len(INDEX[word][d])` la frecuencia del término. Ordena con la clave `(-round(puntaje, 6), d)`."
+     }
+    },
+    {
+     "id": "search",
+     "title": {
+      "en": "Phrases and exclusions",
+      "es": "Frases y exclusiones"
+     },
+     "prompt": {
+      "en": "Add a query language. `parse(query)` is given: it splits a query into plain words, \"quoted phrases\" and -excluded words. Write `phrase_docs(phrase)`, the set of pages where the words of the phrase appear at consecutive positions, and `search(query)`: take the pages that contain any plain or phrase word, keep only those that match every phrase, remove those with an excluded word, and rank them by all the plain and phrase words.",
+      "es": "Agrega un lenguaje de consultas. `parse(query)` ya está escrita: divide una consulta en palabras simples, \"frases entre comillas\" y palabras -excluidas. Escribe `phrase_docs(phrase)`, el conjunto de páginas donde las palabras de la frase aparecen en posiciones consecutivas, y `search(query)`: toma las páginas que contienen alguna palabra simple o de frase, conserva solo las que cumplen todas las frases, quita las que tienen una palabra excluida y ordénalas con todas las palabras simples y de frase."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    return set()\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    return rank(plain)\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    words = tokens(phrase)\n    found = set()\n    for d, starts in INDEX.get(words[0], {}).items():\n        for s in starts:\n            if all(s + k in INDEX.get(w, {}).get(d, []) for k, w in enumerate(words)):\n                found.add(d)\n    return found\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    docs = {d for w in words for d in INDEX.get(w, {})}\n    for p in phrases:\n        docs &= phrase_docs(p)\n    for w in banned:\n        docs -= set(INDEX.get(w, {}))\n    return rank(words, docs)\n",
+     "tests": [
+      [
+       "sorted(phrase_docs('at night'))",
+       "[0, 3, 4, 7]"
+      ],
+      [
+       "search('\"at night\" sound -fruit')",
+       "[4, 0, 7]"
+      ],
+      [
+       "search('owl -snow')",
+       "[0, 6]"
+      ],
+      [
+       "search('\"night at\"')",
+       "[]"
+      ]
+     ],
+     "hint": {
+      "en": "A phrase starting at position s needs its k-th word at position s + k. Work with sets: `&=` for phrases and `-=` for exclusions.",
+      "es": "Una frase que empieza en la posición s necesita su palabra k en la posición s + k. Trabaja con conjuntos: `&=` para las frases y `-=` para las exclusiones."
+     }
+    },
+    {
+     "id": "spelling",
+     "title": {
+      "en": "Did you mean?",
+      "es": "¿Quisiste decir?"
+     },
+     "prompt": {
+      "en": "People mistype. `distance(a, b)` is given: it counts insertions, deletions, substitutions and swaps of neighbours. Write `correct(word)`: return the word itself if it is in `INDEX` or has fewer than 4 letters; otherwise the index term with the smallest distance, then the one in most pages, then the first alphabetically, but only if the distance is at most 2 (if not, return the word). Then write `did_you_mean(query)`: take the runs of letters and digits, keep every word whose stem is in the index, replace the others with `correct(stem(word))`, and return the new query, or None if nothing changed.",
+      "es": "La gente se equivoca al teclear. `distance(a, b)` ya está escrita: cuenta inserciones, borrados, sustituciones e intercambios de vecinas. Escribe `correct(word)`: devuelve la propia palabra si está en `INDEX` o tiene menos de 4 letras; si no, el término del índice con la menor distancia, luego el que está en más páginas y luego el primero en orden alfabético, pero solo si la distancia es como máximo 2 (si no, devuelve la palabra). Luego escribe `did_you_mean(query)`: toma las secuencias de letras y dígitos, conserva cada palabra cuya raíz está en el índice, reemplaza las demás por `correct(stem(palabra))` y devuelve la consulta nueva, o None si nada cambió."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    words = tokens(phrase)\n    found = set()\n    for d, starts in INDEX.get(words[0], {}).items():\n        for s in starts:\n            if all(s + k in INDEX.get(w, {}).get(d, []) for k, w in enumerate(words)):\n                found.add(d)\n    return found\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    docs = {d for w in words for d in INDEX.get(w, {})}\n    for p in phrases:\n        docs &= phrase_docs(p)\n    for w in banned:\n        docs -= set(INDEX.get(w, {}))\n    return rank(words, docs)\n\n\ndef distance(a, b):\n    d = [[i + j if i == 0 or j == 0 else 0 for j in range(len(b) + 1)]\n         for i in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1,\n                          d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))\n            if i > 1 and j > 1 and a[i - 2:i] == b[j - 2:j][::-1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[-1][-1]\n\n\ndef correct(word):\n    return word\n\n\ndef did_you_mean(query):\n    return None\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    words = tokens(phrase)\n    found = set()\n    for d, starts in INDEX.get(words[0], {}).items():\n        for s in starts:\n            if all(s + k in INDEX.get(w, {}).get(d, []) for k, w in enumerate(words)):\n                found.add(d)\n    return found\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    docs = {d for w in words for d in INDEX.get(w, {})}\n    for p in phrases:\n        docs &= phrase_docs(p)\n    for w in banned:\n        docs -= set(INDEX.get(w, {}))\n    return rank(words, docs)\n\n\ndef distance(a, b):\n    d = [[i + j if i == 0 or j == 0 else 0 for j in range(len(b) + 1)]\n         for i in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1,\n                          d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))\n            if i > 1 and j > 1 and a[i - 2:i] == b[j - 2:j][::-1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[-1][-1]\n\n\ndef correct(word):\n    if word in INDEX or len(word) < 4:\n        return word\n    near = [(distance(word, w), -len(INDEX[w]), w) for w in INDEX]\n    best = min(near)\n    return best[2] if best[0] <= 2 else word\n\n\ndef did_you_mean(query):\n    words = re.findall(r\"[a-z0-9]+\", query.lower())\n    fixed = [w if stem(w) in INDEX else correct(stem(w)) for w in words]\n    return \" \".join(fixed) if fixed != words else None\n",
+     "tests": [
+      [
+       "correct('pengiun')",
+       "'penguin'"
+      ],
+      [
+       "correct('giraffe')",
+       "'giraffe'"
+      ],
+      [
+       "did_you_mean('arctik owls')",
+       "'arctic owls'"
+      ],
+      [
+       "did_you_mean('owls and mice')",
+       "None"
+      ],
+      [
+       "did_you_mean('snowy owls')",
+       "None"
+      ]
+     ],
+     "hint": {
+      "en": "Build tuples `(distance, -pages, term)` for all index terms: `min` applies the three rules in order.",
+      "es": "Arma tuplas `(distancia, -páginas, término)` con todos los términos del índice: `min` aplica las tres reglas en orden."
+     }
+    },
+    {
+     "id": "page",
+     "title": {
+      "en": "The results page",
+      "es": "La página de resultados"
+     },
+     "prompt": {
+      "en": "Finish the engine. `snippet(text, words, width=9)` is given: it shows the best window of the text with matches in [brackets]. Write `page(query, k=3)` that returns the lines below joined with newlines. First `Search: <query>`. If the search finds nothing, try `did_you_mean`: if the corrected query has results, add `Showing results for: <corrected>` and use it; otherwise add `Nothing found.` and stop. Then `<n> results` (or `1 result`), and for each of the first `k` pages `1. <title>` and, on its own line after three spaces, the snippet.",
+      "es": "Termina el buscador. `snippet(text, words, width=9)` ya está escrita: muestra la mejor ventana del texto con las coincidencias entre [corchetes]. Escribe `page(query, k=3)` que devuelva las líneas siguientes unidas con saltos de línea. Primero `Search: <consulta>`. Si la búsqueda no encuentra nada, prueba `did_you_mean`: si la consulta corregida tiene resultados, agrega `Showing results for: <corregida>` y úsala; si no, agrega `Nothing found.` y termina. Luego `<n> results` (o `1 result`), y por cada una de las primeras `k` páginas `1. <título>` y, en su propia línea después de tres espacios, el fragmento."
+     },
+     "starter": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    words = tokens(phrase)\n    found = set()\n    for d, starts in INDEX.get(words[0], {}).items():\n        for s in starts:\n            if all(s + k in INDEX.get(w, {}).get(d, []) for k, w in enumerate(words)):\n                found.add(d)\n    return found\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    docs = {d for w in words for d in INDEX.get(w, {})}\n    for p in phrases:\n        docs &= phrase_docs(p)\n    for w in banned:\n        docs -= set(INDEX.get(w, {}))\n    return rank(words, docs)\n\n\ndef distance(a, b):\n    d = [[i + j if i == 0 or j == 0 else 0 for j in range(len(b) + 1)]\n         for i in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1,\n                          d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))\n            if i > 1 and j > 1 and a[i - 2:i] == b[j - 2:j][::-1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[-1][-1]\n\n\ndef correct(word):\n    if word in INDEX or len(word) < 4:\n        return word\n    near = [(distance(word, w), -len(INDEX[w]), w) for w in INDEX]\n    best = min(near)\n    return best[2] if best[0] <= 2 else word\n\n\ndef did_you_mean(query):\n    words = re.findall(r\"[a-z0-9]+\", query.lower())\n    fixed = [w if stem(w) in INDEX else correct(stem(w)) for w in words]\n    return \" \".join(fixed) if fixed != words else None\n\n\ndef snippet(text, words, width=9):\n    \"\"\"The window of `width` words with the most matches, marked in [brackets].\"\"\"\n    parts = text.split()\n    hit = [any(t in words for t in tokens(p)) for p in parts]\n    starts = range(max(1, len(parts) - width + 1))\n    s = max(starts, key=lambda i: (sum(hit[i:i + width]), -i))\n    shown = [f\"[{p}]\" if h else p for p, h in zip(parts[s:s + width], hit[s:s + width])]\n    return (\"... \" if s else \"\") + \" \".join(shown) + (\" ...\" if s + width < len(parts) else \"\")\n\n\ndef page(query, k=3):\n    return f\"Search: {query}\"\n\n\nfor q in [\"owl hunts mice\", '\"at night\" sound -fruit', \"emporer pengiun\"]:\n    print(page(q), end=\"\\n\\n\")\n",
+     "solution": "# The collection: (title, text). Replace it with your own notes or pages.\nPAGES = [\n    (\"Barn owl\", \"The barn owl hunts mice at night. Its face works like a dish that collects sound.\"),\n    (\"Snowy owl\", \"The snowy owl hunts by day in the Arctic. Its white feathers hide it in the snow.\"),\n    (\"Arctic fox\", \"The arctic fox has a white winter coat. It listens for mice under the snow.\"),\n    (\"Fruit bat\", \"Fruit bats fly at night and eat fruit. They find food by smell, not by sound.\"),\n    (\"Brown bat\", \"The little brown bat catches insects at night. It uses sound to find them.\"),\n    (\"Emperor penguin\", \"Emperor penguins live in Antarctica. They keep eggs warm on their feet.\"),\n    (\"House mouse\", \"The house mouse eats seeds and hides from the owl. Mice sleep by day.\"),\n    (\"Honey bee\", \"Honey bees dance to tell others where flowers are. They sleep at night.\"),\n]\n\nimport re\n\n\ndef stem(word):\n    irregular = {\"mice\": \"mouse\"}\n    if word in irregular:\n        return irregular[word]\n    if len(word) > 3 and word.endswith(\"s\") and not word.endswith(\"ss\"):\n        return word[:-1]\n    return word\n\n\ndef tokens(text):\n    return [stem(w) for w in re.findall(r\"[a-z0-9]+\", text.lower())]\n\n\ndef build(pages):\n    index = {}\n    for d, (title, text) in enumerate(pages):\n        for pos, word in enumerate(tokens(title + \" \" + text)):\n            index.setdefault(word, {}).setdefault(d, []).append(pos)\n    return index\n\n\nINDEX = build(PAGES)\n\n\nimport math\n\nLENGTH = [len(tokens(title + \" \" + text)) for title, text in PAGES]\nAVERAGE = sum(LENGTH) / len(LENGTH)\n\n\ndef bm25(words, d, k1=1.2, b=0.75):\n    score = 0.0\n    for word in words:\n        postings = INDEX.get(word, {})\n        if d in postings:\n            idf = math.log(1 + (len(PAGES) - len(postings) + 0.5) / (len(postings) + 0.5))\n            tf = len(postings[d])\n            score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * LENGTH[d] / AVERAGE))\n    return score\n\n\ndef rank(words, docs=None):\n    if docs is None:\n        docs = {d for word in words for d in INDEX.get(word, {})}\n    return sorted(docs, key=lambda d: (-round(bm25(words, d), 6), d))\n\n\ndef phrase_docs(phrase):\n    words = tokens(phrase)\n    found = set()\n    for d, starts in INDEX.get(words[0], {}).items():\n        for s in starts:\n            if all(s + k in INDEX.get(w, {}).get(d, []) for k, w in enumerate(words)):\n                found.add(d)\n    return found\n\n\ndef parse(query):\n    phrases = re.findall(r'\"([^\"]+)\"', query)\n    rest = re.sub(r'\"[^\"]*\"', \" \", query)\n    banned = [tokens(w)[0] for w in re.findall(r\"(?:^|\\s)-(\\w+)\", rest)]\n    plain = tokens(re.sub(r\"(?:^|\\s)-\\w+\", \" \", rest))\n    return plain, phrases, banned\n\n\ndef search(query):\n    plain, phrases, banned = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    docs = {d for w in words for d in INDEX.get(w, {})}\n    for p in phrases:\n        docs &= phrase_docs(p)\n    for w in banned:\n        docs -= set(INDEX.get(w, {}))\n    return rank(words, docs)\n\n\ndef distance(a, b):\n    d = [[i + j if i == 0 or j == 0 else 0 for j in range(len(b) + 1)]\n         for i in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1,\n                          d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))\n            if i > 1 and j > 1 and a[i - 2:i] == b[j - 2:j][::-1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[-1][-1]\n\n\ndef correct(word):\n    if word in INDEX or len(word) < 4:\n        return word\n    near = [(distance(word, w), -len(INDEX[w]), w) for w in INDEX]\n    best = min(near)\n    return best[2] if best[0] <= 2 else word\n\n\ndef did_you_mean(query):\n    words = re.findall(r\"[a-z0-9]+\", query.lower())\n    fixed = [w if stem(w) in INDEX else correct(stem(w)) for w in words]\n    return \" \".join(fixed) if fixed != words else None\n\n\ndef snippet(text, words, width=9):\n    \"\"\"The window of `width` words with the most matches, marked in [brackets].\"\"\"\n    parts = text.split()\n    hit = [any(t in words for t in tokens(p)) for p in parts]\n    starts = range(max(1, len(parts) - width + 1))\n    s = max(starts, key=lambda i: (sum(hit[i:i + width]), -i))\n    shown = [f\"[{p}]\" if h else p for p, h in zip(parts[s:s + width], hit[s:s + width])]\n    return (\"... \" if s else \"\") + \" \".join(shown) + (\" ...\" if s + width < len(parts) else \"\")\n\n\ndef page(query, k=3):\n    lines = [f\"Search: {query}\"]\n    hits = search(query)\n    if not hits:\n        better = did_you_mean(query)\n        if better is None or not search(better):\n            return \"\\n\".join(lines + [\"Nothing found.\"])\n        lines.append(f\"Showing results for: {better}\")\n        query, hits = better, search(better)\n    plain, phrases, _ = parse(query)\n    words = plain + [w for p in phrases for w in tokens(p)]\n    lines.append(f\"{len(hits)} result{'s' if len(hits) != 1 else ''}\")\n    for n, d in enumerate(hits[:k], start=1):\n        title, text = PAGES[d]\n        lines += [f\"{n}. {title}\", f\"   {snippet(text, words)}\"]\n    return \"\\n\".join(lines)\n\n\nfor q in [\"owl hunts mice\", '\"at night\" sound -fruit', \"emporer pengiun\"]:\n    print(page(q), end=\"\\n\\n\")\n",
+     "tests": [
+      [
+       "page('emporer pengiun', 1)",
+       "'Search: emporer pengiun\\nShowing results for: emperor penguin\\n1 result\\n1. Emperor penguin\\n   [Emperor] [penguins] live in Antarctica. They keep eggs warm ...'"
+      ],
+      [
+       "page('honey')",
+       "'Search: honey\\n1 result\\n1. Honey bee\\n   [Honey] bees dance to tell others where flowers are. ...'"
+      ],
+      [
+       "page('giraffe')",
+       "'Search: giraffe\\nNothing found.'"
+      ],
+      [
+       "page('\"at night\" -fruit', 2)",
+       "'Search: \"at night\" -fruit\\n3 results\\n1. Honey bee\\n   ... tell others where flowers are. They sleep [at] [night.]\\n2. Brown bat\\n   The little brown bat catches insects [at] [night.] It ...'"
+      ]
+     ],
+     "hint": {
+      "en": "Collect the lines in a list and join them at the end. After a correction, set both the query and the hits to the corrected ones before you print the results.",
+      "es": "Reúne las líneas en una lista y únelas al final. Después de una corrección, cambia la consulta y los resultados por los corregidos antes de escribir la lista."
+     }
+    }
+   ]
   }
  ]
 }
