@@ -39,6 +39,10 @@ function gradeJava(code, tests) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 let count = 0;
+// Learners run Python 3.12 in the browser: PYTHON=python3.12 grades with the same version.
+const PYTHON = process.env.PYTHON || 'python3';
+// --shard i/n checks every n-th module, so n copies can run side by side.
+const [shard, shards] = (process.argv[process.argv.indexOf('--shard') + 1] || '').match(/^(\d+)\/(\d+)$/)?.slice(1).map(Number) || [1, 1];
 const MiniShell = require('../js/mini-shell.js');
 // Same comparison the site uses for predict-the-output answers: trailing spaces and blank lines at the end do not matter.
 const normOut = (x) => x.replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, '');
@@ -79,7 +83,7 @@ function realBash(setup, code) {
 
 function grade(code, tests) {
   const program = `${code}\n__TESTS = ${JSON.stringify(tests)}\n${harness}`;
-  const r = spawnSync('python3', ['-c', program], { encoding: 'utf8', timeout: 10000 });
+  const r = spawnSync(PYTHON, ['-c', program], { encoding: 'utf8', timeout: 10000 });
   const line = (r.stdout || '').split('\n').find((l) => l.startsWith('__ATLAS_RESULTS__'));
   if (!line) return { error: (r.stderr || r.stdout || 'no output').trim().split('\n').slice(-2).join(' ') };
   return { results: JSON.parse(line.slice('__ATLAS_RESULTS__'.length)) };
@@ -87,12 +91,12 @@ function grade(code, tests) {
 
 function sqlRows(setup, query) {
   const py = `import json, sqlite3, sys\ndb = sqlite3.connect(':memory:')\ndb.executescript(sys.argv[1])\nrows = []\ncur = db.cursor()\nimport re\nbuf = ''\nfor line in sys.argv[2].splitlines():\n    buf += line + '\\n'\n    if sqlite3.complete_statement(buf):\n        cur.execute(buf)\n        if cur.description: rows = cur.fetchall()\n        buf = ''\nprint(json.dumps(rows))`;
-  const r = spawnSync('python3', ['-c', py, setup, query], { encoding: 'utf8', timeout: 10000 });
+  const r = spawnSync(PYTHON, ['-c', py, setup, query], { encoding: 'utf8', timeout: 10000 });
   if (r.status !== 0) return { error: (r.stderr || '').trim().split('\n').pop() };
   return { rows: JSON.parse(r.stdout) };
 }
 
-for (const [moduleId, list] of Object.entries(data)) {
+for (const [moduleId, list] of Object.entries(data).filter((_, i) => i % shards === shard - 1)) {
   if (moduleId.startsWith('_')) continue;
   if (!moduleId.startsWith('project:') && !modules.some((m) => m.id === moduleId)) { errors.push(`${moduleId}: not a catalog module`); continue; }
   if (moduleId.startsWith('project:') && list.length < 3) errors.push(`${moduleId}: a project needs at least 3 steps`);

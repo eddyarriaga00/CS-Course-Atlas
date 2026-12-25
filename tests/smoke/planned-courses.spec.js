@@ -2,9 +2,10 @@ const { test, expect } = require('@playwright/test');
 const { mockApi } = require('./helpers/api-mock');
 const plans = require('../../data/planned-courses.json');
 
-test('all planned courses have linked prerequisites, eight bilingual modules, and a final project', async ({ page }) => {
-  await mockApi(page);
-  for (const p of plans) {
+// One test per course, so a slow browser has the full time limit for each of them.
+for (const p of plans) {
+  test(`planned course ${p.id} has linked prerequisites, eight bilingual modules, and a final project`, async ({ page }) => {
+    await mockApi(page);
     await page.goto(`/index.html#course-${p.id}`);
     await expect(page.locator('h1')).toHaveText(p.title.en);
     await expect(page.locator('.notice .pill.soon')).toHaveText('Planned');
@@ -20,8 +21,8 @@ test('all planned courses have linked prerequisites, eight bilingual modules, an
     await expect(page.locator('.outline-topics li').first()).toHaveText(p.outline[0].topics[0].es);
     await expect(page.locator('.planned-project h2')).toHaveText(p.finalProject.title.es);
     await page.locator('#lang-btn').click();
-  }
-});
+  });
+}
 
 test('planned catalog, roadmap, and global search expose Rust without changing live course counts', async ({ page }) => {
   await mockApi(page);
