@@ -2940,6 +2940,28 @@ window.COURSE_CURRICULUM = {
           "rob-estimation",
           "rob-planning"
         ]
+      },
+      {
+        "id": "rob-arms-motion",
+        "title": {
+          "en": "Arms and Motion in Depth",
+          "es": "Brazos y movimiento a fondo"
+        },
+        "modules": [
+          "rob-manipulation",
+          "rob-motion-planning"
+        ]
+      },
+      {
+        "id": "rob-maps-machines",
+        "title": {
+          "en": "Mapping, Control Theory and a Capstone",
+          "es": "Mapeo, teoría de control y proyecto final"
+        },
+        "modules": [
+          "rob-localisation-mapping",
+          "rob-systems"
+        ]
       }
     ],
     "bioinformatics": [
@@ -204850,12 +204872,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the frames example, mount the lidar 0.25 m behind the robot centre and predict where the detected point lands in the world before running it.",
           "Core: in the configuration-space example, add a second obstacle and count how many C-space cells become blocked; check whether A and B are still connected.",
           "Core: in the inverse-kinematics example, set lambda to 0.01 and to 2 and compare how many iterations the 3-link arm needs and how wildly it moves.",
+          "Core: in the forward-kinematics example set the links to 0.8, 0.8 and 0.2 m and predict the farthest and the nearest point of the workspace before running it. Then find lengths that leave a hole around the base.",
           "Stretch: in the odometry example, estimate the real track width from the heading error after one lap (UMBmark-style calibration) and rerun with the corrected value."
         ],
         "es": [
           "Calentamiento: en el ejemplo de marcos, monta el lidar 0.25 m detrás del centro del robot y predice dónde cae el punto detectado en el mundo antes de ejecutarlo.",
           "Núcleo: en el ejemplo del espacio de configuraciones, agrega un segundo obstáculo y cuenta cuántas celdas del espacio C quedan bloqueadas; comprueba si A y B siguen conectadas.",
           "Núcleo: en el ejemplo de cinemática inversa, pon lambda en 0.01 y en 2 y compara cuántas iteraciones necesita el brazo de 3 eslabones y qué tan bruscamente se mueve.",
+          "Núcleo: en el ejemplo de cinemática directa pon eslabones de 0.8, 0.8 y 0.2 m y predice el punto más lejano y el más cercano del espacio de trabajo antes de ejecutarlo. Luego encuentra longitudes que dejen un hueco alrededor de la base.",
           "Desafío: en el ejemplo de odometría, estima la separación real entre ruedas a partir del error de orientación tras una vuelta (calibración al estilo UMBmark) y vuelve a ejecutar con el valor corregido."
         ]
       },
@@ -205167,6 +205191,81 @@ window.COURSE_CURRICULUM = {
             "en": "Rigid-Body Transforms in 2D: A frame attached to a body is described by a rotation matrix R (orthonormal, det 1) and an origin p. The 3 x 3 homogeneous matrix T = [R p; 0 0 1] maps coordinates from that frame to its parent, transforms chain by multiplication (T_sc = T_sb T_bc), and the inverse is [R^T, -R^T p]. The other choices describe Robots, Degrees of Freedom and Configuration Space, Forward Kinematics of a Planar Arm, Inverse Kinematics.",
             "es": "Transformaciones de cuerpo rígido en 2D: Un marco unido a un cuerpo se describe con una matriz de rotación R (ortonormal, determinante 1) y un origen p. La matriz homogénea de 3 x 3 T = [R p; 0 0 1] lleva coordenadas de ese marco a su marco padre, las transformaciones se encadenan multiplicando (T_sc = T_sb T_bc) y la inversa es [R^T, -R^T p]. Las otras opciones describen Robots, grados de libertad y espacio de configuraciones, Cinemática directa de un brazo plano, Cinemática inversa."
           }
+        },
+        {
+          "question": {
+            "en": "A robot's odometry has a heading error of 5 deg. It drives 10 m straight. About how far is it from where it believes to be?",
+            "es": "La odometría de un robot tiene un error de orientación de 5 grados. Avanza 10 m en línea recta. ¿A qué distancia está, más o menos, de donde cree estar?"
+          },
+          "options": {
+            "en": [
+              "5 cm",
+              "87 cm",
+              "10 cm",
+              "5 m"
+            ],
+            "es": [
+              "5 cm",
+              "87 cm",
+              "10 cm",
+              "5 m"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Sideways error = distance x sin(angle) = 10 x 0.087 = 0.87 m. A small angle matters more with every metre, so robots correct their heading first.",
+            "es": "Error lateral = distancia x sen(ángulo) = 10 x 0.087 = 0.87 m. Un ángulo pequeño importa más con cada metro, y por eso los robots corrigen primero la orientación."
+          }
+        },
+        {
+          "question": {
+            "en": "A two-link arm should reach every point from the base out to 1 m, without a hole in the middle. Which links work?",
+            "es": "Un brazo de dos eslabones debe alcanzar todo punto desde la base hasta 1 m, sin hueco en el centro. ¿Qué eslabones sirven?"
+          },
+          "options": {
+            "en": [
+              "0.7 m and 0.3 m",
+              "0.9 m and 0.1 m",
+              "0.6 m and 0.4 m",
+              "0.5 m and 0.5 m"
+            ],
+            "es": [
+              "0.7 m y 0.3 m",
+              "0.9 m y 0.1 m",
+              "0.6 m y 0.4 m",
+              "0.5 m y 0.5 m"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The inner radius of the workspace is |l1 - l2|, which is 0 only for equal links. All four choices reach 1 m.",
+            "es": "El radio interior del espacio de trabajo es |l1 - l2|, que vale 0 solo con eslabones iguales. Las cuatro opciones llegan a 1 m."
+          }
+        },
+        {
+          "question": {
+            "en": "A lidar on the robot sees a wall point at (2, 0) in its own frame. The program plots it at (2, 0) on the world map. What was forgotten?",
+            "es": "Un lidar sobre el robot ve un punto de la pared en (2, 0) en su propio marco. El programa lo dibuja en (2, 0) del mapa del mundo. ¿Qué se olvidó?"
+          },
+          "options": {
+            "en": [
+              "To multiply by T_sb T_bc: robot pose times sensor mounting",
+              "To invert the point",
+              "To convert metres to pixels",
+              "To filter the noise"
+            ],
+            "es": [
+              "Multiplicar por T_sb T_bc: pose del robot por montaje del sensor",
+              "Invertir el punto",
+              "Convertir metros a píxeles",
+              "Filtrar el ruido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Coordinates mean nothing without their frame. Name variables after it, for example `p_lidar` and `p_world`, and this bug becomes visible.",
+            "es": "Las coordenadas no significan nada sin su marco. Nombra las variables según él, por ejemplo `p_lidar` y `p_mundo`, y este error salta a la vista."
+          }
         }
       ]
     },
@@ -205242,12 +205341,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the open-loop example, set the real motor gain equal to the datasheet value and check which controllers now reach exactly 50 rad/s before the load appears.",
           "Core: in the PID example, find gains that keep the PID overshoot under 5% while settling in less than 3 s; record what you changed and why.",
           "Core: in the trajectory example, add a septic (7th-order) profile with zero jerk at both ends and compare its peak velocity with the quintic one.",
+          "Core: in the open-loop example start from the P controller and add a feedforward term `goal / gain` with the datasheet gain. Measure how much of the steady error disappears before and after the load arrives.",
           "Stretch: in the real-world example, add a first-order low-pass filter to the delayed measurement and find the largest delay the PD loop tolerates with less than 20% overshoot."
         ],
         "es": [
           "Calentamiento: en el ejemplo de lazo abierto, pon la ganancia real del motor igual a la de la hoja de datos y comprueba qué controladores llegan exactamente a 50 rad/s antes de que aparezca la carga.",
           "Núcleo: en el ejemplo de PID, encuentra ganancias que mantengan el sobreimpulso del PID por debajo de 5% y que se establezcan en menos de 3 s; anota qué cambiaste y por qué.",
           "Núcleo: en el ejemplo de trayectorias, agrega un perfil de grado 7 con jerk cero en ambos extremos y compara su velocidad máxima con la del quíntico.",
+          "Núcleo: en el ejemplo de lazo abierto parte del controlador P y suma un término anticipativo `meta / ganancia` con la ganancia de la hoja de datos. Mide cuánto error permanente desaparece antes y después de que llegue la carga.",
           "Desafío: en el ejemplo de problemas reales, agrega un filtro pasa bajas de primer orden a la medición retrasada y encuentra el mayor retardo que tolera el lazo PD con menos de 20% de sobreimpulso."
         ]
       },
@@ -205562,6 +205663,81 @@ window.COURSE_CURRICULUM = {
             "en": "PID Control: A PID controller outputs u = Kp e + Ki (integral of e) + Kd (derivative of e). The proportional term reacts to the current error, the integral removes steady-state error caused by constant loads, and the derivative adds damping. Performance is described by overshoot, settling time and steady-state error. The other choices describe Open-Loop and Closed-Loop Control, Dynamics: Mass, Damping and Pendulums, Trajectory Generation.",
             "es": "Control PID: Un controlador PID entrega u = Kp e + Ki (integral de e) + Kd (derivada de e). El término proporcional reacciona al error actual, el integral elimina el error en estado estacionario causado por cargas constantes y el derivativo agrega amortiguamiento. El desempeño se describe con el sobreimpulso, el tiempo de establecimiento y el error en estado estacionario. Las otras opciones describen Control en lazo abierto y en lazo cerrado, Dinámica: masa, amortiguamiento y péndulos, Generación de trayectorias."
           }
+        },
+        {
+          "question": {
+            "en": "The target of a PD-controlled joint jumps by 90 deg and the motor gives one violent kick. Which change removes the kick but keeps the damping?",
+            "es": "La meta de una articulación con control PD salta 90 grados y el motor da una patada violenta. ¿Qué cambio quita la patada y conserva el amortiguamiento?"
+          },
+          "options": {
+            "en": [
+              "Set Kd to 0",
+              "Double the sampling rate",
+              "Take the derivative of the measured angle instead of the error",
+              "Add an integral term"
+            ],
+            "es": [
+              "Poner Kd en 0",
+              "Duplicar la frecuencia de muestreo",
+              "Derivar el ángulo medido en lugar del error",
+              "Agregar un término integral"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The error jumps with the target, so its derivative is a spike; the measured angle cannot jump. A smooth reference trajectory solves the same problem.",
+            "es": "El error salta con la meta, así que su derivada es un pico; el ángulo medido no puede saltar. Una trayectoria de referencia suave resuelve lo mismo."
+          }
+        },
+        {
+          "question": {
+            "en": "A trapezoidal move of 0.1 m should reach 1 m/s with 2 m/s^2. What really happens?",
+            "es": "Un movimiento trapezoidal de 0.1 m debería llegar a 1 m/s con 2 m/s^2. ¿Qué pasa en realidad?"
+          },
+          "options": {
+            "en": [
+              "It never reaches 1 m/s: the profile becomes a triangle with a peak near 0.45 m/s",
+              "It cruises at 1 m/s for 0.1 s",
+              "It overshoots by 0.4 m",
+              "It needs 2 m/s^2 of extra braking"
+            ],
+            "es": [
+              "Nunca llega a 1 m/s: el perfil se vuelve un triángulo con máximo cerca de 0.45 m/s",
+              "Va a 1 m/s durante 0.1 s",
+              "Se pasa por 0.4 m",
+              "Necesita 2 m/s^2 más de frenado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Speeding up to 1 m/s alone takes v^2 / (2a) = 0.25 m. Half of the 0.1 m gives sqrt(2 x 2 x 0.05) = 0.45 m/s.",
+            "es": "Solo acelerar hasta 1 m/s toma v^2 / (2a) = 0.25 m. La mitad de los 0.1 m da sqrt(2 x 2 x 0.05) = 0.45 m/s."
+          }
+        },
+        {
+          "question": {
+            "en": "Feedforward from a perfect model makes the tracking error almost 0. Why keep the feedback?",
+            "es": "La acción anticipativa de un modelo perfecto deja el error casi en 0. ¿Por qué conservar la realimentación?"
+          },
+          "options": {
+            "en": [
+              "It makes the motor faster",
+              "Feedforward needs it to be computed",
+              "It saves energy",
+              "No model knows pushes, wear and a changed load; only a measurement reveals them"
+            ],
+            "es": [
+              "Hace más rápido el motor",
+              "La acción anticipativa la necesita para calcularse",
+              "Ahorra energía",
+              "Ningún modelo conoce empujones, desgaste ni una carga distinta; solo una medición los revela"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Feedforward does the predictable work, feedback the rest. Together the gains can stay low and the arm gentle.",
+            "es": "La acción anticipativa hace el trabajo predecible y la realimentación el resto. Juntas permiten ganancias bajas y un brazo suave."
+          }
         }
       ]
     },
@@ -205638,12 +205814,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the Bayes filter example, make the door detector worse (P_FALSE = 0.3) and see how many more steps the robot needs before p(true) passes 0.5.",
           "Core: in the Kalman example, set Q ten times larger and ten times smaller and compare the steady-state gain and the RMS error; explain the trade-off you see.",
           "Core: in the Monte Carlo localisation example, cut the particles to 100 and use only 4 beams; how often does the filter lock onto the wrong place?",
+          "Core: in the sensor example combine the gyro with a compass that has no drift but 10 deg of noise: `h = 0.98 * (h + gyro * dt) + 0.02 * compass`. Compare the error with the gyro alone after 2 minutes.",
           "Stretch: in the mapping example, add a crude loop closure: when the odometry pose returns near the start, spread the final pose error linearly back over the trajectory and rebuild the map."
         ],
         "es": [
           "Calentamiento: en el ejemplo del filtro de Bayes, empeora el detector de puertas (P_FALSE = 0.3) y observa cuántos pasos más necesita el robot antes de que p(verdadera) pase de 0.5.",
           "Núcleo: en el ejemplo de Kalman, haz Q diez veces mayor y diez veces menor y compara la ganancia estacionaria y el error RMS; explica el compromiso que observas.",
           "Núcleo: en el ejemplo de localización Monte Carlo, reduce las partículas a 100 y usa solo 4 haces; ¿qué tan seguido se engancha el filtro en el lugar equivocado?",
+          "Núcleo: en el ejemplo de sensores combina el giroscopio con una brújula sin deriva pero con 10 grados de ruido: `h = 0.98 * (h + giro * dt) + 0.02 * brujula`. Compara el error con el del giroscopio solo después de 2 minutos.",
           "Desafío: en el ejemplo de mapeo, agrega un cierre de lazo rudimentario: cuando la pose de odometría vuelva cerca del inicio, reparte linealmente el error final de pose a lo largo de la trayectoria y reconstruye el mapa."
         ]
       },
@@ -205948,6 +206126,81 @@ window.COURSE_CURRICULUM = {
             "en": "Bayes Filters on a Grid: A Bayes filter keeps a belief, a probability distribution over states, and updates it recursively: prediction sums over previous states with the motion model p(x' | x, u), correction multiplies by the measurement likelihood p(z | x') and normalises. On a discrete grid both steps are short loops over the cells. The other choices describe Sensors and Noise, Kalman Filters, Particle Filters and Monte Carlo Localisation.",
             "es": "Filtros de Bayes sobre una cuadrícula: Un filtro de Bayes mantiene una creencia, una distribución de probabilidad sobre los estados, y la actualiza de forma recursiva: la predicción suma sobre los estados anteriores con el modelo de movimiento p(x' | x, u) y la corrección multiplica por la verosimilitud de la medición p(z | x') y normaliza. En una cuadrícula discreta ambos pasos son ciclos cortos sobre las celdas. Las otras opciones describen Sensores y ruido, Filtros de Kalman, Filtros de partículas y localización Monte Carlo."
           }
+        },
+        {
+          "question": {
+            "en": "Two sensors measure the same distance: 2.0 m with sigma 0.1 and 2.6 m with sigma 0.2. What is the best combined estimate?",
+            "es": "Dos sensores miden la misma distancia: 2.0 m con sigma 0.1 y 2.6 m con sigma 0.2. ¿Cuál es la mejor estimación combinada?"
+          },
+          "options": {
+            "en": [
+              "2.30 m",
+              "2.00 m",
+              "2.12 m",
+              "2.48 m"
+            ],
+            "es": [
+              "2.30 m",
+              "2.00 m",
+              "2.12 m",
+              "2.48 m"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Weights are 1 / variance: 100 and 25. (100 x 2.0 + 25 x 2.6) / 125 = 2.12. The combined sigma is 1 / sqrt(125) = 0.089, better than either sensor.",
+            "es": "Los pesos son 1 / varianza: 100 y 25. (100 x 2.0 + 25 x 2.6) / 125 = 2.12. El sigma combinado es 1 / sqrt(125) = 0.089, mejor que cualquiera de los dos."
+          }
+        },
+        {
+          "question": {
+            "en": "A Kalman filter ignores new measurements more and more and finally follows its own prediction. What is the usual cause?",
+            "es": "Un filtro de Kalman ignora cada vez más las mediciones y al final sigue su propia predicción. ¿Cuál es la causa habitual?"
+          },
+          "options": {
+            "en": [
+              "The process noise Q is set too small, so P and the gain shrink to almost 0",
+              "R is too small",
+              "The measurements arrive too often",
+              "The state has too many numbers"
+            ],
+            "es": [
+              "El ruido de proceso Q es demasiado pequeño, así que P y la ganancia se encogen casi a 0",
+              "R es demasiado pequeña",
+              "Las mediciones llegan demasiado seguido",
+              "El estado tiene demasiados números"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The filter was told that its model is perfect, so it stops listening. This is called divergence; honest process noise keeps the gain alive.",
+            "es": "Al filtro se le dijo que su modelo es perfecto, así que deja de escuchar. Se llama divergencia; un ruido de proceso honesto mantiene viva la ganancia."
+          }
+        },
+        {
+          "question": {
+            "en": "On an occupancy grid a chair stood in a cell for ten scans and is then removed. How does the cell become free again?",
+            "es": "En una cuadrícula de ocupación hubo una silla en una celda durante diez escaneos y luego la quitan. ¿Cómo vuelve a quedar libre la celda?"
+          },
+          "options": {
+            "en": [
+              "At once, with the first beam that passes",
+              "Never",
+              "After a restart",
+              "Only after enough beams have passed through it; clamping the log-odds keeps that number small"
+            ],
+            "es": [
+              "De inmediato, con el primer haz que pasa",
+              "Nunca",
+              "Tras un reinicio",
+              "Solo cuando han pasado suficientes haces por ella; limitar los log-odds mantiene pequeño ese número"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With +0.85 per hit ten scans would give 8.5; clamped at 4 the cell needs only ten passes of -0.4 to get back to 0. Without clamping, old certainty lasts very long.",
+            "es": "Con +0.85 por impacto diez escaneos darían 8.5; limitada a 4, la celda necesita solo diez pasos de -0.4 para volver a 0. Sin límite, la certeza vieja dura muchísimo."
+          }
         }
       ]
     },
@@ -206024,12 +206277,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the inflation example, find the largest robot radius that still fits through the 0.8 m gap and check your answer against 2r < 0.8.",
           "Core: in the main mission, change the wet-floor cost from 4 to 1.5 and explain why A* now drives through it.",
           "Core: in the RRT example, try goal bias 0, 0.1 and 0.5 and record samples, tree size and path length; when does a high bias hurt?",
+          "Core: in the pure-pursuit example make the lookahead grow with speed (`Ld = 0.3 + 0.6 * v`), drive at 0.3, 0.5 and 1.0 m/s and compare the largest error with a fixed lookahead of 0.6 m.",
           "Stretch: in the behaviour-tree example, add a \"dock and wait for an operator\" branch triggered by a /emergency topic and decide where it belongs in the priority order."
         ],
         "es": [
           "Calentamiento: en el ejemplo de inflado, encuentra el mayor radio de robot que todavía cabe por el hueco de 0.8 m y compara tu respuesta con 2r < 0.8.",
           "Núcleo: en la misión principal, cambia el costo del piso mojado de 4 a 1.5 y explica por qué A* ahora pasa por encima.",
           "Núcleo: en el ejemplo de RRT, prueba un sesgo hacia la meta de 0, 0.1 y 0.5 y anota las muestras, el tamaño del árbol y la longitud del camino; ¿cuándo perjudica un sesgo alto?",
+          "Núcleo: en el ejemplo de persecución pura haz que la distancia de mira crezca con la velocidad (`Ld = 0.3 + 0.6 * v`), conduce a 0.3, 0.5 y 1.0 m/s y compara el error máximo con una distancia fija de 0.6 m.",
           "Desafío: en el ejemplo del árbol de comportamiento, agrega una rama \"acoplarse y esperar a un operador\" activada por un tópico /emergency y decide en qué lugar del orden de prioridades va."
         ]
       },
@@ -206340,6 +206595,1690 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Graph and Sampling-Based Planners: Graph planners such as A* search a discretised C-space with edge costs and an admissible heuristic, returning optimal paths on that graph. Sampling-based planners build the graph from random collision-free samples: a probabilistic roadmap (PRM) connects many samples once for repeated queries, while a rapidly-exploring random tree (RRT) grows a tree from the start toward random samples in short steps. The other choices describe Configuration Space and Obstacles, Path Following with Pure Pursuit, Behaviour Architectures and ROS 2.",
             "es": "Planificadores en grafos y por muestreo: Los planificadores en grafos como A* buscan en un espacio C discretizado con costos en las aristas y una heurística admisible, y devuelven caminos óptimos en ese grafo. Los planificadores por muestreo construyen el grafo con muestras aleatorias libres de colisión: un mapa de rutas probabilístico (PRM) conecta muchas muestras una sola vez para consultas repetidas, mientras que un árbol aleatorio de exploración rápida (RRT) hace crecer un árbol desde el inicio hacia muestras aleatorias con pasos cortos. Las otras opciones describen Espacio de configuraciones y obstáculos, Seguimiento de caminos con persecución pura, Arquitecturas de comportamiento y ROS 2."
+          }
+        },
+        {
+          "question": {
+            "en": "A robot of radius 0.3 m plans on a map whose walls were inflated by 0.2 m. What happens?",
+            "es": "Un robot de radio 0.3 m planifica en un mapa cuyas paredes se inflaron 0.2 m. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Nothing, 0.2 m is a safe margin",
+              "Some planned paths make its side scrape walls, although its centre never touches the inflated area",
+              "The planner finds no path at all",
+              "It drives more slowly"
+            ],
+            "es": [
+              "Nada, 0.2 m es un margen seguro",
+              "En algunos caminos su costado raspa las paredes, aunque su centro nunca toca la zona inflada",
+              "El planificador no encuentra ningún camino",
+              "Conduce más despacio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Inflation must be at least the robot's radius. Real systems add a margin for localisation and tracking error on top.",
+            "es": "El inflado debe ser al menos el radio del robot. Los sistemas reales suman además un margen por errores de localización y seguimiento."
+          }
+        },
+        {
+          "question": {
+            "en": "In the behaviour tree Fallback(battery low -> charge, obstacle -> wait, patrol) someone wants \"emergency stop\". Where does it go?",
+            "es": "En el árbol Fallback(batería baja -> cargar, obstáculo -> esperar, patrullar) alguien quiere un \"paro de emergencia\". ¿Dónde va?"
+          },
+          "options": {
+            "en": [
+              "At the end, it is used rarely",
+              "Inside the patrol branch",
+              "In a second tree",
+              "As the first child, and also in hardware that does not depend on the tree"
+            ],
+            "es": [
+              "Al final, se usa poco",
+              "Dentro de la rama de patrulla",
+              "En un segundo árbol",
+              "Como primer hijo, y además en un hardware que no dependa del árbol"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Order is priority, so the most urgent branch comes first. And a tree is software: it can hang, so the real stop must not need it.",
+            "es": "El orden es la prioridad, así que la rama más urgente va primero. Y un árbol es software: puede colgarse, así que el paro real no debe necesitarlo."
+          }
+        },
+        {
+          "question": {
+            "en": "An RRT path has 24 short steps with many corners. What does greedy shortcutting do?",
+            "es": "Un camino de RRT tiene 24 pasos cortos con muchas esquinas. ¿Qué hace el recorte voraz?"
+          },
+          "options": {
+            "en": [
+              "It connects far-apart points of the path directly whenever the straight line is free",
+              "It runs the RRT again with smaller steps",
+              "It rounds the corners with circles",
+              "It removes every second point without a check"
+            ],
+            "es": [
+              "Une directamente puntos lejanos del camino siempre que la recta esté libre",
+              "Ejecuta otra vez el RRT con pasos más pequeños",
+              "Redondea las esquinas con círculos",
+              "Quita uno de cada dos puntos sin revisar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every shortcut is checked for collisions and can only make the path shorter. In the example 6.95 m become 6.28 m with a single corner left.",
+            "es": "Cada atajo se revisa contra colisiones y solo puede acortar el camino. En el ejemplo 6.95 m se vuelven 6.28 m con una sola esquina."
+          }
+        }
+      ]
+    },
+    "rob-manipulation": {
+      "minutes": 145,
+      "prerequisites": [
+        "rob-kinematics",
+        "rob-control"
+      ],
+      "whyItMatters": {
+        "en": "The planar arms of the first module fit in a formula. Real arms have six or seven joints, work in three dimensions and touch things, and all three facts bring new trouble. Orientation in 3D has no convenient set of three numbers that always behaves. A wrist can line up its axes and suddenly need infinite joint speed for a slow, harmless-looking move. A target has up to eight different answers, or none inside the joint limits. And a controller that is wonderfully precise in the air can crush a part or itself on contact. Industrial arms, surgical robots and home helpers all rest on the five ideas of this module. Every number you will read is measured by the pages themselves, so you can change an arm, a wall or a friction coefficient and see what happens.",
+        "es": "Los brazos planos del primer módulo caben en una fórmula. Los brazos reales tienen seis o siete articulaciones, trabajan en tres dimensiones y tocan cosas, y los tres hechos traen problemas nuevos. La orientación en 3D no tiene tres números cómodos que se comporten bien siempre. Una muñeca puede alinear sus ejes y de pronto necesitar una velocidad infinita para un movimiento lento y de aspecto inofensivo. Un objetivo tiene hasta ocho respuestas distintas, o ninguna dentro de los límites de las articulaciones. Y un controlador de una precisión admirable en el aire puede aplastar una pieza, o a sí mismo, al hacer contacto. Los brazos industriales, los robots quirúrgicos y los ayudantes del hogar se apoyan en las cinco ideas de este módulo. Las propias páginas miden cada número que vas a leer, así que puedes cambiar un brazo, una pared o un coeficiente de fricción y ver qué pasa."
+      },
+      "objectives": {
+        "en": [
+          "Convert between roll-pitch-yaw, rotation matrices, axis-angle and quaternions, and keep an integrated orientation a true rotation.",
+          "Describe a six-axis arm with a Denavit-Hartenberg table and compute every frame from it.",
+          "Build the geometric Jacobian, find singularities and turn tool forces into joint torques.",
+          "Solve inverse kinematics for position and orientation numerically, with damping, joint limits and restarts.",
+          "Choose between stiff and compliant control for contact, and check a two-finger grasp with friction cones."
+        ],
+        "es": [
+          "Convertir entre alabeo-cabeceo-guiñada, matrices de rotación, eje-ángulo y cuaterniones, y mantener como rotación verdadera una orientación integrada.",
+          "Describir un brazo de seis ejes con una tabla de Denavit-Hartenberg y calcular con ella todos los marcos.",
+          "Construir el jacobiano geométrico, encontrar singularidades y convertir fuerzas en la herramienta en pares de las articulaciones.",
+          "Resolver numéricamente la cinemática inversa de posición y orientación, con amortiguamiento, límites y reinicios.",
+          "Elegir entre control rígido y control flexible para el contacto, y comprobar un agarre de dos dedos con conos de fricción."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "2D transforms, forward and inverse kinematics of planar arms (Robot Motion and Kinematics)",
+          "PD control and quintic trajectories (Robot Control)",
+          "Matrix products, transposes and cross products"
+        ],
+        "es": [
+          "Transformaciones 2D, cinemática directa e inversa de brazos planos (Movimiento y cinemática de robots)",
+          "Control PD y trayectorias quínticas (Control de robots)",
+          "Productos de matrices, transpuestas y productos cruz"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Three angles are fine for people to read, but compute with matrices, axis-angle or quaternions: every set of three angles breaks down somewhere.",
+          "One row of four DH numbers per joint describes the whole arm; the errors of the first joints cost the most at the tool.",
+          "The Jacobian maps joint speeds to tool speed and its transpose maps tool forces to joint torques. Where its determinant nears 0, joint speeds explode.",
+          "Numerical IK gives one answer that depends on the start. Check limits, restart when it fails and prefer the posture closest to the current one.",
+          "Contact turns small position errors into large forces. Control the force or the softness, not only the position."
+        ],
+        "es": [
+          "Tres ángulos están bien para que los lea una persona, pero calcula con matrices, eje-ángulo o cuaterniones: todo juego de tres ángulos falla en algún lugar.",
+          "Una fila de cuatro números DH por articulación describe todo el brazo; los errores de las primeras articulaciones son los más caros en la herramienta.",
+          "El jacobiano lleva velocidades de articulación a la velocidad de la herramienta y su transpuesta lleva fuerzas de la herramienta a pares. Donde su determinante se acerca a 0, las velocidades de las articulaciones se disparan.",
+          "La cinemática inversa numérica da una respuesta que depende del inicio. Comprueba los límites, reinicia cuando falle y prefiere la postura más cercana a la actual.",
+          "El contacto convierte pequeños errores de posición en fuerzas grandes. Controla la fuerza o la suavidad, no solo la posición."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Averaging or subtracting roll, pitch and yaw as if they were a vector. The orientation error is `log(R_goal R^T)`, not a difference of angles.",
+          "Mixing the standard and the modified DH convention: both have four numbers per row and they describe different robots.",
+          "Planning a straight tool path without checking the joints: it may pass a singularity or run into a limit half way.",
+          "Raising the position gain to fix a contact problem. More stiffness means more force for the same small error."
+        ],
+        "es": [
+          "Promediar o restar alabeo, cabeceo y guiñada como si fueran un vector. El error de orientación es `log(R_meta R^T)`, no una resta de ángulos.",
+          "Mezclar la convención DH estándar con la modificada: ambas tienen cuatro números por fila y describen robots distintos.",
+          "Planificar una trayectoria recta de la herramienta sin revisar las articulaciones: puede pasar por una singularidad o chocar con un límite a la mitad.",
+          "Subir la ganancia de posición para arreglar un problema de contacto. Más rigidez significa más fuerza para el mismo error pequeño."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the rotation page set the pitch of `g1` and `g2` to 80 instead of 90 and predict whether the two matrices are still equal before you run it.",
+          "On paper: write the DH table of the planar arm with links 1.0 and 0.8 m (all alpha and d are 0) and multiply the two matrices for angles 90 and -90 deg. Compare with the forward kinematics from the first module.",
+          "Core: in the Jacobian page try lambda 0.01, 0.05 and 0.2 and write down peak joint speed and path error. Choose the value you would put on a real arm with joints limited to 3 rad/s.",
+          "Core: in the contact page make the wall ten times softer (2000 N/m) and explain why the stiff controller now presses with a different force.",
+          "Stretch: in the pick-and-place page let `ik` start from the home pose and from three random poses, and keep the solution with the smallest joint travel. Compare the cycle time."
+        ],
+        "es": [
+          "Calentamiento: en la página de rotaciones cambia el cabeceo de `g1` y `g2` a 80 en vez de 90 y predice si las dos matrices siguen siendo iguales antes de ejecutarla.",
+          "En papel: escribe la tabla DH del brazo plano con eslabones de 1.0 y 0.8 m (todos los alpha y d son 0) y multiplica las dos matrices para los ángulos 90 y -90 grados. Compara con la cinemática directa del primer módulo.",
+          "Núcleo: en la página del jacobiano prueba lambda 0.01, 0.05 y 0.2 y anota la velocidad máxima de las articulaciones y el error de la trayectoria. Elige el valor que pondrías en un brazo real con articulaciones limitadas a 3 rad/s.",
+          "Núcleo: en la página de contacto haz la pared diez veces más blanda (2000 N/m) y explica por qué el controlador rígido presiona ahora con otra fuerza.",
+          "Desafío: en la página de tomar y colocar haz que `ik` empiece desde la pose de inicio y desde tres poses aleatorias, y conserva la solución con menor recorrido de articulaciones. Compara el tiempo del ciclo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two sets of roll, pitch and yaw differ, yet the gripper points exactly the same way. When does this happen, and what does it mean for a controller that works on the three angles?",
+          "In the work pose a 0.5 deg error of joint 2 moves the tool by 7.7 mm but the same error of joint 5 by only 0.9 mm. Why?",
+          "Damping kept the joint speed at 0.2 instead of 10.1 rad/s near the wrist singularity. What was the price, and when is it acceptable?",
+          "A controller with stiffness 8000 N/m aims 1 cm inside a wall of stiffness 20000 N/m. Which force does it settle at, and what happens with 300 N/m?"
+        ],
+        "es": [
+          "Dos juegos de alabeo, cabeceo y guiñada son distintos y aun así la pinza apunta exactamente igual. ¿Cuándo ocurre y qué significa para un controlador que trabaja con los tres ángulos?",
+          "En la pose de trabajo un error de 0.5 grados en la articulación 2 mueve la herramienta 7.7 mm, pero el mismo error en la articulación 5 solo 0.9 mm. ¿Por qué?",
+          "El amortiguamiento mantuvo la velocidad en 0.2 en lugar de 10.1 rad/s cerca de la singularidad de la muñeca. ¿Cuál fue el precio y cuándo es aceptable?",
+          "Un controlador con rigidez 8000 N/m apunta 1 cm dentro de una pared de rigidez 20000 N/m. ¿En qué fuerza se estabiliza y qué pasa con 300 N/m?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "3D Rotations and Homogeneous Transforms",
+            "es": "Rotaciones y transformaciones homogéneas en 3D"
+          },
+          "definition": {
+            "en": "An orientation in space is a 3 x 3 rotation matrix, equivalently one turn by an angle about one axis, or a unit quaternion. Together with a position it forms a 4 x 4 homogeneous matrix, and poses chain by multiplication just as in the plane. Three angles such as roll, pitch and yaw also describe it, but lose a direction at some orientation (gimbal lock).",
+            "es": "Una orientación en el espacio es una matriz de rotación de 3 x 3 o, lo que es igual, un solo giro de cierto ángulo alrededor de un eje, o un cuaternión unitario. Junto con una posición forma una matriz homogénea de 4 x 4, y las poses se encadenan multiplicando igual que en el plano. Tres ángulos como alabeo, cabeceo y guiñada también la describen, pero pierden una dirección en alguna orientación (bloqueo de cardán)."
+          }
+        },
+        {
+          "term": {
+            "en": "Denavit-Hartenberg Chains",
+            "es": "Cadenas de Denavit-Hartenberg"
+          },
+          "definition": {
+            "en": "A convention that describes each joint of an arm with four numbers: link length a, link twist alpha, link offset d and joint angle theta. Frames are placed so that these four are enough; the pose of the tool is the product of one matrix per joint.",
+            "es": "Una convención que describe cada articulación de un brazo con cuatro números: longitud a, torsión alpha, desplazamiento d y ángulo theta. Los marcos se colocan de modo que esos cuatro basten; la pose de la herramienta es el producto de una matriz por articulación."
+          }
+        },
+        {
+          "term": {
+            "en": "Jacobians and Singularities",
+            "es": "Jacobianos y singularidades"
+          },
+          "definition": {
+            "en": "The geometric Jacobian of an arm has one column per joint: how the tool moves and turns when only that joint turns at 1 rad/s. At a singularity its columns no longer span all directions, so some tool motion is impossible and nearby ones need very large joint speeds. Its transpose turns forces at the tool into joint torques.",
+            "es": "El jacobiano geométrico de un brazo tiene una columna por articulación: cómo se mueve y gira la herramienta cuando solo esa articulación gira a 1 rad/s. En una singularidad sus columnas ya no cubren todas las direcciones, así que algún movimiento es imposible y los cercanos exigen velocidades enormes. Su transpuesta convierte fuerzas en la herramienta en pares de las articulaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Numerical Inverse Kinematics in 3D",
+            "es": "Cinemática inversa numérica en 3D"
+          },
+          "definition": {
+            "en": "Finding joint angles for a wanted position and orientation by repeated steps: compare the wanted pose with the current one, express the difference as three metres and three radians, and move the joints with the damped inverse of the Jacobian. The result depends on the start, so solvers check joint limits and restart.",
+            "es": "Encontrar ángulos de articulación para una posición y orientación deseadas con pasos repetidos: comparar la pose deseada con la actual, expresar la diferencia como tres metros y tres radianes, y mover las articulaciones con la inversa amortiguada del jacobiano. El resultado depende del inicio, así que se revisan los límites y se reinicia."
+          }
+        },
+        {
+          "term": {
+            "en": "Force Control and Grasping",
+            "es": "Control de fuerza y agarre"
+          },
+          "definition": {
+            "en": "Controlling how hard a robot pushes instead of only where it is. Impedance control makes the arm behave like a spring and damper around a target. A grasp is stable when the contact forces can balance the weight and every disturbance while staying inside their friction cones.",
+            "es": "Controlar con cuánta fuerza empuja un robot y no solo dónde está. El control de impedancia hace que el brazo se comporte como un resorte con amortiguador alrededor de un objetivo. Un agarre es estable cuando las fuerzas de contacto pueden equilibrar el peso y cualquier perturbación sin salir de sus conos de fricción."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hand-Eye Calibration",
+            "es": "Calibración mano-ojo"
+          },
+          "definition": {
+            "en": "Measuring the pose of a camera relative to the robot base or gripper, so that something seen in the image can be reached. A mounting error of only 1 degree moves a point one metre away by about 17 mm.",
+            "es": "Medir la pose de una cámara respecto a la base o a la pinza del robot, para poder alcanzar lo que se ve en la imagen. Un error de montaje de solo 1 grado desplaza unos 17 mm un punto que está a un metro."
+          }
+        },
+        {
+          "term": {
+            "en": "Manipulability",
+            "es": "Manipulabilidad"
+          },
+          "definition": {
+            "en": "A number that says how freely an arm can move its tool in all directions from a posture, usually the absolute determinant of the Jacobian for a six-axis arm. It is 0 at a singularity.",
+            "es": "Un número que dice con cuánta libertad puede un brazo mover su herramienta en todas las direcciones desde una postura; en un brazo de seis ejes suele ser el valor absoluto del determinante del jacobiano. Vale 0 en una singularidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Lynch & Park: Modern Robotics (free book and videos)",
+            "es": "Lynch y Park: Modern Robotics (libro y videos gratuitos, en inglés)"
+          },
+          "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+        },
+        {
+          "label": {
+            "en": "Russ Tedrake: Robotic Manipulation (free MIT textbook)",
+            "es": "Russ Tedrake: Robotic Manipulation (libro gratuito del MIT, en inglés)"
+          },
+          "url": "https://manipulation.csail.mit.edu/"
+        },
+        {
+          "label": {
+            "en": "Robotics Toolbox for Python: arm models and IK",
+            "es": "Robotics Toolbox para Python: modelos de brazos y cinemática inversa (en inglés)"
+          },
+          "url": "https://petercorke.github.io/robotics-toolbox-python/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A drone reads pitch 89 deg and turns slowly about its own vertical axis at 1 deg/s. The displayed yaw changes at about 57 deg/s. What is wrong?",
+            "es": "Un dron marca cabeceo de 89 grados y gira despacio sobre su propio eje vertical a 1 grado/s. La guiñada en pantalla cambia a unos 57 grados/s. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "The gyro is broken",
+              "Nothing in the motion: roll-pitch-yaw is close to gimbal lock, so a small turn needs a large change of angles",
+              "The drone is spinning out of control",
+              "The matrix is no longer orthonormal"
+            ],
+            "es": [
+              "El giroscopio está roto",
+              "Nada en el movimiento: alabeo-cabeceo-guiñada está cerca del bloqueo de cardán y un giro pequeño exige un gran cambio de ángulos",
+              "El dron gira sin control",
+              "La matriz dejó de ser ortonormal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The factor is 1 / cos(pitch) = 57.3 at 89 deg. The description is bad there, not the motion, so filters and controllers use quaternions or matrices.",
+            "es": "El factor es 1 / cos(cabeceo) = 57.3 a 89 grados. Lo malo es la descripción, no el movimiento, y por eso los filtros y controladores usan cuaterniones o matrices."
+          }
+        },
+        {
+          "question": {
+            "en": "After an hour of `R = R (I + W dt)` a robot's objects look stretched. What is the best fix?",
+            "es": "Tras una hora de `R = R (I + W dt)` los objetos de un robot se ven estirados. ¿Cuál es el mejor arreglo?"
+          },
+          "options": {
+            "en": [
+              "Use a smaller dt",
+              "Switch to degrees",
+              "Restart the robot every hour",
+              "Update with the exact rotation `exp(W dt)`, and now and then re-orthonormalise R"
+            ],
+            "es": [
+              "Usar un dt más pequeño",
+              "Cambiar a grados",
+              "Reiniciar el robot cada hora",
+              "Actualizar con la rotación exacta `exp(W dt)` y de vez en cuando volver a ortonormalizar R"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each first-order step makes R slightly larger; in the page the determinant grew to 11 in one minute. A smaller dt only delays it. The exponential is a true rotation at every step.",
+            "es": "Cada paso de primer orden agranda un poco R; en la página el determinante creció hasta 11 en un minuto. Un dt menor solo lo retrasa. La exponencial es una rotación verdadera en cada paso."
+          }
+        },
+        {
+          "question": {
+            "en": "A datasheet says \"DH parameters\", your model puts the tool 85 cm away from where it is. What should you check first?",
+            "es": "Una hoja de datos dice \"parámetros DH\" y tu modelo pone la herramienta a 85 cm de donde está. ¿Qué deberías revisar primero?"
+          },
+          "options": {
+            "en": [
+              "Whether the table uses the standard or the modified convention, and the order of the four operations",
+              "The friction of the joints",
+              "The colour of the axes",
+              "The PID gains"
+            ],
+            "es": [
+              "Si la tabla usa la convención estándar o la modificada, y el orden de las cuatro operaciones",
+              "La fricción de las articulaciones",
+              "El color de los ejes",
+              "Las ganancias del PID"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Same numbers in a different order give a different robot, as the last line of the DH page shows. Test one simple pose against a photo or a drawing before anything else.",
+            "es": "Los mismos números en otro orden dan otro robot, como muestra la última línea de la página DH. Compara una pose sencilla con una foto o un dibujo antes que nada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do many industrial arms let the last three axes meet in one point?",
+            "es": "¿Por qué muchos brazos industriales hacen que los tres últimos ejes se crucen en un punto?"
+          },
+          "options": {
+            "en": [
+              "It makes the arm lighter",
+              "It removes all singularities",
+              "The last three joints then turn the tool without moving the wrist centre, so position and orientation can be solved separately",
+              "It is required by the DH convention"
+            ],
+            "es": [
+              "Hace el brazo más ligero",
+              "Elimina todas las singularidades",
+              "Así las tres últimas articulaciones giran la herramienta sin mover el centro de la muñeca, y posición y orientación se resuelven por separado",
+              "Lo exige la convención DH"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a spherical wrist the first three joints place the wrist and the last three orient the tool, which gives a closed-form solution. The price is the wrist singularity at q5 = 0.",
+            "es": "Con una muñeca esférica las tres primeras articulaciones colocan la muñeca y las tres últimas orientan la herramienta, lo que da una solución cerrada. El precio es la singularidad de la muñeca en q5 = 0."
+          }
+        },
+        {
+          "question": {
+            "en": "A tool must move at 0.1 m/s through a pose where q5 is almost 0. The plain inverse asks joint 4 for 10 rad/s. Why joint 4?",
+            "es": "Una herramienta debe moverse a 0.1 m/s por una pose donde q5 es casi 0. La inversa simple le pide 10 rad/s a la articulación 4. ¿Por qué a ella?"
+          },
+          "options": {
+            "en": [
+              "It is the weakest motor",
+              "Joints 4 and 6 turn about nearly the same line, so they must spin quickly against each other to create a small sideways turn",
+              "Joint 4 carries the load",
+              "The Jacobian was computed wrongly"
+            ],
+            "es": [
+              "Es el motor más débil",
+              "Las articulaciones 4 y 6 giran casi sobre la misma recta y deben girar rápido una contra otra para crear un pequeño giro lateral",
+              "La articulación 4 lleva la carga",
+              "El jacobiano se calculó mal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When two axes line up, their columns in the Jacobian become almost equal and one direction is lost. Its small remainder must be amplified by huge speeds.",
+            "es": "Cuando dos ejes se alinean, sus columnas en el jacobiano son casi iguales y se pierde una dirección. Lo poco que queda hay que amplificarlo con velocidades enormes."
+          }
+        },
+        {
+          "question": {
+            "en": "A gripper presses down with 20 N. How do you find the motor torques that hold this force?",
+            "es": "Una pinza presiona hacia abajo con 20 N. ¿Cómo encuentras los pares de los motores que sostienen esa fuerza?"
+          },
+          "options": {
+            "en": [
+              "Invert the Jacobian and multiply by the force",
+              "Divide the force by the number of joints",
+              "Multiply the force by the mass of the arm",
+              "Multiply the transposed Jacobian by the force, `J^T F`"
+            ],
+            "es": [
+              "Invertir el jacobiano y multiplicar por la fuerza",
+              "Dividir la fuerza entre el número de articulaciones",
+              "Multiplicar la fuerza por la masa del brazo",
+              "Multiplicar el jacobiano transpuesto por la fuerza, `J^T F`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Power must match: torque times joint speed equals force times tool speed for every motion, which gives tau = J^T F. No inverse is needed, so it works even at a singularity.",
+            "es": "La potencia debe coincidir: par por velocidad de articulación es igual a fuerza por velocidad de la herramienta en todo movimiento, y eso da tau = J^T F. No hace falta invertir, así que funciona incluso en una singularidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Your numerical IK solves 61% of the targets, and most failures end outside the joint limits. What helps most?",
+            "es": "Tu cinemática inversa numérica resuelve el 61% de los objetivos y casi todos los fallos terminan fuera de los límites. ¿Qué ayuda más?"
+          },
+          "options": {
+            "en": [
+              "Restart from other random postures and keep a solution inside the limits",
+              "More iterations from the same start",
+              "A larger lambda",
+              "Ignore the limits"
+            ],
+            "es": [
+              "Reiniciar desde otras posturas aleatorias y conservar una solución dentro de los límites",
+              "Más iteraciones desde el mismo inicio",
+              "Un lambda mayor",
+              "Ignorar los límites"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The iteration already converged, only to the wrong one of up to eight postures. A new start leads to another one: with 20 restarts the page solves 91.5%.",
+            "es": "La iteración ya convergió, solo que a la postura equivocada de hasta ocho. Un nuevo inicio lleva a otra: con 20 reinicios la página resuelve el 91.5%."
+          }
+        },
+        {
+          "question": {
+            "en": "Two rubber fingers (friction 0.8) hold a box. Someone wipes oil on the box (friction 0.1). What changes?",
+            "es": "Dos dedos de goma (fricción 0.8) sostienen una caja. Alguien le unta aceite (fricción 0.1). ¿Qué cambia?"
+          },
+          "options": {
+            "en": [
+              "Nothing, the fingers press as before",
+              "The box becomes heavier",
+              "The friction cones shrink from about 39 to 6 deg, so fewer grasps are stable and the same weight needs 8 times the grip force",
+              "Only the colour of the box"
+            ],
+            "es": [
+              "Nada, los dedos presionan igual",
+              "La caja pesa más",
+              "Los conos de fricción se cierran de unos 39 a 6 grados, así que hay menos agarres estables y el mismo peso exige 8 veces la fuerza",
+              "Solo el color de la caja"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The half-angle of the cone is atan(mu). Two contacts must lie inside each other's cone, and the needed force per finger is m g / (2 mu).",
+            "es": "El semiángulo del cono es atan(mu). Cada contacto debe quedar dentro del cono del otro, y la fuerza necesaria por dedo es m g / (2 mu)."
+          }
+        }
+      ]
+    },
+    "rob-motion-planning": {
+      "minutes": 145,
+      "prerequisites": [
+        "rob-planning",
+        "rob-manipulation",
+        "gai-pathfinding"
+      ],
+      "whyItMatters": {
+        "en": "The first planning module found paths. A path is a line on a map; a robot needs more. The line must be checked so carefully that no cable or table leg slips through between two samples. It should be found fast, also when the only way leads through a narrow door. It must be smooth enough to drive, and it needs a speed for every point. And as soon as a second robot shares the floor, a perfect plan for each one can be a crash for both. Warehouses with hundreds of robots, surgical arms and self-driving cars solve these problems in layers, one after the other, and so does this module. You will also see the costs: planners that never finish on hard maps, optimisers that stay on the wrong side of an obstacle, and priorities that lock two robots in a corridor forever.",
+        "es": "El primer módulo de planificación encontraba caminos. Un camino es una línea en un mapa; un robot necesita más. Hay que revisar la línea con tanto cuidado que ningún cable ni pata de mesa se cuele entre dos muestras. Conviene encontrarla rápido, también cuando la única salida es una puerta estrecha. Debe ser lo bastante suave para recorrerla y necesita una velocidad en cada punto. Y en cuanto un segundo robot comparte el piso, un plan perfecto para cada uno puede ser un choque para los dos. Los almacenes con cientos de robots, los brazos quirúrgicos y los autos autónomos resuelven estos problemas por capas, una tras otra, y así lo hace este módulo. También verás los costos: planificadores que no terminan en mapas difíciles, optimizadores que se quedan en el lado equivocado de un obstáculo y prioridades que atoran para siempre a dos robots en un pasillo."
+      },
+      "objectives": {
+        "en": [
+          "Explain the topology of an arm's configuration space, find its connected regions and check a joint move with distance-based steps.",
+          "Implement RRT, RRT-Connect and RRT* and compare them fairly over many seeds.",
+          "Build a probabilistic roadmap, sample narrow passages on purpose and reuse the map for many queries.",
+          "Smooth a path with gradient descent and compute the fastest speed profile under speed and acceleration limits.",
+          "Assign tasks to robots and coordinate their paths with priorities or conflict-based search."
+        ],
+        "es": [
+          "Explicar la topología del espacio de configuraciones de un brazo, encontrar sus regiones conectadas y revisar un movimiento con pasos basados en la distancia.",
+          "Implementar RRT, RRT-Connect y RRT* y compararlos de forma justa con muchas semillas.",
+          "Construir un mapa probabilístico de rutas, muestrear a propósito los pasos estrechos y reutilizar el mapa para muchas consultas.",
+          "Suavizar un camino con descenso de gradiente y calcular el perfil de velocidad más rápido bajo límites de velocidad y aceleración.",
+          "Asignar tareas a robots y coordinar sus caminos con prioridades o con búsqueda basada en conflictos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Configuration space, A*, PRM and RRT basics (Planning and Autonomy)",
+          "Gradient descent and curvature as a rate of turning",
+          "Reading averages over many random runs"
+        ],
+        "es": [
+          "Espacio de configuraciones, A* y bases de PRM y RRT (Planificación y autonomía)",
+          "Descenso de gradiente y curvatura como rapidez de giro",
+          "Leer promedios de muchas corridas aleatorias"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Joint space can fall into separate islands. If start and goal lie on different ones, no planner can connect them.",
+          "Knowing the distance to the nearest obstacle makes collision checks both safe and cheap; fixed steps are only one of the two.",
+          "RRT-Connect finds a first path quickly, RRT* keeps improving it, and roadmaps pay off when many questions share one map.",
+          "Split the problem: geometry first, then the best timing along the fixed path. Curvature limits speed, two sweeps limit acceleration.",
+          "Planning robots one after the other is fast and usually fine, but can fail on solvable problems. Conflict-based search is optimal and can become slow."
+        ],
+        "es": [
+          "El espacio de articulaciones puede dividirse en islas. Si el inicio y la meta están en islas distintas, ningún planificador puede unirlos.",
+          "Conocer la distancia al obstáculo más cercano hace que las revisiones sean seguras y baratas; los pasos fijos solo logran una de las dos cosas.",
+          "RRT-Connect encuentra rápido un primer camino, RRT* lo sigue mejorando y los mapas de rutas convienen cuando muchas preguntas comparten un mapa.",
+          "Divide el problema: primero la geometría y después el mejor tiempo sobre el camino fijo. La curvatura limita la velocidad y dos barridos limitan la aceleración.",
+          "Planificar los robots uno tras otro es rápido y casi siempre basta, pero puede fallar en problemas con solución. La búsqueda basada en conflictos es óptima y puede volverse lenta."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking an edge only at its ends or at a fixed coarse step and believing that a thin obstacle would have been noticed.",
+          "Comparing random planners on one lucky seed. Use many seeds and report success rate as well as length.",
+          "Expecting an optimiser to jump to the other side of an obstacle. It only improves the route it was given.",
+          "Driving a curved path at the speed that is safe on the straight parts."
+        ],
+        "es": [
+          "Revisar una arista solo en sus extremos o con un paso fijo grueso y creer que un obstáculo delgado se habría notado.",
+          "Comparar planificadores aleatorios con una sola semilla afortunada. Usa muchas semillas y reporta la tasa de éxito además de la longitud.",
+          "Esperar que un optimizador salte al otro lado de un obstáculo. Solo mejora la ruta que recibió.",
+          "Recorrer un camino con curvas a la velocidad que es segura en las rectas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the configuration-space page remove the cable and predict which islands in the report change their size.",
+          "On paper: a robot may brake with 0.5 m/s^2 and must stop at the end of a path. Write the highest allowed speed 1 m, 2 m and 4 m before the end, using v = sqrt(2 a s), and mark where a limit of 1.5 m/s takes over.",
+          "Core: in the tree page change STEP to 0.1 and to 1.5 and compare samples, looks and path length of RRT-Connect.",
+          "Core: in the roadmap page connect every sample to 15 instead of 8 neighbours. Watch the bridge column and the building cost.",
+          "Stretch: in the hall page add a third robot from (7.2, 2.5) to (0.8, 2.5) and find delays for all three by fixing one robot after the other."
+        ],
+        "es": [
+          "Calentamiento: en la página del espacio de configuraciones quita el cable y predice cuáles islas del reporte cambian de tamaño.",
+          "En papel: un robot puede frenar con 0.5 m/s^2 y debe detenerse al final de un camino. Escribe la velocidad máxima permitida a 1 m, 2 m y 4 m del final con v = sqrt(2 a s) y marca dónde empieza a mandar un límite de 1.5 m/s.",
+          "Núcleo: en la página de los árboles cambia STEP a 0.1 y a 1.5 y compara muestras, revisiones y longitud del camino de RRT-Connect.",
+          "Núcleo: en la página de mapas de rutas conecta cada muestra con 15 vecinos en vez de 8. Observa la columna del puente y el costo de construcción.",
+          "Desafío: en la página del pasillo agrega un tercer robot de (7.2, 2.5) a (0.8, 2.5) y encuentra los retrasos de los tres fijando un robot tras otro."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The page finds three free islands for the two-link arm. What does it mean for a planner when start and goal lie on different islands, and what could you change?",
+          "RRT-Connect needed 13 samples where the plain RRT needed 186. Where does the difference come from?",
+          "The path bends with a radius of 0.5 m and the sideways acceleration is limited to 0.5 m/s^2. How fast may the robot go there?",
+          "Two robots must swap ends of a lane that has one passing bay. Why does prioritised planning fail for both orders although a plan exists?"
+        ],
+        "es": [
+          "La página encuentra tres islas libres para el brazo de dos eslabones. ¿Qué significa para un planificador que el inicio y la meta estén en islas distintas y qué podrías cambiar?",
+          "RRT-Connect necesitó 13 muestras donde el RRT simple necesitó 186. ¿De dónde sale la diferencia?",
+          "El camino gira con un radio de 0.5 m y la aceleración lateral está limitada a 0.5 m/s^2. ¿A qué velocidad puede ir ahí el robot?",
+          "Dos robots deben intercambiar extremos en un carril con una sola bahía. ¿Por qué falla la planificación por prioridades en ambos órdenes si existe un plan?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Configuration Space Topology and Collision Checks",
+            "es": "Topología del espacio de configuraciones y revisión de colisiones"
+          },
+          "definition": {
+            "en": "The shape of the space of all robot configurations: joint angles wrap around, so two rotary joints form a torus, and obstacles can cut the free part into separate regions. A collision check asks whether one configuration, or every configuration along a move, is free; with the distance to the nearest obstacle it can take large safe steps.",
+            "es": "La forma del espacio de todas las configuraciones de un robot: los ángulos dan la vuelta, así que dos articulaciones giratorias forman un toro, y los obstáculos pueden cortar la parte libre en regiones separadas. Una revisión de colisión pregunta si una configuración, o todas las de un movimiento, están libres; con la distancia al obstáculo más cercano puede dar pasos grandes y seguros."
+          }
+        },
+        {
+          "term": {
+            "en": "RRT, RRT-Connect and RRT*",
+            "es": "RRT, RRT-Connect y RRT*"
+          },
+          "definition": {
+            "en": "Planners that grow trees toward random samples. RRT adds one short step per sample, RRT-Connect grows two trees that run toward each other, and RRT* also reconnects nearby nodes whenever that makes their way from the start shorter, so its path approaches the best one as samples increase.",
+            "es": "Planificadores que hacen crecer árboles hacia muestras aleatorias. RRT agrega un paso corto por muestra, RRT-Connect hace crecer dos árboles que corren uno hacia el otro, y RRT* además reconecta los nodos cercanos cuando eso acorta su camino desde el inicio, así que su resultado se acerca al mejor conforme aumentan las muestras."
+          }
+        },
+        {
+          "term": {
+            "en": "Probabilistic Roadmaps and Narrow Passages",
+            "es": "Mapas probabilísticos de rutas y pasos estrechos"
+          },
+          "definition": {
+            "en": "A roadmap is a graph of random free configurations joined by free straight moves; it is built once and answers many queries with a graph search. Narrow passages occupy so little of the space that uniform samples miss them, so special samplers look for them on purpose.",
+            "es": "Un mapa de rutas es un grafo de configuraciones libres aleatorias unidas por movimientos rectos libres; se construye una vez y responde muchas consultas con una búsqueda en grafos. Los pasos estrechos ocupan tan poco espacio que las muestras uniformes no los tocan, así que hay muestreadores que los buscan a propósito."
+          }
+        },
+        {
+          "term": {
+            "en": "Trajectory Optimisation and Time Scaling",
+            "es": "Optimización de trayectorias y escalado temporal"
+          },
+          "definition": {
+            "en": "Trajectory optimisation moves all points of a path a little at a time to lower a cost such as length, bending or closeness to obstacles. Time scaling keeps the finished path fixed and finds the speed at each point that respects limits on velocity and acceleration.",
+            "es": "La optimización de trayectorias mueve poco a poco todos los puntos de un camino para bajar un costo, como la longitud, la curvatura o la cercanía a obstáculos. El escalado temporal deja fijo el camino terminado y encuentra en cada punto la velocidad que respeta los límites de velocidad y aceleración."
+          }
+        },
+        {
+          "term": {
+            "en": "Task Assignment and Multi-Robot Coordination",
+            "es": "Asignación de tareas y coordinación de varios robots"
+          },
+          "definition": {
+            "en": "Deciding which robot does which job, and then planning paths in space and time so that no two robots are in the same place at the same moment or swap places through each other.",
+            "es": "Decidir qué robot hace cada trabajo y luego planificar caminos en el espacio y el tiempo para que dos robots nunca estén en el mismo lugar en el mismo momento ni intercambien lugares atravesándose."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Bridge Test",
+            "es": "Prueba del puente"
+          },
+          "definition": {
+            "en": "A way to sample narrow passages: pick two blocked points a short distance apart and keep their midpoint only if it is free. Such midpoints lie almost always between two walls.",
+            "es": "Una forma de muestrear pasos estrechos: se eligen dos puntos bloqueados a poca distancia y se conserva su punto medio solo si está libre. Esos puntos medios casi siempre quedan entre dos paredes."
+          }
+        },
+        {
+          "term": {
+            "en": "Conflict-Based Search",
+            "es": "Búsqueda basada en conflictos"
+          },
+          "definition": {
+            "en": "An optimal method for many agents: plan each one alone, find the first conflict, and split into two cases that forbid it for one agent or the other. The cheapest case is examined first.",
+            "es": "Un método óptimo para muchos agentes: se planifica cada uno por separado, se busca el primer conflicto y se divide en dos casos que lo prohíben para un agente o para el otro. Primero se examina el caso más barato."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "S. LaValle: Planning Algorithms (free book)",
+            "es": "S. LaValle: Planning Algorithms (libro gratuito, en inglés)"
+          },
+          "url": "https://lavalle.pl/planning/"
+        },
+        {
+          "label": {
+            "en": "OMPL: the Open Motion Planning Library, list of planners",
+            "es": "OMPL: la biblioteca abierta de planificación, lista de planificadores (en inglés)"
+          },
+          "url": "https://ompl.kavrakilab.org/planners.html"
+        },
+        {
+          "label": {
+            "en": "Karaman & Frazzoli: Sampling-based Algorithms for Optimal Motion Planning (RRT*)",
+            "es": "Karaman y Frazzoli: Sampling-based Algorithms for Optimal Motion Planning (RRT*, en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1105.1186"
+        },
+        {
+          "label": {
+            "en": "MAPF.info: multi-agent path finding, papers and benchmarks",
+            "es": "MAPF.info: búsqueda de caminos multiagente, artículos y pruebas (en inglés)"
+          },
+          "url": "https://mapf.info/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A move is checked every 5 degrees and declared free. On the real arm the forearm cuts a thin cable. Which change makes this impossible?",
+            "es": "Un movimiento se revisa cada 5 grados y se declara libre. En el brazo real el antebrazo corta un cable delgado. ¿Qué cambio lo hace imposible?"
+          },
+          "options": {
+            "en": [
+              "Check every 4 degrees",
+              "Run the planner again",
+              "Advance only as far as the current distance to the nearest obstacle allows",
+              "Move more slowly"
+            ],
+            "es": [
+              "Revisar cada 4 grados",
+              "Ejecutar otra vez el planificador",
+              "Avanzar solo hasta donde permite la distancia actual al obstáculo más cercano",
+              "Moverse más despacio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "No point of the arm can travel farther than a known bound per radian. If that bound is smaller than the clearance, the step is provably safe. A finer fixed step only makes the miss rarer.",
+            "es": "Ningún punto del brazo puede recorrer más que una cota conocida por radián. Si esa cota es menor que la distancia libre, el paso es seguro por demostración. Un paso fijo más fino solo hace más raro el fallo."
+          }
+        },
+        {
+          "question": {
+            "en": "An RRT has run for ten minutes without a path. What can you conclude?",
+            "es": "Un RRT lleva diez minutos sin encontrar camino. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "Nothing certain: there may be no path, or it needs more samples",
+              "There is no path",
+              "The step size is wrong",
+              "The goal is in collision"
+            ],
+            "es": [
+              "Nada seguro: puede que no haya camino o que falten muestras",
+              "No hay camino",
+              "El tamaño del paso está mal",
+              "La meta está en colisión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "These planners are probabilistically complete: if a path exists, the chance of finding it tends to 1. They never prove that none exists.",
+            "es": "Estos planificadores son probabilísticamente completos: si existe un camino, la probabilidad de hallarlo tiende a 1. Nunca demuestran que no existe."
+          }
+        },
+        {
+          "question": {
+            "en": "What does RRT* do after adding a new node that plain RRT does not?",
+            "es": "¿Qué hace RRT* tras agregar un nodo que RRT no hace?"
+          },
+          "options": {
+            "en": [
+              "It removes the longest branch",
+              "It smooths the path with gradient descent",
+              "It starts a second tree",
+              "It chooses the cheapest nearby parent and reroutes neighbours through the new node when that is shorter"
+            ],
+            "es": [
+              "Elimina la rama más larga",
+              "Suaviza el camino con descenso de gradiente",
+              "Empieza un segundo árbol",
+              "Elige al padre cercano más barato y redirige a los vecinos por el nodo nuevo cuando así es más corto"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "These two local repairs are enough to make the path length approach the optimum. The price is many more collision checks per sample.",
+            "es": "Estas dos reparaciones locales bastan para que la longitud se acerque al óptimo. El precio son muchas más revisiones de colisión por muestra."
+          }
+        },
+        {
+          "question": {
+            "en": "With 200 uniform samples only 1 of 20 roadmaps gets through the door; with half bridge samples 17 do. Why?",
+            "es": "Con 200 muestras uniformes solo 1 de 20 mapas pasa por la puerta; con la mitad de muestras de puente pasan 17. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Bridge samples are cheaper",
+              "The door is only 0.30% of the free space, and the bridge test samples exactly between close walls",
+              "Uniform samples are not random",
+              "The robot becomes smaller"
+            ],
+            "es": [
+              "Las muestras de puente son más baratas",
+              "La puerta es solo el 0.30% del espacio libre y la prueba del puente muestrea justo entre paredes cercanas",
+              "Las muestras uniformes no son aleatorias",
+              "El robot se hace más pequeño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A uniform sampler spends its effort where the space is large and easy. The hard part is small, so you must look for it.",
+            "es": "Un muestreador uniforme gasta su esfuerzo donde el espacio es grande y fácil. La parte difícil es pequeña, así que hay que buscarla."
+          }
+        },
+        {
+          "question": {
+            "en": "An optimiser smooths a path that passes below a pillar. The route above is shorter. What will it return?",
+            "es": "Un optimizador suaviza un camino que pasa por debajo de un pilar. La ruta de arriba es más corta. ¿Qué devolverá?"
+          },
+          "options": {
+            "en": [
+              "The shorter route above",
+              "A path through the pillar",
+              "A smooth path below the pillar",
+              "An error"
+            ],
+            "es": [
+              "La ruta más corta de arriba",
+              "Un camino a través del pilar",
+              "Un camino suave por debajo del pilar",
+              "Un error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Moving the path across the pillar would raise the cost first, so gradient descent never does it. Give the optimiser several starting paths and keep the best result.",
+            "es": "Llevar el camino a través del pilar subiría primero el costo, así que el descenso de gradiente nunca lo hace. Dale varios caminos iniciales y quédate con el mejor."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the speed profile need a backward sweep from the end of the path?",
+            "es": "¿Por qué el perfil de velocidad necesita un barrido hacia atrás desde el final?"
+          },
+          "options": {
+            "en": [
+              "To start braking early enough for curves and for the stop at the end",
+              "To shorten the path",
+              "To remove noise",
+              "To let the robot drive backwards"
+            ],
+            "es": [
+              "Para empezar a frenar a tiempo ante las curvas y la parada final",
+              "Para acortar el camino",
+              "Para quitar ruido",
+              "Para que el robot pueda ir en reversa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The forward sweep limits how fast speed can rise, the backward sweep how fast it can fall. After both, every point respects the acceleration limit.",
+            "es": "El barrido hacia adelante limita qué tan rápido sube la velocidad y el de regreso qué tan rápido baja. Tras los dos, cada punto respeta el límite de aceleración."
+          }
+        },
+        {
+          "question": {
+            "en": "Each robot takes the nearest free shelf: 23 steps in total. The best assignment needs 13. What does this show?",
+            "es": "Cada robot toma el estante libre más cercano: 23 pasos en total. La mejor asignación necesita 13. ¿Qué muestra esto?"
+          },
+          "options": {
+            "en": [
+              "The distances were computed wrongly",
+              "Robots should choose at random",
+              "Greedy is always twice as bad",
+              "A good choice for one robot can leave only bad ones for the others, so the whole assignment must be compared"
+            ],
+            "es": [
+              "Las distancias se calcularon mal",
+              "Los robots deberían elegir al azar",
+              "Lo voraz siempre es el doble de malo",
+              "Una buena elección para un robot puede dejar solo malas para los demás, así que hay que comparar la asignación completa"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With 4 robots all 24 assignments can be tried. For larger teams the Hungarian algorithm finds the best one in polynomial time.",
+            "es": "Con 4 robots se pueden probar las 24 asignaciones. Para equipos grandes el algoritmo húngaro encuentra la mejor en tiempo polinomial."
+          }
+        },
+        {
+          "question": {
+            "en": "Two robots plan alone and their paths cross in one cell at t = 7 and t = 9. What must be done?",
+            "es": "Dos robots planifican solos y sus caminos se cruzan en una celda en t = 7 y t = 9. ¿Qué hay que hacer?"
+          },
+          "options": {
+            "en": [
+              "One must take another route",
+              "Nothing: they are there at different times, though a real system keeps a safety margin in time",
+              "Both must stop",
+              "Swap their goals"
+            ],
+            "es": [
+              "Uno debe tomar otra ruta",
+              "Nada: están ahí en momentos distintos, aunque un sistema real conserva un margen de tiempo",
+              "Los dos deben detenerse",
+              "Intercambiar sus metas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A conflict needs the same place at the same time, or a swap through each other. Paths may share cells, which is why planning happens in space and time.",
+            "es": "Un conflicto exige el mismo lugar al mismo tiempo, o intercambiarse atravesándose. Los caminos pueden compartir celdas, y por eso se planifica en espacio y tiempo."
+          }
+        }
+      ]
+    },
+    "rob-localisation-mapping": {
+      "minutes": 150,
+      "prerequisites": [
+        "rob-estimation",
+        "rob-motion-planning",
+        "la-orthogonality"
+      ],
+      "whyItMatters": {
+        "en": "A vacuum cleaner, a warehouse truck and a rover on another planet share one problem: nobody tells them where they are. The estimation module gave you the filters. This one asks what happens when the models are wrong, the readings lie and the map does not exist yet. A person walks through the laser beam, a wheel slips, two corridors look alike. A filter that is too sure of itself gets lost and never notices. The answer of modern robotics is SLAM: match what you see now with what you saw a moment ago, recognise places you have seen before, and let one large least-squares problem spread the error over the whole trajectory. In the main program the same noisy drive gives a useless map from odometry alone and a clean one after these steps.",
+        "es": "Una aspiradora, un montacargas de almacén y un explorador en otro planeta comparten un problema: nadie les dice dónde están. El módulo de estimación te dio los filtros. Este pregunta qué pasa cuando los modelos están mal, las lecturas mienten y el mapa todavía no existe. Una persona cruza el haz láser, una rueda patina, dos pasillos se parecen. Un filtro demasiado seguro de sí mismo se pierde y nunca lo nota. La respuesta de la robótica moderna es SLAM: compara lo que ves ahora con lo que viste hace un momento, reconoce los lugares por los que ya pasaste y deja que un gran problema de mínimos cuadrados reparta el error por toda la trayectoria. En el programa principal, el mismo recorrido ruidoso da un mapa inútil solo con odometría y uno limpio después de estos pasos."
+      },
+      "objectives": {
+        "en": [
+          "Sample from a motion model, explain the banana shape and score a laser scan with a mixture model.",
+          "Implement EKF localisation with range and bearing, wrap angles, gate outliers and check consistency with NEES.",
+          "Choose resampling, sensor sharpness and particle count for a particle filter and justify them with experiments.",
+          "Align two scans with point-to-point and point-to-line ICP and recognise situations that cannot be solved.",
+          "Build a pose graph, optimise it with Gauss-Newton and protect it against false loop closures."
+        ],
+        "es": [
+          "Muestrear un modelo de movimiento, explicar la forma de banana y puntuar un escaneo láser con un modelo de mezcla.",
+          "Implementar localización con EKF usando distancia y ángulo, normalizar ángulos, filtrar valores atípicos y comprobar la consistencia con NEES.",
+          "Elegir el remuestreo, la nitidez del sensor y el número de partículas de un filtro y justificarlo con experimentos.",
+          "Alinear dos escaneos con ICP de punto a punto y de punto a línea, y reconocer situaciones que no tienen solución.",
+          "Construir un grafo de poses, optimizarlo con Gauss-Newton y protegerlo de cierres de lazo falsos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Kalman and particle filters, occupancy grids (State Estimation and Localisation)",
+          "Least squares and solving linear systems",
+          "2D poses and their composition"
+        ],
+        "es": [
+          "Filtros de Kalman y de partículas, cuadrículas de ocupación (Estimación y localización)",
+          "Mínimos cuadrados y solución de sistemas lineales",
+          "Poses en 2D y su composición"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A sensor model must leave room for surprises: a small share for \"something in the way\" and \"pure noise\" keeps one odd beam from deciding everything.",
+          "A filter reports its own uncertainty. Test it: if NEES is far above the number of states, the filter is overconfident and will reject the truth one day.",
+          "For particle filters, a deliberately blunt sensor model and low-variance resampling keep more good hypotheses alive.",
+          "ICP needs a good first guess and enough structure. In a plain corridor it slides, and it will not tell you unless you check.",
+          "Loop closures remove drift, but a single false one can wreck the map. Use strict tests and robust weights."
+        ],
+        "es": [
+          "Un modelo de sensor debe dejar lugar a sorpresas: una pequeña parte para \"algo se atravesó\" y \"puro ruido\" evita que un haz extraño lo decida todo.",
+          "Un filtro reporta su propia incertidumbre. Ponla a prueba: si NEES queda muy por encima del número de estados, el filtro está demasiado seguro y un día rechazará la verdad.",
+          "En los filtros de partículas, un modelo de sensor romo a propósito y un remuestreo de baja varianza mantienen vivas más hipótesis buenas.",
+          "ICP necesita una buena estimación inicial y suficiente estructura. En un pasillo liso se desliza, y no te lo dirá si no lo compruebas.",
+          "Los cierres de lazo eliminan la deriva, pero uno solo falso puede arruinar el mapa. Usa pruebas estrictas y pesos robustos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Subtracting two angles without wrapping the result into -180..180. The filter works for a while and then jumps.",
+          "Setting the sensor noise to the value in the datasheet and forgetting that neighbouring beams and the map share errors.",
+          "Accepting every ICP result. Check the remaining error and the share of matched points first.",
+          "Adding a loop closure because two places look alike, without an independent geometric check."
+        ],
+        "es": [
+          "Restar dos ángulos sin llevar el resultado a -180..180. El filtro funciona un rato y luego da un salto.",
+          "Poner el ruido del sensor de la hoja de datos y olvidar que los haces vecinos y el mapa comparten errores.",
+          "Aceptar todo resultado de ICP. Revisa primero el error restante y la proporción de puntos emparejados.",
+          "Agregar un cierre de lazo porque dos lugares se parecen, sin una comprobación geométrica independiente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the model page block 20 instead of 6 of the 60 beams and predict which of the two models still prefers the correct pose.",
+          "On paper: a robot at (0, 0) with heading 170 deg predicts a landmark at bearing 175 deg and measures -178 deg. Compute the innovation with and without wrapping.",
+          "Core: in the EKF page use only two of the four landmarks, first on the same side and then on opposite sides of the circle. Compare the error and the size of the ellipses.",
+          "Core: in the pose-graph page move the false closure to `{ i: 0, j: 12 }` and try robust values of 1, 10 and 1000.",
+          "Stretch: in the gallery drop the test `r.used > 0.8 && r.rms < 0.04` for loop closures. Count the false ones by comparing with `truth` and see what the robust weights can repair."
+        ],
+        "es": [
+          "Calentamiento: en la página de modelos bloquea 20 de los 60 haces en lugar de 6 y predice cuál de los dos modelos sigue prefiriendo la pose correcta.",
+          "En papel: un robot en (0, 0) con orientación de 170 grados predice una marca a 175 grados y mide -178 grados. Calcula la innovación con y sin normalizar el ángulo.",
+          "Núcleo: en la página del EKF usa solo dos de las cuatro marcas, primero del mismo lado y luego en lados opuestos del círculo. Compara el error y el tamaño de las elipses.",
+          "Núcleo: en la página del grafo de poses mueve el cierre falso a `{ i: 0, j: 12 }` y prueba valores robustos de 1, 10 y 1000.",
+          "Desafío: en la galería quita la prueba `r.used > 0.8 && r.rms < 0.04` de los cierres de lazo. Cuenta los falsos comparando con `truth` y observa qué pueden reparar los pesos robustos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does one blocked beam cost the plain Gaussian 346 in log-likelihood but the mixture only 2.7, and why does that matter?",
+          "A filter has an RMS error of 6.4 cm and a NEES of 23.8 with three states. Another has 4.8 cm and 2.9. What do you know about the first one?",
+          "In the plain corridor ICP answers 0.22 m forward although the robot moved 0.50 m, and the remaining error is tiny. Why?",
+          "One loop closure joins pose 0 and pose 24. Why do poses in the middle of the loop move as well?"
+        ],
+        "es": [
+          "¿Por qué un haz bloqueado le cuesta 346 de log-verosimilitud a la gaussiana simple y solo 2.7 a la mezcla, y por qué importa?",
+          "Un filtro tiene un error RMS de 6.4 cm y un NEES de 23.8 con tres estados. Otro tiene 4.8 cm y 2.9. ¿Qué sabes del primero?",
+          "En el pasillo liso ICP responde 0.22 m hacia adelante aunque el robot avanzó 0.50 m, y el error restante es diminuto. ¿Por qué?",
+          "Un cierre de lazo une la pose 0 y la 24. ¿Por qué se mueven también las poses de en medio?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Motion and Sensor Models",
+            "es": "Modelos de movimiento y de sensor"
+          },
+          "definition": {
+            "en": "Probability models of what happens when the robot moves and measures. A motion model spreads the possible poses after a command; a sensor model says how likely a reading is from a given pose, including blocked beams, missing returns and pure noise.",
+            "es": "Modelos de probabilidad de lo que ocurre cuando el robot se mueve y mide. Un modelo de movimiento reparte las poses posibles tras una orden; un modelo de sensor dice qué tan probable es una lectura desde cierta pose, incluidos haces bloqueados, lecturas sin retorno y puro ruido."
+          }
+        },
+        {
+          "term": {
+            "en": "EKF Localisation",
+            "es": "Localización con EKF"
+          },
+          "definition": {
+            "en": "Tracking a pose with an extended Kalman filter: the nonlinear motion and measurement functions are replaced by their derivatives at the current estimate, so that the usual Kalman equations apply. It needs a reasonable start and one plausible hypothesis.",
+            "es": "Seguir una pose con un filtro de Kalman extendido: las funciones no lineales de movimiento y medición se sustituyen por sus derivadas en la estimación actual, para poder usar las ecuaciones normales de Kalman. Necesita un inicio razonable y una sola hipótesis plausible."
+          }
+        },
+        {
+          "term": {
+            "en": "Particle Filters in Depth",
+            "es": "Filtros de partículas a fondo"
+          },
+          "definition": {
+            "en": "How a particle filter is made reliable: low-variance resampling to avoid needless loss of diversity, a sensor model blunter than the real sensor, extra process noise, and a particle count that adapts to how spread out the belief is.",
+            "es": "Cómo se vuelve confiable un filtro de partículas: remuestreo de baja varianza para no perder diversidad sin motivo, un modelo de sensor más romo que el sensor real, ruido de proceso extra y un número de partículas que se adapta a qué tan repartida está la creencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Scan Matching with ICP",
+            "es": "Emparejamiento de escaneos con ICP"
+          },
+          "definition": {
+            "en": "Finding the motion between two scans by repeating two steps: pair every point with its nearest neighbour in the other scan, then compute the rigid motion that brings the pairs together. Point-to-line variants measure the distance to the wall instead of the point and converge in fewer steps.",
+            "es": "Encontrar el movimiento entre dos escaneos repitiendo dos pasos: emparejar cada punto con su vecino más cercano del otro escaneo y calcular el movimiento rígido que acerca las parejas. Las variantes de punto a línea miden la distancia a la pared en lugar de al punto y convergen en menos pasos."
+          }
+        },
+        {
+          "term": {
+            "en": "Pose Graphs and Loop Closure",
+            "es": "Grafos de poses y cierre de lazo"
+          },
+          "definition": {
+            "en": "A pose graph has a node for every robot pose and an edge for every relative measurement between two poses. When the robot recognises an earlier place it adds a loop-closure edge, and nonlinear least squares moves all poses until the edges agree as well as possible.",
+            "es": "Un grafo de poses tiene un nodo por cada pose del robot y una arista por cada medición relativa entre dos poses. Cuando el robot reconoce un lugar anterior agrega una arista de cierre de lazo, y unos mínimos cuadrados no lineales mueven todas las poses hasta que las aristas coincidan lo mejor posible."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "NEES",
+            "es": "NEES"
+          },
+          "definition": {
+            "en": "Normalised estimation error squared: the estimation error weighted by the inverse of the covariance that the filter reports. Averaged over many runs it should equal the number of states; larger values mean that the filter is overconfident.",
+            "es": "Error de estimación normalizado al cuadrado: el error ponderado con la inversa de la covarianza que reporta el filtro. Promediado en muchas corridas debe ser igual al número de estados; valores mayores significan que el filtro está demasiado seguro."
+          }
+        },
+        {
+          "term": {
+            "en": "Likelihood Field",
+            "es": "Campo de verosimilitud"
+          },
+          "definition": {
+            "en": "A precomputed grid with the distance from each cell to the nearest obstacle of the map. A laser reading is scored by looking up the cell where the beam ends, which is much faster than casting a ray for every particle.",
+            "es": "Una cuadrícula calculada de antemano con la distancia de cada celda al obstáculo más cercano del mapa. Una lectura láser se puntúa consultando la celda donde termina el haz, mucho más rápido que trazar un rayo por cada partícula."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GTSAM: factor graphs for pose-graph SLAM, a gentle introduction",
+            "es": "GTSAM: grafos de factores para SLAM, una introducción amable (en inglés)"
+          },
+          "url": "https://gtsam.org/tutorials/intro.html"
+        },
+        {
+          "label": {
+            "en": "Cyrill Stachniss: course videos and slides on mobile robotics and SLAM",
+            "es": "Cyrill Stachniss: videos y diapositivas de robótica móvil y SLAM (en inglés)"
+          },
+          "url": "https://www.ipb.uni-bonn.de/teaching/"
+        },
+        {
+          "label": {
+            "en": "PythonRobotics: readable implementations of localisation and SLAM",
+            "es": "PythonRobotics: implementaciones legibles de localización y SLAM (en inglés)"
+          },
+          "url": "https://atsushisakai.github.io/PythonRobotics/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A robot drives 4 m straight with noisy heading. Where are most of its possible positions?",
+            "es": "Un robot avanza 4 m en línea recta con ruido en la orientación. ¿Dónde está la mayoría de sus posiciones posibles?"
+          },
+          "options": {
+            "en": [
+              "On a curved band across the driving direction, wide to the sides",
+              "In a round spot at the end point",
+              "On a line along the driving direction",
+              "Evenly over the room"
+            ],
+            "es": [
+              "En una banda curva atravesada a la dirección de avance, ancha hacia los lados",
+              "En una mancha redonda en el punto final",
+              "En una línea a lo largo del avance",
+              "Repartidas por toda la sala"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A wrong heading changes the direction but hardly the distance, so the positions lie on an arc. In the page the sideways spread is 0.65 m and the forward spread 0.10 m.",
+            "es": "Una orientación errónea cambia la dirección pero casi nada la distancia, así que las posiciones quedan sobre un arco. En la página la dispersión lateral es 0.65 m y hacia adelante 0.10 m."
+          }
+        },
+        {
+          "question": {
+            "en": "An EKF tracks well for 40 s. Then the bearing innovation is suddenly 6.2 rad and the estimate jumps across the room. What is the bug?",
+            "es": "Un EKF sigue bien durante 40 s. De pronto la innovación del ángulo es de 6.2 rad y la estimación salta al otro lado de la sala. ¿Cuál es el error?"
+          },
+          "options": {
+            "en": [
+              "The landmark moved",
+              "The process noise is too small",
+              "The angle difference was not wrapped into -pi..pi",
+              "The matrix P is not symmetric"
+            ],
+            "es": [
+              "La marca se movió",
+              "El ruido de proceso es muy pequeño",
+              "No se llevó la diferencia de ángulos a -pi..pi",
+              "La matriz P no es simétrica"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "6.2 rad is almost a full turn, really -0.08 rad. Without wrapping, the page measures an RMS error of 87.2 cm instead of 4.8.",
+            "es": "6.2 rad es casi una vuelta completa, en realidad -0.08 rad. Sin normalizar, la página mide un error RMS de 87.2 cm en lugar de 4.8."
+          }
+        },
+        {
+          "question": {
+            "en": "A gate drops readings with d^2 > 9.2. With perfect sensors, 3 of 300 good readings are dropped as well. Is that a bug?",
+            "es": "Un filtro descarta lecturas con d^2 > 9.2. Con sensores perfectos también se descartan 3 de cada 300 lecturas buenas. ¿Es un error?"
+          },
+          "options": {
+            "en": [
+              "Yes, a gate must keep all good readings",
+              "Yes, d^2 must be below 1",
+              "No, the noise is not Gaussian",
+              "No: 9.2 is the 99% limit for two measured values, so about 1% of the good ones are lost on purpose"
+            ],
+            "es": [
+              "Sí, debe conservar todas las lecturas buenas",
+              "Sí, d^2 debe ser menor que 1",
+              "No, el ruido no es gaussiano",
+              "No: 9.2 es el límite del 99% para dos valores medidos, así que se pierde a propósito cerca del 1% de las buenas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The threshold trades a few good readings for protection against wild ones. It only works when the covariance is honest.",
+            "es": "El umbral cambia unas pocas lecturas buenas por protección contra las disparatadas. Solo funciona si la covarianza es honesta."
+          }
+        },
+        {
+          "question": {
+            "en": "A particle filter uses the true beam noise of 3 cm and often gets lost. With 20 cm it works. Why?",
+            "es": "Un filtro de partículas usa el ruido real de 3 cm de los haces y a menudo se pierde. Con 20 cm funciona. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The sensor is worse than its datasheet",
+              "With few particles none is within 3 cm of the truth, so a sharp model gives nearly all of them zero weight",
+              "Large numbers are more stable",
+              "Resampling needs a large sigma to run"
+            ],
+            "es": [
+              "El sensor es peor que su hoja de datos",
+              "Con pocas partículas ninguna está a menos de 3 cm de la verdad, así que un modelo nítido les da a casi todas un peso nulo",
+              "Los números grandes son más estables",
+              "El remuestreo necesita un sigma grande para funcionar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The model must describe the sensor AND the gaps between particles. A blunt model lets a nearby particle survive and improve later.",
+            "es": "El modelo debe describir el sensor Y los huecos entre partículas. Un modelo romo deja que sobreviva una partícula cercana y mejore después."
+          }
+        },
+        {
+          "question": {
+            "en": "All particles have equal weight. What should resampling do?",
+            "es": "Todas las partículas tienen el mismo peso. ¿Qué debería hacer el remuestreo?"
+          },
+          "options": {
+            "en": [
+              "Keep every particle once; low-variance resampling does this, independent draws lose about 36%",
+              "Pick the best half",
+              "Draw new random particles",
+              "Double their number"
+            ],
+            "es": [
+              "Conservar cada partícula una vez; el de baja varianza lo hace, los sorteos independientes pierden cerca del 36%",
+              "Elegir la mejor mitad",
+              "Sortear partículas nuevas al azar",
+              "Duplicar su número"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Equal weights carry no information, so nothing should be lost. After 20 needless rounds of independent draws only 88 of 1000 ancestors are left.",
+            "es": "Los pesos iguales no traen información, así que no debería perderse nada. Tras 20 rondas inútiles de sorteos independientes quedan solo 88 de 1000 ancestros."
+          }
+        },
+        {
+          "question": {
+            "en": "ICP converged with a remaining error of 5 mm, but the answer is 40 cm wrong. Which explanation is possible?",
+            "es": "ICP convergió con un error restante de 5 mm, pero la respuesta está mal por 40 cm. ¿Qué explicación es posible?"
+          },
+          "options": {
+            "en": [
+              "Impossible: a small error proves the answer",
+              "The laser is broken",
+              "The place has too little structure, or the start was so far off that wrong pairs fit well",
+              "Too many iterations"
+            ],
+            "es": [
+              "Imposible: un error pequeño demuestra la respuesta",
+              "El láser está roto",
+              "El lugar tiene muy poca estructura, o el inicio estaba tan lejos que las parejas equivocadas encajan bien",
+              "Demasiadas iteraciones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The error only says how well the pairs fit, not whether they are the right pairs. Compare with odometry and check that all directions are constrained.",
+            "es": "El error solo dice qué tan bien encajan las parejas, no si son las correctas. Compara con la odometría y revisa que todas las direcciones estén determinadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Before any loop closure, the chi squared of an odometry-only pose graph is 0.0 while the final pose is 80 cm wrong. Why?",
+            "es": "Antes de cualquier cierre de lazo, el chi cuadrado de un grafo con solo odometría es 0.0 aunque la última pose está mal por 80 cm. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The weights are zero",
+              "The optimiser has not run yet",
+              "The first pose is fixed",
+              "A chain can satisfy every edge exactly; without a second opinion there is nothing to disagree with"
+            ],
+            "es": [
+              "Los pesos son cero",
+              "El optimizador aún no se ha ejecutado",
+              "La primera pose está fija",
+              "Una cadena puede cumplir exactamente todas las aristas; sin una segunda opinión no hay nada que discrepe"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Chi squared measures disagreement between measurements, not error against the truth. Only a loop or a landmark adds a contradiction that can be reduced.",
+            "es": "Chi cuadrado mide el desacuerdo entre mediciones, no el error contra la verdad. Solo un lazo o una marca agrega una contradicción que se puede reducir."
+          }
+        },
+        {
+          "question": {
+            "en": "Two identical meeting rooms cause one false loop closure. What does the robust optimiser do?",
+            "es": "Dos salas de juntas idénticas causan un cierre de lazo falso. ¿Qué hace el optimizador robusto?"
+          },
+          "options": {
+            "en": [
+              "It deletes the odometry",
+              "It lowers the weight of the closure whose error stays huge, so the other edges win",
+              "It averages both rooms",
+              "It stops with an error"
+            ],
+            "es": [
+              "Borra la odometría",
+              "Baja el peso del cierre cuyo error sigue siendo enorme, y así ganan las demás aristas",
+              "Promedia las dos salas",
+              "Se detiene con un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The false edge ends with a weight near 0 and the true ones above 0.9. Plain least squares squares the error, so the one liar pulls hardest of all.",
+            "es": "La arista falsa termina con un peso cercano a 0 y las verdaderas por encima de 0.9. Los mínimos cuadrados simples elevan el error al cuadrado, así que el único mentiroso jala más que nadie."
+          }
+        }
+      ]
+    },
+    "rob-systems": {
+      "minutes": 155,
+      "prerequisites": [
+        "rob-localisation-mapping",
+        "rob-manipulation",
+        "la-determinants-eigen"
+      ],
+      "whyItMatters": {
+        "en": "PID controls one number at a time. Real robots have many numbers that pull on each other, limits that must never be broken and software in a dozen processes that talk over a network. This last module closes the course with the tools engineers use for that: LQR for systems with several states, MPC for hard limits, Lyapunov functions when a test of a few cases is not enough, and a clear view of the software around the control loop. It is also about honesty. A policy that is perfect in its own simulation crashed on 58% of slightly different robots in the page you will run. Forty successful test runs still allow a failure rate of 7%. The capstone puts everything together and then does what real projects do: it writes down requirements and counts how often each one is met, including the one that fails.",
+        "es": "Un PID controla un número a la vez. Los robots reales tienen muchos números que se jalan entre sí, límites que nunca deben romperse y software en una docena de procesos que hablan por una red. Este último módulo cierra el curso con las herramientas que usan los ingenieros para eso: LQR para sistemas con varios estados, MPC para límites estrictos, funciones de Lyapunov cuando no basta probar unos casos, y una mirada clara al software que rodea al lazo de control. También trata de honestidad. Una política perfecta en su propia simulación chocó en el 58% de unos robots apenas distintos en la página que vas a ejecutar. Cuarenta pruebas exitosas todavía permiten una tasa de fallos del 7%. El proyecto final lo junta todo y luego hace lo que hacen los proyectos reales: escribe requisitos y cuenta cuántas veces se cumple cada uno, incluido el que falla."
+      },
+      "objectives": {
+        "en": [
+          "Write a robot as a linear state-space model, test controllability and design an LQR controller.",
+          "Explain and implement a small model predictive controller and choose its horizon.",
+          "Use a Lyapunov function to argue that a nonlinear controller converges, and estimate where the argument holds.",
+          "Divide a robot into nodes and choose topics, services, actions, queue sizes and delivery guarantees.",
+          "Plan a safe step from simulation to hardware: varied simulations, a safety layer, requirements and enough trials."
+        ],
+        "es": [
+          "Escribir un robot como modelo lineal en espacio de estados, probar su controlabilidad y diseñar un controlador LQR.",
+          "Explicar e implementar un pequeño controlador predictivo y elegir su horizonte.",
+          "Usar una función de Lyapunov para argumentar que un controlador no lineal converge y estimar dónde vale el argumento.",
+          "Dividir un robot en nodos y elegir tópicos, servicios, acciones, tamaños de cola y garantías de entrega.",
+          "Planificar un paso seguro de la simulación al hardware: simulaciones variadas, una capa de seguridad, requisitos y suficientes pruebas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "PID control, dynamics and trajectories (Robot Control)",
+          "Matrix products, eigenvalues and quadratic forms",
+          "Localisation and planning from the previous modules"
+        ],
+        "es": [
+          "Control PID, dinámica y trayectorias (Control de robots)",
+          "Productos de matrices, valores propios y formas cuadráticas",
+          "Localización y planificación de los módulos anteriores"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "LQR turns \"which gains?\" into \"what matters?\": you price errors and effort, and the Riccati equation returns the gains for all states together.",
+          "MPC solves a small planning problem at every step, applies the first command and throws the rest away. The horizon must be long enough to see the danger and still stop.",
+          "If a positive function falls along every motion, the system settles. The argument holds only in the region where you showed it.",
+          "Late data is wrong data. Separate threads, short queues for sensors and poses looked up at the time stamp prevent errors that no controller can repair.",
+          "Train on variety, keep a simple safety layer that does not depend on learning, and let the number of trials decide what you may claim."
+        ],
+        "es": [
+          "LQR convierte \"¿qué ganancias?\" en \"¿qué importa?\": tú pones precio a los errores y al esfuerzo, y la ecuación de Riccati devuelve las ganancias de todos los estados juntos.",
+          "MPC resuelve un pequeño problema de planificación en cada paso, aplica la primera orden y tira el resto. El horizonte debe alcanzar para ver el peligro y todavía frenar.",
+          "Si una función positiva baja en todo movimiento, el sistema se asienta. El argumento vale solo en la región donde lo mostraste.",
+          "Un dato tardío es un dato equivocado. Hilos separados, colas cortas para sensores y poses buscadas por su marca de tiempo evitan errores que ningún controlador repara.",
+          "Entrena con variedad, conserva una capa de seguridad simple que no dependa del aprendizaje y deja que el número de pruebas decida lo que puedes afirmar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting a linear design far from the point where the model was linearised, or forgetting that motors saturate.",
+          "Choosing an MPC horizon shorter than the braking time. The controller then sees the wall when it is too late.",
+          "Making every topic reliable with a long queue \"to be safe\" and controlling the robot with old data.",
+          "Calling software a safety system. Real robots need a risk assessment, certified hardware and an emergency stop that works without your program."
+        ],
+        "es": [
+          "Confiar en un diseño lineal lejos del punto donde se linealizó el modelo, u olvidar que los motores se saturan.",
+          "Elegir un horizonte de MPC más corto que el tiempo de frenado. El controlador ve la pared cuando ya es tarde.",
+          "Hacer confiables todos los tópicos con una cola larga \"por seguridad\" y controlar el robot con datos viejos.",
+          "Llamar sistema de seguridad a un programa. Los robots reales necesitan una evaluación de riesgos, hardware certificado y un paro de emergencia que funcione sin tu programa."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the LQR page raise the third number of the balanced Q from 10 to 1000 and predict what happens to cart travel and pole angle before you run it.",
+          "On paper: for `x_next = x + u` with cost x^2 + u^2, start with P = 1 and do three Riccati steps by hand: K = P / (1 + P), P_next = 1 + P - P K. Which number does P approach?",
+          "Core: in the MPC page set UMAX to 0.5 and find the shortest horizon that still stops before the wall. Compare it with the braking time v / UMAX.",
+          "Core: in the software page give the image callback 60 ms and see what happens to the shared thread. Then move only the control timer into its own thread and explain why that is enough.",
+          "Stretch: make the capstone robot pass all requirements on every day: let it enter the crossing only when no person stands on it. Then run 200 seeds and report what you may claim."
+        ],
+        "es": [
+          "Calentamiento: en la página de LQR sube el tercer número de la Q equilibrada de 10 a 1000 y predice qué pasa con el recorrido del carro y el ángulo del poste antes de ejecutarla.",
+          "En papel: para `x_sig = x + u` con costo x^2 + u^2, empieza con P = 1 y haz a mano tres pasos de Riccati: K = P / (1 + P), P_sig = 1 + P - P K. ¿A qué número se acerca P?",
+          "Núcleo: en la página de MPC pon UMAX en 0.5 y encuentra el horizonte más corto que todavía frena antes de la pared. Compáralo con el tiempo de frenado v / UMAX.",
+          "Núcleo: en la página de software dale 60 ms al callback de imagen y observa qué pasa con el hilo compartido. Luego pasa solo el temporizador de control a su propio hilo y explica por qué basta.",
+          "Desafío: haz que el robot del proyecto final cumpla todos los requisitos todos los días: que entre al cruce solo cuando no haya personas en él. Luego ejecuta 200 semillas y reporta lo que puedes afirmar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A controller that uses only the pole angle keeps the pole up, yet the cart runs 2.9 m off in 8 s. What is missing, and how does LQR provide it?",
+          "With a horizon of 1 s the cart touches the wall, with 2 s it does not. Its top speed is 1.2 m/s and it brakes with 1 m/s^2. Explain.",
+          "An object is placed 26 cm wrong on the map although camera, detector and localisation are all accurate. The robot is turning. Where do you look?",
+          "Your robot completed 100 test drives without a failure. May you write \"failure rate below 1%\" in the report?"
+        ],
+        "es": [
+          "Un controlador que usa solo el ángulo mantiene el poste arriba, pero el carro se aleja 2.9 m en 8 s. ¿Qué falta y cómo lo aporta LQR?",
+          "Con un horizonte de 1 s el carro toca la pared y con 2 s no. Su velocidad máxima es 1.2 m/s y frena con 1 m/s^2. Explica por qué.",
+          "Un objeto aparece 26 cm fuera de lugar en el mapa aunque la cámara, el detector y la localización son precisos. El robot está girando. ¿Dónde buscas?",
+          "Tu robot completó 100 recorridos de prueba sin fallos. ¿Puedes escribir \"tasa de fallos menor que 1%\" en el informe?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "State-Space Control and LQR",
+            "es": "Control en espacio de estados y LQR"
+          },
+          "definition": {
+            "en": "Describing a system by a vector of states and controlling all of them with one gain matrix, u = -K x. The linear quadratic regulator computes the K that minimises a sum of priced state errors and control effort by iterating the Riccati equation.",
+            "es": "Describir un sistema con un vector de estados y controlarlos todos con una matriz de ganancias, u = -K x. El regulador cuadrático lineal calcula la K que minimiza una suma de errores de estado y esfuerzo con precio, iterando la ecuación de Riccati."
+          }
+        },
+        {
+          "term": {
+            "en": "Model Predictive Control",
+            "es": "Control predictivo por modelo"
+          },
+          "definition": {
+            "en": "A controller that, at every step, uses a model to plan the best commands over a short future (the horizon) while respecting limits, applies only the first command and plans again from the new measurement.",
+            "es": "Un controlador que en cada paso usa un modelo para planificar las mejores órdenes en un futuro corto (el horizonte) respetando los límites, aplica solo la primera orden y vuelve a planificar con la nueva medición."
+          }
+        },
+        {
+          "term": {
+            "en": "Lyapunov Stability",
+            "es": "Estabilidad de Lyapunov"
+          },
+          "definition": {
+            "en": "A way to show that a system settles without solving its equations: find a function that is positive everywhere except at the goal and that decreases along every motion, like the height of a ball rolling in a bowl.",
+            "es": "Una forma de mostrar que un sistema se asienta sin resolver sus ecuaciones: encontrar una función positiva en todas partes menos en la meta y que baje a lo largo de todo movimiento, como la altura de una pelota que rueda en un tazón."
+          }
+        },
+        {
+          "term": {
+            "en": "Robot Software Architecture with ROS 2",
+            "es": "Arquitectura de software para robots con ROS 2"
+          },
+          "definition": {
+            "en": "Splitting a robot program into nodes that exchange messages: topics for streams, services for short questions, actions for long tasks with feedback. ROS 2 adds executors that run callbacks and quality-of-service settings for queue depth and delivery.",
+            "es": "Dividir el programa de un robot en nodos que intercambian mensajes: tópicos para flujos, servicios para preguntas cortas, acciones para tareas largas con avance. ROS 2 agrega ejecutores que corren los callbacks y ajustes de calidad de servicio para la cola y la entrega."
+          }
+        },
+        {
+          "term": {
+            "en": "Sim-to-Real, Learning and Safety",
+            "es": "De la simulación a la realidad, aprendizaje y seguridad"
+          },
+          "definition": {
+            "en": "Moving behaviour that was tuned or learned in simulation to a real machine. Training on many varied simulations closes part of the gap, and an independent safety layer keeps the remaining errors from causing harm.",
+            "es": "Llevar a una máquina real un comportamiento ajustado o aprendido en simulación. Entrenar con muchas simulaciones variadas cierra parte de la brecha, y una capa de seguridad independiente evita que los errores restantes causen daño."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Domain Randomisation",
+            "es": "Aleatorización de dominio"
+          },
+          "definition": {
+            "en": "Training in many simulations whose masses, friction, delays or images are varied at random, so that the real robot looks like just one more variation.",
+            "es": "Entrenar en muchas simulaciones cuyas masas, fricción, retardos o imágenes se varían al azar, para que el robot real parezca una variación más."
+          }
+        },
+        {
+          "term": {
+            "en": "Receding Horizon",
+            "es": "Horizonte deslizante"
+          },
+          "definition": {
+            "en": "The principle behind model predictive control: plan several steps ahead, execute only the first, move the planning window forward by one step and plan again.",
+            "es": "El principio del control predictivo: planificar varios pasos, ejecutar solo el primero, mover la ventana de planificación un paso adelante y volver a planificar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Russ Tedrake: Underactuated Robotics (free MIT textbook)",
+            "es": "Russ Tedrake: Underactuated Robotics (libro gratuito del MIT, en inglés)"
+          },
+          "url": "https://underactuated.mit.edu/"
+        },
+        {
+          "label": {
+            "en": "ROS 2 documentation: basic concepts",
+            "es": "Documentación de ROS 2: conceptos básicos (en inglés)"
+          },
+          "url": "https://docs.ros.org/en/humble/Concepts/Basic.html"
+        },
+        {
+          "label": {
+            "en": "Nav2: the ROS 2 navigation stack",
+            "es": "Nav2: el sistema de navegación de ROS 2 (en inglés)"
+          },
+          "url": "https://docs.nav2.org/"
+        },
+        {
+          "label": {
+            "en": "Tobin et al.: Domain Randomization for Transferring Deep Neural Networks to the Real World",
+            "es": "Tobin et al.: Domain Randomization, de la simulación al mundo real (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1703.06907"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You divide every entry of Q and R in an LQR design by 10. What happens to the gains?",
+            "es": "Divides entre 10 todas las entradas de Q y R en un diseño LQR. ¿Qué pasa con las ganancias?"
+          },
+          "options": {
+            "en": [
+              "They become 10 times smaller",
+              "They become 10 times larger",
+              "The system becomes unstable",
+              "Nothing: only the ratio between the prices matters"
+            ],
+            "es": [
+              "Se vuelven 10 veces menores",
+              "Se vuelven 10 veces mayores",
+              "El sistema se vuelve inestable",
+              "Nada: solo importa la proporción entre los precios"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Scaling the whole cost does not change which command is best. To get a calmer controller, raise R relative to Q.",
+            "es": "Escalar todo el costo no cambia cuál orden es la mejor. Para un controlador más tranquilo, sube R respecto a Q."
+          }
+        },
+        {
+          "question": {
+            "en": "An LQR controller balances a pole from up to 60 deg in simulation with unlimited force, but only from 20 deg with a 5 N motor. Why?",
+            "es": "Un controlador LQR equilibra un poste desde 60 grados en simulación con fuerza ilimitada, pero solo desde 20 con un motor de 5 N. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The Riccati iteration did not converge",
+              "LQR assumes that any command can be applied; when the motor saturates, the pole falls faster than the cart can follow",
+              "The pole became heavier",
+              "The gains are too small"
+            ],
+            "es": [
+              "La iteración de Riccati no convergió",
+              "LQR supone que toda orden se puede aplicar; cuando el motor se satura, el poste cae más rápido de lo que el carro puede seguir",
+              "El poste pesa más",
+              "Las ganancias son muy pequeñas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Limits are not part of the LQR problem. Check them in simulation, or use MPC, which plans with them.",
+            "es": "Los límites no forman parte del problema de LQR. Compruébalos en simulación o usa MPC, que planifica con ellos."
+          }
+        },
+        {
+          "question": {
+            "en": "An MPC plans 20 commands and applies only the first. Why not all 20?",
+            "es": "Un MPC planifica 20 órdenes y aplica solo la primera. ¿Por qué no las 20?"
+          },
+          "options": {
+            "en": [
+              "After one step there is a new measurement, and replanning with it corrects model errors and pushes",
+              "The other commands are wrong",
+              "To save memory",
+              "The motor accepts one command only"
+            ],
+            "es": [
+              "Tras un paso hay una medición nueva, y replanificar con ella corrige errores del modelo y empujones",
+              "Las otras órdenes están mal",
+              "Para ahorrar memoria",
+              "El motor acepta una sola orden"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Applying the whole plan would be open-loop control for two seconds. Replanning is what turns a plan into feedback.",
+            "es": "Aplicar todo el plan sería control en lazo abierto durante dos segundos. Replanificar es lo que convierte un plan en realimentación."
+          }
+        },
+        {
+          "question": {
+            "en": "A function V is positive and falls along every simulated run from 50 random starts. What have you shown?",
+            "es": "Una función V es positiva y baja en todas las corridas simuladas desde 50 inicios al azar. ¿Qué has mostrado?"
+          },
+          "options": {
+            "en": [
+              "The system is stable everywhere",
+              "V is the energy of the system",
+              "Good evidence, but no proof: the decrease must hold at every state of a region, not only on 50 paths",
+              "Nothing at all"
+            ],
+            "es": [
+              "El sistema es estable en todas partes",
+              "V es la energía del sistema",
+              "Buena evidencia, pero no una prueba: la bajada debe valer en todo estado de una región, no solo en 50 caminos",
+              "Nada en absoluto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The strength of Lyapunov's method is the statement about ALL states. Show it with algebra, or bound it on a fine grid plus a margin for the gaps.",
+            "es": "La fuerza del método de Lyapunov es la afirmación sobre TODOS los estados. Muéstralo con álgebra o acótalo en una malla fina más un margen para los huecos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which ROS 2 interface fits \"drive to the kitchen, tell me how far you are, and let me cancel\"?",
+            "es": "¿Qué interfaz de ROS 2 encaja con \"ve a la cocina, dime cuánto falta y déjame cancelar\"?"
+          },
+          "options": {
+            "en": [
+              "A topic",
+              "An action",
+              "A service",
+              "A parameter"
+            ],
+            "es": [
+              "Un tópico",
+              "Una acción",
+              "Un servicio",
+              "Un parámetro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Actions are for long tasks with a goal, feedback, a result and cancellation. A service would block until the robot arrives.",
+            "es": "Las acciones son para tareas largas con meta, avance, resultado y cancelación. Un servicio se quedaría bloqueado hasta que llegue el robot."
+          }
+        },
+        {
+          "question": {
+            "en": "A detector is slower than the camera, and the queue holds 10 frames. What is the steady result?",
+            "es": "Un detector es más lento que la cámara y la cola guarda 10 cuadros. ¿Cuál es el resultado estable?"
+          },
+          "options": {
+            "en": [
+              "The detector catches up after a while",
+              "No frame is ever lost",
+              "The memory runs full",
+              "Frames are dropped anyway, and every result is about as old as the full queue"
+            ],
+            "es": [
+              "El detector se pone al día después de un rato",
+              "Nunca se pierde un cuadro",
+              "La memoria se llena",
+              "De todos modos se pierden cuadros y cada resultado es tan viejo como la cola llena"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A queue helps with short bursts, not with a permanent lack of speed. In the page the results are 357 ms old with a queue of 10 and 60 ms with a queue of 1.",
+            "es": "Una cola ayuda con ráfagas cortas, no con una falta permanente de velocidad. En la página los resultados tienen 357 ms con una cola de 10 y 60 ms con una de 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Policy A crashes in 0% of its own simulation and 58% of real robots; policy B in 0% and 1.6%. B was trained on varied simulations and is slower. Which statement is right?",
+            "es": "La política A choca en 0% de su propia simulación y 58% de los robots reales; la B en 0% y 1.6%. B se entrenó con simulaciones variadas y es más lenta. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "B gave up a little speed in the ideal case to work in all the cases that may be real",
+              "A is better, it is faster",
+              "Both are equally good, since both score 0% in simulation",
+              "B no longer needs a safety layer"
+            ],
+            "es": [
+              "B renunció a un poco de velocidad en el caso ideal para funcionar en todos los casos que pueden ser reales",
+              "A es mejor porque es más rápida",
+              "Las dos son igual de buenas, pues ambas marcan 0% en simulación",
+              "B ya no necesita una capa de seguridad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A learned the exact brakes of one simulated robot. And 1.6% is still far too much for contact with people, so the shield stays.",
+            "es": "A aprendió los frenos exactos de un robot simulado. Y 1.6% sigue siendo demasiado para el contacto con personas, así que el escudo se queda."
+          }
+        },
+        {
+          "question": {
+            "en": "Which emergency stop design is acceptable for a delivery robot?",
+            "es": "¿Qué diseño de paro de emergencia es aceptable para un robot repartidor?"
+          },
+          "options": {
+            "en": [
+              "A reliable topic `/stop` handled by the planner",
+              "A button in the phone app",
+              "A hardware circuit that cuts motor power and engages the brakes, even if all software hangs",
+              "A learned policy that recognises danger"
+            ],
+            "es": [
+              "Un tópico confiable `/stop` atendido por el planificador",
+              "Un botón en la aplicación del teléfono",
+              "Un circuito que corta la energía del motor y activa los frenos aunque todo el software se cuelgue",
+              "Una política aprendida que reconoce el peligro"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Safety functions must work when everything else has failed. Software layers reduce how often the stop is needed; they do not replace it.",
+            "es": "Las funciones de seguridad deben funcionar cuando todo lo demás falló. Las capas de software reducen cuántas veces se necesita el paro; no lo sustituyen."
           }
         }
       ]

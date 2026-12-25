@@ -95261,6 +95261,86 @@
      "[0.5206,-0.4717,0.88]"
     ]
    ]
+  },
+  {
+   "id": "rob-wheel-speeds",
+   "lang": "js",
+   "title": {
+    "en": "From wanted motion to wheel speeds",
+    "es": "Del movimiento deseado a las ruedas"
+   },
+   "prompt": {
+    "en": "Write `wheels(v, w, r, L, max)` for a differential-drive robot: forward speed `v` (m/s), turning speed `w` (rad/s), wheel radius `r`, track width `L`. The wheel speeds are `left = (v - w L / 2) / r` and `right = (v + w L / 2) / r`. If one of them exceeds `max` in absolute value, scale BOTH by the same factor so that the larger one equals `max`; the robot then drives the same curve, only slower. Return `[left, right]` rounded to 3 decimals.",
+    "es": "Escribe `wheels(v, w, r, L, max)` para un robot diferencial: velocidad de avance `v` (m/s), de giro `w` (rad/s), radio de rueda `r`, separación `L`. Las velocidades de rueda son `left = (v - w L / 2) / r` y `right = (v + w L / 2) / r`. Si una supera `max` en valor absoluto, escala LAS DOS por el mismo factor para que la mayor sea `max`; así el robot recorre la misma curva, solo que más despacio. Devuelve `[left, right]` redondeado a 3 decimales."
+   },
+   "starter": "function wheels(v, w, r, L, max) {\n  const left = (v - w * L / 2) / r, right = (v + w * L / 2) / r;\n  // Clipping each wheel alone changes the curve!\n  return [Math.min(max, left), Math.min(max, right)];\n}\n",
+   "solution": "function wheels(v, w, r, L, max) {\n  const left = (v - w * L / 2) / r, right = (v + w * L / 2) / r;\n  const top = Math.max(Math.abs(left), Math.abs(right));\n  const k = top > max ? max / top : 1;\n  return [left * k, right * k].map((x) => Math.round(x * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Find the larger absolute value first. The factor is `max / larger`, but never above 1.",
+    "es": "Busca primero el mayor valor absoluto. El factor es `max / mayor`, pero nunca más de 1."
+   },
+   "tests": [
+    [
+     "wheels(0.5, 0, 0.05, 0.3, 20)",
+     "[10,10]"
+    ],
+    [
+     "wheels(0.5, 1, 0.05, 0.3, 20)",
+     "[7,13]"
+    ],
+    [
+     "wheels(1, 2, 0.05, 0.3, 20)",
+     "[10.769,20]"
+    ],
+    [
+     "wheels(0, -3, 0.05, 0.3, 20)",
+     "[9,-9]"
+    ],
+    [
+     "wheels(-1.5, 0.5, 0.05, 0.3, 10)",
+     "[-10,-9.048]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-grubler",
+   "lang": "js",
+   "title": {
+    "en": "Count degrees of freedom",
+    "es": "Cuenta grados de libertad"
+   },
+   "prompt": {
+    "en": "Write `dof(bodies, freedoms, m)` with Grubler's formula `m (N - 1 - J) + sum(freedoms)`. `bodies` is N including the ground, `freedoms` lists the freedoms of every joint, and `m` is 3 for planar and 6 for spatial mechanisms. Return `\"locked\"` when the result is 0 or less.",
+    "es": "Escribe `dof(bodies, freedoms, m)` con la fórmula de Grübler `m (N - 1 - J) + suma(freedoms)`. `bodies` es N incluido el suelo, `freedoms` lista las libertades de cada articulación y `m` es 3 para mecanismos planos y 6 para espaciales. Devuelve `\"locked\"` cuando el resultado sea 0 o menos."
+   },
+   "starter": "function dof(bodies, freedoms, m) {\n  return freedoms.reduce((s, f) => s + f, 0);   // right for open chains only\n}\n",
+   "solution": "function dof(bodies, freedoms, m) {\n  const n = m * (bodies - 1 - freedoms.length) + freedoms.reduce((s, f) => s + f, 0);\n  return n > 0 ? n : \"locked\";\n}\n",
+   "hint": {
+    "en": "J is the number of joints, that is the length of the list.",
+    "es": "J es el número de articulaciones, es decir, la longitud de la lista."
+   },
+   "tests": [
+    [
+     "dof(4, [1, 1, 1, 1], 3)",
+     "1"
+    ],
+    [
+     "dof(5, [1, 1, 1, 1, 1], 3)",
+     "2"
+    ],
+    [
+     "dof(7, [1, 1, 1, 1, 1, 1], 6)",
+     "6"
+    ],
+    [
+     "dof(3, [1, 1, 1], 3)",
+     "\"locked\""
+    ],
+    [
+     "dof(14, [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3], 6)",
+     "6"
+    ]
+   ]
   }
  ],
  "rob-control": [
@@ -95409,6 +95489,86 @@
     [
      "trapVel(3, 4, 1, 0.5)",
      "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "rob-step-metrics",
+   "lang": "js",
+   "title": {
+    "en": "Read a step response",
+    "es": "Lee una respuesta al escalón"
+   },
+   "prompt": {
+    "en": "Write `metrics(values, target, dt)` for samples taken every `dt` seconds from time 0 of a system that starts at 0. Return `[overshoot, settling]`: the overshoot in percent of the target (0 if it never goes above), rounded to 1 decimal, and the earliest time from which ALL later samples stay within 2% of the target, rounded to 2 decimals. If the last sample is outside, `settling` is `null`.",
+    "es": "Escribe `metrics(values, target, dt)` para muestras tomadas cada `dt` segundos desde el tiempo 0 de un sistema que empieza en 0. Devuelve `[overshoot, settling]`: el sobrepaso en porcentaje de la meta (0 si nunca la supera), redondeado a 1 decimal, y el primer tiempo desde el que TODAS las muestras siguientes quedan dentro del 2% de la meta, redondeado a 2 decimales. Si la última muestra queda fuera, `settling` es `null`."
+   },
+   "starter": "function metrics(values, target, dt) {\n  const overshoot = (Math.max(...values) - target) / target * 100;\n  const first = values.findIndex((v) => Math.abs(v - target) <= 0.02 * target);   // may leave the band again\n  return [+overshoot.toFixed(1), +(first * dt).toFixed(2)];\n}\n",
+   "solution": "function metrics(values, target, dt) {\n  const overshoot = Math.max(0, (Math.max(...values) - target) / target * 100);\n  let k = values.length;\n  while (k > 0 && Math.abs(values[k - 1] - target) <= 0.02 * target) k--;\n  return [+overshoot.toFixed(1), k === values.length ? null : +(k * dt).toFixed(2)];\n}\n",
+   "hint": {
+    "en": "Walk backwards from the last sample until one lies outside the band.",
+    "es": "Recorre hacia atrás desde la última muestra hasta encontrar una fuera de la banda."
+   },
+   "tests": [
+    [
+     "metrics([0, 0.6, 1.2, 0.9, 1.05, 0.99, 1.01, 1], 1, 0.1)",
+     "[20,0.5]"
+    ],
+    [
+     "metrics([0, 0.5, 0.8, 0.95, 0.985, 0.995], 1, 0.2)",
+     "[0,0.8]"
+    ],
+    [
+     "metrics([0, 1, 1.3, 1, 0.7], 1, 0.1)",
+     "[30,null]"
+    ],
+    [
+     "metrics([0, 40, 52, 49.5, 50.2], 50, 0.5)",
+     "[4,1.5]"
+    ],
+    [
+     "metrics([0, 2, 2, 2], 2, 0.25)",
+     "[0,0.25]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-derivative-filter",
+   "lang": "js",
+   "title": {
+    "en": "Calm the derivative",
+    "es": "Calma la derivada"
+   },
+   "prompt": {
+    "en": "Noise makes a raw derivative jump. Write `slope(samples, dt, alpha)`: start with `d = 0`; for every new sample compute the raw slope `(new - old) / dt` and update `d = d + alpha * (raw - d)`. Return the list of `d` after each update, rounded to 3 decimals (one value fewer than samples).",
+    "es": "El ruido hace saltar una derivada cruda. Escribe `slope(samples, dt, alpha)`: empieza con `d = 0`; con cada muestra nueva calcula la pendiente cruda `(nueva - vieja) / dt` y actualiza `d = d + alpha * (cruda - d)`. Devuelve la lista de `d` tras cada actualización, redondeada a 3 decimales (un valor menos que las muestras)."
+   },
+   "starter": "function slope(samples, dt, alpha) {\n  return samples.slice(1).map((s, i) => +((s - samples[i]) / dt).toFixed(3));   // no filter yet\n}\n",
+   "solution": "function slope(samples, dt, alpha) {\n  let d = 0;\n  return samples.slice(1).map((s, i) => {\n    d += alpha * ((s - samples[i]) / dt - d);\n    return +d.toFixed(3);\n  });\n}\n",
+   "hint": {
+    "en": "Keep `d` outside the `map` so that each step remembers the previous one. Round only the returned copy.",
+    "es": "Deja `d` fuera del `map` para que cada paso recuerde al anterior. Redondea solo la copia que devuelves."
+   },
+   "tests": [
+    [
+     "slope([0, 1, 2, 3], 1, 0.5)",
+     "[0.5,0.75,0.875]"
+    ],
+    [
+     "slope([0, 0.1, 0, 0.1, 0], 0.1, 0.2)",
+     "[0.2,-0.04,0.168,-0.066]"
+    ],
+    [
+     "slope([5, 5, 5], 0.01, 0.3)",
+     "[0,0]"
+    ],
+    [
+     "slope([0, 1, 1.5], 0.5, 1)",
+     "[2,1]"
+    ],
+    [
+     "slope([1, 0.8, 0.5, 0.1], 0.1, 0.4)",
+     "[-0.8,-1.68,-2.608]"
     ]
    ]
   }
@@ -95565,6 +95725,90 @@
      "[-4,0.018]"
     ]
    ]
+  },
+  {
+   "id": "rob-fuse-sensors",
+   "lang": "js",
+   "title": {
+    "en": "Fuse several sensors",
+    "es": "Fusiona varios sensores"
+   },
+   "prompt": {
+    "en": "Write `fuse(readings)`. Each reading is `[value, sigma]`. Weight every value with `1 / sigma^2`. Return `[estimate, sigma]` of the combination, where the combined sigma is `1 / sqrt(sum of the weights)`, both rounded to 3 decimals. Ignore readings whose sigma is 0 or negative (a broken driver); return `null` if none is left.",
+    "es": "Escribe `fuse(readings)`. Cada lectura es `[valor, sigma]`. Pondera cada valor con `1 / sigma^2`. Devuelve `[estimación, sigma]` de la combinación, donde el sigma combinado es `1 / sqrt(suma de los pesos)`, ambos redondeados a 3 decimales. Ignora las lecturas con sigma 0 o negativo (un controlador averiado); devuelve `null` si no queda ninguna."
+   },
+   "starter": "function fuse(readings) {\n  const mean = readings.reduce((s, r) => s + r[0], 0) / readings.length;   // trusts everybody equally\n  return [+mean.toFixed(3), readings[0][1]];\n}\n",
+   "solution": "function fuse(readings) {\n  let w = 0, s = 0;\n  for (const [value, sigma] of readings) {\n    if (sigma <= 0) continue;\n    w += 1 / (sigma * sigma);\n    s += value / (sigma * sigma);\n  }\n  return w ? [+(s / w).toFixed(3), +(1 / Math.sqrt(w)).toFixed(3)] : null;\n}\n",
+   "hint": {
+    "en": "Two running sums are enough: the weights and the weighted values.",
+    "es": "Bastan dos sumas: la de los pesos y la de los valores ponderados."
+   },
+   "tests": [
+    [
+     "fuse([[2, 0.1], [2.6, 0.2]])",
+     "[2.12,0.089]"
+    ],
+    [
+     "fuse([[5, 1], [7, 1], [6, 1], [6, 1]])",
+     "[6,0.5]"
+    ],
+    [
+     "fuse([[1.5, 0.3]])",
+     "[1.5,0.3]"
+    ],
+    [
+     "fuse([[1.5, 0.3], [90, 0]])",
+     "[1.5,0.3]"
+    ],
+    [
+     "fuse([[90, 0]])",
+     "null"
+    ],
+    [
+     "fuse([[10, 0.5], [10.4, 0.05], [9, 2]])",
+     "[10.395,0.05]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-effective-particles",
+   "lang": "js",
+   "title": {
+    "en": "When to resample",
+    "es": "Cuándo remuestrear"
+   },
+   "prompt": {
+    "en": "Write `shouldResample(weights, share)`. Normalise the weights, compute the effective sample size `ESS = 1 / sum(w^2)` and return `[ESS, decision]` with ESS rounded to 1 decimal and `decision` true when ESS is below `share * n`.",
+    "es": "Escribe `shouldResample(weights, share)`. Normaliza los pesos, calcula el tamaño efectivo de muestra `ESS = 1 / suma(w^2)` y devuelve `[ESS, decision]` con ESS redondeado a 1 decimal y `decision` verdadero cuando ESS es menor que `share * n`."
+   },
+   "starter": "function shouldResample(weights, share) {\n  const ess = 1 / weights.reduce((s, w) => s + w * w, 0);   // forgets to normalise\n  return [+ess.toFixed(1), true];\n}\n",
+   "solution": "function shouldResample(weights, share) {\n  const total = weights.reduce((s, w) => s + w, 0);\n  const ess = 1 / weights.reduce((s, w) => s + (w / total) ** 2, 0);\n  return [+ess.toFixed(1), ess < share * weights.length];\n}\n",
+   "hint": {
+    "en": "Equal weights give ESS = n, one dominant weight gives ESS near 1.",
+    "es": "Con pesos iguales ESS = n; con un peso dominante ESS se acerca a 1."
+   },
+   "tests": [
+    [
+     "shouldResample([1, 1, 1, 1], 0.5)",
+     "[4,false]"
+    ],
+    [
+     "shouldResample([8, 1, 1, 0], 0.5)",
+     "[1.5,true]"
+    ],
+    [
+     "shouldResample([0.2, 0.2, 0.2, 0.2, 0.1, 0.1], 0.5)",
+     "[5.6,false]"
+    ],
+    [
+     "shouldResample([5, 0, 0, 0, 0], 0.3)",
+     "[1,true]"
+    ],
+    [
+     "shouldResample([3, 1], 0.9)",
+     "[1.6,true]"
+    ]
+   ]
   }
  ],
  "rob-planning": [
@@ -95717,6 +95961,1102 @@
     [
      "tick({ type: \"sequence\", children: [{ type: \"action\", result: \"SUCCESS\" }, { type: \"action\", result: \"FAILURE\" }, { type: \"action\", result: \"RUNNING\" }] }, {})",
      "\"FAILURE\""
+    ]
+   ]
+  },
+  {
+   "id": "rob-inflate-grid",
+   "lang": "js",
+   "title": {
+    "en": "Inflate the obstacles",
+    "es": "Infla los obstáculos"
+   },
+   "prompt": {
+    "en": "Write `inflate(rows, r)`. `rows` is a grid of strings with `\"#\"` for walls and `\".\"` for free cells. Return a new grid in which every free cell whose centre is at most `r` cells away (straight-line distance) from the centre of a wall becomes `\"+\"`. Walls stay `\"#\"`.",
+    "es": "Escribe `inflate(rows, r)`. `rows` es una cuadrícula de cadenas con `\"#\"` para paredes y `\".\"` para celdas libres. Devuelve una cuadrícula nueva en la que toda celda libre cuyo centro esté a `r` celdas o menos (distancia en línea recta) del centro de una pared se convierte en `\"+\"`. Las paredes siguen siendo `\"#\"`."
+   },
+   "starter": "function inflate(rows, r) {\n  // Looks only at the four direct neighbours, whatever r is.\n  const wall = (x, y) => rows[y] !== undefined && rows[y][x] === \"#\";\n  return rows.map((row, y) => [...row].map((c, x) => (c === \"#\" ? \"#\" : wall(x - 1, y) || wall(x + 1, y) || wall(x, y - 1) || wall(x, y + 1) ? \"+\" : \".\")).join(\"\"));\n}\n",
+   "solution": "function inflate(rows, r) {\n  const walls = [];\n  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === \"#\") walls.push([x, y]); }));\n  return rows.map((row, y) => [...row].map((c, x) => {\n    if (c === \"#\") return \"#\";\n    return walls.some(([a, b]) => (a - x) ** 2 + (b - y) ** 2 <= r * r) ? \"+\" : \".\";\n  }).join(\"\"));\n}\n",
+   "hint": {
+    "en": "Collect all walls first. Compare squared distances, then no square root is needed.",
+    "es": "Reúne primero todas las paredes. Compara distancias al cuadrado y no necesitas raíces."
+   },
+   "tests": [
+    [
+     "inflate([\".....\", \"..#..\", \".....\"], 1)",
+     "[\"..+..\",\".+#+.\",\"..+..\"]"
+    ],
+    [
+     "inflate([\".....\", \"..#..\", \".....\"], 1.5)",
+     "[\".+++.\",\".+#+.\",\".+++.\"]"
+    ],
+    [
+     "inflate([\".....\", \"..#..\", \".....\"], 2)",
+     "[\".+++.\",\"++#++\",\".+++.\"]"
+    ],
+    [
+     "inflate([\"#....#\", \"......\"], 2)",
+     "[\"#++++#\",\"++..++\"]"
+    ],
+    [
+     "inflate([\"...\", \"...\"], 3)",
+     "[\"...\",\"...\"]"
+    ],
+    [
+     "inflate([\"#..\"], 0.5)",
+     "[\"#..\"]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-lookahead-point",
+   "lang": "js",
+   "title": {
+    "en": "Find the lookahead point",
+    "es": "Encuentra el punto de mira"
+   },
+   "prompt": {
+    "en": "Write `lookahead(path, s, Ld)`. `path` is a list of corner points `[x, y]`; the robot has already travelled `s` metres along it. Return the point that lies `Ld` metres farther along the path (measured along the path, not straight), each coordinate rounded to 3 decimals. If the path ends earlier, return its last point.",
+    "es": "Escribe `lookahead(path, s, Ld)`. `path` es una lista de esquinas `[x, y]`; el robot ya recorrió `s` metros sobre ella. Devuelve el punto que está `Ld` metros más adelante (medidos sobre el camino, no en línea recta), con cada coordenada redondeada a 3 decimales. Si el camino termina antes, devuelve su último punto."
+   },
+   "starter": "function lookahead(path, s, Ld) {\n  return path[1];   // simply the next corner\n}\n",
+   "solution": "function lookahead(path, s, Ld) {\n  let left = s + Ld;\n  for (let i = 1; i < path.length; i++) {\n    const dx = path[i][0] - path[i - 1][0], dy = path[i][1] - path[i - 1][1];\n    const L = Math.sqrt(dx * dx + dy * dy);\n    if (left <= L) return [path[i - 1][0] + dx * left / L, path[i - 1][1] + dy * left / L].map((v) => Math.round(v * 1000) / 1000 + 0);\n    left -= L;\n  }\n  return path[path.length - 1];\n}\n",
+   "hint": {
+    "en": "Subtract the length of each segment from what is left until the rest fits into one segment.",
+    "es": "Resta la longitud de cada tramo a lo que falta hasta que el resto quepa en un tramo."
+   },
+   "tests": [
+    [
+     "lookahead([[0, 0], [4, 0], [4, 3]], 1, 1)",
+     "[2,0]"
+    ],
+    [
+     "lookahead([[0, 0], [4, 0], [4, 3]], 3.5, 1)",
+     "[4,0.5]"
+    ],
+    [
+     "lookahead([[0, 0], [4, 0], [4, 3]], 6.8, 1)",
+     "[4,3]"
+    ],
+    [
+     "lookahead([[0, 0], [3, 4], [3, 9]], 0, 2.5)",
+     "[1.5,2]"
+    ],
+    [
+     "lookahead([[0, 0], [1, 0], [1, 1], [0, 1]], 0.5, 2)",
+     "[0.5,1]"
+    ]
+   ]
+  }
+ ],
+ "rob-manipulation": [
+  {
+   "id": "rob-rotate-3d",
+   "lang": "js",
+   "title": {
+    "en": "Turn a point about an axis",
+    "es": "Gira un punto alrededor de un eje"
+   },
+   "prompt": {
+    "en": "Write `rotate(axis, degrees, p)`. `axis` is `\"x\"`, `\"y\"` or `\"z\"` and `p = [x, y, z]`. Return the point after a right-handed turn about that axis, each value rounded to 3 decimals. A turn of +90 about z takes x to y, about x takes y to z, and about y takes z to x.",
+    "es": "Escribe `rotate(axis, degrees, p)`. `axis` es `\"x\"`, `\"y\"` o `\"z\"` y `p = [x, y, z]`. Devuelve el punto tras un giro de mano derecha alrededor de ese eje, con cada valor redondeado a 3 decimales. Un giro de +90 sobre z lleva x a y, sobre x lleva y a z, y sobre y lleva z a x."
+   },
+   "starter": "function rotate(axis, degrees, p) {\n  const a = degrees * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);\n  const [x, y, z] = p;\n  return [c * x - s * y, s * x + c * y, z];   // only right for the z axis, not rounded\n}\n",
+   "solution": "function rotate(axis, degrees, p) {\n  const a = degrees * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);\n  const [x, y, z] = p;\n  let q = [c * x - s * y, s * x + c * y, z];\n  if (axis === \"x\") q = [x, c * y - s * z, s * y + c * z];\n  if (axis === \"y\") q = [c * x + s * z, y, -s * x + c * z];\n  return q.map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "The y axis has its minus sign in the other place, because the order is z then x.",
+    "es": "El eje y lleva el signo menos en el otro lugar, porque el orden es z y luego x."
+   },
+   "tests": [
+    [
+     "rotate(\"z\", 90, [1, 0, 0])",
+     "[0,1,0]"
+    ],
+    [
+     "rotate(\"x\", 90, [0, 1, 0])",
+     "[0,0,1]"
+    ],
+    [
+     "rotate(\"y\", 90, [0, 0, 1])",
+     "[1,0,0]"
+    ],
+    [
+     "rotate(\"y\", 30, [1, 2, 3])",
+     "[2.366,2,2.098]"
+    ],
+    [
+     "rotate(\"x\", -45, [1, 2, 3])",
+     "[1,3.536,0.707]"
+    ],
+    [
+     "rotate(\"z\", 180, [0.5, -0.25, 1])",
+     "[-0.5,0.25,1]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-orientation-error",
+   "lang": "js",
+   "title": {
+    "en": "Angle between two orientations",
+    "es": "Ángulo entre dos orientaciones"
+   },
+   "prompt": {
+    "en": "Write `angleBetween(A, B)` for two 3 x 3 rotation matrices. The turn from A to B is `A^T B`, its angle is `acos((trace - 1) / 2)`. Return the angle in degrees rounded to 1 decimal. Clamp the argument of `acos` to -1..1. (The trace of `A^T B` is simply the sum of all products `A[i][j] * B[i][j]`.)",
+    "es": "Escribe `angleBetween(A, B)` para dos matrices de rotación de 3 x 3. El giro de A a B es `A^T B` y su ángulo es `acos((traza - 1) / 2)`. Devuelve el ángulo en grados redondeado a 1 decimal. Limita el argumento de `acos` a -1..1. (La traza de `A^T B` es simplemente la suma de todos los productos `A[i][j] * B[i][j]`.)"
+   },
+   "starter": "function angleBetween(A, B) {\n  const trace = A[0][0] + B[1][1] + B[2][2];\n  return Math.acos((trace - 1) / 2);\n}\n",
+   "solution": "function angleBetween(A, B) {\n  let trace = 0;\n  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) trace += A[i][j] * B[i][j];\n  const c = Math.max(-1, Math.min(1, (trace - 1) / 2));\n  return +(Math.acos(c) * 180 / Math.PI).toFixed(1);\n}\n",
+   "hint": {
+    "en": "Two nested loops for the trace, then clamp, then acos, then degrees.",
+    "es": "Dos ciclos anidados para la traza, luego limita, luego acos y luego grados."
+   },
+   "tests": [
+    [
+     "angleBetween([[1,0,0],[0,1,0],[0,0,1]], [[1,0,0],[0,1,0],[0,0,1]])",
+     "0"
+    ],
+    [
+     "angleBetween([[1,0,0],[0,1,0],[0,0,1]], [[0,-1,0],[1,0,0],[0,0,1]])",
+     "90"
+    ],
+    [
+     "angleBetween([[0,-1,0],[1,0,0],[0,0,1]], [[1,0,0],[0,0,-1],[0,1,0]])",
+     "120"
+    ],
+    [
+     "angleBetween([[1,0,0],[0,1,0],[0,0,1]], [[-1,0,0],[0,-1,0],[0,0,1]])",
+     "180"
+    ],
+    [
+     "angleBetween([[0.8,-0.6,0],[0.6,0.8,0],[0,0,1]], [[1,0,0],[0,1,0],[0,0,1]])",
+     "36.9"
+    ],
+    [
+     "angleBetween([[1,0,0],[0,1,0],[0,0,1]], [[1.0000001,0,0],[0,1,0],[0,0,1]])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "rob-dh-chain",
+   "lang": "js",
+   "title": {
+    "en": "The tool position from a DH table",
+    "es": "La posición de la herramienta desde una tabla DH"
+   },
+   "prompt": {
+    "en": "Write `toolPosition(rows, angles)`. Each row is `[a, alpha, d]` (alpha in degrees) and `angles` holds the joint angles in degrees. One joint has the matrix `[[c, -s*ca, s*sa, a*c], [s, c*ca, -c*sa, a*s], [0, sa, ca, d], [0, 0, 0, 1]]` with `c, s` of the joint angle and `ca, sa` of alpha. Multiply them from the first to the last and return the position `[x, y, z]` rounded to 3 decimals.",
+    "es": "Escribe `toolPosition(rows, angles)`. Cada fila es `[a, alpha, d]` (alpha en grados) y `angles` contiene los ángulos de las articulaciones en grados. Una articulación tiene la matriz `[[c, -s*ca, s*sa, a*c], [s, c*ca, -c*sa, a*s], [0, sa, ca, d], [0, 0, 0, 1]]` con `c, s` del ángulo y `ca, sa` de alpha. Multiplícalas de la primera a la última y devuelve la posición `[x, y, z]` redondeada a 3 decimales."
+   },
+   "starter": "function toolPosition(rows, angles) {\n  let x = 0, y = 0, z = 0;\n  rows.forEach(([a, alpha, d], i) => {\n    const t = angles[i] * Math.PI / 180;\n    x += a * Math.cos(t); y += a * Math.sin(t); z += d;   // forgets the earlier turns\n  });\n  return [x, y, z].map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "solution": "function toolPosition(rows, angles) {\n  const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));\n  const rad = Math.PI / 180;\n  let T = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];\n  rows.forEach(([a, alpha, d], i) => {\n    const c = Math.cos(angles[i] * rad), s = Math.sin(angles[i] * rad);\n    const ca = Math.cos(alpha * rad), sa = Math.sin(alpha * rad);\n    T = mul(T, [[c, -s * ca, s * sa, a * c], [s, c * ca, -c * sa, a * s], [0, sa, ca, d], [0, 0, 0, 1]]);\n  });\n  return [T[0][3], T[1][3], T[2][3]].map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Start with the 4 x 4 identity and write a small `mul(A, B)`. New joints are multiplied on the right.",
+    "es": "Empieza con la identidad de 4 x 4 y escribe un pequeño `mul(A, B)`. Las nuevas articulaciones se multiplican por la derecha."
+   },
+   "tests": [
+    [
+     "toolPosition([[1, 0, 0], [0.8, 0, 0]], [90, -90])",
+     "[0.8,1,0]"
+    ],
+    [
+     "toolPosition([[0, 90, 0.4], [0.5, 0, 0]], [0, 90])",
+     "[0,0,0.9]"
+    ],
+    [
+     "toolPosition([[0, 90, 0.4], [0.5, 0, 0]], [90, 0])",
+     "[0,0.5,0.4]"
+    ],
+    [
+     "toolPosition([[0, 90, 0.4], [0.45, 0, 0], [0.05, 90, 0], [0, -90, 0.45], [0, 90, 0], [0, 0, 0.1]], [0, 70, 50, 0, -60, 0])",
+     "[0.605,0,1.041]"
+    ],
+    [
+     "toolPosition([[0.3, 0, 0], [0.3, 0, 0], [0.2, 0, 0.1]], [10, 20, 30])",
+     "[0.655,0.375,0.1]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-joint-rates",
+   "lang": "js",
+   "title": {
+    "en": "Joint speeds, or a warning",
+    "es": "Velocidades de articulación, o un aviso"
+   },
+   "prompt": {
+    "en": "Write `jointRates(l1, l2, t1, t2, vx, vy)` for a planar two-link arm (radians). The Jacobian is `[[-l1 sin t1 - l2 sin(t1+t2), -l2 sin(t1+t2)], [l1 cos t1 + l2 cos(t1+t2), l2 cos(t1+t2)]]`. Return the joint speeds `[w1, w2]` that move the tip with `(vx, vy)`, rounded to 3 decimals, or `\"singular\"` if the absolute determinant is below 0.01.",
+    "es": "Escribe `jointRates(l1, l2, t1, t2, vx, vy)` para un brazo plano de dos eslabones (radianes). El jacobiano es `[[-l1 sin t1 - l2 sin(t1+t2), -l2 sin(t1+t2)], [l1 cos t1 + l2 cos(t1+t2), l2 cos(t1+t2)]]`. Devuelve las velocidades `[w1, w2]` que mueven la punta con `(vx, vy)`, redondeadas a 3 decimales, o `\"singular\"` si el valor absoluto del determinante es menor que 0.01."
+   },
+   "starter": "function jointRates(l1, l2, t1, t2, vx, vy) {\n  // TODO: Jacobian, determinant, 2 x 2 inverse\n  return [vx / l1, vy / l2];\n}\n",
+   "solution": "function jointRates(l1, l2, t1, t2, vx, vy) {\n  const s12 = Math.sin(t1 + t2), c12 = Math.cos(t1 + t2);\n  const a = -l1 * Math.sin(t1) - l2 * s12, b = -l2 * s12;\n  const c = l1 * Math.cos(t1) + l2 * c12, d = l2 * c12;\n  const det = a * d - b * c;\n  if (Math.abs(det) < 0.01) return \"singular\";\n  return [(d * vx - b * vy) / det, (a * vy - c * vx) / det].map((v) => Math.round(v * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "The inverse of `[[a, b], [c, d]]` is `[[d, -b], [-c, a]] / det`. The determinant equals `l1 * l2 * sin(t2)`.",
+    "es": "La inversa de `[[a, b], [c, d]]` es `[[d, -b], [-c, a]] / det`. El determinante es igual a `l1 * l2 * sin(t2)`."
+   },
+   "tests": [
+    [
+     "jointRates(1, 0.8, 0.5, 1.2, 0.1, 0)",
+     "[-0.014,-0.104]"
+    ],
+    [
+     "jointRates(1, 0.8, 0.5, 0.1, 0.1, 0)",
+     "[0.827,-1.926]"
+    ],
+    [
+     "jointRates(1, 0.8, 0.5, 0, 0.1, 0)",
+     "\"singular\""
+    ],
+    [
+     "jointRates(1, 1, 0, 1.5707963, 0, 0.2)",
+     "[0.2,-0.2]"
+    ],
+    [
+     "jointRates(0.4, 0.4, -0.6, 1.9, 0.25, 0)",
+     "[0.177,-0.722]"
+    ],
+    [
+     "jointRates(1, 0.8, 0.3, 3.14159, 0, 0.1)",
+     "\"singular\""
+    ]
+   ]
+  },
+  {
+   "id": "rob-antipodal-grasp",
+   "lang": "js",
+   "title": {
+    "en": "Will the grasp hold?",
+    "es": "¿Aguantará el agarre?"
+   },
+   "prompt": {
+    "en": "Write `holds(p1, n1, p2, n2, mu)`. Two fingers touch an object at `p1` and `p2` (`[x, y]`), with unit normals `n1` and `n2` pointing INTO the object. The grasp holds if the line from `p1` to `p2` makes an angle smaller than `atan(mu)` with `n1`, and the line from `p2` to `p1` an angle smaller than `atan(mu)` with `n2`. Return `true` or `false`.",
+    "es": "Escribe `holds(p1, n1, p2, n2, mu)`. Dos dedos tocan un objeto en `p1` y `p2` (`[x, y]`), con normales unitarias `n1` y `n2` que apuntan HACIA ADENTRO del objeto. El agarre aguanta si la recta de `p1` a `p2` forma con `n1` un ángulo menor que `atan(mu)`, y la recta de `p2` a `p1` forma con `n2` un ángulo menor que `atan(mu)`. Devuelve `true` o `false`."
+   },
+   "starter": "function holds(p1, n1, p2, n2, mu) {\n  // Checks only that the normals face each other: not enough.\n  return n1[0] * n2[0] + n1[1] * n2[1] < 0;\n}\n",
+   "solution": "function holds(p1, n1, p2, n2, mu) {\n  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.sqrt(dx * dx + dy * dy);\n  const c1 = (dx * n1[0] + dy * n1[1]) / L, c2 = -(dx * n2[0] + dy * n2[1]) / L;\n  const limit = Math.cos(Math.atan(mu));\n  return c1 > limit && c2 > limit;\n}\n",
+   "hint": {
+    "en": "Compare cosines: an angle is smaller than the limit when its cosine is larger. The second line runs the other way, so its sign flips.",
+    "es": "Compara cosenos: un ángulo es menor que el límite cuando su coseno es mayor. La segunda recta va al revés, así que cambia de signo."
+   },
+   "tests": [
+    [
+     "holds([0, 0], [1, 0], [4, 0], [-1, 0], 0.3)",
+     "true"
+    ],
+    [
+     "holds([0, 0], [1, 0], [4, 2], [-1, 0], 0.3)",
+     "false"
+    ],
+    [
+     "holds([0, 0], [1, 0], [4, 2], [-1, 0], 0.6)",
+     "true"
+    ],
+    [
+     "holds([0, 0], [1, 0], [4, 0], [-0.8, 0.6], 0.5)",
+     "false"
+    ],
+    [
+     "holds([0, 0], [1, 0], [4, 0], [-0.8, 0.6], 0.8)",
+     "true"
+    ],
+    [
+     "holds([0, 0], [-1, 0], [4, 0], [1, 0], 0.5)",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "rob-contact-force",
+   "lang": "js",
+   "title": {
+    "en": "Two springs in a row",
+    "es": "Dos resortes en serie"
+   },
+   "prompt": {
+    "en": "An impedance controller with stiffness `kr` aims `depth` metres inside a wall of stiffness `kw` and adds a constant push `f0` (N). At rest the tip sits `s` metres inside the wall, where `kr * (depth - s) + f0 = kw * s`. Write `restForce(kr, kw, depth, f0)` returning the contact force `kw * s`, rounded to 2 decimals. If the result is negative (the arm does not reach the wall), return 0.",
+    "es": "Un controlador de impedancia con rigidez `kr` apunta `depth` metros dentro de una pared de rigidez `kw` y suma un empuje constante `f0` (N). En reposo la punta queda `s` metros dentro de la pared, donde `kr * (depth - s) + f0 = kw * s`. Escribe `restForce(kr, kw, depth, f0)` que devuelva la fuerza de contacto `kw * s`, redondeada a 2 decimales. Si el resultado es negativo (el brazo no llega a la pared), devuelve 0."
+   },
+   "starter": "function restForce(kr, kw, depth, f0) {\n  return kr * depth + f0;   // as if the wall did not give way\n}\n",
+   "solution": "function restForce(kr, kw, depth, f0) {\n  const s = (kr * depth + f0) / (kr + kw);\n  return Math.max(0, Math.round(kw * s * 100) / 100);\n}\n",
+   "hint": {
+    "en": "Solve the balance for s first: collect the two terms with s on one side.",
+    "es": "Primero despeja s del equilibrio: junta los dos términos con s en un lado."
+   },
+   "tests": [
+    [
+     "restForce(8000, 20000, 0.01, 0)",
+     "57.14"
+    ],
+    [
+     "restForce(300, 20000, 0.01, 0)",
+     "2.96"
+    ],
+    [
+     "restForce(300, 20000, 0.01, 7)",
+     "9.85"
+    ],
+    [
+     "restForce(300, 20000, -0.05, 7)",
+     "0"
+    ],
+    [
+     "restForce(8000, 2000, 0.01, 0)",
+     "16"
+    ],
+    [
+     "restForce(0, 5000, 0.02, 12)",
+     "12"
+    ]
+   ]
+  }
+ ],
+ "rob-motion-planning": [
+  {
+   "id": "rob-torus-distance",
+   "lang": "js",
+   "title": {
+    "en": "Distance on a torus",
+    "es": "Distancia en un toro"
+   },
+   "prompt": {
+    "en": "Joint angles wrap around, so from 170 to -170 degrees is only 20. Write `jointDistance(p, q)` for two lists of angles in degrees: take the shortest signed difference per joint and return `[distance, moves]`, where `moves` lists the signed differences (in the range -180 to 180, with exactly half a turn given as 180) and `distance` is the square root of the sum of their squares, rounded to 2 decimals.",
+    "es": "Los ángulos dan la vuelta, así que de 170 a -170 grados hay solo 20. Escribe `jointDistance(p, q)` para dos listas de ángulos en grados: toma la diferencia con signo más corta de cada articulación y devuelve `[distance, moves]`, donde `moves` lista las diferencias con signo (entre -180 y 180, y media vuelta exacta como 180) y `distance` es la raíz de la suma de sus cuadrados, redondeada a 2 decimales."
+   },
+   "starter": "function jointDistance(p, q) {\n  const moves = p.map((a, i) => q[i] - a);   // ignores the wrap-around\n  return [+Math.sqrt(moves.reduce((s, m) => s + m * m, 0)).toFixed(2), moves];\n}\n",
+   "solution": "function jointDistance(p, q) {\n  const moves = p.map((a, i) => {\n    const d = (((q[i] - a) % 360) + 360) % 360;   // 0..360\n    return d > 180 ? d - 360 : d;\n  });\n  return [+Math.sqrt(moves.reduce((s, m) => s + m * m, 0)).toFixed(2), moves];\n}\n",
+   "hint": {
+    "en": "Bring the difference into 0..360 first. If it is above 180, going the other way round is shorter.",
+    "es": "Lleva primero la diferencia a 0..360. Si pasa de 180, es más corto ir por el otro lado."
+   },
+   "tests": [
+    [
+     "jointDistance([170], [-170])",
+     "[20,[20]]"
+    ],
+    [
+     "jointDistance([10, 80], [40, 40])",
+     "[50,[30,-40]]"
+    ],
+    [
+     "jointDistance([-170, 0], [170, 90])",
+     "[92.2,[-20,90]]"
+    ],
+    [
+     "jointDistance([0], [180])",
+     "[180,[180]]"
+    ],
+    [
+     "jointDistance([0], [540])",
+     "[180,[180]]"
+    ],
+    [
+     "jointDistance([5, 5, 5], [5, 5, 5])",
+     "[0,[0,0,0]]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-safe-advance",
+   "lang": "js",
+   "title": {
+    "en": "Safe steps along a line",
+    "es": "Pasos seguros sobre una recta"
+   },
+   "prompt": {
+    "en": "Write `safeSteps(a, b, discs, r)`. A round robot of radius `r` moves straight from `a` to `b` among `discs` `[x, y, radius]`. Start at `a`. At each point compute the clearance: the smallest `distance to the centre - disc radius - r`. If it is `<= 0.001`, return `\"hit\"`. If the point is `b`, return the number of points looked at. Otherwise move on by the clearance (but not beyond `b`).",
+    "es": "Escribe `safeSteps(a, b, discs, r)`. Un robot redondo de radio `r` se mueve en línea recta de `a` a `b` entre `discs` `[x, y, radio]`. Empieza en `a`. En cada punto calcula la distancia libre: la menor `distancia al centro - radio del disco - r`. Si es `<= 0.001`, devuelve `\"hit\"`. Si el punto es `b`, devuelve cuántos puntos se revisaron. Si no, avanza esa distancia libre (sin pasar de `b`)."
+   },
+   "starter": "function safeSteps(a, b, discs, r) {\n  const L = Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2);\n  let looks = 0;\n  for (let s = 0; s <= L; s += 0.5) looks++;   // fixed steps, and nobody looks at the discs\n  return looks;\n}\n",
+   "solution": "function safeSteps(a, b, discs, r) {\n  const L = Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2);\n  let s = 0, looks = 0;\n  while (true) {\n    const x = a[0] + (b[0] - a[0]) * s / L, y = a[1] + (b[1] - a[1]) * s / L;\n    const c = Math.min(...discs.map((d) => Math.sqrt((x - d[0]) ** 2 + (y - d[1]) ** 2) - d[2] - r));\n    looks++;\n    if (c <= 0.001) return \"hit\";\n    if (s >= L) return looks;\n    s = Math.min(L, s + c);\n  }\n}\n",
+   "hint": {
+    "en": "Keep the travelled length s. The clearance is a promise: within that distance nothing can be hit.",
+    "es": "Guarda la longitud recorrida s. La distancia libre es una promesa: dentro de ella no se puede chocar con nada."
+   },
+   "tests": [
+    [
+     "safeSteps([0, 0], [10, 0], [[5, 3, 1]], 0.5)",
+     "6"
+    ],
+    [
+     "safeSteps([0, 0], [10, 0], [[5, 1, 1]], 0.5)",
+     "\"hit\""
+    ],
+    [
+     "safeSteps([0, 0], [10, 0], [[5, 1.6, 1]], 0.5)",
+     "19"
+    ],
+    [
+     "safeSteps([0, 0], [10, 0], [[50, 50, 1]], 0.5)",
+     "2"
+    ],
+    [
+     "safeSteps([0, 0], [6, 8], [[3, 0, 1], [8, 4, 1]], 0.2)",
+     "7"
+    ],
+    [
+     "safeSteps([0, 0], [10, 0], [[9, 0, 0.01]], 0.05)",
+     "\"hit\""
+    ]
+   ]
+  },
+  {
+   "id": "rob-rewire",
+   "lang": "js",
+   "title": {
+    "en": "The RRT* repair",
+    "es": "La reparación de RRT*"
+   },
+   "prompt": {
+    "en": "`cost[i]` is the length of the way from the start to node i, `dist[i]` the length of the free edge between node i and a new node. Write `insert(cost, dist)`. The new node takes the parent with the smallest `cost[i] + dist[i]` (first wins a tie). Then every other node whose cost would drop strictly by going through the new node is rewired. Return `{ parent, cost: newCost, rewired: [indices] }` with `newCost` rounded to 2 decimals.",
+    "es": "`cost[i]` es la longitud del camino del inicio al nodo i y `dist[i]` la longitud de la arista libre entre el nodo i y un nodo nuevo. Escribe `insert(cost, dist)`. El nodo nuevo toma el padre con el menor `cost[i] + dist[i]` (en un empate gana el primero). Después se reconecta cualquier otro nodo cuyo costo bajaría estrictamente pasando por el nodo nuevo. Devuelve `{ parent, cost: newCost, rewired: [índices] }` con `newCost` redondeado a 2 decimales."
+   },
+   "starter": "function insert(cost, dist) {\n  // Plain RRT: the nearest node becomes the parent and nothing else changes.\n  const parent = dist.indexOf(Math.min(...dist));\n  return { parent, cost: +(cost[parent] + dist[parent]).toFixed(2), rewired: [] };\n}\n",
+   "solution": "function insert(cost, dist) {\n  let parent = 0;\n  cost.forEach((c, i) => { if (c + dist[i] < cost[parent] + dist[parent]) parent = i; });\n  const mine = cost[parent] + dist[parent];\n  const rewired = cost.map((c, i) => i).filter((i) => i !== parent && mine + dist[i] < cost[i]);\n  return { parent, cost: +mine.toFixed(2), rewired };\n}\n",
+   "hint": {
+    "en": "Two passes over the same neighbours: first who is my best parent, then for whom am I a better parent.",
+    "es": "Dos pasadas sobre los mismos vecinos: primero quién es mi mejor padre y luego para quién soy un mejor padre."
+   },
+   "tests": [
+    [
+     "insert([1, 3, 6], [1, 0.5, 1.5])",
+     "{\"parent\":0,\"cost\":2,\"rewired\":[1,2]}"
+    ],
+    [
+     "insert([2, 2], [1, 1])",
+     "{\"parent\":0,\"cost\":3,\"rewired\":[]}"
+    ],
+    [
+     "insert([0, 5, 5], [2, 1, 4])",
+     "{\"parent\":0,\"cost\":2,\"rewired\":[1]}"
+    ],
+    [
+     "insert([4], [0.25])",
+     "{\"parent\":0,\"cost\":4.25,\"rewired\":[]}"
+    ],
+    [
+     "insert([1, 1.2, 9, 3], [2, 1, 1, 0.5])",
+     "{\"parent\":1,\"cost\":2.2,\"rewired\":[2,3]}"
+    ]
+   ]
+  },
+  {
+   "id": "rob-curve-speed",
+   "lang": "js",
+   "title": {
+    "en": "How fast through the curve?",
+    "es": "¿A qué velocidad en la curva?"
+   },
+   "prompt": {
+    "en": "Write `curveSpeed(a, b, c, vmax, lat)` for three points `[x, y]` on a path. The curvature at `b` is `4 * area / (|ab| * |bc| * |ca|)`, where `area` is the area of the triangle. Return the allowed speed `min(vmax, sqrt(lat / curvature))`, rounded to 2 decimals. Points on a straight line give `vmax`.",
+    "es": "Escribe `curveSpeed(a, b, c, vmax, lat)` para tres puntos `[x, y]` de un camino. La curvatura en `b` es `4 * area / (|ab| * |bc| * |ca|)`, donde `area` es el área del triángulo. Devuelve la velocidad permitida `min(vmax, sqrt(lat / curvatura))`, redondeada a 2 decimales. Los puntos alineados dan `vmax`."
+   },
+   "starter": "function curveSpeed(a, b, c, vmax, lat) {\n  return vmax;   // brave\n}\n",
+   "solution": "function curveSpeed(a, b, c, vmax, lat) {\n  const d = (p, q) => Math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2);\n  const area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;\n  if (area < 1e-12) return vmax;\n  const k = 4 * area / (d(a, b) * d(b, c) * d(c, a));\n  return +Math.min(vmax, Math.sqrt(lat / k)).toFixed(2);\n}\n",
+   "hint": {
+    "en": "The area is half the absolute cross product of `b - a` and `c - a`. Handle area 0 before dividing.",
+    "es": "El área es la mitad del valor absoluto del producto cruz de `b - a` y `c - a`. Atiende el área 0 antes de dividir."
+   },
+   "tests": [
+    [
+     "curveSpeed([0, 0], [1, 0], [2, 0], 1.5, 0.5)",
+     "1.5"
+    ],
+    [
+     "curveSpeed([1, 0], [0, 1], [-1, 0], 1.5, 0.5)",
+     "0.71"
+    ],
+    [
+     "curveSpeed([0.5, 0], [0, 0.5], [-0.5, 0], 1.5, 0.5)",
+     "0.5"
+    ],
+    [
+     "curveSpeed([10, 0], [0, 10], [-10, 0], 1.5, 0.5)",
+     "1.5"
+    ],
+    [
+     "curveSpeed([0, 0], [1, 0], [1, 1], 2, 1)",
+     "0.84"
+    ]
+   ]
+  },
+  {
+   "id": "rob-speed-sweeps",
+   "lang": "js",
+   "title": {
+    "en": "Two sweeps",
+    "es": "Dos barridos"
+   },
+   "prompt": {
+    "en": "Write `profile(limit, ds, acc)`. `limit[i]` is the highest allowed speed at point i, points are `ds` metres apart, and speed may change by at most `acc` (m/s^2) both up and down. The robot starts and ends at rest. Return the fastest speeds, each rounded to 2 decimals. Forward: `v[i] <= sqrt(v[i-1]^2 + 2 acc ds)`; backward the same from the end. Do not round before the end.",
+    "es": "Escribe `profile(limit, ds, acc)`. `limit[i]` es la velocidad máxima permitida en el punto i, los puntos están a `ds` metros y la velocidad puede cambiar como mucho `acc` (m/s^2) al subir y al bajar. El robot empieza y termina en reposo. Devuelve las velocidades más altas, cada una redondeada a 2 decimales. Hacia adelante: `v[i] <= sqrt(v[i-1]^2 + 2 acc ds)`; hacia atrás igual desde el final. No redondees antes de terminar."
+   },
+   "starter": "function profile(limit, ds, acc) {\n  const v = [...limit];\n  v[0] = 0;\n  for (let i = 1; i < v.length; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * acc * ds));\n  return v.map((x) => +x.toFixed(2));   // never brakes\n}\n",
+   "solution": "function profile(limit, ds, acc) {\n  const v = [...limit], n = v.length;\n  v[0] = 0; v[n - 1] = 0;\n  for (let i = 1; i < n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * acc * ds));\n  for (let i = n - 2; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * acc * ds));\n  return v.map((x) => +x.toFixed(2));\n}\n",
+   "hint": {
+    "en": "The backward loop is a mirror of the forward one: it looks at `v[i + 1]`.",
+    "es": "El ciclo hacia atrás es el espejo del primero: mira `v[i + 1]`."
+   },
+   "tests": [
+    [
+     "profile([1, 1, 1, 1, 1, 1], 0.5, 0.5)",
+     "[0,0.71,1,1,0.71,0]"
+    ],
+    [
+     "profile([2, 2, 0.4, 2, 2], 1, 0.5)",
+     "[0,1,0.4,1,0]"
+    ],
+    [
+     "profile([3, 3, 3], 1, 1)",
+     "[0,1.41,0]"
+    ],
+    [
+     "profile([1, 1, 1, 0.2, 1, 1, 1, 1], 0.25, 1)",
+     "[0,0.71,0.73,0.2,0.73,1,0.71,0]"
+    ],
+    [
+     "profile([5, 5], 1, 1)",
+     "[0,0]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-find-conflict",
+   "lang": "js",
+   "title": {
+    "en": "The first conflict",
+    "es": "El primer conflicto"
+   },
+   "prompt": {
+    "en": "Write `firstConflict(paths)`. `paths[r][t]` is the cell of robot r at time t; a robot that has arrived stays on its last cell. Going through the times from 1 upwards and through the pairs `i < j` in order, return the first conflict: `[t, i, j, \"same\"]` when both are in the same cell, or `[t, i, j, \"swap\"]` when they exchanged cells between t - 1 and t. Return `null` if there is none.",
+    "es": "Escribe `firstConflict(paths)`. `paths[r][t]` es la celda del robot r en el tiempo t; un robot que ya llegó se queda en su última celda. Recorriendo los tiempos desde 1 y las parejas `i < j` en orden, devuelve el primer conflicto: `[t, i, j, \"same\"]` cuando ambos están en la misma celda, o `[t, i, j, \"swap\"]` cuando intercambiaron celdas entre t - 1 y t. Devuelve `null` si no hay ninguno."
+   },
+   "starter": "function firstConflict(paths) {\n  for (let t = 1; t < paths[0].length; t++) {\n    if (paths[0][t] === paths[1][t]) return [t, 0, 1, \"same\"];   // two robots, no swaps, no waiting\n  }\n  return null;\n}\n",
+   "solution": "function firstConflict(paths) {\n  const at = (r, t) => paths[r][Math.min(t, paths[r].length - 1)];\n  const T = Math.max(...paths.map((p) => p.length));\n  for (let t = 1; t < T; t++) {\n    for (let i = 0; i < paths.length; i++) for (let j = i + 1; j < paths.length; j++) {\n      if (at(i, t) === at(j, t)) return [t, i, j, \"same\"];\n      if (at(i, t) === at(j, t - 1) && at(j, t) === at(i, t - 1)) return [t, i, j, \"swap\"];\n    }\n  }\n  return null;\n}\n",
+   "hint": {
+    "en": "Write a helper `at(r, t)` that stays on the last cell, and loop up to the longest path.",
+    "es": "Escribe una función `at(r, t)` que se quede en la última celda y recorre hasta el camino más largo."
+   },
+   "tests": [
+    [
+     "firstConflict([[\"a\", \"b\", \"c\"], [\"c\", \"b\", \"a\"]])",
+     "[1,0,1,\"same\"]"
+    ],
+    [
+     "firstConflict([[\"a\", \"b\"], [\"b\", \"a\"]])",
+     "[1,0,1,\"swap\"]"
+    ],
+    [
+     "firstConflict([[\"a\", \"b\"], [\"d\", \"c\", \"b\"]])",
+     "[2,0,1,\"same\"]"
+    ],
+    [
+     "firstConflict([[\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"]])",
+     "null"
+    ],
+    [
+     "firstConflict([[\"a\", \"b\"], [\"x\", \"y\"], [\"z\", \"y\"]])",
+     "[1,1,2,\"same\"]"
+    ],
+    [
+     "firstConflict([[\"a\", \"a\", \"b\"], [\"c\", \"b\", \"d\"]])",
+     "null"
+    ]
+   ]
+  }
+ ],
+ "rob-localisation-mapping": [
+  {
+   "id": "rob-relative-pose",
+   "lang": "js",
+   "title": {
+    "en": "Where is B, seen from A?",
+    "es": "¿Dónde está B visto desde A?"
+   },
+   "prompt": {
+    "en": "Write `between(a, b)` for two poses `[x, y, heading]` in degrees given in the world. Return the pose of b in the frame of a: `[forward, left, turn]`, positions rounded to 3 decimals and the turn in the range -180 < turn <= 180 rounded to 1 decimal.",
+    "es": "Escribe `between(a, b)` para dos poses `[x, y, orientación]` en grados dadas en el mundo. Devuelve la pose de b en el marco de a: `[adelante, izquierda, giro]`, con posiciones redondeadas a 3 decimales y el giro en -180 < giro <= 180 redondeado a 1 decimal."
+   },
+   "starter": "function between(a, b) {\n  return [b[0] - a[0], b[1] - a[1], b[2] - a[2]];   // still in world axes, not wrapped\n}\n",
+   "solution": "function between(a, b) {\n  const h = a[2] * Math.PI / 180, dx = b[0] - a[0], dy = b[1] - a[1];\n  let t = (((b[2] - a[2]) % 360) + 360) % 360;\n  if (t > 180) t -= 360;\n  const r = (v) => Math.round(v * 1000) / 1000 + 0;\n  return [r(dx * Math.cos(h) + dy * Math.sin(h)), r(-dx * Math.sin(h) + dy * Math.cos(h)), +t.toFixed(1)];\n}\n",
+   "hint": {
+    "en": "Rotate the difference vector by minus the heading of a. Then wrap the angle difference.",
+    "es": "Gira el vector diferencia por menos la orientación de a. Luego normaliza la diferencia de ángulos."
+   },
+   "tests": [
+    [
+     "between([1, 2, 90], [1, 5, 90])",
+     "[3,0,0]"
+    ],
+    [
+     "between([1, 2, 90], [0, 2, 180])",
+     "[0,1,90]"
+    ],
+    [
+     "between([0, 0, 170], [1, 0, -170])",
+     "[-0.985,-0.174,20]"
+    ],
+    [
+     "between([2, 1, 30], [3, 3, 45])",
+     "[1.866,1.232,15]"
+    ],
+    [
+     "between([5, 5, -90], [5, 5, 90])",
+     "[0,0,180]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-beam-mixture",
+   "lang": "js",
+   "title": {
+    "en": "Score one laser beam",
+    "es": "Puntúa un haz láser"
+   },
+   "prompt": {
+    "en": "Write `beam(z, d, sigma, max)` with fixed weights: `0.8` times a Gaussian density with mean `d` and standard deviation `sigma`, plus `0.1 * (1 / d)` if `z < d` (something in the way), plus `0.1 * (1 / max)`. Return the natural logarithm of the sum, rounded to 3 decimals. The Gaussian density is `exp(-(z - d)^2 / (2 sigma^2)) / (sigma * sqrt(2 pi))`.",
+    "es": "Escribe `beam(z, d, sigma, max)` con pesos fijos: `0.8` por una densidad gaussiana de media `d` y desviación `sigma`, más `0.1 * (1 / d)` si `z < d` (algo se atravesó), más `0.1 * (1 / max)`. Devuelve el logaritmo natural de la suma, redondeado a 3 decimales. La densidad gaussiana es `exp(-(z - d)^2 / (2 sigma^2)) / (sigma * sqrt(2 pi))`."
+   },
+   "starter": "function beam(z, d, sigma, max) {\n  const g = Math.exp(-((z - d) ** 2) / (2 * sigma * sigma)) / (sigma * Math.sqrt(2 * Math.PI));\n  return +Math.log(g).toFixed(3);   // a person in the way ruins everything\n}\n",
+   "solution": "function beam(z, d, sigma, max) {\n  const g = Math.exp(-((z - d) ** 2) / (2 * sigma * sigma)) / (sigma * Math.sqrt(2 * Math.PI));\n  const p = 0.8 * g + (z < d ? 0.1 / d : 0) + 0.1 / max;\n  return +Math.log(p).toFixed(3);\n}\n",
+   "hint": {
+    "en": "Add the three parts first and take the logarithm once, at the end.",
+    "es": "Suma primero las tres partes y toma el logaritmo una sola vez, al final."
+   },
+   "tests": [
+    [
+     "beam(4, 4, 0.1, 8)",
+     "1.164"
+    ],
+    [
+     "beam(0.7, 4, 0.1, 8)",
+     "-3.283"
+    ],
+    [
+     "beam(6, 4, 0.1, 8)",
+     "-4.382"
+    ],
+    [
+     "beam(3.9, 4, 0.1, 8)",
+     "0.68"
+    ],
+    [
+     "beam(2, 2.5, 0.05, 10)",
+     "-2.996"
+    ]
+   ]
+  },
+  {
+   "id": "rob-bearing-update",
+   "lang": "js",
+   "title": {
+    "en": "Innovation and gate",
+    "es": "Innovación y filtro"
+   },
+   "prompt": {
+    "en": "A robot believes `pose = [x, y, h]` (radians) and measures a landmark at `[mx, my]` as `z = [range, bearing]`. Write `gate(pose, mark, z, sr, sb)`: predict range and bearing, form the innovation (measured minus predicted, the bearing wrapped into -pi..pi) and `d2 = (dr / sr)^2 + (db / sb)^2`. Return `[dr, db, accepted]` with both differences rounded to 3 decimals and `accepted` true when `d2 < 9.2`.",
+    "es": "Un robot cree estar en `pose = [x, y, h]` (radianes) y mide una marca en `[mx, my]` como `z = [distancia, ángulo]`. Escribe `gate(pose, mark, z, sr, sb)`: predice distancia y ángulo, forma la innovación (medido menos predicho, con el ángulo llevado a -pi..pi) y `d2 = (dr / sr)^2 + (db / sb)^2`. Devuelve `[dr, db, accepted]` con las dos diferencias redondeadas a 3 decimales y `accepted` verdadero cuando `d2 < 9.2`."
+   },
+   "starter": "function gate(pose, mark, z, sr, sb) {\n  const dx = mark[0] - pose[0], dy = mark[1] - pose[1];\n  const dr = z[0] - Math.sqrt(dx * dx + dy * dy);\n  const db = z[1] - (Math.atan2(dy, dx) - pose[2]);   // may be off by a full turn\n  return [+dr.toFixed(3), +db.toFixed(3), true];\n}\n",
+   "solution": "function gate(pose, mark, z, sr, sb) {\n  const dx = mark[0] - pose[0], dy = mark[1] - pose[1];\n  const dr = z[0] - Math.sqrt(dx * dx + dy * dy);\n  const raw = z[1] - (Math.atan2(dy, dx) - pose[2]);\n  const db = Math.atan2(Math.sin(raw), Math.cos(raw));\n  const d2 = (dr / sr) ** 2 + (db / sb) ** 2;\n  const r = (v) => Math.round(v * 1000) / 1000 + 0;\n  return [r(dr), r(db), d2 < 9.2];\n}\n",
+   "hint": {
+    "en": "`Math.atan2(Math.sin(a), Math.cos(a))` brings any angle into -pi..pi.",
+    "es": "`Math.atan2(Math.sin(a), Math.cos(a))` lleva cualquier ángulo a -pi..pi."
+   },
+   "tests": [
+    [
+     "gate([0, 0, 0], [3, 4], [5.1, 0.95], 0.1, 0.05)",
+     "[0.1,0.023,true]"
+    ],
+    [
+     "gate([0, 0, 3], [-3, -0.3], [3, 0.2], 0.1, 0.05)",
+     "[-0.015,-0.041,true]"
+    ],
+    [
+     "gate([0, 0, 0], [3, 4], [7, 0.927], 0.1, 0.05)",
+     "[2,0,false]"
+    ],
+    [
+     "gate([1, 1, -3], [-2, 1.5], [3.05, -0.3], 0.1, 0.05)",
+     "[0.009,0.007,true]"
+    ],
+    [
+     "gate([0, 0, 0], [2, 0], [2, 0.2], 0.1, 0.05)",
+     "[0,0.2,false]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-low-variance",
+   "lang": "js",
+   "title": {
+    "en": "Low-variance resampling",
+    "es": "Remuestreo de baja varianza"
+   },
+   "prompt": {
+    "en": "Write `resample(weights, n, u)`. The weights sum to 1. Place `n` evenly spaced pointers at `(u + k) / n` for k = 0..n-1 (with `0 <= u < 1`) and return, for each pointer, the index of the weight whose cumulative interval contains it: the first index with `cumulative sum > pointer`. Use one pass; if rounding leaves a pointer beyond the last sum, return the last index.",
+    "es": "Escribe `resample(weights, n, u)`. Los pesos suman 1. Coloca `n` marcadores a distancias iguales en `(u + k) / n` para k = 0..n-1 (con `0 <= u < 1`) y devuelve, para cada uno, el índice del peso cuyo intervalo acumulado lo contiene: el primer índice con `suma acumulada > marcador`. Hazlo en una pasada; si por redondeo un marcador queda después de la última suma, devuelve el último índice."
+   },
+   "starter": "function resample(weights, n, u) {\n  // Always takes the best particle: no diversity at all.\n  const best = weights.indexOf(Math.max(...weights));\n  return Array(n).fill(best);\n}\n",
+   "solution": "function resample(weights, n, u) {\n  const picks = [];\n  let i = 0, sum = weights[0];\n  for (let k = 0; k < n; k++) {\n    const pointer = (u + k) / n;\n    while (sum <= pointer && i < weights.length - 1) sum += weights[++i];\n    picks.push(i);\n  }\n  return picks;\n}\n",
+   "hint": {
+    "en": "The pointers only grow, so the index never has to go back.",
+    "es": "Los marcadores solo crecen, así que el índice nunca tiene que retroceder."
+   },
+   "tests": [
+    [
+     "resample([0.25, 0.25, 0.25, 0.25], 4, 0.5)",
+     "[0,1,2,3]"
+    ],
+    [
+     "resample([0.5, 0.125, 0.375], 8, 0.5)",
+     "[0,0,0,0,1,2,2,2]"
+    ],
+    [
+     "resample([0, 1, 0], 3, 0.1)",
+     "[1,1,1]"
+    ],
+    [
+     "resample([0.1, 0.2, 0.7], 5, 0.9)",
+     "[1,2,2,2,2]"
+    ],
+    [
+     "resample([0.5, 0.5], 1, 0.25)",
+     "[0]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-align-pairs",
+   "lang": "js",
+   "title": {
+    "en": "The best rigid motion",
+    "es": "El mejor movimiento rígido"
+   },
+   "prompt": {
+    "en": "This is the heart of ICP. Write `align(P, Q)` for two equally long lists of points, where `P[i]` belongs to `Q[i]`. Subtract the two centroids, compute `angle = atan2(sum(px * qy - py * qx), sum(px * qx + py * qy))` over the centred points, and the translation `t = centroid(Q) - R centroid(P)`. Return `[tx, ty, degrees]`, translations rounded to 3 decimals and the angle to 1.",
+    "es": "Este es el corazón de ICP. Escribe `align(P, Q)` para dos listas de puntos de igual longitud, donde `P[i]` corresponde a `Q[i]`. Resta los dos centroides, calcula `angle = atan2(sum(px * qy - py * qx), sum(px * qx + py * qy))` con los puntos centrados y la traslación `t = centroide(Q) - R centroide(P)`. Devuelve `[tx, ty, grados]`, con traslaciones redondeadas a 3 decimales y el ángulo a 1."
+   },
+   "starter": "function align(P, Q) {\n  const mid = (S, k) => S.reduce((s, p) => s + p[k], 0) / S.length;\n  return [mid(Q, 0) - mid(P, 0), mid(Q, 1) - mid(P, 1), 0];   // moves, but never turns\n}\n",
+   "solution": "function align(P, Q) {\n  const mid = (S, k) => S.reduce((s, p) => s + p[k], 0) / S.length;\n  const a = mid(P, 0), b = mid(P, 1), c = mid(Q, 0), d = mid(Q, 1);\n  let sin = 0, cos = 0;\n  P.forEach((p, i) => {\n    const px = p[0] - a, py = p[1] - b, qx = Q[i][0] - c, qy = Q[i][1] - d;\n    sin += px * qy - py * qx;\n    cos += px * qx + py * qy;\n  });\n  const h = Math.atan2(sin, cos), r = (v) => Math.round(v * 1000) / 1000 + 0;\n  return [r(c - (Math.cos(h) * a - Math.sin(h) * b)), r(d - (Math.sin(h) * a + Math.cos(h) * b)), +(h * 180 / Math.PI).toFixed(1)];\n}\n",
+   "hint": {
+    "en": "First the angle from the centred points, then the translation with that angle.",
+    "es": "Primero el ángulo con los puntos centrados y después la traslación con ese ángulo."
+   },
+   "tests": [
+    [
+     "align([[0, 0], [1, 0], [0, 1]], [[2, 3], [3, 3], [2, 4]])",
+     "[2,3,0]"
+    ],
+    [
+     "align([[0, 0], [1, 0], [0, 1]], [[0, 0], [0, 1], [-1, 0]])",
+     "[0,0,90]"
+    ],
+    [
+     "align([[1, 1], [3, 1], [3, 2]], [[1, 0], [1, 2], [0, 2]])",
+     "[2,-1,90]"
+    ],
+    [
+     "align([[0, 0], [2, 0]], [[1, 1], [2.7320508, 2]])",
+     "[1,1,30]"
+    ],
+    [
+     "align([[0, 0], [2, 0], [2, 1]], [[0.1, 0], [2, 0.1], [2, 1.1]])",
+     "[0.052,-0.002,3]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-loop-spread",
+   "lang": "js",
+   "title": {
+    "en": "Spread the error of a loop",
+    "es": "Reparte el error de un lazo"
+   },
+   "prompt": {
+    "en": "A tiny pose graph on a line. `steps` holds the measured moves of a robot, all equally reliable, and a loop closure says that the last position is `end` metres from the first. The closure counts `w` times as much as one step. Least squares adds the same correction `c` to every step: with `n` steps and gap `g = end - sum(steps)`, `c = w * g / (1 + w * n)`. Write `closeLoop(steps, end, w)` returning the corrected positions starting with 0, rounded to 3 decimals.",
+    "es": "Un grafo de poses diminuto sobre una recta. `steps` contiene los movimientos medidos de un robot, todos igual de confiables, y un cierre de lazo dice que la última posición está a `end` metros de la primera. El cierre pesa `w` veces lo que un paso. Los mínimos cuadrados suman la misma corrección `c` a cada paso: con `n` pasos y diferencia `g = end - sum(steps)`, `c = w * g / (1 + w * n)`. Escribe `closeLoop(steps, end, w)` que devuelva las posiciones corregidas empezando con 0, redondeadas a 3 decimales."
+   },
+   "starter": "function closeLoop(steps, end, w) {\n  const p = [0];\n  steps.forEach((s) => p.push(p[p.length - 1] + s));\n  p[p.length - 1] = end;            // tears the last edge apart\n  return p.map((x) => +x.toFixed(3));\n}\n",
+   "solution": "function closeLoop(steps, end, w) {\n  const g = end - steps.reduce((s, x) => s + x, 0);\n  const c = w * g / (1 + w * steps.length), p = [0];\n  steps.forEach((s) => p.push(p[p.length - 1] + s + c));\n  return p.map((x) => Math.round(x * 1000) / 1000 + 0);\n}\n",
+   "hint": {
+    "en": "Compute the gap once, then walk along the steps and add the correction each time.",
+    "es": "Calcula la diferencia una vez y luego recorre los pasos sumando la corrección cada vez."
+   },
+   "tests": [
+    [
+     "closeLoop([1.1, 1.1, -1, -1], 0, 1000000)",
+     "[0,1.05,2.1,1.05,0]"
+    ],
+    [
+     "closeLoop([1.1, 1.1, -1, -1], 0, 1)",
+     "[0,1.06,2.12,1.08,0.04]"
+    ],
+    [
+     "closeLoop([1, 1, 1], 3, 5)",
+     "[0,1,2,3]"
+    ],
+    [
+     "closeLoop([1, 1, 1], 2.4, 1)",
+     "[0,0.85,1.7,2.55]"
+    ],
+    [
+     "closeLoop([0.5], 0.7, 0)",
+     "[0,0.5]"
+    ]
+   ]
+  }
+ ],
+ "rob-systems": [
+  {
+   "id": "rob-scalar-lqr",
+   "lang": "js",
+   "title": {
+    "en": "LQR for one state",
+    "es": "LQR para un estado"
+   },
+   "prompt": {
+    "en": "For the system `x_next = a x + b u` with cost `q x^2 + r u^2`, write `lqr1(a, b, q, r)`. Start with `P = q` and repeat 1000 times: `K = a b P / (r + b^2 P)`, then `P = q + a^2 P - a b P K`. Return `[K, P, a - b K]` rounded to 4 decimals (the last value tells how fast the controlled system shrinks per step).",
+    "es": "Para el sistema `x_sig = a x + b u` con costo `q x^2 + r u^2`, escribe `lqr1(a, b, q, r)`. Empieza con `P = q` y repite 1000 veces: `K = a b P / (r + b^2 P)` y luego `P = q + a^2 P - a b P K`. Devuelve `[K, P, a - b K]` redondeado a 4 decimales (el último valor dice qué tan rápido se encoge el sistema controlado en cada paso)."
+   },
+   "starter": "function lqr1(a, b, q, r) {\n  const P = q;                                // no iteration: looks one step ahead only\n  const K = a * b * P / (r + b * b * P);\n  return [K, P, a - b * K].map((x) => +x.toFixed(4));\n}\n",
+   "solution": "function lqr1(a, b, q, r) {\n  let P = q, K = 0;\n  for (let i = 0; i < 1000; i++) {\n    K = a * b * P / (r + b * b * P);\n    P = q + a * a * P - a * b * P * K;\n  }\n  return [K, P, a - b * K].map((x) => Math.round(x * 10000) / 10000 + 0);\n}\n",
+   "hint": {
+    "en": "Compute K from the old P, then replace P. Both live outside the loop.",
+    "es": "Calcula K con la P anterior y luego reemplaza P. Las dos viven fuera del ciclo."
+   },
+   "tests": [
+    [
+     "lqr1(1, 1, 1, 1)",
+     "[0.618,1.618,0.382]"
+    ],
+    [
+     "lqr1(1.2, 1, 1, 1)",
+     "[0.7935,1.9522,0.4065]"
+    ],
+    [
+     "lqr1(1.2, 1, 1, 100)",
+     "[0.3844,47.1221,0.8156]"
+    ],
+    [
+     "lqr1(1, 0.1, 10, 0.1)",
+     "[6.1803,16.1803,0.382]"
+    ],
+    [
+     "lqr1(0.5, 1, 1, 1)",
+     "[0.2656,1.1328,0.2344]"
+    ],
+    [
+     "lqr1(1, 1, 5, 5)",
+     "[0.618,8.0902,0.382]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-tiny-mpc",
+   "lang": "js",
+   "title": {
+    "en": "The smallest MPC",
+    "es": "El MPC más pequeño"
+   },
+   "prompt": {
+    "en": "A cart has position x and speed v. One step with command `u` (one of -1, 0, 1) does `x = x + v; v = v + u` in this order. Write `mpc(x, v, goal, wall, n)`: try all sequences of `n` commands, skip those where `x > wall` after any step, and score the rest with the sum over the steps of `|x - goal| + |v|`. Return the FIRST command of the best sequence, or -1 if every sequence hits the wall. Try the commands in the order -1, 0, 1; the first best wins.",
+    "es": "Un carro tiene posición x y velocidad v. Un paso con la orden `u` (una de -1, 0, 1) hace `x = x + v; v = v + u` en ese orden. Escribe `mpc(x, v, goal, wall, n)`: prueba todas las secuencias de `n` órdenes, descarta aquellas donde `x > wall` tras algún paso y puntúa las demás con la suma en cada paso de `|x - goal| + |v|`. Devuelve la PRIMERA orden de la mejor secuencia, o -1 si toda secuencia choca con la pared. Prueba las órdenes en el orden -1, 0, 1; gana la primera mejor."
+   },
+   "starter": "function mpc(x, v, goal, wall, n) {\n  return x < goal ? 1 : -1;   // full speed ahead, whatever the wall says\n}\n",
+   "solution": "function mpc(x, v, goal, wall, n) {\n  // smallest cost of n more steps from (x, v)\n  const best = (x, v, n) => {\n    if (n === 0) return 0;\n    let low = Infinity;\n    for (const u of [-1, 0, 1]) {\n      const x1 = x + v, v1 = v + u;\n      if (x1 > wall) continue;\n      low = Math.min(low, Math.abs(x1 - goal) + Math.abs(v1) + best(x1, v1, n - 1));\n    }\n    return low;\n  };\n  let first = -1, low = Infinity;\n  for (const u of [-1, 0, 1]) {\n    const x1 = x + v, v1 = v + u;\n    if (x1 > wall) continue;\n    const c = Math.abs(x1 - goal) + Math.abs(v1) + best(x1, v1, n - 1);\n    if (c < low) { low = c; first = u; }\n  }\n  return first;\n}\n",
+   "hint": {
+    "en": "Write a recursive function that returns the lowest cost of the remaining steps, and let the outer loop remember the first command.",
+    "es": "Escribe una función recursiva que devuelva el menor costo de los pasos restantes y deja que el ciclo exterior recuerde la primera orden."
+   },
+   "tests": [
+    [
+     "mpc(0, 0, 10, 12, 5)",
+     "1"
+    ],
+    [
+     "mpc(4, 3, 10, 10, 2)",
+     "-1"
+    ],
+    [
+     "mpc(4, 3, 10, 10, 5)",
+     "-1"
+    ],
+    [
+     "mpc(8, 5, 10, 10, 4)",
+     "-1"
+    ],
+    [
+     "mpc(10, 0, 10, 10, 4)",
+     "0"
+    ],
+    [
+     "mpc(9, 1, 10, 10, 4)",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "rob-lyapunov-test",
+   "lang": "js",
+   "title": {
+    "en": "Hunt for a counterexample",
+    "es": "Busca un contraejemplo"
+   },
+   "prompt": {
+    "en": "Write `counterexamples(step, V, points)`. `step(p)` returns the next state of a controlled system, `V(p)` a candidate Lyapunov function, `points` a list of states (arrays). Return all points where V does NOT fall, that is `V(step(p)) >= V(p)`, but skip points with `V(p) === 0` (the goal itself). Also return a point if `V(p) < 0`, because V must be positive.",
+    "es": "Escribe `counterexamples(step, V, points)`. `step(p)` devuelve el siguiente estado de un sistema controlado, `V(p)` una candidata a función de Lyapunov y `points` una lista de estados (arreglos). Devuelve todos los puntos donde V NO baja, es decir `V(step(p)) >= V(p)`, pero salta los puntos con `V(p) === 0` (la meta misma). Devuelve también un punto si `V(p) < 0`, porque V debe ser positiva."
+   },
+   "starter": "function counterexamples(step, V, points) {\n  return points.filter((p) => V(p) < 0);   // checks only the easy half\n}\n",
+   "solution": "function counterexamples(step, V, points) {\n  return points.filter((p) => {\n    const now = V(p);\n    if (now === 0) return false;\n    return now < 0 || V(step(p)) >= now;\n  });\n}\n",
+   "hint": {
+    "en": "One `filter` with three cases: goal, negative, not falling.",
+    "es": "Un `filter` con tres casos: meta, negativo, no baja."
+   },
+   "tests": [
+    [
+     "counterexamples(([x]) => [0.5 * x], ([x]) => x * x, [[0], [1], [-3]])",
+     "[]"
+    ],
+    [
+     "counterexamples(([x]) => [x - x * x * x], ([x]) => x * x, [[0], [1], [1.5], [-2]])",
+     "[[1.5],[-2]]"
+    ],
+    [
+     "counterexamples(([x, v]) => [x + 0.1 * v, v - 0.1 * x], ([x, v]) => x * x + v * v, [[1, 0], [0, 1]])",
+     "[[1,0],[0,1]]"
+    ],
+    [
+     "counterexamples(([x, v]) => [x + 0.1 * v, v - 0.1 * (x + 2 * v)], ([x, v]) => x * x + v * v, [[1, 0], [0, 1], [1, 1], [0, 0]])",
+     "[[1,0]]"
+    ],
+    [
+     "counterexamples(([x]) => [0.5 * x], ([x]) => x, [[2], [-2]])",
+     "[[-2]]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-keep-last",
+   "lang": "js",
+   "title": {
+    "en": "How old is the result?",
+    "es": "¿Qué tan viejo es el resultado?"
+   },
+   "prompt": {
+    "en": "Frames arrive at times 0, `every`, 2 * `every`, ... (`count` frames). A node needs `work` ms per frame and a queue keeps at most `depth` waiting frames, dropping the OLDEST when full. When the node is free it takes the oldest waiting frame. Write `ages(every, count, work, depth)` returning for each processed frame its age (finish time minus arrival time). A frame that arrives at the moment the node becomes free is queued first, then the node takes a frame.",
+    "es": "Los cuadros llegan en los tiempos 0, `every`, 2 * `every`, ... (`count` cuadros). Un nodo necesita `work` ms por cuadro y una cola guarda como máximo `depth` cuadros en espera, y descarta el MÁS VIEJO cuando está llena. Cuando el nodo queda libre toma el cuadro más viejo en espera. Escribe `ages(every, count, work, depth)` que devuelva la edad de cada cuadro procesado (tiempo en que termina menos tiempo de llegada). Un cuadro que llega justo cuando el nodo queda libre entra primero a la cola y después el nodo toma un cuadro."
+   },
+   "starter": "function ages(every, count, work, depth) {\n  return Array(count).fill(work);   // as if nobody ever had to wait\n}\n",
+   "solution": "function ages(every, count, work, depth) {\n  const queue = [], out = [];\n  let free = 0;\n  for (let t = 0; t <= every * count + work * (depth + count); t++) {\n    if (t % every === 0 && t / every < count) {\n      queue.push(t);\n      if (queue.length > depth) queue.shift();\n    }\n    if (t >= free && queue.length) {\n      const stamp = queue.shift();\n      free = t + work;\n      out.push(free - stamp);\n    }\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Step through time in milliseconds: first the arrival, then the node.",
+    "es": "Recorre el tiempo en milisegundos: primero la llegada y luego el nodo."
+   },
+   "tests": [
+    [
+     "ages(100, 4, 30, 5)",
+     "[30,30,30,30]"
+    ],
+    [
+     "ages(33, 8, 50, 10)",
+     "[50,67,84,101,118,135,152,169]"
+    ],
+    [
+     "ages(33, 8, 50, 1)",
+     "[50,67,51,68,52,69]"
+    ],
+    [
+     "ages(10, 6, 25, 2)",
+     "[25,40,35,50]"
+    ],
+    [
+     "ages(20, 3, 20, 1)",
+     "[20,20,20]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-clean-trials",
+   "lang": "js",
+   "title": {
+    "en": "How many clean runs?",
+    "es": "¿Cuántas pruebas limpias?"
+   },
+   "prompt": {
+    "en": "If the true failure rate were `rate`, `n` runs without a failure would happen with probability `(1 - rate)^n`. Write `cleanRuns(rate, confidence)` returning the smallest n for which this probability is at most `1 - confidence`.",
+    "es": "Si la tasa real de fallos fuera `rate`, `n` pruebas sin fallo ocurrirían con probabilidad `(1 - rate)^n`. Escribe `cleanRuns(rate, confidence)` que devuelva el menor n para el que esa probabilidad es como mucho `1 - confidence`."
+   },
+   "starter": "function cleanRuns(rate, confidence) {\n  return Math.round(1 / rate);   // \"one in a hundred, so a hundred tests\"\n}\n",
+   "solution": "function cleanRuns(rate, confidence) {\n  return Math.ceil(Math.log(1 - confidence) / Math.log(1 - rate));\n}\n",
+   "hint": {
+    "en": "Take logarithms on both sides. Both are negative, so the inequality turns around.",
+    "es": "Toma logaritmos en ambos lados. Los dos son negativos, así que la desigualdad se invierte."
+   },
+   "tests": [
+    [
+     "cleanRuns(0.01, 0.95)",
+     "299"
+    ],
+    [
+     "cleanRuns(0.001, 0.95)",
+     "2995"
+    ],
+    [
+     "cleanRuns(0.05, 0.9)",
+     "45"
+    ],
+    [
+     "cleanRuns(0.3, 0.99)",
+     "13"
+    ],
+    [
+     "cleanRuns(0.0001, 0.95)",
+     "29956"
+    ]
+   ]
+  },
+  {
+   "id": "rob-safe-speed",
+   "lang": "js",
+   "title": {
+    "en": "The lowest limit wins",
+    "es": "Gana el límite más bajo"
+   },
+   "prompt": {
+    "en": "Several layers of a robot propose a speed limit, and safety adds one more: the robot must be able to stop within `gap` metres, although it reacts only after `reaction` seconds and brakes with `brake` m/s^2. That limit is the v with `v * reaction + v^2 / (2 * brake) = gap`, so `v = brake * (sqrt(reaction^2 + 2 * gap / brake) - reaction)`. Write `safeSpeed(limits, gap, reaction, brake)` returning the lowest of all limits, never below 0, rounded to 2 decimals. A gap of 0 or less means 0.",
+    "es": "Varias capas de un robot proponen un límite de velocidad y la seguridad agrega otro: el robot debe poder detenerse dentro de `gap` metros, aunque reacciona después de `reaction` segundos y frena con `brake` m/s^2. Ese límite es la v con `v * reaction + v^2 / (2 * brake) = gap`, así que `v = brake * (sqrt(reaction^2 + 2 * gap / brake) - reaction)`. Escribe `safeSpeed(limits, gap, reaction, brake)` que devuelva el menor de todos los límites, nunca menor que 0, redondeado a 2 decimales. Un hueco de 0 o menos significa 0."
+   },
+   "starter": "function safeSpeed(limits, gap, reaction, brake) {\n  const stop = Math.sqrt(2 * brake * gap);   // forgets the reaction time\n  return +Math.min(...limits, stop).toFixed(2);\n}\n",
+   "solution": "function safeSpeed(limits, gap, reaction, brake) {\n  if (gap <= 0) return 0;\n  const stop = brake * (Math.sqrt(reaction * reaction + 2 * gap / brake) - reaction);\n  return Math.max(0, +Math.min(...limits, stop).toFixed(2));\n}\n",
+   "hint": {
+    "en": "Handle the gap first, then take `Math.min` over the limits and the stopping speed.",
+    "es": "Atiende primero el hueco y luego toma `Math.min` de los límites y la velocidad de frenado."
+   },
+   "tests": [
+    [
+     "safeSpeed([1.2, 2], 3, 0.2, 1.5)",
+     "1.2"
+    ],
+    [
+     "safeSpeed([1.2, 2], 0.5, 0.2, 1.5)",
+     "0.96"
+    ],
+    [
+     "safeSpeed([1.2, 0.3], 0.5, 0.2, 1.5)",
+     "0.3"
+    ],
+    [
+     "safeSpeed([1.2], -0.1, 0.2, 1.5)",
+     "0"
+    ],
+    [
+     "safeSpeed([5], 1, 1, 2)",
+     "0.83"
+    ],
+    [
+     "safeSpeed([1, -0.2], 4, 0.1, 1)",
+     "0"
     ]
    ]
   }

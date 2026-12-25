@@ -550,6 +550,10 @@
   "rob-control",
   "rob-estimation",
   "rob-planning",
+  "rob-manipulation",
+  "rob-motion-planning",
+  "rob-localisation-mapping",
+  "rob-systems",
   "bio-sequences",
   "bio-alignment",
   "bio-genomes",
@@ -987,6 +991,10 @@
   "rob-control": "robotics",
   "rob-estimation": "robotics",
   "rob-planning": "robotics",
+  "rob-manipulation": "robotics",
+  "rob-motion-planning": "robotics",
+  "rob-localisation-mapping": "robotics",
+  "rob-systems": "robotics",
   "bio-sequences": "bioinformatics",
   "bio-alignment": "bioinformatics",
   "bio-genomes": "bioinformatics",
@@ -9339,6 +9347,74 @@
    "es": {
     "title": "Planificación y autonomía",
     "description": "Cómo decide un robot adónde ir y qué hacer, y cómo lo hace de forma segura: espacio de configuraciones para un robot circular inflando los obstáculos, A* con costos de terreno sobre una cuadrícula de ocupación, planificadores basados en muestreo (un mapa de rutas probabilístico y un RRT con muestreo de semilla fija, avance limitado y atajos), seguimiento de caminos con persecución pura y el compromiso de la distancia de anticipación, misiones como máquinas de estados y árboles de comportamiento que publican en tópicos al estilo de ROS 2, y robots entre personas: monitoreo de velocidad y separación, watchdogs, interacción humano-robot, ética y una mirada prudente al estado del arte, todo simulado en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "rob-manipulation",
+   "title": "Robot Arms in 3D",
+   "description": "From flat arms to a six-axis arm that really picks things up. Describe orientation in 3D without falling into gimbal lock, write a whole arm as one Denavit-Hartenberg table, use the geometric Jacobian to see where a wrist loses a direction, solve inverse kinematics for full poses with damping, limits and restarts, press on a wall without breaking it, and choose a grasp that friction can hold, all joined in a pick-and-place cycle that starts from a camera image.",
+   "difficulty": "advanced",
+   "topics": [
+    "3D Rotations and Homogeneous Transforms",
+    "Denavit-Hartenberg Chains",
+    "Jacobians and Singularities",
+    "Numerical Inverse Kinematics in 3D",
+    "Force Control and Grasping"
+   ],
+   "es": {
+    "title": "Brazos robóticos en 3D",
+    "description": "De los brazos planos a un brazo de seis ejes que de verdad levanta cosas. Describe la orientación en 3D sin caer en el bloqueo de cardán, escribe un brazo completo como una tabla de Denavit-Hartenberg, usa el jacobiano geométrico para ver dónde una muñeca pierde una dirección, resuelve la cinemática inversa de poses completas con amortiguamiento, límites y reinicios, presiona una pared sin romperla y elige un agarre que la fricción pueda sostener, todo unido en un ciclo de tomar y colocar que empieza con la imagen de una cámara."
+   }
+  },
+  {
+   "id": "rob-motion-planning",
+   "title": "Motion Planning in Depth",
+   "description": "From \"a path exists\" to a trajectory that several real robots can drive at the same time. Look at the shape of configuration space and check moves without missing thin obstacles, grow RRT, RRT-Connect and RRT* trees and compare them over many seeds, build roadmaps that find narrow doors, smooth a jagged path by optimisation and give it the fastest speeds its limits allow, assign tasks and coordinate robots with conflict-based search, all joined in two delivery robots sharing one hall.",
+   "difficulty": "advanced",
+   "topics": [
+    "Configuration Space Topology and Collision Checks",
+    "RRT, RRT-Connect and RRT*",
+    "Probabilistic Roadmaps and Narrow Passages",
+    "Trajectory Optimisation and Time Scaling",
+    "Task Assignment and Multi-Robot Coordination"
+   ],
+   "es": {
+    "title": "Planificación de movimiento a fondo",
+    "description": "De \"existe un camino\" a una trayectoria que varios robots reales pueden recorrer al mismo tiempo. Observa la forma del espacio de configuraciones y revisa movimientos sin saltarte obstáculos delgados, haz crecer árboles RRT, RRT-Connect y RRT* y compáralos con muchas semillas, construye mapas de rutas que encuentran puertas estrechas, suaviza un camino quebrado con optimización y dale las velocidades más altas que permiten sus límites, reparte tareas y coordina robots con búsqueda basada en conflictos, todo unido en dos robots repartidores que comparten un pasillo."
+   }
+  },
+  {
+   "id": "rob-localisation-mapping",
+   "title": "Localisation, Mapping and SLAM",
+   "description": "How a robot builds a map and finds itself on it at the same time. Write honest motion and beam models, localise with an extended Kalman filter and test whether it is as sure as it should be, make particle filters robust with better resampling and an adaptive number of particles, align laser scans with ICP and see when that must fail, and close loops in a pose graph without falling for a false match, all joined in a robot that maps a gallery from its own drifting data.",
+   "difficulty": "advanced",
+   "topics": [
+    "Motion and Sensor Models",
+    "EKF Localisation",
+    "Particle Filters in Depth",
+    "Scan Matching with ICP",
+    "Pose Graphs and Loop Closure"
+   ],
+   "es": {
+    "title": "Localización, mapeo y SLAM",
+    "description": "Cómo un robot construye un mapa y se ubica en él al mismo tiempo. Escribe modelos honestos de movimiento y de haces, localiza con un filtro de Kalman extendido y comprueba si está tan seguro como debería, haz robustos los filtros de partículas con mejor remuestreo y un número adaptable de partículas, alinea escaneos láser con ICP y observa cuándo tiene que fallar, y cierra lazos en un grafo de poses sin caer en una coincidencia falsa, todo unido en un robot que mapea una galería con sus propios datos con deriva."
+   }
+  },
+  {
+   "id": "rob-systems",
+   "title": "Control Theory and Real Robots",
+   "description": "What separates a demo from a robot that works every day. Balance a pole with state-space control and LQR, let model predictive control brake before a wall because it looks ahead, prove stability with Lyapunov functions, find out why nodes, queues and time stamps in a ROS 2 system matter as much as the algorithms, cross the gap from simulation to reality with varied training and a safety shield, and finish with a delivery robot that plans, localises, crosses a road, avoids people and has to pass an acceptance test.",
+   "difficulty": "advanced",
+   "topics": [
+    "State-Space Control and LQR",
+    "Model Predictive Control",
+    "Lyapunov Stability",
+    "Robot Software Architecture with ROS 2",
+    "Sim-to-Real, Learning and Safety"
+   ],
+   "es": {
+    "title": "Teoría de control y robots reales",
+    "description": "Lo que separa una demostración de un robot que trabaja todos los días. Equilibra un poste con control en espacio de estados y LQR, deja que el control predictivo frene antes de una pared porque mira hacia adelante, demuestra estabilidad con funciones de Lyapunov, descubre por qué los nodos, las colas y las marcas de tiempo de un sistema ROS 2 importan tanto como los algoritmos, cruza la brecha entre simulación y realidad con entrenamiento variado y un escudo de seguridad, y termina con un robot repartidor que planifica, se localiza, cruza una calle, evita a las personas y debe pasar una prueba de aceptación."
    }
   },
   {

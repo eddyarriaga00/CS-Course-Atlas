@@ -702,9 +702,9 @@ const ROUTE_PAGES = [
         route: '/robotics',
         filename: 'robotics.html',
         title: 'Robotics | CS Course Atlas',
-        description: 'Learn robotics with live simulations you can watch in the browser: degrees of freedom and configuration space, 2D rotation and homogeneous transforms, forward and inverse kinematics with the Jacobian, differential-drive odometry, open and closed-loop control, PID tuning, dynamics, cubic, quintic and trapezoidal trajectories, integral windup and sensor delay, sensor noise, Bayes filters, Kalman filters, particle filters and Monte Carlo localisation, occupancy grids and SLAM, configuration-space planning with A*, PRM and RRT, pure pursuit, behaviour trees, ROS 2 concepts, and robot safety and ethics.',
+        description: 'Learn robotics with live simulations you can watch in the browser: degrees of freedom and configuration space, 2D rotation and homogeneous transforms, forward and inverse kinematics with the Jacobian, differential-drive odometry, open and closed-loop control, PID tuning, dynamics, cubic, quintic and trapezoidal trajectories, integral windup and sensor delay, sensor noise, Bayes filters, Kalman filters, particle filters and Monte Carlo localisation, occupancy grids and SLAM, configuration-space planning with A*, PRM and RRT, pure pursuit, behaviour trees, ROS 2 concepts, and robot safety and ethics, then 3D rotations, Denavit-Hartenberg parameters, singularities, impedance control, grasping, RRT-Connect and RRT*, trajectory optimisation, multi-robot path finding, EKF localisation, ICP scan matching, pose-graph SLAM, LQR, model predictive control, Lyapunov stability, sim-to-real transfer and a delivery-robot capstone.',
         heading: 'Robotics',
-        lead: 'Make machines move, sense and decide: kinematics and feedback control, Kalman and particle filters, mapping, motion planning and behaviour, all simulated in live canvas pages.',
+        lead: 'Make machines move, sense and decide: kinematics and feedback control, Kalman and particle filters, mapping, motion planning and behaviour, then six-axis arms, SLAM, robot teams, modern control theory and a delivery-robot capstone, all simulated in live canvas pages.',
         moduleCategory: 'robotics'
     },
     {

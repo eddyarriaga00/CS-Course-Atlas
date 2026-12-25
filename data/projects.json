@@ -9644,6 +9644,275 @@
      }
     }
    ]
+  },
+  {
+   "id": "rob-night-librarian",
+   "track": "robotics",
+   "icon": "🤖",
+   "level": "advanced",
+   "minutes": 100,
+   "title": {
+    "en": "Build a robot: Folio, the night librarian",
+    "es": "Construye un robot: Folio, el bibliotecario nocturno"
+   },
+   "blurb": {
+    "en": "Program a small robot from its wheels up in six steps: dead reckoning, a collision check for a round body, route planning between the shelves, steering along the route, correcting its position with beacons, and a whole night shift in which it fetches books although its wheels pull to one side.",
+    "es": "Programa un robot pequeño desde las ruedas en seis pasos: navegación a estima, revisión de choques para un cuerpo redondo, planificación de rutas entre los estantes, seguimiento de la ruta, corrección de la posición con balizas y un turno de noche completo en el que trae libros aunque sus ruedas jalan hacia un lado."
+   },
+   "steps": [
+    {
+     "id": "drive",
+     "lang": "js",
+     "title": {
+      "en": "Roll",
+      "es": "Rodar"
+     },
+     "prompt": {
+      "en": "Folio returns books while the library sleeps. First it needs to know where its wheels take it. Write `drive(pose, v, w)`: the new pose `[x, y, heading]` after `DT` seconds with forward speed `v` (m/s) and turning speed `w` (rad/s). Use the heading in the middle of the step, `heading + w * DT / 2`, for the position, and `wrap` the new heading.",
+      "es": "Folio devuelve libros mientras la biblioteca duerme. Primero necesita saber a dónde lo llevan sus ruedas. Escribe `drive(pose, v, w)`: la nueva pose `[x, y, orientación]` tras `DT` segundos con velocidad de avance `v` (m/s) y de giro `w` (rad/s). Usa la orientación a la mitad del paso, `heading + w * DT / 2`, para la posición, y aplica `wrap` a la nueva orientación."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\nfunction drive(pose, v, w) {\n  return [pose[0] + v * DT, pose[1], pose[2]];   // only ever goes to the right\n}\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n",
+     "tests": [
+      [
+       "drive([1, 1, 0], 1, 0).map((x) => +x.toFixed(3))",
+       "[1.1,1,0]"
+      ],
+      [
+       "drive([1, 1, Math.PI / 2], 0.5, 0).map((x) => +x.toFixed(3))",
+       "[1,1.05,1.571]"
+      ],
+      [
+       "drive([2, 1, 0], 1, 2).map((x) => +x.toFixed(3))",
+       "[2.1,1.01,0.2]"
+      ],
+      [
+       "drive([0, 0, 3.1], 0, 1).map((x) => +x.toFixed(3))",
+       "[0,0,-3.083]"
+      ],
+      [
+       "(() => { let p = [0, 0, 0]; for (let k = 0; k < 10; k++) p = drive(p, 0.5, 1); return p.map((x) => +x.toFixed(2)); })()",
+       "[0.42,0.23,1]"
+      ]
+     ],
+     "hint": {
+      "en": "The distance is `v * DT`. Split it with `Math.cos` and `Math.sin` of the middle heading.",
+      "es": "La distancia es `v * DT`. Repártela con `Math.cos` y `Math.sin` de la orientación intermedia."
+     }
+    },
+    {
+     "id": "bumps",
+     "lang": "js",
+     "title": {
+      "en": "A body, not a point",
+      "es": "Un cuerpo, no un punto"
+     },
+     "prompt": {
+      "en": "Write `bumps(p, r)`: true when a disc of radius `r` around the point `p` (metres) touches a wall cell. The cell in column c and row `row` covers x from `c * CELL` to `(c + 1) * CELL` and y from `row * CELL` to `(row + 1) * CELL`. Find the point of the cell nearest to `p` by clamping both coordinates, and compare the distance with `r` (strictly smaller = touching).",
+      "es": "Escribe `bumps(p, r)`: verdadero cuando un disco de radio `r` alrededor del punto `p` (metros) toca una celda de pared. La celda de la columna c y la fila `row` cubre x de `c * CELL` a `(c + 1) * CELL` e y de `row * CELL` a `(row + 1) * CELL`. Encuentra el punto de la celda más cercano a `p` limitando las dos coordenadas y compara la distancia con `r` (estrictamente menor = toca)."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\nfunction bumps(p, r) {\n  const [c, row] = cellOf(p);\n  return MAP[row][c] === '#';                     // looks at the centre only\n}\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n",
+     "tests": [
+      [
+       "bumps(centre(DESK), 0.15)",
+       "false"
+      ],
+      [
+       "bumps(centre(DESK), 0.3)",
+       "true"
+      ],
+      [
+       "bumps([0.6, 1], 0.15)",
+       "true"
+      ],
+      [
+       "bumps([1.45, 0.95], 0.15)",
+       "true"
+      ],
+      [
+       "bumps([1.45, 0.88], 0.15)",
+       "true"
+      ],
+      [
+       "bumps(centre([4, 2]), 0.15)",
+       "true"
+      ]
+     ],
+     "hint": {
+      "en": "Two loops over the map. For each `#`: `x = max(left, min(p[0], right))`, the same for y.",
+      "es": "Dos ciclos sobre el mapa. Para cada `#`: `x = max(izquierda, min(p[0], derecha))`, y lo mismo para y."
+     }
+    },
+    {
+     "id": "plan",
+     "lang": "js",
+     "title": {
+      "en": "The way through the shelves",
+      "es": "El camino entre los estantes"
+     },
+     "prompt": {
+      "en": "Write `plan(from, to)` for two cells `[column, row]`. Use breadth-first search with neighbours in the order right, left, down, up; a cell may be used if Folio fits on its centre (`!bumps(centre(n), RADIUS)`). Return the route as a list of cell centres from start to goal, or `null` when there is none.",
+      "es": "Escribe `plan(from, to)` para dos celdas `[columna, fila]`. Usa búsqueda en anchura con vecinos en el orden derecha, izquierda, abajo, arriba; una celda se puede usar si Folio cabe en su centro (`!bumps(centre(n), RADIUS)`). Devuelve la ruta como lista de centros de celda desde el inicio hasta la meta, o `null` si no hay ninguna."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\nfunction plan(from, to) {\n  return [centre(from), centre(to)];              // straight through the shelves\n}\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n",
+     "tests": [
+      [
+       "plan([1, 9], [1, 7])",
+       "[[0.75,4.75],[0.75,4.25],[0.75,3.75]]"
+      ],
+      [
+       "plan([1, 9], [8, 4]).length",
+       "13"
+      ],
+      [
+       "plan([1, 9], [20, 1]).length",
+       "28"
+      ],
+      [
+       "plan([1, 9], [4, 2])",
+       "null"
+      ],
+      [
+       "plan([1, 9], [8, 4]).every((p) => !bumps(p, RADIUS))",
+       "true"
+      ],
+      [
+       "plan([5, 4], [5, 4])",
+       "[[2.75,2.25]]"
+      ]
+     ],
+     "hint": {
+      "en": "Keep a `Map` from cell key to the cell you came from. Walk it backwards from the goal to build the route.",
+      "es": "Guarda un `Map` de la clave de la celda a la celda de donde viniste. Recórrelo hacia atrás desde la meta para armar la ruta."
+     }
+    },
+    {
+     "id": "steer",
+     "lang": "js",
+     "title": {
+      "en": "Follow the line",
+      "es": "Sigue la línea"
+     },
+     "prompt": {
+      "en": "Write `steer(pose, path, i)`; `path[i]` is the point Folio is aiming at. (1) While it is not the last point and closer than 0.35 m, go on to the next. (2) `angle` is the direction to that point minus the heading, wrapped. (3) `v = 0.6 * max(0, cos(angle))` and `w = 3 * angle`, limited to -2..2. (4) `done` is true at the last point within 0.12 m; then `v` and `w` are 0. Return `{ v, w, i, done }`.",
+      "es": "Escribe `steer(pose, path, i)`; `path[i]` es el punto al que apunta Folio. (1) Mientras no sea el último y esté a menos de 0.35 m, pasa al siguiente. (2) `angle` es la dirección a ese punto menos la orientación, con `wrap`. (3) `v = 0.6 * max(0, cos(angle))` y `w = 3 * angle`, limitada a -2..2. (4) `done` es verdadero en el último punto a menos de 0.12 m; entonces `v` y `w` son 0. Devuelve `{ v, w, i, done }`."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\nfunction steer(pose, path, i) {\n  return { v: 0.6, w: 0, i, done: false };        // eyes closed\n}\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\n// 4. Steering: look at a point ahead on the path and turn toward it.\nfunction steer(pose, path, i) {\n  while (i < path.length - 1 && dist(pose, path[i]) < 0.35) i++;\n  const t = path[i], angle = wrap(Math.atan2(t[1] - pose[1], t[0] - pose[0]) - pose[2]);\n  const v = 0.6 * Math.max(0, Math.cos(angle)), w = Math.max(-2, Math.min(2, 3 * angle));\n  const done = i === path.length - 1 && dist(pose, t) < 0.12;\n  return done ? { v: 0, w: 0, i, done } : { v, w, i, done };\n}\n",
+     "tests": [
+      [
+       "(() => { const s = steer([1, 1, 0], [[1, 1], [1.5, 1], [2, 1]], 0); return [+s.v.toFixed(3), +s.w.toFixed(3), s.i, s.done]; })()",
+       "[0.6,0,1,false]"
+      ],
+      [
+       "(() => { const s = steer([1, 1, 0], [[1, 2]], 0); return [+s.v.toFixed(3), +s.w.toFixed(3), s.i, s.done]; })()",
+       "[0,2,0,false]"
+      ],
+      [
+       "(() => { const s = steer([1, 1, 0.2], [[1, 1.1]], 0); return [s.v, s.w, s.i, s.done]; })()",
+       "[0,0,0,true]"
+      ],
+      [
+       "(() => { const s = steer([1, 1, 3], [[0, 0.9]], 0); return [+s.v.toFixed(2), +s.w.toFixed(2), s.i, s.done]; })()",
+       "[0.58,0.72,0,false]"
+      ],
+      [
+       "(() => { let p = [0.75, 4.75, -Math.PI / 2], i = 0, k = 0; const path = plan([1, 9], [8, 4]); for (; k < 300; k++) { const s = steer(p, path, i); i = s.i; if (s.done) break; if (bumps(p, RADIUS)) return \"scraped a shelf\"; p = drive(p, s.v, s.w); } return [k, +p[0].toFixed(1), +p[1].toFixed(1)]; })()",
+       "[96,4.3,2.4]"
+      ]
+     ],
+     "hint": {
+      "en": "The loop condition is `i < path.length - 1 && dist(pose, path[i]) < 0.35`. A negative cosine means that the point is behind: turn first.",
+      "es": "La condición del ciclo es `i < path.length - 1 && dist(pose, path[i]) < 0.35`. Un coseno negativo significa que el punto está atrás: primero gira."
+     }
+    },
+    {
+     "id": "correct",
+     "lang": "js",
+     "title": {
+      "en": "Ask the beacons",
+      "es": "Pregunta a las balizas"
+     },
+     "prompt": {
+      "en": "The real wheels pull a little to one side. Three beacons help: each tells Folio its distance and its bearing (angle relative to the heading), `z = [range, bearing]`. Write `correct(pose, beacon, z, gain)`: (1) `dir` is the direction from the believed position to `b = centre(beacon)`; (2) move the position along `dir` by `gain * (dist(pose, b) - range)`: toward the beacon when it is nearer than believed; (3) the expected bearing is `dir - heading`, so add `gain * wrap(dir - heading - bearing)` to the heading and `wrap` it. One beacon cannot fix everything, but three from different sides can.",
+      "es": "Las ruedas reales jalan un poco hacia un lado. Tres balizas ayudan: cada una le dice a Folio su distancia y su ángulo respecto a la orientación, `z = [range, bearing]`. Escribe `correct(pose, beacon, z, gain)`: (1) `dir` es la dirección de la posición que cree tener a `b = centre(beacon)`; (2) mueve la posición a lo largo de `dir` con `gain * (dist(pose, b) - range)`: hacia la baliza cuando está más cerca de lo que creía; (3) el ángulo esperado es `dir - heading`, así que suma `gain * wrap(dir - heading - bearing)` a la orientación y aplica `wrap`. Una baliza no lo arregla todo, pero tres desde lados distintos sí."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\n// 4. Steering: look at a point ahead on the path and turn toward it.\nfunction steer(pose, path, i) {\n  while (i < path.length - 1 && dist(pose, path[i]) < 0.35) i++;\n  const t = path[i], angle = wrap(Math.atan2(t[1] - pose[1], t[0] - pose[0]) - pose[2]);\n  const v = 0.6 * Math.max(0, Math.cos(angle)), w = Math.max(-2, Math.min(2, 3 * angle));\n  const done = i === path.length - 1 && dist(pose, t) < 0.12;\n  return done ? { v: 0, w: 0, i, done } : { v, w, i, done };\n}\n\nfunction correct(pose, beacon, z, gain) {\n  return pose;                                    // too proud to ask\n}\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\n// 4. Steering: look at a point ahead on the path and turn toward it.\nfunction steer(pose, path, i) {\n  while (i < path.length - 1 && dist(pose, path[i]) < 0.35) i++;\n  const t = path[i], angle = wrap(Math.atan2(t[1] - pose[1], t[0] - pose[0]) - pose[2]);\n  const v = 0.6 * Math.max(0, Math.cos(angle)), w = Math.max(-2, Math.min(2, 3 * angle));\n  const done = i === path.length - 1 && dist(pose, t) < 0.12;\n  return done ? { v: 0, w: 0, i, done } : { v, w, i, done };\n}\n\n// 5. A beacon answers with [range, bearing]. The range shifts the belief, the bearing turns it.\nfunction correct(pose, beacon, z, gain) {\n  const b = centre(beacon), dir = Math.atan2(b[1] - pose[1], b[0] - pose[0]);\n  const step = gain * (dist(pose, b) - z[0]);        // > 0: the beacon is nearer than believed\n  const turn = gain * wrap(dir - pose[2] - z[1]);\n  return [pose[0] + step * Math.cos(dir), pose[1] + step * Math.sin(dir), wrap(pose[2] + turn)];\n}\n",
+     "tests": [
+      [
+       "correct([5.75, 0.75, 0], [20, 1], [4.5, 0], 0.5).map((x) => +x.toFixed(3))",
+       "[5.75,0.75,0]"
+      ],
+      [
+       "correct([5, 0.75, 0], [20, 1], [4.75, 0], 1).map((x) => +x.toFixed(3))",
+       "[5.5,0.75,0]"
+      ],
+      [
+       "correct([5.25, 0.75, 0.1], [20, 1], [5, 0], 1).map((x) => +x.toFixed(3))",
+       "[5.25,0.75,0]"
+      ],
+      [
+       "correct([5.25, 0.75, 0.1], [20, 1], [5, 0], 0.2).map((x) => +x.toFixed(3))",
+       "[5.25,0.75,0.08]"
+      ],
+      [
+       "(() => { const t = [4, 2.25, 0.5]; let p = [4.4, 2, 0.8]; for (let k = 0; k < 60; k++) { const b = centre(BEACONS[k % 3]); p = correct(p, BEACONS[k % 3], [dist(t, b), Math.atan2(b[1] - t[1], b[0] - t[0]) - t[2]], 0.25); } return p.map((x) => +x.toFixed(1)); })()",
+       "[4,2.2,0.5]"
+      ]
+     ],
+     "hint": {
+      "en": "Compute `dir` once and use it for both parts. If the expected bearing is larger than the measured one, the true heading is larger than Folio thinks: that gives the sign.",
+      "es": "Calcula `dir` una vez y úsala en las dos partes. Si el ángulo esperado es mayor que el medido, la orientación real es mayor de lo que Folio cree: de ahí sale el signo."
+     }
+    },
+    {
+     "id": "mission",
+     "lang": "js",
+     "title": {
+      "en": "The night shift",
+      "es": "El turno de noche"
+     },
+     "prompt": {
+      "en": "Put it all together. `rng`, `draw`, `slide` and the frame of `mission` are given; complete the marked part of `trip`. On every tick: ask `steer` with the BELIEF and store its `i`; stop when done; move `truth` with the noisy, drifting speeds as given, count a scrape if that would hit a wall, and let `slide(truth, next)` decide where it ends; move `belief` with the clean speeds; every second tick (`k % 2 === 0`), if `useBeacons`, take the reading `z` as given and correct the belief with gain 0.4. Then watch the film, compare with the run without beacons, and give Folio more books or another map.",
+      "es": "Junta todo. Ya tienes `rng`, `draw`, `slide` y la estructura de `mission`; completa la parte marcada de `trip`. En cada tick: pregunta a `steer` con la CREENCIA y guarda su `i`; termina cuando `done`; mueve `truth` con las velocidades ruidosas y con deriva que se dan, cuenta un roce si eso chocara con una pared y deja que `slide(truth, next)` decida dónde termina; mueve `belief` con las velocidades limpias; cada segundo tick (`k % 2 === 0`), si `useBeacons`, toma la lectura `z` como está escrita y corrige la creencia con ganancia 0.4. Después mira la película, compárala con la corrida sin balizas y dale a Folio más libros u otro mapa."
+     },
+     "starter": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\n// 4. Steering: look at a point ahead on the path and turn toward it.\nfunction steer(pose, path, i) {\n  while (i < path.length - 1 && dist(pose, path[i]) < 0.35) i++;\n  const t = path[i], angle = wrap(Math.atan2(t[1] - pose[1], t[0] - pose[0]) - pose[2]);\n  const v = 0.6 * Math.max(0, Math.cos(angle)), w = Math.max(-2, Math.min(2, 3 * angle));\n  const done = i === path.length - 1 && dist(pose, t) < 0.12;\n  return done ? { v: 0, w: 0, i, done } : { v, w, i, done };\n}\n\n// 5. A beacon answers with [range, bearing]. The range shifts the belief, the bearing turns it.\nfunction correct(pose, beacon, z, gain) {\n  const b = centre(beacon), dir = Math.atan2(b[1] - pose[1], b[0] - pose[0]);\n  const step = gain * (dist(pose, b) - z[0]);        // > 0: the beacon is nearer than believed\n  const turn = gain * wrap(dir - pose[2] - z[1]);\n  return [pose[0] + step * Math.cos(dir), pose[1] + step * Math.sin(dir), wrap(pose[2] + turn)];\n}\n\n// 6. The night shift: fetch every book and bring it to the desk.\nfunction rng(seed) {                                 // seeded random numbers in [0, 1)\n  let s = seed;\n  return () => (s = (s * 48271) % 2147483647) / 2147483647;\n}\nfunction draw(pose, books, trail) {\n  const g = MAP.map((r) => [...r]);\n  trail.forEach((p) => { const [c, r] = cellOf(p); if (g[r][c] === '.') g[r][c] = ':'; });\n  books.forEach(([c, r]) => { g[r][c] = 'b'; });\n  g[DESK[1]][DESK[0]] = 'D';\n  const [c, r] = cellOf(pose);\n  g[r][c] = '>v<^'[(Math.round(pose[2] / (Math.PI / 2)) + 4) % 4];\n  return g.map((row) => row.join(''));\n}\nfunction slide(from, to) {                           // a wall stops only one direction\n  return [to, [to[0], from[1], to[2]], [from[0], to[1], to[2]], [from[0], from[1], to[2]]].find((p) => !bumps(p, RADIUS));\n}\nfunction mission(books, seed, useBeacons = true) {\n  const rand = rng(seed), noise = (s) => s * (rand() + rand() + rand() - 1.5);\n  let truth = [...centre(DESK), -Math.PI / 2], belief = [...truth], t = 0, scrapes = 0, worst = 0;\n  const log = [], film = [], waiting = books.map((b) => [...b]);\n  // One trip along a path. The wheels obey the belief; the truth drifts to one side.\n  function trip(path) {\n    let i = 0; const trail = [];\n    for (let k = 0; k < 900; k++) {\n      // const u = steer(...)  -> next i, and break when done\n      // next: truth driven with speed  v * (1 + noise(0.1))  and turn  w + 0.08 * v + noise(0.1)\n      // if next bumps into a wall: one more scrape. Then truth = slide(truth, next)\n      // belief: drive with v and w\n      // every second tick, if useBeacons: m = the next beacon, b = its centre, and the reading\n      //   z = [dist(truth, b) + noise(0.05),\n      //        wrap(Math.atan2(b[1] - truth[1], b[0] - truth[0]) - truth[2]) + noise(0.015)]\n      //   belief = correct(belief, m, z, 0.4)\n      t += DT; trail.push([...truth]);\n      worst = Math.max(worst, dist(truth, belief));\n    }\n    film.push(draw(truth, waiting, trail));\n  }\n  while (waiting.length) {\n    // The nearest book first, measured along the route.\n    const routes = waiting.map((b) => plan(DESK, b)), n = routes.reduce((b, r, k) => (r.length < routes[b].length ? k : b), 0);\n    const book = waiting[n];\n    trip(plan(cellOf(belief), book));\n    const got = dist(truth, centre(book)) < 0.3;\n    waiting.splice(n, 1);\n    log.push(Math.round(t) + ' s: ' + (got ? 'picked up the book at ' : 'MISSED the book at ') + book.join(','));\n    trip(plan(cellOf(belief), DESK));\n    log.push(Math.round(t) + ' s: ' + (dist(truth, centre(DESK)) < 0.4 ? 'back at the desk' : 'thinks it is at the desk'));\n  }\n  return { log, film, seconds: Math.round(t), scrapes, worst: +worst.toFixed(2) };\n}\nconst night = mission([[8, 4], [16, 1], [19, 7]], 5);\nnight.film.forEach((f) => console.log(f.join('\\n') + '\\n'));\nconsole.log(night.log.join('\\n'));\nconsole.log('scrapes:', night.scrapes, ' largest error of the belief:', night.worst, 'm');\nconsole.log('without beacons:', mission([[8, 4], [16, 1], [19, 7]], 5, false).log.join('; '));\n",
+     "solution": "// Folio, the night librarian. One map cell is 0.5 m; x grows to the right, y grows DOWN.\n// A pose is [x, y, heading] in metres and radians (heading 0 = right, pi/2 = down).\nconst MAP = [\n  '######################',\n  '#*..................*#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#####..#####..##..#',\n  '#..#####..#####..##..#',\n  '#....................#',\n  '#..#..............#..#',\n  '#..#..............#.*#',\n  '######################'\n];\nconst CELL = 0.5, RADIUS = 0.15, DT = 0.1;\nconst DESK = [1, 9];                                 // [column, row] where Folio lives\nconst BEACONS = [[1, 1], [20, 1], [20, 9]];          // the * on the map\nconst centre = ([c, r]) => [(c + 0.5) * CELL, (r + 0.5) * CELL];\nconst cellOf = (p) => [Math.floor(p[0] / CELL), Math.floor(p[1] / CELL)];\nconst wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));\nconst dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);\n\n// 1. Dead reckoning: the pose after DT seconds with speed v and turning speed w.\nfunction drive(pose, v, w) {\n  const mid = pose[2] + w * DT / 2;\n  return [pose[0] + v * DT * Math.cos(mid), pose[1] + v * DT * Math.sin(mid), wrap(pose[2] + w * DT)];\n}\n\n// 2. Does a disc of radius r around the point p touch a wall?\nfunction bumps(p, r) {\n  for (let row = 0; row < MAP.length; row++) for (let c = 0; c < MAP[row].length; c++) {\n    if (MAP[row][c] !== '#') continue;\n    const x = Math.max(c * CELL, Math.min(p[0], (c + 1) * CELL));        // nearest point of the cell\n    const y = Math.max(row * CELL, Math.min(p[1], (row + 1) * CELL));\n    if (dist(p, [x, y]) < r) return true;\n  }\n  return false;\n}\n\n// 3. The shortest route between two cells, as a list of cell centres (breadth-first search).\nfunction plan(from, to) {\n  const key = (c) => c.join(), up = new Map([[key(from), null]]), queue = [from];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (key(cur) === key(to)) {\n      const path = [];\n      for (let c = cur; c; c = up.get(key(c))) path.unshift(centre(c));\n      return path;\n    }\n    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const n = [cur[0] + dc, cur[1] + dr];\n      if (up.has(key(n)) || bumps(centre(n), RADIUS)) continue;\n      up.set(key(n), cur);\n      queue.push(n);\n    }\n  }\n  return null;\n}\n\n// 4. Steering: look at a point ahead on the path and turn toward it.\nfunction steer(pose, path, i) {\n  while (i < path.length - 1 && dist(pose, path[i]) < 0.35) i++;\n  const t = path[i], angle = wrap(Math.atan2(t[1] - pose[1], t[0] - pose[0]) - pose[2]);\n  const v = 0.6 * Math.max(0, Math.cos(angle)), w = Math.max(-2, Math.min(2, 3 * angle));\n  const done = i === path.length - 1 && dist(pose, t) < 0.12;\n  return done ? { v: 0, w: 0, i, done } : { v, w, i, done };\n}\n\n// 5. A beacon answers with [range, bearing]. The range shifts the belief, the bearing turns it.\nfunction correct(pose, beacon, z, gain) {\n  const b = centre(beacon), dir = Math.atan2(b[1] - pose[1], b[0] - pose[0]);\n  const step = gain * (dist(pose, b) - z[0]);        // > 0: the beacon is nearer than believed\n  const turn = gain * wrap(dir - pose[2] - z[1]);\n  return [pose[0] + step * Math.cos(dir), pose[1] + step * Math.sin(dir), wrap(pose[2] + turn)];\n}\n\n// 6. The night shift: fetch every book and bring it to the desk.\nfunction rng(seed) {                                 // seeded random numbers in [0, 1)\n  let s = seed;\n  return () => (s = (s * 48271) % 2147483647) / 2147483647;\n}\nfunction draw(pose, books, trail) {\n  const g = MAP.map((r) => [...r]);\n  trail.forEach((p) => { const [c, r] = cellOf(p); if (g[r][c] === '.') g[r][c] = ':'; });\n  books.forEach(([c, r]) => { g[r][c] = 'b'; });\n  g[DESK[1]][DESK[0]] = 'D';\n  const [c, r] = cellOf(pose);\n  g[r][c] = '>v<^'[(Math.round(pose[2] / (Math.PI / 2)) + 4) % 4];\n  return g.map((row) => row.join(''));\n}\nfunction slide(from, to) {                           // a wall stops only one direction\n  return [to, [to[0], from[1], to[2]], [from[0], to[1], to[2]], [from[0], from[1], to[2]]].find((p) => !bumps(p, RADIUS));\n}\nfunction mission(books, seed, useBeacons = true) {\n  const rand = rng(seed), noise = (s) => s * (rand() + rand() + rand() - 1.5);\n  let truth = [...centre(DESK), -Math.PI / 2], belief = [...truth], t = 0, scrapes = 0, worst = 0;\n  const log = [], film = [], waiting = books.map((b) => [...b]);\n  // One trip along a path. The wheels obey the belief; the truth drifts to one side.\n  function trip(path) {\n    let i = 0; const trail = [];\n    for (let k = 0; k < 900; k++) {\n      const u = steer(belief, path, i); i = u.i;\n      if (u.done) break;\n      const next = drive(truth, u.v * (1 + noise(0.1)), u.w + 0.08 * u.v + noise(0.1));\n      if (bumps(next, RADIUS)) scrapes++;\n      truth = slide(truth, next);\n      belief = drive(belief, u.v, u.w);\n      if (useBeacons && k % 2 === 0) {\n        const m = BEACONS[(k / 2) % BEACONS.length], b = centre(m);\n        const z = [dist(truth, b) + noise(0.05), wrap(Math.atan2(b[1] - truth[1], b[0] - truth[0]) - truth[2]) + noise(0.015)];\n        belief = correct(belief, m, z, 0.4);\n      }\n      t += DT; trail.push([...truth]);\n      worst = Math.max(worst, dist(truth, belief));\n    }\n    film.push(draw(truth, waiting, trail));\n  }\n  while (waiting.length) {\n    // The nearest book first, measured along the route.\n    const routes = waiting.map((b) => plan(DESK, b)), n = routes.reduce((b, r, k) => (r.length < routes[b].length ? k : b), 0);\n    const book = waiting[n];\n    trip(plan(cellOf(belief), book));\n    const got = dist(truth, centre(book)) < 0.3;\n    waiting.splice(n, 1);\n    log.push(Math.round(t) + ' s: ' + (got ? 'picked up the book at ' : 'MISSED the book at ') + book.join(','));\n    trip(plan(cellOf(belief), DESK));\n    log.push(Math.round(t) + ' s: ' + (dist(truth, centre(DESK)) < 0.4 ? 'back at the desk' : 'thinks it is at the desk'));\n  }\n  return { log, film, seconds: Math.round(t), scrapes, worst: +worst.toFixed(2) };\n}\nconst night = mission([[8, 4], [16, 1], [19, 7]], 5);\nnight.film.forEach((f) => console.log(f.join('\\n') + '\\n'));\nconsole.log(night.log.join('\\n'));\nconsole.log('scrapes:', night.scrapes, ' largest error of the belief:', night.worst, 'm');\nconsole.log('without beacons:', mission([[8, 4], [16, 1], [19, 7]], 5, false).log.join('; '));\n",
+     "tests": [
+      [
+       "mission([[8, 4]], 1).log",
+       "[\"10 s: picked up the book at 8,4\",\"20 s: back at the desk\"]"
+      ],
+      [
+       "mission([[8, 4], [16, 1], [19, 7]], 5).log",
+       "[\"10 s: picked up the book at 8,4\",\"20 s: back at the desk\",\"37 s: picked up the book at 19,7\",\"54 s: back at the desk\",\"74 s: picked up the book at 16,1\",\"93 s: back at the desk\"]"
+      ],
+      [
+       "mission([[8, 4], [16, 1], [19, 7]], 5).scrapes",
+       "5"
+      ],
+      [
+       "mission([[8, 4], [16, 1], [19, 7]], 5).worst < 0.2",
+       "true"
+      ],
+      [
+       "mission([[8, 4], [16, 1], [19, 7]], 5, false).worst > 0.3",
+       "true"
+      ],
+      [
+       "mission([[4, 4]], 2).film[0]",
+       "[\"######################\",\"#*..................*#\",\"#..#####..#####..##..#\",\"#..#####..#####..##..#\",\"#.::>................#\",\"#.:#####..#####..##..#\",\"#.:#####..#####..##..#\",\"#.:..................#\",\"#.:#..............#..#\",\"#D:#..............#.*#\",\"######################\"]"
+      ]
+     ],
+     "hint": {
+      "en": "Two poses live side by side: decisions use `belief`, bumps and beacon readings use `truth`. The line for `m` picks the beacons in turn: `BEACONS[(k / 2) % BEACONS.length]`.",
+      "es": "Dos poses viven lado a lado: las decisiones usan `belief`, los golpes y las lecturas de balizas usan `truth`. La línea de `m` elige las balizas por turno: `BEACONS[(k / 2) % BEACONS.length]`."
+     }
+    }
+   ]
   }
  ]
 }

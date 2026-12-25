@@ -18780,6 +18780,142 @@
     }
    }
   },
+  "rob-manipulation": {
+   "topics": {
+    "3D Rotations and Homogeneous Transforms": {
+     "id": "WHn9xJl43nY",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 3.2.3:  Exponential Coordinates of Rotation (Part 2 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Denavit-Hartenberg Chains": {
+     "id": "rA9tm0gTln8",
+     "type": "video",
+     "title": "Denavit-Hartenberg Reference Frame Layout",
+     "channel": "TekkotsuRobotics"
+    },
+    "Jacobians and Singularities": {
+     "id": "vjJgTvnQpBs",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 5.3:  Singularities",
+     "channel": "Northwestern Robotics"
+    },
+    "Numerical Inverse Kinematics in 3D": {
+     "id": "24cXvgQl-nk",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 6.2:  Numerical Inverse Kinematics (Part 2 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Force Control and Grasping": {
+     "id": "6RWFFMtD5k8",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 12.2.3:  Force Closure",
+     "channel": "Northwestern Robotics"
+    }
+   }
+  },
+  "rob-motion-planning": {
+   "topics": {
+    "Configuration Space Topology and Collision Checks": {
+     "id": "FyLNR3edOds",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 2.3.1:  Configuration Space Topology",
+     "channel": "Northwestern Robotics"
+    },
+    "RRT, RRT-Connect and RRT*": {
+     "id": "Ob3BIJkQJEw",
+     "type": "video",
+     "title": "RRT, RRT* & Random Trees",
+     "channel": "Aaron Becker"
+    },
+    "Probabilistic Roadmaps and Narrow Passages": {
+     "id": "Ao7p_xiUu4s",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 10.5:  Sampling Methods for Motion Planning (Part 2 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Trajectory Optimisation and Time Scaling": {
+     "id": "DRFA_iwH_HQ",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 9.4:  Time-Optimal Time Scaling (Part 1 of 3)",
+     "channel": "Northwestern Robotics"
+    },
+    "Task Assignment and Multi-Robot Coordination": {
+     "id": "St34U0lMLC4",
+     "type": "video",
+     "title": "Conflict-Based Search (CBS) and Heuristics for Multi-Agent Path Finding",
+     "channel": "Harshal Dharpure"
+    }
+   }
+  },
+  "rob-localisation-mapping": {
+   "topics": {
+    "Motion and Sensor Models": {
+     "id": "TLe4otkRAts",
+     "type": "video",
+     "title": "Localization - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    },
+    "EKF Localisation": {
+     "id": "PiCC-SxWlH8",
+     "type": "video",
+     "title": "EKF Localization (Nived Chebrolu)",
+     "channel": "Cyrill Stachniss"
+    },
+    "Particle Filters in Depth": {
+     "id": "YBeVDxTHiYM",
+     "type": "video",
+     "title": "Particle Filter - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    },
+    "Scan Matching with ICP": {
+     "id": "QWDM4cFdKrE",
+     "type": "video",
+     "title": "Iterative Closest Point (ICP) - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    },
+    "Pose Graphs and Loop Closure": {
+     "id": "uHbRKvD8TWg",
+     "type": "video",
+     "title": "Graph-based SLAM using Pose Graphs (Cyrill Stachniss)",
+     "channel": "Cyrill Stachniss"
+    }
+   }
+  },
+  "rob-systems": {
+   "topics": {
+    "State-Space Control and LQR": {
+     "id": "1_UobILf3cc",
+     "type": "video",
+     "title": "Linear Quadratic Regulator (LQR) Control for the Inverted Pendulum on a Cart [Control Bootcamp]",
+     "channel": "Steve Brunton"
+    },
+    "Model Predictive Control": {
+     "id": "YwodGM2eoy4",
+     "type": "video",
+     "title": "Model Predictive Control",
+     "channel": "Steve Brunton"
+    },
+    "Lyapunov Stability": {
+     "id": "W8YpgG0KuOo",
+     "type": "video",
+     "title": "A Visual Explanation of Lyapunov Stability",
+     "channel": "Prof Gio | Giordano Scarciotti"
+    },
+    "Robot Software Architecture with ROS 2": {
+     "id": "7TVWlADXwRw",
+     "type": "video",
+     "title": "What Is ROS2? - Framework Overview",
+     "channel": "Raymond Andrade"
+    },
+    "Sim-to-Real, Learning and Safety": {
+     "id": "EywrGC0T7H4",
+     "type": "video",
+     "title": "Taking Robotics Simulation to Reality: Domain Randomization!",
+     "channel": "Alxandria - Science should be free"
+    }
+   }
+  },
   "bio-sequences": {
    "topics": {
     "DNA, RNA and the Central Dogma": {
