@@ -2540,6 +2540,28 @@ window.COURSE_CURRICULUM = {
           "gdes-levels",
           "gdes-testing"
         ]
+      },
+      {
+        "id": "gdes-worlds",
+        "title": {
+          "en": "Economies and Worlds",
+          "es": "Economías y mundos"
+        },
+        "modules": [
+          "gdes-systems-economy",
+          "gdes-narrative-world"
+        ]
+      },
+      {
+        "id": "gdes-practice",
+        "title": {
+          "en": "Players and the Finished Pitch",
+          "es": "Jugadores y la presentación final"
+        },
+        "modules": [
+          "gdes-players-ux",
+          "gdes-production-pitch"
+        ]
       }
     ],
     "game-math": [
@@ -173591,6 +173613,81 @@ window.COURSE_CURRICULUM = {
         },
         {
           "question": {
+            "en": "In a co-op puzzle about moving a piano, both players always agree on the only sensible move. Which formal element should you strengthen to create decisions?",
+            "es": "En un acertijo cooperativo sobre mover un piano, ambos jugadores siempre coinciden en la única jugada sensata. ¿Qué elemento formal deberías reforzar para crear decisiones?"
+          },
+          "options": {
+            "en": [
+              "Boundaries: use a larger house",
+              "Resources: make time, stamina and walls compete so that saving one costs another",
+              "Outcome: add a longer victory animation",
+              "Players: add a third player who watches"
+            ],
+            "es": [
+              "Límites: usar una casa más grande",
+              "Recursos: hacer que el tiempo, la energía y las paredes compitan, de modo que cuidar uno cueste otro",
+              "Resultado: agregar una animación de victoria más larga",
+              "Jugadores: agregar un tercer jugador que mira"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Decisions appear when limited resources pull in different directions. A larger space or a longer celebration leaves the single best move in place.",
+            "es": "Las decisiones aparecen cuando recursos limitados jalan en direcciones distintas. Un espacio más grande o una celebración más larga dejan intacta la única mejor jugada."
+          }
+        },
+        {
+          "question": {
+            "en": "Your target feeling is \"calm wonder\", but testers race through the forest because a timer gives bonus points. In MDA terms, what happened?",
+            "es": "Tu sensación objetivo es \"asombro tranquilo\", pero los jugadores corren por el bosque porque un reloj da puntos extra. En términos de MDA, ¿qué pasó?"
+          },
+          "options": {
+            "en": [
+              "The aesthetic is wrong, so change the goal to excitement",
+              "The players are the wrong type",
+              "A mechanic (the timer) creates a dynamic (rushing) that works against the target aesthetic",
+              "Nothing, because dynamics do not affect aesthetics"
+            ],
+            "es": [
+              "La estética está mal, así que cambia la meta a emoción",
+              "Los jugadores son del tipo equivocado",
+              "Una mecánica (el reloj) crea una dinámica (correr) que va contra la estética objetivo",
+              "Nada, porque las dinámicas no afectan la estética"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Follow the chain: timer → rushing → stress. Remove or replace the mechanic, for example by rewarding things noticed instead of seconds saved.",
+            "es": "Sigue la cadena: reloj → correr → estrés. Quita o reemplaza la mecánica, por ejemplo premiando lo que se observa en lugar de los segundos ahorrados."
+          }
+        },
+        {
+          "question": {
+            "en": "After a playtest you change the number of cards, the starting health and the size of the board at the same time. The next test is much better. What have you learned?",
+            "es": "Después de una prueba cambias a la vez el número de cartas, la vida inicial y el tamaño del tablero. La siguiente prueba sale mucho mejor. ¿Qué aprendiste?"
+          },
+          "options": {
+            "en": [
+              "That the new version is better, but not which change helped or whether one of them hurt",
+              "That all three changes were good",
+              "That the board size was the real problem",
+              "Nothing, so go back to the first version"
+            ],
+            "es": [
+              "Que la nueva versión es mejor, pero no qué cambio ayudó ni si alguno perjudicó",
+              "Que los tres cambios fueron buenos",
+              "Que el tamaño del tablero era el verdadero problema",
+              "Nada, así que regresa a la primera versión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The version as a whole improved, which is useful, but the effects are mixed together. Change one thing at a time when you need to know why.",
+            "es": "La versión en conjunto mejoró, y eso sirve, pero los efectos están mezclados. Cambia una cosa a la vez cuando necesites saber por qué."
+          }
+        },
+        {
+          "question": {
             "en": "Which explanation correctly describes Games as Systems?",
             "es": "¿Qué explicación describe correctamente Los juegos como sistemas?"
           },
@@ -174018,6 +174115,81 @@ window.COURSE_CURRICULUM = {
         },
         {
           "question": {
+            "en": "A sword needs ⌈50 / 12⌉ hits to defeat a wolf. You raise its damage from 12 to 12.4. What changes for the player?",
+            "es": "Una espada necesita ⌈50 / 12⌉ golpes para vencer a un lobo. Subes su daño de 12 a 12.4. ¿Qué cambia para el jugador?"
+          },
+          "options": {
+            "en": [
+              "The fight is about 3% shorter",
+              "One hit fewer is needed",
+              "Nothing: both values need 5 hits",
+              "The wolf becomes impossible to defeat"
+            ],
+            "es": [
+              "La pelea dura cerca de 3% menos",
+              "Se necesita un golpe menos",
+              "Nada: ambos valores necesitan 5 golpes",
+              "El lobo se vuelve imposible de vencer"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "50 / 12 ≈ 4.17 and 50 / 12.4 ≈ 4.03, and both round up to 5. The next meaningful step is 12.5 damage, which needs exactly 4 hits.",
+            "es": "50 / 12 ≈ 4.17 y 50 / 12.4 ≈ 4.03, y ambos se redondean hacia arriba a 5. El siguiente paso con efecto es 12.5 de daño, que necesita exactamente 4 golpes."
+          }
+        },
+        {
+          "question": {
+            "en": "Weapon X always deals 10 damage. Weapon Y deals 0 or 20, each half of the time. Which statement is correct?",
+            "es": "El arma X siempre hace 10 de daño. El arma Y hace 0 o 20, la mitad de las veces cada uno. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "Both average 10, but Y has higher variance, so it suits a player who is losing and needs luck",
+              "Y is stronger, because it can deal 20",
+              "X is stronger, because it never misses",
+              "They are identical in every situation"
+            ],
+            "es": [
+              "Ambas promedian 10, pero Y tiene mayor varianza, así que conviene a quien va perdiendo y necesita suerte",
+              "Y es más fuerte, porque puede hacer 20",
+              "X es más fuerte, porque nunca falla",
+              "Son idénticas en cualquier situación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Expected value alone does not describe how a weapon feels. A steady weapon protects a lead, while a swingy one gives a chance to come back.",
+            "es": "El valor esperado por sí solo no describe cómo se siente un arma. Una estable protege una ventaja; una variable da la oportunidad de remontar."
+          }
+        },
+        {
+          "question": {
+            "en": "Quest rewards double, and within a month players complain that potions are too expensive in the player market. What is the most likely explanation?",
+            "es": "Las recompensas de las misiones se duplican, y en un mes los jugadores se quejan de que las pociones están demasiado caras en el mercado entre jugadores. ¿Cuál es la explicación más probable?"
+          },
+          "options": {
+            "en": [
+              "Potions became harder to brew",
+              "Players enjoy complaining",
+              "The market fee is too high",
+              "More gold is chasing the same number of potions, so the price rose"
+            ],
+            "es": [
+              "Las pociones se volvieron más difíciles de preparar",
+              "A los jugadores les gusta quejarse",
+              "La comisión del mercado es demasiado alta",
+              "Hay más oro persiguiendo la misma cantidad de pociones, así que el precio subió"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A larger source without a larger sink or supply raises prices. Fix the flow of gold or increase the supply of potions.",
+            "es": "Una fuente mayor sin un sumidero o una oferta mayores sube los precios. Corrige el flujo de oro o aumenta la oferta de pociones."
+          }
+        },
+        {
+          "question": {
             "en": "Which explanation correctly describes Mechanics and Verbs?",
             "es": "¿Qué explicación describe correctamente Mecánicas y verbos?"
           },
@@ -174431,6 +174603,81 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A gate (a wall only the new skill can pass) guarantees that every player has performed the action at least once before the game expects it under pressure.",
             "es": "Un bloqueo (una pared que solo la habilidad nueva permite pasar) garantiza que todo jugador haya hecho la acción al menos una vez antes de que el juego la exija bajo presión."
+          }
+        },
+        {
+          "question": {
+            "en": "Testers get lost in a large cave although the map is correct. Which change follows the level-design principles in this module?",
+            "es": "Los jugadores se pierden en una cueva grande aunque el mapa es correcto. ¿Qué cambio sigue los principios de diseño de niveles de este módulo?"
+          },
+          "options": {
+            "en": [
+              "Make every corridor look the same, for consistency",
+              "Place a glowing waterfall that can be seen from most junctions",
+              "Remove all optional rooms",
+              "Add a longer loading screen with tips"
+            ],
+            "es": [
+              "Hacer que todos los pasillos se vean iguales, por consistencia",
+              "Colocar una cascada brillante visible desde la mayoría de los cruces",
+              "Quitar todas las salas opcionales",
+              "Agregar una pantalla de carga más larga con consejos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A landmark with clear sightlines tells players where they are. Identical corridors make things worse, and optional rooms are not the cause.",
+            "es": "Un punto de referencia con líneas de visión claras les dice a los jugadores dónde están. Los pasillos idénticos lo empeoran, y las salas opcionales no son la causa."
+          }
+        },
+        {
+          "question": {
+            "en": "A level has intensities 4, 5, 5, 5, 4, 5 with no pause. Testers call it \"tiring, not exciting\". What is the best change?",
+            "es": "Un nivel tiene intensidades 4, 5, 5, 5, 4, 5 sin ninguna pausa. Los jugadores lo llaman \"cansado, no emocionante\". ¿Cuál es el mejor cambio?"
+          },
+          "options": {
+            "en": [
+              "Raise the last beat to 10",
+              "Lower everything to 2",
+              "Make the level twice as long",
+              "Insert low-intensity beats before the strongest moments"
+            ],
+            "es": [
+              "Subir el último momento a 10",
+              "Bajar todo a 2",
+              "Hacer el nivel el doble de largo",
+              "Insertar momentos de baja intensidad antes de los más fuertes"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Peaks are felt by contrast. A rest before the strongest beats makes them stand out without making them harder.",
+            "es": "Los picos se sienten por contraste. Un descanso antes de los momentos más fuertes los hace resaltar sin volverlos más difíciles."
+          }
+        },
+        {
+          "question": {
+            "en": "At 30 frames per second, an action takes 4 frames from the press to the picture. At 60 frames per second it also takes 4 frames. What does the player feel?",
+            "es": "A 30 cuadros por segundo, una acción tarda 4 cuadros desde que se pulsa hasta que se ve. A 60 cuadros por segundo también tarda 4 cuadros. ¿Qué siente el jugador?"
+          },
+          "options": {
+            "en": [
+              "The 60 fps version responds in half the time: about 67 ms against 133 ms",
+              "Both feel identical, because the frame count is the same",
+              "The 30 fps version responds faster",
+              "Neither can be felt below 200 ms"
+            ],
+            "es": [
+              "La versión de 60 cps responde en la mitad del tiempo: unos 67 ms contra 133 ms",
+              "Ambas se sienten idénticas, porque el número de cuadros es igual",
+              "La versión de 30 cps responde más rápido",
+              "Ninguna se puede sentir por debajo de 200 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "4 × 1000 / 30 ≈ 133 ms and 4 × 1000 / 60 ≈ 67 ms. Hands feel milliseconds, not frames.",
+            "es": "4 × 1000 / 30 ≈ 133 ms y 4 × 1000 / 60 ≈ 67 ms. Las manos sienten milisegundos, no cuadros."
           }
         },
         {
@@ -174852,6 +175099,81 @@ window.COURSE_CURRICULUM = {
         },
         {
           "question": {
+            "en": "During a silent think-aloud test, a tester has been stuck for a minute and asks: \"What do I do now?\" What is the best first response?",
+            "es": "Durante una prueba de pensamiento en voz alta, un jugador lleva un minuto atorado y pregunta: \"¿Qué hago ahora?\" ¿Cuál es la mejor primera respuesta?"
+          },
+          "options": {
+            "en": [
+              "\"Press the blue lever behind you.\"",
+              "\"What would you try if I were not here?\"",
+              "\"This part is easy, try again.\"",
+              "End the session and discard the data"
+            ],
+            "es": [
+              "\"Presiona la palanca azul que tienes atrás.\"",
+              "\"¿Qué intentarías si yo no estuviera aquí?\"",
+              "\"Esta parte es fácil, intenta otra vez.\"",
+              "Terminar la sesión y descartar los datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It returns the question without giving the solution, so you learn what the player understood. Helping hides the problem, and calling it easy only embarrasses the player.",
+            "es": "Devuelve la pregunta sin dar la solución, así que descubres qué entendió el jugador. Ayudar esconde el problema, y decir que es fácil solo avergüenza."
+          }
+        },
+        {
+          "question": {
+            "en": "Survey scores for \"Was it fun?\" are 1, 1, 5, 5, 5, 1, 5, 1. The mean is 3. What should the report say?",
+            "es": "Los puntajes de \"¿Fue divertido?\" son 1, 1, 5, 5, 5, 1, 5, 1. El promedio es 3. ¿Qué debería decir el reporte?"
+          },
+          "options": {
+            "en": [
+              "Players find the game average",
+              "The survey is broken",
+              "Remove the four lowest scores as outliers",
+              "Players are split into two groups, so find out what separates them"
+            ],
+            "es": [
+              "A los jugadores el juego les parece regular",
+              "La encuesta está mal hecha",
+              "Quitar los cuatro puntajes más bajos por atípicos",
+              "Los jugadores están divididos en dos grupos, así que averigua qué los separa"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Nobody answered 3. Half loved it and half disliked it, and the mean hides that shape. Always look at the distribution.",
+            "es": "Nadie respondió 3. A la mitad le encantó y a la otra mitad no, y el promedio esconde esa forma. Mira siempre la distribución."
+          }
+        },
+        {
+          "question": {
+            "en": "Halfway through a 10-week project, 40% of the planned work is finished. Which reaction follows this module?",
+            "es": "A la mitad de un proyecto de 10 semanas, 40% del trabajo planeado está terminado. ¿Qué reacción sigue lo aprendido en este módulo?"
+          },
+          "options": {
+            "en": [
+              "Work every weekend until the end",
+              "Lower the quality of every feature a little",
+              "Cut the least valuable features now, because at this pace only 80% will fit",
+              "Wait until week 9 to decide"
+            ],
+            "es": [
+              "Trabajar todos los fines de semana hasta el final",
+              "Bajar un poco la calidad de todas las funciones",
+              "Recortar ya las funciones menos valiosas, porque a este ritmo solo cabe 80%",
+              "Esperar hasta la semana 9 para decidir"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "40% in 5 weeks means about 80% in 10. Cutting early lets the remaining features be finished well.",
+            "es": "40% en 5 semanas significa cerca de 80% en 10. Recortar pronto permite terminar bien las funciones que quedan."
+          }
+        },
+        {
+          "question": {
             "en": "Which explanation correctly describes Planning Playtests?",
             "es": "¿Qué explicación describe correctamente Planear pruebas con jugadores?"
           },
@@ -174898,6 +175220,1814 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Analysing Playtest Data: Turning observations and measurements into findings: completion rates and funnels, heatmaps of deaths or positions, medians and means, and average survey scores, read together with what players said and did. The other choices describe Planning Playtests, Iterating on Feedback, Scope and Production.",
             "es": "Analizar datos de pruebas: Convertir observaciones y mediciones en hallazgos: tasas de finalización y embudos, mapas de calor de muertes o posiciones, medianas y promedios, y puntajes promedio de encuestas, leídos junto con lo que los jugadores dijeron e hicieron. Las otras opciones describen Planear pruebas con jugadores, Iterar a partir de comentarios, Alcance y producción."
+          }
+        }
+      ]
+    },
+    "gdes-systems-economy": {
+      "minutes": 125,
+      "prerequisites": [
+        "gdes-testing"
+      ],
+      "whyItMatters": {
+        "en": "A mechanic lives for a second; a system lives for weeks. Once players collect, upgrade and trade, small numbers multiply: a 20% bonus for the leader decides matches early, a friendly daily reward floods a market, and a rare drop with honest odds still leaves some players empty-handed for a month. These problems are hard to see in a short playtest, but easy to see on a sheet of paper, because growth, interest and probability follow simple formulas. This module teaches you to predict the long run of a design before anyone spends a month living in it, and to fix it by changing the right number.",
+        "es": "Una mecánica vive un segundo; un sistema vive semanas. Cuando los jugadores coleccionan, mejoran e intercambian, los números pequeños se multiplican: un bono de 20% para el líder decide las partidas demasiado pronto, una recompensa diaria amable inunda un mercado, y un botín raro con probabilidades honestas igual deja a algunos con las manos vacías durante un mes. Estos problemas cuestan verse en una prueba corta, pero se ven fácil en una hoja de papel, porque el crecimiento, el interés y la probabilidad siguen fórmulas simples. Este módulo te enseña a predecir el largo plazo de un diseño antes de que alguien pase un mes viviendo en él, y a corregirlo cambiando el número correcto."
+      },
+      "objectives": {
+        "en": [
+          "Recognise reinforcing and balancing feedback loops and use the gain per round to predict whether a lead grows or shrinks.",
+          "Compare linear, polynomial and exponential costs, and design a cost curve from a target time per level.",
+          "Predict inflation in a game economy, size flat and percentage sinks, and spot exploitable exchange rates.",
+          "Compute the average and worst-case wait for a random reward, with and without pity, and the cost of finishing a collection.",
+          "Balance encounters with effective HP, time to kill and a target survival margin."
+        ],
+        "es": [
+          "Reconocer ciclos que refuerzan y que equilibran, y usar la ganancia por ronda para predecir si una ventaja crece o se reduce.",
+          "Comparar costos lineales, polinómicos y exponenciales, y diseñar una curva de costos a partir de un tiempo objetivo por nivel.",
+          "Predecir la inflación en la economía de un juego, dimensionar sumideros fijos y porcentuales, y detectar tipos de cambio explotables.",
+          "Calcular la espera promedio y el peor caso de una recompensa aleatoria, con y sin garantía, y el costo de completar una colección.",
+          "Equilibrar encuentros con vida efectiva, tiempo para eliminar y un margen de supervivencia objetivo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Core loops, expected value and DPS from the earlier modules",
+          "Powers, percentages and dividing decimals (a calculator is fine)"
+        ],
+        "es": [
+          "Ciclos principales, valor esperado y DPS de los módulos anteriores",
+          "Potencias, porcentajes y división de decimales (puedes usar calculadora)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A lead that is multiplied by more than 1 each round snowballs; below 1 it fades. That one number tells you which kind of loop you built.",
+          "Players feel time, not cost: always divide the price of the next level by the income at that level.",
+          "Flat sinks fail when players get rich; a percentage sink grows with wealth, so money settles at a steady level.",
+          "Pity changes the average as well as the worst case, so recompute the economy after adding it.",
+          "Balance the ratio between surviving and killing, not each statistic by itself."
+        ],
+        "es": [
+          "Una ventaja que se multiplica por más de 1 en cada ronda se vuelve bola de nieve; por menos de 1 se desvanece. Ese único número te dice qué tipo de ciclo construiste.",
+          "Los jugadores sienten el tiempo, no el costo: divide siempre el precio del siguiente nivel entre los ingresos de ese nivel.",
+          "Los sumideros fijos fallan cuando los jugadores se enriquecen; un sumidero porcentual crece con la riqueza, así que el dinero se estabiliza.",
+          "La garantía cambia el promedio además del peor caso, así que recalcula la economía después de agregarla.",
+          "Equilibra la proporción entre sobrevivir y eliminar, no cada estadística por separado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Copying an exponential cost curve because it looks professional while income grows in a straight line: late levels quietly take weeks.",
+          "Adding so much catch-up that being ahead no longer matters, which makes the first half of a match pointless.",
+          "Saying \"5% drop, so 20 tries will do it\": about 36% of players still have nothing after 20 tries.",
+          "Setting a buy price below the sell price for a currency, which lets players create money by trading in circles."
+        ],
+        "es": [
+          "Copiar una curva de costos exponencial porque se ve profesional mientras los ingresos crecen en línea recta: los niveles tardíos terminan tomando semanas.",
+          "Agregar tanta ayuda para alcanzar al líder que ir adelante deja de importar, lo que vuelve inútil la primera mitad de la partida.",
+          "Decir \"sale 5% de las veces, así que con 20 intentos basta\": cerca de 36% de los jugadores todavía no tiene nada después de 20 intentos.",
+          "Fijar el precio de compra de una moneda por debajo del de venta, lo que permite crear dinero intercambiando en círculos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Take a board or card game you know. Draw one reinforcing and one balancing loop with arrows, and write the rule that causes each one.",
+          "Invent a game with 10 levels. Choose a target time for each level and an income per level, and derive the cost table from them. Then try to describe it with one formula.",
+          "List every source and sink of money in an original farming or trading idea. Compute the net flow per player per day and the total money after 60 days with 1,000 players.",
+          "Design a loot table with four rarities and weights that add to 100. Compute its expected value, the chance of no top item in 30 opens, and a pity number you would defend to a player.",
+          "Write three zones with enemy HP and DPS and a player whose gear improves. Compute the survival margin in each zone and change one number so the margins fall smoothly."
+        ],
+        "es": [
+          "Toma un juego de mesa o de cartas que conozcas. Dibuja con flechas un ciclo que refuerza y uno que equilibra, y escribe la regla que causa cada uno.",
+          "Inventa un juego de 10 niveles. Elige un tiempo objetivo y un ingreso para cada nivel, y deduce de ahí la tabla de costos. Luego intenta describirla con una sola fórmula.",
+          "Haz una lista de todas las fuentes y sumideros de dinero en una idea original de granja o comercio. Calcula el flujo neto por jugador al día y el dinero total después de 60 días con 1,000 jugadores.",
+          "Diseña una tabla de botín con cuatro rarezas y pesos que sumen 100. Calcula su valor esperado, la probabilidad de no ver el mejor objeto en 30 aperturas y un número de garantía que defenderías frente a un jugador.",
+          "Escribe tres zonas con vida y DPS de enemigos y un jugador cuyo equipo mejora. Calcula el margen de supervivencia en cada zona y cambia un solo número para que los márgenes bajen de forma suave."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In a two-player game the gap between the players is multiplied by 1.1 every turn. What kind of loop is it, and what would you check before adding a catch-up rule?",
+          "Costs grow 50% per level and income grows by a fixed 10 coins per level. What will players feel around level 15, and what are two ways to fix it?",
+          "Why can a percentage sink stop inflation when a fixed fee cannot?",
+          "An item drops 10% of the time with pity at try 10. Is the average wait still 10 tries?"
+        ],
+        "es": [
+          "En un juego de dos jugadores la diferencia entre ellos se multiplica por 1.1 en cada turno. ¿Qué tipo de ciclo es y qué revisarías antes de agregar una regla para alcanzar al líder?",
+          "Los costos crecen 50% por nivel y los ingresos crecen 10 monedas fijas por nivel. ¿Qué sentirán los jugadores cerca del nivel 15 y cuáles son dos formas de corregirlo?",
+          "¿Por qué un sumidero porcentual puede frenar la inflación cuando una cuota fija no puede?",
+          "Un objeto sale 10% de las veces, con garantía en el intento 10. ¿La espera promedio sigue siendo de 10 intentos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Feedback Loops and Snowballing",
+            "es": "Ciclos de retroalimentación y bola de nieve"
+          },
+          "definition": {
+            "en": "Circular cause and effect in a game: a reinforcing (positive) loop makes a lead create a bigger lead, called snowballing, while a balancing (negative) loop pushes players back together, as catch-up rules do.",
+            "es": "Causa y efecto en círculo dentro de un juego: un ciclo que refuerza (positivo) hace que una ventaja produzca una ventaja mayor, lo que se llama bola de nieve, mientras que un ciclo que equilibra (negativo) vuelve a juntar a los jugadores, como las reglas para alcanzar al líder."
+          }
+        },
+        {
+          "term": {
+            "en": "Progression Curves",
+            "es": "Curvas de progresión"
+          },
+          "definition": {
+            "en": "Formulas for how cost or power grows with level: linear (equal steps), polynomial (steps that grow steadily) or exponential (each step multiplies the last). What players feel is the cost divided by their income at that moment.",
+            "es": "Fórmulas de cómo crece el costo o el poder con el nivel: lineales (pasos iguales), polinómicas (pasos que crecen de forma constante) o exponenciales (cada paso multiplica al anterior). Lo que siente el jugador es el costo dividido entre sus ingresos en ese momento."
+          }
+        },
+        {
+          "term": {
+            "en": "Currencies and Inflation",
+            "es": "Monedas e inflación"
+          },
+          "definition": {
+            "en": "Currencies are the stores of value a game hands out and accepts. Inflation is the rise in player-set prices when money enters through sources faster than sinks remove it, while the supply of goods stays about the same.",
+            "es": "Las monedas son las reservas de valor que un juego entrega y acepta. La inflación es la subida de los precios que fijan los jugadores cuando el dinero entra por las fuentes más rápido de lo que lo retiran los sumideros, mientras la oferta de bienes sigue casi igual."
+          }
+        },
+        {
+          "term": {
+            "en": "Loot Tables and Pity Systems",
+            "es": "Tablas de botín y sistemas de garantía"
+          },
+          "definition": {
+            "en": "A loot table lists possible rewards with weights or probabilities; a pity system changes the odds after a run of bad luck, usually by guaranteeing the rare item on a fixed try, which caps the worst case and lowers the average wait.",
+            "es": "Una tabla de botín lista las recompensas posibles con pesos o probabilidades; un sistema de garantía cambia las probabilidades después de una mala racha, por lo general asegurando el objeto raro en un intento fijo, lo que limita el peor caso y reduce la espera promedio."
+          }
+        },
+        {
+          "term": {
+            "en": "Difficulty Balancing by the Numbers",
+            "es": "Equilibrar la dificultad con números"
+          },
+          "definition": {
+            "en": "Comparing how long the player survives with how long the enemy survives, zone by zone, and tuning health, damage and defence until the ratio (the survival margin) follows the difficulty curve you planned.",
+            "es": "Comparar cuánto sobrevive el jugador con cuánto sobrevive el enemigo, zona por zona, y ajustar vida, daño y defensa hasta que la proporción (el margen de supervivencia) siga la curva de dificultad planeada."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hard Pity",
+            "es": "Garantía fija"
+          },
+          "definition": {
+            "en": "The try number at which a random reward stops being random: with hard pity at 25, a player who failed 24 times gets the item on try 25 for certain. It turns an unlimited worst case into a known maximum.",
+            "es": "El número de intento en el que una recompensa aleatoria deja de serlo: con garantía fija en 25, quien falló 24 veces recibe el objeto con certeza en el intento 25. Convierte un peor caso sin límite en un máximo conocido."
+          }
+        },
+        {
+          "term": {
+            "en": "Effective HP",
+            "es": "Vida efectiva"
+          },
+          "definition": {
+            "en": "How much raw damage a character can absorb once defences are counted: health divided by the share of damage that gets through. A character with 100 HP that blocks half of all damage has 200 effective HP.",
+            "es": "Cuánto daño bruto puede absorber un personaje cuando se cuentan sus defensas: la vida dividida entre la parte del daño que sí pasa. Un personaje con 100 de vida que bloquea la mitad del daño tiene 200 de vida efectiva."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Balance Concepts, Level 7: advancement, progression and pacing (Ian Schreiber)",
+            "es": "Game Balance Concepts, nivel 7: avance, progresión y ritmo (Ian Schreiber, en inglés)"
+          },
+          "url": "https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/"
+        },
+        {
+          "label": {
+            "en": "Lostgarden: value chains in game economies (Daniel Cook)",
+            "es": "Lostgarden: cadenas de valor en economías de juegos (Daniel Cook, en inglés)"
+          },
+          "url": "https://lostgarden.com/2021/12/12/value-chains/"
+        },
+        {
+          "label": {
+            "en": "Machinations: articles on modelling game systems and economies",
+            "es": "Machinations: artículos sobre modelar sistemas y economías de juegos (en inglés)"
+          },
+          "url": "https://machinations.io/articles"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare: Game Design (CMS.608)",
+            "es": "MIT OpenCourseWare: Diseño de juegos (CMS.608, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/cms-608-game-design-spring-2014/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Each round both armies grow by 15%, and the army that is behind also receives soldiers equal to 20% of the gap at the start of the round. What happens to the gap?",
+            "es": "En cada ronda ambos ejércitos crecen 15%, y el que va atrás recibe además soldados equivalentes a 20% de la diferencia al inicio de la ronda. ¿Qué pasa con la diferencia?"
+          },
+          "options": {
+            "en": [
+              "It shrinks slowly: it is multiplied by 0.95 each round",
+              "It grows by 35% each round",
+              "It disappears after exactly 5 rounds",
+              "It stays the same, because both armies grow equally"
+            ],
+            "es": [
+              "Se reduce poco a poco: se multiplica por 0.95 en cada ronda",
+              "Crece 35% en cada ronda",
+              "Desaparece después de exactamente 5 rondas",
+              "Sigue igual, porque ambos ejércitos crecen lo mismo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Growth multiplies the gap by 1.15 and the catch-up removes 0.20 of it: 1.15 − 0.20 = 0.95. A gain below 1 fades but never jumps to zero.",
+            "es": "El crecimiento multiplica la diferencia por 1.15 y la ayuda quita 0.20 de ella: 1.15 − 0.20 = 0.95. Una ganancia menor que 1 se desvanece, pero nunca salta a cero."
+          }
+        },
+        {
+          "question": {
+            "en": "Testers say your strategy game is \"decided in the first five minutes, but takes forty to finish\". Which change addresses the cause?",
+            "es": "Los jugadores dicen que tu juego de estrategia \"se decide en los primeros cinco minutos, pero tarda cuarenta en terminar\". ¿Qué cambio ataca la causa?"
+          },
+          "options": {
+            "en": [
+              "Give both players more starting resources",
+              "Add more units to the late game",
+              "Weaken the rule that turns an early lead into faster growth",
+              "Shorten the match timer to twenty minutes and change nothing else"
+            ],
+            "es": [
+              "Dar a ambos jugadores más recursos iniciales",
+              "Agregar más unidades al final del juego",
+              "Debilitar la regla que convierte una ventaja temprana en crecimiento más rápido",
+              "Reducir el reloj a veinte minutos y no cambiar nada más"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The early lead is amplified by a reinforcing loop, so weakening that link keeps the result open. Equal gifts leave the gap untouched, and a shorter timer only hides the problem.",
+            "es": "Un ciclo que refuerza amplifica la ventaja temprana, así que debilitar esa conexión mantiene abierto el resultado. Los regalos iguales no tocan la diferencia, y un reloj más corto solo esconde el problema."
+          }
+        },
+        {
+          "question": {
+            "en": "Level 12 costs 7,200 XP and a level-12 player earns 160 XP per minute. How long does the level take?",
+            "es": "El nivel 12 cuesta 7,200 XP y un jugador de nivel 12 gana 160 XP por minuto. ¿Cuánto tarda el nivel?"
+          },
+          "options": {
+            "en": [
+              "4.5 minutes",
+              "45 minutes",
+              "60 minutes",
+              "115 minutes"
+            ],
+            "es": [
+              "4.5 minutos",
+              "45 minutos",
+              "60 minutos",
+              "115 minutos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Time = cost / income = 7,200 / 160 = 45 minutes.",
+            "es": "Tiempo = costo / ingreso = 7,200 / 160 = 45 minutos."
+          }
+        },
+        {
+          "question": {
+            "en": "In which situation is an exponential upgrade cost most likely to feel right for a long time?",
+            "es": "¿En qué situación es más probable que un costo de mejora exponencial se sienta bien durante mucho tiempo?"
+          },
+          "options": {
+            "en": [
+              "Income stays constant forever",
+              "Income grows by a fixed 5 coins per upgrade",
+              "There are only two upgrades in the game",
+              "Each upgrade also multiplies income by a similar percentage"
+            ],
+            "es": [
+              "El ingreso se mantiene constante para siempre",
+              "El ingreso crece 5 monedas fijas por mejora",
+              "Solo hay dos mejoras en el juego",
+              "Cada mejora también multiplica el ingreso por un porcentaje similar"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If cost and income both multiply, the time per upgrade stays in a similar range. Against constant or linear income, an exponential cost turns into a wall.",
+            "es": "Si el costo y el ingreso se multiplican, el tiempo por mejora se mantiene en un rango parecido. Frente a un ingreso constante o lineal, un costo exponencial se convierte en un muro."
+          }
+        },
+        {
+          "question": {
+            "en": "Players earn a net 30 coins a day before storage, and storage removes 2% of their savings each day. Where do savings settle?",
+            "es": "Los jugadores ganan 30 monedas netas al día antes del almacén, y el almacén quita 2% de sus ahorros cada día. ¿Dónde se estabilizan los ahorros?"
+          },
+          "options": {
+            "en": [
+              "60 coins",
+              "600 coins",
+              "They never settle",
+              "1,500 coins"
+            ],
+            "es": [
+              "60 monedas",
+              "600 monedas",
+              "Nunca se estabilizan",
+              "1,500 monedas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Savings stop growing when 2% of them equals 30: 30 / 0.02 = 1,500.",
+            "es": "Los ahorros dejan de crecer cuando 2% de ellos es igual a 30: 30 / 0.02 = 1,500."
+          }
+        },
+        {
+          "question": {
+            "en": "A shop sells a crystal for 45 coins, and a trader pays 50 coins for a crystal, with no limits. What will happen?",
+            "es": "Una tienda vende un cristal por 45 monedas y un comerciante paga 50 monedas por un cristal, sin límites. ¿Qué va a pasar?"
+          },
+          "options": {
+            "en": [
+              "Players will buy and resell in a loop, creating 5 coins per lap",
+              "Nothing, because the prices are almost equal",
+              "Crystals will act as a sink and lower inflation",
+              "Players will stop using crystals"
+            ],
+            "es": [
+              "Los jugadores comprarán y revenderán en círculo, creando 5 monedas por vuelta",
+              "Nada, porque los precios son casi iguales",
+              "Los cristales actuarán como sumidero y bajarán la inflación",
+              "Los jugadores dejarán de usar cristales"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Selling for more than the purchase price is an unlimited source of money. The shop must charge more than the trader pays, or trades must be limited.",
+            "es": "Vender por más de lo que cuesta comprar es una fuente ilimitada de dinero. La tienda debe cobrar más de lo que paga el comerciante, o hay que limitar los intercambios."
+          }
+        },
+        {
+          "question": {
+            "en": "A skin drops 1% of the time and you add a guarantee on try 100. Compared with no guarantee, what happens to the average number of tries (which was 100)?",
+            "es": "Un aspecto sale 1% de las veces y agregas una garantía en el intento 100. Comparado con no tener garantía, ¿qué pasa con el número promedio de intentos (que era 100)?"
+          },
+          "options": {
+            "en": [
+              "It stays at 100, since only the worst case changes",
+              "It rises above 100",
+              "It falls to about 63",
+              "It falls to exactly 50"
+            ],
+            "es": [
+              "Se queda en 100, porque solo cambia el peor caso",
+              "Sube a más de 100",
+              "Baja a cerca de 63",
+              "Baja exactamente a 50"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "(1 − 0.99¹⁰⁰) / 0.01 ≈ (1 − 0.366) / 0.01 ≈ 63. Cutting off the long waits lowers the average as well as the worst case.",
+            "es": "(1 − 0.99¹⁰⁰) / 0.01 ≈ (1 − 0.366) / 0.01 ≈ 63. Cortar las esperas largas baja el promedio además del peor caso."
+          }
+        },
+        {
+          "question": {
+            "en": "A set has 4 equally likely cards. A player has 3 of them. On average, how many more packs of one card are needed for the last one?",
+            "es": "Una colección tiene 4 cartas igual de probables. Un jugador ya tiene 3. En promedio, ¿cuántos sobres más de una carta necesita para la última?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "4",
+              "2",
+              "8.3"
+            ],
+            "es": [
+              "1",
+              "4",
+              "2",
+              "8.3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The missing card has chance 1/4 per pack, so it takes 4 packs on average. The whole set takes 4/4 + 4/3 + 4/2 + 4/1 ≈ 8.3.",
+            "es": "La carta que falta tiene probabilidad 1/4 por sobre, así que toma 4 sobres en promedio. La colección entera toma 4/4 + 4/3 + 4/2 + 4/1 ≈ 8.3."
+          }
+        },
+        {
+          "question": {
+            "en": "A knight has 150 HP and blocks 25% of damage. An enemy deals 20 DPS. How long does the knight survive?",
+            "es": "Un caballero tiene 150 de vida y bloquea 25% del daño. Un enemigo hace 20 DPS. ¿Cuánto sobrevive el caballero?"
+          },
+          "options": {
+            "en": [
+              "7.5 s",
+              "9.4 s",
+              "10 s",
+              "30 s"
+            ],
+            "es": [
+              "7.5 s",
+              "9.4 s",
+              "10 s",
+              "30 s"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Effective HP = 150 / 0.75 = 200, and 200 / 20 = 10 seconds.",
+            "es": "Vida efectiva = 150 / 0.75 = 200, y 200 / 20 = 10 segundos."
+          }
+        },
+        {
+          "question": {
+            "en": "In zone 4 a player survives 20 s and needs 25 s to beat the enemy. What does the margin tell you?",
+            "es": "En la zona 4 un jugador sobrevive 20 s y necesita 25 s para vencer al enemigo. ¿Qué te dice el margen?"
+          },
+          "options": {
+            "en": [
+              "Margin 1.25: comfortable",
+              "Margin 0.8: standing and trading blows loses, so dodging or healing is required",
+              "Margin 5: far too easy",
+              "Nothing, because margins only apply to bosses"
+            ],
+            "es": [
+              "Margen 1.25: cómodo",
+              "Margen 0.8: intercambiar golpes sin moverse pierde, así que hay que esquivar o curarse",
+              "Margen 5: demasiado fácil",
+              "Nada, porque los márgenes solo se aplican a jefes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "20 / 25 = 0.8. Below 1 the enemy wins a plain exchange. That can be intended, if the player has tools such as dodging and has been taught to use them.",
+            "es": "20 / 25 = 0.8. Por debajo de 1 el enemigo gana un intercambio directo. Puede ser intencional si el jugador tiene herramientas como esquivar y ya aprendió a usarlas."
+          }
+        }
+      ]
+    },
+    "gdes-narrative-world": {
+      "minutes": 120,
+      "prerequisites": [
+        "gdes-systems-economy"
+      ],
+      "whyItMatters": {
+        "en": "A novelist controls every second of the reader's attention; a game writer controls almost none of it. Players look the wrong way during the big speech, visit the last town first, sell the magic key and skip the text. They also do something no reader can: they act, and remember those actions as their own story. Designing narrative for games means planning for both facts. The work is part craft and part arithmetic: how many scenes a choice really costs, how many combinations of facts must be tested, how many clues it takes for almost everyone to understand, and how much reading fits in an hour of play.",
+        "es": "Quien escribe una novela controla cada segundo de la atención del lector; quien escribe un juego no controla casi nada. Los jugadores miran hacia otro lado durante el gran discurso, visitan primero el último pueblo, venden la llave mágica y se saltan el texto. También hacen algo que ningún lector puede hacer: actúan, y recuerdan esas acciones como su propia historia. Diseñar narrativa para juegos es planear para ambos hechos. El trabajo es parte oficio y parte aritmética: cuántas escenas cuesta de verdad una decisión, cuántas combinaciones de hechos hay que probar, cuántas pistas hacen falta para que casi todos entiendan y cuánta lectura cabe en una hora de juego."
+      },
+      "objectives": {
+        "en": [
+          "Map a story structure onto play time and find gaps where nothing moves the story forward.",
+          "Count scenes, state combinations and paths to each ending for tree, foldback and flag-based stories.",
+          "Draw a quest as a dependency graph, vary its verbs, check it for soft locks and price its reward.",
+          "Write a short character sheet and plan dialogue, barks and translation within a word budget.",
+          "Place redundant environmental clues and judge whether a choice gives the player real agency."
+        ],
+        "es": [
+          "Llevar una estructura narrativa al tiempo de juego y encontrar huecos donde nada hace avanzar la historia.",
+          "Contar escenas, combinaciones de estado y caminos a cada final en historias de árbol, que se reúnen y basadas en banderas.",
+          "Dibujar una misión como grafo de dependencias, variar sus verbos, revisar si tiene bloqueos sin salida y ponerle precio a su recompensa.",
+          "Escribir una ficha breve de personaje y planear diálogos, frases sueltas y traducción dentro de un presupuesto de palabras.",
+          "Colocar pistas ambientales redundantes y juzgar si una decisión le da agencia real al jugador."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Branch and bottleneck, pacing and level design from Levels, Narrative and Experience",
+          "Powers of 2, percentages and simple probability"
+        ],
+        "es": [
+          "Ramas que se reúnen, ritmo y diseño de niveles de Niveles, narrativa y experiencia",
+          "Potencias de 2, porcentajes y probabilidad simple"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Structure is measured in play time: look for the longest gap between beats, not only at the order of events.",
+          "A tree doubles with each choice; a foldback adds a fixed amount. Flags are cheap to write and expensive to test.",
+          "A quest is a graph of verbs. Vary the verbs, protect the key items and pay fairly per minute.",
+          "Write to a word budget: every word is read, recorded, translated and tested.",
+          "Players miss things, so tell each essential fact in at least three places, and let choices be informed, different and acknowledged."
+        ],
+        "es": [
+          "La estructura se mide en tiempo de juego: busca el hueco más largo entre momentos, no solo el orden de los hechos.",
+          "Un árbol se duplica con cada decisión; una estructura que se reúne suma una cantidad fija. Las banderas son baratas de escribir y caras de probar.",
+          "Una misión es un grafo de verbos. Varía los verbos, protege los objetos clave y paga de forma justa por minuto.",
+          "Escribe con un presupuesto de palabras: cada palabra se lee, se graba, se traduce y se prueba.",
+          "Los jugadores pasan cosas por alto, así que cuenta cada hecho esencial en al menos tres lugares, y haz que las decisiones sean informadas, distintas y reconocidas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Putting the most exciting event in a cutscene while the player only walks between events.",
+          "Promising that \"every choice matters\" before counting the scenes, then cutting most of them in the last month.",
+          "Letting players sell, drop or destroy an item that a later quest step needs.",
+          "Hiding the one fact that explains the ending in a single optional note."
+        ],
+        "es": [
+          "Poner el hecho más emocionante en una cinemática mientras el jugador solo camina entre un hecho y otro.",
+          "Prometer que \"cada decisión importa\" antes de contar las escenas, y luego recortar la mayoría en el último mes.",
+          "Permitir que los jugadores vendan, tiren o destruyan un objeto que necesita un paso posterior de la misión.",
+          "Esconder el único hecho que explica el final en una sola nota opcional."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Choose an original one-hour game idea. Place its story beats on a 60-minute line, find the longest gap and invent one playable beat to fill it.",
+          "Write a story with three choices twice: as a full tree and as a foldback. Count the scenes in each and the share a single player sees.",
+          "Design a six-step quest as a graph with at least three different verbs. Then try to break it: list three ways a player could make it impossible to finish.",
+          "Create two characters with a want, a fear and a speaking habit. Write the same message (the bridge is closed) in each voice, in 12 words or fewer.",
+          "Draw a room on a grid that tells what happened there without any text. Show it to someone and write down what they conclude."
+        ],
+        "es": [
+          "Elige una idea original para un juego de una hora. Coloca los momentos de la historia en una línea de 60 minutos, encuentra el hueco más largo e inventa un momento jugable para llenarlo.",
+          "Escribe dos veces una historia con tres decisiones: como árbol completo y como estructura que se reúne. Cuenta las escenas de cada una y la parte que ve un solo jugador.",
+          "Diseña una misión de seis pasos como grafo con al menos tres verbos distintos. Luego intenta romperla: haz una lista de tres formas en que un jugador podría volverla imposible de terminar.",
+          "Crea dos personajes con un deseo, un miedo y un hábito al hablar. Escribe el mismo mensaje (el puente está cerrado) con cada voz, en 12 palabras o menos.",
+          "Dibuja en una cuadrícula una habitación que cuente lo que pasó ahí sin ningún texto. Muéstrasela a alguien y anota qué concluye."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A story has 6 yes/no choices in a row and never merges. How many endings does it need, and why do few games do this?",
+          "Why should an important story moment happen while the player is acting?",
+          "A clue is missed by 40% of players. How likely is it that a player misses three such independent clues, and what does \"independent\" require in practice?",
+          "What three things does a choice need so that the player feels agency?"
+        ],
+        "es": [
+          "Una historia tiene 6 decisiones de sí o no seguidas y nunca se reúne. ¿Cuántos finales necesita y por qué pocos juegos hacen esto?",
+          "¿Por qué un momento importante de la historia debería ocurrir mientras el jugador actúa?",
+          "El 40% de los jugadores pasa por alto una pista. ¿Qué tan probable es que alguien no vea tres pistas independientes así, y qué exige en la práctica que sean \"independientes\"?",
+          "¿Qué tres cosas necesita una decisión para que el jugador sienta agencia?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Story Structure for Games",
+            "es": "Estructura de historias para juegos"
+          },
+          "definition": {
+            "en": "The arrangement of story beats over play time, such as three acts or the four-part kishōtenketsu, adapted to games where the player controls the pace and the most important events should happen through play.",
+            "es": "El orden de los momentos de la historia a lo largo del tiempo de juego, como los tres actos o el kishōtenketsu de cuatro partes, adaptado a juegos en los que el jugador controla el ritmo y los hechos más importantes deberían ocurrir jugando."
+          }
+        },
+        {
+          "term": {
+            "en": "Branching Structures and State",
+            "es": "Estructuras ramificadas y estado"
+          },
+          "definition": {
+            "en": "The shape of a story that reacts to choices (full tree, foldback that merges again, or hub) together with the remembered facts, or flags, that later scenes check. Shape decides writing cost; flags decide how many combinations must be tested.",
+            "es": "La forma de una historia que reacciona a las decisiones (árbol completo, estructura que se reúne o centro) junto con los hechos recordados, o banderas, que las escenas posteriores consultan. La forma decide el costo de escritura; las banderas, cuántas combinaciones hay que probar."
+          }
+        },
+        {
+          "term": {
+            "en": "Quests and Objectives",
+            "es": "Misiones y objetivos"
+          },
+          "definition": {
+            "en": "Structured goals given to the player: a reason, one or more objectives with an action verb, an order of dependencies, and a reward. Good sets vary the verbs and can never be left in an unfinishable state.",
+            "es": "Metas estructuradas que se dan al jugador: una razón, uno o más objetivos con un verbo de acción, un orden de dependencias y una recompensa. Un buen conjunto varía los verbos y nunca puede quedar en un estado imposible de terminar."
+          }
+        },
+        {
+          "term": {
+            "en": "Characters and Dialogue",
+            "es": "Personajes y diálogo"
+          },
+          "definition": {
+            "en": "People in the game defined by what they want, what they fear and how they speak, expressed through conversations and short reactive lines (barks) that must fit a limited budget of words, recordings and translations.",
+            "es": "Personas del juego definidas por lo que quieren, lo que temen y cómo hablan, expresadas en conversaciones y en frases cortas que reaccionan (barks), todo dentro de un presupuesto limitado de palabras, grabaciones y traducciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Environmental Storytelling and Agency",
+            "es": "Narrativa ambiental y agencia"
+          },
+          "definition": {
+            "en": "Telling the story through places and objects that players interpret for themselves, and giving them choices with enough information, real alternatives and visible consequences so that they feel like authors of what happens.",
+            "es": "Contar la historia con lugares y objetos que los jugadores interpretan por su cuenta, y darles decisiones con información suficiente, alternativas reales y consecuencias visibles para que se sientan autores de lo que ocurre."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Foldback Structure",
+            "es": "Estructura que se reúne"
+          },
+          "definition": {
+            "en": "A branching story whose paths split after a choice and merge again at a shared scene, while flags remember what was chosen. It keeps writing cost growing in a straight line instead of doubling with every choice.",
+            "es": "Una historia ramificada cuyos caminos se separan después de una decisión y se reúnen en una escena compartida, mientras las banderas recuerdan lo elegido. Hace que el costo de escritura crezca en línea recta en lugar de duplicarse con cada decisión."
+          }
+        },
+        {
+          "term": {
+            "en": "Soft Lock",
+            "es": "Bloqueo sin salida"
+          },
+          "definition": {
+            "en": "A state in which the game still runs but the player can no longer finish, for example because a key item was sold or a needed character left. Unlike a crash, it gives no message, so players may waste hours before noticing.",
+            "es": "Un estado en el que el juego sigue funcionando pero el jugador ya no puede terminar, por ejemplo porque vendió un objeto clave o porque un personaje necesario se fue. A diferencia de un fallo del programa, no muestra ningún aviso, así que se pueden perder horas antes de notarlo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Standard Patterns in Choice-Based Games (Sam Kabo Ashwell)",
+            "es": "Patrones comunes en juegos basados en decisiones (Sam Kabo Ashwell, en inglés)"
+          },
+          "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/"
+        },
+        {
+          "label": {
+            "en": "Beyond Branching: quality-based and salience-based narrative structures (Emily Short)",
+            "es": "Más allá de las ramas: estructuras narrativas por cualidades y por relevancia (Emily Short, en inglés)"
+          },
+          "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/"
+        },
+        {
+          "label": {
+            "en": "Twine: a free tool for planning and testing interactive stories",
+            "es": "Twine: una herramienta gratuita para planear y probar historias interactivas"
+          },
+          "url": "https://twinery.org/"
+        },
+        {
+          "label": {
+            "en": "ink: a free scripting language for branching dialogue (inkle)",
+            "es": "ink: un lenguaje gratuito para diálogos ramificados (inkle, en inglés)"
+          },
+          "url": "https://www.inklestudios.com/ink/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Story beats fall at minutes 0, 8, 15, 40, 52 and 70 of a 70-minute game. Where should you look first for a pacing problem?",
+            "es": "Los momentos de la historia caen en los minutos 0, 8, 15, 40, 52 y 70 de un juego de 70 minutos. ¿Dónde deberías buscar primero un problema de ritmo?"
+          },
+          "options": {
+            "en": [
+              "Between minutes 0 and 8",
+              "Between minutes 40 and 52",
+              "Between minutes 52 and 70",
+              "Between minutes 15 and 40"
+            ],
+            "es": [
+              "Entre los minutos 0 y 8",
+              "Entre los minutos 40 y 52",
+              "Entre los minutos 52 y 70",
+              "Entre los minutos 15 y 40"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The gaps are 8, 7, 25, 12 and 18 minutes. The 25-minute gap in the middle is the longest stretch without story movement.",
+            "es": "Los huecos son de 8, 7, 25, 12 y 18 minutos. El de 25 minutos en el medio es el tramo más largo sin avance de la historia."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes kishōtenketsu useful for a calm game with no enemies?",
+            "es": "¿Qué hace útil al kishōtenketsu para un juego tranquilo sin enemigos?"
+          },
+          "options": {
+            "en": [
+              "It creates interest through a surprising turn and its resolution, without requiring a central conflict",
+              "It has fewer parts than three acts, so it is cheaper to write",
+              "It requires a villain who appears in part three",
+              "It removes the need for an ending"
+            ],
+            "es": [
+              "Genera interés con un giro inesperado y su resolución, sin exigir un conflicto central",
+              "Tiene menos partes que los tres actos, así que es más barato de escribir",
+              "Exige un villano que aparece en la tercera parte",
+              "Elimina la necesidad de un final"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Its four parts introduce, develop, turn and reconcile. The interest comes from the turn, so no opponent is needed.",
+            "es": "Sus cuatro partes presentan, desarrollan, giran y reconcilian. El interés viene del giro, así que no hace falta un oponente."
+          }
+        },
+        {
+          "question": {
+            "en": "A foldback story has 8 shared scenes, 5 choices with 2 variants each and 2 endings. How many scenes must be written?",
+            "es": "Una historia que se reúne tiene 8 escenas compartidas, 5 decisiones con 2 variantes cada una y 2 finales. ¿Cuántas escenas hay que escribir?"
+          },
+          "options": {
+            "en": [
+              "15",
+              "20",
+              "32",
+              "42"
+            ],
+            "es": [
+              "15",
+              "20",
+              "32",
+              "42"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "8 + 5 × 2 + 2 = 20. One play sees 8 + 5 + 1 = 14 of them.",
+            "es": "8 + 5 × 2 + 2 = 20. Una partida ve 8 + 5 + 1 = 14 de ellas."
+          }
+        },
+        {
+          "question": {
+            "en": "You add one more independent yes/no flag to a story that already has 6. What happens to the number of state combinations?",
+            "es": "Agregas una bandera independiente de sí o no a una historia que ya tiene 6. ¿Qué pasa con el número de combinaciones de estado?"
+          },
+          "options": {
+            "en": [
+              "It grows by 1, from 6 to 7",
+              "It grows by 2, from 64 to 66",
+              "It doubles, from 64 to 128",
+              "It stays at 64 if no scene uses the flag twice"
+            ],
+            "es": [
+              "Crece en 1, de 6 a 7",
+              "Crece en 2, de 64 a 66",
+              "Se duplica, de 64 a 128",
+              "Se queda en 64 si ninguna escena usa la bandera dos veces"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each yes/no flag doubles the combinations: 2⁶ = 64 becomes 2⁷ = 128. That is why summary values are so helpful for testing.",
+            "es": "Cada bandera de sí o no duplica las combinaciones: 2⁶ = 64 pasa a 2⁷ = 128. Por eso los valores que resumen ayudan tanto en las pruebas."
+          }
+        },
+        {
+          "question": {
+            "en": "Players can sell the crown that the final quest step needs. The merchant does not sell it back. What is this, and what is the best fix?",
+            "es": "Los jugadores pueden vender la corona que necesita el último paso de la misión. El comerciante no la revende. ¿Qué es esto y cuál es el mejor arreglo?"
+          },
+          "options": {
+            "en": [
+              "A crash; restart the game automatically",
+              "Player agency; leave it as it is",
+              "A difficulty spike; lower the price of the crown",
+              "A soft lock; mark the crown as a key item that cannot be sold"
+            ],
+            "es": [
+              "Un fallo del programa; reiniciar el juego automáticamente",
+              "Agencia del jugador; dejarlo así",
+              "Un pico de dificultad; bajar el precio de la corona",
+              "Un bloqueo sin salida; marcar la corona como objeto clave que no se puede vender"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The game keeps running but can no longer be finished. Protecting key items, or offering a buy-back, removes the unfinishable state.",
+            "es": "El juego sigue funcionando pero ya no se puede terminar. Proteger los objetos clave, o permitir recomprarlos, elimina el estado imposible."
+          }
+        },
+        {
+          "question": {
+            "en": "A main quest pays 240 coins and takes 40 minutes. Fishing pays 8 coins per minute. What is the smallest reward that makes the quest pay as well as fishing?",
+            "es": "Una misión principal paga 240 monedas y toma 40 minutos. Pescar paga 8 monedas por minuto. ¿Cuál es la recompensa mínima para que la misión pague igual que pescar?"
+          },
+          "options": {
+            "en": [
+              "248 coins",
+              "280 coins",
+              "320 coins",
+              "480 coins"
+            ],
+            "es": [
+              "248 monedas",
+              "280 monedas",
+              "320 monedas",
+              "480 monedas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "8 × 40 = 320. At 240 the quest pays only 6 coins per minute.",
+            "es": "8 × 40 = 320. Con 240 la misión paga solo 6 monedas por minuto."
+          }
+        },
+        {
+          "question": {
+            "en": "A shopkeeper says a line every 15 seconds and players stay 6 minutes per visit. With 8 lines dealt from a shuffled deck, how many times is each heard in one visit?",
+            "es": "Una tendera dice una línea cada 15 segundos y los jugadores se quedan 6 minutos por visita. Con 8 líneas repartidas de una baraja mezclada, ¿cuántas veces se oye cada una en una visita?"
+          },
+          "options": {
+            "en": [
+              "3 times",
+              "Once",
+              "8 times",
+              "24 times"
+            ],
+            "es": [
+              "3 veces",
+              "Una vez",
+              "8 veces",
+              "24 veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "6 × 60 / 15 = 24 lines are heard, and 24 / 8 = 3 times each. For at most 2 she needs 12 lines.",
+            "es": "Se oyen 6 × 60 / 15 = 24 líneas, y 24 / 8 = 3 veces cada una. Para un máximo de 2 necesita 12 líneas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line shows the most character for the message \"the bridge is out\"?",
+            "es": "¿Qué línea muestra más carácter para el mensaje \"el puente se cayó\"?"
+          },
+          "options": {
+            "en": [
+              "The bridge is out.",
+              "Bridge fell. I told them oak, not pine. Nobody asks a carpenter.",
+              "Attention: the bridge is currently out of service.",
+              "Traveller, you cannot cross the bridge because it is out."
+            ],
+            "es": [
+              "El puente se cayó.",
+              "Se cayó el puente. Les dije roble, no pino. Nadie le pregunta a un carpintero.",
+              "Atención: el puente está fuera de servicio.",
+              "Viajero, no puedes cruzar el puente porque se cayó."
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It gives the same information and also reveals a job, a grievance and a rhythm of speech. Only one person in the game could say it.",
+            "es": "Da la misma información y además revela un oficio, una queja y un ritmo al hablar. Solo una persona del juego podría decirla."
+          }
+        },
+        {
+          "question": {
+            "en": "The twist only makes sense if players know the captain is alive. Playtests show 50% notice any one clue. Which plan is the safest?",
+            "es": "El giro solo tiene sentido si los jugadores saben que el capitán está vivo. Las pruebas muestran que 50% nota una pista cualquiera. ¿Qué plan es el más seguro?"
+          },
+          "options": {
+            "en": [
+              "One very detailed optional diary",
+              "Four notes in the same hidden chest",
+              "One clue the player must use to progress, plus three different clues around the ship",
+              "A louder sound effect when the diary is near"
+            ],
+            "es": [
+              "Un diario opcional muy detallado",
+              "Cuatro notas en el mismo cofre escondido",
+              "Una pista que el jugador deba usar para avanzar, más tres pistas distintas por el barco",
+              "Un sonido más fuerte cuando el diario está cerca"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "An unavoidable clue reaches almost everyone, and varied clues in separate places add independent chances. Four notes in one chest act as a single clue.",
+            "es": "Una pista inevitable llega a casi todos, y pistas variadas en lugares separados suman oportunidades independientes. Cuatro notas en un cofre actúan como una sola pista."
+          }
+        },
+        {
+          "question": {
+            "en": "The game asks \"left tunnel or right tunnel?\" with no hints, and both lead to the same room. How do you turn this into a choice with agency at low cost?",
+            "es": "El juego pregunta \"¿túnel izquierdo o derecho?\" sin pistas, y ambos llevan a la misma sala. ¿Cómo lo conviertes en una decisión con agencia a bajo costo?"
+          },
+          "options": {
+            "en": [
+              "Add a third identical tunnel",
+              "Tell the player that the choice was important",
+              "Add a timer to the choice",
+              "Give each tunnel a visible trait (one dry and long, one short and flooded) and let a companion comment on the result"
+            ],
+            "es": [
+              "Agregar un tercer túnel idéntico",
+              "Decirle al jugador que la decisión fue importante",
+              "Agregar un temporizador a la decisión",
+              "Dar a cada túnel un rasgo visible (uno seco y largo, otro corto e inundado) y que un acompañante comente el resultado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Now the player has information, a real difference and an acknowledged consequence, even though the paths still merge.",
+            "es": "Ahora el jugador tiene información, una diferencia real y una consecuencia reconocida, aunque los caminos se sigan juntando."
+          }
+        }
+      ]
+    },
+    "gdes-players-ux": {
+      "minutes": 125,
+      "prerequisites": [
+        "gdes-narrative-world"
+      ],
+      "whyItMatters": {
+        "en": "Two people can play the same level and have opposite evenings. One is learning, choosing and laughing with friends; the other is stuck, lost in a menu or paying to stop an annoyance the designer created. Knowing which of those you are building is a design skill, and it can be practised on paper. This module treats the player as somebody with needs, limits, a budget and rights: it compares what researchers have actually found about motivation, plans the first ten minutes like a lesson, measures what each failure really costs, and checks a shop as if a friend were going to use it.",
+        "es": "Dos personas pueden jugar el mismo nivel y tener noches opuestas. Una aprende, elige y se ríe con sus amigos; la otra está atorada, perdida en un menú o pagando para quitar una molestia que creó el propio diseñador. Saber cuál de las dos estás construyendo es una habilidad de diseño, y se puede practicar en papel. Este módulo trata al jugador como alguien con necesidades, límites, un presupuesto y derechos: compara lo que de verdad han encontrado quienes investigan la motivación, planea los primeros diez minutos como una clase, mide cuánto cuesta realmente cada fallo y revisa una tienda como si fuera a usarla una amistad."
+      },
+      "objectives": {
+        "en": [
+          "Compare Bartle, Yee and self-determination theory, say what evidence each rests on, and use one to rank features.",
+          "Plan a first session as a sequence of taught, tested and combined skills with a short time to fun.",
+          "Check a difficulty sequence against a flow band and compute the expected time lost to failure.",
+          "Specify assist options with numbers: game speed, timing windows, subtitle duration and text size.",
+          "Audit offers for dark patterns and redesign them so that a fully informed player would still accept them."
+        ],
+        "es": [
+          "Comparar a Bartle, a Yee y la teoría de la autodeterminación, decir en qué evidencia se apoya cada uno y usar uno para ordenar funciones.",
+          "Planear una primera sesión como una secuencia de habilidades enseñadas, puestas a prueba y combinadas, con poco tiempo hasta la diversión.",
+          "Comparar una secuencia de dificultad con una banda de flujo y calcular el tiempo esperado que se pierde al fallar.",
+          "Especificar opciones de asistencia con números: velocidad del juego, ventanas de tiempo, duración de subtítulos y tamaño de texto.",
+          "Auditar ofertas en busca de patrones oscuros y rediseñarlas para que un jugador con toda la información igual las aceptaría."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Difficulty curves, onboarding and accessibility basics from the earlier modules",
+          "Expected value, weighted sums and unit conversions"
+        ],
+        "es": [
+          "Curvas de dificultad, introducción al juego y accesibilidad básica de los módulos anteriores",
+          "Valor esperado, sumas ponderadas y conversión de unidades"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Motivation models are lenses, not laws: Bartle came from observing text worlds, Yee from surveys, and self-determination theory from general psychology.",
+          "Teach each skill three times (safe, tested, combined) and get the first real decision on screen early.",
+          "Before lowering difficulty, lower the cost of failure: faster reloads and closer checkpoints keep the challenge intact.",
+          "Assist options need numbers, honest names and no shame.",
+          "If an offer only works because the player misunderstands it, it is a dark pattern."
+        ],
+        "es": [
+          "Los modelos de motivación son lentes, no leyes: Bartle nació de observar mundos de texto, Yee de encuestas y la teoría de la autodeterminación de la psicología general.",
+          "Enseña cada habilidad tres veces (sin riesgo, a prueba y combinada) y pon pronto en pantalla la primera decisión real.",
+          "Antes de bajar la dificultad, baja el costo de fallar: recargas más rápidas y puntos de control más cercanos conservan el desafío.",
+          "Las opciones de asistencia necesitan números, nombres honestos y nada de vergüenza.",
+          "Si una oferta solo funciona porque el jugador la entiende mal, es un patrón oscuro."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Sorting every player into one of four boxes and designing for the boxes; most people show a mixture that changes with the game and the day.",
+          "Explaining every control on the first screen, long before the player needs most of them.",
+          "Hiding assist options, or labelling them with jokes that insult the people who use them.",
+          "Defending a manipulative offer with \"nobody is forced to buy\": the question is whether they understood what they were buying."
+        ],
+        "es": [
+          "Clasificar a cada jugador en una de cuatro cajas y diseñar para las cajas; la mayoría de la gente es una mezcla que cambia según el juego y el día.",
+          "Explicar todos los controles en la primera pantalla, mucho antes de que el jugador necesite la mayoría.",
+          "Esconder las opciones de asistencia, o ponerles nombres en broma que insultan a quienes las usan.",
+          "Defender una oferta manipuladora con \"nadie está obligado a comprar\": la pregunta es si entendieron lo que compraban."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Interview three people about a game they love. Tag each reason they give as autonomy, competence, relatedness or \"something else\", and note what the model fails to capture.",
+          "List the first five skills of an original game idea and plan 15 teaching moments (three per skill) in order, with seconds for each.",
+          "Play a hard section of any game and time three things: the attempt, the reload and the walk back. Compute what share of a failure is not play.",
+          "Write an options menu for a game about catching falling stars, with at least five assist options, the values of each one and a neutral one-line description.",
+          "Take a shop screen from a game on your phone. List the real prices, the currencies, the timers and the discounts, and rewrite the screen so nothing is hidden."
+        ],
+        "es": [
+          "Entrevista a tres personas sobre un juego que aman. Marca cada razón que den como autonomía, competencia, relación u \"otra cosa\", y anota lo que el modelo no logra captar.",
+          "Haz una lista de las primeras cinco habilidades de una idea original de juego y planea 15 momentos de enseñanza (tres por habilidad) en orden, con los segundos de cada uno.",
+          "Juega una sección difícil de cualquier juego y mide tres cosas: el intento, la recarga y el camino de regreso. Calcula qué parte de cada fallo no es juego.",
+          "Escribe un menú de opciones para un juego de atrapar estrellas fugaces, con al menos cinco opciones de asistencia, los valores de cada una y una descripción neutral de una línea.",
+          "Toma la pantalla de tienda de un juego de tu teléfono. Haz una lista de los precios reales, las monedas, los temporizadores y los descuentos, y reescribe la pantalla para que nada esté escondido."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Bartle's types and Yee's motivations both mention achievement and socialising. What is the main difference in how the two were made?",
+          "A player fails a jump three times, and each failure costs 5 seconds of jumping and 35 seconds of walking back. What should you change first?",
+          "A subtitle of 60 characters is shown for 3 seconds and your target is 15 characters per second. Is it long enough?",
+          "Give a quick test that separates a fair offer from a dark pattern."
+        ],
+        "es": [
+          "Los tipos de Bartle y las motivaciones de Yee mencionan logros y vida social. ¿Cuál es la diferencia principal en cómo se hicieron?",
+          "Un jugador falla un salto tres veces, y cada fallo cuesta 5 segundos de salto y 35 segundos de camino de regreso. ¿Qué deberías cambiar primero?",
+          "Un subtítulo de 60 caracteres se muestra 3 segundos y tu meta es de 15 caracteres por segundo. ¿Es suficiente?",
+          "Da una prueba rápida que separe una oferta justa de un patrón oscuro."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Player Motivation Models",
+            "es": "Modelos de motivación del jugador"
+          },
+          "definition": {
+            "en": "Research-based or experience-based descriptions of why people play, such as Bartle's four types, Yee's survey factors and self-determination theory. Each was built from particular players and questions, so each explains some games better than others.",
+            "es": "Descripciones basadas en investigación o en experiencia de por qué juega la gente, como los cuatro tipos de Bartle, los factores de las encuestas de Yee y la teoría de la autodeterminación. Cada una nació de ciertos jugadores y ciertas preguntas, así que explica unos juegos mejor que otros."
+          }
+        },
+        {
+          "term": {
+            "en": "Onboarding Plans",
+            "es": "Planes de introducción al juego"
+          },
+          "definition": {
+            "en": "A schedule for the first session: which skills the player needs, in which order, how many times each one is practised (safely, under test and combined) and how soon the first interesting decision arrives.",
+            "es": "Un calendario para la primera sesión: qué habilidades necesita el jugador, en qué orden, cuántas veces practica cada una (sin riesgo, a prueba y combinada) y qué tan pronto llega la primera decisión interesante."
+          }
+        },
+        {
+          "term": {
+            "en": "Flow and the Cost of Failure",
+            "es": "El flujo y el costo de fallar"
+          },
+          "definition": {
+            "en": "Flow is the absorbed state described by Mihaly Csikszentmihalyi, more likely when challenge and skill are in balance. The cost of failure is the time and progress a player loses with each failed try, which can break that state even when the challenge is right.",
+            "es": "El flujo es el estado de concentración total que describió Mihaly Csikszentmihalyi, más probable cuando el desafío y la habilidad están en equilibrio. El costo de fallar es el tiempo y el progreso que se pierden en cada intento fallido, y puede romper ese estado aunque el desafío sea el correcto."
+          }
+        },
+        {
+          "term": {
+            "en": "Assist Options and Readability",
+            "es": "Opciones de asistencia y legibilidad"
+          },
+          "definition": {
+            "en": "Settings that let more people play the same game: slower speed, wider timing windows, toggles instead of holds, larger text, and subtitles that stay on screen long enough to be read.",
+            "es": "Ajustes que permiten que más personas jueguen el mismo juego: velocidad más lenta, ventanas de tiempo más amplias, interruptores en lugar de mantener presionado, texto más grande y subtítulos que duran lo suficiente para leerse."
+          }
+        },
+        {
+          "term": {
+            "en": "Fair Monetization",
+            "es": "Monetización justa"
+          },
+          "definition": {
+            "en": "Earning money in ways that players understand and would agree to with full information: real prices, honest discounts, no invented urgency, limits that protect heavy spenders and children, and value that does not depend on frustration.",
+            "es": "Ganar dinero de maneras que los jugadores entienden y aceptarían con toda la información: precios reales, descuentos honestos, sin urgencia inventada, límites que protegen a quienes gastan mucho y a los menores, y un valor que no depende de la frustración."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Self-Determination Theory",
+            "es": "Teoría de la autodeterminación"
+          },
+          "definition": {
+            "en": "A psychological theory by Edward Deci and Richard Ryan. It proposes that people stay motivated when three needs are met: autonomy (my choices are mine), competence (I am getting better) and relatedness (I matter to others). Ryan, Rigby and Przybylski applied it to video games in 2006.",
+            "es": "Una teoría psicológica de Edward Deci y Richard Ryan. Propone que las personas se mantienen motivadas cuando se cubren tres necesidades: autonomía (mis decisiones son mías), competencia (estoy mejorando) y relación (les importo a otros). Ryan, Rigby y Przybylski la aplicaron a los videojuegos en 2006."
+          }
+        },
+        {
+          "term": {
+            "en": "Assist Mode",
+            "es": "Modo de asistencia"
+          },
+          "definition": {
+            "en": "A set of optional settings that reduce or remove a barrier, such as slower game speed, extra health or skipping a section, offered openly and without punishment so that players decide for themselves how much help they want.",
+            "es": "Un conjunto de ajustes opcionales que reducen o eliminan una barrera, como una velocidad más lenta, vida extra o saltar una sección, ofrecidos abiertamente y sin castigo para que cada jugador decida cuánta ayuda quiere."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs (Richard Bartle, 1996)",
+            "es": "Hearts, Clubs, Diamonds, Spades: Players Who Suit MUDs (Richard Bartle, 1996, en inglés)"
+          },
+          "url": "https://mud.co.uk/richard/hcds.htm"
+        },
+        {
+          "label": {
+            "en": "Motivations for play in online games (Nick Yee), PDF",
+            "es": "Motivaciones para jugar en línea (Nick Yee), PDF en inglés"
+          },
+          "url": "https://www.nickyee.com/daedalus/motivations.pdf"
+        },
+        {
+          "label": {
+            "en": "Xbox Accessibility Guideline 101: text display",
+            "es": "Guía de accesibilidad de Xbox 101: presentación del texto (en inglés)"
+          },
+          "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101"
+        },
+        {
+          "label": {
+            "en": "Game Accessibility Guidelines: full list",
+            "es": "Game Accessibility Guidelines: lista completa (en inglés)"
+          },
+          "url": "https://gameaccessibilityguidelines.com/full-list/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A colleague says: \"Our testers are 40% explorers and 60% achievers, so nobody cares about friends.\" What is the best objection?",
+            "es": "Un colega dice: \"Nuestros jugadores son 40% exploradores y 60% triunfadores, así que a nadie le importan las amistades\". ¿Cuál es la mejor objeción?"
+          },
+          "options": {
+            "en": [
+              "Bartle's types were proven wrong, so ignore the data",
+              "There should always be 25% of each type",
+              "Sorting people into one main type hides mixed motivations; survey work such as Yee's treats them as separate scales",
+              "Achievers are the same as socialisers"
+            ],
+            "es": [
+              "Se demostró que los tipos de Bartle son falsos, así que ignora los datos",
+              "Siempre debería haber 25% de cada tipo",
+              "Clasificar a la gente en un solo tipo esconde las motivaciones mixtas; trabajos con encuestas como el de Yee las tratan como escalas separadas",
+              "Los triunfadores son lo mismo que los socializadores"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Someone can be mainly an achiever and still care a lot about friends. A label shows only the strongest interest, not the absence of others.",
+            "es": "Alguien puede ser sobre todo triunfador y valorar mucho a sus amistades. Una etiqueta muestra solo el interés más fuerte, no la ausencia de otros."
+          }
+        },
+        {
+          "question": {
+            "en": "Players of your game say \"I choose freely, but I never feel I am improving\". Which need from self-determination theory is unmet?",
+            "es": "Los jugadores de tu juego dicen \"elijo con libertad, pero nunca siento que mejoro\". ¿Qué necesidad de la teoría de la autodeterminación no se cubre?"
+          },
+          "options": {
+            "en": [
+              "Competence",
+              "Autonomy",
+              "Relatedness",
+              "Immersion"
+            ],
+            "es": [
+              "Competencia",
+              "Autonomía",
+              "Relación",
+              "Inmersión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Competence is the sense of growing skill. Clear feedback, fair challenges and visible progress support it. Immersion comes from Yee's model, not from this theory.",
+            "es": "La competencia es la sensación de que tu habilidad crece. La apoyan la retroalimentación clara, los desafíos justos y el progreso visible. La inmersión viene del modelo de Yee, no de esta teoría."
+          }
+        },
+        {
+          "question": {
+            "en": "Your game needs 4 skills, each with 3 teaching moments of 30 seconds. The planned tutorial lasts 3 minutes. What do the numbers say?",
+            "es": "Tu juego necesita 4 habilidades, cada una con 3 momentos de enseñanza de 30 segundos. El tutorial planeado dura 3 minutos. ¿Qué dicen los números?"
+          },
+          "options": {
+            "en": [
+              "There is time to spare",
+              "It fits exactly",
+              "Each moment should last 60 seconds",
+              "It needs 6 minutes, so delay two skills or extend the introduction"
+            ],
+            "es": [
+              "Sobra tiempo",
+              "Cabe exactamente",
+              "Cada momento debería durar 60 segundos",
+              "Necesita 6 minutos, así que retrasa dos habilidades o alarga la introducción"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "4 × 3 × 30 = 360 s = 6 minutes, twice the plan. Moving two skills to later levels is often the best answer.",
+            "es": "4 × 3 × 30 = 360 s = 6 minutos, el doble de lo planeado. Mover dos habilidades a niveles posteriores suele ser la mejor respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "Which screen should you be most careful about removing in order to shorten the time to fun?",
+            "es": "¿Qué pantalla deberías pensar con más cuidado antes de quitar para acortar el tiempo hasta la diversión?"
+          },
+          "options": {
+            "en": [
+              "A studio logo that cannot be skipped",
+              "First-launch settings for subtitles, text size and controls",
+              "A two-page history of the kingdom",
+              "A pop-up asking for a review"
+            ],
+            "es": [
+              "Un logo del estudio que no se puede saltar",
+              "Los ajustes iniciales de subtítulos, tamaño de texto y controles",
+              "Una historia del reino de dos páginas",
+              "Una ventana que pide una reseña"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For some players those settings decide whether they can play at all. The others are delays that can move or disappear.",
+            "es": "Para algunas personas esos ajustes deciden si pueden jugar o no. Los demás son retrasos que se pueden mover o eliminar."
+          }
+        },
+        {
+          "question": {
+            "en": "A boss is beaten in 20% of attempts. An attempt lasts 90 s and each failure adds 30 s of reloading. What is the expected total time to win?",
+            "es": "Un jefe se vence en 20% de los intentos. Un intento dura 90 s y cada fallo suma 30 s de recarga. ¿Cuál es el tiempo total esperado para ganar?"
+          },
+          "options": {
+            "en": [
+              "450 s",
+              "570 s",
+              "600 s",
+              "120 s"
+            ],
+            "es": [
+              "450 s",
+              "570 s",
+              "600 s",
+              "120 s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1 / 0.2 = 5 attempts, so 4 failures: 4 × 120 + 90 = 570 s.",
+            "es": "1 / 0.2 = 5 intentos, es decir, 4 fallos: 4 × 120 + 90 = 570 s."
+          }
+        },
+        {
+          "question": {
+            "en": "A level has a good challenge, but players quit after several failures. Recordings show a 45-second walk to the hard part each time. What do you try first?",
+            "es": "Un nivel tiene un buen desafío, pero los jugadores lo dejan tras varios fallos. Las grabaciones muestran 45 segundos de caminata hasta la parte difícil cada vez. ¿Qué pruebas primero?"
+          },
+          "options": {
+            "en": [
+              "Place a checkpoint right before the hard part",
+              "Halve the challenge of the hard part",
+              "Add a longer tutorial",
+              "Give a coin for every failure"
+            ],
+            "es": [
+              "Poner un punto de control justo antes de la parte difícil",
+              "Reducir a la mitad el desafío de la parte difícil",
+              "Agregar un tutorial más largo",
+              "Dar una moneda por cada fallo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The walk is a cost of failure, not a challenge. Removing it keeps the difficulty that players came for.",
+            "es": "La caminata es un costo de fallar, no un desafío. Quitarla conserva la dificultad que los jugadores buscaban."
+          }
+        },
+        {
+          "question": {
+            "en": "A timing window lasts 0.24 s and a player needs 0.32 s. Which game speed makes it possible?",
+            "es": "Una ventana de tiempo dura 0.24 s y un jugador necesita 0.32 s. ¿Qué velocidad de juego lo hace posible?"
+          },
+          "options": {
+            "en": [
+              "133%",
+              "92%",
+              "75%",
+              "80%"
+            ],
+            "es": [
+              "133%",
+              "92%",
+              "75%",
+              "80%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0.24 / 0.32 = 0.75. At 75% speed the window lasts 0.24 / 0.75 = 0.32 s. At 80% it lasts only 0.30 s.",
+            "es": "0.24 / 0.32 = 0.75. Con 75% de velocidad la ventana dura 0.24 / 0.75 = 0.32 s. Con 80% dura solo 0.30 s."
+          }
+        },
+        {
+          "question": {
+            "en": "Which label for an assist option follows good practice?",
+            "es": "¿Qué nombre para una opción de asistencia sigue una buena práctica?"
+          },
+          "options": {
+            "en": [
+              "\"Tourist mode: for people who cannot really play\"",
+              "\"Easy (achievements disabled, shame included)\"",
+              "No label; hide it in a file",
+              "\"Extra time: doors stay open for 2, 4 or 8 seconds\""
+            ],
+            "es": [
+              "\"Modo turista: para quienes no saben jugar\"",
+              "\"Fácil (sin logros, vergüenza incluida)\"",
+              "Sin nombre; esconderla en un archivo",
+              "\"Tiempo extra: las puertas quedan abiertas 2, 4 u 8 segundos\""
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It states exactly what changes, offers a range and does not judge the person who uses it.",
+            "es": "Dice exactamente qué cambia, ofrece un rango y no juzga a quien la usa."
+          }
+        },
+        {
+          "question": {
+            "en": "A pass needs 24 hours of play. A player buys it with 12 days left. How much must they play each day to finish it?",
+            "es": "Un pase requiere 24 horas de juego. Un jugador lo compra cuando faltan 12 días. ¿Cuánto debe jugar cada día para terminarlo?"
+          },
+          "options": {
+            "en": [
+              "30 minutes",
+              "1 hour",
+              "2 hours",
+              "4 hours"
+            ],
+            "es": [
+              "30 minutos",
+              "1 hora",
+              "2 horas",
+              "4 horas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "24 / 12 = 2 hours every day. A fair shop shows that number before the purchase, or lets the pass stay open.",
+            "es": "24 / 12 = 2 horas todos los días. Una tienda justa muestra ese número antes de la compra, o deja que el pase no venza."
+          }
+        },
+        {
+          "question": {
+            "en": "Which offer is most clearly a dark pattern?",
+            "es": "¿Qué oferta es más claramente un patrón oscuro?"
+          },
+          "options": {
+            "en": [
+              "A $12 expansion with a full list of its contents",
+              "A \"last 10 minutes!\" countdown that restarts for the same player every day",
+              "A cosmetic hat sold for $2 in real money",
+              "A free demo with the first chapter"
+            ],
+            "es": [
+              "Una expansión de $12 con la lista completa de su contenido",
+              "Una cuenta regresiva de \"¡últimos 10 minutos!\" que se reinicia todos los días para el mismo jugador",
+              "Un sombrero cosmético de $2 en dinero real",
+              "Una demo gratuita con el primer capítulo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The urgency is invented: waiting costs nothing, but the player is told otherwise. The other offers say plainly what they sell and for how much.",
+            "es": "La urgencia es inventada: esperar no cuesta nada, pero al jugador se le dice lo contrario. Las otras ofertas dicen con claridad qué venden y a qué precio."
+          }
+        }
+      ]
+    },
+    "gdes-production-pitch": {
+      "minutes": 130,
+      "prerequisites": [
+        "gdes-players-ux"
+      ],
+      "whyItMatters": {
+        "en": "Ideas are easy to love while they stay vague. The moment a programmer asks \"how long is the ribbon?\" or a publisher asks \"how many copies must you sell?\", an idea becomes either a design or a disappointment. This last module is about surviving those questions. You will write rules that two people read the same way, spend the first weeks on the riskiest unknowns, balance with a small table, read player numbers without fooling yourself, and present the result in five minutes. It ends with a complete one-page design, worked from the first sentence to the pitch, which you can use as a pattern for your own.",
+        "es": "Es fácil amar una idea mientras sigue siendo vaga. En cuanto alguien que programa pregunta \"¿cuánto mide el listón?\" o una editora pregunta \"¿cuántas copias tienen que vender?\", la idea se vuelve un diseño o una decepción. Este último módulo trata de sobrevivir a esas preguntas. Vas a escribir reglas que dos personas lean igual, gastar las primeras semanas en las incógnitas más riesgosas, equilibrar con una tabla pequeña, leer números de jugadores sin engañarte y presentar el resultado en cinco minutos. Termina con un diseño completo de una página, resuelto desde la primera frase hasta la presentación, que puedes usar como modelo para el tuyo."
+      },
+      "objectives": {
+        "en": [
+          "Turn a vague mechanic into a specification with values, units, a state table and a change log.",
+          "Estimate prototypes with three points, order them by risk per day and write a kill criterion for each.",
+          "Build a small balancing table by hand and test it against different enemies before changing a value.",
+          "Compute D1, D7 and funnel rates, compare cohorts and judge whether a difference is larger than chance.",
+          "Present a game with a clear hook, a time budget, a break-even estimate and a specific request."
+        ],
+        "es": [
+          "Convertir una mecánica vaga en una especificación con valores, unidades, una tabla de estados y un registro de cambios.",
+          "Estimar prototipos con tres puntos, ordenarlos por riesgo por día y escribir un criterio de cancelación para cada uno.",
+          "Construir a mano una tabla de balance pequeña y probarla contra distintos enemigos antes de cambiar un valor.",
+          "Calcular tasas de D1, D7 y embudos, comparar cohortes y juzgar si una diferencia es mayor que el azar.",
+          "Presentar un juego con un gancho claro, un presupuesto de tiempo, una estimación del punto de equilibrio y una petición específica."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "One-page documents, playtest plans and scope from the earlier modules",
+          "DPS, expected value, percentages and square roots (a calculator is fine)"
+        ],
+        "es": [
+          "Documentos de una página, planes de prueba y alcance de los módulos anteriores",
+          "DPS, valor esperado, porcentajes y raíces cuadradas (puedes usar calculadora)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "If two readers can imagine two different games from a sentence, it needs a number or a table.",
+          "Prototype the most dangerous question first, and decide what failure looks like before you start.",
+          "A balancing sheet earns its keep by asking \"what if?\": change one input and watch which ranking flips.",
+          "Retention divides by everyone who started. Compare cohorts, check the noise, and remember that it measures return, not joy.",
+          "A pitch shows what the player does in the first seconds and ends with a clear request."
+        ],
+        "es": [
+          "Si dos lectores pueden imaginar dos juegos distintos a partir de una frase, le falta un número o una tabla.",
+          "Haz primero el prototipo de la pregunta más peligrosa y decide cómo se ve el fracaso antes de empezar.",
+          "Una hoja de balance vale la pena cuando pregunta \"¿y si…?\": cambia una entrada y mira qué orden se invierte.",
+          "La retención divide entre todos los que empezaron. Compara cohortes, revisa el ruido y recuerda que mide regreso, no alegría.",
+          "Una presentación muestra qué hace el jugador en los primeros segundos y termina con una petición clara."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing a hundred-page document before the first playtest, then being unable to change it.",
+          "Starting with the easy prototype because it feels productive, while the question that could sink the game waits.",
+          "Celebrating a two-point improvement from a group of 80 players.",
+          "Dividing the budget by the store price instead of by what the team actually receives."
+        ],
+        "es": [
+          "Escribir un documento de cien páginas antes de la primera prueba y después no poder cambiarlo.",
+          "Empezar por el prototipo fácil porque se siente productivo, mientras espera la pregunta que podría hundir el juego.",
+          "Celebrar una mejora de dos puntos en un grupo de 80 jugadores.",
+          "Dividir el presupuesto entre el precio de la tienda en lugar de lo que el equipo recibe de verdad."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Choose one mechanic from an original idea. Write it in five numbered rules with units, then give it to a friend and ask them to describe a situation the rules do not cover.",
+          "List three questions that could sink your idea. Estimate each prototype with three points, order them by risk per day and write a kill criterion for each one.",
+          "Build a table on paper for four items with cost, effect and one formula for value. Change one input and note which item becomes the best.",
+          "Invent a cohort of 1,000 players with D1, D7 and D30 values and a four-step funnel. Write one sentence on what you would investigate first and why.",
+          "Write a one-page design for your own original game, following the capstone sheet, and present it to someone in five minutes with a timer. Note every question they ask."
+        ],
+        "es": [
+          "Elige una mecánica de una idea original. Escríbela en cinco reglas numeradas con unidades, dásela a una amistad y pídele que describa una situación que las reglas no cubran.",
+          "Haz una lista de tres preguntas que podrían hundir tu idea. Estima cada prototipo con tres puntos, ordénalos por riesgo por día y escribe un criterio de cancelación para cada uno.",
+          "Construye en papel una tabla de cuatro objetos con costo, efecto y una fórmula de valor. Cambia una entrada y anota qué objeto pasa a ser el mejor.",
+          "Inventa una cohorte de 1,000 jugadores con valores de D1, D7 y D30 y un embudo de cuatro pasos. Escribe una frase sobre qué investigarías primero y por qué.",
+          "Escribe un diseño de una página para tu propio juego original siguiendo la hoja del proyecto final, y preséntalo a alguien en cinco minutos con reloj. Anota cada pregunta que te haga."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Rewrite \"the shield recharges after a while\" as a rule somebody could program.",
+          "Prototype X takes 2 days and has a 30% chance of showing that the game does not work. Prototype Y takes 8 days with a 60% chance. Which goes first?",
+          "800 people install a game, 320 play the next day and 96 play on day 7. What are D1 and D7, and what mistake would give D7 = 30%?",
+          "A pitch opens with ten minutes about the history of the kingdom. What should replace it?"
+        ],
+        "es": [
+          "Reescribe \"el escudo se recarga después de un rato\" como una regla que alguien pueda programar.",
+          "El prototipo X toma 2 días y tiene 30% de probabilidad de mostrar que el juego no funciona. El prototipo Y toma 8 días, con 60%. ¿Cuál va primero?",
+          "800 personas instalan un juego, 320 juegan al día siguiente y 96 juegan el día 7. ¿Cuánto valen D1 y D7, y qué error daría D7 = 30%?",
+          "Una presentación empieza con diez minutos sobre la historia del reino. ¿Qué debería reemplazarlos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Living Design Documents",
+            "es": "Documentos de diseño vivos"
+          },
+          "definition": {
+            "en": "Design documentation that stays short, exact and current: rules written with numbers and units, a table of what happens in every state, the reason behind each decision and a dated log of changes.",
+            "es": "Documentación de diseño que se mantiene corta, exacta y al día: reglas escritas con números y unidades, una tabla de lo que pasa en cada estado, la razón de cada decisión y un registro de cambios con fecha."
+          }
+        },
+        {
+          "term": {
+            "en": "Prototype Plans and Risk",
+            "es": "Planes de prototipos y riesgo"
+          },
+          "definition": {
+            "en": "A list of the questions that could sink the game, each with the cheapest prototype that answers it, an estimate, and a result agreed in advance that would stop the idea. The questions with the most risk per day of work go first.",
+            "es": "Una lista de las preguntas que podrían hundir el juego, cada una con el prototipo más barato que la responde, una estimación y un resultado acordado de antemano que detendría la idea. Van primero las preguntas con más riesgo por día de trabajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Balancing Spreadsheets on Paper",
+            "es": "Hojas de balance en papel"
+          },
+          "definition": {
+            "en": "A table that separates inputs (numbers you choose) from formulas (numbers that follow) and outputs (numbers you compare), so that one change can be traced through the whole game and tested against different situations.",
+            "es": "Una tabla que separa las entradas (números que eliges) de las fórmulas (números que se deducen) y de las salidas (números que comparas), para poder seguir un cambio por todo el juego y probarlo en situaciones distintas."
+          }
+        },
+        {
+          "term": {
+            "en": "Retention and Cohorts",
+            "es": "Retención y cohortes"
+          },
+          "definition": {
+            "en": "Retention is the share of a group of new players who come back a given number of days later, such as D1 or D7. A cohort is that group: everyone who started in the same period, followed over time.",
+            "es": "La retención es la parte de un grupo de jugadores nuevos que regresa cierto número de días después, como D1 o D7. Una cohorte es ese grupo: todos los que empezaron en el mismo periodo, seguidos a lo largo del tiempo."
+          }
+        },
+        {
+          "term": {
+            "en": "Pitching a Game",
+            "es": "Presentar un juego"
+          },
+          "definition": {
+            "en": "Presenting a game so that someone can decide about it: what the player does, why it is worth playing, who it is for, proof that it works, what it will cost, and exactly what you are asking for.",
+            "es": "Presentar un juego para que alguien pueda decidir: qué hace el jugador, por qué vale la pena jugarlo, para quién es, qué prueba hay de que funciona, cuánto va a costar y qué estás pidiendo exactamente."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Kill Criterion",
+            "es": "Criterio de cancelación"
+          },
+          "definition": {
+            "en": "A result, written before a prototype is built, that means the idea will be dropped or changed, such as \"fewer than 3 of 5 testers can steer after two minutes\". It protects a team from keeping an idea only because of the work already spent on it.",
+            "es": "Un resultado, escrito antes de construir un prototipo, que significa que la idea se abandona o se cambia, por ejemplo \"menos de 3 de 5 jugadores logran dirigir después de dos minutos\". Protege al equipo de conservar una idea solo por el trabajo ya invertido."
+          }
+        },
+        {
+          "term": {
+            "en": "Break-Even Point",
+            "es": "Punto de equilibrio"
+          },
+          "definition": {
+            "en": "The number of copies at which income covers cost: the total budget divided by what the team really receives per copy after the store share, discounts and refunds. Every copy after that point is profit.",
+            "es": "La cantidad de copias con la que el ingreso cubre el costo: el presupuesto total dividido entre lo que el equipo recibe de verdad por copia después de la parte de la tienda, los descuentos y los reembolsos. Cada copia posterior es ganancia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "How to write a game design document (Game Developer)",
+            "es": "Cómo escribir un documento de diseño de juego (Game Developer, en inglés)"
+          },
+          "url": "https://www.gamedeveloper.com/design/how-to-write-a-game-design-document"
+        },
+        {
+          "label": {
+            "en": "Game Balance Concepts, Level 8: metrics and statistics (Ian Schreiber)",
+            "es": "Game Balance Concepts, nivel 8: métricas y estadística (Ian Schreiber, en inglés)"
+          },
+          "url": "https://gamebalanceconcepts.wordpress.com/2010/08/25/level-8-metrics-and-statistics/"
+        },
+        {
+          "label": {
+            "en": "GDC Vault: 30 Things I Hate About Your Game Pitch",
+            "es": "GDC Vault: 30 cosas que odio de tu presentación (en inglés)"
+          },
+          "url": "https://gdcvault.com/play/1020861/30-Things-I-Hate-About"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare: Creating Video Games (CMS.611J)",
+            "es": "MIT OpenCourseWare: Creación de videojuegos (CMS.611J, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/cms-611j-creating-video-games-fall-2014/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which sentence belongs in a mechanic specification?",
+            "es": "¿Qué frase pertenece a la especificación de una mecánica?"
+          },
+          "options": {
+            "en": [
+              "\"The hook feels powerful and very responsive.\"",
+              "\"The hook travels 20 tiles/s, reaches 8 tiles and can be used again 1.5 s after it returns.\"",
+              "\"The hook should be like the one in that famous game.\"",
+              "\"The hook is one of our most important features.\""
+            ],
+            "es": [
+              "\"El gancho se siente poderoso y responde muy bien.\"",
+              "\"El gancho viaja a 20 casillas/s, alcanza 8 casillas y puede usarse otra vez 1.5 s después de regresar.\"",
+              "\"El gancho debe ser como el de aquel juego famoso.\"",
+              "\"El gancho es una de nuestras funciones más importantes.\""
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It has values and units, so two people would build the same hook. The others are goals, comparisons or opinions.",
+            "es": "Tiene valores y unidades, así que dos personas construirían el mismo gancho. Las otras son metas, comparaciones u opiniones."
+          }
+        },
+        {
+          "question": {
+            "en": "A state table for a climbing mechanic has 5 states and 6 events. 18 cells are answered and 7 are impossible. What should you do next?",
+            "es": "Una tabla de estados para una mecánica de escalar tiene 5 estados y 6 eventos. Hay 18 celdas respondidas y 7 imposibles. ¿Qué deberías hacer después?"
+          },
+          "options": {
+            "en": [
+              "Decide the 5 open cells before they become bugs",
+              "Nothing, because most cells are filled",
+              "Remove the impossible cells from the game",
+              "Add more states to use all 30 cells"
+            ],
+            "es": [
+              "Decidir las 5 celdas abiertas antes de que se vuelvan errores",
+              "Nada, porque la mayoría de las celdas está llena",
+              "Quitar del juego las celdas imposibles",
+              "Agregar más estados para usar las 30 celdas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "5 × 6 = 30 cells, and 30 − 18 − 7 = 5 have no rule. Each one is a situation that a player will eventually cause.",
+            "es": "5 × 6 = 30 celdas, y 30 − 18 − 7 = 5 no tienen regla. Cada una es una situación que algún jugador provocará."
+          }
+        },
+        {
+          "question": {
+            "en": "A task is estimated at 3 days (optimistic), 6 (likely) and 15 (pessimistic). What does the three-point formula (o + 4m + p) / 6 give?",
+            "es": "Una tarea se estima en 3 días (optimista), 6 (probable) y 15 (pesimista). ¿Qué da la fórmula de tres puntos (o + 4m + p) / 6?"
+          },
+          "options": {
+            "en": [
+              "6 days",
+              "8 days",
+              "7 days",
+              "9 days"
+            ],
+            "es": [
+              "6 días",
+              "8 días",
+              "7 días",
+              "9 días"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "(3 + 24 + 15) / 6 = 42 / 6 = 7. The plain average of the three would be 8.",
+            "es": "(3 + 24 + 15) / 6 = 42 / 6 = 7. El promedio simple de los tres sería 8."
+          }
+        },
+        {
+          "question": {
+            "en": "A team spends its first month on menus and a logo, although nobody knows whether the main verb is fun. What is wrong with this plan?",
+            "es": "Un equipo dedica su primer mes a los menús y un logo, aunque nadie sabe si el verbo principal es divertido. ¿Qué tiene de malo este plan?"
+          },
+          "options": {
+            "en": [
+              "Menus should always be made last",
+              "A logo costs more than a prototype",
+              "The team should write the full story first",
+              "If the verb fails, all of that work is lost; the riskiest cheap question should come first"
+            ],
+            "es": [
+              "Los menús siempre deben hacerse al final",
+              "Un logo cuesta más que un prototipo",
+              "El equipo debería escribir primero toda la historia",
+              "Si el verbo falla, todo ese trabajo se pierde; la pregunta barata más riesgosa debe ir primero"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Work that depends on an untested assumption is at risk. A few days of rough prototype could save the month.",
+            "es": "El trabajo que depende de una suposición sin probar está en riesgo. Unos días de prototipo tosco podrían salvar el mes."
+          }
+        },
+        {
+          "question": {
+            "en": "In a balancing sheet, raising enemy speed lowers the value of every tower by exactly 20%. What does this tell you?",
+            "es": "En una hoja de balance, subir la velocidad de los enemigos baja el valor de todas las torres exactamente 20%. ¿Qué te dice esto?"
+          },
+          "options": {
+            "en": [
+              "Speed makes the game harder but does not change which tower is the best buy",
+              "The formula must be wrong",
+              "All towers are perfectly balanced",
+              "Fast enemies are the best way to create variety"
+            ],
+            "es": [
+              "La velocidad hace más difícil el juego, pero no cambia qué torre conviene comprar",
+              "La fórmula debe estar mal",
+              "Todas las torres están perfectamente equilibradas",
+              "Los enemigos rápidos son la mejor forma de crear variedad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Multiplying every option by the same factor keeps the ranking. Variety comes from changes that treat options differently, such as armour per hit.",
+            "es": "Multiplicar todas las opciones por el mismo factor conserva el orden. La variedad viene de cambios que tratan distinto a las opciones, como la armadura por golpe."
+          }
+        },
+        {
+          "question": {
+            "en": "Tower P hits for 6 four times per second. Tower Q hits for 24 once per second. A foe has 4 armour per hit. Which tower deals more damage per second to it?",
+            "es": "La torre P golpea por 6 cuatro veces por segundo. La torre Q golpea por 24 una vez por segundo. Un enemigo tiene 4 de armadura por golpe. ¿Qué torre le hace más daño por segundo?"
+          },
+          "options": {
+            "en": [
+              "P, with 24",
+              "They are equal",
+              "P, with 20",
+              "Q, with 20 against 8"
+            ],
+            "es": [
+              "P, con 24",
+              "Son iguales",
+              "P, con 20",
+              "Q, con 20 contra 8"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "P: (6 − 4) × 4 = 8. Q: (24 − 4) × 1 = 20. Without armour both deal 24.",
+            "es": "P: (6 − 4) × 4 = 8. Q: (24 − 4) × 1 = 20. Sin armadura ambas hacen 24."
+          }
+        },
+        {
+          "question": {
+            "en": "1,500 people start a game this week. 600 return the next day and 180 return on day 7. What is D7 retention?",
+            "es": "1,500 personas empiezan un juego esta semana. 600 regresan al día siguiente y 180 regresan el día 7. ¿Cuál es la retención D7?"
+          },
+          "options": {
+            "en": [
+              "30%",
+              "40%",
+              "12%",
+              "18%"
+            ],
+            "es": [
+              "30%",
+              "40%",
+              "12%",
+              "18%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "180 / 1,500 = 12%. Dividing by the 600 day-1 players would give 30%, but the base is always the whole cohort.",
+            "es": "180 / 1,500 = 12%. Dividir entre los 600 del día 1 daría 30%, pero la base siempre es toda la cohorte."
+          }
+        },
+        {
+          "question": {
+            "en": "D1 retention is 40% in one group of 50 players and 46% in another group of 50. What is the most reasonable conclusion?",
+            "es": "La retención D1 es de 40% en un grupo de 50 jugadores y de 46% en otro grupo de 50. ¿Cuál es la conclusión más razonable?"
+          },
+          "options": {
+            "en": [
+              "The second version is clearly better",
+              "The difference is only 3 players, well within normal noise, so more data is needed",
+              "The first version is better, because the groups are small",
+              "Retention cannot be compared between groups"
+            ],
+            "es": [
+              "La segunda versión es claramente mejor",
+              "La diferencia es de solo 3 jugadores, dentro del ruido normal, así que hacen falta más datos",
+              "La primera versión es mejor, porque los grupos son pequeños",
+              "La retención no se puede comparar entre grupos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "20 against 23 players. The noise is about √(0.43 × 0.57 × 2/50) ≈ 10 points, larger than the 6-point difference.",
+            "es": "20 contra 23 jugadores. El ruido es de unos √(0.43 × 0.57 × 2/50) ≈ 10 puntos, más que la diferencia de 6."
+          }
+        },
+        {
+          "question": {
+            "en": "A daily login prize raises D1 from 35% to 41%, but the share of players who say the game was \"worth my time\" falls from 70% to 52%. What is the best reading?",
+            "es": "Un premio diario por entrar sube D1 de 35% a 41%, pero la parte de jugadores que dice que el juego \"valió mi tiempo\" baja de 70% a 52%. ¿Cuál es la mejor lectura?"
+          },
+          "options": {
+            "en": [
+              "The change is a success, because retention went up",
+              "Surveys are useless, so ignore the second number",
+              "Players come back more and enjoy it less, so the prize improves the metric and not the game",
+              "Both numbers must be measurement errors"
+            ],
+            "es": [
+              "El cambio es un éxito, porque la retención subió",
+              "Las encuestas no sirven, así que ignora el segundo número",
+              "Los jugadores regresan más y disfrutan menos, así que el premio mejora la métrica y no el juego",
+              "Ambos números deben ser errores de medición"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Retention counts visits, whatever their reason. A second measure keeps the team from optimising for obligation.",
+            "es": "La retención cuenta visitas, sin importar la razón. Una segunda medida evita que el equipo optimice la obligación."
+          }
+        },
+        {
+          "question": {
+            "en": "A game costs $63,000 to make and sells for $12. The store keeps 30% and there are no other deductions. How many copies break even?",
+            "es": "Hacer un juego cuesta $63,000 y se vende a $12. La tienda se queda con 30% y no hay otros descuentos. ¿Con cuántas copias se cubre el costo?"
+          },
+          "options": {
+            "en": [
+              "5,250",
+              "7,500",
+              "17,500",
+              "6,300"
+            ],
+            "es": [
+              "5,250",
+              "7,500",
+              "17,500",
+              "6,300"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "12 × 0.70 = $8.40 per copy, and 63,000 / 8.40 = 7,500. Using the full $12 would give 5,250, which is too optimistic.",
+            "es": "12 × 0.70 = $8.40 por copia, y 63,000 / 8.40 = 7,500. Usar los $12 completos daría 5,250, demasiado optimista."
           }
         }
       ]

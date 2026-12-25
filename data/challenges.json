@@ -79733,6 +79733,67 @@
     "en": "= estimate = 15 × 4 = 60 h\n---\n= with buffer = 60 × 1.2 = 72 h\n∴ 72 hours",
     "es": "= estimación = 15 × 4 = 60 h\n---\n= con margen = 60 × 1.2 = 72 h\n∴ 72 horas"
    }
+  },
+  {
+   "id": "gdes-marsh-fuel",
+   "lang": "paper",
+   "title": {
+    "en": "Arrive with fuel to spare",
+    "es": "Llega con combustible de sobra"
+   },
+   "prompt": {
+    "en": "A walker starts with 7 fuel and spends 1 per square. The path is: 4 squares, a firefly (+3 fuel), 5 squares, another firefly (+3 fuel), 2 squares, exit. How much fuel is left at the exit?",
+    "es": "Una caminante empieza con 7 de combustible y gasta 1 por casilla. El camino es: 4 casillas, una luciérnaga (+3 de combustible), 5 casillas, otra luciérnaga (+3 de combustible), 2 casillas, salida. ¿Cuánto combustible le queda en la salida?"
+   },
+   "hint": {
+    "en": "Go leg by leg: subtract the squares, then add the firefly.",
+    "es": "Ve tramo por tramo: resta las casillas y luego suma la luciérnaga."
+   },
+   "answer": [
+    "2",
+    "2 fuel",
+    "2 de combustible"
+   ],
+   "answerLabel": {
+    "en": "Fuel left",
+    "es": "Combustible restante"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= after leg 1: 7 − 4 + 3 = 6\n= after leg 2: 6 − 5 + 3 = 4\n---\n= after leg 3: 4 − 2 = 2\n∴ 2 fuel left (it never drops below 1 on the way)",
+    "es": "= tras el tramo 1: 7 − 4 + 3 = 6\n= tras el tramo 2: 6 − 5 + 3 = 4\n---\n= tras el tramo 3: 4 − 2 = 2\n∴ quedan 2 de combustible (nunca baja de 1 en el camino)"
+   }
+  },
+  {
+   "id": "gdes-health-target",
+   "lang": "paper",
+   "title": {
+    "en": "Health for a 20-minute duel",
+    "es": "Vida para un duelo de 20 minutos"
+   },
+   "prompt": {
+    "en": "In a card duel each player loses 4 HP per round and a round takes 3 minutes. The game must last at most 20 minutes, in whole rounds. What is the largest starting HP you can choose?",
+    "es": "En un duelo de cartas cada jugador pierde 4 de vida por ronda y una ronda toma 3 minutos. La partida debe durar como máximo 20 minutos, en rondas completas. ¿Cuál es la mayor vida inicial que puedes elegir?"
+   },
+   "hint": {
+    "en": "How many whole rounds of 3 minutes fit in 20 minutes? Multiply by 4 HP.",
+    "es": "¿Cuántas rondas completas de 3 minutos caben en 20 minutos? Multiplica por 4 de vida."
+   },
+   "answer": [
+    "24",
+    "24 HP",
+    "24 hp",
+    "24 de vida"
+   ],
+   "answerLabel": {
+    "en": "Starting HP",
+    "es": "Vida inicial"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= rounds = 20 / 3 ≈ 6.67 → 6 whole rounds\n---\n= HP = 6 × 4 = 24\n∴ 24 HP (18 minutes)",
+    "es": "= rondas = 20 / 3 ≈ 6.67 → 6 rondas completas\n---\n= vida = 6 × 4 = 24\n∴ 24 de vida (18 minutos)"
+   }
   }
  ],
  "gdes-mechanics": [
@@ -79887,6 +79948,66 @@
     "en": "| sum   9  10  11  12\n| ways  4   3   2   1\n---\n= 4 + 3 + 2 + 1 = 10 of 36\n∴ 10/36 = 5/18 ≈ 0.278",
     "es": "| suma    9  10  11  12\n| formas  4   3   2   1\n---\n= 4 + 3 + 2 + 1 = 10 de 36\n∴ 10/36 = 5/18 ≈ 0.278"
    }
+  },
+  {
+   "id": "gdes-duel-time",
+   "lang": "paper",
+   "title": {
+    "en": "Who wins, and when?",
+    "es": "¿Quién gana y cuándo?"
+   },
+   "prompt": {
+    "en": "Fox: 50 HP, 12 damage every 1 second. Bear: 80 HP, 18 damage every 1.5 seconds. Both start together and each first hit lands after one full interval. After how many seconds does the duel end?",
+    "es": "Zorro: 50 de vida, 12 de daño cada 1 segundo. Oso: 80 de vida, 18 de daño cada 1.5 segundos. Empiezan juntos y cada primer golpe llega después de un intervalo completo. ¿Después de cuántos segundos termina el duelo?"
+   },
+   "hint": {
+    "en": "Hits needed = HP / damage, rounded up. Multiply by the interval for each side and take the smaller time.",
+    "es": "Golpes necesarios = vida / daño, redondeado hacia arriba. Multiplica por el intervalo de cada lado y toma el tiempo menor."
+   },
+   "answer": [
+    "4.5",
+    "4.5 s",
+    "9/2",
+    "4.5 seconds",
+    "4.5 segundos"
+   ],
+   "answerLabel": {
+    "en": "Seconds",
+    "es": "Segundos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Fox against Bear:\n= ⌈80 / 12⌉ = 7 hits × 1 s = 7 s\nBear against Fox:\n= ⌈50 / 18⌉ = 3 hits × 1.5 s = 4.5 s\n---\n∴ Bear wins after 4.5 seconds",
+    "es": "Zorro contra Oso:\n= ⌈80 / 12⌉ = 7 golpes × 1 s = 7 s\nOso contra Zorro:\n= ⌈50 / 18⌉ = 3 golpes × 1.5 s = 4.5 s\n---\n∴ Oso gana después de 4.5 segundos"
+   }
+  },
+  {
+   "id": "gdes-curve-health",
+   "lang": "paper",
+   "title": {
+    "en": "Fit a card to the curve",
+    "es": "Ajusta una carta a la curva"
+   },
+   "prompt": {
+    "en": "In a card game, attack + health must equal 3 × cost + 2. A new card costs 4 and has 9 attack. How much health should it have?",
+    "es": "En un juego de cartas, ataque + vida debe ser igual a 3 × costo + 2. Una carta nueva cuesta 4 y tiene 9 de ataque. ¿Cuánta vida debe tener?"
+   },
+   "hint": {
+    "en": "Find the point budget for cost 4, then subtract the attack.",
+    "es": "Calcula el presupuesto de puntos para costo 4 y resta el ataque."
+   },
+   "answer": [
+    "5"
+   ],
+   "answerLabel": {
+    "en": "Health",
+    "es": "Vida"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= budget = 3 × 4 + 2 = 14 points\n---\n= health = 14 − 9 = 5\n∴ 5 health",
+    "es": "= presupuesto = 3 × 4 + 2 = 14 puntos\n---\n= vida = 14 − 9 = 5\n∴ 5 de vida"
+   }
   }
  ],
  "gdes-levels": [
@@ -80037,6 +80158,66 @@
    "solution": {
     "en": "Telegraph − latency ≥ reaction + margin\n---\n= telegraph ≥ 250 + 50 + 100 = 400\n∴ 400 ms",
     "es": "Señal − latencia ≥ reacción + margen\n---\n= señal ≥ 250 + 50 + 100 = 400\n∴ 400 ms"
+   }
+  },
+  {
+   "id": "gdes-optional-detour",
+   "lang": "paper",
+   "title": {
+    "en": "How big is the detour?",
+    "es": "¿Qué tan grande es el desvío?"
+   },
+   "prompt": {
+    "en": "A critical path runs: entrance to lever 6 steps, back to the hub 6, hub to gate 3, gate to goal 5. An optional secret adds an 8-step round trip from the hub. By what percentage does it lengthen the critical path?",
+    "es": "Un camino crítico va: de la entrada a la palanca 6 pasos, de regreso al centro 6, del centro a la reja 3 y de la reja a la meta 5. Un secreto opcional agrega un viaje de ida y vuelta de 8 pasos desde el centro. ¿En qué porcentaje alarga el camino crítico?"
+   },
+   "hint": {
+    "en": "Add the four legs, then divide 8 by the total.",
+    "es": "Suma los cuatro tramos y divide 8 entre el total."
+   },
+   "answer": [
+    "40",
+    "40%",
+    "0.4"
+   ],
+   "answerLabel": {
+    "en": "Percent",
+    "es": "Porcentaje"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= critical path = 6 + 6 + 3 + 5 = 20 steps\n---\n= 8 / 20 = 0.40\n∴ 40% longer",
+    "es": "= camino crítico = 6 + 6 + 3 + 5 = 20 pasos\n---\n= 8 / 20 = 0.40\n∴ 40% más largo"
+   }
+  },
+  {
+   "id": "gdes-bottleneck-cost",
+   "lang": "paper",
+   "title": {
+    "en": "The price of paths that merge",
+    "es": "El precio de caminos que se reúnen"
+   },
+   "prompt": {
+    "en": "A story has 4 shared scenes, 3 choices with 2 variant scenes each (the paths merge again after each choice), and 2 endings. Every scene takes 1.5 days to write. How many days does the whole story take?",
+    "es": "Una historia tiene 4 escenas compartidas, 3 decisiones con 2 escenas variantes cada una (los caminos se reúnen después de cada decisión) y 2 finales. Cada escena toma 1.5 días de escritura. ¿Cuántos días toma toda la historia?"
+   },
+   "hint": {
+    "en": "Count all the scenes first: shared + variants + endings.",
+    "es": "Cuenta primero todas las escenas: compartidas + variantes + finales."
+   },
+   "answer": [
+    "18",
+    "18 days",
+    "18 días"
+   ],
+   "answerLabel": {
+    "en": "Days",
+    "es": "Días"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= scenes = 4 + 3 × 2 + 2 = 12\n---\n= 12 × 1.5 = 18\n∴ 18 days",
+    "es": "= escenas = 4 + 3 × 2 + 2 = 12\n---\n= 12 × 1.5 = 18\n∴ 18 días"
    }
   }
  ],
@@ -80197,6 +80378,801 @@
    "solution": {
     "en": "= boxes = 1 / 0.02 = 50\n---\n= cost = 50 × $1.50 = $75\n∴ $75",
     "es": "= cajas = 1 / 0.02 = 50\n---\n= costo = 50 × $1.50 = $75\n∴ $75"
+   }
+  },
+  {
+   "id": "gdes-fix-budget",
+   "lang": "paper",
+   "title": {
+    "en": "The best set of fixes",
+    "es": "El mejor conjunto de arreglos"
+   },
+   "prompt": {
+    "en": "You have 5 days. Possible fixes (impact, days): A (5, 2), B (4, 2), C (6, 3), D (3, 1). Each can be done once. What is the highest total impact you can reach?",
+    "es": "Tienes 5 días. Arreglos posibles (impacto, días): A (5, 2), B (4, 2), C (6, 3), D (3, 1). Cada uno se puede hacer una vez. ¿Cuál es el mayor impacto total que puedes lograr?"
+   },
+   "hint": {
+    "en": "Try the sets that use up to 5 days, including three small fixes together.",
+    "es": "Prueba los conjuntos que usan hasta 5 días, incluidos tres arreglos pequeños juntos."
+   },
+   "answer": [
+    "12"
+   ],
+   "answerLabel": {
+    "en": "Total impact",
+    "es": "Impacto total"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= A + C: 5 days, impact 11\n= B + C: 5 days, impact 10\n= C + D: 4 days, impact 9\n---\n= A + B + D: 5 days, impact 5 + 4 + 3 = 12\n∴ 12, with A, B and D",
+    "es": "= A + C: 5 días, impacto 11\n= B + C: 5 días, impacto 10\n= C + D: 4 días, impacto 9\n---\n= A + B + D: 5 días, impacto 5 + 4 + 3 = 12\n∴ 12, con A, B y D"
+   }
+  },
+  {
+   "id": "gdes-gem-worst-case",
+   "lang": "paper",
+   "title": {
+    "en": "The most a player can pay",
+    "es": "Lo máximo que puede pagar un jugador"
+   },
+   "prompt": {
+    "en": "A chest costs 120 gems and a rare cape is guaranteed by the 20th chest. Gems are sold only in packs of 500 for $5. What is the most a player with no gems can spend to get the cape, in dollars?",
+    "es": "Un cofre cuesta 120 gemas y una capa rara está garantizada a más tardar en el cofre 20. Las gemas solo se venden en paquetes de 500 por $5. ¿Cuánto es lo máximo que puede gastar un jugador sin gemas para obtener la capa, en dólares?"
+   },
+   "hint": {
+    "en": "Find the gems for 20 chests, then round the number of packs up.",
+    "es": "Calcula las gemas para 20 cofres y redondea hacia arriba el número de paquetes."
+   },
+   "answer": [
+    "25",
+    "$25",
+    "25 dollars",
+    "25 dólares",
+    "25.00"
+   ],
+   "answerLabel": {
+    "en": "Dollars",
+    "es": "Dólares"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= gems = 20 × 120 = 2,400\n= packs = 2,400 / 500 = 4.8 → 5\n---\n= 5 × $5 = $25 (100 gems are left over)\n∴ $25",
+    "es": "= gemas = 20 × 120 = 2,400\n= paquetes = 2,400 / 500 = 4.8 → 5\n---\n= 5 × $5 = $25 (sobran 100 gemas)\n∴ $25"
+   }
+  }
+ ],
+ "gdes-systems-economy": [
+  {
+   "id": "gdes-snowball-gap",
+   "lang": "paper",
+   "title": {
+    "en": "A lead that snowballs",
+    "es": "Una ventaja que crece"
+   },
+   "prompt": {
+    "en": "In a colony game each colony grows by 50% every season. At the start Rosa has 4 more settlers than Leo. How many more settlers does she have after 3 seasons?",
+    "es": "En un juego de colonias, cada colonia crece 50% por temporada. Al inicio Rosa tiene 4 colonos más que Leo. ¿Cuántos colonos más tiene después de 3 temporadas?"
+   },
+   "hint": {
+    "en": "Both colonies are multiplied by 1.5 each season, so the gap is too.",
+    "es": "Ambas colonias se multiplican por 1.5 en cada temporada, así que la diferencia también."
+   },
+   "answer": [
+    "13.5",
+    "27/2"
+   ],
+   "answerLabel": {
+    "en": "Settlers ahead",
+    "es": "Colonos de ventaja"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The gap is multiplied by 1.5 each season:\n= 4 × 1.5 = 6\n= 6 × 1.5 = 9\n---\n= 9 × 1.5 = 13.5\n∴ 13.5 settlers ahead",
+    "es": "La diferencia se multiplica por 1.5 en cada temporada:\n= 4 × 1.5 = 6\n= 6 × 1.5 = 9\n---\n= 9 × 1.5 = 13.5\n∴ 13.5 colonos de ventaja"
+   }
+  },
+  {
+   "id": "gdes-catchup-percent",
+   "lang": "paper",
+   "title": {
+    "en": "Hold the gap steady",
+    "es": "Mantén fija la diferencia"
+   },
+   "prompt": {
+    "en": "Every round both players grow by 30%. You also give the trailing player x% of the gap at the start of the round. Which x keeps the gap exactly constant?",
+    "es": "En cada ronda ambos jugadores crecen 30%. Además das al jugador que va atrás x% de la diferencia al inicio de la ronda. ¿Qué x mantiene la diferencia exactamente constante?"
+   },
+   "hint": {
+    "en": "The gap is multiplied by 1.30 − x each round. For a constant gap that must equal 1.",
+    "es": "La diferencia se multiplica por 1.30 − x en cada ronda. Para que sea constante, eso debe ser igual a 1."
+   },
+   "answer": [
+    "30",
+    "30%",
+    "0.3"
+   ],
+   "answerLabel": {
+    "en": "x (%)",
+    "es": "x (%)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Growth multiplies the gap by 1.30; the catch-up removes x of it:\n= gain = 1.30 − x\n---\nConstant means a gain of 1:\n= 1.30 − x = 1 → x = 0.30\n∴ 30%",
+    "es": "El crecimiento multiplica la diferencia por 1.30; la ayuda le quita x:\n= ganancia = 1.30 − x\n---\nConstante significa una ganancia de 1:\n= 1.30 − x = 1 → x = 0.30\n∴ 30%"
+   }
+  },
+  {
+   "id": "gdes-xp-total",
+   "lang": "paper",
+   "title": {
+    "en": "Total XP to level 6",
+    "es": "XP total hasta el nivel 6"
+   },
+   "prompt": {
+    "en": "Going from level n to level n + 1 costs 20 × n² XP. How much XP does a player need in total to go from level 1 to level 6?",
+    "es": "Pasar del nivel n al nivel n + 1 cuesta 20 × n² XP. ¿Cuánta XP necesita en total un jugador para pasar del nivel 1 al nivel 6?"
+   },
+   "hint": {
+    "en": "Add the costs for n = 1, 2, 3, 4 and 5. Reaching level 6 does not include the cost of leaving it.",
+    "es": "Suma los costos de n = 1, 2, 3, 4 y 5. Llegar al nivel 6 no incluye el costo de salir de él."
+   },
+   "answer": [
+    "1100",
+    "1,100",
+    "1100 XP",
+    "1,100 XP"
+   ],
+   "answerLabel": {
+    "en": "XP",
+    "es": "XP"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= costs: 20, 80, 180, 320, 500\n---\n= 20 × (1 + 4 + 9 + 16 + 25) = 20 × 55\n∴ 1,100 XP",
+    "es": "= costos: 20, 80, 180, 320, 500\n---\n= 20 × (1 + 4 + 9 + 16 + 25) = 20 × 55\n∴ 1,100 XP"
+   }
+  },
+  {
+   "id": "gdes-storage-level",
+   "lang": "paper",
+   "title": {
+    "en": "Where savings settle",
+    "es": "Dónde se estabilizan los ahorros"
+   },
+   "prompt": {
+    "en": "Each player gains 60 coins a day, and a storage fee then removes 4% of their savings per day. At what level of savings does the fee remove exactly what comes in?",
+    "es": "Cada jugador gana 60 monedas al día, y una cuota de almacén retira 4% de sus ahorros por día. ¿En qué nivel de ahorros la cuota retira justo lo que entra?"
+   },
+   "hint": {
+    "en": "Solve 0.04 × S = 60.",
+    "es": "Resuelve 0.04 × S = 60."
+   },
+   "answer": [
+    "1500",
+    "1,500",
+    "1500 coins",
+    "1500 monedas",
+    "1,500 coins",
+    "1,500 monedas"
+   ],
+   "answerLabel": {
+    "en": "Coins",
+    "es": "Monedas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "At the balance point, out = in:\n= 0.04 × S = 60\n---\n= S = 60 / 0.04\n∴ 1,500 coins",
+    "es": "En el punto de equilibrio, lo que sale = lo que entra:\n= 0.04 × S = 60\n---\n= S = 60 / 0.04\n∴ 1,500 monedas"
+   }
+  },
+  {
+   "id": "gdes-pity-average",
+   "lang": "paper",
+   "title": {
+    "en": "Average crates with pity",
+    "es": "Promedio de cajas con garantía"
+   },
+   "prompt": {
+    "en": "A crate holds a rare hat with probability 0.2. If the first three crates fail, the fourth is guaranteed. How many crates does a player open on average to get the hat? Give the exact decimal.",
+    "es": "Una caja contiene un sombrero raro con probabilidad 0.2. Si las tres primeras cajas fallan, la cuarta está garantizada. ¿Cuántas cajas abre en promedio un jugador para obtener el sombrero? Da el decimal exacto."
+   },
+   "hint": {
+    "en": "You always open crate 1. You open crate 2 with probability 0.8, crate 3 with 0.8², and crate 4 with 0.8³. Add them.",
+    "es": "Siempre abres la caja 1. Abres la caja 2 con probabilidad 0.8, la 3 con 0.8² y la 4 con 0.8³. Súmalas."
+   },
+   "answer": [
+    "2.952"
+   ],
+   "answerLabel": {
+    "en": "Crates",
+    "es": "Cajas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Add the chance that each crate is opened at all:\n= 1 + 0.8 + 0.64 + 0.512\n---\nSame result with the formula: (1 − 0.8⁴) / 0.2 = 0.5904 / 0.2\n∴ 2.952 crates (instead of 5 without pity)",
+    "es": "Suma la probabilidad de que cada caja llegue a abrirse:\n= 1 + 0.8 + 0.64 + 0.512\n---\nEl mismo resultado con la fórmula: (1 − 0.8⁴) / 0.2 = 0.5904 / 0.2\n∴ 2.952 cajas (en lugar de 5 sin garantía)"
+   }
+  },
+  {
+   "id": "gdes-effective-hp",
+   "lang": "paper",
+   "title": {
+    "en": "How long does the tank last?",
+    "es": "¿Cuánto dura el tanque?"
+   },
+   "prompt": {
+    "en": "A defender has 120 HP and blocks 40% of all damage. Enemies deal 16 damage per second in total. How many seconds does the defender survive?",
+    "es": "Una defensora tiene 120 de vida y bloquea 40% de todo el daño. Los enemigos hacen 16 de daño por segundo en total. ¿Cuántos segundos sobrevive?"
+   },
+   "hint": {
+    "en": "Effective HP = HP / (1 − blocked share). Then divide by the damage per second.",
+    "es": "Vida efectiva = vida / (1 − parte bloqueada). Luego divide entre el daño por segundo."
+   },
+   "answer": [
+    "12.5",
+    "12.5 s",
+    "25/2"
+   ],
+   "answerLabel": {
+    "en": "Seconds",
+    "es": "Segundos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= effective HP = 120 / (1 − 0.4) = 200\n---\n= 200 / 16 = 12.5\n∴ 12.5 seconds",
+    "es": "= vida efectiva = 120 / (1 − 0.4) = 200\n---\n= 200 / 16 = 12.5\n∴ 12.5 segundos"
+   }
+  }
+ ],
+ "gdes-narrative-world": [
+  {
+   "id": "gdes-longest-gap",
+   "lang": "paper",
+   "title": {
+    "en": "The longest silence",
+    "es": "El silencio más largo"
+   },
+   "prompt": {
+    "en": "In a 60-minute game the story beats happen at minutes 0, 5, 18, 26, 49 and 60. How long, in minutes, is the longest gap between two beats?",
+    "es": "En un juego de 60 minutos, los momentos de la historia ocurren en los minutos 0, 5, 18, 26, 49 y 60. ¿Cuántos minutos dura el hueco más largo entre dos momentos?"
+   },
+   "hint": {
+    "en": "Subtract each beat from the next one and take the largest difference.",
+    "es": "Resta cada momento del siguiente y toma la diferencia mayor."
+   },
+   "answer": [
+    "23",
+    "23 min",
+    "23 minutes",
+    "23 minutos"
+   ],
+   "answerLabel": {
+    "en": "Minutes",
+    "es": "Minutos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 5 − 0 = 5, 18 − 5 = 13, 26 − 18 = 8\n= 49 − 26 = 23, 60 − 49 = 11\n---\n∴ 23 minutes, from minute 26 to minute 49",
+    "es": "= 5 − 0 = 5, 18 − 5 = 13, 26 − 18 = 8\n= 49 − 26 = 23, 60 − 49 = 11\n---\n∴ 23 minutos, del minuto 26 al 49"
+   }
+  },
+  {
+   "id": "gdes-flag-states",
+   "lang": "paper",
+   "title": {
+    "en": "How many worlds to test?",
+    "es": "¿Cuántos mundos hay que probar?"
+   },
+   "prompt": {
+    "en": "A story remembers 4 independent yes/no facts and one fact with 3 possible values (which village you joined). How many different combinations of state exist?",
+    "es": "Una historia recuerda 4 hechos independientes de sí o no y un hecho con 3 valores posibles (a qué aldea te uniste). ¿Cuántas combinaciones de estado distintas existen?"
+   },
+   "hint": {
+    "en": "Multiply the number of values of each fact.",
+    "es": "Multiplica la cantidad de valores de cada hecho."
+   },
+   "answer": [
+    "48"
+   ],
+   "answerLabel": {
+    "en": "Combinations",
+    "es": "Combinaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Independent facts multiply:\n= 2 × 2 × 2 × 2 = 16\n---\n= 16 × 3 = 48\n∴ 48 combinations",
+    "es": "Los hechos independientes se multiplican:\n= 2 × 2 × 2 × 2 = 16\n---\n= 16 × 3 = 48\n∴ 48 combinaciones"
+   }
+  },
+  {
+   "id": "gdes-ending-paths",
+   "lang": "paper",
+   "title": {
+    "en": "Paths to the kind ending",
+    "es": "Caminos al final amable"
+   },
+   "prompt": {
+    "en": "A story has 4 yes/no choices. Each \"yes\" is kind. The kind ending appears if the player made at least 3 kind choices. How many of the 16 possible paths reach it?",
+    "es": "Una historia tiene 4 decisiones de sí o no. Cada \"sí\" es amable. El final amable aparece si el jugador tomó al menos 3 decisiones amables. ¿Cuántos de los 16 caminos posibles llegan a él?"
+   },
+   "hint": {
+    "en": "Count the paths with exactly 3 kind choices (which one is unkind?) and add the path with all 4.",
+    "es": "Cuenta los caminos con exactamente 3 decisiones amables (¿cuál no lo es?) y suma el camino con las 4."
+   },
+   "answer": [
+    "5",
+    "5 paths",
+    "5 caminos"
+   ],
+   "answerLabel": {
+    "en": "Paths",
+    "es": "Caminos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Exactly 3 kind: the unkind one can be any of the 4 choices, so 4 paths.\nAll 4 kind: 1 path.\n---\n= 4 + 1 = 5\n∴ 5 of the 16 paths (about 31%)",
+    "es": "Exactamente 3 amables: la que no lo es puede ser cualquiera de las 4, así que son 4 caminos.\nLas 4 amables: 1 camino.\n---\n= 4 + 1 = 5\n∴ 5 de los 16 caminos (cerca de 31%)"
+   }
+  },
+  {
+   "id": "gdes-foldback-seen",
+   "lang": "paper",
+   "title": {
+    "en": "How much does one player see?",
+    "es": "¿Cuánto ve un jugador?"
+   },
+   "prompt": {
+    "en": "A foldback story has 10 shared scenes, 4 choices with 3 variant scenes each, and 2 endings. A playthrough sees all the shared scenes, one variant per choice and one ending. What percentage of the written scenes does it see?",
+    "es": "Una historia que se reúne tiene 10 escenas compartidas, 4 decisiones con 3 escenas variantes cada una y 2 finales. Una partida ve todas las compartidas, una variante por decisión y un final. ¿Qué porcentaje de las escenas escritas ve?"
+   },
+   "hint": {
+    "en": "Written: 10 + 4 × 3 + 2. Seen: 10 + 4 + 1.",
+    "es": "Escritas: 10 + 4 × 3 + 2. Vistas: 10 + 4 + 1."
+   },
+   "answer": [
+    "62.5",
+    "62.5%",
+    "0.625",
+    "15/24",
+    "5/8"
+   ],
+   "answerLabel": {
+    "en": "Percent",
+    "es": "Porcentaje"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= written = 10 + 12 + 2 = 24\n= seen = 10 + 4 + 1 = 15\n---\n= 15 / 24 = 0.625\n∴ 62.5%",
+    "es": "= escritas = 10 + 12 + 2 = 24\n= vistas = 10 + 4 + 1 = 15\n---\n= 15 / 24 = 0.625\n∴ 62.5%"
+   }
+  },
+  {
+   "id": "gdes-bark-lines",
+   "lang": "paper",
+   "title": {
+    "en": "Barks for a long shift",
+    "es": "Frases para un turno largo"
+   },
+   "prompt": {
+    "en": "A fisherman says a line every 30 seconds. Players spend 20 minutes near him. You want each line to be heard at most 4 times, using a shuffled deck. How many lines must you write at minimum?",
+    "es": "Un pescador dice una línea cada 30 segundos. Los jugadores pasan 20 minutos cerca de él. Quieres que cada línea se oiga como máximo 4 veces, con una baraja mezclada. ¿Cuántas líneas debes escribir como mínimo?"
+   },
+   "hint": {
+    "en": "Count the lines heard in 20 minutes, then divide by 4.",
+    "es": "Cuenta las líneas que se oyen en 20 minutos y divide entre 4."
+   },
+   "answer": [
+    "10",
+    "10 lines",
+    "10 líneas"
+   ],
+   "answerLabel": {
+    "en": "Lines",
+    "es": "Líneas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= lines heard = 20 × 60 / 30 = 40\n---\n= 40 / 4 = 10\n∴ 10 lines",
+    "es": "= líneas escuchadas = 20 × 60 / 30 = 40\n---\n= 40 / 4 = 10\n∴ 10 líneas"
+   }
+  },
+  {
+   "id": "gdes-clue-redundancy",
+   "lang": "paper",
+   "title": {
+    "en": "Will they find a clue?",
+    "es": "¿Encontrarán una pista?"
+   },
+   "prompt": {
+    "en": "Three independent clues point to the same secret. Each one is missed by 30% of players. What is the probability that a player finds at least one? Give the exact decimal.",
+    "es": "Tres pistas independientes apuntan al mismo secreto. El 30% de los jugadores pasa por alto cada una. ¿Cuál es la probabilidad de que un jugador encuentre al menos una? Da el decimal exacto."
+   },
+   "hint": {
+    "en": "Compute the chance of missing all three, then subtract it from 1.",
+    "es": "Calcula la probabilidad de no ver ninguna y réstala de 1."
+   },
+   "answer": [
+    "0.973",
+    "97.3%"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= P(miss all) = 0.3³ = 0.027\n---\n= 1 − 0.027 = 0.973\n∴ 0.973 (97.3%)",
+    "es": "= P(no ver ninguna) = 0.3³ = 0.027\n---\n= 1 − 0.027 = 0.973\n∴ 0.973 (97.3%)"
+   }
+  }
+ ],
+ "gdes-players-ux": [
+  {
+   "id": "gdes-need-score",
+   "lang": "paper",
+   "title": {
+    "en": "Rank three features",
+    "es": "Ordena tres funciones"
+   },
+   "prompt": {
+    "en": "Unmet needs give these weights: autonomy 2, competence 3, relatedness 1. Feature scores (autonomy, competence, relatedness) are: K (1, 2, 0), L (2, 0, 2), M (0, 1, 2). What is the weighted score of the best feature?",
+    "es": "Las necesidades no cubiertas dan estos pesos: autonomía 2, competencia 3, relación 1. Los puntajes (autonomía, competencia, relación) son: K (1, 2, 0), L (2, 0, 2), M (0, 1, 2). ¿Cuál es el puntaje ponderado de la mejor función?"
+   },
+   "hint": {
+    "en": "Multiply each score by its weight, add the three products and compare.",
+    "es": "Multiplica cada puntaje por su peso, suma los tres productos y compara."
+   },
+   "answer": [
+    "8"
+   ],
+   "answerLabel": {
+    "en": "Best score",
+    "es": "Mejor puntaje"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= K: 1 × 2 + 2 × 3 + 0 × 1 = 8\n= L: 2 × 2 + 0 × 3 + 2 × 1 = 6\n= M: 0 × 2 + 1 × 3 + 2 × 1 = 5\n---\n∴ K is best, with 8",
+    "es": "= K: 1 × 2 + 2 × 3 + 0 × 1 = 8\n= L: 2 × 2 + 0 × 3 + 2 × 1 = 6\n= M: 0 × 2 + 1 × 3 + 2 × 1 = 5\n---\n∴ K es la mejor, con 8"
+   }
+  },
+  {
+   "id": "gdes-teach-minutes",
+   "lang": "paper",
+   "title": {
+    "en": "How long is the lesson?",
+    "es": "¿Cuánto dura la clase?"
+   },
+   "prompt": {
+    "en": "A game teaches 6 skills. Each one gets a safe try, a test and a combination, and each of those moments takes 45 seconds. How many minutes of teaching is that?",
+    "es": "Un juego enseña 6 habilidades. Cada una recibe un intento sin riesgo, una prueba y una combinación, y cada momento dura 45 segundos. ¿Cuántos minutos de enseñanza son?"
+   },
+   "hint": {
+    "en": "Count the moments, multiply by 45 seconds and divide by 60.",
+    "es": "Cuenta los momentos, multiplica por 45 segundos y divide entre 60."
+   },
+   "answer": [
+    "13.5",
+    "13.5 min",
+    "27/2",
+    "13.5 minutes",
+    "13.5 minutos"
+   ],
+   "answerLabel": {
+    "en": "Minutes",
+    "es": "Minutos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= moments = 6 × 3 = 18\n= seconds = 18 × 45 = 810\n---\n= 810 / 60 = 13.5\n∴ 13.5 minutes",
+    "es": "= momentos = 6 × 3 = 18\n= segundos = 18 × 45 = 810\n---\n= 810 / 60 = 13.5\n∴ 13.5 minutos"
+   }
+  },
+  {
+   "id": "gdes-failure-time",
+   "lang": "paper",
+   "title": {
+    "en": "The real length of a hard room",
+    "es": "La duración real de una sala difícil"
+   },
+   "prompt": {
+    "en": "Players clear a room in 25% of attempts. An attempt lasts 50 seconds, and each failure adds a 10-second reload. What is the expected total time, in seconds, until the first success?",
+    "es": "Los jugadores pasan una sala en 25% de los intentos. Un intento dura 50 segundos y cada fallo suma una recarga de 10 segundos. ¿Cuál es el tiempo total esperado, en segundos, hasta el primer éxito?"
+   },
+   "hint": {
+    "en": "1 / 0.25 attempts on average. All but the last one are failures.",
+    "es": "1 / 0.25 intentos en promedio. Todos menos el último son fallos."
+   },
+   "answer": [
+    "230",
+    "230 s",
+    "230 seconds",
+    "230 segundos"
+   ],
+   "answerLabel": {
+    "en": "Seconds",
+    "es": "Segundos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= attempts = 1 / 0.25 = 4, so 3 failures\n= failures = 3 × (50 + 10) = 180 s\n---\n= 180 + 50 = 230\n∴ 230 seconds",
+    "es": "= intentos = 1 / 0.25 = 4, es decir, 3 fallos\n= fallos = 3 × (50 + 10) = 180 s\n---\n= 180 + 50 = 230\n∴ 230 segundos"
+   }
+  },
+  {
+   "id": "gdes-subtitle-time",
+   "lang": "paper",
+   "title": {
+    "en": "Time to read",
+    "es": "Tiempo para leer"
+   },
+   "prompt": {
+    "en": "A subtitle has 90 characters and your target is 15 characters per second. The voice line lasts 4 seconds. How many extra seconds must the text stay after the voice ends?",
+    "es": "Un subtítulo tiene 90 caracteres y tu meta es de 15 caracteres por segundo. La voz dura 4 segundos. ¿Cuántos segundos extra debe quedarse el texto después de que termina la voz?"
+   },
+   "hint": {
+    "en": "Find the reading time first, then subtract the 4 seconds of voice.",
+    "es": "Calcula primero el tiempo de lectura y luego resta los 4 segundos de voz."
+   },
+   "answer": [
+    "2",
+    "2 s",
+    "2 seconds",
+    "2 segundos"
+   ],
+   "answerLabel": {
+    "en": "Extra seconds",
+    "es": "Segundos extra"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= reading time = 90 / 15 = 6 s\n---\n= 6 − 4 = 2\n∴ 2 extra seconds",
+    "es": "= tiempo de lectura = 90 / 15 = 6 s\n---\n= 6 − 4 = 2\n∴ 2 segundos extra"
+   }
+  },
+  {
+   "id": "gdes-assist-speed",
+   "lang": "paper",
+   "title": {
+    "en": "Slow the lanterns down",
+    "es": "Haz más lentos los faroles"
+   },
+   "prompt": {
+    "en": "A parry window lasts 0.36 seconds at full speed. A player needs a window of 0.48 seconds. To what percentage of full speed must the game be slowed?",
+    "es": "La ventana para desviar un golpe dura 0.36 segundos a velocidad normal. Un jugador necesita 0.48 segundos. ¿A qué porcentaje de la velocidad normal hay que bajar el juego?"
+   },
+   "hint": {
+    "en": "Window at speed v = 0.36 / v. Set it equal to 0.48.",
+    "es": "Ventana a velocidad v = 0.36 / v. Iguálala a 0.48."
+   },
+   "answer": [
+    "75",
+    "75%",
+    "0.75",
+    "3/4"
+   ],
+   "answerLabel": {
+    "en": "Speed (%)",
+    "es": "Velocidad (%)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 0.36 / v = 0.48\n---\n= v = 0.36 / 0.48 = 0.75\n∴ 75% of full speed",
+    "es": "= 0.36 / v = 0.48\n---\n= v = 0.36 / 0.48 = 0.75\n∴ 75% de la velocidad normal"
+   }
+  },
+  {
+   "id": "gdes-pass-minutes",
+   "lang": "paper",
+   "title": {
+    "en": "What the pass really asks",
+    "es": "Lo que de verdad pide el pase"
+   },
+   "prompt": {
+    "en": "A season pass has 50 tiers of 900 XP each. Players earn 1,500 XP per hour and the season lasts 60 days. How many minutes per day must someone play to finish it exactly on time?",
+    "es": "Un pase de temporada tiene 50 niveles de 900 XP cada uno. Se ganan 1,500 XP por hora y la temporada dura 60 días. ¿Cuántos minutos por día hay que jugar para terminarlo justo a tiempo?"
+   },
+   "hint": {
+    "en": "Total XP → hours → minutes → divide by the days.",
+    "es": "XP total → horas → minutos → divide entre los días."
+   },
+   "answer": [
+    "30",
+    "30 min",
+    "30 minutes",
+    "30 minutos"
+   ],
+   "answerLabel": {
+    "en": "Minutes per day",
+    "es": "Minutos por día"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= total = 50 × 900 = 45,000 XP\n= hours = 45,000 / 1,500 = 30 h = 1,800 min\n---\n= 1,800 / 60 = 30\n∴ 30 minutes per day",
+    "es": "= total = 50 × 900 = 45,000 XP\n= horas = 45,000 / 1,500 = 30 h = 1,800 min\n---\n= 1,800 / 60 = 30\n∴ 30 minutos por día"
+   }
+  }
+ ],
+ "gdes-production-pitch": [
+  {
+   "id": "gdes-hook-speed",
+   "lang": "paper",
+   "title": {
+    "en": "How fast is the hook on average?",
+    "es": "¿Qué tan rápido es el gancho en promedio?"
+   },
+   "prompt": {
+    "en": "A grappling hook pulls the player 8 tiles at 16 tiles per second, and then needs 1.1 seconds before it can be used again. What is the average speed over one full cycle, in tiles per second?",
+    "es": "Un gancho jala al jugador 8 casillas a 16 casillas por segundo y luego necesita 1.1 segundos antes de volver a usarse. ¿Cuál es la velocidad promedio en un ciclo completo, en casillas por segundo?"
+   },
+   "hint": {
+    "en": "Cycle time = pull time + cooldown. Average speed = distance / cycle time.",
+    "es": "Tiempo del ciclo = tiempo de jalón + espera. Velocidad promedio = distancia / tiempo del ciclo."
+   },
+   "answer": [
+    "5",
+    "5 tiles/s",
+    "5 casillas/s"
+   ],
+   "answerLabel": {
+    "en": "Tiles per second",
+    "es": "Casillas por segundo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= pull = 8 / 16 = 0.5 s\n= cycle = 0.5 + 1.1 = 1.6 s\n---\n= 8 / 1.6 = 5\n∴ 5 tiles per second",
+    "es": "= jalón = 8 / 16 = 0.5 s\n= ciclo = 0.5 + 1.1 = 1.6 s\n---\n= 8 / 1.6 = 5\n∴ 5 casillas por segundo"
+   }
+  },
+  {
+   "id": "gdes-open-cells",
+   "lang": "paper",
+   "title": {
+    "en": "Rules nobody wrote",
+    "es": "Reglas que nadie escribió"
+   },
+   "prompt": {
+    "en": "A swimming mechanic has 4 states and 6 events. In its table, 13 cells have a rule and 4 combinations are impossible. How many situations still need a decision?",
+    "es": "Una mecánica de nado tiene 4 estados y 6 eventos. En su tabla, 13 celdas tienen regla y 4 combinaciones son imposibles. ¿Cuántas situaciones necesitan todavía una decisión?"
+   },
+   "hint": {
+    "en": "Count all the cells, then subtract the answered and the impossible ones.",
+    "es": "Cuenta todas las celdas y resta las respondidas y las imposibles."
+   },
+   "answer": [
+    "7"
+   ],
+   "answerLabel": {
+    "en": "Open cells",
+    "es": "Celdas abiertas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= cells = 4 × 6 = 24\n---\n= 24 − 13 − 4 = 7\n∴ 7 open situations",
+    "es": "= celdas = 4 × 6 = 24\n---\n= 24 − 13 − 4 = 7\n∴ 7 situaciones abiertas"
+   }
+  },
+  {
+   "id": "gdes-prototype-order",
+   "lang": "paper",
+   "title": {
+    "en": "Expected days of prototyping",
+    "es": "Días esperados de prototipos"
+   },
+   "prompt": {
+    "en": "Prototype A takes 3 days and has a 50% chance of ending the project. Prototype B takes 6 days. If A fails, you stop and never build B. How many days do you expect to spend with A first?",
+    "es": "El prototipo A toma 3 días y tiene 50% de probabilidad de terminar el proyecto. El prototipo B toma 6 días. Si A falla, paras y nunca construyes B. ¿Cuántos días esperas gastar con A primero?"
+   },
+   "hint": {
+    "en": "You always pay for A. You pay for B only if A succeeds.",
+    "es": "Siempre pagas A. Pagas B solo si A sale bien."
+   },
+   "answer": [
+    "6",
+    "6 days",
+    "6 días"
+   ],
+   "answerLabel": {
+    "en": "Expected days",
+    "es": "Días esperados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= always: 3 days\n= B happens with probability 0.5: 0.5 × 6 = 3\n---\n= 3 + 3 = 6\n∴ 6 days (B first would cost at least its 6 days before A even starts)",
+    "es": "= siempre: 3 días\n= B ocurre con probabilidad 0.5: 0.5 × 6 = 3\n---\n= 3 + 3 = 6\n∴ 6 días (con B primero gastarías al menos sus 6 días antes de empezar A)"
+   }
+  },
+  {
+   "id": "gdes-tower-value",
+   "lang": "paper",
+   "title": {
+    "en": "Value of a tower against armour",
+    "es": "Valor de una torre contra armadura"
+   },
+   "prompt": {
+    "en": "A tower costs 60 coins, hits for 12 damage 1.5 times per second and has a range of 4 tiles. A foe with 4 armour (subtracted from each hit) walks straight through its circle, 8 tiles, at 2 tiles per second. What is the damage per coin for one pass?",
+    "es": "Una torre cuesta 60 monedas, golpea por 12 de daño 1.5 veces por segundo y tiene un alcance de 4 casillas. Un enemigo con 4 de armadura (se resta a cada golpe) cruza su círculo en línea recta, 8 casillas, a 2 casillas por segundo. ¿Cuál es el daño por moneda en un paso?"
+   },
+   "hint": {
+    "en": "Damage per hit after armour × hits per second × seconds in range ÷ cost.",
+    "es": "Daño por golpe tras la armadura × golpes por segundo × segundos en alcance ÷ costo."
+   },
+   "answer": [
+    "0.8",
+    "4/5",
+    "48/60",
+    "0.80"
+   ],
+   "answerLabel": {
+    "en": "Damage per coin",
+    "es": "Daño por moneda"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= per hit: 12 − 4 = 8\n= DPS = 8 × 1.5 = 12\n= time = 8 / 2 = 4 s\n---\n= damage = 12 × 4 = 48\n= 48 / 60 = 0.8\n∴ 0.8 damage per coin",
+    "es": "= por golpe: 12 − 4 = 8\n= DPS = 8 × 1.5 = 12\n= tiempo = 8 / 2 = 4 s\n---\n= daño = 12 × 4 = 48\n= 48 / 60 = 0.8\n∴ 0.8 de daño por moneda"
+   }
+  },
+  {
+   "id": "gdes-day-seven",
+   "lang": "paper",
+   "title": {
+    "en": "Day-7 retention",
+    "es": "Retención del día 7"
+   },
+   "prompt": {
+    "en": "A cohort of 1,200 players starts on Monday. 540 return the next day, and 180 return on day 7. What is D7 retention, in percent?",
+    "es": "Una cohorte de 1,200 jugadores empieza el lunes. 540 regresan al día siguiente y 180 regresan el día 7. ¿Cuál es la retención D7, en porcentaje?"
+   },
+   "hint": {
+    "en": "The denominator is everyone who started, not the players of day 1.",
+    "es": "El denominador son todos los que empezaron, no los jugadores del día 1."
+   },
+   "answer": [
+    "15",
+    "15%",
+    "0.15"
+   ],
+   "answerLabel": {
+    "en": "Percent",
+    "es": "Porcentaje"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= base = 1,200 (the whole cohort)\n---\n= 180 / 1,200 = 0.15\n∴ 15%",
+    "es": "= base = 1,200 (toda la cohorte)\n---\n= 180 / 1,200 = 0.15\n∴ 15%"
+   }
+  },
+  {
+   "id": "gdes-break-even",
+   "lang": "paper",
+   "title": {
+    "en": "Copies to break even",
+    "es": "Copias para cubrir el costo"
+   },
+   "prompt": {
+    "en": "A game has a budget of $42,000 and a price of $10. The store keeps 30% of each sale. How many copies must be sold to cover the budget?",
+    "es": "Un juego tiene un presupuesto de $42,000 y un precio de $10. La tienda se queda con 30% de cada venta. ¿Cuántas copias hay que vender para cubrir el presupuesto?"
+   },
+   "hint": {
+    "en": "Find what the team receives per copy first.",
+    "es": "Calcula primero lo que recibe el equipo por copia."
+   },
+   "answer": [
+    "6000",
+    "6,000",
+    "6000 copies",
+    "6000 copias",
+    "6,000 copies",
+    "6,000 copias"
+   ],
+   "answerLabel": {
+    "en": "Copies",
+    "es": "Copias"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= received per copy = 10 × 0.70 = $7\n---\n= 42,000 / 7 = 6,000\n∴ 6,000 copies",
+    "es": "= recibido por copia = 10 × 0.70 = $7\n---\n= 42,000 / 7 = 6,000\n∴ 6,000 copias"
    }
   }
  ],

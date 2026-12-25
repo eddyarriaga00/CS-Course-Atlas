@@ -16352,6 +16352,142 @@
     }
    }
   },
+  "gdes-systems-economy": {
+   "topics": {
+    "Feedback Loops and Snowballing": {
+     "id": "H4kbJObhcHw",
+     "type": "video",
+     "title": "How Games Use Feedback Loops",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Progression Curves": {
+     "id": "S5camMoNw-o",
+     "type": "video",
+     "title": "Progression Systems - How Good Games Avoid Skinner Boxes - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Currencies and Inflation": {
+     "id": "Zrf1cou_yVo",
+     "type": "video",
+     "title": "How Video Game Economies are Designed",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Loot Tables and Pity Systems": {
+     "id": "Nz3dk3Q4LxY",
+     "type": "video",
+     "title": "The Design Behind Effective Loot Tables -- Critical Thought",
+     "channel": "Game Wisdom"
+    },
+    "Difficulty Balancing by the Numbers": {
+     "id": "WXQzdXPTb2A",
+     "type": "video",
+     "title": "How Games Get Balanced",
+     "channel": "Game Maker's Toolkit"
+    }
+   }
+  },
+  "gdes-narrative-world": {
+   "topics": {
+    "Story Structure for Games": {
+     "id": "3ow9QM-3M7M",
+     "type": "video",
+     "title": "Story and Narrative Development for Video Games: Three Act Structure",
+     "channel": "Extended Studies at CalArts"
+    },
+    "Branching Structures and State": {
+     "id": "Gdt5zCdXoSc",
+     "type": "video",
+     "title": "Designing Narrative Choice - Add Branching Paths to Game Stories Without a AAA Budget ~ Design Doc",
+     "channel": "Design Doc"
+    },
+    "Quests and Objectives": {
+     "id": "yM1yR7WYqgM",
+     "type": "video",
+     "title": "Anatomy of a Side Quest: Beyond the Beef",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Characters and Dialogue": {
+     "id": "orvZIxC54NU",
+     "type": "video",
+     "title": "Story in Games: Characters & Dialogue 🗣️",
+     "channel": "Indie Game Clinic"
+    },
+    "Environmental Storytelling and Agency": {
+     "id": "QeG3ROva_g4",
+     "type": "video",
+     "title": "Interactive Environmental Storytelling for level designers",
+     "channel": "Steve Lee (Level and Game Design)"
+    }
+   }
+  },
+  "gdes-players-ux": {
+   "topics": {
+    "Player Motivation Models": {
+     "id": "gDvaBpfsl1A",
+     "type": "video",
+     "title": "The Gamer Motivation Profile: Model and Findings",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Onboarding Plans": {
+     "id": "fbzhHSexzpY",
+     "type": "video",
+     "title": "How I Got My Mom to Play Through Plants vs. Zombies",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Flow and the Cost of Failure": {
+     "id": "3H8pQyyXxHg",
+     "type": "video",
+     "title": "What is FLOW THEORY in game design? - The Basics - (Part 1)",
+     "channel": "Game Design with Michael"
+    },
+    "Assist Options and Readability": {
+     "id": "NInNVEHj_G4",
+     "type": "video",
+     "title": "What Makes Celeste's Assist Mode Special",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Fair Monetization": {
+     "id": "SyeZf50jQXU",
+     "type": "video",
+     "title": "Don't be a Victim of Dark Patterns! - Game Design - Extra Credits",
+     "channel": "Extra Credits"
+    }
+   }
+  },
+  "gdes-production-pitch": {
+   "topics": {
+    "Living Design Documents": {
+     "id": "ohHLUKj3NTk",
+     "type": "video",
+     "title": "How To Write Design Docs",
+     "channel": "Timothy Cain"
+    },
+    "Prototype Plans and Risk": {
+     "id": "atUsa3BE7t0",
+     "type": "video",
+     "title": "Prototyping, Vertical Slices, and Planning a Complex Game",
+     "channel": "Indie Game Clinic"
+    },
+    "Balancing Spreadsheets on Paper": {
+     "id": "WqfZV2Wlb1g",
+     "type": "video",
+     "title": "Lesson Night: Using Simple Spreadsheet Techniques to Help Balance Your Game",
+     "channel": "Tech Valley Game Space"
+    },
+    "Retention and Cohorts": {
+     "id": "byR1WYoQkD0",
+     "type": "video",
+     "title": "Ep. 1: Retention, ARPDAU, and reality | Post-launch analytics for games | Ask an Analyst",
+     "channel": "GameAnalytics"
+    },
+    "Pitching a Game": {
+     "id": "4LTtr45y7P0",
+     "type": "video",
+     "title": "30 Things I Hate About Your Game Pitch",
+     "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
   "gm-vectors-trig": {
    "topics": {
     "Vector Operations in Practice": {

@@ -481,6 +481,10 @@
   "gdes-mechanics",
   "gdes-levels",
   "gdes-testing",
+  "gdes-systems-economy",
+  "gdes-narrative-world",
+  "gdes-players-ux",
+  "gdes-production-pitch",
   "gm-vectors-trig",
   "gm-physics",
   "gm-collision",
@@ -885,6 +889,10 @@
   "gdes-mechanics": "game-design",
   "gdes-levels": "game-design",
   "gdes-testing": "game-design",
+  "gdes-systems-economy": "game-design",
+  "gdes-narrative-world": "game-design",
+  "gdes-players-ux": "game-design",
+  "gdes-production-pitch": "game-design",
   "gm-vectors-trig": "game-math",
   "gm-physics": "game-math",
   "gm-collision": "game-math",
@@ -8092,6 +8100,74 @@
    "es": {
     "title": "Pruebas con jugadores y producción",
     "description": "Convertir un diseño en un juego terminado con jugadores reales y fechas reales, con cada número resuelto a mano: planear pruebas con preguntas claras, observación con pensamiento en voz alta y métricas, analizar resultados (embudos de finalización, mapas de calor de muertes dibujados como cuadrículas, medianas, promedios de encuestas), priorizar comentarios por impacto y esfuerzo, alcance y producción (hitos, rebanada vertical, estimaciones con margen, recortar funciones) y una mirada equilibrada y basada en hechos a la ética: patrones oscuros, cajas de botín y mecánicas parecidas al juego de apuestas, y monetización justa."
+   }
+  },
+  {
+   "id": "gdes-systems-economy",
+   "title": "Systems, Economies and Progression",
+   "description": "The long-term machinery of a game, worked out on paper: reinforcing and balancing feedback loops with their gain, progression curves (linear, polynomial and exponential) turned into minutes of play, several currencies with exchange rates and inflation, loot tables with weights, hard pity and collection odds, and difficulty balanced through effective HP, time to kill and survival margins.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Feedback Loops and Snowballing",
+    "Progression Curves",
+    "Currencies and Inflation",
+    "Loot Tables and Pity Systems",
+    "Difficulty Balancing by the Numbers"
+   ],
+   "es": {
+    "title": "Sistemas, economías y progresión",
+    "description": "La maquinaria de largo plazo de un juego, resuelta en papel: ciclos de retroalimentación que refuerzan o equilibran y su ganancia, curvas de progresión (lineales, polinómicas y exponenciales) convertidas en minutos de juego, varias monedas con tipos de cambio e inflación, tablas de botín con pesos, garantía fija y probabilidades de colección, y dificultad equilibrada con vida efectiva, tiempo para eliminar y márgenes de supervivencia."
+   }
+  },
+  {
+   "id": "gdes-narrative-world",
+   "title": "Narrative and World Design",
+   "description": "Stories built for players instead of readers, planned on paper: story structure and the spacing of beats, branching trees, foldback and hub shapes with their combinatorial cost, flags and endings counted by hand, quests as dependency graphs with varied verbs and fair rewards, characters, dialogue and barks inside a word budget, environmental clues that survive inattentive players, and choices that give real agency.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Story Structure for Games",
+    "Branching Structures and State",
+    "Quests and Objectives",
+    "Characters and Dialogue",
+    "Environmental Storytelling and Agency"
+   ],
+   "es": {
+    "title": "Diseño narrativo y de mundos",
+    "description": "Historias construidas para jugadores y no para lectores, planeadas en papel: estructura de la historia y separación entre momentos, árboles que se ramifican, estructuras que se reúnen y centros con su costo combinatorio, banderas y finales contados a mano, misiones como grafos de dependencias con verbos variados y recompensas justas, personajes, diálogos y frases sueltas dentro de un presupuesto de palabras, pistas ambientales que sobreviven a jugadores distraídos y decisiones que dan agencia real."
+   }
+  },
+  {
+   "id": "gdes-players-ux",
+   "title": "Players, Onboarding and Fair Play",
+   "description": "Designing for the people who play: what the best-known motivation models really claim and where they stop, onboarding planned as a schedule of skills, time to fun, flow bands and the true price of failure, assist options with readable subtitles and forgiving timing, and monetization audited for dark patterns with the numbers a player would want to see.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Player Motivation Models",
+    "Onboarding Plans",
+    "Flow and the Cost of Failure",
+    "Assist Options and Readability",
+    "Fair Monetization"
+   ],
+   "es": {
+    "title": "Jugadores, introducción al juego y trato justo",
+    "description": "Diseñar para las personas que juegan: qué afirman de verdad los modelos de motivación más conocidos y hasta dónde llegan, la introducción al juego planeada como un calendario de habilidades, el tiempo hasta la diversión, las bandas de flujo y el precio real de fallar, opciones de asistencia con subtítulos legibles y tiempos generosos, y una monetización auditada en busca de patrones oscuros con los números que un jugador querría ver."
+   }
+  },
+  {
+   "id": "gdes-production-pitch",
+   "title": "From Design Document to Pitch",
+   "description": "Taking an idea all the way to people who can say yes, on paper: mechanic specifications without vague words, state tables and change logs, prototype plans ordered by risk with three-point estimates and kill criteria, balancing spreadsheets worked by hand, retention, cohorts and funnels read with the right amount of doubt, break-even sums and a five-minute pitch, ending in a capstone: one original game designed from a sentence to a one-page document.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Living Design Documents",
+    "Prototype Plans and Risk",
+    "Balancing Spreadsheets on Paper",
+    "Retention and Cohorts",
+    "Pitching a Game"
+   ],
+   "es": {
+    "title": "Del documento de diseño a la presentación",
+    "description": "Llevar una idea hasta las personas que pueden decir que sí, en papel: especificaciones de mecánicas sin palabras vagas, tablas de estados y registros de cambios, planes de prototipos ordenados por riesgo con estimaciones de tres puntos y criterios de cancelación, hojas de balance resueltas a mano, retención, cohortes y embudos leídos con la duda justa, cuentas de punto de equilibrio y una presentación de cinco minutos, con un proyecto final: un juego original diseñado desde una frase hasta un documento de una página."
    }
   },
   {

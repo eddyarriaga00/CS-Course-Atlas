@@ -630,9 +630,9 @@ const ROUTE_PAGES = [
         route: '/game-design',
         filename: 'game-design.html',
         title: 'Game Design Fundamentals | CS Course Atlas',
-        description: 'A beginner game design course worked by hand on paper, no code needed: formal elements, core loops, the MDA framework and player motivation, paper prototyping and one-page design documents, probability and loot tables, DPS, cost curves and balance, game economies, difficulty curves and flow, level design and tutorials, branching narrative, game feel, accessibility, playtesting and data analysis, scope and production, and the ethics of dark patterns and loot boxes.',
+        description: 'A beginner game design course worked by hand on paper, no code needed: formal elements, core loops, the MDA framework and player motivation, paper prototyping and one-page design documents, probability and loot tables, DPS, cost curves and balance, game economies, difficulty curves and flow, level design and tutorials, branching narrative, game feel, accessibility, playtesting and data analysis, scope and production, and the ethics of loot boxes, then feedback loops, progression curves, inflation, pity systems, story structure, quests and dialogue, motivation models, onboarding, assist options, fair monetization, design documents, retention, pitching and a capstone one-page design.',
         heading: 'Game Design Fundamentals',
-        lead: 'What makes games work, designed on paper: loops, mechanics and balance, levels and stories, playtesting and production.',
+        lead: 'What makes games work, designed on paper: loops, mechanics and balance, levels and stories, playtesting and production, then economies, narrative worlds, player psychology and the final pitch.',
         moduleCategory: 'game-design'
     },
     {
