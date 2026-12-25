@@ -91983,6 +91983,36 @@
     "en": "The weak spec says m ≥ 3, m ≥ 9 and m ≥ 4, that is m ≥ 9.\n= m ∈ {9, 10, …, 20}: 20 − 9 + 1 = 12\n---\nAdding ∃i. 0 ≤ i < n ∧ a[i] = m forces m ∈ {3, 9, 4}, and with the upper bound only m = 9 remains.\n∴ 12 values (the full spec allows 1)",
     "es": "La especificación débil dice m ≥ 3, m ≥ 9 y m ≥ 4, es decir, m ≥ 9.\n= m ∈ {9, 10, …, 20}: 20 − 9 + 1 = 12\n---\nAgregar ∃i. 0 ≤ i < n ∧ a[i] = m obliga a m ∈ {3, 9, 4}, y con la cota superior solo queda m = 9.\n∴ 12 valores (la especificación completa permite 1)"
    }
+  },
+  {
+   "id": "fm-spec-stable-partition",
+   "lang": "paper",
+   "title": {
+    "en": "Outputs of a loose partition",
+    "es": "Salidas de una partición floja"
+   },
+   "prompt": {
+    "en": "A partition method is specified by: b is a permutation of a, and every even number in b comes before every odd number. For a = 1 2 3 4, how many different outputs b does this specification allow?",
+    "es": "Un método de partición se especifica así: b es una permutación de a, y todo número par de b aparece antes que todo número impar. Para a = 1 2 3 4, ¿cuántas salidas b distintas permite esta especificación?"
+   },
+   "hint": {
+    "en": "The evens fill the first two places. Does the specification say anything about their order?",
+    "es": "Los pares llenan los dos primeros lugares. ¿Dice algo la especificación sobre su orden?"
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Allowed outputs",
+    "es": "Salidas permitidas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The evens 2, 4 take positions 0 and 1; the odds 1, 3 take positions 2 and 3.\n= 2! · 2! = 4\n---\n| 2 4 1 3    4 2 1 3\n| 2 4 3 1    4 2 3 1\nIf callers need the original order inside each group, the specification must add \"stable\"; then only 2 4 1 3 is allowed.\n∴ 4",
+    "es": "Los pares 2, 4 ocupan las posiciones 0 y 1; los impares 1, 3 ocupan las posiciones 2 y 3.\n= 2! · 2! = 4\n---\n| 2 4 1 3    4 2 1 3\n| 2 4 3 1    4 2 3 1\nSi quienes llaman necesitan el orden original dentro de cada grupo, la especificación debe agregar «estable»; entonces solo se permite 2 4 1 3.\n∴ 4"
+   }
   }
  ],
  "fm-hoare": [
@@ -92164,6 +92194,36 @@
     "en": "| x  0  1  2  3  4\n| y  0  1  4  9  16\nGuess I ≡ y = x² ∧ 0 ≤ x ≤ 10.\n---\nPreservation: after x := x + 1, y + 2x − 1 = (x − 1)² + 2x − 1 = x². ✓\nExit: x = 10, so y = 10².\n∴ y = 100",
     "es": "| x  0  1  2  3  4\n| y  0  1  4  9  16\nConjetura I ≡ y = x² ∧ 0 ≤ x ≤ 10.\n---\nPreservación: después de x := x + 1, y + 2x − 1 = (x − 1)² + 2x − 1 = x². ✓\nSalida: x = 10, así que y = 10².\n∴ y = 100"
    }
+  },
+  {
+   "id": "fm-hoare-fast-power",
+   "lang": "paper",
+   "title": {
+    "en": "Invariant of fast exponentiation",
+    "es": "Invariante de la potencia rápida"
+   },
+   "prompt": {
+    "en": "Program: r := 1; b := 3; e := 10; while e > 0 do { if e is odd then r := r·b; b := b·b; e := e div 2 }. The invariant is r·bᵉ = 3¹⁰. What is the value of b after exactly 2 iterations?",
+    "es": "Programa: r := 1; b := 3; e := 10; while e > 0 do { if e es impar then r := r·b; b := b·b; e := e div 2 }. El invariante es r·bᵉ = 3¹⁰. ¿Cuál es el valor de b tras exactamente 2 iteraciones?"
+   },
+   "hint": {
+    "en": "b is squared in every iteration, whether or not r changes.",
+    "es": "b se eleva al cuadrado en cada iteración, cambie r o no."
+   },
+   "answer": [
+    "81",
+    "3^4",
+    "3⁴"
+   ],
+   "answerLabel": {
+    "en": "b",
+    "es": "b"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| it  r  b    e   r·bᵉ\n| 0   1  3    10  3¹⁰\n| 1   1  9    5   9⁵ = 3¹⁰\n| 2   9  81   2   3²·3⁸ = 3¹⁰\n---\nWhy it is preserved: for even e, b²^(e/2) = bᵉ; for odd e, one factor b moves into r. At exit e = 0, so r = 3¹⁰ = 59049.\n∴ 81",
+    "es": "| it  r  b    e   r·bᵉ\n| 0   1  3    10  3¹⁰\n| 1   1  9    5   9⁵ = 3¹⁰\n| 2   9  81   2   3²·3⁸ = 3¹⁰\n---\nPor qué se preserva: si e es par, b²^(e/2) = bᵉ; si e es impar, un factor b pasa a r. Al salir e = 0, así que r = 3¹⁰ = 59049.\n∴ 81"
+   }
   }
  ],
  "fm-model-checking": [
@@ -92321,6 +92381,36 @@
     "en": "= ¬grant states: s0, s1, s3\nShrink for EG ¬grant: s0 → s1 ✓, s1 → s3 ✓, s3 → s3 ✓\n= EG ¬grant = {s0, s1, s3}\n---\ns1 has req and EG ¬grant, so req → AF grant fails there.\n| s0 → s1 → s3 → s3 → …\n∴ s3 (the request waits there forever)",
     "es": "= estados con ¬grant: s0, s1, s3\nEncoge para EG ¬grant: s0 → s1 ✓, s1 → s3 ✓, s3 → s3 ✓\n= EG ¬grant = {s0, s1, s3}\n---\ns1 tiene req y EG ¬grant, así que req → AF grant falla ahí.\n| s0 → s1 → s3 → s3 → …\n∴ s3 (la solicitud espera ahí para siempre)"
    }
+  },
+  {
+   "id": "fm-mc-until-count",
+   "lang": "paper",
+   "title": {
+    "en": "Shrink to a fixpoint",
+    "es": "Encoge hasta el punto fijo"
+   },
+   "prompt": {
+    "en": "Kripke structure: s0 {p} → s1; s1 {p} → s2, s3; s2 {p} → s1; s3 {} → s3; s4 {p} → s3. Run the EG p algorithm (start with all p-states, repeatedly delete states with no successor left in the set). How many states satisfy EG p?",
+    "es": "Estructura de Kripke: s0 {p} → s1; s1 {p} → s2, s3; s2 {p} → s1; s3 {} → s3; s4 {p} → s3. Ejecuta el algoritmo de EG p (empieza con todos los estados con p y borra repetidamente los que no tengan un sucesor dentro del conjunto). ¿Cuántos estados cumplen EG p?"
+   },
+   "hint": {
+    "en": "Look for a cycle made only of p-states, and for the p-states that can reach it through p-states.",
+    "es": "Busca un ciclo formado solo por estados con p, y los estados con p que pueden llegar a él pasando por estados con p."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "States",
+    "es": "Estados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| round  set           deleted\n| 0      s0 s1 s2 s4   —\n| 1      s0 s1 s2      s4\n| 2      s0 s1 s2      —\ns4 has p, but its only successor s3 does not.\n---\nThe cycle s1 → s2 → s1 keeps p forever, and s0 leads into it.\n∴ 3",
+    "es": "| ronda  conjunto      borrado\n| 0      s0 s1 s2 s4   —\n| 1      s0 s1 s2      s4\n| 2      s0 s1 s2      —\ns4 tiene p, pero su único sucesor s3 no.\n---\nEl ciclo s1 → s2 → s1 mantiene p para siempre, y s0 lleva a él.\n∴ 3"
+   }
   }
  ],
  "fm-solvers": [
@@ -92476,6 +92566,766 @@
    "solution": {
     "en": "| k   0  1  2  3  4  5\n| xₖ  1  4  7  2  5  0\n---\nFor k ≤ 4 no state is 0 (unsat); at k = 5, x₅ = 0 (sat).\n∴ k = 5",
     "es": "| k   0  1  2  3  4  5\n| xₖ  1  4  7  2  5  0\n---\nPara k ≤ 4 ningún estado es 0 (unsat); con k = 5, x₅ = 0 (sat).\n∴ k = 5"
+   }
+  },
+  {
+   "id": "fm-sat-at-most-one",
+   "lang": "paper",
+   "title": {
+    "en": "At most one of six",
+    "es": "A lo sumo una de seis"
+   },
+   "prompt": {
+    "en": "Encode \"exactly one of x₁, …, x₆ is true\" with one clause for \"at least one\" and the pairwise encoding for \"at most one\". How many clauses do you need in total?",
+    "es": "Codifica «exactamente una de x₁, …, x₆ es verdadera» con una cláusula para «al menos una» y la codificación por pares para «a lo sumo una». ¿Cuántas cláusulas necesitas en total?"
+   },
+   "hint": {
+    "en": "One clause (¬xᵢ ∨ ¬xⱼ) for each pair i < j.",
+    "es": "Una cláusula (¬xᵢ ∨ ¬xⱼ) por cada par i < j."
+   },
+   "answer": [
+    "16",
+    "sixteen",
+    "dieciséis",
+    "dieciseis"
+   ],
+   "answerLabel": {
+    "en": "Clauses",
+    "es": "Cláusulas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= at least one: 1 clause with 6 literals\n= at most one: C(6, 2) = 15 clauses\n---\n= 15 + 1 = 16\n> Sudoku uses this pattern for each cell, row, column and box.\n∴ 16",
+    "es": "= al menos una: 1 cláusula con 6 literales\n= a lo sumo una: C(6, 2) = 15 cláusulas\n---\n= 15 + 1 = 16\n> El sudoku usa este patrón en cada celda, fila, columna y caja.\n∴ 16"
+   }
+  }
+ ],
+ "fm-program-proofs": [
+  {
+   "id": "fm-proofs-weak-contract",
+   "lang": "paper",
+   "title": {
+    "en": "Two calls, one weak promise",
+    "es": "Dos llamadas, una promesa débil"
+   },
+   "prompt": {
+    "en": "Procedure Bump modifies the integer c and has the contract requires true, ensures c ≥ old(c) + 3. What is the smallest integer c before the code Bump(); Bump() for which you can **prove** c ≥ 20 afterwards?",
+    "es": "El procedimiento Bump modifica el entero c y tiene el contrato requires true, ensures c ≥ old(c) + 3. ¿Cuál es el menor entero c antes del código Bump(); Bump() con el que puedes **demostrar** c ≥ 20 al final?"
+   },
+   "hint": {
+    "en": "Push c ≥ 20 back through one call at a time.",
+    "es": "Pasa c ≥ 20 hacia atrás, una llamada a la vez."
+   },
+   "answer": [
+    "14",
+    "c = 14",
+    "c=14",
+    "c ≥ 14",
+    "c >= 14"
+   ],
+   "answerLabel": {
+    "en": "Smallest c",
+    "es": "Menor c"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Second call: every c′ ≥ c + 3 must satisfy c′ ≥ 20.\n= c + 3 ≥ 20 ≡ c ≥ 17\n---\nFirst call: every c′ ≥ c + 3 must satisfy c′ ≥ 17.\n= c + 3 ≥ 17 ≡ c ≥ 14\n∴ 14",
+    "es": "Segunda llamada: todo c′ ≥ c + 3 debe cumplir c′ ≥ 20.\n= c + 3 ≥ 20 ≡ c ≥ 17\n---\nPrimera llamada: todo c′ ≥ c + 3 debe cumplir c′ ≥ 17.\n= c + 3 ≥ 17 ≡ c ≥ 14\n∴ 14"
+   }
+  },
+  {
+   "id": "fm-proofs-running-sums",
+   "lang": "paper",
+   "title": {
+    "en": "Sums of sums",
+    "es": "Sumas de sumas"
+   },
+   "prompt": {
+    "en": "Program: i := 0; t := 0; s := 0; while i < 10 do { i := i + 1; t := t + i; s := s + t }. Find invariants giving t and s as polynomials in i, and use them to give the value of s at exit.",
+    "es": "Programa: i := 0; t := 0; s := 0; while i < 10 do { i := i + 1; t := t + i; s := s + t }. Encuentra invariantes que den t y s como polinomios en i y úsalos para dar el valor de s al salir."
+   },
+   "hint": {
+    "en": "t is a sum you know. For s, tabulate 0, 1, 4, 10, 20 and look for a product of three consecutive numbers.",
+    "es": "t es una suma conocida. Para s, tabula 0, 1, 4, 10, 20 y busca un producto de tres números consecutivos."
+   },
+   "answer": [
+    "220",
+    "s = 220",
+    "s=220"
+   ],
+   "answerLabel": {
+    "en": "s at exit",
+    "es": "s al salir"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| i  0  1  2  3   4\n| t  0  1  3  6   10\n| s  0  1  4  10  20\n= t = i(i + 1)/2\n= s = i(i + 1)(i + 2)/6\n---\nPreservation, with j = i + 1:\n= (j − 1)j(j + 1)/6 + j(j + 1)/2\n= = j(j + 1)(j − 1 + 3)/6 = j(j + 1)(j + 2)/6 ✓\n---\nExit: i = 10\n= 10 · 11 · 12 / 6 = 220\n∴ 220",
+    "es": "| i  0  1  2  3   4\n| t  0  1  3  6   10\n| s  0  1  4  10  20\n= t = i(i + 1)/2\n= s = i(i + 1)(i + 2)/6\n---\nPreservación, con j = i + 1:\n= (j − 1)j(j + 1)/6 + j(j + 1)/2\n= = j(j + 1)(j − 1 + 3)/6 = j(j + 1)(j + 2)/6 ✓\n---\nSalida: i = 10\n= 10 · 11 · 12 / 6 = 220\n∴ 220"
+   }
+  },
+  {
+   "id": "fm-proofs-houdini",
+   "lang": "paper",
+   "title": {
+    "en": "Run Houdini",
+    "es": "Ejecuta Houdini"
+   },
+   "prompt": {
+    "en": "Loop: x := 0; y := n; while y > 0 do { x := x + 1; y := y − 1 }, with n ≥ 0. Candidates: x ≥ 0; y ≥ 0; x + y = n; x ≤ n; x ≤ y; y = n; x = 0. How many candidates survive the Houdini method?",
+    "es": "Ciclo: x := 0; y := n; while y > 0 do { x := x + 1; y := y − 1 }, con n ≥ 0. Candidatos: x ≥ 0; y ≥ 0; x + y = n; x ≤ n; x ≤ y; y = n; x = 0. ¿Cuántos candidatos sobreviven al método Houdini?"
+   },
+   "hint": {
+    "en": "All seven hold initially. Check preservation, delete failures, then check the survivors again without them.",
+    "es": "Los siete se cumplen al inicio. Comprueba la preservación, borra los fallos y vuelve a comprobar los que quedan sin ellos."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Survivors",
+    "es": "Sobrevivientes"
+   },
+   "starter": "",
+   "solution": {
+    "en": "All seven hold for x = 0, y = n. Round 1, one iteration from states satisfying all of them (x = 0, y = n > 0):\n| x = 0   fails: x becomes 1\n| y = n   fails: y drops\n| x ≤ y   fails: n=1, 1 ≤ 0\n---\nRound 2, assuming only the other four:\n| x ≥ 0      ✓\n| y ≥ 0      ✓ (from y > 0)\n| x + y = n  ✓ (+1 − 1)\n| x ≤ n      ✓ (y − 1 ≥ 0)\nNothing is deleted, so we stop.\n∴ 4",
+    "es": "Los siete se cumplen con x = 0, y = n. Ronda 1, una iteración desde estados que cumplen todos (x = 0, y = n > 0):\n| x = 0   falla: x pasa a 1\n| y = n   falla: y baja\n| x ≤ y   falla: n=1, 1 ≤ 0\n---\nRonda 2, suponiendo solo los otros cuatro:\n| x ≥ 0      ✓\n| y ≥ 0      ✓ (por y > 0)\n| x + y = n  ✓ (+1 − 1)\n| x ≤ n      ✓ (y − 1 ≥ 0)\nNo se borra nada, así que terminamos.\n∴ 4"
+   }
+  },
+  {
+   "id": "fm-proofs-flag-swaps",
+   "lang": "paper",
+   "title": {
+    "en": "Count the swaps",
+    "es": "Cuenta los intercambios"
+   },
+   "prompt": {
+    "en": "Run the three-way partition from the worked example on a = 2 0 1 0 2 1 (n = 6). Counting every executed swap statement, including a swap of a cell with itself, how many swaps are executed?",
+    "es": "Ejecuta la partición de tres vías del ejemplo resuelto con a = 2 0 1 0 2 1 (n = 6). Contando cada instrucción swap ejecutada, incluso el intercambio de una celda consigo misma, ¿cuántos intercambios se ejecutan?"
+   },
+   "hint": {
+    "en": "Every 0 or 2 found at mid causes one swap; a 1 causes none. After a swap with hi, look at mid again.",
+    "es": "Cada 0 o 2 encontrado en mid causa un intercambio; un 1, ninguno. Tras un intercambio con hi, vuelve a mirar mid."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Swaps",
+    "es": "Intercambios"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| lo mid hi  a\n| 0  0   6   2 0 1 0 2 1\n| 0  0   5   1 0 1 0 2 2  s1\n| 0  1   5   1 0 1 0 2 2\n| 1  2   5   0 1 1 0 2 2  s2\n| 1  3   5   0 1 1 0 2 2\n| 2  4   5   0 0 1 1 2 2  s3\n| 2  4   4   0 0 1 1 2 2  s4\n---\nThe last one swaps cell 4 with itself: a[4] = 2 and hi becomes 4. Two 0s and two 2s were met at mid, giving four swaps.\n∴ 4",
+    "es": "| lo mid hi  a\n| 0  0   6   2 0 1 0 2 1\n| 0  0   5   1 0 1 0 2 2  s1\n| 0  1   5   1 0 1 0 2 2\n| 1  2   5   0 1 1 0 2 2  s2\n| 1  3   5   0 1 1 0 2 2\n| 2  4   5   0 0 1 1 2 2  s3\n| 2  4   4   0 0 1 1 2 2  s4\n---\nEl último intercambia la celda 4 consigo misma: a[4] = 2 y hi pasa a 4. En mid se encontraron dos 0 y dos 2, lo que da cuatro intercambios.\n∴ 4"
+   }
+  },
+  {
+   "id": "fm-proofs-token-bag",
+   "lang": "paper",
+   "title": {
+    "en": "When does the bag empty?",
+    "es": "¿Cuándo se vacía la bolsa?"
+   },
+   "prompt": {
+    "en": "A bag starts with the tokens 2 and 1. Each step removes one token k; if k > 0 it adds **three** tokens k − 1. After how many steps is the bag empty?",
+    "es": "Una bolsa empieza con las fichas 2 y 1. Cada paso quita una ficha k; si k > 0, agrega **tres** fichas k − 1. ¿Después de cuántos pasos queda vacía la bolsa?"
+   },
+   "hint": {
+    "en": "Let g(k) be the steps caused by one token k. Then g(0) = 1 and g(k) = 1 + 3·g(k − 1).",
+    "es": "Sea g(k) el número de pasos que causa una ficha k. Entonces g(0) = 1 y g(k) = 1 + 3·g(k − 1)."
+   },
+   "answer": [
+    "17",
+    "seventeen",
+    "diecisiete"
+   ],
+   "answerLabel": {
+    "en": "Steps",
+    "es": "Pasos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The order of removal does not matter, because every token is removed exactly once.\n= g(0) = 1\n= g(1) = 1 + 3·1 = 4\n= g(2) = 1 + 3·4 = 13\n---\n= g(2) + g(1) = 13 + 4 = 17\n> The multiset order proves that it stops; this recurrence says when.\n∴ 17",
+    "es": "El orden en que se quitan no importa, porque cada ficha se quita exactamente una vez.\n= g(0) = 1\n= g(1) = 1 + 3·1 = 4\n= g(2) = 1 + 3·4 = 13\n---\n= g(2) + g(1) = 13 + 4 = 17\n> El orden de multiconjuntos demuestra que termina; esta recurrencia dice cuándo.\n∴ 17"
+   }
+  },
+  {
+   "id": "fm-proofs-heap-assertions",
+   "lang": "paper",
+   "title": {
+    "en": "Which assertions hold?",
+    "es": "¿Qué aserciones se cumplen?"
+   },
+   "prompt": {
+    "en": "The heap is {10 ↦ 3, 11 ↦ 10} and x = 10, y = 11. How many of these six assertions hold? (a) x ↦ 3; (b) x ↦ 3 ∗ y ↦ 10; (c) x ↦ 3 ∧ y ↦ 10; (d) x ↦ – ∗ true; (e) x ↦ 3 ∗ x ↦ 3; (f) (x ↦ 3 ∗ true) ∧ (y ↦ 10 ∗ true)",
+    "es": "El heap es {10 ↦ 3, 11 ↦ 10} y x = 10, y = 11. ¿Cuántas de estas seis aserciones se cumplen? (a) x ↦ 3; (b) x ↦ 3 ∗ y ↦ 10; (c) x ↦ 3 ∧ y ↦ 10; (d) x ↦ – ∗ true; (e) x ↦ 3 ∗ x ↦ 3; (f) (x ↦ 3 ∗ true) ∧ (y ↦ 10 ∗ true)"
+   },
+   "hint": {
+    "en": "A points-to formula on its own describes a heap with exactly one cell.",
+    "es": "Una fórmula «apunta a» por sí sola describe un heap con exactamente una celda."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Assertions that hold",
+    "es": "Aserciones que se cumplen"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| a  no: the heap has 2 cells\n| b  yes: {10} and {11}\n| c  no: both need 1 cell\n| d  yes: true takes 11\n| e  no: 10 cannot split\n| f  yes: each uses true\n---\nIn (f) each side describes the whole heap separately, with true absorbing the other cell.\n∴ 3",
+    "es": "| a  no: el heap tiene 2 celdas\n| b  sí: {10} y {11}\n| c  no: ambas piden 1 celda\n| d  sí: true toma 11\n| e  no: 10 no se divide\n| f  sí: cada una usa true\n---\nEn (f) cada lado describe el heap completo por separado, y true absorbe la otra celda.\n∴ 3"
+   }
+  }
+ ],
+ "fm-automated-reasoning": [
+  {
+   "id": "fm-auto-backjump-level",
+   "lang": "paper",
+   "title": {
+    "en": "How far back?",
+    "es": "¿Hasta dónde atrás?"
+   },
+   "prompt": {
+    "en": "Clauses: (¬p ∨ q), (¬t ∨ u), (¬r ∨ s), (¬w ∨ x), (¬x ∨ ¬q ∨ y), (¬x ∨ ¬u ∨ z), (¬y ∨ ¬z). The solver decides p = 1, t = 1, r = 1, w = 1 at levels 1, 2, 3, 4 and hits a conflict. Derive the first-UIP clause. To which level does the solver backjump?",
+    "es": "Cláusulas: (¬p ∨ q), (¬t ∨ u), (¬r ∨ s), (¬w ∨ x), (¬x ∨ ¬q ∨ y), (¬x ∨ ¬u ∨ z), (¬y ∨ ¬z). El solucionador decide p = 1, t = 1, r = 1, w = 1 en los niveles 1, 2, 3, 4 y encuentra un conflicto. Deriva la cláusula del primer UIP. ¿A qué nivel salta el solucionador?"
+   },
+   "hint": {
+    "en": "Resolve (¬y ∨ ¬z) with the reasons of z and y, then list the level of each literal.",
+    "es": "Resuelve (¬y ∨ ¬z) con las razones de z e y, y anota el nivel de cada literal."
+   },
+   "answer": [
+    "2",
+    "level 2",
+    "nivel 2"
+   ],
+   "answerLabel": {
+    "en": "Level",
+    "es": "Nivel"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| lit   level\n| p, q  1\n| t, u  2\n| r, s  3\n| w, x, y, z  4\n---\n= (¬y ∨ ¬z)\n= on z: (¬y ∨ ¬x ∨ ¬u)\n= on y: (¬x ∨ ¬q ∨ ¬u)\nOnly x is from level 4, so this is the first-UIP clause.\n---\nLevels: x 4, u 2, q 1. The second-highest is 2; the decision r at level 3 is skipped.\n∴ 2",
+    "es": "| lit   nivel\n| p, q  1\n| t, u  2\n| r, s  3\n| w, x, y, z  4\n---\n= (¬y ∨ ¬z)\n= en z: (¬y ∨ ¬x ∨ ¬u)\n= en y: (¬x ∨ ¬q ∨ ¬u)\nSolo x es del nivel 4, así que esta es la cláusula del primer UIP.\n---\nNiveles: x 4, u 2, q 1. El segundo más alto es 2; la decisión r del nivel 3 se omite.\n∴ 2"
+   }
+  },
+  {
+   "id": "fm-auto-mgu",
+   "lang": "paper",
+   "title": {
+    "en": "Unify three arguments",
+    "es": "Unifica tres argumentos"
+   },
+   "prompt": {
+    "en": "Unify P(f(x), y, g(y)) with P(y, f(a), z), where a is a constant and x, y, z are variables. What term does z become under the most general unifier?",
+    "es": "Unifica P(f(x), y, g(y)) con P(y, f(a), z), donde a es una constante y x, y, z son variables. ¿En qué término se convierte z con el unificador más general?"
+   },
+   "hint": {
+    "en": "Work left to right and apply each substitution to everything that remains.",
+    "es": "Trabaja de izquierda a derecha y aplica cada sustitución a todo lo que queda."
+   },
+   "answer": [
+    "g(f(a))"
+   ],
+   "answerLabel": {
+    "en": "z =",
+    "es": "z ="
+   },
+   "starter": "",
+   "solution": {
+    "en": "First arguments:\n= f(x) = y, so y ↦ f(x)\nSecond arguments, after substituting y:\n= f(x) = f(a), so x ↦ a, and now y ↦ f(a)\n---\nThird arguments:\n= g(y) = z, so z ↦ g(f(a))\n∴ g(f(a))",
+    "es": "Primeros argumentos:\n= f(x) = y, así que y ↦ f(x)\nSegundos argumentos, tras sustituir y:\n= f(x) = f(a), así que x ↦ a, y ahora y ↦ f(a)\n---\nTerceros argumentos:\n= g(y) = z, así que z ↦ g(f(a))\n∴ g(f(a))"
+   }
+  },
+  {
+   "id": "fm-auto-difference-cycle",
+   "lang": "paper",
+   "title": {
+    "en": "The tightest constraint",
+    "es": "La restricción más ajustada"
+   },
+   "prompt": {
+    "en": "Over the integers, x − y ≤ 3, y − z ≤ −5 and z − x ≤ c. What is the smallest c for which the three constraints are satisfiable together?",
+    "es": "En los enteros, x − y ≤ 3, y − z ≤ −5 y z − x ≤ c. ¿Cuál es el menor c con el que las tres restricciones se pueden satisfacer a la vez?"
+   },
+   "hint": {
+    "en": "Add the three inequalities. When is the resulting cycle not negative?",
+    "es": "Suma las tres desigualdades. ¿Cuándo no es negativo el ciclo resultante?"
+   },
+   "answer": [
+    "2",
+    "c = 2",
+    "c=2"
+   ],
+   "answerLabel": {
+    "en": "Smallest c",
+    "es": "Menor c"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Adding all three cancels x, y and z:\n= 0 ≤ 3 − 5 + c\n= c ≥ 2\n---\nc = 2 works: x = 3, y = 0, z = 5 gives\n= 3 ≤ 3,   −5 ≤ −5,   2 ≤ 2 ✓\n∴ 2",
+    "es": "Al sumar las tres se cancelan x, y, z:\n= 0 ≤ 3 − 5 + c\n= c ≥ 2\n---\nc = 2 sirve: x = 3, y = 0, z = 5 da\n= 3 ≤ 3,   −5 ≤ −5,   2 ≤ 2 ✓\n∴ 2"
+   }
+  },
+  {
+   "id": "fm-auto-congruence-classes",
+   "lang": "paper",
+   "title": {
+    "en": "How many classes?",
+    "es": "¿Cuántas clases?"
+   },
+   "prompt": {
+    "en": "Given f⁴(a) = a and f⁶(a) = a, run congruence closure on the seven terms a, f(a), f²(a), …, f⁶(a). How many equivalence classes remain?",
+    "es": "Dados f⁴(a) = a y f⁶(a) = a, ejecuta la cerradura de congruencia sobre los siete términos a, f(a), f²(a), …, f⁶(a). ¿Cuántas clases de equivalencia quedan?"
+   },
+   "hint": {
+    "en": "From f⁴(a) = a you get f⁵(a) = f(a) and f⁶(a) = f²(a). Combine with the second equation.",
+    "es": "De f⁴(a) = a obtienes f⁵(a) = f(a) y f⁶(a) = f²(a). Combínalo con la segunda ecuación."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "Classes",
+    "es": "Clases"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Write tᵢ for fⁱ(a).\n| t4 = t0   given\n| t5 = t1, t6 = t2\n| t6 = t0   given\n| → t2 = t0\n| → t3 = t1, t4 = t2\n---\n| {t0, t2, t4, t6}\n| {t1, t3, t5}\nNothing forces t1 = t0: take a function that swaps two elements. The number of classes is gcd(4, 6).\n∴ 2",
+    "es": "Escribe tᵢ para fⁱ(a).\n| t4 = t0   dado\n| t5 = t1, t6 = t2\n| t6 = t0   dado\n| → t2 = t0\n| → t3 = t1, t4 = t2\n---\n| {t0, t2, t4, t6}\n| {t1, t3, t5}\nNada obliga a t1 = t0: toma una función que intercambia dos elementos. El número de clases es mcd(4, 6).\n∴ 2"
+   }
+  },
+  {
+   "id": "fm-auto-bdd-threshold",
+   "lang": "paper",
+   "title": {
+    "en": "A threshold BDD",
+    "es": "Un BDD de umbral"
+   },
+   "prompt": {
+    "en": "Let f(a, b, c, d) = 1 when at least two of the four inputs are 1. How many decision nodes (not counting the terminals 0 and 1) does its reduced ordered BDD have?",
+    "es": "Sea f(a, b, c, d) = 1 cuando al menos dos de las cuatro entradas valen 1. ¿Cuántos nodos de decisión (sin contar los terminales 0 y 1) tiene su BDD ordenado y reducido?"
+   },
+   "hint": {
+    "en": "A node only needs to remember how many 1s it has seen. Which counts still leave the answer open?",
+    "es": "Un nodo solo necesita recordar cuántos 1 ha visto. ¿Con qué cuentas sigue abierta la respuesta?"
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis"
+   ],
+   "answerLabel": {
+    "en": "Nodes",
+    "es": "Nodos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Before testing each variable, list the counts of 1s that do not decide the answer yet:\n| test  open counts   nodes\n| a     0             1\n| b     0, 1          2\n| c     0, 1          2\n| d     1             1\n---\nAt d, count 0 can reach at most 1, so it is already 0; count 2 is already 1 everywhere.\n= 1 + 2 + 2 + 1 = 6\n> The function is symmetric, so every variable order gives the same size.\n∴ 6",
+    "es": "Antes de mirar cada variable, anota las cuentas de 1 que aún no deciden la respuesta:\n| mira  cuentas       nodos\n| a     0             1\n| b     0, 1          2\n| c     0, 1          2\n| d     1             1\n---\nEn d, la cuenta 0 llega a lo sumo a 1, así que ya es 0; la cuenta 2 ya es 1 en todas partes.\n= 1 + 2 + 2 + 1 = 6\n> La función es simétrica, así que todo orden de variables da el mismo tamaño.\n∴ 6"
+   }
+  },
+  {
+   "id": "fm-auto-k-induction",
+   "lang": "paper",
+   "title": {
+    "en": "Smallest k",
+    "es": "El menor k"
+   },
+   "prompt": {
+    "en": "A register has transitions 0 → 2 → 4 → 0 and 1 → 3 → 5 → 6 → 7 → 7, and starts at 0. Property P: x ≠ 7. What is the smallest k for which P is k-inductive?",
+    "es": "Un registro tiene las transiciones 0 → 2 → 4 → 0 y 1 → 3 → 5 → 6 → 7 → 7, y empieza en 0. Propiedad P: x ≠ 7. ¿Cuál es el menor k con el que P es k-inductiva?"
+   },
+   "hint": {
+    "en": "How long is the longest chain of good states that ends by stepping into 7?",
+    "es": "¿Qué largo tiene la cadena más larga de estados buenos que termina entrando en 7?"
+   },
+   "answer": [
+    "5",
+    "k = 5",
+    "k=5",
+    "five",
+    "cinco"
+   ],
+   "answerLabel": {
+    "en": "k",
+    "es": "k"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The base case always passes: the reachable states are 0, 2, 4. The step fails while a chain of k good states can enter 7:\n| k=1  6 → 7\n| k=2  5 → 6 → 7\n| k=3  3 → 5 → 6 → 7\n| k=4  1 → 3 → 5 → 6 → 7\n---\nState 1 has no predecessor, so no chain of 5 good states reaches 7.\n∴ 5",
+    "es": "El caso base siempre pasa: los alcanzables son 0, 2, 4. El paso falla mientras una cadena de k estados buenos pueda entrar en 7:\n| k=1  6 → 7\n| k=2  5 → 6 → 7\n| k=3  3 → 5 → 6 → 7\n| k=4  1 → 3 → 5 → 6 → 7\n---\nEl estado 1 no tiene predecesor, así que ninguna cadena de 5 estados buenos llega a 7.\n∴ 5"
+   }
+  }
+ ],
+ "fm-temporal-concurrency": [
+  {
+   "id": "fm-temporal-count-true",
+   "lang": "paper",
+   "title": {
+    "en": "How many hold at s0?",
+    "es": "¿Cuántas se cumplen en s0?"
+   },
+   "prompt": {
+    "en": "Structure: s0 {p} → s1, s2; s1 {q} → s0; s2 {p} → s3; s3 {p, q} → s2, s3. How many of these seven hold at s0? (1) AF q; (2) AG AF q; (3) EG p; (4) AG EF(p ∧ q); (5) the LTL formula F G p; (6) AF AG p; (7) A[p U q]",
+    "es": "Estructura: s0 {p} → s1, s2; s1 {q} → s0; s2 {p} → s3; s3 {p, q} → s2, s3. ¿Cuántas de estas siete se cumplen en s0? (1) AF q; (2) AG AF q; (3) EG p; (4) AG EF(p ∧ q); (5) la fórmula LTL F G p; (6) AF AG p; (7) A[p U q]"
+   },
+   "hint": {
+    "en": "The path s0 s1 s0 s1 … decides several of them. Is q ever avoidable for long?",
+    "es": "El camino s0 s1 s0 s1 … decide varias. ¿Se puede evitar q por mucho tiempo?"
+   },
+   "answer": [
+    "5",
+    "five",
+    "cinco"
+   ],
+   "answerLabel": {
+    "en": "Formulas that hold",
+    "es": "Fórmulas que se cumplen"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| 1  yes  s1:q; s2→s3:q\n| 2  yes  q within 2 steps\n| 3  yes  s0 s2 s3 s3 …\n| 4  yes  s3 always reachable\n---\n| 5  no  s0 s1 s0 s1 …\n| 6  no  same path\n| 7  yes  p at s0, s2; then q\nIn (5) and (6), s1 has no p and comes back forever.\n∴ 5",
+    "es": "| 1  sí  s1:q; s2→s3:q\n| 2  sí  q en 2 pasos o menos\n| 3  sí  s0 s2 s3 s3 …\n| 4  sí  s3 siempre alcanzable\n---\n| 5  no  s0 s1 s0 s1 …\n| 6  no  el mismo camino\n| 7  sí  p en s0, s2; luego q\nEn (5) y (6), s1 no tiene p y vuelve para siempre.\n∴ 5"
+   }
+  },
+  {
+   "id": "fm-temporal-product-size",
+   "lang": "paper",
+   "title": {
+    "en": "Size of the product",
+    "es": "Tamaño del producto"
+   },
+   "prompt": {
+    "en": "Server: s0 {} → s1; s1 {r} → s2; s2 {} → s2, s3; s3 {g} → s0. Automaton for ¬G(r → F g): q0 loops on any label and also moves to q1 on r ∧ ¬g; q1 loops on ¬g and has no move on g. Starting at (s0, q0), how many product states are reachable?",
+    "es": "Servidor: s0 {} → s1; s1 {r} → s2; s2 {} → s2, s3; s3 {g} → s0. Autómata de ¬G(r → F g): q0 se repite con cualquier etiqueta y además pasa a q1 con r ∧ ¬g; q1 se repite con ¬g y no tiene salida con g. Empezando en (s0, q0), ¿cuántos estados del producto son alcanzables?"
+   },
+   "hint": {
+    "en": "The automaton reads the label of the current system state. Which states can be paired with q1?",
+    "es": "El autómata lee la etiqueta del estado actual del sistema. ¿Qué estados pueden aparecer con q1?"
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis"
+   ],
+   "answerLabel": {
+    "en": "Product states",
+    "es": "Estados del producto"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| s0q0 → s1q0\n| s1q0 → s2q0, s2q1\n| s2q0 → s2q0, s3q0\n| s3q0 → s0q0\n| s2q1 → s2q1, s3q1\n| s3q1 → nothing\n---\ns0 and s1 never appear with q1, because s3 kills the run before returning to s0. The loop on s2q1 is an accepting cycle, so the property fails.\n∴ 6",
+    "es": "| s0q0 → s1q0\n| s1q0 → s2q0, s2q1\n| s2q0 → s2q0, s3q0\n| s3q0 → s0q0\n| s2q1 → s2q1, s3q1\n| s3q1 → nada\n---\ns0 y s1 nunca aparecen con q1, porque s3 mata la ejecución antes de volver a s0. El bucle en s2q1 es un ciclo de aceptación, así que la propiedad falla.\n∴ 6"
+   }
+  },
+  {
+   "id": "fm-temporal-interleavings",
+   "lang": "paper",
+   "title": {
+    "en": "Orders of three processes",
+    "es": "Órdenes de tres procesos"
+   },
+   "prompt": {
+    "en": "Three processes execute 2 atomic steps each, and all steps are independent. How many different interleavings are there? (Partial-order reduction explores just one of them.)",
+    "es": "Tres procesos ejecutan 2 pasos atómicos cada uno, y todos los pasos son independientes. ¿Cuántas intercalaciones distintas hay? (La reducción de orden parcial explora solo una.)"
+   },
+   "hint": {
+    "en": "Arrange six steps, but the two steps of each process keep their order.",
+    "es": "Ordena seis pasos, pero los dos pasos de cada proceso conservan su orden."
+   },
+   "answer": [
+    "90",
+    "ninety",
+    "noventa"
+   ],
+   "answerLabel": {
+    "en": "Interleavings",
+    "es": "Intercalaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 6! = 720 orders of six steps\nEach process fixes the order of its own two steps, dividing by 2 three times.\n---\n= 720 / (2 · 2 · 2) = 90\n> States: (2 + 1)³ = 27 in full, and 3 · 2 + 1 = 7 along the single representative order.\n∴ 90",
+    "es": "= 6! = 720 órdenes de seis pasos\nCada proceso fija el orden de sus dos pasos, lo que divide entre 2 tres veces.\n---\n= 720 / (2 · 2 · 2) = 90\n> Estados: (2 + 1)³ = 27 en total, y 3 · 2 + 1 = 7 en el único orden representativo.\n∴ 90"
+   }
+  },
+  {
+   "id": "fm-temporal-symmetry",
+   "lang": "paper",
+   "title": {
+    "en": "Count after symmetry",
+    "es": "Cuenta tras la simetría"
+   },
+   "prompt": {
+    "en": "Four identical processes are each idle, trying or critical, and at most one is critical; every such combination is reachable. After symmetry reduction (states that differ only by renaming processes are merged), how many states remain?",
+    "es": "Cuatro procesos idénticos están cada uno libre, intentando o crítico, y a lo sumo uno está crítico; toda combinación así es alcanzable. Tras la reducción de simetría (se juntan los estados que difieren solo por renombrar procesos), ¿cuántos estados quedan?"
+   },
+   "hint": {
+    "en": "A state is now just two numbers: how many are trying and how many are critical.",
+    "es": "Un estado es ahora solo dos números: cuántos intentan y cuántos están críticos."
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve"
+   ],
+   "answerLabel": {
+    "en": "States",
+    "es": "Estados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| critical  trying    states\n| 0         0 … 4     5\n| 1         0 … 3     4\n---\n= 5 + 4 = 9\n= without reduction: 2⁴ + 4 · 2³ = 48\n∴ 9",
+    "es": "| críticos  intentan  estados\n| 0         0 … 4     5\n| 1         0 … 3     4\n---\n= 5 + 4 = 9\n= sin reducción: 2⁴ + 4 · 2³ = 48\n∴ 9"
+   }
+  },
+  {
+   "id": "fm-temporal-dequeue-results",
+   "lang": "paper",
+   "title": {
+    "en": "What can the dequeue return?",
+    "es": "¿Qué puede devolver el dequeue?"
+   },
+   "prompt": {
+    "en": "A linearizable queue is initially empty. Calls run during these intervals: enq(a) [0, 4], enq(b) [1, 3], deq [2, 6], enq(c) [5, 8]. Counting \"empty\" as a possible result, how many different results can deq return?",
+    "es": "Una cola linealizable está vacía al inicio. Las llamadas ocurren en estos intervalos: enq(a) [0, 4], enq(b) [1, 3], deq [2, 6], enq(c) [5, 8]. Contando «vacía» como resultado posible, ¿cuántos resultados distintos puede devolver deq?"
+   },
+   "hint": {
+    "en": "Each operation takes effect at one instant inside its interval. Can c be at the front?",
+    "es": "Cada operación surte efecto en un instante dentro de su intervalo. ¿Puede c estar al frente?"
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Possible results",
+    "es": "Resultados posibles"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Choose one point per call:\n| empty:  deq, enq(a), enq(b)\n| a:      enq(a), deq, enq(b)\n| b:      enq(b), deq, enq(a)\nFor \"empty\", deq acts at time 2.5 and both enqueues later, which their intervals allow.\n---\nc is impossible: enq(a) and enq(b) finish before enq(c) starts, so whenever c is in the queue, a and b were added earlier and are ahead of it, and this is the only deq.\n∴ 3",
+    "es": "Elige un punto por llamada:\n| vacía:  deq, enq(a), enq(b)\n| a:      enq(a), deq, enq(b)\n| b:      enq(b), deq, enq(a)\nPara «vacía», deq actúa en 2.5 y ambos enqueue después, lo que permiten sus intervalos.\n---\nc es imposible: enq(a) y enq(b) terminan antes de que empiece enq(c), así que cuando c está en la cola, a y b entraron antes y están delante, y este es el único deq.\n∴ 3"
+   }
+  },
+  {
+   "id": "fm-temporal-stutter-count",
+   "lang": "paper",
+   "title": {
+    "en": "Count the stuttering",
+    "es": "Cuenta el tartamudeo"
+   },
+   "prompt": {
+    "en": "Take the locked counter from the worked example with **three** processes. Each runs lock, read, write, unlock once. In one complete run, how many implementation steps map to stuttering steps of the abstract specification?",
+    "es": "Toma el contador con candado del ejemplo resuelto con **tres** procesos. Cada uno ejecuta una vez tomar, leer, escribir y soltar. En una ejecución completa, ¿cuántos pasos de la implementación corresponden a pasos de tartamudeo de la especificación abstracta?"
+   },
+   "hint": {
+    "en": "Which of the four steps changes the mapped state (x, done)?",
+    "es": "¿Cuál de los cuatro pasos cambia el estado mapeado (x, done)?"
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve"
+   ],
+   "answerLabel": {
+    "en": "Stuttering steps",
+    "es": "Pasos de tartamudeo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= total steps: 3 × 4 = 12\n| lock    stutter\n| read    stutter\n| write   Add(i)\n| unlock  stutter\n---\n= abstract steps: 3\n= 12 − 3 = 9\n∴ 9",
+    "es": "= pasos totales: 3 × 4 = 12\n| lock    tartamudeo\n| read    tartamudeo\n| write   Add(i)\n| unlock  tartamudeo\n---\n= pasos abstractos: 3\n= 12 − 3 = 9\n∴ 9"
+   }
+  }
+ ],
+ "fm-abstraction-practice": [
+  {
+   "id": "fm-abs-naive-product",
+   "lang": "paper",
+   "title": {
+    "en": "The naive product",
+    "es": "El producto ingenuo"
+   },
+   "prompt": {
+    "en": "An interval analyser knows a ∈ [−4, 3] and b ∈ [2, 5], and nothing about how they are related. What is the smallest possible value (lower bound) of the interval it computes for a·b?",
+    "es": "Un analizador de intervalos sabe que a ∈ [−4, 3] y b ∈ [2, 5], y nada sobre su relación. ¿Cuál es el menor valor posible (límite inferior) del intervalo que calcula para a·b?"
+   },
+   "hint": {
+    "en": "The extreme products occur at the corners: compute the four products of endpoints.",
+    "es": "Los productos extremos ocurren en las esquinas: calcula los cuatro productos de los extremos."
+   },
+   "answer": [
+    "-20",
+    "−20"
+   ],
+   "answerLabel": {
+    "en": "Lower bound",
+    "es": "Límite inferior"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| a    b    a·b\n| −4   2    −8\n| −4   5    −20\n| 3    2    6\n| 3    5    15\n---\nA product is linear in each factor, so its minimum and maximum are at corners.\n= [−4, 3] · [2, 5] = [−20, 15]\n∴ −20",
+    "es": "| a    b    a·b\n| −4   2    −8\n| −4   5    −20\n| 3    2    6\n| 3    5    15\n---\nUn producto es lineal en cada factor, así que su mínimo y su máximo están en las esquinas.\n= [−4, 3] · [2, 5] = [−20, 15]\n∴ −20"
+   }
+  },
+  {
+   "id": "fm-abs-exit-interval",
+   "lang": "paper",
+   "title": {
+    "en": "Exit interval of a loop",
+    "es": "Intervalo de salida de un ciclo"
+   },
+   "prompt": {
+    "en": "Program: x := 1; while x < 20 do x := x + 3. Do the interval analysis with widening, then narrowing until stable. How many integers does the exit interval contain?",
+    "es": "Programa: x := 1; while x < 20 do x := x + 3. Haz el análisis de intervalos con ensanchamiento y luego estrechamiento hasta que sea estable. ¿Cuántos enteros contiene el intervalo de salida?"
+   },
+   "hint": {
+    "en": "After widening, apply F(H) = [1, 1] ⊔ ((H ∩ (−∞, 19]) + 3).",
+    "es": "Tras ensanchar, aplica F(H) = [1, 1] ⊔ ((H ∩ (−∞, 19]) + 3)."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Integers",
+    "es": "Enteros"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= [1, 1] ∇ [1, 4] = [1, +∞)\n= F([1, +∞)) = [1, 1] ⊔ [4, 22] = [1, 22]\n= F([1, 22]) = [1, 22]   — stable\n---\n= exit: [1, 22] ∩ [20, +∞) = [20, 22]\nThe real program always leaves with 22: x is 1 more than a multiple of 3. A congruence domain would find it.\n∴ 3",
+    "es": "= [1, 1] ∇ [1, 4] = [1, +∞)\n= F([1, +∞)) = [1, 1] ⊔ [4, 22] = [1, 22]\n= F([1, 22]) = [1, 22]   — estable\n---\n= salida: [1, 22] ∩ [20, +∞) = [20, 22]\nEl programa real siempre sale con 22: x es un múltiplo de 3 más 1. Un dominio de congruencias lo encontraría.\n∴ 3"
+   }
+  },
+  {
+   "id": "fm-abs-feasible-paths",
+   "lang": "paper",
+   "title": {
+    "en": "Real paths only",
+    "es": "Solo caminos reales"
+   },
+   "prompt": {
+    "en": "An integer input x goes through three independent if statements in a row: if x > 0 …; if x > 10 …; if x < 5 … (none of them changes x). The control-flow graph has 2³ = 8 paths. How many are feasible?",
+    "es": "Una entrada entera x pasa por tres instrucciones if seguidas: if x > 0 …; if x > 10 …; if x < 5 … (ninguna cambia x). El grafo de control tiene 2³ = 8 caminos. ¿Cuántos son factibles?"
+   },
+   "hint": {
+    "en": "The tests cut the number line at 0, 5 and 10. Each region follows one path.",
+    "es": "Las pruebas cortan la recta numérica en 0, 5 y 10. Cada región sigue un camino."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Feasible paths",
+    "es": "Caminos factibles"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| region       >0  >10 <5\n| x ≤ 0        F   F   T\n| 1 ≤ x ≤ 4    T   F   T\n| 5 ≤ x ≤ 10   T   F   F\n| x ≥ 11       T   T   F\n---\nThe four rows are different paths. The other four have unsatisfiable path conditions, for example x > 10 ∧ x < 5.\n∴ 4",
+    "es": "| región       >0  >10 <5\n| x ≤ 0        F   F   T\n| 1 ≤ x ≤ 4    T   F   T\n| 5 ≤ x ≤ 10   T   F   F\n| x ≥ 11       T   T   F\n---\nLas cuatro filas son caminos distintos. Los otros cuatro tienen condiciones de camino insatisfacibles, por ejemplo x > 10 ∧ x < 5.\n∴ 4"
+   }
+  },
+  {
+   "id": "fm-abs-count-proofs",
+   "lang": "paper",
+   "title": {
+    "en": "How many proofs?",
+    "es": "¿Cuántas demostraciones?"
+   },
+   "prompt": {
+    "en": "The proposition (A → A → B) → A → A → B is proved by terms λf. λx. λy. … whose body has type B. Using only f, x and y, with A and B arbitrary types, how many different bodies in normal form are there?",
+    "es": "La proposición (A → A → B) → A → A → B se demuestra con términos λf. λx. λy. … cuyo cuerpo tiene tipo B. Usando solo f, x e y, con A y B tipos arbitrarios, ¿cuántos cuerpos distintos en forma normal hay?"
+   },
+   "hint": {
+    "en": "Only f can produce a B, and it needs two arguments of type A.",
+    "es": "Solo f puede producir un B, y necesita dos argumentos de tipo A."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Proof terms",
+    "es": "Términos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The body must be f applied to two terms of type A. Terms of type A: only x and y, since nothing else returns an A.\n---\n| f x x    f x y\n| f y x    f y y\n= 2 · 2 = 4\n> All four prove the same theorem, but as programs they differ. Logic asks whether a term exists; programming cares which one.\n∴ 4",
+    "es": "El cuerpo debe ser f aplicada a dos términos de tipo A. Términos de tipo A: solo x e y, pues nada más devuelve un A.\n---\n| f x x    f x y\n| f y x    f y y\n= 2 · 2 = 4\n> Los cuatro demuestran el mismo teorema, pero como programas son distintos. La lógica pregunta si existe un término; a la programación le importa cuál.\n∴ 4"
+   }
+  },
+  {
+   "id": "fm-abs-no-bit-trace",
+   "lang": "paper",
+   "title": {
+    "en": "Remove the bit",
+    "es": "Quita el bit"
+   },
+   "prompt": {
+    "en": "Take the capstone protocol but remove the bit: the receiver delivers every data packet it receives and acknowledges it, and the sender may resend until an ack arrives. Counting Send and Receive as steps, what is the length of the shortest trace in which message 1 is delivered twice?",
+    "es": "Toma el protocolo del proyecto final pero quita el bit: el receptor entrega todo paquete de datos que recibe y lo confirma, y el emisor puede reenviar hasta que llegue una confirmación. Contando Send y Receive como pasos, ¿qué longitud tiene la traza más corta en la que el mensaje 1 se entrega dos veces?"
+   },
+   "hint": {
+    "en": "The data slot holds one packet at a time, and the ack need not have arrived yet.",
+    "es": "El canal de datos guarda un paquete a la vez, y la confirmación puede no haber llegado aún."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Steps",
+    "es": "Pasos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| 1 Send     packet 1\n| 2 Receive  deliver 1, ack\n| 3 Send     resend, no ack yet\n| 4 Receive  deliver 1 ✗\n---\nTwo deliveries need two receives, and each needs its own packet in the slot, so fewer than 4 steps are impossible. One bit is exactly what lets the receiver tell a resend from a new message.\n∴ 4",
+    "es": "| 1 Send     paquete 1\n| 2 Receive  entrega 1\n| 3 Send     reenvío\n| 4 Receive  entrega 1 ✗\n---\nDos entregas necesitan dos recepciones, y cada una necesita su propio paquete en el canal, así que menos de 4 pasos es imposible. Un bit es justo lo que permite al receptor distinguir un reenvío de un mensaje nuevo.\n∴ 4"
+   }
+  },
+  {
+   "id": "fm-abs-break-even",
+   "lang": "paper",
+   "title": {
+    "en": "Break-even",
+    "es": "Punto de equilibrio"
+   },
+   "prompt": {
+    "en": "A model-checking effort costs 24,000 and finds 80% of design flaws. A flaw reaches production with probability 10% if nothing is done. What cost of failure makes the effort break even (benefit = price)?",
+    "es": "Un trabajo de verificación de modelos cuesta 24,000 y encuentra el 80% de los errores de diseño. Un error llega a producción con probabilidad 10% si no se hace nada. ¿Qué costo del fallo hace que el trabajo quede en equilibrio (beneficio = precio)?"
+   },
+   "hint": {
+    "en": "The benefit is 0.8 · 0.1 · X.",
+    "es": "El beneficio es 0.8 · 0.1 · X."
+   },
+   "answer": [
+    "300000",
+    "300,000",
+    "300 000"
+   ],
+   "answerLabel": {
+    "en": "Cost of failure",
+    "es": "Costo del fallo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 0.8 · 0.1 · X = 24,000\n= 0.08 · X = 24,000\n---\n= X = 24,000 / 0.08 = 300,000\nAny failure more expensive than that justifies the effort on expected value alone.\n∴ 300,000",
+    "es": "= 0.8 · 0.1 · X = 24,000\n= 0.08 · X = 24,000\n---\n= X = 24,000 / 0.08 = 300,000\nCualquier fallo más caro que eso justifica el trabajo solo por valor esperado.\n∴ 300,000"
    }
   }
  ],

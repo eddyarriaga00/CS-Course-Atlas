@@ -2848,6 +2848,28 @@ window.COURSE_CURRICULUM = {
           "fm-model-checking",
           "fm-solvers"
         ]
+      },
+      {
+        "id": "fm-proofs-reasoning",
+        "title": {
+          "en": "Proofs and Solvers in Depth",
+          "es": "Demostraciones y solucionadores a fondo"
+        },
+        "modules": [
+          "fm-program-proofs",
+          "fm-automated-reasoning"
+        ]
+      },
+      {
+        "id": "fm-systems-practice",
+        "title": {
+          "en": "Concurrency, Abstraction and Practice",
+          "es": "Concurrencia, abstracción y práctica"
+        },
+        "modules": [
+          "fm-temporal-concurrency",
+          "fm-abstraction-practice"
+        ]
       }
     ],
     "quantum-computing": [
@@ -197676,7 +197698,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "fm-specification": {
-      "minutes": 110,
+      "minutes": 120,
       "prerequisites": [
         "propositional-logic-proofs",
         "discrete-induction-recursion"
@@ -198092,11 +198114,61 @@ window.COURSE_CURRICULUM = {
             "en": "Logic for Specifications: Propositional connectives and quantifiers used to state properties of program data, with bound variables ranging over indices: ∀i. range → property and ∃i. range ∧ property. The other choices describe Why Formal Methods, Preconditions, Postconditions and Contracts, Data Structure Invariants.",
             "es": "Lógica para especificaciones: Conectivos proposicionales y cuantificadores usados para enunciar propiedades de los datos de un programa, con variables ligadas que recorren índices: ∀i. rango → propiedad y ∃i. rango ∧ propiedad. Las otras opciones describen Por qué métodos formales, Precondiciones, poscondiciones y contratos, Invariantes de estructuras de datos."
           }
+        },
+        {
+          "question": {
+            "en": "A sort routine is specified by \"b is sorted, |b| = |a| and every value of b occurs in a\". Which wrong output for a = 2 2 1 does this accept?",
+            "es": "Una rutina de ordenamiento se especifica con «b está ordenado, |b| = |a| y todo valor de b aparece en a». ¿Qué salida errónea acepta para a = 2 2 1?"
+          },
+          "options": {
+            "en": [
+              "1 2 2",
+              "2 1 2",
+              "1 1 2",
+              "1 2 3"
+            ],
+            "es": [
+              "1 2 2",
+              "2 1 2",
+              "1 1 2",
+              "1 2 3"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "1 1 2 is sorted, has length 3 and uses only values of a, but it lost a 2 and invented a 1. \"Occurs in\" ignores how many times; the specification must say that b is a permutation of a (equal counts). 1 2 2 is the correct output, not a wrong one.",
+            "es": "1 1 2 está ordenado, tiene longitud 3 y usa solo valores de a, pero perdió un 2 e inventó un 1. «Aparece en» ignora cuántas veces; la especificación debe decir que b es una permutación de a (mismas cantidades). 1 2 2 es la salida correcta, no una errónea."
+          }
+        },
+        {
+          "question": {
+            "en": "A library method has requires n > 0 and ensures r ≥ 0. You may replace it by a new version without changing any caller. Which contract is safe?",
+            "es": "Un método de biblioteca tiene requires n > 0 y ensures r ≥ 0. Puedes reemplazarlo por una versión nueva sin cambiar a quienes lo llaman. ¿Qué contrato es seguro?"
+          },
+          "options": {
+            "en": [
+              "requires n ≥ 0, ensures r > 0",
+              "requires n > 5, ensures r > 0",
+              "requires n ≥ 0, ensures true",
+              "requires n > 0, ensures r ≥ −1"
+            ],
+            "es": [
+              "requires n ≥ 0, ensures r > 0",
+              "requires n > 5, ensures r > 0",
+              "requires n ≥ 0, ensures true",
+              "requires n > 0, ensures r ≥ −1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A replacement may ask for less (n ≥ 0 is implied by n > 0) and promise more (r > 0 implies r ≥ 0). The second option asks for more than callers provide; the last two promise less than callers rely on.",
+            "es": "Un reemplazo puede pedir menos (n ≥ 0 se deduce de n > 0) y prometer más (r > 0 implica r ≥ 0). La segunda opción pide más de lo que dan quienes llaman; las dos últimas prometen menos de lo que ellos esperan."
+          }
         }
       ]
     },
     "fm-hoare": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "fm-specification"
       ],
@@ -198511,11 +198583,61 @@ window.COURSE_CURRICULUM = {
             "en": "Weakest Preconditions: wp(S, Q) is the weakest condition on the initial state guaranteeing that S terminates in a state satisfying Q; {P} S {Q} holds (for loop-free S) exactly when P → wp(S, Q). The other choices describe Hoare Triples and Proof Rules, Loop Invariants, Total Correctness and Variants.",
             "es": "Precondiciones más débiles: wp(S, Q) es la condición más débil sobre el estado inicial que garantiza que S termina en un estado que cumple Q; {P} S {Q} vale (para S sin ciclos) exactamente cuando P → wp(S, Q). Las otras opciones describen Triples de Hoare y reglas de prueba, Invariantes de ciclo, Corrección total y variantes."
           }
+        },
+        {
+          "question": {
+            "en": "What does the triple {true} while true do skip {false} say in partial correctness?",
+            "es": "¿Qué dice el triple {true} while true do skip {false} en corrección parcial?"
+          },
+          "options": {
+            "en": [
+              "It is invalid, because false can never hold",
+              "It proves that the loop terminates",
+              "It is valid only if a variant exists",
+              "It is valid: the loop never terminates, so nothing is claimed about a final state"
+            ],
+            "es": [
+              "Es inválido, porque false nunca puede cumplirse",
+              "Demuestra que el ciclo termina",
+              "Es válido solo si existe una variante",
+              "Es válido: el ciclo nunca termina, así que no se afirma nada de un estado final"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Partial correctness speaks only about runs that end, and there are none. Under total correctness the same triple is invalid, which is why a variant must be proved separately.",
+            "es": "La corrección parcial solo habla de las ejecuciones que terminan, y no hay ninguna. En corrección total, el mismo triple es inválido; por eso hay que demostrar aparte una variante."
+          }
+        },
+        {
+          "question": {
+            "en": "To verify {x > 0} S {Q} you compute wp(S, Q) = x ≥ 0. What follows?",
+            "es": "Para verificar {x > 0} S {Q} calculas wp(S, Q) = x ≥ 0. ¿Qué se deduce?"
+          },
+          "options": {
+            "en": [
+              "The triple is invalid, because the two conditions differ",
+              "The triple is valid, and it would still be valid with the weaker precondition x ≥ 0",
+              "The postcondition is too weak",
+              "S must contain a loop"
+            ],
+            "es": [
+              "El triple es inválido, porque las dos condiciones difieren",
+              "El triple es válido, y lo seguiría siendo con la precondición más débil x ≥ 0",
+              "La poscondición es demasiado débil",
+              "S debe contener un ciclo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only P → wp is needed, and x > 0 implies x ≥ 0. The gap between them tells you that the caller could be asked for less.",
+            "es": "Solo hace falta P → wp, y x > 0 implica x ≥ 0. La diferencia entre ambas te dice que se podría pedir menos a quien llama."
+          }
         }
       ]
     },
     "fm-model-checking": {
-      "minutes": 125,
+      "minutes": 135,
       "prerequisites": [
         "fm-hoare"
       ],
@@ -198933,11 +199055,61 @@ window.COURSE_CURRICULUM = {
             "en": "Linear Temporal Logic: LTL adds X (next), F (eventually), G (always) and U (until) to propositional logic; a formula is evaluated on each infinite run, and a system satisfies it when every run does. The other choices describe Transition Systems and State Spaces, CTL and Branching Time, Explicit-State Model Checking.",
             "es": "Lógica temporal lineal: LTL agrega X (siguiente), F (eventualmente), G (siempre) y U (hasta) a la lógica proposicional; una fórmula se evalúa en cada ejecución infinita y un sistema la cumple cuando toda ejecución la cumple. Las otras opciones describen Sistemas de transición y espacios de estados, CTL y tiempo ramificado, Verificación de modelos con estados explícitos."
           }
+        },
+        {
+          "question": {
+            "en": "A model checker reports that a protocol satisfies \"G(request → F reply)\". The model has an initial state from which no request is ever possible because of a typo. What happened?",
+            "es": "Un verificador informa que un protocolo cumple «G(request → F reply)». Por un error de escritura, en el modelo nunca es posible una petición. ¿Qué pasó?"
+          },
+          "options": {
+            "en": [
+              "The property holds vacuously; also check that a request is reachable",
+              "The model checker has a bug",
+              "The protocol is proved correct",
+              "The property should have been written in CTL"
+            ],
+            "es": [
+              "La propiedad se cumple de forma vacía; comprueba también que una petición sea alcanzable",
+              "El verificador tiene un error",
+              "El protocolo está demostrado",
+              "La propiedad debía escribirse en CTL"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An implication whose left side never holds is always true. A quick sanity check such as \"EF request\", or deliberately breaking the model and seeing the property fail, catches this very common mistake.",
+            "es": "Una implicación cuyo lado izquierdo nunca se cumple siempre es verdadera. Una comprobación rápida como «EF request», o romper el modelo a propósito y ver que la propiedad falla, detecta este error tan común."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Kripke structure AG p holds at s0. Which formula must also hold at s0?",
+            "es": "En una estructura de Kripke, AG p se cumple en s0. ¿Qué fórmula debe cumplirse también en s0?"
+          },
+          "options": {
+            "en": [
+              "AG q",
+              "EF ¬p",
+              "EG p",
+              "AX ¬p"
+            ],
+            "es": [
+              "AG q",
+              "EF ¬p",
+              "EG p",
+              "AX ¬p"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "If p holds in every state reachable on every path, then it holds along at least one infinite path, and every state has a successor, so such a path exists. The others contradict p or talk about an unrelated q.",
+            "es": "Si p se cumple en todo estado alcanzable por cualquier camino, se cumple a lo largo de al menos un camino infinito, y todo estado tiene sucesor, así que ese camino existe. Las demás contradicen p o hablan de un q sin relación."
+          }
         }
       ]
     },
     "fm-solvers": {
-      "minutes": 130,
+      "minutes": 140,
       "prerequisites": [
         "fm-model-checking"
       ],
@@ -199351,6 +199523,1676 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "DPLL and CDCL: DPLL searches assignments with decisions, unit propagation and backtracking; conflict-driven clause learning (CDCL) analyses each conflict, adds a learned clause and backjumps non-chronologically. The other choices describe SAT and CNF, SMT and Theories, Bounded Model Checking and Symbolic Execution.",
             "es": "DPLL y CDCL: DPLL busca asignaciones con decisiones, propagación unitaria y retroceso; el aprendizaje de cláusulas guiado por conflictos (CDCL) analiza cada conflicto, agrega una cláusula aprendida y salta atrás de forma no cronológica. Las otras opciones describen SAT y CNF, SMT y teorías, Verificación de modelos acotada y ejecución simbólica."
+          }
+        },
+        {
+          "question": {
+            "en": "You want to show that assertion A always holds after a loop-free program with path formula F. What do you send to the solver, and which answer do you hope for?",
+            "es": "Quieres mostrar que la aserción A siempre se cumple tras un programa sin ciclos con fórmula F. ¿Qué envías al solucionador y qué respuesta esperas?"
+          },
+          "options": {
+            "en": [
+              "F ∧ A, hoping for sat",
+              "F ∧ ¬A, hoping for unsat",
+              "F → A, hoping for sat",
+              "¬F ∧ A, hoping for unsat"
+            ],
+            "es": [
+              "F ∧ A, esperando sat",
+              "F ∧ ¬A, esperando unsat",
+              "F → A, esperando sat",
+              "¬F ∧ A, esperando unsat"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A solver looks for one model, so you ask for a run that violates A. Unsat means that no such run exists. Asking whether F ∧ A or F → A is satisfiable only shows that some run is fine.",
+            "es": "Un solucionador busca un modelo, así que pides una ejecución que viole A. Unsat significa que no existe. Preguntar si F ∧ A o F → A es satisfacible solo muestra que alguna ejecución está bien."
+          }
+        },
+        {
+          "question": {
+            "en": "A solver answers \"unknown\" for a verification condition with nonlinear integer arithmetic. How should you read it?",
+            "es": "Un solucionador responde «unknown» a una condición de verificación con aritmética entera no lineal. ¿Cómo debes leerlo?"
+          },
+          "options": {
+            "en": [
+              "The condition is false",
+              "The condition is true but slow",
+              "The solver has crashed",
+              "Nothing was decided: the condition may be true or false, so simplify it or give hints"
+            ],
+            "es": [
+              "La condición es falsa",
+              "La condición es verdadera pero lenta",
+              "El solucionador falló",
+              "No se decidió nada: la condición puede ser verdadera o falsa, así que simplifícala o da pistas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Nonlinear integer arithmetic is undecidable, so every solver must sometimes give up. Useful reactions are to add an intermediate assertion, to bound the variables or to use bit-vectors of the real width.",
+            "es": "La aritmética entera no lineal es indecidible, así que todo solucionador debe rendirse a veces. Reacciones útiles son agregar una aserción intermedia, acotar las variables o usar vectores de bits del ancho real."
+          }
+        }
+      ]
+    },
+    "fm-program-proofs": {
+      "minutes": 150,
+      "prerequisites": [
+        "fm-hoare",
+        "fm-solvers"
+      ],
+      "whyItMatters": {
+        "en": "Proving a three-line loop is a good exercise; proving a library is a different job. Real code calls procedures, recurses, partitions arrays and follows pointers, and each of those needs one more idea on top of Hoare logic. This module adds them: verification conditions, which is what Dafny, Frama-C and SPARK actually compute; a method for discovering invariants instead of waiting for inspiration; termination arguments for nested loops and recursion; and separation logic, the basis of tools such as VeriFast, Iris and Facebook Infer, which made proofs about heap-manipulating programs practical. By the end you can read a verifier's error message and know which of these pieces is missing.",
+        "es": "Demostrar un ciclo de tres líneas es un buen ejercicio; demostrar una biblioteca es otro trabajo. El código real llama a procedimientos, usa recursión, particiona arreglos y sigue punteros, y cada una de esas cosas necesita una idea más encima de la lógica de Hoare. Este módulo las agrega: las condiciones de verificación, que es lo que calculan en realidad Dafny, Frama-C y SPARK; un método para descubrir invariantes en lugar de esperar la inspiración; argumentos de terminación para ciclos anidados y recursión; y la lógica de separación, base de herramientas como VeriFast, Iris e Infer de Facebook, que volvió prácticas las demostraciones sobre programas que manipulan el heap. Al final podrás leer el mensaje de error de un verificador y saber cuál de estas piezas falta."
+      },
+      "objectives": {
+        "en": [
+          "Generate every verification condition of an annotated loop and reason about calls and recursion using only the contract.",
+          "Derive invariants from difference tables, from failed preservation checks and by filtering a list of candidates.",
+          "State and preserve quantified invariants that divide an array into regions, including the permutation part.",
+          "Prove termination with lexicographic and multiset orders, and recognise orders that are not well-founded.",
+          "Evaluate separation logic assertions on small heaps and use the frame rule to prove pointer programs."
+        ],
+        "es": [
+          "Generar todas las condiciones de verificación de un ciclo anotado y razonar sobre llamadas y recursión usando solo el contrato.",
+          "Derivar invariantes con tablas de diferencias, a partir de comprobaciones de preservación fallidas y filtrando una lista de candidatos.",
+          "Enunciar y preservar invariantes cuantificados que dividen un arreglo en regiones, incluida la parte de permutación.",
+          "Demostrar la terminación con órdenes lexicográficos y de multiconjuntos, y reconocer órdenes que no son bien fundados.",
+          "Evaluar aserciones de lógica de separación en heaps pequeños y usar la regla del marco para demostrar programas con punteros."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Hoare rules, weakest preconditions and variants from Program Verification with Hoare Logic",
+          "Quantifiers and contracts from Specifying Software",
+          "Pointers and linked lists from any programming course"
+        ],
+        "es": [
+          "Reglas de Hoare, precondiciones más débiles y variantes de Verificación de programas con lógica de Hoare",
+          "Cuantificadores y contratos de Especificar software",
+          "Punteros y listas enlazadas de cualquier curso de programación"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An annotated program becomes a finite list of loop-free formulas, the verification conditions; the program is correct if every one is valid.",
+          "At a call you prove the precondition, forget everything in `modifies`, and assume only the postcondition: a weak contract loses facts even if the body is perfect.",
+          "A failed preservation check is information: the missing fact is usually the next conjunct of the invariant.",
+          "A loop terminates if some value decreases in a well-founded order; tuples and multisets work where a single number does not.",
+          "P ∗ Q splits the heap into disjoint parts, so a proof about one part can be reused with any untouched rest: that is the frame rule."
+        ],
+        "es": [
+          "Un programa anotado se convierte en una lista finita de fórmulas sin ciclos, las condiciones de verificación; el programa es correcto si todas son válidas.",
+          "En una llamada demuestras la precondición, olvidas todo lo que aparece en `modifies` y supones solo la poscondición: un contrato débil pierde información aunque el cuerpo sea perfecto.",
+          "Una comprobación de preservación fallida es información: el hecho que falta suele ser la siguiente parte del invariante.",
+          "Un ciclo termina si algún valor decrece en un orden bien fundado; las tuplas y los multiconjuntos sirven donde un solo número no alcanza.",
+          "P ∗ Q divide el heap en partes disjuntas, así que una demostración sobre una parte se reutiliza con cualquier resto intacto: esa es la regla del marco."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using what the body of a procedure does instead of what its contract says: the proof breaks as soon as the body changes.",
+          "Treating \"true on every run I tried\" as \"inductive\": an invariant must be preserved from every state that satisfies it, not only from reachable ones.",
+          "Proving that an array ends up sorted and forgetting to prove that it is a permutation of the input.",
+          "Reading P ∗ Q as P ∧ Q: x ↦ 3 ∗ x ↦ 3 is false for every heap, while x ↦ 3 ∧ x ↦ 3 is just x ↦ 3."
+        ],
+        "es": [
+          "Usar lo que hace el cuerpo de un procedimiento en lugar de lo que dice su contrato: la demostración se rompe en cuanto cambia el cuerpo.",
+          "Confundir «se cumplió en todas las ejecuciones que probé» con «inductivo»: un invariante debe preservarse desde todo estado que lo cumpla, no solo desde los alcanzables.",
+          "Demostrar que un arreglo queda ordenado y olvidar demostrar que es una permutación de la entrada.",
+          "Leer P ∗ Q como P ∧ Q: x ↦ 3 ∗ x ↦ 3 es falsa en todo heap, mientras que x ↦ 3 ∧ x ↦ 3 es simplemente x ↦ 3."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write the five verification conditions of a loop that computes 2ⁿ by doubling, then change the loop test from i < n to i ≤ n and find which condition fails.",
+          "Tabulate x := 0; y := 1; repeat x := x + y; y := y + 4 for five steps, guess the invariant with a quadratic, and prove preservation.",
+          "Proof writing: state the invariant of a loop that moves all negative numbers of an array to the front with swaps, and prove all three region facts are preserved.",
+          "Proof writing: show that any strictly decreasing sequence of pairs of naturals under the lexicographic order is finite, by strong induction on the first component.",
+          "Give the precondition and postcondition of \"insert a node after x\" in separation logic, and prove it with one allocation and two writes."
+        ],
+        "es": [
+          "Escribe las cinco condiciones de verificación de un ciclo que calcula 2ⁿ duplicando; luego cambia la condición del ciclo de i < n a i ≤ n y averigua cuál falla.",
+          "Tabula x := 0; y := 1; repetir x := x + y; y := y + 4 durante cinco pasos, conjetura el invariante con una cuadrática y demuestra la preservación.",
+          "Escribe una demostración: enuncia el invariante de un ciclo que mueve al frente, con intercambios, todos los números negativos de un arreglo, y demuestra que se preservan los tres hechos de las regiones.",
+          "Escribe una demostración: prueba que toda sucesión estrictamente decreciente de pares de naturales en el orden lexicográfico es finita, por inducción fuerte sobre la primera componente.",
+          "Da la precondición y la poscondición de «insertar un nodo después de x» en lógica de separación y demuéstrala con una reserva de memoria y dos escrituras."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "At a call site, which part of the contract do you prove and which part do you assume?",
+          "An assertion is true in every reachable state at the loop head, yet the preservation check fails. How is that possible, and what do you do?",
+          "Why does the pair (x, y) prove termination of a loop that lowers x by 1 and sets y to any natural number, when x + y does not?",
+          "What does the frame rule let you conclude, and which side condition does it need?"
+        ],
+        "es": [
+          "En una llamada, ¿qué parte del contrato demuestras y qué parte supones?",
+          "Una aserción se cumple en todo estado alcanzable al inicio del ciclo y, sin embargo, falla la comprobación de preservación. ¿Cómo es posible y qué haces?",
+          "¿Por qué el par (x, y) demuestra la terminación de un ciclo que baja x en 1 y asigna a y cualquier natural, si x + y no lo hace?",
+          "¿Qué permite concluir la regla del marco y qué condición adicional necesita?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Verification Conditions and Procedure Calls",
+            "es": "Condiciones de verificación y llamadas a procedimientos"
+          },
+          "definition": {
+            "en": "Verification conditions are the loop-free logical formulas generated from a program annotated with contracts and invariants; if all are valid the program meets its contract. A call contributes its precondition as something to prove and its postcondition as the only thing known about the modified variables.",
+            "es": "Las condiciones de verificación son las fórmulas lógicas sin ciclos generadas a partir de un programa anotado con contratos e invariantes; si todas son válidas, el programa cumple su contrato. Una llamada aporta su precondición como algo por demostrar y su poscondición como lo único que se sabe de las variables modificadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Finding Invariants Systematically",
+            "es": "Encontrar invariantes con método"
+          },
+          "definition": {
+            "en": "Methods for discovering inductive invariants: fitting difference tables, generalising the postcondition, strengthening with the fact a failed preservation check needs, and repeatedly deleting non-inductive candidates from a list.",
+            "es": "Métodos para descubrir invariantes inductivos: ajustar tablas de diferencias, generalizar la poscondición, fortalecer con el hecho que pide una comprobación de preservación fallida, y borrar repetidamente de una lista los candidatos no inductivos."
+          }
+        },
+        {
+          "term": {
+            "en": "Quantified Invariants over Arrays",
+            "es": "Invariantes cuantificados sobre arreglos"
+          },
+          "definition": {
+            "en": "Loop invariants of the form ∀k. range → property that describe regions of an array; extending a region by one index splits the quantifier into the old range and the new element.",
+            "es": "Invariantes de ciclo de la forma ∀k. rango → propiedad que describen regiones de un arreglo; extender una región en un índice divide el cuantificador en el rango anterior y el elemento nuevo."
+          }
+        },
+        {
+          "term": {
+            "en": "Well-Founded Termination",
+            "es": "Terminación con órdenes bien fundados"
+          },
+          "definition": {
+            "en": "A relation is well-founded when it has no infinite descending chain; mapping each loop state or recursive call to a value that strictly decreases in such a relation proves termination.",
+            "es": "Una relación es bien fundada cuando no tiene cadenas descendentes infinitas; asociar a cada estado del ciclo o llamada recursiva un valor que decrece estrictamente en esa relación demuestra la terminación."
+          }
+        },
+        {
+          "term": {
+            "en": "Separation Logic",
+            "es": "Lógica de separación"
+          },
+          "definition": {
+            "en": "An extension of Hoare logic for heaps: x ↦ v describes a one-cell heap, P ∗ Q holds when the heap splits into disjoint parts satisfying P and Q, and the frame rule adds an untouched part to any proved triple.",
+            "es": "Una extensión de la lógica de Hoare para el heap: x ↦ v describe un heap de una celda, P ∗ Q se cumple cuando el heap se divide en partes disjuntas que cumplen P y Q, y la regla del marco agrega una parte intacta a cualquier triple demostrado."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Ghost Variable",
+            "es": "Variable fantasma"
+          },
+          "definition": {
+            "en": "A variable added only for a proof: it records history or an abstract value, may be read by assertions, and never influences the real computation, so the compiler can erase it. Example: a ghost sequence holding the contents of a linked list.",
+            "es": "Variable agregada solo para una demostración: registra la historia o un valor abstracto, las aserciones pueden leerla y nunca influye en el cálculo real, así que el compilador puede borrarla. Ejemplo: una secuencia fantasma con el contenido de una lista enlazada."
+          }
+        },
+        {
+          "term": {
+            "en": "Havoc",
+            "es": "Havoc (olvidar una variable)"
+          },
+          "definition": {
+            "en": "A verification command that gives a variable an arbitrary value. Verifiers replace a call or a loop by \"havoc what it may modify, then assume the postcondition or the invariant\", which is why facts missing from the contract are lost.",
+            "es": "Comando de verificación que da a una variable un valor arbitrario. Los verificadores reemplazan una llamada o un ciclo por «havoc de lo que puede modificar y luego suponer la poscondición o el invariante»; por eso se pierden los hechos que el contrato no menciona."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Software Foundations vol. 6: Separation Logic Foundations",
+            "es": "Software Foundations vol. 6: Fundamentos de lógica de separación (en inglés)"
+          },
+          "url": "https://softwarefoundations.cis.upenn.edu/slf-current/index.html"
+        },
+        {
+          "label": {
+            "en": "Dafny tutorial: termination and decreases clauses",
+            "es": "Tutorial de Dafny: terminación y cláusulas decreases (en inglés)"
+          },
+          "url": "https://dafny.org/latest/OnlineTutorial/Termination"
+        },
+        {
+          "label": {
+            "en": "Dafny reference manual: methods, modifies and loop specifications",
+            "es": "Manual de referencia de Dafny: métodos, modifies y especificación de ciclos (en inglés)"
+          },
+          "url": "https://dafny.org/latest/DafnyRef/DafnyRef"
+        },
+        {
+          "label": {
+            "en": "Iris: a framework for concurrent separation logic, with lecture notes",
+            "es": "Iris: un marco para lógica de separación concurrente, con apuntes (en inglés)"
+          },
+          "url": "https://iris-project.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A method has `modifies bal, count` and `ensures bal == old(bal) + d`. Before the call, count = 3. What does the caller know about count afterwards?",
+            "es": "Un método tiene `modifies bal, count` y `ensures bal == old(bal) + d`. Antes de la llamada, count = 3. ¿Qué sabe quien llama sobre count después?"
+          },
+          "options": {
+            "en": [
+              "count = 3, because the postcondition does not mention it",
+              "count = 4, because one call happened",
+              "Nothing: count may have changed and the contract does not say how",
+              "count ≥ 3, because counters only grow"
+            ],
+            "es": [
+              "count = 3, porque la poscondición no lo menciona",
+              "count = 4, porque hubo una llamada",
+              "Nada: count pudo cambiar y el contrato no dice cómo",
+              "count ≥ 3, porque los contadores solo crecen"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Listing a variable in modifies gives the callee permission to change it. A verifier forgets its value and keeps only what ensures says, so the author must add count == old(count) or remove it from modifies.",
+            "es": "Poner una variable en modifies da permiso para cambiarla. El verificador olvida su valor y conserva solo lo que dice ensures, así que el autor debe agregar count == old(count) o quitarla de modifies."
+          }
+        },
+        {
+          "question": {
+            "en": "For the call Deposit(5) with contract requires d > 0, ensures bal > old(bal) (integers), what is the weakest precondition of bal ≥ 15?",
+            "es": "Para la llamada Deposit(5) con contrato requires d > 0, ensures bal > old(bal) (enteros), ¿cuál es la precondición más débil de bal ≥ 15?"
+          },
+          "options": {
+            "en": [
+              "bal ≥ 14",
+              "bal ≥ 10",
+              "bal ≥ 15",
+              "bal ≥ 5"
+            ],
+            "es": [
+              "bal ≥ 14",
+              "bal ≥ 10",
+              "bal ≥ 15",
+              "bal ≥ 5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The contract only promises an increase of at least 1, so every new balance above the old one must be ≥ 15; the smallest is bal + 1. With ensures bal == old(bal) + d the answer would be bal ≥ 10.",
+            "es": "El contrato solo promete un aumento de al menos 1, así que todo saldo nuevo mayor que el anterior debe ser ≥ 15; el menor es bal + 1. Con ensures bal == old(bal) + d la respuesta sería bal ≥ 10."
+          }
+        },
+        {
+          "question": {
+            "en": "In binary search with half-open range [lo, hi), someone writes lo := mid when a[mid] < x. What goes wrong?",
+            "es": "En la búsqueda binaria con rango semiabierto [lo, hi), alguien escribe lo := mid cuando a[mid] < x. ¿Qué sale mal?"
+          },
+          "options": {
+            "en": [
+              "The invariant ∀k < lo. a[k] < x is broken",
+              "mid can fall outside the array",
+              "The postcondition becomes too strong",
+              "With hi = lo + 1, mid = lo: the variant stops decreasing"
+            ],
+            "es": [
+              "Se rompe el invariante ∀k < lo. a[k] < x",
+              "mid puede quedar fuera del arreglo",
+              "La poscondición queda demasiado fuerte",
+              "Con hi = lo + 1, mid = lo: la variante deja de decrecer"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The invariant still holds (elements before mid are smaller), so partial correctness survives. Only the termination condition fails, and only when the range has one element.",
+            "es": "El invariante se sigue cumpliendo (los elementos antes de mid son menores), así que la corrección parcial sobrevive. Solo falla la condición de terminación, y solo cuando el rango tiene un elemento."
+          }
+        },
+        {
+          "question": {
+            "en": "The preservation check of I ≡ x = n³ needs y = 3n² + 3n + 1, which I does not say. What is the right next step?",
+            "es": "La comprobación de preservación de I ≡ x = n³ necesita y = 3n² + 3n + 1, que I no dice. ¿Cuál es el siguiente paso correcto?"
+          },
+          "options": {
+            "en": [
+              "Weaken I to x ≥ 0",
+              "Add y = 3n² + 3n + 1 to the invariant and check preservation again",
+              "Conclude that the program is wrong",
+              "Add it to the postcondition instead"
+            ],
+            "es": [
+              "Debilitar I a x ≥ 0",
+              "Agregar y = 3n² + 3n + 1 al invariante y volver a comprobar la preservación",
+              "Concluir que el programa está mal",
+              "Agregarlo a la poscondición"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A conjunct that preservation needs is a candidate for the invariant. Repeat until nothing new is needed, or until a needed fact is false on a real run, which would mean the original claim fails.",
+            "es": "Una condición que pide la preservación es candidata para el invariante. Se repite hasta que no se necesite nada nuevo, o hasta que un hecho pedido sea falso en una ejecución real, lo que significaría que la afirmación original falla."
+          }
+        },
+        {
+          "question": {
+            "en": "In the three-way partition, why is mid not advanced after swapping a[mid] with a[hi − 1]?",
+            "es": "En la partición de tres vías, ¿por qué no se avanza mid después de intercambiar a[mid] con a[hi − 1]?"
+          },
+          "options": {
+            "en": [
+              "The element that arrives at mid is still unexamined",
+              "Because the array is no longer a permutation",
+              "Because hi must decrease twice",
+              "To keep the variant constant"
+            ],
+            "es": [
+              "El elemento que llega a mid aún no fue examinado",
+              "Porque el arreglo ya no es una permutación",
+              "Porque hi debe decrecer dos veces",
+              "Para mantener constante la variante"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The invariant only describes a[0..mid) and a[hi..n). The new a[mid] must be examined in the next iteration; the variant hi − mid still decreases because hi went down.",
+            "es": "El invariante solo describe a[0..mid) y a[hi..n). El nuevo a[mid] debe examinarse en la siguiente iteración; la variante hi − mid igual decrece porque hi bajó."
+          }
+        },
+        {
+          "question": {
+            "en": "Which order is well-founded?",
+            "es": "¿Qué orden es bien fundado?"
+          },
+          "options": {
+            "en": [
+              "< on the integers",
+              "< on the positive rationals",
+              "Lexicographic order on pairs of natural numbers",
+              "Dictionary order on strings over {a, b}"
+            ],
+            "es": [
+              "< en los enteros",
+              "< en los racionales positivos",
+              "El orden lexicográfico en pares de números naturales",
+              "El orden de diccionario en cadenas sobre {a, b}"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The integers descend forever, 1 > 1/2 > 1/4 > … never ends, and in dictionary order b > ab > aab > aaab > … is infinite. Pairs of naturals under lexicographic order have no infinite descending chain.",
+            "es": "Los enteros bajan para siempre, 1 > 1/2 > 1/4 > … no termina, y en orden de diccionario b > ab > aab > aaab > … es infinita. Los pares de naturales en orden lexicográfico no tienen cadenas descendentes infinitas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which heap satisfies x ↦ 3 ∗ y ↦ 3?",
+            "es": "¿Qué heap cumple x ↦ 3 ∗ y ↦ 3?"
+          },
+          "options": {
+            "en": [
+              "One cell holding 3, with x = y",
+              "Exactly two different cells, at x and y, both holding 3",
+              "Any heap where x and y both hold 3",
+              "The empty heap"
+            ],
+            "es": [
+              "Una celda con 3, con x = y",
+              "Exactamente dos celdas distintas, en x y en y, ambas con 3",
+              "Cualquier heap donde x e y tengan 3",
+              "El heap vacío"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "∗ demands disjoint parts, so x ≠ y follows for free, and ↦ describes exactly one cell, so there are no others. To allow extra cells write … ∗ true.",
+            "es": "∗ exige partes disjuntas, así que x ≠ y sale gratis, y ↦ describe exactamente una celda, así que no hay otras. Para permitir celdas extra se escribe … ∗ true."
+          }
+        },
+        {
+          "question": {
+            "en": "You proved {x ↦ –} [x] := 5 {x ↦ 5}. What does the frame rule give immediately?",
+            "es": "Demostraste {x ↦ –} [x] := 5 {x ↦ 5}. ¿Qué da de inmediato la regla del marco?"
+          },
+          "options": {
+            "en": [
+              "{x ↦ – ∧ y ↦ 7} [x] := 5 {x ↦ 5 ∧ y ↦ 7}",
+              "{x ↦ –} [x] := 5 {x ↦ 5 ∗ y ↦ 7}",
+              "{y ↦ 7} [x] := 5 {y ↦ 7}",
+              "{x ↦ – ∗ y ↦ 7} [x] := 5 {x ↦ 5 ∗ y ↦ 7}"
+            ],
+            "es": [
+              "{x ↦ – ∧ y ↦ 7} [x] := 5 {x ↦ 5 ∧ y ↦ 7}",
+              "{x ↦ –} [x] := 5 {x ↦ 5 ∗ y ↦ 7}",
+              "{y ↦ 7} [x] := 5 {y ↦ 7}",
+              "{x ↦ – ∗ y ↦ 7} [x] := 5 {x ↦ 5 ∗ y ↦ 7}"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The same frame y ↦ 7 is added with ∗ on both sides. With ∧ the rule is unsound because x and y might be the same cell; the third option invents memory and the fourth writes to a cell it does not own.",
+            "es": "El mismo marco y ↦ 7 se agrega con ∗ en ambos lados. Con ∧ la regla es incorrecta porque x e y podrían ser la misma celda; la tercera opción inventa memoria y la cuarta escribe en una celda que no le pertenece."
+          }
+        }
+      ]
+    },
+    "fm-automated-reasoning": {
+      "minutes": 155,
+      "prerequisites": [
+        "fm-solvers",
+        "fm-program-proofs"
+      ],
+      "whyItMatters": {
+        "en": "The previous modules treated solvers as machines that answer sat or unsat. Here you open the machine. Hardware companies prove that an optimised circuit computes the same function as the original one before every chip is made; SMT solvers discharge the proof obligations of Dafny and SPARK; first-order provers fill gaps in proof assistants. All of them live or die by a handful of ideas: learn the right clause, share only equalities, keep representations canonical, and strengthen induction. Knowing them tells you why a query that takes a millisecond can take an hour after a harmless-looking change, and what to do about it.",
+        "es": "Los módulos anteriores trataron a los solucionadores como máquinas que responden sat o unsat. Aquí abres la máquina. Las empresas de hardware demuestran que un circuito optimizado calcula la misma función que el original antes de fabricar cada chip; los solucionadores SMT resuelven las obligaciones de demostración de Dafny y SPARK; los demostradores de primer orden llenan huecos en los asistentes de demostración. Todos dependen de unas pocas ideas: aprender la cláusula correcta, compartir solo igualdades, mantener representaciones canónicas y fortalecer la inducción. Conocerlas te dice por qué una consulta que tarda un milisegundo puede tardar una hora tras un cambio que parecía inofensivo, y qué hacer al respecto."
+      },
+      "objectives": {
+        "en": [
+          "Build an implication graph over several decision levels, derive the first-UIP clause by resolution and compute the backjump level.",
+          "Turn first-order statements into clauses with Skolem functions, compute most general unifiers and find refutations.",
+          "Run congruence closure and combine it with linear arithmetic by exchanging equalities.",
+          "Build and reduce BDDs, count models on them and predict the effect of the variable order.",
+          "Prove unbounded properties with k-induction, simple-path constraints, invariants and interpolants."
+        ],
+        "es": [
+          "Construir un grafo de implicación con varios niveles de decisión, derivar la cláusula del primer UIP por resolución y calcular el nivel de salto atrás.",
+          "Convertir enunciados de primer orden en cláusulas con funciones de Skolem, calcular unificadores más generales y encontrar refutaciones.",
+          "Ejecutar la cerradura de congruencia y combinarla con aritmética lineal intercambiando igualdades.",
+          "Construir y reducir BDD, contar modelos sobre ellos y predecir el efecto del orden de variables.",
+          "Demostrar propiedades no acotadas con k-inducción, restricciones de camino simple, invariantes e interpolantes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "DPLL, unit propagation and SMT basics from SAT, SMT and Automated Reasoning",
+          "Predicate logic with quantifiers from Discrete Math",
+          "Inductive invariants from Hoare logic and model checking"
+        ],
+        "es": [
+          "DPLL, propagación unitaria y nociones de SMT de SAT, SMT y razonamiento automático",
+          "Lógica de predicados con cuantificadores de Matemáticas discretas",
+          "Invariantes inductivos de la lógica de Hoare y la verificación de modelos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Resolve back from the conflict until one literal of the current level is left: that is the first UIP, and the second-highest level in the clause is where to jump.",
+          "A learned clause is a resolution consequence, so an unsat run leaves a proof that an independent checker can verify.",
+          "Theories with disjoint symbols cooperate by exchanging only equalities between shared variables; non-convex theories such as the integers also need disjunctions.",
+          "With a fixed order, equal functions have identical reduced BDDs, so equivalence is a pointer comparison; the cost is that a bad order can be exponential.",
+          "k-induction assumes k good states in a row; it proves more than plain induction but still fails on unreachable cycles unless paths are required to be simple."
+        ],
+        "es": [
+          "Resuelve hacia atrás desde el conflicto hasta que quede un solo literal del nivel actual: ese es el primer UIP, y el segundo nivel más alto de la cláusula es adonde se salta.",
+          "Una cláusula aprendida es consecuencia por resolución, así que una ejecución unsat deja una prueba que un verificador independiente puede comprobar.",
+          "Las teorías con símbolos disjuntos cooperan intercambiando solo igualdades entre variables compartidas; las teorías no convexas, como la de los enteros, también necesitan disyunciones.",
+          "Con un orden fijo, funciones iguales tienen BDD reducidos idénticos, así que la equivalencia es comparar punteros; el precio es que un mal orden puede ser exponencial.",
+          "La k-inducción supone k estados buenos seguidos; demuestra más que la inducción simple, pero falla con ciclos inalcanzables salvo que se exija que los caminos sean simples."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Jumping back to the previous decision level instead of the second-highest level in the learned clause.",
+          "Replacing ∀x ∃y by a Skolem constant: y may depend on x, so it needs a function f(x).",
+          "Forgetting the occurs check: x and f(x) do not unify.",
+          "Taking a counterexample to the k-induction step for a real bug: it may start in an unreachable state."
+        ],
+        "es": [
+          "Volver al nivel de decisión anterior en lugar del segundo nivel más alto de la cláusula aprendida.",
+          "Reemplazar ∀x ∃y por una constante de Skolem: y puede depender de x, así que necesita una función f(x).",
+          "Olvidar la prueba de ocurrencia: x y f(x) no se unifican.",
+          "Tomar un contraejemplo del paso de k-inducción por un error real: puede empezar en un estado inalcanzable."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write the CNF for \"3 pigeons in 2 holes\" (9 clauses) and refute it by hand; count your conflicts.",
+          "Skolemise and convert to clauses: every process waits for some lock; no lock is waited for by two different processes.",
+          "Proof writing: prove that if two reduced ordered BDDs with the same variable order represent the same function, they are isomorphic (induction on the number of variables).",
+          "Decide with Nelson-Oppen whether f(x) = 1 ∧ f(y) = 2 ∧ x ≤ y ∧ y ≤ x is satisfiable, listing each equality exchanged.",
+          "Draw a 6-state system in which a property is 3-inductive but not 2-inductive, then find an invariant that makes it 1-inductive."
+        ],
+        "es": [
+          "Escribe la CNF de «3 palomas en 2 huecos» (9 cláusulas) y refútala a mano; cuenta tus conflictos.",
+          "Skolemiza y convierte a cláusulas: todo proceso espera algún candado; ningún candado es esperado por dos procesos distintos.",
+          "Escribe una demostración: prueba que si dos BDD ordenados y reducidos con el mismo orden representan la misma función, son isomorfos (inducción sobre el número de variables).",
+          "Decide con Nelson-Oppen si f(x) = 1 ∧ f(y) = 2 ∧ x ≤ y ∧ y ≤ x es satisfacible, anotando cada igualdad intercambiada.",
+          "Dibuja un sistema de 6 estados en el que una propiedad sea 3-inductiva pero no 2-inductiva, y luego encuentra un invariante que la vuelva 1-inductiva."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the learned clause guaranteed to become unit right after the backjump?",
+          "Why can we refute the negated goal instead of deriving the goal, and what happens when the goal is not provable?",
+          "Two circuits have the same reduced BDD under one order. What do you know about them, and does it depend on the order?",
+          "The base case of k-induction passes and the step fails. What are the three possible reactions?"
+        ],
+        "es": [
+          "¿Por qué la cláusula aprendida se vuelve unitaria con seguridad justo después del salto atrás?",
+          "¿Por qué podemos refutar la meta negada en lugar de derivar la meta, y qué pasa cuando la meta no es demostrable?",
+          "Dos circuitos tienen el mismo BDD reducido con un orden. ¿Qué sabes de ellos y depende del orden?",
+          "El caso base de la k-inducción pasa y el paso falla. ¿Cuáles son las tres reacciones posibles?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "CDCL in Depth: Implication Points and Backjumping",
+            "es": "CDCL a fondo: puntos de implicación y salto atrás"
+          },
+          "definition": {
+            "en": "In conflict-driven clause learning, the first unique implication point is the implied or decided literal of the current level, closest to the conflict, through which every path from the decision to the conflict passes; the clause built there sends the solver back to the second-highest level it mentions.",
+            "es": "En el aprendizaje de cláusulas guiado por conflictos, el primer punto de implicación único es el literal del nivel actual, implicado o decidido, más cercano al conflicto por el que pasa todo camino de la decisión al conflicto; la cláusula construida allí devuelve al solucionador al segundo nivel más alto que menciona."
+          }
+        },
+        {
+          "term": {
+            "en": "Resolution and Unification",
+            "es": "Resolución y unificación"
+          },
+          "definition": {
+            "en": "Resolution derives A ∨ B from A ∨ L and B ∨ ¬L; in first-order logic unification first finds the most general substitution that makes the two literals complementary. Deriving the empty clause from the negated goal proves the goal.",
+            "es": "La resolución deriva A ∨ B de A ∨ L y B ∨ ¬L; en primer orden, la unificación encuentra primero la sustitución más general que vuelve complementarios los dos literales. Derivar la cláusula vacía a partir de la meta negada demuestra la meta."
+          }
+        },
+        {
+          "term": {
+            "en": "Theory Combination and Congruence Closure",
+            "es": "Combinación de teorías y cerradura de congruencia"
+          },
+          "definition": {
+            "en": "Congruence closure decides equalities with uninterpreted functions by merging classes until x = y implies f(x) = f(y); the Nelson-Oppen method combines it with other theories by splitting mixed formulas and exchanging equalities between shared variables.",
+            "es": "La cerradura de congruencia decide igualdades con funciones no interpretadas uniendo clases hasta que x = y implique f(x) = f(y); el método de Nelson-Oppen la combina con otras teorías separando fórmulas mixtas e intercambiando igualdades entre variables compartidas."
+          }
+        },
+        {
+          "term": {
+            "en": "Binary Decision Diagrams",
+            "es": "Diagramas de decisión binarios"
+          },
+          "definition": {
+            "en": "A reduced ordered BDD is a decision graph for a Boolean function in which variables appear in a fixed order, equal subgraphs are shared and redundant tests are removed; it is unique for each function and order.",
+            "es": "Un BDD ordenado y reducido es un grafo de decisión de una función booleana en el que las variables aparecen en un orden fijo, los subgrafos iguales se comparten y las pruebas redundantes se eliminan; es único para cada función y orden."
+          }
+        },
+        {
+          "term": {
+            "en": "k-Induction and Interpolation",
+            "es": "k-inducción e interpolación"
+          },
+          "definition": {
+            "en": "k-induction proves an invariant by checking the first k states and showing that k consecutive good states are always followed by a good one; an interpolant is a formula over shared variables that separates two contradictory formulas and can serve as a candidate invariant.",
+            "es": "La k-inducción demuestra un invariante comprobando los primeros k estados y probando que a k estados buenos consecutivos siempre les sigue uno bueno; un interpolante es una fórmula sobre variables compartidas que separa dos fórmulas contradictorias y puede servir como candidato a invariante."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Skolem Function",
+            "es": "Función de Skolem"
+          },
+          "definition": {
+            "en": "A fresh function symbol that replaces an existential variable under universal quantifiers: ∀x ∃y. P(x, y) becomes ∀x. P(x, f(x)). The result is satisfiable exactly when the original is, which is all a refutation needs.",
+            "es": "Símbolo de función nuevo que reemplaza una variable existencial bajo cuantificadores universales: ∀x ∃y. P(x, y) pasa a ∀x. P(x, f(x)). El resultado es satisfacible exactamente cuando lo es el original, que es todo lo que necesita una refutación."
+          }
+        },
+        {
+          "term": {
+            "en": "Miter Circuit",
+            "es": "Circuito mitra (miter)"
+          },
+          "definition": {
+            "en": "A circuit that feeds the same inputs to two designs and XORs their outputs. The designs are equivalent exactly when the miter can never output 1, so equivalence checking becomes one unsatisfiability question.",
+            "es": "Circuito que da las mismas entradas a dos diseños y aplica XOR a sus salidas. Los diseños son equivalentes exactamente cuando el miter nunca puede dar 1, así que comprobar la equivalencia se vuelve una sola pregunta de insatisfacibilidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-414 Bug Catching: SAT, SMT and program verification lectures",
+            "es": "CMU 15-414 Bug Catching: clases sobre SAT, SMT y verificación de programas (en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~15414/"
+        },
+        {
+          "label": {
+            "en": "Bjørner et al., Programming Z3: theories, combination and cores",
+            "es": "Bjørner et al., Programming Z3: teorías, combinación y núcleos (en inglés)"
+          },
+          "url": "https://z3prover.github.io/papers/programmingz3.html"
+        },
+        {
+          "label": {
+            "en": "Dennis Yurichev, SAT/SMT by Example, including circuit equivalence",
+            "es": "Dennis Yurichev, SAT/SMT by Example, con equivalencia de circuitos (en inglés)"
+          },
+          "url": "https://sat-smt.codes/"
+        },
+        {
+          "label": {
+            "en": "SAT Live!: papers, solvers and competitions",
+            "es": "SAT Live!: artículos, solucionadores y competencias (en inglés)"
+          },
+          "url": "https://satlive.org"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A conflict at level 7 produces a learned clause whose literals were assigned at levels 7, 4 and 2. Where does the solver backjump, and what happens next?",
+            "es": "Un conflicto en el nivel 7 produce una cláusula aprendida cuyos literales se asignaron en los niveles 7, 4 y 2. ¿Adónde salta el solucionador y qué pasa después?"
+          },
+          "options": {
+            "en": [
+              "To level 6, to try the other value of the last decision",
+              "To level 2, the lowest level in the clause",
+              "To level 4, where the clause is unit and forces its last literal",
+              "To level 0, because every learned clause is global"
+            ],
+            "es": [
+              "Al nivel 6, para probar el otro valor de la última decisión",
+              "Al nivel 2, el más bajo de la cláusula",
+              "Al nivel 4, donde la cláusula es unitaria y fuerza su último literal",
+              "Al nivel 0, porque toda cláusula aprendida es global"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At level 4 the literals of levels 4 and 2 are still false while the level-7 literal is unassigned, so unit propagation fires at once. Levels 5 and 6 had nothing to do with the conflict and are skipped.",
+            "es": "En el nivel 4, los literales de los niveles 4 y 2 siguen siendo falsos y el del nivel 7 queda sin asignar, así que la propagación unitaria actúa de inmediato. Los niveles 5 y 6 no tenían relación con el conflicto y se saltan."
+          }
+        },
+        {
+          "question": {
+            "en": "During conflict analysis the current clause has two literals of the current decision level. What do you do?",
+            "es": "Durante el análisis de conflictos, la cláusula actual tiene dos literales del nivel de decisión actual. ¿Qué haces?"
+          },
+          "options": {
+            "en": [
+              "Resolve on the one assigned last",
+              "Learn the clause as it is",
+              "Delete one of the two literals",
+              "Restart the solver"
+            ],
+            "es": [
+              "Resolver sobre el que se asignó de último",
+              "Aprender la cláusula tal como está",
+              "Borrar uno de los dos literales",
+              "Reiniciar el solucionador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With two such literals the clause would not be unit after backjumping. Resolving with the reason of the latest one moves toward the decision until a single literal of that level remains: the first UIP.",
+            "es": "Con dos literales así, la cláusula no sería unitaria tras el salto. Resolver con la razón del último acerca a la decisión hasta que queda un solo literal de ese nivel: el primer UIP."
+          }
+        },
+        {
+          "question": {
+            "en": "How is ∀x ∃y. Loves(x, y) written as a clause?",
+            "es": "¿Cómo se escribe ∀x ∃y. Loves(x, y) como cláusula?"
+          },
+          "options": {
+            "en": [
+              "Loves(x, c) with c a new constant",
+              "Loves(x, y) with both variables free",
+              "Loves(f(y), y) with f a new function",
+              "Loves(x, f(x)) with f a new function"
+            ],
+            "es": [
+              "Loves(x, c) con c una constante nueva",
+              "Loves(x, y) con ambas variables libres",
+              "Loves(f(y), y) con f una función nueva",
+              "Loves(x, f(x)) con f una función nueva"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The witness y may be different for each x, so it is a function of x. A constant c would claim that a single person is loved by everybody, which is stronger than the original.",
+            "es": "El testigo y puede ser distinto para cada x, así que es función de x. Una constante c afirmaría que hay una sola persona amada por todos, lo que es más fuerte que el original."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of terms does **not** unify?",
+            "es": "¿Qué par de términos **no** se unifica?"
+          },
+          "options": {
+            "en": [
+              "f(x) and f(g(y))",
+              "x and f(x)",
+              "g(x, a) and g(b, y)",
+              "x and y"
+            ],
+            "es": [
+              "f(x) y f(g(y))",
+              "x y f(x)",
+              "g(x, a) y g(b, y)",
+              "x e y"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any substitution for x makes f(x) one symbol longer than x, so the two can never become equal: the occurs check fails. The others unify with x ↦ g(y), with x ↦ b, y ↦ a, and with x ↦ y.",
+            "es": "Cualquier sustitución de x hace que f(x) tenga un símbolo más que x, así que nunca serán iguales: falla la prueba de ocurrencia. Los demás se unifican con x ↦ g(y), con x ↦ b, y ↦ a, y con x ↦ y."
+          }
+        },
+        {
+          "question": {
+            "en": "The integer constraints 1 ≤ x ≤ 2, f(x) ≠ f(1), f(x) ≠ f(2) are unsatisfiable. Why does exchanging single equalities not detect it?",
+            "es": "Las restricciones enteras 1 ≤ x ≤ 2, f(x) ≠ f(1), f(x) ≠ f(2) son insatisfacibles. ¿Por qué no lo detecta el intercambio de igualdades sueltas?"
+          },
+          "options": {
+            "en": [
+              "Arithmetic implies x = 1 ∨ x = 2 but neither equality alone: integers are not convex",
+              "Because f is not linear",
+              "Because congruence closure is incomplete for equalities",
+              "Because x is not a shared variable"
+            ],
+            "es": [
+              "La aritmética implica x = 1 ∨ x = 2, pero ninguna igualdad por separado: los enteros no son convexos",
+              "Porque f no es lineal",
+              "Porque la cerradura de congruencia es incompleta para igualdades",
+              "Porque x no es una variable compartida"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In a non-convex theory a disjunction of equalities can follow without any disjunct following. The solver must share the disjunction and split into cases x = 1 and x = 2, each of which contradicts one disequality.",
+            "es": "En una teoría no convexa puede deducirse una disyunción de igualdades sin que se deduzca ninguna de ellas. El solucionador debe compartir la disyunción y separar los casos x = 1 y x = 2, cada uno de los cuales contradice una desigualdad."
+          }
+        },
+        {
+          "question": {
+            "en": "How do you check whether a formula is valid once you have its reduced ordered BDD?",
+            "es": "¿Cómo compruebas si una fórmula es válida una vez que tienes su BDD ordenado y reducido?"
+          },
+          "options": {
+            "en": [
+              "Visit all 2ⁿ paths",
+              "Check that the terminal 0 appears exactly once",
+              "Check whether the BDD is just the terminal 1",
+              "Count whether nodes are fewer than variables"
+            ],
+            "es": [
+              "Recorrer los 2ⁿ caminos",
+              "Ver que el terminal 0 aparezca exactamente una vez",
+              "Ver si el BDD es solo el terminal 1",
+              "Ver si hay menos nodos que variables"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Canonicity: the only reduced BDD of the constant function 1 is the terminal 1. All the work was in building the diagram; after that validity, satisfiability and equivalence are constant-time checks.",
+            "es": "Canonicidad: el único BDD reducido de la función constante 1 es el terminal 1. Todo el trabajo estuvo en construir el diagrama; después, la validez, la satisfacibilidad y la equivalencia son comprobaciones de tiempo constante."
+          }
+        },
+        {
+          "question": {
+            "en": "A 32-bit multiplier produces huge BDDs under every variable order. What does this tell you in practice?",
+            "es": "Un multiplicador de 32 bits produce BDD enormes con cualquier orden de variables. ¿Qué te dice esto en la práctica?"
+          },
+          "options": {
+            "en": [
+              "The multiplier has a bug",
+              "Some functions have no small BDD, so use SAT, word-level reasoning or proof instead",
+              "You must try random orders until one is small",
+              "BDDs are wrong for arithmetic"
+            ],
+            "es": [
+              "El multiplicador tiene un error",
+              "Algunas funciones no tienen BDD pequeños, así que conviene usar SAT, razonamiento a nivel de palabra o demostración",
+              "Hay que probar órdenes al azar hasta que uno sea pequeño",
+              "Los BDD son incorrectos para la aritmética"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Bryant proved that the middle output bit of multiplication needs exponential BDDs for every order. Adders, by contrast, are linear with interleaved operands. The representation is always correct, just not always small.",
+            "es": "Bryant demostró que el bit central de la multiplicación necesita BDD exponenciales con cualquier orden. Los sumadores, en cambio, son lineales con los operandos intercalados. La representación siempre es correcta, solo que no siempre es pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "The 1-induction step fails with the counterexample 5 → 7, but state 5 is unreachable. Which statement is right?",
+            "es": "El paso de 1-inducción falla con el contraejemplo 5 → 7, pero el estado 5 es inalcanzable. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "The property is false, because 7 can follow a good state",
+              "The base case must have failed too",
+              "Bounded model checking will find 7 at depth 1",
+              "The property may still hold; try larger k or add an invariant that excludes 5"
+            ],
+            "es": [
+              "La propiedad es falsa, porque 7 puede seguir a un estado bueno",
+              "El caso base también debe haber fallado",
+              "La verificación acotada encontrará 7 a profundidad 1",
+              "La propiedad aún puede cumplirse; prueba con k mayor o agrega un invariante que excluya 5"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A step counterexample starts in an arbitrary good state, not in an initial one. It shows that the property is not inductive, which says nothing about reachability.",
+            "es": "Un contraejemplo del paso empieza en un estado bueno arbitrario, no en uno inicial. Muestra que la propiedad no es inductiva, lo que no dice nada sobre la alcanzabilidad."
+          }
+        }
+      ]
+    },
+    "fm-temporal-concurrency": {
+      "minutes": 155,
+      "prerequisites": [
+        "fm-model-checking",
+        "fm-automated-reasoning"
+      ],
+      "whyItMatters": {
+        "en": "Concurrency bugs survive testing because they depend on an ordering that may appear once in a billion runs. The tools that do find them, such as TLC, SPIN and the checkers used for operating-system code and lock-free libraries, rest on the ideas in this module. You will see why some requirements cannot be written in one of the two temporal logics, how a liveness question becomes a search for a cycle, why \"every request is eventually served\" is meaningless until you say what the scheduler must do, and how two threads can be proved correct one at a time. The final idea, refinement, is how large designs are verified in practice: an abstract specification that everyone can read, and a proof that the detailed system never does anything the abstract one forbids.",
+        "es": "Los errores de concurrencia sobreviven a las pruebas porque dependen de un orden que quizá aparece una vez en mil millones de ejecuciones. Las herramientas que sí los encuentran, como TLC, SPIN y los verificadores usados con código de sistemas operativos y bibliotecas sin candados, descansan en las ideas de este módulo. Verás por qué algunos requisitos no se pueden escribir en una de las dos lógicas temporales, cómo una pregunta de vivacidad se vuelve la búsqueda de un ciclo, por qué «toda petición se atiende tarde o temprano» no significa nada hasta que dices qué debe hacer el planificador, y cómo demostrar la corrección de dos hilos de uno en uno. La última idea, el refinamiento, es como se verifican en la práctica los diseños grandes: una especificación abstracta que todos pueden leer y una demostración de que el sistema detallado nunca hace algo que la abstracta prohíba."
+      },
+      "objectives": {
+        "en": [
+          "Show with small structures that F G p has no CTL equivalent and AG EF p has no LTL equivalent, and translate the properties that both express.",
+          "Build a Büchi automaton for a negated LTL property, form the product with a system and find an accepting lasso.",
+          "Choose between weak and strong fairness and write a leads-to proof with a variant.",
+          "Compute how many states partial-order and symmetry reduction save and state when each is sound.",
+          "Prove concurrent code with rely and guarantee conditions, linearization points and refinement mappings."
+        ],
+        "es": [
+          "Mostrar con estructuras pequeñas que F G p no tiene equivalente en CTL y que AG EF p no lo tiene en LTL, y traducir las propiedades que ambas expresan.",
+          "Construir un autómata de Büchi para una propiedad LTL negada, formar el producto con un sistema y encontrar un lazo de aceptación.",
+          "Elegir entre equidad débil y fuerte y escribir una demostración de «conduce a» con una variante.",
+          "Calcular cuántos estados ahorran las reducciones de orden parcial y de simetría y decir cuándo es correcta cada una.",
+          "Demostrar código concurrente con condiciones rely y guarantee, puntos de linealización y refinamientos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "LTL, CTL and Peterson's algorithm from Model Checking",
+          "Finite automata and nondeterminism from Theory of Computation",
+          "Locks, atomic operations and compare-and-swap at a basic level"
+        ],
+        "es": [
+          "LTL, CTL y el algoritmo de Peterson de Verificación de modelos",
+          "Autómatas finitos y no determinismo de Teoría de la computación",
+          "Candados, operaciones atómicas y compare-and-swap a nivel básico"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "LTL judges each run alone; CTL can ask at every state whether another future exists. Neither contains the other, and CTL* contains both.",
+          "To check φ, build an automaton for ¬φ, run it alongside the system and look for a reachable cycle through an accepting state.",
+          "Weak fairness helps an action that stays enabled; strong fairness also helps one that is enabled again and again.",
+          "Reductions are sound only for properties that cannot see what they remove: the order of independent steps, or which of several identical processes acted.",
+          "An implementation refines a specification when a mapping turns each of its steps into an allowed abstract step or a stuttering step."
+        ],
+        "es": [
+          "LTL juzga cada ejecución por separado; CTL puede preguntar en cada estado si existe otro futuro. Ninguna contiene a la otra, y CTL* contiene a ambas.",
+          "Para verificar φ, construye un autómata para ¬φ, ejecútalo junto al sistema y busca un ciclo alcanzable que pase por un estado de aceptación.",
+          "La equidad débil ayuda a una acción que permanece habilitada; la fuerte también ayuda a una que se habilita una y otra vez.",
+          "Las reducciones solo son correctas para propiedades que no pueden ver lo que quitan: el orden de pasos independientes, o cuál de varios procesos idénticos actuó.",
+          "Una implementación refina una especificación cuando un mapeo convierte cada uno de sus pasos en un paso abstracto permitido o en un paso de tartamudeo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Translating F G p as AF AG p: they differ on a three-state structure.",
+          "Building the automaton for φ instead of ¬φ and then reading its accepting runs as errors.",
+          "Assuming strong fairness of a lock without checking that the real lock provides it.",
+          "Using an assertion about shared data that other threads can break between two of your steps."
+        ],
+        "es": [
+          "Traducir F G p como AF AG p: difieren en una estructura de tres estados.",
+          "Construir el autómata de φ en lugar de ¬φ y luego leer sus ejecuciones aceptadas como errores.",
+          "Suponer equidad fuerte de un candado sin comprobar que el candado real la ofrece.",
+          "Usar una aserción sobre datos compartidos que otros hilos pueden romper entre dos de tus pasos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "For each property say whether it can be written in LTL, CTL, both or neither: \"p holds exactly at even positions\", \"from every state an exit is reachable\", \"infinitely often p implies infinitely often q\".",
+          "Draw Büchi automata for G(p → X q), for p U q and for G F p ∧ G F q.",
+          "Proof writing: prove that strong fairness of an action implies weak fairness of the same action.",
+          "Write rely and guarantee conditions for a producer and a consumer that share a one-slot buffer with a full flag, and check that every assertion is stable.",
+          "Proof writing: give the refinement mapping from a circular buffer to a mathematical sequence and prove that each enqueue maps to an append."
+        ],
+        "es": [
+          "Para cada propiedad di si se puede escribir en LTL, en CTL, en ambas o en ninguna: «p se cumple exactamente en las posiciones pares», «desde todo estado se puede llegar a una salida», «p infinitas veces implica q infinitas veces».",
+          "Dibuja autómatas de Büchi para G(p → X q), para p U q y para G F p ∧ G F q.",
+          "Escribe una demostración: prueba que la equidad fuerte de una acción implica la equidad débil de la misma acción.",
+          "Escribe las condiciones rely y guarantee de un productor y un consumidor que comparten un búfer de un espacio con una bandera «lleno», y comprueba que toda aserción es estable.",
+          "Escribe una demostración: da el refinamiento de un búfer circular a una secuencia matemática y prueba que cada enqueue corresponde a agregar al final."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does removing a transition never break an LTL property, while it can break AG EF p?",
+          "Why must a Büchi automaton for \"finitely many p\" be nondeterministic?",
+          "A thread waits for a lock that is released and retaken forever. Which fairness does it need and why?",
+          "What is a stuttering step, and why must specifications allow them?"
+        ],
+        "es": [
+          "¿Por qué quitar una transición nunca rompe una propiedad LTL, mientras que sí puede romper AG EF p?",
+          "¿Por qué debe ser no determinista un autómata de Büchi para «p un número finito de veces»?",
+          "Un hilo espera un candado que se libera y se vuelve a tomar para siempre. ¿Qué equidad necesita y por qué?",
+          "¿Qué es un paso de tartamudeo y por qué deben permitirlos las especificaciones?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "LTL versus CTL in Depth",
+            "es": "LTL frente a CTL a fondo"
+          },
+          "definition": {
+            "en": "LTL formulas are implicitly quantified over all runs and see one run at a time; CTL formulas quantify over futures at every state. F G p is expressible only in LTL, AG EF p only in CTL, and CTL* extends both.",
+            "es": "Las fórmulas LTL se cuantifican implícitamente sobre todas las ejecuciones y ven una a la vez; las de CTL cuantifican sobre los futuros en cada estado. F G p solo se expresa en LTL, AG EF p solo en CTL, y CTL* extiende a ambas."
+          }
+        },
+        {
+          "term": {
+            "en": "Büchi Automata and LTL Checking",
+            "es": "Autómatas de Büchi y verificación de LTL"
+          },
+          "definition": {
+            "en": "A Büchi automaton accepts an infinite word when some run visits an accepting state infinitely often; a system satisfies φ exactly when its product with an automaton for ¬φ has no reachable accepting cycle.",
+            "es": "Un autómata de Büchi acepta una palabra infinita cuando alguna ejecución visita un estado de aceptación infinitas veces; un sistema cumple φ exactamente cuando su producto con un autómata de ¬φ no tiene un ciclo de aceptación alcanzable."
+          }
+        },
+        {
+          "term": {
+            "en": "Fairness and Liveness Proofs",
+            "es": "Equidad y demostraciones de vivacidad"
+          },
+          "definition": {
+            "en": "Fairness assumptions exclude runs in which the scheduler ignores an action: weak fairness if it stays enabled forever, strong fairness if it is enabled infinitely often. Liveness is proved by chains of leads-to steps, often with a decreasing variant.",
+            "es": "Las hipótesis de equidad excluyen ejecuciones en las que el planificador ignora una acción: la débil si permanece habilitada para siempre, la fuerte si se habilita infinitas veces. La vivacidad se demuestra con cadenas de pasos «conduce a», a menudo con una variante decreciente."
+          }
+        },
+        {
+          "term": {
+            "en": "Partial-Order and Symmetry Reduction",
+            "es": "Reducción de orden parcial y de simetría"
+          },
+          "definition": {
+            "en": "Partial-order reduction explores only representative orders of independent actions; symmetry reduction merges states that differ by permuting identical processes. Both keep the answers of properties that cannot observe the difference.",
+            "es": "La reducción de orden parcial explora solo órdenes representativos de acciones independientes; la de simetría junta estados que difieren por permutar procesos idénticos. Ambas conservan la respuesta de las propiedades que no pueden observar la diferencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Rely-Guarantee and Linearizability Proofs",
+            "es": "Demostraciones con rely-guarantee y linealizabilidad"
+          },
+          "definition": {
+            "en": "Rely-guarantee verifies each thread alone, assuming a relation that bounds what the others may do and proving one that bounds its own steps; linearizability is proved by choosing for each operation one step at which it takes effect.",
+            "es": "Rely-guarantee verifica cada hilo por separado, suponiendo una relación que limita lo que pueden hacer los demás y demostrando otra que limita sus propios pasos; la linealizabilidad se demuestra eligiendo para cada operación un paso en el que surte efecto."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Refinement Mapping",
+            "es": "Mapeo de refinamiento"
+          },
+          "definition": {
+            "en": "A function from states of a detailed system to states of an abstract specification under which every detailed step becomes an allowed abstract step or leaves the abstract state unchanged. Its existence proves that the detailed system implements the specification.",
+            "es": "Función de los estados de un sistema detallado a los de una especificación abstracta con la que cada paso detallado se vuelve un paso abstracto permitido o deja igual el estado abstracto. Su existencia demuestra que el sistema detallado implementa la especificación."
+          }
+        },
+        {
+          "term": {
+            "en": "Linearization Point",
+            "es": "Punto de linealización"
+          },
+          "definition": {
+            "en": "The single atomic step of a concurrent operation at which it appears to take effect. For a lock-free push it is the successful compare-and-swap; ordering operations by these points gives the equivalent sequential history.",
+            "es": "El único paso atómico de una operación concurrente en el que parece surtir efecto. En un push sin candados es el compare-and-swap exitoso; ordenar las operaciones por estos puntos da la historia secuencial equivalente."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Hillel Wayne, Learn TLA+: temporal properties and fairness",
+            "es": "Hillel Wayne, Learn TLA+: propiedades temporales y equidad (en inglés)"
+          },
+          "url": "https://learntla.com/core/temporal-logic.html"
+        },
+        {
+          "label": {
+            "en": "Abadi and Lamport, The Existence of Refinement Mappings",
+            "es": "Abadi y Lamport, The Existence of Refinement Mappings (en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/pubs/abadi-existence.pdf"
+        },
+        {
+          "label": {
+            "en": "Herlihy and Wing, Linearizability: A Correctness Condition for Concurrent Objects",
+            "es": "Herlihy y Wing, Linearizability: A Correctness Condition for Concurrent Objects (en inglés)"
+          },
+          "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf"
+        },
+        {
+          "label": {
+            "en": "SPIN: an LTL model checker with partial-order reduction",
+            "es": "SPIN: un verificador de modelos LTL con reducción de orden parcial (en inglés)"
+          },
+          "url": "https://spinroot.com/spin/whatispin.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "System K₂ is obtained from K₁ by deleting some transitions (every state still has a successor). K₁ satisfies the LTL formula φ. What about K₂?",
+            "es": "El sistema K₂ se obtiene de K₁ borrando algunas transiciones (todo estado conserva un sucesor). K₁ cumple la fórmula LTL φ. ¿Y K₂?"
+          },
+          "options": {
+            "en": [
+              "K₂ may violate φ, because it has less behaviour",
+              "K₂ satisfies φ only if φ is a safety property",
+              "K₂ satisfies φ too, because its runs are a subset of K₁'s",
+              "Nothing can be said without checking again"
+            ],
+            "es": [
+              "K₂ puede violar φ, porque tiene menos comportamiento",
+              "K₂ cumple φ solo si φ es de seguridad",
+              "K₂ también cumple φ, porque sus ejecuciones son un subconjunto de las de K₁",
+              "No se puede decir nada sin volver a verificar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "LTL says \"all runs satisfy φ\", so fewer runs can only help. The same argument fails for AG EF p, which needs certain runs to exist; that is why no LTL formula is equivalent to it.",
+            "es": "LTL dice «todas las ejecuciones cumplen φ», así que tener menos solo puede ayudar. El mismo argumento falla con AG EF p, que necesita que existan ciertas ejecuciones; por eso ninguna fórmula LTL le equivale."
+          }
+        },
+        {
+          "question": {
+            "en": "Which CTL formula is equivalent to the LTL formula G F p?",
+            "es": "¿Qué fórmula CTL equivale a la fórmula LTL G F p?"
+          },
+          "options": {
+            "en": [
+              "AG AF p",
+              "AF AG p",
+              "EG EF p",
+              "AG EF p"
+            ],
+            "es": [
+              "AG AF p",
+              "AF AG p",
+              "EG EF p",
+              "AG EF p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "On every path, from every state, p is unavoidable: that is exactly \"infinitely often on every run\". AG EF p only says p stays possible, and AF AG p says p eventually becomes permanent.",
+            "es": "En todo camino, desde todo estado, p es inevitable: eso es exactamente «infinitas veces en toda ejecución». AG EF p solo dice que p sigue siendo posible, y AF AG p dice que p llega a ser permanente."
+          }
+        },
+        {
+          "question": {
+            "en": "The product of a system with the automaton for ¬φ has a reachable accepting state that lies on no cycle. What do you conclude?",
+            "es": "El producto de un sistema con el autómata de ¬φ tiene un estado de aceptación alcanzable que no está en ningún ciclo. ¿Qué concluyes?"
+          },
+          "options": {
+            "en": [
+              "φ is violated",
+              "The automaton was built wrongly",
+              "The system deadlocks",
+              "No violation from it: only accepting cycles count"
+            ],
+            "es": [
+              "φ se viola",
+              "El autómata está mal construido",
+              "El sistema se bloquea",
+              "No da una violación: solo cuentan los ciclos de aceptación"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Büchi acceptance needs infinitely many visits. A state on no cycle is visited at most once per run, unlike acceptance in finite automata, where reaching it would be enough.",
+            "es": "La aceptación de Büchi necesita infinitas visitas. Un estado que no está en ningún ciclo se visita a lo sumo una vez por ejecución, a diferencia de los autómatas finitos, donde bastaría alcanzarlo."
+          }
+        },
+        {
+          "question": {
+            "en": "An action is enabled at every even step and disabled at every odd step, and is never taken. Which assumption does this run violate?",
+            "es": "Una acción está habilitada en cada paso par y deshabilitada en cada paso impar, y nunca se ejecuta. ¿Qué hipótesis viola esta ejecución?"
+          },
+          "options": {
+            "en": [
+              "Weak fairness only",
+              "Strong fairness only",
+              "Both",
+              "Neither"
+            ],
+            "es": [
+              "Solo la equidad débil",
+              "Solo la equidad fuerte",
+              "Ambas",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Weak fairness speaks only about actions that are enabled continuously from some point on, which never happens here. Strong fairness requires an action enabled infinitely often to be taken.",
+            "es": "La equidad débil solo habla de acciones habilitadas continuamente a partir de algún momento, lo que aquí nunca ocurre. La fuerte exige que se ejecute una acción habilitada infinitas veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of actions of two different processes is **dependent**, so that both orders must be explored?",
+            "es": "¿Qué par de acciones de dos procesos distintos es **dependiente**, de modo que hay que explorar ambos órdenes?"
+          },
+          "options": {
+            "en": [
+              "x := x + 1 / y := x",
+              "x := 1 / y := 2",
+              "t := x / s := x",
+              "t := x / y := 3"
+            ],
+            "es": [
+              "x := x + 1 / y := x",
+              "x := 1 / y := 2",
+              "t := x / s := x",
+              "t := x / y := 3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The first pair writes and reads the same variable, so y ends with a different value in each order. Two reads commute, and so do actions on different variables.",
+            "es": "El primer par escribe y lee la misma variable, así que y termina con un valor distinto en cada orden. Dos lecturas conmutan, y también las acciones sobre variables distintas."
+          }
+        },
+        {
+          "question": {
+            "en": "You apply symmetry reduction to 5 identical processes and check \"process 3 never enters twice in a row\". Why is this wrong?",
+            "es": "Aplicas reducción de simetría a 5 procesos idénticos y verificas «el proceso 3 nunca entra dos veces seguidas». ¿Por qué está mal?"
+          },
+          "options": {
+            "en": [
+              "Symmetry reduction works only for two processes",
+              "It is a safety property",
+              "The property names one process, so it is not symmetric",
+              "Identical processes cannot be numbered"
+            ],
+            "es": [
+              "La reducción de simetría solo sirve para dos procesos",
+              "Es una propiedad de seguridad",
+              "La propiedad nombra un proceso, así que no es simétrica",
+              "Los procesos idénticos no se pueden numerar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Reduction replaces a state by a representative of all its permutations. That is sound when the property gives the same answer for every permutation, such as \"at most one process is in the critical section\".",
+            "es": "La reducción cambia un estado por un representante de todas sus permutaciones. Es correcta cuando la propiedad da la misma respuesta para cada permutación, como «a lo sumo un proceso está en la sección crítica»."
+          }
+        },
+        {
+          "question": {
+            "en": "Thread 1 reads t := x and then asserts t = x. Thread 2 may increase x at any time. What does rely-guarantee say about the assertion?",
+            "es": "El hilo 1 lee t := x y luego afirma t = x. El hilo 2 puede aumentar x en cualquier momento. ¿Qué dice rely-guarantee de la aserción?"
+          },
+          "options": {
+            "en": [
+              "It is valid, because the read just happened",
+              "It is not stable; the strongest stable version is t ≤ x",
+              "It is valid if thread 2 is fair",
+              "It is false in every run"
+            ],
+            "es": [
+              "Es válida, porque la lectura acaba de ocurrir",
+              "No es estable; la versión estable más fuerte es t ≤ x",
+              "Es válida si el hilo 2 es equitativo",
+              "Es falsa en toda ejecución"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An assertion must survive every step allowed by the rely. Under \"x may only grow\", t = x can become false, but t ≤ x cannot. Choosing the stable weakening is the everyday work of these proofs.",
+            "es": "Una aserción debe sobrevivir a todo paso que permita la condición rely. Con «x solo puede crecer», t = x puede volverse falsa, pero t ≤ x no. Elegir el debilitamiento estable es el trabajo diario de estas demostraciones."
+          }
+        },
+        {
+          "question": {
+            "en": "In a refinement proof, one implementation step changes the lock variable but leaves the mapped abstract state unchanged. What does that mean?",
+            "es": "En una demostración de refinamiento, un paso de la implementación cambia la variable del candado pero deja igual el estado abstracto. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The mapping is wrong",
+              "The implementation has a bug",
+              "The specification is missing a lock",
+              "It is a stuttering step, which is allowed"
+            ],
+            "es": [
+              "El mapeo es incorrecto",
+              "La implementación tiene un error",
+              "A la especificación le falta un candado",
+              "Es un paso de tartamudeo, que está permitido"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Implementations take many internal steps per abstract step. TLA+ writes [Next]_vars, \"a Next step or no change of vars\", so that such internal steps are always acceptable.",
+            "es": "Las implementaciones dan muchos pasos internos por cada paso abstracto. TLA+ escribe [Next]_vars, «un paso Next o ningún cambio de vars», para que esos pasos internos siempre sean aceptables."
+          }
+        }
+      ]
+    },
+    "fm-abstraction-practice": {
+      "minutes": 155,
+      "prerequisites": [
+        "fm-temporal-concurrency",
+        "fm-automated-reasoning"
+      ],
+      "whyItMatters": {
+        "en": "Knowing how to prove things is half of the job; the other half is choosing what to prove, at which level of detail, and with which tool. This module is about that choice. Abstraction is the common thread: an interval forgets which numbers, a predicate forgets everything except one fact, a protocol model forgets the packets' contents, and each is useful exactly because of what it forgets. You will also look honestly at industry: aircraft software, a metro line, a kernel, a compiler and cryptographic libraries where formal methods delivered, and the bugs that were still found around verified code. The capstone puts the whole course together on a protocol small enough to finish on paper.",
+        "es": "Saber demostrar es la mitad del trabajo; la otra mitad es elegir qué demostrar, con cuánto detalle y con qué herramienta. Este módulo trata de esa elección. La abstracción es el hilo común: un intervalo olvida cuáles números, un predicado olvida todo menos un hecho, un modelo de protocolo olvida el contenido de los paquetes, y cada uno es útil justamente por lo que olvida. También mirarás la industria con honestidad: software de aviones, una línea de metro, un núcleo, un compilador y bibliotecas criptográficas donde los métodos formales cumplieron, y los errores que aun así se encontraron alrededor del código verificado. El proyecto final junta todo el curso en un protocolo lo bastante pequeño para terminarlo en papel."
+      },
+      "objectives": {
+        "en": [
+          "Define α and γ for simple domains, compute best abstract transformers and explain false alarms as lost information.",
+          "Run an interval analysis with widening and narrowing and combine it with a second domain.",
+          "Recognise a spurious counterexample, extract a new predicate from it and repeat the check.",
+          "Read and write small proof terms and say what must be trusted in a machine-checked proof.",
+          "Verify a small protocol from start to finish and justify the choice of technique with costs and risks."
+        ],
+        "es": [
+          "Definir α y γ para dominios simples, calcular los mejores transformadores abstractos y explicar las falsas alarmas como información perdida.",
+          "Ejecutar un análisis de intervalos con ensanchamiento y estrechamiento y combinarlo con un segundo dominio.",
+          "Reconocer un contraejemplo espurio, extraer de él un predicado nuevo y repetir la verificación.",
+          "Leer y escribir términos de demostración pequeños y decir en qué hay que confiar en una demostración verificada por máquina.",
+          "Verificar un protocolo pequeño de principio a fin y justificar la técnica elegida con costos y riesgos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Inductive invariants, fairness and refinement from the earlier modules",
+          "Partial orders and lattices from Discrete Math",
+          "Function types from Programming Languages"
+        ],
+        "es": [
+          "Invariantes inductivos, equidad y refinamiento de los módulos anteriores",
+          "Órdenes parciales y retículos de Matemáticas discretas",
+          "Tipos de funciones de Lenguajes de programación"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "α(S) ⊑ a exactly when S ⊆ γ(a): the abstract value covers everything real, and possibly more; the extra is where false alarms come from.",
+          "Widening forces the analysis to stop, narrowing wins back some precision, and both keep the result sound.",
+          "CEGAR lets each spurious counterexample tell you which fact the abstraction is missing.",
+          "A proof of A → B is a function; checking a proof is type checking, so only a small kernel, the axioms and the statement need trust.",
+          "Verified systems still fail at their edges: assumptions, interfaces and wrong specifications deserve tests and review."
+        ],
+        "es": [
+          "α(S) ⊑ a exactamente cuando S ⊆ γ(a): el valor abstracto cubre todo lo real y quizá más; de ese exceso salen las falsas alarmas.",
+          "El ensanchamiento obliga al análisis a terminar, el estrechamiento recupera algo de precisión y ambos mantienen correcto el resultado.",
+          "CEGAR deja que cada contraejemplo espurio te diga qué hecho le falta a la abstracción.",
+          "Una demostración de A → B es una función; comprobarla es comprobar tipos, así que solo hay que confiar en un núcleo pequeño, los axiomas y el enunciado.",
+          "Los sistemas verificados aún fallan en sus bordes: las suposiciones, las interfaces y las especificaciones erróneas merecen pruebas y revisión."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting every alarm of a sound analyser as a bug: first ask whether the abstract state contains impossible values.",
+          "Using join instead of widening in a loop and waiting for an infinite chain to settle.",
+          "Leaving a `sorry` or an extra axiom in a proof and calling the theorem proved.",
+          "Proving safety of a protocol and forgetting that doing nothing is also safe."
+        ],
+        "es": [
+          "Reportar como error toda alarma de un analizador correcto: primero pregunta si el estado abstracto contiene valores imposibles.",
+          "Usar la unión en lugar del ensanchamiento en un ciclo y esperar a que se estabilice una cadena infinita.",
+          "Dejar un `sorry` o un axioma extra en una demostración y decir que el teorema está demostrado.",
+          "Demostrar la seguridad de un protocolo y olvidar que no hacer nada también es seguro."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write the addition and multiplication tables of the parity domain {⊥, even, odd, ⊤} and prove one entry sound.",
+          "Analyse with intervals: x := 100; while x > 0 do x := x − 7. Give the loop invariant after widening and after narrowing, and the exit interval; compare with the real exit value.",
+          "Proof writing: from α(S) ⊑ a ⇔ S ⊆ γ(a), prove that S ⊆ γ(α(S)) and that α is monotone.",
+          "Write proof terms for A → (B → A), (A ∧ B → C) → (A → B → C) and (A ∨ B) → (B ∨ A), using pairs and case analysis.",
+          "Choose a component you know, list its three most expensive failure modes, and write a one-page verification plan: property, abstraction, tool, cost and what stays untested."
+        ],
+        "es": [
+          "Escribe las tablas de suma y multiplicación del dominio de paridad {⊥, par, impar, ⊤} y demuestra que una entrada es correcta.",
+          "Analiza con intervalos: x := 100; while x > 0 do x := x − 7. Da el invariante del ciclo tras ensanchar y tras estrechar, y el intervalo de salida; compáralo con el valor real de salida.",
+          "Escribe una demostración: a partir de α(S) ⊑ a ⇔ S ⊆ γ(a), prueba que S ⊆ γ(α(S)) y que α es monótona.",
+          "Escribe términos de demostración para A → (B → A), (A ∧ B → C) → (A → B → C) y (A ∨ B) → (B ∨ A), usando pares y análisis por casos.",
+          "Elige un componente que conozcas, enumera sus tres fallos más caros y escribe un plan de verificación de una página: propiedad, abstracción, herramienta, costo y qué queda sin probar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An analyser proves the absence of an error with an imprecise abstraction. Is the proof less trustworthy because of the imprecision?",
+          "Why is widening safe even though it jumps to values the program never reaches?",
+          "A theorem is checked by a proof assistant. List what you still have to trust.",
+          "In the alternating bit protocol, why must the receiver acknowledge duplicates again?"
+        ],
+        "es": [
+          "Un analizador demuestra la ausencia de un error con una abstracción imprecisa. ¿Es menos confiable la demostración por esa imprecisión?",
+          "¿Por qué es seguro ensanchar aunque salte a valores que el programa nunca alcanza?",
+          "Un asistente de demostración verificó un teorema. Enumera en qué tienes que seguir confiando.",
+          "En el protocolo del bit alternante, ¿por qué debe el receptor volver a confirmar los duplicados?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Galois Connections and Abstract Domains",
+            "es": "Conexiones de Galois y dominios abstractos"
+          },
+          "definition": {
+            "en": "A Galois connection is a pair of monotone maps, abstraction α and concretisation γ, with α(S) ⊑ a exactly when S ⊆ γ(a); it says what each abstract value means and makes \"best sound approximation\" precise.",
+            "es": "Una conexión de Galois es un par de funciones monótonas, abstracción α y concretización γ, con α(S) ⊑ a exactamente cuando S ⊆ γ(a); dice qué significa cada valor abstracto y precisa la idea de «mejor aproximación correcta»."
+          }
+        },
+        {
+          "term": {
+            "en": "Interval Analysis: Widening and Narrowing",
+            "es": "Análisis de intervalos: ensanchar y estrechar"
+          },
+          "definition": {
+            "en": "Computing for each program point an interval that contains every value of a variable; widening jumps unstable bounds to infinity so that loops converge, and narrowing iterates downward from that result to recover bounds.",
+            "es": "Calcular para cada punto del programa un intervalo que contiene todos los valores de una variable; el ensanchamiento lleva a infinito los límites inestables para que los ciclos converjan, y el estrechamiento itera hacia abajo desde ese resultado para recuperar límites."
+          }
+        },
+        {
+          "term": {
+            "en": "Symbolic Paths and Counterexample-Guided Refinement",
+            "es": "Caminos simbólicos y refinamiento guiado por contraejemplos"
+          },
+          "definition": {
+            "en": "Checking a finite abstraction built from predicates; a counterexample is replayed symbolically on the real program, and if its path formula is unsatisfiable the reason supplies new predicates for the next round (CEGAR).",
+            "es": "Verificar una abstracción finita construida con predicados; un contraejemplo se reproduce simbólicamente en el programa real y, si su fórmula de camino es insatisfacible, la razón aporta predicados nuevos para la siguiente ronda (CEGAR)."
+          }
+        },
+        {
+          "term": {
+            "en": "Types as Proofs and Proof Assistants",
+            "es": "Tipos como demostraciones y asistentes de demostración"
+          },
+          "definition": {
+            "en": "Under the Curry-Howard correspondence propositions are types and proofs are programs of those types; a proof assistant helps build the term and a small kernel checks it.",
+            "es": "En la correspondencia de Curry-Howard las proposiciones son tipos y las demostraciones son programas de esos tipos; un asistente ayuda a construir el término y un núcleo pequeño lo comprueba."
+          }
+        },
+        {
+          "term": {
+            "en": "Formal Methods in Industry",
+            "es": "Métodos formales en la industria"
+          },
+          "definition": {
+            "en": "The use of specification, model checking, static analysis and proof on real products, judged by what was guaranteed, what it cost, and which assumptions stayed outside the proof.",
+            "es": "El uso de especificación, verificación de modelos, análisis estático y demostración en productos reales, juzgado por lo que se garantizó, lo que costó y qué suposiciones quedaron fuera de la demostración."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Trusted Computing Base",
+            "es": "Base de cómputo confiable"
+          },
+          "definition": {
+            "en": "Everything that must be correct for a guarantee to hold but is not itself verified: the specification, the proof checker, the compiler if it is unverified, the hardware, and the assumptions about the environment. Good verification projects list it explicitly and keep it small.",
+            "es": "Todo lo que debe ser correcto para que valga una garantía pero que no está verificado: la especificación, el verificador de demostraciones, el compilador si no está verificado, el hardware y las suposiciones sobre el entorno. Los buenos proyectos lo enumeran de forma explícita y lo mantienen pequeño."
+          }
+        },
+        {
+          "term": {
+            "en": "Spurious Counterexample",
+            "es": "Contraejemplo espurio"
+          },
+          "definition": {
+            "en": "An error trace that exists in an abstract model but cannot be executed by the real program, because the abstraction forgot a fact that rules it out. It is detected by checking whether the path formula of the trace is satisfiable.",
+            "es": "Traza de error que existe en un modelo abstracto pero que el programa real no puede ejecutar, porque la abstracción olvidó un hecho que la descarta. Se detecta comprobando si la fórmula de camino de la traza es satisfacible."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Patrick Cousot, Abstract Interpretation: an informal introduction",
+            "es": "Patrick Cousot, Abstract Interpretation: una introducción informal (en inglés)"
+          },
+          "url": "https://www.di.ens.fr/~cousot/AI/IntroAbsInt.html"
+        },
+        {
+          "label": {
+            "en": "Møller and Schwartzbach, Static Program Analysis (free textbook)",
+            "es": "Møller y Schwartzbach, Static Program Analysis (libro gratuito, en inglés)"
+          },
+          "url": "https://cs.au.dk/~amoeller/spa/"
+        },
+        {
+          "label": {
+            "en": "Theorem Proving in Lean 4: propositions, proofs and induction",
+            "es": "Theorem Proving in Lean 4: proposiciones, demostraciones e inducción (en inglés)"
+          },
+          "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+        },
+        {
+          "label": {
+            "en": "The seL4 whitepaper: what is verified and under which assumptions",
+            "es": "El documento técnico de seL4: qué está verificado y con qué suposiciones (en inglés)"
+          },
+          "url": "https://sel4.systems/About/seL4-whitepaper.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the interval domain, α({1, 4, 9}) = [1, 9]. How many elements of γ([1, 9]) are not in the original set?",
+            "es": "En el dominio de intervalos, α({1, 4, 9}) = [1, 9]. ¿Cuántos elementos de γ([1, 9]) no están en el conjunto original?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "3",
+              "6",
+              "9"
+            ],
+            "es": [
+              "0",
+              "3",
+              "6",
+              "9"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "γ([1, 9]) has 9 integers, 3 of them real. The other 6 are the price of the abstraction: if one of them would cause an error, the analyser raises a false alarm.",
+            "es": "γ([1, 9]) tiene 9 enteros, 3 de ellos reales. Los otros 6 son el precio de la abstracción: si alguno causara un error, el analizador daría una falsa alarma."
+          }
+        },
+        {
+          "question": {
+            "en": "An abstract operation returns a smaller interval than the set of real results. What is this?",
+            "es": "Una operación abstracta devuelve un intervalo menor que el conjunto de resultados reales. ¿Qué es esto?"
+          },
+          "options": {
+            "en": [
+              "Unsound: real behaviours are missed",
+              "More precise, which is always good",
+              "A false alarm",
+              "The effect of narrowing"
+            ],
+            "es": [
+              "Incorrecto: se pierden comportamientos reales",
+              "Más preciso, lo que siempre es bueno",
+              "Una falsa alarma",
+              "El efecto del estrechamiento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Soundness requires covering every real result. Losing precision costs false alarms; losing soundness costs missed bugs. Narrowing never goes below the least fixpoint, so it stays sound.",
+            "es": "La corrección exige cubrir todo resultado real. Perder precisión cuesta falsas alarmas; perder corrección cuesta errores no detectados. El estrechamiento nunca baja del menor punto fijo, así que sigue siendo correcto."
+          }
+        },
+        {
+          "question": {
+            "en": "At a loop head the interval goes from [0, 4] to [0, 7]. What does the standard widening return?",
+            "es": "Al inicio de un ciclo el intervalo pasa de [0, 4] a [0, 7]. ¿Qué devuelve el ensanchamiento estándar?"
+          },
+          "options": {
+            "en": [
+              "[0, 7]",
+              "(−∞, +∞)",
+              "[0, 14]",
+              "[0, +∞)"
+            ],
+            "es": [
+              "[0, 7]",
+              "(−∞, +∞)",
+              "[0, 14]",
+              "[0, +∞)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The lower bound was stable and is kept; the upper bound grew and jumps to +∞. Each bound can jump only once, so the iteration must stop.",
+            "es": "El límite inferior estaba estable y se conserva; el superior creció y salta a +∞. Cada límite puede saltar una sola vez, así que la iteración debe terminar."
+          }
+        },
+        {
+          "question": {
+            "en": "A counterexample from predicate abstraction has the path formula old = new ∧ new ≠ old. What should the tool do?",
+            "es": "Un contraejemplo de la abstracción por predicados tiene la fórmula de camino old = new ∧ new ≠ old. ¿Qué debe hacer la herramienta?"
+          },
+          "options": {
+            "en": [
+              "Report the bug with that trace",
+              "Add a predicate such as new = old",
+              "Declare the program correct",
+              "Unroll the loop once more"
+            ],
+            "es": [
+              "Reportar el error con esa traza",
+              "Agregar un predicado como new = old",
+              "Declarar correcto el programa",
+              "Desenrollar el ciclo una vez más"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The formula is unsatisfiable, so no real run follows the path: the counterexample is spurious. The facts used in the contradiction are what the abstraction was missing.",
+            "es": "La fórmula es insatisfacible, así que ninguna ejecución real sigue ese camino: el contraejemplo es espurio. Los hechos usados en la contradicción son lo que le faltaba a la abstracción."
+          }
+        },
+        {
+          "question": {
+            "en": "Which term is a proof of (A → B) → (¬B → ¬A), where ¬X means X → ⊥?",
+            "es": "¿Qué término es una demostración de (A → B) → (¬B → ¬A), donde ¬X significa X → ⊥?"
+          },
+          "options": {
+            "en": [
+              "λf. λg. λa. g (f a)",
+              "λf. λg. λa. f (g a)",
+              "λf. λg. g f",
+              "λf. λa. f a"
+            ],
+            "es": [
+              "λf. λg. λa. g (f a)",
+              "λf. λg. λa. f (g a)",
+              "λf. λg. g f",
+              "λf. λa. f a"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Given f : A → B, g : B → ⊥ and a : A, the term f a has type B and g (f a) has type ⊥. The second option does not type check because g expects a B, not an A.",
+            "es": "Dados f : A → B, g : B → ⊥ y a : A, el término f a tiene tipo B y g (f a) tiene tipo ⊥. La segunda opción no pasa la comprobación de tipos porque g espera un B, no un A."
+          }
+        },
+        {
+          "question": {
+            "en": "A bug is found in the automation (the tactics) of a proof assistant whose small kernel is correct. What happens to theorems already accepted?",
+            "es": "Se encuentra un error en la automatización (las tácticas) de un asistente de demostración cuyo núcleo pequeño es correcto. ¿Qué pasa con los teoremas ya aceptados?"
+          },
+          "options": {
+            "en": [
+              "They must all be proved again",
+              "Only those without induction remain valid",
+              "They stay valid: the kernel checked them",
+              "They become axioms"
+            ],
+            "es": [
+              "Hay que demostrarlos todos de nuevo",
+              "Solo siguen siendo válidos los que no usan inducción",
+              "Siguen siendo válidos: el núcleo los comprobó",
+              "Se vuelven axiomas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is the point of the small-kernel design. A wrong tactic can fail or produce a bad term, but a bad term is rejected, so clever automation does not have to be trusted.",
+            "es": "Ese es el sentido del diseño con núcleo pequeño. Una táctica equivocada puede fallar o producir un término malo, pero un término malo se rechaza, así que no hace falta confiar en la automatización ingeniosa."
+          }
+        },
+        {
+          "question": {
+            "en": "A 2017 study by Fonseca and colleagues examined three formally verified distributed systems and found 16 bugs. Where were they?",
+            "es": "Un estudio de 2017 de Fonseca y colegas examinó tres sistemas distribuidos verificados formalmente y encontró 16 errores. ¿Dónde estaban?"
+          },
+          "options": {
+            "en": [
+              "Inside the proofs, which the checker had accepted by mistake",
+              "Around the proofs: in specifications, tools and assumptions about unverified parts, not in the verified protocols",
+              "In the consensus protocols themselves",
+              "Only in the hardware"
+            ],
+            "es": [
+              "Dentro de las demostraciones, que el verificador había aceptado por error",
+              "Alrededor de las demostraciones: en especificaciones, herramientas y suposiciones sobre partes no verificadas, no en los protocolos verificados",
+              "En los propios protocolos de consenso",
+              "Solo en el hardware"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The authors found no protocol-level bugs in the verified parts, which is remarkable compared with ordinary systems. The lesson is to test the boundary: what the proof assumes about files, networks and tools.",
+            "es": "Los autores no hallaron errores de protocolo en las partes verificadas, algo notable frente a los sistemas comunes. La lección es probar la frontera: lo que la demostración supone sobre archivos, redes y herramientas."
+          }
+        },
+        {
+          "question": {
+            "en": "A team must choose for a new replication protocol with no code yet, two engineers and three weeks. Which plan fits best?",
+            "es": "Un equipo debe elegir para un protocolo de replicación nuevo, aún sin código, con dos ingenieros y tres semanas. ¿Qué plan encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "Prove the final code in Isabelle",
+              "Run a static analyser for null pointers",
+              "Wait for the code and write unit tests",
+              "Write a small TLA+ model and check it with TLC"
+            ],
+            "es": [
+              "Demostrar el código final en Isabelle",
+              "Ejecutar un analizador estático de punteros nulos",
+              "Esperar el código y escribir pruebas unitarias",
+              "Escribir un modelo TLA+ pequeño y verificarlo con TLC"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Design errors in protocols are cheapest to fix before code exists, and a model of a few pages finds them in days. Full code proof takes far more time, and null-pointer analysis does not look at ordering problems.",
+            "es": "Los errores de diseño en protocolos son más baratos de corregir antes de que exista el código, y un modelo de pocas páginas los encuentra en días. La demostración completa del código lleva mucho más tiempo, y el análisis de punteros nulos no mira problemas de orden."
           }
         }
       ]

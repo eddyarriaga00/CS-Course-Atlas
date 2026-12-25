@@ -18224,6 +18224,154 @@
     }
    }
   },
+  "fm-program-proofs": {
+   "topics": {
+    "Verification Conditions and Procedure Calls": {
+     "id": "XKukRpMhKIE",
+     "type": "video",
+     "title": "First Dafny Program and Cases where Verification Fails",
+     "channel": "Jan Oliver Ringert"
+    },
+    "Finding Invariants Systematically": {
+     "id": "AUs9mvIHoLg",
+     "type": "video",
+     "title": "Loop Invariant Tips",
+     "channel": "CSC236"
+    },
+    "Quantified Invariants over Arrays": {
+     "id": "GCLdAseiKmk",
+     "type": "video",
+     "title": "[Dafny'24] Colouring Flags with Dafny & Idris",
+     "channel": "ACM SIGPLAN"
+    },
+    "Well-Founded Termination": {
+     "id": "i7sm9dzFtEI",
+     "type": "video",
+     "title": "The Most Difficult Program to Compute? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Separation Logic": {
+     "id": "ARqOLtMODnE",
+     "type": "video",
+     "title": "SPLV 2024 - Introduction to Separation Logic 1 (Jean-Marie Madiot)",
+     "channel": "SPLI: The Scottish Programming Languages Institute"
+    }
+   }
+  },
+  "fm-automated-reasoning": {
+   "topics": {
+    "CDCL in Depth: Implication Points and Backjumping": {
+     "id": "aEV-WnW1D38",
+     "type": "video",
+     "title": "Lecture 05-4 First unique implication points",
+     "channel": "Automated Reasoning"
+    },
+    "Resolution and Unification": {
+     "id": "P8ocbTJgeGo",
+     "type": "video",
+     "title": "Lecture 18-3 Robinson algorithm for most general unifier",
+     "channel": "Automated Reasoning"
+    },
+    "Theory Combination and Congruence Closure": {
+     "id": "ob9PehwoLjQ",
+     "type": "video",
+     "title": "Lecture 21-1 Theory combination",
+     "channel": "Automated Reasoning"
+    },
+    "Binary Decision Diagrams": {
+     "id": "jLrAeSXoTaE",
+     "type": "video",
+     "title": "Lecture 07-2 Reduced ordered binary decision diagram (ROBDD)",
+     "channel": "Automated Reasoning"
+    },
+    "k-Induction and Interpolation": {
+     "id": "E4r4qHnCfWM",
+     "type": "video",
+     "title": "k induction completeness",
+     "channel": "Bala Paranj"
+    }
+   }
+  },
+  "fm-temporal-concurrency": {
+   "series": {
+    "id": "iS9voO5CGBg",
+    "type": "video",
+    "title": "Lamport TLA+ Course Lecture 10: Implementation with Refinement Part 2: Refinement Mappings (HD)",
+    "channel": "TLA+ Video Course"
+   },
+   "topics": {
+    "LTL versus CTL in Depth": {
+     "id": "41vpxiPKmwQ",
+     "type": "video",
+     "title": "VLSI Design [Module 05 - Lecture 19] Verification: LTL/CTL based Verification",
+     "channel": "Optimization Techniques for Digital VLSI Design"
+    },
+    "Büchi Automata and LTL Checking": {
+     "id": "RMENn0Hka0Y",
+     "type": "video",
+     "title": "Lec 33: Büchi Automata",
+     "channel": "NPTEL IIT Guwahati"
+    },
+    "Fairness and Liveness Proofs": {
+     "id": "hH56r7tyCNg",
+     "type": "video",
+     "title": "Lecture 7   Fairness",
+     "channel": "song song"
+    },
+    "Partial-Order and Symmetry Reduction": {
+     "id": "nUhG-AJan7U",
+     "type": "video",
+     "title": "[PLDI24] SPORE: Combining Symmetry and Partial Order Reduction",
+     "channel": "ACM SIGPLAN"
+    },
+    "Rely-Guarantee and Linearizability Proofs": {
+     "id": "dar-mVn5N8U",
+     "type": "video",
+     "title": "Colin Gordon - Verifying invariants of lock-free data structures with rely-guarantee and...",
+     "channel": "ECOOPLDI 2017"
+    }
+   }
+  },
+  "fm-abstraction-practice": {
+   "series": {
+    "id": "YA3fAzqhwJU",
+    "type": "video",
+    "title": "Lamport TLA+ Course Lecture 9: The Alternating Bit Protocol Part 1: The High Level Spec (HD)",
+    "channel": "TLA+ Video Course"
+   },
+   "topics": {
+    "Galois Connections and Abstract Domains": {
+     "id": "IBlfJerAcRw",
+     "type": "video",
+     "title": "Abstract Interpretation With Professor Patrick Cousot | Lecture Series on AI #11 | J.P. Morgan",
+     "channel": "jpmorgan"
+    },
+    "Interval Analysis: Widening and Narrowing": {
+     "id": "IT8mUQlbb54",
+     "type": "video",
+     "title": "DECA I - Week 5 - b) Narrowing and some more Widening",
+     "channel": "Secure Software Engineering"
+    },
+    "Symbolic Paths and Counterexample-Guided Refinement": {
+     "id": "ypV00zzbh90",
+     "type": "video",
+     "title": "Model Checking of Predicate Abstracted Programs without BDDs [1/2]",
+     "channel": "Microsoft Research"
+    },
+    "Types as Proofs and Proof Assistants": {
+     "id": "SknxggwRPzU",
+     "type": "video",
+     "title": "Propositions as Types - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Formal Methods in Industry": {
+     "id": "QL5oGMxpmJI",
+     "type": "video",
+     "title": "[CPP'22] The seL4 verification: the art and craft of proof and the reality of commercial s",
+     "channel": "ACM SIGPLAN"
+    }
+   }
+  },
   "qc-qubits": {
    "topics": {
     "Bits, Qubits and Complex Amplitudes": {
