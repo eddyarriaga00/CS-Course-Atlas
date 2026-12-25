@@ -2894,6 +2894,28 @@ window.COURSE_CURRICULUM = {
           "qc-algorithms",
           "qc-reality"
         ]
+      },
+      {
+        "id": "qc-information-algorithms",
+        "title": {
+          "en": "Quantum Information and Algorithms in Depth",
+          "es": "Información cuántica y algoritmos a fondo"
+        },
+        "modules": [
+          "qc-mixed-states",
+          "qc-algorithms-depth"
+        ]
+      },
+      {
+        "id": "qc-reliable-practice",
+        "title": {
+          "en": "Reliable Machines and Practice",
+          "es": "Máquinas confiables y práctica"
+        },
+        "modules": [
+          "qc-fault-tolerance",
+          "qc-near-term"
+        ]
       }
     ],
     "robotics": [
@@ -201270,12 +201292,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the bits example, find a unitary whose cube is X (hint: diagonalise X; its eigenvalues are 1 and -1) and check it with matmul.",
           "Core: extend the measurement example to estimate P(1) for RY(theta)|0> at theta = 30, 60, 90 and 120 degrees with 500 shots each, and print the confidence interval p +- 2 SE next to the exact value.",
           "Core: write a function that returns the Bloch vector after applying any 2x2 unitary, and verify numerically that the length stays 1 and that RZ(phi) changes only the longitude.",
+          "Core: write a function that takes the Bloch angles of a state and returns the angles of RY and RZ that prepare it from |0>. Test it on |+i> and on theta = 70, phi = 200 degrees, comparing states up to a global phase.",
           "Stretch: implement the ZYZ decomposition: given a unitary U, find alpha, beta, gamma, delta with U = e^(i alpha) RZ(beta) RY(gamma) RZ(delta), and test it on H, S and T."
         ],
         "es": [
           "Calentamiento: en el ejemplo de los bits, encuentra una matriz unitaria cuyo cubo sea X (pista: diagonaliza X; sus valores propios son 1 y -1) y compruébalo con matmul.",
           "Núcleo: extiende el ejemplo de medición para estimar P(1) de RY(theta)|0> con theta = 30, 60, 90 y 120 grados con 500 disparos cada uno, e imprime el intervalo p +- 2 EE junto al valor exacto.",
           "Núcleo: escribe una función que devuelva el vector de Bloch tras aplicar cualquier unitaria de 2x2, y verifica numéricamente que la longitud sigue siendo 1 y que RZ(phi) solo cambia la longitud geográfica.",
+          "Núcleo: escribe una función que reciba los ángulos de Bloch de un estado y devuelva los ángulos de RY y RZ que lo preparan desde |0>. Pruébala con |+i> y con theta = 70, phi = 200 grados, comparando los estados salvo una fase global.",
           "Reto: implementa la descomposición ZYZ: dada una unitaria U, encuentra alpha, beta, gamma, delta con U = e^(i alpha) RZ(beta) RY(gamma) RZ(delta), y pruébala con H, S y T."
         ]
       },
@@ -201580,6 +201604,81 @@ window.COURSE_CURRICULUM = {
             "en": "Dirac Notation and State Vectors: A ket |psi> is a column vector of amplitudes, the bra <psi| its conjugate transpose, and <phi|psi> = sum of conj(phi_i) psi_i the inner product. States are normalised (<psi|psi> = 1); multiplying by a global phase e^(i g) changes nothing observable, while relative phases do. The other choices describe Bits, Qubits and Complex Amplitudes, Measurement and the Born Rule, The Bloch Sphere.",
             "es": "Notación de Dirac y vectores de estado: Un ket |psi> es un vector columna de amplitudes, el bra <psi| es su transpuesto conjugado y <phi|psi> = suma de conj(phi_i) psi_i es el producto interno. Los estados están normalizados (<psi|psi> = 1); multiplicar por una fase global e^(i g) no cambia nada observable, mientras que las fases relativas sí. Las otras opciones describen Bits, qubits y amplitudes complejas, La medición y la regla de Born, La esfera de Bloch."
           }
+        },
+        {
+          "question": {
+            "en": "You apply H, then T, then H to |0> and measure. What is P(0)? (T multiplies |1> by e^(i pi/4))",
+            "es": "Aplicas H, luego T y luego H a |0> y mides. ¿Cuánto vale P(0)? (T multiplica |1> por e^(i pi/4))"
+          },
+          "options": {
+            "en": [
+              "0.5, because T only changes a phase",
+              "cos^2(pi/8), about 0.854",
+              "1, because H undoes H",
+              "cos^2(pi/4) = 0.5"
+            ],
+            "es": [
+              "0.5, porque T solo cambia una fase",
+              "cos^2(pi/8), cerca de 0.854",
+              "1, porque H deshace a H",
+              "cos^2(pi/4) = 0.5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The amplitude of |0> is (1 + e^(i pi/4))/2, with squared size (1 + cos(pi/4))/2 = 0.854. The second H turns the relative phase into a probability.",
+            "es": "La amplitud de |0> es (1 + e^(i pi/4))/2, con cuadrado (1 + cos(pi/4))/2 = 0.854. La segunda H convierte la fase relativa en una probabilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "You measure a qubit in state |+> in the Z basis, get 0, and then measure the same qubit in the X basis. What do you expect?",
+            "es": "Mides un qubit en el estado |+> en la base Z, obtienes 0 y luego mides el mismo qubit en la base X. ¿Qué esperas?"
+          },
+          "options": {
+            "en": [
+              "0 with certainty",
+              "+ with certainty, because it started in |+>",
+              "+ or -, each with probability 1/2",
+              "- with certainty, because the state was flipped"
+            ],
+            "es": [
+              "0 con certeza",
+              "+ con certeza, porque empezó en |+>",
+              "+ o -, cada uno con probabilidad 1/2",
+              "- con certeza, porque el estado se invirtió"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The first measurement left the qubit in |0>. All memory of |+> is gone, and |0> gives a 50/50 result in the X basis.",
+            "es": "La primera medición dejó el qubit en |0>. No queda memoria de |+>, y |0> da un resultado 50/50 en la base X."
+          }
+        },
+        {
+          "question": {
+            "en": "A simulator returns the state (-0.6, -0.8j) and your hand calculation gives (0.6, 0.8j). Who is right?",
+            "es": "Un simulador devuelve el estado (-0.6, -0.8j) y tu cálculo a mano da (0.6, 0.8j). ¿Quién tiene razón?"
+          },
+          "options": {
+            "en": [
+              "Both: the states differ only by the global phase -1",
+              "You: amplitudes of |0> must be positive",
+              "The simulator: the minus sign changes P(0)",
+              "Neither, because the squares do not add up to 1"
+            ],
+            "es": [
+              "Ambos: los estados difieren solo en la fase global -1",
+              "Tú: las amplitudes de |0> deben ser positivas",
+              "El simulador: el signo menos cambia P(0)",
+              "Ninguno, porque los cuadrados no suman 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every measurement gives the same probabilities. Compare states with |<a|b>| = 1, not entry by entry.",
+            "es": "Toda medición da las mismas probabilidades. Compara estados con |<a|b>| = 1, no entrada por entrada."
+          }
         }
       ]
     },
@@ -201655,12 +201754,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the tensor example, write a function that converts a state from our ordering to Qiskit's by reversing every index's bits, and check it on |0>|+>|1>.",
           "Core: extend the gates example with a Toffoli (CCX) gate built from H, T, T^dagger and CNOTs, and verify its 8x8 matrix column by column.",
           "Core: in the Bell example, compute the CHSH value for Psi- and for a partially entangled state cos(t)|00> + sin(t)|11>, and plot S against t in a text table.",
+          "Core: write `controlled(U)` that builds the 4x4 matrix of a controlled one-qubit gate, and show that controlled-RZ(pi/2) and controlled-S are different gates even though RZ(pi/2) and S differ only by a global phase.",
           "Stretch: implement entanglement swapping: two Bell pairs (A,B) and (C,D), a Bell measurement on B and C, and show that A and D end up entangled after the corrections."
         ],
         "es": [
           "Calentamiento: en el ejemplo de tensores, escribe una función que convierta un estado de nuestro orden al de Qiskit invirtiendo los bits de cada índice, y pruébala con |0>|+>|1>.",
           "Núcleo: extiende el ejemplo de compuertas con una Toffoli (CCX) construida con H, T, T^dagger y CNOT, y verifica su matriz de 8x8 columna por columna.",
           "Núcleo: en el ejemplo de Bell, calcula el valor CHSH para Psi- y para un estado parcialmente entrelazado cos(t)|00> + sin(t)|11>, y grafica S contra t en una tabla de texto.",
+          "Núcleo: escribe `controlled(U)` que construya la matriz 4x4 de una compuerta de un qubit controlada y muestra que RZ(pi/2) controlada y S controlada son compuertas distintas aunque RZ(pi/2) y S difieran solo en una fase global.",
           "Reto: implementa el intercambio de entrelazamiento: dos pares de Bell (A,B) y (C,D), una medición de Bell sobre B y C, y muestra que A y D terminan entrelazados después de las correcciones."
         ]
       },
@@ -201965,6 +202066,81 @@ window.COURSE_CURRICULUM = {
             "en": "Two-Qubit Gates and Circuits: Controlled gates act on a target only when the control is |1>: CNOT (controlled X), CZ (controlled Z, symmetric) and SWAP (three CNOTs). A circuit is a sequence of gates on wires read left to right; its unitary is the product of the gate matrices in reverse order. The other choices describe Tensor Products and Multi-Qubit States, Entanglement and Bell States, Teleportation and Superdense Coding.",
             "es": "Compuertas de dos qubits y circuitos: Las compuertas controladas actúan sobre un objetivo solo cuando el control es |1>: CNOT (X controlada), CZ (Z controlada, simétrica) y SWAP (tres CNOT). Un circuito es una secuencia de compuertas sobre cables que se lee de izquierda a derecha; su unitaria es el producto de las matrices de las compuertas en orden inverso. Las otras opciones describen Productos tensoriales y estados de varios qubits, Entrelazamiento y estados de Bell, Teleportación y codificación superdensa."
           }
+        },
+        {
+          "question": {
+            "en": "The control of a CNOT is in |+> and the target is in |->. What comes out?",
+            "es": "El control de un CNOT está en |+> y el objetivo en |->. ¿Qué sale?"
+          },
+          "options": {
+            "en": [
+              "|+>|->: nothing changes",
+              "|->|->: the control changes and the target does not",
+              "A Bell state",
+              "|+>|+>: the target is flipped"
+            ],
+            "es": [
+              "|+>|->: nada cambia",
+              "|->|->: cambia el control y el objetivo no",
+              "Un estado de Bell",
+              "|+>|+>: el objetivo se invierte"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "X|-> = -|->, so the branch where the control is 1 gets a minus sign: (|0> - |1>)/sqrt2 on the control. This is phase kickback, and it shows that 'control' and 'target' depend on the basis.",
+            "es": "X|-> = -|->, así que la rama donde el control es 1 recibe un signo menos: (|0> - |1>)/sqrt2 en el control. Es el retroceso de fase, y muestra que «control» y «objetivo» dependen de la base."
+          }
+        },
+        {
+          "question": {
+            "en": "You simulate 30 qubits with a state vector of 16-byte complex numbers. You add 3 qubits. How much memory do you need?",
+            "es": "Simulas 30 qubits con un vector de estado de números complejos de 16 bytes. Agregas 3 qubits. ¿Cuánta memoria necesitas?"
+          },
+          "options": {
+            "en": [
+              "3 times as much: 48 GB",
+              "10% more",
+              "8 times as much: from 16 GB to 128 GB",
+              "The same, if the state is a product"
+            ],
+            "es": [
+              "3 veces más: 48 GB",
+              "10% más",
+              "8 veces más: de 16 GB a 128 GB",
+              "La misma, si el estado es un producto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Every qubit doubles the number of amplitudes, whatever their values. Only special methods, such as tensor networks, save memory for weakly entangled states.",
+            "es": "Cada qubit duplica el número de amplitudes, sin importar sus valores. Solo métodos especiales, como las redes de tensores, ahorran memoria con estados poco entrelazados."
+          }
+        },
+        {
+          "question": {
+            "en": "Alice wants to send 1000 classical bits and already shares Bell pairs with Bob. How many qubits must she send?",
+            "es": "Alicia quiere enviar 1000 bits clásicos y ya comparte pares de Bell con Bob. ¿Cuántos qubits debe enviar?"
+          },
+          "options": {
+            "en": [
+              "500, using superdense coding",
+              "0, because entanglement carries the message",
+              "1000, one per bit",
+              "10, because 2^10 is about 1000"
+            ],
+            "es": [
+              "500, con codificación superdensa",
+              "0, porque el entrelazamiento lleva el mensaje",
+              "1000, uno por bit",
+              "10, porque 2^10 es cerca de 1000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each qubit sent, together with half of a shared pair, carries 2 bits. Without sending anything, no information arrives.",
+            "es": "Cada qubit enviado, junto con la mitad de un par compartido, lleva 2 bits. Si no se envía nada, no llega información."
+          }
         }
       ]
     },
@@ -202041,12 +202217,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the kickback example, replace the AND oracle with OR and XOR, predict the sign pattern of the input register first, then check it.",
           "Core: extend the Grover example to an unknown number of solutions: try k = 1, 2, 4, 8, ... rounds with a random k below each bound (the BBHT strategy) and count oracle calls until success.",
           "Core: run the QFT example on a period-5 input with 5 qubits and predict the peak positions from 32/5 before printing them.",
+          "Core: build a reversible adder for two 2-bit numbers from CNOT and Toffoli gates, check all 16 inputs, and count how many Toffoli gates a Grover oracle that uses it twice (compute and uncompute) would need.",
           "Stretch: in the Shor example, factor N = 33 and N = 39 for every valid a, and tabulate how often a single measurement, two measurements and a new a are needed."
         ],
         "es": [
           "Calentamiento: en el ejemplo de retroceso de fase, cambia el oráculo AND por OR y XOR, predice primero el patrón de signos del registro de entrada y luego compruébalo.",
           "Núcleo: extiende el ejemplo de Grover a un número desconocido de soluciones: prueba k = 1, 2, 4, 8, ... rondas con un k aleatorio debajo de cada cota (la estrategia BBHT) y cuenta las llamadas al oráculo hasta tener éxito.",
           "Núcleo: ejecuta el ejemplo de la QFT con una entrada de periodo 5 en 5 qubits y predice las posiciones de los picos a partir de 32/5 antes de imprimirlas.",
+          "Núcleo: construye un sumador reversible para dos números de 2 bits con compuertas CNOT y Toffoli, comprueba las 16 entradas y cuenta cuántas Toffoli necesitaría un oráculo de Grover que lo use dos veces (calcular y descalcular).",
           "Reto: en el ejemplo de Shor, factoriza N = 33 y N = 39 para cada a válido, y tabula con qué frecuencia basta una medición, hacen falta dos o hace falta un nuevo a."
         ]
       },
@@ -202361,6 +202539,81 @@ window.COURSE_CURRICULUM = {
             "en": "Deutsch–Jozsa and Bernstein–Vazirani: Query algorithms of the form H^n, one phase-oracle call, H^n, measure. Deutsch-Jozsa decides whether f is constant or balanced (all zeros means constant); Bernstein-Vazirani recovers s from f(x) = s.x mod 2 in one query. Both rely on the amplitude (1/2^n) sum_x (-1)^(f(x) + x.y). The other choices describe The Circuit Model and Phase Kickback, Grover's Search and Amplitude Amplification, The Quantum Fourier Transform.",
             "es": "Deutsch–Jozsa y Bernstein–Vazirani: Algoritmos de consultas de la forma H^n, una llamada al oráculo de fase, H^n, medir. Deutsch-Jozsa decide si f es constante o balanceada (todo ceros significa constante); Bernstein-Vazirani recupera s de f(x) = s.x mod 2 con una consulta. Ambos se basan en la amplitud (1/2^n) suma_x (-1)^(f(x) + x.y). Las otras opciones describen El modelo de circuitos y el retroceso de fase, La búsqueda de Grover y la amplificación de amplitud, La transformada cuántica de Fourier."
           }
+        },
+        {
+          "question": {
+            "en": "You forget to uncompute a scratch qubit in a Grover oracle. What goes wrong?",
+            "es": "Olvidas descalcular un qubit auxiliar en un oráculo de Grover. ¿Qué sale mal?"
+          },
+          "options": {
+            "en": [
+              "Nothing, scratch qubits are never measured",
+              "The scratch qubit stays entangled with the search register, and the interference of the diffuser fails",
+              "The oracle becomes irreversible",
+              "Only the last round gives a wrong result"
+            ],
+            "es": [
+              "Nada, los qubits auxiliares nunca se miden",
+              "El qubit auxiliar queda entrelazado con el registro de búsqueda y falla la interferencia del difusor",
+              "El oráculo se vuelve irreversible",
+              "Solo la última ronda da un resultado incorrecto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Paths with different scratch values cannot cancel or add. Run the computation backwards after using its result.",
+            "es": "Los caminos con valores auxiliares distintos no se pueden cancelar ni sumar. Ejecuta el cálculo al revés después de usar su resultado."
+          }
+        },
+        {
+          "question": {
+            "en": "Grover's search on N = 1,000,000 items finds the answer in about 785 oracle calls. How many calls for N = 4,000,000?",
+            "es": "La búsqueda de Grover en N = 1,000,000 de elementos encuentra la respuesta en unas 785 llamadas al oráculo. ¿Cuántas para N = 4,000,000?"
+          },
+          "options": {
+            "en": [
+              "About 787",
+              "About 3,140",
+              "About 1,570",
+              "About 12,560"
+            ],
+            "es": [
+              "Unas 787",
+              "Unas 3,140",
+              "Unas 1,570",
+              "Unas 12,560"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Calls grow like sqrt(N), so four times the items cost twice the calls. A classical search would need four times as many.",
+            "es": "Las llamadas crecen como sqrt(N), así que cuatro veces más elementos cuestan el doble de llamadas. Una búsqueda clásica necesitaría cuatro veces más."
+          }
+        },
+        {
+          "question": {
+            "en": "A friend plans to speed up audio analysis by replacing the FFT with a QFT. What is the main obstacle?",
+            "es": "Alguien planea acelerar el análisis de audio cambiando la FFT por una QFT. ¿Cuál es el obstáculo principal?"
+          },
+          "options": {
+            "en": [
+              "The spectrum ends up in amplitudes, and a measurement returns one sampled frequency, not the whole spectrum",
+              "The QFT works only on integers",
+              "The QFT needs more gates than an FFT needs operations",
+              "The QFT cannot be inverted"
+            ],
+            "es": [
+              "El espectro queda en las amplitudes, y una medición devuelve una frecuencia muestreada, no el espectro completo",
+              "La QFT solo funciona con enteros",
+              "La QFT necesita más compuertas que operaciones una FFT",
+              "La QFT no se puede invertir"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Loading the samples into amplitudes is expensive as well. The QFT helps when the answer is one hidden period, as in Shor's algorithm.",
+            "es": "Cargar las muestras en amplitudes también es caro. La QFT ayuda cuando la respuesta es un período oculto, como en el algoritmo de Shor."
+          }
         }
       ]
     },
@@ -202436,12 +202689,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the noise example, apply the depolarising channel to |0>, |+> and |+i> and confirm that it shrinks every Bloch vector by the same factor, unlike the bit-flip channel.",
           "Core: build the 3-qubit phase-flip code by conjugating the bit-flip code with Hadamards, and show that it corrects a single Z error but not a single X error.",
           "Core: add readout error (each measured bit flips with probability q) to the GHZ simulation and implement simple readout mitigation by inverting the 2x2 confusion matrix per qubit.",
+          "Core: use the formula p_L = 3p^2 - 2p^3 to compare one 3-qubit block with a 9-qubit block made of three 3-qubit blocks (feed the logical rate back into the formula). For which p is the bigger code better, and what does this have to do with a threshold?",
           "Stretch: extend the VQE example to a 3-qubit transverse-field Ising chain, compare the optimised energy with the exact ground energy, and repeat with 200 shots per energy estimate to see the optimiser struggle."
         ],
         "es": [
           "Calentamiento: en el ejemplo de ruido, aplica el canal despolarizante a |0>, |+> y |+i> y confirma que encoge todos los vectores de Bloch por el mismo factor, a diferencia del canal de inversión de bit.",
           "Núcleo: construye el código de inversión de fase de 3 qubits conjugando el código de inversión de bit con Hadamards, y muestra que corrige un error Z simple pero no un error X simple.",
           "Núcleo: agrega error de lectura (cada bit medido se invierte con probabilidad q) a la simulación de GHZ e implementa una mitigación sencilla invirtiendo la matriz de confusión de 2x2 de cada qubit.",
+          "Núcleo: usa la fórmula p_L = 3p^2 - 2p^3 para comparar un bloque de 3 qubits con uno de 9 hecho de tres bloques de 3 (vuelve a meter la tasa lógica en la fórmula). ¿Para qué p es mejor el código grande y qué tiene que ver esto con un umbral?",
           "Reto: extiende el ejemplo de VQE a una cadena de Ising de campo transversal de 3 qubits, compara la energía optimizada con la energía exacta del estado base y repite con 200 disparos por estimación de energía para ver al optimizador batallar."
         ]
       },
@@ -202752,6 +203007,1772 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Quantum Error Correction: Logical qubits are spread over many physical qubits so that errors can be detected by measuring stabilisers (parities) through ancillas, without learning the encoded state, and then undone. Below a threshold error rate, larger codes such as the surface code (distance d, about 2d^2 physical qubits) suppress logical errors exponentially in d. The other choices describe Noise, Decoherence and Fidelity, Real Hardware and the NISQ Era, Variational Algorithms: VQE and QAOA.",
             "es": "Corrección de errores cuántica: Los qubits lógicos se reparten entre muchos qubits físicos para que los errores se puedan detectar midiendo estabilizadores (paridades) mediante ancillas, sin conocer el estado codificado, y luego deshacer. Por debajo de una tasa de error umbral, códigos más grandes como el código de superficie (distancia d, unos 2d^2 qubits físicos) suprimen los errores lógicos de forma exponencial en d. Las otras opciones describen Ruido, decoherencia y fidelidad, Hardware real y la era NISQ, Algoritmos variacionales: VQE y QAOA."
+          }
+        },
+        {
+          "question": {
+            "en": "A qubit has T1 = 100 us. It starts in |1> and idles for 100 us. What is the probability of still finding it in |1>?",
+            "es": "Un qubit tiene T1 = 100 us. Empieza en |1> y queda en reposo 100 us. ¿Cuál es la probabilidad de encontrarlo todavía en |1>?"
+          },
+          "options": {
+            "en": [
+              "0.5",
+              "e^(-1), about 0.37",
+              "0",
+              "1, because T1 only affects phases"
+            ],
+            "es": [
+              "0.5",
+              "e^(-1), cerca de 0.37",
+              "0",
+              "1, porque T1 solo afecta las fases"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "T1 is the time constant of energy loss, not a half-life. Phase loss is described by T2, which can be at most 2 T1.",
+            "es": "T1 es la constante de tiempo de la pérdida de energía, no una vida media. La pérdida de fase la describe T2, que como máximo vale 2 T1."
+          }
+        },
+        {
+          "question": {
+            "en": "A company announces a processor with twice as many qubits and the same two-qubit error rate. Which circuits benefit?",
+            "es": "Una empresa anuncia un procesador con el doble de qubits y la misma tasa de error de dos qubits. ¿Qué circuitos se benefician?"
+          },
+          "options": {
+            "en": [
+              "Only circuits with a single qubit",
+              "All circuits run twice as deep",
+              "Wide and shallow ones; the number of gates before noise wins has not changed",
+              "None, because qubit count never matters"
+            ],
+            "es": [
+              "Solo los circuitos de un qubit",
+              "Todos los circuitos llegan al doble de profundidad",
+              "Los anchos y poco profundos; la cantidad de compuertas antes de que gane el ruido no cambió",
+              "Ninguno, porque el número de qubits nunca importa"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The gate budget is about 0.7 divided by the error rate per gate. More qubits also help error-correcting codes, if the error rate is below the threshold.",
+            "es": "El presupuesto de compuertas es cerca de 0.7 dividido entre la tasa de error por compuerta. Más qubits también ayudan a los códigos correctores, si la tasa de error está por debajo del umbral."
+          }
+        },
+        {
+          "question": {
+            "en": "Medical records must stay secret for 30 years, migration takes 5 years, and your planning assumption is a code-breaking quantum computer in 20 years. What does Mosca's inequality say?",
+            "es": "Unos expedientes médicos deben seguir secretos 30 años, la migración toma 5 años y tu supuesto de planeación es una computadora cuántica capaz de romper claves en 20 años. ¿Qué dice la desigualdad de Mosca?"
+          },
+          "options": {
+            "en": [
+              "30 + 5 > 20, so data sent today is already at risk and migration should start now",
+              "You have 15 years before you need to act",
+              "There is no risk until the machine exists",
+              "Migration is useless, because it is already too late"
+            ],
+            "es": [
+              "30 + 5 > 20, así que los datos enviados hoy ya están en riesgo y la migración debe empezar ahora",
+              "Tienes 15 años antes de tener que actuar",
+              "No hay riesgo hasta que exista la máquina",
+              "Migrar es inútil, porque ya es demasiado tarde"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Traffic can be recorded now and decrypted later. Migration does not protect what was already captured, but it protects everything sent afterwards.",
+            "es": "El tráfico se puede grabar ahora y descifrar después. Migrar no protege lo que ya se capturó, pero protege todo lo que se envíe después."
+          }
+        }
+      ]
+    },
+    "qc-mixed-states": {
+      "minutes": 130,
+      "prerequisites": [
+        "qc-reality"
+      ],
+      "whyItMatters": {
+        "en": "Quantum Computing in Practice used a density matrix to describe one noisy qubit. That is only the entrance. Whenever a qubit is entangled with something you do not control, whenever a source is unreliable, or whenever you look at one half of a pair, there is no state vector to write down, and the density matrix is the complete answer to the question 'what can I still predict?'. This module gives you the full toolkit. You will see that randomness from ignorance and randomness from entanglement look exactly the same from inside one laboratory, and why that is another face of no-signalling. You will measure entanglement with numbers instead of adjectives and find states that are entangled and still never violate a Bell inequality. You will meet the three equivalent descriptions of noise and a test that tells physical maps from impossible ones. And you will do what experimental groups do every week: reconstruct an unknown state from a finite number of shots, notice that the raw estimate can be impossible, and report how far you may be from the truth. These tools are needed for everything that follows: error correction, error mitigation and quantum networks are all statements about channels and mixed states.",
+        "es": "La computación cuántica en la práctica usó una matriz de densidad para describir un solo qubit ruidoso. Eso es apenas la entrada. Cuando un qubit está entrelazado con algo que no controlas, cuando una fuente no es confiable o cuando miras solo la mitad de un par, no existe un vector de estado que puedas escribir, y la matriz de densidad es la respuesta completa a la pregunta «¿qué puedo predecir todavía?». Este módulo te da todas las herramientas. Verás que el azar por ignorancia y el azar por entrelazamiento se ven exactamente iguales desde dentro de un laboratorio, y por qué esa es otra cara de la imposibilidad de enviar señales. Medirás el entrelazamiento con números en lugar de adjetivos y encontrarás estados entrelazados que nunca violan una desigualdad de Bell. Conocerás las tres descripciones equivalentes del ruido y una prueba que distingue los mapas físicos de los imposibles. Y harás lo que los grupos experimentales hacen cada semana: reconstruir un estado desconocido con un número finito de disparos, notar que la estimación cruda puede ser imposible e informar qué tan lejos puedes estar de la verdad. Todo lo que sigue necesita estas herramientas: la corrección de errores, la mitigación y las redes cuánticas son afirmaciones sobre canales y estados mixtos."
+      },
+      "objectives": {
+        "en": [
+          "Build a density matrix from an ensemble, read its Bloch vector, purity and entropy, and explain why different ensembles with the same matrix are indistinguishable.",
+          "Compute a partial trace over any set of qubits, connect the lost coherence with what the environment learned, and construct a purification.",
+          "Quantify entanglement with entropy, concurrence and the partial transpose, and separate 'entangled' from 'violates CHSH' on Werner states.",
+          "Translate a channel between Kraus operators, a unitary with an environment, a map on Bloch vectors and a Choi matrix, and use the Choi matrix to test whether a map is physical.",
+          "Reconstruct a qubit from shots, repair unphysical estimates, and interpret trace distance and fidelity as statements about experiments."
+        ],
+        "es": [
+          "Construir una matriz de densidad a partir de una mezcla, leer su vector de Bloch, pureza y entropía, y explicar por qué mezclas distintas con la misma matriz son indistinguibles.",
+          "Calcular la traza parcial sobre cualquier conjunto de qubits, relacionar la coherencia perdida con lo que aprendió el entorno y construir una purificación.",
+          "Cuantificar el entrelazamiento con entropía, concurrencia y transpuesta parcial, y separar «entrelazado» de «viola CHSH» en los estados de Werner.",
+          "Traducir un canal entre operadores de Kraus, una unitaria con un entorno, un mapa sobre vectores de Bloch y una matriz de Choi, y usar la matriz de Choi para comprobar si un mapa es físico.",
+          "Reconstruir un qubit a partir de disparos, reparar estimaciones no físicas e interpretar la distancia de traza y la fidelidad como afirmaciones sobre experimentos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Bell states, reduced states and CHSH from Multiple Qubits and Entanglement",
+          "Kraus operators and fidelity from Quantum Computing in Practice",
+          "Eigenvalues of symmetric matrices from Linear Algebra"
+        ],
+        "es": [
+          "Estados de Bell, estados reducidos y CHSH del módulo de varios qubits y entrelazamiento",
+          "Operadores de Kraus y fidelidad de La computación cuántica en la práctica",
+          "Valores propios de matrices simétricas de Álgebra lineal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A density matrix holds everything a measurement can reveal. Two preparations with the same matrix are the same state for every experiment.",
+          "Tracing out a qubit adds up what the neighbour could have learned. Coherence shrinks by the overlap of the environment states that go with |0> and |1>.",
+          "Entanglement has degrees and kinds: a Werner state is entangled for p > 1/3 but violates CHSH only for p > 0.7071.",
+          "A map is physical when its Choi matrix has no negative eigenvalue. Transposition passes on single qubits and still fails this test, which is why it detects entanglement.",
+          "Tomography estimates come with error bars that shrink like 1/sqrt(shots), and the number of settings grows like 3^n, so nobody reconstructs large states completely."
+        ],
+        "es": [
+          "Una matriz de densidad contiene todo lo que una medición puede revelar. Dos preparaciones con la misma matriz son el mismo estado para cualquier experimento.",
+          "Trazar un qubit suma lo que el vecino pudo haber aprendido. La coherencia se reduce por el solapamiento de los estados del entorno que acompañan a |0> y |1>.",
+          "El entrelazamiento tiene grados y tipos: un estado de Werner está entrelazado si p > 1/3, pero viola CHSH solo si p > 0.7071.",
+          "Un mapa es físico cuando su matriz de Choi no tiene valores propios negativos. La transposición funciona en un solo qubit y aun así falla esta prueba; por eso detecta el entrelazamiento.",
+          "Las estimaciones de la tomografía traen barras de error que bajan como 1/sqrt(disparos), y el número de configuraciones crece como 3^n, así que nadie reconstruye por completo estados grandes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Averaging state vectors instead of density matrices. (|0> + |1>)/sqrt2 is a superposition, while a coin flip between |0> and |1> is a different object with no coherence.",
+          "Calling every correlated pair entangled. GHZ with one qubit traced out is perfectly correlated in the Z basis and has no entanglement at all.",
+          "Quoting a fidelity without saying to which state and how it was estimated. A high value on an easy product state says little about entangling gates.",
+          "Trusting a raw tomography estimate: with few shots its Bloch vector can be longer than 1, which means a negative probability for some outcome."
+        ],
+        "es": [
+          "Promediar vectores de estado en lugar de matrices de densidad. (|0> + |1>)/sqrt2 es una superposición, mientras que lanzar una moneda entre |0> y |1> es otro objeto, sin coherencia.",
+          "Llamar entrelazado a cualquier par correlacionado. GHZ con un qubit trazado tiene correlación perfecta en la base Z y nada de entrelazamiento.",
+          "Citar una fidelidad sin decir respecto a qué estado ni cómo se estimó. Un valor alto en un estado producto fácil dice poco sobre las compuertas que entrelazan.",
+          "Confiar en una estimación cruda de tomografía: con pocos disparos su vector de Bloch puede medir más de 1, lo que significa probabilidad negativa para algún resultado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the density matrix example, find a mixture of |0> and |1> with the same purity as 3/4 |0>, 1/4 |+>, and check whether its entropy is also the same. Explain what the two states share.",
+          "Core: use `reduce` to compute the entropy of qubit 0 of cos(t)|000> + sin(t)|111> for five values of t, and compare it with the entropy of the pair of qubits 1 and 2. Why are they always equal?",
+          "Core: replace the noise in the Werner state by phase flips only, (1 - q) Phi+ + q Phi-, and find for which q the state is entangled and for which it violates CHSH with the best settings.",
+          "Core: add read-out error to the tomography example (each result flips with probability 0.03). Show that more shots no longer help beyond some point, and correct the bias by dividing by 1 - 2 x 0.03.",
+          "Stretch: compute the Choi matrix of the channel 'damping, then dephasing' of the main program, extract its Pauli rates by twirling, and compare the Bell fidelity after three hops with the prediction of the twirled channel."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de matrices de densidad, encuentra una mezcla de |0> y |1> con la misma pureza que 3/4 |0>, 1/4 |+> y comprueba si también tiene la misma entropía. Explica qué comparten los dos estados.",
+          "Núcleo: usa `reduce` para calcular la entropía del qubit 0 de cos(t)|000> + sin(t)|111> con cinco valores de t y compárala con la entropía del par de qubits 1 y 2. ¿Por qué siempre son iguales?",
+          "Núcleo: cambia el ruido del estado de Werner por inversiones de fase, (1 - q) Phi+ + q Phi-, y encuentra para qué q el estado está entrelazado y para qué q viola CHSH con la mejor configuración.",
+          "Núcleo: agrega error de lectura al ejemplo de tomografía (cada resultado se invierte con probabilidad 0.03). Muestra que a partir de cierto punto más disparos ya no ayudan y corrige el sesgo dividiendo entre 1 - 2 x 0.03.",
+          "Reto: calcula la matriz de Choi del canal «amortiguamiento y luego desfase» del programa principal, extrae sus tasas de Pauli con twirling y compara la fidelidad de Bell después de tres tramos con la predicción del canal promediado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A machine emits |0> or |1> with probability 1/2 each. Another emits |+> or |-> with probability 1/2 each. Can a customer with a million copies tell which machine they bought?",
+          "Qubit A is in |+> and interacts with an environment qubit that ends in |e0> when A is |0> and in |e1> when A is |1>, with <e0|e1> = 0.5. What happens to the x coordinate of A, and why?",
+          "A pair is in a Werner state with p = 0.6. Is it entangled? Will the CHSH test with the usual settings show it? What does that say about using CHSH as an entanglement detector?",
+          "Two channels give states whose trace distance is 0.02. In one shot, how often can the best measurement guess which channel was used?"
+        ],
+        "es": [
+          "Una máquina emite |0> o |1> con probabilidad 1/2 cada uno. Otra emite |+> o |-> con probabilidad 1/2 cada uno. ¿Puede un cliente con un millón de copias saber qué máquina compró?",
+          "El qubit A está en |+> e interactúa con un qubit del entorno que termina en |e0> cuando A es |0> y en |e1> cuando A es |1>, con <e0|e1> = 0.5. ¿Qué le pasa a la coordenada x de A y por qué?",
+          "Un par está en un estado de Werner con p = 0.6. ¿Está entrelazado? ¿Lo mostrará la prueba CHSH con la configuración habitual? ¿Qué dice eso sobre usar CHSH como detector de entrelazamiento?",
+          "Dos canales dan estados cuya distancia de traza es 0.02. Con un solo disparo, ¿con qué frecuencia puede acertar la mejor medición qué canal se usó?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Density Matrices and the Bloch Ball",
+            "es": "Matrices de densidad y la bola de Bloch"
+          },
+          "definition": {
+            "en": "A density matrix rho = sum p_k |psi_k><psi_k| is Hermitian, has trace 1 and no negative eigenvalues. For one qubit it is (I + xX + yY + zZ)/2, a point of the solid Bloch ball: the surface holds the pure states, the centre is the maximally mixed state, and Tr(rho^2) = (1 + r^2)/2 is the purity.",
+            "es": "Una matriz de densidad rho = suma p_k |psi_k><psi_k| es hermitiana, tiene traza 1 y ningún valor propio negativo. Para un qubit es (I + xX + yY + zZ)/2, un punto de la bola de Bloch sólida: la superficie contiene los estados puros, el centro es el estado máximamente mixto y Tr(rho^2) = (1 + r^2)/2 es la pureza."
+          }
+        },
+        {
+          "term": {
+            "en": "Partial Trace and Purification",
+            "es": "Traza parcial y purificación"
+          },
+          "definition": {
+            "en": "The partial trace over B gives rho_A, the state that predicts every measurement made on A alone: add the blocks of rho that have equal B indices. A purification goes the other way: every rho_A is the reduced state of some pure state on A and a reference system, unique up to a unitary on the reference.",
+            "es": "La traza parcial sobre B da rho_A, el estado que predice cualquier medición hecha solo en A: se suman los bloques de rho con índices de B iguales. Una purificación va en sentido contrario: todo rho_A es el estado reducido de algún estado puro de A y un sistema de referencia, único salvo una unitaria sobre la referencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Entanglement Measures and CHSH",
+            "es": "Medidas de entrelazamiento y CHSH"
+          },
+          "definition": {
+            "en": "Numbers that are zero on separable states and cannot grow under local operations and classical messages: the entropy of a half for pure states, and concurrence or negativity (from the partial transpose) for mixed states of two qubits. CHSH is a stricter test: S > 2 rules out local hidden variables, and some entangled states never reach it.",
+            "es": "Números que valen cero en los estados separables y no pueden crecer con operaciones locales y mensajes clásicos: la entropía de una mitad para estados puros, y la concurrencia o la negatividad (de la transpuesta parcial) para estados mixtos de dos qubits. CHSH es una prueba más estricta: S > 2 descarta las variables ocultas locales, y algunos estados entrelazados nunca lo alcanzan."
+          }
+        },
+        {
+          "term": {
+            "en": "Kraus Operators and the Choi Matrix",
+            "es": "Operadores de Kraus y la matriz de Choi"
+          },
+          "definition": {
+            "en": "A physical channel is linear, preserves the trace and stays positive even when it acts on half of an entangled pair. It can be written as sum K rho K^dagger with sum K^dagger K = I, or as a unitary with an environment that is then traced out. Its Choi matrix, the output for half of a Bell pair, has no negative eigenvalue exactly when the map is physical.",
+            "es": "Un canal físico es lineal, conserva la traza y sigue siendo positivo aunque actúe sobre la mitad de un par entrelazado. Se puede escribir como suma K rho K^dagger con suma K^dagger K = I, o como una unitaria con un entorno que después se traza. Su matriz de Choi, la salida para la mitad de un par de Bell, no tiene valores propios negativos exactamente cuando el mapa es físico."
+          }
+        },
+        {
+          "term": {
+            "en": "State Tomography and Distinguishability",
+            "es": "Tomografía de estados y distinguibilidad"
+          },
+          "definition": {
+            "en": "Tomography estimates a density matrix from many copies measured in several bases. Closeness is judged with the trace distance D, which gives the best one-shot success (1 + D)/2 when telling two equally likely states apart, or with the fidelity, which equals 1 only for identical states.",
+            "es": "La tomografía estima una matriz de densidad a partir de muchas copias medidas en varias bases. La cercanía se juzga con la distancia de traza D, que da el mejor acierto en un disparo (1 + D)/2 al distinguir dos estados igual de probables, o con la fidelidad, que vale 1 solo para estados idénticos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Entanglement Entropy",
+            "es": "Entropía de entrelazamiento"
+          },
+          "definition": {
+            "en": "The von Neumann entropy of one part of a pure state, S = -sum p log2 p over the squared Schmidt coefficients. It is 0 for product states and 1 ebit for a Bell pair. Classical simulators based on tensor networks are efficient exactly when this entropy stays small.",
+            "es": "La entropía de von Neumann de una parte de un estado puro, S = -suma p log2 p sobre los cuadrados de los coeficientes de Schmidt. Vale 0 en estados producto y 1 ebit en un par de Bell. Los simuladores clásicos basados en redes de tensores son eficientes justo cuando esta entropía se mantiene pequeña."
+          }
+        },
+        {
+          "term": {
+            "en": "Werner State",
+            "es": "Estado de Werner"
+          },
+          "definition": {
+            "en": "A Bell state mixed with uniform noise: p|Bell><Bell| + (1 - p) I/4. It is the standard test case of entanglement theory because one parameter moves it from noise (p = 0) through separable and entangled regions to a perfect pair (p = 1).",
+            "es": "Un estado de Bell mezclado con ruido uniforme: p|Bell><Bell| + (1 - p) I/4. Es el caso de prueba habitual de la teoría del entrelazamiento, porque un solo parámetro lo lleva del ruido (p = 0), pasando por regiones separables y entrelazadas, hasta un par perfecto (p = 1)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "IBM Quantum Learning: General Formulation of Quantum Information",
+            "es": "IBM Quantum Learning: formulación general de la información cuántica"
+          },
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information"
+        },
+        {
+          "label": {
+            "en": "John Preskill's quantum information lecture notes",
+            "es": "Notas de clase de información cuántica de John Preskill"
+          },
+          "url": "https://www.preskill.caltech.edu/ph229/"
+        },
+        {
+          "label": {
+            "en": "John Watrous: The Theory of Quantum Information",
+            "es": "John Watrous: The Theory of Quantum Information"
+          },
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/"
+        },
+        {
+          "label": {
+            "en": "Horodecki et al.: Quantum entanglement (review)",
+            "es": "Horodecki et al.: Quantum entanglement (revisión)"
+          },
+          "url": "https://arxiv.org/abs/quant-ph/0702225"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Source 1 emits |0> or |1> at random, source 2 emits |+> or |-> at random. How can you tell them apart from the qubits alone?",
+            "es": "La fuente 1 emite |0> o |1> al azar; la fuente 2 emite |+> o |-> al azar. ¿Cómo puedes distinguirlas solo con los qubits?"
+          },
+          "options": {
+            "en": [
+              "You cannot: both give the density matrix I/2, so every measurement has the same statistics",
+              "Measure many copies in the Z basis",
+              "Measure many copies in the X basis",
+              "Measure half of the copies in Z and half in X, then compare"
+            ],
+            "es": [
+              "No puedes: las dos dan la matriz de densidad I/2, así que toda medición tiene la misma estadística",
+              "Midiendo muchas copias en la base Z",
+              "Midiendo muchas copias en la base X",
+              "Midiendo la mitad de las copias en Z y la otra mitad en X, y comparando"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each basis gives 50/50 for both sources. The density matrix is the whole story for someone who only holds the qubits.",
+            "es": "Cada base da 50/50 en ambas fuentes. La matriz de densidad es toda la historia para quien solo tiene los qubits."
+          }
+        },
+        {
+          "question": {
+            "en": "A qubit has Bloch vector (0.6, 0, 0.8) x 0.5. What is its purity Tr(rho^2)?",
+            "es": "Un qubit tiene vector de Bloch (0.6, 0, 0.8) x 0.5. ¿Cuál es su pureza Tr(rho^2)?"
+          },
+          "options": {
+            "en": [
+              "0.75",
+              "0.5",
+              "0.625",
+              "0.25"
+            ],
+            "es": [
+              "0.75",
+              "0.5",
+              "0.625",
+              "0.25"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The length is 0.5, and purity is (1 + r^2)/2 = (1 + 0.25)/2 = 0.625.",
+            "es": "La longitud es 0.5 y la pureza es (1 + r^2)/2 = (1 + 0.25)/2 = 0.625."
+          }
+        },
+        {
+          "question": {
+            "en": "You trace out one qubit of a GHZ state (|000> + |111>)/sqrt2. What are the other two qubits?",
+            "es": "Trazas un qubit de un estado GHZ (|000> + |111>)/sqrt2. ¿Qué son los otros dos qubits?"
+          },
+          "options": {
+            "en": [
+              "The pure state |00>",
+              "Still the Bell state Phi+",
+              "Two independent maximally mixed qubits",
+              "A 50/50 classical mixture of |00> and |11>, correlated but not entangled"
+            ],
+            "es": [
+              "El estado puro |00>",
+              "Todavía el estado de Bell Phi+",
+              "Dos qubits independientes máximamente mixtos",
+              "Una mezcla clásica 50/50 de |00> y |11>, correlacionada pero no entrelazada"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The lost qubit knows which branch you are in, so the off-diagonal terms vanish. A W state behaves differently and keeps some pair entanglement.",
+            "es": "El qubit perdido sabe en qué rama estás, así que los términos fuera de la diagonal desaparecen. Un estado W se comporta distinto y conserva parte del entrelazamiento por pares."
+          }
+        },
+        {
+          "question": {
+            "en": "A lab reports S = 1.9 in a careful CHSH experiment. What may you conclude?",
+            "es": "Un laboratorio reporta S = 1.9 en un experimento CHSH cuidadoso. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "The state is certainly separable",
+              "The test does not prove entanglement, but the state may still be entangled",
+              "The state violates local realism slightly",
+              "The measurement devices must be broken, because quantum states always give S > 2"
+            ],
+            "es": [
+              "El estado es separable con seguridad",
+              "La prueba no demuestra entrelazamiento, pero el estado puede estar entrelazado de todos modos",
+              "El estado viola ligeramente el realismo local",
+              "Los aparatos deben estar dañados, porque los estados cuánticos siempre dan S > 2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A Werner state with p = 0.6 gives S = 1.70 and is clearly entangled by the partial transpose. S > 2 is sufficient, not necessary.",
+            "es": "Un estado de Werner con p = 0.6 da S = 1.70 y la transpuesta parcial muestra claramente que está entrelazado. S > 2 es suficiente, no necesario."
+          }
+        },
+        {
+          "question": {
+            "en": "Someone proposes a gate that transposes any density matrix. It maps every single-qubit state to a valid state. Why can it not be built?",
+            "es": "Alguien propone una compuerta que transpone cualquier matriz de densidad. Lleva todo estado de un qubit a un estado válido. ¿Por qué no se puede construir?"
+          },
+          "options": {
+            "en": [
+              "It is not linear",
+              "It does not preserve the trace",
+              "Applied to half of a Bell pair it would give a matrix with eigenvalue -1/2",
+              "It would need infinitely many Kraus operators"
+            ],
+            "es": [
+              "No es lineal",
+              "No conserva la traza",
+              "Aplicada a la mitad de un par de Bell daría una matriz con valor propio -1/2",
+              "Necesitaría infinitos operadores de Kraus"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Physical maps must stay positive with an entangled partner present (complete positivity). The Choi matrix checks exactly this case.",
+            "es": "Los mapas físicos deben seguir siendo positivos con una pareja entrelazada presente (positividad completa). La matriz de Choi comprueba justo ese caso."
+          }
+        },
+        {
+          "question": {
+            "en": "Amplitude damping with g = 0.3 moves the centre of the Bloch ball to z = 0.3. Depolarising noise leaves the centre in place. What does that tell you?",
+            "es": "El amortiguamiento de amplitud con g = 0.3 mueve el centro de la bola de Bloch a z = 0.3. El ruido despolarizante deja el centro en su lugar. ¿Qué te dice eso?"
+          },
+          "options": {
+            "en": [
+              "Damping has a preferred state, |0>, and can even increase the purity of the maximally mixed state",
+              "Damping is not a valid channel",
+              "Damping must be reversible",
+              "Depolarising noise is unitary"
+            ],
+            "es": [
+              "El amortiguamiento tiene un estado preferido, |0>, e incluso puede aumentar la pureza del estado máximamente mixto",
+              "El amortiguamiento no es un canal válido",
+              "El amortiguamiento debe ser reversible",
+              "El ruido despolarizante es unitario"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Energy flows out to the environment, which cools the qubit. Channels that keep I/2 fixed, called unital, can only shrink the ball.",
+            "es": "La energía sale hacia el entorno, lo que enfría el qubit. Los canales que dejan fijo I/2, llamados unitales, solo pueden encoger la bola."
+          }
+        },
+        {
+          "question": {
+            "en": "After 200 shots per basis your estimate is (0.60, -0.05, 0.86). What is the right reaction?",
+            "es": "Tras 200 disparos por base tu estimación es (0.60, -0.05, 0.86). ¿Cuál es la reacción correcta?"
+          },
+          "options": {
+            "en": [
+              "Set the negative component to zero",
+              "Accept it: longer vectors are purer states",
+              "Discard the data, the device is broken",
+              "Its length is 1.05, so project it back to the ball and report an uncertainty"
+            ],
+            "es": [
+              "Pon en cero la componente negativa",
+              "Acéptala: los vectores más largos son estados más puros",
+              "Descarta los datos, el dispositivo está dañado",
+              "Su longitud es 1.05, así que proyéctala de vuelta a la bola e informa una incertidumbre"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Shot noise can push an estimate of a nearly pure state outside the ball. Negative components are fine; a length above 1 is not.",
+            "es": "El ruido de disparo puede sacar de la bola la estimación de un estado casi puro. Las componentes negativas son válidas; una longitud mayor que 1 no."
+          }
+        },
+        {
+          "question": {
+            "en": "How many Pauli-basis settings does full tomography of 10 qubits need, measuring each qubit in X, Y or Z?",
+            "es": "¿Cuántas configuraciones de bases de Pauli necesita la tomografía completa de 10 qubits, midiendo cada uno en X, Y o Z?"
+          },
+          "options": {
+            "en": [
+              "3 x 10 = 30",
+              "3^10 = 59,049",
+              "2^10 = 1,024",
+              "10^3 = 1,000"
+            ],
+            "es": [
+              "3 x 10 = 30",
+              "3^10 = 59,049",
+              "2^10 = 1,024",
+              "10^3 = 1,000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every combination of local bases is a different setting. That is why experiments estimate selected quantities, such as a fidelity, instead of the full matrix.",
+            "es": "Cada combinación de bases locales es una configuración distinta. Por eso los experimentos estiman cantidades elegidas, como una fidelidad, en lugar de la matriz completa."
+          }
+        }
+      ]
+    },
+    "qc-algorithms-depth": {
+      "minutes": 145,
+      "prerequisites": [
+        "qc-mixed-states"
+      ],
+      "whyItMatters": {
+        "en": "Quantum Algorithms showed you the famous results: one-query puzzles, Grover, the Fourier transform and a simulated Shor. This module opens the machinery that they share. Almost every exponential speedup we know rests on one subroutine, phase estimation, which reads the eigenvalue of a unitary the way a frequency counter reads a tone. Once you own it, Shor's algorithm becomes a short sentence, 'estimate a phase of the multiply-by-a gate', and quantum counting becomes 'estimate the angle of a Grover round'. You will build these gates instead of computing their distribution by formula, look at the eigenvectors that nobody ever has to prepare, and run a version that needs one counting qubit instead of eleven, because hardware designers care about qubits more than about elegance. Simon's algorithm appears because it is the cleanest example of the pattern 'quantum samples, classical algebra', and it was the direct inspiration for Shor. Hamiltonian simulation closes the module: it is the original motivation for quantum computers, the most credible long-term application, and an honest exercise in counting errors and gates. Throughout, the programs report queries, gates and success probabilities, since those are the numbers that decide whether an algorithm is worth running.",
+        "es": "Algoritmos cuánticos te mostró los resultados famosos: acertijos de una consulta, Grover, la transformada de Fourier y un Shor simulado. Este módulo abre la maquinaria que comparten. Casi todas las aceleraciones exponenciales conocidas descansan en una subrutina, la estimación de fase, que lee el valor propio de una unitaria como un frecuencímetro lee un tono. Cuando la dominas, el algoritmo de Shor se vuelve una frase corta, «estima una fase de la compuerta que multiplica por a», y el conteo cuántico se vuelve «estima el ángulo de una ronda de Grover». Construirás esas compuertas en lugar de calcular su distribución con una fórmula, verás los vectores propios que nadie tiene que preparar y ejecutarás una versión que necesita un qubit de conteo en lugar de once, porque a quien diseña hardware le importan más los qubits que la elegancia. El algoritmo de Simon aparece porque es el ejemplo más limpio del patrón «muestras cuánticas, álgebra clásica» y fue la inspiración directa de Shor. La simulación hamiltoniana cierra el módulo: es la motivación original de las computadoras cuánticas, la aplicación más creíble a largo plazo y un ejercicio honesto de contar errores y compuertas. En todo momento los programas informan consultas, compuertas y probabilidades de éxito, porque son los números que deciden si vale la pena ejecutar un algoritmo."
+      },
+      "objectives": {
+        "en": [
+          "Implement phase estimation, predict the peak for exact and inexact phases, and choose the number of counting qubits for a target precision and confidence.",
+          "Run Simon's algorithm, turn its samples into a linear system over bits, and compare its query count with the birthday bound.",
+          "Express order finding as phase estimation on modular multiplication, explain the role of |1>, and recover the order with continued fractions.",
+          "Amplify the success probability of any starting circuit, and estimate the number of solutions with phase estimation on the same rotation.",
+          "Simulate time evolution with Trotter formulas, measure how the error scales with the number of steps, and convert a target error into a gate count."
+        ],
+        "es": [
+          "Implementar la estimación de fase, predecir el pico para fases exactas e inexactas y elegir la cantidad de qubits de conteo para una precisión y una confianza dadas.",
+          "Ejecutar el algoritmo de Simon, convertir sus muestras en un sistema lineal sobre bits y comparar su número de consultas con la cota del cumpleaños.",
+          "Expresar la búsqueda del orden como estimación de fase de la multiplicación modular, explicar el papel de |1> y recuperar el orden con fracciones continuas.",
+          "Amplificar la probabilidad de éxito de cualquier circuito inicial y estimar el número de soluciones con estimación de fase sobre la misma rotación.",
+          "Simular la evolución temporal con fórmulas de Trotter, medir cómo escala el error con el número de pasos y convertir un error objetivo en un conteo de compuertas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Phase kickback, Grover, the QFT and Shor's reduction from Quantum Algorithms",
+          "Modular arithmetic and continued fractions",
+          "Eigenvectors and eigenvalues of a matrix"
+        ],
+        "es": [
+          "Retroceso de fase, Grover, la QFT y la reducción de Shor del módulo de algoritmos cuánticos",
+          "Aritmética modular y fracciones continuas",
+          "Vectores y valores propios de una matriz"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Phase estimation with t counting qubits uses U about 2^t times and returns a t-bit reading of the phase that is the nearest value with probability at least 0.405; extra qubits raise the confidence.",
+          "Simon's algorithm needs about n quantum queries against about 2^(n/2) classical ones. Each run gives one linear equation, and the promise about f is essential.",
+          "Shor's circuit never prepares an eigenvector: |1> is a uniform superposition of all of them, so every run reports s/r for a random s.",
+          "Amplification needs about 1/sqrt(p) rounds for initial success p. Counting and amplitude estimation reach error 1/n in n calls, where sampling reaches 1/sqrt(n).",
+          "First-order Trotter error falls like 1/steps and second-order error like 1/steps^2, at almost the same cost per step."
+        ],
+        "es": [
+          "La estimación de fase con t qubits de conteo usa U unas 2^t veces y devuelve una lectura de t bits que es el valor más cercano con probabilidad de al menos 0.405; más qubits aumentan la confianza.",
+          "El algoritmo de Simon necesita cerca de n consultas cuánticas frente a unas 2^(n/2) clásicas. Cada ejecución da una ecuación lineal, y la promesa sobre f es esencial.",
+          "El circuito de Shor nunca prepara un vector propio: |1> es una superposición uniforme de todos, así que cada ejecución informa s/r para un s aleatorio.",
+          "La amplificación necesita unas 1/sqrt(p) rondas para un éxito inicial p. El conteo y la estimación de amplitud alcanzan un error 1/n en n llamadas, donde el muestreo alcanza 1/sqrt(n).",
+          "El error de Trotter de primer orden baja como 1/pasos y el de segundo orden como 1/pasos^2, casi con el mismo costo por paso."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing too few counting qubits for order finding. With 2^t < N^2 the fraction s/r is not pinned down, and continued fractions return a wrong denominator with full confidence.",
+          "Reading a denominator as the order without checking a^r = 1 mod N. When s and r share a factor you get a divisor of r, so combine several runs with the least common multiple.",
+          "Claiming exponential savings for quantum counting or Monte Carlo. They are quadratic, and each quantum call is far slower than a classical one.",
+          "Counting only Trotter steps. The cost that matters is two-qubit gates (or T gates), and on noisy hardware more steps also mean more errors."
+        ],
+        "es": [
+          "Elegir muy pocos qubits de conteo para buscar el orden. Con 2^t < N^2 la fracción s/r no queda determinada y las fracciones continuas devuelven un denominador equivocado con total seguridad.",
+          "Leer un denominador como el orden sin comprobar que a^r = 1 mod N. Cuando s y r comparten un factor obtienes un divisor de r, así que combina varias ejecuciones con el mínimo común múltiplo.",
+          "Prometer ahorros exponenciales para el conteo cuántico o Monte Carlo. Son cuadráticos, y cada llamada cuántica es mucho más lenta que una clásica.",
+          "Contar solo los pasos de Trotter. El costo que importa son las compuertas de dos qubits (o las T), y en hardware ruidoso más pasos también significan más errores."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict by hand the outcome and probability of phase estimation for phi = 0.75 with t = 2, and for phi = 0.5 with t = 1. Check both with `phase_estimation`.",
+          "Core: run Simon's example with a function that breaks the promise (change one value of the table) and describe what happens to the samples and to the final check.",
+          "Core: in the order-finding example, use a = 2 and N = 33 with enough counting qubits. List the outcomes that give the full order and compute the chance that one run succeeds.",
+          "Core: extend amplitude amplification to an unknown number of solutions: choose the number of rounds at random below a bound that grows by a factor 1.2 after each failure, and count the average number of oracle calls.",
+          "Stretch: add a fourth-order Trotter formula built from five second-order steps (p = 1/(4 - 4^(1/3))), and find the error target at which it beats second order in two-qubit gates."
+        ],
+        "es": [
+          "Calentamiento: predice a mano el resultado y la probabilidad de la estimación de fase para phi = 0.75 con t = 2 y para phi = 0.5 con t = 1. Comprueba ambos con `phase_estimation`.",
+          "Núcleo: ejecuta el ejemplo de Simon con una función que rompa la promesa (cambia un valor de la tabla) y describe qué les pasa a las muestras y a la comprobación final.",
+          "Núcleo: en el ejemplo de búsqueda del orden, usa a = 2 y N = 33 con suficientes qubits de conteo. Haz una lista de los resultados que dan el orden completo y calcula la probabilidad de que una ejecución tenga éxito.",
+          "Núcleo: extiende la amplificación de amplitud a un número desconocido de soluciones: elige las rondas al azar por debajo de una cota que crece por un factor de 1.2 tras cada fallo y cuenta el promedio de llamadas al oráculo.",
+          "Reto: agrega una fórmula de Trotter de cuarto orden formada por cinco pasos de segundo orden (p = 1/(4 - 4^(1/3))) y encuentra el error objetivo a partir del cual gana al segundo orden en compuertas de dos qubits."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Phase estimation with t = 5 is run on phi = 0.3. Which outcome is most likely, and why is its probability lower than with t = 4?",
+          "In Simon's algorithm with n = 4 you have collected y = 1001, 0100 and 1101. Can you determine s? What do you do next?",
+          "The order-finding circuit starts its work register in |1>. Why is it not a problem that |1> is not an eigenvector of the multiplication gate?",
+          "A second-order Trotter simulation with 20 steps has error 0.01. Estimate the number of steps for error 0.0001. What would first order need, if its error were 0.1 at 20 steps?"
+        ],
+        "es": [
+          "Se ejecuta la estimación de fase con t = 5 y phi = 0.3. ¿Qué resultado es el más probable y por qué su probabilidad es menor que con t = 4?",
+          "En el algoritmo de Simon con n = 4 reuniste y = 1001, 0100 y 1101. ¿Puedes determinar s? ¿Qué haces después?",
+          "El circuito de búsqueda del orden inicia su registro de trabajo en |1>. ¿Por qué no es un problema que |1> no sea un vector propio de la compuerta de multiplicación?",
+          "Una simulación de Trotter de segundo orden con 20 pasos tiene error 0.01. Estima cuántos pasos necesitas para un error de 0.0001. ¿Cuántos necesitaría el primer orden si su error fuera 0.1 con 20 pasos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Phase Estimation",
+            "es": "Estimación de fase"
+          },
+          "definition": {
+            "en": "Given a controlled unitary U and an eigenvector with U|u> = e^(2 pi i phi)|u>, phase estimation writes phi into t counting qubits: Hadamards, controlled U^(2^k), then an inverse QFT. The measured y/2^t is the closest t-bit value with probability at least 4/pi^2.",
+            "es": "Dada una unitaria controlada U y un vector propio con U|u> = e^(2 pi i phi)|u>, la estimación de fase escribe phi en t qubits de conteo: Hadamards, U^(2^k) controladas y una QFT inversa. El valor medido y/2^t es el más cercano de t bits con probabilidad de al menos 4/pi^2."
+          }
+        },
+        {
+          "term": {
+            "en": "Simon's Algorithm",
+            "es": "Algoritmo de Simon"
+          },
+          "definition": {
+            "en": "Finds the hidden s of a function with f(x) = f(x XOR s) by sampling random y with y.s = 0 and solving the linear system over bits. It uses O(n) queries, while any classical algorithm needs about 2^(n/2), the first exponential separation with bounded error.",
+            "es": "Encuentra el s oculto de una función con f(x) = f(x XOR s) muestreando valores y aleatorios con y.s = 0 y resolviendo el sistema lineal sobre bits. Usa O(n) consultas, mientras que cualquier algoritmo clásico necesita unas 2^(n/2): fue la primera separación exponencial con error acotado."
+          }
+        },
+        {
+          "term": {
+            "en": "Order Finding as a Circuit",
+            "es": "Búsqueda del orden como circuito"
+          },
+          "definition": {
+            "en": "Phase estimation applied to U|y> = |ay mod N>. The eigenvalues are e^(2 pi i s/r), |1> is the uniform sum of the eigenvectors, and continued fractions turn the measured y/2^t into s/r once 2^t is at least N^2. The controlled multiplications by a^(2^k) dominate the cost.",
+            "es": "Estimación de fase aplicada a U|y> = |ay mod N>. Los valores propios son e^(2 pi i s/r), |1> es la suma uniforme de los vectores propios y las fracciones continuas convierten el y/2^t medido en s/r cuando 2^t es al menos N^2. Las multiplicaciones controladas por a^(2^k) dominan el costo."
+          }
+        },
+        {
+          "term": {
+            "en": "Amplitude Amplification and Counting",
+            "es": "Amplificación de amplitud y conteo"
+          },
+          "definition": {
+            "en": "Grover's idea for any circuit A that succeeds with probability p = sin^2 theta: alternate a sign flip on good results with a reflection about A|0>, and after k rounds the success is sin^2((2k+1) theta). Phase estimation on this rotation returns theta, and therefore the number of solutions.",
+            "es": "La idea de Grover para cualquier circuito A que acierta con probabilidad p = sin^2 theta: alterna un cambio de signo en los resultados buenos con una reflexión respecto a A|0>, y tras k rondas el éxito es sin^2((2k+1) theta). La estimación de fase sobre esta rotación devuelve theta y, por lo tanto, el número de soluciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Hamiltonian Simulation",
+            "es": "Simulación hamiltoniana"
+          },
+          "definition": {
+            "en": "Implementing the evolution e^(-iHt) of a physical system with gates. When H is a sum of local terms, Trotter formulas apply the terms one after another in many small steps; the error comes from terms that do not commute and falls with the order of the formula.",
+            "es": "Implementar con compuertas la evolución e^(-iHt) de un sistema físico. Cuando H es una suma de términos locales, las fórmulas de Trotter aplican los términos uno tras otro en muchos pasos pequeños; el error proviene de los términos que no conmutan y baja según el orden de la fórmula."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Hidden Subgroup Problem",
+            "es": "Problema del subgrupo oculto"
+          },
+          "definition": {
+            "en": "The common frame of Simon's problem, order finding and discrete logarithms: a function is constant exactly on the cosets of an unknown subgroup, and the goal is to find that subgroup. Quantum computers solve it efficiently for commutative groups. The non-commutative cases, related to graph isomorphism and lattices, remain open.",
+            "es": "El marco común del problema de Simon, la búsqueda del orden y los logaritmos discretos: una función es constante exactamente en las clases laterales de un subgrupo desconocido, y el objetivo es encontrarlo. Las computadoras cuánticas lo resuelven con eficiencia en grupos conmutativos. Los casos no conmutativos, relacionados con el isomorfismo de grafos y las retículas, siguen abiertos."
+          }
+        },
+        {
+          "term": {
+            "en": "Amplitude Estimation",
+            "es": "Estimación de amplitud"
+          },
+          "definition": {
+            "en": "Estimating a success probability p from repeated amplification rounds instead of plain sampling. With n calls the error is about sqrt(p(1-p))/n up to a constant, against sqrt(p(1-p)/n) for sampling. It underlies proposals for quantum Monte Carlo in finance and physics.",
+            "es": "Estimar una probabilidad de éxito p con rondas repetidas de amplificación en lugar de simple muestreo. Con n llamadas el error es cercano a sqrt(p(1-p))/n salvo una constante, frente a sqrt(p(1-p)/n) del muestreo. Es la base de las propuestas de Monte Carlo cuántico en finanzas y física."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "IBM Quantum Learning: Fundamentals of Quantum Algorithms",
+            "es": "IBM Quantum Learning: fundamentos de algoritmos cuánticos"
+          },
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms"
+        },
+        {
+          "label": {
+            "en": "Andrew Childs: Lecture Notes on Quantum Algorithms",
+            "es": "Andrew Childs: apuntes de algoritmos cuánticos"
+          },
+          "url": "https://www.cs.umd.edu/~amchilds/qa/"
+        },
+        {
+          "label": {
+            "en": "Quantum Algorithm Zoo: a catalogue of known speedups",
+            "es": "Quantum Algorithm Zoo: catálogo de aceleraciones conocidas"
+          },
+          "url": "https://quantumalgorithmzoo.org/"
+        },
+        {
+          "label": {
+            "en": "Childs et al.: A Theory of Trotter Error",
+            "es": "Childs et al.: una teoría del error de Trotter"
+          },
+          "url": "https://arxiv.org/abs/1912.08854"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Phase estimation with t = 4 runs on a gate whose eigenphase is phi = 11/16. What do you measure?",
+            "es": "La estimación de fase con t = 4 se ejecuta sobre una compuerta cuya fase propia es phi = 11/16. ¿Qué mides?"
+          },
+          "options": {
+            "en": [
+              "11 (binary 1011) with certainty",
+              "11 with probability 0.405",
+              "Any value from 0 to 15 with equal probability",
+              "5 or 6, because 16/3 is not an integer"
+            ],
+            "es": [
+              "11 (1011 en binario) con certeza",
+              "11 con probabilidad 0.405",
+              "Cualquier valor de 0 a 15 con la misma probabilidad",
+              "5 o 6, porque 16/3 no es entero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A phase with a finite t-bit expansion is exactly one column of the QFT, so the inverse QFT maps it to a single basis state.",
+            "es": "Una fase con expansión finita de t bits es exactamente una columna de la QFT, así que la QFT inversa la lleva a un solo estado base."
+          }
+        },
+        {
+          "question": {
+            "en": "You want one more correct bit of a phase. What does it cost in uses of U?",
+            "es": "Quieres un bit correcto más de una fase. ¿Cuánto cuesta en usos de U?"
+          },
+          "options": {
+            "en": [
+              "Nothing, if you repeat the final measurement",
+              "One more use",
+              "The square of the previous number",
+              "About twice as many"
+            ],
+            "es": [
+              "Nada, si repites la medición final",
+              "Un uso más",
+              "El cuadrado del número anterior",
+              "Más o menos el doble"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The counting qubits control U^1, U^2, U^4 and so on, 2^t - 1 uses in total. Shor avoids this cost because a^(2^k) mod N can be precomputed by squaring.",
+            "es": "Los qubits de conteo controlan U^1, U^2, U^4, etcétera, 2^t - 1 usos en total. Shor evita este costo porque a^(2^k) mod N se puede calcular antes elevando al cuadrado."
+          }
+        },
+        {
+          "question": {
+            "en": "Simon's circuit for n = 3 returned y = 011, 000 and 011. What do you know about s?",
+            "es": "El circuito de Simon para n = 3 devolvió y = 011, 000 y 011. ¿Qué sabes de s?"
+          },
+          "options": {
+            "en": [
+              "s = 011",
+              "Only that s2 = s3: there is one independent equation, so more runs are needed",
+              "s = 100",
+              "s = 000, because the samples repeat"
+            ],
+            "es": [
+              "s = 011",
+              "Solo que s2 = s3: hay una ecuación independiente, así que faltan ejecuciones",
+              "s = 100",
+              "s = 000, porque las muestras se repiten"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each sample means y.s = 0. The value 000 carries no information and a repeated sample adds none, so 111, 011 and 100 are all still possible.",
+            "es": "Cada muestra significa y.s = 0. El valor 000 no trae información y una muestra repetida no agrega nada, así que 111, 011 y 100 siguen siendo posibles."
+          }
+        },
+        {
+          "question": {
+            "en": "In order finding for a = 7, N = 15 (r = 4) you measure y = 32 with t = 6. What do you get and what should you do?",
+            "es": "En la búsqueda del orden para a = 7, N = 15 (r = 4) mides y = 32 con t = 6. ¿Qué obtienes y qué debes hacer?"
+          },
+          "options": {
+            "en": [
+              "The order 32",
+              "1/2, which gives the divisor 2; check 7^2 mod 15, see that it is 4, and run again",
+              "1/2, so the order is 2",
+              "Nothing useful, because 32 is not a power of 7"
+            ],
+            "es": [
+              "El orden 32",
+              "1/2, que da el divisor 2; comprueba 7^2 mod 15, ves que es 4 y ejecutas otra vez",
+              "1/2, así que el orden es 2",
+              "Nada útil, porque 32 no es potencia de 7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Here s = 2 shares a factor with r, so s/r is reduced. The check is a cheap modular exponentiation, and the lcm of two such denominators usually gives r.",
+            "es": "Aquí s = 2 comparte un factor con r, así que s/r se simplifica. La comprobación es una exponenciación modular barata, y el mcm de dos de esos denominadores suele dar r."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Shor's circuit need about 2 log2 N counting qubits and not log2 N?",
+            "es": "¿Por qué el circuito de Shor necesita unos 2 log2 N qubits de conteo y no log2 N?"
+          },
+          "options": {
+            "en": [
+              "Half of them are used to correct errors",
+              "One register for each prime factor",
+              "Two different fractions with denominators below N can be as close as 1/N^2, so the reading must separate them",
+              "Because the QFT works only on an even number of qubits"
+            ],
+            "es": [
+              "La mitad se usa para corregir errores",
+              "Un registro para cada factor primo",
+              "Dos fracciones distintas con denominadores menores que N pueden estar tan cerca como 1/N^2, así que la lectura debe separarlas",
+              "Porque la QFT solo funciona con un número par de qubits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With t = 6 for N = 21 the outcome 53 gives 14/17, a wrong denominator. With t = 9 the outcome 427 gives 5/6.",
+            "es": "Con t = 6 para N = 21 el resultado 53 da 14/17, un denominador incorrecto. Con t = 9 el resultado 427 da 5/6."
+          }
+        },
+        {
+          "question": {
+            "en": "A heuristic circuit finds a valid schedule with probability 0.01. About how many amplification rounds bring the success close to 1?",
+            "es": "Un circuito heurístico encuentra un horario válido con probabilidad 0.01. ¿Con cuántas rondas de amplificación, más o menos, el éxito se acerca a 1?"
+          },
+          "options": {
+            "en": [
+              "About 7",
+              "About 70",
+              "About 100",
+              "About 700"
+            ],
+            "es": [
+              "Unas 7",
+              "Unas 70",
+              "Unas 100",
+              "Unas 700"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "theta = asin(0.1) = 0.1002, and pi/(4 theta) = 7.8, so 7 rounds. Repeating the plain circuit would take about 100 tries on average.",
+            "es": "theta = asin(0.1) = 0.1002 y pi/(4 theta) = 7.8, así que 7 rondas. Repetir el circuito simple tomaría unos 100 intentos en promedio."
+          }
+        },
+        {
+          "question": {
+            "en": "Quantum counting with t = 6 returns y = 6 on N = 64 items. What is the estimated number of solutions?",
+            "es": "El conteo cuántico con t = 6 devuelve y = 6 para N = 64 elementos. ¿Cuál es el número estimado de soluciones?"
+          },
+          "options": {
+            "en": [
+              "sin^2(6), about 0.08",
+              "6",
+              "64 x 6/64 = 6 exactly",
+              "64 sin^2(6 pi / 64), about 5.4"
+            ],
+            "es": [
+              "sin^2(6), cerca de 0.08",
+              "6",
+              "64 x 6/64 = 6 exactamente",
+              "64 sin^2(6 pi / 64), cerca de 5.4"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The phase is an angle: y/2^t = theta/pi and M = N sin^2 theta. The outcome 58 = 64 - 6 gives the same estimate, since the round has two eigenphases of opposite sign.",
+            "es": "La fase es un ángulo: y/2^t = theta/pi y M = N sin^2 theta. El resultado 58 = 64 - 6 da la misma estimación, porque la ronda tiene dos fases propias de signo opuesto."
+          }
+        },
+        {
+          "question": {
+            "en": "When does a first-order Trotter step make no error at all?",
+            "es": "¿Cuándo un paso de Trotter de primer orden no comete ningún error?"
+          },
+          "options": {
+            "en": [
+              "When all the terms of H commute with each other",
+              "When H has only two terms",
+              "When the initial state is |00...0>",
+              "When the time step is a power of two"
+            ],
+            "es": [
+              "Cuando todos los términos de H conmutan entre sí",
+              "Cuando H tiene solo dos términos",
+              "Cuando el estado inicial es |00...0>",
+              "Cuando el paso de tiempo es una potencia de dos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For commuting terms the exponential of the sum equals the product of the exponentials. The error comes from commutators, so a chain with only ZZ terms is simulated exactly.",
+            "es": "Si los términos conmutan, la exponencial de la suma es igual al producto de las exponenciales. El error viene de los conmutadores, así que una cadena con solo términos ZZ se simula de forma exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "Your program finds the order of 14 modulo 35 by calling the quantum routine. What should it have done first?",
+            "es": "Tu programa busca el orden de 14 módulo 35 llamando a la rutina cuántica. ¿Qué debió hacer primero?"
+          },
+          "options": {
+            "en": [
+              "Check that 14 is prime",
+              "Reduce 14 modulo 5",
+              "Compute gcd(14, 35) = 7, which already gives a factor; 14 has no order modulo 35",
+              "Double the number of counting qubits"
+            ],
+            "es": [
+              "Comprobar que 14 es primo",
+              "Reducir 14 módulo 5",
+              "Calcular gcd(14, 35) = 7, que ya da un factor; 14 no tiene orden módulo 35",
+              "Duplicar los qubits de conteo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only numbers coprime to N have an order. Euclid's algorithm is a cheap first step, and it occasionally finishes the job.",
+            "es": "Solo los números coprimos con N tienen orden. El algoritmo de Euclides es un primer paso barato y a veces termina el trabajo."
+          }
+        }
+      ]
+    },
+    "qc-fault-tolerance": {
+      "minutes": 145,
+      "prerequisites": [
+        "qc-algorithms-depth"
+      ],
+      "whyItMatters": {
+        "en": "The algorithms of the last module need millions or billions of gates, and physical gates fail far more often than that. Quantum Computing in Practice showed the first way out, three qubits that survive one bit flip. This module turns that idea into the theory that every serious plan for a large quantum computer relies on. Three obstacles have to fall. Errors are continuous, yet measuring the right checks makes them discrete: Shor's nine-qubit code shows it on a state vector. Codes get complicated, yet a list of Pauli strings describes them completely: the stabiliser formalism lets you analyse a code on paper, and it also explains why circuits made of H, S and CNOT are easy for a classical computer. And the correction itself is made of faulty parts: fault tolerance arranges gates and measurements so that one failure never becomes two in the same block, and the threshold theorem promises that, below a certain error rate, more redundancy means fewer logical errors. You will see that promise in numbers with a small surface code, and you will also see it break above the threshold. The last topic adds the bill: the T gate, magic states, and a transparent model that turns 'a billion T gates' into physical qubits and hours. After this module you can read a claim about logical qubits and ask the right questions: which code, which distance, which error rate, and how many rounds.",
+        "es": "Los algoritmos del módulo anterior necesitan millones o miles de millones de compuertas, y las compuertas físicas fallan con mucha más frecuencia que eso. La computación cuántica en la práctica mostró la primera salida, tres qubits que sobreviven a una inversión de bit. Este módulo convierte esa idea en la teoría en la que se apoya todo plan serio de una computadora cuántica grande. Tres obstáculos tienen que caer. Los errores son continuos, pero medir las comprobaciones correctas los vuelve discretos: el código de nueve qubits de Shor lo muestra en un vector de estado. Los códigos se complican, pero una lista de cadenas de Pauli los describe por completo: el formalismo de estabilizadores permite analizar un código en papel y también explica por qué los circuitos de H, S y CNOT son fáciles para una computadora clásica. Y la propia corrección está hecha de piezas defectuosas: la tolerancia a fallos ordena compuertas y mediciones para que un fallo nunca se convierta en dos dentro del mismo bloque, y el teorema del umbral promete que, por debajo de cierta tasa de error, más redundancia significa menos errores lógicos. Verás esa promesa en números con un código de superficie pequeño, y también la verás romperse por encima del umbral. El último tema agrega la factura: la compuerta T, los estados mágicos y un modelo transparente que convierte «mil millones de compuertas T» en qubits físicos y horas. Después de este módulo podrás leer una afirmación sobre qubits lógicos y hacer las preguntas correctas: qué código, qué distancia, qué tasa de error y cuántas rondas."
+      },
+      "objectives": {
+        "en": [
+          "Explain how check measurements digitise a continuous error, and trace the nine-qubit code through X, Z, Y and small-rotation errors.",
+          "Describe a code by commuting Pauli strings, compute syndromes, distance and logical operators, and simulate Clifford circuits with a tableau.",
+          "Build the Steane code from the Hamming code, and decide which gates can be applied qubit by qubit.",
+          "Simulate a planar surface code with a matching decoder, locate its threshold from data, and choose a distance for a target logical error rate.",
+          "Explain T gates by magic-state injection and distillation, and produce a resource estimate whose assumptions are visible."
+        ],
+        "es": [
+          "Explicar cómo las mediciones de comprobación digitalizan un error continuo y seguir el código de nueve qubits con errores X, Z, Y y rotaciones pequeñas.",
+          "Describir un código con cadenas de Pauli que conmutan, calcular síndromes, distancia y operadores lógicos, y simular circuitos de Clifford con una tabla.",
+          "Construir el código de Steane a partir del código de Hamming y decidir qué compuertas se pueden aplicar qubit por qubit.",
+          "Simular un código de superficie plano con un decodificador de emparejamiento, ubicar su umbral a partir de datos y elegir una distancia para una tasa de error lógico objetivo.",
+          "Explicar las compuertas T con inyección y destilación de estados mágicos y producir una estimación de recursos con supuestos visibles."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The 3-qubit bit-flip code and syndromes from Quantum Computing in Practice",
+          "Pauli gates, density matrices and Pauli channels",
+          "Parity, XOR and basic probability"
+        ],
+        "es": [
+          "El código de inversión de bit de 3 qubits y los síndromes de La computación cuántica en la práctica",
+          "Compuertas de Pauli, matrices de densidad y canales de Pauli",
+          "Paridad, XOR y probabilidad básica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Correcting X and Z errors is enough for every one-qubit error, because measuring the checks projects any error onto a combination of them.",
+          "A stabiliser code is a list of commuting Pauli strings. An error is detected by the strings it anticommutes with, and the distance is the weight of the lightest undetected error that changes the logical state.",
+          "Transversal gates are fault tolerant because one faulty gate damages at most one qubit per block. No code that detects errors has a universal transversal set, so T needs another route.",
+          "Below the threshold, a larger distance suppresses errors exponentially. Above it, a larger code is worse. The value depends on the code, the decoder and the noise.",
+          "In most estimates, T gates and their magic-state factories set the running time and a good part of the qubits."
+        ],
+        "es": [
+          "Corregir errores X y Z basta para cualquier error de un qubit, porque medir las comprobaciones proyecta todo error sobre una combinación de ellos.",
+          "Un código de estabilizadores es una lista de cadenas de Pauli que conmutan. Un error se detecta por las cadenas con las que anticonmuta, y la distancia es el peso del error no detectado más ligero que cambia el estado lógico.",
+          "Las compuertas transversales son tolerantes a fallos porque una compuerta defectuosa daña como máximo un qubit por bloque. Ningún código que detecte errores tiene un conjunto transversal universal, así que T necesita otro camino.",
+          "Por debajo del umbral, una distancia mayor suprime los errores de forma exponencial. Por encima, un código más grande es peor. El valor depende del código, el decodificador y el ruido.",
+          "En la mayoría de las estimaciones, las compuertas T y sus fábricas de estados mágicos fijan el tiempo de ejecución y buena parte de los qubits."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting a single syndrome reading. The check circuit is noisy too, and acting on a false alarm adds an error. Repeat, vote, or decode several rounds together.",
+          "Quoting 'the' threshold. Perfect-measurement thresholds are about ten times higher than those of full circuit noise, so compare like with like.",
+          "Confusing distance with the number of errors corrected. A distance-d code corrects floor((d-1)/2) arbitrary errors, so distance 3 corrects one.",
+          "Believing that Clifford circuits show quantum speedups because they create large entanglement. The Gottesman-Knill theorem simulates them efficiently."
+        ],
+        "es": [
+          "Confiar en una sola lectura del síndrome. El circuito de comprobación también tiene ruido, y actuar ante una falsa alarma agrega un error. Repite, vota o decodifica varias rondas juntas.",
+          "Citar «el» umbral. Los umbrales con mediciones perfectas son unas diez veces mayores que los de ruido de circuito completo, así que compara cosas iguales.",
+          "Confundir la distancia con la cantidad de errores corregidos. Un código de distancia d corrige piso((d-1)/2) errores arbitrarios, así que la distancia 3 corrige uno.",
+          "Creer que los circuitos de Clifford muestran aceleración cuántica porque crean mucho entrelazamiento. El teorema de Gottesman-Knill los simula de forma eficiente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: use `commute` to list the syndromes of the 3-qubit bit-flip code (ZZI, IZZ) for all nine single-qubit Pauli errors, and point out which errors it cannot see.",
+          "Core: in the nine-qubit example, apply Z errors on q0 and q1 and then on q0 and q3. One of the two is harmless and the other is a logical error. Explain why with the checks.",
+          "Core: change the surface-code decoder so that it always sends every defect to its nearest edge, compare the logical error rates at p = 0.02 and 0.04, and explain what pairing adds.",
+          "Core: in the memory example, add a policy that reads the syndrome five times. For which q is it better than three readings, if each reading also adds data noise p/3?",
+          "Stretch: write a phase-flip version of the surface-code simulation by swapping the roles of rows and columns, combine both in a depolarising model, and estimate where the curves for d = 3 and d = 5 cross."
+        ],
+        "es": [
+          "Calentamiento: usa `commute` para listar los síndromes del código de inversión de bit de 3 qubits (ZZI, IZZ) para los nueve errores de Pauli de un qubit y señala qué errores no puede ver.",
+          "Núcleo: en el ejemplo de nueve qubits, aplica errores Z en q0 y q1 y luego en q0 y q3. Uno de los dos es inofensivo y el otro es un error lógico. Explica por qué con las comprobaciones.",
+          "Núcleo: cambia el decodificador del código de superficie para que envíe siempre cada defecto a su borde más cercano, compara las tasas de error lógico en p = 0.02 y 0.04 y explica qué aporta el emparejamiento.",
+          "Núcleo: en el ejemplo de la memoria, agrega una política que lea el síndrome cinco veces. ¿Para qué q es mejor que tres lecturas si cada lectura también agrega ruido p/3 a los datos?",
+          "Reto: escribe una versión de inversión de fase de la simulación del código de superficie intercambiando filas y columnas, combina ambas en un modelo despolarizante y estima dónde se cruzan las curvas de d = 3 y d = 5."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A qubit of the nine-qubit code suffers a rotation by a tiny angle about the X axis. Why is it enough to know how to undo a full X?",
+          "For the five-qubit code with generators XZZXI, IXZZX, XIXZZ, ZXIXZ, find the syndrome of Z on the third qubit (position 2).",
+          "A group reports that its d = 5 code has a higher logical error rate than its d = 3 code. What does this say about the physical error rate, and is a d = 7 code a good next step?",
+          "Why do resource estimates count T gates and mostly ignore H, S and CNOT?"
+        ],
+        "es": [
+          "Un qubit del código de nueve qubits sufre una rotación de un ángulo muy pequeño alrededor del eje X. ¿Por qué basta con saber deshacer una X completa?",
+          "Para el código de cinco qubits con generadores XZZXI, IXZZX, XIXZZ, ZXIXZ, encuentra el síndrome de Z en el tercer qubit (posición 2).",
+          "Un grupo informa que su código d = 5 tiene una tasa de error lógico mayor que su código d = 3. ¿Qué dice esto sobre la tasa de error físico, y es buena idea pasar a un código d = 7?",
+          "¿Por qué las estimaciones de recursos cuentan las compuertas T y casi ignoran H, S y CNOT?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Shor's Nine-Qubit Code",
+            "es": "Código de nueve qubits de Shor"
+          },
+          "definition": {
+            "en": "The first quantum code (1995): a phase-flip code whose three qubits are each protected by a bit-flip code. Six ZZ checks locate a bit flip and two six-qubit X checks locate the block of a phase flip, so any error on one qubit is corrected.",
+            "es": "El primer código cuántico (1995): un código de inversión de fase cuyos tres qubits están protegidos cada uno por un código de inversión de bit. Seis comprobaciones ZZ ubican una inversión de bit y dos comprobaciones X de seis qubits ubican el bloque de una inversión de fase, así que se corrige cualquier error en un qubit."
+          }
+        },
+        {
+          "term": {
+            "en": "The Stabiliser Formalism",
+            "es": "El formalismo de estabilizadores"
+          },
+          "definition": {
+            "en": "Describing a state or code by the Pauli strings that leave it unchanged. n qubits with n - k independent commuting generators encode k logical qubits; an error flips the sign of every generator it anticommutes with, and those signs are the syndrome.",
+            "es": "Describir un estado o un código con las cadenas de Pauli que lo dejan igual. n qubits con n - k generadores independientes que conmutan codifican k qubits lógicos; un error cambia el signo de cada generador con el que anticonmuta, y esos signos son el síndrome."
+          }
+        },
+        {
+          "term": {
+            "en": "The Steane Code and Transversal Gates",
+            "es": "El código de Steane y las compuertas transversales"
+          },
+          "definition": {
+            "en": "A code that stores one logical qubit in seven, using the parity checks of the [7,4] Hamming code for both X and Z errors. A transversal gate acts separately on each qubit (or each pair of matching qubits), so it cannot spread one error inside a block; H, S and CNOT have this form here.",
+            "es": "Un código que guarda un qubit lógico en siete y usa las comprobaciones de paridad del código de Hamming [7,4] para errores X y Z. Una compuerta transversal actúa por separado en cada qubit (o en cada par de qubits correspondientes), así que no puede propagar un error dentro de un bloque; aquí H, S y CNOT tienen esa forma."
+          }
+        },
+        {
+          "term": {
+            "en": "Surface Codes and Thresholds",
+            "es": "Códigos de superficie y umbrales"
+          },
+          "definition": {
+            "en": "Codes on a two-dimensional grid with checks between neighbours only. Errors form chains whose ends light up checks, and a decoder pairs them. If the physical error rate is below a threshold, the logical rate falls exponentially with the distance d, at the price of about 2d^2 physical qubits.",
+            "es": "Códigos sobre una cuadrícula bidimensional con comprobaciones solo entre vecinos. Los errores forman cadenas cuyos extremos encienden comprobaciones, y un decodificador las empareja. Si la tasa de error físico está por debajo de un umbral, la tasa lógica baja exponencialmente con la distancia d, a cambio de unos 2d^2 qubits físicos."
+          }
+        },
+        {
+          "term": {
+            "en": "Magic States and Resource Estimates",
+            "es": "Estados mágicos y estimaciones de recursos"
+          },
+          "definition": {
+            "en": "A magic state such as (|0> + e^(i pi/4)|1>)/sqrt2 is consumed to perform a T gate with Clifford gates only. Noisy copies are distilled into fewer, cleaner ones. A resource estimate combines the number of T gates, the logical qubits, the error rate and the code distance into physical qubits and time.",
+            "es": "Un estado mágico como (|0> + e^(i pi/4)|1>)/sqrt2 se consume para hacer una compuerta T solo con compuertas de Clifford. Las copias ruidosas se destilan en menos copias más limpias. Una estimación de recursos combina el número de compuertas T, los qubits lógicos, la tasa de error y la distancia del código en qubits físicos y tiempo."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Clifford Gate",
+            "es": "Compuerta de Clifford"
+          },
+          "definition": {
+            "en": "A gate that turns every Pauli string into another Pauli string, generated by H, S and CNOT. Circuits with Clifford gates, basis-state inputs and Pauli measurements can be simulated efficiently on a classical computer, and adding the T gate makes the set universal.",
+            "es": "Una compuerta que convierte toda cadena de Pauli en otra cadena de Pauli; las generan H, S y CNOT. Los circuitos con compuertas de Clifford, entradas en estados base y mediciones de Pauli se simulan con eficiencia en una computadora clásica, y al agregar la compuerta T el conjunto se vuelve universal."
+          }
+        },
+        {
+          "term": {
+            "en": "Code Distance",
+            "es": "Distancia del código"
+          },
+          "definition": {
+            "en": "The smallest number of qubits an error must touch to change the logical state without being detected. A code of distance d detects up to d - 1 errors and corrects up to floor((d - 1)/2).",
+            "es": "El menor número de qubits que un error debe tocar para cambiar el estado lógico sin ser detectado. Un código de distancia d detecta hasta d - 1 errores y corrige hasta piso((d - 1)/2)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "IBM Quantum Learning: Foundations of Quantum Error Correction",
+            "es": "IBM Quantum Learning: fundamentos de la corrección de errores cuánticos"
+          },
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction"
+        },
+        {
+          "label": {
+            "en": "Error Correction Zoo: a catalogue of codes",
+            "es": "Error Correction Zoo: catálogo de códigos"
+          },
+          "url": "https://errorcorrectionzoo.org/"
+        },
+        {
+          "label": {
+            "en": "Daniel Gottesman: An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation",
+            "es": "Daniel Gottesman: introducción a la corrección de errores y la tolerancia a fallos"
+          },
+          "url": "https://arxiv.org/abs/0904.2557"
+        },
+        {
+          "label": {
+            "en": "Fowler et al.: Surface codes, towards practical large-scale quantum computation",
+            "es": "Fowler et al.: códigos de superficie para la computación cuántica a gran escala"
+          },
+          "url": "https://arxiv.org/abs/1208.0928"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The nine-qubit code meets the error cos(t) I - i sin(t) X on one qubit, with t = 20 degrees. What happens when all checks are measured?",
+            "es": "El código de nueve qubits recibe el error cos(t) I - i sin(t) X en un qubit, con t = 20 grados. ¿Qué pasa al medir todas las comprobaciones?"
+          },
+          "options": {
+            "en": [
+              "The state jumps to 'no error' (88%) or 'full X' (12%), and both are repaired exactly",
+              "The error stays and grows in later rounds",
+              "The syndrome reports the angle t",
+              "The logical state collapses to |0_L> or |1_L>"
+            ],
+            "es": [
+              "El estado salta a «sin error» (88%) o «X completa» (12%), y ambos se reparan con exactitud",
+              "El error permanece y crece en rondas posteriores",
+              "El síndrome informa el ángulo t",
+              "El estado lógico colapsa a |0_L> o |1_L>"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The two parts of the superposition have different syndromes, so measuring the checks selects one. The checks never reveal the logical amplitudes.",
+            "es": "Las dos partes de la superposición tienen síndromes distintos, así que medir las comprobaciones elige una. Las comprobaciones nunca revelan las amplitudes lógicas."
+          }
+        },
+        {
+          "question": {
+            "en": "Do XXI and ZIZ commute?",
+            "es": "¿Conmutan XXI y ZIZ?"
+          },
+          "options": {
+            "en": [
+              "Only if a global phase is ignored",
+              "Yes: they share no position with the same letter",
+              "Yes: they have the same number of I's",
+              "No: they differ, with neither being I, in exactly one position"
+            ],
+            "es": [
+              "Solo si se ignora una fase global",
+              "Sí: no comparten ninguna posición con la misma letra",
+              "Sí: tienen la misma cantidad de letras I",
+              "No: difieren, sin que ninguna sea I, en exactamente una posición"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Only position 0 has X against Z. Pauli strings commute when the number of such clashes is even.",
+            "es": "Solo la posición 0 tiene X contra Z. Las cadenas de Pauli conmutan cuando el número de esos choques es par."
+          }
+        },
+        {
+          "question": {
+            "en": "A stabiliser code has n = 7 qubits and 6 independent generators. How many logical qubits does it hold?",
+            "es": "Un código de estabilizadores tiene n = 7 qubits y 6 generadores independientes. ¿Cuántos qubits lógicos guarda?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "6",
+              "7",
+              "2^6"
+            ],
+            "es": [
+              "1",
+              "6",
+              "7",
+              "2^6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "k = n - (number of generators) = 1. This is the Steane code: three X-type and three Z-type checks.",
+            "es": "k = n - (número de generadores) = 1. Es el código de Steane: tres comprobaciones de tipo X y tres de tipo Z."
+          }
+        },
+        {
+          "question": {
+            "en": "A 200-qubit circuit with only H, S and CNOT gates creates a highly entangled state. How hard is it to simulate its Pauli measurements classically?",
+            "es": "Un circuito de 200 qubits con solo compuertas H, S y CNOT crea un estado muy entrelazado. ¿Qué tan difícil es simular clásicamente sus mediciones de Pauli?"
+          },
+          "options": {
+            "en": [
+              "Possible only if the entanglement is removed first",
+              "Impossible: 2^200 amplitudes are needed",
+              "Easy: update 200 Pauli strings, about 80,000 bits",
+              "As hard as factoring a 200-bit number"
+            ],
+            "es": [
+              "Posible solo si antes se elimina el entrelazamiento",
+              "Imposible: se necesitan 2^200 amplitudes",
+              "Fácil: se actualizan 200 cadenas de Pauli, unos 80,000 bits",
+              "Tan difícil como factorizar un número de 200 bits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is the Gottesman-Knill theorem. Entanglement alone does not make a computation hard; non-Clifford gates such as T are needed.",
+            "es": "Es el teorema de Gottesman-Knill. El entrelazamiento por sí solo no hace difícil un cálculo; hacen falta compuertas que no sean de Clifford, como T."
+          }
+        },
+        {
+          "question": {
+            "en": "In the Steane code, bit flips hit positions 1 and 2. What does the decoder do?",
+            "es": "En el código de Steane, hay inversiones de bit en las posiciones 1 y 2. ¿Qué hace el decodificador?"
+          },
+          "options": {
+            "en": [
+              "It sees syndrome 0 and does nothing",
+              "It corrects both errors",
+              "It reports that two errors happened",
+              "It sees syndrome 3, flips position 3 and completes a logical X error"
+            ],
+            "es": [
+              "Ve el síndrome 0 y no hace nada",
+              "Corrige los dos errores",
+              "Avisa que hubo dos errores",
+              "Ve el síndrome 3, invierte la posición 3 y completa un error X lógico"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The syndrome is the XOR of the positions, 1 XOR 2 = 3. A distance-3 code corrects one error; two errors look like a different single one.",
+            "es": "El síndrome es el XOR de las posiciones, 1 XOR 2 = 3. Un código de distancia 3 corrige un error; dos errores parecen uno solo distinto."
+          }
+        },
+        {
+          "question": {
+            "en": "Surface-code data show logical error rates 0.072 (d = 3), 0.057 (d = 5) and 0.044 (d = 7) at p = 0.07. What can you conclude?",
+            "es": "Los datos de un código de superficie muestran tasas de error lógico 0.072 (d = 3), 0.057 (d = 5) y 0.044 (d = 7) con p = 0.07. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "The code is useless because the logical rate is about the physical rate",
+              "p = 0.07 is below the threshold of this model, but close to it, so the gain per step in d is small",
+              "p = 0.07 is above the threshold",
+              "The decoder must be wrong, because rates should drop by a factor of 10"
+            ],
+            "es": [
+              "El código es inútil porque la tasa lógica es parecida a la física",
+              "p = 0.07 está por debajo del umbral de este modelo, pero cerca, así que la ganancia por cada aumento de d es pequeña",
+              "p = 0.07 está por encima del umbral",
+              "El decodificador debe estar mal, porque las tasas deberían bajar 10 veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Suppression is weak near the threshold and strong far below it. That is why hardware groups aim for error rates about ten times under it.",
+            "es": "La supresión es débil cerca del umbral y fuerte muy por debajo. Por eso los grupos de hardware buscan tasas de error unas diez veces menores."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a T gate on every qubit of a Steane block not serve as a logical gate?",
+            "es": "¿Por qué una compuerta T en cada qubit de un bloque de Steane no sirve como compuerta lógica?"
+          },
+          "options": {
+            "en": [
+              "It takes seven times longer than a logical gate may take",
+              "T is not unitary",
+              "It moves the state out of the code: only 0.5625 of the weight stays",
+              "It measures the block"
+            ],
+            "es": [
+              "Tarda siete veces más de lo que puede tardar una compuerta lógica",
+              "T no es unitaria",
+              "Saca el estado del código: solo queda 0.5625 del peso",
+              "Mide el bloque"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Words of weight 4 pick up the phase e^(i pi) = -1 relative to 0000000. The Eastin-Knill theorem says that no useful code has a universal set of transversal gates.",
+            "es": "Las palabras de peso 4 reciben la fase e^(i pi) = -1 respecto a 0000000. El teorema de Eastin-Knill dice que ningún código útil tiene un conjunto universal de compuertas transversales."
+          }
+        },
+        {
+          "question": {
+            "en": "Magic states come out of the hardware with error 0.001. One 15-to-1 round gives about 35 p^3. Is one round enough for an algorithm with 10^9 T gates and a total failure budget of 1%?",
+            "es": "Los estados mágicos salen del hardware con error 0.001. Una ronda 15 a 1 da cerca de 35 p^3. ¿Basta una ronda para un algoritmo con 10^9 compuertas T y un presupuesto total de fallo de 1%?"
+          },
+          "options": {
+            "en": [
+              "No: 3.5e-8 per state times 10^9 gives about 35 expected errors, so a second round is needed",
+              "Yes: 3.5e-8 is far below 1%",
+              "Yes: errors in T gates cancel on average",
+              "No: distillation cannot improve states with error 0.001"
+            ],
+            "es": [
+              "No: 3.5e-8 por estado por 10^9 da unos 35 errores esperados, así que hace falta una segunda ronda",
+              "Sí: 3.5e-8 está muy por debajo de 1%",
+              "Sí: los errores en las compuertas T se cancelan en promedio",
+              "No: la destilación no puede mejorar estados con error 0.001"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Multiply the error per state by the number of states. You need about 1e-11 each, and two rounds reach 1.5e-21.",
+            "es": "Multiplica el error por estado por la cantidad de estados. Necesitas cerca de 1e-11 en cada uno, y dos rondas llegan a 1.5e-21."
+          }
+        },
+        {
+          "question": {
+            "en": "In the memory simulation with p = q = 0.01, acting on every noisy syndrome gives a logical error of 0.0515 and voting over three readings gives 0.0245. Why?",
+            "es": "En la simulación de memoria con p = q = 0.01, actuar ante cada síndrome ruidoso da un error lógico de 0.0515 y votar entre tres lecturas da 0.0245. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The difference is only luck, because the code is the same",
+              "Voting corrects two data errors at once",
+              "Three readings reduce the noise of the data qubits",
+              "A false syndrome makes the decoder flip a healthy qubit, and voting removes most false syndromes"
+            ],
+            "es": [
+              "La diferencia es solo suerte, porque el código es el mismo",
+              "Votar corrige dos errores de datos a la vez",
+              "Tres lecturas reducen el ruido de los qubits de datos",
+              "Un síndrome falso hace que el decodificador invierta un qubit sano, y votar elimina casi todos los síndromes falsos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With perfect checks the rate is 0.0215, so voting recovers nearly all the loss. This model charges nothing for the extra readings; real ones take time and add data errors.",
+            "es": "Con comprobaciones perfectas la tasa es 0.0215, así que votar recupera casi toda la pérdida. Este modelo no cobra nada por las lecturas extra; las reales toman tiempo y agregan errores en los datos."
+          }
+        }
+      ]
+    },
+    "qc-near-term": {
+      "minutes": 140,
+      "prerequisites": [
+        "qc-fault-tolerance"
+      ],
+      "whyItMatters": {
+        "en": "Between the textbook circuit and a trustworthy number there is a long road, and this module walks it. Anyone can call a cloud service and get counts back. Knowing what those counts mean takes the skills collected here. You will train a circuit when every energy is a noisy estimate, and see why the choice of optimiser is really a choice about how to spend shots. You will look at quantum machine learning without the marketing: what a quantum kernel computes, when a laptop computes the same thing, and why gradients can vanish. You will write a small compiler, because the circuit that runs is never the circuit you drew, and find that a version designed for the wiring beats a naive one by a factor of two. You will apply error mitigation, which gives better averages without a single extra qubit, and compute the bill that explains why it cannot replace error correction. Quantum communication gets its own topic, since key distribution is a quantum technology that has been deployed for years, with real limits of its own. Then complexity theory draws the map: what BQP contains, what is proven, what is only believed, and how long a quadratic speedup must run to pay for slower hardware. The capstone puts all of it into one experiment and ends the way an honest report should, with classical baselines on the same page.",
+        "es": "Entre el circuito del libro y un número confiable hay un camino largo, y este módulo lo recorre. Cualquiera puede llamar a un servicio en la nube y recibir conteos. Saber qué significan esos conteos requiere las habilidades reunidas aquí. Entrenarás un circuito cuando cada energía es una estimación ruidosa y verás que elegir el optimizador es, en realidad, elegir cómo gastar los disparos. Mirarás el aprendizaje automático cuántico sin mercadotecnia: qué calcula un kernel cuántico, cuándo una laptop calcula lo mismo y por qué los gradientes pueden desvanecerse. Escribirás un compilador pequeño, porque el circuito que se ejecuta nunca es el que dibujaste, y encontrarás que una versión diseñada para el cableado le gana a una ingenua por un factor de dos. Aplicarás mitigación de errores, que da mejores promedios sin un solo qubit adicional, y calcularás la factura que explica por qué no puede reemplazar a la corrección de errores. La comunicación cuántica tiene su propio tema, porque la distribución de claves es una tecnología cuántica instalada desde hace años, con sus propios límites. Después, la teoría de la complejidad dibuja el mapa: qué contiene BQP, qué está demostrado, qué solo se cree y cuánto tiempo debe correr una aceleración cuadrática para compensar un hardware más lento. El proyecto final reúne todo en un experimento y termina como debe terminar un informe honesto, con los métodos clásicos en la misma página."
+      },
+      "objectives": {
+        "en": [
+          "Train a variational circuit from shots with parameter shift and SPSA, compare them at equal budget, and test claims about quantum kernels and trainability.",
+          "Route a circuit onto a device graph, cancel redundant gates, verify the result, and connect gate counts with success probability and platform differences.",
+          "Apply zero-noise extrapolation and read-out correction, state their assumptions, and compute the sampling overhead of cancelling noise.",
+          "Simulate BB84 with an eavesdropper, compute the secret fraction from the error rate, and explain what repeaters and entanglement swapping add.",
+          "Place problems relative to BQP, quote proven query bounds, and estimate when a polynomial speedup beats a faster classical machine."
+        ],
+        "es": [
+          "Entrenar un circuito variacional con disparos usando desplazamiento de parámetros y SPSA, compararlos con el mismo presupuesto y poner a prueba afirmaciones sobre kernels cuánticos y entrenabilidad.",
+          "Enrutar un circuito sobre el grafo de un dispositivo, cancelar compuertas redundantes, verificar el resultado y relacionar los conteos con la probabilidad de éxito y las diferencias entre plataformas.",
+          "Aplicar extrapolación a ruido cero y corrección de lectura, enunciar sus supuestos y calcular el costo de muestreo de cancelar el ruido.",
+          "Simular BB84 con una espía, calcular la fracción secreta a partir de la tasa de error y explicar qué aportan los repetidores y el intercambio de entrelazamiento.",
+          "Ubicar problemas respecto a BQP, citar cotas de consultas demostradas y estimar cuándo una aceleración polinomial supera a una máquina clásica más rápida."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "VQE, QAOA and the noise models of Quantum Computing in Practice",
+          "Channels, Werner states and fidelity from Mixed States",
+          "Basic optimisation and standard errors"
+        ],
+        "es": [
+          "VQE, QAOA y los modelos de ruido de La computación cuántica en la práctica",
+          "Canales, estados de Werner y fidelidad de Estados mixtos",
+          "Optimización básica y errores estándar"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In variational training the budget is shots. SPSA uses two circuit evaluations per step whatever the number of parameters, while parameter shift gives exact gradient formulas at a cost that grows with the parameters.",
+          "Connectivity decides the real gate count. Placement, routing and circuits written for the device often matter more than small gains in gate fidelity.",
+          "Error mitigation corrects averages at an exponential price in shots, so it extends the reach of a device and does not make it scalable.",
+          "Quantum key distribution detects listeners through the error rate and stops being secure near 11% for BB84. It still needs an authenticated classical channel.",
+          "BQP lies between BPP and PSPACE and is not believed to contain NP-complete problems. Quadratic speedups are easily eaten by slow, error-corrected hardware."
+        ],
+        "es": [
+          "En el entrenamiento variacional el presupuesto son los disparos. SPSA usa dos evaluaciones del circuito por paso sin importar cuántos parámetros haya, mientras que el desplazamiento de parámetros da fórmulas exactas del gradiente a un costo que crece con los parámetros.",
+          "La conectividad decide el conteo real de compuertas. La ubicación, el enrutamiento y los circuitos escritos para el dispositivo suelen importar más que pequeñas mejoras en la fidelidad de las compuertas.",
+          "La mitigación de errores corrige promedios a un precio exponencial en disparos, así que amplía el alcance de un dispositivo pero no lo hace escalable.",
+          "La distribución cuántica de claves detecta a quien escucha por la tasa de error y deja de ser segura cerca del 11% en BB84. Aun así necesita un canal clásico autenticado.",
+          "BQP está entre BPP y PSPACE y no se cree que contenga problemas NP-completos. Un hardware lento y con corrección de errores se come con facilidad las aceleraciones cuadráticas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting the best of many noisy energies. Selecting the minimum of noisy estimates is biased low, so re-measure the final circuit with fresh shots.",
+          "Comparing a tuned quantum model with an untuned classical one. A fair baseline gets the same effort and the same data.",
+          "Extrapolating to zero noise far outside the measured range. When the folded circuits are almost pure noise, the fit returns a confident wrong number.",
+          "Calling quantum key distribution 'unbreakable'. The proof covers ideal devices, and real systems have been attacked through their detectors and light sources."
+        ],
+        "es": [
+          "Informar la mejor de muchas energías ruidosas. Elegir el mínimo de estimaciones con ruido está sesgado hacia abajo, así que vuelve a medir el circuito final con disparos nuevos.",
+          "Comparar un modelo cuántico ajustado con uno clásico sin ajustar. Una comparación justa recibe el mismo esfuerzo y los mismos datos.",
+          "Extrapolar a ruido cero muy lejos del rango medido. Cuando los circuitos plegados son casi puro ruido, el ajuste devuelve con total confianza un número incorrecto.",
+          "Llamar «inviolable» a la distribución cuántica de claves. La demostración cubre dispositivos ideales, y se han atacado sistemas reales por sus detectores y fuentes de luz."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the routing example, add a star-shaped device (qubit 0 connected to all the others) and predict before running whether the QFT needs more or fewer CNOTs than on the line.",
+          "Core: rerun the training example with 50 and with 1000 shots per energy at a fixed TOTAL number of shots. Which combination of shots per energy and steps works best for each optimiser?",
+          "Core: add read-out error to the extrapolation example. Show that zero-noise extrapolation does not remove it, then combine both corrections in the right order.",
+          "Core: extend BB84 with a photon loss of 90% and an eavesdropper who only listens to a fraction of the photons, and find the largest fraction that still leaves a positive secret rate at 1% channel noise.",
+          "Stretch: turn the capstone into a study: 10 random graphs, layers 1 to 3 and CNOT error 0.002, 0.01 and 0.03. Report for each error rate the best number of layers and how often QAOA beats the best of 5 random guesses."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de enrutamiento, agrega un dispositivo en forma de estrella (el qubit 0 conectado a todos los demás) y predice antes de ejecutar si la QFT necesita más o menos CNOT que en la línea.",
+          "Núcleo: ejecuta de nuevo el ejemplo de entrenamiento con 50 y con 1000 disparos por energía y un número TOTAL fijo de disparos. ¿Qué combinación de disparos por energía y pasos funciona mejor para cada optimizador?",
+          "Núcleo: agrega error de lectura al ejemplo de extrapolación. Muestra que la extrapolación a ruido cero no lo elimina y luego combina ambas correcciones en el orden correcto.",
+          "Núcleo: extiende BB84 con una pérdida de fotones del 90% y una espía que solo escucha una fracción de los fotones, y encuentra la mayor fracción que todavía deja una tasa secreta positiva con 1% de ruido en el canal.",
+          "Reto: convierte el proyecto final en un estudio: 10 grafos aleatorios, de 1 a 3 capas y error de CNOT de 0.002, 0.01 y 0.03. Informa para cada tasa de error el mejor número de capas y con qué frecuencia QAOA supera al mejor de 5 intentos al azar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A circuit has 50 parameters and each energy estimate costs 1000 shots. How many shots does one optimisation step cost with parameter shift and with SPSA? When would you still prefer parameter shift?",
+          "Two measurements give 0.60 at noise level 1 and 0.40 at noise level 3. What does linear extrapolation predict at zero noise, and what does the exponential fit predict?",
+          "Alice and Bob measure an error rate of 14% in the bits they compare. What should they do, and does it matter whether the errors came from Eve or from a bad cable?",
+          "Someone says: 'A quantum computer tries all solutions in parallel, so it solves NP-complete problems.' Give two precise reasons why this is wrong."
+        ],
+        "es": [
+          "Un circuito tiene 50 parámetros y cada estimación de energía cuesta 1000 disparos. ¿Cuántos disparos cuesta un paso de optimización con desplazamiento de parámetros y con SPSA? ¿Cuándo preferirías de todos modos el desplazamiento de parámetros?",
+          "Dos mediciones dan 0.60 con nivel de ruido 1 y 0.40 con nivel 3. ¿Qué predice la extrapolación lineal a ruido cero y qué predice el ajuste exponencial?",
+          "Alicia y Bob miden una tasa de error del 14% en los bits que comparan. ¿Qué deben hacer? ¿Importa si los errores vinieron de Eva o de un cable malo?",
+          "Alguien dice: «Una computadora cuántica prueba todas las soluciones en paralelo, así que resuelve problemas NP-completos». Da dos razones precisas por las que esto es incorrecto."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Variational Training and Quantum Machine Learning",
+            "es": "Entrenamiento variacional y aprendizaje automático cuántico"
+          },
+          "definition": {
+            "en": "Adjusting the angles of a circuit with a classical optimiser that sees only estimates from shots. Quantum machine learning uses such circuits, or kernels |<x|y>|^2 computed from them, as models of data. A demonstrated practical advantage over good classical models on ordinary data is still missing.",
+            "es": "Ajustar los ángulos de un circuito con un optimizador clásico que solo ve estimaciones a partir de disparos. El aprendizaje automático cuántico usa esos circuitos, o kernels |<x|y>|^2 calculados con ellos, como modelos de datos. Todavía falta una ventaja práctica demostrada sobre buenos modelos clásicos con datos comunes."
+          }
+        },
+        {
+          "term": {
+            "en": "Compilation, Routing and Hardware",
+            "es": "Compilación, enrutamiento y hardware"
+          },
+          "definition": {
+            "en": "Translating a circuit into the native gates of a device and inserting SWAPs so that every two-qubit gate acts on connected qubits. Superconducting chips usually offer nearest-neighbour wiring and fast gates, trapped ions all-to-all coupling with slow gates, and neutral atoms can be moved between operations.",
+            "es": "Traducir un circuito a las compuertas nativas de un dispositivo e insertar SWAP para que cada compuerta de dos qubits actúe sobre qubits conectados. Los chips superconductores suelen ofrecer conexión entre vecinos y compuertas rápidas, los iones atrapados conexión de todos con todos y compuertas lentas, y los átomos neutros se pueden mover entre operaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Mitigation",
+            "es": "Mitigación de errores"
+          },
+          "definition": {
+            "en": "Methods that improve an estimated average without encoding qubits: extrapolating results measured at increased noise to zero noise, inverting read-out errors, or cancelling noise with random sampling. They amplify statistical error, and the number of shots grows exponentially with the number of noisy gates.",
+            "es": "Métodos que mejoran un promedio estimado sin codificar qubits: extrapolar a ruido cero resultados medidos con más ruido, invertir errores de lectura o cancelar el ruido con muestreo aleatorio. Amplifican el error estadístico, y el número de disparos crece de forma exponencial con el número de compuertas ruidosas."
+          }
+        },
+        {
+          "term": {
+            "en": "Quantum Key Distribution and Networks",
+            "es": "Distribución cuántica de claves y redes"
+          },
+          "definition": {
+            "en": "Protocols such as BB84 let two parties grow a shared secret key: measuring in the wrong basis disturbs the photons, so listening shows up as errors. Loss limits the distance, and quantum repeaters extend it by swapping entanglement between short links.",
+            "es": "Protocolos como BB84 permiten que dos partes hagan crecer una clave secreta compartida: medir en la base equivocada perturba los fotones, así que escuchar aparece como errores. La pérdida limita la distancia, y los repetidores cuánticos la amplían intercambiando entrelazamiento entre enlaces cortos."
+          }
+        },
+        {
+          "term": {
+            "en": "BQP and the Limits of Quantum Speedup",
+            "es": "BQP y los límites de la aceleración cuántica"
+          },
+          "definition": {
+            "en": "BQP is the class of decision problems that a quantum computer solves in polynomial time with error at most 1/3. It contains BPP and is contained in PSPACE. Lower bounds on queries, such as sqrt(N) for unstructured search, prove that many problems admit at most polynomial speedups in the black-box model.",
+            "es": "BQP es la clase de problemas de decisión que una computadora cuántica resuelve en tiempo polinomial con error de 1/3 como máximo. Contiene a BPP y está contenida en PSPACE. Las cotas inferiores de consultas, como sqrt(N) para la búsqueda sin estructura, demuestran que muchos problemas admiten como máximo aceleraciones polinomiales en el modelo de caja negra."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Barren Plateau",
+            "es": "Meseta estéril"
+          },
+          "definition": {
+            "en": "A region of the training landscape where gradients shrink exponentially with the number of qubits, so that telling 'up' from 'down' needs exponentially many shots. It appears in deep random circuits, with global cost functions and with noise.",
+            "es": "Una región del paisaje de entrenamiento donde los gradientes se reducen de forma exponencial con el número de qubits, de modo que distinguir «sube» de «baja» requiere una cantidad exponencial de disparos. Aparece en circuitos aleatorios profundos, con funciones de costo globales y con ruido."
+          }
+        },
+        {
+          "term": {
+            "en": "Zero-Noise Extrapolation",
+            "es": "Extrapolación a ruido cero"
+          },
+          "definition": {
+            "en": "Running the same circuit at several amplified noise levels, for example by replacing a gate G with G G^-1 G, and fitting a curve to estimate the value at zero noise. It needs no extra qubits, but it enlarges the statistical error and depends on the chosen curve.",
+            "es": "Ejecutar el mismo circuito con varios niveles de ruido amplificado, por ejemplo cambiando una compuerta G por G G^-1 G, y ajustar una curva para estimar el valor a ruido cero. No necesita qubits adicionales, pero agranda el error estadístico y depende de la curva elegida."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "IBM Quantum Learning: Utility-scale quantum computing",
+            "es": "IBM Quantum Learning: computación cuántica a escala de utilidad"
+          },
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing"
+        },
+        {
+          "label": {
+            "en": "Mitiq: open-source error mitigation toolkit (docs)",
+            "es": "Mitiq: herramientas abiertas de mitigación de errores (documentación)"
+          },
+          "url": "https://mitiq.readthedocs.io/"
+        },
+        {
+          "label": {
+            "en": "Cerezo et al.: Variational Quantum Algorithms",
+            "es": "Cerezo et al.: algoritmos cuánticos variacionales"
+          },
+          "url": "https://arxiv.org/abs/2012.09265"
+        },
+        {
+          "label": {
+            "en": "Scott Aaronson: Read the fine print (quantum machine learning)",
+            "es": "Scott Aaronson: lee la letra pequeña (aprendizaje automático cuántico)"
+          },
+          "url": "https://scottaaronson.com/papers/qml.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You have 360 energy evaluations and a circuit with 90 parameters. How many optimisation steps do you get?",
+            "es": "Tienes 360 evaluaciones de energía y un circuito con 90 parámetros. ¿Cuántos pasos de optimización te alcanzan?"
+          },
+          "options": {
+            "en": [
+              "180 with parameter shift, 2 with SPSA",
+              "2 with parameter shift, 180 with SPSA",
+              "4 with either method",
+              "360 with either method"
+            ],
+            "es": [
+              "180 con desplazamiento de parámetros, 2 con SPSA",
+              "2 con desplazamiento de parámetros, 180 con SPSA",
+              "4 con cualquiera de los dos",
+              "360 con cualquiera de los dos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Parameter shift needs 2 evaluations per parameter, 180 per step. SPSA always needs 2, but each of its steps follows a rough random direction.",
+            "es": "El desplazamiento de parámetros necesita 2 evaluaciones por parámetro, 180 por paso. SPSA siempre necesita 2, pero cada paso sigue una dirección aleatoria aproximada."
+          }
+        },
+        {
+          "question": {
+            "en": "A paper reports 95% accuracy with a quantum kernel that encodes each feature in one RY rotation, with no entangling gates. What should you check first?",
+            "es": "Un artículo informa 95% de exactitud con un kernel cuántico que codifica cada característica en una rotación RY, sin compuertas que entrelacen. ¿Qué deberías revisar primero?"
+          },
+          "options": {
+            "en": [
+              "Whether the qubits were superconducting or ions",
+              "Whether 95% is higher than 90%",
+              "Whether the kernel is just a product of cosines, computable in a loop over the features",
+              "Whether the test set was larger than the number of qubits"
+            ],
+            "es": [
+              "Si los qubits eran superconductores o iones",
+              "Si 95% es mayor que 90%",
+              "Si el kernel es solo un producto de cosenos, calculable con un ciclo sobre las características",
+              "Si el conjunto de prueba era mayor que el número de qubits"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Without entanglement the overlap factorises: the product of cos^2((x_i - y_i)/2). It may still be a fine kernel, but no quantum computer is needed.",
+            "es": "Sin entrelazamiento el solapamiento se factoriza: el producto de cos^2((x_i - y_i)/2). Puede ser un buen kernel, pero no hace falta una computadora cuántica."
+          }
+        },
+        {
+          "question": {
+            "en": "The same QFT needs 30 CNOTs with all-to-all coupling, 90 on a line with naive routing and 45 on the line with a circuit written for it. What is the lesson?",
+            "es": "La misma QFT necesita 30 CNOT con conexión total, 90 en una línea con enrutamiento ingenuo y 45 en la línea con un circuito escrito para ella. ¿Cuál es la lección?"
+          },
+          "options": {
+            "en": [
+              "Designing for the connectivity can recover most of what limited wiring costs",
+              "Lines can never run a QFT correctly",
+              "Connectivity does not matter, because all versions give the same state",
+              "Routing always triples the number of CNOTs"
+            ],
+            "es": [
+              "Diseñar para la conectividad puede recuperar la mayor parte de lo que cuesta un cableado limitado",
+              "Una línea nunca puede ejecutar bien una QFT",
+              "La conectividad no importa, porque todas las versiones dan el mismo estado",
+              "El enrutamiento siempre triplica el número de CNOT"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All versions are correct, but at 0.995 per CNOT they succeed with probability 0.860, 0.637 and 0.798. The hand-written one merges each SWAP with a phase gate.",
+            "es": "Todas las versiones son correctas, pero con 0.995 por CNOT aciertan con probabilidad 0.860, 0.637 y 0.798. La escrita a mano une cada SWAP con una compuerta de fase."
+          }
+        },
+        {
+          "question": {
+            "en": "Which task can zero-noise extrapolation NOT help with?",
+            "es": "¿En qué tarea NO puede ayudar la extrapolación a ruido cero?"
+          },
+          "options": {
+            "en": [
+              "Estimating the expected cut of a QAOA circuit",
+              "Estimating the average magnetisation of a spin chain",
+              "Estimating the energy of a small molecule",
+              "Making Shor's algorithm return the right y in a single run"
+            ],
+            "es": [
+              "Estimar el corte esperado de un circuito QAOA",
+              "Estimar la magnetización promedio de una cadena de espines",
+              "Estimar la energía de una molécula pequeña",
+              "Hacer que el algoritmo de Shor devuelva el y correcto en una sola ejecución"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Mitigation repairs expectation values after many shots. It does not produce cleaner individual samples.",
+            "es": "La mitigación repara valores esperados después de muchos disparos. No produce muestras individuales más limpias."
+          }
+        },
+        {
+          "question": {
+            "en": "Cancelling the noise of a circuit costs gamma^(2G) times more shots, with gamma = 1.0094. G grows from 100 to 500 gates. What happens to the price?",
+            "es": "Cancelar el ruido de un circuito cuesta gamma^(2G) veces más disparos, con gamma = 1.0094. G crece de 100 a 500 compuertas. ¿Qué pasa con el precio?"
+          },
+          "options": {
+            "en": [
+              "It is 5 times higher",
+              "It goes from about 6.5 to about 12,000",
+              "It is 25 times higher",
+              "It stays the same, because gamma did not change"
+            ],
+            "es": [
+              "Es 5 veces mayor",
+              "Pasa de unas 6.5 a unas 12,000",
+              "Es 25 veces mayor",
+              "Queda igual, porque gamma no cambió"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "6.52^5 = 1.18e4. The exponential in circuit size is why mitigation alone does not scale.",
+            "es": "6.52^5 = 1.18e4. La exponencial en el tamaño del circuito es la razón por la que la mitigación sola no escala."
+          }
+        },
+        {
+          "question": {
+            "en": "In BB84, Eve intercepts every photon, measures in a random basis and resends. Why is the error rate of the sifted key 25%?",
+            "es": "En BB84, Eva intercepta cada fotón, lo mide en una base al azar y lo reenvía. ¿Por qué la tasa de error de la clave filtrada es 25%?"
+          },
+          "options": {
+            "en": [
+              "She flips a quarter of the bits on purpose",
+              "Half of the time she uses the wrong basis, and then Bob's bit is random, wrong half of the time",
+              "A quarter of the photons are lost",
+              "Bob uses the wrong basis a quarter of the time"
+            ],
+            "es": [
+              "Invierte a propósito una cuarta parte de los bits",
+              "La mitad de las veces usa la base equivocada, y entonces el bit de Bob es aleatorio y falla la mitad de las veces",
+              "Se pierde una cuarta parte de los fotones",
+              "Bob usa la base equivocada una cuarta parte de las veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1/2 x 1/2 = 1/4. Bits where Bob's basis was wrong are already discarded in the sifting step.",
+            "es": "1/2 x 1/2 = 1/4. Los bits en los que Bob usó la base equivocada ya se descartan al filtrar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a fibre link not simply use amplifiers to send single photons 600 km?",
+            "es": "¿Por qué un enlace de fibra no puede usar amplificadores para enviar fotones individuales a 600 km?"
+          },
+          "options": {
+            "en": [
+              "Photons are too fast to amplify",
+              "Amplifiers do not work at telecom wavelengths",
+              "Amplifying an unknown quantum state would mean copying it, which no-cloning forbids",
+              "It can, and that is how BB84 reaches such distances"
+            ],
+            "es": [
+              "Los fotones son demasiado rápidos para amplificarlos",
+              "Los amplificadores no funcionan en longitudes de onda de telecomunicaciones",
+              "Amplificar un estado cuántico desconocido significaría copiarlo, algo que prohíbe el teorema de no clonación",
+              "Sí puede, y así llega BB84 a esas distancias"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At 0.2 dB/km only about one photon in 10^12 survives 600 km. Repeaters store and swap entanglement instead of copying states.",
+            "es": "Con 0.2 dB/km solo sobrevive cerca de un fotón entre 10^12 a 600 km. Los repetidores guardan e intercambian entrelazamiento en lugar de copiar estados."
+          }
+        },
+        {
+          "question": {
+            "en": "A path-sum simulation of a circuit with 14 Hadamards visits 16,384 paths but stores only one at a time. What does this prove in general?",
+            "es": "Una simulación por suma de caminos de un circuito con 14 Hadamards visita 16,384 caminos pero guarda solo uno a la vez. ¿Qué demuestra esto en general?"
+          },
+          "options": {
+            "en": [
+              "Quantum computations can be simulated with polynomial memory, so BQP is inside PSPACE",
+              "Quantum computers are no faster than classical ones",
+              "BQP equals NP",
+              "Every quantum circuit can be simulated in polynomial time"
+            ],
+            "es": [
+              "Los cálculos cuánticos se pueden simular con memoria polinomial, así que BQP está dentro de PSPACE",
+              "Las computadoras cuánticas no son más rápidas que las clásicas",
+              "BQP es igual a NP",
+              "Todo circuito cuántico se puede simular en tiempo polinomial"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Memory grows with the depth of the circuit, time doubles with each Hadamard. A quantum computer therefore cannot solve problems that are undecidable or need more than polynomial space.",
+            "es": "La memoria crece con la profundidad del circuito y el tiempo se duplica con cada Hadamard. Por eso una computadora cuántica no puede resolver problemas indecidibles ni los que necesitan más que espacio polinomial."
+          }
+        },
+        {
+          "question": {
+            "en": "A search has a quadratic quantum speedup, but the quantum computer runs 10^5 times fewer steps per second. In the module's model, when does it win?",
+            "es": "Una búsqueda tiene aceleración cuántica cuadrática, pero la computadora cuántica ejecuta 10^5 veces menos pasos por segundo. En el modelo del módulo, ¿cuándo gana?"
+          },
+          "options": {
+            "en": [
+              "As soon as N is larger than 10^5",
+              "Always, because sqrt(N) is less than N",
+              "Never",
+              "Only when the search needs more than 10^5 quantum steps, that is, more than 10^10 items"
+            ],
+            "es": [
+              "En cuanto N es mayor que 10^5",
+              "Siempre, porque sqrt(N) es menor que N",
+              "Nunca",
+              "Solo cuando la búsqueda necesita más de 10^5 pasos cuánticos, es decir, más de 10^10 elementos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Set sqrt(N)/10^4 equal to N/10^9: sqrt(N) = 10^5. Real estimates are harsher, since the classical side can use many processors and an oracle call takes many logical gates.",
+            "es": "Iguala sqrt(N)/10^4 con N/10^9: sqrt(N) = 10^5. Las estimaciones reales son más duras, porque el lado clásico puede usar muchos procesadores y una llamada al oráculo requiere muchas compuertas lógicas."
           }
         }
       ]

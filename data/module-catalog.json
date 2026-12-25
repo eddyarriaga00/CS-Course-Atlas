@@ -542,6 +542,10 @@
   "qc-entanglement",
   "qc-algorithms",
   "qc-reality",
+  "qc-mixed-states",
+  "qc-algorithms-depth",
+  "qc-fault-tolerance",
+  "qc-near-term",
   "rob-kinematics",
   "rob-control",
   "rob-estimation",
@@ -975,6 +979,10 @@
   "qc-entanglement": "quantum-computing",
   "qc-algorithms": "quantum-computing",
   "qc-reality": "quantum-computing",
+  "qc-mixed-states": "quantum-computing",
+  "qc-algorithms-depth": "quantum-computing",
+  "qc-fault-tolerance": "quantum-computing",
+  "qc-near-term": "quantum-computing",
   "rob-kinematics": "robotics",
   "rob-control": "robotics",
   "rob-estimation": "robotics",
@@ -9195,6 +9203,74 @@
    "es": {
     "title": "La computación cuántica en la práctica",
     "description": "Lo que hace falta para ejecutar algoritmos cuánticos en máquinas reales y ruidosas, y lo que cambiarán y no cambiarán, simulado en Python con la biblioteca estándar: matrices de densidad y canales de Kraus (inversión de bit, inversión de fase, despolarizante, amortiguamiento de amplitud), decoherencia T1 y T2 y fidelidad, el código de inversión de bit de 3 qubits con medición del síndrome y su tasa de error lógica, Monte Carlo con marco de errores y la regla de escalamiento del código de superficie, plataformas de hardware y límites de la era NISQ con cifras fechadas con cautela y una simulación de GHZ ruidoso, VQE con la regla de desplazamiento de parámetros y QAOA para MaxCut, y una mirada honesta a la criptografía y la migración poscuántica, Grover contra AES, BQP frente a NP y las afirmaciones de ventaja cuántica."
+   }
+  },
+  {
+   "id": "qc-mixed-states",
+   "title": "Mixed States, Channels and Entanglement Measures",
+   "description": "The language for quantum states you do not know completely, computed from scratch in Python: density matrices, purity, entropy and the Bloch ball, partial trace and purification, entanglement entropy, concurrence and the partial transpose, Werner states and the CHSH inequality worked in numbers, channels as Kraus operators, as a unitary with an environment and as a Choi matrix, Pauli twirling, trace distance, fidelity and state tomography from seeded shots, ending in a noisy Bell-pair laboratory.",
+   "difficulty": "advanced",
+   "topics": [
+    "Density Matrices and the Bloch Ball",
+    "Partial Trace and Purification",
+    "Entanglement Measures and CHSH",
+    "Kraus Operators and the Choi Matrix",
+    "State Tomography and Distinguishability"
+   ],
+   "es": {
+    "title": "Estados mixtos, canales y medidas de entrelazamiento",
+    "description": "El lenguaje para los estados cuánticos que no conoces por completo, calculado desde cero en Python: matrices de densidad, pureza, entropía y la bola de Bloch, traza parcial y purificación, entropía de entrelazamiento, concurrencia y transpuesta parcial, estados de Werner y la desigualdad CHSH con números, canales como operadores de Kraus, como una unitaria con un entorno y como matriz de Choi, el twirling de Pauli, distancia de traza, fidelidad y tomografía de estados a partir de disparos con semilla, con un laboratorio de pares de Bell ruidosos como cierre."
+   }
+  },
+  {
+   "id": "qc-algorithms-depth",
+   "title": "Quantum Algorithms in Depth",
+   "description": "The algorithms behind the headlines, built as circuits and checked against theory in Python: phase estimation with its accuracy guarantee and the approximate Fourier transform, Simon's algorithm with linear algebra over bits, order finding with modular-multiplication gates and their eigenvectors, amplitude amplification from a biased start and quantum counting, Hamiltonian simulation with first- and second-order Trotter steps, and Shor's algorithm factoring 35 end to end with one recycled counting qubit.",
+   "difficulty": "advanced",
+   "topics": [
+    "Phase Estimation",
+    "Simon's Algorithm",
+    "Order Finding as a Circuit",
+    "Amplitude Amplification and Counting",
+    "Hamiltonian Simulation"
+   ],
+   "es": {
+    "title": "Algoritmos cuánticos a fondo",
+    "description": "Los algoritmos detrás de los titulares, construidos como circuitos y comparados con la teoría en Python: estimación de fase con su garantía de precisión y la transformada de Fourier aproximada, el algoritmo de Simon con álgebra lineal sobre bits, búsqueda del orden con compuertas de multiplicación modular y sus vectores propios, amplificación de amplitud desde un inicio sesgado y conteo cuántico, simulación hamiltoniana con pasos de Trotter de primer y segundo orden, y el algoritmo de Shor factorizando 35 de principio a fin con un solo qubit de conteo reutilizado."
+   }
+  },
+  {
+   "id": "qc-fault-tolerance",
+   "title": "Error Correction and Fault Tolerance",
+   "description": "How to compute reliably with unreliable qubits, simulated in Python: Shor's nine-qubit code turning any one-qubit error into a discrete one, the stabiliser formalism with the five-qubit code and a tableau simulator that handles 200-qubit GHZ states, the Steane code and transversal gates, a planar surface code with a minimum-weight decoder and its threshold, magic states, T-gate synthesis and distillation, a resource estimate labelled as a model, and a logical memory with faulty check measurements.",
+   "difficulty": "advanced",
+   "topics": [
+    "Shor's Nine-Qubit Code",
+    "The Stabiliser Formalism",
+    "The Steane Code and Transversal Gates",
+    "Surface Codes and Thresholds",
+    "Magic States and Resource Estimates"
+   ],
+   "es": {
+    "title": "Corrección de errores y tolerancia a fallos",
+    "description": "Cómo calcular de forma confiable con qubits poco confiables, simulado en Python: el código de nueve qubits de Shor que convierte cualquier error de un qubit en uno discreto, el formalismo de estabilizadores con el código de cinco qubits y un simulador de tablas que maneja estados GHZ de 200 qubits, el código de Steane y las compuertas transversales, un código de superficie plano con un decodificador de peso mínimo y su umbral, estados mágicos, síntesis y destilación de compuertas T, una estimación de recursos presentada como modelo y una memoria lógica con mediciones de comprobación defectuosas."
+   }
+  },
+  {
+   "id": "qc-near-term",
+   "title": "Near-Term Experiments and Their Limits",
+   "description": "What it takes to run something today and to judge the result, simulated in Python: variational training from shots with parameter shift and SPSA, barren plateaus and an honest look at quantum machine learning, compiling and routing a Fourier transform onto limited wiring, zero-noise extrapolation, read-out correction and the price of error cancellation, BB84 key distribution with an eavesdropper, entanglement swapping and repeaters, BQP, query lower bounds and speedup crossovers, and a noisy QAOA capstone judged against classical baselines.",
+   "difficulty": "advanced",
+   "topics": [
+    "Variational Training and Quantum Machine Learning",
+    "Compilation, Routing and Hardware",
+    "Error Mitigation",
+    "Quantum Key Distribution and Networks",
+    "BQP and the Limits of Quantum Speedup"
+   ],
+   "es": {
+    "title": "Experimentos a corto plazo y sus límites",
+    "description": "Lo que hace falta para ejecutar algo hoy y juzgar el resultado, simulado en Python: entrenamiento variacional con disparos usando desplazamiento de parámetros y SPSA, mesetas estériles y una mirada honesta al aprendizaje automático cuántico, compilación y enrutamiento de una transformada de Fourier sobre un cableado limitado, extrapolación a ruido cero, corrección de lectura y el precio de cancelar errores, distribución de claves BB84 con una espía, intercambio de entrelazamiento y repetidores, BQP, cotas inferiores de consultas y puntos de cruce de las aceleraciones, y un proyecto final con QAOA ruidoso comparado con métodos clásicos."
    }
   },
   {

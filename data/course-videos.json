@@ -18508,6 +18508,142 @@
     }
    }
   },
+  "qc-mixed-states": {
+   "topics": {
+    "Density Matrices and the Bloch Ball": {
+     "id": "CeK9ry8G8HQ",
+     "type": "video",
+     "title": "Density Matrices | Understanding Quantum Information & Computation | Lesson 09",
+     "channel": "Qiskit"
+    },
+    "Partial Trace and Purification": {
+     "id": "L5HXMlpWAE8",
+     "type": "video",
+     "title": "IQIS Lecture 4.4 — Partial trace",
+     "channel": "Artur Ekert"
+    },
+    "Entanglement Measures and CHSH": {
+     "id": "pS69lqCMdy8",
+     "type": "video",
+     "title": "Bell’s Inequality and the Power of Quantum Entanglement",
+     "channel": "Qiskit"
+    },
+    "Kraus Operators and the Choi Matrix": {
+     "id": "cMl-xIDSmXI",
+     "type": "video",
+     "title": "Quantum Channels | Understanding Quantum Information & Computation | Lesson 10",
+     "channel": "Qiskit"
+    },
+    "State Tomography and Distinguishability": {
+     "id": "vShOYh1Z3jI",
+     "type": "video",
+     "title": "1-4 State tomography",
+     "channel": "Q-Leap Edu Quantum Communications"
+    }
+   }
+  },
+  "qc-algorithms-depth": {
+   "topics": {
+    "Phase Estimation": {
+     "id": "cNiqBLc06nM",
+     "type": "video",
+     "title": "Don't learn Shor's Algorithm until you know this - Quantum Phase Estimation",
+     "channel": "Physics but Awesome"
+    },
+    "Simon's Algorithm": {
+     "id": "sxIdRKTdRRU",
+     "type": "video",
+     "title": "IQIS Lecture 6.8 — Simon's algorithm",
+     "channel": "Artur Ekert"
+    },
+    "Order Finding as a Circuit": {
+     "id": "epvDb5xKwAA",
+     "type": "video",
+     "title": "Lecture 29 : Shor's Algorithm-Continued Fraction",
+     "channel": "Quantum Information and Computing"
+    },
+    "Amplitude Amplification and Counting": {
+     "id": "MqLMtmFLL_4",
+     "type": "video",
+     "title": "Quantum Phase Estimation and Quantum Counting: Efficient Eigenvalue estimation | QC 19",
+     "channel": "VarPi"
+    },
+    "Hamiltonian Simulation": {
+     "id": "LdNUvPQq9c0",
+     "type": "video",
+     "title": "The Trotter formula for simulating quantum systems | Quantum computing 118",
+     "channel": "Ryan LaRose"
+    }
+   }
+  },
+  "qc-fault-tolerance": {
+   "topics": {
+    "Shor's Nine-Qubit Code": {
+     "id": "fFOEOukIcUU",
+     "type": "video",
+     "title": "Basics of Quantum Error Correction I: Correcting Errors with the Shor code: John Watrous | QGSS 2025",
+     "channel": "Qiskit"
+    },
+    "The Stabiliser Formalism": {
+     "id": "3ib2JP_LeIU",
+     "type": "video",
+     "title": "The Stabilizer Formalism | Understanding Quantum Information & Computation | Lesson 14",
+     "channel": "Qiskit"
+    },
+    "The Steane Code and Transversal Gates": {
+     "id": "izM4WEQndhQ",
+     "type": "video",
+     "title": "19: Calderbank-Shor-Steane codes",
+     "channel": "Richard Cleve"
+    },
+    "Surface Codes and Thresholds": {
+     "id": "M25fBmF9XR0",
+     "type": "video",
+     "title": "Keynote: Introduction to surface codes",
+     "channel": "Google Quantum AI"
+    },
+    "Magic States and Resource Estimates": {
+     "id": "aeaqXh2XXMk",
+     "type": "video",
+     "title": "Fault Tolerant Quantum Computation | Understanding Quantum Information & Computation | Lesson 16",
+     "channel": "Qiskit"
+    }
+   }
+  },
+  "qc-near-term": {
+   "topics": {
+    "Variational Training and Quantum Machine Learning": {
+     "id": "0ENQXz9tDww",
+     "type": "video",
+     "title": "Lecture 8.2 - Barren Plateaus, Trainability Issues, and How to Avoid Them",
+     "channel": "Qiskit"
+    },
+    "Compilation, Routing and Hardware": {
+     "id": "jHx7oZfI7jw",
+     "type": "video",
+     "title": "Nick Knows - Routing",
+     "channel": "Qiskit"
+    },
+    "Error Mitigation": {
+     "id": "GnBeJxAmt8g",
+     "type": "video",
+     "title": "Error Mitigation Explained Simply",
+     "channel": "Qiskit"
+    },
+    "Quantum Key Distribution and Networks": {
+     "id": "V3WzH2up7Os",
+     "type": "video",
+     "title": "How Quantum Key Distribution Works (BB84 & E91)",
+     "channel": "Improbable Matter"
+    },
+    "BQP and the Limits of Quantum Speedup": {
+     "id": "s1bxNomtaTE",
+     "type": "video",
+     "title": "Scott Aaronson - Quantum Computing and Information",
+     "channel": "Center for Science of Information NSF STC"
+    }
+   }
+  },
   "rob-kinematics": {
    "topics": {
     "Robots, Degrees of Freedom and Configuration Space": {

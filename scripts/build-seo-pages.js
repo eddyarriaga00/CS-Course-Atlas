@@ -693,9 +693,9 @@ const ROUTE_PAGES = [
         route: '/quantum-computing',
         filename: 'quantum-computing.html',
         title: 'Quantum Computing | CS Course Atlas',
-        description: 'Learn quantum computing by building a state-vector simulator from scratch in Python: qubits and Dirac notation, measurement and the Born rule, the Bloch sphere and single-qubit gates, tensor products, CNOT and Bell states, the CHSH game, teleportation, superdense coding and no-cloning, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Grover search, the quantum Fourier transform and Shor factoring 15 and 21, then noise and decoherence, quantum error correction, NISQ hardware, VQE and QAOA, post-quantum cryptography and the honest limits of quantum advantage.',
+        description: 'Learn quantum computing by building a state-vector simulator from scratch in Python: qubits and Dirac notation, measurement and the Born rule, the Bloch sphere and single-qubit gates, tensor products, CNOT and Bell states, the CHSH game, teleportation, superdense coding and no-cloning, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Grover search, the quantum Fourier transform and Shor factoring 15 and 21, then noise and decoherence, quantum error correction, NISQ hardware, VQE and QAOA, post-quantum cryptography and the honest limits of quantum advantage. The second half covers density matrices, quantum channels and tomography, phase estimation, Simon\'s algorithm, quantum counting and Hamiltonian simulation, stabiliser codes, the Steane and surface codes, magic states and resource estimates, variational training, qubit routing, error mitigation, BB84 quantum key distribution and BQP.',
         heading: 'Quantum Computing',
-        lead: 'What quantum computers can and cannot do: qubits, entanglement, Grover and Shor on a simulator you build yourself, then noise, error correction and an honest look at today\'s hardware.',
+        lead: 'What quantum computers can and cannot do: qubits, entanglement, Grover and Shor on a simulator you build yourself, then noise, fault tolerance, error mitigation and an honest look at today\'s hardware.',
         moduleCategory: 'quantum-computing'
     },
     {

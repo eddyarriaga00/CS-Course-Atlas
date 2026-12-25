@@ -9425,6 +9425,225 @@
      }
     }
    ]
+  },
+  {
+   "id": "qc-circuit-simulator",
+   "track": "quantum-computing",
+   "icon": "⚛️",
+   "level": "advanced",
+   "minutes": 100,
+   "title": {
+    "en": "Build a quantum circuit simulator",
+    "es": "Construye un simulador de circuitos cuánticos"
+   },
+   "blurb": {
+    "en": "Apply gates to a state vector, add controls, run a small circuit language, measure with seeded shots, draw circuits as text and compare a Bell pair and a Grover search with their noisy versions.",
+    "es": "Aplica compuertas a un vector de estado, agrega controles, ejecuta un pequeño lenguaje de circuitos, mide con disparos con semilla, dibuja circuitos como texto y compara un par de Bell y una búsqueda de Grover con sus versiones ruidosas."
+   },
+   "steps": [
+    {
+     "id": "one-qubit",
+     "title": {
+      "en": "Apply a gate to one qubit",
+      "es": "Aplica una compuerta a un qubit"
+     },
+     "prompt": {
+      "en": "You will build a quantum circuit simulator. A state of n qubits is a list of 2^n amplitudes, and qubit 0 is the LEFTMOST bit of a label. Write the loop of `apply(state, gate, q, n)`: for every index i whose bit for qubit q is 0, take the pair of amplitudes a = state[i] and b = state[i | bit] and write gate[0][0] * a + gate[0][1] * b and gate[1][0] * a + gate[1][1] * b into the same two places of `out`. The mask `bit` is already computed. Ignore `controls` for now.",
+      "es": "Vas a construir un simulador de circuitos cuánticos. Un estado de n qubits es una lista de 2^n amplitudes, y el qubit 0 es el bit MÁS A LA IZQUIERDA de cada etiqueta. Escribe el ciclo de `apply(state, gate, q, n)`: para cada índice i cuyo bit del qubit q es 0, toma el par de amplitudes a = state[i] y b = state[i | bit] y escribe gate[0][0] * a + gate[0][1] * b y gate[1][0] * a + gate[1][1] * b en esos mismos dos lugares de `out`. La máscara `bit` ya está calculada. Por ahora ignora `controls`."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q.\"\"\"\n    bit = 1 << (n - 1 - q)\n    out = state[:]\n    # TODO: update every pair of amplitudes that differ only in qubit q\n    return out\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q.\"\"\"\n    bit = 1 << (n - 1 - q)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n",
+     "tests": [
+      [
+       "show(apply(zero_state(2), GATES['h'], 0, 2))",
+       "{'00': 0.7071, '10': 0.7071}"
+      ],
+      [
+       "show(apply(zero_state(2), GATES['x'], 1, 2))",
+       "{'01': 1.0}"
+      ],
+      [
+       "show(apply(apply(zero_state(1), GATES['h'], 0, 1), GATES['s'], 0, 1))",
+       "{'0': 0.7071, '1': 0.7071j}"
+      ],
+      [
+       "show(apply(apply(zero_state(3), GATES['h'], 1, 3), GATES['h'], 1, 3))",
+       "{'000': 1.0}"
+      ]
+     ],
+     "hint": {
+      "en": "`if not i & bit:` selects the indices with a 0. Read from `state` and write to `out`, so that a changed value is never used twice.",
+      "es": "`if not i & bit:` elige los índices con un 0. Lee de `state` y escribe en `out`, para no usar dos veces un valor ya cambiado."
+     }
+    },
+    {
+     "id": "controls",
+     "title": {
+      "en": "Controlled gates",
+      "es": "Compuertas controladas"
+     },
+     "prompt": {
+      "en": "Make `apply` respect `controls`, a list of qubits: a pair of amplitudes changes only if ALL control qubits are 1 in the index i. Build a mask with the bits of the controls and test `i & mask == mask`. With no controls the mask is 0 and nothing changes, so CNOT, CZ and Toffoli all come for free.",
+      "es": "Haz que `apply` respete `controls`, una lista de qubits: un par de amplitudes cambia solo si TODOS los qubits de control valen 1 en el índice i. Construye una máscara con los bits de los controles y prueba `i & mask == mask`. Sin controles la máscara es 0 y nada cambia, así que CNOT, CZ y Toffoli salen gratis."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q.\"\"\"\n    bit = 1 << (n - 1 - q)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n",
+     "tests": [
+      [
+       "show(apply(apply(zero_state(2), GATES['h'], 0, 2), GATES['x'], 1, 2, [0]))",
+       "{'00': 0.7071, '11': 0.7071}"
+      ],
+      [
+       "show(apply(zero_state(2), GATES['x'], 1, 2, [0]))",
+       "{'00': 1.0}"
+      ],
+      [
+       "show(apply([0j] * 6 + [1 + 0j, 0j], GATES['x'], 2, 3, [0, 1]))",
+       "{'111': 1.0}"
+      ],
+      [
+       "show(apply([0.5 + 0j] * 4, GATES['z'], 1, 2, [0]))",
+       "{'00': 0.5, '01': 0.5, '10': 0.5, '11': -0.5}"
+      ]
+     ],
+     "hint": {
+      "en": "`mask = sum(1 << (n - 1 - c) for c in controls)`, then add the test to the `if`.",
+      "es": "`mask = sum(1 << (n - 1 - c) for c in controls)` y luego agrega la prueba al `if`."
+     }
+    },
+    {
+     "id": "language",
+     "title": {
+      "en": "A little circuit language",
+      "es": "Un pequeño lenguaje de circuitos"
+     },
+     "prompt": {
+      "en": "`parse` and `matrix` are written: `parse` turns text such as 'h 0', 'cx 0 1' or 'ry 1.2 0' into tuples (name, angle, controls, target), with one c for each control. Write `run(text, n)`: start in `zero_state(n)`, apply every gate in order and return the final state.",
+      "es": "`parse` y `matrix` ya están escritas: `parse` convierte texto como 'h 0', 'cx 0 1' o 'ry 1.2 0' en tuplas (nombre, ángulo, controles, objetivo), con una c por cada control. Escribe `run(text, n)`: empieza en `zero_state(n)`, aplica todas las compuertas en orden y devuelve el estado final."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    # TODO: apply each gate of parse(text) with matrix(name, angle)\n    return state\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n",
+     "tests": [
+      [
+       "show(run('h 0\\ncx 0 1\\ncx 1 2', 3))",
+       "{'000': 0.7071, '111': 0.7071}"
+      ],
+      [
+       "show(run('x 0\\nx 1\\nccx 0 1 2  # Toffoli', 3))",
+       "{'111': 1.0}"
+      ],
+      [
+       "show(run('ry 1.0471975512 0', 1))",
+       "{'0': 0.866, '1': 0.5}"
+      ],
+      [
+       "show(run('h 0\\nt 0\\nt 0\\nh 0', 1))",
+       "{'0': (0.5+0.5j), '1': (0.5-0.5j)}"
+      ]
+     ],
+     "hint": {
+      "en": "Loop with `for name, angle, controls, target in parse(text):` and reassign `state` each time.",
+      "es": "Recorre con `for name, angle, controls, target in parse(text):` y reasigna `state` en cada vuelta."
+     }
+    },
+    {
+     "id": "shots",
+     "title": {
+      "en": "Measure with shots",
+      "es": "Mide con disparos"
+     },
+     "prompt": {
+      "en": "Write `probabilities(state)`, the list of |amplitude|^2 values computed as real^2 + imag^2. `sample` is written: it draws seeded shots and returns the counts by label.",
+      "es": "Escribe `probabilities(state)`, la lista de valores |amplitud|^2 calculados como real^2 + imag^2. `sample` ya está escrita: extrae disparos con semilla y devuelve los conteos por etiqueta."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    # TODO: amplitudes can be negative or complex\n    return [a.real for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    return [a.real * a.real + a.imag * a.imag for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n",
+     "tests": [
+      [
+       "[round(p, 4) for p in probabilities(run('h 0\\ns 0\\nh 0', 1))]",
+       "[0.5, 0.5]"
+      ],
+      [
+       "sample(run('h 0\\ncx 0 1', 2), 100, 5)",
+       "{'00': 50, '11': 50}"
+      ],
+      [
+       "sample(run('x 1', 2), 10, 1)",
+       "{'01': 10}"
+      ],
+      [
+       "[round(p, 4) for p in probabilities(run('h 0\\nz 0', 1))]",
+       "[0.5, 0.5]"
+      ]
+     ],
+     "hint": {
+      "en": "Complex numbers have `.real` and `.imag`. The probabilities of a valid state add up to 1.",
+      "es": "Los números complejos tienen `.real` e `.imag`. Las probabilidades de un estado válido suman 1."
+     }
+    },
+    {
+     "id": "draw",
+     "title": {
+      "en": "Draw the circuit",
+      "es": "Dibuja el circuito"
+     },
+     "prompt": {
+      "en": "Write the cells of `draw(text, n)`. Each gate adds one column. For qubit q the cell is the gate name in capital letters if q is the target, '*' if q is a control, '|' if q lies strictly between the smallest and the largest qubit used by the gate, and '-' otherwise.",
+      "es": "Escribe las celdas de `draw(text, n)`. Cada compuerta agrega una columna. Para el qubit q la celda es el nombre de la compuerta en mayúsculas si q es el objetivo, '*' si q es un control, '|' si q está estrictamente entre el menor y el mayor de los qubits que usa la compuerta, y '-' en otro caso."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    return [a.real * a.real + a.imag * a.imag for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef draw(text, n):\n    \"\"\"One row per qubit, one column per gate; '*' is a control, '|' a crossing wire.\"\"\"\n    rows = [f\"q{q}: \" for q in range(n)]\n    for name, _, controls, target in parse(text):\n        used = controls + [target]\n        cells = []\n        for q in range(n):\n            # TODO: target, control, crossing wire or empty wire\n            cells.append(\"-\")\n        width = max(len(c) for c in cells)\n        rows = [row + \"-\" + c.ljust(width, \"-\") + \"-\" for row, c in zip(rows, cells)]\n    return \"\\n\".join(rows)\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    return [a.real * a.real + a.imag * a.imag for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef draw(text, n):\n    \"\"\"One row per qubit, one column per gate; '*' is a control, '|' a crossing wire.\"\"\"\n    rows = [f\"q{q}: \" for q in range(n)]\n    for name, _, controls, target in parse(text):\n        used = controls + [target]\n        cells = []\n        for q in range(n):\n            if q == target:\n                cells.append(name.upper())\n            elif q in controls:\n                cells.append(\"*\")\n            else:\n                cells.append(\"|\" if min(used) < q < max(used) else \"-\")\n        width = max(len(c) for c in cells)\n        rows = [row + \"-\" + c.ljust(width, \"-\") + \"-\" for row, c in zip(rows, cells)]\n    return \"\\n\".join(rows)\n",
+     "tests": [
+      [
+       "draw('h 0\\ncx 0 1', 2)",
+       "'q0: -H--*-\\nq1: ----X-'"
+      ],
+      [
+       "draw('h 0\\ncx 0 2\\nrz 0.5 1', 3)",
+       "'q0: -H--*-----\\nq1: ----|--RZ-\\nq2: ----X-----'"
+      ],
+      [
+       "draw('ccx 0 2 1', 3)",
+       "'q0: -*-\\nq1: -X-\\nq2: -*-'"
+      ]
+     ],
+     "hint": {
+      "en": "Test the target first, then the controls, then `min(used) < q < max(used)`.",
+      "es": "Prueba primero el objetivo, luego los controles y luego `min(used) < q < max(used)`."
+     }
+    },
+    {
+     "id": "noise",
+     "title": {
+      "en": "Add noise and print a report",
+      "es": "Agrega ruido e imprime un informe"
+     },
+     "prompt": {
+      "en": "Finish the simulator with noise. In `noisy_counts`, after each gate every qubit it used (the controls, then the target) is hit with probability p by a random Pauli gate: if `rng.random() < p`, apply `GATES[rng.choice(\"xyz\")]` to that qubit. Use the generator in exactly that order. `report` then draws the circuit and compares the ideal and noisy results for a Bell pair and for a two-qubit Grover search.",
+      "es": "Termina el simulador con ruido. En `noisy_counts`, después de cada compuerta, cada qubit que usó (los controles y luego el objetivo) recibe con probabilidad p una compuerta de Pauli al azar: si `rng.random() < p`, aplica `GATES[rng.choice(\"xyz\")]` a ese qubit. Usa el generador exactamente en ese orden. `report` dibuja después el circuito y compara los resultados ideales y ruidosos de un par de Bell y de una búsqueda de Grover de dos qubits."
+     },
+     "starter": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    return [a.real * a.real + a.imag * a.imag for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef draw(text, n):\n    \"\"\"One row per qubit, one column per gate; '*' is a control, '|' a crossing wire.\"\"\"\n    rows = [f\"q{q}: \" for q in range(n)]\n    for name, _, controls, target in parse(text):\n        used = controls + [target]\n        cells = []\n        for q in range(n):\n            if q == target:\n                cells.append(name.upper())\n            elif q in controls:\n                cells.append(\"*\")\n            else:\n                cells.append(\"|\" if min(used) < q < max(used) else \"-\")\n        width = max(len(c) for c in cells)\n        rows = [row + \"-\" + c.ljust(width, \"-\") + \"-\" for row, c in zip(rows, cells)]\n    return \"\\n\".join(rows)\n\n\ndef noisy_counts(text, n, p, shots, seed):\n    \"\"\"Each shot: after every gate, each qubit it used suffers X, Y or Z with chance p.\"\"\"\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        state = zero_state(n)\n        for name, angle, controls, target in parse(text):\n            state = apply(state, matrix(name, angle), target, n, controls)\n            # TODO: random Pauli errors on the qubits this gate used\n        label = next(iter(sample(state, 1, rng.randrange(10 ** 9))))\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef report(title, text, n, p, shots, seed):\n    \"\"\"Circuit drawing plus one line per outcome: ideal probability, noisy share, bar.\"\"\"\n    ideal = probabilities(run(text, n))\n    noisy = noisy_counts(text, n, p, shots, seed)\n    lines = [title, draw(text, n), \"outcome  ideal  noisy\"]\n    for i, exact in enumerate(ideal):\n        label = format(i, f\"0{n}b\")\n        share = noisy.get(label, 0) / shots\n        if exact > 0.0005 or share > 0:\n            line = f\"{label:>7}  {exact:.3f}  {share:.3f}  \" + \"#\" * round(20 * share)\n            lines.append(line.rstrip())\n    return \"\\n\".join(lines)\n\n\nBELL = \"h 0\\ncx 0 1\"\nGROVER = \"\"\"\nh 0            # start in the uniform superposition\nh 1\ncz 0 1         # the oracle marks 11\nh 0            # diffuser: reflect about the mean\nh 1\nx 0\nx 1\ncz 0 1\nx 0\nx 1\nh 0\nh 1\n\"\"\"\nprint(report(\"Bell pair\", BELL, 2, 0.02, 400, 7), end=\"\\n\\n\")\nprint(report(\"Grover search for 11\", GROVER, 2, 0.02, 400, 8))\n",
+     "solution": "# A small quantum circuit simulator. Qubit 0 is the leftmost bit of every label.\nimport cmath\nimport math\nimport random\n\nS2 = 1 / math.sqrt(2)\nGATES = {\n    \"h\": [[S2, S2], [S2, -S2]],\n    \"x\": [[0, 1], [1, 0]],\n    \"y\": [[0, -1j], [1j, 0]],\n    \"z\": [[1, 0], [0, -1]],\n    \"s\": [[1, 0], [0, 1j]],\n    \"t\": [[1, 0], [0, cmath.exp(1j * math.pi / 4)]],\n}\n\n\ndef zero_state(n):\n    return [1 + 0j] + [0j] * (2 ** n - 1)\n\n\ndef show(state):\n    \"\"\"Readable form: {'00': 0.7071, ...}. Real numbers when nothing is lost.\"\"\"\n    n = len(state).bit_length() - 1\n    out = {}\n    for i, a in enumerate(state):\n        if abs(a) > 1e-9:\n            re, im = round(a.real, 4) + 0.0, round(a.imag, 4) + 0.0\n            out[format(i, f\"0{n}b\")] = complex(re, im) if im else re\n    return out\n\n\ndef apply(state, gate, q, n, controls=()):\n    \"\"\"Apply a 2x2 gate to qubit q, only where every control qubit is 1.\"\"\"\n    bit = 1 << (n - 1 - q)\n    mask = sum(1 << (n - 1 - c) for c in controls)\n    out = state[:]\n    for i in range(len(state)):\n        if not i & bit and i & mask == mask:\n            a, b = state[i], state[i | bit]\n            out[i] = gate[0][0] * a + gate[0][1] * b\n            out[i | bit] = gate[1][0] * a + gate[1][1] * b\n    return out\n\n\ndef parse(text):\n    \"\"\"Lines such as 'h 0', 'cx 0 1', 'rz 0.5 2' -> (name, angle, controls, target).\"\"\"\n    program = []\n    for line in text.splitlines():\n        words = line.split(\"#\")[0].split()\n        if not words:\n            continue\n        name, args = words[0], words[1:]\n        turning = name.lstrip(\"c\") in (\"rx\", \"ry\", \"rz\", \"p\")\n        angle = float(args.pop(0)) if turning else None\n        qubits = [int(q) for q in args]\n        program.append((name.lstrip(\"c\"), angle, qubits[:-1], qubits[-1]))\n    return program\n\n\ndef matrix(name, angle):\n    if name in GATES:\n        return GATES[name]\n    c, s = math.cos(angle / 2), math.sin(angle / 2)\n    if name == \"rx\":\n        return [[c, -1j * s], [-1j * s, c]]\n    if name == \"ry\":\n        return [[c, -s], [s, c]]\n    if name == \"rz\":\n        return [[complex(c, -s), 0], [0, complex(c, s)]]\n    return [[1, 0], [0, cmath.exp(1j * angle)]]\n\n\ndef run(text, n):\n    state = zero_state(n)\n    for name, angle, controls, target in parse(text):\n        state = apply(state, matrix(name, angle), target, n, controls)\n    return state\n\n\ndef probabilities(state):\n    return [a.real * a.real + a.imag * a.imag for a in state]\n\n\ndef sample(state, shots, seed):\n    \"\"\"Counts per bitstring, sorted by label.\"\"\"\n    n = len(state).bit_length() - 1\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        r, i = rng.random(), 0\n        for i, p in enumerate(probabilities(state)):\n            r -= p\n            if r < 0:\n                break\n        label = format(i, f\"0{n}b\")\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef draw(text, n):\n    \"\"\"One row per qubit, one column per gate; '*' is a control, '|' a crossing wire.\"\"\"\n    rows = [f\"q{q}: \" for q in range(n)]\n    for name, _, controls, target in parse(text):\n        used = controls + [target]\n        cells = []\n        for q in range(n):\n            if q == target:\n                cells.append(name.upper())\n            elif q in controls:\n                cells.append(\"*\")\n            else:\n                cells.append(\"|\" if min(used) < q < max(used) else \"-\")\n        width = max(len(c) for c in cells)\n        rows = [row + \"-\" + c.ljust(width, \"-\") + \"-\" for row, c in zip(rows, cells)]\n    return \"\\n\".join(rows)\n\n\ndef noisy_counts(text, n, p, shots, seed):\n    \"\"\"Each shot: after every gate, each qubit it used suffers X, Y or Z with chance p.\"\"\"\n    rng = random.Random(seed)\n    counts = {}\n    for _ in range(shots):\n        state = zero_state(n)\n        for name, angle, controls, target in parse(text):\n            state = apply(state, matrix(name, angle), target, n, controls)\n            for q in controls + [target]:\n                if rng.random() < p:\n                    state = apply(state, GATES[rng.choice(\"xyz\")], q, n)\n        label = next(iter(sample(state, 1, rng.randrange(10 ** 9))))\n        counts[label] = counts.get(label, 0) + 1\n    return dict(sorted(counts.items()))\n\n\ndef report(title, text, n, p, shots, seed):\n    \"\"\"Circuit drawing plus one line per outcome: ideal probability, noisy share, bar.\"\"\"\n    ideal = probabilities(run(text, n))\n    noisy = noisy_counts(text, n, p, shots, seed)\n    lines = [title, draw(text, n), \"outcome  ideal  noisy\"]\n    for i, exact in enumerate(ideal):\n        label = format(i, f\"0{n}b\")\n        share = noisy.get(label, 0) / shots\n        if exact > 0.0005 or share > 0:\n            line = f\"{label:>7}  {exact:.3f}  {share:.3f}  \" + \"#\" * round(20 * share)\n            lines.append(line.rstrip())\n    return \"\\n\".join(lines)\n\n\nBELL = \"h 0\\ncx 0 1\"\nGROVER = \"\"\"\nh 0            # start in the uniform superposition\nh 1\ncz 0 1         # the oracle marks 11\nh 0            # diffuser: reflect about the mean\nh 1\nx 0\nx 1\ncz 0 1\nx 0\nx 1\nh 0\nh 1\n\"\"\"\nprint(report(\"Bell pair\", BELL, 2, 0.02, 400, 7), end=\"\\n\\n\")\nprint(report(\"Grover search for 11\", GROVER, 2, 0.02, 400, 8))\n",
+     "tests": [
+      [
+       "noisy_counts('x 0', 1, 0.3, 200, 4)",
+       "{'0': 47, '1': 153}"
+      ],
+      [
+       "noisy_counts(BELL, 2, 0.1, 200, 9)",
+       "{'00': 94, '01': 17, '10': 14, '11': 75}"
+      ],
+      [
+       "report('Flip', 'x 0', 1, 0.0, 10, 1)",
+       "'Flip\\nq0: -X-\\noutcome  ideal  noisy\\n      1  1.000  1.000  ####################'"
+      ]
+     ],
+     "hint": {
+      "en": "Write `for q in controls + [target]:` inside the loop over the gates, and reassign `state` when an error happens.",
+      "es": "Escribe `for q in controls + [target]:` dentro del ciclo de las compuertas y reasigna `state` cuando ocurra un error."
+     }
+    }
+   ]
   }
  ]
 }

@@ -93485,6 +93485,76 @@
      "False"
     ]
    ]
+  },
+  {
+   "id": "qc-same-state",
+   "title": {
+    "en": "Same state up to phase?",
+    "es": "¿El mismo estado salvo una fase?"
+   },
+   "prompt": {
+    "en": "Write `same_state(u, v)` for two normalised state vectors of equal length (lists of real or complex amplitudes). Return True when they differ only by a global phase, that is, when |<u|v>| = 1 within 1e-9.",
+    "es": "Escribe `same_state(u, v)` para dos vectores de estado normalizados de igual longitud (listas de amplitudes reales o complejas). Devuelve True cuando difieren solo en una fase global, es decir, cuando |<u|v>| = 1 con tolerancia 1e-9."
+   },
+   "starter": "def same_state(u, v):\n    # TODO: comparing entry by entry misses a global phase\n    return all(abs(a - b) < 1e-9 for a, b in zip(u, v))\n",
+   "solution": "def same_state(u, v):\n    overlap = sum(complex(a).conjugate() * b for a, b in zip(u, v))\n    return abs(abs(overlap) - 1) < 1e-9\n",
+   "hint": {
+    "en": "Conjugate the entries of the first vector, multiply by the second, add, and look at the size of the result.",
+    "es": "Conjuga las entradas del primer vector, multiplica por el segundo, suma y mira el tamaño del resultado."
+   },
+   "tests": [
+    [
+     "same_state([0.6, 0.8j], [-0.6, -0.8j])",
+     "True"
+    ],
+    [
+     "same_state([0.6, 0.8], [0.6, -0.8])",
+     "False"
+    ],
+    [
+     "same_state([0.6, 0.8], [0.6j, 0.8j])",
+     "True"
+    ],
+    [
+     "same_state([1, 0], [0, 1])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "qc-shots-needed",
+   "title": {
+    "en": "Plan the number of shots",
+    "es": "Planea el número de disparos"
+   },
+   "prompt": {
+    "en": "Write `shots_needed(p, error)` that returns the smallest whole number of shots n for which the standard error sqrt(p (1 - p) / n) is at most `error`. Subtract 1e-9 before the ceiling to absorb rounding, and return at least 1.",
+    "es": "Escribe `shots_needed(p, error)` que devuelva el menor número entero de disparos n para el que el error estándar sqrt(p (1 - p) / n) es de `error` como máximo. Resta 1e-9 antes del techo para absorber el redondeo y devuelve al menos 1."
+   },
+   "starter": "import math\n\ndef shots_needed(p, error):\n    # TODO: half the error costs four times the shots\n    return max(1, math.ceil(p * (1 - p) / error - 1e-9))\n",
+   "solution": "import math\n\ndef shots_needed(p, error):\n    return max(1, math.ceil(p * (1 - p) / (error * error) - 1e-9))\n",
+   "hint": {
+    "en": "Solve sqrt(p (1 - p) / n) = error for n: the error appears squared.",
+    "es": "Despeja n en sqrt(p (1 - p) / n) = error: el error aparece al cuadrado."
+   },
+   "tests": [
+    [
+     "shots_needed(0.25, 0.01)",
+     "1875"
+    ],
+    [
+     "shots_needed(0.5, 0.005)",
+     "10000"
+    ],
+    [
+     "shots_needed(0.1, 0.02)",
+     "225"
+    ],
+    [
+     "shots_needed(0.0, 0.01)",
+     "1"
+    ]
+   ]
   }
  ],
  "qc-entanglement": [
@@ -93649,6 +93719,76 @@
     [
      "measure_first([1, 0, 0, 0], 1)",
      "(0, [0, 0])"
+    ]
+   ]
+  },
+  {
+   "id": "qc-bell-name",
+   "title": {
+    "en": "Name the Bell state",
+    "es": "Nombra el estado de Bell"
+   },
+   "prompt": {
+    "en": "Write `bell_name(state)` for a list of four real amplitudes [a00, a01, a10, a11]. Return 'Phi+', 'Phi-', 'Psi+' or 'Psi-' if the state is that Bell state up to a global sign, and None otherwise (tolerance 1e-9). Phi+- = (|00> +- |11>)/sqrt2, Psi+- = (|01> +- |10>)/sqrt2.",
+    "es": "Escribe `bell_name(state)` para una lista de cuatro amplitudes reales [a00, a01, a10, a11]. Devuelve 'Phi+', 'Phi-', 'Psi+' o 'Psi-' si el estado es ese estado de Bell salvo un signo global, y None en otro caso (tolerancia 1e-9). Phi+- = (|00> +- |11>)/sqrt2, Psi+- = (|01> +- |10>)/sqrt2."
+   },
+   "starter": "BELL = {'Phi+': (1, 0, 0, 1), 'Phi-': (1, 0, 0, -1), 'Psi+': (0, 1, 1, 0), 'Psi-': (0, 1, -1, 0)}\n\ndef bell_name(state):\n    for name, v in BELL.items():\n        overlap = sum(a * b for a, b in zip(v, state)) / 2 ** 0.5\n        # TODO: a global minus sign describes the same state\n        if abs(overlap - 1) < 1e-9:\n            return name\n    return None\n",
+   "solution": "BELL = {'Phi+': (1, 0, 0, 1), 'Phi-': (1, 0, 0, -1), 'Psi+': (0, 1, 1, 0), 'Psi-': (0, 1, -1, 0)}\n\ndef bell_name(state):\n    for name, v in BELL.items():\n        overlap = sum(a * b for a, b in zip(v, state)) / 2 ** 0.5\n        if abs(abs(overlap) - 1) < 1e-9:\n            return name\n    return None\n",
+   "hint": {
+    "en": "Take the absolute value of the overlap before comparing it with 1.",
+    "es": "Toma el valor absoluto del solapamiento antes de compararlo con 1."
+   },
+   "tests": [
+    [
+     "bell_name([0.5 ** 0.5, 0, 0, 0.5 ** 0.5])",
+     "'Phi+'"
+    ],
+    [
+     "bell_name([0, -0.5 ** 0.5, 0.5 ** 0.5, 0])",
+     "'Psi-'"
+    ],
+    [
+     "bell_name([-0.5 ** 0.5, 0, 0, -0.5 ** 0.5])",
+     "'Phi+'"
+    ],
+    [
+     "bell_name([0.5, 0.5, 0.5, 0.5])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "qc-teleport-fix",
+   "title": {
+    "en": "Bob's correction",
+    "es": "La corrección de Bob"
+   },
+   "prompt": {
+    "en": "After Alice's Bell measurement in teleportation, Bob holds [a, b] for bits '00', [b, a] for '01', [a, -b] for '10' and [-b, a] for '11', where a|0> + b|1> is the original state. Write `correct(bits, qubit)` that applies X if the second bit is 1, then Z if the first bit is 1, and returns the corrected list.",
+    "es": "Tras la medición de Bell de Alicia en la teleportación, Bob tiene [a, b] con los bits '00', [b, a] con '01', [a, -b] con '10' y [-b, a] con '11', donde a|0> + b|1> es el estado original. Escribe `correct(bits, qubit)` que aplique X si el segundo bit es 1, luego Z si el primer bit es 1, y devuelva la lista corregida."
+   },
+   "starter": "def correct(bits, qubit):\n    a, b = qubit\n    if bits[1] == '1':\n        a, b = b, a\n    # TODO: the first bit asks for a Z\n    return [a, b]\n",
+   "solution": "def correct(bits, qubit):\n    a, b = qubit\n    if bits[1] == '1':\n        a, b = b, a\n    if bits[0] == '1':\n        b = -b\n    return [a, b]\n",
+   "hint": {
+    "en": "X swaps the two amplitudes and Z changes the sign of the second. Keep the order X first, then Z.",
+    "es": "X intercambia las dos amplitudes y Z cambia el signo de la segunda. Respeta el orden: primero X y luego Z."
+   },
+   "tests": [
+    [
+     "correct('00', [0.6, 0.8])",
+     "[0.6, 0.8]"
+    ],
+    [
+     "correct('01', [0.8, 0.6])",
+     "[0.6, 0.8]"
+    ],
+    [
+     "correct('10', [0.6, -0.8])",
+     "[0.6, 0.8]"
+    ],
+    [
+     "correct('11', [-0.8, 0.6])",
+     "[0.6, 0.8]"
     ]
    ]
   }
@@ -93829,6 +93969,68 @@
      "1"
     ]
    ]
+  },
+  {
+   "id": "qc-phase-oracle",
+   "title": {
+    "en": "Phase oracle",
+    "es": "Oráculo de fase"
+   },
+   "prompt": {
+    "en": "Write `phase_oracle(state, f)` that returns a new list where the amplitude of |x> is multiplied by (-1)^f(x). `f` returns 0 or 1. Do not modify the input list.",
+    "es": "Escribe `phase_oracle(state, f)` que devuelva una lista nueva donde la amplitud de |x> se multiplica por (-1)^f(x). `f` devuelve 0 o 1. No modifiques la lista de entrada."
+   },
+   "starter": "def phase_oracle(state, f):\n    # TODO: the oracle changes signs, it does not remove amplitudes\n    return [a if f(x) else 0 for x, a in enumerate(state)]\n",
+   "solution": "def phase_oracle(state, f):\n    return [-a if f(x) else a for x, a in enumerate(state)]\n",
+   "hint": {
+    "en": "`enumerate(state)` gives the basis state x and its amplitude together.",
+    "es": "`enumerate(state)` entrega juntos el estado base x y su amplitud."
+   },
+   "tests": [
+    [
+     "phase_oracle([0.5, 0.5, 0.5, 0.5], lambda x: x == 2)",
+     "[0.5, 0.5, -0.5, 0.5]"
+    ],
+    [
+     "phase_oracle([1, 2, 3, 4], lambda x: x % 2)",
+     "[1, -2, 3, -4]"
+    ],
+    [
+     "phase_oracle([0.6, 0.8], lambda x: 0)",
+     "[0.6, 0.8]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-grover-round",
+   "title": {
+    "en": "One Grover round",
+    "es": "Una ronda de Grover"
+   },
+   "prompt": {
+    "en": "Write `grover_round(state, marked)` for a list of real amplitudes: first flip the sign of the amplitude at every index in the set `marked`, then replace every amplitude a by 2 * mean - a, where mean is the average AFTER the flip. Return the amplitudes rounded to 4 decimals.",
+    "es": "Escribe `grover_round(state, marked)` para una lista de amplitudes reales: primero cambia el signo de la amplitud en cada índice del conjunto `marked` y luego reemplaza cada amplitud a por 2 * media - a, donde la media es el promedio DESPUÉS del cambio de signo. Devuelve las amplitudes redondeadas a 4 decimales."
+   },
+   "starter": "def grover_round(state, marked):\n    mean = sum(state) / len(state)\n    flipped = [-a if i in marked else a for i, a in enumerate(state)]\n    # TODO: the mean must be computed after the flip\n    return [round(2 * mean - a, 4) + 0.0 for a in flipped]\n",
+   "solution": "def grover_round(state, marked):\n    flipped = [-a if i in marked else a for i, a in enumerate(state)]\n    mean = sum(flipped) / len(flipped)\n    return [round(2 * mean - a, 4) + 0.0 for a in flipped]\n",
+   "hint": {
+    "en": "With four items and one marked, a single round must put all the amplitude on the marked item.",
+    "es": "Con cuatro elementos y uno marcado, una sola ronda debe poner toda la amplitud en el marcado."
+   },
+   "tests": [
+    [
+     "grover_round([0.5, 0.5, 0.5, 0.5], {2})",
+     "[0.0, 0.0, 1.0, 0.0]"
+    ],
+    [
+     "grover_round([0.125 ** 0.5] * 8, {5})",
+     "[0.1768, 0.1768, 0.1768, 0.1768, 0.1768, 0.8839, 0.1768, 0.1768]"
+    ],
+    [
+     "grover_round([0.5, 0.5, 0.5, 0.5], set())",
+     "[0.5, 0.5, 0.5, 0.5]"
+    ]
+   ]
   }
  ],
  "qc-reality": [
@@ -93977,6 +94179,928 @@
     [
      "fidelity([0.6, 0.8j], [[0.36, -0.48j], [0.48j, 0.64]])",
      "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "qc-gate-budget",
+   "title": {
+    "en": "Gate budget",
+    "es": "Presupuesto de compuertas"
+   },
+   "prompt": {
+    "en": "Every two-qubit gate works with probability `fidelity`. Write `gate_budget(fidelity, success)` that returns the largest whole number of gates g with fidelity^g >= success. Both numbers are between 0 and 1 (fidelity < 1). Do not use a loop: use logarithms and add 1e-9 before the floor.",
+    "es": "Cada compuerta de dos qubits funciona con probabilidad `fidelity`. Escribe `gate_budget(fidelity, success)` que devuelva el mayor número entero de compuertas g con fidelity^g >= success. Ambos números están entre 0 y 1 (fidelity < 1). No uses un ciclo: usa logaritmos y suma 1e-9 antes del piso."
+   },
+   "starter": "import math\n\ndef gate_budget(fidelity, success):\n    # TODO: errors compound, they do not simply add up\n    return math.floor((1 - success) / (1 - fidelity) + 1e-9)\n",
+   "solution": "import math\n\ndef gate_budget(fidelity, success):\n    return math.floor(math.log(success) / math.log(fidelity) + 1e-9)\n",
+   "hint": {
+    "en": "Take logarithms of fidelity^g = success and solve for g.",
+    "es": "Aplica logaritmos a fidelity^g = success y despeja g."
+   },
+   "tests": [
+    [
+     "gate_budget(0.999, 0.5)",
+     "692"
+    ],
+    [
+     "gate_budget(0.997, 0.5)",
+     "230"
+    ],
+    [
+     "gate_budget(0.9, 0.81)",
+     "2"
+    ],
+    [
+     "gate_budget(0.99, 0.9)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "qc-idle-fidelity",
+   "title": {
+    "en": "Decoherence over time",
+    "es": "Decoherencia en el tiempo"
+   },
+   "prompt": {
+    "en": "A qubit starts in |+> and idles for time t with constants T1 and T2. Its Bloch vector is x = e^(-t/T2), y = 0, z = 1 - e^(-t/T1). Write `idle_fidelity(t, T1, T2)` that returns the pair (fidelity with |+>, purity): the fidelity is (1 + x)/2 and the purity (1 + x^2 + z^2)/2, both rounded to 4 decimals.",
+    "es": "Un qubit empieza en |+> y queda en reposo un tiempo t con constantes T1 y T2. Su vector de Bloch es x = e^(-t/T2), y = 0, z = 1 - e^(-t/T1). Escribe `idle_fidelity(t, T1, T2)` que devuelva el par (fidelidad con |+>, pureza): la fidelidad es (1 + x)/2 y la pureza (1 + x^2 + z^2)/2, ambas redondeadas a 4 decimales."
+   },
+   "starter": "import math\n\ndef idle_fidelity(t, T1, T2):\n    x = math.exp(-t / T2)\n    z = 0.0   # TODO: energy loss pulls the qubit towards |0>\n    return round((1 + x) / 2, 4), round((1 + x * x + z * z) / 2, 4)\n",
+   "solution": "import math\n\ndef idle_fidelity(t, T1, T2):\n    x = math.exp(-t / T2)\n    z = 1 - math.exp(-t / T1)\n    return round((1 + x) / 2, 4), round((1 + x * x + z * z) / 2, 4)\n",
+   "hint": {
+    "en": "z grows from 0 to 1 as the qubit relaxes to |0>, so after a very long time the state is pure again, but it is the wrong state.",
+    "es": "z crece de 0 a 1 a medida que el qubit se relaja a |0>, así que tras mucho tiempo el estado vuelve a ser puro, pero es el estado equivocado."
+   },
+   "tests": [
+    [
+     "idle_fidelity(0, 100, 60)",
+     "(1.0, 1.0)"
+    ],
+    [
+     "idle_fidelity(60, 100, 60)",
+     "(0.6839, 0.6695)"
+    ],
+    [
+     "idle_fidelity(100000, 100, 60)",
+     "(0.5, 1.0)"
+    ]
+   ]
+  }
+ ],
+ "qc-mixed-states": [
+  {
+   "id": "qc-ensemble-bloch",
+   "title": {
+    "en": "Bloch vector of a mixture",
+    "es": "Vector de Bloch de una mezcla"
+   },
+   "prompt": {
+    "en": "Write `mixture_bloch(parts)` for a list of `(p, (a, b))` pairs: with probability p the source emits a|0> + b|1> (normalised, real or complex). Return the Bloch vector `(x, y, z)` of the mixture, each coordinate rounded to 4 decimals. For one state x = 2 Re(conj(a) b), y = 2 Im(conj(a) b), z = |a|^2 - |b|^2.",
+    "es": "Escribe `mixture_bloch(parts)` para una lista de pares `(p, (a, b))`: con probabilidad p la fuente emite a|0> + b|1> (normalizado, real o complejo). Devuelve el vector de Bloch `(x, y, z)` de la mezcla, con cada coordenada redondeada a 4 decimales. Para un estado, x = 2 Re(conj(a) b), y = 2 Im(conj(a) b), z = |a|^2 - |b|^2."
+   },
+   "starter": "def mixture_bloch(parts):\n    # TODO: this averages the amplitudes, which describes a different (pure) state\n    a = sum(p * s[0] for p, s in parts)\n    b = sum(p * s[1] for p, s in parts)\n    c = complex(a).conjugate() * b\n    return (round(2 * c.real, 4) + 0.0, round(2 * c.imag, 4) + 0.0,\n            round(abs(a) ** 2 - abs(b) ** 2, 4) + 0.0)\n",
+   "solution": "def mixture_bloch(parts):\n    x = y = z = 0.0\n    for p, (a, b) in parts:\n        c = complex(a).conjugate() * b\n        x += p * 2 * c.real\n        y += p * 2 * c.imag\n        z += p * (abs(a) ** 2 - abs(b) ** 2)\n    return (round(x, 4) + 0.0, round(y, 4) + 0.0, round(z, 4) + 0.0)\n",
+   "hint": {
+    "en": "Compute the Bloch vector of each state separately and average the vectors with weights p. Never average amplitudes.",
+    "es": "Calcula el vector de Bloch de cada estado por separado y promedia los vectores con los pesos p. Nunca promedies amplitudes."
+   },
+   "tests": [
+    [
+     "mixture_bloch([(0.5, (1, 0)), (0.5, (0, 1))])",
+     "(0.0, 0.0, 0.0)"
+    ],
+    [
+     "mixture_bloch([(1.0, (0.6, 0.8j))])",
+     "(0.0, 0.96, -0.28)"
+    ],
+    [
+     "mixture_bloch([(0.75, (1, 0)), (0.25, (0.6, 0.8))])",
+     "(0.24, 0.0, 0.68)"
+    ],
+    [
+     "mixture_bloch([(0.5, (0.6, 0.8)), (0.5, (0.6, -0.8))])",
+     "(0.0, 0.0, -0.28)"
+    ]
+   ]
+  },
+  {
+   "id": "qc-partial-trace",
+   "title": {
+    "en": "Reduced state of a pair",
+    "es": "Estado reducido de un par"
+   },
+   "prompt": {
+    "en": "Write `reduced(rho, keep)` for a 4x4 density matrix of two qubits (index 2a + b, qubit 0 = a). `keep` is 0 or 1. Return the 2x2 reduced density matrix of that qubit as a list of rows.",
+    "es": "Escribe `reduced(rho, keep)` para una matriz de densidad 4x4 de dos qubits (índice 2a + b, qubit 0 = a). `keep` es 0 o 1. Devuelve la matriz de densidad reducida 2x2 de ese qubit como lista de filas."
+   },
+   "starter": "def reduced(rho, keep):\n    # TODO: handle keep = 1, where the first qubit is traced out\n    return [[rho[2 * i][2 * j] + rho[2 * i + 1][2 * j + 1] for j in range(2)] for i in range(2)]\n",
+   "solution": "def reduced(rho, keep):\n    if keep == 0:\n        return [[rho[2 * i][2 * j] + rho[2 * i + 1][2 * j + 1] for j in range(2)] for i in range(2)]\n    return [[rho[i][j] + rho[2 + i][2 + j] for j in range(2)] for i in range(2)]\n",
+   "hint": {
+    "en": "Tracing out a qubit means giving it the same value in the row and the column and adding over that value. For keep = 1 add the entries (i, j) and (2 + i, 2 + j).",
+    "es": "Trazar un qubit significa darle el mismo valor en la fila y en la columna y sumar sobre ese valor. Para keep = 1 suma las entradas (i, j) y (2 + i, 2 + j)."
+   },
+   "tests": [
+    [
+     "reduced([[0.5, 0, 0, 0.5], [0, 0, 0, 0], [0, 0, 0, 0], [0.5, 0, 0, 0.5]], 1)",
+     "[[0.5, 0], [0, 0.5]]"
+    ],
+    [
+     "reduced([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 1)",
+     "[[0, 0], [0, 1]]"
+    ],
+    [
+     "reduced([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 0)",
+     "[[1, 0], [0, 0]]"
+    ],
+    [
+     "reduced([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], 1)",
+     "[[12, 14], [20, 22]]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-entanglement-entropy",
+   "title": {
+    "en": "Entropy of one half",
+    "es": "Entropía de una mitad"
+   },
+   "prompt": {
+    "en": "Write `ebits(state)` for a normalised two-qubit pure state `[a00, a01, a10, a11]`. With concurrence C = 2|a00 a11 - a01 a10|, the reduced state has eigenvalues (1 +- sqrt(1 - C^2))/2. Return their entropy in bits, -sum p log2 p, rounded to 4 decimals (terms with p = 0 count as 0).",
+    "es": "Escribe `ebits(state)` para un estado puro normalizado de dos qubits `[a00, a01, a10, a11]`. Con concurrencia C = 2|a00 a11 - a01 a10|, el estado reducido tiene valores propios (1 +- sqrt(1 - C^2))/2. Devuelve su entropía en bits, -suma p log2 p, redondeada a 4 decimales (los términos con p = 0 cuentan como 0)."
+   },
+   "starter": "import math\n\ndef ebits(state):\n    a, b, c, d = state\n    conc = 2 * abs(a * d - b * c)\n    # TODO: turn the concurrence into eigenvalues, then into an entropy\n    return round(conc, 4)\n",
+   "solution": "import math\n\ndef ebits(state):\n    a, b, c, d = state\n    conc = 2 * abs(a * d - b * c)\n    root = math.sqrt(max(0.0, 1 - conc * conc))\n    total = 0.0\n    for p in ((1 + root) / 2, (1 - root) / 2):\n        if p > 1e-12:\n            total -= p * math.log2(p)\n    return round(total, 4) + 0.0\n",
+   "hint": {
+    "en": "Clamp 1 - C^2 at 0 before the square root, because rounding can make it slightly negative for a Bell state, and skip probabilities that are 0.",
+    "es": "Limita 1 - C^2 a 0 antes de la raíz cuadrada, porque el redondeo puede volverlo apenas negativo en un estado de Bell, y salta las probabilidades que son 0."
+   },
+   "tests": [
+    [
+     "ebits([0.5 ** 0.5, 0, 0, 0.5 ** 0.5])",
+     "1.0"
+    ],
+    [
+     "ebits([0.5, 0.5, 0.5, 0.5])",
+     "0.0"
+    ],
+    [
+     "ebits([0.9 ** 0.5, 0, 0, 0.1 ** 0.5])",
+     "0.469"
+    ],
+    [
+     "ebits([0.5, 0.5, 0.5, -0.5])",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "qc-werner-verdict",
+   "title": {
+    "en": "Classify a Werner state",
+    "es": "Clasifica un estado de Werner"
+   },
+   "prompt": {
+    "en": "A Werner state is p of a Bell state plus (1 - p) of noise. The lowest eigenvalue of its partial transpose is (1 - 3p)/4 and its CHSH value is 2 sqrt(2) p. Write `verdict(p)` that returns 'separable', 'entangled' (entangled but S <= 2) or 'violates CHSH'.",
+    "es": "Un estado de Werner es p de un estado de Bell más (1 - p) de ruido. El menor valor propio de su transpuesta parcial es (1 - 3p)/4 y su valor CHSH es 2 sqrt(2) p. Escribe `verdict(p)` que devuelva 'separable', 'entangled' (entrelazado pero S <= 2) o 'violates CHSH'."
+   },
+   "starter": "def verdict(p):\n    # TODO: a state can be entangled without violating CHSH\n    return 'violates CHSH' if 2 * 2 ** 0.5 * p > 2 else 'separable'\n",
+   "solution": "def verdict(p):\n    if 2 * 2 ** 0.5 * p > 2:\n        return 'violates CHSH'\n    return 'entangled' if (1 - 3 * p) / 4 < -1e-12 else 'separable'\n",
+   "hint": {
+    "en": "Test CHSH first, then the sign of the eigenvalue. Use a small tolerance so that p = 1/3 counts as separable.",
+    "es": "Prueba primero CHSH y después el signo del valor propio. Usa una tolerancia pequeña para que p = 1/3 cuente como separable."
+   },
+   "tests": [
+    [
+     "verdict(0.2)",
+     "'separable'"
+    ],
+    [
+     "verdict(1 / 3)",
+     "'separable'"
+    ],
+    [
+     "verdict(0.5)",
+     "'entangled'"
+    ],
+    [
+     "verdict(0.7)",
+     "'entangled'"
+    ],
+    [
+     "verdict(0.72)",
+     "'violates CHSH'"
+    ]
+   ]
+  },
+  {
+   "id": "qc-kraus-valid",
+   "title": {
+    "en": "Do these Kraus operators conserve probability?",
+    "es": "¿Conservan la probabilidad estos operadores de Kraus?"
+   },
+   "prompt": {
+    "en": "A set of Kraus operators describes a channel when the sum of K^dagger K is the identity. Write `is_channel(kraus)` for a list of 2x2 matrices (lists of rows, real or complex) that returns True or False with tolerance 1e-9.",
+    "es": "Un conjunto de operadores de Kraus describe un canal cuando la suma de K^dagger K es la identidad. Escribe `is_channel(kraus)` para una lista de matrices 2x2 (listas de filas, reales o complejas) que devuelva True o False con tolerancia 1e-9."
+   },
+   "starter": "def is_channel(kraus):\n    # TODO: this adds K K^dagger, which is a different condition\n    total = [[0, 0], [0, 0]]\n    for K in kraus:\n        for i in range(2):\n            for j in range(2):\n                total[i][j] += sum(K[i][k] * complex(K[j][k]).conjugate() for k in range(2))\n    return all(abs(total[i][j] - (i == j)) < 1e-9 for i in range(2) for j in range(2))\n",
+   "solution": "def is_channel(kraus):\n    total = [[0, 0], [0, 0]]\n    for K in kraus:\n        for i in range(2):\n            for j in range(2):\n                total[i][j] += sum(complex(K[k][i]).conjugate() * K[k][j] for k in range(2))\n    return all(abs(total[i][j] - (i == j)) < 1e-9 for i in range(2) for j in range(2))\n",
+   "hint": {
+    "en": "The entry (i, j) of K^dagger K is the sum over k of conj(K[k][i]) * K[k][j]: columns of K, not rows. Amplitude damping tells the two apart.",
+    "es": "La entrada (i, j) de K^dagger K es la suma sobre k de conj(K[k][i]) * K[k][j]: columnas de K, no filas. El amortiguamiento de amplitud distingue las dos."
+   },
+   "tests": [
+    [
+     "is_channel([[[1, 0], [0, 0.8]], [[0, 0.6], [0, 0]]])",
+     "True"
+    ],
+    [
+     "is_channel([[[1, 0], [0, 0.8]], [[0, 0], [0.6, 0]]])",
+     "False"
+    ],
+    [
+     "is_channel([[[0, -1j], [1j, 0]]])",
+     "True"
+    ],
+    [
+     "is_channel([[[1, 0], [0, 1]], [[0.1, 0], [0, 0]]])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "qc-tomography-estimate",
+   "title": {
+    "en": "From counts to a physical state",
+    "es": "De conteos a un estado físico"
+   },
+   "prompt": {
+    "en": "Write `estimate(counts)` where `counts` maps 'X', 'Y' and 'Z' to `(plus, minus)` numbers of outcomes. Each coordinate is (plus - minus)/(plus + minus). If the vector is longer than 1, divide it by its length. Return the three coordinates as a tuple rounded to 4 decimals.",
+    "es": "Escribe `estimate(counts)` donde `counts` asigna a 'X', 'Y' y 'Z' los números de resultados `(plus, minus)`. Cada coordenada es (plus - minus)/(plus + minus). Si el vector mide más de 1, divídelo entre su longitud. Devuelve las tres coordenadas como tupla redondeada a 4 decimales."
+   },
+   "starter": "import math\n\ndef estimate(counts):\n    v = [(counts[b][0] - counts[b][1]) / sum(counts[b]) for b in 'XYZ']\n    # TODO: an estimate outside the Bloch ball is not a quantum state\n    return tuple(round(c, 4) + 0.0 for c in v)\n",
+   "solution": "import math\n\ndef estimate(counts):\n    v = [(counts[b][0] - counts[b][1]) / sum(counts[b]) for b in 'XYZ']\n    r = math.sqrt(sum(c * c for c in v))\n    if r > 1:\n        v = [c / r for c in v]\n    return tuple(round(c, 4) + 0.0 for c in v)\n",
+   "hint": {
+    "en": "Compute the length with sqrt(x^2 + y^2 + z^2) and rescale only when it is greater than 1.",
+    "es": "Calcula la longitud con sqrt(x^2 + y^2 + z^2) y reescala solo cuando sea mayor que 1."
+   },
+   "tests": [
+    [
+     "estimate({'X': (50, 50), 'Y': (50, 50), 'Z': (90, 10)})",
+     "(0.0, 0.0, 0.8)"
+    ],
+    [
+     "estimate({'X': (90, 10), 'Y': (50, 50), 'Z': (90, 10)})",
+     "(0.7071, 0.0, 0.7071)"
+    ],
+    [
+     "estimate({'X': (10, 0), 'Y': (10, 0), 'Z': (0, 10)})",
+     "(0.5774, 0.5774, -0.5774)"
+    ],
+    [
+     "estimate({'X': (30, 70), 'Y': (60, 40), 'Z': (50, 50)})",
+     "(-0.4, 0.2, 0.0)"
+    ]
+   ]
+  }
+ ],
+ "qc-algorithms-depth": [
+  {
+   "id": "qc-phase-readout",
+   "title": {
+    "en": "Most likely phase reading",
+    "es": "La lectura de fase más probable"
+   },
+   "prompt": {
+    "en": "Phase estimation with t counting qubits runs on an eigenphase `phi` in [0, 1). Write `best_reading(phi, t)` that returns `(y, estimate)`: the most likely outcome, the integer nearest to phi * 2^t, taken modulo 2^t because phases wrap around, and the estimate y / 2^t. No test uses an exact tie.",
+    "es": "La estimación de fase con t qubits de conteo se ejecuta sobre una fase propia `phi` en [0, 1). Escribe `best_reading(phi, t)` que devuelva `(y, estimate)`: el resultado más probable, el entero más cercano a phi * 2^t, tomado módulo 2^t porque las fases dan la vuelta, y la estimación y / 2^t. Ninguna prueba usa un empate exacto."
+   },
+   "starter": "def best_reading(phi, t):\n    # TODO: int() cuts instead of rounding, and phases near 1 must wrap to 0\n    y = int(phi * 2 ** t)\n    return y, y / 2 ** t\n",
+   "solution": "def best_reading(phi, t):\n    y = round(phi * 2 ** t) % 2 ** t\n    return y, y / 2 ** t\n",
+   "hint": {
+    "en": "A phase of 0.99 is close to a full turn, which is the same as 0. The modulo handles it.",
+    "es": "Una fase de 0.99 está cerca de una vuelta completa, que es lo mismo que 0. El módulo lo resuelve."
+   },
+   "tests": [
+    [
+     "best_reading(0.3, 4)",
+     "(5, 0.3125)"
+    ],
+    [
+     "best_reading(0.625, 3)",
+     "(5, 0.625)"
+    ],
+    [
+     "best_reading(0.99, 3)",
+     "(0, 0.0)"
+    ],
+    [
+     "best_reading(0.2, 5)",
+     "(6, 0.1875)"
+    ]
+   ]
+  },
+  {
+   "id": "qc-phase-estimation-prob",
+   "title": {
+    "en": "Probability of an outcome",
+    "es": "Probabilidad de un resultado"
+   },
+   "prompt": {
+    "en": "Write `outcome_probability(phi, t, y)`, the exact probability that phase estimation returns y: the squared magnitude of (1/2^t) times the sum over x = 0 .. 2^t - 1 of e^(2 pi i x (phi - y/2^t)). Round to 4 decimals.",
+    "es": "Escribe `outcome_probability(phi, t, y)`, la probabilidad exacta de que la estimación de fase devuelva y: el cuadrado de la magnitud de (1/2^t) por la suma sobre x = 0 .. 2^t - 1 de e^(2 pi i x (phi - y/2^t)). Redondea a 4 decimales."
+   },
+   "starter": "import cmath\nimport math\n\ndef outcome_probability(phi, t, y):\n    N = 2 ** t\n    total = 0\n    # TODO: add the N phases, divide by N and square the magnitude\n    return round(abs(total) ** 2, 4)\n",
+   "solution": "import cmath\nimport math\n\ndef outcome_probability(phi, t, y):\n    N = 2 ** t\n    total = 0\n    for x in range(N):\n        total += cmath.exp(2j * math.pi * x * (phi - y / N))\n    return round(abs(total / N) ** 2, 4)\n",
+   "hint": {
+    "en": "Loop over x, add `cmath.exp(2j * math.pi * x * (phi - y / N))`, and divide the sum by N before you square.",
+    "es": "Recorre x, suma `cmath.exp(2j * math.pi * x * (phi - y / N))` y divide la suma entre N antes de elevar al cuadrado."
+   },
+   "tests": [
+    [
+     "outcome_probability(0.3, 4, 5)",
+     "0.8756"
+    ],
+    [
+     "outcome_probability(0.3, 3, 2)",
+     "0.5775"
+    ],
+    [
+     "outcome_probability(0.625, 3, 5)",
+     "1.0"
+    ],
+    [
+     "outcome_probability(0.625, 3, 1)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "qc-simon-solve",
+   "title": {
+    "en": "Solve Simon's equations",
+    "es": "Resuelve las ecuaciones de Simon"
+   },
+   "prompt": {
+    "en": "Write `solve_simon(samples, n)` where `samples` is a list of n-bit integers y with y.s = 0 (the dot product is the parity of y & s). Return the sorted list of all NONZERO s from 1 to 2^n - 1 that satisfy every equation. One candidate means you are done.",
+    "es": "Escribe `solve_simon(samples, n)` donde `samples` es una lista de enteros y de n bits con y.s = 0 (el producto punto es la paridad de y & s). Devuelve la lista ordenada de todos los s DISTINTOS DE CERO, de 1 a 2^n - 1, que cumplen todas las ecuaciones. Un solo candidato significa que terminaste."
+   },
+   "starter": "def solve_simon(samples, n):\n    # TODO: y & s == 0 is too strict; only the PARITY of the common ones must be 0\n    return [s for s in range(1, 2 ** n) if all(y & s == 0 for y in samples)]\n",
+   "solution": "def solve_simon(samples, n):\n    return [s for s in range(1, 2 ** n)\n            if all(bin(y & s).count('1') % 2 == 0 for y in samples)]\n",
+   "hint": {
+    "en": "Count the ones of `y & s` with `bin(...).count('1')` and require an even number.",
+    "es": "Cuenta los unos de `y & s` con `bin(...).count('1')` y exige un número par."
+   },
+   "tests": [
+    [
+     "solve_simon([0b1001, 0b0100, 0b1110], 4)",
+     "[11]"
+    ],
+    [
+     "solve_simon([0b011, 0b000, 0b011], 3)",
+     "[3, 4, 7]"
+    ],
+    [
+     "solve_simon([0b110, 0b011], 3)",
+     "[7]"
+    ],
+    [
+     "solve_simon([], 2)",
+     "[1, 2, 3]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-order-from-runs",
+   "title": {
+    "en": "Order from several runs",
+    "es": "El orden a partir de varias ejecuciones"
+   },
+   "prompt": {
+    "en": "Write `find_order(a, N, t, readings)`. For each measured y, take the fraction y/2^t with denominator at most N - 1 (`Fraction(y, 2**t).limit_denominator(N - 1)`) and update r with the least common multiple of its denominator and the previous r (start with 1). Stop and return r as soon as a^r = 1 mod N; return None if the readings run out.",
+    "es": "Escribe `find_order(a, N, t, readings)`. Para cada y medido, toma la fracción y/2^t con denominador de N - 1 como máximo (`Fraction(y, 2**t).limit_denominator(N - 1)`) y actualiza r con el mínimo común múltiplo de su denominador y el r anterior (empieza en 1). Termina y devuelve r en cuanto a^r = 1 mod N; devuelve None si se acaban las lecturas."
+   },
+   "starter": "from fractions import Fraction\nimport math\n\ndef find_order(a, N, t, readings):\n    # TODO: check the candidate, and combine readings when one is not enough\n    return Fraction(readings[0], 2 ** t).limit_denominator(N - 1).denominator\n",
+   "solution": "from fractions import Fraction\nimport math\n\ndef find_order(a, N, t, readings):\n    r = 1\n    for y in readings:\n        r = math.lcm(r, Fraction(y, 2 ** t).limit_denominator(N - 1).denominator)\n        if pow(a, r, N) == 1:\n            return r\n    return None\n",
+   "hint": {
+    "en": "`math.lcm(r, denominator)` combines the runs, and `pow(a, r, N) == 1` is the cheap classical check.",
+    "es": "`math.lcm(r, denominador)` combina las ejecuciones y `pow(a, r, N) == 1` es la comprobación clásica barata."
+   },
+   "tests": [
+    [
+     "find_order(2, 21, 9, [85])",
+     "6"
+    ],
+    [
+     "find_order(2, 21, 9, [0, 171, 256])",
+     "6"
+    ],
+    [
+     "find_order(7, 15, 6, [32])",
+     "None"
+    ],
+    [
+     "find_order(2, 35, 11, [683, 853])",
+     "12"
+    ]
+   ]
+  },
+  {
+   "id": "qc-count-solutions",
+   "title": {
+    "en": "Quantum counting estimate",
+    "es": "Estimación del conteo cuántico"
+   },
+   "prompt": {
+    "en": "Quantum counting measures y with t counting qubits. Write `count_estimate(y, t, N)` that returns the estimated number of solutions N sin^2(pi y / 2^t), rounded to 2 decimals.",
+    "es": "El conteo cuántico mide y con t qubits de conteo. Escribe `count_estimate(y, t, N)` que devuelva el número estimado de soluciones N sin^2(pi y / 2^t), redondeado a 2 decimales."
+   },
+   "starter": "import math\n\ndef count_estimate(y, t, N):\n    # TODO: y is an angle, not a fraction of the items\n    return round(N * y / 2 ** t, 2)\n",
+   "solution": "import math\n\ndef count_estimate(y, t, N):\n    s = math.sin(math.pi * y / 2 ** t)\n    return round(N * s * s, 2)\n",
+   "hint": {
+    "en": "The outcomes y and 2^t - y must give the same estimate; the squared sine does that.",
+    "es": "Los resultados y y 2^t - y deben dar la misma estimación; el cuadrado del seno lo logra."
+   },
+   "tests": [
+    [
+     "count_estimate(6, 6, 64)",
+     "5.39"
+    ],
+    [
+     "count_estimate(58, 6, 64)",
+     "5.39"
+    ],
+    [
+     "count_estimate(0, 5, 100)",
+     "0.0"
+    ],
+    [
+     "count_estimate(16, 5, 100)",
+     "100.0"
+    ]
+   ]
+  },
+  {
+   "id": "qc-trotter-steps",
+   "title": {
+    "en": "Steps for a target error",
+    "es": "Pasos para un error objetivo"
+   },
+   "prompt": {
+    "en": "A Trotter formula of order k has error close to C / steps^k. You measured error `e0` with `n0` steps. Write `steps_needed(order, n0, e0, target)` that returns the smallest whole number of steps with predicted error at most `target`: ceil(n0 * (e0 / target)^(1/order)). Subtract 1e-9 before the ceiling to absorb rounding.",
+    "es": "Una fórmula de Trotter de orden k tiene un error cercano a C / pasos^k. Mediste un error `e0` con `n0` pasos. Escribe `steps_needed(order, n0, e0, target)` que devuelva el menor número entero de pasos con error previsto de `target` como máximo: ceil(n0 * (e0 / target)^(1/order)). Resta 1e-9 antes del techo para absorber el redondeo."
+   },
+   "starter": "import math\n\ndef steps_needed(order, n0, e0, target):\n    # TODO: a higher order needs fewer extra steps\n    return math.ceil(n0 * e0 / target - 1e-9)\n",
+   "solution": "import math\n\ndef steps_needed(order, n0, e0, target):\n    return math.ceil(n0 * (e0 / target) ** (1 / order) - 1e-9)\n",
+   "hint": {
+    "en": "Solve C / steps^k = target with C = e0 * n0^k: the ratio of errors is raised to the power 1/k.",
+    "es": "Despeja C / pasos^k = target con C = e0 * n0^k: la razón de errores se eleva a la potencia 1/k."
+   },
+   "tests": [
+    [
+     "steps_needed(1, 20, 0.1, 0.001)",
+     "2000"
+    ],
+    [
+     "steps_needed(2, 20, 0.01, 0.0001)",
+     "200"
+    ],
+    [
+     "steps_needed(2, 32, 0.0038, 0.001)",
+     "63"
+    ],
+    [
+     "steps_needed(4, 10, 0.16, 0.0001)",
+     "64"
+    ]
+   ]
+  }
+ ],
+ "qc-fault-tolerance": [
+  {
+   "id": "qc-pauli-commute",
+   "title": {
+    "en": "Do two Pauli strings commute?",
+    "es": "¿Conmutan dos cadenas de Pauli?"
+   },
+   "prompt": {
+    "en": "Write `commute(p, q)` for two strings of equal length over the letters I, X, Y, Z. Return True when the number of positions with two different letters, neither of them I, is even.",
+    "es": "Escribe `commute(p, q)` para dos cadenas de igual longitud con las letras I, X, Y, Z. Devuelve True cuando el número de posiciones con dos letras distintas, ninguna de ellas I, es par."
+   },
+   "starter": "def commute(p, q):\n    # TODO: two clashes cancel each other, so a clash alone does not decide\n    return not any(a != b and 'I' not in (a, b) for a, b in zip(p, q))\n",
+   "solution": "def commute(p, q):\n    return sum(a != b and 'I' not in (a, b) for a, b in zip(p, q)) % 2 == 0\n",
+   "hint": {
+    "en": "Count the clashes with `sum(...)` and test the parity of the count.",
+    "es": "Cuenta los choques con `sum(...)` y prueba la paridad del conteo."
+   },
+   "tests": [
+    [
+     "commute('XX', 'ZZ')",
+     "True"
+    ],
+    [
+     "commute('XI', 'ZI')",
+     "False"
+    ],
+    [
+     "commute('XZZXI', 'IXZZX')",
+     "True"
+    ],
+    [
+     "commute('XYZ', 'ZZI')",
+     "True"
+    ],
+    [
+     "commute('YII', 'XII')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "qc-code-syndrome",
+   "title": {
+    "en": "Syndrome of a stabiliser code",
+    "es": "Síndrome de un código de estabilizadores"
+   },
+   "prompt": {
+    "en": "Write `syndrome(error, generators)` that returns a string with one character per generator: '1' if the error string anticommutes with it, '0' if it commutes.",
+    "es": "Escribe `syndrome(error, generators)` que devuelva una cadena con un carácter por generador: '1' si la cadena de error anticonmuta con él, '0' si conmuta."
+   },
+   "starter": "def syndrome(error, generators):\n    # TODO: one bit per generator, from the parity of the clashes\n    return '0' * len(generators)\n",
+   "solution": "def syndrome(error, generators):\n    out = ''\n    for g in generators:\n        clashes = sum(a != b and 'I' not in (a, b) for a, b in zip(error, g))\n        out += str(clashes % 2)\n    return out\n",
+   "hint": {
+    "en": "A clash is a position with two different letters, neither being I. The bit is the number of clashes modulo 2.",
+    "es": "Un choque es una posición con dos letras distintas, ninguna igual a I. El bit es el número de choques módulo 2."
+   },
+   "tests": [
+    [
+     "syndrome('IIZII', ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ'])",
+     "'0010'"
+    ],
+    [
+     "syndrome('YIIII', ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ'])",
+     "'1011'"
+    ],
+    [
+     "syndrome('ZII', ['ZZI', 'IZZ'])",
+     "'00'"
+    ],
+    [
+     "syndrome('IXI', ['ZZI', 'IZZ'])",
+     "'11'"
+    ]
+   ]
+  },
+  {
+   "id": "qc-steane-decode",
+   "title": {
+    "en": "Decode a Steane block",
+    "es": "Decodifica un bloque de Steane"
+   },
+   "prompt": {
+    "en": "Seven bits, positions 1 to 7 from left to right. The syndrome is the XOR of the positions that hold a 1. Write `steane_decode(bits)`: `bits` is a string such as '0001111'. If the syndrome is not 0, flip that position. Then return the logical value, the parity (0 or 1) of the number of ones.",
+    "es": "Siete bits, posiciones 1 a 7 de izquierda a derecha. El síndrome es el XOR de las posiciones que tienen un 1. Escribe `steane_decode(bits)`: `bits` es una cadena como '0001111'. Si el síndrome no es 0, invierte esa posición. Luego devuelve el valor lógico, la paridad (0 o 1) de la cantidad de unos."
+   },
+   "starter": "def steane_decode(bits):\n    # TODO: correct the block before reading the parity\n    return bits.count('1') % 2\n",
+   "solution": "def steane_decode(bits):\n    syndrome = 0\n    for position, bit in enumerate(bits, start=1):\n        if bit == '1':\n            syndrome ^= position\n    ones = bits.count('1')\n    if syndrome:\n        ones += -1 if bits[syndrome - 1] == '1' else 1\n    return ones % 2\n",
+   "hint": {
+    "en": "Any correction changes the number of ones by exactly 1, so it flips the parity.",
+    "es": "Toda corrección cambia la cantidad de unos exactamente en 1, así que invierte la paridad."
+   },
+   "tests": [
+    [
+     "steane_decode('0001111')",
+     "0"
+    ],
+    [
+     "steane_decode('0001011')",
+     "0"
+    ],
+    [
+     "steane_decode('1111111')",
+     "1"
+    ],
+    [
+     "steane_decode('1111011')",
+     "1"
+    ],
+    [
+     "steane_decode('0100100')",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "qc-surface-distance",
+   "title": {
+    "en": "Choose the code distance",
+    "es": "Elige la distancia del código"
+   },
+   "prompt": {
+    "en": "Use the model p_L = 0.1 (p / 0.01)^((d + 1) / 2). Write `distance_for(p, target)` that returns the smallest odd d >= 3 with p_L <= target, or None when p >= 0.01 (above threshold no distance helps). Multiply the target by 1.000001 to absorb rounding.",
+    "es": "Usa el modelo p_L = 0.1 (p / 0.01)^((d + 1) / 2). Escribe `distance_for(p, target)` que devuelva el menor d impar >= 3 con p_L <= target, o None cuando p >= 0.01 (por encima del umbral ninguna distancia ayuda). Multiplica el objetivo por 1.000001 para absorber el redondeo."
+   },
+   "starter": "def distance_for(p, target):\n    d = 3\n    # TODO: grow d in steps of 2 until the model meets the target\n    return d\n",
+   "solution": "def distance_for(p, target):\n    if p >= 0.01:\n        return None\n    d = 3\n    while 0.1 * (p / 0.01) ** ((d + 1) / 2) > target * 1.000001:\n        d += 2\n    return d\n",
+   "hint": {
+    "en": "Handle p >= 0.01 first, otherwise the loop never ends.",
+    "es": "Trata primero p >= 0.01, o el ciclo no terminará nunca."
+   },
+   "tests": [
+    [
+     "distance_for(0.001, 1e-12)",
+     "21"
+    ],
+    [
+     "distance_for(0.005, 1e-6)",
+     "33"
+    ],
+    [
+     "distance_for(0.02, 1e-6)",
+     "None"
+    ],
+    [
+     "distance_for(0.001, 0.01)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "qc-distillation-plan",
+   "title": {
+    "en": "How many distillation rounds?",
+    "es": "¿Cuántas rondas de destilación?"
+   },
+   "prompt": {
+    "en": "One 15-to-1 round turns error p into 35 p^3 and consumes 15 states per output. Write `distillation(p, target)` that returns `(rounds, raw_states)`: the fewest rounds that bring the error to at most `target`, and the raw states used per final state (15^rounds). Return None if 35 p^3 >= p, since distillation then makes no progress, unless p already meets the target.",
+    "es": "Una ronda 15 a 1 convierte el error p en 35 p^3 y consume 15 estados por salida. Escribe `distillation(p, target)` que devuelva `(rounds, raw_states)`: la menor cantidad de rondas que lleva el error a `target` como máximo y los estados crudos usados por estado final (15^rounds). Devuelve None si 35 p^3 >= p, porque entonces la destilación no avanza, salvo que p ya cumpla el objetivo."
+   },
+   "starter": "def distillation(p, target):\n    # TODO: repeat the round until the target is met, and detect the hopeless case\n    return 1, 15\n",
+   "solution": "def distillation(p, target):\n    rounds = 0\n    while p > target:\n        q = 35 * p ** 3\n        if q >= p:\n            return None\n        p = q\n        rounds += 1\n    return rounds, 15 ** rounds\n",
+   "hint": {
+    "en": "Loop while p > target. Inside, compute the new error first and compare it with the old one.",
+    "es": "Repite mientras p > target. Dentro, calcula primero el error nuevo y compáralo con el anterior."
+   },
+   "tests": [
+    [
+     "distillation(0.001, 1e-7)",
+     "(1, 15)"
+    ],
+    [
+     "distillation(0.001, 1e-11)",
+     "(2, 225)"
+    ],
+    [
+     "distillation(0.2, 1e-6)",
+     "None"
+    ],
+    [
+     "distillation(1e-9, 1e-8)",
+     "(0, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "qc-syndrome-vote",
+   "title": {
+    "en": "Vote over noisy syndromes",
+    "es": "Votar entre síndromes ruidosos"
+   },
+   "prompt": {
+    "en": "The same syndrome was read several times and some readings are wrong. Write `trusted(readings)` that returns the value that appears in MORE than half of the readings, or 0 (do nothing) if there is none.",
+    "es": "El mismo síndrome se leyó varias veces y algunas lecturas son incorrectas. Escribe `trusted(readings)` que devuelva el valor que aparece en MÁS de la mitad de las lecturas, o 0 (no hacer nada) si no hay ninguno."
+   },
+   "starter": "def trusted(readings):\n    # TODO: do not believe the last reading blindly\n    return readings[-1]\n",
+   "solution": "def trusted(readings):\n    for value in set(readings):\n        if 2 * readings.count(value) > len(readings):\n            return value\n    return 0\n",
+   "hint": {
+    "en": "At most one value can appear in more than half of the readings, so the order in which you test them does not matter.",
+    "es": "Como máximo un valor puede aparecer en más de la mitad de las lecturas, así que no importa el orden en que los pruebes."
+   },
+   "tests": [
+    [
+     "trusted([5, 5, 1])",
+     "5"
+    ],
+    [
+     "trusted([3, 0, 5])",
+     "0"
+    ],
+    [
+     "trusted([0, 0, 6])",
+     "0"
+    ],
+    [
+     "trusted([2, 7, 2, 7])",
+     "0"
+    ],
+    [
+     "trusted([4, 4, 4, 1, 2])",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "qc-near-term": [
+  {
+   "id": "qc-parameter-shift",
+   "title": {
+    "en": "Parameter-shift gradient",
+    "es": "Gradiente por desplazamiento de parámetros"
+   },
+   "prompt": {
+    "en": "Write `shift_gradient(energy, params)` where `energy` takes a list of angles. For each parameter k return (E(params with +pi/2 at k) - E(params with -pi/2 at k)) / 2, in a list with values rounded to 4 decimals. Do not change the caller's list.",
+    "es": "Escribe `shift_gradient(energy, params)` donde `energy` recibe una lista de ángulos. Para cada parámetro k devuelve (E(params con +pi/2 en k) - E(params con -pi/2 en k)) / 2, en una lista con valores redondeados a 4 decimales. No cambies la lista de quien llama."
+   },
+   "starter": "import math\n\ndef shift_gradient(energy, params):\n    grad = []\n    for k in range(len(params)):\n        # TODO: move only parameter k, by +pi/2 and by -pi/2\n        up = [p + math.pi / 2 for p in params]\n        down = [p - math.pi / 2 for p in params]\n        grad.append(round((energy(up) - energy(down)) / 2, 4) + 0.0)\n    return grad\n",
+   "solution": "import math\n\ndef shift_gradient(energy, params):\n    grad = []\n    for k in range(len(params)):\n        up, down = params[:], params[:]\n        up[k] += math.pi / 2\n        down[k] -= math.pi / 2\n        grad.append(round((energy(up) - energy(down)) / 2, 4) + 0.0)\n    return grad\n",
+   "hint": {
+    "en": "Copy the list with `params[:]` twice, then change position k of each copy.",
+    "es": "Copia la lista dos veces con `params[:]` y luego cambia la posición k de cada copia."
+   },
+   "tests": [
+    [
+     "shift_gradient(lambda t: math.cos(t[0]), [math.pi / 6])",
+     "[-0.5]"
+    ],
+    [
+     "shift_gradient(lambda t: math.cos(t[0]) * math.cos(t[1]), [0.0, math.pi / 2])",
+     "[0.0, -1.0]"
+    ],
+    [
+     "shift_gradient(lambda t: 3 * math.sin(t[0]) + math.cos(t[1]), [0.0, 0.0])",
+     "[3.0, 0.0]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-route-line",
+   "title": {
+    "en": "SWAPs on a line",
+    "es": "SWAP en una línea"
+   },
+   "prompt": {
+    "en": "Qubits 0..n-1 sit in order on a line. Write `count_swaps(gates, n)` for a list of two-qubit gates `(a, b)` in logical labels. For each gate, move the first qubit one place at a time towards the second (swapping with whoever is there) until they are neighbours. The new positions stay for the following gates. Return the total number of swaps.",
+    "es": "Los qubits 0..n-1 están en orden sobre una línea. Escribe `count_swaps(gates, n)` para una lista de compuertas de dos qubits `(a, b)` con etiquetas lógicas. En cada compuerta, mueve el primer qubit de a un lugar hacia el segundo (intercambiándolo con quien esté allí) hasta que sean vecinos. Las nuevas posiciones se conservan para las compuertas siguientes. Devuelve el número total de intercambios."
+   },
+   "starter": "def count_swaps(gates, n):\n    # TODO: positions change after every swap; this forgets it\n    return sum(abs(a - b) - 1 for a, b in gates)\n",
+   "solution": "def count_swaps(gates, n):\n    line = list(range(n))\n    swaps = 0\n    for a, b in gates:\n        i, j = line.index(a), line.index(b)\n        while abs(i - j) > 1:\n            k = i + (1 if j > i else -1)\n            line[i], line[k] = line[k], line[i]\n            i = k\n            swaps += 1\n    return swaps\n",
+   "hint": {
+    "en": "Keep a list `line` where line[p] is the logical qubit at position p, and swap its entries as you go.",
+    "es": "Mantén una lista `line` donde line[p] es el qubit lógico en la posición p e intercambia sus entradas a medida que avanzas."
+   },
+   "tests": [
+    [
+     "count_swaps([(0, 1), (1, 2)], 3)",
+     "0"
+    ],
+    [
+     "count_swaps([(0, 3)], 4)",
+     "2"
+    ],
+    [
+     "count_swaps([(0, 3), (0, 3), (0, 1)], 4)",
+     "3"
+    ],
+    [
+     "count_swaps([(4, 0), (1, 2)], 5)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "qc-zne-linear",
+   "title": {
+    "en": "Zero-noise extrapolation",
+    "es": "Extrapolación a ruido cero"
+   },
+   "prompt": {
+    "en": "Write `extrapolate(levels, values)`: fit a straight line by least squares through the points (noise level, measured value) and return its value at level 0, rounded to 4 decimals. There are at least two different levels.",
+    "es": "Escribe `extrapolate(levels, values)`: ajusta una recta por mínimos cuadrados a los puntos (nivel de ruido, valor medido) y devuelve su valor en el nivel 0, redondeado a 4 decimales. Hay al menos dos niveles distintos."
+   },
+   "starter": "def extrapolate(levels, values):\n    # TODO: the value at level 1 is the noisy one; follow the line back to level 0\n    return round(values[0], 4)\n",
+   "solution": "def extrapolate(levels, values):\n    n = len(levels)\n    mx, my = sum(levels) / n, sum(values) / n\n    slope = (sum((x - mx) * (y - my) for x, y in zip(levels, values))\n             / sum((x - mx) ** 2 for x in levels))\n    return round(my - slope * mx, 4)\n",
+   "hint": {
+    "en": "Slope = sum((x - mean x)(y - mean y)) / sum((x - mean x)^2), and the line at 0 is mean y - slope * mean x.",
+    "es": "Pendiente = suma((x - media x)(y - media y)) / suma((x - media x)^2), y la recta en 0 vale media y - pendiente * media x."
+   },
+   "tests": [
+    [
+     "extrapolate([1, 3], [0.6, 0.4])",
+     "0.7"
+    ],
+    [
+     "extrapolate([1, 3, 5], [0.9, 0.7, 0.5])",
+     "1.0"
+    ],
+    [
+     "extrapolate([1, 2, 3], [0.8, 0.7, 0.3])",
+     "1.1"
+    ]
+   ]
+  },
+  {
+   "id": "qc-readout-fix",
+   "title": {
+    "en": "Undo read-out errors",
+    "es": "Deshaz los errores de lectura"
+   },
+   "prompt": {
+    "en": "One qubit is read `shots` times and `ones` results are 1. The device reads a true 0 as 1 with probability `e01` and a true 1 as 0 with probability `e10`. Write `true_p1(ones, shots, e01, e10)` that returns the estimated true probability of 1, limited to the range 0 to 1 and rounded to 4 decimals. The measured rate is m = e01 (1 - p) + (1 - e10) p.",
+    "es": "Un qubit se lee `shots` veces y `ones` resultados son 1. El dispositivo lee un 0 verdadero como 1 con probabilidad `e01` y un 1 verdadero como 0 con probabilidad `e10`. Escribe `true_p1(ones, shots, e01, e10)` que devuelva la probabilidad verdadera estimada de 1, limitada al rango de 0 a 1 y redondeada a 4 decimales. La tasa medida es m = e01 (1 - p) + (1 - e10) p."
+   },
+   "starter": "def true_p1(ones, shots, e01, e10):\n    m = ones / shots\n    # TODO: solve m = e01 (1 - p) + (1 - e10) p for p and clamp the result\n    return round(m, 4)\n",
+   "solution": "def true_p1(ones, shots, e01, e10):\n    m = ones / shots\n    p = (m - e01) / (1 - e01 - e10)\n    return round(min(1.0, max(0.0, p)), 4)\n",
+   "hint": {
+    "en": "Collect the terms with p: m - e01 = p (1 - e01 - e10). Shot noise can push the solution slightly outside 0..1.",
+    "es": "Agrupa los términos con p: m - e01 = p (1 - e01 - e10). El ruido de disparo puede sacar la solución un poco de 0..1."
+   },
+   "tests": [
+    [
+     "true_p1(480, 1000, 0.02, 0.06)",
+     "0.5"
+    ],
+    [
+     "true_p1(10, 1000, 0.02, 0.06)",
+     "0.0"
+    ],
+    [
+     "true_p1(940, 1000, 0.02, 0.06)",
+     "1.0"
+    ],
+    [
+     "true_p1(250, 1000, 0.05, 0.05)",
+     "0.2222"
+    ]
+   ]
+  },
+  {
+   "id": "qc-bb84-sift",
+   "title": {
+    "en": "Sift a BB84 key",
+    "es": "Filtra una clave de BB84"
+   },
+   "prompt": {
+    "en": "Write `sift(alice_bits, alice_bases, bob_bits, bob_bases)` with four strings of equal length (bits '0'/'1', bases 'Z'/'X'). Keep only the positions where the bases match. Return `(alice_key, error_rate)`: Alice's kept bits as a string and the fraction of them where Bob's bit differs, rounded to 4 decimals (0.0 if nothing is kept).",
+    "es": "Escribe `sift(alice_bits, alice_bases, bob_bits, bob_bases)` con cuatro cadenas de igual longitud (bits '0'/'1', bases 'Z'/'X'). Conserva solo las posiciones donde las bases coinciden. Devuelve `(alice_key, error_rate)`: los bits conservados de Alicia como cadena y la fracción de ellos en los que el bit de Bob es distinto, redondeada a 4 decimales (0.0 si no se conserva nada)."
+   },
+   "starter": "def sift(alice_bits, alice_bases, bob_bits, bob_bases):\n    # TODO: positions with different bases carry no information and must be dropped\n    errors = sum(a != b for a, b in zip(alice_bits, bob_bits))\n    return alice_bits, round(errors / len(alice_bits), 4)\n",
+   "solution": "def sift(alice_bits, alice_bases, bob_bits, bob_bases):\n    kept = [(a, b) for a, x, b, y in zip(alice_bits, alice_bases, bob_bits, bob_bases) if x == y]\n    key = ''.join(a for a, _ in kept)\n    errors = sum(a != b for a, b in kept)\n    return key, round(errors / len(kept), 4) if kept else 0.0\n",
+   "hint": {
+    "en": "Zip the four strings together, keep the pairs of bits whose bases agree, and count the differences among those only.",
+    "es": "Une las cuatro cadenas con zip, conserva los pares de bits cuyas bases coinciden y cuenta las diferencias solo entre esos."
+   },
+   "tests": [
+    [
+     "sift('0110', 'ZXZX', '0010', 'ZZZX')",
+     "('010', 0.0)"
+    ],
+    [
+     "sift('01101001', 'ZZXXZZXX', '01001101', 'ZZXXZXZX')",
+     "('011011', 0.1667)"
+    ],
+    [
+     "sift('01', 'ZX', '01', 'XZ')",
+     "('', 0.0)"
+    ],
+    [
+     "sift('1111', 'ZZZZ', '1010', 'ZZZZ')",
+     "('1111', 0.5)"
+    ]
+   ]
+  },
+  {
+   "id": "qc-majority-runs",
+   "title": {
+    "en": "How many repetitions?",
+    "es": "¿Cuántas repeticiones?"
+   },
+   "prompt": {
+    "en": "A quantum program answers a yes/no question correctly with probability `p` > 1/2. Write `runs_needed(p, target)` that returns the smallest ODD number of runs k whose majority vote is wrong with probability at most `target`. The error is the sum over j = 0 .. (k-1)/2 of C(k, j) p^j (1-p)^(k-j).",
+    "es": "Un programa cuántico responde bien una pregunta de sí o no con probabilidad `p` > 1/2. Escribe `runs_needed(p, target)` que devuelva el menor número IMPAR de ejecuciones k cuyo voto de mayoría falla con probabilidad de `target` como máximo. El error es la suma sobre j = 0 .. (k-1)/2 de C(k, j) p^j (1-p)^(k-j)."
+   },
+   "starter": "import math\n\ndef runs_needed(p, target):\n    # TODO: this asks for ALL runs to be wrong, which is far too optimistic\n    k = 1\n    while (1 - p) ** k > target:\n        k += 2\n    return k\n",
+   "solution": "import math\n\ndef runs_needed(p, target):\n    k = 1\n    while True:\n        error = sum(math.comb(k, j) * p ** j * (1 - p) ** (k - j) for j in range(k // 2 + 1))\n        if error <= target:\n            return k\n        k += 2\n",
+   "hint": {
+    "en": "The majority is wrong when at most (k - 1)/2 runs are right. Try k = 1, 3, 5... with `math.comb`.",
+    "es": "La mayoría falla cuando aciertan como máximo (k - 1)/2 ejecuciones. Prueba k = 1, 3, 5... con `math.comb`."
+   },
+   "tests": [
+    [
+     "runs_needed(2 / 3, 0.01)",
+     "47"
+    ],
+    [
+     "runs_needed(0.9, 0.001)",
+     "9"
+    ],
+    [
+     "runs_needed(0.6, 0.1)",
+     "41"
+    ],
+    [
+     "runs_needed(0.99, 0.05)",
+     "1"
     ]
    ]
   }
