@@ -19052,6 +19052,142 @@
     }
    }
   },
+  "bio-sequence-models": {
+   "topics": {
+    "Gene Finding with HMMs": {
+     "id": "FlPRgtggE7M",
+     "type": "video",
+     "title": "Sequence modeling: HMMs for gene finding, part 1",
+     "channel": "Ben Langmead"
+    },
+    "Guide Trees and Multiple Alignment": {
+     "id": "4ATPKSmYtF8",
+     "type": "video",
+     "title": "Multiple Sequence Alignment",
+     "channel": "Ahmet Sacan"
+    },
+    "Profile HMMs for Protein Families": {
+     "id": "HbA0odlLuZs",
+     "type": "video",
+     "title": "Classifying Proteins with Profile HMMs",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Motif Discovery: EM and Gibbs Sampling": {
+     "id": "NRjhfyXWHuQ",
+     "type": "video",
+     "title": "STAT115 Chapter 10.3 Gibbs Sampling for Motif Finding",
+     "channel": "Xiaole Shirley Liu"
+    },
+    "Alignment Score Statistics": {
+     "id": "fkRteePMdz8",
+     "type": "video",
+     "title": "Webinar: The Statistics of Local Pairwise Sequence Alignment, Part 1",
+     "channel": "National Library of Medicine"
+    }
+   }
+  },
+  "bio-reads-variants": {
+   "topics": {
+    "FASTQ Qualities and Trimming": {
+     "id": "U4QnpciIJhM",
+     "type": "video",
+     "title": "ADS1: Base calling and sequencing errors",
+     "channel": "Ben Langmead"
+    },
+    "Inexact Mapping and Mapping Quality": {
+     "id": "P3ORBMon8aw",
+     "type": "video",
+     "title": "5. Library Complexity and Short Read Alignment (Mapping)",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Pileups, Depth and Duplicates": {
+     "id": "E_G8z_2gTYM",
+     "type": "video",
+     "title": "IGV | Sequencing Data Basics",
+     "channel": "IGV"
+    },
+    "Genotype Calling and VCF Records": {
+     "id": "FFiBcLk-avQ",
+     "type": "video",
+     "title": "VCF File Format Explained | General Structure & Columns",
+     "channel": "Katharine ME"
+    },
+    "Haplotype Phasing": {
+     "id": "15NPZCGP_e4",
+     "type": "video",
+     "title": "What is Genome Phasing?",
+     "channel": "Illumina"
+    }
+   }
+  },
+  "bio-expression-populations": {
+   "topics": {
+    "Counts and Normalisation": {
+     "id": "UFB993xufUU",
+     "type": "video",
+     "title": "StatQuest: DESeq2, part 1, Library Normalization",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Differential Expression with Few Replicates": {
+     "id": "0b24mpzM_5M",
+     "type": "video",
+     "title": "DESeq2 Basics Explained | Differential Gene Expression Analysis | Bioinformatics 101",
+     "channel": "Bioinformagician"
+    },
+    "Single-Cell Pipelines": {
+     "id": "k9VFNLLQP8c",
+     "type": "video",
+     "title": "Single Cell Sequencing - Eric Chow (UCSF)",
+     "channel": "iBiology Techniques"
+    },
+    "Genetic Drift and F-Statistics": {
+     "id": "88Ao0rlP74k",
+     "type": "video",
+     "title": "PopGen: Genetic Drift, Wright–Fisher",
+     "channel": "Evolution (Caltech BiGeESE105)"
+    },
+    "Association Studies and Population Structure": {
+     "id": "U2ZGWkoTE9A",
+     "type": "video",
+     "title": "BroadE: Statistical Genetics - Population stratification",
+     "channel": "Broad Institute"
+    }
+   }
+  },
+  "bio-structure-practice": {
+   "topics": {
+    "Likelihood Trees and the Bootstrap": {
+     "id": "xDKUIegYpWM",
+     "type": "video",
+     "title": "Maximum likelihood",
+     "channel": "Anders Gorm Pedersen"
+    },
+    "RNA Folding": {
+     "id": "kUN6rJ21Hno",
+     "type": "video",
+     "title": "11. RNA Secondary Structure; Biological Functions and Predictions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Protein Structure and Contact Maps": {
+     "id": "cx7l9ZGFZkw",
+     "type": "video",
+     "title": "How AI Cracked the Protein Folding Code and Won a Nobel Prize",
+     "channel": "Quanta Magazine"
+    },
+    "Biological Networks and Enrichment": {
+     "id": "H1cUs6pql9s",
+     "type": "video",
+     "title": "Pathway enrichment analysis - simple explanation!",
+     "channel": "Biostatsquid"
+    },
+    "Reproducible and Responsible Genomics": {
+     "id": "r9PWnEmz_tc",
+     "type": "video",
+     "title": "An introduction to Snakemake tutorial for beginners (CC248)",
+     "channel": "Riffomonas Project"
+    }
+   }
+  },
   "ai-data-evaluation": {
    "series": {
     "id": "PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S",

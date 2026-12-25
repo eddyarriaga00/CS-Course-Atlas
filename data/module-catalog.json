@@ -557,7 +557,11 @@
   "bio-sequences",
   "bio-alignment",
   "bio-genomes",
-  "bio-evolution"
+  "bio-evolution",
+  "bio-sequence-models",
+  "bio-reads-variants",
+  "bio-expression-populations",
+  "bio-structure-practice"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -999,6 +1003,10 @@
   "bio-alignment": "bioinformatics",
   "bio-genomes": "bioinformatics",
   "bio-evolution": "bioinformatics",
+  "bio-sequence-models": "bioinformatics",
+  "bio-reads-variants": "bioinformatics",
+  "bio-expression-populations": "bioinformatics",
+  "bio-structure-practice": "bioinformatics",
   "hcw-logic-gates": "how-computers-work",
   "hcw-cpu-memory": "how-computers-work",
   "hcw-operating-systems": "how-computers-work",
@@ -9483,6 +9491,74 @@
    "es": {
     "title": "Evolución, filogenética y modelos estadísticos",
     "description": "Cómo las secuencias revelan la historia evolutiva y cómo la estadística encuentra estructura en los genomas, en Python con la biblioteca estándar y datos simulados: sustituciones simuladas a lo largo de un árbol conocido, la distancia p frente a la corrección de Jukes-Cantor y la saturación, matrices de distancias y la condición de los cuatro puntos, UPGMA y por qué falla su supuesto de reloj molecular, neighbour joining con longitudes de rama exactas en datos aditivos, la parsimonia pequeña de Fitch, los sitios informativos y la explosión del espacio de árboles, un modelo oculto de Markov de dos estados para regiones tipo islas CpG decodificado con Viterbi y evaluado con el algoritmo forward, y una mirada equilibrada a la genómica a gran escala: verosimilitudes de genotipos a partir de apilamientos de lecturas, proporciones de Hardy-Weinberg, una prueba de asociación de casos y controles de juguete con corrección por pruebas múltiples, y cuán pocos SNP identifican a una persona."
+   }
+  },
+  {
+   "id": "bio-sequence-models",
+   "title": "Sequence Models",
+   "description": "Probabilistic models that read biological sequences, built from scratch in standard-library Python on simulated data: a gene finder that works in whole codons, Baum-Welch training and posterior decoding on unlabelled CpG islands, multiple alignment with guide trees, group-to-group alignment and refinement judged against the true homology, profile HMMs with match, insert and delete states for remote family members, motif discovery with EM and Gibbs sampling, and the extreme value statistics behind BLAST E-values, including what goes wrong in low-complexity sequence.",
+   "difficulty": "advanced",
+   "topics": [
+    "Gene Finding with HMMs",
+    "Guide Trees and Multiple Alignment",
+    "Profile HMMs for Protein Families",
+    "Motif Discovery: EM and Gibbs Sampling",
+    "Alignment Score Statistics"
+   ],
+   "es": {
+    "title": "Modelos de secuencias",
+    "description": "Modelos probabilísticos que leen secuencias biológicas, construidos desde cero en Python con la biblioteca estándar y datos simulados: un buscador de genes que trabaja con codones completos, entrenamiento de Baum-Welch y decodificación a posteriori en islas CpG sin etiquetas, alineación múltiple con árboles guía, alineación de grupo contra grupo y refinamiento evaluados contra la homología verdadera, HMM de perfil con estados de coincidencia, inserción y borrado para parientes lejanos de una familia, descubrimiento de motivos con EM y muestreo de Gibbs, y la estadística de valores extremos detrás de los valores E de BLAST, incluido lo que falla en secuencias de baja complejidad."
+   }
+  },
+  {
+   "id": "bio-reads-variants",
+   "title": "From Reads to Variants",
+   "description": "A complete small variant pipeline in standard-library Python on a simulated genome with known differences: parsing FASTQ, decoding Phred qualities, cutting adapters and trimming by expected errors, mapping reads with mismatches and gaps by FM-index backtracking and by seed and extend, CIGAR strings and mapping quality in repeats, pileups, uneven depth, duplicate marking and library size, genotype likelihoods with base qualities, priors, genotype quality, strand filters and VCF-style records with left-aligned indels, and phasing variants into haplotypes with read links and minimum error correction.",
+   "difficulty": "advanced",
+   "topics": [
+    "FASTQ Qualities and Trimming",
+    "Inexact Mapping and Mapping Quality",
+    "Pileups, Depth and Duplicates",
+    "Genotype Calling and VCF Records",
+    "Haplotype Phasing"
+   ],
+   "es": {
+    "title": "De las lecturas a las variantes",
+    "description": "Un proceso pequeño y completo de búsqueda de variantes en Python con la biblioteca estándar sobre un genoma simulado con diferencias conocidas: lectura de FASTQ, decodificación de calidades Phred, corte de adaptadores y recorte por errores esperados, mapeo de lecturas con discrepancias y huecos mediante retroceso en el índice FM y mediante semilla y extensión, cadenas CIGAR y calidad de mapeo en repeticiones, apilamientos, profundidad desigual, marcado de duplicados y tamaño de la biblioteca, verosimilitudes de genotipo con calidades de base, probabilidades a priori, calidad de genotipo, filtros de hebra y registros al estilo VCF con indels alineados a la izquierda, y fase de variantes en haplotipos con enlaces de lecturas y corrección mínima de errores."
+   }
+  },
+  {
+   "id": "bio-expression-populations",
+   "title": "Expression and Populations",
+   "description": "Statistics for thousands of genes and hundreds of individuals at once, from scratch in standard-library Python on simulated plants: raw counts, CPM, TPM, composition bias and median-of-ratios size factors, differential expression with overdispersed counts, shrinkage and false discovery rates checked against the truth, a single-cell pipeline with filtering, PCA, clustering and marker genes, Wright-Fisher drift, effective population size, FST and the Wahlund effect, and association scans that are confounded by population structure until a covariate or a principal component removes it, with linkage disequilibrium around the causal site.",
+   "difficulty": "advanced",
+   "topics": [
+    "Counts and Normalisation",
+    "Differential Expression with Few Replicates",
+    "Single-Cell Pipelines",
+    "Genetic Drift and F-Statistics",
+    "Association Studies and Population Structure"
+   ],
+   "es": {
+    "title": "Expresión y poblaciones",
+    "description": "Estadística para miles de genes y cientos de individuos a la vez, desde cero en Python con la biblioteca estándar y plantas simuladas: conteos brutos, CPM, TPM, sesgo de composición y factores de tamaño por mediana de cocientes, expresión diferencial con conteos sobredispersos, contracción y tasas de descubrimientos falsos comprobadas contra la verdad, un proceso de célula única con filtrado, PCA, agrupamiento y genes marcadores, deriva de Wright-Fisher, tamaño efectivo de población, FST y el efecto Wahlund, y estudios de asociación confundidos por la estructura poblacional hasta que una covariable o una componente principal la elimina, con desequilibrio de ligamiento alrededor del sitio causal."
+   }
+  },
+  {
+   "id": "bio-structure-practice",
+   "title": "Trees, Structures and Practice",
+   "description": "The last step from sequences to conclusions, from scratch in standard-library Python on simulated data: tree likelihood with Felsenstein's pruning, a case where parsimony is confidently wrong, bootstrap support, RNA folding by maximum pairing and by a simplified energy model compared with a known tRNA, protein contact maps, superposition and RMSD, local distance scores, coevolution and how to read structure predictions, interaction networks, random walks and enrichment tests with the right background, cached pipelines with provenance, consent, small-group rules, membership risk and fairness between populations, and a capstone that goes from synthetic reads to a report.",
+   "difficulty": "advanced",
+   "topics": [
+    "Likelihood Trees and the Bootstrap",
+    "RNA Folding",
+    "Protein Structure and Contact Maps",
+    "Biological Networks and Enrichment",
+    "Reproducible and Responsible Genomics"
+   ],
+   "es": {
+    "title": "Árboles, estructuras y práctica",
+    "description": "El último paso de las secuencias a las conclusiones, desde cero en Python con la biblioteca estándar y datos simulados: verosimilitud de árboles con la poda de Felsenstein, un caso donde la parsimonia se equivoca con total confianza, soporte bootstrap, plegamiento de ARN por máximo apareamiento y por un modelo de energía simplificado comparado con un ARNt conocido, mapas de contacto de proteínas, superposición y RMSD, puntajes locales de distancias, coevolución y cómo leer predicciones de estructura, redes de interacción, caminatas aleatorias y pruebas de enriquecimiento con el fondo correcto, procesos con caché y procedencia, consentimiento, reglas para grupos pequeños, riesgo de pertenencia y equidad entre poblaciones, y un proyecto final que va de lecturas sintéticas a un informe."
    }
   }
  ]

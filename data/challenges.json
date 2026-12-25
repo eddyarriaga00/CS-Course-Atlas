@@ -97209,6 +97209,80 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "bio-classify-mutation",
+   "title": {
+    "en": "Classify a point mutation",
+    "es": "Clasifica una mutación puntual"
+   },
+   "prompt": {
+    "en": "`CODE` is the standard genetic code for DNA codons ('*' is a stop). Write `classify(cds, i, base)` for changing position `i` (from 0) of a coding sequence to `base`. Return 'none' if the base is the same, otherwise 'silent', 'missense', 'nonsense' (a new stop) or 'stop lost'.",
+    "es": "`CODE` es el código genético estándar para codones de ADN ('*' es una parada). Escribe `classify(cds, i, base)` para cambiar la posición `i` (desde 0) de una secuencia codificante por `base`. Devuelve 'none' si la base es la misma; si no, 'silent' (silenciosa), 'missense' (sentido erróneo), 'nonsense' (parada nueva) o 'stop lost' (parada perdida)."
+   },
+   "starter": "BASES = \"TCAG\"\nAMINO = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"\nCODE = {a + b + c: AMINO[16 * i + 4 * j + k] for i, a in enumerate(BASES)\n        for j, b in enumerate(BASES) for k, c in enumerate(BASES)}\n\ndef classify(cds, i, base):\n    old = cds[i:i + 3]                 # wrong: a codon starts at a multiple of 3\n    new = base + old[1:]\n    return 'silent' if CODE.get(old) == CODE.get(new) else 'missense'\n",
+   "solution": "BASES = \"TCAG\"\nAMINO = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"\nCODE = {a + b + c: AMINO[16 * i + 4 * j + k] for i, a in enumerate(BASES)\n        for j, b in enumerate(BASES) for k, c in enumerate(BASES)}\n\ndef classify(cds, i, base):\n    if cds[i] == base:\n        return 'none'\n    k = i - i % 3\n    old = cds[k:k + 3]\n    new = old[:i - k] + base + old[i - k + 1:]\n    a, b = CODE[old], CODE[new]\n    if a == b:\n        return 'silent'\n    if b == '*':\n        return 'nonsense'\n    return 'stop lost' if a == '*' else 'missense'\n",
+   "hint": {
+    "en": "The codon that holds position i starts at `i - i % 3`. Replace one letter in it and compare the two amino acids.",
+    "es": "El codón que contiene la posición i empieza en `i - i % 3`. Reemplaza una letra en él y compara los dos aminoácidos."
+   },
+   "tests": [
+    [
+     "classify('ATGAAACTGTGA', 5, 'G')",
+     "'silent'"
+    ],
+    [
+     "classify('ATGAAACTGTGA', 3, 'T')",
+     "'nonsense'"
+    ],
+    [
+     "classify('ATGAAACTGTGA', 4, 'T')",
+     "'missense'"
+    ],
+    [
+     "classify('ATGAAACTGTGA', 9, 'C')",
+     "'stop lost'"
+    ],
+    [
+     "classify('ATGAAACTGTGA', 0, 'A')",
+     "'none'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-longest-orf",
+   "title": {
+    "en": "Longest ORF on both strands",
+    "es": "El ORF más largo en ambas hebras"
+   },
+   "prompt": {
+    "en": "Write `longest_orf(dna)`: the longest stretch that starts with ATG, continues in the same frame and ends with the first stop codon (TAA, TAG or TGA), on either strand. Return its sequence as read on its own strand, including the stop codon. For equal lengths return the alphabetically smallest; if there is none, return ''.",
+    "es": "Escribe `longest_orf(dna)`: el tramo más largo que empieza con ATG, sigue en el mismo marco y termina en el primer codón de parada (TAA, TAG o TGA), en cualquiera de las hebras. Devuelve su secuencia tal como se lee en su propia hebra, con el codón de parada incluido. Con longitudes iguales devuelve la menor alfabéticamente; si no hay ninguno, devuelve ''."
+   },
+   "starter": "def longest_orf(dna):\n    i = dna.find('ATG')                 # one strand, first ATG only\n    for j in range(i, len(dna) - 2, 3):\n        if dna[j:j + 3] in ('TAA', 'TAG', 'TGA'):\n            return dna[i:j + 3]\n    return ''\n",
+   "solution": "def longest_orf(dna):\n    other = dna.translate(str.maketrans('ACGT', 'TGCA'))[::-1]\n    found = []\n    for s in (dna, other):\n        for i in range(len(s) - 2):\n            if s[i:i + 3] == 'ATG':\n                for j in range(i, len(s) - 2, 3):\n                    if s[j:j + 3] in ('TAA', 'TAG', 'TGA'):\n                        found.append(s[i:j + 3])\n                        break\n    return min(found, key=lambda o: (-len(o), o)) if found else ''\n",
+   "hint": {
+    "en": "Try every ATG on the sequence and on its reverse complement, and read codon by codon until the first stop. An ATG without a stop in its frame does not count.",
+    "es": "Prueba cada ATG en la secuencia y en su complemento inverso, y lee codón por codón hasta la primera parada. Un ATG sin parada en su marco no cuenta."
+   },
+   "tests": [
+    [
+     "longest_orf('CCATGAAATAGATGCCCGGGTTTTAACC')",
+     "'ATGCCCGGGTTTTAA'"
+    ],
+    [
+     "longest_orf('TTATTTGGGCATCC')",
+     "'ATGCCCAAATAA'"
+    ],
+    [
+     "longest_orf('ATGCCCAAA')",
+     "''"
+    ],
+    [
+     "longest_orf('ATGATGTAA')",
+     "'ATGATGTAA'"
+    ]
+   ]
   }
  ],
  "bio-alignment": [
@@ -97359,6 +97433,76 @@
      "[(0, 0), (0, 4), (1, 5), (2, 6), (3, 0), (3, 4)]"
     ]
    ]
+  },
+  {
+   "id": "bio-affine-score",
+   "title": {
+    "en": "Score a finished alignment",
+    "es": "Puntúa una alineación terminada"
+   },
+   "prompt": {
+    "en": "Write `affine_score(a, b, match, mismatch, open_, extend)` for two aligned rows of equal length. Every run of '-' in one row costs `open_ + extend * length` (both are negative numbers). A gap in `a` right after a gap in `b` is a new gap.",
+    "es": "Escribe `affine_score(a, b, match, mismatch, open_, extend)` para dos filas alineadas de igual longitud. Cada serie de '-' en una fila cuesta `open_ + extend * longitud` (ambos son números negativos). Un hueco en `a` justo después de un hueco en `b` es un hueco nuevo."
+   },
+   "starter": "def affine_score(a, b, match, mismatch, open_, extend):\n    score = 0\n    for x, y in zip(a, b):\n        if '-' in (x, y):\n            score += open_ + extend          # opens again at every symbol\n        else:\n            score += match if x == y else mismatch\n    return score\n",
+   "solution": "def affine_score(a, b, match, mismatch, open_, extend):\n    score, last = 0, ''\n    for x, y in zip(a, b):\n        state = 'a' if x == '-' else 'b' if y == '-' else ''\n        if state:\n            score += extend + (open_ if state != last else 0)\n        else:\n            score += match if x == y else mismatch\n        last = state\n    return score\n",
+   "hint": {
+    "en": "Remember in which row the previous column had its gap. Pay `open_` only when that state changes.",
+    "es": "Recuerda en qué fila tenía el hueco la columna anterior. Paga `open_` solo cuando ese estado cambia."
+   },
+   "tests": [
+    [
+     "affine_score('ACGTAC', 'AC--AC', 1, -1, -5, -1)",
+     "-3"
+    ],
+    [
+     "affine_score('AC-GT', 'A-CGT', 2, -3, -4, -1)",
+     "-4"
+    ],
+    [
+     "affine_score('A-C-G', 'ATCTG', 1, -1, -5, -1)",
+     "-9"
+    ],
+    [
+     "affine_score('GAT', 'GCT', 1, -1, -5, -1)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "bio-fitting",
+   "title": {
+    "en": "Fit a read into a gene",
+    "es": "Ajusta una lectura a un gen"
+   },
+   "prompt": {
+    "en": "Write `fit(read, gene, match=1, mismatch=-1, gap=-2)`. The whole read must be aligned, but the ends of the gene before and after it are free. Return `(score, end)`, where `end` is the number of gene bases up to the end of the read's alignment (the smallest one in a tie).",
+    "es": "Escribe `fit(read, gene, match=1, mismatch=-1, gap=-2)`. Toda la lectura debe quedar alineada, pero los extremos del gen antes y después son gratis. Devuelve `(puntaje, fin)`, donde `fin` es el número de bases del gen hasta el final de la alineación de la lectura (el menor en un empate)."
+   },
+   "starter": "def fit(read, gene, match=1, mismatch=-1, gap=-2):\n    row = [j * gap for j in range(len(gene) + 1)]      # global: ends cost\n    for i, r in enumerate(read, 1):\n        new = [i * gap]\n        for j, g in enumerate(gene, 1):\n            new.append(max(row[j - 1] + (match if r == g else mismatch),\n                           row[j] + gap, new[-1] + gap))\n        row = new\n    return row[-1], len(gene)\n",
+   "solution": "def fit(read, gene, match=1, mismatch=-1, gap=-2):\n    row = [0] * (len(gene) + 1)\n    for i, r in enumerate(read, 1):\n        new = [i * gap]\n        for j, g in enumerate(gene, 1):\n            new.append(max(row[j - 1] + (match if r == g else mismatch),\n                           row[j] + gap, new[-1] + gap))\n        row = new\n    best = max(row)\n    return best, row.index(best)\n",
+   "hint": {
+    "en": "Only two things change from global alignment: the first row is all zeros, and the answer is the best value of the last row.",
+    "es": "Solo cambian dos cosas respecto a la alineación global: la primera fila es toda ceros y la respuesta es el mejor valor de la última fila."
+   },
+   "tests": [
+    [
+     "fit('ACGT', 'TTTACGTTTT')",
+     "(4, 7)"
+    ],
+    [
+     "fit('ACGGT', 'TTACGTTT')",
+     "(3, 7)"
+    ],
+    [
+     "fit('AAA', 'CCC')",
+     "(-3, 3)"
+    ],
+    [
+     "fit('GATTACA', 'CCGATCACATT')",
+     "(5, 9)"
+    ]
+   ]
   }
  ],
  "bio-genomes": [
@@ -97505,6 +97649,80 @@
      "2"
     ]
    ]
+  },
+  {
+   "id": "bio-n50",
+   "title": {
+    "en": "N50 and L50",
+    "es": "N50 y L50"
+   },
+   "prompt": {
+    "en": "Write `n50(lengths)` that returns `(N50, L50)`. Sort the contigs from longest to shortest and add them up until the sum reaches at least half of the total: N50 is the length of the contig that reaches it, and L50 is how many contigs were needed. Return (0, 0) for an empty list.",
+    "es": "Escribe `n50(lengths)` que devuelva `(N50, L50)`. Ordena los contigs del más largo al más corto y súmalos hasta alcanzar al menos la mitad del total: N50 es la longitud del contig que la alcanza y L50 es cuántos contigs hicieron falta. Devuelve (0, 0) para una lista vacía."
+   },
+   "starter": "def n50(lengths):\n    s = sorted(lengths)\n    return (s[len(s) // 2], len(s) // 2) if s else (0, 0)      # this is the median\n",
+   "solution": "def n50(lengths):\n    total = sum(lengths)\n    run = 0\n    for i, x in enumerate(sorted(lengths, reverse=True), 1):\n        run += x\n        if 2 * run >= total:\n            return x, i\n    return 0, 0\n",
+   "hint": {
+    "en": "The median counts contigs; N50 counts bases. Compare `2 * run` with the total to avoid fractions.",
+    "es": "La mediana cuenta contigs; N50 cuenta bases. Compara `2 * suma` con el total para evitar fracciones."
+   },
+   "tests": [
+    [
+     "n50([80, 70, 50, 40, 30, 30])",
+     "(70, 2)"
+    ],
+    [
+     "n50([10])",
+     "(10, 1)"
+    ],
+    [
+     "n50([1] * 100 + [1000])",
+     "(1000, 1)"
+    ],
+    [
+     "n50([5, 5, 5, 5, 5])",
+     "(5, 3)"
+    ],
+    [
+     "n50([])",
+     "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-invert-bwt",
+   "title": {
+    "en": "Undo the Burrows–Wheeler transform",
+    "es": "Deshaz la transformada de Burrows–Wheeler"
+   },
+   "prompt": {
+    "en": "Write `invert(bwt)` that recovers the text (including its final '$', which sorts before every letter) from its Burrows–Wheeler transform. Use the LF mapping, not a table of all rotations: the i-th occurrence of a letter in the last column is the i-th occurrence of that letter in the sorted first column.",
+    "es": "Escribe `invert(bwt)` que recupere el texto (con su '$' final, que va antes que toda letra) a partir de su transformada de Burrows–Wheeler. Usa el mapeo LF, no una tabla de todas las rotaciones: la aparición i-ésima de una letra en la última columna es la aparición i-ésima de esa letra en la primera columna ordenada."
+   },
+   "starter": "def invert(bwt):\n    return ''.join(sorted(bwt))[1:] + '$'      # sorting loses the order\n",
+   "solution": "def invert(bwt):\n    first, total = {}, 0\n    for c in sorted(set(bwt)):\n        first[c] = total\n        total += bwt.count(c)\n    seen, lf = {}, []\n    for c in bwt:\n        lf.append(first[c] + seen.get(c, 0))\n        seen[c] = seen.get(c, 0) + 1\n    row, out = 0, []\n    for _ in range(len(bwt) - 1):\n        out.append(bwt[row])\n        row = lf[row]\n    return ''.join(reversed(out)) + '$'\n",
+   "hint": {
+    "en": "Row 0 starts with '$', so its last letter comes just before '$' in the text. Follow `lf[row] = first[letter] + earlier occurrences` and build the text backwards.",
+    "es": "La fila 0 empieza con '$', así que su última letra va justo antes de '$' en el texto. Sigue `lf[fila] = first[letra] + apariciones anteriores` y construye el texto hacia atrás."
+   },
+   "tests": [
+    [
+     "invert('ACTGA$TA')",
+     "'GATTACA$'"
+    ],
+    [
+     "invert('A$')",
+     "'A$'"
+    ],
+    [
+     "invert('CC$')",
+     "'CC$'"
+    ],
+    [
+     "invert('TTACGCGGTGTTT$AAAG')",
+     "'TAATGCCATGGGATGTT$'"
+    ]
+   ]
   }
  ],
  "bio-evolution": [
@@ -97649,6 +97867,924 @@
     [
      "fitch_score('a', {'a': 'A'})",
      "0"
+    ]
+   ]
+  },
+  {
+   "id": "bio-hwe-test",
+   "title": {
+    "en": "Hardy-Weinberg check",
+    "es": "Comprueba Hardy-Weinberg"
+   },
+   "prompt": {
+    "en": "Write `hwe(aa, ab, bb)` for the observed genotype counts. Return `(p, chi2)`: the frequency of allele a rounded to 3 decimals, and the chi-square statistic, the sum of `(observed - expected)**2 / expected` over the three genotypes, rounded to 3 decimals. Skip genotypes whose expected count is 0.",
+    "es": "Escribe `hwe(aa, ab, bb)` para los conteos observados de genotipos. Devuelve `(p, chi2)`: la frecuencia del alelo a redondeada a 3 decimales y el estadístico chi-cuadrado, la suma de `(observado - esperado)**2 / esperado` sobre los tres genotipos, redondeado a 3 decimales. Omite los genotipos cuyo conteo esperado es 0."
+   },
+   "starter": "def hwe(aa, ab, bb):\n    n = aa + ab + bb\n    p = aa / n                         # forgets the copies in ab\n    expected = (n / 4, n / 2, n / 4)\n    chi = sum((o - e) ** 2 / e for o, e in zip((aa, ab, bb), expected))\n    return round(p, 3), round(chi, 3)\n",
+   "solution": "def hwe(aa, ab, bb):\n    n = aa + ab + bb\n    p = (2 * aa + ab) / (2 * n)\n    q = 1 - p\n    expected = (n * p * p, 2 * n * p * q, n * q * q)\n    chi = sum((o - e) ** 2 / e for o, e in zip((aa, ab, bb), expected) if e > 0)\n    return round(p, 3), round(chi, 3)\n",
+   "hint": {
+    "en": "Every individual has two gene copies: `p = (2 * aa + ab) / (2 * n)`. The expected counts are n times p², 2pq and q².",
+    "es": "Cada individuo tiene dos copias del gen: `p = (2 * aa + ab) / (2 * n)`. Los conteos esperados son n por p², 2pq y q²."
+   },
+   "tests": [
+    [
+     "hwe(30, 20, 50)",
+     "(0.4, 34.028)"
+    ],
+    [
+     "hwe(25, 50, 25)",
+     "(0.5, 0.0)"
+    ],
+    [
+     "hwe(10, 0, 0)",
+     "(1.0, 0.0)"
+    ],
+    [
+     "hwe(18, 44, 38)",
+     "(0.4, 0.694)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-four-point",
+   "title": {
+    "en": "The four-point condition",
+    "es": "La condición de los cuatro puntos"
+   },
+   "prompt": {
+    "en": "`d` is a dictionary with the distance of each pair, for example `d['AB']`, for the species A, B, C and D. Write `quartet(d)` that computes AB+CD, AC+BD and AD+BC. If the distances fit a tree, the two largest sums are equal. Return `(split, middle)`: the split with the smallest sum ('AB|CD', 'AC|BD' or 'AD|BC') and the length of the middle branch, half of the difference between the largest and the smallest sum, rounded to 3 decimals. If the two largest sums differ by more than 1e-6, return None. If all three are equal, the split is 'star' and the length 0.0.",
+    "es": "`d` es un diccionario con la distancia de cada par, por ejemplo `d['AB']`, para las especies A, B, C y D. Escribe `quartet(d)` que calcule AB+CD, AC+BD y AD+BC. Si las distancias encajan en un árbol, las dos sumas mayores son iguales. Devuelve `(división, central)`: la división con la suma menor ('AB|CD', 'AC|BD' o 'AD|BC') y la longitud de la rama central, la mitad de la diferencia entre la suma mayor y la menor, redondeada a 3 decimales. Si las dos sumas mayores difieren en más de 1e-6, devuelve None. Si las tres son iguales, la división es 'star' y la longitud 0.0."
+   },
+   "starter": "T1 = {'AB': 3, 'CD': 5, 'AC': 7, 'BD': 7, 'AD': 6, 'BC': 8}\nT2 = {'AB': 0.9, 'CD': 0.9, 'AC': 0.5, 'BD': 0.5, 'AD': 0.9, 'BC': 0.9}\n\ndef quartet(d):\n    closest = min(sorted(d), key=lambda k: d[k])       # the closest pair can mislead\n    rest = ''.join(c for c in 'ABCD' if c not in closest)\n    return '|'.join(sorted((closest, rest))), 0.0\n",
+   "solution": "T1 = {'AB': 3, 'CD': 5, 'AC': 7, 'BD': 7, 'AD': 6, 'BC': 8}\nT2 = {'AB': 0.9, 'CD': 0.9, 'AC': 0.5, 'BD': 0.5, 'AD': 0.9, 'BC': 0.9}\n\ndef quartet(d):\n    sums = sorted((d[s[:2]] + d[s[3:]], s) for s in ('AB|CD', 'AC|BD', 'AD|BC'))\n    if abs(sums[2][0] - sums[1][0]) > 1e-6:\n        return None\n    gap = sums[2][0] - sums[0][0]\n    if gap <= 1e-6:\n        return 'star', 0.0\n    return sums[0][1], round(gap / 2, 3)\n",
+   "hint": {
+    "en": "Sort the three sums. In a tree, the two larger ones both cross the middle branch twice, so they are equal and exceed the smallest by twice its length.",
+    "es": "Ordena las tres sumas. En un árbol, las dos mayores cruzan la rama central dos veces, así que son iguales y superan a la menor en dos veces su longitud."
+   },
+   "tests": [
+    [
+     "quartet(T1)",
+     "('AB|CD', 3.0)"
+    ],
+    [
+     "quartet(T2)",
+     "('AC|BD', 0.4)"
+    ],
+    [
+     "quartet(dict.fromkeys(T1, 1))",
+     "('star', 0.0)"
+    ],
+    [
+     "quartet({'AB': 3, 'CD': 5, 'AC': 7, 'BD': 7, 'AD': 6, 'BC': 9})",
+     "None"
+    ],
+    [
+     "quartet({'AB': 0.4, 'CD': 1.2, 'AC': 0.3, 'BD': 0.9, 'AD': 1.0, 'BC': 0.6})",
+     "('AC|BD', 0.2)"
+    ]
+   ]
+  }
+ ],
+ "bio-sequence-models": [
+  {
+   "id": "bio-posterior",
+   "title": {
+    "en": "Posterior probability of an island",
+    "es": "Probabilidad a posteriori de una isla"
+   },
+   "prompt": {
+    "en": "A two-state HMM has states 0 (background) and 1 (island). Both start with probability 0.5 and stay with probability `stay`. `emit[s]` maps each base to its probability in state `s`. Write `posterior(seq, emit, stay)` that returns, for each position, the probability of state 1 given the whole sequence, rounded to 3 decimals.",
+    "es": "Un HMM de dos estados tiene los estados 0 (fondo) y 1 (isla). Ambos empiezan con probabilidad 0.5 y permanecen con probabilidad `stay`. `emit[s]` asocia cada base con su probabilidad en el estado `s`. Escribe `posterior(seq, emit, stay)` que devuelva, para cada posición, la probabilidad del estado 1 dada la secuencia completa, redondeada a 3 decimales."
+   },
+   "starter": "E = [{'A': 0.4, 'C': 0.1, 'G': 0.1, 'T': 0.4}, {'A': 0.1, 'C': 0.4, 'G': 0.4, 'T': 0.1}]\n\ndef posterior(seq, emit, stay):\n    out, f = [], [0.5, 0.5]\n    for b in seq:                      # forward only: ignores what comes later\n        f = [emit[s][b] * (f[s] * stay + f[1 - s] * (1 - stay)) for s in (0, 1)]\n        out.append(round(f[1] / sum(f), 3))\n    return out\n",
+   "solution": "E = [{'A': 0.4, 'C': 0.1, 'G': 0.1, 'T': 0.4}, {'A': 0.1, 'C': 0.4, 'G': 0.4, 'T': 0.1}]\n\ndef posterior(seq, emit, stay):\n    fs, f = [], [0.5, 0.5]\n    for b in seq:\n        f = [emit[s][b] * (f[s] * stay + f[1 - s] * (1 - stay)) for s in (0, 1)]\n        t = f[0] + f[1]\n        f = [f[0] / t, f[1] / t]\n        fs.append(f)\n    out, back = [], [1.0, 1.0]\n    for i in range(len(seq) - 1, -1, -1):\n        p = [fs[i][s] * back[s] for s in (0, 1)]\n        out.append(round(p[1] / (p[0] + p[1]), 3))\n        w = [emit[s][seq[i]] * back[s] for s in (0, 1)]\n        back = [w[s] * stay + w[1 - s] * (1 - stay) for s in (0, 1)]\n        t = back[0] + back[1]\n        back = [back[0] / t, back[1] / t]\n    return out[::-1]\n",
+   "hint": {
+    "en": "The starter only runs forward, so it cannot use later bases. Keep the forward values, then walk back with `back[s]`, the probability of the rest of the sequence given state `s`, and normalise the product at each position.",
+    "es": "El código inicial solo avanza, así que no puede usar las bases posteriores. Guarda los valores hacia adelante y luego recorre hacia atrás con `back[s]`, la probabilidad del resto de la secuencia dado el estado `s`, y normaliza el producto en cada posición."
+   },
+   "tests": [
+    [
+     "posterior('ACGCGA', E, 0.9)",
+     "[0.615, 0.885, 0.947, 0.947, 0.885, 0.615]"
+    ],
+    [
+     "posterior('G', E, 0.9)",
+     "[0.8]"
+    ],
+    [
+     "posterior('AAAA', E, 0.8)",
+     "[0.077, 0.04, 0.04, 0.077]"
+    ],
+    [
+     "posterior('AG', E, 0.5)",
+     "[0.2, 0.8]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-sum-of-pairs",
+   "title": {
+    "en": "Sum-of-pairs score",
+    "es": "Puntaje de suma de pares"
+   },
+   "prompt": {
+    "en": "Write `sum_of_pairs(rows, match=1, mismatch=-1, gap=-2)`, the score of a multiple alignment given as equal-length strings. In every column, add the score of every pair of rows: `match` for equal letters, `mismatch` for different letters, `gap` for a letter against '-', and 0 for '-' against '-'.",
+    "es": "Escribe `sum_of_pairs(rows, match=1, mismatch=-1, gap=-2)`, el puntaje de una alineación múltiple dada como cadenas de igual longitud. En cada columna suma el puntaje de cada par de filas: `match` para letras iguales, `mismatch` para letras distintas, `gap` para una letra contra '-', y 0 para '-' contra '-'."
+   },
+   "starter": "def sum_of_pairs(rows, match=1, mismatch=-1, gap=-2):\n    total = 0\n    for col in zip(*rows):\n        for a, b in zip(col, col[1:]):          # only neighbouring rows\n            total += match if a == b else mismatch\n    return total\n",
+   "solution": "def sum_of_pairs(rows, match=1, mismatch=-1, gap=-2):\n    total = 0\n    for col in zip(*rows):\n        for i, a in enumerate(col):\n            for b in col[i + 1:]:\n                if a == '-' and b == '-':\n                    continue\n                if a == '-' or b == '-':\n                    total += gap\n                else:\n                    total += match if a == b else mismatch\n    return total\n",
+   "hint": {
+    "en": "Three rows have three pairs, not two. Loop over `i` and over the letters after it, and treat the gaps before you compare letters.",
+    "es": "Tres filas tienen tres pares, no dos. Recorre `i` y las letras que le siguen, y trata los huecos antes de comparar letras."
+   },
+   "tests": [
+    [
+     "sum_of_pairs(['AC-T', 'ACGT', 'A--T'])",
+     "-1"
+    ],
+    [
+     "sum_of_pairs(['GAT', 'GAT'])",
+     "3"
+    ],
+    [
+     "sum_of_pairs(['A', 'C', 'A', 'A'])",
+     "0"
+    ],
+    [
+     "sum_of_pairs(['--', '-A'], gap=-5)",
+     "-5"
+    ]
+   ]
+  },
+  {
+   "id": "bio-match-states",
+   "title": {
+    "en": "Match columns of a family",
+    "es": "Columnas de coincidencia de una familia"
+   },
+   "prompt": {
+    "en": "Write `match_states(rows, weight, alphabet)` for a profile HMM. A column is a match state if at least half of its symbols are letters. For each match column return a pair `(letter, probability)`: the most probable letter (ties go to the first in alphabet order) and its probability with pseudocounts, `(count + weight / len(alphabet)) / (letters in the column + weight)`, rounded to 3 decimals.",
+    "es": "Escribe `match_states(rows, weight, alphabet)` para un HMM de perfil. Una columna es un estado de coincidencia si al menos la mitad de sus símbolos son letras. Para cada columna de coincidencia devuelve un par `(letra, probabilidad)`: la letra más probable (los empates van a la primera en el orden del alfabeto) y su probabilidad con pseudoconteos, `(conteo + weight / len(alphabet)) / (letras de la columna + weight)`, redondeada a 3 decimales."
+   },
+   "starter": "def match_states(rows, weight, alphabet):\n    out = []\n    for col in zip(*rows):\n        best = max(alphabet, key=col.count)\n        out.append((best, round(col.count(best) / len(col), 3)))\n    return out\n",
+   "solution": "def match_states(rows, weight, alphabet):\n    out = []\n    for col in zip(*rows):\n        letters = [c for c in col if c != '-']\n        if 2 * len(letters) < len(col):\n            continue\n        best = max(alphabet, key=letters.count)\n        p = (letters.count(best) + weight / len(alphabet)) / (len(letters) + weight)\n        out.append((best, round(p, 3)))\n    return out\n",
+   "hint": {
+    "en": "First drop the gaps of the column and check whether at least half of the rows are left. `max` with `key=letters.count` returns the first letter of the alphabet in a tie.",
+    "es": "Primero quita los huecos de la columna y revisa si queda al menos la mitad de las filas. `max` con `key=letters.count` devuelve la primera letra del alfabeto en un empate."
+   },
+   "tests": [
+    [
+     "match_states(['AC-G', 'ACTG', 'AG-G', 'A--T'], 4, 'ACGT')",
+     "[('A', 0.625), ('C', 0.429), ('G', 0.5)]"
+    ],
+    [
+     "match_states(['A-', 'C-', '-T'], 2, 'ACGT')",
+     "[('A', 0.375)]"
+    ],
+    [
+     "match_states(['-', '-', 'A'], 4, 'ACGT')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-pwm-scan",
+   "title": {
+    "en": "Scan both strands with a motif",
+    "es": "Busca un motivo en ambas hebras"
+   },
+   "prompt": {
+    "en": "`pwm` is a list of dictionaries, one per motif column, with the probability of each base. Write `best_site(pwm, seq)` that scores every window of `seq` and of its reverse complement with the sum of `log2(p / 0.25)`, and returns `(score, start, strand)` for the best one: the score rounded to 2 decimals, `start` as the leftmost position on the given sequence, and strand '+' or '-'. Ties go to the smaller start, then to '+'.",
+    "es": "`pwm` es una lista de diccionarios, uno por columna del motivo, con la probabilidad de cada base. Escribe `best_site(pwm, seq)` que puntúe cada ventana de `seq` y de su complemento inverso con la suma de `log2(p / 0.25)`, y devuelva `(puntaje, inicio, hebra)` de la mejor: el puntaje redondeado a 2 decimales, `inicio` como la posición más a la izquierda en la secuencia dada, y la hebra '+' o '-'. Los empates van al inicio menor y luego a '+'."
+   },
+   "starter": "import math\n\nP = [{'A': 0.7, 'C': 0.1, 'G': 0.1, 'T': 0.1}, {'A': 0.1, 'C': 0.1, 'G': 0.7, 'T': 0.1},\n     {'A': 0.1, 'C': 0.7, 'G': 0.1, 'T': 0.1}, {'A': 0.4, 'C': 0.4, 'G': 0.1, 'T': 0.1}]\n\ndef best_site(pwm, seq):\n    w, best = len(pwm), None\n    for i in range(len(seq) - w + 1):\n        s = sum(math.log2(col[b] / 0.25) for col, b in zip(pwm, seq[i:i + w]))\n        if best is None or s > best[0]:\n            best = (round(s, 2), i, '+')\n    return best\n",
+   "solution": "import math\n\nP = [{'A': 0.7, 'C': 0.1, 'G': 0.1, 'T': 0.1}, {'A': 0.1, 'C': 0.1, 'G': 0.7, 'T': 0.1},\n     {'A': 0.1, 'C': 0.7, 'G': 0.1, 'T': 0.1}, {'A': 0.4, 'C': 0.4, 'G': 0.1, 'T': 0.1}]\n\ndef best_site(pwm, seq):\n    w, pair = len(pwm), dict(zip('ACGT', 'TGCA'))\n    found = []\n    for i in range(len(seq) - w + 1):\n        window = seq[i:i + w]\n        other = ''.join(pair[b] for b in reversed(window))\n        for strand, text in (('+', window), ('-', other)):\n            s = round(sum(math.log2(col[b] / 0.25) for col, b in zip(pwm, text)), 2)\n            found.append((-s, i, strand != '+', strand))\n    s, i, _, strand = min(found)\n    return (-s, i, strand)\n",
+   "hint": {
+    "en": "Take the reverse complement of each window, not of the whole sequence: then the start position is already the one you need. Collect `(-score, start, strand is '-')` and use `min`.",
+    "es": "Toma el complemento inverso de cada ventana, no de toda la secuencia: así la posición de inicio ya es la que necesitas. Junta `(-puntaje, inicio, hebra es '-')` y usa `min`."
+   },
+   "tests": [
+    [
+     "best_site(P, 'TTAGCATT')",
+     "(5.13, 2, '+')"
+    ],
+    [
+     "best_site(P, 'TTGCTTTT')",
+     "(5.13, 1, '-')"
+    ],
+    [
+     "best_site(P, 'AGCTAGCA')",
+     "(5.13, 4, '+')"
+    ],
+    [
+     "best_site(P, 'TGCTAGCA')",
+     "(5.13, 0, '-')"
+    ]
+   ]
+  },
+  {
+   "id": "bio-motif-e-step",
+   "title": {
+    "en": "The E step of motif EM",
+    "es": "El paso E de EM para motivos"
+   },
+   "prompt": {
+    "en": "Write `site_weights(pwm, seq)`: for each possible start of the motif in `seq`, the probability that the motif is there, assuming that the sequence holds exactly one site and that all starts are equally likely beforehand. The odds of a window are the product of `p / 0.25` over its bases. Return the probabilities rounded to 3 decimals.",
+    "es": "Escribe `site_weights(pwm, seq)`: para cada inicio posible del motivo en `seq`, la probabilidad de que el motivo esté ahí, suponiendo que la secuencia tiene exactamente un sitio y que todos los inicios son igual de probables de antemano. La razón de una ventana es el producto de `p / 0.25` sobre sus bases. Devuelve las probabilidades redondeadas a 3 decimales."
+   },
+   "starter": "P = [{'A': 0.7, 'C': 0.1, 'G': 0.1, 'T': 0.1}, {'A': 0.1, 'C': 0.1, 'G': 0.7, 'T': 0.1}]\n\ndef site_weights(pwm, seq):\n    w, odds = len(pwm), []\n    for i in range(len(seq) - w + 1):\n        o = 1.0\n        for col, b in zip(pwm, seq[i:i + w]):\n            o *= col[b] / 0.25\n        odds.append(o)\n    best = max(odds)\n    return [1.0 if o == best else 0.0 for o in odds]      # a hard choice\n",
+   "solution": "P = [{'A': 0.7, 'C': 0.1, 'G': 0.1, 'T': 0.1}, {'A': 0.1, 'C': 0.1, 'G': 0.7, 'T': 0.1}]\n\ndef site_weights(pwm, seq):\n    w, odds = len(pwm), []\n    for i in range(len(seq) - w + 1):\n        o = 1.0\n        for col, b in zip(pwm, seq[i:i + w]):\n            o *= col[b] / 0.25\n        odds.append(o)\n    total = sum(odds)\n    return [round(o / total, 3) for o in odds]\n",
+   "hint": {
+    "en": "The starter makes a hard choice, as greedy search does. EM divides each window's odds by the sum of all the odds.",
+    "es": "El código inicial hace una elección dura, como la búsqueda voraz. EM divide la razón de cada ventana entre la suma de todas."
+   },
+   "tests": [
+    [
+     "site_weights(P, 'AGTT')",
+     "[0.961, 0.02, 0.02]"
+    ],
+    [
+     "site_weights(P, 'AGAG')",
+     "[0.495, 0.01, 0.495]"
+    ],
+    [
+     "site_weights(P, 'CC')",
+     "[1.0]"
+    ],
+    [
+     "site_weights(P, 'CCCC')",
+     "[0.333, 0.333, 0.333]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-e-value",
+   "title": {
+    "en": "Lambda and the E-value",
+    "es": "Lambda y el valor E"
+   },
+   "prompt": {
+    "en": "For DNA with equal base frequencies, write `e_value(score, m, n, match, mismatch, K)`. First find the positive lambda with `0.25 * exp(lambda * match) + 0.75 * exp(lambda * mismatch) = 1` by bisection between 1e-6 and 10. Return `(lambda, E)` with lambda rounded to 3 decimals and `E = K * m * n * exp(-lambda * score)` as the string `f\"{E:.1e}\"`. If a random pair does not lose points on average, return None.",
+    "es": "Para ADN con frecuencias de base iguales, escribe `e_value(score, m, n, match, mismatch, K)`. Primero encuentra el lambda positivo con `0.25 * exp(lambda * match) + 0.75 * exp(lambda * mismatch) = 1` por bisección entre 1e-6 y 10. Devuelve `(lambda, E)` con lambda redondeado a 3 decimales y `E = K * m * n * exp(-lambda * score)` como la cadena `f\"{E:.1e}\"`. Si un par aleatorio no pierde puntos en promedio, devuelve None."
+   },
+   "starter": "import math\n\ndef e_value(score, m, n, match, mismatch, K):\n    lam = math.log(4)\n    return round(lam, 3), f\"{K * m * n * math.exp(-lam * score):.1e}\"\n",
+   "solution": "import math\n\ndef e_value(score, m, n, match, mismatch, K):\n    if 0.25 * match + 0.75 * mismatch >= 0:\n        return None\n    lo, hi = 1e-6, 10.0\n    for _ in range(100):\n        lam = (lo + hi) / 2\n        f = 0.25 * math.exp(lam * match) + 0.75 * math.exp(lam * mismatch)\n        if f < 1:\n            lo = lam\n        else:\n            hi = lam\n    return round(lam, 3), f\"{K * m * n * math.exp(-lam * score):.1e}\"\n",
+   "hint": {
+    "en": "The sum starts at 1 for lambda = 0, dips below 1 and then grows, so below the root it is less than 1. The average score of a random pair is `0.25 * match + 0.75 * mismatch`.",
+    "es": "La suma vale 1 en lambda = 0, baja de 1 y luego crece, así que antes de la raíz es menor que 1. El puntaje promedio de un par aleatorio es `0.25 * match + 0.75 * mismatch`."
+   },
+   "tests": [
+    [
+     "e_value(20, 200, 10**6, 1, -2, 0.1)",
+     "(1.333, '5.3e-05')"
+    ],
+    [
+     "e_value(20, 200, 10**8, 1, -2, 0.1)",
+     "(1.333, '5.3e-03')"
+    ],
+    [
+     "e_value(30, 100, 1000, 1, -1, 0.3)",
+     "(1.099, '1.5e-10')"
+    ],
+    [
+     "e_value(30, 100, 1000, 5, -1, 0.3)",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "bio-reads-variants": [
+  {
+   "id": "bio-trim-errors",
+   "title": {
+    "en": "Trim and count expected errors",
+    "es": "Recorta y cuenta errores esperados"
+   },
+   "prompt": {
+    "en": "Write `clean(quals, limit)` for a Phred+33 quality string. Keep the prefix that maximises the sum of `Q - limit` (the shortest one in a tie, possibly empty). Return `(length, errors)`, where `errors` is the expected number of errors in the kept part, the sum of `10 ** (-Q / 10)`, rounded to 3 decimals.",
+    "es": "Escribe `clean(quals, limit)` para una cadena de calidad Phred+33. Conserva el prefijo que maximiza la suma de `Q - limit` (el más corto en un empate, posiblemente vacío). Devuelve `(longitud, errores)`, donde `errores` es el número esperado de errores en la parte conservada, la suma de `10 ** (-Q / 10)`, redondeado a 3 decimales."
+   },
+   "starter": "def clean(quals, limit):\n    end = 0\n    for c in quals:                      # stops at the first bad base\n        if ord(c) - 33 < limit:\n            break\n        end += 1\n    return end, 0.0\n",
+   "solution": "def clean(quals, limit):\n    q = [ord(c) - 33 for c in quals]\n    best = total = end = 0\n    for i, v in enumerate(q, 1):\n        total += v - limit\n        if total > best:\n            best, end = total, i\n    return end, round(sum(10 ** (-v / 10) for v in q[:end]), 3)\n",
+   "hint": {
+    "en": "Keep a running sum and remember the position of its highest value. One bad base inside a good region lowers the sum a little, but it recovers.",
+    "es": "Lleva una suma acumulada y recuerda la posición de su valor más alto. Una base mala dentro de una buena región baja un poco la suma, pero se recupera."
+   },
+   "tests": [
+    [
+     "clean('II#III##', 20)",
+     "(6, 0.631)"
+    ],
+    [
+     "clean('5555', 10)",
+     "(4, 0.04)"
+    ],
+    [
+     "clean('####', 20)",
+     "(0, 0)"
+    ],
+    [
+     "clean('IIII+++++', 20)",
+     "(4, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-cigar",
+   "title": {
+    "en": "Read a CIGAR string",
+    "es": "Lee una cadena CIGAR"
+   },
+   "prompt": {
+    "en": "Write `placed(pos, cigar, read)` that returns a dictionary from reference position to read base for an alignment that starts at reference position `pos`. Operations: M uses a base of both; I and S use only read bases; D uses only reference positions, which get '-' in the dictionary.",
+    "es": "Escribe `placed(pos, cigar, read)` que devuelva un diccionario de posición de referencia a base de la lectura para una alineación que empieza en la posición `pos` de la referencia. Operaciones: M usa una base de ambas; I y S usan solo bases de la lectura; D usa solo posiciones de la referencia, que reciben '-' en el diccionario."
+   },
+   "starter": "import re\n\ndef placed(pos, cigar, read):\n    out, i = {}, 0\n    for n, op in re.findall(r'(\\d+)([MIDS])', cigar):\n        for _ in range(int(n)):\n            out[pos] = read[i] if i < len(read) else '-'\n            pos += 1\n            i += 1\n    return out\n",
+   "solution": "import re\n\ndef placed(pos, cigar, read):\n    out, i = {}, 0\n    for n, op in re.findall(r'(\\d+)([MIDS])', cigar):\n        n = int(n)\n        if op in 'IS':\n            i += n\n            continue\n        for _ in range(n):\n            if op == 'M':\n                out[pos] = read[i]\n                i += 1\n            else:\n                out[pos] = '-'\n            pos += 1\n    return out\n",
+   "hint": {
+    "en": "Keep two pointers, one for the read and one for the reference. M moves both, I and S move the read, D moves the reference.",
+    "es": "Lleva dos punteros, uno para la lectura y otro para la referencia. M mueve ambos, I y S mueven la lectura, D mueve la referencia."
+   },
+   "tests": [
+    [
+     "placed(100, '3M', 'ACG')",
+     "{100: 'A', 101: 'C', 102: 'G'}"
+    ],
+    [
+     "placed(10, '2M2D1M', 'ACG')",
+     "{10: 'A', 11: 'C', 12: '-', 13: '-', 14: 'G'}"
+    ],
+    [
+     "placed(10, '2S2M1I1M', 'TTACGT')",
+     "{10: 'A', 11: 'C', 12: 'T'}"
+    ],
+    [
+     "len(placed(0, '24M3D24M', 'A' * 48))",
+     "51"
+    ]
+   ]
+  },
+  {
+   "id": "bio-mapq",
+   "title": {
+    "en": "Mapping quality",
+    "es": "Calidad de mapeo"
+   },
+   "prompt": {
+    "en": "`errors` holds the number of mismatches of one read at each candidate place. With a 1% error rate per base, one extra mismatch makes a place about 300 times less likely, so give a place the weight `(1 / 300) ** e`. Write `mapq(errors)` that returns the Phred-scaled probability that the best place is wrong, rounded to an integer and at most 60. A single candidate gets 60 and an empty list gives None.",
+    "es": "`errors` tiene el número de discrepancias de una lectura en cada lugar candidato. Con una tasa de error del 1% por base, una discrepancia más hace un lugar unas 300 veces menos probable, así que da a un lugar el peso `(1 / 300) ** e`. Escribe `mapq(errors)` que devuelva la probabilidad, en escala Phred, de que el mejor lugar sea incorrecto, redondeada a un entero y como máximo 60. Un solo candidato recibe 60 y una lista vacía da None."
+   },
+   "starter": "def mapq(errors):\n    if not errors:\n        return None\n    return max(0, 60 - 10 * min(errors))      # looks only at the best place\n",
+   "solution": "import math\n\ndef mapq(errors):\n    if not errors:\n        return None\n    low = min(errors)\n    weights = [(1 / 300) ** (e - low) for e in errors]\n    others = sum(weights) - 1\n    if others <= 0:\n        return 60\n    wrong = others / (1 + others)\n    return min(60, round(-10 * math.log10(wrong)))\n",
+   "hint": {
+    "en": "The number of mismatches of the best place does not matter by itself; what matters is how much better it is than the rest. Divide the weight of the other places by the total.",
+    "es": "El número de discrepancias del mejor lugar no importa por sí solo; importa cuánto mejor es que el resto. Divide el peso de los otros lugares entre el total."
+   },
+   "tests": [
+    [
+     "mapq([0, 0])",
+     "3"
+    ],
+    [
+     "mapq([2])",
+     "60"
+    ],
+    [
+     "mapq([1, 2])",
+     "25"
+    ],
+    [
+     "mapq([0, 0, 0, 0])",
+     "1"
+    ],
+    [
+     "mapq([])",
+     "None"
+    ],
+    [
+     "mapq([0, 5])",
+     "60"
+    ]
+   ]
+  },
+  {
+   "id": "bio-duplicates",
+   "title": {
+    "en": "Mark duplicates",
+    "es": "Marca duplicados"
+   },
+   "prompt": {
+    "en": "Each read is `(start, length, strand, total_quality)`. The position where a molecule begins is its 5' end: `start` for '+' and `start + length` for '-', so trimming the far end does not change it. Reads with the same 5' end and strand are duplicates. Write `keep(reads)` that returns the indices of the reads to keep, in order: the one with the highest quality in each group (the first in a tie).",
+    "es": "Cada lectura es `(inicio, longitud, hebra, calidad_total)`. El punto donde empieza una molécula es su extremo 5': `inicio` para '+' e `inicio + longitud` para '-', así que recortar el otro extremo no lo cambia. Las lecturas con el mismo extremo 5' y la misma hebra son duplicados. Escribe `keep(reads)` que devuelva los índices de las lecturas que se conservan, en orden: la de mayor calidad de cada grupo (la primera en un empate)."
+   },
+   "starter": "def keep(reads):\n    seen, out = set(), []\n    for i, (start, length, strand, q) in enumerate(reads):\n        if start not in seen:\n            seen.add(start)\n            out.append(i)\n    return out\n",
+   "solution": "def keep(reads):\n    best = {}\n    for i, (start, length, strand, q) in enumerate(reads):\n        key = (start if strand == '+' else start + length, strand)\n        if key not in best or q > reads[best[key]][3]:\n            best[key] = i\n    return sorted(best.values())\n",
+   "hint": {
+    "en": "Use a dictionary from `(five_prime_end, strand)` to the index of the best read so far, and sort its values at the end.",
+    "es": "Usa un diccionario de `(extremo_5, hebra)` al índice de la mejor lectura hasta ahora, y ordena sus valores al final."
+   },
+   "tests": [
+    [
+     "keep([(10, 50, '+', 900), (10, 40, '+', 950), (10, 50, '-', 800)])",
+     "[1, 2]"
+    ],
+    [
+     "keep([(100, 50, '-', 10), (110, 40, '-', 9), (100, 40, '-', 8)])",
+     "[0, 2]"
+    ],
+    [
+     "keep([(5, 9, '+', 1), (5, 9, '+', 1)])",
+     "[0]"
+    ],
+    [
+     "keep([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-genotype-call",
+   "title": {
+    "en": "Call a genotype",
+    "es": "Determina un genotipo"
+   },
+   "prompt": {
+    "en": "`reads` is a list of `(is_alt, q)`. For genotypes with 0, 1 or 2 alternative copies, let `f = copies / 2` and `e = 10 ** (-q / 10)`; an alternative read has probability `f * (1 - e) + (1 - f) * e`, a reference read `(1 - f) * (1 - e) + f * e`. The priors are 0.9985, 0.001 and 0.0005. Write `call(reads)` that returns `(genotype, gq)`: '0/0', '0/1' or '1/1' with the largest posterior, and the Phred-scaled probability that it is wrong, rounded and at most 99.",
+    "es": "`reads` es una lista de `(es_alt, q)`. Para los genotipos con 0, 1 o 2 copias alternativas, sea `f = copias / 2` y `e = 10 ** (-q / 10)`; una lectura alternativa tiene probabilidad `f * (1 - e) + (1 - f) * e` y una de referencia `(1 - f) * (1 - e) + f * e`. Las probabilidades a priori son 0.9985, 0.001 y 0.0005. Escribe `call(reads)` que devuelva `(genotipo, gq)`: '0/0', '0/1' o '1/1' con la mayor probabilidad a posteriori, y la probabilidad de que sea incorrecto en escala Phred, redondeada y como máximo 99."
+   },
+   "starter": "def call(reads):\n    share = sum(a for a, q in reads) / len(reads)\n    g = '0/0' if share < 0.2 else '0/1' if share < 0.8 else '1/1'\n    return g, 99\n",
+   "solution": "import math\n\ndef call(reads):\n    logs = []\n    for copies, prior in ((0, 0.9985), (1, 0.001), (2, 0.0005)):\n        f, total = copies / 2, math.log10(prior)\n        for alt, q in reads:\n            e = 10 ** (-q / 10)\n            total += math.log10(f * (1 - e) + (1 - f) * e if alt\n                                else (1 - f) * (1 - e) + f * e)\n        logs.append(total)\n    top = max(logs)\n    g = logs.index(top)\n    post = [10 ** (v - top) for v in logs]\n    wrong = (sum(post) - post[g]) / sum(post)\n    gq = 99 if wrong < 1e-10 else min(99, round(-10 * math.log10(wrong)))\n    return ('0/0', '0/1', '1/1')[g], gq\n",
+   "hint": {
+    "en": "Add log10 probabilities and start from the log of the prior. Subtract the largest value before you go back to probabilities, so nothing underflows.",
+    "es": "Suma probabilidades en log10 y empieza con el logaritmo de la probabilidad a priori. Resta el valor mayor antes de volver a probabilidades, para que nada se pierda por ser demasiado pequeño."
+   },
+   "tests": [
+    [
+     "call([(True, 30)] * 7 + [(False, 30)] * 8)",
+     "('0/1', 99)"
+    ],
+    [
+     "call([(True, 30)] + [(False, 30)] * 3)",
+     "('0/0', 12)"
+    ],
+    [
+     "call([(True, 8)] * 2 + [(False, 30)] * 4)",
+     "('0/0', 32)"
+    ],
+    [
+     "call([(True, 30)] * 4)",
+     "('1/1', 10)"
+    ],
+    [
+     "call([(False, 30)] * 5)",
+     "('0/0', 45)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-phase-block",
+   "title": {
+    "en": "Phase one block",
+    "es": "Fase de un bloque"
+   },
+   "prompt": {
+    "en": "Each read is a dictionary `{site: allele}` with alleles 0 and 1, from one of the two chromosome copies. Write `phase(n, reads)` for sites 0 to n-1: find the haplotype (a string of 0 and 1 starting with '0') with the smallest total of corrections, where a read costs the smaller of its disagreements with the haplotype and with the opposite haplotype. Return `(haplotype, cost)`; ties go to the smallest string.",
+    "es": "Cada lectura es un diccionario `{sitio: alelo}` con alelos 0 y 1, de una de las dos copias del cromosoma. Escribe `phase(n, reads)` para los sitios 0 a n-1: encuentra el haplotipo (una cadena de 0 y 1 que empieza con '0') con el menor total de correcciones, donde una lectura cuesta el menor de sus desacuerdos con el haplotipo y con el haplotipo opuesto. Devuelve `(haplotipo, costo)`; los empates van a la cadena menor."
+   },
+   "starter": "def phase(n, reads):\n    hap = ''\n    for site in range(n):                 # majority vote: ignores the copies\n        votes = [r[site] for r in reads if site in r]\n        hap += '1' if 2 * sum(votes) > len(votes) else '0'\n    return hap, 0\n",
+   "solution": "from itertools import product\n\ndef phase(n, reads):\n    best = None\n    for bits in product((0, 1), repeat=n - 1):\n        hap, cost = (0,) + bits, 0\n        for r in reads:\n            bad = sum(hap[s] != a for s, a in r.items())\n            cost += min(bad, len(r) - bad)\n        if best is None or cost < best[1]:\n            best = (''.join(map(str, hap)), cost)\n    return best\n",
+   "hint": {
+    "en": "Try all the strings that start with 0 using `itertools.product`; they come out in increasing order, so a strict comparison keeps the smallest in a tie. A read that disagrees everywhere fits the opposite copy perfectly.",
+    "es": "Prueba todas las cadenas que empiezan con 0 usando `itertools.product`; salen en orden creciente, así que una comparación estricta conserva la menor en un empate. Una lectura que discrepa en todo encaja perfectamente en la copia opuesta."
+   },
+   "tests": [
+    [
+     "phase(3, [{0: 0, 1: 1}, {1: 0, 2: 0}, {0: 1, 1: 0}])",
+     "('011', 0)"
+    ],
+    [
+     "phase(4, [{0: 0, 1: 1, 2: 1}, {0: 1, 1: 0, 2: 0, 3: 1}, {1: 1, 2: 0, 3: 0}, {2: 1, 3: 0}])",
+     "('0110', 1)"
+    ],
+    [
+     "phase(2, [{0: 0, 1: 0}, {0: 0, 1: 1}, {0: 1, 1: 0}])",
+     "('01', 1)"
+    ]
+   ]
+  }
+ ],
+ "bio-expression-populations": [
+  {
+   "id": "bio-tpm",
+   "title": {
+    "en": "Transcripts per million",
+    "es": "Transcritos por millón"
+   },
+   "prompt": {
+    "en": "Write `tpm(counts, lengths)` for two dictionaries keyed by gene. Divide each count by the gene's length, then scale the results so that they add up to one million. Return a dictionary with values rounded to integers. If all the counts are 0, return all zeros.",
+    "es": "Escribe `tpm(counts, lengths)` para dos diccionarios con genes como claves. Divide cada conteo entre la longitud del gen y luego escala los resultados para que sumen un millón. Devuelve un diccionario con valores redondeados a enteros. Si todos los conteos son 0, devuelve todo ceros."
+   },
+   "starter": "def tpm(counts, lengths):\n    total = sum(counts.values())\n    return {g: round(c / total * 1e6 / lengths[g]) for g, c in counts.items()}\n",
+   "solution": "def tpm(counts, lengths):\n    rate = {g: c / lengths[g] for g, c in counts.items()}\n    total = sum(rate.values())\n    return {g: round(r / total * 1e6) if total else 0 for g, r in rate.items()}\n",
+   "hint": {
+    "en": "The starter scales first and divides later, so its values do not add up to a million. Compute the rates, then their total.",
+    "es": "El código inicial escala primero y divide después, así que sus valores no suman un millón. Calcula las tasas y luego su total."
+   },
+   "tests": [
+    [
+     "tpm({'a': 100, 'b': 300}, {'a': 1000, 'b': 3000})",
+     "{'a': 500000, 'b': 500000}"
+    ],
+    [
+     "tpm({'a': 10, 'b': 10, 'c': 0}, {'a': 500, 'b': 2000, 'c': 100})",
+     "{'a': 800000, 'b': 200000, 'c': 0}"
+    ],
+    [
+     "tpm({'a': 0}, {'a': 9})",
+     "{'a': 0}"
+    ]
+   ]
+  },
+  {
+   "id": "bio-size-factors",
+   "title": {
+    "en": "Median-of-ratios size factors",
+    "es": "Factores de tamaño por mediana de cocientes"
+   },
+   "prompt": {
+    "en": "`samples` is a list of samples, each a list with the counts of the same genes. Write `size_factors(samples)`: use only genes with a count above 0 in every sample, divide each count by the geometric mean of its gene across samples, and return the median ratio of each sample rounded to 3 decimals. With an even number of genes, the median is the mean of the two middle values.",
+    "es": "`samples` es una lista de muestras, cada una una lista con los conteos de los mismos genes. Escribe `size_factors(samples)`: usa solo genes con conteo mayor que 0 en todas las muestras, divide cada conteo entre la media geométrica de su gen a través de las muestras y devuelve la mediana de los cocientes de cada muestra redondeada a 3 decimales. Con un número par de genes, la mediana es la media de los dos valores centrales."
+   },
+   "starter": "def size_factors(samples):\n    totals = [sum(s) for s in samples]\n    mean = sum(totals) / len(totals)\n    return [round(t / mean, 3) for t in totals]\n",
+   "solution": "import math\nfrom statistics import median\n\ndef size_factors(samples):\n    n = len(samples)\n    genes = [col for col in zip(*samples) if min(col) > 0]\n    means = [math.exp(math.fsum(map(math.log, col)) / n) for col in genes]\n    return [round(median(col[i] / m for col, m in zip(genes, means)), 3)\n            for i in range(n)]\n",
+   "hint": {
+    "en": "`zip(*samples)` gives one tuple of counts per gene. The geometric mean is `exp` of the mean logarithm, which is why genes with a zero are left out.",
+    "es": "`zip(*samples)` da una tupla de conteos por gen. La media geométrica es `exp` del logaritmo medio, y por eso se dejan fuera los genes con un cero."
+   },
+   "tests": [
+    [
+     "size_factors([[10, 20, 30, 5], [20, 40, 60, 9000]])",
+     "[0.707, 1.414]"
+    ],
+    [
+     "size_factors([[10, 20, 30], [10, 20, 30]])",
+     "[1.0, 1.0]"
+    ],
+    [
+     "size_factors([[100, 0, 40, 7], [50, 8, 20, 7]])",
+     "[1.414, 0.707]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-dispersion",
+   "title": {
+    "en": "Dispersion of a gene",
+    "es": "Dispersión de un gen"
+   },
+   "prompt": {
+    "en": "For one gene, `groups` holds the counts of the replicates of each condition. For each group with mean m above 0 and sample variance v (divide by n - 1), the dispersion estimate is `(v - m) / m**2`. Write `shrunk(groups, common, weight)`: average the estimates of the groups, replace a negative average by 0, and return `weight * average + (1 - weight) * common`, rounded to 4 decimals.",
+    "es": "Para un gen, `groups` tiene los conteos de las réplicas de cada condición. Para cada grupo con media m mayor que 0 y varianza muestral v (divide entre n - 1), la dispersión estimada es `(v - m) / m**2`. Escribe `shrunk(groups, common, weight)`: promedia las estimaciones de los grupos, reemplaza un promedio negativo por 0 y devuelve `weight * promedio + (1 - weight) * common`, redondeado a 4 decimales."
+   },
+   "starter": "def shrunk(groups, common, weight):\n    values = [x for g in groups for x in g]      # mixes the conditions\n    m = sum(values) / len(values)\n    v = sum((x - m) ** 2 for x in values) / (len(values) - 1)\n    return round((v - m) / m ** 2, 4)\n",
+   "solution": "def shrunk(groups, common, weight):\n    est = []\n    for g in groups:\n        m = sum(g) / len(g)\n        if m > 0:\n            v = sum((x - m) ** 2 for x in g) / (len(g) - 1)\n            est.append((v - m) / m ** 2)\n    average = max(0.0, sum(est) / len(est)) if est else 0.0\n    return round(weight * average + (1 - weight) * common, 4)\n",
+   "hint": {
+    "en": "Never pool the conditions before you compute the variance: a real difference between them would count as noise. Work group by group.",
+    "es": "Nunca juntes las condiciones antes de calcular la varianza: una diferencia real entre ellas contaría como ruido. Trabaja grupo por grupo."
+   },
+   "tests": [
+    [
+     "shrunk([[80, 100, 120], [380, 400, 420]], 0.05, 0.25)",
+     "0.0413"
+    ],
+    [
+     "shrunk([[100, 100, 100], [50, 50, 50]], 0.04, 0.5)",
+     "0.02"
+    ],
+    [
+     "shrunk([[0, 0, 0], [10, 30, 20]], 0.1, 1.0)",
+     "0.2"
+    ]
+   ]
+  },
+  {
+   "id": "bio-markers",
+   "title": {
+    "en": "Marker genes of a cluster",
+    "es": "Genes marcadores de un grupo"
+   },
+   "prompt": {
+    "en": "`cells` is a list of dictionaries gene -> count (missing means 0) and `labels` gives the cluster of each cell. Write `markers(cells, labels, cluster, min_cells)` that returns the genes found in at least the fraction `min_cells` of the cluster's cells, sorted by the difference between that fraction and the fraction of the other cells that have the gene, highest first, with ties by name. Keep only genes with a positive difference.",
+    "es": "`cells` es una lista de diccionarios gen -> conteo (si falta, es 0) y `labels` da el grupo de cada célula. Escribe `markers(cells, labels, cluster, min_cells)` que devuelva los genes presentes en al menos la fracción `min_cells` de las células del grupo, ordenados por la diferencia entre esa fracción y la fracción de las demás células que tienen el gen, de mayor a menor, con empates por nombre. Conserva solo los genes con diferencia positiva."
+   },
+   "starter": "C = [{'rbcS': 9, 'act': 3}, {'rbcS': 7, 'act': 2, 'wax': 1}, {'wax': 5, 'act': 4}, {'wax': 6, 'act': 1, 'rbcS': 1}, {'act': 2, 'wax': 3}]\nL = [0, 0, 1, 1, 1]\n\ndef markers(cells, labels, cluster, min_cells):\n    total = {}\n    for c, l in zip(cells, labels):\n        if l == cluster:\n            for g, n in c.items():\n                total[g] = total.get(g, 0) + n\n    return sorted(total, key=lambda g: (-total[g], g))      # just the most abundant\n",
+   "solution": "C = [{'rbcS': 9, 'act': 3}, {'rbcS': 7, 'act': 2, 'wax': 1}, {'wax': 5, 'act': 4}, {'wax': 6, 'act': 1, 'rbcS': 1}, {'act': 2, 'wax': 3}]\nL = [0, 0, 1, 1, 1]\n\ndef markers(cells, labels, cluster, min_cells):\n    inside = [c for c, l in zip(cells, labels) if l == cluster]\n    outside = [c for c, l in zip(cells, labels) if l != cluster]\n\n    def share(group, g):\n        return sum(c.get(g, 0) > 0 for c in group) / len(group) if group else 0.0\n    scored = []\n    for g in sorted({g for c in inside for g in c}):\n        a, b = share(inside, g), share(outside, g)\n        if a >= min_cells and a > b:\n            scored.append((b - a, g))\n    return [g for _, g in sorted(scored)]\n",
+   "hint": {
+    "en": "A gene that every cell expresses is abundant but marks nothing. Compute the share of cells with the gene inside and outside, and sort by the difference.",
+    "es": "Un gen que toda célula expresa es abundante pero no marca nada. Calcula la proporción de células con el gen dentro y fuera, y ordena por la diferencia."
+   },
+   "tests": [
+    [
+     "markers(C, L, 0, 0.5)",
+     "['rbcS']"
+    ],
+    [
+     "markers(C, L, 1, 0.5)",
+     "['wax']"
+    ],
+    [
+     "markers(C, L, 0, 0.0)",
+     "['rbcS']"
+    ],
+    [
+     "markers([{'a': 1, 'b': 1}, {}], ['x', 'y'], 'x', 1.0)",
+     "['a', 'b']"
+    ]
+   ]
+  },
+  {
+   "id": "bio-heterozygosity",
+   "title": {
+    "en": "Diversity after a bottleneck",
+    "es": "Diversidad tras un cuello de botella"
+   },
+   "prompt": {
+    "en": "Write `diversity(h0, sizes)` where `sizes` lists the population size N in each generation. Heterozygosity is multiplied by `1 - 1 / (2 * N)` in every generation. Return `(effective_size, h)`: the harmonic mean of the sizes rounded to 1 decimal, and the final heterozygosity rounded to 4 decimals.",
+    "es": "Escribe `diversity(h0, sizes)` donde `sizes` lista el tamaño N de la población en cada generación. La heterocigosidad se multiplica por `1 - 1 / (2 * N)` en cada generación. Devuelve `(tamaño_efectivo, h)`: la media armónica de los tamaños redondeada a 1 decimal y la heterocigosidad final redondeada a 4 decimales."
+   },
+   "starter": "def diversity(h0, sizes):\n    n = sum(sizes) / len(sizes)\n    return round(n, 1), round(h0 * (1 - 1 / (2 * n)) ** len(sizes), 4)\n",
+   "solution": "def diversity(h0, sizes):\n    h = h0\n    for n in sizes:\n        h *= 1 - 1 / (2 * n)\n    return round(len(sizes) / sum(1 / n for n in sizes), 1), round(h, 4)\n",
+   "hint": {
+    "en": "The arithmetic mean hides the bad generation. Multiply generation by generation, and for the effective size divide the number of generations by the sum of `1 / N`.",
+    "es": "La media aritmética esconde la mala generación. Multiplica generación por generación y, para el tamaño efectivo, divide el número de generaciones entre la suma de `1 / N`."
+   },
+   "tests": [
+    [
+     "diversity(0.4, [1000] * 9 + [10])",
+     "(91.7, 0.3783)"
+    ],
+    [
+     "diversity(0.5, [50] * 20)",
+     "(50.0, 0.409)"
+    ],
+    [
+     "diversity(0.3, [2])",
+     "(2.0, 0.225)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-fst",
+   "title": {
+    "en": "Estimate FST",
+    "es": "Estima FST"
+   },
+   "prompt": {
+    "en": "`sites` is a list of `(a, na, b, nb)`: `a` copies of the allele among `na` gene copies in population 1, and `b` among `nb` in population 2. With `p = a / na` and `q = b / nb`, Hudson's numerator is `(p - q)**2 - p*(1-p)/(na-1) - q*(1-q)/(nb-1)` and the denominator is `p*(1-q) + q*(1-p)`. Write `fst(sites)`: the sum of the numerators divided by the sum of the denominators, rounded to 4 decimals (0.0 if the denominator is 0).",
+    "es": "`sites` es una lista de `(a, na, b, nb)`: `a` copias del alelo entre `na` copias del gen en la población 1, y `b` entre `nb` en la población 2. Con `p = a / na` y `q = b / nb`, el numerador de Hudson es `(p - q)**2 - p*(1-p)/(na-1) - q*(1-q)/(nb-1)` y el denominador es `p*(1-q) + q*(1-p)`. Escribe `fst(sites)`: la suma de los numeradores dividida entre la suma de los denominadores, redondeada a 4 decimales (0.0 si el denominador es 0)."
+   },
+   "starter": "def fst(sites):\n    out = []\n    for a, na, b, nb in sites:\n        p, q = a / na, b / nb\n        den = p * (1 - q) + q * (1 - p)\n        out.append((p - q) ** 2 / den if den else 0.0)\n    return round(sum(out) / len(out), 4)\n",
+   "solution": "def fst(sites):\n    num = den = 0.0\n    for a, na, b, nb in sites:\n        p, q = a / na, b / nb\n        num += (p - q) ** 2 - p * (1 - p) / (na - 1) - q * (1 - q) / (nb - 1)\n        den += p * (1 - q) + q * (1 - p)\n    return round(num / den, 4) if den else 0.0\n",
+   "hint": {
+    "en": "The starter averages one ratio per site and skips the sample-size correction, so it is too high for identical populations. Keep two running sums and divide once.",
+    "es": "El código inicial promedia un cociente por sitio y omite la corrección por tamaño de muestra, así que da valores demasiado altos para poblaciones idénticas. Lleva dos sumas y divide una sola vez."
+   },
+   "tests": [
+    [
+     "fst([(10, 10, 0, 10)])",
+     "1.0"
+    ],
+    [
+     "fst([(12, 40, 20, 40), (30, 40, 18, 40), (5, 40, 6, 40)])",
+     "0.0805"
+    ],
+    [
+     "fst([(5, 10, 5, 10)])",
+     "-0.1111"
+    ],
+    [
+     "fst([(0, 10, 0, 10)])",
+     "0.0"
+    ]
+   ]
+  }
+ ],
+ "bio-structure-practice": [
+  {
+   "id": "bio-tree-likelihood",
+   "title": {
+    "en": "Felsenstein pruning",
+    "es": "Poda de Felsenstein"
+   },
+   "prompt": {
+    "en": "A tree is either a leaf, given as a base such as 'A', or a list of `(child, branch_length)` pairs. Under Jukes-Cantor a base stays the same along a branch t with probability `0.25 + 0.75 * exp(-4t/3)` and becomes one given other base with probability `0.25 - 0.25 * exp(-4t/3)`. Write `likelihood(tree)`: the probability of the leaves, with every base having probability 0.25 at the root. Return it rounded to 6 decimals.",
+    "es": "Un árbol es una hoja, dada como una base como 'A', o una lista de pares `(hijo, longitud_de_rama)`. Con Jukes-Cantor una base se mantiene igual en una rama t con probabilidad `0.25 + 0.75 * exp(-4t/3)` y pasa a otra base dada con probabilidad `0.25 - 0.25 * exp(-4t/3)`. Escribe `likelihood(tree)`: la probabilidad de las hojas, donde cada base tiene probabilidad 0.25 en la raíz. Devuélvela redondeada a 6 decimales."
+   },
+   "starter": "import math\n\ndef likelihood(tree):\n    def partial(node):\n        \"\"\"Probability of the leaves below for each base at this node.\"\"\"\n        if isinstance(node, str):\n            return {b: float(b == node) for b in 'ACGT'}\n        return {b: 1.0 for b in 'ACGT'}          # TODO: combine the children\n    return round(0.25 * sum(partial(tree).values()), 6)\n",
+   "solution": "import math\n\ndef likelihood(tree):\n    def partial(node):\n        if isinstance(node, str):\n            return {b: float(b == node) for b in 'ACGT'}\n        out = {b: 1.0 for b in 'ACGT'}\n        for child, t in node:\n            below = partial(child)\n            move = 0.25 - 0.25 * math.exp(-4 * t / 3)\n            stay = 1 - 3 * move\n            for b in 'ACGT':\n                out[b] *= sum(below[c] * (stay if c == b else move) for c in 'ACGT')\n        return out\n    return round(0.25 * sum(partial(tree).values()), 6)\n",
+   "hint": {
+    "en": "For each child and each base `b` at the node, add over the child's base `c`: the probability of going from `b` to `c` times `below[c]`. Multiply the results of the children.",
+    "es": "Para cada hijo y cada base `b` del nodo, suma sobre la base `c` del hijo: la probabilidad de ir de `b` a `c` por `below[c]`. Multiplica los resultados de los hijos."
+   },
+   "tests": [
+    [
+     "likelihood([('A', 0.1), ('A', 0.1)])",
+     "0.206112"
+    ],
+    [
+     "likelihood([('A', 0.1), ('G', 0.1)])",
+     "0.014629"
+    ],
+    [
+     "likelihood([([('A', 0.2), ('A', 0.2)], 0.3), ('C', 0.5)])",
+     "0.028577"
+    ],
+    [
+     "likelihood([('A', 0.0), ('A', 0.0)])",
+     "0.25"
+    ]
+   ]
+  },
+  {
+   "id": "bio-dot-bracket",
+   "title": {
+    "en": "Read a dot-bracket structure",
+    "es": "Lee una estructura de puntos y paréntesis"
+   },
+   "prompt": {
+    "en": "Write `stems(text)` for an RNA structure such as '((..((...))))'. Find the pairs `(i, j)`, then group stacked pairs: pairs `(i, j)` and `(i + 1, j - 1)` belong to the same stem. Return a list `(i, j, length)` with the outermost pair and the number of pairs of each stem, sorted by i. If the brackets are not balanced, return None.",
+    "es": "Escribe `stems(text)` para una estructura de ARN como '((..((...))))'. Encuentra los pares `(i, j)` y luego agrupa los pares apilados: los pares `(i, j)` e `(i + 1, j - 1)` pertenecen al mismo tallo. Devuelve una lista `(i, j, longitud)` con el par más externo y el número de pares de cada tallo, ordenada por i. Si los paréntesis no están equilibrados, devuelve None."
+   },
+   "starter": "def stems(text):\n    out, i = [], 0\n    while '(' in text[i:]:\n        i = text.index('(', i)\n        n = len(text[i:]) - len(text[i:].lstrip('('))\n        out.append((i, len(text) - 1 - i, n))      # assumes symmetry\n        i += n\n    return out\n",
+   "solution": "def stems(text):\n    open_, partner = [], {}\n    for j, c in enumerate(text):\n        if c == '(':\n            open_.append(j)\n        elif c == ')':\n            if not open_:\n                return None\n            partner[open_.pop()] = j\n    if open_:\n        return None\n    out = []\n    for i in sorted(partner):\n        j = partner[i]\n        if partner.get(i - 1) == j + 1:\n            continue\n        n = 1\n        while partner.get(i + n) == j - n:\n            n += 1\n        out.append((i, j, n))\n    return out\n",
+   "hint": {
+    "en": "A stack gives the partner of each opening bracket. A pair starts a stem if `(i - 1, j + 1)` is not a pair.",
+    "es": "Una pila da la pareja de cada paréntesis que abre. Un par inicia un tallo si `(i - 1, j + 1)` no es un par."
+   },
+   "tests": [
+    [
+     "stems('((..((...))))')",
+     "[(0, 12, 2), (4, 10, 2)]"
+    ],
+    [
+     "stems('((...))..(((....)))')",
+     "[(0, 6, 2), (9, 18, 3)]"
+    ],
+    [
+     "stems('(()')",
+     "None"
+    ],
+    [
+     "stems('....')",
+     "[]"
+    ],
+    [
+     "stems('(((...).))')",
+     "[(0, 9, 2), (2, 6, 1)]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-nussinov",
+   "title": {
+    "en": "Maximum base pairs",
+    "es": "Máximo de pares de bases"
+   },
+   "prompt": {
+    "en": "Write `max_pairs(rna, min_loop)`: the largest number of non-crossing pairs (A-U, G-C, G-U) such that paired bases have at least `min_loop` bases between them.",
+    "es": "Escribe `max_pairs(rna, min_loop)`: el mayor número de pares sin cruces (A-U, G-C, G-U) tal que las bases apareadas tengan al menos `min_loop` bases entre ellas."
+   },
+   "starter": "PAIRS = {'AU', 'UA', 'GC', 'CG', 'GU', 'UG'}\n\ndef max_pairs(rna, min_loop):\n    i, j, n = 0, len(rna) - 1, 0\n    while j - i > min_loop:                # pairs only from the outside in\n        if rna[i] + rna[j] in PAIRS:\n            n += 1\n        i += 1\n        j -= 1\n    return n\n",
+   "solution": "PAIRS = {'AU', 'UA', 'GC', 'CG', 'GU', 'UG'}\n\ndef max_pairs(rna, min_loop):\n    n = len(rna)\n    best = [[0] * (n + 1) for _ in range(n + 1)]\n    for size in range(min_loop + 2, n + 1):\n        for i in range(n - size + 1):\n            j = i + size\n            v = best[i + 1][j]\n            for k in range(i + min_loop + 1, j):\n                if rna[i] + rna[k] in PAIRS:\n                    v = max(v, 1 + best[i + 1][k] + best[k + 1][j])\n            best[i][j] = v\n    return best[0][n]\n",
+   "hint": {
+    "en": "Let `best[i][j]` be the answer for `rna[i:j]`. Base i is free, or it pairs with some k: then add 1, the inside `rna[i+1:k]` and the rest `rna[k+1:j]`.",
+    "es": "Sea `best[i][j]` la respuesta para `rna[i:j]`. La base i queda libre o se aparea con algún k: entonces suma 1, el interior `rna[i+1:k]` y el resto `rna[k+1:j]`."
+   },
+   "tests": [
+    [
+     "max_pairs('GGGAAAUCC', 3)",
+     "3"
+    ],
+    [
+     "max_pairs('GGGAAACCCGGGAAACCC', 3)",
+     "6"
+    ],
+    [
+     "max_pairs('GCGC', 3)",
+     "0"
+    ],
+    [
+     "max_pairs('ACGUGCCAAU', 0)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "bio-contact-map",
+   "title": {
+    "en": "Contacts of two structures",
+    "es": "Contactos de dos estructuras"
+   },
+   "prompt": {
+    "en": "Write `shared_contacts(model, native, cutoff, apart)` for two lists of 3D points. A contact is a pair i < j with `j - i >= apart` and distance below `cutoff`. Return `(precision, recall)` of the model's contacts against the native ones, rounded to 3 decimals; if a denominator is 0, use 0.0.",
+    "es": "Escribe `shared_contacts(model, native, cutoff, apart)` para dos listas de puntos 3D. Un contacto es un par i < j con `j - i >= apart` y distancia menor que `cutoff`. Devuelve `(precisión, exhaustividad)` de los contactos del modelo frente a los nativos, redondeadas a 3 decimales; si un denominador es 0, usa 0.0."
+   },
+   "starter": "NATIVE = [(0, 0, 0), (4, 0, 0), (8, 0, 0), (8, 4, 0), (4, 4, 0), (0, 4, 0)]\nMODEL = [(0, 0, 0), (4, 0, 0), (8, 0, 0), (12, 0, 0), (12, 4, 0), (8, 4, 0)]\n\ndef shared_contacts(model, native, cutoff, apart):\n    close = 0\n    for a, b in zip(model, native):      # compares positions, not contacts\n        close += sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5 < cutoff\n    return round(close / len(model), 3), round(close / len(native), 3)\n",
+   "solution": "NATIVE = [(0, 0, 0), (4, 0, 0), (8, 0, 0), (8, 4, 0), (4, 4, 0), (0, 4, 0)]\nMODEL = [(0, 0, 0), (4, 0, 0), (8, 0, 0), (12, 0, 0), (12, 4, 0), (8, 4, 0)]\n\ndef shared_contacts(model, native, cutoff, apart):\n    def contacts(points):\n        return {(i, j) for i in range(len(points)) for j in range(i + apart, len(points))\n                if sum((x - y) ** 2 for x, y in zip(points[i], points[j])) ** 0.5 < cutoff}\n    m, n = contacts(model), contacts(native)\n    both = len(m & n)\n    return (round(both / len(m), 3) if m else 0.0, round(both / len(n), 3) if n else 0.0)\n",
+   "hint": {
+    "en": "Build a set of index pairs for each structure on its own, with distances inside that structure. Then precision divides the shared pairs by the model's set and recall by the native set.",
+    "es": "Construye un conjunto de pares de índices para cada estructura por separado, con distancias dentro de esa estructura. Luego la precisión divide los pares compartidos entre el conjunto del modelo y la exhaustividad entre el nativo."
+   },
+   "tests": [
+    [
+     "shared_contacts(NATIVE, NATIVE, 6, 2)",
+     "(1.0, 1.0)"
+    ],
+    [
+     "shared_contacts(MODEL, NATIVE, 6, 2)",
+     "(0.5, 0.333)"
+    ],
+    [
+     "shared_contacts([(x + 50, y, z) for x, y, z in NATIVE], NATIVE, 6, 2)",
+     "(1.0, 1.0)"
+    ],
+    [
+     "shared_contacts(MODEL, NATIVE, 1, 2)",
+     "(0.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "bio-enrichment",
+   "title": {
+    "en": "Enrichment with the right background",
+    "es": "Enriquecimiento con el fondo correcto"
+   },
+   "prompt": {
+    "en": "Write `enrich(hits, gene_set, background)` for three sets of gene names. First restrict `hits` and `gene_set` to the background. Return `(k, expected, p)`: the number of hits in the set, the expected number `hits * set / background` rounded to 2 decimals, and the hypergeometric probability of at least k as the string `f\"{p:.2e}\"`.",
+    "es": "Escribe `enrich(hits, gene_set, background)` para tres conjuntos de nombres de genes. Primero limita `hits` y `gene_set` al fondo. Devuelve `(k, esperado, p)`: el número de genes de la lista en el conjunto, el número esperado `lista * conjunto / fondo` redondeado a 2 decimales y la probabilidad hipergeométrica de al menos k como la cadena `f\"{p:.2e}\"`."
+   },
+   "starter": "ALL = set(range(200))\nACTIVE = set(range(50))\nPHOTO = set(range(0, 20)) | set(range(100, 105))\nHITS = set(range(0, 40, 4)) | {41, 43}\n\ndef enrich(hits, gene_set, background):\n    k = len(hits & gene_set)\n    expected = len(hits) * len(gene_set) / len(background)\n    return k, round(expected, 2), f\"{expected / max(k, 1):.2e}\"\n",
+   "solution": "from math import comb\n\nALL = set(range(200))\nACTIVE = set(range(50))\nPHOTO = set(range(0, 20)) | set(range(100, 105))\nHITS = set(range(0, 40, 4)) | {41, 43}\n\ndef enrich(hits, gene_set, background):\n    hits, gene_set = hits & background, gene_set & background\n    k, n, m, total = len(hits & gene_set), len(hits), len(gene_set), len(background)\n    ways = sum(comb(m, x) * comb(total - m, n - x) for x in range(k, min(n, m) + 1))\n    return k, round(n * m / total, 2), f\"{ways / comb(total, n):.2e}\"\n",
+   "hint": {
+    "en": "Count the ways to draw x genes of the set and n - x others with `math.comb`, add them from k up to the smaller of n and the set size, and divide by `comb(total, n)`.",
+    "es": "Cuenta las formas de sacar x genes del conjunto y n - x de los demás con `math.comb`, súmalas desde k hasta el menor entre n y el tamaño del conjunto, y divide entre `comb(total, n)`."
+   },
+   "tests": [
+    [
+     "enrich(HITS, PHOTO, ALL)",
+     "(5, 1.5, '8.85e-03')"
+    ],
+    [
+     "enrich(HITS, PHOTO, ACTIVE)",
+     "(5, 4.8, '5.75e-01')"
+    ],
+    [
+     "enrich({1, 2}, {1, 2}, {1, 2, 3, 4})",
+     "(2, 1.0, '1.67e-01')"
+    ],
+    [
+     "enrich({1, 9}, {5}, {1, 5, 7, 9})",
+     "(0, 0.5, '1.00e+00')"
+    ]
+   ]
+  },
+  {
+   "id": "bio-rerun",
+   "title": {
+    "en": "What has to run again?",
+    "es": "¿Qué hay que ejecutar otra vez?"
+   },
+   "prompt": {
+    "en": "`steps` maps each step to the list of things it needs: other steps or input files. Write `rerun(steps, changed)` where `changed` is a set of steps or files that were modified. Return the steps that must run, in an order in which every step comes after the steps it needs; when several are ready, take the first in alphabetical order.",
+    "es": "`steps` asocia cada paso con la lista de lo que necesita: otros pasos o archivos de entrada. Escribe `rerun(steps, changed)` donde `changed` es un conjunto de pasos o archivos modificados. Devuelve los pasos que deben ejecutarse, en un orden en el que cada paso va después de los que necesita; cuando varios estén listos, toma el primero en orden alfabético."
+   },
+   "starter": "W = {'trim': ['reads'], 'map': ['trim', 'ref'], 'call': ['map', 'ref'], 'coverage': ['map'], 'report': ['call', 'coverage']}\n\ndef rerun(steps, changed):\n    return sorted(s for s in steps if s in changed or set(steps[s]) & changed)\n",
+   "solution": "W = {'trim': ['reads'], 'map': ['trim', 'ref'], 'call': ['map', 'ref'], 'coverage': ['map'], 'report': ['call', 'coverage']}\n\ndef rerun(steps, changed):\n    dirty = set(changed)\n    grew = True\n    while grew:\n        new = {s for s in steps if s not in dirty and set(steps[s]) & dirty}\n        grew = bool(new)\n        dirty |= new\n    todo = {s for s in steps if s in dirty}\n    order = []\n    while todo:\n        ready = min(s for s in todo if not set(steps[s]) & todo)\n        order.append(ready)\n        todo.remove(ready)\n    return order\n",
+   "hint": {
+    "en": "First spread the change: keep adding steps that need something changed until nothing is added. Then repeatedly take the smallest step whose needs are no longer waiting.",
+    "es": "Primero propaga el cambio: sigue agregando pasos que necesitan algo modificado hasta que no se agregue nada. Luego toma repetidamente el menor paso cuyas necesidades ya no estén pendientes."
+   },
+   "tests": [
+    [
+     "rerun(W, {'call'})",
+     "['call', 'report']"
+    ],
+    [
+     "rerun(W, {'ref'})",
+     "['map', 'call', 'coverage', 'report']"
+    ],
+    [
+     "rerun(W, {'reads'})",
+     "['trim', 'map', 'call', 'coverage', 'report']"
+    ],
+    [
+     "rerun(W, set())",
+     "[]"
+    ],
+    [
+     "rerun({'z': [], 'a': ['z']}, {'z'})",
+     "['z', 'a']"
     ]
    ]
   }

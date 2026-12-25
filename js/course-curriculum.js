@@ -2986,6 +2986,28 @@ window.COURSE_CURRICULUM = {
           "bio-genomes",
           "bio-evolution"
         ]
+      },
+      {
+        "id": "bio-models-reads",
+        "title": {
+          "en": "Sequence Models and Real Reads",
+          "es": "Modelos de secuencias y lecturas reales"
+        },
+        "modules": [
+          "bio-sequence-models",
+          "bio-reads-variants"
+        ]
+      },
+      {
+        "id": "bio-populations-practice",
+        "title": {
+          "en": "Populations, Structures and Practice",
+          "es": "Poblaciones, estructuras y práctica"
+        },
+        "modules": [
+          "bio-expression-populations",
+          "bio-structure-practice"
+        ]
       }
     ]
   },
@@ -208356,12 +208378,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: extend the dogma example with an insertion of three bases and check that the protein gains one amino acid but keeps its frame.",
           "Core: compute the skew of the synthetic genome in windows of 50 bases and print the window where the sign of G - C changes; compare it with the global minimum.",
           "Core: write `frequent_words_with_rc(text, k, d)` that returns the k-mers maximising the count of approximate occurrences of the pattern plus its reverse complement, and test it on the Rosalind BA1J sample.",
+          "Core: count how often each of the 64 codons appears in the coding sequence of the reading-frame example and in a shuffled copy of it. Which codons differ most, and how could a program use that to recognise genes?",
           "Stretch: implement Gibbs sampling for motif finding (replace one motif at a time with a profile-weighted random choice) using a seeded `random.Random`, and compare its scores with randomized motif search over 20 seeds."
         ],
         "es": [
           "Calentamiento: extiende el ejemplo del dogma con una inserción de tres bases y comprueba que la proteína gana un aminoácido pero conserva su marco.",
           "Núcleo: calcula el sesgo del genoma sintético en ventanas de 50 bases e imprime la ventana donde cambia el signo de G - C; compárala con el mínimo global.",
           "Núcleo: escribe `frequent_words_with_rc(text, k, d)` que devuelva los k-meros que maximizan el conteo de apariciones aproximadas del patrón más su complemento inverso, y pruébala con el ejemplo del problema BA1J de Rosalind.",
+          "Núcleo: cuenta con qué frecuencia aparece cada uno de los 64 codones en la secuencia codificante del ejemplo de marcos de lectura y en una copia barajada de ella. ¿Qué codones difieren más y cómo podría usarlo un programa para reconocer genes?",
           "Reto: implementa el muestreo de Gibbs para buscar motivos (reemplaza un motivo a la vez con una elección aleatoria ponderada por el perfil) usando un `random.Random` con semilla, y compara sus puntajes con la búsqueda aleatorizada en 20 semillas."
         ]
       },
@@ -208673,6 +208697,81 @@ window.COURSE_CURRICULUM = {
             "en": "Reverse Complements, GC Content and Skew: The reverse complement of a strand is its partner read 5' to 3': complement every base and reverse the order. GC content is the fraction of G and C bases. The GC skew is the running total of (#G - #C) along a genome; in many bacteria it decreases towards the replication origin and increases after it, so its minimum hints at the origin. The other choices describe DNA, RNA and the Central Dogma, K-mers, Clumps and Frequent Words, Transcription, Translation and Reading Frames.",
             "es": "Complementos inversos, contenido GC y sesgo: El complemento inverso de una hebra es su pareja leída de 5' a 3': se complementa cada base y se invierte el orden. El contenido GC es la fracción de bases G y C. El sesgo GC es el total acumulado de (#G - #C) a lo largo de un genoma; en muchas bacterias disminuye hacia el origen de replicación y aumenta después, así que su mínimo sugiere dónde está el origen. Las otras opciones describen ADN, ARN y el dogma central, K-meros, cúmulos y palabras frecuentes, Transcripción, traducción y marcos de lectura."
           }
+        },
+        {
+          "question": {
+            "en": "A gene loses exactly 3 consecutive bases in the middle of its coding sequence, starting at the second base of a codon. What is the most likely effect on the protein?",
+            "es": "Un gen pierde exactamente 3 bases consecutivas en medio de su secuencia codificante, a partir de la segunda base de un codón. ¿Cuál es el efecto más probable en la proteína?"
+          },
+          "options": {
+            "en": [
+              "Every amino acid after the deletion changes",
+              "One amino acid is lost and the neighbouring one may change, but the frame after it is intact",
+              "Nothing changes, because codons have 3 bases",
+              "Translation cannot start"
+            ],
+            "es": [
+              "Cambian todos los aminoácidos posteriores a la deleción",
+              "Se pierde un aminoácido y el vecino puede cambiar, pero el marco posterior queda intacto",
+              "No cambia nada, porque los codones tienen 3 bases",
+              "La traducción no puede empezar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Three bases keep the frame. The remaining pieces of two codons join into one, so one amino acid disappears and the joined codon can code for another.",
+            "es": "Tres bases conservan el marco. Los restos de dos codones se unen en uno, así que desaparece un aminoácido y el codón unido puede codificar otro."
+          }
+        },
+        {
+          "question": {
+            "en": "How many different coding sequences (without a stop codon) translate to the short peptide Met-Leu-Trp in the standard genetic code?",
+            "es": "¿Cuántas secuencias codificantes distintas (sin codón de parada) se traducen al péptido corto Met-Leu-Trp en el código genético estándar?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "1",
+              "6",
+              "64"
+            ],
+            "es": [
+              "12",
+              "1",
+              "6",
+              "64"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Met and Trp have one codon each and Leu has six, so 1 * 6 * 1 = 6. This is why comparing proteins finds distant relatives that DNA comparison misses.",
+            "es": "Met y Trp tienen un codón cada uno y Leu tiene seis, así que 1 * 6 * 1 = 6. Por eso comparar proteínas encuentra parientes lejanos que la comparación de ADN pasa por alto."
+          }
+        },
+        {
+          "question": {
+            "en": "A bacterial chromosome is circular, and two files of the same genome start at different places. You compute the cumulative GC skew of both. What changes?",
+            "es": "Un cromosoma bacteriano es circular, y dos archivos del mismo genoma empiezan en lugares distintos. Calculas el sesgo GC acumulado de ambos. ¿Qué cambia?"
+          },
+          "options": {
+            "en": [
+              "The position numbers and the height of the curve, but the minimum falls on the same piece of DNA",
+              "The minimum moves to a different gene",
+              "The total skew at the end",
+              "Nothing at all, not even the coordinates"
+            ],
+            "es": [
+              "Los números de posición y la altura de la curva, pero el mínimo cae en el mismo trozo de ADN",
+              "El mínimo se mueve a otro gen",
+              "El sesgo total al final",
+              "Nada en absoluto, ni siquiera las coordenadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Starting elsewhere shifts and rotates the same walk. Compare the sequence at the minimum, not the coordinate. (If the total skew is not 0 the shift is not perfect, but the turning point stays clear.)",
+            "es": "Empezar en otro sitio desplaza y rota la misma caminata. Compara la secuencia en el mínimo, no la coordenada. (Si el sesgo total no es 0, el desplazamiento no es perfecto, pero el punto de giro sigue claro.)"
+          }
         }
       ]
     },
@@ -208748,12 +208847,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: modify the edit-distance traceback so that it prefers insertions and deletions over substitutions when there is a tie, and see how the printed alignment changes.",
           "Core: implement semi-global (fitting) alignment, where a short read must align completely but end gaps in the long sequence are free, and use it to place a read inside a gene.",
           "Core: rerun the protein local alignment with gap penalties -4, -8 and -12 and record how the aligned region and the identity change.",
+          "Core: shuffle one of the two proteins in the local alignment example 100 times with a seeded generator, align every copy, and compare the real score with the distribution. How many standard deviations above the mean is it?",
           "Stretch: add a two-hit rule to the BLAST example (extend only when two seeds lie on the same diagonal within 40 bases) and measure how many extensions it saves on a larger random database with several planted homologs."
         ],
         "es": [
           "Calentamiento: modifica el rastreo de la distancia de edición para que prefiera inserciones y deleciones sobre sustituciones cuando haya empate, y observa cómo cambia la alineación impresa.",
           "Núcleo: implementa la alineación semiglobal (de ajuste), donde una lectura corta debe alinearse completa pero los huecos de los extremos en la secuencia larga son gratis, y úsala para ubicar una lectura dentro de un gen.",
           "Núcleo: vuelve a correr la alineación local de proteínas con penalizaciones de hueco de -4, -8 y -12, y anota cómo cambian la región alineada y la identidad.",
+          "Núcleo: baraja 100 veces una de las dos proteínas del ejemplo de alineación local con un generador con semilla, alinea cada copia y compara el puntaje real con la distribución. ¿A cuántas desviaciones estándar por encima de la media está?",
           "Reto: agrega la regla de dos golpes al ejemplo de BLAST (extender solo cuando dos semillas caen en la misma diagonal a menos de 40 bases) y mide cuántas extensiones ahorra en una base de datos aleatoria más grande con varios homólogos implantados."
         ]
       },
@@ -209065,6 +209166,81 @@ window.COURSE_CURRICULUM = {
             "en": "Global Alignment: Needleman–Wunsch: Global alignment aligns two sequences end to end, maximising the total score of match, mismatch and gap columns. Needleman-Wunsch fills S[i][j] = max(S[i-1][j-1] + s(a_i, b_j), S[i-1][j] + gap, S[i][j-1] + gap) with first row and column j*gap and i*gap, and traces back from the bottom-right corner. The other choices describe Edit Distance and Alignment Scoring, Local Alignment and Scoring Matrices, Affine Gaps and Multiple Alignment.",
             "es": "Alineación global: Needleman–Wunsch: La alineación global alinea dos secuencias de extremo a extremo, maximizando el puntaje total de columnas de coincidencia, discrepancia y hueco. Needleman-Wunsch llena S[i][j] = max(S[i-1][j-1] + s(a_i, b_j), S[i-1][j] + hueco, S[i][j-1] + hueco) con la primera fila y columna en j*hueco e i*hueco, y rastrea desde la esquina inferior derecha. Las otras opciones describen Distancia de edición y puntaje de alineaciones, Alineación local y matrices de puntaje, Huecos afines y alineación múltiple."
           }
+        },
+        {
+          "question": {
+            "en": "A gap of length L costs 5 + L. An alignment has one gap of 6 bases. A second alignment of the same sequences has three gaps of 2 bases and the same matches and mismatches. Which is better, and by how much?",
+            "es": "Un hueco de longitud L cuesta 5 + L. Una alineación tiene un hueco de 6 bases. Otra alineación de las mismas secuencias tiene tres huecos de 2 bases y las mismas coincidencias y discrepancias. ¿Cuál es mejor y por cuánto?"
+          },
+          "options": {
+            "en": [
+              "They tie, because both have 6 gap symbols",
+              "The single gap, by 10 points (11 against 21)",
+              "The three gaps, by 10 points",
+              "The single gap, by 5 points"
+            ],
+            "es": [
+              "Empatan, porque ambas tienen 6 símbolos de hueco",
+              "El hueco único, por 10 puntos (11 contra 21)",
+              "Los tres huecos, por 10 puntos",
+              "El hueco único, por 5 puntos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The extension cost is the same, 6, but the opening cost is paid three times instead of once: 15 against 5.",
+            "es": "El costo de extensión es el mismo, 6, pero la apertura se paga tres veces en lugar de una: 15 contra 5."
+          }
+        },
+        {
+          "question": {
+            "en": "You want to know where a 100-base read belongs in a 5,000-base gene. The read must align completely, but the unused ends of the gene must cost nothing. Which alignment do you need?",
+            "es": "Quieres saber dónde va una lectura de 100 bases en un gen de 5,000 bases. La lectura debe alinearse completa, pero los extremos no usados del gen no deben costar nada. ¿Qué alineación necesitas?"
+          },
+          "options": {
+            "en": [
+              "Local, because the read is short",
+              "Global, because both sequences are complete",
+              "Fitting (semi-global): zeros in the first row, and the best cell of the last row",
+              "Edit distance divided by the length"
+            ],
+            "es": [
+              "Local, porque la lectura es corta",
+              "Global, porque ambas secuencias están completas",
+              "De ajuste (semiglobal): ceros en la primera fila y la mejor celda de la última fila",
+              "Distancia de edición dividida entre la longitud"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Global alignment would charge 4,900 gaps. Local alignment could drop the ends of the read. Fitting alignment leaves only the gene's ends free.",
+            "es": "La global cobraría 4,900 huecos. La local podría descartar los extremos de la lectura. La de ajuste deja libres solo los extremos del gen."
+          }
+        },
+        {
+          "question": {
+            "en": "You compute the global score of two 1-million-base sequences with only two rows in memory. What do you lose?",
+            "es": "Calculas el puntaje global de dos secuencias de un millón de bases con solo dos filas en memoria. ¿Qué pierdes?"
+          },
+          "options": {
+            "en": [
+              "The direct traceback: you get the score but not the alignment, unless you use Hirschberg's method",
+              "Accuracy: the score is approximate",
+              "Nothing: you also get the alignment",
+              "Speed: the running time becomes cubic"
+            ],
+            "es": [
+              "El rastreo directo: obtienes el puntaje pero no la alineación, salvo que uses el método de Hirschberg",
+              "Exactitud: el puntaje es aproximado",
+              "Nada: también obtienes la alineación",
+              "Velocidad: el tiempo pasa a ser cúbico"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each row needs only the previous one, so the score is exact. The arrows are gone, though; Hirschberg recovers the path by dividing the problem, for about twice the time.",
+            "es": "Cada fila necesita solo la anterior, así que el puntaje es exacto. Pero las flechas se pierden; Hirschberg recupera el camino dividiendo el problema, por cerca del doble de tiempo."
+          }
         }
       ]
     },
@@ -209140,12 +209316,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the coverage example, measure the uncovered fraction only in the middle 2,000 bases and check that it now follows e^(-c) more closely; explain the end effect.",
           "Core: add 1% errors to the de Bruijn example's reads, drop k-mers seen fewer than 3 times, and test for which coverages the assembly still equals the genome.",
           "Core: implement inverse BWT for a string of 10,000 random bases and confirm that it round-trips; then count how many runs the BWT has compared with the text.",
+          "Core: plant one 80-base repeat in the synthetic genome of the overlap example and assemble it with reads of 50 and of 120 bases at the same coverage. Compare the number of contigs, the N50 and the errors.",
           "Stretch: extend the FM-index to approximate matching with one mismatch by backtracking over the four possible letters at each step, and compare its results with naive Hamming-distance scanning."
         ],
         "es": [
           "Calentamiento: en el ejemplo de cobertura, mide la fracción sin cubrir solo en las 2000 bases centrales y comprueba que ahora sigue más de cerca a e^(-c); explica el efecto de los extremos.",
           "Núcleo: agrega 1% de errores a las lecturas del ejemplo de De Bruijn, descarta los k-meros vistos menos de 3 veces y prueba con qué coberturas el ensamblaje sigue siendo igual al genoma.",
           "Núcleo: implementa la BWT inversa para una cadena de 10 000 bases aleatorias y confirma que regresa al original; luego cuenta cuántas rachas tiene la BWT comparada con el texto.",
+          "Núcleo: planta una repetición de 80 bases en el genoma sintético del ejemplo de traslapes y ensámblalo con lecturas de 50 y de 120 bases con la misma cobertura. Compara el número de contigs, el N50 y los errores.",
           "Reto: extiende el índice FM a búsqueda aproximada con una discrepancia retrocediendo sobre las cuatro letras posibles en cada paso, y compara sus resultados con un barrido ingenuo por distancia de Hamming."
         ]
       },
@@ -209460,6 +209638,81 @@ window.COURSE_CURRICULUM = {
             "en": "Overlap Graphs and the Assembly Problem: Genome assembly reconstructs a genome from its reads. In an overlap graph each read is a node and an edge a -> b means a suffix of a equals a prefix of b; the genome corresponds to a path visiting every node once (Hamiltonian, NP-hard in general). Greedy shortest common superstring merges the most-overlapping reads first, and repeats longer than reads make the answer ambiguous. The other choices describe Sequencing Reads, Errors and Coverage, De Bruijn Graphs and Eulerian Paths, Suffix Arrays and the Burrows–Wheeler Transform.",
             "es": "Grafos de traslape y el problema del ensamblaje: El ensamblaje de genomas reconstruye un genoma a partir de sus lecturas. En un grafo de traslapes cada lectura es un nodo y una arista a -> b significa que un sufijo de a es igual a un prefijo de b; el genoma corresponde a un camino que visita cada nodo una vez (hamiltoniano, NP-difícil en general). La supercadena común más corta voraz fusiona primero las lecturas que más se traslapan, y las repeticiones más largas que las lecturas hacen ambigua la respuesta. Las otras opciones describen Lecturas de secuenciación, errores y cobertura, Grafos de De Bruijn y caminos eulerianos, Arreglos de sufijos y la transformada de Burrows–Wheeler."
           }
+        },
+        {
+          "question": {
+            "en": "An assembly has contigs of 80, 70, 50, 40, 30 and 30 kb. What is its N50?",
+            "es": "Un ensamblaje tiene contigs de 80, 70, 50, 40, 30 y 30 kb. ¿Cuál es su N50?"
+          },
+          "options": {
+            "en": [
+              "50 kb",
+              "70 kb",
+              "45 kb",
+              "80 kb"
+            ],
+            "es": [
+              "50 kb",
+              "70 kb",
+              "45 kb",
+              "80 kb"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The total is 300 kb, so half is 150 kb. Going from the longest down, 80 + 70 = 150 reaches it, and the contig that reaches it has 70 kb.",
+            "es": "El total es 300 kb, así que la mitad es 150 kb. Yendo del más largo hacia abajo, 80 + 70 = 150 la alcanza, y el contig que la alcanza mide 70 kb."
+          }
+        },
+        {
+          "question": {
+            "en": "Two assemblies of the same genome have N50 values of 2 Mb and 500 kb. When is the first one worse?",
+            "es": "Dos ensamblajes del mismo genoma tienen valores N50 de 2 Mb y 500 kb. ¿Cuándo es peor el primero?"
+          },
+          "options": {
+            "en": [
+              "When it has fewer contigs",
+              "Never, because a higher N50 is always better",
+              "When it joined pieces wrongly across repeats: N50 measures length, not correctness",
+              "When it used longer reads"
+            ],
+            "es": [
+              "Cuando tiene menos contigs",
+              "Nunca, porque un N50 mayor siempre es mejor",
+              "Cuando unió mal piezas a través de repeticiones: N50 mide longitud, no corrección",
+              "Cuando usó lecturas más largas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any program can raise N50 by joining contigs carelessly. Check the assembly against read pairs, known genes or a reference as well.",
+            "es": "Cualquier programa puede subir el N50 uniendo contigs sin cuidado. Comprueba además el ensamblaje con lecturas pareadas, genes conocidos o una referencia."
+          }
+        },
+        {
+          "question": {
+            "en": "With 50-base reads at 20x coverage you raise k in the de Bruijn graph from 21 to 45. What is the main danger?",
+            "es": "Con lecturas de 50 bases y cobertura 20x subes k en el grafo de De Bruijn de 21 a 45. ¿Cuál es el principal peligro?"
+          },
+          "options": {
+            "en": [
+              "Each read gives only 6 k-mers instead of 30, so real k-mers go missing and the graph breaks",
+              "Repeats become harder to resolve",
+              "The graph gets many more edges per read",
+              "Sequencing errors disappear, and true variants with them"
+            ],
+            "es": [
+              "Cada lectura da solo 6 k-meros en lugar de 30, así que faltan k-meros reales y el grafo se rompe",
+              "Las repeticiones se vuelven más difíciles de resolver",
+              "El grafo recibe muchas más aristas por lectura",
+              "Los errores de secuenciación desaparecen, y con ellos las variantes verdaderas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A read of length L holds L - k + 1 k-mers: 30 with k = 21 and 6 with k = 45. A large k resolves repeats but needs more coverage.",
+            "es": "Una lectura de longitud L contiene L - k + 1 k-meros: 30 con k = 21 y 6 con k = 45. Un k grande resuelve repeticiones pero necesita más cobertura."
+          }
         }
       ]
     },
@@ -209536,12 +209789,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the distance example, add the Kimura two-parameter idea by simulating transitions (A<->G, C<->T) twice as often as transversions, and see how much Jukes-Cantor underestimates.",
           "Core: bootstrap the main pipeline: resample the 1,500 alignment columns with replacement 50 times (seeded), rebuild the NJ tree each time and report how often each split appears.",
           "Core: add posterior decoding to the HMM example with a backward pass, and compare the positions where posterior decoding and Viterbi disagree.",
+          "Core: simulate reads for the genotype example at depths 5, 10, 20 and 40 and plot how often a heterozygous site is called correctly. Which depth would you ask for, and why?",
           "Stretch: implement Sankoff's weighted parsimony with a cost matrix where transitions cost 1 and transversions 2, and compare the best tree with Fitch's result on simulated data."
         ],
         "es": [
           "Calentamiento: en el ejemplo de distancias, agrega la idea de Kimura de dos parámetros simulando transiciones (A<->G, C<->T) el doble de seguido que las transversiones, y observa cuánto subestima Jukes-Cantor.",
           "Núcleo: aplica bootstrap al flujo principal: remuestrea con reemplazo las 1500 columnas de la alineación 50 veces (con semilla), reconstruye el árbol NJ cada vez y reporta con qué frecuencia aparece cada partición.",
           "Núcleo: agrega la decodificación posterior al ejemplo del HMM con un paso backward, y compara las posiciones donde la decodificación posterior y Viterbi no coinciden.",
+          "Núcleo: simula lecturas para el ejemplo de genotipos con profundidades 5, 10, 20 y 40 y grafica con qué frecuencia se determina bien un sitio heterocigoto. ¿Qué profundidad pedirías y por qué?",
           "Reto: implementa la parsimonia ponderada de Sankoff con una matriz de costos donde las transiciones cuestan 1 y las transversiones 2, y compara el mejor árbol con el resultado de Fitch en datos simulados."
         ]
       },
@@ -209852,6 +210107,1799 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Building Trees: UPGMA and Neighbour Joining: UPGMA repeatedly merges the two closest clusters and averages distances weighted by cluster size, producing a rooted, ultrametric tree that is correct only under a molecular clock. Neighbour joining picks the pair minimising Q(i, j) = (n - 2) d(i, j) - R_i - R_j, which corrects for each taxon's total divergence, and it reconstructs the true unrooted tree whenever distances are additive. The other choices describe Evolutionary Distance and Distance Matrices, Parsimony and Character-Based Trees, Hidden Markov Models for Biology.",
             "es": "Construcción de árboles: UPGMA y neighbour joining: UPGMA fusiona una y otra vez los dos grupos más cercanos y promedia las distancias ponderando por el tamaño del grupo, lo que produce un árbol con raíz y ultramétrico que solo es correcto bajo un reloj molecular. Neighbour joining elige el par que minimiza Q(i, j) = (n - 2) d(i, j) - R_i - R_j, lo que corrige por la divergencia total de cada taxón, y reconstruye el árbol verdadero sin raíz siempre que las distancias sean aditivas. Las otras opciones describen Distancia evolutiva y matrices de distancias, Parsimonia y árboles basados en caracteres, Modelos ocultos de Markov en biología."
+          }
+        },
+        {
+          "question": {
+            "en": "How many different unrooted binary trees connect 5 species?",
+            "es": "¿Cuántos árboles binarios sin raíz distintos conectan 5 especies?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "15",
+              "105",
+              "10"
+            ],
+            "es": [
+              "5",
+              "15",
+              "105",
+              "10"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The number is 3 * 5 = 15: a tree of 3 species has 3 branches for the fourth, and a tree of 4 has 5 branches for the fifth. With 20 species there are more than 10^20.",
+            "es": "El número es 3 * 5 = 15: un árbol de 3 especies tiene 3 ramas para la cuarta, y uno de 4 tiene 5 ramas para la quinta. Con 20 especies hay más de 10^20."
+          }
+        },
+        {
+          "question": {
+            "en": "In 100 plants you count 30 AA, 20 Aa and 50 aa. What does Hardy-Weinberg expect for Aa, and what do you conclude?",
+            "es": "En 100 plantas cuentas 30 AA, 20 Aa y 50 aa. ¿Qué espera Hardy-Weinberg para Aa y qué concluyes?"
+          },
+          "options": {
+            "en": [
+              "50: always half of the plants",
+              "20: the population is in equilibrium",
+              "48: far more than observed, so check for inbreeding, mixed populations or genotyping errors",
+              "40: the difference is normal noise"
+            ],
+            "es": [
+              "50: siempre la mitad de las plantas",
+              "20: la población está en equilibrio",
+              "48: muchas más de las observadas, así que revisa endogamia, mezcla de poblaciones o errores de genotipado",
+              "40: la diferencia es ruido normal"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The frequency of A is (60 + 20) / 200 = 0.4, so 2 * 0.4 * 0.6 * 100 = 48. The test tells you that random mating does not fit, not which cause is responsible.",
+            "es": "La frecuencia de A es (60 + 20) / 200 = 0.4, así que 2 * 0.4 * 0.6 * 100 = 48. La prueba dice que el apareamiento aleatorio no encaja, no cuál es la causa."
+          }
+        },
+        {
+          "question": {
+            "en": "A hidden Markov model has an island state that stays with probability 0.95. How long is an island on average in this model, and how do you make the model prefer longer ones?",
+            "es": "Un modelo oculto de Markov tiene un estado isla que permanece con probabilidad 0.95. ¿Cuánto mide en promedio una isla en este modelo y cómo haces que prefiera islas más largas?"
+          },
+          "options": {
+            "en": [
+              "20 bases; raise the probability of staying",
+              "95 bases; raise the emission of G and C",
+              "20 bases; lower the probability of staying",
+              "5 bases; raise the start probability"
+            ],
+            "es": [
+              "20 bases; subir la probabilidad de permanecer",
+              "95 bases; subir la emisión de G y C",
+              "20 bases; bajar la probabilidad de permanecer",
+              "5 bases; subir la probabilidad inicial"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The length is geometric with mean 1 / (1 - 0.95) = 20. With 0.99 it would be 100, and short islands would need stronger evidence.",
+            "es": "La longitud es geométrica con media 1 / (1 - 0.95) = 20. Con 0.99 sería 100, y las islas cortas necesitarían más evidencia."
+          }
+        }
+      ]
+    },
+    "bio-sequence-models": {
+      "minutes": 130,
+      "prerequisites": [
+        "bio-evolution"
+      ],
+      "whyItMatters": {
+        "en": "A genome arrives as a long string with no labels. Nothing in the letters says \"a gene starts here\" or \"this protein belongs to that family\", so biology leans on models that describe what each kind of region tends to look like and then ask which explanation fits best. In the first half of this course you decoded a small hidden Markov model whose probabilities were given, joined sequences into a small multiple alignment and used an E-value with a borrowed constant. Here you build the versions that do real work. A gene finder reads codons rather than bases, so the reading frame becomes part of the model. Baum-Welch learns its own probabilities from unlabelled DNA. A guide tree decides the order of a multiple alignment, and refinement repairs early mistakes. A profile HMM summarises a protein family and recognises members that share less than a third of their letters with any single relative; this is the idea behind the Pfam database and the HMMER program. EM and Gibbs sampling discover a regulatory motif nobody described in advance. Finally, you will see why the best score of many comparisons follows its own statistical law, which is what lets a search of a billion letters say how surprised you should be. Every example knows the truth, because we simulated it, so you can measure where each model fails.",
+        "es": "Un genoma llega como una cadena larga sin etiquetas. Nada en las letras dice «aquí empieza un gen» o «esta proteína pertenece a aquella familia», así que la biología se apoya en modelos que describen cómo suele verse cada tipo de región y luego preguntan qué explicación encaja mejor. En la primera mitad del curso decodificaste un pequeño modelo oculto de Markov cuyas probabilidades venían dadas, uniste secuencias en una alineación múltiple pequeña y usaste un valor E con una constante prestada. Aquí construyes las versiones que hacen el trabajo real. Un buscador de genes lee codones en lugar de bases, de modo que el marco de lectura pasa a ser parte del modelo. Baum-Welch aprende sus propias probabilidades a partir de ADN sin etiquetas. Un árbol guía decide el orden de una alineación múltiple, y el refinamiento repara errores tempranos. Un HMM de perfil resume una familia de proteínas y reconoce miembros que comparten menos de un tercio de sus letras con un pariente cualquiera; esa es la idea detrás de la base de datos Pfam y del programa HMMER. EM y el muestreo de Gibbs descubren un motivo regulador que nadie describió de antemano. Por último, verás por qué el mejor puntaje entre muchas comparaciones sigue su propia ley estadística, que es lo que permite que una búsqueda en mil millones de letras diga cuánto debes sorprenderte. Cada ejemplo conoce la verdad, porque la simulamos, así que puedes medir dónde falla cada modelo."
+      },
+      "objectives": {
+        "en": [
+          "Design a generalised HMM whose coding state emits whole codons, decode it with dynamic programming and compare it with a minimum-length ORF rule.",
+          "Train an HMM on unlabelled DNA with Baum-Welch and use posterior probabilities to report how sure each prediction is.",
+          "Build a multiple alignment with a guide tree, group-to-group alignment and iterative refinement, and judge it by sum of pairs and by true homology.",
+          "Turn a family alignment into a profile HMM with match, insert and delete states and pseudocounts, and score sequences in bits.",
+          "Discover motifs with EM and Gibbs sampling, and explain an E-value from lambda, K, the search space and sequence composition."
+        ],
+        "es": [
+          "Diseñar un HMM generalizado cuyo estado codificante emite codones completos, decodificarlo con programación dinámica y compararlo con una regla de longitud mínima de ORF.",
+          "Entrenar un HMM con ADN sin etiquetas mediante Baum-Welch y usar probabilidades a posteriori para informar qué tan segura es cada predicción.",
+          "Construir una alineación múltiple con un árbol guía, alineación de grupo contra grupo y refinamiento iterativo, y juzgarla por suma de pares y por homología verdadera.",
+          "Convertir la alineación de una familia en un HMM de perfil con estados de coincidencia, inserción y borrado y pseudoconteos, y puntuar secuencias en bits.",
+          "Descubrir motivos con EM y muestreo de Gibbs, y explicar un valor E a partir de lambda, K, el espacio de búsqueda y la composición de la secuencia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Viterbi and forward for a two-state HMM, from Evolution, Phylogenetics and Statistical Models",
+          "Pairwise alignment with dynamic programming and motif profiles",
+          "Logarithms, conditional probability and expected values"
+        ],
+        "es": [
+          "Viterbi y forward para un HMM de dos estados, del módulo Evolución, filogenética y modelos estadísticos",
+          "Alineación por pares con programación dinámica y perfiles de motivos",
+          "Logaritmos, probabilidad condicional y valores esperados"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Put biological constraints into the states. A coding state that emits codons cannot lose the frame or read through a stop, so the decoder never has to be told those rules.",
+          "Viterbi gives one best path; the forward-backward algorithm gives a probability for every position, and Baum-Welch uses those probabilities to retrain the model.",
+          "Progressive alignment is greedy: a gap placed early is never removed. A good guide tree and refinement help, but a higher score does not always mean more true homology.",
+          "A profile HMM scores each position by how conserved it is, so it finds relatives that a search with a single sequence would miss.",
+          "The maximum of many scores follows an extreme value law. An E-value depends on the search space and on the assumption that the sequence composition matches the model."
+        ],
+        "es": [
+          "Pon las restricciones biológicas en los estados. Un estado codificante que emite codones no puede perder el marco ni atravesar un codón de parada, así que nunca hay que explicarle esas reglas al decodificador.",
+          "Viterbi da un solo camino óptimo; el algoritmo forward-backward da una probabilidad para cada posición, y Baum-Welch usa esas probabilidades para volver a entrenar el modelo.",
+          "La alineación progresiva es voraz: un hueco puesto temprano nunca se quita. Un buen árbol guía y el refinamiento ayudan, pero un puntaje más alto no siempre significa más homología verdadera.",
+          "Un HMM de perfil puntúa cada posición según lo conservada que está, así que encuentra parientes que una búsqueda con una sola secuencia pasaría por alto.",
+          "El máximo de muchos puntajes sigue una ley de valores extremos. Un valor E depende del espacio de búsqueda y del supuesto de que la composición de la secuencia coincide con el modelo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Leaving out pseudocounts: one amino acid missing from a small training alignment gets probability 0, and a true family member with that letter scores minus infinity.",
+          "Reading Baum-Welch or EM as if they found the best model. They climb to a nearby local optimum, so results depend on the starting point and need several restarts.",
+          "Treating an alignment as observed data. It is a hypothesis about homology, and every tree or profile built on it inherits its mistakes.",
+          "Trusting E-values for repetitive or biased sequence. The formula assumes a background composition, and an A-rich query matches A-rich DNA everywhere without being related to it."
+        ],
+        "es": [
+          "Olvidar los pseudoconteos: un aminoácido ausente en una alineación de entrenamiento pequeña recibe probabilidad 0, y un miembro verdadero de la familia con esa letra obtiene menos infinito.",
+          "Leer Baum-Welch o EM como si encontraran el mejor modelo. Suben hasta un óptimo local cercano, así que el resultado depende del punto de partida y necesita varios reinicios.",
+          "Tratar una alineación como datos observados. Es una hipótesis sobre homología, y todo árbol o perfil construido sobre ella hereda sus errores.",
+          "Confiar en los valores E de secuencias repetitivas o sesgadas. La fórmula supone una composición de fondo, y una consulta rica en A coincide con ADN rico en A en todas partes sin estar emparentada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the gene finder, change the prior length of a gene from 35 to 10 and to 100 codons. Which short prediction appears or disappears, and why?",
+          "Core: extend the gene finder to the reverse strand by running it on the reverse complement and converting the coordinates back. Plant one gene on that strand to test it.",
+          "Core: start the Baum-Welch example from five different seeds with random emissions. Record the final log-likelihood of each run and check whether they all reach the same model.",
+          "Core: add position-specific transitions to the profile HMM by counting gaps in the training alignment, and measure how the scores of the two members and of the decoys change.",
+          "Stretch: allow a sequence to hold no motif at all (the ZOOPS model in MEME) by adding a \"no site\" option to the E step, then plant the motif in only half of the rows."
+        ],
+        "es": [
+          "Calentamiento: en el buscador de genes, cambia la longitud a priori de un gen de 35 a 10 y a 100 codones. ¿Qué predicción corta aparece o desaparece, y por qué?",
+          "Núcleo: extiende el buscador de genes a la hebra inversa ejecutándolo sobre el complemento inverso y convirtiendo las coordenadas de vuelta. Planta un gen en esa hebra para probarlo.",
+          "Núcleo: inicia el ejemplo de Baum-Welch desde cinco semillas distintas con emisiones aleatorias. Anota la log-verosimilitud final de cada ejecución y comprueba si todas llegan al mismo modelo.",
+          "Núcleo: agrega transiciones específicas por posición al HMM de perfil contando huecos en la alineación de entrenamiento, y mide cómo cambian los puntajes de los dos miembros y de los señuelos.",
+          "Desafío: permite que una secuencia no tenga ningún motivo (el modelo ZOOPS de MEME) agregando una opción «sin sitio» al paso E, y luego planta el motivo solo en la mitad de las filas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a gene finder that emits codons not need a separate rule against stop codons inside a gene?",
+          "At one position Viterbi says \"island\" but the posterior probability of the island state is 0.55. How would you report that position, and how can the two methods disagree?",
+          "Refinement raised the sum-of-pairs score but the share of true homologous pairs stayed the same. What does that tell you about the score?",
+          "A hit has a score of 18 and an E-value of 0.056. You repeat the search in a database one hundred times larger. What happens to the score, the bit score and the E-value?"
+        ],
+        "es": [
+          "¿Por qué un buscador de genes que emite codones no necesita una regla aparte contra los codones de parada dentro de un gen?",
+          "En una posición, Viterbi dice «isla» pero la probabilidad a posteriori del estado isla es 0.55. ¿Cómo informarías esa posición y cómo pueden discrepar los dos métodos?",
+          "El refinamiento subió el puntaje de suma de pares, pero la proporción de pares homólogos verdaderos quedó igual. ¿Qué te dice eso sobre el puntaje?",
+          "Un resultado tiene un puntaje de 18 y un valor E de 0.056. Repites la búsqueda en una base de datos cien veces mayor. ¿Qué pasa con el puntaje, el puntaje en bits y el valor E?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Gene Finding with HMMs",
+            "es": "Búsqueda de genes con HMM"
+          },
+          "definition": {
+            "en": "Labelling a genome with a model whose hidden states are regions such as intergenic DNA and coding sequence. In a generalised HMM the coding state emits whole codons, so codon usage, the reading frame, the start and the stop are all scored together.",
+            "es": "Etiquetar un genoma con un modelo cuyos estados ocultos son regiones como ADN intergénico y secuencia codificante. En un HMM generalizado el estado codificante emite codones completos, así que el uso de codones, el marco de lectura, el inicio y la parada se puntúan juntos."
+          }
+        },
+        {
+          "term": {
+            "en": "Guide Trees and Multiple Alignment",
+            "es": "Árboles guía y alineación múltiple"
+          },
+          "definition": {
+            "en": "Building an alignment of many sequences by joining the most similar ones first, in the order given by a quick distance tree, and aligning groups to groups. Refinement then removes one sequence at a time and realigns it to the rest.",
+            "es": "Construir la alineación de muchas secuencias uniendo primero las más parecidas, en el orden que da un árbol rápido de distancias, y alineando grupos con grupos. El refinamiento luego quita una secuencia a la vez y la vuelve a alinear con el resto."
+          }
+        },
+        {
+          "term": {
+            "en": "Profile HMMs for Protein Families",
+            "es": "HMM de perfil para familias de proteínas"
+          },
+          "definition": {
+            "en": "A hidden Markov model of a sequence family with one match state per conserved column, plus insert states for extra letters and delete states for missing ones. It scores a sequence in bits against a random background.",
+            "es": "Un modelo oculto de Markov de una familia de secuencias con un estado de coincidencia por columna conservada, más estados de inserción para letras adicionales y de borrado para letras ausentes. Puntúa una secuencia en bits frente a un fondo aleatorio."
+          }
+        },
+        {
+          "term": {
+            "en": "Motif Discovery: EM and Gibbs Sampling",
+            "es": "Descubrimiento de motivos: EM y muestreo de Gibbs"
+          },
+          "definition": {
+            "en": "Finding a short shared pattern without knowing it or its positions. EM keeps a probability for every possible start and rebuilds the profile from all of them; Gibbs sampling keeps one position per sequence and redraws them one by one at random.",
+            "es": "Encontrar un patrón corto compartido sin conocerlo ni conocer sus posiciones. EM guarda una probabilidad para cada inicio posible y reconstruye el perfil con todas; el muestreo de Gibbs guarda una posición por secuencia y las vuelve a sortear una por una."
+          }
+        },
+        {
+          "term": {
+            "en": "Alignment Score Statistics",
+            "es": "Estadística de los puntajes de alineación"
+          },
+          "definition": {
+            "en": "The theory that says how high the best local score of unrelated sequences usually gets. It follows an extreme value distribution whose parameters lambda and K turn a raw score into a bit score and an E-value.",
+            "es": "La teoría que dice qué tan alto suele llegar el mejor puntaje local entre secuencias no relacionadas. Sigue una distribución de valores extremos cuyos parámetros lambda y K convierten un puntaje bruto en un puntaje en bits y un valor E."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Baum–Welch Algorithm",
+            "es": "Algoritmo de Baum–Welch"
+          },
+          "definition": {
+            "en": "The EM algorithm for hidden Markov models. It runs forward-backward with the current parameters, counts how often each transition and emission is expected, and uses those counts as the new parameters. The likelihood never goes down.",
+            "es": "El algoritmo EM para modelos ocultos de Markov. Ejecuta forward-backward con los parámetros actuales, cuenta cuántas veces se espera cada transición y cada emisión, y usa esos conteos como parámetros nuevos. La verosimilitud nunca baja."
+          }
+        },
+        {
+          "term": {
+            "en": "Pseudocount",
+            "es": "Pseudoconteo"
+          },
+          "definition": {
+            "en": "A small count added to every possible letter before frequencies are computed, so that a letter that was not seen in a small sample gets a low probability instead of zero.",
+            "es": "Un conteo pequeño que se suma a cada letra posible antes de calcular frecuencias, para que una letra que no apareció en una muestra pequeña reciba una probabilidad baja en lugar de cero."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT 6.047 Computational Biology: lectures and free textbook",
+            "es": "MIT 6.047 Biología computacional: clases y libro gratuito"
+          },
+          "url": "https://compbio.mit.edu/6.047/"
+        },
+        {
+          "label": {
+            "en": "HMMER: profile HMM software and user's guide",
+            "es": "HMMER: programa de HMM de perfil y guía de usuario"
+          },
+          "url": "https://hmmer.org/"
+        },
+        {
+          "label": {
+            "en": "The MEME Suite: motif discovery tools and documentation",
+            "es": "MEME Suite: herramientas y documentación para descubrir motivos"
+          },
+          "url": "https://meme-suite.org/meme/"
+        },
+        {
+          "label": {
+            "en": "NCBI: The Statistics of Sequence Similarity Scores",
+            "es": "NCBI: la estadística de los puntajes de similitud"
+          },
+          "url": "https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A gene finder reads one base at a time with a single \"coding\" state. It often predicts genes whose length is not a multiple of 3. What is the cleanest fix?",
+            "es": "Un buscador de genes lee una base a la vez con un solo estado «codificante». A menudo predice genes cuya longitud no es múltiplo de 3. ¿Cuál es el arreglo más limpio?"
+          },
+          "options": {
+            "en": [
+              "Let the coding state emit whole codons, or use three states that must be visited in order",
+              "Discard predictions of the wrong length after decoding",
+              "Raise the probability of staying in the coding state",
+              "Train the model on a longer genome"
+            ],
+            "es": [
+              "Hacer que el estado codificante emita codones completos, o usar tres estados que se visiten en orden",
+              "Descartar las predicciones de longitud incorrecta después de decodificar",
+              "Subir la probabilidad de permanecer en el estado codificante",
+              "Entrenar el modelo con un genoma más largo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With codon-sized steps every possible path has a valid length, so the best path does too. Filtering afterwards loses the gene instead of finding its correct ends.",
+            "es": "Con pasos del tamaño de un codón, todo camino posible tiene una longitud válida, y por lo tanto también el mejor. Filtrar después pierde el gen en lugar de encontrar sus extremos correctos."
+          }
+        },
+        {
+          "question": {
+            "en": "In the gene finder, the open reading frame 443-575 has 42 codons but scores -17.1 bits, while the gene 849-897 has only 14 codons and scores +9.2. What does this show?",
+            "es": "En el buscador de genes, el marco abierto 443-575 tiene 42 codones pero puntúa -17.1 bits, mientras que el gen 849-897 tiene solo 14 codones y puntúa +9.2. ¿Qué muestra esto?"
+          },
+          "options": {
+            "en": [
+              "The model prefers sequences without a start codon",
+              "Long open reading frames are never genes",
+              "Codon usage separates genes from chance ORFs better than length does",
+              "The score is proportional to the number of codons"
+            ],
+            "es": [
+              "El modelo prefiere secuencias sin codón de inicio",
+              "Los marcos abiertos largos nunca son genes",
+              "El uso de codones separa los genes de los ORF casuales mejor que la longitud",
+              "El puntaje es proporcional al número de codones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A long ORF can appear by chance, but its codons look like random DNA. The gene uses the codons that this organism prefers, so even 14 of them add evidence.",
+            "es": "Un ORF largo puede aparecer por azar, pero sus codones se parecen a ADN aleatorio. El gen usa los codones que prefiere este organismo, así que hasta 14 de ellos suman evidencia."
+          }
+        },
+        {
+          "question": {
+            "en": "Baum-Welch raised the log-likelihood from -5507 to -5365 in ten iterations and then stopped improving. What can you conclude?",
+            "es": "Baum-Welch subió la log-verosimilitud de -5507 a -5365 en diez iteraciones y luego dejó de mejorar. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "The training data contained labels",
+              "The learned parameters are the true ones",
+              "The model has overfitted and must be discarded",
+              "It reached a local optimum; another starting point might reach a better one"
+            ],
+            "es": [
+              "Los datos de entrenamiento tenían etiquetas",
+              "Los parámetros aprendidos son los verdaderos",
+              "El modelo está sobreajustado y hay que descartarlo",
+              "Llegó a un óptimo local; otro punto de partida podría llegar a uno mejor"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each iteration can only climb. When it stops, you are at the top of the hill you started on, which may not be the highest one, so try several starts.",
+            "es": "Cada iteración solo puede subir. Cuando se detiene, estás en la cima de la colina donde empezaste, que puede no ser la más alta, así que prueba varios inicios."
+          }
+        },
+        {
+          "question": {
+            "en": "During progressive alignment, two close sequences are joined with a gap in the wrong column. What happens to that gap when more sequences are added?",
+            "es": "Durante una alineación progresiva, dos secuencias cercanas se unen con un hueco en la columna equivocada. ¿Qué pasa con ese hueco cuando se agregan más secuencias?"
+          },
+          "options": {
+            "en": [
+              "It is removed as soon as a third sequence disagrees",
+              "It stays, because later steps align whole columns and never reopen earlier decisions",
+              "It moves to the end of the alignment",
+              "It is replaced by the most common letter"
+            ],
+            "es": [
+              "Se elimina en cuanto una tercera secuencia no concuerda",
+              "Permanece, porque los pasos posteriores alinean columnas completas y nunca revisan decisiones anteriores",
+              "Se mueve al final de la alineación",
+              "Se reemplaza por la letra más común"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is the rule \"once a gap, always a gap\". It is why the most similar pairs go first and why refinement realigns sequences at the end.",
+            "es": "Es la regla «una vez hueco, siempre hueco». Por eso los pares más parecidos van primero y por eso el refinamiento vuelve a alinear secuencias al final."
+          }
+        },
+        {
+          "question": {
+            "en": "A family alignment of 6 proteins has a column where all six rows are C. With pseudocount weight 3 and a background of 1/20, what probability does the match state give to C?",
+            "es": "Una alineación de 6 proteínas tiene una columna donde las seis filas son C. Con pseudoconteos de peso 3 y un fondo de 1/20, ¿qué probabilidad da a C el estado de coincidencia?"
+          },
+          "options": {
+            "en": [
+              "(6 + 3) / 20 = 0.45",
+              "6 / 6 = 1",
+              "(6 + 0.15) / 9, about 0.68",
+              "1 / 20 = 0.05"
+            ],
+            "es": [
+              "(6 + 3) / 20 = 0.45",
+              "6 / 6 = 1",
+              "(6 + 0.15) / 9, cerca de 0.68",
+              "1 / 20 = 0.05"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Add 3 * 1/20 = 0.15 to the count and 3 to the total. Six rows are weak evidence that other letters are impossible, so they keep a small share.",
+            "es": "Suma 3 * 1/20 = 0.15 al conteo y 3 al total. Seis filas son poca evidencia de que las otras letras sean imposibles, así que conservan una parte pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "One family member has 4 extra residues between two conserved columns. How does the best path through the profile HMM handle them?",
+            "es": "Un miembro de la familia tiene 4 residuos de más entre dos columnas conservadas. ¿Cómo los trata el mejor camino por el HMM de perfil?"
+          },
+          "options": {
+            "en": [
+              "It enters an insert state and stays there for 4 letters, paying one opening and three extension costs",
+              "It uses four delete states in a row",
+              "It shifts all later match states by four columns",
+              "It scores those letters with the previous match state"
+            ],
+            "es": [
+              "Entra en un estado de inserción y se queda 4 letras, pagando una apertura y tres extensiones",
+              "Usa cuatro estados de borrado seguidos",
+              "Desplaza cuatro columnas todos los estados de coincidencia posteriores",
+              "Puntúa esas letras con el estado de coincidencia anterior"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Insert states absorb letters that no column describes. Delete states do the opposite: they skip a column without reading a letter.",
+            "es": "Los estados de inserción absorben letras que ninguna columna describe. Los estados de borrado hacen lo contrario: saltan una columna sin leer una letra."
+          }
+        },
+        {
+          "question": {
+            "en": "In EM for motifs, one sequence has two equally good sites. What does the M step do with them?",
+            "es": "En EM para motivos, una secuencia tiene dos sitios igual de buenos. ¿Qué hace con ellos el paso M?"
+          },
+          "options": {
+            "en": [
+              "It counts both with full weight",
+              "It picks the first one",
+              "It ignores the sequence",
+              "Each contributes its letters with weight about 0.5"
+            ],
+            "es": [
+              "Cuenta ambos con peso completo",
+              "Elige el primero",
+              "Ignora la secuencia",
+              "Cada uno aporta sus letras con peso cercano a 0.5"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "EM keeps the uncertainty as weights that add up to 1 in each sequence. Gibbs sampling would pick one of the two at random and could pick the other in the next sweep.",
+            "es": "EM conserva la incertidumbre como pesos que suman 1 en cada secuencia. El muestreo de Gibbs elegiría uno de los dos al azar y podría elegir el otro en la siguiente pasada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the module fit a Gumbel curve and not a normal curve to the best local scores of random sequences?",
+            "es": "¿Por qué el módulo ajusta una curva de Gumbel y no una normal a los mejores puntajes locales de secuencias aleatorias?"
+          },
+          "options": {
+            "en": [
+              "The scores are always integers",
+              "Each value is the maximum of many scores, and maxima have a heavier right tail",
+              "Random sequences have no average score",
+              "The normal curve can only describe proteins"
+            ],
+            "es": [
+              "Los puntajes siempre son enteros",
+              "Cada valor es el máximo de muchos puntajes, y los máximos tienen una cola derecha más pesada",
+              "Las secuencias aleatorias no tienen puntaje promedio",
+              "La curva normal solo puede describir proteínas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the simulation a score of 9 or more appears in 1.9% of the pairs. Gumbel predicts 1.7%, while the normal curve says 0.3%, which would make chance hits look significant.",
+            "es": "En la simulación, un puntaje de 9 o más aparece en el 1.9% de los pares. Gumbel predice 1.7%, mientras que la normal dice 0.3%, lo que haría parecer significativos los aciertos casuales."
+          }
+        },
+        {
+          "question": {
+            "en": "A search returns hundreds of tiny E-values, and every hit is a long run of A in the query. What is the most likely explanation?",
+            "es": "Una búsqueda devuelve cientos de valores E diminutos, y todos los resultados corresponden a una larga serie de A en la consulta. ¿Cuál es la explicación más probable?"
+          },
+          "options": {
+            "en": [
+              "The query is the ancestor of all those sequences",
+              "Low-complexity sequence breaks the background model, so the region should be masked",
+              "The database is too small",
+              "K was computed for proteins"
+            ],
+            "es": [
+              "La consulta es el ancestro de todas esas secuencias",
+              "La secuencia de baja complejidad rompe el modelo de fondo, así que conviene enmascarar la región",
+              "La base de datos es demasiado pequeña",
+              "K se calculó para proteínas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The formula assumes the background composition. For A-rich pairs the true lambda was 0.26 instead of 1.27, and 59 of 60 unrelated pairs passed a 1% threshold.",
+            "es": "La fórmula supone la composición de fondo. Para pares ricos en A, el lambda verdadero era 0.26 en lugar de 1.27, y 59 de 60 pares no relacionados superaron un umbral del 1%."
+          }
+        }
+      ]
+    },
+    "bio-reads-variants": {
+      "minutes": 130,
+      "prerequisites": [
+        "bio-genomes",
+        "bio-sequence-models"
+      ],
+      "whyItMatters": {
+        "en": "Most genome projects do not assemble a genome from scratch. They sequence a new individual, compare the reads with a reference of the same species and write down the differences. A plant breeder does it to follow a useful trait, a conservation team to see how related the last animals of a population are, a yeast lab to find what changed in a strain. The output is a short table of variants, and it looks so clean that it is easy to forget how many decisions hide behind each line. This module follows the data the whole way. A sequencer gives you letters with a quality for each one, and the ends of the reads are worse than the starts. Reads must be placed in a genome that contains repeats, even when they carry differences, and the mapper has to admit when it is guessing. Copies of the same molecule pretend to be independent evidence. A site with five reads and a site with fifty deserve different confidence. And two variants in the same gene mean different things if they sit on the same copy of the chromosome or on different copies. You will build each step from earlier ideas of this course, the FM-index, dynamic programming and likelihoods, and the main program lets you switch steps off one at a time and count the false and missed variants that appear. That habit, measuring a pipeline against a known truth, is how professional pipelines are validated too.",
+        "es": "La mayoría de los proyectos genómicos no ensambla un genoma desde cero. Secuencian a un individuo nuevo, comparan las lecturas con una referencia de la misma especie y anotan las diferencias. Quien mejora plantas lo hace para seguir un rasgo útil, un equipo de conservación para ver qué tan emparentados están los últimos animales de una población, un laboratorio de levaduras para encontrar qué cambió en una cepa. El resultado es una tabla corta de variantes, y se ve tan limpia que es fácil olvidar cuántas decisiones hay detrás de cada línea. Este módulo sigue los datos todo el camino. Un secuenciador te da letras con una calidad para cada una, y los finales de las lecturas son peores que los inicios. Las lecturas deben ubicarse en un genoma que contiene repeticiones, incluso cuando llevan diferencias, y el mapeador tiene que admitir cuándo está adivinando. Las copias de una misma molécula fingen ser evidencia independiente. Un sitio con cinco lecturas y uno con cincuenta merecen distinta confianza. Y dos variantes en el mismo gen significan cosas distintas si están en la misma copia del cromosoma o en copias diferentes. Construirás cada paso con ideas anteriores del curso, el índice FM, la programación dinámica y las verosimilitudes, y el programa principal te deja apagar los pasos uno por uno y contar las variantes falsas y perdidas que aparecen. Ese hábito, medir un proceso contra una verdad conocida, es también la forma en que se validan los procesos profesionales."
+      },
+      "objectives": {
+        "en": [
+          "Parse FASTQ records, turn quality characters into error probabilities, and clean reads by cutting adapters, trimming tails and limiting the expected errors.",
+          "Map reads that contain mismatches and gaps with FM-index backtracking and with seed and extend, write a CIGAR string and compute a mapping quality.",
+          "Build a pileup, describe depth and its variance, mark duplicates and estimate the size of a library.",
+          "Call diploid genotypes from base qualities and a prior, report GQ, PL and a strand test, and normalise an indel for a VCF-style record.",
+          "Join heterozygous sites into phase blocks and choose haplotypes by minimum error correction."
+        ],
+        "es": [
+          "Leer registros FASTQ, convertir caracteres de calidad en probabilidades de error y limpiar lecturas cortando adaptadores, recortando finales y limitando los errores esperados.",
+          "Mapear lecturas con discrepancias y huecos mediante retroceso en el índice FM y mediante semilla y extensión, escribir una cadena CIGAR y calcular una calidad de mapeo.",
+          "Construir un apilamiento, describir la profundidad y su varianza, marcar duplicados y estimar el tamaño de una biblioteca.",
+          "Determinar genotipos diploides a partir de calidades de base y una probabilidad a priori, informar GQ, PL y una prueba de hebra, y normalizar un indel para un registro al estilo VCF.",
+          "Unir sitios heterocigotos en bloques de fase y elegir haplotipos por corrección mínima de errores."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Phred qualities, the BWT and FM-index search from Genome Assembly and Fast Search",
+          "Alignment with dynamic programming",
+          "Likelihoods, priors and the binomial distribution"
+        ],
+        "es": [
+          "Calidades Phred, la BWT y la búsqueda con índice FM del módulo Ensamblaje de genomas y búsqueda rápida",
+          "Alineación con programación dinámica",
+          "Verosimilitudes, probabilidades a priori y la distribución binomial"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Add error probabilities, not quality scores. Ten bases at Q4 spoil a read whose mean quality still looks good.",
+          "A mapper has two outputs, a position and a mapping quality. In a perfect repeat the alignment can be flawless and the position still a guess.",
+          "Duplicates copy one molecule's errors. Mark them before counting, or a single early mistake looks like several independent reads.",
+          "A genotype call combines the likelihood of every read with a prior. Depth, base quality and strand balance decide how much to trust it.",
+          "Reads that span two heterozygous sites link them. Longer reads give longer phase blocks, even when there are fewer of them."
+        ],
+        "es": [
+          "Suma probabilidades de error, no puntajes de calidad. Diez bases con Q4 arruinan una lectura cuya calidad media todavía parece buena.",
+          "Un mapeador tiene dos salidas: una posición y una calidad de mapeo. En una repetición perfecta la alineación puede ser impecable y la posición seguir siendo una suposición.",
+          "Los duplicados copian los errores de una molécula. Márcalos antes de contar, o un solo error temprano parecerá varias lecturas independientes.",
+          "La determinación de un genotipo combina la verosimilitud de cada lectura con una probabilidad a priori. La profundidad, la calidad de base y el equilibrio entre hebras deciden cuánto confiar en ella.",
+          "Las lecturas que abarcan dos sitios heterocigotos los enlazan. Lecturas más largas dan bloques de fase más largos, aunque haya menos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Decoding qualities with the wrong offset. Current FASTQ files use Phred+33, but very old ones used +64, and reading them as +33 makes every base look excellent.",
+          "Dropping the mapping quality. Reads from two copies of a repeat pile up on one of them and create variants that exist nowhere.",
+          "Calling a variant from the share of reads alone, for example \"over 30%\". With five reads that rule is noise, and with a one-strand artefact it is wrong at any depth.",
+          "Comparing two VCF files by position without normalising the indels first: the same deletion in a repeat can be written at several positions."
+        ],
+        "es": [
+          "Decodificar las calidades con el desplazamiento equivocado. Los archivos FASTQ actuales usan Phred+33, pero los muy antiguos usaban +64, y leerlos como +33 hace que toda base parezca excelente.",
+          "Ignorar la calidad de mapeo. Las lecturas de dos copias de una repetición se apilan en una de ellas y crean variantes que no existen en ninguna parte.",
+          "Determinar una variante solo por la proporción de lecturas, por ejemplo «más del 30%». Con cinco lecturas esa regla es ruido, y con un artefacto de una sola hebra falla a cualquier profundidad.",
+          "Comparar dos archivos VCF por posición sin normalizar antes los indels: la misma deleción en una repetición se puede escribir en varias posiciones."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run the FASTQ example with `limit` set to 10, 20 and 30 in `trim_tail`. Record bases kept and real errors left, and choose a value for a project that needs long reads.",
+          "Core: in the main program, raise the coverage from 24 to 60 with trimming switched off. Do the missed variants come back? Compare the cost with simply trimming.",
+          "Core: give the mapper paired reads. When one read of a pair maps uniquely, use it to choose between the two copies of the repeat for its partner.",
+          "Core: replace the fixed 1% per base in the mapping quality with the read's own base qualities, and check how the MAPQ of a low-quality read in a unique region changes.",
+          "Stretch: extend the caller to small deletions. Align reads with gaps, count the deleted bases per column and write the result as a left-aligned VCF line."
+        ],
+        "es": [
+          "Calentamiento: ejecuta el ejemplo de FASTQ con `limit` en 10, 20 y 30 en `trim_tail`. Anota las bases conservadas y los errores reales que quedan, y elige un valor para un proyecto que necesita lecturas largas.",
+          "Núcleo: en el programa principal, sube la cobertura de 24 a 60 con el recorte apagado. ¿Vuelven las variantes perdidas? Compara el costo con el de simplemente recortar.",
+          "Núcleo: dale al mapeador lecturas pareadas. Cuando una lectura del par mapea de forma única, úsala para elegir entre las dos copias de la repetición para su compañera.",
+          "Núcleo: reemplaza el 1% fijo por base de la calidad de mapeo por las calidades de la propia lectura, y comprueba cómo cambia el MAPQ de una lectura de baja calidad en una región única.",
+          "Desafío: extiende el programa a deleciones pequeñas. Alinea lecturas con huecos, cuenta las bases borradas por columna y escribe el resultado como una línea VCF alineada a la izquierda."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two 50-base reads: one has Q22 everywhere, the other has forty bases at Q38 and ten at Q4. Which one do you trust more, and what number shows it?",
+          "A read aligns with no mismatches and its MAPQ is 3. How can both be true, and what should the caller do with it?",
+          "Seven of 25 reads show the same unexpected base and all seven share the same start, end and strand. How many independent observations do you have?",
+          "Two variants in one gene are both called 0/1. Why is that not enough to know whether a working copy of the gene remains?"
+        ],
+        "es": [
+          "Dos lecturas de 50 bases: una tiene Q22 en todas partes, la otra tiene cuarenta bases con Q38 y diez con Q4. ¿En cuál confías más y qué número lo muestra?",
+          "Una lectura se alinea sin discrepancias y su MAPQ es 3. ¿Cómo pueden ser ciertas ambas cosas y qué debería hacer con ella el programa de variantes?",
+          "Siete de 25 lecturas muestran la misma base inesperada y las siete comparten inicio, final y hebra. ¿Cuántas observaciones independientes tienes?",
+          "Dos variantes de un gen se informan como 0/1. ¿Por qué no basta para saber si queda una copia funcional del gen?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "FASTQ Qualities and Trimming",
+            "es": "Calidades FASTQ y recorte"
+          },
+          "definition": {
+            "en": "FASTQ stores each read in four lines: name, bases, a plus sign and one quality character per base. Trimming removes adapter sequence and unreliable tails, guided by the error probabilities that the qualities encode.",
+            "es": "FASTQ guarda cada lectura en cuatro líneas: nombre, bases, un signo más y un carácter de calidad por base. El recorte quita la secuencia del adaptador y los finales poco fiables, guiado por las probabilidades de error que codifican las calidades."
+          }
+        },
+        {
+          "term": {
+            "en": "Inexact Mapping and Mapping Quality",
+            "es": "Mapeo inexacto y calidad de mapeo"
+          },
+          "definition": {
+            "en": "Finding where a read belongs in a reference even though it contains errors or variants. The mapping quality is a Phred-scaled probability that the reported position is wrong, so it falls to about 3 when two places fit equally well.",
+            "es": "Encontrar a qué lugar de una referencia pertenece una lectura aunque tenga errores o variantes. La calidad de mapeo es la probabilidad, en escala Phred, de que la posición informada sea incorrecta, así que baja a cerca de 3 cuando dos lugares encajan igual de bien."
+          }
+        },
+        {
+          "term": {
+            "en": "Pileups, Depth and Duplicates",
+            "es": "Apilamientos, profundidad y duplicados"
+          },
+          "definition": {
+            "en": "A pileup lists the bases that all mapped reads place on one reference position; their number is the depth. Duplicates are extra reads from copies of the same original molecule and must not be counted as new evidence.",
+            "es": "Un apilamiento lista las bases que todas las lecturas mapeadas ponen sobre una posición de la referencia; su número es la profundidad. Los duplicados son lecturas adicionales de copias de la misma molécula original y no deben contarse como evidencia nueva."
+          }
+        },
+        {
+          "term": {
+            "en": "Genotype Calling and VCF Records",
+            "es": "Determinación de genotipos y registros VCF"
+          },
+          "definition": {
+            "en": "Choosing between zero, one or two copies of an alternative allele from the likelihood of the reads and a prior. The result is written as a line of the variant call format with position, alleles, quality, filters and per-sample fields.",
+            "es": "Elegir entre cero, una o dos copias de un alelo alternativo a partir de la verosimilitud de las lecturas y una probabilidad a priori. El resultado se escribe como una línea del formato de variantes VCF con posición, alelos, calidad, filtros y campos por muestra."
+          }
+        },
+        {
+          "term": {
+            "en": "Haplotype Phasing",
+            "es": "Fase de haplotipos"
+          },
+          "definition": {
+            "en": "Working out which alleles sit together on the same copy of a chromosome. Reads that cover several heterozygous sites link them, and sites joined by such links form a phase block.",
+            "es": "Averiguar qué alelos están juntos en la misma copia de un cromosoma. Las lecturas que cubren varios sitios heterocigotos los enlazan, y los sitios unidos por esos enlaces forman un bloque de fase."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "CIGAR String",
+            "es": "Cadena CIGAR"
+          },
+          "definition": {
+            "en": "A compact description of how a read aligns to the reference: numbers followed by operations, such as 24M3D24M for 24 aligned bases, 3 reference bases missing from the read and 24 more aligned bases.",
+            "es": "Una descripción compacta de cómo se alinea una lectura con la referencia: números seguidos de operaciones, como 24M3D24M para 24 bases alineadas, 3 bases de la referencia ausentes en la lectura y 24 bases alineadas más."
+          }
+        },
+        {
+          "term": {
+            "en": "Strand Bias",
+            "es": "Sesgo de hebra"
+          },
+          "definition": {
+            "en": "A pattern in which the reads that support a variant come almost only from one strand while the other reads come from both. It usually points to a sequencing or mapping artefact.",
+            "es": "Un patrón en el que las lecturas que apoyan una variante vienen casi solo de una hebra mientras que las demás vienen de ambas. Suele indicar un artefacto de secuenciación o de mapeo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SAM and VCF format specifications (hts-specs)",
+            "es": "Especificaciones de los formatos SAM y VCF (hts-specs)"
+          },
+          "url": "https://samtools.github.io/hts-specs/"
+        },
+        {
+          "label": {
+            "en": "Ben Langmead's teaching materials on read alignment",
+            "es": "Materiales de Ben Langmead sobre alineación de lecturas"
+          },
+          "url": "https://www.langmead-lab.org/teaching.html"
+        },
+        {
+          "label": {
+            "en": "BCFtools how-to: variant calling step by step",
+            "es": "Guía de BCFtools: búsqueda de variantes paso a paso"
+          },
+          "url": "https://samtools.github.io/bcftools/howtos/variant-calling.html"
+        },
+        {
+          "label": {
+            "en": "NCBI: Sequence Read Archive file format guide",
+            "es": "NCBI: guía de formatos del Sequence Read Archive"
+          },
+          "url": "https://www.ncbi.nlm.nih.gov/sra/docs/submitformats/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a Phred+33 FASTQ file a base has the quality character '5' (ASCII 53). What is its error probability?",
+            "es": "En un archivo FASTQ con Phred+33, una base tiene el carácter de calidad «5» (ASCII 53). ¿Cuál es su probabilidad de error?"
+          },
+          "options": {
+            "en": [
+              "0.01",
+              "0.05",
+              "0.000005",
+              "0.5"
+            ],
+            "es": [
+              "0.01",
+              "0.05",
+              "0.000005",
+              "0.5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "53 - 33 = 20, and Q20 means 10^(-20/10) = 0.01. The character is not the digit five.",
+            "es": "53 - 33 = 20, y Q20 significa 10^(-20/10) = 0.01. El carácter no es el número cinco."
+          }
+        },
+        {
+          "question": {
+            "en": "A 45-base insert is sequenced with 60-base reads. What do the last 15 bases contain?",
+            "es": "Un inserto de 45 bases se secuencia con lecturas de 60 bases. ¿Qué contienen las últimas 15 bases?"
+          },
+          "options": {
+            "en": [
+              "The reverse complement of the first 15 bases",
+              "The next 15 bases of the genome",
+              "Random letters with quality 0",
+              "Mostly the adapter, which must be cut before mapping"
+            ],
+            "es": [
+              "El complemento inverso de las primeras 15 bases",
+              "Las siguientes 15 bases del genoma",
+              "Letras al azar con calidad 0",
+              "Sobre todo el adaptador, que hay que cortar antes de mapear"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The machine keeps reading past the end of the insert into the adapter. Its bases can have good quality, so quality trimming alone does not remove them.",
+            "es": "La máquina sigue leyendo más allá del final del inserto y entra en el adaptador. Sus bases pueden tener buena calidad, así que recortar por calidad no basta para quitarlas."
+          }
+        },
+        {
+          "question": {
+            "en": "A 48-base read has 2 mismatches. You cut it into 3 non-overlapping seeds of 16 bases. What does the pigeonhole principle guarantee?",
+            "es": "Una lectura de 48 bases tiene 2 discrepancias. La cortas en 3 semillas de 16 bases sin traslape. ¿Qué garantiza el principio del palomar?"
+          },
+          "options": {
+            "en": [
+              "All three seeds match exactly",
+              "At least one seed matches the true place exactly",
+              "The read has a unique position",
+              "The two mismatches are in the same seed"
+            ],
+            "es": [
+              "Las tres semillas coinciden exactamente",
+              "Al menos una semilla coincide exactamente con el lugar verdadero",
+              "La lectura tiene una posición única",
+              "Las dos discrepancias están en la misma semilla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Two mismatches can spoil at most two seeds, so one stays intact and the index can find it. The candidate still has to be verified with the whole read.",
+            "es": "Dos discrepancias pueden arruinar como máximo dos semillas, así que una queda intacta y el índice puede encontrarla. Aún hay que verificar el candidato con la lectura completa."
+          }
+        },
+        {
+          "question": {
+            "en": "A read fits two places in the genome with exactly the same score. What MAPQ should the mapper report?",
+            "es": "Una lectura encaja en dos lugares del genoma con exactamente el mismo puntaje. ¿Qué MAPQ debería informar el mapeador?"
+          },
+          "options": {
+            "en": [
+              "60, because the alignment is perfect",
+              "About 3, because the chosen place is wrong half of the time",
+              "50, because the chance is 50%",
+              "It should report both places with MAPQ 60"
+            ],
+            "es": [
+              "60, porque la alineación es perfecta",
+              "Cerca de 3, porque el lugar elegido es incorrecto la mitad de las veces",
+              "50, porque la probabilidad es 50%",
+              "Debería informar ambos lugares con MAPQ 60"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "-10 log10(0.5) is 3. Some programs report 0 for ties as a convention, but in every case the value says how sure the place is, not how well the letters match.",
+            "es": "-10 log10(0.5) es 3. Algunos programas informan 0 en los empates por convención, pero en todos los casos el valor dice qué tan seguro es el lugar, no qué tan bien coinciden las letras."
+          }
+        },
+        {
+          "question": {
+            "en": "In the main program, ignoring mapping quality adds one false variant and does not recover the real one at 2100. Where does the false one come from?",
+            "es": "En el programa principal, ignorar la calidad de mapeo agrega una variante falsa y no recupera la verdadera en 2100. ¿De dónde sale la falsa?"
+          },
+          "options": {
+            "en": [
+              "The adapter was mapped as genome",
+              "Duplicates of one read were counted twice",
+              "Reads from the changed copy of the repeat are placed on the other copy",
+              "The prior for variants was too low"
+            ],
+            "es": [
+              "El adaptador se mapeó como genoma",
+              "Los duplicados de una lectura se contaron dos veces",
+              "Lecturas de la copia cambiada de la repetición se ubican en la otra copia",
+              "La probabilidad a priori de variantes era demasiado baja"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Both copies fit equally well, so the program always picks the first. The change at 2100 then shows up at the matching position of the copy at 700-900.",
+            "es": "Ambas copias encajan igual de bien, así que el programa siempre elige la primera. El cambio en 2100 aparece entonces en la posición equivalente de la copia en 700-900."
+          }
+        },
+        {
+          "question": {
+            "en": "After removing duplicates, 573 reads become 251. The library is estimated at 292 molecules. What will sequencing the same library ten times deeper do?",
+            "es": "Tras quitar duplicados, 573 lecturas quedan en 251. Se estima que la biblioteca tiene 292 moléculas. ¿Qué logrará secuenciar la misma biblioteca diez veces más?"
+          },
+          "options": {
+            "en": [
+              "Almost only more duplicates, because most molecules were already seen",
+              "Ten times more unique reads",
+              "About 2,920 unique molecules",
+              "Fewer duplicates"
+            ],
+            "es": [
+              "Casi solo más duplicados, porque la mayoría de las moléculas ya se vio",
+              "Diez veces más lecturas únicas",
+              "Unas 2,920 moléculas únicas",
+              "Menos duplicados"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Depth cannot create molecules. At most about 41 new ones remain, so a new library is worth more than a deeper run.",
+            "es": "La profundidad no puede crear moléculas. Quedan como máximo unas 41 nuevas, así que vale más una biblioteca nueva que una corrida más profunda."
+          }
+        },
+        {
+          "question": {
+            "en": "A site has 5 reads: 2 reference and 3 alternative. The caller says 0/1 with a genotype quality of 39. What makes the call more certain?",
+            "es": "Un sitio tiene 5 lecturas: 2 de referencia y 3 alternativas. El programa dice 0/1 con una calidad de genotipo de 39. ¿Qué haría más segura la decisión?"
+          },
+          "options": {
+            "en": [
+              "Removing the reference reads",
+              "Counting duplicates as extra reads",
+              "Lowering the prior for variants",
+              "More independent reads with good base quality"
+            ],
+            "es": [
+              "Quitar las lecturas de referencia",
+              "Contar los duplicados como lecturas adicionales",
+              "Bajar la probabilidad a priori de variantes",
+              "Más lecturas independientes con buena calidad de base"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each independent read multiplies the likelihoods and separates the genotypes further. In the simulation, 27% of true heterozygous sites are called at 4x and 98% at 15x.",
+            "es": "Cada lectura independiente multiplica las verosimilitudes y separa más los genotipos. En la simulación se detecta el 27% de los heterocigotos verdaderos a 4x y el 98% a 15x."
+          }
+        },
+        {
+          "question": {
+            "en": "In GGCACACACATT, one lab reports a deletion of CA at position 2 and another at position 5. How do you find out whether they are the same variant?",
+            "es": "En GGCACACACATT, un laboratorio informa una deleción de CA en la posición 2 y otro en la posición 5. ¿Cómo averiguas si es la misma variante?"
+          },
+          "options": {
+            "en": [
+              "Left-align and trim both records, then compare them",
+              "Compare the quality values",
+              "They cannot be the same because the positions differ",
+              "Keep the one with more reads"
+            ],
+            "es": [
+              "Alinear a la izquierda y recortar ambos registros, y luego compararlos",
+              "Comparar los valores de calidad",
+              "No pueden ser la misma porque las posiciones difieren",
+              "Conservar la que tenga más lecturas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both leave GGCACACATT, and both normalise to position 1, GCA>G. In a repeat the deleted unit has no unique position, so a convention is needed.",
+            "es": "Ambas dejan GGCACACATT y ambas se normalizan a la posición 1, GCA>G. En una repetición la unidad borrada no tiene una posición única, así que hace falta una convención."
+          }
+        },
+        {
+          "question": {
+            "en": "Two heterozygous sites are 1,600 bases apart and your reads are 400 bases long. What can you say about their phase from these reads?",
+            "es": "Dos sitios heterocigotos están a 1,600 bases y tus lecturas miden 400 bases. ¿Qué puedes decir de su fase con estas lecturas?"
+          },
+          "options": {
+            "en": [
+              "They are on opposite copies",
+              "They are on the same copy",
+              "Nothing directly: no read covers both, so they belong to different blocks unless sites between them connect them",
+              "More coverage with the same reads will solve it"
+            ],
+            "es": [
+              "Están en copias opuestas",
+              "Están en la misma copia",
+              "Nada directamente: ninguna lectura cubre ambos, así que pertenecen a bloques distintos salvo que otros sitios intermedios los conecten",
+              "Más cobertura con las mismas lecturas lo resolverá"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A link needs one molecule that covers both sites. Longer reads, read pairs or statistical phasing with a population panel can provide it; more short reads cannot.",
+            "es": "Un enlace necesita una molécula que cubra ambos sitios. Lecturas más largas, lecturas pareadas o una fase estadística con un panel poblacional pueden darlo; más lecturas cortas no."
+          }
+        }
+      ]
+    },
+    "bio-expression-populations": {
+      "minutes": 130,
+      "prerequisites": [
+        "bio-reads-variants",
+        "st-testing"
+      ],
+      "whyItMatters": {
+        "en": "Reads can answer two very different questions. Sequence the RNA of a tissue and the number of reads per gene tells you which genes are switched on. Sequence the DNA of many individuals and the allele frequencies tell you how populations split, shrink and adapt, and which variants travel with a trait. Both kinds of study produce tables with far more columns than samples, and both are famous for mistakes that look like discoveries. A gene can seem to fall by a factor of three because another gene took its share of the reads. Three replicates cannot measure the noise of one gene, so thousands of tests on badly estimated noise produce a list that is one third false. A cluster of cells can be two cells that shared a droplet. And a variant can be strongly associated with height for no better reason than that both are common in the same valley. This module teaches the standard answers: normalisation that assumes most genes do not change, models that borrow information across genes, quality filters, false discovery control, and tests that take the structure of the population into account. You already know p-values, PCA and clustering from other courses; here the focus is what biology does to them. The main program brings the parts together and searches for variants that change the expression of genes in plants from two valleys. It reports 252 hits, or 3, depending on one line of code.",
+        "es": "Las lecturas pueden responder dos preguntas muy distintas. Secuencia el ARN de un tejido y el número de lecturas por gen te dice qué genes están encendidos. Secuencia el ADN de muchos individuos y las frecuencias alélicas te dicen cómo las poblaciones se dividen, se reducen y se adaptan, y qué variantes acompañan a un rasgo. Ambos tipos de estudio producen tablas con muchas más columnas que muestras, y ambos son famosos por errores que parecen descubrimientos. Un gen puede parecer que baja tres veces porque otro gen se llevó su parte de las lecturas. Tres réplicas no alcanzan para medir el ruido de un gen, así que miles de pruebas con un ruido mal estimado producen una lista falsa en un tercio. Un grupo de células puede ser dos células que compartieron una gota. Y una variante puede estar muy asociada con la altura sin mejor razón que ser ambas comunes en el mismo valle. Este módulo enseña las respuestas habituales: normalización que supone que la mayoría de los genes no cambia, modelos que comparten información entre genes, filtros de calidad, control de descubrimientos falsos y pruebas que toman en cuenta la estructura de la población. Ya conoces los valores p, el PCA y el agrupamiento por otros cursos; aquí el foco es lo que la biología les hace. El programa principal reúne las partes y busca variantes que cambian la expresión de genes en plantas de dos valles. Informa 252 resultados, o 3, según una sola línea de código."
+      },
+      "objectives": {
+        "en": [
+          "Compute CPM, TPM and median-of-ratios size factors, and choose the right one for comparing genes or comparing samples.",
+          "Test for differential expression with overdispersed counts, shrink dispersions across genes and control the false discovery rate.",
+          "Run a single-cell pipeline from droplets to named clusters, and recognise empty droplets, dying cells and doublets.",
+          "Simulate genetic drift, predict the loss of heterozygosity, compute an effective population size and estimate FST.",
+          "Detect confounding by population structure in an association scan, correct it, and interpret a hit as a linked block and not as a cause."
+        ],
+        "es": [
+          "Calcular CPM, TPM y factores de tamaño por mediana de cocientes, y elegir el adecuado para comparar genes o comparar muestras.",
+          "Probar expresión diferencial con conteos sobredispersos, contraer las dispersiones entre genes y controlar la tasa de descubrimientos falsos.",
+          "Ejecutar un proceso de célula única desde las gotas hasta grupos con nombre, y reconocer gotas vacías, células moribundas y dobletes.",
+          "Simular la deriva genética, predecir la pérdida de heterocigosidad, calcular un tamaño efectivo de población y estimar FST.",
+          "Detectar la confusión por estructura poblacional en un estudio de asociación, corregirla e interpretar un resultado como un bloque ligado y no como una causa."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Hypothesis tests, p-values and multiple testing from Statistics",
+          "Variants, genotypes and Hardy-Weinberg proportions from earlier modules",
+          "The idea of PCA and k-means from Machine Learning (helpful, reviewed briefly)"
+        ],
+        "es": [
+          "Pruebas de hipótesis, valores p y pruebas múltiples del curso de Estadística",
+          "Variantes, genotipos y proporciones de Hardy-Weinberg de módulos anteriores",
+          "La idea de PCA y k-medias de Aprendizaje automático (útil, con un repaso breve)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Read counts are shares of a fixed total. When one gene takes most of the reads, all the others seem to fall, and only a method that looks at the typical gene can undo it.",
+          "With few replicates, the noise of each gene must be estimated with help from the others. The choice of variance model changes the list more than the choice of threshold.",
+          "Most single-cell work happens before clustering: remove droplets that are not one healthy cell, normalise, and reduce the noise.",
+          "Drift is stronger in small populations, and one bad generation can dominate the effective size. FST measures how far populations have drifted apart.",
+          "In an association scan, inflation across all sites is a warning of confounding. After correction, a hit marks a block of linked sites, not the causal one."
+        ],
+        "es": [
+          "Los conteos de lecturas son partes de un total fijo. Cuando un gen se lleva la mayoría, todos los demás parecen bajar, y solo un método que mira al gen típico puede deshacerlo.",
+          "Con pocas réplicas, el ruido de cada gen se debe estimar con ayuda de los demás. La elección del modelo de varianza cambia la lista más que la elección del umbral.",
+          "La mayor parte del trabajo de célula única ocurre antes de agrupar: quitar las gotas que no son una célula sana, normalizar y reducir el ruido.",
+          "La deriva es más fuerte en poblaciones pequeñas, y una sola mala generación puede dominar el tamaño efectivo. FST mide cuánto se han separado las poblaciones por deriva.",
+          "En un estudio de asociación, la inflación en todos los sitios advierte de confusión. Tras corregirla, un resultado marca un bloque de sitios ligados, no el sitio causal."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing TPM values between samples as if they were absolute amounts. TPM always adds up to a million, so a real rise in one gene forces an apparent fall in the rest.",
+          "Counting cells or technical repeats as biological replicates. A thousand cells from one plant say a lot about that plant and little about the species.",
+          "Choosing clusters and then testing their marker genes on the same cells, and reading the tiny p-values as proof that the clusters are real types.",
+          "Reading an association in one population as a cause, or carrying it to another population where the linkage between sites is different."
+        ],
+        "es": [
+          "Comparar valores de TPM entre muestras como si fueran cantidades absolutas. El TPM siempre suma un millón, así que una subida real de un gen obliga a una bajada aparente del resto.",
+          "Contar células o repeticiones técnicas como réplicas biológicas. Mil células de una planta dicen mucho sobre esa planta y poco sobre la especie.",
+          "Elegir grupos y luego probar sus genes marcadores con las mismas células, y leer los valores p diminutos como prueba de que los grupos son tipos reales.",
+          "Leer una asociación en una población como causa, o trasladarla a otra población donde el ligamiento entre sitios es distinto."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the normalisation example, switch on more genes in sample B until more than half of them change. At what point do the size factors fail, and why?",
+          "Core: repeat the differential expression example with 3, 6 and 12 replicates. Record the true and false discoveries of the raw and the shrunk model, and decide when shrinkage stops mattering.",
+          "Core: add a doublet detector to the single-cell pipeline. Build artificial doublets by adding pairs of cells, and flag real cells whose nearest neighbours in PC space are mostly artificial.",
+          "Core: let the two valleys exchange a few migrants per generation in the drift example and measure FST. Compare it with the classical result 1 / (1 + 4Nm).",
+          "Stretch: extend the association example to three populations. Check how many principal components you need before the inflation factor returns to about 1."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de normalización, enciende más genes en la muestra B hasta que cambie más de la mitad. ¿En qué momento fallan los factores de tamaño y por qué?",
+          "Núcleo: repite el ejemplo de expresión diferencial con 3, 6 y 12 réplicas. Anota los descubrimientos verdaderos y falsos del modelo bruto y del contraído, y decide cuándo deja de importar la contracción.",
+          "Núcleo: agrega un detector de dobletes al proceso de célula única. Construye dobletes artificiales sumando pares de células y marca las células reales cuyos vecinos más cercanos en el espacio de componentes son sobre todo artificiales.",
+          "Núcleo: deja que los dos valles intercambien unos pocos migrantes por generación en el ejemplo de deriva y mide FST. Compáralo con el resultado clásico 1 / (1 + 4Nm).",
+          "Desafío: extiende el ejemplo de asociación a tres poblaciones. Comprueba cuántas componentes principales necesitas para que el factor de inflación vuelva a cerca de 1."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Gene P is 3 times longer than gene Q and has 3 times as many reads in the same sample. Which one has more RNA copies? Which measure shows it?",
+          "Why does the raw dispersion of a gene, estimated from three replicates per group, produce so many false discoveries even with FDR control?",
+          "A population had 1000 individuals for nine generations and 10 for one. Why is its effective size close to 90 and not to 900?",
+          "A scan has an inflation factor of 7.5. What does it suggest, and why is a stricter p-value threshold not the solution?"
+        ],
+        "es": [
+          "El gen P es 3 veces más largo que el gen Q y tiene 3 veces más lecturas en la misma muestra. ¿Cuál tiene más copias de ARN? ¿Qué medida lo muestra?",
+          "¿Por qué la dispersión bruta de un gen, estimada con tres réplicas por grupo, produce tantos descubrimientos falsos incluso con control de FDR?",
+          "Una población tuvo 1000 individuos durante nueve generaciones y 10 durante una. ¿Por qué su tamaño efectivo está cerca de 90 y no de 900?",
+          "Un estudio tiene un factor de inflación de 7.5. ¿Qué sugiere y por qué un umbral de valor p más estricto no es la solución?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Counts and Normalisation",
+            "es": "Conteos y normalización"
+          },
+          "definition": {
+            "en": "Turning reads per gene into comparable numbers. CPM corrects sequencing depth, TPM also corrects gene length, and size factors based on the median of ratios correct depth and composition when samples are compared.",
+            "es": "Convertir lecturas por gen en números comparables. CPM corrige la profundidad de secuenciación, TPM corrige además la longitud del gen, y los factores de tamaño basados en la mediana de cocientes corrigen la profundidad y la composición al comparar muestras."
+          }
+        },
+        {
+          "term": {
+            "en": "Differential Expression with Few Replicates",
+            "es": "Expresión diferencial con pocas réplicas"
+          },
+          "definition": {
+            "en": "Finding genes whose expression differs between conditions when each condition has only a few samples. The usual model is the negative binomial, with a dispersion for each gene that is pulled towards the trend of all genes.",
+            "es": "Encontrar genes cuya expresión difiere entre condiciones cuando cada condición tiene solo unas pocas muestras. El modelo habitual es la binomial negativa, con una dispersión por gen que se acerca a la tendencia de todos los genes."
+          }
+        },
+        {
+          "term": {
+            "en": "Single-Cell Pipelines",
+            "es": "Procesos de célula única"
+          },
+          "definition": {
+            "en": "The sequence of steps that turns counts per droplet into cell types: quality filters, normalisation, dimension reduction, clustering and marker genes, each with choices that affect the result.",
+            "es": "La secuencia de pasos que convierte conteos por gota en tipos celulares: filtros de calidad, normalización, reducción de dimensiones, agrupamiento y genes marcadores, cada uno con decisiones que afectan el resultado."
+          }
+        },
+        {
+          "term": {
+            "en": "Genetic Drift and F-Statistics",
+            "es": "Deriva genética y estadísticos F"
+          },
+          "definition": {
+            "en": "Drift is the random change of allele frequencies from one generation to the next, stronger in small populations. F-statistics such as FST express how much of the genetic variation lies between populations and how far heterozygosity falls short of random mating.",
+            "es": "La deriva es el cambio aleatorio de las frecuencias alélicas de una generación a otra, más fuerte en poblaciones pequeñas. Los estadísticos F, como FST, expresan cuánta de la variación genética está entre poblaciones y cuánto falta de heterocigosidad respecto al apareamiento aleatorio."
+          }
+        },
+        {
+          "term": {
+            "en": "Association Studies and Population Structure",
+            "es": "Estudios de asociación y estructura poblacional"
+          },
+          "definition": {
+            "en": "Testing many variants for association with a trait. Groups that differ in both allele frequencies and environment create associations without any causal link, unless the analysis accounts for ancestry.",
+            "es": "Probar la asociación de muchas variantes con un rasgo. Los grupos que difieren tanto en frecuencias alélicas como en ambiente crean asociaciones sin ningún vínculo causal, salvo que el análisis tenga en cuenta la ascendencia."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Linkage Disequilibrium",
+            "es": "Desequilibrio de ligamiento"
+          },
+          "definition": {
+            "en": "The tendency of alleles at nearby sites to occur together more often than chance predicts, because they are inherited as a block. It lets one measured site represent its neighbours and hides which of them is causal.",
+            "es": "La tendencia de los alelos de sitios cercanos a aparecer juntos más de lo que predice el azar, porque se heredan en bloque. Permite que un sitio medido represente a sus vecinos y oculta cuál de ellos es causal."
+          }
+        },
+        {
+          "term": {
+            "en": "Effective Population Size",
+            "es": "Tamaño efectivo de población"
+          },
+          "definition": {
+            "en": "The size of an ideal random-mating population that would drift as fast as the real one. With sizes that change over time it is their harmonic mean, so short bottlenecks count heavily.",
+            "es": "El tamaño de una población ideal de apareamiento aleatorio que tendría la misma deriva que la real. Con tamaños que cambian en el tiempo es su media armónica, así que los cuellos de botella cortos pesan mucho."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "DESeq2 vignette: analysing RNA-seq data",
+            "es": "Guía de DESeq2: análisis de datos de RNA-seq"
+          },
+          "url": "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html"
+        },
+        {
+          "label": {
+            "en": "Single-cell best practices (free online book)",
+            "es": "Buenas prácticas de célula única (libro gratuito)"
+          },
+          "url": "https://www.sc-best-practices.org/"
+        },
+        {
+          "label": {
+            "en": "Graham Coop: Population and Quantitative Genetics notes",
+            "es": "Graham Coop: apuntes de genética de poblaciones y cuantitativa"
+          },
+          "url": "https://cooplab.github.io/popgen-notes/"
+        },
+        {
+          "label": {
+            "en": "NHGRI: Genome-Wide Association Studies",
+            "es": "NHGRI: estudios de asociación de genoma completo"
+          },
+          "url": "https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In sample B one gene takes 67% of the reads. A second gene did not change, yet its CPM falls to a third. Which normalisation reports no change for it?",
+            "es": "En la muestra B un gen se lleva el 67% de las lecturas. Un segundo gen no cambió, pero su CPM baja a un tercio. ¿Qué normalización informa que no cambió?"
+          },
+          "options": {
+            "en": [
+              "Size factors from the median of ratios",
+              "TPM",
+              "Dividing by gene length",
+              "CPM computed with more reads"
+            ],
+            "es": [
+              "Factores de tamaño por mediana de cocientes",
+              "TPM",
+              "Dividir entre la longitud del gen",
+              "CPM calculado con más lecturas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "CPM and TPM force every sample to the same total. The median ratio follows the typical gene, so one extreme gene cannot move it.",
+            "es": "CPM y TPM obligan a que toda muestra tenga el mismo total. La mediana de cocientes sigue al gen típico, así que un gen extremo no puede moverla."
+          }
+        },
+        {
+          "question": {
+            "en": "You want to know which of two genes is more abundant within one sample. Gene A: 2,000 reads, 4,000 bases. Gene B: 1,500 reads, 1,000 bases. What do you conclude?",
+            "es": "Quieres saber cuál de dos genes abunda más dentro de una muestra. Gen A: 2,000 lecturas, 4,000 bases. Gen B: 1,500 lecturas, 1,000 bases. ¿Qué concluyes?"
+          },
+          "options": {
+            "en": [
+              "It cannot be known without a second sample",
+              "A has more copies because it has more reads",
+              "They are equal after CPM",
+              "B has about 3 times more copies, because 1.5 reads per base beat 0.5"
+            ],
+            "es": [
+              "No se puede saber sin una segunda muestra",
+              "A tiene más copias porque tiene más lecturas",
+              "Son iguales después de CPM",
+              "B tiene unas 3 veces más copias, porque 1.5 lecturas por base superan a 0.5"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A long gene collects more reads per copy. Dividing by length first is what TPM does.",
+            "es": "Un gen largo reúne más lecturas por copia. Dividir primero entre la longitud es lo que hace TPM."
+          }
+        },
+        {
+          "question": {
+            "en": "The Poisson model with FDR 5% returns 500 genes, of which 381 are false. FDR control was computed correctly. What went wrong?",
+            "es": "El modelo de Poisson con FDR del 5% devuelve 500 genes, de los cuales 381 son falsos. El control de FDR se calculó bien. ¿Qué falló?"
+          },
+          "options": {
+            "en": [
+              "The p-values were wrong, because replicates vary more than Poisson allows",
+              "The threshold should have been 1%",
+              "Benjamini-Hochberg does not work for genes",
+              "There were too few genes"
+            ],
+            "es": [
+              "Los valores p eran incorrectos, porque las réplicas varían más de lo que permite Poisson",
+              "El umbral debió ser 1%",
+              "Benjamini-Hochberg no funciona con genes",
+              "Había muy pocos genes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "FDR control only works on valid p-values. A model that ignores biological variation calls ordinary differences between plants significant.",
+            "es": "El control de FDR solo funciona con valores p válidos. Un modelo que ignora la variación biológica llama significativas a diferencias normales entre plantas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does shrinking each gene's dispersion towards the common value reduce false discoveries here?",
+            "es": "¿Por qué contraer la dispersión de cada gen hacia el valor común reduce aquí los descubrimientos falsos?"
+          },
+          "options": {
+            "en": [
+              "It makes all the genes have the same mean",
+              "It removes genes with low counts",
+              "It corrects genes whose three replicates happened to agree and made the noise look tiny",
+              "It increases the number of replicates"
+            ],
+            "es": [
+              "Hace que todos los genes tengan la misma media",
+              "Quita los genes con conteos bajos",
+              "Corrige los genes cuyas tres réplicas coincidieron por azar e hicieron parecer mínimo el ruido",
+              "Aumenta el número de réplicas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "153 of 1200 raw estimates were zero or negative just by luck. Those genes would look extremely significant with almost any difference.",
+            "es": "153 de 1200 estimaciones brutas salieron cero o negativas solo por suerte. Esos genes parecerían muy significativos con casi cualquier diferencia."
+          }
+        },
+        {
+          "question": {
+            "en": "After clustering leaf cells, one small group expresses the markers of both epidermis and mesophyll and has about twice as many reads. What should you suspect first?",
+            "es": "Tras agrupar células de hoja, un grupo pequeño expresa los marcadores de epidermis y de mesófilo y tiene cerca del doble de lecturas. ¿Qué deberías sospechar primero?"
+          },
+          "options": {
+            "en": [
+              "A batch with low sequencing depth",
+              "A new cell type halfway between the two",
+              "Empty droplets",
+              "Doublets: two cells captured in the same droplet"
+            ],
+            "es": [
+              "Un lote con poca profundidad de secuenciación",
+              "Un tipo celular nuevo, intermedio entre los dos",
+              "Gotas vacías",
+              "Dobletes: dos células capturadas en la misma gota"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A mixture of two profiles with a doubled total is the signature of a doublet. A real intermediate type needs evidence that does not depend on mixing.",
+            "es": "Una mezcla de dos perfiles con el doble del total es la firma de un doblete. Un tipo intermedio real necesita evidencia que no dependa de la mezcla."
+          }
+        },
+        {
+          "question": {
+            "en": "A neutral allele has frequency 0.2 in a small isolated population. What is the probability that it eventually becomes fixed?",
+            "es": "Un alelo neutro tiene frecuencia 0.2 en una población pequeña y aislada. ¿Cuál es la probabilidad de que acabe fijándose?"
+          },
+          "options": {
+            "en": [
+              "0, because it is rare",
+              "0.2, its current frequency",
+              "0.5, because it is either lost or fixed",
+              "It depends only on the population size"
+            ],
+            "es": [
+              "0, porque es poco común",
+              "0.2, su frecuencia actual",
+              "0.5, porque se pierde o se fija",
+              "Depende solo del tamaño de la población"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every gene copy present today is equally likely to be the ancestor of all future copies, and 20% of them carry this allele. Size changes how long it takes, not the chance.",
+            "es": "Cada copia del gen presente hoy tiene la misma probabilidad de ser el ancestro de todas las copias futuras, y el 20% lleva este alelo. El tamaño cambia cuánto tarda, no la probabilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Within each of two valleys genotypes fit Hardy-Weinberg, but the pooled sample has 16% fewer heterozygotes than expected. What explains it?",
+            "es": "En cada uno de dos valles los genotipos cumplen Hardy-Weinberg, pero la muestra conjunta tiene un 16% menos de heterocigotos de lo esperado. ¿Qué lo explica?"
+          },
+          "options": {
+            "en": [
+              "The genotypes contain errors",
+              "Plants in both valleys fertilise themselves",
+              "The valleys have different allele frequencies, and mating happens within each valley",
+              "The sample is too small"
+            ],
+            "es": [
+              "Los genotipos contienen errores",
+              "Las plantas de ambos valles se autofecundan",
+              "Los valles tienen frecuencias alélicas distintas y el apareamiento ocurre dentro de cada valle",
+              "La muestra es demasiado pequeña"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is the Wahlund effect. Self-fertilisation would also reduce heterozygotes, but it would show up inside each valley too.",
+            "es": "Es el efecto Wahlund. La autofecundación también reduciría los heterocigotos, pero se vería además dentro de cada valle."
+          }
+        },
+        {
+          "question": {
+            "en": "Plants in the northern valley are taller because the soil is better. A scan that ignores the valley finds 162 associated sites far from the causal one. Which sites are they?",
+            "es": "Las plantas del valle norte son más altas porque el suelo es mejor. Un estudio que ignora el valle encuentra 162 sitios asociados lejos del causal. ¿Qué sitios son?"
+          },
+          "options": {
+            "en": [
+              "Those whose allele frequencies differ between the valleys",
+              "Those next to the causal site",
+              "Random sites at the 5% level",
+              "Those with the most sequencing errors"
+            ],
+            "es": [
+              "Aquellos cuyas frecuencias alélicas difieren entre los valles",
+              "Los que están junto al sitio causal",
+              "Sitios al azar al nivel del 5%",
+              "Los que tienen más errores de secuenciación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Such sites act as a label for the valley, and the valley predicts height. Adding the valley or the first principal component to the model removes all of them.",
+            "es": "Esos sitios funcionan como una etiqueta del valle, y el valle predice la altura. Agregar el valle o la primera componente principal al modelo los elimina a todos."
+          }
+        },
+        {
+          "question": {
+            "en": "After correction, the five sites 700 to 704 are all significant. What is the best report?",
+            "es": "Tras la corrección, los cinco sitios del 700 al 704 son significativos. ¿Cuál es el mejor informe?"
+          },
+          "options": {
+            "en": [
+              "The result is false because neighbours cannot all be associated",
+              "Five independent causes of height",
+              "Site 700 is proven to be the cause because its p-value is the smallest",
+              "One associated block; more data or experiments are needed to find the causal site"
+            ],
+            "es": [
+              "El resultado es falso porque los vecinos no pueden estar todos asociados",
+              "Cinco causas independientes de la altura",
+              "El sitio 700 es la causa demostrada porque su valor p es el menor",
+              "Un bloque asociado; hacen falta más datos o experimentos para encontrar el sitio causal"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The sites are inherited together, with r^2 of 0.66 to 0.91 with site 700, so they share the signal. With another sample a neighbour could easily come first.",
+            "es": "Los sitios se heredan juntos, con r^2 de 0.66 a 0.91 con el sitio 700, así que comparten la señal. Con otra muestra, un vecino podría quedar primero fácilmente."
+          }
+        }
+      ]
+    },
+    "bio-structure-practice": {
+      "minutes": 130,
+      "prerequisites": [
+        "bio-expression-populations"
+      ],
+      "whyItMatters": {
+        "en": "So far you can read, compare and count sequences. This module is about what people do with the results: they draw a tree, propose a structure, connect genes into a pathway and publish a report. Each of these is a claim about something you did not observe directly, and each has a way of looking more certain than it is. A tree can have 100% support and be wrong, because the bootstrap asks whether the method is consistent and not whether it is right. The RNA structure with the most base pairs is rarely the one the molecule adopts. A predicted protein structure can have every local detail in place and one half pointing the wrong way. A list of genes can seem rich in photosynthesis only because it was compared with genes that a leaf never uses. You will build each method and then see its typical failure on data where the truth is known. The final topic concerns the people behind the data. A genome identifies its owner and says something about relatives who never agreed to anything, so consent, small groups and published frequencies need rules that code can apply. And a score that works well for the population in which it was trained can work badly for another one. The capstone joins the course: it takes synthetic reads of six plants, checks their quality, calls the genomes, builds a supported tree, lists protein changes, refuses to use a sample with too little data, and records what is needed to repeat the analysis.",
+        "es": "Hasta ahora puedes leer, comparar y contar secuencias. Este módulo trata de lo que la gente hace con los resultados: dibuja un árbol, propone una estructura, conecta genes en una ruta y publica un informe. Cada una de esas cosas es una afirmación sobre algo que no observaste directamente, y cada una tiene su manera de parecer más segura de lo que es. Un árbol puede tener 100% de soporte y ser incorrecto, porque el bootstrap pregunta si el método es consistente y no si acierta. La estructura de ARN con más pares de bases rara vez es la que adopta la molécula. Una estructura de proteína predicha puede tener todos los detalles locales en su lugar y una mitad apuntando hacia el lado equivocado. Una lista de genes puede parecer rica en fotosíntesis solo porque se comparó con genes que una hoja nunca usa. Construirás cada método y luego verás su falla típica con datos cuya verdad se conoce. El último tema trata de las personas detrás de los datos. Un genoma identifica a su dueño y dice algo sobre parientes que nunca aceptaron nada, así que el consentimiento, los grupos pequeños y las frecuencias publicadas necesitan reglas que el código pueda aplicar. Y un puntaje que funciona bien en la población donde se entrenó puede funcionar mal en otra. El proyecto final une el curso: toma lecturas sintéticas de seis plantas, revisa su calidad, determina los genomas, construye un árbol con soporte, lista cambios en una proteína, se niega a usar una muestra con muy pocos datos y registra lo necesario para repetir el análisis."
+      },
+      "objectives": {
+        "en": [
+          "Compute the likelihood of a tree with Felsenstein's pruning algorithm, fit branch lengths, and interpret bootstrap support correctly.",
+          "Fold an RNA by maximum pairing and by a simplified energy model, and explain what each model ignores.",
+          "Build contact maps, compare structures with RMSD and a local distance score, and read confidence values of a predicted structure.",
+          "Analyse an interaction network, infer the role of a gene from its neighbours, and run an enrichment test with a suitable background.",
+          "Design a pipeline that is repeatable, and check a genomic study for consent, re-identification risk and unequal performance."
+        ],
+        "es": [
+          "Calcular la verosimilitud de un árbol con el algoritmo de poda de Felsenstein, ajustar longitudes de rama e interpretar bien el soporte bootstrap.",
+          "Plegar un ARN por máximo apareamiento y con un modelo de energía simplificado, y explicar qué ignora cada modelo.",
+          "Construir mapas de contacto, comparar estructuras con RMSD y un puntaje local de distancias, y leer los valores de confianza de una estructura predicha.",
+          "Analizar una red de interacción, inferir el papel de un gen a partir de sus vecinos y hacer una prueba de enriquecimiento con un fondo adecuado.",
+          "Diseñar un proceso repetible y revisar un estudio genómico en cuanto a consentimiento, riesgo de reidentificación y desempeño desigual."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Jukes-Cantor distances, neighbour joining and parsimony from Evolution, Phylogenetics and Statistical Models",
+          "Dynamic programming over intervals and simple graph algorithms",
+          "Variant calling, FDR and population structure from the previous modules"
+        ],
+        "es": [
+          "Distancias de Jukes-Cantor, neighbour joining y parsimonia del módulo Evolución, filogenética y modelos estadísticos",
+          "Programación dinámica sobre intervalos y algoritmos simples de grafos",
+          "Búsqueda de variantes, FDR y estructura poblacional de los módulos anteriores"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Likelihood uses every site and the branch lengths, so it can recognise that two long branches share changes by chance. Parsimony cannot.",
+          "Bootstrap support measures how stable a result is when the sites are resampled. A biased method gives high support to a wrong tree.",
+          "RNA folding is solved by dynamic programming over intervals. The energy model decides how useful the answer is, and pseudoknots need other methods.",
+          "RMSD needs a superposition and punishes one moved domain everywhere, while scores based on local distances do not. Read the confidence of each region, not a single number.",
+          "An enrichment test is only as good as its background, and a genomic result is only as good as its records: inputs, versions, settings, consent and the groups on which it was checked."
+        ],
+        "es": [
+          "La verosimilitud usa todos los sitios y las longitudes de rama, así que puede reconocer que dos ramas largas comparten cambios por azar. La parsimonia no puede.",
+          "El soporte bootstrap mide qué tan estable es un resultado al volver a muestrear los sitios. Un método sesgado da un soporte alto a un árbol incorrecto.",
+          "El plegamiento de ARN se resuelve con programación dinámica sobre intervalos. El modelo de energía decide qué tan útil es la respuesta, y los pseudonudos necesitan otros métodos.",
+          "El RMSD necesita una superposición y castiga en todas partes un dominio movido, mientras que los puntajes basados en distancias locales no. Lee la confianza de cada región, no un solo número.",
+          "Una prueba de enriquecimiento vale tanto como su fondo, y un resultado genómico vale tanto como sus registros: entradas, versiones, ajustes, consentimiento y los grupos en los que se comprobó."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading bootstrap support of 95% as a 95% probability that the group is real. It says that the group keeps appearing when this method sees resampled data.",
+          "Treating a predicted structure as an experiment. Prediction models give confidence values for a reason: low-confidence regions may be flexible or simply unknown.",
+          "Testing enrichment against the whole genome when only some of the genes could have been detected.",
+          "Believing that removing names makes genomic data anonymous. The genotype itself identifies, and exact summary frequencies can reveal who took part."
+        ],
+        "es": [
+          "Leer un soporte bootstrap del 95% como una probabilidad del 95% de que el grupo sea real. Dice que el grupo sigue apareciendo cuando este método ve datos vueltos a muestrear.",
+          "Tratar una estructura predicha como un experimento. Los modelos de predicción dan valores de confianza por algo: las regiones de baja confianza pueden ser flexibles o simplemente desconocidas.",
+          "Probar el enriquecimiento contra todo el genoma cuando solo algunos genes se podían detectar.",
+          "Creer que quitar los nombres vuelve anónimos los datos genómicos. El propio genotipo identifica, y las frecuencias resumidas exactas pueden revelar quién participó."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tree example, shorten the long branches from 0.75 to 0.3. Does parsimony find the right tree now? Plot the sites in favour of each tree against the branch length.",
+          "Core: give the likelihood model two rates, for example 80% of slow sites and 20% of fast ones, by averaging the pruning result over the rates. Compare the log-likelihoods.",
+          "Core: compute base-pair frequencies for an RNA by folding 200 slightly mutated copies, and print them as a dot-plot. Which stems are stable?",
+          "Core: add a data card to the capstone report with the origin of the samples, the permitted uses, the known gaps and the date of each input, and make the program stop if a field is missing.",
+          "Stretch: extend the capstone to eight samples with two pairs of near-identical plants. Decide with numbers whether each pair is one individual sampled twice."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de árboles, acorta las ramas largas de 0.75 a 0.3. ¿Encuentra ahora la parsimonia el árbol correcto? Grafica los sitios a favor de cada árbol frente a la longitud de rama.",
+          "Núcleo: dale al modelo de verosimilitud dos tasas, por ejemplo 80% de sitios lentos y 20% de rápidos, promediando el resultado de la poda sobre las tasas. Compara las log-verosimilitudes.",
+          "Núcleo: calcula frecuencias de pares de bases de un ARN plegando 200 copias levemente mutadas e imprímelas como un diagrama de puntos. ¿Qué tallos son estables?",
+          "Núcleo: agrega al informe final una ficha de datos con el origen de las muestras, los usos permitidos, los vacíos conocidos y la fecha de cada entrada, y haz que el programa se detenga si falta un campo.",
+          "Desafío: extiende el proyecto final a ocho muestras con dos pares de plantas casi idénticas. Decide con números si cada par es un mismo individuo muestreado dos veces."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Parsimony gives a group 100% bootstrap support and likelihood prefers another tree. How can support be so high for a wrong group?",
+          "Nussinov's structure of a tRNA has more pairs than the textbook one. Why is that not a success?",
+          "Two models of a protein have an RMSD of 2.6 and 0.8 to the true structure, but their local scores are almost the same. What probably happened in the first one?",
+          "A team removes the names from 40 genomes and publishes the exact allele frequencies of the group. What is still at risk, and what could the team do?"
+        ],
+        "es": [
+          "La parsimonia da a un grupo 100% de soporte bootstrap y la verosimilitud prefiere otro árbol. ¿Cómo puede ser tan alto el soporte de un grupo incorrecto?",
+          "La estructura de Nussinov para un ARNt tiene más pares que la de los libros. ¿Por qué no es un éxito?",
+          "Dos modelos de una proteína tienen un RMSD de 2.6 y 0.8 respecto a la estructura verdadera, pero sus puntajes locales son casi iguales. ¿Qué pasó probablemente en el primero?",
+          "Un equipo quita los nombres de 40 genomas y publica las frecuencias alélicas exactas del grupo. ¿Qué sigue en riesgo y qué podría hacer el equipo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Likelihood Trees and the Bootstrap",
+            "es": "Árboles de verosimilitud y bootstrap"
+          },
+          "definition": {
+            "en": "Choosing the tree and branch lengths under which the observed alignment is most probable, computed site by site with Felsenstein's pruning. The bootstrap repeats the analysis on resampled columns and counts how often each group returns.",
+            "es": "Elegir el árbol y las longitudes de rama bajo los que la alineación observada es más probable, calculando sitio por sitio con la poda de Felsenstein. El bootstrap repite el análisis con columnas vueltas a muestrear y cuenta con qué frecuencia reaparece cada grupo."
+          }
+        },
+        {
+          "term": {
+            "en": "RNA Folding",
+            "es": "Plegamiento de ARN"
+          },
+          "definition": {
+            "en": "Predicting which bases of a single-stranded RNA pair with each other. Dynamic programming over intervals finds the structure with the most pairs or, better, with the lowest free energy, as long as pairs do not cross.",
+            "es": "Predecir qué bases de un ARN de una sola hebra se aparean entre sí. La programación dinámica sobre intervalos encuentra la estructura con más pares o, mejor, con la menor energía libre, siempre que los pares no se crucen."
+          }
+        },
+        {
+          "term": {
+            "en": "Protein Structure and Contact Maps",
+            "es": "Estructura de proteínas y mapas de contacto"
+          },
+          "definition": {
+            "en": "A protein structure given as atom coordinates, and the matrix that marks which residues are close in space. The map does not change when the molecule is turned, and it shows helices, strands and long-range contacts as patterns.",
+            "es": "La estructura de una proteína dada como coordenadas de átomos y la matriz que marca qué residuos están cerca en el espacio. El mapa no cambia al girar la molécula y muestra hélices, hebras y contactos lejanos como patrones."
+          }
+        },
+        {
+          "term": {
+            "en": "Biological Networks and Enrichment",
+            "es": "Redes biológicas y enriquecimiento"
+          },
+          "definition": {
+            "en": "Graphs whose nodes are genes or proteins and whose edges are interactions, and the test that asks whether a gene list contains more members of a pathway than a random list from the same background would.",
+            "es": "Grafos cuyos nodos son genes o proteínas y cuyas aristas son interacciones, y la prueba que pregunta si una lista de genes contiene más miembros de una ruta que una lista al azar tomada del mismo fondo."
+          }
+        },
+        {
+          "term": {
+            "en": "Reproducible and Responsible Genomics",
+            "es": "Genómica reproducible y responsable"
+          },
+          "definition": {
+            "en": "Working so that another person can repeat a result from recorded inputs, versions and settings, and so that the people behind the data are protected by consent, privacy rules and checks across groups.",
+            "es": "Trabajar de modo que otra persona pueda repetir un resultado a partir de entradas, versiones y ajustes registrados, y que las personas detrás de los datos estén protegidas por el consentimiento, reglas de privacidad y comprobaciones entre grupos."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Long-Branch Attraction",
+            "es": "Atracción de ramas largas"
+          },
+          "definition": {
+            "en": "The error of joining two fast-evolving lineages because they share many changes by chance. It affects parsimony strongly, and adding more sites makes the wrong answer more certain.",
+            "es": "El error de unir dos linajes que evolucionan rápido porque comparten muchos cambios por azar. Afecta mucho a la parsimonia, y agregar más sitios vuelve más segura la respuesta incorrecta."
+          }
+        },
+        {
+          "term": {
+            "en": "RMSD",
+            "es": "RMSD"
+          },
+          "definition": {
+            "en": "Root mean square deviation: the square root of the mean squared distance between matching atoms of two structures after the best superposition. Zero means identical shapes, and one badly placed part can raise it a lot.",
+            "es": "Desviación cuadrática media: la raíz del promedio de las distancias al cuadrado entre átomos equivalentes de dos estructuras tras la mejor superposición. Cero significa formas idénticas, y una sola parte mal colocada puede subirla mucho."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "ViennaRNA package: RNA folding tools and tutorials",
+            "es": "Paquete ViennaRNA: herramientas y tutoriales de plegamiento"
+          },
+          "url": "https://www.tbi.univie.ac.at/RNA/"
+        },
+        {
+          "label": {
+            "en": "EMBL-EBI: AlphaFold, a practical guide (free course)",
+            "es": "EMBL-EBI: guía práctica de AlphaFold (curso gratuito)"
+          },
+          "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/"
+        },
+        {
+          "label": {
+            "en": "Snakemake documentation: reproducible workflows",
+            "es": "Documentación de Snakemake: flujos de trabajo reproducibles"
+          },
+          "url": "https://snakemake.readthedocs.io/en/stable/"
+        },
+        {
+          "label": {
+            "en": "GA4GH framework for responsible sharing of genomic data",
+            "es": "Marco de GA4GH para compartir datos genómicos con responsabilidad"
+          },
+          "url": "https://www.ga4gh.org/framework/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the example, 200 sites give parsimony 7 against 8 votes for the true and the wrong tree, and 10,000 sites give 234 against 585. What does this show?",
+            "es": "En el ejemplo, 200 sitios dan a la parsimonia 7 contra 8 votos para el árbol verdadero y el incorrecto, y 10,000 sitios dan 234 contra 585. ¿Qué muestra esto?"
+          },
+          "options": {
+            "en": [
+              "More data will correct the result in the end",
+              "The error is systematic: more data makes the wrong answer more certain",
+              "The wrong tree is the true one",
+              "The sites were sampled incorrectly"
+            ],
+            "es": [
+              "Más datos acabarán corrigiendo el resultado",
+              "El error es sistemático: más datos vuelven más segura la respuesta incorrecta",
+              "El árbol incorrecto es el verdadero",
+              "Los sitios se muestrearon mal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The two long branches keep producing the same base by chance, and parsimony counts it as shared history. Random error shrinks with more data, but bias does not.",
+            "es": "Las dos ramas largas siguen produciendo la misma base por azar, y la parsimonia lo cuenta como historia compartida. El error aleatorio baja con más datos, pero el sesgo no."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Felsenstein's pruning algorithm store at each internal node?",
+            "es": "¿Qué guarda el algoritmo de poda de Felsenstein en cada nodo interno?"
+          },
+          "options": {
+            "en": [
+              "The number of changes in the subtree",
+              "The single most probable base",
+              "For each possible base, the probability of the tips below if the node had that base",
+              "The distance to the root"
+            ],
+            "es": [
+              "El número de cambios del subárbol",
+              "La única base más probable",
+              "Para cada base posible, la probabilidad de las hojas de abajo si el nodo tuviera esa base",
+              "La distancia a la raíz"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Keeping four numbers per node lets the algorithm add up all possible ancestral states in linear time, where parsimony only keeps the cheapest ones.",
+            "es": "Guardar cuatro números por nodo permite sumar todos los estados ancestrales posibles en tiempo lineal, mientras que la parsimonia solo conserva los más baratos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which structure can neither the Nussinov recurrence nor the simple energy model produce?",
+            "es": "¿Qué estructura no pueden producir ni la recurrencia de Nussinov ni el modelo de energía simple?"
+          },
+          "options": {
+            "en": [
+              "Pairs that cross, such as 1-10 with 5-15 (a pseudoknot)",
+              "Two hairpins side by side",
+              "A stem with a bulge",
+              "A loop that joins three stems"
+            ],
+            "es": [
+              "Pares que se cruzan, como 1-10 con 5-15 (un pseudonudo)",
+              "Dos horquillas una al lado de la otra",
+              "Un tallo con un bulto",
+              "Un bucle que une tres tallos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both split an interval into independent pieces. Crossing pairs tie two pieces together, so the subproblems are no longer independent.",
+            "es": "Ambos dividen un intervalo en piezas independientes. Los pares cruzados atan dos piezas entre sí, así que los subproblemas dejan de ser independientes."
+          }
+        },
+        {
+          "question": {
+            "en": "In an alignment of related RNAs, a G-C pair in one species appears as A-U in another at the same two columns. What does it suggest?",
+            "es": "En una alineación de ARN emparentados, un par G-C de una especie aparece como A-U en otra en las mismas dos columnas. ¿Qué sugiere?"
+          },
+          "options": {
+            "en": [
+              "The RNA has lost its function",
+              "The alignment is wrong",
+              "Both positions are free to change independently",
+              "The two positions pair with each other, and selection keeps the pair"
+            ],
+            "es": [
+              "El ARN perdió su función",
+              "La alineación es incorrecta",
+              "Ambas posiciones pueden cambiar de forma independiente",
+              "Las dos posiciones se aparean y la selección conserva el par"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The letters changed but the pair stayed. In the example, one change raises the energy from -13.0 to -7.0, and the matching change restores it.",
+            "es": "Las letras cambiaron pero el par se mantuvo. En el ejemplo, un cambio sube la energía de -13.0 a -7.0, y el cambio correspondiente la restablece."
+          }
+        },
+        {
+          "question": {
+            "en": "You rotate a protein by 90 degrees and shift it. What happens to its contact map and to the RMSD without superposition?",
+            "es": "Giras una proteína 90 grados y la desplazas. ¿Qué pasa con su mapa de contactos y con el RMSD sin superposición?"
+          },
+          "options": {
+            "en": [
+              "Both stay the same",
+              "The map stays the same and the RMSD becomes large",
+              "The map changes and the RMSD is 0",
+              "Both become 0"
+            ],
+            "es": [
+              "Ambos quedan igual",
+              "El mapa queda igual y el RMSD se vuelve grande",
+              "El mapa cambia y el RMSD es 0",
+              "Ambos se vuelven 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Distances inside the molecule do not depend on its position, but coordinates do. That is why you must superpose before you compute an RMSD.",
+            "es": "Las distancias dentro de la molécula no dependen de su posición, pero las coordenadas sí. Por eso debes superponer antes de calcular un RMSD."
+          }
+        },
+        {
+          "question": {
+            "en": "A structure prediction gives high confidence to every residue of two domains, but says that their relative position is uncertain. How can you use it?",
+            "es": "Una predicción de estructura da confianza alta a cada residuo de dos dominios, pero indica que su posición relativa es incierta. ¿Cómo puedes usarla?"
+          },
+          "options": {
+            "en": [
+              "Trust the whole model because each residue has high confidence",
+              "Study each domain on its own, and do not draw conclusions from the way they face each other",
+              "Discard the whole model",
+              "Average the two values and use the result"
+            ],
+            "es": [
+              "Confiar en todo el modelo porque cada residuo tiene confianza alta",
+              "Estudiar cada dominio por separado y no sacar conclusiones de cómo quedan orientados entre sí",
+              "Descartar el modelo completo",
+              "Promediar los dos valores y usar el resultado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Local confidence and confidence between parts are different questions. This is the \"one part swung\" case: each half can be right while the arrangement is wrong.",
+            "es": "La confianza local y la confianza entre partes son preguntas distintas. Es el caso de «one part swung»: cada mitad puede estar bien y la disposición estar mal."
+          }
+        },
+        {
+          "question": {
+            "en": "Photosynthesis genes look enriched against all 6000 genes (p = 3.7e-04) but not against the 1500 genes active in leaves (p = 0.67). Which result do you report, and why?",
+            "es": "Los genes de fotosíntesis parecen enriquecidos frente a los 6000 genes (p = 3.7e-04) pero no frente a los 1500 activos en hojas (p = 0.67). ¿Qué resultado informas y por qué?"
+          },
+          "options": {
+            "en": [
+              "The first, because a larger background gives more power",
+              "The first, because its p-value is smaller",
+              "The second, because inactive genes could never have entered the list",
+              "Neither, because the two must agree"
+            ],
+            "es": [
+              "El primero, porque un fondo mayor da más potencia",
+              "El primero, porque su valor p es menor",
+              "El segundo, porque los genes inactivos nunca podrían haber entrado en la lista",
+              "Ninguno, porque los dos deben coincidir"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any list of leaf genes is rich in photosynthesis compared with the whole genome. The experiment found leaves, not a response.",
+            "es": "Cualquier lista de genes de hoja es rica en fotosíntesis comparada con todo el genoma. El experimento encontró hojas, no una respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "Someone changes only the minimum quality of the variant caller. In the example pipeline, which steps should run again?",
+            "es": "Alguien cambia solo la calidad mínima del programa de variantes. En el proceso del ejemplo, ¿qué pasos deberían ejecutarse otra vez?"
+          },
+          "options": {
+            "en": [
+              "`call` and `report`",
+              "All five steps",
+              "Only `report`",
+              "`trim`, `map` and `call`"
+            ],
+            "es": [
+              "`call` y `report`",
+              "Los cinco pasos",
+              "Solo `report`",
+              "`trim`, `map` y `call`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A step's key covers its settings and the keys of its inputs. The change alters the key of `call`, and through it the key of `report`; the others stay the same.",
+            "es": "La clave de un paso cubre sus ajustes y las claves de sus entradas. El cambio altera la clave de `call` y, a través de ella, la de `report`; las demás quedan igual."
+          }
+        },
+        {
+          "question": {
+            "en": "A polygenic score explains 44% of the variance in the population where it was trained and 16% in another. What is the responsible next step?",
+            "es": "Un puntaje poligénico explica el 44% de la varianza en la población donde se entrenó y el 16% en otra. ¿Cuál es el siguiente paso responsable?"
+          },
+          "options": {
+            "en": [
+              "Use it for everyone, since it is above zero",
+              "Publish only the average of the two",
+              "Conclude that the trait is less genetic in the second population",
+              "Report both numbers, limit its use, and collect data from the second population"
+            ],
+            "es": [
+              "Usarlo con todos, ya que está por encima de cero",
+              "Publicar solo el promedio de los dos",
+              "Concluir que el rasgo es menos genético en la segunda población",
+              "Informar ambos números, limitar su uso y reunir datos de la segunda población"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The causes are the same in both simulated populations. The measured sites are just worse stand-ins for them where the history is different, so the fault lies in the training data.",
+            "es": "Las causas son las mismas en ambas poblaciones simuladas. Los sitios medidos solo son peores sustitutos de ellas donde la historia es distinta, así que la falla está en los datos de entrenamiento."
           }
         }
       ]
