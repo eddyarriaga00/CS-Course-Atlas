@@ -2678,6 +2678,28 @@ window.COURSE_CURRICULUM = {
           "gai-pathfinding",
           "gai-advanced"
         ]
+      },
+      {
+        "id": "gai-ground",
+        "title": {
+          "en": "Navigation and Tactics in Depth",
+          "es": "Navegación y táctica a fondo"
+        },
+        "modules": [
+          "gai-navigation",
+          "gai-tactics"
+        ]
+      },
+      {
+        "id": "gai-minds",
+        "title": {
+          "en": "Characters, Learning and a Capstone",
+          "es": "Personajes, aprendizaje y torneo final"
+        },
+        "modules": [
+          "gai-characters",
+          "gai-learning-directors"
+        ]
       }
     ],
     "multiplayer-games": [
@@ -184244,12 +184266,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the golem example change the fun golem's reaction delay from 0.25 s to 0.5 s and predict whether its hit rate goes up or down before running it.",
           "Core: add a Search substate to the guard's Alert superstate that visits three points around the last known position before giving up, and print the new trace.",
           "Core: give the fox a Sleep branch that only runs at night (a blackboard flag) and place it so that fleeing still interrupts it.",
+          "Core: print the villager's two best scores every hour and add a third consideration to Work (tools in good condition). Watch how the extra factor lowers the score, and adjust the curve so that the day looks as before.",
           "Stretch: add a ThrowTorch action to the bandit planner (needs a torch and cover, burns the target out of hiding) and find a world state where the planner prefers it."
         ],
         "es": [
           "Calentamiento: en el ejemplo del gólem cambia el retraso de reacción del gólem divertido de 0.25 s a 0.5 s y predice si su porcentaje de aciertos sube o baja antes de ejecutarlo.",
           "Núcleo: agrega un subestado Search al superestado Alert del guardia que visite tres puntos alrededor de la última posición conocida antes de rendirse, e imprime la nueva traza.",
           "Núcleo: dale al zorro una rama Sleep que solo se ejecute de noche (una bandera en la pizarra) y colócala de manera que huir la siga interrumpiendo.",
+          "Núcleo: imprime cada hora las dos mejores puntuaciones de la aldeana y agrega una tercera consideración a Trabajar (herramientas en buen estado). Observa cómo el factor extra baja la puntuación y ajusta la curva para que el día se vea como antes.",
           "Desafío: agrega una acción ThrowTorch al planificador del bandido (necesita una antorcha y estar a cubierto, y saca al objetivo de su escondite) y encuentra un estado del mundo en el que el planificador la prefiera."
         ]
       },
@@ -184561,6 +184585,81 @@ window.COURSE_CURRICULUM = {
             "en": "Finite State Machines: A model where an agent is in exactly one state at a time (Patrol, Chase) and a table of transitions says which condition moves it to which state. A hierarchical state machine groups states into superstates so a single rule (lost sight, health below 30) applies to all the states inside, which removes duplicated transitions as the machine grows. The other choices describe What Game AI Is, Behaviour Trees, Utility AI.",
             "es": "Máquinas de estados finitos: Un modelo en el que un agente está en exactamente un estado a la vez (Patrol, Chase) y una tabla de transiciones indica qué condición lo lleva a qué estado. Una máquina de estados jerárquica agrupa estados en superestados para que una sola regla (perdió de vista al jugador, salud por debajo de 30) se aplique a todos los estados que contiene, lo que elimina transiciones duplicadas a medida que la máquina crece. Las otras opciones describen Qué es la IA de videojuegos, Árboles de comportamiento, IA de utilidad."
           }
+        },
+        {
+          "question": {
+            "en": "A guard's Investigate state counts `searched` seconds. The second time it investigates, it gives up at once. What is the likely bug?",
+            "es": "El estado Investigate de un guardia cuenta los segundos en `searched`. La segunda vez que investiga se rinde de inmediato. ¿Cuál es el error más probable?"
+          },
+          "options": {
+            "en": [
+              "The noise was too quiet",
+              "The timer is not reset when the state is entered",
+              "The transition table is in the wrong order",
+              "The superstate is missing"
+            ],
+            "es": [
+              "El ruido fue muy bajo",
+              "El contador no se reinicia al entrar al estado",
+              "La tabla de transiciones está en el orden equivocado",
+              "Falta el superestado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The value from the last search is still above the limit. Data that belongs to a state should be set in its enter action, never by the states that lead to it.",
+            "es": "El valor de la búsqueda anterior sigue por encima del límite. Los datos que pertenecen a un estado se asignan en su acción de entrada, nunca en los estados que llevan a él."
+          }
+        },
+        {
+          "question": {
+            "en": "In the fox's tree the branch \"wolf near -> run away\" is moved from first to last place. What changes?",
+            "es": "En el árbol del zorro, la rama \"lobo cerca -> huir\" pasa del primer al último lugar. ¿Qué cambia?"
+          },
+          "options": {
+            "en": [
+              "Nothing, all branches are ticked anyway",
+              "The fox runs away more often",
+              "The tree returns FAILURE",
+              "The fox eats or wanders while the wolf approaches, since an earlier branch succeeds or runs first"
+            ],
+            "es": [
+              "Nada, de todos modos se recorren todas las ramas",
+              "El zorro huye más seguido",
+              "El árbol devuelve FAILURE",
+              "El zorro come o deambula mientras se acerca el lobo, porque una rama anterior tiene éxito o corre primero"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A selector stops at the first child that does not fail. The order of the children IS the priority list, so survival belongs at the front.",
+            "es": "Un selector se detiene en el primer hijo que no falla. El orden de los hijos ES la lista de prioridades, así que sobrevivir va al principio."
+          }
+        },
+        {
+          "question": {
+            "en": "The bandit planner may use an action \"Beg\" with cost 0 and no effect on the goal. How does it change the plans?",
+            "es": "El planificador del bandido puede usar una acción \"Suplicar\" con costo 0 y sin efecto sobre el objetivo. ¿Cómo cambia los planes?"
+          },
+          "options": {
+            "en": [
+              "It never helps to reach the goal, so an optimal plan does not need it, but the search has more states to look at",
+              "Every plan now starts with Beg",
+              "A* stops working",
+              "Plans become shorter"
+            ],
+            "es": [
+              "Nunca ayuda a alcanzar el objetivo, así que un plan óptimo no la necesita, pero la búsqueda tiene más estados que mirar",
+              "Ahora todos los planes empiezan con Suplicar",
+              "A* deja de funcionar",
+              "Los planes se acortan"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Planners only care about preconditions, effects and cost. Actions that exist for flavour belong in another layer, for example a bark played while a plan runs.",
+            "es": "A los planificadores solo les importan precondiciones, efectos y costo. Las acciones de adorno pertenecen a otra capa, por ejemplo una frase que suena mientras corre un plan."
+          }
         }
       ]
     },
@@ -184634,12 +184733,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the steering example change the arrive slowing radius from 70 to 20 px and predict whether it still settles without overshooting before you run it.",
           "Core: give the hawk an evasive hare that uses evade when the hawk is within 80 px, and compare the catch times of seek and pursuit again.",
           "Core: add a uniform grid (cells of 40 px) to the flock so each boid only checks its own and neighbouring cells, and print the neighbour checks per tick.",
+          "Core: blend flocking with an \"avoid the hawk\" force that is stronger the closer the hawk is, and print how alignment and nearest-neighbour distance change during one attack.",
           "Stretch: let the sheepdog use feelers so it runs round the flock instead of through it, and measure whether fewer sheep scatter."
         ],
         "es": [
           "Calentamiento: en el ejemplo de dirección cambia el radio de frenado de llegar de 70 a 20 px y predice si sigue deteniéndose sin pasarse antes de ejecutarlo.",
           "Núcleo: dale al halcón una liebre que use evadir cuando el halcón esté a menos de 80 px, y vuelve a comparar los tiempos de captura de buscar y perseguir.",
           "Núcleo: agrega a la bandada una cuadrícula uniforme (celdas de 40 px) para que cada boid solo revise su celda y las vecinas, e imprime las comprobaciones de vecinos por tick.",
+          "Núcleo: combina la bandada con una fuerza de \"evitar al halcón\" que crezca cuanto más cerca esté, e imprime cómo cambian la alineación y la distancia al vecino más cercano durante un ataque.",
           "Desafío: haz que el perro pastor use antenas para rodear el rebaño en lugar de atravesarlo, y mide si se dispersan menos ovejas."
         ]
       },
@@ -184944,6 +185045,81 @@ window.COURSE_CURRICULUM = {
             "en": "Pursuit and Evasion: Pursuit seeks a moving target's predicted position, its position plus its velocity times a look-ahead time that grows with distance and is capped; evasion flees from the pursuer's predicted position. Prediction lets a chaser cut corners instead of tail-chasing and lets prey step out of a charging enemy's path instead of running ahead of it. The other choices describe Steering Behaviours, Flocking, Obstacle and Wall Avoidance.",
             "es": "Persecución y evasión: Perseguir busca la posición predicha de un objetivo en movimiento, su posición más su velocidad por un tiempo de anticipación que crece con la distancia y tiene un tope; evadir huye de la posición predicha del perseguidor. La predicción permite que quien persigue corte camino en lugar de ir detrás, y que la presa se salga del camino de un enemigo que embiste en lugar de correr delante de él. Las otras opciones describen Comportamientos de dirección, Bandadas, Esquivar obstáculos y paredes."
           }
+        },
+        {
+          "question": {
+            "en": "Three steering forces of length 100 each are added for an agent whose maximum force is 120. What should happen to the sum?",
+            "es": "Se suman tres fuerzas de dirección de longitud 100 cada una para un agente cuya fuerza máxima es 120. ¿Qué debe pasar con la suma?"
+          },
+          "options": {
+            "en": [
+              "Use it as it is",
+              "Use only the first force",
+              "Clamp the length of the sum to 120, or add the forces by priority until 120 is used up",
+              "Divide by the number of agents"
+            ],
+            "es": [
+              "Usarla tal cual",
+              "Usar solo la primera fuerza",
+              "Limitar la longitud de la suma a 120, o sumar por prioridad hasta gastar 120",
+              "Dividir entre el número de agentes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Without a limit, crowded situations give superhuman accelerations. Priority order (avoid walls first, then separate, then seek) also keeps important forces from being cancelled by wishes.",
+            "es": "Sin límite, las situaciones llenas de gente dan aceleraciones sobrehumanas. El orden por prioridad (primero evitar paredes, luego separarse, luego buscar) evita además que los deseos cancelen fuerzas importantes."
+          }
+        },
+        {
+          "question": {
+            "en": "Separation and arrive pull an agent in exactly opposite directions with equal strength next to its goal. What do players see?",
+            "es": "Separación y llegada tiran de un agente en direcciones exactamente opuestas y con igual fuerza junto a su meta. ¿Qué ve quien juega?"
+          },
+          "options": {
+            "en": [
+              "An agent that stands still or trembles near the goal",
+              "An agent that teleports",
+              "A perfect landing",
+              "An agent that turns invisible"
+            ],
+            "es": [
+              "Un agente quieto o que tiembla cerca de la meta",
+              "Un agente que se teletransporta",
+              "Una llegada perfecta",
+              "Un agente que se vuelve invisible"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Blended forces can cancel. Typical cures: accept arrival within a radius when the place is taken, give each agent its own slot, or lower one weight near the goal.",
+            "es": "Las fuerzas combinadas pueden cancelarse. Curas típicas: aceptar la llegada dentro de un radio si el lugar está ocupado, dar a cada agente su propio puesto o bajar un peso cerca de la meta."
+          }
+        },
+        {
+          "question": {
+            "en": "Slot 3 of a formation has local offset (-32, 28) with x forward and y to the right. The leader at (170, 100) now faces north (up on the canvas). Why is the slot at (198, 132) and not at (138, 128)?",
+            "es": "El puesto 3 de una formación tiene desplazamiento local (-32, 28), con x hacia adelante e y a la derecha. El líder en (170, 100) mira ahora al norte (arriba en el canvas). ¿Por qué el puesto está en (198, 132) y no en (138, 128)?"
+          },
+          "options": {
+            "en": [
+              "The leader moved",
+              "Rounding",
+              "Slots are world positions",
+              "The offset is rotated by the heading: 32 behind means 32 lower, 28 to the right stays right"
+            ],
+            "es": [
+              "El líder se movió",
+              "Por el redondeo",
+              "Los puestos son posiciones del mundo",
+              "El desplazamiento gira con el rumbo: 32 atrás significa 32 más abajo y 28 a la derecha sigue siendo derecha"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Facing east, \"behind\" was to the left on screen: (138, 128). Adding offsets without rotating them is the classic formation bug; it only shows once the leader turns.",
+            "es": "Mirando al este, \"atrás\" era la izquierda de la pantalla: (138, 128). Sumar desplazamientos sin girarlos es el error clásico de las formaciones; solo se nota cuando el líder gira."
+          }
         }
       ]
     },
@@ -185017,12 +185193,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the A* example add a heuristic of 1.2 x octile and predict, before running it, whether it expands more or fewer cells than octile and whether the path stays optimal.",
           "Core: add tie-breaking to A* (prefer the larger g when f is equal) and measure how many fewer cells it expands on the open right half of the level.",
           "Core: let the delivery cart prefer roads by adding a road terrain with cost 0.5, and fix the heuristic so it stays admissible.",
+          "Core: give the flow field three wells instead of one by starting Dijkstra from all of them, and print how many villagers go to each.",
           "Stretch: implement a simple incremental repair: after the gate closes, re-run Dijkstra only from the cells whose cost-to-goal went through the gate, and check you get the same field as a full recompute."
         ],
         "es": [
           "Calentamiento: en el ejemplo de A* agrega una heurística de 1.2 x octil y predice, antes de ejecutarlo, si expande más o menos celdas que la octil y si el camino sigue siendo óptimo.",
           "Núcleo: agrega desempate a A* (preferir el g mayor cuando f es igual) y mide cuántas celdas menos expande en la mitad derecha del nivel, que está despejada.",
           "Núcleo: haz que el carrito de reparto prefiera los caminos agregando un terreno de camino con costo 0.5, y corrige la heurística para que siga siendo admisible.",
+          "Núcleo: dale al campo de flujo tres pozos en lugar de uno iniciando Dijkstra desde todos, e imprime cuántos aldeanos van a cada uno.",
           "Desafío: implementa una reparación incremental simple: después de que se cierra la puerta, vuelve a ejecutar Dijkstra solo desde las celdas cuyo costo hasta el objetivo pasaba por la puerta, y comprueba que obtienes el mismo campo que con un recálculo completo."
         ]
       },
@@ -185344,6 +185522,81 @@ window.COURSE_CURRICULUM = {
             "en": "Dijkstra and A*: Dijkstra expands nodes in order of their cost from the start, g. A* adds a heuristic estimate h of the remaining cost and expands by g + h. If h never overestimates (admissible) A* returns optimal paths; if it also never drops by more than an edge's cost (consistent) no node needs reopening. On 8-way grids octile distance is the natural choice. The other choices describe Graphs for Game Worlds, Path Smoothing and String Pulling, Hierarchical Pathfinding and Flow Fields.",
             "es": "Dijkstra y A*: Dijkstra expande los nodos en orden de su costo desde el inicio, g. A* agrega una estimación heurística h del costo restante y expande por g + h. Si h nunca sobreestima (admisible), A* devuelve caminos óptimos; si además nunca baja más que el costo de una arista (consistente), ningún nodo necesita reabrirse. En cuadrículas de 8 direcciones la distancia octil es la elección natural. Las otras opciones describen Grafos para mundos de juego, Suavizado de caminos y técnica del hilo tenso, Búsqueda jerárquica y campos de flujo."
           }
+        },
+        {
+          "question": {
+            "en": "Mud costs 3, grass 1, and you add roads with cost 0.5. Your octile heuristic counts 1 per straight step. What happens?",
+            "es": "El lodo cuesta 3, el pasto 1, y agregas caminos con costo 0.5. Tu heurística octil cuenta 1 por paso recto. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Nothing, roads only make paths cheaper",
+              "It can overestimate along roads, so A* may miss the best path; multiply it by the cheapest cost, 0.5",
+              "A* becomes Dijkstra",
+              "The search never ends"
+            ],
+            "es": [
+              "Nada, los caminos solo abaratan las rutas",
+              "Puede sobreestimar a lo largo de los caminos, así que A* puede perder la mejor ruta; multiplícala por el costo más bajo, 0.5",
+              "A* se convierte en Dijkstra",
+              "La búsqueda nunca termina"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A heuristic is admissible when it never exceeds the true cost. The true cost of ten road cells is 5, not 10. The price of the smaller heuristic is more expanded cells.",
+            "es": "Una heurística es admisible cuando nunca supera el costo real. El costo real de diez celdas de camino es 5, no 10. El precio de la heurística menor es expandir más celdas."
+          }
+        },
+        {
+          "question": {
+            "en": "After A* pops the goal from the queue, how is the path itself obtained?",
+            "es": "Después de que A* saca la meta de la cola, ¿cómo se obtiene el camino?"
+          },
+          "options": {
+            "en": [
+              "All expanded cells in their order",
+              "The cells with the smallest h",
+              "Walking downhill on f from the start",
+              "Following the stored parent of each cell from the goal back to the start and reversing the list"
+            ],
+            "es": [
+              "Todas las celdas expandidas, en su orden",
+              "Las celdas con la h más pequeña",
+              "Bajando por f desde el inicio",
+              "Siguiendo el padre guardado de cada celda desde la meta hasta el inicio e invirtiendo la lista"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The set of expanded cells is what the search looked at, not the answer. The parent must be updated each time a cheaper way to a cell is found.",
+            "es": "El conjunto de celdas expandidas es lo que miró la búsqueda, no la respuesta. El padre debe actualizarse cada vez que se halla una forma más barata de llegar a una celda."
+          }
+        },
+        {
+          "question": {
+            "en": "A unit stands in a walled garden and is ordered to a tower outside. Every call takes as long as the whole map. What is the best remedy?",
+            "es": "Una unidad está en un jardín amurallado y recibe la orden de ir a una torre afuera. Cada llamada tarda tanto como todo el mapa. ¿Cuál es el mejor remedio?"
+          },
+          "options": {
+            "en": [
+              "Label connected regions once and answer \"unreachable\" at once when the labels differ",
+              "A larger heuristic",
+              "Search from the goal instead",
+              "Repeat the search every frame until it works"
+            ],
+            "es": [
+              "Etiquetar una vez las regiones conectadas y responder \"inalcanzable\" de inmediato si las etiquetas difieren",
+              "Una heurística mayor",
+              "Buscar desde la meta",
+              "Repetir la búsqueda en cada cuadro hasta que funcione"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A* must expand everything it can reach before it knows that there is no path. A flood fill, renewed when walls change, makes the check a comparison of two numbers. Then send the unit to the nearest reachable cell.",
+            "es": "A* debe expandir todo lo que alcanza antes de saber que no hay camino. Un relleno por inundación, renovado cuando cambian los muros, convierte la prueba en comparar dos números. Después manda a la unidad a la celda alcanzable más cercana."
+          }
         }
       ]
     },
@@ -185417,12 +185670,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the perception example move the coin drop 30 px further from the guard and predict whether it is still heard before running it.",
           "Core: give the influence map a decay so the raiders' influence fades by 20% per second after a unit is last seen, and print how the front line moves.",
           "Core: add iterative deepening to the treasure-game search (depth 1, 2, 3, ...) and use the best move of each depth to order the next one; count the nodes saved.",
+          "Core: let the guard hear only with a delay (sound travels 300 px per second round the walls) and turn towards the place of the noise before it walks there.",
           "Stretch: let the Q-learning beetle face a moving pit that shifts one column every 50 episodes, and compare a fixed epsilon of 0.1 with the decaying schedule."
         ],
         "es": [
           "Calentamiento: en el ejemplo de percepción aleja 30 px del guardia el lugar donde cae la moneda y predice si todavía se oye antes de ejecutarlo.",
           "Núcleo: dale al mapa de influencia un decaimiento para que la influencia de los asaltantes baje un 20% por segundo después de la última vez que se vio a una unidad, e imprime cómo se mueve la línea de frente.",
           "Núcleo: agrega profundización iterativa a la búsqueda del juego de tesoros (profundidad 1, 2, 3, ...) y usa la mejor jugada de cada profundidad para ordenar la siguiente; cuenta los nodos ahorrados.",
+          "Núcleo: haz que el guardia oiga con retraso (el sonido viaja a 300 px por segundo alrededor de las paredes) y que gire hacia el lugar del ruido antes de caminar hacia allá.",
           "Desafío: haz que el escarabajo de Q-learning enfrente un pozo que se mueve una columna cada 50 episodios, y compara un épsilon fijo de 0.1 con el esquema que decrece."
         ]
       },
@@ -185733,6 +185988,1779 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Influence Maps and Tactical Analysis: A grid where each unit spreads a value that fades with distance, summed per side. Control (one side minus the other) shows territory, tension (the sum) shows where forces meet, and vulnerability (tension minus absolute control) marks contested ground. AI queries these maps to choose cover, flanking routes, front lines and where to attack or defend. The other choices describe Perception Systems, Adversarial Search, Monte Carlo Tree Search.",
             "es": "Mapas de influencia y análisis táctico: Una cuadrícula en la que cada unidad reparte un valor que se debilita con la distancia, sumado por bando. El control (un bando menos el otro) muestra el territorio, la tensión (la suma) muestra dónde se encuentran las fuerzas, y la vulnerabilidad (tensión menos el control absoluto) marca el terreno disputado. La IA consulta estos mapas para elegir coberturas, rutas de flanqueo, líneas de frente y dónde atacar o defender. Las otras opciones describen Sistemas de percepción, Búsqueda adversarial, Búsqueda de árbol Monte Carlo."
+          }
+        },
+        {
+          "question": {
+            "en": "A guard becomes alert at awareness 1.0 but calms down to suspicious only below 0.7. What is the gap good for?",
+            "es": "Un guardia pasa a alerta con conciencia 1.0, pero vuelve a sospecha solo por debajo de 0.7. ¿Para qué sirve esa separación?"
+          },
+          "options": {
+            "en": [
+              "It makes the guard see farther",
+              "It saves computing time",
+              "It stops the guard from flipping between two states when the value hovers around the limit",
+              "It hides the player"
+            ],
+            "es": [
+              "Hace que el guardia vea más lejos",
+              "Ahorra tiempo de cálculo",
+              "Evita que el guardia salte entre dos estados cuando el valor ronda el límite",
+              "Oculta al jugador"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is hysteresis again: enter and leave at different values. With one limit the guard would shout, relax and shout several times a second.",
+            "es": "Es histéresis otra vez: entrar y salir con valores distintos. Con un solo límite el guardia gritaría, se relajaría y volvería a gritar varias veces por segundo."
+          }
+        },
+        {
+          "question": {
+            "en": "Alpha-beta knows that move A guarantees 5 for the maximiser. While examining move B it finds a reply that gives the minimiser 3. What does it do?",
+            "es": "Alfa-beta sabe que la jugada A garantiza 5 a quien maximiza. Al examinar la jugada B encuentra una respuesta que le da 3 a quien minimiza. ¿Qué hace?"
+          },
+          "options": {
+            "en": [
+              "Skip the remaining replies to B, since B can only be worth 3 or less",
+              "Search B more deeply",
+              "Choose B",
+              "Start again with move A"
+            ],
+            "es": [
+              "Omitir las demás respuestas a B, porque B solo puede valer 3 o menos",
+              "Buscar B con más profundidad",
+              "Elegir B",
+              "Empezar de nuevo con la jugada A"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The minimiser would answer B with 3 or something even worse for us. That is enough to reject it, whatever the other replies are. The result is identical to full minimax.",
+            "es": "Quien minimiza respondería a B con 3 o con algo aún peor para nosotros. Eso basta para descartarla, sean cuales sean las demás respuestas. El resultado es idéntico al de minimax completo."
+          }
+        },
+        {
+          "question": {
+            "en": "A Q-learner always takes the action with the highest Q value from the very first episode (epsilon = 0, all Q start at 0). What usually goes wrong?",
+            "es": "Un agente de Q-learning toma siempre la acción con el mayor valor Q desde el primer episodio (epsilon = 0, todos los Q empiezan en 0). ¿Qué suele salir mal?"
+          },
+          "options": {
+            "en": [
+              "It learns too fast",
+              "The table becomes too large",
+              "Rewards become negative",
+              "It repeats the first way that paid something and never discovers better ones"
+            ],
+            "es": [
+              "Aprende demasiado rápido",
+              "La tabla se vuelve demasiado grande",
+              "Las recompensas se vuelven negativas",
+              "Repite el primer camino que pagó algo y nunca descubre otros mejores"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Without exploration, values of untried actions are never corrected. That is why epsilon starts high and falls slowly.",
+            "es": "Sin exploración, los valores de las acciones no probadas nunca se corrigen. Por eso epsilon empieza alto y baja despacio."
+          }
+        }
+      ]
+    },
+    "gai-navigation": {
+      "minutes": 140,
+      "prerequisites": [
+        "gai-pathfinding",
+        "gai-movement"
+      ],
+      "whyItMatters": {
+        "en": "The first pathfinding module answered \"what is the shortest path?\" for one agent on a still map. Shipped games ask harder questions. Can the ox cart use the gap that the courier uses? What happens when two hundred people want the same door? Must every soldier search again because one gate closed? And who steps aside when two characters meet in a corridor? Each question has a well-known answer, and each answer costs something: jump points need uniform terrain, D* Lite needs memory and patience, velocity obstacles say nothing about walls. Knowing the price is what lets you choose. The measurements in this module are taken by the pages themselves, including the cases where the clever method loses.",
+        "es": "El primer módulo de búsqueda de caminos respondía \"¿cuál es el camino más corto?\" para un agente en un mapa quieto. Los juegos publicados hacen preguntas más difíciles. ¿Puede la carreta de bueyes pasar por el hueco que usa el mensajero? ¿Qué pasa cuando doscientas personas quieren la misma puerta? ¿Tiene que buscar de nuevo cada soldado porque se cerró un portón? ¿Y quién se hace a un lado cuando dos personajes se cruzan en un pasillo? Cada pregunta tiene una respuesta conocida y cada respuesta cuesta algo: los puntos de salto exigen un terreno uniforme, D* Lite pide memoria y paciencia, y los obstáculos de velocidad no saben nada de paredes. Conocer el precio es lo que te permite elegir. Las mediciones de este módulo las hacen las propias páginas, incluidos los casos en los que el método ingenioso pierde."
+      },
+      "objectives": {
+        "en": [
+          "Search a triangle navmesh for agents of different radius and turn the corridor into a path that keeps its distance from corners.",
+          "Implement jump point search and check it against A* on hundreds of random maps.",
+          "Build a flow field with several goals and a crowd price, and measure how fast a crowd leaves.",
+          "Repair a shortest path after map changes with D* Lite and say when a restart is cheaper.",
+          "Choose collision-free velocities with velocity obstacles and explain why sharing the effort removes the jitter."
+        ],
+        "es": [
+          "Buscar en una malla de triángulos para agentes de distinto radio y convertir el corredor en un camino que guarde distancia con las esquinas.",
+          "Implementar jump point search y comprobarlo contra A* en cientos de mapas aleatorios.",
+          "Construir un campo de flujo con varias metas y un precio por aglomeración, y medir qué tan rápido sale una multitud.",
+          "Reparar un camino más corto tras cambios en el mapa con D* Lite y decir cuándo conviene más reiniciar.",
+          "Elegir velocidades sin choques con obstáculos de velocidad y explicar por qué repartir el esfuerzo elimina el temblor."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "A* with heuristics, the funnel algorithm and flow fields (Pathfinding)",
+          "Steering and time of closest approach (Movement and Steering)"
+        ],
+        "es": [
+          "A* con heurísticas, el algoritmo del embudo y campos de flujo (Búsqueda de caminos)",
+          "Dirección y tiempo de máximo acercamiento (Movimiento y dirección)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Size belongs in the search: filter portals that are too narrow, shorten the rest by the radius, and round the corners at the end.",
+          "JPS returns the same cost as A* with far fewer heap operations, but only on uniform-cost grids, and it looks at more cells while sliding.",
+          "A shared field that knows about distance only builds queues; adding a price for crowded cells spreads people over all exits.",
+          "D* Lite pays off when changes are small and near the walker; changes near the goal can cost more than starting again.",
+          "Pathfinding handles walls, local avoidance handles neighbours, and a final push-apart pass handles what both miss."
+        ],
+        "es": [
+          "El tamaño pertenece a la búsqueda: descarta los portales demasiado estrechos, acorta los demás según el radio y redondea las esquinas al final.",
+          "JPS devuelve el mismo costo que A* con muchas menos operaciones de cola, pero solo en cuadrículas de costo uniforme, y mira más celdas al deslizarse.",
+          "Un campo compartido que solo conoce la distancia forma filas; agregar un precio a las celdas llenas reparte a la gente entre todas las salidas.",
+          "D* Lite conviene cuando los cambios son pequeños y cercanos al caminante; los cambios cerca de la meta pueden costar más que empezar de nuevo.",
+          "La búsqueda de caminos se ocupa de las paredes, la evasión local de los vecinos y una última pasada de separación de lo que a las dos se les escapa."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing one path for a point and giving it to every unit, so that big bodies get stuck at the first gap.",
+          "Using JPS on a map with mud or roads: it silently ignores terrain costs.",
+          "Counting expanded nodes only. Cell checks, heap work and memory are costs too, so time the real thing on your own maps.",
+          "Letting both walkers assume that the other one will not move: they dodge, see a free road, return, and dodge again."
+        ],
+        "es": [
+          "Calcular un camino para un punto y dárselo a todas las unidades, de modo que los cuerpos grandes se atoran en el primer hueco.",
+          "Usar JPS en un mapa con lodo o caminos: ignora los costos del terreno sin avisar.",
+          "Contar solo los nodos expandidos. Revisar celdas, manejar la cola y usar memoria también cuestan, así que mide el tiempo real en tus propios mapas.",
+          "Dejar que los dos caminantes supongan que el otro no se moverá: esquivan, ven el camino libre, regresan y vuelven a esquivar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the navmesh page change the ox cart's radius from 12 to 10 and predict whether it will use the gap between the barns (22 px wide) before you run it.",
+          "On paper: on an empty 8-way grid, mark which neighbours JPS keeps when it arrives moving right, and which when it arrives moving down-right. Explain why each dropped neighbour is reachable just as cheaply without this cell.",
+          "Core: add a third gate at the bottom of the square in the crowd page and compare how both versions use it.",
+          "Core: extend D* Lite to 8-way moves without cutting corners (heuristic: octile) and check it against A* after every event.",
+          "Stretch: teach the velocity-obstacle walkers about walls: add the time until a disc touches a wall segment to `hit`, and make ten walkers cross a doorway in both directions."
+        ],
+        "es": [
+          "Calentamiento: en la página de la malla cambia el radio de la carreta de 12 a 10 y predice si usará el hueco entre los graneros (22 px de ancho) antes de ejecutarla.",
+          "En papel: en una cuadrícula vacía de 8 direcciones marca qué vecinos conserva JPS cuando llega moviéndose a la derecha y cuáles cuando llega en diagonal abajo-derecha. Explica por qué a cada vecino descartado se llega igual de barato sin pasar por esta celda.",
+          "Núcleo: agrega una tercera puerta en la parte baja de la plaza en la página de la multitud y compara cómo la usan las dos versiones.",
+          "Núcleo: extiende D* Lite a movimientos en 8 direcciones sin cortar esquinas (heurística: octil) y compáralo con A* después de cada evento.",
+          "Desafío: enséñales las paredes a los caminantes con obstáculos de velocidad: agrega a `hit` el tiempo hasta que un disco toca un segmento de pared y haz que diez caminantes crucen una puerta en ambos sentidos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The gap between the barns is 22 px wide. Why can the ox cart with radius 12 not use it although its centre would fit easily?",
+          "JPS expanded 18 nodes and A* 70, but JPS checked more cells (1605 against 1022). How can it still be faster?",
+          "After \"the door at (18, 12) opens again\" D* Lite needed only 5 expansions. After blocking three sides of the goal it needed 717. What explains the difference?",
+          "Two walkers meet head-on. With plain velocity obstacles they changed their minds 100 times, with the reciprocal version 4 times. Why?"
+        ],
+        "es": [
+          "El hueco entre los graneros mide 22 px de ancho. ¿Por qué la carreta de radio 12 no puede usarlo aunque su centro cabría sin problema?",
+          "JPS expandió 18 nodos y A* 70, pero JPS revisó más celdas (1605 contra 1022). ¿Cómo puede ser más rápido de todos modos?",
+          "Después de que \"se abre otra vez la puerta de (18, 12)\" D* Lite necesitó solo 5 expansiones. Al bloquear tres lados de la meta necesitó 717. ¿Qué explica la diferencia?",
+          "Dos caminantes se encuentran de frente. Con obstáculos de velocidad simples cambiaron de idea 100 veces y con la versión recíproca 4 veces. ¿Por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Triangle Navmeshes and Agent Size",
+            "es": "Mallas de triángulos y tamaño del agente"
+          },
+          "definition": {
+            "en": "A navigation mesh made of triangles that share edges (portals). A* finds a corridor of triangles, the funnel algorithm finds the shortest line through its portals, and the radius of the body decides which portals are wide enough and how far the line must stay from their ends.",
+            "es": "Una malla de navegación hecha de triángulos que comparten aristas (portales). A* encuentra un corredor de triángulos, el algoritmo del embudo halla la línea más corta a través de sus portales, y el radio del cuerpo decide qué portales son suficientemente anchos y a qué distancia de sus extremos debe quedar la línea."
+          }
+        },
+        {
+          "term": {
+            "en": "Jump Point Search",
+            "es": "Jump point search"
+          },
+          "definition": {
+            "en": "A version of A* for uniform-cost 8-way grids that removes symmetric paths. From each node it slides in straight and diagonal lines and only stops at jump points: the goal, or cells beside the end of a wall where turning can matter. It returns optimal paths while expanding far fewer nodes.",
+            "es": "Una versión de A* para cuadrículas de 8 direcciones y costo uniforme que elimina caminos simétricos. Desde cada nodo se desliza en líneas rectas y diagonales y solo se detiene en puntos de salto: la meta o celdas junto al final de una pared, donde girar puede importar. Devuelve caminos óptimos expandiendo muchos menos nodos."
+          }
+        },
+        {
+          "term": {
+            "en": "Flow Fields for Crowds",
+            "es": "Campos de flujo para multitudes"
+          },
+          "definition": {
+            "en": "One Dijkstra search started from all goals at once gives every cell its cost to the nearest goal, and each agent walks downhill. Adding a price that grows with the number of people in a cell and refreshing the field now and then makes the crowd use farther but emptier exits.",
+            "es": "Una sola búsqueda de Dijkstra iniciada desde todas las metas a la vez da a cada celda su costo hasta la meta más cercana, y cada agente camina cuesta abajo. Agregar un precio que crece con el número de personas en una celda y refrescar el campo de vez en cuando hace que la multitud use salidas más lejanas pero más vacías."
+          }
+        },
+        {
+          "term": {
+            "en": "Incremental Replanning with D* Lite",
+            "es": "Replanificación incremental con D* Lite"
+          },
+          "definition": {
+            "en": "A search that keeps its results between queries. It runs from the goal to the agent and stores for every cell a value g and a one-step look-ahead value rhs. When the map changes, only cells whose two values disagree are put back in the queue and repaired.",
+            "es": "Una búsqueda que conserva sus resultados entre consultas. Va de la meta al agente y guarda para cada celda un valor g y un valor rhs que mira un paso adelante. Cuando el mapa cambia, solo las celdas cuyos dos valores no coinciden vuelven a la cola y se reparan."
+          }
+        },
+        {
+          "term": {
+            "en": "Velocity Obstacles",
+            "es": "Obstáculos de velocidad"
+          },
+          "definition": {
+            "en": "The set of velocities that would make an agent hit a neighbour within some time if that neighbour keeps moving as it does. The agent picks the velocity closest to its wish outside (or least inside) that set. In the reciprocal version both agents take half of the dodge, which removes oscillation.",
+            "es": "El conjunto de velocidades con las que un agente chocaría con un vecino dentro de cierto tiempo si ese vecino sigue moviéndose igual. El agente elige la velocidad más cercana a su deseo fuera de ese conjunto (o lo menos adentro posible). En la versión recíproca ambos agentes hacen la mitad del esquive, lo que elimina la oscilación."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Path Symmetry",
+            "es": "Simetría de caminos"
+          },
+          "definition": {
+            "en": "When many paths between two cells have the same cost because they use the same moves in a different order. A* examines them all; jump point search keeps only one representative (diagonal moves first).",
+            "es": "Cuando muchos caminos entre dos celdas cuestan lo mismo porque usan los mismos movimientos en otro orden. A* los examina todos; jump point search conserva un solo representante (primero los movimientos diagonales)."
+          }
+        },
+        {
+          "term": {
+            "en": "Push-Apart Pass",
+            "es": "Pasada de separación"
+          },
+          "definition": {
+            "en": "A last step after movement that finds overlapping bodies and moves each half of the overlap away from the other. It guarantees what steering only wishes for.",
+            "es": "Un último paso después del movimiento que busca cuerpos encimados y aleja a cada uno la mitad del traslape. Garantiza lo que la dirección solo desea."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "D. Harabor: Jump Point Search",
+            "es": "D. Harabor: Jump Point Search (en inglés)"
+          },
+          "url": "https://harablog.wordpress.com/2011/09/07/jump-point-search/"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro: Crowd Pathfinding and Steering Using Flow Field Tiles (PDF)",
+            "es": "Game AI Pro: multitudes con campos de flujo por secciones (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf"
+        },
+        {
+          "label": {
+            "en": "Koenig and Likhachev: D* Lite (PDF)",
+            "es": "Koenig y Likhachev: D* Lite (PDF, en inglés)"
+          },
+          "url": "https://idm-lab.org/bib/abstracts/papers/aaai02b.pdf"
+        },
+        {
+          "label": {
+            "en": "UNC GAMMA: Optimal Reciprocal Collision Avoidance",
+            "es": "UNC GAMMA: evasión recíproca óptima de colisiones (ORCA, en inglés)"
+          },
+          "url": "https://gamma.cs.unc.edu/ORCA/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the navmesh page the raw path of the ox cart (radius 12) comes within 4.3 px of a corner although every portal was shortened by 12 px. Why?",
+            "es": "En la página de la malla, el camino sin corregir de la carreta (radio 12) pasa a 4.3 px de una esquina aunque cada portal se acortó 12 px. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The funnel algorithm has rounding errors",
+              "Between two portals around the same corner the straight line can pass closer than both shortened ends",
+              "The mesh has too few triangles",
+              "A* chose the wrong corridor"
+            ],
+            "es": [
+              "El algoritmo del embudo tiene errores de redondeo",
+              "Entre dos portales alrededor de la misma esquina, la recta puede pasar más cerca que los dos extremos acortados",
+              "La malla tiene muy pocos triángulos",
+              "A* eligió el corredor equivocado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shortening protects the path only where it crosses a portal. Between portals it can cut across. That is why the page adds a rounding step, or why tools such as Recast shrink the walkable area by the radius before building the mesh.",
+            "es": "Acortar protege el camino solo donde cruza un portal. Entre portales puede atajar. Por eso la página agrega un paso que redondea, y por eso herramientas como Recast encogen la zona transitable según el radio antes de construir la malla."
+          }
+        },
+        {
+          "question": {
+            "en": "Which position for a triangle made A* on the mesh find better corridors in 200 random trips?",
+            "es": "¿Qué posición para cada triángulo hizo que A* en la malla encontrara mejores corredores en 200 viajes aleatorios?"
+          },
+          "options": {
+            "en": [
+              "The middle of the edge by which the path entered it",
+              "The centre of the triangle",
+              "Its first vertex",
+              "The corner nearest to the goal"
+            ],
+            "es": [
+              "El punto medio de la arista por la que entró el camino",
+              "El centro del triángulo",
+              "Su primer vértice",
+              "La esquina más cercana a la meta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With edge middles 180 trips were optimal and the average excess was 0.8%; with centres 162 and 2.3%. Neither is perfect, because the true length is only known after pulling the string.",
+            "es": "Con puntos medios de aristas, 180 viajes fueron óptimos y el exceso promedio fue de 0.8%; con centros, 162 y 2.3%. Ninguno es perfecto, porque la longitud real solo se conoce después de tensar el hilo."
+          }
+        },
+        {
+          "question": {
+            "en": "Your strategy map has roads (cost 1) and swamp (cost 4). Can you replace A* with JPS?",
+            "es": "Tu mapa de estrategia tiene caminos (costo 1) y pantano (costo 4). ¿Puedes reemplazar A* por JPS?"
+          },
+          "options": {
+            "en": [
+              "Yes, JPS always returns the same cost as A*",
+              "Yes, if the heuristic is multiplied by 4",
+              "Yes, but only with 4-way moves",
+              "No, its pruning assumes that all cells cost the same"
+            ],
+            "es": [
+              "Sí, JPS siempre devuelve el mismo costo que A*",
+              "Sí, si la heurística se multiplica por 4",
+              "Sí, pero solo con movimientos en 4 direcciones",
+              "No, su poda supone que todas las celdas cuestan lo mismo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "JPS skips neighbours because another path of equal cost exists. With different terrain costs that is false, so it would slide straight through the swamp.",
+            "es": "JPS omite vecinos porque existe otro camino de igual costo. Con terrenos de distinto costo eso es falso, así que se deslizaría derecho por el pantano."
+          }
+        },
+        {
+          "question": {
+            "en": "Both versions of the square use one flow field. Why does the priced version finish after 76 ticks instead of 109?",
+            "es": "Las dos versiones de la plaza usan un campo de flujo. ¿Por qué la versión con precio termina en 76 ticks en lugar de 109?"
+          },
+          "options": {
+            "en": [
+              "Its agents walk faster",
+              "It finds shorter paths",
+              "It sends half of the people to the farther gates, so the near gate is no longer the bottleneck",
+              "It lets two agents share a cell"
+            ],
+            "es": [
+              "Sus agentes caminan más rápido",
+              "Encuentra caminos más cortos",
+              "Envía a la mitad de la gente a las puertas más lejanas, así que la puerta cercana deja de ser el cuello de botella",
+              "Permite que dos agentes compartan una celda"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A gate one cell wide lets one person through per tick. With distance only, 108 people chose it and waited. With the crowd price the split was 75 and 75, and many walked farther but arrived sooner.",
+            "es": "Una puerta de una celda deja pasar a una persona por tick. Solo con la distancia, 108 personas la eligieron y esperaron. Con el precio por aglomeración el reparto fue de 75 y 75, y muchos caminaron más pero llegaron antes."
+          }
+        },
+        {
+          "question": {
+            "en": "In D* Lite, a cell has g = 12 and rhs = 9. What does that mean?",
+            "es": "En D* Lite, una celda tiene g = 12 y rhs = 9. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The cell is a wall",
+              "Its neighbours now offer a cheaper way to the goal, so the cell waits in the queue to be lowered",
+              "The cell was never visited",
+              "The path through it got 3 steps longer"
+            ],
+            "es": [
+              "La celda es una pared",
+              "Sus vecinos ofrecen ahora un camino más barato a la meta, así que la celda espera en la cola para bajar su valor",
+              "La celda nunca se visitó",
+              "El camino que pasa por ella se alargó 3 pasos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "rhs is computed from the neighbours, g is the stored belief. If rhs is smaller, the cell improved (for example a door opened); if it is larger, the old value is out of date and must be raised first.",
+            "es": "rhs se calcula con los vecinos y g es la creencia guardada. Si rhs es menor, la celda mejoró (por ejemplo, se abrió una puerta); si es mayor, el valor viejo ya no sirve y primero hay que subirlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Forty units with forty different goals share a map whose doors open and close every few seconds. Which argument speaks AGAINST one D* Lite per unit?",
+            "es": "Cuarenta unidades con cuarenta metas distintas comparten un mapa cuyas puertas se abren y cierran cada pocos segundos. ¿Qué argumento va EN CONTRA de un D* Lite por unidad?"
+          },
+          "options": {
+            "en": [
+              "Each one needs its own g and rhs for the whole map, and every door change must be repaired forty times",
+              "It cannot handle doors that open",
+              "It returns longer paths than A*",
+              "It needs an 8-way grid"
+            ],
+            "es": [
+              "Cada uno necesita sus propios g y rhs para todo el mapa, y cada cambio de puerta debe repararse cuarenta veces",
+              "No puede manejar puertas que se abren",
+              "Devuelve caminos más largos que A*",
+              "Necesita una cuadrícula de 8 direcciones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The saving comes from keeping a whole search in memory. For many short-lived paths, plain A* (perhaps on a hierarchy) is often simpler and cheaper. D* Lite shines for one long journey in a world discovered on the way.",
+            "es": "El ahorro viene de conservar una búsqueda entera en memoria. Para muchos caminos de vida corta, A* simple (quizá sobre una jerarquía) suele ser más sencillo y barato. D* Lite brilla en un viaje largo por un mundo que se descubre en el camino."
+          }
+        },
+        {
+          "question": {
+            "en": "Two discs are 100 px apart, the sum of their radii is 14 px, and they approach at 80 px/s along the line between them. When do they touch?",
+            "es": "Dos discos están a 100 px, la suma de sus radios es de 14 px y se acercan a 80 px/s por la línea que los une. ¿Cuándo se tocan?"
+          },
+          "options": {
+            "en": [
+              "After 1.25 s",
+              "After 0.175 s",
+              "Never",
+              "After 1.075 s"
+            ],
+            "es": [
+              "Después de 1.25 s",
+              "Después de 0.175 s",
+              "Nunca",
+              "Después de 1.075 s"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "They touch when the distance between centres is 14 px: (100 - 14) / 80 = 1.075 s. Forgetting the radii gives 1.25 s, and the agents dodge too late.",
+            "es": "Se tocan cuando la distancia entre centros es de 14 px: (100 - 14) / 80 = 1.075 s. Olvidar los radios da 1.25 s, y los agentes esquivan demasiado tarde."
+          }
+        },
+        {
+          "question": {
+            "en": "In the harbour, the bridge cells cost 40 more from the bell at t=2 s and become solid at t=5 s. What would happen without the first step?",
+            "es": "En el puerto, las celdas del puente cuestan 40 más desde la campana en t=2 s y se vuelven sólidas en t=5 s. ¿Qué pasaría sin el primer paso?"
+          },
+          "options": {
+            "en": [
+              "The field could not be computed",
+              "People would keep entering and some would stand on the bridge when it lifts",
+              "Everybody would use the south bridge from the start",
+              "The cart would arrive sooner"
+            ],
+            "es": [
+              "No se podría calcular el campo",
+              "La gente seguiría entrando y algunos estarían sobre el puente cuando se levante",
+              "Todos usarían el puente sur desde el principio",
+              "La carreta llegaría antes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A high price is a polite closing: those already on the bridge still have a downhill way out, but nobody new finds it attractive. Making the cells solid at once would trap them inside walls.",
+            "es": "Un precio alto es un cierre amable: quienes ya están en el puente aún tienen una salida cuesta abajo, pero a nadie nuevo le parece atractivo. Volver sólidas las celdas de golpe los dejaría atrapados dentro de paredes."
+          }
+        },
+        {
+          "question": {
+            "en": "Which job should NOT be given to the local avoidance layer?",
+            "es": "¿Qué trabajo NO se le debe dar a la capa de evasión local?"
+          },
+          "options": {
+            "en": [
+              "Passing a walker who comes from the front",
+              "Slowing down behind a slow neighbour",
+              "Finding the way out of a dead-end street",
+              "Sharing a dodge between two agents"
+            ],
+            "es": [
+              "Pasar a un caminante que viene de frente",
+              "Frenar detrás de un vecino lento",
+              "Encontrar la salida de un callejón sin salida",
+              "Repartir un esquive entre dos agentes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Local avoidance looks a second or two ahead and has no map. Leaving a dead end means walking away from the goal for a while, which only a path search can justify.",
+            "es": "La evasión local mira uno o dos segundos adelante y no tiene mapa. Salir de un callejón significa alejarse de la meta un rato, algo que solo una búsqueda de caminos puede justificar."
+          }
+        }
+      ]
+    },
+    "gai-tactics": {
+      "minutes": 140,
+      "prerequisites": [
+        "gai-navigation",
+        "gai-advanced"
+      ],
+      "whyItMatters": {
+        "en": "Players do not see your code, they see behaviour, and they judge it in seconds. A guard who spots them through a hedge is a cheat; a guard who hesitates, says \"who is there?\" and then searches the right corner is clever. Six enemies who strike at the same moment are unfair even if their damage is low; two at a time, with a visible wind-up, make a good fight at the same numbers. The techniques here are the quiet machinery behind that impression. They are simple, but each one hides a classic mistake: old news overwriting fresh news, tokens that are never returned, an average that looks fair and a distribution that is not. You will build each part, break it on purpose, and measure the difference.",
+        "es": "Quien juega no ve tu código, ve comportamiento, y lo juzga en segundos. Un guardia que te descubre a través de un seto hace trampa; uno que duda, pregunta \"¿quién anda ahí?\" y luego busca en el rincón correcto es listo. Seis enemigos que golpean en el mismo instante son injustos aunque hagan poco daño; dos a la vez, con un aviso visible, dan una buena pelea con los mismos números. Las técnicas de este módulo son la maquinaria silenciosa detrás de esa impresión. Son sencillas, pero cada una esconde un error clásico: noticias viejas que pisan a las nuevas, fichas que nunca se devuelven, un promedio que parece justo y una distribución que no lo es. Construirás cada pieza, la romperás a propósito y medirás la diferencia."
+      },
+      "objectives": {
+        "en": [
+          "Build a detection meter from distance, angle, exposure, light, posture and sound, and explain any alarm factor by factor.",
+          "Store knowledge as dated records, merge late messages correctly and let doubt grow with age.",
+          "Write a tactical query that generates, filters and scores positions, and reserve the results for a team.",
+          "Limit simultaneous attacks with a token pool that is fair to every enemy and survives bugs.",
+          "Compare difficulty rules by distribution, not only by average, for players of different skill."
+        ],
+        "es": [
+          "Construir un medidor de detección con distancia, ángulo, exposición, luz, postura y sonido, y explicar cualquier alarma factor por factor.",
+          "Guardar el conocimiento como registros con fecha, combinar bien los mensajes tardíos y dejar que la duda crezca con la edad.",
+          "Escribir una consulta táctica que genere, filtre y puntúe posiciones, y reservar los resultados para un equipo.",
+          "Limitar los ataques simultáneos con una reserva de fichas justa con cada enemigo y resistente a errores.",
+          "Comparar reglas de dificultad por su distribución, no solo por su promedio, para jugadores de distinta habilidad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Vision cones, awareness meters and influence maps (Perception, Strategy and Learning)",
+          "State machines and blackboards (Decision Making)"
+        ],
+        "es": [
+          "Conos de visión, medidores de alerta y mapas de influencia (Percepción, estrategia y aprendizaje)",
+          "Máquinas de estados y pizarras (Toma de decisiones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Detection is a rate, not a switch: multiply independent factors, integrate over time, and show the player the meter through behaviour.",
+          "Keep WHEN something was seen, not when the message arrived; the newest observation wins.",
+          "Position choice is filter first, score second, reserve last, with weights that give each enemy type its character.",
+          "Attack tokens turn a crowd into a rhythm. Give them to whoever has waited longest, and let them expire.",
+          "Two rules with the same win rate can feel opposite; look at sudden defeats and first contacts."
+        ],
+        "es": [
+          "La detección es un ritmo, no un interruptor: multiplica factores independientes, acumula en el tiempo y muestra el medidor mediante el comportamiento.",
+          "Guarda CUÁNDO se vio algo, no cuándo llegó el mensaje; gana la observación más reciente.",
+          "Elegir posición es primero filtrar, luego puntuar y al final reservar, con pesos que dan carácter a cada tipo de enemigo.",
+          "Las fichas de ataque convierten a una multitud en un ritmo. Dáselas a quien más ha esperado y haz que caduquen.",
+          "Dos reglas con el mismo porcentaje de victorias pueden sentirse opuestas; fíjate en las derrotas repentinas y en los primeros contactos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading the player's position \"just for the search phase\". Players notice guards that search exactly where they hide.",
+          "Overwriting a fresh sighting with a message that was sent earlier and arrived later.",
+          "Taking a token in one state and releasing it in another, so that a death, a stun or a cutscene in between loses it for ever.",
+          "Tuning difficulty with your own reflexes as the only test player."
+        ],
+        "es": [
+          "Leer la posición del jugador \"solo para la fase de búsqueda\". La gente nota a los guardias que buscan justo donde está escondida.",
+          "Pisar un avistamiento reciente con un mensaje que se envió antes y llegó después.",
+          "Tomar una ficha en un estado y devolverla en otro, de modo que una muerte, un aturdimiento o una escena entre ambos la pierda para siempre.",
+          "Ajustar la dificultad con tus propios reflejos como único jugador de prueba."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the visibility page move the first lamp 40 px to the left and predict which of the five crossings now raise the alarm.",
+          "On paper: a crouched player (size 0.35) stands at half the sight range, straight ahead, fully exposed, in light 0.8. Compute the product, then the light level at which a standing player (size 1) would be equally visible.",
+          "Core: add a \"medic\" weight set to the position query that values being near allies and out of sight, and check that its best cell makes sense.",
+          "Core: let heavy beetles cost two tokens and light ones one, with a pool of three, and print the number of hits and the longest wait of each type.",
+          "Stretch: replace the scripted thief of the night watch with one who chooses routes by the light map and the guards' last known gaze, and measure over 200 seeds how often the thief escapes."
+        ],
+        "es": [
+          "Calentamiento: en la página de visibilidad mueve la primera lámpara 40 px a la izquierda y predice cuáles de los cinco cruces disparan ahora la alarma.",
+          "En papel: un jugador agachado (tamaño 0.35) está a la mitad del alcance de la vista, justo enfrente, totalmente expuesto y con luz 0.8. Calcula el producto y luego el nivel de luz con el que un jugador de pie (tamaño 1) sería igual de visible.",
+          "Núcleo: agrega a la consulta de posiciones un conjunto de pesos para \"médico\" que valore estar cerca de aliados y fuera de la vista, y comprueba que su mejor celda tenga sentido.",
+          "Núcleo: haz que los escarabajos pesados cuesten dos fichas y los ligeros una, con una reserva de tres, e imprime los golpes y la espera más larga de cada tipo.",
+          "Desafío: reemplaza al ladrón con guion de la ronda nocturna por uno que elija rutas según el mapa de luz y la última mirada conocida de los guardias, y mide en 200 semillas cuántas veces escapa."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Crouching under the lamp still raised the alarm, later than walking. How can moving slowly be both safer and more dangerous?",
+          "Jon sees the runner at 4.3 s. At 4.6 s a radio message arrives that Ida sent at 3.0 s. What should Jon do with it?",
+          "With \"nearest first\", three beetles got 9 turns and two got none. Why is that bad even if the knight takes the same damage?",
+          "The warm-up rule and the flat rule give the same win rates. Which numbers show that they feel different?"
+        ],
+        "es": [
+          "Agacharse bajo la lámpara también disparó la alarma, solo que más tarde que caminar. ¿Cómo puede moverse despacio ser a la vez más seguro y más peligroso?",
+          "Jon ve al corredor a los 4.3 s. A los 4.6 s llega un mensaje de radio que Ida envió a los 3.0 s. ¿Qué debe hacer Jon con él?",
+          "Con \"el más cercano primero\", tres escarabajos tuvieron 9 turnos y dos ninguno. ¿Por qué es malo aunque el caballero reciba el mismo daño?",
+          "La regla con calentamiento y la regla plana dan los mismos porcentajes de victoria. ¿Qué números muestran que se sienten distintas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Graded Detection",
+            "es": "Detección gradual"
+          },
+          "definition": {
+            "en": "A perception model in which visibility is a product of factors (distance, angle, exposed part of the body, light, posture) that fills a meter over time together with sound. Thresholds on the meter trigger curiosity and alarm, so players get a warning and can react.",
+            "es": "Un modelo de percepción en el que la visibilidad es un producto de factores (distancia, ángulo, parte expuesta del cuerpo, luz, postura) que, junto con el sonido, llena un medidor en el tiempo. Los umbrales del medidor activan la curiosidad y la alarma, así que hay un aviso y tiempo para reaccionar."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory and Shared Knowledge",
+            "es": "Memoria y conocimiento compartido"
+          },
+          "definition": {
+            "en": "Each agent stores records of what it observed (position, velocity, time, source) and decides from them, never from the true state. Records are shared with a delay, merged by time of observation, extrapolated for a moment and trusted less as they age.",
+            "es": "Cada agente guarda registros de lo que observó (posición, velocidad, hora, fuente) y decide con ellos, nunca con el estado real. Los registros se comparten con retraso, se combinan según la hora de observación, se extrapolan por un momento y merecen menos confianza al envejecer."
+          }
+        },
+        {
+          "term": {
+            "en": "Tactical Position Scoring",
+            "es": "Puntuación de posiciones tácticas"
+          },
+          "definition": {
+            "en": "A query that generates candidate positions, removes the impossible ones with cheap filters and ranks the rest by a weighted sum of criteria such as cover, range, walking distance, flank angle and distance to allies. The chosen place is reserved so that team members spread out.",
+            "es": "Una consulta que genera posiciones candidatas, elimina las imposibles con filtros baratos y ordena el resto con una suma ponderada de criterios como cobertura, distancia, pasos, ángulo de flanqueo y separación de los aliados. El lugar elegido se reserva para que el equipo se reparta."
+          }
+        },
+        {
+          "term": {
+            "en": "Squads and Attack Tokens",
+            "es": "Escuadrones y fichas de ataque"
+          },
+          "definition": {
+            "en": "Coordination through a shared resource: an enemy may start an attack only while it holds a token from a small pool. The pool size sets the pressure on the player, the order of service sets who acts, and an expiry time returns tokens that were lost.",
+            "es": "Coordinación mediante un recurso compartido: un enemigo solo puede iniciar un ataque mientras tiene una ficha de una reserva pequeña. El tamaño de la reserva fija la presión sobre el jugador, el orden de atención decide quién actúa y una caducidad devuelve las fichas perdidas."
+          }
+        },
+        {
+          "term": {
+            "en": "Measuring Fair Difficulty",
+            "es": "Medir la dificultad justa"
+          },
+          "definition": {
+            "en": "Simulating many seeded fights with player models of different skill and comparing distributions: win rates, time until the first hit, streaks and sudden defeats. Rules such as harmless first shots and a pause after a hit change how a fight feels without changing how hard it is.",
+            "es": "Simular muchas peleas con semilla usando modelos de jugadores de distinta habilidad y comparar distribuciones: victorias, tiempo hasta el primer golpe, rachas y derrotas repentinas. Reglas como los primeros tiros inofensivos y una pausa tras un acierto cambian cómo se siente la pelea sin cambiar qué tan difícil es."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Last Known Position",
+            "es": "Última posición conocida"
+          },
+          "definition": {
+            "en": "The place where an agent last perceived its target. Guards move and search relative to it, and games often draw it as a ghost so that players can use the mistake.",
+            "es": "El lugar donde un agente percibió por última vez a su objetivo. Los guardias se mueven y buscan respecto a él, y los juegos suelen dibujarlo como un fantasma para que se pueda aprovechar el error."
+          }
+        },
+        {
+          "term": {
+            "en": "Token Starvation",
+            "es": "Inanición de fichas"
+          },
+          "definition": {
+            "en": "When the rule for handing out a scarce permission always prefers the same agents, so others never act. Serving the longest wait first prevents it.",
+            "es": "Cuando la regla para repartir un permiso escaso siempre prefiere a los mismos agentes y otros nunca actúan. Atender primero a quien más ha esperado lo evita."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game AI Pro: Tactical Position Selection (PDF)",
+            "es": "Game AI Pro: selección de posiciones tácticas (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter26_Tactical_Position_Selection.pdf"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro: Beyond the Kung-Fu Circle, managing NPC attacks (PDF)",
+            "es": "Game AI Pro: más allá del círculo de kung-fu, gestión de ataques (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro 3: Using Your Combat AI Accuracy to Balance Difficulty (PDF)",
+            "es": "Game AI Pro 3: usar la puntería de la IA para equilibrar la dificultad (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter33_Using_Your_Combat_AI_Accuracy_to_Balance_Difficulty.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A player hides behind a pillar with one arm sticking out. Which factor of the detection product should change?",
+            "es": "Alguien se esconde detrás de un pilar con un brazo afuera. ¿Qué factor del producto de detección debe cambiar?"
+          },
+          "options": {
+            "en": [
+              "Light",
+              "Distance",
+              "Exposed part of the body, for example 1 of 5 sample points",
+              "None: line of sight to the centre is blocked"
+            ],
+            "es": [
+              "La luz",
+              "La distancia",
+              "La parte expuesta del cuerpo, por ejemplo 1 de 5 puntos de muestra",
+              "Ninguno: la línea de visión al centro está bloqueada"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Sampling several points turns cover into a value between 0 and 1. A single ray to the centre makes the arm invisible and a step to the side fully visible.",
+            "es": "Muestrear varios puntos convierte la cobertura en un valor entre 0 y 1. Un solo rayo al centro hace invisible el brazo y totalmente visible un paso al costado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the page MULTIPLY the visibility factors?",
+            "es": "¿Por qué la página MULTIPLICA los factores de visibilidad?"
+          },
+          "options": {
+            "en": [
+              "Any factor at 0 (wrong angle, full cover) must make the total 0",
+              "Products are easier to compute than sums",
+              "So that the result is always above 1",
+              "Because light and distance are the same thing"
+            ],
+            "es": [
+              "Cualquier factor en 0 (ángulo equivocado, cobertura total) debe volver 0 el total",
+              "Los productos son más fáciles de calcular que las sumas",
+              "Para que el resultado siempre sea mayor que 1",
+              "Porque la luz y la distancia son lo mismo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With a sum, a brightly lit player behind the guard would still be \"a bit visible\". Multiplying gives every factor a veto, just like considerations in utility AI.",
+            "es": "Con una suma, alguien muy iluminado detrás del guardia seguiría siendo \"un poco visible\". Multiplicar le da poder de veto a cada factor, igual que las consideraciones en la IA de utilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Guards store `{ x, y, arrived }`, where `arrived` is when the record reached them, and keep the largest `arrived`. When does this fail?",
+            "es": "Los guardias guardan `{ x, y, arrived }`, donde `arrived` es cuándo les llegó el registro, y conservan el mayor `arrived`. ¿Cuándo falla?"
+          },
+          "options": {
+            "en": [
+              "When two guards see the player at once",
+              "When nobody sees the player",
+              "Never",
+              "When a delayed message describes an older sighting than the one already stored"
+            ],
+            "es": [
+              "Cuando dos guardias ven al jugador a la vez",
+              "Cuando nadie ve al jugador",
+              "Nunca",
+              "Cuando un mensaje atrasado describe un avistamiento más viejo que el ya guardado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The late message has the newest arrival time and the oldest content. Comparing observation times fixed it: the average error in the page fell from 55.0 to 20.1 px.",
+            "es": "El mensaje tardío tiene la llegada más nueva y el contenido más viejo. Comparar las horas de observación lo arregló: el error promedio en la página bajó de 55.0 a 20.1 px."
+          }
+        },
+        {
+          "question": {
+            "en": "A record is 6 s old. What is the most believable use of it?",
+            "es": "Un registro tiene 6 s de antigüedad. ¿Cuál es su uso más creíble?"
+          },
+          "options": {
+            "en": [
+              "Extrapolate the old velocity for 6 s and go there",
+              "Search an area around it whose size grows with the age",
+              "Delete it, since it is worthless",
+              "Treat it like a fresh sighting"
+            ],
+            "es": [
+              "Extrapolar la velocidad vieja durante 6 s e ir ahí",
+              "Buscar en una zona a su alrededor cuyo tamaño crece con la edad",
+              "Borrarlo, porque no sirve de nada",
+              "Tratarlo como un avistamiento nuevo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Velocity is a good guess for about a second. After that the runner has turned, so only the doubt should grow. The ring in the page contained the runner all the time.",
+            "es": "La velocidad es una buena suposición durante cerca de un segundo. Después el corredor ya giró, así que solo debe crecer la duda. El anillo de la página contuvo al corredor todo el tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "A position query checks 640 cells with a line-of-sight test, a path length and five scores. Which order is the cheapest?",
+            "es": "Una consulta de posiciones revisa 640 celdas con una prueba de línea de visión, una longitud de camino y cinco puntuaciones. ¿Qué orden es el más barato?"
+          },
+          "options": {
+            "en": [
+              "Cheap rejections first (walls, too far), then line of sight, then scores for the survivors",
+              "Scores first, then remove the bad ones",
+              "Line of sight for all cells first",
+              "The order does not matter"
+            ],
+            "es": [
+              "Primero los descartes baratos (paredes, demasiado lejos), luego la línea de visión y al final las puntuaciones de las que quedan",
+              "Primero las puntuaciones y luego quitar las malas",
+              "Primero la línea de visión de todas las celdas",
+              "El orden no importa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the page 640 cells shrink to 482, then to 280, before any ray is cast. Expensive tests should see as few candidates as possible.",
+            "es": "En la página, 640 celdas se reducen a 482 y luego a 280 antes de lanzar un solo rayo. Las pruebas caras deben ver la menor cantidad posible de candidatas."
+          }
+        },
+        {
+          "question": {
+            "en": "Two archers asked separately and both were sent to cell (10, 10). What was missing?",
+            "es": "Dos arqueros consultaron por separado y a los dos se les envió a la celda (10, 10). ¿Qué faltaba?"
+          },
+          "options": {
+            "en": [
+              "A higher weight for cover",
+              "A finer grid",
+              "A reservation: the first answer must be excluded, with some space around it, for the next ones",
+              "A random number"
+            ],
+            "es": [
+              "Un peso mayor para la cobertura",
+              "Una cuadrícula más fina",
+              "Una reserva: la primera respuesta debe excluirse, con algo de espacio alrededor, para los siguientes",
+              "Un número aleatorio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The query is right for each of them alone. Coordination comes from shared information, here a list of taken places, not from a smarter score.",
+            "es": "La consulta es correcta para cada uno por separado. La coordinación viene de compartir información, aquí una lista de lugares ocupados, no de una puntuación más ingeniosa."
+          }
+        },
+        {
+          "question": {
+            "en": "After an hour of play enemies circle the player but never attack. Restarting the level fixes it. What do you check first?",
+            "es": "Tras una hora de juego los enemigos rodean al jugador pero nunca atacan. Reiniciar el nivel lo arregla. ¿Qué revisas primero?"
+          },
+          "options": {
+            "en": [
+              "The attack animation",
+              "The random seed",
+              "The player's health",
+              "Whether tokens are lost when an enemy dies or is interrupted"
+            ],
+            "es": [
+              "La animación de ataque",
+              "La semilla aleatoria",
+              "La vida del jugador",
+              "Si se pierden fichas cuando un enemigo muere o es interrumpido"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "This is the signature of a leak: each lost token lowers the pool for good. In the page the leaking fight stops at 21.6 s, while tokens that expire keep it going until the end.",
+            "es": "Es la firma de una fuga: cada ficha perdida reduce la reserva para siempre. En la página, la pelea con fuga se detiene a los 21.6 s, mientras que las fichas con caducidad la mantienen hasta el final."
+          }
+        },
+        {
+          "question": {
+            "en": "The \"warm-up + distance\" rule removed instant hits but sudden defeats rose from 3.7% to 5.1% for novices. Why?",
+            "es": "La regla \"calentamiento + distancia\" eliminó los golpes instantáneos, pero las derrotas repentinas de los novatos subieron de 3.7% a 5.1%. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "The random numbers were worse",
+              "The same number of hits is squeezed into the later shots, so they come closer together",
+              "Novices dodge less with this rule",
+              "The fights last longer"
+            ],
+            "es": [
+              "Los números aleatorios fueron peores",
+              "El mismo número de aciertos se aprieta en los tiros finales, así que llegan más seguidos",
+              "Los novatos esquivan menos con esta regla",
+              "Las peleas duran más"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Fixing one number moved the problem elsewhere. Only the third rule, which makes shots go wide for a second after a hit, removes the streaks. Always look at several measures.",
+            "es": "Arreglar un número movió el problema a otro lado. Solo la tercera regla, que desvía los tiros durante un segundo tras un acierto, elimina las rachas. Mira siempre varias medidas."
+          }
+        },
+        {
+          "question": {
+            "en": "In the night watch Cy runs to the fence instead of following the thief. Which decision produced that?",
+            "es": "En la ronda nocturna Cy corre hacia la cerca en lugar de seguir al ladrón. ¿Qué decisión produjo eso?"
+          },
+          "options": {
+            "en": [
+              "Cy did not get the radio message",
+              "Cy saw the thief first",
+              "Two closer guards already had the chase roles, so the third was told to block",
+              "A random choice"
+            ],
+            "es": [
+              "Cy no recibió el mensaje de radio",
+              "Cy vio primero al ladrón",
+              "Dos guardias más cercanos ya tenían los papeles de persecución, así que al tercero le tocó bloquear",
+              "Una elección al azar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Informed guards are ranked by distance to the last known position. The first two chase, the rest cut off the exit. When the thief comes close to Cy, the ranks change and Cy makes the catch.",
+            "es": "Los guardias informados se ordenan por distancia a la última posición conocida. Los dos primeros persiguen y el resto corta la salida. Cuando el ladrón se acerca a Cy, el orden cambia y Cy lo atrapa."
+          }
+        }
+      ]
+    },
+    "gai-characters": {
+      "minutes": 145,
+      "prerequisites": [
+        "gai-tactics",
+        "gai-decisions"
+      ],
+      "whyItMatters": {
+        "en": "Combat AI is judged in seconds, characters are judged over hours. A blacksmith who works, eats, argues about the forge and remembers that you stole a fish makes a place feel inhabited, and none of it needs a large model: it needs a schedule, a handful of numbers and careful rules about what may interrupt what. The hard part is that such systems surprise their authors. Actions compete, moods feed back into choices, and one day somebody asks why Nell is standing at the well at eleven. That is why this module treats debugging as a topic of its own. A decision that records its reasons, a replay from a seed and a scan over 500 runs will save you more time than any clever algorithm.",
+        "es": "La IA de combate se juzga en segundos; los personajes, durante horas. Una herrera que trabaja, come, discute por la forja y recuerda que robaste un pescado hace que un lugar se sienta habitado, y nada de eso necesita un modelo enorme: necesita un horario, unos cuantos números y reglas cuidadosas sobre qué puede interrumpir a qué. Lo difícil es que esos sistemas sorprenden a sus autores. Las acciones compiten, el ánimo influye en las elecciones y un día alguien pregunta por qué Nell está parada junto al pozo a las once. Por eso este módulo trata la depuración como un tema propio. Una decisión que anota sus razones, una repetición a partir de una semilla y una revisión de 500 partidas te ahorrarán más tiempo que cualquier algoritmo ingenioso."
+      },
+      "objectives": {
+        "en": [
+          "Implement an HTN planner with methods, preconditions and backtracking, and compare it with a search over the same actions.",
+          "Repair the length bias of multiplied scores and use buckets, weighted choice and margins deliberately.",
+          "Run daily schedules with slot reservations, interruptions that resume, and expiring facts on a blackboard.",
+          "Model moods that fade, opinions that last and gossip that weakens, and pick spoken lines by the most specific match.",
+          "Log decisions with their reasons, detect dithering and stuck agents automatically, and reproduce a bug from its seed."
+        ],
+        "es": [
+          "Implementar un planificador HTN con métodos, precondiciones y retroceso, y compararlo con una búsqueda sobre las mismas acciones.",
+          "Corregir el sesgo por longitud de las puntuaciones multiplicadas y usar grupos por rango, elección ponderada y márgenes a propósito.",
+          "Manejar horarios diarios con reservas de lugares, interrupciones que se reanudan y hechos con caducidad en una pizarra.",
+          "Modelar ánimos que se apagan, opiniones que duran y chismes que se debilitan, y elegir frases por la coincidencia más específica.",
+          "Registrar decisiones con sus razones, detectar automáticamente indecisión y agentes atorados, y reproducir un error a partir de su semilla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Utility scores, inertia and GOAP (Decision Making)",
+          "Reservations and dated records (Perception, Tactics and Fair Fights)"
+        ],
+        "es": [
+          "Puntuaciones de utilidad, inercia y GOAP (Toma de decisiones)",
+          "Reservas y registros con fecha (Percepción, táctica y peleas justas)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "GOAP discovers plans, HTN follows recipes: choose HTN when designers want to control how a goal is reached.",
+          "A product of many good factors is a bad score. Compensate for the number of factors before you compare actions.",
+          "A schedule says what and when, smart objects say where and how many, and a stack of interruptions remembers what to go back to.",
+          "Mood is short, opinion is long, and players only believe in either when a line of dialogue shows it.",
+          "Log the reasons at the moment of the decision. Afterwards nobody can reconstruct them."
+        ],
+        "es": [
+          "GOAP descubre planes y HTN sigue recetas: elige HTN cuando el equipo de diseño quiera controlar cómo se llega a una meta.",
+          "Un producto de muchos factores buenos es una mala puntuación. Compensa el número de factores antes de comparar acciones.",
+          "El horario dice qué y cuándo, los objetos inteligentes dicen dónde y cuántos, y una pila de interrupciones recuerda a qué volver.",
+          "El ánimo es corto, la opinión es larga, y quien juega solo cree en ellos cuando una frase los muestra.",
+          "Anota las razones en el momento de la decisión. Después nadie puede reconstruirlas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running a planner every frame, or never again after the first plan. Replan when a condition of the remaining plan breaks.",
+          "Adding a sixth consideration to one action and wondering why it never wins any more.",
+          "Teleporting villagers on screen because the simulation jumps to the schedule while the player is watching.",
+          "Repeating the best line. The third \"You! My fish!\" in a row destroys everything the first one achieved."
+        ],
+        "es": [
+          "Ejecutar un planificador en cada cuadro, o nunca más después del primer plan. Replanifica cuando se rompa una condición del plan restante.",
+          "Agregar una sexta consideración a una acción y preguntarse por qué ya nunca gana.",
+          "Teletransportar aldeanos a la vista porque la simulación salta al horario mientras el jugador mira.",
+          "Repetir la mejor frase. El tercer \"¡Tú! ¡Mi pescado!\" seguido destruye todo lo que logró el primero."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: give the lighthouse keeper 4 coins in the case with the empty store and the burnt wick, and predict the plan and the number of abandoned methods before you run it.",
+          "On paper: an action has three considerations of 0.8. Compute the product, the compensated score p + (1 - p)(1 - 1/n)p and the geometric mean. Do the same for two considerations of 0.7. Which action wins under each rule?",
+          "Core: add a market day to the village schedules: every seventh day all four go to the bench at noon. Decide who waits when only two seats exist, and show the queue.",
+          "Core: version 4 of the gardener still strands the robot in 9 of 500 runs, because 20% is not always enough for the way back. Make the reserve depend on the distance to the post and bring the count to 0 without making plants dry out for longer.",
+          "Stretch: replace the scoring of one villager by an HTN whose tasks are the working day (open the shop, produce, sell, close), keep the utility layer for needs, and explain in the log which layer decided."
+        ],
+        "es": [
+          "Calentamiento: dale 4 monedas al farero en el caso de la tienda vacía y la mecha quemada, y predice el plan y el número de métodos abandonados antes de ejecutarlo.",
+          "En papel: una acción tiene tres consideraciones de 0.8. Calcula el producto, la puntuación compensada p + (1 - p)(1 - 1/n)p y la media geométrica. Haz lo mismo con dos consideraciones de 0.7. ¿Qué acción gana con cada regla?",
+          "Núcleo: agrega un día de mercado a los horarios de la aldea: cada séptimo día los cuatro van a la banca al mediodía. Decide quién espera si solo hay dos asientos y muestra la fila.",
+          "Núcleo: la versión 4 del jardinero todavía deja varado al robot en 9 de 500 partidas, porque 20% no siempre alcanza para volver. Haz que la reserva dependa de la distancia al poste y lleva la cuenta a 0 sin que las plantas pasen más tiempo secas.",
+          "Desafío: reemplaza la puntuación de un aldeano por una HTN cuyas tareas sean la jornada (abrir, producir, vender, cerrar), conserva la capa de utilidad para las necesidades y explica en el registro qué capa decidió."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "With 3 coins the keeper first chose to buy oil and in the end borrowed it. What made the planner change its mind?",
+          "The blind search found 7 steps for the burnt wick, the HTN plan has 8. Is the HTN planner worse?",
+          "Looking up the schedule matches the full simulation only 76% of the time. When is that good enough?",
+          "Version 2 of the gardener cured the dithering completely. Why was it still a step backwards?"
+        ],
+        "es": [
+          "Con 3 monedas, el farero primero eligió comprar aceite y al final lo pidió prestado. ¿Qué hizo cambiar de idea al planificador?",
+          "La búsqueda ciega encontró 7 pasos para la mecha quemada y el plan HTN tiene 8. ¿Es peor el planificador HTN?",
+          "Consultar el horario coincide con la simulación completa solo el 76% de las veces. ¿Cuándo es suficiente?",
+          "La versión 2 del jardinero curó por completo la indecisión. ¿Por qué fue un paso atrás de todos modos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Hierarchical Task Networks",
+            "es": "Redes jerárquicas de tareas"
+          },
+          "definition": {
+            "en": "A planning method in which compound tasks are broken down by methods, ordered recipes with conditions, until only primitive actions remain. The planner simulates each action on a copy of the state and goes back to the last choice when a later step is impossible.",
+            "es": "Un método de planificación en el que las tareas compuestas se descomponen mediante métodos, recetas ordenadas con condiciones, hasta que solo quedan acciones primitivas. El planificador simula cada acción sobre una copia del estado y vuelve a la última elección cuando un paso posterior es imposible."
+          }
+        },
+        {
+          "term": {
+            "en": "Utility AI in Depth",
+            "es": "IA de utilidad a fondo"
+          },
+          "definition": {
+            "en": "Techniques that keep utility scores comparable and behaviour lively: compensation for the number of considerations, ranked buckets for emergencies, a weighted random choice among nearly equal options, and a margin that a rival must beat before the agent switches.",
+            "es": "Técnicas que mantienen comparables las puntuaciones y vivo el comportamiento: compensación por el número de consideraciones, grupos por rango para emergencias, elección aleatoria ponderada entre opciones casi iguales y un margen que un rival debe superar para que el agente cambie."
+          }
+        },
+        {
+          "term": {
+            "en": "Schedules, Smart Objects and Blackboards",
+            "es": "Horarios, objetos inteligentes y pizarras"
+          },
+          "definition": {
+            "en": "The machinery of daily life: a schedule gives each character an activity for each time, smart objects advertise which activities they offer and how many can use them at once, and a blackboard holds shared facts, such as rain, with a time at which they expire.",
+            "es": "La maquinaria de la vida diaria: un horario da a cada personaje una actividad para cada hora, los objetos inteligentes anuncian qué actividades ofrecen y cuántos pueden usarlos a la vez, y una pizarra guarda hechos compartidos, como la lluvia, con la hora en que caducan."
+          }
+        },
+        {
+          "term": {
+            "en": "Moods, Relationships and Barks",
+            "es": "Ánimo, relaciones y frases cortas"
+          },
+          "definition": {
+            "en": "Mood is a value that jumps with events and fades within minutes; an opinion about somebody changes slowly and lasts. Both feed conditions on barks, short spoken lines, of which the one with the most matching conditions is chosen and recently used ones are avoided.",
+            "es": "El ánimo es un valor que salta con los eventos y se apaga en minutos; la opinión sobre alguien cambia despacio y dura. Ambos alimentan las condiciones de las frases cortas (barks), de las que se elige la que cumple más condiciones y se evitan las usadas hace poco."
+          }
+        },
+        {
+          "term": {
+            "en": "Debugging Game AI",
+            "es": "Depurar la IA de un juego"
+          },
+          "definition": {
+            "en": "Making decisions visible and repeatable: a log that stores scores and reasons at the moment of choice, seeded runs that can be replayed exactly, rules that must hold in every run, and automatic scans over many seeds that report the worst case first.",
+            "es": "Hacer visibles y repetibles las decisiones: un registro que guarda puntuaciones y razones en el momento de elegir, partidas con semilla que se pueden repetir con exactitud, reglas que deben cumplirse en cada partida y revisiones automáticas de muchas semillas que muestran primero el peor caso."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Smart Object",
+            "es": "Objeto inteligente"
+          },
+          "definition": {
+            "en": "An object in the world that carries its own instructions: what it can be used for, by how many at once, where to stand and which animation to play. Characters need no code for new furniture.",
+            "es": "Un objeto del mundo que lleva sus propias instrucciones: para qué sirve, cuántos pueden usarlo a la vez, dónde pararse y qué animación mostrar. Los personajes no necesitan código para muebles nuevos."
+          }
+        },
+        {
+          "term": {
+            "en": "Dithering (AI)",
+            "es": "Indecisión (IA)"
+          },
+          "definition": {
+            "en": "Switching back and forth between two options whose scores are almost equal. It is cured with a margin or bonus for the current action, or by finishing a unit of work before thinking again.",
+            "es": "Cambiar una y otra vez entre dos opciones con puntuaciones casi iguales. Se cura con un margen o bono para la acción actual, o terminando una unidad de trabajo antes de volver a pensar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game AI Pro: Exploring HTN Planners through Example (PDF)",
+            "es": "Game AI Pro: planificadores HTN con ejemplos (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro: An Introduction to Utility Theory (PDF)",
+            "es": "Game AI Pro: introducción a la teoría de la utilidad (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro: all chapters of the free books",
+            "es": "Game AI Pro: todos los capítulos de los libros gratuitos (en inglés)"
+          },
+          "url": "https://www.gameaipro.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In an HTN, `GetOil` lists the methods \"from the store\", \"buy it\", \"borrow it\" in this order. What does the order mean?",
+            "es": "En una HTN, `GetOil` tiene los métodos \"de la despensa\", \"comprarlo\" y \"pedirlo prestado\", en ese orden. ¿Qué significa el orden?"
+          },
+          "options": {
+            "en": [
+              "The cheapest one is computed and chosen",
+              "All three are carried out one after the other",
+              "It has no meaning",
+              "It is the designer's preference: the first method that applies and leads to a complete plan is used"
+            ],
+            "es": [
+              "Se calcula y elige el más barato",
+              "Se ejecutan los tres, uno tras otro",
+              "No significa nada",
+              "Es la preferencia de diseño: se usa el primer método aplicable que lleva a un plan completo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "HTN planners do not optimise by themselves. If you want the cheapest plan, add costs and keep searching, or sort the methods by an estimate before you try them.",
+            "es": "Los planificadores HTN no optimizan por sí solos. Si quieres el plan más barato, agrega costos y sigue buscando, u ordena los métodos con una estimación antes de probarlos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does every action return a NEW state instead of changing the old one?",
+            "es": "¿Por qué cada acción devuelve un estado NUEVO en lugar de cambiar el viejo?"
+          },
+          "options": {
+            "en": [
+              "When a later step fails, the planner must continue from the state before the choice",
+              "It is faster",
+              "JavaScript does not allow changes",
+              "So that the game world changes while planning"
+            ],
+            "es": [
+              "Cuando falla un paso posterior, el planificador debe seguir desde el estado anterior a la elección",
+              "Es más rápido",
+              "JavaScript no permite cambios",
+              "Para que el mundo del juego cambie mientras se planifica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Backtracking means pretending that a branch never happened. If buyOil had really removed two coins, the borrowing plan would start with one coin and fail as well.",
+            "es": "Retroceder significa hacer como si una rama nunca hubiera ocurrido. Si buyOil hubiera quitado de verdad dos monedas, el plan del préstamo empezaría con una moneda y también fallaría."
+          }
+        },
+        {
+          "question": {
+            "en": "Action A has five considerations of 0.9, action B two of 0.8. Which wins with a plain product, and is that what the designer meant?",
+            "es": "La acción A tiene cinco consideraciones de 0.9 y la acción B dos de 0.8. ¿Cuál gana con un producto simple, y era eso lo que se quería?"
+          },
+          "options": {
+            "en": [
+              "A wins, 0.9 to 0.8, as intended",
+              "It is a tie",
+              "B wins, 0.640 to 0.590, although A is better on every single point",
+              "A wins, 4.5 to 1.6"
+            ],
+            "es": [
+              "Gana A, 0.9 contra 0.8, como se quería",
+              "Es un empate",
+              "Gana B, 0.640 contra 0.590, aunque A es mejor en cada punto",
+              "Gana A, 4.5 contra 1.6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each extra factor below 1 lowers the product, so careful descriptions are punished. The compensated score gives A 0.784 against 0.755 for B; the geometric mean gives 0.9 and 0.8.",
+            "es": "Cada factor adicional menor que 1 baja el producto, así que se castiga a las descripciones cuidadosas. La puntuación compensada da a A 0.784 contra 0.755 de B; la media geométrica da 0.9 y 0.8."
+          }
+        },
+        {
+          "question": {
+            "en": "Which situation calls for a separate, higher-ranked bucket?",
+            "es": "¿Qué situación pide un grupo aparte de mayor rango?"
+          },
+          "options": {
+            "en": [
+              "Choosing between two kinds of bread",
+              "The house is on fire: no amount of hunger may compete with leaving",
+              "Making an idle animation less frequent",
+              "Deciding which friend to greet"
+            ],
+            "es": [
+              "Elegir entre dos tipos de pan",
+              "La casa se incendia: ninguna cantidad de hambre puede competir con salir",
+              "Hacer menos frecuente una animación de espera",
+              "Decidir a qué amigo saludar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Buckets are for categories that must never be weighed against each other. Inside a bucket scores still decide. Use few ranks, or you have rebuilt a priority list.",
+            "es": "Los grupos son para categorías que nunca deben compararse entre sí. Dentro de un grupo siguen decidiendo las puntuaciones. Usa pocos rangos, o habrás reconstruido una lista de prioridades."
+          }
+        },
+        {
+          "question": {
+            "en": "Bert was at the anvil when the rain began. Why does he go back to smithing at 15:30 without any special code?",
+            "es": "Bert estaba en el yunque cuando empezó a llover. ¿Por qué vuelve a la herrería a las 15:30 sin ningún código especial?"
+          },
+          "options": {
+            "en": [
+              "The interruption was pushed on a stack; when it is popped, the schedule for the current time applies again",
+              "The rain event stores the name Bert",
+              "He picks an activity at random",
+              "He had not finished his work"
+            ],
+            "es": [
+              "La interrupción se puso en una pila; al sacarla, vuelve a valer el horario de la hora actual",
+              "El evento de lluvia guarda el nombre de Bert",
+              "Elige una actividad al azar",
+              "No había terminado su trabajo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The schedule is a function of time, so nothing about it had to be saved. If the rain had lasted until 17:30 he would have gone to rest instead, which is just what a person would do.",
+            "es": "El horario es una función de la hora, así que no hubo que guardar nada de él. Si la lluvia hubiera durado hasta las 17:30, se habría ido a descansar, que es justo lo que haría una persona."
+          }
+        },
+        {
+          "question": {
+            "en": "Two villagers check \"is the oven free?\" in the same tick, both see yes, and both walk there. What is the fix?",
+            "es": "Dos aldeanos revisan \"¿está libre el horno?\" en el mismo tick, los dos ven que sí y los dos van. ¿Cuál es el arreglo?"
+          },
+          "options": {
+            "en": [
+              "Check again every second",
+              "Give each villager an own oven",
+              "Make villagers faster",
+              "Reserve the slot at the moment of the decision, not on arrival"
+            ],
+            "es": [
+              "Revisar otra vez cada segundo",
+              "Darle a cada aldeano su propio horno",
+              "Hacer más rápidos a los aldeanos",
+              "Reservar el lugar en el momento de decidir, no al llegar"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Between looking and arriving the world changes. A reservation closes that gap. Remember to release it when the villager is interrupted, and let it expire, just like attack tokens.",
+            "es": "Entre mirar y llegar el mundo cambia. Una reserva cierra ese hueco. Recuerda liberarla cuando se interrumpe al aldeano y haz que caduque, igual que las fichas de ataque."
+          }
+        },
+        {
+          "question": {
+            "en": "Tobb is a guard, likes the player and has heard of the theft. Three lines fit: \"Good day.\" (0 conditions), \"Move along.\" (1) and \"Hands where I can see them, thief.\" (2). Which is spoken?",
+            "es": "Tobb es guardia, le cae bien el jugador y oyó hablar del robo. Tres frases encajan: \"Buenos días.\" (0 condiciones), \"Circule.\" (1) y \"Las manos donde pueda verlas, ladrón.\" (2). ¿Cuál dice?"
+          },
+          "options": {
+            "en": [
+              "\"Good day.\", since it always fits",
+              "One of the three at random",
+              "The thief line, because it is the most specific",
+              "None, because they contradict each other"
+            ],
+            "es": [
+              "\"Buenos días.\", porque siempre encaja",
+              "Una de las tres al azar",
+              "La del ladrón, porque es la más específica",
+              "Ninguna, porque se contradicen"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "More matching conditions means that the line was written for just this situation. General lines are the safety net, so writers can add special cases without touching the old ones.",
+            "es": "Más condiciones cumplidas significa que la frase se escribió para esta situación exacta. Las frases generales son la red de seguridad, así que se pueden agregar casos especiales sin tocar los viejos."
+          }
+        },
+        {
+          "question": {
+            "en": "In the trader page the theft cost Mira's opinion only 2.6 points although it cost Wen's 45. Why?",
+            "es": "En la página de los comerciantes, el robo le costó a la opinión de Mira solo 2.6 puntos, aunque a la de Wen le costó 45. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Mira is kinder",
+              "The story passed through two people, and each step multiplies it by trust and by 0.6",
+              "Mira did not hear about it",
+              "Moods fade with time"
+            ],
+            "es": [
+              "Mira es más amable",
+              "La historia pasó por dos personas, y cada paso la multiplica por la confianza y por 0.6",
+              "Mira no se enteró",
+              "El ánimo se apaga con el tiempo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Wen told Tobb (45 x 0.2 x 0.6 = 5.4), Tobb told Mira (5.4 x 0.8 x 0.6 = 2.6). Without damping, one theft would make the whole town equally furious within minutes.",
+            "es": "Wen se lo contó a Tobb (45 x 0.2 x 0.6 = 5.4) y Tobb a Mira (5.4 x 0.8 x 0.6 = 2.6). Sin esa atenuación, un robo pondría igual de furioso a todo el pueblo en minutos."
+          }
+        },
+        {
+          "question": {
+            "en": "A tester reports: \"the robot went crazy once\". What do you need most?",
+            "es": "Alguien que prueba el juego informa: \"el robot se volvió loco una vez\". ¿Qué es lo que más necesitas?"
+          },
+          "options": {
+            "en": [
+              "A video of the screen",
+              "A faster computer",
+              "A description of the plants",
+              "The seed (and inputs) of that run, so that you can replay it exactly"
+            ],
+            "es": [
+              "Un video de la pantalla",
+              "Una computadora más rápida",
+              "Una descripción de las plantas",
+              "La semilla (y las entradas) de esa partida, para repetirla con exactitud"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "With the seed the run repeats to the last digit; the page proves it with a state hash. Then read the decision log before the first alarm. Show the seed on screen in test builds.",
+            "es": "Con la semilla la partida se repite hasta el último dígito; la página lo demuestra con un hash del estado. Después lee el registro de decisiones anterior a la primera alarma. Muestra la semilla en pantalla en las versiones de prueba."
+          }
+        }
+      ]
+    },
+    "gai-learning-directors": {
+      "minutes": 150,
+      "prerequisites": [
+        "gai-characters",
+        "gai-advanced"
+      ],
+      "whyItMatters": {
+        "en": "The last step of game AI is letting the computer improve and check the AI for you. It is powerful, and it is where teams fool themselves most easily. A bot evolved on one level is brilliant there and average elsewhere. A learner optimises exactly the reward you wrote, not the one you had in mind. A new version that wins 6 of 10 matches has proved nothing. In this module every method comes with the test that keeps it honest: unseen seeds, a comparison with a cheater, confidence intervals, both seats for each player, and a fingerprint that changes when anything changes. Those habits are worth more than any single algorithm, and they carry over to machine learning far outside of games.",
+        "es": "El último paso de la IA para juegos es dejar que la computadora mejore y revise la IA por ti. Es poderoso, y es donde los equipos se engañan con más facilidad. Un bot evolucionado en un solo nivel es brillante ahí y del montón en otros. Un agente que aprende optimiza exactamente la recompensa que escribiste, no la que tenías en mente. Una versión nueva que gana 6 de 10 partidas no ha demostrado nada. En este módulo cada método viene con la prueba que lo mantiene honesto: semillas nunca vistas, una comparación con un tramposo, intervalos de confianza, los dos asientos para cada jugador y una huella que cambia cuando cambia cualquier cosa. Esos hábitos valen más que cualquier algoritmo y sirven en el aprendizaje automático mucho más allá de los juegos."
+      },
+      "objectives": {
+        "en": [
+          "Extend Monte Carlo tree search to hidden information by re-dealing the unseen cards in every iteration.",
+          "Tune a bot with an evolutionary algorithm, detect overfitting with unseen seeds, and filter generated levels by measured properties.",
+          "Design rewards that speed up learning without changing the goal, and compare Q-learning with SARSA near danger.",
+          "Write a director with phases that reads tension and health and controls only the timing of enemies.",
+          "Compare bots with seeded matches, confidence intervals and ratings, and recognise circular results."
+        ],
+        "es": [
+          "Extender la búsqueda de árbol Monte Carlo a información oculta repartiendo de nuevo las cartas no vistas en cada iteración.",
+          "Ajustar un bot con un algoritmo evolutivo, detectar el sobreajuste con semillas nunca vistas y filtrar niveles generados según propiedades medidas.",
+          "Diseñar recompensas que aceleren el aprendizaje sin cambiar la meta, y comparar Q-learning con SARSA cerca del peligro.",
+          "Escribir un director con fases que lea la tensión y la vida y controle solo el momento en que llegan los enemigos.",
+          "Comparar bots con partidas con semilla, intervalos de confianza y clasificaciones, y reconocer resultados circulares."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "MCTS, minimax and Q-learning (Perception, Strategy and Learning)",
+          "Seeded runs and decision logs (Planners and Living Characters)"
+        ],
+        "es": [
+          "MCTS, minimax y Q-learning (Percepción, estrategia y aprendizaje)",
+          "Partidas con semilla y registros de decisiones (Planificadores y personajes vivos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "With hidden information, search over many worlds that fit what you have seen, in one shared tree.",
+          "Whatever you optimise against becomes your training set; keep seeds aside that the optimiser never sees.",
+          "Pay for reaching the goal. If you must give hints, give the difference of a potential, so that loops earn nothing.",
+          "A director shapes the curve of tension; it should change timing, not cheat with damage.",
+          "Report a win rate only together with its interval and the number of matches."
+        ],
+        "es": [
+          "Con información oculta, busca en muchos mundos compatibles con lo que has visto, en un solo árbol compartido.",
+          "Aquello contra lo que optimizas se vuelve tu conjunto de entrenamiento; reserva semillas que el optimizador nunca vea.",
+          "Paga por llegar a la meta. Si tienes que dar pistas, da la diferencia de un potencial, para que los círculos no paguen nada.",
+          "Un director da forma a la curva de tensión; debe cambiar el momento, no hacer trampa con el daño.",
+          "Informa un porcentaje de victorias solo junto con su intervalo y el número de partidas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting the search look at the real hidden cards \"because it is only the AI\". Players feel it, and your strength test is worthless.",
+          "Reporting the score on the seeds that were used for tuning.",
+          "Rewarding progress with a positive bonus and no price for going back.",
+          "Stopping a test as soon as the new version is ahead. Decide the number of matches first."
+        ],
+        "es": [
+          "Dejar que la búsqueda mire las cartas ocultas reales \"porque solo es la IA\". La gente lo nota, y tu prueba de fuerza no vale nada.",
+          "Informar la puntuación en las semillas que se usaron para ajustar.",
+          "Premiar el avance con un bono positivo sin cobrar por retroceder.",
+          "Detener una prueba en cuanto la versión nueva va ganando. Decide primero el número de partidas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the duel page give the Rusher a 90% chance to jab instead of 80% and predict whether the circle Rusher > Patient > Turtle survives.",
+          "On paper: version B wins 58 of 100 matches against version A. Compute the 95% interval with p +- 1.96 sqrt(p (1 - p) / n) and say what you would tell the team.",
+          "Core: add a sixth bot to the vine race that looks two moves ahead with the territory score, and check with 15 maps from both seats whether it beats Surveyor.",
+          "Core: give the director a second signal, the time since the player last lost health, and use it to shorten the build-up for experts without hurting novices.",
+          "Stretch: run your own tournament: write an arena, a referee that hands out copies of the state and counts illegal moves, at least four bots of different kinds, and publish table, intervals and fingerprint."
+        ],
+        "es": [
+          "Calentamiento: en la página del duelo dale al Rusher 90% de probabilidad de golpear en lugar de 80% y predice si sobrevive el círculo Rusher > Patient > Turtle.",
+          "En papel: la versión B gana 58 de 100 partidas contra la versión A. Calcula el intervalo de 95% con p +- 1.96 sqrt(p (1 - p) / n) y di qué le dirías al equipo.",
+          "Núcleo: agrega a la carrera de enredaderas un sexto bot que mire dos jugadas adelante con la puntuación de territorio, y comprueba con 15 mapas desde los dos asientos si le gana a Surveyor.",
+          "Núcleo: dale al director una segunda señal, el tiempo desde que el jugador perdió vida por última vez, y úsala para acortar la preparación de los expertos sin perjudicar a los novatos.",
+          "Desafío: organiza tu propio torneo: escribe una arena, un árbitro que reparta copias del estado y cuente jugadas ilegales, al menos cuatro bots de distinto tipo, y publica la tabla, los intervalos y la huella."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The honest search with 250 deals averages +11.1 points and the cheater +12.3. What does this comparison tell you?",
+          "A bot scores 51.0 on its training seed and 48.9 on unseen seeds; another 52.8 and 50.1. Which do you ship, and why not judge by the first number?",
+          "Why does the potential difference not teach the beetle to pace to and fro, although it also pays for getting closer?",
+          "Rusher beats Patient, Patient beats Turtle, Turtle beats Rusher. What does a rating list hide, and what is it still good for?"
+        ],
+        "es": [
+          "La búsqueda honesta con 250 repartos promedia +11.1 puntos y la tramposa +12.3. ¿Qué te dice esta comparación?",
+          "Un bot obtiene 51.0 en su semilla de entrenamiento y 48.9 en semillas nuevas; otro, 52.8 y 50.1. ¿Cuál publicas y por qué no juzgas por el primer número?",
+          "¿Por qué la diferencia de potencial no le enseña al escarabajo a ir y venir, si también paga por acercarse?",
+          "Rusher le gana a Patient, Patient a Turtle y Turtle a Rusher. ¿Qué oculta una lista de clasificación y para qué sirve de todos modos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Tree Search With Hidden Information",
+            "es": "Búsqueda en árbol con información oculta"
+          },
+          "definition": {
+            "en": "Monte Carlo tree search for games in which something is unseen. Each iteration deals the unknown cards at random in a way that fits everything observed and then walks one shared tree (information set MCTS), so the bot learns moves that work on average over the possible worlds.",
+            "es": "Búsqueda de árbol Monte Carlo para juegos en los que algo no se ve. Cada iteración reparte al azar las cartas desconocidas de una forma compatible con lo observado y recorre un solo árbol compartido (MCTS por conjuntos de información), así que el bot aprende jugadas que funcionan en promedio en los mundos posibles."
+          }
+        },
+        {
+          "term": {
+            "en": "Evolving Bots and Judging Levels",
+            "es": "Evolucionar bots y juzgar niveles"
+          },
+          "definition": {
+            "en": "Search by generate and test. A population of weight lists or levels is scored by a fitness function, the best are kept, and changed copies replace the rest. The result is only as good as the fitness function and must be checked on cases that were not used for scoring.",
+            "es": "Búsqueda por generar y probar. Una función de aptitud puntúa una población de listas de pesos o niveles, se conservan los mejores y copias modificadas reemplazan al resto. El resultado es tan bueno como la función de aptitud y debe comprobarse en casos que no se usaron para puntuar."
+          }
+        },
+        {
+          "term": {
+            "en": "Reward Design for Learning Agents",
+            "es": "Diseño de recompensas para agentes que aprenden"
+          },
+          "definition": {
+            "en": "Choosing the numbers a reinforcement learner receives. Rewards for the goal alone are safe but slow; extra hints can create loopholes. Potential-based shaping pays gamma * P(next) - P(now) for a potential P, which speeds up learning and keeps the best policy unchanged.",
+            "es": "Elegir los números que recibe un agente de aprendizaje por refuerzo. Premiar solo la meta es seguro pero lento; las pistas extra pueden crear trampas. El moldeado por potencial paga gamma * P(siguiente) - P(actual) para un potencial P, lo que acelera el aprendizaje y conserva la mejor política."
+          }
+        },
+        {
+          "term": {
+            "en": "AI Directors and Pacing",
+            "es": "Directores de IA y ritmo"
+          },
+          "definition": {
+            "en": "A system above the single enemies that estimates the tension of the player and moves through phases of build-up, peak, fade and rest by deciding when and how many enemies arrive. It makes sessions vary and adapts to skill without changing the rules of the fight.",
+            "es": "Un sistema por encima de cada enemigo que estima la tensión del jugador y pasa por fases de preparación, pico, bajada y descanso decidiendo cuándo y cuántos enemigos llegan. Hace variar las partidas y se adapta a la habilidad sin cambiar las reglas de la pelea."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing With Thousands of Matches",
+            "es": "Probar con miles de partidas"
+          },
+          "definition": {
+            "en": "Letting bots play many seeded matches without graphics and treating the result as a measurement: a win rate with a confidence interval, both seats for each player, ratings for a whole field, and a fingerprint of all moves that reveals any change in behaviour.",
+            "es": "Hacer que los bots jueguen muchas partidas con semilla y sin gráficos y tratar el resultado como una medición: un porcentaje de victorias con intervalo de confianza, los dos asientos para cada jugador, clasificaciones para todo el grupo y una huella de todas las jugadas que revela cualquier cambio de comportamiento."
+          }
+        }
+      ],
+      "extraTerms": [
+        {
+          "term": {
+            "en": "Determinization",
+            "es": "Determinización"
+          },
+          "definition": {
+            "en": "Turning a game with hidden information into one possible complete world by filling in the unknown parts at random, consistently with what has been observed. Search methods average over many such worlds.",
+            "es": "Convertir un juego con información oculta en un posible mundo completo rellenando al azar las partes desconocidas, de acuerdo con lo observado. Los métodos de búsqueda promedian muchos de esos mundos."
+          }
+        },
+        {
+          "term": {
+            "en": "Reward Shaping",
+            "es": "Moldeado de recompensas"
+          },
+          "definition": {
+            "en": "Adding extra rewards to guide a learner towards rarely reached goals. Only shaping that is the difference of a potential between two states is guaranteed not to change which behaviour is best.",
+            "es": "Agregar recompensas extra para guiar a un agente hacia metas que rara vez alcanza. Solo el moldeado que es la diferencia de un potencial entre dos estados garantiza no cambiar cuál es el mejor comportamiento."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cowling, Powley and Whitehouse: Information Set Monte Carlo Tree Search",
+            "es": "Cowling, Powley y Whitehouse: MCTS por conjuntos de información (en inglés)"
+          },
+          "url": "https://eprints.whiterose.ac.uk/75048/"
+        },
+        {
+          "label": {
+            "en": "Ng, Harada and Russell: Policy Invariance Under Reward Transformations (PDF)",
+            "es": "Ng, Harada y Russell: políticas que no cambian al transformar recompensas (PDF, en inglés)"
+          },
+          "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf"
+        },
+        {
+          "label": {
+            "en": "Michael Booth: The AI Systems of Left 4 Dead (PDF)",
+            "es": "Michael Booth: los sistemas de IA de Left 4 Dead (PDF, en inglés)"
+          },
+          "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf"
+        },
+        {
+          "label": {
+            "en": "Procedural Content Generation in Games: free textbook",
+            "es": "Procedural Content Generation in Games: libro de texto gratuito (en inglés)"
+          },
+          "url": "https://www.pcgbook.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A card bot runs MCTS and copies the real game state, enemy hand included, for its simulations. What is wrong?",
+            "es": "Un bot de cartas ejecuta MCTS y copia el estado real del juego, con la mano enemiga incluida, para sus simulaciones. ¿Qué está mal?"
+          },
+          "options": {
+            "en": [
+              "Copying is too slow",
+              "Nothing, it is still random",
+              "It plans with information it should not have, so it cheats without anyone writing a cheat",
+              "MCTS does not work for card games"
+            ],
+            "es": [
+              "Copiar es demasiado lento",
+              "Nada, sigue siendo aleatorio",
+              "Planea con información que no debería tener, así que hace trampa sin que nadie haya escrito una",
+              "MCTS no funciona con juegos de cartas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This happens easily by accident. Build the state for the bot from what it has seen, and deal the rest again in each iteration.",
+            "es": "Esto ocurre fácilmente por accidente. Arma el estado del bot con lo que ha visto y reparte el resto de nuevo en cada iteración."
+          }
+        },
+        {
+          "question": {
+            "en": "In the shared tree a card is only legal in some of the dealt worlds. What replaces the parent's visit count in the UCB formula?",
+            "es": "En el árbol compartido, una carta solo es legal en algunos de los mundos repartidos. ¿Qué reemplaza al número de visitas del padre en la fórmula UCB?"
+          },
+          "options": {
+            "en": [
+              "The number of cards in the hand",
+              "How often this card was available for choice",
+              "The number of iterations",
+              "Always 1"
+            ],
+            "es": [
+              "El número de cartas en la mano",
+              "Cuántas veces estuvo disponible esta carta para elegirse",
+              "El número de iteraciones",
+              "Siempre 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A rarely available card would look neglected and be tried too often if every visit of the parent counted. That is the job of `avail` in the page.",
+            "es": "Una carta que rara vez está disponible parecería abandonada y se probaría demasiado si contaran todas las visitas del padre. De eso se encarga `avail` en la página."
+          }
+        },
+        {
+          "question": {
+            "en": "You evolve a bot for 200 generations on level 1. Its score there rises every generation. What do you know about level 2?",
+            "es": "Evolucionas un bot durante 200 generaciones en el nivel 1. Su puntuación ahí sube en cada generación. ¿Qué sabes del nivel 2?"
+          },
+          "options": {
+            "en": [
+              "Nothing yet: it may have learned details of level 1",
+              "It will do equally well",
+              "It will do better, since it is stronger",
+              "It cannot play it"
+            ],
+            "es": [
+              "Nada todavía: pudo haber aprendido detalles del nivel 1",
+              "Le irá igual de bien",
+              "Le irá mejor, porque es más fuerte",
+              "No puede jugarlo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "This is overfitting, exactly as in machine learning. Score on many seeds and report the result on others that evolution never saw.",
+            "es": "Es sobreajuste, igual que en el aprendizaje automático. Puntúa con muchas semillas e informa el resultado en otras que la evolución nunca vio."
+          }
+        },
+        {
+          "question": {
+            "en": "Of 1000 generated levels 420 were unsolvable. What is the best use of that fact?",
+            "es": "De 1000 niveles generados, 420 no tenían solución. ¿Cuál es el mejor uso de ese dato?"
+          },
+          "options": {
+            "en": [
+              "Ship them as hard levels",
+              "Stop using generated levels",
+              "Lower the number of levels to 580",
+              "Test each level with a solver before it is accepted, and look at the wall density if too many fail"
+            ],
+            "es": [
+              "Publicarlos como niveles difíciles",
+              "Dejar de usar niveles generados",
+              "Bajar el número de niveles a 580",
+              "Probar cada nivel con un algoritmo que lo resuelva antes de aceptarlo, y revisar la densidad de paredes si fallan demasiados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Generate and test is cheap when the test is a breadth-first search. The failure rate is useful feedback about the generator itself.",
+            "es": "Generar y probar es barato cuando la prueba es una búsqueda en anchura. La tasa de fallos es información útil sobre el propio generador."
+          }
+        },
+        {
+          "question": {
+            "en": "With the naive bonus the beetle walked in circles in all 20 runs. What did the learner do wrong?",
+            "es": "Con el bono ingenuo, el escarabajo caminó en círculos en las 20 ejecuciones. ¿Qué hizo mal el agente?"
+          },
+          "options": {
+            "en": [
+              "It explored too little",
+              "Nothing: pacing is worth 39.75 and the leaf only 11, so it found the best answer to the wrong question",
+              "Its learning rate was too high",
+              "It needed a neural network"
+            ],
+            "es": [
+              "Exploró muy poco",
+              "Nada: ir y venir vale 39.75 y la hoja solo 11, así que encontró la mejor respuesta a la pregunta equivocada",
+              "Su tasa de aprendizaje era demasiado alta",
+              "Necesitaba una red neuronal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Reward bugs look like stupid agents. Before changing the algorithm, compute by hand what a loop earns.",
+            "es": "Los errores de recompensa parecen agentes tontos. Antes de cambiar el algoritmo, calcula a mano cuánto gana un ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "Both learners keep making 20% random moves. Why does SARSA walk one row farther from the pits?",
+            "es": "Los dos agentes siguen haciendo un 20% de movimientos aleatorios. ¿Por qué SARSA camina una fila más lejos de los pozos?"
+          },
+          "options": {
+            "en": [
+              "It learns the value of what it really does, slips included, while Q-learning assumes perfect play afterwards",
+              "It cannot see the pits",
+              "It has a different reward",
+              "It trains for fewer episodes"
+            ],
+            "es": [
+              "Aprende el valor de lo que realmente hace, resbalones incluidos, mientras que Q-learning supone un juego perfecto después",
+              "No puede ver los pozos",
+              "Tiene otra recompensa",
+              "Entrena menos episodios"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "During learning Q-learning fell in 30% of the episodes, SARSA in 11%, for two extra steps. If exploration stops at the end, the short route of Q-learning is the better one.",
+            "es": "Durante el aprendizaje Q-learning cayó en el 30% de los episodios y SARSA en el 11%, a cambio de dos pasos más. Si al final se deja de explorar, la ruta corta de Q-learning es la mejor."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these should a fair director control?",
+            "es": "¿Cuál de estas cosas debería controlar un director justo?"
+          },
+          "options": {
+            "en": [
+              "How much damage the player's weapon does",
+              "Whether a dodge counts",
+              "When and where the next group arrives",
+              "The health bar shown on screen"
+            ],
+            "es": [
+              "Cuánto daño hace el arma del jugador",
+              "Si un esquive cuenta",
+              "Cuándo y dónde llega el siguiente grupo",
+              "La barra de vida que se muestra en pantalla"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Players accept that the world is unpredictable, but not that the rules bend. Timing, place and supplies are fair tools, and with them survival of regular players rose from 23% to 94% in the page.",
+            "es": "La gente acepta que el mundo sea impredecible, pero no que las reglas se doblen. El momento, el lugar y las provisiones son herramientas justas, y con ellas la supervivencia de los jugadores regulares subió de 23% a 94% en la página."
+          }
+        },
+        {
+          "question": {
+            "en": "After 200 duels Rusher has 55.0% against Patient, interval 48.1% to 61.7%. What may you say?",
+            "es": "Tras 200 duelos Rusher tiene 55.0% contra Patient, con intervalo de 48.1% a 61.7%. ¿Qué puedes afirmar?"
+          },
+          "options": {
+            "en": [
+              "Rusher is better",
+              "Patient is better",
+              "They are equally strong",
+              "Rusher is probably a little better, but a tie is still possible; play more duels"
+            ],
+            "es": [
+              "Rusher es mejor",
+              "Patient es mejor",
+              "Son igual de fuertes",
+              "Rusher probablemente es un poco mejor, pero un empate sigue siendo posible; juega más duelos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The interval contains 50%. After 1000 duels it is 53.0% to 59.1%, and only then the claim is safe. Halving the width of an interval takes four times as many matches.",
+            "es": "El intervalo contiene 50%. Tras 1000 duelos es de 53.0% a 59.1%, y solo entonces la afirmación es segura. Reducir a la mitad el ancho de un intervalo exige cuatro veces más partidas."
+          }
+        },
+        {
+          "question": {
+            "en": "The tournament fingerprint changed after a colleague \"only cleaned up\" the Hugger bot. What does it mean?",
+            "es": "La huella del torneo cambió después de que alguien \"solo ordenó\" el código del bot Hugger. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The computer is faulty",
+              "At least one move somewhere is different, so the clean-up changed behaviour",
+              "The fingerprint is random",
+              "The bot became stronger"
+            ],
+            "es": [
+              "La computadora está dañada",
+              "Al menos una jugada en algún lugar es distinta, así que la limpieza cambió el comportamiento",
+              "La huella es aleatoria",
+              "El bot se volvió más fuerte"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A hash of all moves does not say whether the change is good, only that there is one. For a pure clean-up it must stay the same; for an improvement look at the win rates next.",
+            "es": "Un hash de todas las jugadas no dice si el cambio es bueno, solo que existe. En una limpieza pura debe quedar igual; si es una mejora, mira después los porcentajes de victoria."
           }
         }
       ]

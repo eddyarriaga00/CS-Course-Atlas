@@ -85152,6 +85152,82 @@
      "null"
     ]
    ]
+  },
+  {
+   "id": "gai-inertia-switches",
+   "lang": "js",
+   "title": {
+    "en": "Count the changes of mind",
+    "es": "Cuenta los cambios de idea"
+   },
+   "prompt": {
+    "en": "Write `switches(rows, bonus)`. Each row is an object of action name to score for one tick. The agent starts with the best action of the first row. In every later row the current action's score is multiplied by `bonus` before the comparison; the agent changes only when another score is strictly higher than that. Return how often it changed.",
+    "es": "Escribe `switches(rows, bonus)`. Cada fila es un objeto de nombre de acción a puntuación para un tick. El agente empieza con la mejor acción de la primera fila. En cada fila posterior la puntuación de la acción actual se multiplica por `bonus` antes de comparar; el agente cambia solo cuando otra puntuación es estrictamente mayor que eso. Devuelve cuántas veces cambió."
+   },
+   "starter": "function switches(rows, bonus) {\n  const best = (row) => Object.keys(row).reduce((a, b) => (row[b] > row[a] ? b : a));\n  let n = 0;\n  for (let i = 1; i < rows.length; i++) if (best(rows[i]) !== best(rows[i - 1])) n++;\n  return n;\n}\n",
+   "solution": "function switches(rows, bonus) {\n  const best = (row) => Object.keys(row).reduce((a, b) => (row[b] > row[a] ? b : a));\n  let now = best(rows[0]), n = 0;\n  for (const row of rows.slice(1)) {\n    const rival = best(row);\n    if (rival !== now && row[rival] > row[now] * bonus) { now = rival; n++; }\n  }\n  return n;\n}\n",
+   "hint": {
+    "en": "Remember the current action in a variable; it is not always the best of the previous row.",
+    "es": "Recuerda la acción actual en una variable; no siempre es la mejor de la fila anterior."
+   },
+   "tests": [
+    [
+     "switches([{eat:0.5,work:0.4},{eat:0.5,work:0.52},{eat:0.5,work:0.48}], 1)",
+     "2"
+    ],
+    [
+     "switches([{eat:0.5,work:0.4},{eat:0.5,work:0.52},{eat:0.5,work:0.48}], 1.25)",
+     "0"
+    ],
+    [
+     "switches([{eat:0.5,work:0.4},{eat:0.4,work:0.6},{eat:0.7,work:0.6}], 1.25)",
+     "1"
+    ],
+    [
+     "switches([{eat:0.5,work:0.4},{eat:0.4,work:0.6},{eat:0.8,work:0.6}], 1.25)",
+     "2"
+    ],
+    [
+     "switches([{eat:1}], 1.5)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "gai-cooldown",
+   "lang": "js",
+   "title": {
+    "en": "A cooldown decorator",
+    "es": "Un decorador de enfriamiento"
+   },
+   "prompt": {
+    "en": "Write `cooldown(child, seconds)`. `child` is a function `(t) => \"SUCCESS\" | \"FAILURE\" | \"RUNNING\"`. Return a function of the time `t` that returns `\"FAILURE\"` without calling the child while fewer than `seconds` have passed since the child's last SUCCESS; otherwise it calls the child and returns its result. Only SUCCESS starts the cooldown.",
+    "es": "Escribe `cooldown(child, seconds)`. `child` es una función `(t) => \"SUCCESS\" | \"FAILURE\" | \"RUNNING\"`. Devuelve una función del tiempo `t` que devuelva `\"FAILURE\"` sin llamar al hijo mientras hayan pasado menos de `seconds` desde el último SUCCESS del hijo; si no, llama al hijo y devuelve su resultado. Solo SUCCESS inicia el enfriamiento."
+   },
+   "starter": "function cooldown(child, seconds) {\n  let last = 0;\n  return (t) => {\n    if (t - last < seconds) return \"FAILURE\";\n    last = t;\n    return child(t);\n  };\n}\n",
+   "solution": "function cooldown(child, seconds) {\n  let last = -Infinity;\n  return (t) => {\n    if (t - last < seconds) return \"FAILURE\";\n    const result = child(t);\n    if (result === \"SUCCESS\") last = t;\n    return result;\n  };\n}\n",
+   "hint": {
+    "en": "The time of the last success starts at `-Infinity`, so the first call is never blocked.",
+    "es": "El tiempo del último éxito empieza en `-Infinity`, así la primera llamada nunca se bloquea."
+   },
+   "tests": [
+    [
+     "(() => { const n = cooldown(() => \"SUCCESS\", 6); return [0, 3, 6, 8, 12].map(n); })()",
+     "[\"SUCCESS\",\"FAILURE\",\"SUCCESS\",\"FAILURE\",\"SUCCESS\"]"
+    ],
+    [
+     "(() => { const n = cooldown((t) => (t < 2 ? \"RUNNING\" : \"SUCCESS\"), 5); return [0, 1, 2, 3, 7].map(n); })()",
+     "[\"RUNNING\",\"RUNNING\",\"SUCCESS\",\"FAILURE\",\"SUCCESS\"]"
+    ],
+    [
+     "(() => { let calls = 0; const n = cooldown(() => { calls++; return \"SUCCESS\"; }, 4); [0, 1, 2, 3, 4].forEach(n); return calls; })()",
+     "2"
+    ],
+    [
+     "(() => { const n = cooldown(() => \"FAILURE\", 9); return [0, 1].map(n); })()",
+     "[\"FAILURE\",\"FAILURE\"]"
+    ]
+   ]
   }
  ],
  "gai-movement": [
@@ -85300,6 +85376,86 @@
     [
      "(r => [r.x, r.y])(separation({x:0,y:0}, [{x:0,y:0}, {x:20,y:0}], 14))",
      "[0,0]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-slot-position",
+   "lang": "js",
+   "title": {
+    "en": "Formation slot in the world",
+    "es": "Puesto de formación en el mundo"
+   },
+   "prompt": {
+    "en": "Write `slotPosition(leader, heading, offset)`. `leader` is `{x, y}`, `heading` is the angle in degrees (0 = +x, 90 = +y, canvas coordinates), `offset` is `[forward, right]`. The forward direction is `(cos h, sin h)` and the right direction `(-sin h, cos h)`. Return `[x, y]` rounded to 2 decimals.",
+    "es": "Escribe `slotPosition(leader, heading, offset)`. `leader` es `{x, y}`, `heading` es el ángulo en grados (0 = +x, 90 = +y, coordenadas del canvas) y `offset` es `[adelante, derecha]`. La dirección hacia adelante es `(cos h, sin h)` y la derecha `(-sin h, cos h)`. Devuelve `[x, y]` redondeado a 2 decimales."
+   },
+   "starter": "function slotPosition(leader, heading, offset) {\n  return [leader.x + offset[0], leader.y + offset[1]];\n}\n",
+   "solution": "function slotPosition(leader, heading, offset) {\n  const h = heading * Math.PI / 180, c = Math.cos(h), s = Math.sin(h);\n  const x = leader.x + offset[0] * c - offset[1] * s;\n  const y = leader.y + offset[0] * s + offset[1] * c;\n  return [+x.toFixed(2) + 0, +y.toFixed(2) + 0];\n}\n",
+   "hint": {
+    "en": "Convert to radians, then add `forward * offset[0] + right * offset[1]` to the leader.",
+    "es": "Convierte a radianes y suma `adelante * offset[0] + derecha * offset[1]` al líder."
+   },
+   "tests": [
+    [
+     "slotPosition({x: 170, y: 100}, 0, [-32, 28])",
+     "[138,128]"
+    ],
+    [
+     "slotPosition({x: 170, y: 100}, -90, [-32, 28])",
+     "[198,132]"
+    ],
+    [
+     "slotPosition({x: 0, y: 0}, 90, [10, 0])",
+     "[0,10]"
+    ],
+    [
+     "slotPosition({x: 0, y: 0}, 45, [10, 0])",
+     "[7.07,7.07]"
+    ],
+    [
+     "slotPosition({x: 5, y: 5}, 180, [0, 3])",
+     "[5,2]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-closest-approach",
+   "lang": "js",
+   "title": {
+    "en": "How close will they pass?",
+    "es": "¿Qué tan cerca pasarán?"
+   },
+   "prompt": {
+    "en": "Write `closestApproach(p, v)`. `p = [x, y]` is the position and `v = [x, y]` the velocity of another agent relative to you. If both keep going, the distance is smallest at `t = -(p.v) / (v.v)`, but never before now (`t = 0` when that is negative or `v` is zero). Return `[t, distance]`, both rounded to 2 decimals.",
+    "es": "Escribe `closestApproach(p, v)`. `p = [x, y]` es la posición y `v = [x, y]` la velocidad de otro agente respecto a ti. Si ambos siguen igual, la distancia es mínima en `t = -(p.v) / (v.v)`, pero nunca antes de ahora (`t = 0` cuando eso es negativo o `v` es cero). Devuelve `[t, distancia]`, ambos redondeados a 2 decimales."
+   },
+   "starter": "function closestApproach(p, v) {\n  const d = Math.sqrt(p[0] * p[0] + p[1] * p[1]);\n  return [0, +d.toFixed(2)];\n}\n",
+   "solution": "function closestApproach(p, v) {\n  const vv = v[0] * v[0] + v[1] * v[1];\n  const t = vv === 0 ? 0 : Math.max(0, -(p[0] * v[0] + p[1] * v[1]) / vv);\n  const x = p[0] + v[0] * t, y = p[1] + v[1] * t;\n  return [+t.toFixed(2) + 0, +Math.sqrt(x * x + y * y).toFixed(2)];\n}\n",
+   "hint": {
+    "en": "Guard against `v.v === 0`, clamp t at 0, then measure the length of `p + v t`.",
+    "es": "Cuida el caso `v.v === 0`, limita t a 0 como mínimo y mide la longitud de `p + v t`."
+   },
+   "tests": [
+    [
+     "closestApproach([100, 0], [-50, 0])",
+     "[2,0]"
+    ],
+    [
+     "closestApproach([100, 12], [-50, 0])",
+     "[2,12]"
+    ],
+    [
+     "closestApproach([30, 40], [10, 0])",
+     "[0,50]"
+    ],
+    [
+     "closestApproach([30, 40], [0, 0])",
+     "[0,50]"
+    ],
+    [
+     "closestApproach([60, 0], [-30, 30])",
+     "[1,42.43]"
     ]
    ]
   }
@@ -85472,6 +85628,86 @@
      "[[0,0],[0,2],[2,2]]"
     ]
    ]
+  },
+  {
+   "id": "gai-octile",
+   "lang": "js",
+   "title": {
+    "en": "Octile distance with terrain",
+    "es": "Distancia octil con terreno"
+   },
+   "prompt": {
+    "en": "Write `octile(a, b, cheapest)` for cells `[c, r]` on an 8-way grid. With `dx` and `dy` the absolute differences, the cost of the diagonal steps is `Math.SQRT2` each and of the straight rest 1 each, everything multiplied by `cheapest`, the lowest terrain cost on the map. Return it rounded to 3 decimals.",
+    "es": "Escribe `octile(a, b, cheapest)` para celdas `[c, r]` en una cuadrícula de 8 direcciones. Con `dx` y `dy` como diferencias absolutas, cada paso diagonal cuesta `Math.SQRT2` y cada paso recto restante 1, todo multiplicado por `cheapest`, el costo de terreno más bajo del mapa. Devuélvelo redondeado a 3 decimales."
+   },
+   "starter": "function octile(a, b, cheapest) {\n  return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);\n}\n",
+   "solution": "function octile(a, b, cheapest) {\n  const dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]);\n  const diagonal = Math.min(dx, dy), straight = Math.max(dx, dy) - diagonal;\n  return +((diagonal * Math.SQRT2 + straight) * cheapest).toFixed(3);\n}\n",
+   "hint": {
+    "en": "As many diagonal steps as the SMALLER difference, then the rest straight.",
+    "es": "Tantos pasos diagonales como la diferencia MENOR y luego el resto en línea recta."
+   },
+   "tests": [
+    [
+     "octile([0, 0], [5, 2], 1)",
+     "5.828"
+    ],
+    [
+     "octile([3, 3], [3, 9], 1)",
+     "6"
+    ],
+    [
+     "octile([4, 1], [0, 5], 1)",
+     "5.657"
+    ],
+    [
+     "octile([0, 0], [10, 0], 0.5)",
+     "5"
+    ],
+    [
+     "octile([2, 2], [2, 2], 3)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "gai-entrances",
+   "lang": "js",
+   "title": {
+    "en": "Entrances between two clusters",
+    "es": "Entradas entre dos secciones"
+   },
+   "prompt": {
+    "en": "Hierarchical pathfinding connects neighbouring clusters through entrances. Write `entrances(rows, c)` for the border between column `c` and `c + 1` of a grid of strings (`\"#\"` = wall). A row is passable when both cells are open. For every unbroken run of passable rows return its middle row, `Math.floor((first + last) / 2)`, from top to bottom.",
+    "es": "La búsqueda jerárquica conecta secciones vecinas mediante entradas. Escribe `entrances(rows, c)` para la frontera entre la columna `c` y la `c + 1` de una cuadrícula de cadenas (`\"#\"` = pared). Una fila es transitable cuando sus dos celdas están abiertas. Por cada tramo continuo de filas transitables devuelve su fila central, `Math.floor((primera + última) / 2)`, de arriba hacia abajo."
+   },
+   "starter": "function entrances(rows, c) {\n  const out = [];\n  rows.forEach((row, r) => { if (row[c] !== \"#\") out.push(r); });\n  return out;\n}\n",
+   "solution": "function entrances(rows, c) {\n  const out = []; let first = null;\n  for (let r = 0; r <= rows.length; r++) {\n    const pass = r < rows.length && rows[r][c] !== \"#\" && rows[r][c + 1] !== \"#\";\n    if (pass && first === null) first = r;\n    if (!pass && first !== null) { out.push(Math.floor((first + r - 1) / 2)); first = null; }\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Loop one row past the end, so that a run touching the bottom edge is closed too.",
+    "es": "Recorre una fila más allá del final para cerrar también un tramo que toca el borde inferior."
+   },
+   "tests": [
+    [
+     "entrances([\"....\", \"....\", \"....\", \"....\"], 1)",
+     "[1]"
+    ],
+    [
+     "entrances([\"....\", \".#..\", \"....\", \"..#.\", \"....\", \"....\"], 1)",
+     "[0,2,4]"
+    ],
+    [
+     "entrances([\".#..\", \"..#.\"], 1)",
+     "[]"
+    ],
+    [
+     "entrances([\"....\", \"....\", \".##.\", \"....\", \"....\"], 1)",
+     "[0,3]"
+    ],
+    [
+     "entrances([\"#...\", \"#...\", \"#...\"], 0)",
+     "[]"
+    ]
+   ]
   }
  ],
  "gai-advanced": [
@@ -85632,6 +85868,1102 @@
     [
      "+qUpdate({S:[1,1,1,1], T:[-2,-3,-1,-4]}, \"S\", 2, -1, \"T\", false, 0.1, 0.9).toFixed(3)",
      "0.71"
+    ]
+   ]
+  },
+  {
+   "id": "gai-awareness-meter",
+   "lang": "js",
+   "title": {
+    "en": "An awareness meter",
+    "es": "Un medidor de alerta"
+   },
+   "prompt": {
+    "en": "Write `watch(samples)`. The meter starts at 0 and the state at `\"calm\"`. For each sample (the amount seen in that tick): if it is above 0, add it, else subtract 0.1; keep the meter between 0 and 1.5. Then update the state: meter >= 1 gives `\"alert\"`; an alert guard drops to `\"suspicious\"` below 0.7; a calm one becomes `\"suspicious\"` at >= 0.3; a suspicious one becomes `\"calm\"` below 0.15. Return the list of states after every tick. Use a tolerance of 1e-9 (`meter >= 1 - 1e-9`, `meter < 0.7 - 1e-9`, ...).",
+    "es": "Escribe `watch(samples)`. El medidor empieza en 0 y el estado en `\"calm\"`. Para cada muestra (lo visto en ese tick): si es mayor que 0, súmala; si no, resta 0.1; mantén el medidor entre 0 y 1.5. Después actualiza el estado: medidor >= 1 da `\"alert\"`; un guardia en alerta baja a `\"suspicious\"` por debajo de 0.7; uno en calma pasa a `\"suspicious\"` con >= 0.3; uno con sospechas vuelve a `\"calm\"` por debajo de 0.15. Devuelve la lista de estados después de cada tick. Usa una tolerancia de 1e-9 (`meter >= 1 - 1e-9`, `meter < 0.7 - 1e-9`, ...)."
+   },
+   "starter": "function watch(samples) {\n  let meter = 0;\n  return samples.map((s) => {\n    meter += s;\n    return meter >= 1 ? \"alert\" : meter >= 0.3 ? \"suspicious\" : \"calm\";\n  });\n}\n",
+   "solution": "function watch(samples) {\n  const E = 1e-9;\n  let meter = 0, state = \"calm\";\n  return samples.map((s) => {\n    meter = Math.max(0, Math.min(1.5, s > 0 ? meter + s : meter - 0.1));\n    if (meter >= 1 - E) state = \"alert\";\n    else if (state === \"alert\" && meter < 0.7 - E) state = \"suspicious\";\n    else if (state === \"calm\" && meter >= 0.3 - E) state = \"suspicious\";\n    else if (state === \"suspicious\" && meter < 0.15 - E) state = \"calm\";\n    return state;\n  });\n}\n",
+   "hint": {
+    "en": "The new state depends on the old one, so keep it in a variable and test the rules in the given order.",
+    "es": "El estado nuevo depende del anterior, así que guárdalo en una variable y prueba las reglas en el orden dado."
+   },
+   "tests": [
+    [
+     "watch([0.2, 0.2, 0.7, 0, 0, 0, 0, 0])",
+     "[\"calm\",\"suspicious\",\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"suspicious\"]"
+    ],
+    [
+     "watch([0.2, 0, 0, 0])",
+     "[\"calm\",\"calm\",\"calm\",\"calm\"]"
+    ],
+    [
+     "watch([0.3, 0, 0, 0])",
+     "[\"suspicious\",\"suspicious\",\"calm\",\"calm\"]"
+    ],
+    [
+     "watch([2, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+     "[\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"alert\",\"suspicious\"]"
+    ],
+    [
+     "watch([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-alphabeta-leaves",
+   "lang": "js",
+   "title": {
+    "en": "Count the leaves alpha-beta visits",
+    "es": "Cuenta las hojas que visita alfa-beta"
+   },
+   "prompt": {
+    "en": "A game tree is a number (leaf) or a list of children. Write `alphaBeta(tree, maximizing)` that returns `[value, leaves]`: the minimax value and how many leaves were evaluated with alpha-beta pruning, children from left to right. Stop looking at more children as soon as `alpha >= beta`.",
+    "es": "Un árbol de juego es un número (hoja) o una lista de hijos. Escribe `alphaBeta(tree, maximizing)` que devuelva `[value, leaves]`: el valor minimax y cuántas hojas se evaluaron con poda alfa-beta, con los hijos de izquierda a derecha. Deja de mirar más hijos en cuanto `alpha >= beta`."
+   },
+   "starter": "function alphaBeta(tree, maximizing) {\n  let leaves = 0;\n  const visit = (node, max) => {\n    if (typeof node === \"number\") { leaves++; return node; }\n    const values = node.map((n) => visit(n, !max));\n    return max ? Math.max(...values) : Math.min(...values);\n  };\n  return [visit(tree, maximizing), leaves];\n}\n",
+   "solution": "function alphaBeta(tree, maximizing) {\n  let leaves = 0;\n  const visit = (node, max, alpha, beta) => {\n    if (typeof node === \"number\") { leaves++; return node; }\n    let best = max ? -Infinity : Infinity;\n    for (const child of node) {\n      const v = visit(child, !max, alpha, beta);\n      if (max) { best = Math.max(best, v); alpha = Math.max(alpha, v); }\n      else { best = Math.min(best, v); beta = Math.min(beta, v); }\n      if (alpha >= beta) break;\n    }\n    return best;\n  };\n  return [visit(tree, maximizing, -Infinity, Infinity), leaves];\n}\n",
+   "hint": {
+    "en": "Pass alpha and beta down as arguments; each call changes only its own copies.",
+    "es": "Pasa alfa y beta hacia abajo como argumentos; cada llamada cambia solo sus propias copias."
+   },
+   "tests": [
+    [
+     "alphaBeta([[3, 5], [2, 9]], true)",
+     "[3,3]"
+    ],
+    [
+     "alphaBeta([[2, 9], [3, 5]], true)",
+     "[3,4]"
+    ],
+    [
+     "alphaBeta([[3, 12, 8], [2, 4, 6], [14, 5, 2]], true)",
+     "[3,7]"
+    ],
+    [
+     "alphaBeta([[1, 2], [3, 4]], false)",
+     "[2,3]"
+    ],
+    [
+     "alphaBeta(7, true)",
+     "[7,1]"
+    ],
+    [
+     "alphaBeta([[[5, 6], [7, 4, 5]], [[3]], [[6], [9, 7]]], true)",
+     "[6,5]"
+    ]
+   ]
+  }
+ ],
+ "gai-navigation": [
+  {
+   "id": "gai-time-to-hit",
+   "lang": "js",
+   "title": {
+    "en": "Time until two discs touch",
+    "es": "Tiempo hasta que dos discos se tocan"
+   },
+   "prompt": {
+    "en": "Write `timeToHit(p, v, gap)`. `p = [x, y]` is the position of the other disc relative to you, `v = [x, y]` is your velocity minus the other's, and `gap` is the sum of both radii. Return the first time `t >= 0` at which `|p - v t| = gap`, rounded to 3 decimals; `0` if the discs already overlap; `null` if they never touch. With `c = p.p - gap*gap`, `a = v.v`, `b = p.v` the answer is `(b - sqrt(b*b - a*c)) / a`.",
+    "es": "Escribe `timeToHit(p, v, gap)`. `p = [x, y]` es la posición del otro disco respecto a ti, `v = [x, y]` es tu velocidad menos la del otro y `gap` es la suma de los dos radios. Devuelve el primer tiempo `t >= 0` en el que `|p - v t| = gap`, redondeado a 3 decimales; `0` si los discos ya se enciman; `null` si nunca se tocan. Con `c = p.p - gap*gap`, `a = v.v` y `b = p.v`, la respuesta es `(b - sqrt(b*b - a*c)) / a`."
+   },
+   "starter": "function timeToHit(p, v, gap) {\n  const distance = Math.sqrt(p[0] * p[0] + p[1] * p[1]);\n  const speed = Math.sqrt(v[0] * v[0] + v[1] * v[1]);\n  return +(distance / speed).toFixed(3);\n}\n",
+   "solution": "function timeToHit(p, v, gap) {\n  const c = p[0] * p[0] + p[1] * p[1] - gap * gap;\n  if (c < 0) return 0;\n  const a = v[0] * v[0] + v[1] * v[1], b = p[0] * v[0] + p[1] * v[1];\n  const disc = b * b - a * c;\n  if (b <= 0 || disc <= 0) return null;\n  return +((b - Math.sqrt(disc)) / a).toFixed(3);\n}\n",
+   "hint": {
+    "en": "Check the overlap first. `b <= 0` means that you are moving apart; a negative value under the root means that you pass by.",
+    "es": "Revisa primero el traslape. `b <= 0` significa que se alejan; un valor negativo bajo la raíz significa que pasan de largo."
+   },
+   "tests": [
+    [
+     "timeToHit([100, 0], [80, 0], 14)",
+     "1.075"
+    ],
+    [
+     "timeToHit([100, 20], [80, 0], 14)",
+     "null"
+    ],
+    [
+     "timeToHit([10, 0], [5, 0], 14)",
+     "0"
+    ],
+    [
+     "timeToHit([100, 0], [-80, 0], 14)",
+     "null"
+    ],
+    [
+     "timeToHit([30, 40], [30, 40], 5)",
+     "0.9"
+    ],
+    [
+     "timeToHit([50, 0], [0, 0], 10)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "gai-forced-stop",
+   "lang": "js",
+   "title": {
+    "en": "Slide to the jump point",
+    "es": "Deslízate hasta el punto de salto"
+   },
+   "prompt": {
+    "en": "Write `jumpRight(rows, c, r)` for a grid of strings (`\"#\"` = wall, everything outside is wall). Starting ON the open cell `(c, r)`, slide to the right. At each cell, return its column if the cell above is open while the cell up-left is a wall, or the cell below is open while the cell down-left is a wall. If the next cell is a wall, return -1.",
+    "es": "Escribe `jumpRight(rows, c, r)` para una cuadrícula de cadenas (`\"#\"` = pared, y todo lo que está afuera es pared). Empezando EN la celda abierta `(c, r)`, deslízate a la derecha. En cada celda devuelve su columna si la celda de arriba está abierta mientras la de arriba a la izquierda es pared, o si la de abajo está abierta mientras la de abajo a la izquierda es pared. Si la siguiente celda es pared, devuelve -1."
+   },
+   "starter": "function jumpRight(rows, c, r) {\n  const open = (x, y) => rows[y] !== undefined && rows[y][x] === \".\";\n  while (open(c + 1, r)) c++;\n  return c;\n}\n",
+   "solution": "function jumpRight(rows, c, r) {\n  const open = (x, y) => rows[y] !== undefined && rows[y][x] === \".\";\n  while (open(c, r)) {\n    if (open(c, r - 1) && !open(c - 1, r - 1)) return c;\n    if (open(c, r + 1) && !open(c - 1, r + 1)) return c;\n    c++;\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Test the current cell before you move on. A wall that has just ended beside you is what makes a cell interesting.",
+    "es": "Prueba la celda actual antes de avanzar. Lo que vuelve interesante a una celda es una pared que acaba de terminar a tu lado."
+   },
+   "tests": [
+    [
+     "jumpRight([\"......\", \"......\", \"......\"], 1, 1)",
+     "-1"
+    ],
+    [
+     "jumpRight([\".###..\", \"......\", \"......\"], 1, 1)",
+     "4"
+    ],
+    [
+     "jumpRight([\"......\", \"......\", \"..#...\"], 1, 1)",
+     "3"
+    ],
+    [
+     "jumpRight([\".###..\", \"...#..\", \"......\"], 1, 1)",
+     "-1"
+    ],
+    [
+     "jumpRight([\"######\", \"......\", \"######\"], 0, 1)",
+     "-1"
+    ],
+    [
+     "jumpRight([\"#.....\", \"......\", \"......\"], 1, 1)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "gai-multi-goal-field",
+   "lang": "js",
+   "title": {
+    "en": "A field with several exits",
+    "es": "Un campo con varias salidas"
+   },
+   "prompt": {
+    "en": "Write `exitField(rows, exits, crowd)` for 4-way moves on a grid of strings (`\"#\"` = wall). `exits` is a list of `[c, r]`. `crowd[r][c]` is the number of people in a cell; leaving a cell towards the exit costs 1 plus its crowd. Return a 2D array with the cheapest cost from every cell to any exit (exits have 0) and `-1` for walls and unreachable cells.",
+    "es": "Escribe `exitField(rows, exits, crowd)` para movimientos en 4 direcciones en una cuadrícula de cadenas (`\"#\"` = pared). `exits` es una lista de `[c, r]`. `crowd[r][c]` es el número de personas en una celda; salir de una celda hacia la salida cuesta 1 más sus personas. Devuelve un arreglo 2D con el costo más barato desde cada celda hasta cualquier salida (las salidas tienen 0) y `-1` para paredes y celdas inalcanzables."
+   },
+   "starter": "function exitField(rows, exits, crowd) {\n  const cost = rows.map((row) => [...row].map(() => Infinity));\n  const queue = [];\n  for (const [c, r] of exits) { cost[r][c] = 0; queue.push([0, c, r]); }\n  while (queue.length) {\n    // take the cheapest entry, then try its four neighbours\n    queue.pop();\n  }\n  return cost.map((row) => row.map((v) => (v === Infinity ? -1 : v)));\n}\n",
+   "solution": "function exitField(rows, exits, crowd) {\n  const cost = rows.map((row) => [...row].map(() => Infinity));\n  const queue = [];\n  for (const [c, r] of exits) { cost[r][c] = 0; queue.push([0, c, r]); }\n  while (queue.length) {\n    queue.sort((a, b) => b[0] - a[0]);\n    const [d, c, r] = queue.pop();\n    if (d > cost[r][c]) continue;\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (!rows[y] || !rows[y][x] || rows[y][x] === \"#\") continue;\n      const n = d + 1 + crowd[y][x];\n      if (n < cost[y][x]) { cost[y][x] = n; queue.push([n, x, y]); }\n    }\n  }\n  return cost.map((row) => row.map((v) => (v === Infinity ? -1 : v)));\n}\n",
+   "hint": {
+    "en": "The search runs backwards from the exits, so when you step to a neighbour the price is the crowd of that NEIGHBOUR.",
+    "es": "La búsqueda corre hacia atrás desde las salidas, así que al pasar a un vecino el precio son las personas de ese VECINO."
+   },
+   "tests": [
+    [
+     "exitField([\".....\", \".###.\"], [[0, 0]], [[0,0,0,0,0],[0,0,0,0,0]])",
+     "[[0,1,2,3,4],[1,-1,-1,-1,5]]"
+    ],
+    [
+     "exitField([\".....\"], [[0, 0], [4, 0]], [[0,0,0,0,0]])",
+     "[[0,1,2,1,0]]"
+    ],
+    [
+     "exitField([\".....\"], [[0, 0], [4, 0]], [[0,5,0,0,0]])",
+     "[[0,6,2,1,0]]"
+    ],
+    [
+     "exitField([\"..#.\"], [[0, 0]], [[0,0,0,0]])",
+     "[[0,1,-1,-1]]"
+    ],
+    [
+     "exitField([\"...\", \"...\"], [[0, 0]], [[0,9,0],[0,0,0]])",
+     "[[0,10,4],[1,2,3]]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-rhs-check",
+   "lang": "js",
+   "title": {
+    "en": "Which cells disagree?",
+    "es": "¿Qué celdas no coinciden?"
+   },
+   "prompt": {
+    "en": "The heart of D* Lite. Write `inconsistent(g, walls, goal)` for a corridor of cells `0..n-1` with neighbours `i - 1` and `i + 1` and step cost 1. `g` is a list (use `null` for infinity), `walls` lists blocked cells. For every open cell except the goal `rhs = min(g[neighbour] + 1)` over open neighbours (`null` if none is finite); the goal has rhs 0; walls have rhs `null`. Return the indices where `g` and `rhs` differ.",
+    "es": "El corazón de D* Lite. Escribe `inconsistent(g, walls, goal)` para un pasillo de celdas `0..n-1` con vecinas `i - 1` e `i + 1` y costo de paso 1. `g` es una lista (usa `null` como infinito) y `walls` enumera las celdas bloqueadas. Para cada celda abierta que no sea la meta, `rhs = min(g[vecina] + 1)` entre las vecinas abiertas (`null` si ninguna es finita); la meta tiene rhs 0; las paredes tienen rhs `null`. Devuelve los índices donde `g` y `rhs` difieren."
+   },
+   "starter": "function inconsistent(g, walls, goal) {\n  return g.map((v, i) => i).filter((i) => g[i] === null);\n}\n",
+   "solution": "function inconsistent(g, walls, goal) {\n  const rhs = (i) => {\n    if (walls.includes(i)) return null;\n    if (i === goal) return 0;\n    const near = [i - 1, i + 1].filter((n) => n >= 0 && n < g.length && !walls.includes(n) && g[n] !== null);\n    return near.length ? Math.min(...near.map((n) => g[n] + 1)) : null;\n  };\n  return g.map((v, i) => i).filter((i) => g[i] !== rhs(i));\n}\n",
+   "hint": {
+    "en": "Write a helper `rhs(i)` with the four cases in order: wall, goal, no finite neighbour, minimum.",
+    "es": "Escribe una función auxiliar `rhs(i)` con los cuatro casos en orden: pared, meta, sin vecina finita, mínimo."
+   },
+   "tests": [
+    [
+     "inconsistent([3, 2, 1, 0], [], 3)",
+     "[]"
+    ],
+    [
+     "inconsistent([3, 2, 1, 0], [2], 3)",
+     "[1,2]"
+    ],
+    [
+     "inconsistent([null, null, null, 0], [], 3)",
+     "[2]"
+    ],
+    [
+     "inconsistent([4, 3, 2, 1, 0], [0], 4)",
+     "[0]"
+    ],
+    [
+     "inconsistent([null, null, 1, 0], [], 3)",
+     "[1]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-portal-width",
+   "lang": "js",
+   "title": {
+    "en": "Who fits through the corridor?",
+    "es": "¿Quién cabe por el corredor?"
+   },
+   "prompt": {
+    "en": "A corridor is a list of portals `[[x1, y1], [x2, y2]]`. Write `shrink(portals, radius)`. If any portal is shorter than `2 * radius`, return `null`. Otherwise return the portals with BOTH ends moved towards each other by `radius`, coordinates rounded to 2 decimals.",
+    "es": "Un corredor es una lista de portales `[[x1, y1], [x2, y2]]`. Escribe `shrink(portals, radius)`. Si algún portal mide menos de `2 * radius`, devuelve `null`. Si no, devuelve los portales con AMBOS extremos acercados `radius` uno al otro, con coordenadas redondeadas a 2 decimales."
+   },
+   "starter": "function shrink(portals, radius) {\n  return portals.map(([a, b]) => [\n    [a[0] + radius, a[1] + radius],\n    [b[0] - radius, b[1] - radius]\n  ]);\n}\n",
+   "solution": "function shrink(portals, radius) {\n  const out = [], r2 = (v) => +v.toFixed(2) + 0;\n  for (const [a, b] of portals) {\n    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n    if (d < 2 * radius) return null;\n    const kx = dx / d * radius, ky = dy / d * radius;\n    out.push([[r2(a[0] + kx), r2(a[1] + ky)], [r2(b[0] - kx), r2(b[1] - ky)]]);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Move along the unit vector from one end to the other, not along x and y separately.",
+    "es": "Muévete a lo largo del vector unitario de un extremo al otro, no por separado en x y en y."
+   },
+   "tests": [
+    [
+     "shrink([[[0, 0], [0, 22]]], 4)",
+     "[[[0,4],[0,18]]]"
+    ],
+    [
+     "shrink([[[0, 0], [0, 22]]], 12)",
+     "null"
+    ],
+    [
+     "shrink([[[0, 0], [30, 40]]], 5)",
+     "[[[3,4],[27,36]]]"
+    ],
+    [
+     "shrink([[[10, 10], [50, 10]], [[20, 20], [20, 90]]], 10)",
+     "[[[20,10],[40,10]],[[20,30],[20,80]]]"
+    ],
+    [
+     "shrink([[[0, 0], [100, 0]], [[0, 0], [10, 0]]], 6)",
+     "null"
+    ],
+    [
+     "shrink([[[0, 0], [10, 0]]], 5)",
+     "[[[5,0],[5,0]]]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-push-apart",
+   "lang": "js",
+   "title": {
+    "en": "Push two bodies apart",
+    "es": "Separa dos cuerpos"
+   },
+   "prompt": {
+    "en": "Write `pushApart(a, b)` for discs `{ x, y, r }`. If they overlap, return `[a2, b2]`, new discs in which each was moved half of the overlap directly away from the other. If they do not overlap, return equal copies. If both centres are at the same point, move `a` to the left and `b` to the right. Round x and y to 3 decimals and do not change the inputs.",
+    "es": "Escribe `pushApart(a, b)` para discos `{ x, y, r }`. Si se enciman, devuelve `[a2, b2]`, discos nuevos en los que cada uno se movió la mitad del traslape alejándose del otro. Si no se enciman, devuelve copias iguales. Si los dos centros están en el mismo punto, mueve `a` a la izquierda y `b` a la derecha. Redondea x e y a 3 decimales y no cambies las entradas."
+   },
+   "starter": "function pushApart(a, b) {\n  const dx = b.x - a.x, dy = b.y - a.y;\n  const d = Math.sqrt(dx * dx + dy * dy), over = a.r + b.r - d;\n  return [{ ...a, x: a.x - dx / d * over / 2, y: a.y - dy / d * over / 2 },\n    { ...b, x: b.x + dx / d * over / 2, y: b.y + dy / d * over / 2 }];\n}\n",
+   "solution": "function pushApart(a, b) {\n  const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);\n  const over = Math.max(0, a.r + b.r - d) / 2;\n  const nx = d ? dx / d : 1, ny = d ? dy / d : 0, r3 = (v) => +v.toFixed(3) + 0;\n  return [{ ...a, x: r3(a.x - nx * over), y: r3(a.y - ny * over) },\n    { ...b, x: r3(b.x + nx * over), y: r3(b.y + ny * over) }];\n}\n",
+   "hint": {
+    "en": "Clamp the overlap at 0, otherwise distant bodies attract each other. Handle distance 0 before dividing.",
+    "es": "Limita el traslape a 0 como mínimo; si no, los cuerpos lejanos se atraen. Maneja la distancia 0 antes de dividir."
+   },
+   "tests": [
+    [
+     "pushApart({x: 0, y: 0, r: 5}, {x: 6, y: 0, r: 5})",
+     "[{\"x\":-2,\"y\":0,\"r\":5},{\"x\":8,\"y\":0,\"r\":5}]"
+    ],
+    [
+     "pushApart({x: 0, y: 0, r: 5}, {x: 20, y: 0, r: 5})",
+     "[{\"x\":0,\"y\":0,\"r\":5},{\"x\":20,\"y\":0,\"r\":5}]"
+    ],
+    [
+     "pushApart({x: 3, y: 3, r: 2}, {x: 3, y: 3, r: 2})",
+     "[{\"x\":1,\"y\":3,\"r\":2},{\"x\":5,\"y\":3,\"r\":2}]"
+    ],
+    [
+     "pushApart({x: 0, y: 0, r: 4}, {x: 3, y: 4, r: 3})",
+     "[{\"x\":-0.6,\"y\":-0.8,\"r\":4},{\"x\":3.6,\"y\":4.8,\"r\":3}]"
+    ],
+    [
+     "(() => { const a = {x: 0, y: 0, r: 5}; pushApart(a, {x: 1, y: 0, r: 5}); return a; })()",
+     "{\"x\":0,\"y\":0,\"r\":5}"
+    ]
+   ]
+  }
+ ],
+ "gai-tactics": [
+  {
+   "id": "gai-visibility-product",
+   "lang": "js",
+   "title": {
+    "en": "How visible is the player?",
+    "es": "¿Qué tan visible es el jugador?"
+   },
+   "prompt": {
+    "en": "Write `visibility(s)` with `s = { d, range, off, half, exposed, light, crouched }`. Factors: distance `1 - d / range` (0 beyond the range), angle `1 - 0.6 * (off / half) ** 2` (0 when `off > half`), `exposed`, `light`, and size 0.35 when crouched, else 1. Return the product rounded to 3 decimals.",
+    "es": "Escribe `visibility(s)` con `s = { d, range, off, half, exposed, light, crouched }`. Factores: distancia `1 - d / range` (0 más allá del alcance), ángulo `1 - 0.6 * (off / half) ** 2` (0 cuando `off > half`), `exposed`, `light` y tamaño 0.35 si está agachado o 1 si no. Devuelve el producto redondeado a 3 decimales."
+   },
+   "starter": "function visibility(s) {\n  return s.d < s.range && s.off < s.half ? 1 : 0;\n}\n",
+   "solution": "function visibility(s) {\n  const distance = Math.max(0, 1 - s.d / s.range);\n  const angle = s.off > s.half ? 0 : 1 - 0.6 * (s.off / s.half) ** 2;\n  const size = s.crouched ? 0.35 : 1;\n  return +(distance * angle * s.exposed * s.light * size).toFixed(3);\n}\n",
+   "hint": {
+    "en": "Compute each factor in its own line; clamp the distance factor at 0.",
+    "es": "Calcula cada factor en su propia línea; limita el factor de distancia a 0 como mínimo."
+   },
+   "tests": [
+    [
+     "visibility({ d: 60, range: 120, off: 0, half: 1, exposed: 1, light: 1, crouched: false })",
+     "0.5"
+    ],
+    [
+     "visibility({ d: 60, range: 120, off: 1, half: 1, exposed: 1, light: 0.5, crouched: false })",
+     "0.1"
+    ],
+    [
+     "visibility({ d: 60, range: 120, off: 0, half: 1, exposed: 0.6, light: 0.8, crouched: true })",
+     "0.084"
+    ],
+    [
+     "visibility({ d: 150, range: 120, off: 0, half: 1, exposed: 1, light: 1, crouched: false })",
+     "0"
+    ],
+    [
+     "visibility({ d: 30, range: 120, off: 1.2, half: 1, exposed: 1, light: 1, crouched: false })",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "gai-merge-facts",
+   "lang": "js",
+   "title": {
+    "en": "Merge what the squad knows",
+    "es": "Combina lo que sabe el escuadrón"
+   },
+   "prompt": {
+    "en": "A record is `{ target, x, y, seen, by }`. Write `mergeFacts(mine, incoming)` for two lists with at most one record per target in `mine` (several are possible in `incoming`). Return a new list with one record per target: the one with the largest `seen`; if equal, keep mine. Sort the result by `target`. Do not change the inputs.",
+    "es": "Un registro es `{ target, x, y, seen, by }`. Escribe `mergeFacts(mine, incoming)` para dos listas con a lo sumo un registro por objetivo en `mine` (en `incoming` puede haber varios). Devuelve una lista nueva con un registro por objetivo: el de mayor `seen`; si hay empate, conserva el tuyo. Ordena el resultado por `target`. No cambies las entradas."
+   },
+   "starter": "function mergeFacts(mine, incoming) {\n  const all = {};\n  for (const f of [...mine, ...incoming]) all[f.target] = f;\n  return Object.values(all);\n}\n",
+   "solution": "function mergeFacts(mine, incoming) {\n  const all = new Map();\n  for (const f of [...mine, ...incoming]) {\n    const old = all.get(f.target);\n    if (!old || f.seen > old.seen) all.set(f.target, f);\n  }\n  return [...all.values()].sort((a, b) => (a.target < b.target ? -1 : 1));\n}\n",
+   "hint": {
+    "en": "Go through mine first and replace a record only when the new one is strictly newer.",
+    "es": "Recorre primero los tuyos y reemplaza un registro solo cuando el nuevo sea estrictamente más reciente."
+   },
+   "tests": [
+    [
+     "mergeFacts([{target:\"fox\",x:1,y:1,seen:4.3,by:\"Jon\"}], [{target:\"fox\",x:9,y:9,seen:3,by:\"Ida\"}])",
+     "[{\"target\":\"fox\",\"x\":1,\"y\":1,\"seen\":4.3,\"by\":\"Jon\"}]"
+    ],
+    [
+     "mergeFacts([{target:\"fox\",x:1,y:1,seen:2,by:\"Jon\"}], [{target:\"fox\",x:9,y:9,seen:3,by:\"Ida\"}])",
+     "[{\"target\":\"fox\",\"x\":9,\"y\":9,\"seen\":3,\"by\":\"Ida\"}]"
+    ],
+    [
+     "mergeFacts([{target:\"owl\",x:0,y:0,seen:1,by:\"Jon\"}], [{target:\"fox\",x:5,y:5,seen:1,by:\"Ida\"}])",
+     "[{\"target\":\"fox\",\"x\":5,\"y\":5,\"seen\":1,\"by\":\"Ida\"},{\"target\":\"owl\",\"x\":0,\"y\":0,\"seen\":1,\"by\":\"Jon\"}]"
+    ],
+    [
+     "mergeFacts([{target:\"fox\",x:1,y:1,seen:3,by:\"Jon\"}], [{target:\"fox\",x:9,y:9,seen:3,by:\"Ida\"}])",
+     "[{\"target\":\"fox\",\"x\":1,\"y\":1,\"seen\":3,\"by\":\"Jon\"}]"
+    ],
+    [
+     "mergeFacts([], [{target:\"fox\",x:1,y:2,seen:5,by:\"Ada\"},{target:\"fox\",x:3,y:4,seen:2,by:\"Ada\"}])",
+     "[{\"target\":\"fox\",\"x\":1,\"y\":2,\"seen\":5,\"by\":\"Ada\"}]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-best-cover",
+   "lang": "js",
+   "title": {
+    "en": "Filter, then score",
+    "es": "Filtra y luego puntúa"
+   },
+   "prompt": {
+    "en": "Write `bestSpot(spots, weights, maxSteps)`. Each spot is `{ id, steps, hidden, peek, range, flank }` (booleans `hidden` and `peek`; `range`, `flank` from 0 to 1). Drop spots with `steps > maxSteps` and spots that are not hidden. Cover is 1 when `peek` is true, else 0.3; walk is `1 - steps / maxSteps`. The score is the weighted average of `cover`, `range`, `flank` and `walk` with the four `weights`. Return the `id` of the best spot (the first one in a tie) or `null`.",
+    "es": "Escribe `bestSpot(spots, weights, maxSteps)`. Cada lugar es `{ id, steps, hidden, peek, range, flank }` (`hidden` y `peek` son booleanos; `range` y `flank` van de 0 a 1). Descarta los lugares con `steps > maxSteps` y los que no están ocultos. La cobertura es 1 cuando `peek` es verdadero y 0.3 si no; walk es `1 - steps / maxSteps`. La puntuación es el promedio ponderado de `cover`, `range`, `flank` y `walk` con los cuatro `weights`. Devuelve el `id` del mejor lugar (el primero si hay empate) o `null`."
+   },
+   "starter": "function bestSpot(spots, weights, maxSteps) {\n  const near = [...spots].sort((a, b) => a.steps - b.steps);\n  return near.length ? near[0].id : null;\n}\n",
+   "solution": "function bestSpot(spots, weights, maxSteps) {\n  let best = null, top = -Infinity;\n  for (const s of spots) {\n    if (s.steps > maxSteps || !s.hidden) continue;\n    const parts = { cover: s.peek ? 1 : 0.3, range: s.range, flank: s.flank, walk: 1 - s.steps / maxSteps };\n    let score = 0, total = 0;\n    for (const k in parts) { score += weights[k] * parts[k]; total += weights[k]; }\n    if (score / total > top) { top = score / total; best = s.id; }\n  }\n  return best;\n}\n",
+   "hint": {
+    "en": "Use `continue` for the filters, build an object with the four parts, and compare with `>` so that the first of equals wins.",
+    "es": "Usa `continue` para los filtros, arma un objeto con las cuatro partes y compara con `>` para que gane el primero de los iguales."
+   },
+   "tests": [
+    [
+     "bestSpot([{id:\"wall\",steps:4,hidden:true,peek:true,range:0.5,flank:0.2},{id:\"hut\",steps:2,hidden:true,peek:false,range:0.5,flank:0.2}], {cover:4,range:3,flank:1,walk:2}, 10)",
+     "\"wall\""
+    ],
+    [
+     "bestSpot([{id:\"wall\",steps:9,hidden:true,peek:true,range:0.5,flank:0},{id:\"hut\",steps:1,hidden:true,peek:false,range:0.5,flank:0}], {cover:1,range:1,flank:1,walk:4}, 10)",
+     "\"hut\""
+    ],
+    [
+     "bestSpot([{id:\"open\",steps:0,hidden:false,peek:true,range:1,flank:1},{id:\"far\",steps:20,hidden:true,peek:true,range:1,flank:1}], {cover:1,range:1,flank:1,walk:1}, 10)",
+     "null"
+    ],
+    [
+     "bestSpot([{id:\"a\",steps:5,hidden:true,peek:true,range:0.2,flank:0.1},{id:\"b\",steps:5,hidden:true,peek:false,range:0.2,flank:0.9}], {cover:0.5,range:0,flank:4,walk:1}, 10)",
+     "\"b\""
+    ],
+    [
+     "bestSpot([], {cover:1,range:1,flank:1,walk:1}, 10)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "gai-token-pool",
+   "lang": "js",
+   "title": {
+    "en": "A pool that cannot leak",
+    "es": "Una reserva sin fugas"
+   },
+   "prompt": {
+    "en": "Write `makePool(size, maxHold)` that returns an object with `ask(who, cost, t)`, `release(who)` and `used(t)`. Before every `ask` and `used`, tokens held for MORE than `maxHold` seconds return to the pool. `ask` returns `true` and stores the holder when `used + cost <= size`; a holder that asks again gets `false`. `release` of somebody without a token does nothing.",
+    "es": "Escribe `makePool(size, maxHold)` que devuelva un objeto con `ask(who, cost, t)`, `release(who)` y `used(t)`. Antes de cada `ask` y `used`, las fichas retenidas durante MÁS de `maxHold` segundos vuelven a la reserva. `ask` devuelve `true` y guarda a quien la tiene cuando `used + cost <= size`; quien ya tiene una y vuelve a pedir recibe `false`. `release` de alguien sin ficha no hace nada."
+   },
+   "starter": "function makePool(size, maxHold) {\n  let taken = 0;\n  return {\n    ask(who, cost, t) { if (taken + cost > size) return false; taken += cost; return true; },\n    release(who) { taken--; },\n    used(t) { return taken; }\n  };\n}\n",
+   "solution": "function makePool(size, maxHold) {\n  const held = new Map();\n  const used = (t) => {\n    for (const [who, h] of held) if (t - h.since > maxHold) held.delete(who);\n    return [...held.values()].reduce((s, h) => s + h.cost, 0);\n  };\n  return {\n    ask(who, cost, t) {\n      if (used(t) + cost > size || held.has(who)) return false;\n      held.set(who, { cost, since: t });\n      return true;\n    },\n    release(who) { held.delete(who); },\n    used\n  };\n}\n",
+   "hint": {
+    "en": "Store holders in a `Map` with cost and start time instead of a counter; then releasing twice is harmless.",
+    "es": "Guarda a quienes tienen ficha en un `Map` con costo y hora de inicio en lugar de un contador; así, devolver dos veces no hace daño."
+   },
+   "tests": [
+    [
+     "(() => { const p = makePool(2, 5); return [p.ask(\"a\", 1, 0), p.ask(\"b\", 1, 0), p.ask(\"c\", 1, 0)]; })()",
+     "[true,true,false]"
+    ],
+    [
+     "(() => { const p = makePool(2, 5); p.ask(\"a\", 2, 0); p.release(\"a\"); p.release(\"a\"); return [p.used(1), p.ask(\"b\", 2, 1), p.ask(\"c\", 1, 1)]; })()",
+     "[0,true,false]"
+    ],
+    [
+     "(() => { const p = makePool(1, 2); p.ask(\"a\", 1, 0); return [p.ask(\"b\", 1, 2), p.ask(\"b\", 1, 2.1), p.used(3)]; })()",
+     "[false,true,1]"
+    ],
+    [
+     "(() => { const p = makePool(3, 9); return [p.ask(\"a\", 1, 0), p.ask(\"a\", 1, 1), p.used(1)]; })()",
+     "[true,false,1]"
+    ],
+    [
+     "(() => { const p = makePool(3, 9); p.ask(\"big\", 2, 0); p.release(\"nobody\"); return [p.ask(\"b\", 2, 0), p.ask(\"c\", 1, 0), p.used(0)]; })()",
+     "[false,true,3]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-sound-walls",
+   "lang": "js",
+   "title": {
+    "en": "Can the guard hear it?",
+    "es": "¿Lo oye el guardia?"
+   },
+   "prompt": {
+    "en": "Write `loudness(rows, from, to, loud)` on a grid of strings (`\"#\"` = wall) with cell size 10. `from` and `to` are `[c, r]` in the SAME row. The sound loses 1 per pixel of distance between cell centres and 30 for every separate wall between them (neighbouring wall cells form one wall). Return what arrives, never below 0.",
+    "es": "Escribe `loudness(rows, from, to, loud)` en una cuadrícula de cadenas (`\"#\"` = pared) con celdas de 10. `from` y `to` son `[c, r]` en la MISMA fila. El sonido pierde 1 por cada píxel de distancia entre los centros de las celdas y 30 por cada pared separada entre ellas (las celdas de pared vecinas forman una sola pared). Devuelve lo que llega, nunca menos de 0."
+   },
+   "starter": "function loudness(rows, from, to, loud) {\n  return loud - Math.abs(to[0] - from[0]) * 10;\n}\n",
+   "solution": "function loudness(rows, from, to, loud) {\n  const row = rows[from[1]], a = Math.min(from[0], to[0]), b = Math.max(from[0], to[0]);\n  let walls = 0;\n  for (let c = a + 1; c < b; c++) if (row[c] === \"#\" && row[c - 1] !== \"#\") walls++;\n  return Math.max(0, loud - (b - a) * 10 - 30 * walls);\n}\n",
+   "hint": {
+    "en": "Count a wall only where it begins: this cell is `#` and the one before is not.",
+    "es": "Cuenta una pared solo donde empieza: esta celda es `#` y la anterior no."
+   },
+   "tests": [
+    [
+     "loudness([\"........\"], [0, 0], [6, 0], 100)",
+     "40"
+    ],
+    [
+     "loudness([\"..#.....\"], [0, 0], [6, 0], 100)",
+     "10"
+    ],
+    [
+     "loudness([\"..###.#.\"], [0, 0], [7, 0], 140)",
+     "10"
+    ],
+    [
+     "loudness([\"..#..#..\"], [7, 0], [0, 0], 100)",
+     "0"
+    ],
+    [
+     "loudness([\"...\", \"...\"], [1, 1], [1, 1], 55)",
+     "55"
+    ]
+   ]
+  },
+  {
+   "id": "gai-longest-drought",
+   "lang": "js",
+   "title": {
+    "en": "Streaks in a fight log",
+    "es": "Rachas en el registro de una pelea"
+   },
+   "prompt": {
+    "en": "Fairness needs more than an average. Write `fightReport(hits, window)` for a sorted list of hit times in seconds. Return `{ first, total, worst }`: the time of the first hit (`null` if none), the number of hits, and the largest number of hits inside any time span of length `window` (both ends included).",
+    "es": "La justicia necesita más que un promedio. Escribe `fightReport(hits, window)` para una lista ordenada de tiempos de golpes en segundos. Devuelve `{ first, total, worst }`: el tiempo del primer golpe (`null` si no hay), el número de golpes y la mayor cantidad de golpes dentro de cualquier intervalo de duración `window` (con ambos extremos incluidos)."
+   },
+   "starter": "function fightReport(hits, window) {\n  return { first: hits[0], total: hits.length, worst: hits.length };\n}\n",
+   "solution": "function fightReport(hits, window) {\n  let worst = 0, start = 0;\n  hits.forEach((t, i) => {\n    while (t - hits[start] > window) start++;\n    worst = Math.max(worst, i - start + 1);\n  });\n  return { first: hits.length ? hits[0] : null, total: hits.length, worst };\n}\n",
+   "hint": {
+    "en": "Slide a window: for each hit, move the start forward while it is too old, then count what remains.",
+    "es": "Desliza una ventana: para cada golpe, avanza el inicio mientras sea demasiado viejo y cuenta lo que queda."
+   },
+   "tests": [
+    [
+     "fightReport([1, 1.5, 2, 6, 9], 1)",
+     "{\"first\":1,\"total\":5,\"worst\":3}"
+    ],
+    [
+     "fightReport([1, 3, 5, 7], 1)",
+     "{\"first\":1,\"total\":4,\"worst\":1}"
+    ],
+    [
+     "fightReport([], 2)",
+     "{\"first\":null,\"total\":0,\"worst\":0}"
+    ],
+    [
+     "fightReport([0.5, 4, 4.25, 4.5, 4.75, 9], 0.5)",
+     "{\"first\":0.5,\"total\":6,\"worst\":3}"
+    ],
+    [
+     "fightReport([2, 2, 2], 0)",
+     "{\"first\":2,\"total\":3,\"worst\":3}"
+    ]
+   ]
+  }
+ ],
+ "gai-characters": [
+  {
+   "id": "gai-htn-decompose",
+   "lang": "js",
+   "title": {
+    "en": "A tiny HTN planner",
+    "es": "Un planificador HTN diminuto"
+   },
+   "prompt": {
+    "en": "Write `plan(tasks, methods, facts)`. `tasks` is a list of names. If `methods[name]` exists the task is compound: a list of methods `{ need: [facts], do: [names] }`, tried in order when all `need` facts are in `facts`. Any other name is an action and is always possible, EXCEPT names starting with `\"!\"`, which always fail. Return the list of actions, or `null` when no combination of methods works. Backtrack when a later task fails.",
+    "es": "Escribe `plan(tasks, methods, facts)`. `tasks` es una lista de nombres. Si existe `methods[name]`, la tarea es compuesta: una lista de métodos `{ need: [hechos], do: [nombres] }` que se prueban en orden cuando todos los hechos de `need` están en `facts`. Cualquier otro nombre es una acción y siempre es posible, EXCEPTO los nombres que empiezan con `\"!\"`, que siempre fallan. Devuelve la lista de acciones, o `null` cuando ninguna combinación de métodos funciona. Retrocede cuando falle una tarea posterior."
+   },
+   "starter": "function plan(tasks, methods, facts) {\n  if (!tasks.length) return [];\n  const [name, ...rest] = tasks;\n  if (!methods[name]) return [name, ...plan(rest, methods, facts)];\n  return plan([...methods[name][0].do, ...rest], methods, facts);\n}\n",
+   "solution": "function plan(tasks, methods, facts) {\n  if (!tasks.length) return [];\n  const [name, ...rest] = tasks;\n  if (!methods[name]) {\n    if (name.startsWith(\"!\")) return null;\n    const tail = plan(rest, methods, facts);\n    return tail && [name, ...tail];\n  }\n  for (const m of methods[name]) {\n    if (!m.need.every((f) => facts.includes(f))) continue;\n    const result = plan([...m.do, ...rest], methods, facts);\n    if (result) return result;\n  }\n  return null;\n}\n",
+   "hint": {
+    "en": "Put the steps of the method in front of the REMAINING tasks and solve all of it. A `null` from deeper down then automatically tries the next method.",
+    "es": "Pon los pasos del método delante de las tareas RESTANTES y resuélvelo todo. Un `null` que venga de más abajo prueba entonces automáticamente el siguiente método."
+   },
+   "tests": [
+    [
+     "plan([\"Tea\"], { Tea: [{ need: [\"kettle\"], do: [\"boil\", \"pour\"] }, { need: [], do: [\"buy tea\"] }] }, [\"kettle\"])",
+     "[\"boil\",\"pour\"]"
+    ],
+    [
+     "plan([\"Tea\"], { Tea: [{ need: [\"kettle\"], do: [\"boil\", \"pour\"] }, { need: [], do: [\"buy tea\"] }] }, [])",
+     "[\"buy tea\"]"
+    ],
+    [
+     "plan([\"Tea\", \"drink\"], { Tea: [{ need: [], do: [\"Water\", \"!broken\"] }, { need: [], do: [\"ask a friend\"] }], Water: [{ need: [], do: [\"well\"] }] }, [])",
+     "[\"ask a friend\",\"drink\"]"
+    ],
+    [
+     "plan([\"Go\"], { Go: [{ need: [\"key\"], do: [\"open\"] }] }, [])",
+     "null"
+    ],
+    [
+     "plan([\"A\"], { A: [{ need: [], do: [\"B\", \"x\"] }], B: [{ need: [], do: [\"!no\"] }, { need: [], do: [] }] }, [])",
+     "[\"x\"]"
+    ],
+    [
+     "plan([], {}, [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-compensate",
+   "lang": "js",
+   "title": {
+    "en": "Fair scores for long lists",
+    "es": "Puntuaciones justas para listas largas"
+   },
+   "prompt": {
+    "en": "Write `bestAction(actions)`. `actions` maps a name to its list of considerations (0 to 1, at least one). With `p` the product and `n` the length, the score is `p + (1 - p) * (1 - 1 / n) * p`. Return `[name, score]` of the best action with the score rounded to 3 decimals; the first one wins ties.",
+    "es": "Escribe `bestAction(actions)`. `actions` asocia un nombre con su lista de consideraciones (de 0 a 1, al menos una). Con `p` como producto y `n` como longitud, la puntuación es `p + (1 - p) * (1 - 1 / n) * p`. Devuelve `[name, score]` de la mejor acción con la puntuación redondeada a 3 decimales; en un empate gana la primera."
+   },
+   "starter": "function bestAction(actions) {\n  let best = null;\n  for (const [name, list] of Object.entries(actions)) {\n    const score = list.reduce((a, b) => a * b, 1);\n    if (!best || score > best[1]) best = [name, score];\n  }\n  return best;\n}\n",
+   "solution": "function bestAction(actions) {\n  let best = null;\n  for (const [name, list] of Object.entries(actions)) {\n    const p = list.reduce((a, b) => a * b, 1);\n    const score = p + (1 - p) * (1 - 1 / list.length) * p;\n    if (!best || score > best[1]) best = [name, score];\n  }\n  return [best[0], +best[1].toFixed(3)];\n}\n",
+   "hint": {
+    "en": "Compare the unrounded scores and round only the result.",
+    "es": "Compara las puntuaciones sin redondear y redondea solo el resultado."
+   },
+   "tests": [
+    [
+     "bestAction({ eat: [0.9, 0.9, 0.9, 0.9, 0.9], hide: [0.8, 0.8] })",
+     "[\"eat\",0.784]"
+    ],
+    [
+     "bestAction({ eat: [0.5], hide: [0.5, 1] })",
+     "[\"hide\",0.625]"
+    ],
+    [
+     "bestAction({ eat: [1, 0, 1], hide: [0.1] })",
+     "[\"hide\",0.1]"
+    ],
+    [
+     "bestAction({ rest: [0.6], walk: [0.6] })",
+     "[\"rest\",0.6]"
+    ],
+    [
+     "bestAction({ a: [0.7, 0.7, 0.7], b: [0.6, 0.6] })",
+     "[\"a\",0.493]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-schedule-at",
+   "lang": "js",
+   "title": {
+    "en": "What is she doing now?",
+    "es": "¿Qué está haciendo ahora?"
+   },
+   "prompt": {
+    "en": "A schedule is a sorted list of `[minute, activity]` for one day; the last activity continues past midnight. `interrupts` is a list of `{ from, to, activity, rank }`, active for `from <= m < to`. Write `activityAt(schedule, interrupts, m)` for a minute `m` from 0 to 1439: the active interrupt with the highest rank wins (a later one in the list wins ties), otherwise the schedule applies. Before the first entry the LAST activity of the day still runs.",
+    "es": "Un horario es una lista ordenada de `[minuto, actividad]` para un día; la última actividad continúa después de medianoche. `interrupts` es una lista de `{ from, to, activity, rank }`, activas cuando `from <= m < to`. Escribe `activityAt(schedule, interrupts, m)` para un minuto `m` de 0 a 1439: gana la interrupción activa de mayor rango (en un empate, la que está después en la lista); si no hay, vale el horario. Antes de la primera entrada sigue en curso la ÚLTIMA actividad del día."
+   },
+   "starter": "function activityAt(schedule, interrupts, m) {\n  return schedule.find(([t]) => t >= m)[1];\n}\n",
+   "solution": "function activityAt(schedule, interrupts, m) {\n  let top = null;\n  for (const i of interrupts) {\n    if (m >= i.from && m < i.to && (!top || i.rank >= top.rank)) top = i;\n  }\n  if (top) return top.activity;\n  let now = schedule[schedule.length - 1][1];\n  for (const [t, activity] of schedule) if (t <= m) now = activity;\n  return now;\n}\n",
+   "hint": {
+    "en": "Start with the last activity and overwrite it with every entry that has already begun.",
+    "es": "Empieza con la última actividad y reemplázala con cada entrada que ya haya comenzado."
+   },
+   "tests": [
+    [
+     "activityAt([[360, \"eat\"], [420, \"bake\"], [1200, \"sleep\"]], [], 500)",
+     "\"bake\""
+    ],
+    [
+     "activityAt([[360, \"eat\"], [420, \"bake\"], [1200, \"sleep\"]], [], 100)",
+     "\"sleep\""
+    ],
+    [
+     "activityAt([[360, \"eat\"], [420, \"bake\"], [1200, \"sleep\"]], [], 420)",
+     "\"bake\""
+    ],
+    [
+     "activityAt([[360, \"eat\"], [420, \"bake\"]], [{ from: 480, to: 540, activity: \"shelter\", rank: 1 }], 539)",
+     "\"shelter\""
+    ],
+    [
+     "activityAt([[360, \"eat\"], [420, \"bake\"]], [{ from: 480, to: 540, activity: \"shelter\", rank: 1 }], 540)",
+     "\"bake\""
+    ],
+    [
+     "activityAt([[360, \"eat\"]], [{ from: 400, to: 500, activity: \"flee fire\", rank: 9 }, { from: 400, to: 500, activity: \"shelter\", rank: 1 }], 450)",
+     "\"flee fire\""
+    ]
+   ]
+  },
+  {
+   "id": "gai-bark-pick",
+   "lang": "js",
+   "title": {
+    "en": "Pick the right line",
+    "es": "Elige la frase correcta"
+   },
+   "prompt": {
+    "en": "Write `pickLine(lines, facts, used)`. A line is `{ say, if: { key: value, ... } }`. It fits when every condition equals the value in `facts`. Return the `say` of the fitting line with the MOST conditions. In a tie choose the one used longest ago: `used` maps `say` to the time it was last spoken, and a line that is missing there was never used and comes first; if still tied, the first in the list. Return `null` when nothing fits.",
+    "es": "Escribe `pickLine(lines, facts, used)`. Una frase es `{ say, if: { clave: valor, ... } }`. Encaja cuando cada condición es igual al valor en `facts`. Devuelve el `say` de la frase que encaja con MÁS condiciones. En un empate elige la que se usó hace más tiempo: `used` asocia `say` con la hora en que se dijo por última vez, y una frase que no aparece ahí nunca se usó y va primero; si sigue el empate, la primera de la lista. Devuelve `null` cuando ninguna encaja."
+   },
+   "starter": "function pickLine(lines, facts, used) {\n  const fit = lines.find((l) => Object.keys(l.if).every((k) => k in facts));\n  return fit ? fit.say : null;\n}\n",
+   "solution": "function pickLine(lines, facts, used) {\n  const fits = lines.filter((l) => Object.entries(l.if).every(([k, v]) => facts[k] === v));\n  const size = (l) => Object.keys(l.if).length;\n  const last = (l) => (l.say in used ? used[l.say] : -Infinity);\n  let best = null;\n  for (const l of fits) {\n    if (!best || size(l) > size(best) || (size(l) === size(best) && last(l) < last(best))) best = l;\n  }\n  return best && best.say;\n}\n",
+   "hint": {
+    "en": "Loop over the fitting lines and replace the best only when the new one is strictly better in one of the two criteria.",
+    "es": "Recorre las frases que encajan y reemplaza la mejor solo cuando la nueva sea estrictamente mejor en uno de los dos criterios."
+   },
+   "tests": [
+    [
+     "pickLine([{ say: \"Hi.\", if: {} }, { say: \"Thief!\", if: { job: \"guard\", theft: true } }, { say: \"Move on.\", if: { job: \"guard\" } }], { job: \"guard\", theft: true }, {})",
+     "\"Thief!\""
+    ],
+    [
+     "pickLine([{ say: \"Hi.\", if: {} }, { say: \"Thief!\", if: { job: \"guard\", theft: true } }, { say: \"Move on.\", if: { job: \"guard\" } }], { job: \"guard\", theft: false }, {})",
+     "\"Move on.\""
+    ],
+    [
+     "pickLine([{ say: \"Rain again.\", if: { rain: true } }, { say: \"Wet boots...\", if: { rain: true } }], { rain: true }, { \"Rain again.\": 5 })",
+     "\"Wet boots...\""
+    ],
+    [
+     "pickLine([{ say: \"Rain again.\", if: { rain: true } }, { say: \"Wet boots...\", if: { rain: true } }], { rain: true }, { \"Rain again.\": 5, \"Wet boots...\": 9 })",
+     "\"Rain again.\""
+    ],
+    [
+     "pickLine([{ say: \"Rain again.\", if: { rain: true } }], { rain: false }, {})",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "gai-gossip",
+   "lang": "js",
+   "title": {
+    "en": "How far does gossip travel?",
+    "es": "¿Hasta dónde llega un chisme?"
+   },
+   "prompt": {
+    "en": "Write `gossip(trust, start, size, rounds)`. `trust[a][b]` (0 to 1) is how much `b` believes `a`; missing pairs never talk. At first only `start` knows the story, with strength `size`. In every round each person who ALREADY knew it before the round tells everybody who does not know it yet; the listener's strength is `speaker's strength * trust * 0.5`. If several tell the same person in one round, the strongest version counts. Return an object of name to strength (rounded to 2 decimals) with the names in alphabetical order.",
+    "es": "Escribe `gossip(trust, start, size, rounds)`. `trust[a][b]` (de 0 a 1) es cuánto le cree `b` a `a`; las parejas que faltan nunca hablan. Al principio solo `start` conoce la historia, con fuerza `size`. En cada ronda, cada persona que YA la conocía antes de la ronda se la cuenta a quienes todavía no la conocen; la fuerza para quien escucha es `fuerza de quien habla * confianza * 0.5`. Si varios se la cuentan a la misma persona en una ronda, cuenta la versión más fuerte. Devuelve un objeto de nombre a fuerza (redondeada a 2 decimales) con los nombres en orden alfabético."
+   },
+   "starter": "function gossip(trust, start, size, rounds) {\n  const know = { [start]: size };\n  for (let i = 0; i < rounds; i++) {\n    for (const a in know) for (const b in trust[a] || {}) know[b] = know[a] * trust[a][b] * 0.5;\n  }\n  return know;\n}\n",
+   "solution": "function gossip(trust, start, size, rounds) {\n  let know = { [start]: size };\n  for (let i = 0; i < rounds; i++) {\n    const fresh = {};\n    for (const a in know) for (const b in trust[a] || {}) {\n      if (b in know) continue;\n      const s = know[a] * trust[a][b] * 0.5;\n      if (!(b in fresh) || Math.abs(s) > Math.abs(fresh[b])) fresh[b] = s;\n    }\n    know = { ...know, ...fresh };\n  }\n  const out = {};\n  for (const n of Object.keys(know).sort()) out[n] = +know[n].toFixed(2) + 0;\n  return out;\n}\n",
+   "hint": {
+    "en": "Collect the new listeners of a round in a separate object and join it afterwards; otherwise the story runs through the whole town in one round.",
+    "es": "Junta a los nuevos oyentes de una ronda en un objeto aparte y únelo después; si no, la historia recorre todo el pueblo en una sola ronda."
+   },
+   "tests": [
+    [
+     "gossip({ Mira: { Tobb: 0.8 }, Tobb: { Wen: 0.5 } }, \"Mira\", 40, 1)",
+     "{\"Mira\":40,\"Tobb\":16}"
+    ],
+    [
+     "gossip({ Mira: { Tobb: 0.8 }, Tobb: { Wen: 0.5 } }, \"Mira\", 40, 2)",
+     "{\"Mira\":40,\"Tobb\":16,\"Wen\":4}"
+    ],
+    [
+     "gossip({ A: { B: 1, C: 0.2 }, B: { C: 1 } }, \"A\", -20, 2)",
+     "{\"A\":-20,\"B\":-10,\"C\":-2}"
+    ],
+    [
+     "gossip({ A: { B: 0.4, C: 1 }, B: { D: 1 }, C: { D: 0.8 } }, \"A\", 100, 2)",
+     "{\"A\":100,\"B\":20,\"C\":50,\"D\":20}"
+    ],
+    [
+     "gossip({ A: { B: 1 }, B: { A: 1 } }, \"A\", 10, 5)",
+     "{\"A\":10,\"B\":5}"
+    ],
+    [
+     "gossip({}, \"Zoe\", 7, 3)",
+     "{\"Zoe\":7}"
+    ]
+   ]
+  },
+  {
+   "id": "gai-dither-scan",
+   "lang": "js",
+   "title": {
+    "en": "Find the dithering agent",
+    "es": "Encuentra al agente indeciso"
+   },
+   "prompt": {
+    "en": "A decision log is a list of `{ t, goal }` in order of time, one entry per decision (the goal may repeat). Write `firstDither(log, changes, window)`. A change is an entry whose goal differs from the entry before it. Return the time of the first change that is at least the `changes`-th change within the last `window` seconds (`t - older <= window`), or `null`.",
+    "es": "Un registro de decisiones es una lista de `{ t, goal }` en orden de tiempo, una entrada por decisión (la meta puede repetirse). Escribe `firstDither(log, changes, window)`. Un cambio es una entrada cuya meta difiere de la entrada anterior. Devuelve el tiempo del primer cambio que sea al menos el número `changes` dentro de los últimos `window` segundos (`t - anterior <= window`), o `null`."
+   },
+   "starter": "function firstDither(log, changes, window) {\n  return log.length > changes ? log[changes].t : null;\n}\n",
+   "solution": "function firstDither(log, changes, window) {\n  const times = [];\n  for (let i = 1; i < log.length; i++) {\n    if (log[i].goal === log[i - 1].goal) continue;\n    times.push(log[i].t);\n    if (times.filter((x) => log[i].t - x <= window).length >= changes) return log[i].t;\n  }\n  return null;\n}\n",
+   "hint": {
+    "en": "Collect the times of real changes only, and after each one count how many are recent.",
+    "es": "Junta solo los tiempos de los cambios reales y, después de cada uno, cuenta cuántos son recientes."
+   },
+   "tests": [
+    [
+     "firstDither([{t:0,goal:\"eat\"},{t:1,goal:\"work\"},{t:2,goal:\"eat\"},{t:3,goal:\"work\"}], 3, 2)",
+     "3"
+    ],
+    [
+     "firstDither([{t:0,goal:\"eat\"},{t:1,goal:\"eat\"},{t:2,goal:\"eat\"},{t:3,goal:\"work\"}], 2, 5)",
+     "null"
+    ],
+    [
+     "firstDither([{t:0,goal:\"a\"},{t:1,goal:\"b\"},{t:9,goal:\"a\"},{t:17,goal:\"b\"},{t:18,goal:\"a\"}], 2, 3)",
+     "18"
+    ],
+    [
+     "firstDither([{t:0,goal:\"a\"},{t:1,goal:\"b\"},{t:4,goal:\"a\"}], 2, 3)",
+     "4"
+    ],
+    [
+     "firstDither([], 2, 3)",
+     "null"
+    ]
+   ]
+  }
+ ],
+ "gai-learning-directors": [
+  {
+   "id": "gai-possible-hands",
+   "lang": "js",
+   "title": {
+    "en": "Which hands are possible?",
+    "es": "¿Qué manos son posibles?"
+   },
+   "prompt": {
+    "en": "Write `possibleHands(deck, mine, played, size)`. Return all hands of `size` cards the opponent may hold: cards of `deck` that are neither in `mine` nor in `played`. Each hand is sorted ascending and the list is in the usual order (by first card, then second, ...).",
+    "es": "Escribe `possibleHands(deck, mine, played, size)`. Devuelve todas las manos de `size` cartas que puede tener el rival: cartas de `deck` que no están en `mine` ni en `played`. Cada mano va en orden ascendente y la lista en el orden habitual (por la primera carta, luego la segunda, ...)."
+   },
+   "starter": "function possibleHands(deck, mine, played, size) {\n  const rest = deck.filter((c) => !mine.includes(c));\n  return rest.map((c) => [c]);\n}\n",
+   "solution": "function possibleHands(deck, mine, played, size) {\n  const rest = deck.filter((c) => !mine.includes(c) && !played.includes(c)).sort((a, b) => a - b);\n  const out = [];\n  const build = (from, hand) => {\n    if (hand.length === size) { out.push(hand); return; }\n    for (let i = from; i < rest.length; i++) build(i + 1, [...hand, rest[i]]);\n  };\n  build(0, []);\n  return out;\n}\n",
+   "hint": {
+    "en": "Recursion: choose the next card only from those after the last chosen one, then no hand appears twice.",
+    "es": "Recursión: elige la siguiente carta solo entre las que van después de la última elegida; así ninguna mano aparece dos veces."
+   },
+   "tests": [
+    [
+     "possibleHands([1,2,3,4,5], [2], [5], 2)",
+     "[[1,3],[1,4],[3,4]]"
+    ],
+    [
+     "possibleHands([1,2,3,4], [], [], 1)",
+     "[[1],[2],[3],[4]]"
+    ],
+    [
+     "possibleHands([5,3,1,4], [4], [], 3)",
+     "[[1,3,5]]"
+    ],
+    [
+     "possibleHands([1,2,3], [1,2], [], 2)",
+     "[]"
+    ],
+    [
+     "possibleHands([1,2,3,4,5,6,7,8,9,10,11,12], [2,6,8,10,12], [], 5).length",
+     "21"
+    ],
+    [
+     "possibleHands([1,2], [1], [2], 0)",
+     "[[]]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-next-generation",
+   "lang": "js",
+   "title": {
+    "en": "Breed the next generation",
+    "es": "Cría la siguiente generación"
+   },
+   "prompt": {
+    "en": "Write `nextGeneration(pop, keep, size, step, rand)`. `pop` is a list of `{ w: [numbers], f }` (fitness). Sort by `f` descending (keep the order of equals) and start the new population with the `w` of the best `keep`. Until there are `size` members, make a child: `k = Math.floor(rand() * keep)` picks a parent from the kept ones, then every weight gets `+ (rand() * 2 - 1) * step`, one `rand()` per weight in order, rounded to 3 decimals. Return the list of weight lists. Do not change `pop`.",
+    "es": "Escribe `nextGeneration(pop, keep, size, step, rand)`. `pop` es una lista de `{ w: [números], f }` (aptitud). Ordena por `f` descendente (conserva el orden de los iguales) y empieza la nueva población con los `w` de los mejores `keep`. Hasta tener `size` miembros, crea un hijo: `k = Math.floor(rand() * keep)` elige un padre entre los conservados y luego cada peso recibe `+ (rand() * 2 - 1) * step`, un `rand()` por peso y en orden, redondeado a 3 decimales. Devuelve la lista de listas de pesos. No cambies `pop`."
+   },
+   "starter": "function nextGeneration(pop, keep, size, step, rand) {\n  const best = pop.slice(0, keep).map((p) => p.w);\n  while (best.length < size) best.push(best[0]);\n  return best;\n}\n",
+   "solution": "function nextGeneration(pop, keep, size, step, rand) {\n  const next = [...pop].sort((a, b) => b.f - a.f).slice(0, keep).map((p) => [...p.w]);\n  while (next.length < size) {\n    const parent = next[Math.floor(rand() * keep)];\n    next.push(parent.map((v) => +(v + (rand() * 2 - 1) * step).toFixed(3)));\n  }\n  return next;\n}\n",
+   "hint": {
+    "en": "Call `rand` once for the parent and once per weight, in this order, or the tests see different numbers.",
+    "es": "Llama a `rand` una vez para el padre y una vez por peso, en ese orden, o las pruebas verán otros números."
+   },
+   "tests": [
+    [
+     "nextGeneration([{ w: [1], f: 2 }, { w: [5], f: 9 }], 1, 3, 1, () => 0.75)",
+     "[[5],[5.5],[5.5]]"
+    ],
+    [
+     "nextGeneration([{ w: [1, 2], f: 3 }, { w: [3, 4], f: 5 }, { w: [5, 6], f: 4 }], 2, 2, 1, () => 0)",
+     "[[3,4],[5,6]]"
+    ],
+    [
+     "(() => { const r = [0.9, 0, 1, 0.1, 0.5, 0.5]; let i = 0; return nextGeneration([{ w: [0, 0], f: 1 }, { w: [10, 10], f: 2 }], 2, 4, 2, () => r[i++]); })()",
+     "[[10,10],[0,0],[-2,2],[10,10]]"
+    ],
+    [
+     "(() => { const p = [{ w: [1], f: 1 }, { w: [2], f: 2 }]; nextGeneration(p, 1, 2, 1, () => 0.5); return p; })()",
+     "[{\"w\":[1],\"f\":1},{\"w\":[2],\"f\":2}]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-potential-reward",
+   "lang": "js",
+   "title": {
+    "en": "A bonus that cannot be farmed",
+    "es": "Un bono que no se puede explotar"
+   },
+   "prompt": {
+    "en": "Write `shapedReturn(path, potential, goalReward, stepReward, gamma)`. `path` is a list of states, `potential` maps a state to a number; the LAST state of the path is the goal. For the move from `path[i]` to `path[i + 1]` the reward is `stepReward + gamma * P(next) - P(now)`; for the move into the goal `P(next)` counts as 0 and `goalReward` is added. Return the discounted sum of all rewards (`gamma ** i` for move `i`), rounded to 3 decimals.",
+    "es": "Escribe `shapedReturn(path, potential, goalReward, stepReward, gamma)`. `path` es una lista de estados y `potential` asocia un estado con un número; el ÚLTIMO estado del camino es la meta. Para el paso de `path[i]` a `path[i + 1]` la recompensa es `stepReward + gamma * P(siguiente) - P(actual)`; en el paso que entra a la meta `P(siguiente)` cuenta como 0 y se suma `goalReward`. Devuelve la suma descontada de todas las recompensas (`gamma ** i` para el paso `i`), redondeada a 3 decimales."
+   },
+   "starter": "function shapedReturn(path, potential, goalReward, stepReward, gamma) {\n  let sum = goalReward;\n  for (let i = 0; i + 1 < path.length; i++) {\n    sum += stepReward + Math.max(0, potential[path[i + 1]] - potential[path[i]]);\n  }\n  return +sum.toFixed(3);\n}\n",
+   "solution": "function shapedReturn(path, potential, goalReward, stepReward, gamma) {\n  let sum = 0;\n  for (let i = 0; i + 1 < path.length; i++) {\n    const last = i + 2 === path.length;\n    const next = last ? 0 : potential[path[i + 1]];\n    const reward = stepReward + gamma * next - potential[path[i]] + (last ? goalReward : 0);\n    sum += gamma ** i * reward;\n  }\n  return +sum.toFixed(3) + 0;\n}\n",
+   "hint": {
+    "en": "Notice in the tests that a detour changes the result only by its step costs and the discount, never by the potential.",
+    "es": "Observa en las pruebas que un rodeo cambia el resultado solo por sus costos de paso y el descuento, nunca por el potencial."
+   },
+   "tests": [
+    [
+     "shapedReturn([\"a\", \"b\", \"g\"], { a: 1, b: 2, g: 9 }, 10, 0, 1)",
+     "9"
+    ],
+    [
+     "shapedReturn([\"a\", \"b\", \"a\", \"b\", \"g\"], { a: 1, b: 2, g: 9 }, 10, 0, 1)",
+     "9"
+    ],
+    [
+     "shapedReturn([\"a\", \"b\", \"a\", \"b\", \"g\"], { a: 1, b: 2, g: 9 }, 10, -1, 1)",
+     "5"
+    ],
+    [
+     "shapedReturn([\"a\", \"b\", \"g\"], { a: 0, b: 0, g: 0 }, 10, -1, 0.5)",
+     "3.5"
+    ],
+    [
+     "shapedReturn([\"a\", \"b\", \"g\"], { a: 4, b: 8, g: 0 }, 10, -1, 0.5)",
+     "-0.5"
+    ],
+    [
+     "shapedReturn([\"b\", \"g\"], { b: 3, g: 5 }, 10, 0, 0.9)",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "gai-director-phase",
+   "lang": "js",
+   "title": {
+    "en": "The next phase of the director",
+    "es": "La siguiente fase del director"
+   },
+   "prompt": {
+    "en": "Write `nextPhase(phase, s)` with `s = { tension, time, alive, health }`; `time` is how long the phase has lasted. `\"build\"`: when tension > 0.6 or time > 40, go to `\"peak\"`, but to `\"fade\"` if health < 50. `\"peak\"`: when time > 5 or health < 40, go to `\"fade\"`. `\"fade\"`: when alive <= 1 and tension < 0.45, go to `\"rest\"`. `\"rest\"`: when time > 9 and health > 60, go to `\"build\"`. Otherwise the phase stays.",
+    "es": "Escribe `nextPhase(phase, s)` con `s = { tension, time, alive, health }`; `time` es cuánto ha durado la fase. `\"build\"`: cuando tension > 0.6 o time > 40, pasa a `\"peak\"`, pero a `\"fade\"` si health < 50. `\"peak\"`: cuando time > 5 o health < 40, pasa a `\"fade\"`. `\"fade\"`: cuando alive <= 1 y tension < 0.45, pasa a `\"rest\"`. `\"rest\"`: cuando time > 9 y health > 60, pasa a `\"build\"`. En los demás casos la fase se conserva."
+   },
+   "starter": "function nextPhase(phase, s) {\n  const order = [\"build\", \"peak\", \"fade\", \"rest\"];\n  return s.time > 9 ? order[(order.indexOf(phase) + 1) % 4] : phase;\n}\n",
+   "solution": "function nextPhase(phase, s) {\n  if (phase === \"build\" && (s.tension > 0.6 || s.time > 40)) return s.health < 50 ? \"fade\" : \"peak\";\n  if (phase === \"peak\" && (s.time > 5 || s.health < 40)) return \"fade\";\n  if (phase === \"fade\" && s.alive <= 1 && s.tension < 0.45) return \"rest\";\n  if (phase === \"rest\" && s.time > 9 && s.health > 60) return \"build\";\n  return phase;\n}\n",
+   "hint": {
+    "en": "One `if` per phase, each with a return. Only one of them can apply per call.",
+    "es": "Un `if` por fase, cada uno con su return. Solo uno puede aplicarse por llamada."
+   },
+   "tests": [
+    [
+     "nextPhase(\"build\", { tension: 0.7, time: 12, alive: 4, health: 80 })",
+     "\"peak\""
+    ],
+    [
+     "nextPhase(\"build\", { tension: 0.7, time: 12, alive: 4, health: 30 })",
+     "\"fade\""
+    ],
+    [
+     "nextPhase(\"build\", { tension: 0.2, time: 20, alive: 1, health: 90 })",
+     "\"build\""
+    ],
+    [
+     "nextPhase(\"peak\", { tension: 0.9, time: 2, alive: 5, health: 35 })",
+     "\"fade\""
+    ],
+    [
+     "nextPhase(\"fade\", { tension: 0.3, time: 30, alive: 3, health: 70 })",
+     "\"fade\""
+    ],
+    [
+     "nextPhase(\"fade\", { tension: 0.3, time: 3, alive: 1, health: 70 })",
+     "\"rest\""
+    ],
+    [
+     "nextPhase(\"rest\", { tension: 0, time: 15, alive: 0, health: 55 })",
+     "\"rest\""
+    ]
+   ]
+  },
+  {
+   "id": "gai-win-interval",
+   "lang": "js",
+   "title": {
+    "en": "How sure are you?",
+    "es": "¿Qué tan seguro estás?"
+   },
+   "prompt": {
+    "en": "Write `verdict(wins, n)`. Compute `p = wins / n` and the half width `h = 1.96 * Math.sqrt(p * (1 - p) / n)`. Return `\"better\"` when `p - h > 0.5`, `\"worse\"` when `p + h < 0.5`, otherwise the text `\"play N more\"`, where `N` is how many matches are missing to reach `Math.ceil(0.25 * (1.96 / d) ** 2)` with `d = 0.05`. If that number has already been reached, return `\"no difference seen\"`.",
+    "es": "Escribe `verdict(wins, n)`. Calcula `p = wins / n` y el medio ancho `h = 1.96 * Math.sqrt(p * (1 - p) / n)`. Devuelve `\"better\"` cuando `p - h > 0.5`, `\"worse\"` cuando `p + h < 0.5` y, si no, el texto `\"play N more\"`, donde `N` es cuántas partidas faltan para llegar a `Math.ceil(0.25 * (1.96 / d) ** 2)` con `d = 0.05`. Si ya se alcanzó ese número, devuelve `\"no difference seen\"`."
+   },
+   "starter": "function verdict(wins, n) {\n  return wins / n > 0.5 ? \"better\" : \"worse\";\n}\n",
+   "solution": "function verdict(wins, n) {\n  const p = wins / n, h = 1.96 * Math.sqrt(p * (1 - p) / n);\n  if (p - h > 0.5) return \"better\";\n  if (p + h < 0.5) return \"worse\";\n  const missing = Math.ceil(0.25 * (1.96 / 0.05) ** 2) - n;\n  return missing > 0 ? \"play \" + missing + \" more\" : \"no difference seen\";\n}\n",
+   "hint": {
+    "en": "The target number is 385. Test the two clear cases first.",
+    "es": "El número objetivo es 385. Prueba primero los dos casos claros."
+   },
+   "tests": [
+    [
+     "verdict(6, 10)",
+     "\"play 375 more\""
+    ],
+    [
+     "verdict(60, 100)",
+     "\"better\""
+    ],
+    [
+     "verdict(58, 100)",
+     "\"play 285 more\""
+    ],
+    [
+     "verdict(560, 1000)",
+     "\"better\""
+    ],
+    [
+     "verdict(410, 1000)",
+     "\"worse\""
+    ],
+    [
+     "verdict(505, 1000)",
+     "\"no difference seen\""
+    ]
+   ]
+  },
+  {
+   "id": "gai-find-cycles",
+   "lang": "js",
+   "title": {
+    "en": "Rock, paper, bots",
+    "es": "Piedra, papel, bots"
+   },
+   "prompt": {
+    "en": "`wins[i][j]` is how often bot `i` beat bot `j`. Bot `i` beats `j` overall when `wins[i][j] > wins[j][i]`. Write `cycles(wins)` that returns all circles of three, `[a, b, c]` with a beats b, b beats c and c beats a. List each circle once, starting with its smallest index, and sort the list by `a`, then `b`.",
+    "es": "`wins[i][j]` es cuántas veces el bot `i` le ganó al bot `j`. En total, `i` le gana a `j` cuando `wins[i][j] > wins[j][i]`. Escribe `cycles(wins)` que devuelva todos los círculos de tres, `[a, b, c]`, donde a le gana a b, b a c y c a a. Escribe cada círculo una sola vez, empezando por su índice más pequeño, y ordena la lista por `a` y luego por `b`."
+   },
+   "starter": "function cycles(wins) {\n  const out = [];\n  for (let a = 0; a < wins.length; a++)\n    for (let b = a + 1; b < wins.length; b++)\n      for (let c = b + 1; c < wins.length; c++)\n        if (wins[a][b] > wins[b][a] && wins[b][c] > wins[c][b]) out.push([a, b, c]);\n  return out;\n}\n",
+   "solution": "function cycles(wins) {\n  const n = wins.length, beats = (i, j) => wins[i][j] > wins[j][i], out = [];\n  for (let a = 0; a < n; a++)\n    for (let b = a + 1; b < n; b++)\n      for (let c = a + 1; c < n; c++)\n        if (b !== c && beats(a, b) && beats(b, c) && beats(c, a)) out.push([a, b, c]);\n  return out;\n}\n",
+   "hint": {
+    "en": "Both `b` and `c` must be larger than `a`, but `c` may be smaller than `b`.",
+    "es": "Tanto `b` como `c` deben ser mayores que `a`, pero `c` puede ser menor que `b`."
+   },
+   "tests": [
+    [
+     "cycles([[0, 6, 4], [4, 0, 6], [6, 4, 0]])",
+     "[[0,1,2]]"
+    ],
+    [
+     "cycles([[0, 4, 6], [6, 0, 4], [4, 6, 0]])",
+     "[[0,2,1]]"
+    ],
+    [
+     "cycles([[0, 9, 9], [1, 0, 9], [1, 1, 0]])",
+     "[]"
+    ],
+    [
+     "cycles([[0, 5, 6], [5, 0, 4], [4, 6, 0]])",
+     "[]"
+    ],
+    [
+     "cycles([[0, 7, 2, 7], [3, 0, 8, 7], [8, 2, 0, 7], [3, 3, 3, 0]])",
+     "[[0,1,2]]"
+    ],
+    [
+     "cycles([])",
+     "[]"
     ]
    ]
   }

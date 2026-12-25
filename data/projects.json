@@ -8531,6 +8531,279 @@
      }
     }
    ]
+  },
+  {
+   "id": "gai-owl-watch",
+   "track": "game-ai",
+   "icon": "🦉",
+   "level": "intermediate",
+   "minutes": 90,
+   "title": {
+    "en": "Build two minds: Owl Watch",
+    "es": "Construye dos mentes: La guardia del búho"
+   },
+   "blurb": {
+    "en": "Write both sides of a stealth duel in six steps: line of sight, distance maps, following a path, an owl that chases, searches and gives up, a mouse that weighs acorns against danger, and the full game played out frame by frame in text.",
+    "es": "Escribe los dos lados de un duelo de sigilo en seis pasos: línea de visión, mapas de distancias, seguir un camino, un búho que persigue, busca y se rinde, un ratón que compara bellotas con peligro y la partida completa cuadro por cuadro en texto."
+   },
+   "steps": [
+    {
+     "id": "see",
+     "lang": "js",
+     "title": {
+      "en": "Eyes",
+      "es": "Ojos"
+     },
+     "prompt": {
+      "en": "You will write both minds of a small stealth duel: an owl that guards acorns and a mouse that steals them. `MAP`, `open` and `same` are given; cells are `[column, row]`. Write `canSee(map, a, b, range)`: false when the straight distance is above `range`. Otherwise take `n = Math.ceil(d * 4)` and check the points `k = 1 .. n - 1` on the line from a to b, rounded to cells; if one of them is a wall, return false, else true.",
+      "es": "Vas a escribir las dos mentes de un pequeño duelo de sigilo: un búho que cuida bellotas y un ratón que las roba. Ya tienes `MAP`, `open` y `same`; las celdas son `[columna, fila]`. Escribe `canSee(map, a, b, range)`: false cuando la distancia recta supera `range`. Si no, toma `n = Math.ceil(d * 4)` y revisa los puntos `k = 1 .. n - 1` de la recta de a a b, redondeados a celdas; si uno de ellos es pared devuelve false y si no, true."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  return d <= range;\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n",
+     "tests": [
+      [
+       "canSee(MAP, [5, 1], [9, 1], 6)",
+       "true"
+      ],
+      [
+       "canSee(MAP, [3, 1], [5, 1], 6)",
+       "false"
+      ],
+      [
+       "canSee(MAP, [1, 3], [12, 3], 6)",
+       "false"
+      ],
+      [
+       "canSee(MAP, [5, 3], [8, 5], 6)",
+       "false"
+      ],
+      [
+       "canSee(MAP, [3, 3], [3, 5], 6)",
+       "true"
+      ],
+      [
+       "canSee(MAP, [2, 2], [2, 2], 0)",
+       "true"
+      ]
+     ],
+     "hint": {
+      "en": "The point is `[a[0] + dx * k / n, a[1] + dy * k / n]`; use `Math.round` on both coordinates and pass them to `open`.",
+      "es": "El punto es `[a[0] + dx * k / n, a[1] + dy * k / n]`; usa `Math.round` en ambas coordenadas y pásalas a `open`."
+     }
+    },
+    {
+     "id": "flood",
+     "lang": "js",
+     "title": {
+      "en": "A map of distances",
+      "es": "Un mapa de distancias"
+     },
+     "prompt": {
+      "en": "Write `flood(map, goal)` that returns a 2D array (rows of columns) with the walking distance in steps (4 directions) from every cell to `goal`, and -1 for walls and unreachable cells. Breadth-first search from the goal does it in one pass.",
+      "es": "Escribe `flood(map, goal)` que devuelva un arreglo 2D (filas de columnas) con la distancia en pasos (4 direcciones) desde cada celda hasta `goal`, y -1 para paredes y celdas inalcanzables. Una búsqueda en anchura desde la meta lo hace en una pasada."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  return dist;\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n",
+     "tests": [
+      [
+       "flood([\"....\", \".##.\", \"....\"], [0, 0])",
+       "[[0,1,2,3],[1,-1,-1,4],[2,3,4,5]]"
+      ],
+      [
+       "flood([\"..#.\"], [0, 0])",
+       "[[0,1,-1,-1]]"
+      ],
+      [
+       "flood(MAP, HOME)[3][12]",
+       "16"
+      ],
+      [
+       "flood(MAP, HOME)[2][2]",
+       "7"
+      ],
+      [
+       "flood(MAP, [12, 7])[7][2]",
+       "16"
+      ]
+     ],
+     "hint": {
+      "en": "Loop with `for (const [c, r] of queue)` and push each open neighbour that still has -1.",
+      "es": "Recorre con `for (const [c, r] of queue)` y agrega cada vecino abierto que todavía tenga -1."
+     }
+    },
+    {
+     "id": "follow",
+     "lang": "js",
+     "title": {
+      "en": "One step in the right direction",
+      "es": "Un paso en la dirección correcta"
+     },
+     "prompt": {
+      "en": "Write `follow(map, from, goal)`: the neighbour cell of `from` that is nearest to `goal` by walking distance. Try right, left, down, up in this order and only change your choice for a strictly smaller distance. When `from` is the goal, stay.",
+      "es": "Escribe `follow(map, from, goal)`: la celda vecina de `from` más cercana a `goal` según la distancia caminando. Prueba derecha, izquierda, abajo y arriba en ese orden y cambia tu elección solo por una distancia estrictamente menor. Si `from` es la meta, quédate."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  return [from[0] + Math.sign(goal[0] - from[0]), from[1]];\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n",
+     "tests": [
+      [
+       "follow(MAP, [2, 7], [2, 2])",
+       "[3,7]"
+      ],
+      [
+       "follow(MAP, [3, 5], [2, 2])",
+       "[3,4]"
+      ],
+      [
+       "follow(MAP, [6, 3], [8, 3])",
+       "[6,2]"
+      ],
+      [
+       "follow(MAP, [5, 5], [5, 5])",
+       "[5,5]"
+      ],
+      [
+       "(() => { let p = HOME, n = 0; while (!same(p, [12, 2]) && n < 99) { p = follow(MAP, p, [12, 2]); n++; } return n; })()",
+       "17"
+      ]
+     ],
+     "hint": {
+      "en": "Compute the flood map of the goal once, start with `best = from`, and compare `dist[r][c]` with the distance of `best`.",
+      "es": "Calcula una vez el mapa de distancias de la meta, empieza con `best = from` y compara `dist[r][c]` con la distancia de `best`."
+     }
+    },
+    {
+     "id": "owl",
+     "lang": "js",
+     "title": {
+      "en": "The mind of the owl",
+      "es": "La mente del búho"
+     },
+     "prompt": {
+      "en": "An owl is `{ pos, mode, last, calm, leg }`. Write `owlThink(owl, mouse, map)` that returns a NEW owl. If it can see the mouse cell (range 6): mode `\"chase\"`, `last` = the mouse cell, `calm` = 0. Otherwise, if its mode is not `\"patrol\"`: mode `\"search\"`, `calm` + 1; when it already stands on `last`, or the new `calm` is above 8, it gives up: mode `\"patrol\"`, `last` null, `calm` 0. On patrol, standing on `BEAT[leg]` moves `leg` to the next point. Finally step with `follow` towards `last`, or towards `BEAT[leg]` when `last` is null.",
+      "es": "Un búho es `{ pos, mode, last, calm, leg }`. Escribe `owlThink(owl, mouse, map)` que devuelva un búho NUEVO. Si puede ver la celda del ratón (alcance 6): modo `\"chase\"`, `last` = la celda del ratón, `calm` = 0. Si no, y su modo no es `\"patrol\"`: modo `\"search\"`, `calm` + 1; cuando ya está parado en `last`, o el nuevo `calm` pasa de 8, se rinde: modo `\"patrol\"`, `last` null, `calm` 0. En patrulla, estar en `BEAT[leg]` pasa `leg` al siguiente punto. Al final da un paso con `follow` hacia `last`, o hacia `BEAT[leg]` cuando `last` es null."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  next.pos = follow(map, owl.pos, mouse);   // unfair: it always knows where the mouse is\n  return next;\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  if (canSee(map, owl.pos, mouse, 6)) {\n    next.mode = 'chase'; next.last = mouse; next.calm = 0;\n  } else if (owl.mode !== 'patrol') {\n    next.mode = 'search'; next.calm = owl.calm + 1;\n    if (same(owl.pos, owl.last) || next.calm > 8) { next.mode = 'patrol'; next.last = null; next.calm = 0; }\n  }\n  if (next.mode === 'patrol' && same(owl.pos, BEAT[owl.leg])) next.leg = (owl.leg + 1) % BEAT.length;\n  next.pos = follow(map, owl.pos, next.last || BEAT[next.leg]);\n  return next;\n}\n",
+     "tests": [
+      [
+       "owlThink({ pos: [9, 1], mode: \"patrol\", last: null, calm: 0, leg: 1 }, [5, 1], MAP)",
+       "{\"pos\":[8,1],\"mode\":\"chase\",\"last\":[5,1],\"calm\":0,\"leg\":1}"
+      ],
+      [
+       "owlThink({ pos: [9, 1], mode: \"patrol\", last: null, calm: 0, leg: 1 }, [2, 7], MAP)",
+       "{\"pos\":[8,1],\"mode\":\"patrol\",\"last\":null,\"calm\":0,\"leg\":1}"
+      ],
+      [
+       "owlThink({ pos: [9, 1], mode: \"chase\", last: [5, 1], calm: 0, leg: 1 }, [2, 7], MAP)",
+       "{\"pos\":[8,1],\"mode\":\"search\",\"last\":[5,1],\"calm\":1,\"leg\":1}"
+      ],
+      [
+       "owlThink({ pos: [5, 1], mode: \"search\", last: [5, 1], calm: 3, leg: 2 }, [2, 7], MAP)",
+       "{\"pos\":[6,1],\"mode\":\"patrol\",\"last\":null,\"calm\":0,\"leg\":2}"
+      ],
+      [
+       "owlThink({ pos: [12, 3], mode: \"patrol\", last: null, calm: 0, leg: 0 }, [2, 7], MAP)",
+       "{\"pos\":[11,3],\"mode\":\"patrol\",\"last\":null,\"calm\":0,\"leg\":1}"
+      ],
+      [
+       "owlThink({ pos: [9, 6], mode: \"search\", last: [5, 1], calm: 8, leg: 0 }, [2, 7], MAP).mode",
+       "\"patrol\""
+      ]
+     ],
+     "hint": {
+      "en": "Copy the owl first, change only the copy, and move at the very end so that every rule uses the old position.",
+      "es": "Copia primero el búho, cambia solo la copia y muévelo al final para que todas las reglas usen la posición vieja."
+     }
+    },
+    {
+     "id": "mouse",
+     "lang": "js",
+     "title": {
+      "en": "The mind of the mouse",
+      "es": "La mente del ratón"
+     },
+     "prompt": {
+      "en": "The mouse weighs hope against fear. Write `mouseThink(mouse, owl, acorns, map)`; `mouse` is `{ pos, carrying }` and `owl` a cell. Its goals are the acorns, or only `HOME` when it carries one or none are left. Score staying, right, left, down, up (in this order, walls excluded): `score = -near - danger`, where `near` is the smallest walking distance from that cell to a goal and `danger = Math.max(0, 5 - steps to the owl) * 3`, plus 1.5 when the owl can see that cell (range 6). Return the cell with the highest score; the first wins ties.",
+      "es": "El ratón compara esperanza y miedo. Escribe `mouseThink(mouse, owl, acorns, map)`; `mouse` es `{ pos, carrying }` y `owl` una celda. Sus metas son las bellotas, o solo `HOME` cuando lleva una o ya no quedan. Puntúa quedarse, derecha, izquierda, abajo y arriba (en ese orden, sin paredes): `score = -near - danger`, donde `near` es la menor distancia caminando desde esa celda hasta una meta y `danger = Math.max(0, 5 - pasos hasta el búho) * 3`, más 1.5 cuando el búho puede ver esa celda (alcance 6). Devuelve la celda con la puntuación más alta; en un empate gana la primera."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  if (canSee(map, owl.pos, mouse, 6)) {\n    next.mode = 'chase'; next.last = mouse; next.calm = 0;\n  } else if (owl.mode !== 'patrol') {\n    next.mode = 'search'; next.calm = owl.calm + 1;\n    if (same(owl.pos, owl.last) || next.calm > 8) { next.mode = 'patrol'; next.last = null; next.calm = 0; }\n  }\n  if (next.mode === 'patrol' && same(owl.pos, BEAT[owl.leg])) next.leg = (owl.leg + 1) % BEAT.length;\n  next.pos = follow(map, owl.pos, next.last || BEAT[next.leg]);\n  return next;\n}\n\nfunction mouseThink(mouse, owl, acorns, map) {\n  const goal = mouse.carrying || !acorns.length ? HOME : acorns[0];\n  return follow(map, mouse.pos, goal);      // brave, but not wise\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  if (canSee(map, owl.pos, mouse, 6)) {\n    next.mode = 'chase'; next.last = mouse; next.calm = 0;\n  } else if (owl.mode !== 'patrol') {\n    next.mode = 'search'; next.calm = owl.calm + 1;\n    if (same(owl.pos, owl.last) || next.calm > 8) { next.mode = 'patrol'; next.last = null; next.calm = 0; }\n  }\n  if (next.mode === 'patrol' && same(owl.pos, BEAT[owl.leg])) next.leg = (owl.leg + 1) % BEAT.length;\n  next.pos = follow(map, owl.pos, next.last || BEAT[next.leg]);\n  return next;\n}\n\nfunction mouseThink(mouse, owl, acorns, map) {\n  const goals = mouse.carrying || !acorns.length ? [HOME] : acorns;\n  const toGoal = goals.map((g) => flood(map, g)), toOwl = flood(map, owl);\n  let best = mouse.pos, top = -Infinity;\n  for (const [dc, dr] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = mouse.pos[0] + dc, r = mouse.pos[1] + dr;\n    if (!open(map, c, r)) continue;\n    const near = Math.min(...toGoal.map((d) => d[r][c]));\n    const danger = Math.max(0, 5 - toOwl[r][c]) * 3 + (canSee(map, owl, [c, r], 6) ? 1.5 : 0);\n    const score = -near - danger;\n    if (score > top) { top = score; best = [c, r]; }\n  }\n  return best;\n}\n",
+     "tests": [
+      [
+       "mouseThink({ pos: [2, 7], carrying: false }, [12, 3], [[2, 2]], MAP)",
+       "[3,7]"
+      ],
+      [
+       "mouseThink({ pos: [3, 3], carrying: false }, [5, 3], [[2, 2], [12, 2]], MAP)",
+       "[3,2]"
+      ],
+      [
+       "mouseThink({ pos: [5, 5], carrying: false }, [5, 3], [[5, 1]], MAP)",
+       "[4,5]"
+      ],
+      [
+       "mouseThink({ pos: [2, 2], carrying: true }, [12, 3], [[12, 2]], MAP)",
+       "[3,2]"
+      ],
+      [
+       "mouseThink({ pos: [8, 6], carrying: false }, [2, 2], [[12, 7], [2, 2]], MAP)",
+       "[9,6]"
+      ],
+      [
+       "mouseThink({ pos: [2, 6], carrying: false }, [12, 3], [], MAP)",
+       "[2,7]"
+      ]
+     ],
+     "hint": {
+      "en": "Flood once from every goal and once from the owl, then read the numbers for the five candidate cells.",
+      "es": "Calcula una vez el mapa de distancias de cada meta y una vez el del búho, y luego lee los números de las cinco celdas candidatas."
+     }
+    },
+    {
+     "id": "play",
+     "lang": "js",
+     "title": {
+      "en": "Owl Watch",
+      "es": "La guardia del búho"
+     },
+     "prompt": {
+      "en": "Put both minds in one world. `draw` is given. Complete the loop of `play(ticks)`. Each tick: (1) the mouse moves with `mouseThink`, but while carrying an acorn it rests on every fourth tick (`t % 4 === 0`); on an acorn, if it carries none, it takes it (remove it from `acorns`), and at `HOME` with an acorn `stolen` grows; (2) the owl thinks with `owlThink`; (3) push `draw(...)` to `film`; (4) if both share a cell, `caught` grows and the mouse starts again at `HOME` without its acorn; (5) stop early when no acorns are left and none is being carried. Keep the `log` lines as in the starter. Then print the film, and change a number in either mind to see who profits.",
+      "es": "Pon las dos mentes en un mismo mundo. Ya tienes `draw`. Completa el ciclo de `play(ticks)`. En cada tick: (1) el ratón se mueve con `mouseThink`, pero mientras lleva una bellota descansa cada cuarto tick (`t % 4 === 0`); sobre una bellota, si no lleva ninguna, la toma (quítala de `acorns`), y en `HOME` con una bellota crece `stolen`; (2) el búho piensa con `owlThink`; (3) agrega `draw(...)` a `film`; (4) si comparten celda, crece `caught` y el ratón empieza de nuevo en `HOME` sin su bellota; (5) termina antes si no quedan bellotas y nadie lleva una. Conserva las líneas de `log` como en el código inicial. Después imprime la película y cambia un número en cualquiera de las dos mentes para ver a quién le conviene."
+     },
+     "starter": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  if (canSee(map, owl.pos, mouse, 6)) {\n    next.mode = 'chase'; next.last = mouse; next.calm = 0;\n  } else if (owl.mode !== 'patrol') {\n    next.mode = 'search'; next.calm = owl.calm + 1;\n    if (same(owl.pos, owl.last) || next.calm > 8) { next.mode = 'patrol'; next.last = null; next.calm = 0; }\n  }\n  if (next.mode === 'patrol' && same(owl.pos, BEAT[owl.leg])) next.leg = (owl.leg + 1) % BEAT.length;\n  next.pos = follow(map, owl.pos, next.last || BEAT[next.leg]);\n  return next;\n}\n\nfunction mouseThink(mouse, owl, acorns, map) {\n  const goals = mouse.carrying || !acorns.length ? [HOME] : acorns;\n  const toGoal = goals.map((g) => flood(map, g)), toOwl = flood(map, owl);\n  let best = mouse.pos, top = -Infinity;\n  for (const [dc, dr] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = mouse.pos[0] + dc, r = mouse.pos[1] + dr;\n    if (!open(map, c, r)) continue;\n    const near = Math.min(...toGoal.map((d) => d[r][c]));\n    const danger = Math.max(0, 5 - toOwl[r][c]) * 3 + (canSee(map, owl, [c, r], 6) ? 1.5 : 0);\n    const score = -near - danger;\n    if (score > top) { top = score; best = [c, r]; }\n  }\n  return best;\n}\n\nfunction draw(map, owl, mouse, acorns) {\n  return map.map((row, r) => [...row].map((ch, c) => {\n    if (same(owl.pos, [c, r])) return owl.mode === 'chase' ? '!' : 'O';\n    if (same(mouse.pos, [c, r])) return mouse.carrying ? 'M' : 'm';\n    if (acorns.some((a) => same(a, [c, r]))) return 'a';\n    return ch === '#' ? '#' : same(HOME, [c, r]) ? 'h' : ' ';\n  }).join(''));\n}\nfunction play(ticks) {\n  const map = MAP.map((row) => row.replace(/a/g, '.')), film = [], log = [];\n  let acorns = [];\n  MAP.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'a') acorns.push([c, r]); }));\n  let owl = { pos: [12, 3], mode: 'patrol', last: null, calm: 0, leg: 1 };\n  let mouse = { pos: HOME, carrying: false }, stolen = 0, caught = 0;\n  for (let t = 1; t <= ticks; t++) {\n    const tired = mouse.carrying && t % 4 === 0;                    // an acorn is heavy\n    if (!tired) mouse = { ...mouse, pos: mouseThink(mouse, owl.pos, acorns, map) };\n    // log.push(t + ' takes an acorn'), log.push(t + ' brings it home')\n    // log.push(t + ' owl: ' + owl.mode) when the mode changed, log.push(t + ' caught')\n    film.push(draw(map, owl, mouse, acorns));\n  }\n  return { stolen, caught, left: acorns.length, log, film };\n}\n",
+     "solution": "// Owl Watch: an owl (O) guards acorns (a), a mouse (m) steals them. Cells are [column, row].\nconst MAP = [\n  '###############',\n  '#...#.....#...#',\n  '#.a.#.....#.a.#',\n  '#......#......#',\n  '###.#..#..#.###',\n  '#......#......#',\n  '#...#.....#...#',\n  '#...#.....#.a.#',\n  '###############'\n];\nconst HOME = [2, 7];                     // the mouse hole\nconst BEAT = [[12, 3], [5, 3], [9, 5]];  // the owl walks this round\nconst open = (map, c, r) => map[r] !== undefined && map[r][c] !== undefined && map[r][c] !== '#';\nconst same = (a, b) => a[0] === b[0] && a[1] === b[1];\n\nfunction canSee(map, a, b, range) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);\n  if (d > range) return false;\n  const n = Math.ceil(d * 4);\n  for (let k = 1; k < n; k++) {\n    if (!open(map, Math.round(a[0] + dx * k / n), Math.round(a[1] + dy * k / n))) return false;\n  }\n  return true;\n}\n\nfunction flood(map, goal) {\n  const dist = map.map((row) => [...row].map(() => -1)), queue = [goal];\n  dist[goal[1]][goal[0]] = 0;\n  for (const [c, r] of queue) {\n    for (const [x, y] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) {\n      if (open(map, x, y) && dist[y][x] < 0) { dist[y][x] = dist[r][c] + 1; queue.push([x, y]); }\n    }\n  }\n  return dist;\n}\n\nfunction follow(map, from, goal) {\n  const dist = flood(map, goal);\n  let best = from;\n  for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = from[0] + dc, r = from[1] + dr;\n    if (open(map, c, r) && dist[r][c] >= 0 && dist[r][c] < dist[best[1]][best[0]]) best = [c, r];\n  }\n  return best;\n}\n\nfunction owlThink(owl, mouse, map) {\n  const next = { ...owl };\n  if (canSee(map, owl.pos, mouse, 6)) {\n    next.mode = 'chase'; next.last = mouse; next.calm = 0;\n  } else if (owl.mode !== 'patrol') {\n    next.mode = 'search'; next.calm = owl.calm + 1;\n    if (same(owl.pos, owl.last) || next.calm > 8) { next.mode = 'patrol'; next.last = null; next.calm = 0; }\n  }\n  if (next.mode === 'patrol' && same(owl.pos, BEAT[owl.leg])) next.leg = (owl.leg + 1) % BEAT.length;\n  next.pos = follow(map, owl.pos, next.last || BEAT[next.leg]);\n  return next;\n}\n\nfunction mouseThink(mouse, owl, acorns, map) {\n  const goals = mouse.carrying || !acorns.length ? [HOME] : acorns;\n  const toGoal = goals.map((g) => flood(map, g)), toOwl = flood(map, owl);\n  let best = mouse.pos, top = -Infinity;\n  for (const [dc, dr] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const c = mouse.pos[0] + dc, r = mouse.pos[1] + dr;\n    if (!open(map, c, r)) continue;\n    const near = Math.min(...toGoal.map((d) => d[r][c]));\n    const danger = Math.max(0, 5 - toOwl[r][c]) * 3 + (canSee(map, owl, [c, r], 6) ? 1.5 : 0);\n    const score = -near - danger;\n    if (score > top) { top = score; best = [c, r]; }\n  }\n  return best;\n}\n\nfunction draw(map, owl, mouse, acorns) {\n  return map.map((row, r) => [...row].map((ch, c) => {\n    if (same(owl.pos, [c, r])) return owl.mode === 'chase' ? '!' : 'O';\n    if (same(mouse.pos, [c, r])) return mouse.carrying ? 'M' : 'm';\n    if (acorns.some((a) => same(a, [c, r]))) return 'a';\n    return ch === '#' ? '#' : same(HOME, [c, r]) ? 'h' : ' ';\n  }).join(''));\n}\nfunction play(ticks) {\n  const map = MAP.map((row) => row.replace(/a/g, '.')), film = [], log = [];\n  let acorns = [];\n  MAP.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'a') acorns.push([c, r]); }));\n  let owl = { pos: [12, 3], mode: 'patrol', last: null, calm: 0, leg: 1 };\n  let mouse = { pos: HOME, carrying: false }, stolen = 0, caught = 0;\n  for (let t = 1; t <= ticks; t++) {\n    const tired = mouse.carrying && t % 4 === 0;                    // an acorn is heavy\n    if (!tired) mouse = { ...mouse, pos: mouseThink(mouse, owl.pos, acorns, map) };\n    const hit = acorns.findIndex((a) => same(a, mouse.pos));\n    if (hit >= 0 && !mouse.carrying) { acorns.splice(hit, 1); mouse.carrying = true; log.push(t + ' takes an acorn'); }\n    if (mouse.carrying && same(mouse.pos, HOME)) { mouse.carrying = false; stolen++; log.push(t + ' brings it home'); }\n    const mode = owl.mode;\n    owl = owlThink(owl, mouse.pos, map);\n    if (owl.mode !== mode) log.push(t + ' owl: ' + owl.mode);\n    film.push(draw(map, owl, mouse, acorns));\n    if (same(owl.pos, mouse.pos)) { caught++; log.push(t + ' caught'); mouse = { pos: HOME, carrying: false }; }\n    if (!acorns.length && !mouse.carrying) break;\n  }\n  return { stolen, caught, left: acorns.length, log, film };\n}\n",
+     "tests": [
+      [
+       "play(200).stolen",
+       "1"
+      ],
+      [
+       "play(200).caught",
+       "2"
+      ],
+      [
+       "play(200).log",
+       "[\"7 takes an acorn\",\"22 brings it home\",\"38 takes an acorn\",\"41 owl: chase\",\"48 caught\",\"49 owl: patrol\",\"69 takes an acorn\",\"76 owl: chase\",\"84 caught\"]"
+      ],
+      [
+       "play(1).film[0]",
+       "[\"###############\",\"#   #     #   #\",\"# a #     # a #\",\"#      #   O  #\",\"### #  #  # ###\",\"#      #      #\",\"#   #     #   #\",\"# hm#     # a #\",\"###############\"]"
+      ],
+      [
+       "play(200).film.length",
+       "84"
+      ],
+      [
+       "(() => { const a = play(60), b = play(60); return JSON.stringify(a) === JSON.stringify(b) && a.film.length > 1; })()",
+       "true"
+      ]
+     ],
+     "hint": {
+      "en": "Work in the order of the five points. `acorns.findIndex((a) => same(a, mouse.pos))` tells you which acorn was found; `splice` removes it.",
+      "es": "Trabaja en el orden de los cinco puntos. `acorns.findIndex((a) => same(a, mouse.pos))` te dice qué bellota se encontró; `splice` la quita."
+     }
+    }
+   ]
   }
  ]
 }

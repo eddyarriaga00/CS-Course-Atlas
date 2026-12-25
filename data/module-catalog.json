@@ -505,6 +505,10 @@
   "gai-movement",
   "gai-pathfinding",
   "gai-advanced",
+  "gai-navigation",
+  "gai-tactics",
+  "gai-characters",
+  "gai-learning-directors",
   "mp-foundations",
   "mp-lag",
   "mp-sync",
@@ -921,6 +925,10 @@
   "gai-movement": "game-ai",
   "gai-pathfinding": "game-ai",
   "gai-advanced": "game-ai",
+  "gai-navigation": "game-ai",
+  "gai-tactics": "game-ai",
+  "gai-characters": "game-ai",
+  "gai-learning-directors": "game-ai",
   "mp-foundations": "multiplayer-games",
   "mp-lag": "multiplayer-games",
   "mp-sync": "multiplayer-games",
@@ -8524,6 +8532,74 @@
    "es": {
     "title": "Percepción, estrategia y aprendizaje",
     "description": "Cómo la IA de un juego percibe, razona sobre el espacio, juega juegos por turnos y se adapta: percepción con conos de visión enfocada y periférica, línea de visión, oído que rodea las paredes, medidores de alerta y memoria de la última posición conocida, mapas de búsqueda para objetivos perdidos, mapas de influencia para control, tensión y líneas de frente, minimax con poda alfa-beta y ordenamiento de jugadas en un juego original de tesoros, búsqueda de árbol Monte Carlo con UCB1 y simulaciones con semilla, Q-learning tabular y ajuste dinámico de dificultad que mantiene las carreras parejas sin sentirse injusto."
+   }
+  },
+  {
+   "id": "gai-navigation",
+   "title": "Navigation in Depth",
+   "description": "What happens to pathfinding when a level is big, crowded and never stands still. Search a triangle navmesh for bodies of different sizes and pull the string without scraping corners, skip symmetric paths with jump point search, price crowded cells so that a flow field empties a square faster, repair a plan with D* Lite instead of restarting it, and let walkers avoid each other with velocity obstacles, all joined in a harbour that has to be cleared before the bridge lifts.",
+   "difficulty": "advanced",
+   "topics": [
+    "Triangle Navmeshes and Agent Size",
+    "Jump Point Search",
+    "Flow Fields for Crowds",
+    "Incremental Replanning with D* Lite",
+    "Velocity Obstacles"
+   ],
+   "es": {
+    "title": "Navegación a fondo",
+    "description": "Qué le pasa a la búsqueda de caminos cuando el nivel es grande, está lleno de gente y nunca se queda quieto. Busca en una malla de triángulos para cuerpos de distinto tamaño y tensa el hilo sin raspar esquinas, salta los caminos simétricos con jump point search, ponle precio a las celdas llenas para que un campo de flujo vacíe antes una plaza, repara un plan con D* Lite en lugar de reiniciarlo y deja que los caminantes se esquiven con obstáculos de velocidad, todo unido en un puerto que hay que despejar antes de que se levante el puente."
+   }
+  },
+  {
+   "id": "gai-tactics",
+   "title": "Perception, Tactics and Fair Fights",
+   "description": "Enemies that notice, remember, choose their ground and take turns, tuned so that losing feels deserved. Combine light, posture, cover and sound into one detection meter, keep dated records of what each guard knows and pass them on by radio, score every position for cover, range and flanking, limit attackers with tokens that cannot leak, and measure fairness over thousands of seeded fights. The module ends with a night watch in which three guards do all of it at once.",
+   "difficulty": "advanced",
+   "topics": [
+    "Graded Detection",
+    "Memory and Shared Knowledge",
+    "Tactical Position Scoring",
+    "Squads and Attack Tokens",
+    "Measuring Fair Difficulty"
+   ],
+   "es": {
+    "title": "Percepción, táctica y peleas justas",
+    "description": "Enemigos que notan, recuerdan, eligen su terreno y se turnan, ajustados para que perder se sienta merecido. Combina luz, postura, cobertura y sonido en un solo medidor de detección, guarda registros con fecha de lo que sabe cada guardia y pásalos por radio, puntúa cada posición por cobertura, distancia y flanqueo, limita a los atacantes con fichas que no se pierden y mide la justicia en miles de peleas con semilla. El módulo termina con una ronda nocturna en la que tres guardias hacen todo eso a la vez."
+   }
+  },
+  {
+   "id": "gai-characters",
+   "title": "Planners and Living Characters",
+   "description": "Characters with plans, habits and feelings, and the tools to understand them when they misbehave. Write an HTN planner that follows recipes and backtracks when money runs out, fix the hidden bias of utility scores, run a village on schedules, shared objects and a blackboard, give traders moods, opinions, gossip and lines chosen by context, and catch bugs by scanning hundreds of seeded runs. A whole day in a village puts everything together and can answer the question \"why?\".",
+   "difficulty": "advanced",
+   "topics": [
+    "Hierarchical Task Networks",
+    "Utility AI in Depth",
+    "Schedules, Smart Objects and Blackboards",
+    "Moods, Relationships and Barks",
+    "Debugging Game AI"
+   ],
+   "es": {
+    "title": "Planificadores y personajes vivos",
+    "description": "Personajes con planes, costumbres y sentimientos, y las herramientas para entenderlos cuando se portan mal. Escribe un planificador HTN que sigue recetas y retrocede cuando se acaba el dinero, corrige el sesgo oculto de las puntuaciones de utilidad, haz funcionar una aldea con horarios, objetos compartidos y una pizarra, dale a unos comerciantes ánimo, opiniones, chismes y frases elegidas según el contexto, y atrapa errores revisando cientos de partidas con semilla. Un día entero en una aldea lo reúne todo y puede responder a la pregunta \"¿por qué?\"."
+   }
+  },
+  {
+   "id": "gai-learning-directors",
+   "title": "Learning, Directors and Tournaments",
+   "description": "Bots that search, evolve and learn, a director that paces the game around them, and the statistics that tell you whether anything got better. Search a card game without peeking at hidden cards, evolve the weights of a bot and judge generated levels with the same idea, see how a helpful-looking reward teaches a beetle to walk in circles, let a director listen to the tension of a run, find out how many matches prove a point, and finish with a five-bot tournament with a referee, ratings and a fingerprint test.",
+   "difficulty": "advanced",
+   "topics": [
+    "Tree Search With Hidden Information",
+    "Evolving Bots and Judging Levels",
+    "Reward Design for Learning Agents",
+    "AI Directors and Pacing",
+    "Testing With Thousands of Matches"
+   ],
+   "es": {
+    "title": "Aprendizaje, directores y torneos",
+    "description": "Bots que buscan, evolucionan y aprenden, un director que marca el ritmo del juego a su alrededor y la estadística que te dice si algo mejoró. Busca jugadas en un juego de cartas sin espiar las cartas ocultas, evoluciona los pesos de un bot y juzga niveles generados con la misma idea, mira cómo una recompensa que parece útil enseña a un escarabajo a caminar en círculos, haz que un director escuche la tensión de una partida, averigua cuántas partidas prueban algo y termina con un torneo de cinco bots con árbitro, clasificación y una prueba de huella."
    }
   },
   {

@@ -17168,6 +17168,142 @@
     }
    }
   },
+  "gai-navigation": {
+   "topics": {
+    "Triangle Navmeshes and Agent Size": {
+     "id": "TL-WagANlPg",
+     "type": "video",
+     "title": "Nav Meshes - Smoothing Paths",
+     "channel": "Dave Carrigg"
+    },
+    "Jump Point Search": {
+     "id": "WVDnN4Cyj2A",
+     "type": "video",
+     "title": "Jump Point Search (JPS) Pathfinding for Games Development",
+     "channel": "GameAiUncovered"
+    },
+    "Flow Fields for Crowds": {
+     "id": "tVGixG_N_Pg",
+     "type": "video",
+     "title": "Pathfinding Hordes of Enemies with Flow Fields",
+     "channel": "Deep Dive Dev"
+    },
+    "Incremental Replanning with D* Lite": {
+     "id": "_4u9W1xOuts",
+     "type": "video",
+     "title": "Advanced 1. Incremental Path Planning",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Velocity Obstacles": {
+     "id": "Dju-AI-9fEA",
+     "type": "video",
+     "title": "Optimal Reciprocal Collision Avoidance for Multiple Non-Holonomic Robots",
+     "channel": "DisneyResearchHub"
+    }
+   }
+  },
+  "gai-tactics": {
+   "topics": {
+    "Graded Detection": {
+     "id": "Ay-5g36oFfc",
+     "type": "video",
+     "title": "How Stealth Game Guards See and Hear - School of Stealth Part 1",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Memory and Shared Knowledge": {
+     "id": "RFWrKHM0vAg",
+     "type": "video",
+     "title": "Modeling AI Perception and Awareness in Splinter Cell: Blacklist",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Tactical Position Scoring": {
+     "id": "RW5iAJnBXhs",
+     "type": "video",
+     "title": "Rebuilding Unreal’s EQS in Unity 6 (Full AI System From Scratch)",
+     "channel": "git-amend"
+    },
+    "Squads and Attack Tokens": {
+     "id": "nPJsSWdRsRE",
+     "type": "video",
+     "title": "Why Enemies Take Turns Killing You",
+     "channel": "Scenes of Play"
+    },
+    "Measuring Fair Difficulty": {
+     "id": "gkvyYTSKTQY",
+     "type": "video",
+     "title": "Super Mario's Invisible Difficulty Settings",
+     "channel": "Game Maker's Toolkit"
+    }
+   }
+  },
+  "gai-characters": {
+   "topics": {
+    "Hierarchical Task Networks": {
+     "id": "kXm467TFTcY",
+     "type": "video",
+     "title": "HTN Planning in Transformers: Fall of Cybertron | AI and Games #14",
+     "channel": "AI and Games"
+    },
+    "Utility AI in Depth": {
+     "id": "TCf1GdRrerw",
+     "type": "video",
+     "title": "Winding Road Ahead: Designing Utility AI with Curvature",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Schedules, Smart Objects and Blackboards": {
+     "id": "9gf2MT-IOsg",
+     "type": "video",
+     "title": "The Genius AI Behind The Sims",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Moods, Relationships and Barks": {
+     "id": "tAbBID3N64A",
+     "type": "video",
+     "title": "AI-driven Dynamic Dialog through Fuzzy Pattern Matching",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Debugging Game AI": {
+     "id": "WN7-lkEFYHQ",
+     "type": "video",
+     "title": "Debugging Games in Unreal Engine with Visual Logging",
+     "channel": "Roxy Light"
+    }
+   }
+  },
+  "gai-learning-directors": {
+   "topics": {
+    "Tree Search With Hidden Information": {
+     "id": "nJiHYJnKKxo",
+     "type": "video",
+     "title": "Information Set Monte Carlo Search Trees in the game Coconuts",
+     "channel": "Joanna San Dretto"
+    },
+    "Evolving Bots and Judging Levels": {
+     "id": "2cZX0A_7dsM",
+     "type": "video",
+     "title": "Genetic Algorithms for Games Development",
+     "channel": "GameAiUncovered"
+    },
+    "Reward Design for Learning Agents": {
+     "id": "0Ey02HT_1Ho",
+     "type": "video",
+     "title": "Reinforcement Learning with sparse rewards",
+     "channel": "Arxiv Insights"
+    },
+    "AI Directors and Pacing": {
+     "id": "WbHMxo11HcU",
+     "type": "video",
+     "title": "The Director AI of Left 4 Dead | AI and Games #07",
+     "channel": "AI and Games"
+    },
+    "Testing With Thousands of Matches": {
+     "id": "s1JOSbUR6KE",
+     "type": "video",
+     "title": "AI for Testing: The Development of Bots that Play Battlefield V",
+     "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
   "mp-foundations": {
    "topics": {
     "Latency, Jitter and Loss": {
